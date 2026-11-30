@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.31.2] - 2026-11-30
+
 ### Changed
 
 - PHPStan 2.3.7 (outil de développement) : trois tests redondants retirés dans les fonctions d'envoi
