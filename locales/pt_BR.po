@@ -7869,3 +7869,15 @@ msgstr "Os equipamentos retirados do seu usuário por um incidente de segurança
 
 msgid "Une saisie s'ouvre depuis l'onglet « Chaîne de possession » du matériel, du ticket ou de l'incident. Chaque transfert et la clôture sont signés par les deux personnes ; le PDF garde tout l'historique et l'empreinte de chaque version."
 msgstr "Uma apreensão é aberta a partir da aba « Cadeia de custódia » do equipamento, do chamado ou do incidente. Cada transferência e o encerramento são assinados pelas duas pessoas; o PDF guarda todo o histórico e o hash de cada versão."
+
+msgid "Lieu du matériel"
+msgstr "Localização do equipamento"
+
+msgid "Lieu du bénéficiaire"
+msgstr "Localização do beneficiário"
+
+msgid "(lieu du matériel)"
+msgstr "(localização do equipamento)"
+
+msgid "(lieu du bénéficiaire)"
+msgstr "(localização do beneficiário)"

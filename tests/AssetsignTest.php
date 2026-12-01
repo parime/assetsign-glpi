@@ -1221,4 +1221,57 @@ class AssetsignTest extends AssetsignTestCase
 
         return $rows === [] ? null : reset($rows);
     }
+
+    /** Issue #376 : {lieu} et {lieu_beneficiaire} remplaces et echappes dans le PDF, vides sans lieu. */
+    public function testRenderHtmlSubstitutesLocationPlaceholders(): void
+    {
+        $entityId = $this->createTestEntity(0, 'PHPUnit Location Placeholders');
+        $computer = $this->createTestComputer($entityId, 'PHPUnit PC Location Placeholders');
+        $computer->update(['id' => $computer->getID(), 'locations_id' => $this->createTestLocation('Site <b>376</b>')]);
+        $userLocation = $this->createTestLocation('Office 376');
+        $usersId = $this->createTestUser('Alex', 'Placeholder', ['locations_id' => $userLocation]);
+
+        $template = new Template();
+        $templateId = (int) $template->add([
+            'entities_id'     => $entityId,
+            'type'            => Assetsign::TYPE_HANDOVER,
+            'name'            => 'PHPUnit Template Location',
+            'content'         => 'Item at [{lieu}] - user at [{lieu_beneficiaire}].',
+            'include_content' => 1,
+        ]);
+
+        $assetsign = new Assetsign();
+        $assetsignId = (int) $assetsign->add([
+            'entities_id'                => $entityId,
+            'itemtype'                   => 'Computer',
+            'items_id'                   => $computer->getID(),
+            'users_id'                   => $usersId,
+            'users_id_tech'              => 2,
+            'type'                       => Assetsign::TYPE_HANDOVER,
+            'status'                     => Assetsign::STATUS_SIGNED,
+            'plugin_assetsign_templates_id' => $templateId,
+        ]);
+        $assetsign->getFromDB($assetsignId);
+
+        $html = (new HandoverPdfBuilder())->renderHtml($assetsign);
+        $this->assertStringNotContainsString('{lieu', $html);
+        $this->assertStringNotContainsString('<b>376</b>', $html, 'Le lieu doit etre echappe.');
+        $this->assertStringContainsString('Site &lt;b&gt;376&lt;/b&gt;', $html);
+        $this->assertStringContainsString('user at [Office 376]', $html);
+
+        $empty = new Assetsign();
+        $emptyId = (int) $empty->add([
+            'entities_id'                => $entityId,
+            'itemtype'                   => 'Computer',
+            'items_id'                   => $this->createTestComputer($entityId, 'PHPUnit PC No Location')->getID(),
+            'users_id'                   => $this->createTestUser('Sam', 'Nowhere'),
+            'users_id_tech'              => 2,
+            'type'                       => Assetsign::TYPE_RETURN,
+            'status'                     => Assetsign::STATUS_SIGNED,
+            'plugin_assetsign_templates_id' => $templateId,
+        ]);
+        $empty->getFromDB($emptyId);
+        $html = (new HandoverPdfBuilder())->renderHtml($empty);
+        $this->assertStringContainsString('Item at [] - user at [].', $html);
+    }
 }

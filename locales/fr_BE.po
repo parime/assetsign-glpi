@@ -7912,3 +7912,15 @@ msgstr "Les matériels retirés à leur utilisateur pour un incident de sécurit
 
 msgid "Une saisie s'ouvre depuis l'onglet « Chaîne de possession » du matériel, du ticket ou de l'incident. Chaque transfert et la clôture sont signés par les deux personnes ; le PDF garde tout l'historique et l'empreinte de chaque version."
 msgstr "Une saisie s'ouvre depuis l'onglet « Chaîne de possession » du matériel, du ticket ou de l'incident. Chaque transfert et la clôture sont signés par les deux personnes ; le PDF garde tout l'historique et l'empreinte de chaque version."
+
+msgid "Lieu du matériel"
+msgstr "Lieu du matériel"
+
+msgid "Lieu du bénéficiaire"
+msgstr "Lieu du bénéficiaire"
+
+msgid "(lieu du matériel)"
+msgstr "(lieu du matériel)"
+
+msgid "(lieu du bénéficiaire)"
+msgstr "(lieu du bénéficiaire)"

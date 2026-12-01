@@ -7935,3 +7935,15 @@ msgstr "I dispositivi ritirati al loro utente per un incidente di sicurezza o un
 
 msgid "Une saisie s'ouvre depuis l'onglet « Chaîne de possession » du matériel, du ticket ou de l'incident. Chaque transfert et la clôture sont signés par les deux personnes ; le PDF garde tout l'historique et l'empreinte de chaque version."
 msgstr "Un sequestro si apre dalla scheda « Catena di custodia » del dispositivo, del ticket o dell'incidente. Ogni trasferimento e la chiusura sono firmati da entrambe le persone; il PDF conserva tutta la cronologia e l'impronta di ogni versione."
+
+msgid "Lieu du matériel"
+msgstr "Ubicazione del dispositivo"
+
+msgid "Lieu du bénéficiaire"
+msgstr "Ubicazione del beneficiario"
+
+msgid "(lieu du matériel)"
+msgstr "(ubicazione del dispositivo)"
+
+msgid "(lieu du bénéficiaire)"
+msgstr "(ubicazione del beneficiario)"

@@ -7891,3 +7891,15 @@ msgstr "Sprzęt odebrany użytkownikowi w związku z incydentem bezpieczeństwa 
 
 msgid "Une saisie s'ouvre depuis l'onglet « Chaîne de possession » du matériel, du ticket ou de l'incident. Chaque transfert et la clôture sont signés par les deux personnes ; le PDF garde tout l'historique et l'empreinte de chaque version."
 msgstr "Zabezpieczenie otwiera się z karty « Łańcuch dowodowy » sprzętu, zgłoszenia lub incydentu. Każde przekazanie i zamknięcie podpisują obie osoby; PDF zachowuje całą historię i skrót każdej wersji."
+
+msgid "Lieu du matériel"
+msgstr "Lokalizacja sprzętu"
+
+msgid "Lieu du bénéficiaire"
+msgstr "Lokalizacja odbiorcy"
+
+msgid "(lieu du matériel)"
+msgstr "(lokalizacja sprzętu)"
+
+msgid "(lieu du bénéficiaire)"
+msgstr "(lokalizacja odbiorcy)"

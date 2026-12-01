@@ -8526,3 +8526,15 @@ msgid ""
 "deux personnes ; le PDF garde tout l'historique et l'empreinte de chaque "
 "version."
 msgstr ""
+
+msgid "Lieu du matériel"
+msgstr ""
+
+msgid "Lieu du bénéficiaire"
+msgstr ""
+
+msgid "(lieu du matériel)"
+msgstr ""
+
+msgid "(lieu du bénéficiaire)"
+msgstr ""
