@@ -7900,3 +7900,15 @@ msgstr "Los equipos retirados a su usuario por un incidente de seguridad o una i
 
 msgid "Une saisie s'ouvre depuis l'onglet « Chaîne de possession » du matériel, du ticket ou de l'incident. Chaque transfert et la clôture sont signés par les deux personnes ; le PDF garde tout l'historique et l'empreinte de chaque version."
 msgstr "Una incautación se abre desde la pestaña « Cadena de custodia » del equipo, del ticket o del incidente. Cada transferencia y el cierre los firman ambas personas; el PDF conserva todo el historial y la huella de cada versión."
+
+msgid "Lieu du matériel"
+msgstr "Ubicación del equipo"
+
+msgid "Lieu du bénéficiaire"
+msgstr "Ubicación del beneficiario"
+
+msgid "(lieu du matériel)"
+msgstr "(ubicación del equipo)"
+
+msgid "(lieu du bénéficiaire)"
+msgstr "(ubicación del beneficiario)"

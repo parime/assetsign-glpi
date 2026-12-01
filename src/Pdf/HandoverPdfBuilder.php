@@ -184,6 +184,9 @@ final class HandoverPdfBuilder
            'materiel'     => $item['name'] ?? '',
            'date'         => $assetsign->fields['date_creation'] ? date('d/m/Y', strtotime($assetsign->fields['date_creation'])) : date('d/m/Y'),
            'entite'       => \Dropdown::getDropdownName('glpi_entities', (int) $assetsign->fields['entities_id']),
+           // Issue #376 : lieux echappes (inseres dans le texte riche du gabarit), vides sans lieu.
+           'lieu'              => htmlescape($assetsign->getItemLocationName()),
+           'lieu_beneficiaire' => htmlescape($assetsign->getBeneficiaryLocationName()),
        ];
 
        // Issue #229 : champs du plugin Fields des blocs retenus (aucun par defaut). Echappes avant
@@ -394,6 +397,8 @@ final class HandoverPdfBuilder
            'materiel'     => 'PC-EXEMPLE-001',
            'date'         => date('d/m/Y'),
            'entite'       => \Dropdown::getDropdownName('glpi_entities', $entities_id),
+           'lieu'              => htmlescape('Siège > Bâtiment A'),
+           'lieu_beneficiaire' => htmlescape('Siège > Bureau 204'),
        ];
 
        return TemplateRenderer::getInstance()->render('@assetsign/pdf/handover.html.twig', [
@@ -441,7 +446,7 @@ final class HandoverPdfBuilder
    }
 
     /**
-     * Remplace {beneficiaire}/{technicien}/{materiel}/{date}/{entite} dans le
+     * Remplace {beneficiaire}/{technicien}/{materiel}/{date}/{entite}/{lieu}/{lieu_beneficiaire} dans le
      * contrat/la charte (texte libre saisi par l'administrateur dans le
      * gabarit, cf. Template::class) : permet de rediger un texte generique
      * une seule fois plutot que de dupliquer un gabarit par variante. Simple

@@ -213,6 +213,10 @@ class NotificationTargetAssetsign extends NotificationTarget
 
        $item = $assetsign->getTargetItem();
        $this->data['##assetsign.item.name##'] = $item['name'] ?? '';
+       // Issue #376 : lieux du materiel et du beneficiaire, vides sans lieu (valeurs
+       // echappees par GLPI dans la version HTML de l'e-mail).
+       $this->data['##assetsign.location##'] = $assetsign->getItemLocationName();
+       $this->data['##assetsign.user.location##'] = $assetsign->getBeneficiaryLocationName();
 
        $user = $assetsign->getBeneficiary();
        $this->data['##assetsign.user.name##'] = formatUserName(0, $user['name'] ?? '', $user['realname'] ?? '', $user['firstname'] ?? '');
@@ -261,6 +265,8 @@ class NotificationTargetAssetsign extends NotificationTarget
            'assetsign.type'      => __('Type d\'attribution', 'assetsign'),
            'assetsign.item.name' => __('Matériel', 'assetsign'),
            'assetsign.user.name' => __('Bénéficiaire', 'assetsign'),
+           'assetsign.location'  => __('Lieu du matériel', 'assetsign'),
+           'assetsign.user.location' => __('Lieu du bénéficiaire', 'assetsign'),
            'assetsign.sign_url'  => __('Lien de signature', 'assetsign'),
            'assetsign.deadline'  => __('Date limite de signature', 'assetsign'),
            'assetsign.url'       => __('Lien vers la fiche', 'assetsign'),

@@ -7805,3 +7805,15 @@ msgstr "Items taken from their user for a security incident or an investigation,
 
 msgid "Une saisie s'ouvre depuis l'onglet « Chaîne de possession » du matériel, du ticket ou de l'incident. Chaque transfert et la clôture sont signés par les deux personnes ; le PDF garde tout l'historique et l'empreinte de chaque version."
 msgstr "A seizure is opened from the « Chain of custody » tab of the item, the ticket or the incident. Each transfer and the closure are signed by both people; the PDF keeps the whole history and the hash of each version."
+
+msgid "Lieu du matériel"
+msgstr "Equipment location"
+
+msgid "Lieu du bénéficiaire"
+msgstr "Beneficiary location"
+
+msgid "(lieu du matériel)"
+msgstr "(equipment location)"
+
+msgid "(lieu du bénéficiaire)"
+msgstr "(beneficiary location)"

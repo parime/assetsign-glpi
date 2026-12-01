@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Variable « lieu » dans les e-mails et le PDF de remise et de restitution (#376).** Gabarits de PDF
+  (conditions générales, charte) : `{lieu}` (lieu GLPI du matériel) et `{lieu_beneficiaire}` (lieu de la
+  fiche utilisateur du bénéficiaire). Gabarits d'e-mails : balises `##assetsign.location##` et
+  `##assetsign.user.location##`. Valeur vide sans lieu (ou pour un bénéficiaire externe), échappée dans le
+  PDF ; aide des écrans de gabarit et guide d'utilisation mis à jour.
+
 ## [2.31.2] - 2026-11-30
 
 - Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).

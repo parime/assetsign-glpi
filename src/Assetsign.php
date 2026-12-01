@@ -2932,6 +2932,37 @@ class Assetsign extends Compat\Base\AssetsignBase
    }
 
     /**
+     * Issue #376 : lieu GLPI (nom complet) du materiel de la fiche, chaine vide sans lieu.
+     * Variable {lieu} du PDF et balise ##assetsign.location## des e-mails.
+     */
+   public function getItemLocationName(): string {
+       return self::locationName((int) ($this->getTargetItem()['locations_id'] ?? 0));
+   }
+
+    /**
+     * Issue #376 : lieu GLPI du beneficiaire (fiche utilisateur), chaine vide pour un
+     * beneficiaire externe ou sans lieu. Variable {lieu_beneficiaire} du PDF et balise
+     * ##assetsign.user.location## des e-mails.
+     */
+   public function getBeneficiaryLocationName(): string {
+      if ((int) ($this->fields['beneficiary_type'] ?? self::BENEFICIARY_INTERNAL) === self::BENEFICIARY_EXTERNAL) {
+          return '';
+      }
+       $user = new \User();
+      if (!$user->getFromDB((int) ($this->fields['users_id'] ?? 0))) {
+          return '';
+      }
+       return self::locationName((int) ($user->fields['locations_id'] ?? 0));
+   }
+
+   private static function locationName(int $locationsId): string {
+      if ($locationsId <= 0) {
+          return '';
+      }
+       return (string) \Dropdown::getDropdownName('glpi_locations', $locationsId, false, true, false);
+   }
+
+    /**
      * Marque (glpi_manufacturers) : champ manufacturers_id commun a tous les
      * actifs standards (Computer, Monitor, Peripheral, Phone) et aux actifs
      * personnalises qui l'activent. Public : reutilise telle quelle par

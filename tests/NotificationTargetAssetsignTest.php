@@ -150,4 +150,46 @@ class NotificationTargetAssetsignTest extends AssetsignTestCase
         $this->assertArrayHasKey('##assetsign.sign_url##', $target->data);
         $this->assertArrayHasKey('##assetsign.deadline##', $target->data);
     }
+
+    /** Issue #376 : lieux du materiel et du beneficiaire dans les e-mails, vides sans lieu. */
+    public function testAddDataForTemplateFillsLocationTags(): void
+    {
+        $entityId = $this->createTestEntity(0, 'PHPUnit NotifTarget Location');
+        $computer = $this->createTestComputer($entityId, 'PHPUnit PC Location');
+        $itemLocation = $this->createTestLocation('PHPUnit Item Location 376');
+        $userLocation = $this->createTestLocation('PHPUnit User Location 376');
+        $computer->update(['id' => $computer->getID(), 'locations_id' => $itemLocation]);
+        $usersId = $this->createTestUser('Alex', 'Location', ['locations_id' => $userLocation]);
+
+        $assetsign = new Assetsign();
+        $id = (int) $assetsign->add([
+            'entities_id' => $entityId,
+            'itemtype'    => 'Computer',
+            'items_id'    => $computer->getID(),
+            'users_id'    => $usersId,
+            'type'        => Assetsign::TYPE_HANDOVER,
+            'status'      => Assetsign::STATUS_SENT,
+        ]);
+        $assetsign->getFromDB($id);
+
+        $target = new NotificationTargetAssetsign($entityId, 'new', $assetsign);
+        $target->addDataForTemplate('new');
+        $this->assertSame('PHPUnit Item Location 376', $target->data['##assetsign.location##']);
+        $this->assertSame('PHPUnit User Location 376', $target->data['##assetsign.user.location##']);
+
+        $bare = new Assetsign();
+        $bareId = (int) $bare->add([
+            'entities_id' => $entityId,
+            'itemtype'    => 'Computer',
+            'items_id'    => $this->createTestComputer($entityId, 'PHPUnit PC No Location')->getID(),
+            'users_id'    => $this->createTestUser('Sam', 'Nowhere'),
+            'type'        => Assetsign::TYPE_RETURN,
+            'status'      => Assetsign::STATUS_SENT,
+        ]);
+        $bare->getFromDB($bareId);
+        $empty = new NotificationTargetAssetsign($entityId, 'new', $bare);
+        $empty->addDataForTemplate('new');
+        $this->assertSame('', $empty->data['##assetsign.location##']);
+        $this->assertSame('', $empty->data['##assetsign.user.location##']);
+    }
 }

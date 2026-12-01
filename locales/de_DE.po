@@ -7979,3 +7979,15 @@ msgstr "Geräte, die ihrem Benutzer für einen Sicherheitsvorfall oder eine Unte
 
 msgid "Une saisie s'ouvre depuis l'onglet « Chaîne de possession » du matériel, du ticket ou de l'incident. Chaque transfert et la clôture sont signés par les deux personnes ; le PDF garde tout l'historique et l'empreinte de chaque version."
 msgstr "Eine Sicherstellung wird über die Registerkarte « Beweismittelkette » des Geräts, des Tickets oder des Vorfalls eröffnet. Jede Übergabe und der Abschluss werden von beiden Personen unterschrieben; das PDF bewahrt den gesamten Verlauf und den Hashwert jeder Version."
+
+msgid "Lieu du matériel"
+msgstr "Standort des Geräts"
+
+msgid "Lieu du bénéficiaire"
+msgstr "Standort des Empfängers"
+
+msgid "(lieu du matériel)"
+msgstr "(Standort des Geräts)"
+
+msgid "(lieu du bénéficiaire)"
+msgstr "(Standort des Empfängers)"
