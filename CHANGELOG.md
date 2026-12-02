@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Configuration : le bouton « Envoyer un e-mail de test » est un bouton plein, au contraste suffisant.
+
 ## [2.32.0] - 2026-12-01
 
 - Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).
