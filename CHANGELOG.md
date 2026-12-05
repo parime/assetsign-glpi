@@ -9,7 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- Configuration : le bouton « Envoyer un e-mail de test » est un bouton plein, au contraste suffisant.
+- Configuration : le bouton « Envoyer un e-mail de test » a un contraste suffisant, y compris sous GLPI 12
+  (contour et texte de la couleur principale ; le gris « secondaire » restait sous 4,5:1 en petite taille).
 
 ### Changed
 
