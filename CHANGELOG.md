@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.32.1] - 2026-12-05
+
 ### Fixed
 
 - Configuration : le bouton « Envoyer un e-mail de test » a un contraste suffisant, y compris sous GLPI 12
