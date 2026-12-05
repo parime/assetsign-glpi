@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [2.32.1] - 2026-12-05
 
+- Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).
+
 ### Fixed
 
 - Configuration : le bouton « Envoyer un e-mail de test » a un contraste suffisant, y compris sous GLPI 12
