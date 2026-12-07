@@ -38,7 +38,7 @@ class NotificationTargetAttestation extends NotificationTarget
    public const TARGET_HOLDER         = 900201;
    public const TARGET_CAMPAIGN_OWNER = 900202;
 
-   private const LANGUAGES = ['en_GB', 'es_ES', 'de_DE', 'it_IT'];
+   private const LANGUAGES = ['en_GB', 'es_ES', 'de_DE', 'it_IT', 'ru_RU'];
 
    public function getEvents() {
        return [
