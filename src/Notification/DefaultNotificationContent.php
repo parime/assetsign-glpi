@@ -47,7 +47,7 @@ final class DefaultNotificationContent
        'new', 'reminder', 'signed', 'expired', 'expiring_soon', 'draft_pending', 'loan_due',
        'delegated_beneficiary', 'delegated', 'cosignature_requested',
    ];
-   public const LANGUAGES = ['fr_FR', 'en_GB', 'es_ES', 'de_DE', 'it_IT'];
+   public const LANGUAGES = ['fr_FR', 'en_GB', 'es_ES', 'de_DE', 'it_IT', 'ru_RU'];
 
     /**
      * @return array{
@@ -56,7 +56,8 @@ final class DefaultNotificationContent
      *     en_GB: array{subject: string, html: string},
      *     es_ES: array{subject: string, html: string},
      *     de_DE: array{subject: string, html: string},
-     *     it_IT: array{subject: string, html: string}
+     *     it_IT: array{subject: string, html: string},
+     *     ru_RU: array{subject: string, html: string}
      * }
      */
    public static function forEvent(string $event): array {

@@ -26,7 +26,7 @@ use GlpiPlugin\Assetsign\TwigBlocks;
  */
 final class NotificationTexts
 {
-   public const LANGUAGES = ['fr_FR', 'en_GB', 'es_ES', 'de_DE', 'it_IT'];
+   public const LANGUAGES = ['fr_FR', 'en_GB', 'es_ES', 'de_DE', 'it_IT', 'ru_RU'];
 
    /**
     * Version texte d'un corps HTML de notification : une ligne par paragraphe ou élément de liste.

@@ -293,7 +293,7 @@ class NotificationTargetAssetsign extends NotificationTarget
      * langues recevrait quand meme l'e-mail en francais: contrairement a
      * l'interface web du plugin (deja traduite via locales/<lang>.po).
      */
-   private const NOTIFICATION_LANGUAGES = ['en_GB', 'es_ES', 'de_DE', 'it_IT'];
+   private const NOTIFICATION_LANGUAGES = ['en_GB', 'es_ES', 'de_DE', 'it_IT', 'ru_RU'];
 
     /**
      * Seme les 5 notifications par defaut a l'installation (editables ensuite

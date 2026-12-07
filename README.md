@@ -108,7 +108,7 @@ Règles communes à tous les plugins de parime, à lire avant de contribuer : [c
 
 [![État de la traduction](https://hosted.weblate.org/widget/assetsign-glpi/svg-badge.svg)](https://hosted.weblate.org/engage/assetsign-glpi/)
 
-Le plugin est traduit en français, anglais, allemand, espagnol, italien, polonais et portugais
+Le plugin est traduit en français, anglais, allemand, espagnol, italien, polonais, russe et portugais
 (Brésil). **Les contributions de traduction sont bienvenues sur [Hosted Weblate](https://hosted.weblate.org/engage/assetsign-glpi/)** :
 corriger un terme, améliorer le vocabulaire métier ou ajouter une langue se fait directement dans
 le navigateur, sans Git. Weblate propose ensuite les traductions par une Pull Request, relue avant

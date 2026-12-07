@@ -109,6 +109,7 @@ class NotificationTargetAssetsignTest extends AssetsignTestCase
             'es_ES' => 'Generado automáticamente por GLPI',
             'de_DE' => 'Automatisch von GLPI erstellt',
             'it_IT' => 'Generato automaticamente da GLPI',
+            'ru_RU' => 'Автоматически сформировано GLPI',
         ];
         foreach ($footers as $language => $footer) {
             $this->assertStringContainsString($footer, $def[$language]['html'], $language);
@@ -118,7 +119,7 @@ class NotificationTargetAssetsignTest extends AssetsignTestCase
     public function testDelegatedBeneficiaryTemplateNeverCarriesTheSigningLink(): void
     {
         $def = \GlpiPlugin\Assetsign\Notification\DefaultNotificationContent::forEvent('delegated_beneficiary');
-        foreach (['fr_FR', 'en_GB', 'es_ES', 'de_DE', 'it_IT'] as $language) {
+        foreach (['fr_FR', 'en_GB', 'es_ES', 'de_DE', 'it_IT', 'ru_RU'] as $language) {
             $this->assertStringNotContainsString('sign_url', $def[$language]['html'], "Le lien courant est celui du délégué ($language).");
             $this->assertStringContainsString('##assetsign.delegation.by##', $def[$language]['html']);
         }
