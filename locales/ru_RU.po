@@ -52,12 +52,12 @@ msgstr "Инв. №: %s"
 #: templates/_my_equipment.html.twig
 #, php-format
 msgid "%1$s signée sur papier le %2$s"
-msgstr "%1$s — подписано на бумаге %2$s"
+msgstr "%1$s - подписано на бумаге %2$s"
 
 #: templates/_my_equipment.html.twig
 #, php-format
 msgid "%1$s signée le %2$s"
-msgstr "%1$s — подписано %2$s"
+msgstr "%1$s - подписано %2$s"
 
 #: templates/_my_equipment.html.twig
 msgid "Signaler un problème"
@@ -454,7 +454,7 @@ msgid ""
 "Au statut « en stock » configuré (à défaut, sans utilisateur), pas déjà sur "
 "une autre feuille en attente."
 msgstr ""
-"В настроенном состоянии «на складе» (иначе — без пользователя), ещё не "
+"В настроенном состоянии «на складе» (иначе - без пользователя), ещё не "
 "включено в другой ожидающий акт."
 
 #: templates/_available_item_picker.html.twig
@@ -581,8 +581,8 @@ msgid ""
 "Points déjà relevés dans GLPI : jaune = dommage mineur, rouge = dommage "
 "majeur."
 msgstr ""
-"Отметки, уже зафиксированные в GLPI: жёлтый — незначительное повреждение, "
-"красный — значительное."
+"Отметки, уже зафиксированные в GLPI: жёлтый - незначительное повреждение, "
+"красный - значительное."
 
 #: templates/pdf/_paper_condition.html.twig
 msgid "Notes"
@@ -1033,7 +1033,7 @@ msgstr ""
 #: templates/pdf/departure_summary.html.twig src/Departure.php:369
 #, php-format
 msgid "Restitution de départ - %s"
-msgstr "Возврат при увольнении — %s"
+msgstr "Возврат при увольнении - %s"
 
 #: templates/pdf/departure_summary.html.twig
 msgid "Restitution du matériel : départ"
@@ -1109,12 +1109,12 @@ msgstr "IP-адрес"
 #: templates/pdf/attestation.html.twig
 #, php-format
 msgid "Charte informatique - %s"
-msgstr "ИТ-регламент — %s"
+msgstr "ИТ-регламент - %s"
 
 #: templates/pdf/attestation.html.twig src/Attestation.php:240
 #, php-format
 msgid "Attestation de détention - %s"
-msgstr "Подтверждение наличия — %s"
+msgstr "Подтверждение наличия - %s"
 
 #: templates/pdf/attestation.html.twig
 msgid "Attestation de détention de matériel"
@@ -1171,7 +1171,7 @@ msgstr "Страница %1$s из %2$s"
 #: templates/pdf/campaign_report.html.twig
 #, php-format
 msgid "Campagne d'attestation - %s"
-msgstr "Кампания подтверждения — %s"
+msgstr "Кампания подтверждения - %s"
 
 #: templates/pdf/campaign_report.html.twig
 msgid "Campagne d'attestation de détention"
@@ -1254,7 +1254,7 @@ msgstr "Аномалий нет"
 #: templates/integrity.html.twig
 #, php-format
 msgid "Dernier contrôle le %1$s (%2$s) : %3$d fiche(s) signée(s) contrôlée(s)."
-msgstr "Последняя проверка %1$s (%2$s): проверено подписанных актов — %3$d."
+msgstr "Последняя проверка %1$s (%2$s): проверено подписанных актов - %3$d."
 
 #: templates/integrity.html.twig
 msgid ""
@@ -1950,7 +1950,7 @@ msgid ""
 "remise. L'attribution du matériel dans GLPI ne change qu'après les deux "
 "signatures."
 msgstr ""
-"Прежний владелец подписывает возврат, новый — выдачу. Назначение оборудования "
+"Прежний владелец подписывает возврат, новый - выдачу. Назначение оборудования "
 "в GLPI меняется только после обеих подписей."
 
 #: templates/assetsign_form.html.twig
@@ -2503,7 +2503,7 @@ msgid ""
 "l'attribution, on choisit l'écran, le dock, le casque… réels ; ils sont "
 "ensuite contrôlés un par un à la restitution."
 msgstr ""
-"Ожидаемое количество инвентаризованных позиций каждого типа (0 — нет). При "
+"Ожидаемое количество инвентаризованных позиций каждого типа (0 - нет). При "
 "выдаче выбираются конкретные монитор, док-станция, гарнитура…; при возврате "
 "они проверяются по одной."
 
@@ -2839,7 +2839,7 @@ msgstr "Интервалы напоминаний (дни через запят�
 
 #: templates/config_form.html.twig
 msgid "Nombre maximum de relances (0 = illimité)"
-msgstr "Максимальное число напоминаний (0 — без ограничений)"
+msgstr "Максимальное число напоминаний (0 - без ограничений)"
 
 #: templates/config_form.html.twig
 msgid "Durée de validité du lien de signature (jours)"
@@ -2847,7 +2847,7 @@ msgstr "Срок действия ссылки для подписи (дней)"
 
 #: templates/config_form.html.twig
 msgid "Alerter le technicien avant expiration (jours avant, 0 = désactivé)"
-msgstr "Предупреждать техника до истечения (за сколько дней, 0 — выключено)"
+msgstr "Предупреждать техника до истечения (за сколько дней, 0 - выключено)"
 
 #: templates/config_form.html.twig
 msgid ""
@@ -2865,7 +2865,7 @@ msgid ""
 "Rappeler au technicien une feuille restée en brouillon après (jours, 0 = "
 "désactivé)"
 msgstr ""
-"Напоминать технику об акте, оставшемся черновиком, через (дней, 0 — выключено)"
+"Напоминать технику об акте, оставшемся черновиком, через (дней, 0 - выключено)"
 
 #: templates/config_form.html.twig
 msgid ""
@@ -2891,7 +2891,7 @@ msgid ""
 msgstr ""
 "При отправке акта и при каждом напоминании в канал Teams, Slack или Mattermost"
 " (входящий вебхук) публикуется сообщение. Оно никогда не содержит персональную"
-" ссылку для подписи — только ссылку на «Мои подписи», для которой получателю "
+" ссылку для подписи - только ссылку на «Мои подписи», для которой получателю "
 "нужно войти в систему."
 
 #: templates/config_form.html.twig
@@ -3004,7 +3004,7 @@ msgstr ""
 #: templates/config_form.html.twig
 msgid "Prêt temporaire : rappeler le retour prévu (jours avant, 0 = désactivé)"
 msgstr ""
-"Временная выдача: напоминать о сроке возврата (за сколько дней, 0 — выключено)"
+"Временная выдача: напоминать о сроке возврата (за сколько дней, 0 - выключено)"
 
 #: templates/config_form.html.twig
 msgid ""
@@ -3056,7 +3056,7 @@ msgid ""
 " du signataire."
 msgstr ""
 "Добавляет в запись кнопку «Подписать на месте»: получатель подписывает на "
-"экране техника без входа в GLPI — для тех, у кого нет доступа к GLPI. В "
+"экране техника без входа в GLPI - для тех, у кого нет доступа к GLPI. В "
 "подписанном PDF указано, что подпись получена в присутствии этого техника, "
 "который тем самым подтверждает личность подписанта."
 
@@ -3244,7 +3244,7 @@ msgstr "Задачи заявки на приём (по одной на стро
 
 #: templates/config_form.html.twig
 msgid "Vide : liste proposée par défaut. 20 tâches au plus."
-msgstr "Пусто — список по умолчанию. Не более 20 задач."
+msgstr "Пусто - список по умолчанию. Не более 20 задач."
 
 #: templates/config_form.html.twig
 msgid "Signature lors de la restitution (désaffectation)"
@@ -3433,7 +3433,7 @@ msgid ""
 " chiffres, le tiret et le souligné."
 msgstr ""
 "Этот формат будет отклонён при сохранении: он должен содержать {seq} или "
-"{aleatoire}, а помимо маркеров — только латинские буквы без диакритики, цифры,"
+"{aleatoire}, а помимо маркеров - только латинские буквы без диакритики, цифры,"
 " дефис и подчёркивание."
 
 #: templates/config_form.html.twig
@@ -3529,7 +3529,7 @@ msgid ""
 "l'écran (inventaire automatique, actions massives), elle part directement."
 msgstr ""
 "Подтверждение: назначение оборудования из его карточки открывает окно для "
-"заполнения акта (мониторы, устройства, телефоны…) и выбора — отправить сейчас,"
+"заполнения акта (мониторы, устройства, телефоны…) и выбора - отправить сейчас,"
 " позже или не отправлять; без техника у экрана (автоматическая инвентаризация,"
 " массовые действия) акт отправляется сразу."
 
@@ -3678,7 +3678,7 @@ msgid ""
 "plus lourd."
 msgstr ""
 "Выключено: PDF содержит только хеш SHA-256 каждого фото, а сами фото доступны "
-"в записи в GLPI. Включено: фото (а при возврате — и фото при выдаче) "
+"в записи в GLPI. Включено: фото (а при возврате - и фото при выдаче) "
 "печатаются в PDF, который становится тяжелее."
 
 #: templates/config_form.html.twig
@@ -3783,7 +3783,7 @@ msgid ""
 "création si l'option ci-dessous est activée. L'accès se gère par le droit "
 "dédié (Administration > Profils)."
 msgstr ""
-"Акт обслуживания — подсистема, отдельная от подписываемых актов (без "
+"Акт обслуживания - подсистема, отдельная от подписываемых актов (без "
 "получателя, токена и эл. почты): он всегда формирует PDF (тот же макет, что у "
 "актов выдачи/дарения/продажи, с логотипом) и может дополнительно подписываться"
 " техником прямо в форме создания, если включена опция ниже. Доступ "
@@ -3985,8 +3985,8 @@ msgid ""
 "Le score utilise la couleur « Bon » à partir de son seuil, « Vigilance » entre"
 " les deux seuils et « Critique » en dessous. Les seuils sont inclusifs."
 msgstr ""
-"Индекс окрашивается цветом «Хорошо» начиная с его порога, «Внимание» — между "
-"двумя порогами и «Критично» — ниже. Пороги включительные."
+"Индекс окрашивается цветом «Хорошо» начиная с его порога, «Внимание» - между "
+"двумя порогами и «Критично» - ниже. Пороги включительные."
 
 #: templates/config_form.html.twig
 msgid "Vigilance"
@@ -4035,7 +4035,7 @@ msgid ""
 "Durée sur laquelle la valeur d'achat est amortie de façon linéaire jusqu'à 0 -"
 " la \"durée personnalisable\" du calcul, propre à cette entité."
 msgstr ""
-"Период, за который стоимость закупки линейно амортизируется до 0, — "
+"Период, за который стоимость закупки линейно амортизируется до 0, - "
 "«настраиваемый срок» расчёта, свой для этой организации."
 
 #: templates/config_form.html.twig
@@ -4157,7 +4157,7 @@ msgstr ""
 
 #: templates/config_form.html.twig
 msgid "Anonymiser l'identité des bénéficiaires après (années, 0 = jamais)"
-msgstr "Обезличивать получателей через (лет, 0 — никогда)"
+msgstr "Обезличивать получателей через (лет, 0 - никогда)"
 
 #: templates/config_form.html.twig
 msgid ""
@@ -4361,7 +4361,7 @@ msgid ""
 "{manufacturers_id} donne le nom du fabricant, {entity} celui de l'entité. Une "
 "ligne dont tous les marqueurs sont vides n'est pas imprimée."
 msgstr ""
-"{manufacturers_id} даёт название производителя, {entity} — название "
+"{manufacturers_id} даёт название производителя, {entity} - название "
 "организации. Строка, все маркеры которой пусты, не печатается."
 
 #: templates/config_transfer_preview.html.twig
@@ -5407,7 +5407,7 @@ msgstr "Отпечаток"
 
 #: templates/components/checklist_options_field.html.twig
 msgid "Utilisé uniquement si le type de saisie est \"Menu déroulant\"."
-msgstr "Используется, только если тип ввода — «Выпадающее меню»."
+msgstr "Используется, только если тип ввода - «Выпадающее меню»."
 
 #: templates/components/items_container.html.twig
 msgid "Choisissez d'abord un type de matériel ci-dessus."
@@ -5756,12 +5756,12 @@ msgstr "Не удалось создать кампанию."
 #, php-format
 msgid ""
 "Campagne lancée : %d personne(s) invitée(s) à signer la charte informatique."
-msgstr "Кампания запущена: приглашено подписать ИТ-регламент — %d чел."
+msgstr "Кампания запущена: приглашено подписать ИТ-регламент - %d чел."
 
 #: front/campaign.form.php:98
 #, php-format
 msgid "Campagne lancée : %d personne(s) invitée(s) à attester leur matériel."
-msgstr "Кампания запущена: попрошено подтвердить наличие оборудования — %d чел."
+msgstr "Кампания запущена: попрошено подтвердить наличие оборудования - %d чел."
 
 #: front/campaign.form.php:120
 #, php-format
@@ -5807,7 +5807,7 @@ msgstr "Время моделирования истекло: запустите
 #: front/configtransfer.php:96
 #, php-format
 msgid "Import appliqué : %1$d réglage(s) et %2$d gabarit(s) modifiés%3$s."
-msgstr "Импорт применён: изменено настроек — %1$d, шаблонов — %2$d%3$s."
+msgstr "Импорт применён: изменено настроек - %1$d, шаблонов - %2$d%3$s."
 
 #: front/configtransfer.php:99
 msgid ", logo remplacé"
@@ -5831,7 +5831,7 @@ msgid ""
 "Départ préparé : %d matériel(s) à restituer, l'utilisateur est invité à "
 "signer."
 msgstr ""
-"Увольнение подготовлено: позиций к возврату — %d, пользователю отправлен "
+"Увольнение подготовлено: позиций к возврату - %d, пользователю отправлен "
 "запрос на подпись."
 
 #: front/departure.form.php:65
@@ -6486,7 +6486,7 @@ msgstr "Подготовить увольнение"
 #: src/Assetsign.php:1311
 #, php-format
 msgid "Départ en cours : %d matériel(s) à restituer."
-msgstr "Увольнение в процессе: позиций к возврату — %d."
+msgstr "Увольнение в процессе: позиций к возврату - %d."
 
 #: src/Assetsign.php:1314
 msgid "Voir le départ"
@@ -6891,7 +6891,7 @@ msgstr "Расхождение в инвентаре: %s"
 #: src/Attestation.php:240
 #, php-format
 msgid "Charte informatique signée - %s"
-msgstr "Подписанный ИТ-регламент — %s"
+msgstr "Подписанный ИТ-регламент - %s"
 
 #: src/Campaign.php:76
 msgid "Campagne d'attestation"
@@ -7051,7 +7051,7 @@ msgstr "Запись содержит не более %d фото."
 #: src/ConditionPhoto.php:190
 #, php-format
 msgid "Photo de l'état des lieux - fiche n° %s"
-msgstr "Фото осмотра состояния — запись № %s"
+msgstr "Фото осмотра состояния - запись № %s"
 
 #: src/ConditionPhoto.php:235
 msgid "Photo introuvable."
@@ -8117,7 +8117,7 @@ msgstr "Без текста"
 #: src/Renewal.php:153
 #, php-format
 msgid "Renouvellement du parc : %1$d matériel(s), budget estimé %2$s"
-msgstr "Обновление парка: устройств — %1$d, оценочный бюджет %2$s"
+msgstr "Обновление парка: устройств - %1$d, оценочный бюджет %2$s"
 
 #: src/Renewal.php:192
 msgid ""
@@ -8339,7 +8339,7 @@ msgstr "Содержимое отчёта не соответствует тип
 #: src/WipeAttestation.php:563
 #, php-format
 msgid "Rapport d'effacement - %s"
-msgstr "Отчёт о затирании — %s"
+msgstr "Отчёт о затирании - %s"
 
 #: src/WipeAttestation.php:588
 msgid "Cette attestation est déjà annulée."
@@ -9209,7 +9209,7 @@ msgstr "Не удалось открыть цепочку хранения."
 #: src/CustodyCase.php:391
 #, php-format
 msgid "Photo de la saisie %1$d - chaîne de possession n°%2$d"
-msgstr "Фото изъятия %1$d — цепочка хранения № %2$d"
+msgstr "Фото изъятия %1$d - цепочка хранения № %2$d"
 
 #: src/CustodyCase.php:436
 msgid ""
@@ -9223,12 +9223,12 @@ msgstr "Этот этап не может предшествовать изъя�
 #: src/CustodyCase.php:498
 #, php-format
 msgid "Signature de la personne qui remet (%1$s) - chaîne de possession n°%2$d"
-msgstr "Подпись передающего (%1$s) — цепочка хранения № %2$d"
+msgstr "Подпись передающего (%1$s) - цепочка хранения № %2$d"
 
 #: src/CustodyCase.php:499
 #, php-format
 msgid "Signature de la personne qui reçoit (%1$s) - chaîne de possession n°%2$d"
-msgstr "Подпись принимающего (%1$s) — цепочка хранения № %2$d"
+msgstr "Подпись принимающего (%1$s) - цепочка хранения № %2$d"
 
 #: src/CustodyCase.php:593 src/CustodyCase.php:607 src/CustodyCase.php:612
 #: src/Pdf/CustodyPdfBuilder.php:140
@@ -9254,7 +9254,7 @@ msgstr "Дата этапа не может быть в будущем."
 #: src/CustodyCase.php:716
 #, php-format
 msgid "%1$s - Chaîne de possession n°%2$d - %3$s (version %4$d)"
-msgstr "%1$s — цепочка хранения № %2$d — %3$s (версия %4$d)"
+msgstr "%1$s - цепочка хранения № %2$d - %3$s (версия %4$d)"
 
 #: src/CustodyEvent.php:42
 msgid "Transfert"
