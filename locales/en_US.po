@@ -7817,3 +7817,33 @@ msgstr "(equipment location)"
 
 msgid "(lieu du bénéficiaire)"
 msgstr "(beneficiary location)"
+
+msgid "Accessoires rendus"
+msgstr "Returned accessories"
+
+msgid "Non rendu"
+msgstr "Not returned"
+
+msgid "Les accessoires remis avec ce matériel lors de l'attribution sont repris automatiquement. Décochez un accessoire que la personne n'a pas rendu, puis enregistrez : le document indiquera « Non rendu »."
+msgstr "The accessories handed over with this equipment at assignment are carried over automatically. Untick an accessory the person did not return, then save: the document will show “Not returned”."
+
+msgid "Repris automatiquement de l'attribution de ce matériel"
+msgstr "Carried over automatically from the assignment of this equipment"
+
+msgid "Repris de l'attribution"
+msgstr "From the assignment"
+
+msgid "Enregistrer les accessoires rendus"
+msgstr "Save returned accessories"
+
+msgid "Vous n'avez pas le droit de modifier cette feuille."
+msgstr "You are not allowed to modify this sheet."
+
+msgid "Accessoires rendus enregistrés."
+msgstr "Returned accessories saved."
+
+#, php-format
+msgid "%d accessoire est indiqué comme non rendu sur le document."
+msgid_plural "%d accessoires sont indiqués comme non rendus sur le document."
+msgstr[0] "%d accessory is shown as not returned on the document."
+msgstr[1] "%d accessories are shown as not returned on the document."

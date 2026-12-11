@@ -260,6 +260,23 @@ final class AssetsignFormController
        return implode(' ', $parts);
    }
 
+    /**
+     * Issue #431 : accessoires rendus d'une restitution (cases cochees), les autres « non rendus ».
+     * Droit de modification de CETTE fiche (entite comprise) exige.
+     */
+   public function saveAccessoryReturn(Assetsign $assetsign, array $post): string {
+      if (!$assetsign->can($assetsign->getID(), UPDATE)) {
+          throw new \RuntimeException(__('Vous n\'avez pas le droit de modifier cette feuille.', 'assetsign'));
+      }
+       $notReturned = $assetsign->saveAccessoryReturn((array) ($post['returned_accessories'] ?? []));
+
+       $message = __('Accessoires rendus enregistrés.', 'assetsign');
+      if ($notReturned > 0) {
+          $message .= ' ' . sprintf(_n('%d accessoire est indiqué comme non rendu sur le document.', '%d accessoires sont indiqués comme non rendus sur le document.', $notReturned, 'assetsign'), $notReturned);
+      }
+       return $message;
+   }
+
    public function linkTicket(Assetsign $assetsign, array $post): string {
        $assetsign->linkTicket((int) ($post['tickets_id'] ?? 0));
 

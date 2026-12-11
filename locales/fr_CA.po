@@ -7924,3 +7924,33 @@ msgstr "(lieu du matériel)"
 
 msgid "(lieu du bénéficiaire)"
 msgstr "(lieu du bénéficiaire)"
+
+msgid "Accessoires rendus"
+msgstr "Accessoires rendus"
+
+msgid "Non rendu"
+msgstr "Non rendu"
+
+msgid "Les accessoires remis avec ce matériel lors de l'attribution sont repris automatiquement. Décochez un accessoire que la personne n'a pas rendu, puis enregistrez : le document indiquera « Non rendu »."
+msgstr "Les accessoires remis avec ce matériel lors de l'attribution sont repris automatiquement. Décochez un accessoire que la personne n'a pas rendu, puis enregistrez : le document indiquera « Non rendu »."
+
+msgid "Repris automatiquement de l'attribution de ce matériel"
+msgstr "Repris automatiquement de l'attribution de ce matériel"
+
+msgid "Repris de l'attribution"
+msgstr "Repris de l'attribution"
+
+msgid "Enregistrer les accessoires rendus"
+msgstr "Enregistrer les accessoires rendus"
+
+msgid "Vous n'avez pas le droit de modifier cette feuille."
+msgstr "Vous n'avez pas le droit de modifier cette feuille."
+
+msgid "Accessoires rendus enregistrés."
+msgstr "Accessoires rendus enregistrés."
+
+#, php-format
+msgid "%d accessoire est indiqué comme non rendu sur le document."
+msgid_plural "%d accessoires sont indiqués comme non rendus sur le document."
+msgstr[0] "%d accessoire est indiqué comme non rendu sur le document."
+msgstr[1] "%d accessoires sont indiqués comme non rendus sur le document."

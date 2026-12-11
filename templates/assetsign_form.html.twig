@@ -679,11 +679,23 @@
       {% endif %}
     {% endif %}
 
-    <h3 class="mt-4">{{ __('Accessoires remis', 'assetsign') }}</h3>
+    {# Issue #431 : sur une restitution, accessoires repris de l'attribution, rendus ou non #}
+    {% set accessory_return = is_return|default(false) %}
+    <h3 class="mt-4"><i class="ti ti-{{ accessory_return ? 'arrow-back-up' : 'paperclip' }} me-1"></i>{{ accessory_return ? __('Accessoires rendus', 'assetsign') : __('Accessoires remis', 'assetsign') }}</h3>
+    {% if accessory_return and accessories|length %}
+      <p class="text-muted small">{{ __('Les accessoires remis avec ce matériel lors de l\'attribution sont repris automatiquement. Décochez un accessoire que la personne n\'a pas rendu, puis enregistrez : le document indiquera « Non rendu ».', 'assetsign') }}</p>
+      {% if can_edit_accessories %}
+        <form method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/assetsign.form.php" id="assetsign-accessory-return-form">
+          <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+          <input type="hidden" name="id" value="{{ item.fields.id }}">
+        </form>
+      {% endif %}
+    {% endif %}
     {% if accessories|length %}
-      <table class="table table-sm">
+      <table class="table table-sm table-vcenter">
         <thead>
           <tr>
+            {% if accessory_return %}<th>{{ __('Rendu', 'assetsign') }}</th>{% endif %}
             <th>{{ __('Accessoire', 'assetsign') }}</th>
             <th>{{ __('Quantité', 'assetsign') }}</th>
             <th>{{ __('Commentaire', 'assetsign') }}</th>
@@ -693,7 +705,32 @@
         <tbody>
           {% for a in accessories %}
             <tr>
-              <td>{{ a.name }}</td>
+              {% if accessory_return %}
+                <td>
+                  {% if can_edit_accessories %}
+                    <input type="checkbox" class="form-check-input" form="assetsign-accessory-return-form"
+                           name="returned_accessories[]" value="{{ a.line_id }}" id="assetsign-accessory-returned-{{ a.line_id }}"
+                           aria-label="{{ __('Rendu', 'assetsign') }} : {{ a.name }}" {{ a.is_returned|default(1) ? 'checked' : '' }}>
+                  {% elseif a.is_returned|default(1) %}
+                    <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-check me-1"></i>{{ __('Rendu', 'assetsign') }}</span>
+                  {% else %}
+                    <span class="badge bg-danger-subtle text-danger-emphasis"><i class="ti ti-x me-1"></i>{{ __('Non rendu', 'assetsign') }}</span>
+                  {% endif %}
+                </td>
+              {% endif %}
+              <td>
+                {% if accessory_return and can_edit_accessories %}
+                  <label for="assetsign-accessory-returned-{{ a.line_id }}" class="mb-0">{{ a.name }}</label>
+                  {% if not a.is_returned|default(1) %}
+                    <span class="badge bg-danger-subtle text-danger-emphasis ms-1"><i class="ti ti-x me-1"></i>{{ __('Non rendu', 'assetsign') }}</span>
+                  {% endif %}
+                {% else %}
+                  {{ a.name }}
+                {% endif %}
+                {% if accessory_return and a.source_assetsigns_id|default(0) %}
+                  <span class="badge bg-primary-subtle text-primary-emphasis ms-1" title="{{ __('Repris automatiquement de l\'attribution de ce matériel', 'assetsign') }}"><i class="ti ti-history"></i> {{ __('Repris de l\'attribution', 'assetsign') }}</span>
+                {% endif %}
+              </td>
               <td>{{ a.quantity }}</td>
               <td>{{ a.comment|default('') }}</td>
               {% if can_edit_accessories %}
@@ -710,6 +747,9 @@
           {% endfor %}
         </tbody>
       </table>
+      {% if accessory_return and can_edit_accessories %}
+        <button type="submit" form="assetsign-accessory-return-form" name="save_accessory_return" class="btn btn-primary btn-sm mb-3"><i class="ti ti-device-floppy me-1"></i>{{ __('Enregistrer les accessoires rendus', 'assetsign') }}</button>
+      {% endif %}
     {% else %}
       <p class="text-muted">{{ __('Aucun accessoire remis pour le moment.', 'assetsign') }}</p>
     {% endif %}

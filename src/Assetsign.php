@@ -3090,6 +3090,10 @@ class Assetsign extends Compat\Base\AssetsignBase
                'glpi_plugin_assetsign_accessories.name',
                'glpi_plugin_assetsign_assetsignaccessories.quantity',
                'glpi_plugin_assetsign_assetsignaccessories.comment',
+               // Issue #431 : ligne, rendu ou non (restitution) et attribution d'origine.
+               'glpi_plugin_assetsign_assetsignaccessories.id AS line_id',
+               'glpi_plugin_assetsign_assetsignaccessories.is_returned',
+               'glpi_plugin_assetsign_assetsignaccessories.source_assetsigns_id',
            ],
            'FROM'   => 'glpi_plugin_assetsign_assetsignaccessories',
            'INNER JOIN' => [
@@ -3269,6 +3273,8 @@ class Assetsign extends Compat\Base\AssetsignBase
              $copied++;
          }
       }
+       // Issue #431 : et les accessoires remis a la meme personne, coches « rendus ».
+       AssetsignAccessory::copyFromHandover($this, $handoverId);
        return $copied;
    }
 
@@ -3695,6 +3701,22 @@ class Assetsign extends Compat\Base\AssetsignBase
       if ((int) (Config::getForEntity((int) $this->fields['entities_id'])->fields['auto_attach_connected_items'] ?? 0) === 1) {
           $this->attachConnectedItems(true, false);
       }
+   }
+
+    /**
+     * Issue #431 : sur une restitution, accessoires rendus (ids de lignes coches), les autres sont
+     * « non rendus » ; le document le dit. Sans effet hors restitution modifiable.
+     *
+     * @param array<int|string, mixed> $returnedLineIds
+     * @return int nombre d'accessoires non rendus
+     */
+   public function saveAccessoryReturn(array $returnedLineIds): int {
+      if ((int) $this->fields['type'] !== self::TYPE_RETURN || !$this->isStillEditable()) {
+          throw new \RuntimeException(__('Le contrôle du retour n\'est plus modifiable sur cette feuille.', 'assetsign'));
+      }
+       $notReturned = AssetsignAccessory::setReturned($this->getID(), array_values(array_map('intval', $returnedLineIds)));
+       $this->regenerateUnsignedPdf();
+       return $notReturned;
    }
 
     /** Retire un accessoire de cette remise et regenere le PDF non signe. */

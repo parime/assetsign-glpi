@@ -10,6 +10,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Traduction russe (ru_RU) de l'interface et des notifications par défaut, contribuée par @UncleTomsCabi (#428).
+- Restitution : les accessoires remis lors de l'attribution (chargeur, sacoche, souris...) sont repris
+  automatiquement sur la fiche de restitution, qu'elle vienne du menu AssetSign, d'un changement de statut,
+  d'une passation ou d'un dossier de départ (#431). Ils sont cochés « rendus » ; la personne qui prépare la
+  fiche décoche ceux qui n'ont pas été rendus, et le document indique « Rendu » ou « Non rendu ». Seuls les
+  accessoires remis à la même personne et visibles dans l'entité de la fiche sont repris ; ceux déjà rendus
+  sur une restitution précédente ne le sont plus.
 
 ## [2.32.1] - 2026-12-05
 

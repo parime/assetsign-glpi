@@ -9300,3 +9300,34 @@ msgstr "(местоположение оборудования)"
 
 msgid "(lieu du bénéficiaire)"
 msgstr "(местоположение получателя)"
+
+msgid "Accessoires rendus"
+msgstr "Возвращённые аксессуары"
+
+msgid "Non rendu"
+msgstr "Не возвращено"
+
+msgid "Les accessoires remis avec ce matériel lors de l'attribution sont repris automatiquement. Décochez un accessoire que la personne n'a pas rendu, puis enregistrez : le document indiquera « Non rendu »."
+msgstr "Аксессуары, выданные вместе с этим оборудованием при назначении, переносятся автоматически. Снимите отметку с аксессуара, который человек не вернул, и сохраните: в документе будет указано «Не возвращено»."
+
+msgid "Repris automatiquement de l'attribution de ce matériel"
+msgstr "Автоматически перенесено из назначения этого оборудования"
+
+msgid "Repris de l'attribution"
+msgstr "Из назначения"
+
+msgid "Enregistrer les accessoires rendus"
+msgstr "Сохранить возвращённые аксессуары"
+
+msgid "Vous n'avez pas le droit de modifier cette feuille."
+msgstr "У вас нет права изменять этот лист."
+
+msgid "Accessoires rendus enregistrés."
+msgstr "Возвращённые аксессуары сохранены."
+
+#, php-format
+msgid "%d accessoire est indiqué comme non rendu sur le document."
+msgid_plural "%d accessoires sont indiqués comme non rendus sur le document."
+msgstr[0] "%d аксессуар отмечен в документе как невозвращённый."
+msgstr[1] "%d аксессуара отмечены в документе как невозвращённые."
+msgstr[2] "%d аксессуаров отмечены в документе как невозвращённые."

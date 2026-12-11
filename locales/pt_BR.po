@@ -7881,3 +7881,33 @@ msgstr "(localização do equipamento)"
 
 msgid "(lieu du bénéficiaire)"
 msgstr "(localização do beneficiário)"
+
+msgid "Accessoires rendus"
+msgstr "Acessórios devolvidos"
+
+msgid "Non rendu"
+msgstr "Não devolvido"
+
+msgid "Les accessoires remis avec ce matériel lors de l'attribution sont repris automatiquement. Décochez un accessoire que la personne n'a pas rendu, puis enregistrez : le document indiquera « Non rendu »."
+msgstr "Os acessórios entregues com este equipamento na atribuição são retomados automaticamente. Desmarque um acessório que a pessoa não devolveu e salve: o documento indicará “Não devolvido”."
+
+msgid "Repris automatiquement de l'attribution de ce matériel"
+msgstr "Retomado automaticamente da atribuição deste equipamento"
+
+msgid "Repris de l'attribution"
+msgstr "Da atribuição"
+
+msgid "Enregistrer les accessoires rendus"
+msgstr "Salvar os acessórios devolvidos"
+
+msgid "Vous n'avez pas le droit de modifier cette feuille."
+msgstr "Você não tem permissão para modificar esta ficha."
+
+msgid "Accessoires rendus enregistrés."
+msgstr "Acessórios devolvidos salvos."
+
+#, php-format
+msgid "%d accessoire est indiqué comme non rendu sur le document."
+msgid_plural "%d accessoires sont indiqués comme non rendus sur le document."
+msgstr[0] "%d acessório consta como não devolvido no documento."
+msgstr[1] "%d acessórios constam como não devolvidos no documento."

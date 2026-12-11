@@ -8538,3 +8538,45 @@ msgstr ""
 
 msgid "(lieu du bénéficiaire)"
 msgstr ""
+
+#: templates/pdf/handover.html.twig templates/assetsign_form.html.twig
+msgid "Accessoires rendus"
+msgstr ""
+
+#: templates/pdf/handover.html.twig templates/assetsign_form.html.twig
+msgid "Non rendu"
+msgstr ""
+
+#: templates/assetsign_form.html.twig
+msgid ""
+"Les accessoires remis avec ce matériel lors de l'attribution sont repris "
+"automatiquement. Décochez un accessoire que la personne n'a pas rendu, puis "
+"enregistrez : le document indiquera « Non rendu »."
+msgstr ""
+
+#: templates/assetsign_form.html.twig
+msgid "Repris automatiquement de l'attribution de ce matériel"
+msgstr ""
+
+#: templates/assetsign_form.html.twig
+msgid "Repris de l'attribution"
+msgstr ""
+
+#: templates/assetsign_form.html.twig
+msgid "Enregistrer les accessoires rendus"
+msgstr ""
+
+#: src/Api/AssetsignFormController.php:269
+msgid "Vous n'avez pas le droit de modifier cette feuille."
+msgstr ""
+
+#: src/Api/AssetsignFormController.php:273
+msgid "Accessoires rendus enregistrés."
+msgstr ""
+
+#: src/Api/AssetsignFormController.php:275
+#, php-format
+msgid "%d accessoire est indiqué comme non rendu sur le document."
+msgid_plural "%d accessoires sont indiqués comme non rendus sur le document."
+msgstr[0] ""
+msgstr[1] ""

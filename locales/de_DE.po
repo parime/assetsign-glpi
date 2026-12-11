@@ -7991,3 +7991,33 @@ msgstr "(Standort des Geräts)"
 
 msgid "(lieu du bénéficiaire)"
 msgstr "(Standort des Empfängers)"
+
+msgid "Accessoires rendus"
+msgstr "Zurückgegebenes Zubehör"
+
+msgid "Non rendu"
+msgstr "Nicht zurückgegeben"
+
+msgid "Les accessoires remis avec ce matériel lors de l'attribution sont repris automatiquement. Décochez un accessoire que la personne n'a pas rendu, puis enregistrez : le document indiquera « Non rendu »."
+msgstr "Das bei der Zuweisung mit diesem Gerät übergebene Zubehör wird automatisch übernommen. Entfernen Sie das Häkchen bei Zubehör, das die Person nicht zurückgegeben hat, und speichern Sie: Im Dokument steht dann „Nicht zurückgegeben“."
+
+msgid "Repris automatiquement de l'attribution de ce matériel"
+msgstr "Automatisch aus der Zuweisung dieses Geräts übernommen"
+
+msgid "Repris de l'attribution"
+msgstr "Aus der Zuweisung"
+
+msgid "Enregistrer les accessoires rendus"
+msgstr "Zurückgegebenes Zubehör speichern"
+
+msgid "Vous n'avez pas le droit de modifier cette feuille."
+msgstr "Sie dürfen dieses Blatt nicht ändern."
+
+msgid "Accessoires rendus enregistrés."
+msgstr "Zurückgegebenes Zubehör gespeichert."
+
+#, php-format
+msgid "%d accessoire est indiqué comme non rendu sur le document."
+msgid_plural "%d accessoires sont indiqués comme non rendus sur le document."
+msgstr[0] "%d Zubehörteil ist im Dokument als nicht zurückgegeben vermerkt."
+msgstr[1] "%d Zubehörteile sind im Dokument als nicht zurückgegeben vermerkt."
