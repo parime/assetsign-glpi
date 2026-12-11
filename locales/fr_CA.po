@@ -7924,3 +7924,7 @@ msgstr "(lieu du matériel)"
 
 msgid "(lieu du bénéficiaire)"
 msgstr "(lieu du bénéficiaire)"
+
+#, php-format
+msgid "Restitution n° %s signée : utilisateur retiré du matériel"
+msgstr "Restitution n° %s signée : utilisateur retiré du matériel"
