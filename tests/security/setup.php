@@ -190,7 +190,7 @@ if (($argv[1] ?? '') === 'snapshot') {
     $snapshot['physicalinventoryscans_B'] = countElementsInTable('glpi_plugin_assetsign_physicalinventoryscans', [
         'physicalinventories_id' => array_merge([0], array_column(iterator_to_array($DB->request(['SELECT' => ['id'], 'FROM' => 'glpi_plugin_assetsign_physicalinventories', 'WHERE' => ['entities_id' => $b]])), 'id')),
     ]);
-    $snapshot['config_B'] = md5(json_encode(iterator_to_array($DB->request(['FROM' => 'glpi_plugin_assetsign_configs', 'WHERE' => ['entities_id' => $b]]))));
+    $snapshot['config_B'] = hash('sha256', (string) json_encode(iterator_to_array($DB->request(['FROM' => 'glpi_plugin_assetsign_configs', 'WHERE' => ['entities_id' => $b]]))));
     ksort($snapshot);
     echo json_encode($snapshot), "\n";
     exit(0);
