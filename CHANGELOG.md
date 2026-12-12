@@ -13,6 +13,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Tests : le test de l'arrivée simule un technicien connecté, comme l'exige désormais GLPI 11.0.x
+  (glpi-project/glpi#26375) pour retenir un demandeur à la création d'un ticket (#435).
+
+### Fixed
+
 - Restitution déclenchée par l'État du matériel (« Déclenchement par État du matériel ») : une fois la fiche
   signée (en ligne, sur place ou sur papier), l'utilisateur est retiré du matériel dans GLPI, comme pour une
   restitution préparée depuis le menu AssetSign. Vaut aussi pour les fiches déjà en attente. Rien ne change si
