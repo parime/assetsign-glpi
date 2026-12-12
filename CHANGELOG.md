@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.33.1] - 2026-12-12
+
 ### Security
 
 - Formulaires : un type de matériel reçu d'un formulaire n'est plus instancié que s'il figure dans la liste
