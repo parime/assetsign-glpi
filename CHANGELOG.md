@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- Formulaires : un type de matériel reçu d'un formulaire n'est plus instancié que s'il figure dans la liste
+  blanche des matériels gérés par le plugin (nouveau `Security\AssetTypes`), et non plus dès qu'il s'agit
+  d'une classe GLPI. Concerne les fiches de maintenance, mouvements, données environnementales, valeur
+  résiduelle, reprise de l'historique du passeport, chaîne de possession, attestation d'effacement, étiquette
+  QR code, création manuelle de fiche et affectation depuis l'onglet utilisateur (#438).
+- Noms des fichiers temporaires (PDF, photos, justificatifs) et identifiants de formulaire tirés par
+  `random_bytes()` / `random_int()` au lieu de `uniqid()` / `mt_rand()` (#438).
+- CI : chemins des scripts Python normalisés et confinés au dépôt, workflows réutilisables épinglés par SHA,
+  téléchargements limités à https, yamllint en version figée (#438).
+
 ## [2.33.0] - 2026-12-12
 
 ### Added
