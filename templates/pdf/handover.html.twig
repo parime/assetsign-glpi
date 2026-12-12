@@ -76,9 +76,11 @@
 </table>
 
 {% if accessories|length %}
-<h2>{{ __('Accessoires remis', 'assetsign') }}</h2>
+{# Issue #431 : sur une restitution, chaque accessoire est dit rendu ou non rendu #}
+{% set accessory_return_pdf = (assetsign.type|default(0)) == 1 %}
+<h2>{{ accessory_return_pdf ? __('Accessoires rendus', 'assetsign') : __('Accessoires remis', 'assetsign') }}</h2>
 <ul class="accessories">
-    {% for a in accessories %}<li>{{ a.name }} &times; {{ a.quantity }}{% if a.comment %} - {{ a.comment }}{% endif %}</li>{% endfor %}
+    {% for a in accessories %}<li>{{ a.name }} &times; {{ a.quantity }}{% if a.comment %} - {{ a.comment }}{% endif %}{% if accessory_return_pdf %} : <strong>{{ a.is_returned|default(1) ? __('Rendu', 'assetsign') : __('Non rendu', 'assetsign') }}</strong>{% endif %}</li>{% endfor %}
 </ul>
 {% endif %}
 

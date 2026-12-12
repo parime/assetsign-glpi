@@ -289,6 +289,17 @@ if (isset($_POST['save_return_check'])) {
     Html::back();
 }
 
+// Issue #431 : accessoires rendus ou non sur une restitution.
+if (isset($_POST['save_accessory_return'])) {
+    Session::checkRight(Assetsign::$rightname, UPDATE);
+   try {
+       Session::addMessageAfterRedirect($controller->saveAccessoryReturn($assetsign, $_POST));
+   } catch (\Throwable $e) {
+       Session::addMessageAfterRedirect($e->getMessage(), false, ERROR);
+   }
+    Html::back();
+}
+
 // Issue #166 : objets du parc GLPI remis avec le materiel.
 if (isset($_POST['add_inventoried_item'])) {
     Session::checkRight(Assetsign::$rightname, UPDATE);
