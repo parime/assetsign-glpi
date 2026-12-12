@@ -1,16 +1,12 @@
 # AssetSign: Handover, return, donation and sale of equipment with electronic signature
 
+[![License: GPLv3](https://img.shields.io/badge/license-GPLv3-blue)](LICENSE) [![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777bb4)](composer.json) [![GLPI 11 | 12](https://img.shields.io/badge/GLPI-11%20%7C%2012-green)](setup.php) [![CI](https://img.shields.io/github/actions/workflow/status/parime/assetsign-glpi/ci.yml?branch=main&label=CI)](https://github.com/parime/assetsign-glpi/actions/workflows/ci.yml) [![Version](https://img.shields.io/github/v/release/parime/assetsign-glpi?label=version)](https://github.com/parime/assetsign-glpi/releases/latest) [![Downloads](https://img.shields.io/github/downloads/parime/assetsign-glpi/total?label=downloads)](https://github.com/parime/assetsign-glpi/releases) [![Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=parime_assetsign-glpi&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=parime_assetsign-glpi) [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=parime_assetsign-glpi&metric=coverage)](https://sonarcloud.io/summary/new_code?id=parime_assetsign-glpi) [![Security](https://sonarcloud.io/api/project_badges/measure?project=parime_assetsign-glpi&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=parime_assetsign-glpi) [![Reliability](https://sonarcloud.io/api/project_badges/measure?project=parime_assetsign-glpi&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=parime_assetsign-glpi) [![Maintainability](https://sonarcloud.io/api/project_badges/measure?project=parime_assetsign-glpi&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=parime_assetsign-glpi) [![Translation status](https://hosted.weblate.org/widget/assetsign-glpi/svg-badge.svg)](https://hosted.weblate.org/engage/assetsign-glpi/)
+
 <p align="center"><img src="docs/banner.png" alt="AssetSign : Signature, suivi, traçabilité" width="180"></p>
 
 <p align="center"><strong>Written proof of every equipment handover: no paper, no spreadsheet, no extra effort.</strong></p>
 
 Created by **Vincent GUILLOTTE**.
-
-[![Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=parime_assetsign-glpi&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=parime_assetsign-glpi)
-[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=parime_assetsign-glpi&metric=coverage)](https://sonarcloud.io/summary/new_code?id=parime_assetsign-glpi)
-[![Reliability](https://sonarcloud.io/api/project_badges/measure?project=parime_assetsign-glpi&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=parime_assetsign-glpi)
-[![Security](https://sonarcloud.io/api/project_badges/measure?project=parime_assetsign-glpi&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=parime_assetsign-glpi)
-[![Maintainability](https://sonarcloud.io/api/project_badges/measure?project=parime_assetsign-glpi&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=parime_assetsign-glpi)
 
 [🇫🇷 Français](README.md) | 🇬🇧 **English**
 

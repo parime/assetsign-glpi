@@ -1,16 +1,12 @@
 # AssetSign : Remise, restitution, don et vente de matériel avec signature électronique
 
+[![Licence: GPLv3](https://img.shields.io/badge/licence-GPLv3-blue)](LICENSE) [![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777bb4)](composer.json) [![GLPI 11 | 12](https://img.shields.io/badge/GLPI-11%20%7C%2012-green)](setup.php) [![CI](https://img.shields.io/github/actions/workflow/status/parime/assetsign-glpi/ci.yml?branch=main&label=CI)](https://github.com/parime/assetsign-glpi/actions/workflows/ci.yml) [![Version](https://img.shields.io/github/v/release/parime/assetsign-glpi?label=version)](https://github.com/parime/assetsign-glpi/releases/latest) [![Téléchargements](https://img.shields.io/github/downloads/parime/assetsign-glpi/total?label=t%C3%A9l%C3%A9chargements)](https://github.com/parime/assetsign-glpi/releases) [![Barrière qualité](https://sonarcloud.io/api/project_badges/measure?project=parime_assetsign-glpi&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=parime_assetsign-glpi) [![Couverture](https://sonarcloud.io/api/project_badges/measure?project=parime_assetsign-glpi&metric=coverage)](https://sonarcloud.io/summary/new_code?id=parime_assetsign-glpi) [![Sécurité](https://sonarcloud.io/api/project_badges/measure?project=parime_assetsign-glpi&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=parime_assetsign-glpi) [![Fiabilité](https://sonarcloud.io/api/project_badges/measure?project=parime_assetsign-glpi&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=parime_assetsign-glpi) [![Maintenabilité](https://sonarcloud.io/api/project_badges/measure?project=parime_assetsign-glpi&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=parime_assetsign-glpi) [![Traduction](https://hosted.weblate.org/widget/assetsign-glpi/svg-badge.svg)](https://hosted.weblate.org/engage/assetsign-glpi/)
+
 <p align="center"><img src="docs/banner.png" alt="AssetSign : Signature, suivi, traçabilité" width="180"></p>
 
 <p align="center"><strong>La preuve écrite de chaque remise de matériel, sans papier, sans tableur, sans y penser.</strong></p>
 
 Créé par **Vincent GUILLOTTE**.
-
-[![Barrière qualité](https://sonarcloud.io/api/project_badges/measure?project=parime_assetsign-glpi&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=parime_assetsign-glpi)
-[![Couverture](https://sonarcloud.io/api/project_badges/measure?project=parime_assetsign-glpi&metric=coverage)](https://sonarcloud.io/summary/new_code?id=parime_assetsign-glpi)
-[![Fiabilité](https://sonarcloud.io/api/project_badges/measure?project=parime_assetsign-glpi&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=parime_assetsign-glpi)
-[![Sécurité](https://sonarcloud.io/api/project_badges/measure?project=parime_assetsign-glpi&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=parime_assetsign-glpi)
-[![Maintenabilité](https://sonarcloud.io/api/project_badges/measure?project=parime_assetsign-glpi&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=parime_assetsign-glpi)
 
 🇫🇷 **Français** | [🇬🇧 English](README.en.md)
 
