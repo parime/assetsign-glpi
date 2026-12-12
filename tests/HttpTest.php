@@ -53,22 +53,22 @@ final class HttpTest extends AssetsignTestCase
           $this->assertSame(Http::ERROR_SCHEME, $error, $url);
       }
        $this->assertNull(Http::checkUrl('https://93.184.215.14/', false, false));
-       $this->assertNull(Http::checkUrl('http://8.8.8.8/', false, false));
+       $this->assertNull(Http::checkUrl('http://8.8.8.8/', false, false)); // NOSONAR : URL http volontaire, le test verifie que Http::checkUrl() la filtre (aucune requete)
    }
 
    public function testInternalAddressIsRefused(): void {
        $internal = [
-           'http://127.0.0.1/', 'http://127.1.2.3:8080/', 'https://10.0.0.5/hook', 'http://172.16.0.1/',
-           'http://192.168.1.10/', 'http://169.254.169.254/latest/meta-data/', 'http://100.64.0.1/',
-           'http://0.0.0.0/', 'http://224.0.0.1/', 'http://[::1]/', 'http://[fe80::1]/', 'http://[fd00::1]/',
-           'http://[::ffff:127.0.0.1]/', 'http://[::ffff:169.254.169.254]/', 'http://localhost/',
-           'http://LOCALHOST./', 'http://api.localhost/', 'http://nas.local/',
+           'http://127.0.0.1/', 'http://127.1.2.3:8080/', 'https://10.0.0.5/hook', 'http://172.16.0.1/', // NOSONAR : URL http volontaire, le test verifie que Http::checkUrl() la filtre (aucune requete)
+           'http://192.168.1.10/', 'http://169.254.169.254/latest/meta-data/', 'http://100.64.0.1/', // NOSONAR : URL http volontaire, le test verifie que Http::checkUrl() la filtre (aucune requete)
+           'http://0.0.0.0/', 'http://224.0.0.1/', 'http://[::1]/', 'http://[fe80::1]/', 'http://[fd00::1]/', // NOSONAR : URL http volontaire, le test verifie que Http::checkUrl() la filtre (aucune requete)
+           'http://[::ffff:127.0.0.1]/', 'http://[::ffff:169.254.169.254]/', 'http://localhost/', // NOSONAR : URL http volontaire, le test verifie que Http::checkUrl() la filtre (aucune requete)
+           'http://LOCALHOST./', 'http://api.localhost/', 'http://nas.local/', // NOSONAR : URL http volontaire, le test verifie que Http::checkUrl() la filtre (aucune requete)
        ];
        foreach ($internal as $url) {
           $this->assertSame(Http::ERROR_INTERNAL, Http::checkUrl($url, false, false), $url);
        }
        // Ecritures numeriques de 127.0.0.1 : refusees comme adresse invalide.
-       foreach (['http://2130706433/', 'http://0x7f.1/', 'http://017700000001/', 'http://127.1/'] as $url) {
+       foreach (['http://2130706433/', 'http://0x7f.1/', 'http://017700000001/', 'http://127.1/'] as $url) { // NOSONAR : URL http volontaire, le test verifie que Http::checkUrl() la filtre (aucune requete)
           $this->assertNotNull(Http::checkUrl($url, false, false), $url);
        }
        // Autorisees explicitement par l'administrateur.

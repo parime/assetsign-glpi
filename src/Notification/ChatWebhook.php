@@ -64,7 +64,7 @@ final class ChatWebhook
               'attachments' => [[
                   'contentType' => 'application/vnd.microsoft.card.adaptive',
                   'content'     => [
-                      '$schema' => 'http://adaptivecards.io/schemas/adaptive-card.json',
+                      '$schema' => 'http://adaptivecards.io/schemas/adaptive-card.json', // NOSONAR : identifiant de schema de la doc Microsoft Adaptive Cards, jamais telecharge
                       'type'    => 'AdaptiveCard',
                       'version' => '1.4',
                       'body'    => [
