@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [2.33.1] - 2026-12-12
 
+- Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).
+
 ### Security
 
 - Formulaires : un type de matériel reçu d'un formulaire n'est plus instancié que s'il figure dans la liste
