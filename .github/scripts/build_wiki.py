@@ -17,7 +17,23 @@ import re
 import sys
 
 root, out, repo, branch = sys.argv[1:5]
-with open(os.path.join(root, '.github', 'wiki-pages.json'), encoding='utf-8') as f:
+root = os.path.realpath(root)
+out = os.path.realpath(out)
+
+
+def contained(base: str, *parts: str) -> str:
+    """Chemin normalise (realpath) de base/parts, refuse s'il sort de base (issue #438, S2083).
+
+    Les noms de fichiers viennent de .github/wiki-pages.json : une entree "../../x" ou un chemin
+    absolu ne doit jamais faire lire ou ecrire hors du depot ou du dossier de sortie.
+    """
+    path = os.path.realpath(os.path.join(base, *parts))
+    if os.path.commonpath([base, path]) != base:
+        sys.exit(f'::error::Chemin hors de {base} refuse : {os.path.join(*parts)}')
+    return path
+
+
+with open(contained(root, '.github', 'wiki-pages.json'), encoding='utf-8') as f:
     pages = json.load(f)
 
 by_source = {os.path.normpath(p['source']): p['page'] for p in pages}
@@ -51,10 +67,12 @@ notice = (f'> 📄 Page générée automatiquement depuis [`{{src}}`]({blob}{{sr
           f'modifiez ce fichier dans le dépôt, pas cette page.\n\n')
 
 for p in pages:
-    with open(os.path.join(root, p['source']), encoding='utf-8') as f:
+    with open(contained(root, p['source']), encoding='utf-8') as f:
         content = f.read()
     body = rewrite(content, os.path.dirname(p['source']))
-    with open(os.path.join(out, p['page'] + '.md'), 'w', encoding='utf-8', newline='\n') as f:
+    if os.path.basename(p['page']) != p['page']:
+        sys.exit(f'::error::Nom de page invalide : {p["page"]}')
+    with open(contained(out, p['page'] + '.md'), 'w', encoding='utf-8', newline='\n') as f:
         f.write(notice.format(src=p['source']) + body.rstrip() + '\n')
 
 # Barre laterale : pages groupees par section, dans l'ordre du fichier de configuration.
@@ -64,9 +82,9 @@ for p in pages:
         current = p.get('section')
         sidebar.append(f'\n**{current}**\n')
     sidebar.append(f'- [{p["title"]}]({p["page"]})')
-with open(os.path.join(out, '_Sidebar.md'), 'w', encoding='utf-8', newline='\n') as f:
+with open(contained(out, '_Sidebar.md'), 'w', encoding='utf-8', newline='\n') as f:
     f.write('\n'.join(sidebar).strip() + '\n')
-with open(os.path.join(out, '_Footer.md'), 'w', encoding='utf-8', newline='\n') as f:
+with open(contained(out, '_Footer.md'), 'w', encoding='utf-8', newline='\n') as f:
     f.write(f'Wiki généré depuis la branche `{branch}` de [{repo}](https://github.com/{repo}) - '
             f'[signaler un problème](https://github.com/{repo}/issues)\n')
 

@@ -13,11 +13,20 @@ Idempotent : si <num>{version}</num> est déjà présent, ne fait rien (code 0).
 Insertion texte volontaire (pas de parseur XML) pour ne pas reformatter le
 reste du fichier (description longue, accents, etc.).
 """
+import os
 import sys
 
 
 def main() -> int:
-    xml_path, version, compat, download_url, version_indent, field_indent = sys.argv[1:7]
+    xml_arg, version, compat, download_url, version_indent, field_indent = sys.argv[1:7]
+
+    # Issue #438 (Sonar S8707) : le catalogue est un fichier du depot ; chemin normalise
+    # (realpath) et refuse s'il sort du dossier de travail.
+    workdir = os.path.realpath(os.getcwd())
+    xml_path = os.path.realpath(xml_arg)
+    if os.path.commonpath([workdir, xml_path]) != workdir or not xml_path.endswith(".xml"):
+        print(f"::error::Catalogue hors du depot ou non XML refuse : {xml_arg}")
+        return 1
 
     with open(xml_path, encoding="utf-8") as f:
         content = f.read()
