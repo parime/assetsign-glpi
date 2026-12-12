@@ -25,6 +25,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   le matériel a entre-temps été attribué à quelqu'un d'autre, ni pour les fiches d'un départ ou d'une passation.
   Une ligne de l'historique du matériel et de la fiche trace le retrait (#430).
 
+### Changed
+
+- PHPStan 2.4.0 (outil de développement, #432) : deux conditions redondantes du suivi des détenteurs
+  simplifiées, sans changement de comportement. Le test de l'arrivée simule un technicien connecté,
+  comme l'exige désormais GLPI 11.0.x pour retenir un demandeur à la création d'un ticket.
+
 ## [2.32.1] - 2026-12-05
 
 - Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).
