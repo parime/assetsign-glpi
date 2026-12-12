@@ -17,8 +17,8 @@
 
 namespace GlpiPlugin\Assetsign\Api;
 
-use GlpiPlugin\Assetsign\WipeAttestation;
 use GlpiPlugin\Assetsign\Security\AssetTypes;
+use GlpiPlugin\Assetsign\WipeAttestation;
 
 /**
  * Issue #322 : actions de front/wipeattestation.form.php, testables sans passer par le front (même
