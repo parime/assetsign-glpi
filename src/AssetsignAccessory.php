@@ -148,19 +148,19 @@ class AssetsignAccessory extends Compat\Base\AssetsignAccessoryBase
            $sheets . '.status'                        => self::COUNTED_RETURN_STATUSES,
            $sheets . '.is_deleted'                    => 0,
        ];
-      if ($excludeId > 0) {
+       if ($excludeId > 0) {
           $where[] = ['NOT' => [$sheets . '.id' => $excludeId]];
-      }
+       }
        $quantities = [];
-      foreach ($DB->request([
+       foreach ($DB->request([
           'SELECT'     => [self::getTable() . '.plugin_assetsign_accessories_id', self::getTable() . '.quantity'],
           'FROM'       => self::getTable(),
           'INNER JOIN' => [$sheets => ['FKEY' => [self::getTable() => 'plugin_assetsign_assetsigns_id', $sheets => 'id']]],
           'WHERE'      => $where,
-      ]) as $row) {
+       ]) as $row) {
           $id = (int) $row['plugin_assetsign_accessories_id'];
           $quantities[$id] = ($quantities[$id] ?? 0) + (int) $row['quantity'];
-      }
+       }
        return $quantities;
    }
 
