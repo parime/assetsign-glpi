@@ -11,6 +11,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Traduction russe (ru_RU) de l'interface et des notifications par défaut, contribuée par @UncleTomsCabi (#428).
 
+### Changed
+
+- PHPStan 2.4.0 (outil de développement, #432) : deux conditions redondantes du suivi des détenteurs
+  simplifiées, sans changement de comportement. Le test de l'arrivée simule un technicien connecté,
+  comme l'exige désormais GLPI 11.0.x pour retenir un demandeur à la création d'un ticket.
+
 ## [2.32.1] - 2026-12-05
 
 - Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).
