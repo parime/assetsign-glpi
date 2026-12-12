@@ -390,6 +390,63 @@ class Assetsign extends Compat\Base\AssetsignBase
              \Toolbox::logInFile('assetsign', sprintf("Passation de la fiche #%d : %s\n", $this->getID(), $e->getMessage()), true);
          }
       }
+      if (in_array('status', $this->updates, true) && in_array((int) $this->fields['status'], self::STATUSES_SIGNED, true)) {
+         try {
+             $this->releaseItemAfterReturnSigned();
+         } catch (\Throwable $e) {
+             \Toolbox::logInFile('assetsign', sprintf("Desaffectation apres la restitution #%d : %s\n", $this->getID(), $e->getMessage()), true);
+         }
+      }
+   }
+
+    /**
+     * Issue #430 : restitution signee (en ligne, sur place ou sur papier) alors que le materiel est
+     * encore attribue dans GLPI a la personne qui l'a rendu : cas de la restitution declenchee par un
+     * changement d'Etat (handleStateBasedTrigger()), ou l'utilisateur reste attribue tant que la fiche
+     * n'est pas signee. La signature vaut restitution : l'utilisateur est retire du materiel, comme
+     * le fait deja la restitution preparee depuis le menu (front/assign_user_asset.php, qui retire
+     * l'utilisateur avant de creer la fiche). Le statut du materiel n'est pas modifie (le technicien
+     * l'a deja choisi). Rien n'est fait pour une fiche de dossier de depart (le dossier ne desaffecte
+     * jamais, cf. DepartureTicket), pour une passation (Transfer::complete() reattribue), ni si le
+     * materiel est deja libre ou attribue a quelqu'un d'autre. S'applique aussi aux restitutions deja
+     * creees et en attente : la desaffectation se fait a la signature, pas a la creation.
+     *
+     * @return bool vrai si l'utilisateur a ete retire du materiel
+     */
+   public function releaseItemAfterReturnSigned(): bool {
+      if ((int) $this->fields['type'] !== self::TYPE_RETURN
+           || !in_array((int) $this->fields['status'], self::STATUSES_SIGNED, true)
+           || (int) ($this->fields['plugin_assetsign_departures_id'] ?? 0) > 0
+           || (int) ($this->fields['transfer_peer_id'] ?? 0) > 0
+       ) {
+          return false;
+      }
+       $usersId = (int) $this->fields['users_id'];
+       $itemtype = (string) $this->fields['itemtype'];
+      if ($usersId <= 0 || !is_subclass_of($itemtype, CommonDBTM::class)) {
+          return false;
+      }
+       $item = new $itemtype();
+      if (!$item->getFromDB((int) $this->fields['items_id']) || !$item->isField('users_id')
+           || (int) $item->fields['users_id'] !== $usersId
+       ) {
+          return false;
+      }
+
+       // '_assetsign_handed_item' : pas de nouvelle feuille de restitution pour ce retrait
+       // (cf. handleItemAssignment()), la fiche signee en tient lieu.
+      if (!$item->update(['id' => $item->getID(), 'users_id' => 0, '_assetsign_handed_item' => true])) {
+          return false;
+      }
+
+       $message = sprintf(
+           __('Restitution n° %s signée : utilisateur retiré du matériel', 'assetsign'),
+           self::displayReference($this->fields)
+       );
+      foreach ([[$item->getID(), $itemtype], [$this->getID(), self::class]] as [$id, $type]) {
+          \Log::history((int) $id, $type, ['0', '', $message], 0, \Log::HISTORY_LOG_SIMPLE_MESSAGE);
+      }
+       return true;
    }
 
     /** Issue #273 : la reference est figee a la creation, aucune mise a jour ne peut la changer. */

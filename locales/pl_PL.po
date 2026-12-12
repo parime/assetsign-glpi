@@ -7903,3 +7903,7 @@ msgstr "(lokalizacja sprzętu)"
 
 msgid "(lieu du bénéficiaire)"
 msgstr "(lokalizacja odbiorcy)"
+
+#, php-format
+msgid "Restitution n° %s signée : utilisateur retiré du matériel"
+msgstr "Zwrot nr %s podpisany: użytkownik usunięty ze sprzętu"
