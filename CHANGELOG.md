@@ -29,6 +29,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **CI : analyse SonarQube Cloud** (parime/glpi-plugin-security#62). La couverture des tests
+  PHPUnit (pcov, vrai GLPI) est transmise à SonarQube Cloud, réglages dans
+  `sonar-project.properties`, badges qualité dans les README.
 - PHPStan 2.4.0 (outil de développement, #432) : deux conditions redondantes du suivi des détenteurs
   simplifiées, sans changement de comportement. Le test de l'arrivée simule un technicien connecté,
   comme l'exige désormais GLPI 11.0.x pour retenir un demandeur à la création d'un ticket.
