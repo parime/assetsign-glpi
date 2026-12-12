@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [2.33.0] - 2026-12-12
 
+- Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).
+
 ### Added
 
 - Traduction russe (ru_RU) de l'interface et des notifications par défaut, contribuée par @UncleTomsCabi (#428).
