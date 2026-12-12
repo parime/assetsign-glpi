@@ -304,7 +304,7 @@ class Movement extends Compat\Base\MovementBase
 
        global $CFG_GLPI;
 
-       $rand = mt_rand();
+       $rand = random_int(1, mt_getrandmax());
 
        ob_start();
        \Dropdown::showFromArray('itemtype', Config::getItemtypeLabels(), [
@@ -425,7 +425,7 @@ class Movement extends Compat\Base\MovementBase
           \Session::addMessageAfterRedirect(__('Unauthorized file type'), false, ERROR);
           return;
       }
-       $tmpName = uniqid('assetsign_movement_doc_', true) . '_' . basename((string) $file['name']);
+       $tmpName = 'assetsign_movement_doc_' . bin2hex(random_bytes(16)) . '_' . basename((string) $file['name']);
       if (!copy($file['tmp_name'], GLPI_TMP_DIR . '/' . $tmpName)) {
           \Session::addMessageAfterRedirect(__('Échec de l\'envoi du document.', 'assetsign'), false, ERROR);
           return;
@@ -532,7 +532,7 @@ class Movement extends Compat\Base\MovementBase
        preg_match('/^data:image\/png;base64,(.+)$/', $dataUri, $matches);
        $binary = base64_decode($matches[1], true);
 
-       $tmpName = uniqid('assetsign_movement_signature_', true) . '.png';
+       $tmpName = 'assetsign_movement_signature_' . bin2hex(random_bytes(16)) . '.png';
        $tmpPath = GLPI_TMP_DIR . '/' . $tmpName;
        file_put_contents($tmpPath, $binary);
        $hash = hash_file('sha256', $tmpPath);

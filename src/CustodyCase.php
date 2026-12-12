@@ -587,7 +587,7 @@ class CustodyCase extends Compat\Base\CustodyCaseBase
      */
    private function storeFile(string $binary, string $extension, string $name): array {
        $hash = hash('sha256', $binary);
-       $tmpName = uniqid('assetsign_custody_', true) . '.' . $extension;
+       $tmpName = 'assetsign_custody_' . bin2hex(random_bytes(16)) . '.' . $extension;
       if ($binary === '' || file_put_contents(GLPI_TMP_DIR . '/' . $tmpName, $binary) === false) {
           throw new \RuntimeException(__('Échec de l\'enregistrement de la chaîne de possession.', 'assetsign'));
       }

@@ -18,6 +18,7 @@
 namespace GlpiPlugin\Assetsign\Api;
 
 use GlpiPlugin\Assetsign\ResidualValue;
+use GlpiPlugin\Assetsign\Security\AssetTypes;
 
 /**
  * Logique partagée par front/residualvalue.form.php (saisie manuelle de la
@@ -31,9 +32,7 @@ final class ResidualValueFormController
        $itemtype = (string) ($post['itemtype'] ?? '');
        $items_id = (int) ($post['items_id'] ?? 0);
 
-      if (!is_subclass_of($itemtype, \CommonDBTM::class)) {
-          throw new \InvalidArgumentException(__('Type de matériel invalide.', 'assetsign'));
-      }
+       $itemtype = AssetTypes::assertAllowed($itemtype);
 
        $item = new $itemtype();
       if (!$item->getFromDB($items_id) || !$item->can($items_id, READ)) {

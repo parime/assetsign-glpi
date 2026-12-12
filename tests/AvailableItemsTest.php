@@ -51,7 +51,7 @@ final class AvailableItemsTest extends AssetsignTestCase
 
     private function monitor(array $fields = []): int
     {
-        return (int) (new \Monitor())->add($fields + ['name' => 'PHPUNIT-ECRAN-' . mt_rand(), 'entities_id' => 0]);
+        return (int) (new \Monitor())->add($fields + ['name' => 'PHPUNIT-ECRAN-' . random_int(1, mt_getrandmax()), 'entities_id' => 0]);
     }
 
     public function testFreeItemsAreOfferedAndAssignedOnesAreNot(): void
@@ -136,8 +136,8 @@ final class AvailableItemsTest extends AssetsignTestCase
 
     public function testCustomAssetTypesAreNotMixedUp(): void
     {
-        $headsets = $this->customAssetType('Phpunitheadset' . mt_rand(1000, 9999));
-        $docks = $this->customAssetType('Phpunitdock' . mt_rand(1000, 9999));
+        $headsets = $this->customAssetType('Phpunitheadset' . random_int(1000, 9999));
+        $docks = $this->customAssetType('Phpunitdock' . random_int(1000, 9999));
         $headset = (int) (new $headsets())->add(['name' => 'PHPUNIT-CASQUE', 'entities_id' => 0]);
         $dock = (int) (new $docks())->add(['name' => 'PHPUNIT-HUB', 'entities_id' => 0]);
         $sheet = $this->sheet($this->createTestComputer(0, 'PHPUNIT-PC'));

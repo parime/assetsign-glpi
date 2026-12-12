@@ -959,7 +959,7 @@ class Assetsign extends Compat\Base\AssetsignBase
    public static function assignDropdowns(string $containerId): array {
        global $CFG_GLPI;
 
-       $rand = mt_rand();
+       $rand = random_int(1, mt_getrandmax());
        ob_start();
        \Dropdown::showFromArray('itemtype', Config::getItemtypeLabels(), [
            'display_emptychoice' => true,
@@ -2332,9 +2332,7 @@ class Assetsign extends Compat\Base\AssetsignBase
           throw new \InvalidArgumentException(__('Le bénéficiaire (utilisateur GLPI) est obligatoire.', 'assetsign'));
       }
 
-      if (!is_subclass_of($itemtype, CommonDBTM::class)) {
-          throw new \InvalidArgumentException(sprintf(__('Type de matériel invalide : %s', 'assetsign'), $itemtype));
-      }
+       $itemtype = Security\AssetTypes::assertAllowed($itemtype);
 
        $item = new $itemtype();
        // !can($items_id, READ) regroupe a la fois le droit GLPI natif sur ce
@@ -3890,7 +3888,7 @@ class Assetsign extends Compat\Base\AssetsignBase
           \Session::addMessageAfterRedirect(__('Unauthorized file type'), false, ERROR);
           return;
       }
-       $tmpName = uniqid('assetsign_doc_', true) . '_' . basename((string) $file['name']);
+       $tmpName = 'assetsign_doc_' . bin2hex(random_bytes(16)) . '_' . basename((string) $file['name']);
       if (!copy($file['tmp_name'], GLPI_TMP_DIR . '/' . $tmpName)) {
           \Session::addMessageAfterRedirect(__('Échec de l\'envoi du document.', 'assetsign'), false, ERROR);
           return;

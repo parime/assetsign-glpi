@@ -1190,9 +1190,10 @@ class PassportEvent extends Compat\Base\PassportEventBase
       if (!$force && countElementsInTable(self::getTable(), ['itemtype' => $itemtype, 'items_id' => $items_id]) > 0) {
           return 0;
       }
-      if (!is_subclass_of($itemtype, CommonDBTM::class)) {
+      if (!Security\AssetTypes::isAllowed($itemtype)) {
           return 0;
       }
+       $itemtype = Security\AssetTypes::assertAllowed($itemtype);
        $item = new $itemtype();
       if (!$item->getFromDB($items_id)) {
           return 0;

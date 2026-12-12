@@ -693,7 +693,9 @@ final class ConfigTransfer
          $document = new \Document();
          $currentLogo = (int) $current->fields['logo_documents_id'];
          if ($currentLogo > 0 && $document->getFromDB($currentLogo)
-            && $document->fields['sha1sum'] === sha1((string) base64_decode($payload['logo']['data'], true))
+            // Comparaison avec la colonne native glpi_documents.sha1sum (calculee par GLPI), seulement
+            // pour afficher « logo inchange » dans l'apercu d'import : aucune decision de securite.
+            && $document->fields['sha1sum'] === sha1((string) base64_decode($payload['logo']['data'], true)) // NOSONAR : glpi_documents.sha1sum est en SHA-1 dans GLPI, simple apercu d'import
          ) {
             $logo = 'unchanged';
          }

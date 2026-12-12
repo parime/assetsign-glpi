@@ -25,8 +25,8 @@ use CommonDBTM;
  * meme motif que Security\OpcacheResetGuard, adapte ici a une garde qui a besoin d'un vrai objet
  * GLPI (pas de logique purement scalaire possible, contrairement au jeton d'OpcacheResetGuard).
  *
- * `is_subclass_of($itemtype, CommonDBTM::class)` restreint l'instanciation a la famille GLPI
- * CommonDBTM (faux positif tainted-object-instantiation deja revu, cf. ARCHITECTURE.md) ; puis
+ * AssetTypes (issue #438) restreint l'instanciation a la liste blanche des materiels geres par le
+ * plugin (et non plus a toute la famille CommonDBTM) ; puis
  * `can($items_id, UPDATE)` encadre tout acces aux donnees de l'objet instancie - meme garde-fou de
  * segregation par entite que Assetsign::createManual()/Maintenance::createWithChecklist().
  */
@@ -38,10 +38,11 @@ final class AssetAssignmentGuard
      *         courant n'a pas le droit de le modifier (garde-fou de segregation par entite).
      */
    public function resolveAssignableItem(string $itemtype, int $itemsId): ?CommonDBTM {
-      if (!is_subclass_of($itemtype, CommonDBTM::class)) {
+      if (!AssetTypes::isAllowed($itemtype)) {
           return null;
       }
 
+       $itemtype = AssetTypes::assertAllowed($itemtype);
        $item = new $itemtype(); // nosemgrep: php.lang.security.injection.tainted-object-instantiation.tainted-object-instantiation
 
       if (!$item->getFromDB($itemsId) || !$item->can($itemsId, UPDATE)) {

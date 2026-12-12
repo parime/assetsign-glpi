@@ -64,7 +64,7 @@ final class SignatureStamper
        $binary = $this->builder->renderPdf($html, $protect, $this->builder->metadataFor($assetsign, PdfMetadata::personName($signer)));
        $hash = hash('sha256', $binary);
 
-       $path = GLPI_TMP_DIR . '/' . uniqid('assetsign_signed_', true) . '.pdf';
+       $path = GLPI_TMP_DIR . '/assetsign_signed_' . bin2hex(random_bytes(16)) . '.pdf';
        file_put_contents($path, $binary);
 
        return ['path' => $path, 'hash' => $hash, 'signed_at' => $signedAt];
@@ -95,7 +95,7 @@ final class SignatureStamper
        $binary = $this->builder->renderPdf($html, $protect, $this->builder->metadataFor($assetsign, $signers));
        $hash = hash('sha256', $binary);
 
-       $path = GLPI_TMP_DIR . '/' . uniqid('assetsign_cosigned_', true) . '.pdf';
+       $path = GLPI_TMP_DIR . '/assetsign_cosigned_' . bin2hex(random_bytes(16)) . '.pdf';
        file_put_contents($path, $binary);
 
        return ['path' => $path, 'hash' => $hash, 'signed_at' => $cosignerSigner['signed_at']];

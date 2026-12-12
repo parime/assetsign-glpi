@@ -108,7 +108,7 @@ final class MaintenancePdfBuilder
    private function storeAsDocument(Maintenance $maintenance, string $pdfBinary): Document {
        // Document::moveDocument() lit obligatoirement le fichier source dans
        // GLPI_TMP_DIR, meme convention que HandoverPdfBuilder::storeAsDocument().
-       $tmpPath = GLPI_TMP_DIR . '/' . uniqid('assetsign_maintenance_', true) . '.pdf';
+       $tmpPath = GLPI_TMP_DIR . '/assetsign_maintenance_' . bin2hex(random_bytes(16)) . '.pdf';
        file_put_contents($tmpPath, $pdfBinary);
 
        $document = new Document();

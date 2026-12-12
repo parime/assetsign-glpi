@@ -17,9 +17,8 @@
 
 namespace GlpiPlugin\Assetsign\Api;
 
-use CommonDBTM;
-use GlpiPlugin\Assetsign\Config;
 use GlpiPlugin\Assetsign\CustodyCase;
+use GlpiPlugin\Assetsign\Security\AssetTypes;
 
 /**
  * Issue #326 : actions de front/custodycase.form.php, testables sans passer par le front (même
@@ -36,9 +35,7 @@ final class CustodyCaseFormController
      */
    public function open(array $post, array $files = []): CustodyCase {
        [$itemtype, $itemsId] = array_pad(explode(':', (string) ($post['item'] ?? ''), 2), 2, '0');
-      if (!in_array($itemtype, Config::getAllManageableItemtypes(), true) || !is_subclass_of($itemtype, CommonDBTM::class)) {
-          throw new \InvalidArgumentException('Invalid itemtype.');
-      }
+       $itemtype = AssetTypes::assertAllowed($itemtype);
        $item = new $itemtype();
        // can(READ) : droit sur le type de matériel ET entité accessible.
       if (!$item->getFromDB((int) $itemsId) || !$item->can((int) $itemsId, READ)) {

@@ -20,6 +20,7 @@ namespace GlpiPlugin\Assetsign\Api;
 use GlpiPlugin\Assetsign\Config;
 use GlpiPlugin\Assetsign\PassportEvent;
 use GlpiPlugin\Assetsign\QrCode;
+use GlpiPlugin\Assetsign\Security\AssetTypes;
 
 /**
  * Logique de front/qrlabel.php (étiquette QR code imprimable du Passeport
@@ -51,9 +52,7 @@ final class QrLabelController
        // Meme restriction que l'onglet Passeport materiel lui-meme (PassportEvent::
        // isEnabledForItem()) : un itemtype hors de la liste geree par le plugin n'a de
        // toute facon aucun onglet Passeport vers lequel pointer.
-      if (!in_array($itemtype, Config::getAllManageableItemtypes(), true)) {
-          throw new \InvalidArgumentException(__('Type de matériel invalide.', 'assetsign'));
-      }
+       $itemtype = AssetTypes::assertAllowed($itemtype);
 
        $item = new $itemtype();
        // can(..., READ) regroupe le droit GLPI natif sur ce type de materiel ET

@@ -415,7 +415,7 @@ class Config extends Compat\Base\ConfigBase
           return 0;
       }
 
-       $tmpName = uniqid('assetsign_logo_', true) . '.' . $extension;
+       $tmpName = 'assetsign_logo_' . bin2hex(random_bytes(16)) . '.' . $extension;
        // copy() (pas move_uploaded_file()) : GLPI 11 reconstruit en interne un
        // objet Symfony Request depuis $_FILES a certains points de la requete
        // (Session::isCron(), appele entre autres par Session::addMessageAfterRedirect()

@@ -229,7 +229,7 @@ class Attestation extends Compat\Base\AttestationBase
    }
 
    private function storePdf(string $binary, User $user, bool $isCharter = false): int {
-       $tmpName = uniqid('assetsign_attestation_', true) . '.pdf';
+       $tmpName = 'assetsign_attestation_' . bin2hex(random_bytes(16)) . '.pdf';
       if (file_put_contents(GLPI_TMP_DIR . '/' . $tmpName, $binary) === false) {
           return 0;
       }

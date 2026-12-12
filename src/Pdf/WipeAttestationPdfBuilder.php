@@ -88,7 +88,7 @@ final class WipeAttestationPdfBuilder
    }
 
    private function storeAsDocument(WipeAttestation $attestation, string $pdfBinary): Document {
-       $tmpPath = GLPI_TMP_DIR . '/' . uniqid('assetsign_wipe_', true) . '.pdf';
+       $tmpPath = GLPI_TMP_DIR . '/assetsign_wipe_' . bin2hex(random_bytes(16)) . '.pdf';
        file_put_contents($tmpPath, $pdfBinary);
 
        $document = new Document();

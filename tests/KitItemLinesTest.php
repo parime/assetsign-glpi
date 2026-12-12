@@ -30,7 +30,7 @@ final class KitItemLinesTest extends AssetsignTestCase
     private function kit(array $lines): Kit
     {
         $kit = new Kit();
-        $kit->getFromDB((int) $kit->add(['name' => 'PHPUnit pack ' . mt_rand(), 'entities_id' => 0, 'is_recursive' => 1, 'item_lines' => $lines]));
+        $kit->getFromDB((int) $kit->add(['name' => 'PHPUnit pack ' . random_int(1, mt_getrandmax()), 'entities_id' => 0, 'is_recursive' => 1, 'item_lines' => $lines]));
         return $kit;
     }
 
