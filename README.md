@@ -6,6 +6,12 @@
 
 Créé par **Vincent GUILLOTTE**.
 
+[![Barrière qualité](https://sonarcloud.io/api/project_badges/measure?project=parime_assetsign-glpi&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=parime_assetsign-glpi)
+[![Couverture](https://sonarcloud.io/api/project_badges/measure?project=parime_assetsign-glpi&metric=coverage)](https://sonarcloud.io/summary/new_code?id=parime_assetsign-glpi)
+[![Fiabilité](https://sonarcloud.io/api/project_badges/measure?project=parime_assetsign-glpi&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=parime_assetsign-glpi)
+[![Sécurité](https://sonarcloud.io/api/project_badges/measure?project=parime_assetsign-glpi&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=parime_assetsign-glpi)
+[![Maintenabilité](https://sonarcloud.io/api/project_badges/measure?project=parime_assetsign-glpi&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=parime_assetsign-glpi)
+
 🇫🇷 **Français** | [🇬🇧 English](README.en.md)
 
 ## Sommaire

@@ -342,7 +342,23 @@ jobs:
         # passait systematiquement en local (Docker) - 128M etait deja
         # limite, cf. le meme constat sur phpstan (phpstan.neon.dist ne fixe
         # pas non plus de memoire, --memory-limit=512M necessaire en local).
-        run: docker exec glpi sh -c "cd /var/www/glpi/plugins/assetsign && php -d extension=pcov.so -d memory_limit=512M vendor/bin/phpunit --coverage-text --fail-on-skipped"
+        #
+        # --coverage-clover : rapport transmis a SonarQube Cloud par le job sonar ci-dessous
+        # (parime/glpi-plugin-security#62).
+        run: docker exec glpi sh -c "cd /var/www/glpi/plugins/assetsign && php -d extension=pcov.so -d memory_limit=512M vendor/bin/phpunit --coverage-text --coverage-clover /tmp/assetsign-clover.xml --fail-on-skipped"
+
+      - name: Récupère le rapport de couverture (clover)
+        if: ${{ !cancelled() }}
+        run: docker cp glpi:/tmp/assetsign-clover.xml coverage-clover.xml || echo "::warning::rapport de couverture absent"
+
+      - name: Publie le rapport de couverture pour SonarQube Cloud
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2 (SHA pinned)
+        with:
+          name: coverage-integration-assetsign
+          path: coverage-clover.xml
+          if-no-files-found: ignore
+          retention-days: 3
 
       # Test de controle d'acces de bout en bout (vraies requetes HTTP, vraie session) : un
       # technicien limite a l'entite A ne doit rien lire ni faire sur les dossiers de depart,
@@ -686,3 +702,18 @@ jobs:
             fi
           done
           exit $status
+
+  # Analyse SonarQube Cloud (parime/glpi-plugin-security#62) : fiabilite, securite, maintenabilite,
+  # doublons et couverture des tests PHPUnit du job test (vrai GLPI, pcov), rapport clover transmis
+  # en artefact. Reglages : sonar-project.properties. Sans secret SONAR_TOKEN dans le depot (avant
+  # la configuration, PR d'un fork, Dependabot), le job passe en vert avec un avis, sans analyse.
+  sonar:
+    needs: test
+    if: ${{ !cancelled() }}
+    # Commit de parime/glpi-plugin-security#63, a remplacer par l'etiquette v1.14.0 une fois publiee.
+    uses: parime/glpi-plugin-security/.github/workflows/sonar.yml@2365038dc0e399e37f3b09b44074b34ecfabd5e5
+    secrets:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+    with:
+      coverage-artifacts: coverage-integration-*
+      coverage-source-root: /var/www/glpi/plugins/assetsign
