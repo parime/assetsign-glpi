@@ -250,7 +250,7 @@ final class PaperSignature
      * @throws \RuntimeException
      */
    private static function storeScan(Assetsign $assetsign, string $path, string $extension, string $hash): Document {
-       $tmpName = uniqid('assetsign_paper_', true) . '.' . $extension;
+       $tmpName = 'assetsign_paper_' . bin2hex(random_bytes(16)) . '.' . $extension;
       if (!copy($path, GLPI_TMP_DIR . '/' . $tmpName)) {
           throw new \RuntimeException(__('Échec de l\'envoi du document.', 'assetsign'));
       }

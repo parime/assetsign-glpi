@@ -359,7 +359,7 @@ class Departure extends Compat\Base\DepartureBase
          Pdf\PdfMetadata::personName($user->fields)
       ));
 
-      $tmpName = uniqid('assetsign_departure_', true) . '.pdf';
+      $tmpName = 'assetsign_departure_' . bin2hex(random_bytes(16)) . '.pdf';
       if (file_put_contents(GLPI_TMP_DIR . '/' . $tmpName, $binary) === false) {
          return null;
       }

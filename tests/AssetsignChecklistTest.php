@@ -34,7 +34,7 @@ class AssetsignChecklistTest extends AssetsignTestCase
         $item = new ChecklistItem();
         $id = (int) $item->add([
             'entities_id'    => 0,
-            'name'           => 'PHPUnit Checklist ' . uniqid(),
+            'name'           => 'PHPUnit Checklist ' . bin2hex(random_bytes(6)),
             'type'           => $type,
             'options'        => $options,
             'is_active'      => 1,

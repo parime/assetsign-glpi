@@ -472,7 +472,7 @@ final class HandoverPdfBuilder
        // lit obligatoirement le fichier source dans GLPI_TMP_DIR : c'est la
        // convention native pour attacher un fichier genere par du code, par
        // opposition a "upload_file" reserve aux uploads HTTP directs.
-       $tmpPath = GLPI_TMP_DIR . '/' . uniqid('assetsign_', true) . '.pdf';
+       $tmpPath = GLPI_TMP_DIR . '/assetsign_' . bin2hex(random_bytes(16)) . '.pdf';
        file_put_contents($tmpPath, $pdfBinary);
 
        $document = new Document();

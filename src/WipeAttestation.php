@@ -554,7 +554,7 @@ class WipeAttestation extends Compat\Base\WipeAttestationBase
      */
    private function storeReport(string $path, string $originalName): array {
        $hash = (string) hash_file('sha256', $path);
-       $tmpName = uniqid('assetsign_wipe_report_', true) . '_' . preg_replace('/[^A-Za-z0-9._-]/', '_', $originalName);
+       $tmpName = 'assetsign_wipe_report_' . bin2hex(random_bytes(16)) . '_' . preg_replace('/[^A-Za-z0-9._-]/', '_', $originalName);
       if (!copy($path, GLPI_TMP_DIR . '/' . $tmpName)) {
           throw new \RuntimeException(__('Échec de l\'envoi du document.', 'assetsign'));
       }

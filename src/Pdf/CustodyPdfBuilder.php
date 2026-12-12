@@ -124,7 +124,7 @@ final class CustodyPdfBuilder
    }
 
    private function storeAsDocument(CustodyCase $case, string $pdfBinary, int $version): int {
-       $tmpPath = GLPI_TMP_DIR . '/' . uniqid('assetsign_custody_', true) . '.pdf';
+       $tmpPath = GLPI_TMP_DIR . '/assetsign_custody_' . bin2hex(random_bytes(16)) . '.pdf';
        file_put_contents($tmpPath, $pdfBinary);
 
        $document = new Document();

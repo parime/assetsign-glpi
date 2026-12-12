@@ -171,7 +171,7 @@ class ConditionPhoto extends CommonDBTM
 
        $jpeg = self::sanitize($path);
        $hash = hash('sha256', $jpeg);
-       $tmpName = uniqid('assetsign_photo_', true) . '.jpg';
+       $tmpName = 'assetsign_photo_' . bin2hex(random_bytes(16)) . '.jpg';
       if (file_put_contents(GLPI_TMP_DIR . '/' . $tmpName, $jpeg) === false) {
           throw new \RuntimeException(__('Échec de l\'envoi de la photo.', 'assetsign'));
       }

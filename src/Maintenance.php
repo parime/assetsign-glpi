@@ -357,7 +357,7 @@ class Maintenance extends Compat\Base\MaintenanceBase
 
        global $CFG_GLPI;
 
-       $rand = mt_rand();
+       $rand = random_int(1, mt_getrandmax());
 
        ob_start();
        \Dropdown::showFromArray('itemtype', Config::getItemtypeLabels(), [
@@ -543,7 +543,7 @@ class Maintenance extends Compat\Base\MaintenanceBase
      * @param array{name: string, tmp_name: string} $file
      */
    private static function storePhoto(array $file, int $entities_id, string $itemtype, int $items_id, int $maintenanceId): int {
-       $tmpName = uniqid('assetsign_photo_', true) . '_' . basename($file['name']);
+       $tmpName = 'assetsign_photo_' . bin2hex(random_bytes(16)) . '_' . basename($file['name']);
       if (!is_uploaded_file($file['tmp_name']) || !copy($file['tmp_name'], GLPI_TMP_DIR . '/' . $tmpName)) {
           return 0;
       }

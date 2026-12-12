@@ -37,7 +37,7 @@ final class LoanTest extends AssetsignTestCase
    protected function setUp(): void {
        parent::setUp();
        global $DB;
-       $this->entityId = $this->createTestEntity(0, 'PHPUnit Pret ' . mt_rand());
+       $this->entityId = $this->createTestEntity(0, 'PHPUnit Pret ' . random_int(1, mt_getrandmax()));
        $DB->insert('glpi_plugin_assetsign_configs', ['entities_id' => $this->entityId, 'loan_reminder_days' => 3, 'loan_overdue_ticket' => 1]);
        $this->usersId = $this->createTestUser('Paul', 'Emprunteur', ['entities_id' => $this->entityId]);
    }
@@ -45,7 +45,7 @@ final class LoanTest extends AssetsignTestCase
    /** Attribution signée d'un ordinateur affecté à l'emprunteur. */
    private function loan(?string $until, int $status = Assetsign::STATUS_SIGNED): Assetsign {
        global $DB;
-       $computer = $this->createTestComputer($this->entityId, 'PHPUnit PC pret ' . mt_rand());
+       $computer = $this->createTestComputer($this->entityId, 'PHPUnit PC pret ' . random_int(1, mt_getrandmax()));
        $DB->update('glpi_computers', ['users_id' => $this->usersId], ['id' => $computer->getID()]);
        $sheet = new Assetsign();
        $id = (int) $sheet->add([

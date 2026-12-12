@@ -36,7 +36,7 @@ final class MyEquipmentTest extends AssetsignTestCase
    protected function setUp(): void {
        parent::setUp();
        global $DB;
-       $this->entityId = $this->createTestEntity(0, 'PHPUnit Mon materiel ' . mt_rand());
+       $this->entityId = $this->createTestEntity(0, 'PHPUnit Mon materiel ' . random_int(1, mt_getrandmax()));
        $DB->insert('glpi_plugin_assetsign_configs', ['entities_id' => $this->entityId]);
        $this->usersId = $this->createTestUser('Lea', 'Detentrice', ['entities_id' => $this->entityId]);
    }
