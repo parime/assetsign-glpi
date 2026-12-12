@@ -1531,7 +1531,7 @@ class Assetsign extends Compat\Base\AssetsignBase
           return false;
       }
 
-      if ($old_user === 0 && $new_user !== 0) {
+      if ($old_user === 0) {
          if ($config->fields['sign_on_assignment']) {
              self::createAssetsign($item, self::TYPE_HANDOVER, $new_user);
              return true;
@@ -1539,7 +1539,7 @@ class Assetsign extends Compat\Base\AssetsignBase
           return false;
       }
 
-      if ($old_user !== 0 && $new_user === 0) {
+      if ($new_user === 0) {
          if ($config->fields['sign_on_return']) {
              self::createAssetsign($item, self::TYPE_RETURN, $old_user);
              return true;

@@ -86,7 +86,21 @@ final class ArrivalTest extends AssetsignTestCase
        $usersId = $this->createTestUser('Jules', 'Valide', ['entities_id' => $entityId]);
        $this->grantProfile($usersId, $entityId);
 
-       $ticketsId = (int) Arrival::prepareFor($usersId, ArrivalLogic::TRIGGER_MANUAL)->fields['tickets_id'];
+       // Déclenchement manuel : un technicien connecté prépare l'arrivée. Depuis glpi-project/glpi#26375
+       // (branche 11.0/bugfixes), un demandeur n'est retenu à la création d'un ticket que si un
+       // utilisateur est connecté (Ticket::canDelegateeCreateTicket()) ; la suite ne simule aucune
+       // connexion, on prend donc le compte « glpi » (Super-Admin) le temps de l'appel.
+       $previousLogin = $_SESSION['glpiID'] ?? null;
+       $_SESSION['glpiID'] = 2;
+       try {
+          $ticketsId = (int) Arrival::prepareFor($usersId, ArrivalLogic::TRIGGER_MANUAL)->fields['tickets_id'];
+       } finally {
+          if ($previousLogin === null) {
+             unset($_SESSION['glpiID']);
+          } else {
+             $_SESSION['glpiID'] = $previousLogin;
+          }
+       }
 
        $this->assertSame(1, $this->requesterCount($ticketsId, $usersId));
        $this->assertSame(0, $this->followupCount($ticketsId));
