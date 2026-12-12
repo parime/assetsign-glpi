@@ -17,8 +17,8 @@
 
 namespace GlpiPlugin\Assetsign\Api;
 
-use CommonDBTM;
 use GlpiPlugin\Assetsign\Maintenance;
+use GlpiPlugin\Assetsign\Security\AssetTypes;
 
 /**
  * Logique partagee par l'action "create" de front/maintenance.form.php :
@@ -48,9 +48,7 @@ final class MaintenanceFormController
        $itemtype = (string) ($post['itemtype'] ?? '');
        $items_id = (int) ($post['items_id'] ?? 0);
 
-      if (!is_subclass_of($itemtype, CommonDBTM::class)) {
-          throw new \InvalidArgumentException('Invalid itemtype.');
-      }
+       $itemtype = AssetTypes::assertAllowed($itemtype);
 
        $target = new $itemtype();
        // !can($items_id, READ) : meme controle cross-entite que

@@ -2332,9 +2332,7 @@ class Assetsign extends Compat\Base\AssetsignBase
           throw new \InvalidArgumentException(__('Le bénéficiaire (utilisateur GLPI) est obligatoire.', 'assetsign'));
       }
 
-      if (!is_subclass_of($itemtype, CommonDBTM::class)) {
-          throw new \InvalidArgumentException(sprintf(__('Type de matériel invalide : %s', 'assetsign'), $itemtype));
-      }
+       $itemtype = Security\AssetTypes::assertAllowed($itemtype);
 
        $item = new $itemtype();
        // !can($items_id, READ) regroupe a la fois le droit GLPI natif sur ce

@@ -17,9 +17,8 @@
 
 namespace GlpiPlugin\Assetsign\Api;
 
-use CommonDBTM;
-use GlpiPlugin\Assetsign\Config;
 use GlpiPlugin\Assetsign\WipeAttestation;
+use GlpiPlugin\Assetsign\Security\AssetTypes;
 
 /**
  * Issue #322 : actions de front/wipeattestation.form.php, testables sans passer par le front (même
@@ -37,9 +36,7 @@ final class WipeAttestationFormController
    public function create(array $post, array $files = []): WipeAttestation {
        $itemtype = (string) ($post['itemtype'] ?? '');
        $itemsId = (int) ($post['items_id'] ?? 0);
-      if (!in_array($itemtype, Config::getAllManageableItemtypes(), true) || !is_subclass_of($itemtype, CommonDBTM::class)) {
-          throw new \InvalidArgumentException('Invalid itemtype.');
-      }
+       $itemtype = AssetTypes::assertAllowed($itemtype);
        $item = new $itemtype();
        // can(READ) : droit sur le type de matériel ET entité accessible (cf. Assetsign::createManual()).
       if (!$item->getFromDB($itemsId) || !$item->can($itemsId, READ)) {

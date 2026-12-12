@@ -17,8 +17,8 @@
 
 namespace GlpiPlugin\Assetsign\Api;
 
-use CommonDBTM;
 use GlpiPlugin\Assetsign\Movement;
+use GlpiPlugin\Assetsign\Security\AssetTypes;
 
 /**
  * Logique partagée par l'action "create" de front/movement.form.php : validation
@@ -42,9 +42,7 @@ final class MovementFormController
        $itemtype = (string) ($post['itemtype'] ?? '');
        $items_id = (int) ($post['items_id'] ?? 0);
 
-      if (!is_subclass_of($itemtype, CommonDBTM::class)) {
-          throw new \InvalidArgumentException('Invalid itemtype.');
-      }
+       $itemtype = AssetTypes::assertAllowed($itemtype);
 
        $target = new $itemtype();
       // !can($items_id, READ) : même contrôle cross-entité que
