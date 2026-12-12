@@ -8539,6 +8539,11 @@ msgstr ""
 msgid "(lieu du bénéficiaire)"
 msgstr ""
 
+#, php-format
+msgid "Restitution n° %s signée : utilisateur retiré du matériel"
+msgstr ""
+
+
 #: templates/pdf/handover.html.twig templates/assetsign_form.html.twig
 msgid "Accessoires rendus"
 msgstr ""
@@ -8580,3 +8585,4 @@ msgid "%d accessoire est indiqué comme non rendu sur le document."
 msgid_plural "%d accessoires sont indiqués comme non rendus sur le document."
 msgstr[0] ""
 msgstr[1] ""
+

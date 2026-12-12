@@ -17,6 +17,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   accessoires remis à la même personne et visibles dans l'entité de la fiche sont repris ; ceux déjà rendus
   sur une restitution précédente ne le sont plus.
 
+### Fixed
+
+- Restitution déclenchée par l'État du matériel (« Déclenchement par État du matériel ») : une fois la fiche
+  signée (en ligne, sur place ou sur papier), l'utilisateur est retiré du matériel dans GLPI, comme pour une
+  restitution préparée depuis le menu AssetSign. Vaut aussi pour les fiches déjà en attente. Rien ne change si
+  le matériel a entre-temps été attribué à quelqu'un d'autre, ni pour les fiches d'un départ ou d'une passation.
+  Une ligne de l'historique du matériel et de la fiche trace le retrait (#430).
+
 ## [2.32.1] - 2026-12-05
 
 - Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).
