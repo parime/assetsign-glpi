@@ -12,7 +12,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Couverture des objets métier : mouvements (signature à la création avec empreinte de l'image et
   document rattaché au matériel, onglet du matériel, formulaires, refus d'un fichier non reçu par
   HTTP), dossiers de départ (relances selon les délais et le maximum réglés, déclencheur « date de
-  fin du compte » sans doublon, tâche automatique, signature en présence d'un témoin).
+  fin du compte » sans doublon, tâche automatique, signature en présence d'un témoin), indicateurs
+  RSE et cartes du tableau de bord limités aux entités actives, commandes console, campagnes
+  d'attestation (relances des seules réponses en attente, arrêt à la date limite, filtre par
+  profil), maintenance (repères de dégâts, photo locale jamais jointe), chaîne de possession
+  (colonnes, onglet soumis au droit dédié) et catalogues (gabarits, points de contrôle, kits).
 
 ### Security
 
