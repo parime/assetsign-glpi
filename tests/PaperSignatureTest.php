@@ -377,4 +377,62 @@ final class PaperSignatureTest extends AssetsignTestCase
         $this->files[] = $path;
         return $path;
     }
+
+    /**
+     * @return iterable<string, array{0: string}>
+     */
+    public static function refusedDeclaredDates(): iterable
+    {
+        yield 'format jour/mois/année' => ['15/01/2026'];
+        yield 'date impossible' => ['2026-02-30'];
+        yield 'avant la création de la fiche' => [date('Y-m-d', strtotime('-3 days'))];
+    }
+
+    /** Date de signature portée sur le papier refusée : la fiche ne change pas. */
+    #[DataProvider('refusedDeclaredDates')]
+    public function testARefusedDeclaredDateChangesNothing(string $declaredDate): void
+    {
+        $entityId = $this->createTestEntity(0, 'PHPUnit Papier Date refusee');
+        $technician = $this->createTestUser('Ines', 'Datefictive');
+        $_SESSION['glpiID'] = $technician;
+        $assetsign = $this->createHandover($entityId, $this->createTestUser('Hugo', 'Datefictif'), Assetsign::STATUS_SENT);
+
+        try {
+            PaperSignature::attachScan($assetsign, $this->makePng(), 'scan.png', $technician, $declaredDate);
+            $this->fail('Date refusée attendue.');
+        } catch (RuntimeException) {
+            $this->addToAssertionCount(1);
+        }
+
+        $assetsign->getFromDB($assetsign->getID());
+        $this->assertSame(Assetsign::STATUS_SENT, (int) $assetsign->fields['status']);
+        $this->assertSame(0, (int) $assetsign->fields['document_id_paper_scan']);
+        $this->assertNull(Signature::getForAssetsign($assetsign->getID()));
+    }
+
+    public function testAnUnknownPaperVariantOrAMissingFileIsRefused(): void
+    {
+        $entityId = $this->createTestEntity(0, 'PHPUnit Papier Variante');
+        $technician = $this->createTestUser('Jade', 'Variantefictive');
+        $_SESSION['glpiID'] = $technician;
+        $assetsign = $this->createHandover($entityId, $this->createTestUser('Leo', 'Variantefictif'), Assetsign::STATUS_SENT);
+
+        try {
+            PaperSignature::renderPdf($assetsign, 'variante-inconnue', $technician);
+            $this->fail('Version papier inconnue refusée attendue.');
+        } catch (RuntimeException) {
+            $assetsign->getFromDB($assetsign->getID());
+            $this->assertEmpty($assetsign->fields['paper_printed_at'], 'Aucune impression tracée.');
+        }
+
+        $this->expectException(RuntimeException::class);
+        PaperSignature::validateScan(sys_get_temp_dir() . '/scan-absent-' . bin2hex(random_bytes(4)) . '.pdf', 'scan.pdf');
+    }
+
+    public function testUserNameFallsBackToADashForAnUnknownAccount(): void
+    {
+        $this->assertSame('-', PaperSignature::userName(0));
+        $this->assertSame('-', PaperSignature::userName(999999999));
+        $this->assertStringContainsString('Papierfictif', PaperSignature::userName($this->createTestUser('Noe', 'Papierfictif')));
+    }
 }

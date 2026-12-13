@@ -121,4 +121,24 @@ class CreationFailureTest extends AssetsignTestCase
         $this->assertArrayHasKey('label', $card);
         $this->assertArrayHasKey('url', $card);
     }
+
+    /** Compte global de la fenêtre glissante : un échec ancien n'est plus compté. */
+    public function testCountRecentIgnoresFailuresOutsideTheWindow(): void
+    {
+        global $DB;
+
+        $entityId = $this->createTestEntity(0, 'PHPUnit CreationFailure Fenetre');
+        $before = CreationFailure::countRecent();
+
+        CreationFailure::record('Computer', 1, $entityId, null, 'Récent.');
+        $DB->insert(CreationFailure::getTable(), [
+            'entities_id'   => $entityId,
+            'itemtype'      => 'Computer',
+            'items_id'      => 1,
+            'reason'        => 'Ancien.',
+            'date_creation' => date('Y-m-d H:i:s', strtotime('-' . (CreationFailure::RECENT_WINDOW_DAYS + 1) . ' days')),
+        ]);
+
+        $this->assertSame($before + 1, CreationFailure::countRecent());
+    }
 }
