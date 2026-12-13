@@ -193,4 +193,167 @@ class NotificationTargetAssetsignTest extends AssetsignTestCase
         $this->assertSame('', $empty->data['##assetsign.location##']);
         $this->assertSame('', $empty->data['##assetsign.user.location##']);
     }
+
+    private function addEmail(int $usersId, string $email): void
+    {
+        global $DB;
+        $DB->insert('glpi_useremails', ['users_id' => $usersId, 'email' => $email, 'is_default' => 1, 'is_dynamic' => 0]);
+    }
+
+    /** @return list<string> adresses retenues pour la cible donnee */
+    private function recipients(NotificationTargetAssetsign $target, int $targetId): array
+    {
+        $target->setEvent(\NotificationEventMailing::class);
+        $target->addSpecificTargets(['items_id' => $targetId], []);
+        return array_keys($target->getTargets());
+    }
+
+    /** Issue #143 : pendant la contre-signature, la relance va au responsable, pas au beneficiaire. */
+    public function testReminderAndExpiryGoToTheCosignerWhileTheCountersignatureIsAwaited(): void
+    {
+        $entityId = $this->createTestEntity(0, 'PHPUnit NotifTarget Cosign');
+        $assetsign = $this->createBareAssetsign($entityId, Assetsign::TYPE_HANDOVER, Assetsign::STATUS_AWAITING_COSIGNATURE);
+
+        $reminder = $this->availableUserTargets(new NotificationTargetAssetsign($entityId, 'reminder', $assetsign));
+        $this->assertArrayHasKey(NotificationTargetAssetsign::TARGET_COSIGNER, $reminder);
+        $this->assertArrayNotHasKey(NotificationTargetAssetsign::TARGET_BENEFICIARY, $reminder);
+
+        $expired = $this->availableUserTargets(new NotificationTargetAssetsign($entityId, 'expired', $assetsign));
+        $this->assertArrayHasKey(NotificationTargetAssetsign::TARGET_COSIGNER, $expired);
+        $this->assertArrayHasKey(NotificationTargetAssetsign::TARGET_TECHNICIAN, $expired);
+
+        $sent = $this->createBareAssetsign($entityId, Assetsign::TYPE_HANDOVER, Assetsign::STATUS_SENT);
+        $this->assertArrayNotHasKey(
+            NotificationTargetAssetsign::TARGET_COSIGNER,
+            $this->availableUserTargets(new NotificationTargetAssetsign($entityId, 'reminder', $sent))
+        );
+        $this->assertArrayHasKey(
+            NotificationTargetAssetsign::TARGET_COSIGNER,
+            $this->availableUserTargets(new NotificationTargetAssetsign($entityId, 'cosignature_requested', $sent))
+        );
+    }
+
+    /** Chaque cible du plugin est resolue vers l'adresse de la personne portee par la fiche. */
+    public function testEachPluginTargetIsResolvedToTheMatchingPerson(): void
+    {
+        global $DB;
+        $entityId = $this->createTestEntity(0, 'PHPUnit NotifTarget Recipients');
+        $people = [
+            'users_id'           => ['Bea', 'Beneficiaire', NotificationTargetAssetsign::TARGET_BENEFICIARY],
+            'users_id_tech'      => ['Theo', 'Technicien', NotificationTargetAssetsign::TARGET_TECHNICIAN],
+            'delegated_users_id' => ['Dina', 'Deleguee', NotificationTargetAssetsign::TARGET_DELEGATE],
+            'cosigner_users_id'  => ['Remi', 'Responsable', NotificationTargetAssetsign::TARGET_COSIGNER],
+        ];
+        $assetsign = $this->createBareAssetsign($entityId, Assetsign::TYPE_HANDOVER, Assetsign::STATUS_SIGNED);
+        $emails = [];
+        foreach ($people as $field => [$firstname, $realname]) {
+            $usersId = $this->createTestUser($firstname, $realname);
+            $emails[$field] = strtolower($firstname) . '.' . strtolower($realname) . '@example.com';
+            $this->addEmail($usersId, $emails[$field]);
+            $DB->update(Assetsign::getTable(), [$field => $usersId], ['id' => $assetsign->getID()]);
+        }
+        $assetsign->getFromDB($assetsign->getID());
+
+        foreach ($people as $field => [, , $targetId]) {
+            $target = new NotificationTargetAssetsign($entityId, 'signed', $assetsign);
+            $this->assertSame([$emails[$field]], $this->recipients($target, $targetId), $field);
+        }
+
+        $target = new NotificationTargetAssetsign($entityId, 'signed', $assetsign);
+        $target->addDataForTemplate('signed');
+        $this->assertStringContainsString('Responsable', $target->data['##assetsign.cosigner.name##']);
+        $this->assertStringContainsString('Deleguee', $target->data['##assetsign.delegate.name##']);
+    }
+
+    public function testNoRecipientWithoutUserUnknownUserOrAddress(): void
+    {
+        global $DB;
+        $entityId = $this->createTestEntity(0, 'PHPUnit NotifTarget NoRecipient');
+        $assetsign = $this->createBareAssetsign($entityId, Assetsign::TYPE_HANDOVER, Assetsign::STATUS_SIGNED, $this->createTestUser('Sans', 'Adresse'));
+        $DB->update(Assetsign::getTable(), ['users_id_tech' => 0, 'cosigner_users_id' => 999999999], ['id' => $assetsign->getID()]);
+        $assetsign->getFromDB($assetsign->getID());
+
+        $this->assertSame([], $this->recipients(new NotificationTargetAssetsign($entityId, 'signed', $assetsign), NotificationTargetAssetsign::TARGET_BENEFICIARY), 'sans e-mail');
+        $this->assertSame([], $this->recipients(new NotificationTargetAssetsign($entityId, 'signed', $assetsign), NotificationTargetAssetsign::TARGET_TECHNICIAN), 'aucun technicien');
+        $this->assertSame([], $this->recipients(new NotificationTargetAssetsign($entityId, 'signed', $assetsign), NotificationTargetAssetsign::TARGET_COSIGNER), 'utilisateur supprime');
+    }
+
+    /** @return array<string, int> */
+    private function installedNotifications(): array
+    {
+        global $DB;
+        $ids = [];
+        foreach ($DB->request(['FROM' => Notification::getTable(), 'WHERE' => ['itemtype' => Assetsign::class]]) as $row) {
+            $ids[(string) $row['event']] = (int) $row['id'];
+        }
+        return $ids;
+    }
+
+    /** @return list<int> */
+    private function targetsOf(int $notificationsId): array
+    {
+        global $DB;
+        $ids = array_map('intval', array_column(iterator_to_array($DB->request([
+            'FROM' => \NotificationTarget::getTable(), 'WHERE' => ['notifications_id' => $notificationsId],
+        ]), false), 'items_id'));
+        sort($ids);
+        return $ids;
+    }
+
+    /**
+     * Mise a jour d'une installation existante : la traduction manquante est ajoutee, l'ancienne
+     * cible native "technicien en charge" est remplacee par la cible du plugin, sans doublon.
+     */
+    public function testReinstallRepairsMissingTranslationAndLegacyTechnicianTarget(): void
+    {
+        global $DB;
+        NotificationTargetAssetsign::install();
+        $notifications = $this->installedNotifications();
+
+        $link = $DB->request(['FROM' => \Notification_NotificationTemplate::getTable(), 'WHERE' => ['notifications_id' => $notifications['new']]])->current();
+        $templatesId = (int) $link['notificationtemplates_id'];
+        $DB->delete(\NotificationTemplateTranslation::getTable(), ['notificationtemplates_id' => $templatesId, 'language' => 'de_DE']);
+        $DB->delete(\NotificationTarget::getTable(), ['notifications_id' => $notifications['signed']]);
+        $DB->insert(\NotificationTarget::getTable(), ['notifications_id' => $notifications['signed'], 'type' => Notification::USER_TYPE, 'items_id' => Notification::ITEM_TECH_IN_CHARGE]);
+
+        NotificationTargetAssetsign::install();
+        NotificationTargetAssetsign::install();
+
+        $this->assertSame($notifications, $this->installedNotifications(), 'aucune notification recreee');
+        $this->assertSame(1, countElementsInTable(\NotificationTemplateTranslation::getTable(), ['notificationtemplates_id' => $templatesId, 'language' => 'de_DE']));
+        $this->assertSame([NotificationTargetAssetsign::TARGET_TECHNICIAN], $this->targetsOf($notifications['signed']));
+    }
+
+    public function testUninstallThenInstallRecreatesEveryEventWithItsTargets(): void
+    {
+        NotificationTargetAssetsign::uninstall();
+        $this->assertSame([], $this->installedNotifications());
+        NotificationTargetAssetsign::uninstall(); // rien a supprimer : sans erreur
+
+        NotificationTargetAssetsign::install();
+        $notifications = $this->installedNotifications();
+        $this->assertEqualsCanonicalizing(array_keys((new NotificationTargetAssetsign())->getEvents()), array_keys($notifications));
+
+        $b = NotificationTargetAssetsign::TARGET_BENEFICIARY;
+        $t = NotificationTargetAssetsign::TARGET_TECHNICIAN;
+        $expected = [
+            'new'                   => [$b],
+            'signed'                => [$b, $t],
+            'expiring_soon'         => [$t],
+            'delegated'             => [NotificationTargetAssetsign::TARGET_DELEGATE],
+            'cosignature_requested' => [NotificationTargetAssetsign::TARGET_COSIGNER],
+            'draft_pending'         => [$t],
+            'loan_due'              => [$b, $t],
+        ];
+        foreach ($expected as $event => $targets) {
+            sort($targets);
+            $this->assertSame($targets, $this->targetsOf($notifications[$event]), $event);
+        }
+        global $DB;
+        $link = $DB->request(['FROM' => \Notification_NotificationTemplate::getTable(), 'WHERE' => ['notifications_id' => $notifications['new']]])->current();
+        $languages = array_column(iterator_to_array($DB->request([
+            'FROM' => \NotificationTemplateTranslation::getTable(), 'WHERE' => ['notificationtemplates_id' => $link['notificationtemplates_id']],
+        ]), false), 'language');
+        $this->assertEqualsCanonicalizing(['', 'en_GB', 'es_ES', 'de_DE', 'it_IT', 'ru_RU'], $languages, 'francais (langue par defaut) et cinq traductions');
+    }
 }
