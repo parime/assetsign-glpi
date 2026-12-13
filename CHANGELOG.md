@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Tests
+
+- Couverture des objets métier : mouvements (signature à la création avec empreinte de l'image et
+  document rattaché au matériel, onglet du matériel, formulaires, refus d'un fichier non reçu par
+  HTTP), dossiers de départ (relances selon les délais et le maximum réglés, déclencheur « date de
+  fin du compte » sans doublon, tâche automatique, signature en présence d'un témoin), indicateurs
+  RSE et cartes du tableau de bord limités aux entités actives, commandes console, campagnes
+  d'attestation (relances des seules réponses en attente, arrêt à la date limite, filtre par
+  profil), maintenance (repères de dégâts, photo locale jamais jointe), chaîne de possession
+  (colonnes, onglet soumis au droit dédié), catalogues (gabarits, points de contrôle, kits) et
+  mise à jour sur une base existante (aucun doublon, gabarits, points de préparation et colonnes
+  par défaut semés s'ils manquent, gabarits de l'ancien type « Échange » désactivés sans être
+  supprimés).
+
 ### Security
 
 - **Contrôles de sécurité communs v1.15.0** : règles Semgrep sur les exports CSV (formules

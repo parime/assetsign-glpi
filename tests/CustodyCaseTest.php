@@ -192,6 +192,9 @@ class CustodyCaseTest extends AssetsignTestCase
         yield 'signature vide' => [[], true];
         yield 'même personne des deux côtés' => [['same_person' => true], false];
         yield 'personne absente' => [['users_id_to' => 0, 'name_to' => ''], false];
+        yield 'compte inconnu' => [['users_id_to' => 999999998], false];
+        yield 'date illisible' => [['event_date' => 'pas une date'], false];
+        yield 'ticket introuvable' => [['tickets_id' => 999999997], false];
     }
 
     #[DataProvider('invalidOpenings')]
@@ -208,6 +211,54 @@ class CustodyCaseTest extends AssetsignTestCase
             $this->assertNotSame('', $e->getMessage());
         }
         $this->assertSame(0, countElementsInTable(CustodyCase::getTable(), ['itemtype' => 'Computer', 'items_id' => $computer->getID()]));
+    }
+
+    public function testMoreThanTheMaximumNumberOfPhotosIsRejected(): void
+    {
+        [$computer, , $user, $tech] = $this->seizedComputer('PC-SAISIE-PHOTOS');
+        $photos = array_fill(0, CustodyCase::MAX_PHOTOS + 1, ['path' => '/inexistant.jpg']);
+
+        try {
+            $this->openCase($computer, $user, $tech, [], $photos);
+            $this->fail('Trop de photos : la saisie aurait dû être refusée.');
+        } catch (\RuntimeException $e) {
+            $this->assertNotSame('', $e->getMessage());
+        }
+        $this->assertSame(0, countElementsInTable(CustodyCase::getTable(), ['itemtype' => 'Computer', 'items_id' => $computer->getID()]));
+    }
+
+    public function testClosureNeedsAKnownOutcomeAndStepsCannotPrecedeTheSeizure(): void
+    {
+        [$computer, , $user, $tech] = $this->seizedComputer('PC-SAISIE-ETAPES');
+        $case = $this->openCase($computer, $user, $tech);
+        $events = countElementsInTable(CustodyEvent::TABLE, ['plugin_assetsign_custodycases_id' => $case->getID()]);
+
+        foreach ([
+            fn () => $case->close(['closure' => 'inconnue', 'users_id_to' => $user], self::signature(), self::signature(2)),
+            fn () => $case->transfer([
+                'event_date'  => date('Y-m-d H:i:s', strtotime((string) $case->fields['date_seized']) - 86400),
+                'users_id_to' => $user,
+            ], self::signature(), self::signature(2)),
+        ] as $step) {
+            try {
+                $step();
+                $this->fail('Étape invalide acceptée.');
+            } catch (\RuntimeException $e) {
+                $this->assertNotSame('', $e->getMessage());
+            }
+        }
+
+        $case->getFromDB($case->getID());
+        $this->assertSame(CustodyCase::STATUS_OPEN, (int) $case->fields['status']);
+        $this->assertSame($events, countElementsInTable(CustodyEvent::TABLE, ['plugin_assetsign_custodycases_id' => $case->getID()]));
+    }
+
+    public function testATypedNameIsAcceptedForAnExternalPerson(): void
+    {
+        $this->assertSame([0, 'Enquêteur fictif'], CustodyCase::resolvePerson(0, '  Enquêteur fictif  ', 'manquant'));
+        $this->assertSame(255, mb_strlen(CustodyCase::resolvePerson(0, str_repeat('é', 300), 'manquant')[1]));
+        $this->assertSame(date('Y-m-d H:i'), substr(CustodyCase::normalizeDate(''), 0, 16), 'Sans date : maintenant.');
+        $this->assertSame('2026-01-02 03:04:00', CustodyCase::normalizeDate('2026-01-02T03:04'));
     }
 
     public function testSignedFieldsAreNeverRewrittenAndTheCaseCannotBeDeleted(): void
