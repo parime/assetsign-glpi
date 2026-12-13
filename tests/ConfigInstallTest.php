@@ -1,0 +1,154 @@
+<?php
+
+/**
+ * -------------------------------------------------------------------------
+ * AssetSign for GLPI
+ * Copyright (C) 2026 Vincent GUILLOTTE
+ * https://github.com/parime/assetsign-glpi
+ * -------------------------------------------------------------------------
+ * LICENSE
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version. See LICENSE for the full text.
+ * -------------------------------------------------------------------------
+ */
+
+namespace GlpiPlugin\Assetsign\Tests;
+
+use GlpiPlugin\Assetsign\Config;
+use Migration;
+
+/**
+ * Installation et mises à jour de la table de configuration : une installation neuve sème la
+ * configuration de l'entité racine, et une base restée au tout premier schéma retrouve, après
+ * mise à jour, exactement les colonnes d'une installation neuve, sans perdre ses réglages.
+ *
+ * Les modifications de schéma valident implicitement la transaction du test : la vraie table est
+ * mise de côté (renommée) pendant le test, puis remise en place quoi qu'il arrive.
+ */
+final class ConfigInstallTest extends AssetsignTestCase
+{
+   private const ASIDE = 'glpi_plugin_assetsign_configs_phpunit';
+
+   /** Colonnes de la première version : toutes les autres sont ajoutées par les migrations. */
+   private const FIRST_SCHEMA = [
+       'id', 'entities_id', 'is_recursive', 'sender_name', 'sender_email', 'logo_documents_id',
+       'default_provider', 'provider_config', 'reminder_delays', 'max_reminders', 'link_validity_days',
+       'signature_required', 'sign_on_assignment', 'sign_on_reassignment', 'sign_on_return',
+       'managed_itemtypes', 'date_creation', 'date_mod',
+   ];
+
+   /**
+    * Exécute $scenario avec la vraie table de configuration mise de côté.
+    *
+    * @param callable(Migration, array<string, array<string, mixed>>): void $scenario reçoit les colonnes de la vraie table
+    */
+   private function withRealTableAside(callable $scenario): void {
+       global $DB;
+
+       $table = Config::getTable();
+       $this->assertFalse($DB->tableExists(self::ASIDE), 'table ' . self::ASIDE . ' restée d\'un test interrompu : à supprimer');
+       $columns = $DB->listFields($table, false);
+       $DB->commit();
+       $migration = new Migration('phpunit');
+       try {
+           $migration->renameTable($table, self::ASIDE);
+           // Cache des tables et colonnes de GLPI : périmé après chaque modification de schéma.
+           $DB->clearSchemaCache();
+           $scenario($migration, $columns);
+       } finally {
+           $DB->clearSchemaCache();
+           $migration->dropTable($table);
+           $DB->clearSchemaCache();
+           $migration->renameTable(self::ASIDE, $table);
+           $DB->clearSchemaCache();
+           $DB->beginTransaction();
+           $this->assertTrue($DB->tableExists($table), 'vraie table remise en place');
+       }
+   }
+
+   /**
+    * @param array<string, array<string, mixed>> $columns
+    * @return array<string, string> nom => type, nullabilité et valeur par défaut
+    */
+   private static function describe(array $columns): array {
+       $described = [];
+       foreach ($columns as $name => $info) {
+           // Signe des entiers et longueur des chaînes ignorés : les migrations ajoutent des `int`
+           // signés et des `varchar(255)` là où la création écrit `int unsigned` et `varchar(7)`,
+           // sans effet sur les valeurs que le plugin enregistre.
+           $type = (string) preg_replace('/^(tinyint|smallint|int|bigint)(\(\d+\))?( unsigned)?$/', '$1', strtolower((string) $info['Type']));
+           $type = (string) preg_replace('/^varchar\(\d+\)$/', 'varchar', $type);
+           $described[$name] = $type . ' ' . $info['Null'] . ' ' . var_export($info['Default'], true);
+       }
+       ksort($described);
+       return $described;
+   }
+
+   public function testWithoutTableTheDefaultsAreUsedAndAFreshInstallSeedsTheRootEntity(): void {
+       global $DB;
+
+       $this->withRealTableAside(function (Migration $migration, array $columns) use ($DB): void {
+           $table = Config::getTable();
+
+           // Plugin pas encore installé : réglages par défaut en mémoire, pour l'entité demandée.
+           $config = Config::getForEntity(42);
+           $this->assertSame(42, $config->fields['entities_id']);
+           $this->assertSame(30, (int) $config->fields['link_validity_days']);
+           $this->assertNotEmpty($config->fields['managed_itemtypes']);
+
+           Config::install($migration);
+           $DB->clearSchemaCache();
+
+           $this->assertSame(self::describe($columns), self::describe($DB->listFields($table, false)));
+           $rows = iterator_to_array($DB->request(['FROM' => $table]), false);
+           $this->assertCount(1, $rows, 'une seule ligne : celle de l\'entité racine');
+           $this->assertSame(0, (int) $rows[0]['entities_id']);
+           $this->assertSame(1, (int) $rows[0]['is_recursive'], 'héritée par toutes les entités');
+           $this->assertSame(1, (int) $rows[0]['signature_required']);
+           $this->assertSame($config->fields['managed_itemtypes'], $rows[0]['managed_itemtypes'], 'mêmes types gérés que les valeurs par défaut');
+           $this->assertSame($config->fields['handover_states'], $rows[0]['handover_states']);
+
+           Config::install($migration);
+           $this->assertSame(1, countElementsInTable($table), 'réinstallation sans doublon');
+       });
+   }
+
+   public function testFirstSchemaIsUpgradedToTheFreshInstallSchemaWithoutLosingSettings(): void {
+       global $DB;
+
+       $this->withRealTableAside(function (Migration $migration, array $columns) use ($DB): void {
+           $table = Config::getTable();
+           Config::install($migration);
+           $DB->update($table, ['sender_name' => 'PHPUnit Service informatique', 'link_validity_days' => 12], ['entities_id' => 0]);
+
+           // Retour au schéma de la première version, avec la colonne retirée depuis.
+           foreach (array_keys($DB->listFields($table, false)) as $column) {
+               if (!in_array($column, self::FIRST_SCHEMA, true)) {
+                   $migration->dropField($table, $column);
+               }
+           }
+           $migration->addField($table, 'default_plugin_assetsign_templates_id', 'fkey');
+           $migration->migrationOneTable($table);
+           $DB->clearSchemaCache();
+           $this->assertFalse($DB->fieldExists($table, 'wipe_requirement', false));
+
+           Config::install($migration);
+           Config::install($migration);
+
+           $this->assertSame(
+               self::describe($columns),
+               self::describe($DB->listFields($table, false)),
+               'après mise à jour, mêmes colonnes (type, valeur par défaut) qu\'une installation neuve'
+           );
+           $row = $DB->request(['FROM' => $table, 'WHERE' => ['entities_id' => 0]])->current();
+           $this->assertSame('PHPUnit Service informatique', $row['sender_name'], 'réglage existant conservé');
+           $this->assertSame(12, (int) $row['link_validity_days']);
+           $this->assertSame(1, (int) $row['confirm_before_sending'], 'nouveau réglage : valeur par défaut documentée');
+           $this->assertSame('[3,4]', $row['wipe_required_types']);
+           $this->assertSame(-1, (int) $row['handed_items_state']);
+       });
+   }
+}
