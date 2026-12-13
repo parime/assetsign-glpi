@@ -111,7 +111,10 @@ class DashboardIndicatorsTest extends AssetsignTestCase
 
         $summary = CsrIndicators::collect();
 
-        $this->assertSame(['don' => 1, 'vente' => 1, 'destruction' => 0], $summary['end_of_life']);
+        $endOfLife = $summary['end_of_life'];
+        $this->assertSame(1, $endOfLife['don']);
+        $this->assertSame(1, $endOfLife['vente']);
+        $this->assertSame(0, $endOfLife['destruction'], 'Destruction signée il y a deux ans : hors des 12 derniers mois.');
         $this->assertSame(100, $summary['second_life_rate'], 'Un don et une vente, aucune destruction sur 12 mois.');
         $this->assertSame(100, CsrIndicators::secondLifeCard()['number']);
         $this->assertSame(0, CsrIndicators::avoidedCard()['number']);
