@@ -23,6 +23,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   refus est expliqué à l'enregistrement de l'adresse du webhook. GLPI 12 n'a plus cette liste
   (contextes `GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS`, déjà pris en charge).
 
+### Changed
+
+- Tests : couverture de la configuration. Installation neuve (configuration de l'entité racine
+  semée) et mise à jour d'une base restée au premier schéma : mêmes colonnes et valeurs par défaut
+  qu'une installation neuve, réglages existants conservés. Onglet de l'entité réservé au droit de
+  configuration, logos refusés (envoi en échec, fichier non reçu par le formulaire, dimensions),
+  logo imposé par l'entité parente la plus proche, types d'actifs personnalisés actifs seulement.
+  Import et export : fichiers malformés refusés (liste, version, exclusions, statuts, gabarits,
+  logo vide ou trop lourd), fichier lu seulement s'il vient d'un envoi, nom de fichier d'export
+  sans caractère spécial, logo exporté seulement s'il s'agit d'une image, gabarit modifié mis à jour
+  seulement avec le droit de modification.
+
 ## [2.33.1] - 2026-12-12
 
 - Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).

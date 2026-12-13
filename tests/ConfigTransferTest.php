@@ -197,6 +197,19 @@ class ConfigTransferTest extends AssetsignTestCase
             'logo PHP'                 => [(string) json_encode($base + ['logo' => ['mime_type' => 'image/png', 'data' => base64_encode('<?php echo 1; ?>')]])],
             'logo type annoncé faux'   => [(string) json_encode($base + ['logo' => ['mime_type' => 'image/png', 'data' => self::GIF_1X1]])],
             'logo base64 invalide'     => [(string) json_encode($base + ['logo' => ['mime_type' => 'image/png', 'data' => '***']])],
+            'liste JSON'               => ['[1, 2]'],
+            'version trop longue'      => [(string) json_encode($base + ['plugin_version' => str_repeat('9', 33)])],
+            'exclusions non textuelles' => [(string) json_encode($base + ['excluded' => [1]])],
+            'réglages en liste'        => [(string) json_encode($base + ['config' => [1, 2]])],
+            'statut par identifiant'   => [$with(['return_returned_state' => 5])],
+            'statut remis inconnu'     => [$with(['handed_items_state' => 5])],
+            'type de passeport inconnu' => [$with(['passport_visible_types' => [999]])],
+            'type d\'effacement inconnu' => [$with(['wipe_required_types' => [99]])],
+            'gabarits hors liste'      => [(string) json_encode($base + ['templates' => ['a' => ['type' => 0, 'name' => 'x']]])],
+            'gabarit sans nom'         => [(string) json_encode($base + ['templates' => [['type' => 0, 'name' => '  ']]])],
+            'gabarit contenu non texte' => [(string) json_encode($base + ['templates' => [['type' => 0, 'name' => 'x', 'content' => 12]]])],
+            'logo trop lourd'          => [(string) json_encode($base + ['logo' => ['data' => str_repeat('A', (int) ceil(ConfigTransfer::LOGO_MAX_BYTES * 4 / 3) + 8)]])],
+            'logo vide'                => [(string) json_encode($base + ['logo' => ['data' => '']])],
         ];
     }
 
@@ -315,6 +328,120 @@ class ConfigTransferTest extends AssetsignTestCase
         $this->assertNotNull($pending);
         $this->assertSame(0, $pending['entities_id']);
         $this->assertNull(ConfigTransfer::takePending($token));
+    }
+
+    public function testLogoBeyondTheMaximumDimensionsIsRefused(): void
+    {
+        $image = imagecreatetruecolor(Config::LOGO_MAX_PIXELS + 1, 1);
+        ob_start();
+        imagepng($image);
+        $png = (string) ob_get_clean();
+
+        $this->expectException(InvalidArgumentException::class);
+        ConfigTransfer::checkLogoBytes($png);
+    }
+
+    public function testExportFilenameKeepsOnlySafeCharacters(): void
+    {
+        $entityId = $this->createTestEntity(0, 'PHPUnit Siège / Lyon');
+        $filename = ConfigTransfer::getExportFilename($entityId);
+
+        $this->assertMatchesRegularExpression('/^assetsign-config-[A-Za-z0-9_-]+-\d{8}\.json$/', $filename);
+        $this->assertStringContainsString('_Lyon-' . date('Ymd'), $filename);
+    }
+
+    public function testOnlyAFileReceivedByUploadIsRead(): void
+    {
+        $local = tempnam(sys_get_temp_dir(), 'cfg');
+        file_put_contents($local, $this->file([]));
+        try {
+            foreach ([
+                ['error' => UPLOAD_ERR_NO_FILE],
+                ['error' => UPLOAD_ERR_INI_SIZE, 'tmp_name' => $local],
+                ['error' => UPLOAD_ERR_OK, 'tmp_name' => $local],
+            ] as $file) {
+                try {
+                    ConfigTransfer::readUpload($file);
+                    $this->fail('Fichier lu sans envoi HTTP : ' . json_encode($file));
+                } catch (InvalidArgumentException) {
+                    $this->addToAssertionCount(1);
+                }
+            }
+        } finally {
+            unlink($local);
+        }
+    }
+
+    public function testEntityChoicesAreTheActiveEntitiesSortedByName(): void
+    {
+        $zulu = $this->createTestEntity(0, 'PHPUnit Zulu');
+        $alpha = $this->createTestEntity(0, 'PHPUnit Alpha');
+        $saved = $_SESSION['glpiactiveentities'] ?? null;
+        $_SESSION['glpiactiveentities'] = [$zulu, $alpha];
+        try {
+            $choices = ConfigTransfer::getEntityChoices();
+        } finally {
+            $_SESSION['glpiactiveentities'] = $saved;
+        }
+
+        $this->assertSame([$alpha, $zulu], array_keys($choices));
+        $this->assertStringContainsString('PHPUnit Alpha', $choices[$alpha]);
+    }
+
+    public function testExportCarriesTheLogoImageOnlyWhenItIsAValidImage(): void
+    {
+        $entityId = $this->createTestEntity(0, 'PHPUnit Transfert export logo');
+        $documents = [];
+        try {
+            foreach (['png' => (string) base64_decode(self::PNG_1X1), 'txt' => 'pas une image'] as $extension => $bytes) {
+                $tmpName = 'assetsign_phpunit_' . bin2hex(random_bytes(8)) . '.' . $extension;
+                file_put_contents(GLPI_TMP_DIR . '/' . $tmpName, $bytes);
+                $documents[$extension] = Config::addLogoDocument($tmpName, $entityId);
+                $this->assertGreaterThan(0, $documents[$extension]);
+            }
+
+            Config::upsertForEntity($entityId, ['logo_documents_id' => $documents['png']]);
+            $export = ConfigTransfer::export($entityId, false, true);
+            $this->assertSame(['mime_type' => 'image/png', 'data' => base64_encode((string) base64_decode(self::PNG_1X1))], $export['logo']);
+            $this->assertNull(ConfigTransfer::export($entityId, false, false)['logo'], 'logo non demandé');
+
+            Config::upsertForEntity($entityId, ['logo_documents_id' => $documents['txt']]);
+            $this->assertNull(ConfigTransfer::export($entityId, false, true)['logo'], 'document qui n\'est pas une image : jamais exporté');
+        } finally {
+            foreach ($documents as $documentsId) {
+                $document = new \Document();
+                if ($document->getFromDB($documentsId) && is_file(GLPI_DOC_DIR . '/' . $document->fields['filepath'])) {
+                    unlink(GLPI_DOC_DIR . '/' . $document->fields['filepath']);
+                }
+            }
+        }
+    }
+
+    public function testChangedTemplateIsUpdatedAndNeedsTheUpdateRight(): void
+    {
+        $target = $this->createTestEntity(0, 'PHPUnit Transfert maj gabarit');
+        $payload = static fn (string $content): array => ConfigTransfer::parse((string) json_encode([
+            'format_version' => 1,
+            'plugin'         => 'assetsign',
+            'templates'      => [['type' => Assetsign::TYPE_RETURN, 'name' => 'Gabarit fictif maj', 'content' => $content]],
+        ]));
+        $options = ['logo' => false, 'templates' => true];
+        ConfigTransfer::apply($payload('<p>Version 1</p>'), $target, $options);
+
+        $plan = ConfigTransfer::plan($payload('<p>Version 2</p>'), $target, $options);
+        $this->assertSame('update', $plan['templates'][0]['action']);
+        $this->assertSame(['content'], $plan['templates'][0]['changed']);
+
+        $saved = $_SESSION['glpiactiveprofile'][Template::$rightname] ?? 0;
+        $_SESSION['glpiactiveprofile'][Template::$rightname] = READ | CREATE;
+        try {
+            $this->assertSame('denied', ConfigTransfer::plan($payload('<p>Version 2</p>'), $target, $options)['templates'][0]['action']);
+        } finally {
+            $_SESSION['glpiactiveprofile'][Template::$rightname] = $saved;
+        }
+
+        $this->assertSame(1, ConfigTransfer::apply($payload('<p>Version 2</p>'), $target, $options)['templates']);
+        $this->assertSame('<p>Version 2</p>', Template::getDefaultFor(Assetsign::TYPE_RETURN, $target)?->fields['content']);
     }
 
     /** @param array<string, mixed> $config */
