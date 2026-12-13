@@ -31,8 +31,8 @@ use GlpiPlugin\Assetsign\Config;
  *   vers une adresse interne apres le controle, ou emmener le corps de la requete ailleurs).
  * - Schemas http et https seulement.
  * - Liste des adresses autorisees cote serveur de GLPI 11 (GLPI_SERVERSIDE_URL_ALLOWLIST,
- *   Toolbox::isUrlSafe()) respectee, comme pour les webhooks du cœur : par defaut, une adresse
- *   avec un port explicite ou des identifiants est refusee.
+ *   Toolbox::isUrlSafe()) respectee, comme pour les webhooks du cœur (protocole
+ *   et hote ; le port n'est pas controle, pour ne pas couper les webhooks existants).
  * - Adresses internes refusees (boucle locale, reseaux prives, lien local dont les metadonnees
  *   cloud 169.254.169.254, adresses reservees) : le nom est resolu, chaque adresse obtenue est
  *   controlee, et la connexion est epinglee sur l'adresse controlee (pas de second DNS qui
@@ -66,15 +66,6 @@ final class Http
 
     /** En-tetes jamais envoyes hors de GLPI. */
    private const FORBIDDEN_HEADER_PATTERN = '/^(session-token|app-token|x-glpi-.*|cookie)$/i';
-
-    /**
-     * Tests seulement (fixe par reflexion) : liste d'autorisation remplacant la constante du cœur,
-     * pour joindre le petit serveur local des tests (port explicite, refuse par la liste par
-     * defaut). Jamais modifiable par une saisie ; null en fonctionnement normal.
-     *
-     * @var list<string>|null
-     */
-   private static ?array $testAllowlist = null; // @phpstan-ignore property.unusedType (affectee par reflexion, tests seulement)
 
     /**
      * Les administrateurs ont-ils autorise les adresses internes (page de configuration) ?
@@ -303,7 +294,7 @@ final class Http
                self::CONTEXT
            ),
            self::ERROR_REDIRECT     => __('Le serveur a répondu par une redirection, qui n\'est jamais suivie : indiquez l\'adresse finale.', 'assetsign'),
-           self::ERROR_ALLOWLIST    => __('GLPI refuse cette adresse : elle ne figure pas dans la liste des adresses autorisées côté serveur (constante GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php). Par défaut, une adresse avec un port explicite ou des identifiants est refusée.', 'assetsign'),
+           self::ERROR_ALLOWLIST    => __('GLPI refuse cette adresse : son protocole ou son hôte ne figure pas dans la liste des adresses autorisées côté serveur (constante GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php).', 'assetsign'),
            default                  => __('Adresse invalide.', 'assetsign'),
        };
    }
@@ -321,20 +312,31 @@ final class Http
     /**
      * Liste des adresses autorisees cote serveur de GLPI 11 (constante GLPI_SERVERSIDE_URL_ALLOWLIST,
      * appliquee par le cœur aux webhooks, flux RSS et calendriers externes) : une adresse qu'elle
-     * refuse n'est jamais appelee, EN PLUS du controle des adresses internes. GLPI 12 a retire
-     * Toolbox::isUrlSafe() et la constante (remplacees par les contextes autorises a joindre un
-     * reseau prive, appliques par Glpi\Toolbox\HttpClient) : rien a controler ici.
+     * refuse n'est jamais appelee, EN PLUS du controle des adresses internes. Le controle porte sur
+     * le protocole, l'hote, le chemin et la requete : l'adresse est reconstruite sans port ni
+     * identifiants (la liste par defaut du cœur refuse tout port explicite, ce qui couperait les
+     * webhooks deja configures sur un port) ; l'appel utilise toujours l'adresse complete. GLPI 12
+     * a retire Toolbox::isUrlSafe() et la constante (remplacees par les contextes autorises a
+     * joindre un reseau prive, appliques par Glpi\Toolbox\HttpClient) : rien a controler ici.
+     *
+     * @param list<string>|null $allowlist null : liste de GLPI (constante)
      */
-   public static function isAllowedByGlpi(string $url): bool {
+   public static function isAllowedByGlpi(string $url, ?array $allowlist = null): bool {
        // @phpstan-ignore function.alreadyNarrowedType (toujours vrai en GLPI 11, faux en GLPI 12)
       if (!method_exists(\Toolbox::class, 'isUrlSafe')) {
           return true;
       }
-       $url = trim($url);
-      if (self::$testAllowlist !== null) {
-          return \Toolbox::isUrlSafe($url, self::$testAllowlist);
+       $parts = parse_url(trim($url));
+      if (!is_array($parts) || !isset($parts['scheme'], $parts['host']) || $parts['host'] === '') {
+          return false;
       }
-       return \Toolbox::isUrlSafe($url);
+       $normalized = strtolower($parts['scheme']) . '://' . $parts['host']
+           . ($parts['path'] ?? '')
+           . (isset($parts['query']) ? '?' . $parts['query'] : '');
+      if ($allowlist !== null) {
+          return \Toolbox::isUrlSafe($normalized, $allowlist);
+      }
+       return \Toolbox::isUrlSafe($normalized);
    }
 
     /**
