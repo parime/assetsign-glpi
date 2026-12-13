@@ -23,6 +23,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   refus est expliqué à l'enregistrement de l'adresse du webhook. GLPI 12 n'a plus cette liste
   (contextes `GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS`, déjà pris en charge).
 
+### Changed
+
+- Tests : couverture des notifications (attestations de détention et chartes, dossiers de départ,
+  fiches) : destinataires retenus pour chaque cible du plugin (personne qui atteste, auteur de la
+  campagne, personne qui part, technicien, délégué, responsable), aucun destinataire sans adresse
+  ni pour un utilisateur supprimé, balises des modèles, et installation, réparation (traduction
+  manquante, ancienne cible « technicien en charge ») et désinstallation des notifications.
+
 ## [2.33.1] - 2026-12-12
 
 - Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).
