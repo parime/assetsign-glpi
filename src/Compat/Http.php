@@ -74,7 +74,7 @@ final class Http
      *
      * @var list<string>|null
      */
-   private static ?array $testAllowlist = null;
+   private static ?array $testAllowlist = null; // @phpstan-ignore property.unusedType (affectee par reflexion, tests seulement)
 
     /**
      * Les administrateurs ont-ils autorise les adresses internes (page de configuration) ?
@@ -326,6 +326,7 @@ final class Http
      * reseau prive, appliques par Glpi\Toolbox\HttpClient) : rien a controler ici.
      */
    public static function isAllowedByGlpi(string $url): bool {
+       // @phpstan-ignore function.alreadyNarrowedType (toujours vrai en GLPI 11, faux en GLPI 12)
       if (!method_exists(\Toolbox::class, 'isUrlSafe')) {
           return true;
       }

@@ -13,3 +13,6 @@ parameters:
           path: src/Compat/GlpiVersion.php
         - message: '#Toolbox::(getURLContent|getGuzzleClient|isUrlSafe)\(\)#'
           path: src/Compat/Http.php
+        # Toolbox::isUrlSafe() n'existe plus en GLPI 12 : le test method_exists() y est toujours faux.
+        - identifier: function.impossibleType
+          path: src/Compat/Http.php
