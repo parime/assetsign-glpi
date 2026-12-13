@@ -17,6 +17,7 @@
 
 namespace GlpiPlugin\Assetsign\Tests;
 
+use GlpiPlugin\Assetsign\Api\WipeAttestationFormController;
 use GlpiPlugin\Assetsign\Assetsign;
 use GlpiPlugin\Assetsign\Config;
 use GlpiPlugin\Assetsign\ConfigTransfer;
@@ -332,6 +333,72 @@ class WipeAttestationTest extends AssetsignTestCase
        $html = (new \GlpiPlugin\Assetsign\Pdf\WipeAttestationPdfBuilder())->renderHtml($attestation);
        $this->assertStringContainsString('doc-header', $html);
        $this->assertStringContainsString('Enregistrement fictif', $html);
+   }
+
+   /**
+    * Formulaire d'attestation : le contrôleur transmet la saisie postée (supports cochés, autre
+    * support, outil, commentaire) et la signature du technicien ; un matériel inconnu ou hors liste
+    * blanche est refusé avant toute écriture.
+    */
+   public function testFormControllerCreatesTheAttestationFromThePostedFields(): void {
+       $entity = $this->createTestEntity(0, 'PHPUnit Effacement controleur');
+       $computer = $this->computerWithDrive($entity, 'PC-EFFACEMENT-CTRL');
+       $media = array_column(WipeAttestation::getInventoryMedia($computer), 'key');
+
+       $attestation = (new WipeAttestationFormController())->create([
+           'itemtype'             => 'Computer',
+           'items_id'             => (string) $computer->getID(),
+           'date_wipe'            => date('Y-m-d H:i:s', time() - 120),
+           'method'               => WipeAttestation::METHOD_CRYPTO_ERASE,
+           'nist_level'           => WipeAttestation::LEVEL_PURGE,
+           'verification_result'  => (string) WipeAttestation::RESULT_VERIFIED,
+           'tool'                 => 'Outil-Fictif 4.2',
+           'comment'              => 'Effacement fictif contrôlé',
+           'media'                => $media,
+           'media_other'          => 'Cle USB fictive KEY-0002',
+           'technician_signature' => self::signature(),
+       ]);
+
+       $attestation->getFromDB($attestation->getID());
+       $this->assertSame('Computer', $attestation->fields['itemtype']);
+       $this->assertSame($computer->getID(), (int) $attestation->fields['items_id']);
+       $this->assertSame('Outil-Fictif 4.2', $attestation->fields['tool']);
+       $this->assertSame(WipeAttestation::RESULT_VERIFIED, (int) $attestation->fields['verification_result']);
+       $this->assertSame([self::SERIAL, ''], array_column($attestation->getMedia(), 'serial'));
+       $this->assertSame(64, strlen((string) $attestation->fields['pdf_hash']));
+   }
+
+   public function testFormControllerRefusesAnUnknownItemOrANonManagedType(): void {
+       $controller = new WipeAttestationFormController();
+       try {
+           $controller->create(['itemtype' => 'Computer', 'items_id' => '999999999', 'technician_signature' => self::signature()]);
+           $this->fail('Matériel inconnu refusé attendu.');
+       } catch (\InvalidArgumentException) {
+           $this->addToAssertionCount(1);
+       }
+
+       $this->expectException(\InvalidArgumentException::class);
+       $controller->create(['itemtype' => 'User', 'items_id' => '2', 'technician_signature' => self::signature()]);
+   }
+
+   /** @return iterable<string, array{0: array<string, mixed>}> */
+   public static function refusedWipeDetails(): iterable {
+       yield 'résultat de vérification inconnu' => [['verification_result' => 42]];
+       yield 'date illisible' => [['date_wipe' => 'pas une date']];
+   }
+
+   #[DataProvider('refusedWipeDetails')]
+   public function testUnknownResultOrUnreadableDateIsRejected(array $override): void {
+       $entity = $this->createTestEntity(0, 'PHPUnit Effacement saisie refusee');
+       $computer = $this->computerWithDrive($entity, 'PC-EFFACEMENT-REFUS');
+
+       try {
+           $this->createAttestation($computer, $override);
+           $this->fail('Saisie refusée attendue.');
+       } catch (\RuntimeException) {
+           $this->addToAssertionCount(1);
+       }
+       $this->assertSame(0, countElementsInTable(WipeAttestation::getTable(), ['itemtype' => 'Computer', 'items_id' => $computer->getID()]));
    }
 
    public function testFormPageRendersWithoutErrors(): void {

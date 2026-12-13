@@ -184,4 +184,31 @@ class TokenTest extends AssetsignTestCase
         $expectedDay = date('Y-m-d', time() + 15 * DAY_TIMESTAMP);
         $this->assertStringStartsWith($expectedDay, $expiry);
     }
+
+    /**
+     * Tâche de purge : seuls les jetons invalides de plus de CLEANUP_RETENTION_DAYS jours sont
+     * supprimés ; un jeton encore valide, même ancien, et un jeton invalidé récemment restent.
+     */
+    public function testCleanupCronPurgesOnlyOldInvalidTokens(): void
+    {
+        global $DB;
+
+        $entityId = $this->createTestEntity(0, 'PHPUnit Token Purge');
+        $assetsign = $this->createBareAssetsign($entityId);
+        $old = date('Y-m-d H:i:s', strtotime('-' . (Token::CLEANUP_RETENTION_DAYS + 1) . ' days'));
+        $ids = [];
+        foreach (['ancien-invalide' => [0, $old], 'ancien-valide' => [1, $old], 'recent-invalide' => [0, date('Y-m-d H:i:s')]] as $label => [$valid, $created]) {
+            Token::createForAssetsign($assetsign, 30);
+            $ids[$label] = (int) $DB->request(['SELECT' => 'id', 'FROM' => Token::getTable(), 'ORDER' => 'id DESC', 'LIMIT' => 1])->current()['id'];
+            $DB->update(Token::getTable(), ['is_valid' => $valid, 'date_creation' => $created], ['id' => $ids[$label]]);
+        }
+
+        $task = new \CronTask();
+        $this->assertSame(1, Token::cronAssetsignCleanupTokens($task));
+
+        $this->assertSame(0, countElementsInTable(Token::getTable(), ['id' => $ids['ancien-invalide']]));
+        $this->assertSame(1, countElementsInTable(Token::getTable(), ['id' => $ids['ancien-valide']]));
+        $this->assertSame(1, countElementsInTable(Token::getTable(), ['id' => $ids['recent-invalide']]));
+        $this->assertArrayHasKey('description', Token::cronInfo('AssetsignCleanupTokens'));
+    }
 }

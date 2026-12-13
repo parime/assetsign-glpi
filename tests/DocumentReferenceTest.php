@@ -192,4 +192,89 @@ final class DocumentReferenceTest extends AssetsignTestCase
        ]);
        $this->assertCount(1, $history);
    }
+
+   /**
+    * Une référence déjà émise n'est jamais redonnée, même si sa fiche a été purgée et que le
+    * prochain numéro a été abaissé : le registre la garde, le numéro suivant est pris.
+    */
+   public function testAReferenceOfAPurgedSheetIsNeverReused(): void {
+       global $DB;
+
+       $entityId = $this->createTestEntity(0, 'PHPUnit Reference Purge');
+       $this->configureReference($entityId, 'P{seq}', '');
+       $first = $this->createBareAssetsign($entityId);
+       $this->assertSame('P000001', $first->fields['reference']);
+       $DB->delete(Assetsign::getTable(), ['id' => $first->getID()]);
+
+       DocumentReference::setNextNumber($entityId, 0, 1);
+       $second = $this->createBareAssetsign($entityId);
+
+       $this->assertSame('P000002', $second->fields['reference']);
+       $this->assertSame($first->getID(), (int) DocumentReference::findInRegistry('P000001')['plugin_assetsign_assetsigns_id']);
+       $this->assertSame(3, DocumentReference::peekNextNumber($entityId, 0));
+   }
+
+   /**
+    * Réinstallation : l'archive laissée par la désinstallation est relue (compteurs remontés,
+    * jamais abaissés ; références du registre rajoutées sans doublon), puis supprimée.
+    */
+   public function testInstallRestoresTheArchiveLeftByTheUninstallation(): void {
+       $raised = $this->createTestEntity(0, 'PHPUnit Reference Restauration haute');
+       $kept = $this->createTestEntity(0, 'PHPUnit Reference Restauration gardee');
+       $fresh = $this->createTestEntity(0, 'PHPUnit Reference Restauration neuve');
+       DocumentReference::setNextNumber($raised, 0, 3);
+       DocumentReference::setNextNumber($kept, 0, 40);
+       $this->configureReference($kept, 'K{seq}', '');
+       $existing = (string) $this->createBareAssetsign($kept)->fields['reference'];
+
+       $path = DocumentReference::getArchivePath();
+       $this->assertFileDoesNotExist($path, 'Aucune archive ne doit trainer sur l\'instance de test.');
+       @mkdir(dirname($path), 0700, true);
+       file_put_contents($path, json_encode([
+           'counters' => [
+               ['entities_id' => $raised, 'period' => 0, 'next_number' => 25],
+               ['entities_id' => $kept, 'period' => 0, 'next_number' => 7],
+               ['entities_id' => $fresh, 'period' => 2026, 'next_number' => 12],
+           ],
+           'registry' => [
+               ['reference' => 'RESTAURE-FICTIF-0001', 'entities_id' => $fresh, 'plugin_assetsign_assetsigns_id' => 424242, 'itemtype' => 'Computer', 'items_id' => 5, 'date_creation' => '2026-01-15 10:00:00'],
+               ['reference' => $existing, 'entities_id' => $kept, 'plugin_assetsign_assetsigns_id' => 1, 'itemtype' => 'Computer', 'items_id' => 1],
+               ['reference' => ''],
+               'pas un tableau',
+           ],
+       ]));
+
+      try {
+          ob_start();
+          DocumentReference::install(new \Migration('phpunit'));
+          ob_end_clean();
+
+          $this->assertFileDoesNotExist($path, 'Archive supprimée une fois relue.');
+          $this->assertSame(25, DocumentReference::peekNextNumber($raised, 0), 'Compteur remonté au numéro archivé.');
+          $this->assertSame(41, DocumentReference::peekNextNumber($kept, 0), 'Un compteur plus avancé n\'est jamais abaissé.');
+          $this->assertSame(12, DocumentReference::peekNextNumber($fresh, 2026), 'Compteur absent recréé.');
+          $this->assertSame(424242, (int) DocumentReference::findInRegistry('RESTAURE-FICTIF-0001')['plugin_assetsign_assetsigns_id']);
+          $this->assertSame(1, countElementsInTable('glpi_plugin_assetsign_documentreferences', ['reference' => $existing]), 'Aucun doublon dans le registre.');
+      } finally {
+          @unlink($path);
+      }
+   }
+
+   public function testAnUnreadableArchiveIsKeptAsIs(): void {
+       $path = DocumentReference::getArchivePath();
+       $this->assertFileDoesNotExist($path, 'Aucune archive ne doit trainer sur l\'instance de test.');
+       @mkdir(dirname($path), 0700, true);
+       file_put_contents($path, '{illisible');
+
+      try {
+          ob_start();
+          DocumentReference::install(new \Migration('phpunit'));
+          ob_end_clean();
+
+          $this->assertFileExists($path, 'Archive illisible conservée pour une reprise manuelle.');
+          $this->assertSame('{illisible', file_get_contents($path));
+      } finally {
+          @unlink($path);
+      }
+   }
 }

@@ -359,6 +359,115 @@ class CustodyCaseTest extends AssetsignTestCase
         $this->assertStringContainsString($photos[0]['sha256'], $this->pdfText((int) $case->fields['documents_id']));
     }
 
+    /**
+     * Étapes postées par le formulaire : seuls les champs attendus de chaque étape sont lus (un champ
+     * ajouté au formulaire, comme le statut ou le détenteur, est ignoré ; une valeur non scalaire
+     * aussi).
+     */
+    public function testFormControllerRecordsTransferAndClosureFromTheExpectedFieldsOnly(): void
+    {
+        [$computer, , $user, $tech] = $this->seizedComputer('PC-SAISIE-CTRL');
+        $investigator = $this->createTestUser('Alex', 'Enqueteurctrl');
+        $case = $this->openCase($computer, $user, $tech);
+        $controller = new CustodyCaseFormController();
+
+        $controller->transfer($case, [
+            'event_date'      => date('Y-m-d H:i:s', time() - 1800),
+            'users_id_to'     => (string) $investigator,
+            'storage'         => 'Coffre fictif',
+            'comment'         => ['pas', 'scalaire'],
+            'status'          => (string) CustodyCase::STATUS_CLOSED,
+            'users_id_holder' => (string) $user,
+            'signature_from'  => self::signature(3),
+            'signature_to'    => self::signature(4),
+        ]);
+
+        $this->assertSame(CustodyCase::STATUS_OPEN, (int) $case->fields['status']);
+        $this->assertSame($investigator, (int) $case->fields['users_id_holder']);
+        $this->assertSame('Coffre fictif', $case->fields['storage']);
+        $this->assertSame(2, (int) $case->fields['pdf_version']);
+
+        $controller->close($case, [
+            'closure'        => CustodyCase::CLOSURE_RETURNED,
+            'event_date'     => date('Y-m-d H:i:s', time() - 60),
+            'users_id_to'    => (string) $user,
+            'signature_from' => self::signature(5),
+            'signature_to'   => self::signature(6),
+        ]);
+
+        $this->assertSame(CustodyCase::STATUS_CLOSED, (int) $case->fields['status']);
+        $this->assertSame(CustodyCase::CLOSURE_RETURNED, $case->fields['closure']);
+        $this->assertSame(
+            [CustodyEvent::TYPE_SEIZURE, CustodyEvent::TYPE_TRANSFER, CustodyEvent::TYPE_CLOSURE],
+            array_map('intval', array_column(CustodyEvent::getForCase($case->getID()), 'event_type'))
+        );
+    }
+
+    public function testFormControllerRefusesAStepWithoutBothSignatures(): void
+    {
+        [$computer, , $user, $tech] = $this->seizedComputer('PC-SAISIE-SANS-SIGNATURE');
+        $case = $this->openCase($computer, $user, $tech);
+
+        try {
+            (new CustodyCaseFormController())->transfer($case, ['users_id_to' => (string) $user, 'signature_from' => self::signature(3)]);
+            $this->fail('Une étape sans la signature de la personne qui reçoit est refusée.');
+        } catch (\RuntimeException) {
+            $this->addToAssertionCount(1);
+        }
+
+        $this->assertSame($tech, (int) $case->fields['users_id_holder']);
+        $this->assertCount(1, CustodyEvent::getForCase($case->getID()));
+    }
+
+    /** @return iterable<string, array{0: int, 1: bool}> */
+    public static function refusedPhotoUploads(): iterable
+    {
+        yield 'envoi partiel' => [UPLOAD_ERR_PARTIAL, false];
+        yield 'fichier local non téléversé' => [UPLOAD_ERR_OK, true];
+    }
+
+    /** Une photo qui n'a pas été reçue par HTTP n'est jamais jointe : rien n'est enregistré. */
+    #[DataProvider('refusedPhotoUploads')]
+    public function testFormControllerRefusesAPhotoThatWasNotReallyUploaded(int $error, bool $localFile): void
+    {
+        [$computer, , $user, $tech] = $this->seizedComputer('PC-SAISIE-PHOTO-' . $error);
+        $path = '';
+        if ($localFile) {
+            $path = (string) tempnam(sys_get_temp_dir(), 'saisie-photo');
+            file_put_contents($path, 'pas une photo');
+        }
+
+        try {
+            (new CustodyCaseFormController())->open(
+                [
+                    'item'           => 'Computer:' . $computer->getID(),
+                    'signature_from' => self::signature(),
+                    'signature_to'   => self::signature(2),
+                ] + array_map('strval', self::openInput($user, $tech)),
+                ['photos' => ['tmp_name' => ['', $path], 'error' => [UPLOAD_ERR_NO_FILE, $error]]]
+            );
+            $this->fail('Photo refusée attendue.');
+        } catch (\RuntimeException) {
+            $this->addToAssertionCount(1);
+        } finally {
+            if ($path !== '') {
+                unlink($path);
+            }
+        }
+
+        $this->assertSame(0, countElementsInTable(CustodyCase::getTable(), ['itemtype' => 'Computer', 'items_id' => $computer->getID()]));
+    }
+
+    public function testFormControllerRefusesAnUnknownItem(): void
+    {
+        [, , $user, $tech] = $this->seizedComputer('PC-SAISIE-INCONNU');
+
+        $this->expectException(\InvalidArgumentException::class);
+        (new CustodyCaseFormController())->open([
+            'item' => 'Computer:999999999', 'signature_from' => self::signature(), 'signature_to' => self::signature(2),
+        ] + array_map('strval', self::openInput($user, $tech)));
+    }
+
     public function testFormPageRendersWithoutErrors(): void
     {
         [$computer, , $user, $tech] = $this->seizedComputer('PC-SAISIE-9');
