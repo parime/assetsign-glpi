@@ -20,6 +20,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   mise à jour sur une base existante (aucun doublon, gabarits, points de préparation et colonnes
   par défaut semés s'ils manquent, gabarits de l'ancien type « Échange » désactivés sans être
   supprimés).
+- Couverture des contrôleurs et de la preuve de signature : actions du formulaire des fiches
+  (envoi d'un brouillon avec les seuls éléments cochés et la date de prêt, prêt, bénéficiaire
+  inactif refusé, ticket réservé aux demandes du bénéficiaire, contrôle du retour, droit de
+  modification exigé, connexions, kit, passation, photos non reçues par HTTP refusées une à une),
+  contrôleurs de la chaîne de possession (seuls les champs attendus de chaque étape sont lus) et de
+  l'attestation d'effacement (matériel inconnu ou hors liste blanche refusé), page de signature
+  selon le rôle du jeton (document servi au bénéficiaire et au responsable, signature tapée
+  interdite par l'entité, contre-signature sans signature du bénéficiaire, délégation en
+  libre-service), purge des jetons, registre des références (jamais réutilisées après purge) et
+  restauration de leur archive à la réinstallation, dates refusées de la version papier, appels
+  sortants (hôte invalide ou non résolu, code d'erreur, serveur injoignable, adresse interne
+  enregistrée en base jamais appelée) et contenu du PDF (repères de l'état des lieux sur leur vue,
+  logo de l'entité, logo inutilisable ignoré).
 
 ### Security
 

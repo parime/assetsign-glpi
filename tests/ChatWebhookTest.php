@@ -79,4 +79,41 @@ final class ChatWebhookTest extends AssetsignTestCase
        $this->assertFalse(ChatWebhook::notify($assetsign, 'sent'));
        $this->assertFalse(ChatWebhook::notify($assetsign, 'reminder'));
    }
+
+   /**
+    * Adresse interne écrite directement en base (sans passer par l'enregistrement, qui la refuse) :
+    * l'avis n'est jamais envoyé, à l'envoi comme à la relance. Sans l'option de l'événement,
+    * rien n'est tenté.
+    */
+   public function testAnInternalAddressStoredInTheDatabaseIsNeverCalled(): void {
+       global $DB;
+
+       $entityId = $this->createTestEntity(0, 'PHPUnit Chat adresse interne');
+       Config::upsertForEntity($entityId, ['chat_webhook_format' => 'mattermost', 'chat_on_send' => 1, 'chat_on_reminder' => 1]);
+       $config = Config::getForEntity($entityId);
+       $DB->update(Config::getTable(), ['chat_webhook_url' => ChatWebhook::encryptUrl('https://127.0.0.1/hooks/fictif')], ['id' => $config->getID()]);
+       $assetsign = $this->createBareAssetsign($entityId, Assetsign::TYPE_HANDOVER, Assetsign::STATUS_SENT, $this->createTestUser('Chloe', 'Avisfictive'));
+       $DB->update(Assetsign::getTable(), ['date_sent' => date('Y-m-d H:i:s', strtotime('-3 days'))], ['id' => $assetsign->getID()]);
+       $assetsign->getFromDB($assetsign->getID());
+
+       $this->assertFalse(ChatWebhook::notify($assetsign, 'sent'));
+       $this->assertFalse(ChatWebhook::notify($assetsign, 'reminder'));
+       $this->assertFalse(ChatWebhook::send(Config::getForEntity($entityId), 'Titre', 'Texte'));
+   }
+
+   public function testAnUnknownFormatOrAMissingAddressSendsNothing(): void {
+       global $DB;
+
+       $entityId = $this->createTestEntity(0, 'PHPUnit Chat format inconnu');
+       Config::upsertForEntity($entityId, ['chat_webhook_format' => 'slack', 'chat_on_send' => 1]);
+       $config = Config::getForEntity($entityId);
+
+       $this->assertFalse(ChatWebhook::send($config, 'Titre', 'Texte'), 'Aucune adresse enregistrée.');
+
+       $DB->update(Config::getTable(), [
+           'chat_webhook_url'    => ChatWebhook::encryptUrl('https://hooks.slack.example/services/T000/B000/XXXX'),
+           'chat_webhook_format' => 'irc',
+       ], ['id' => $config->getID()]);
+       $this->assertFalse(ChatWebhook::send(Config::getForEntity($entityId), 'Titre', 'Texte'), 'Format inconnu.');
+   }
 }

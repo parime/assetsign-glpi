@@ -159,6 +159,71 @@ final class HttpTest extends AssetsignTestCase
        $this->assertNotContains('/target', array_column($this->requests(), 'uri'));
    }
 
+   public function testMalformedOrUnresolvableHostIsRefusedBeforeAnyCall(): void {
+      foreach (['http://exa!mple.com/', 'https://hôte.example/'] as $url) {
+          $this->assertSame(Http::ERROR_HOST, Http::checkUrl($url, false, true), $url);
+      }
+       global $CFG_GLPI;
+      if (empty($CFG_GLPI['proxy_name'])) {
+          // Nom réservé (RFC 2606) : jamais résolu. Derrière un proxy, c'est lui qui résout.
+          $this->assertSame(Http::ERROR_UNRESOLVED, Http::checkUrl('https://inexistant.invalid/hook', true, false));
+      }
+       $this->expectException(\RuntimeException::class);
+       $this->expectExceptionMessage(Http::ERROR_SCHEME);
+       Http::get('ftp://example.com/fichier');
+   }
+
+   public function testEachRefusalHasItsOwnMessageWhateverTheDetail(): void {
+       $codes = [Http::ERROR_SCHEME, Http::ERROR_INTERNAL, Http::ERROR_GLPI_CONTEXT, Http::ERROR_REDIRECT, Http::ERROR_ALLOWLIST, Http::ERROR_HOST];
+       $messages = array_map(static fn (string $code): string => Http::getErrorMessage($code), $codes);
+       $this->assertSame($messages, array_values(array_unique($messages)), 'Un message distinct par refus.');
+       $this->assertNotContains('', $messages);
+       $this->assertSame(Http::getErrorMessage(Http::ERROR_REDIRECT), Http::getErrorMessage(Http::ERROR_REDIRECT . ': HTTP 302'));
+       $this->assertStringContainsString(Http::CONTEXT, Http::getErrorMessage(Http::ERROR_GLPI_CONTEXT), 'Indique la valeur à ajouter à la constante.');
+       $this->assertSame(Http::getErrorMessage(Http::ERROR_HOST), Http::getErrorMessage('code-inconnu'));
+      if (!defined('GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS')) {
+          $this->assertFalse(Http::glpiAllowsPrivateNetworks());
+      }
+   }
+
+   /**
+    * Réponse d'erreur et serveur injoignable : request() ne renvoie rien et explique pourquoi ;
+    * get() rend la réponse telle quelle, quel que soit son code ; postJson() envoie du JSON.
+    */
+   public function testErrorStatusUnreachableServerAndJsonPost(): void {
+       $port = $this->startServer();
+       Http::setAllowPrivateNetworks(true);
+
+       $error = null;
+      if (class_exists(\Glpi\Toolbox\HttpClient::class) && !Http::glpiAllowsPrivateNetworks()) {
+          // GLPI 12 : le cœur refuse aussi les reseaux prives tant que la constante ne cite pas le plugin.
+          $this->assertNull(Http::request('GET', "http://127.0.0.1:$port/erreur", [], $error));
+          $this->assertSame(Http::ERROR_GLPI_CONTEXT, $error);
+          $this->assertSame([], $this->requests(), 'Rien n\'est envoyé.');
+          return;
+      }
+
+       $this->assertNull(Http::request('GET', "http://127.0.0.1:$port/erreur", [], $error));
+       $this->assertSame(Http::ERROR_STATUS . ': HTTP 503', $error);
+
+       $response = Http::get("http://127.0.0.1:$port/erreur");
+       $this->assertSame(503, $response['status']);
+       $this->assertSame('indisponible', $response['body']);
+
+       $this->assertTrue(Http::postJson("http://127.0.0.1:$port/hook", ['text' => 'Avis fictif'], $error), (string) $error);
+       $requests = $this->requests();
+       $last = end($requests);
+       $this->assertSame('/hook', $last['uri']);
+       $this->assertStringContainsString('application/json', (string) (array_change_key_case((array) $last['headers'])['content-type'] ?? ''));
+
+       // Port fermé : échec réseau rapporté, jamais d'exception.
+       $socket = stream_socket_server('tcp://127.0.0.1:0');
+       $closed = (int) substr((string) strrchr((string) stream_socket_get_name($socket, false), ':'), 1);
+       fclose($socket);
+       $this->assertNull(Http::request('GET', "http://127.0.0.1:$closed/", [], $error));
+       $this->assertStringStartsWith(Http::ERROR_TRANSPORT . ': ', (string) $error);
+   }
+
     /**
      * Petit serveur HTTP local : /redirect renvoie une redirection 302 vers /target, le reste
      * repond « ok ». Chaque requete est journalisee (chemin et en-tetes).
@@ -181,6 +246,11 @@ final class HttpTest extends AssetsignTestCase
 <?php
 $log = __DIR__ . '/requests.log';
 file_put_contents($log, json_encode(['uri' => $_SERVER['REQUEST_URI'], 'headers' => getallheaders()]) . "\n", FILE_APPEND);
+if ($_SERVER['REQUEST_URI'] === '/erreur') {
+    http_response_code(503);
+    echo 'indisponible';
+    return true;
+}
 if ($_SERVER['REQUEST_URI'] === '/redirect') {
     header('Location: http://127.0.0.1:' . $_SERVER['SERVER_PORT'] . '/target', true, 302);
     return true;
