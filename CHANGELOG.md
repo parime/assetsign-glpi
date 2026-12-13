@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+- **Contrôles de sécurité communs v1.15.0** : règles Semgrep sur les exports CSV (formules
+  neutralisées) et sur la liste d'adresses autorisées de GLPI pour les appels HTTP sortants ;
+  analyse SonarQube Cloud par le même workflow commun ; `sonar-project.properties` exclu de
+  l'archive publiée.
 - Exports CSV (campagne d'attestation, contrôle d'intégrité, inventaire physique, renouvellement du
   parc) : chaque cellule, en-têtes compris, passe par un point unique, `Security\CsvCell`. Une
   cellule qui commence par `=`, `+`, `-`, `@`, une tabulation ou un retour chariot est préfixée d'une
@@ -34,6 +38,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   logo vide ou trop lourd), fichier lu seulement s'il vient d'un envoi, nom de fichier d'export
   sans caractère spécial, logo exporté seulement s'il s'agit d'une image, gabarit modifié mis à jour
   seulement avec le droit de modification.
+- Tests : couverture des notifications (attestations de détention et chartes, dossiers de départ,
+  fiches) : destinataires retenus pour chaque cible du plugin (personne qui atteste, auteur de la
+  campagne, personne qui part, technicien, délégué, responsable), aucun destinataire sans adresse
+  ni pour un utilisateur supprimé, balises des modèles, et installation, réparation (traduction
+  manquante, ancienne cible « technicien en charge ») et désinstallation des notifications.
 
 ## [2.33.1] - 2026-12-12
 
