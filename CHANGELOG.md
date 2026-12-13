@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Tests
+
+- Couverture des objets métier : mouvements (signature à la création avec empreinte de l'image et
+  document rattaché au matériel, onglet du matériel, formulaires, refus d'un fichier non reçu par
+  HTTP), dossiers de départ (relances selon les délais et le maximum réglés, déclencheur « date de
+  fin du compte » sans doublon, tâche automatique, signature en présence d'un témoin).
+
 ### Security
 
 - Exports CSV (campagne d'attestation, contrôle d'intégrité, inventaire physique, renouvellement du
