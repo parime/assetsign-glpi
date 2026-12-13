@@ -43,6 +43,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Tests : couverture de la configuration. Installation neuve (configuration de l'entité racine
+  semée) et mise à jour d'une base restée au premier schéma : mêmes colonnes et valeurs par défaut
+  qu'une installation neuve, réglages existants conservés. Onglet de l'entité réservé au droit de
+  configuration, logos refusés (envoi en échec, fichier non reçu par le formulaire, dimensions),
+  logo imposé par l'entité parente la plus proche, types d'actifs personnalisés actifs seulement.
+  Import et export : fichiers malformés refusés (liste, version, exclusions, statuts, gabarits,
+  logo vide ou trop lourd), fichier lu seulement s'il vient d'un envoi, nom de fichier d'export
+  sans caractère spécial, logo exporté seulement s'il s'agit d'une image, gabarit modifié mis à jour
+  seulement avec le droit de modification.
 - Tests : couverture des notifications (attestations de détention et chartes, dossiers de départ,
   fiches) : destinataires retenus pour chaque cible du plugin (personne qui atteste, auteur de la
   campagne, personne qui part, technicien, délégué, responsable), aucun destinataire sans adresse
