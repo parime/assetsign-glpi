@@ -32,6 +32,7 @@ final class HttpTest extends AssetsignTestCase
    private string $workDir = '';
 
    protected function tearDown(): void {
+       $this->setTestAllowlist(null);
       if (is_resource($this->server)) {
           proc_terminate($this->server);
           proc_close($this->server);
@@ -97,8 +98,48 @@ final class HttpTest extends AssetsignTestCase
       }
    }
 
+   public function testGlpiServerSideAllowlistIsEnforced(): void {
+      if (!method_exists(\Toolbox::class, 'isUrlSafe')) {
+          $this->markTestSkipped('GLPI 12 : liste GLPI_SERVERSIDE_URL_ALLOWLIST retiree du cœur.');
+      }
+       // Liste par defaut du cœur : port explicite et identifiants refuses, avant tout appel
+       // reseau (pas meme DNS : nom fictif en .test).
+      foreach (['https://allowlist.example.test:8443/x', 'https://compte@allowlist.example.test/x'] as $url) {
+          $this->assertFalse(Http::isAllowedByGlpi($url), $url);
+          $this->assertSame(Http::ERROR_ALLOWLIST, Http::checkUrl($url, false, true), $url);
+          $this->assertSame(Http::ERROR_ALLOWLIST, Http::checkUrl($url, true, true), $url);
+          $error = null;
+          $this->assertNull(Http::request('GET', $url, [], $error), $url);
+          $this->assertSame(Http::ERROR_ALLOWLIST, $error, $url);
+      }
+       // Adresse IP litterale autorisee par l'administrateur : la liste du cœur s'applique aussi.
+       $this->assertSame(Http::ERROR_ALLOWLIST, Http::checkUrl('http://10.0.0.5:8080/hook', false, true)); // NOSONAR : URL http volontaire, aucune requete
+       // Le controle des adresses internes reste prioritaire et inchange.
+       $this->assertSame(Http::ERROR_INTERNAL, Http::checkUrl('http://10.0.0.5:8080/hook', false, false)); // NOSONAR : URL http volontaire, aucune requete
+       $this->assertTrue(Http::isAllowedByGlpi('https://allowlist.example.test/x'));
+       $this->assertNull(Http::checkUrl('https://allowlist.example.test/x', false, false));
+
+       // Webhook de messagerie : refuse a l'enregistrement avec la cause.
+       $this->assertSame(Http::ERROR_ALLOWLIST, \GlpiPlugin\Assetsign\Notification\ChatWebhook::validateUrl('https://hooks.example.test:8443/services/x'));
+
+       // Liste stricte fournie par l'administrateur : toute autre adresse est refusee.
+       $this->setTestAllowlist(['#^https://autorise\.example\.test/#']);
+       $this->assertTrue(Http::isAllowedByGlpi('https://autorise.example.test/api'));
+       $this->assertFalse(Http::isAllowedByGlpi('https://autre.example.test/api'));
+       $this->assertSame(Http::ERROR_ALLOWLIST, Http::checkUrl('https://autre.example.test/api', false, true));
+   }
+
+    /** @param list<string>|null $allowlist */
+   private function setTestAllowlist(?array $allowlist): void {
+       $property = new \ReflectionProperty(Http::class, 'testAllowlist');
+       $property->setValue(null, $allowlist);
+   }
+
    public function testRedirectIsNotFollowedAndGlpiTokensAreNeverSent(): void {
        $port = $this->startServer();
+       // Serveur local sur un port explicite, refuse par la liste par defaut du cœur (GLPI 11) :
+       // liste de test qui ne l'autorise que lui.
+       $this->setTestAllowlist(['#^http://127\.0\.0\.1:' . $port . '/#']);
        Http::setAllowPrivateNetworks(true);
        $glpi12 = class_exists(\Glpi\Toolbox\HttpClient::class);
 

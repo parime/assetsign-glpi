@@ -20,6 +20,7 @@ namespace GlpiPlugin\Assetsign;
 use CommonGLPI;
 use CronTask;
 use Document;
+use GlpiPlugin\Assetsign\Security\CsvCell;
 use Migration;
 use Session;
 
@@ -279,12 +280,9 @@ class IntegrityCheck extends CommonGLPI
    public static function toCsv(array $rows): string {
        $out = fopen('php://temp', 'r+');
        fwrite($out, "\xEF\xBB\xBF");
-       fputcsv($out, [__('Fiche', 'assetsign'), __('Référence', 'assetsign'), __('Matériel', 'assetsign'), __('Document', 'assetsign'), __('Anomalie', 'assetsign')], ';', '"', '\\');
+       fputcsv($out, CsvCell::neutralizeRow([__('Fiche', 'assetsign'), __('Référence', 'assetsign'), __('Matériel', 'assetsign'), __('Document', 'assetsign'), __('Anomalie', 'assetsign')]), ';', '"', '\\');
       foreach ($rows as $row) {
-          fputcsv($out, array_map(
-              static fn ($v): string => preg_match('/^[=+\-@\t\r]/', (string) $v) ? "'" . $v : (string) $v,
-              [$row['assetsigns_id'], $row['reference'], $row['item'], $row['document'], $row['label']]
-          ), ';', '"', '\\');
+          fputcsv($out, CsvCell::neutralizeRow([$row['assetsigns_id'], $row['reference'], $row['item'], $row['document'], $row['label']]), ';', '"', '\\');
       }
        rewind($out);
        $csv = (string) stream_get_contents($out);

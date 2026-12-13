@@ -8022,3 +8022,6 @@ msgstr "Restitution n° %s signée : utilisateur retiré du matériel"
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Points de contrôle de maintenance"
+
+msgid "GLPI refuse cette adresse : elle ne figure pas dans la liste des adresses autorisées côté serveur (constante GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php). Par défaut, une adresse avec un port explicite ou des identifiants est refusée."
+msgstr "GLPI refuse cette adresse : elle ne figure pas dans la liste des adresses autorisées côté serveur (constante GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php). Par défaut, une adresse avec un port explicite ou des identifiants est refusée."

@@ -7,6 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- Exports CSV (campagne d'attestation, contrôle d'intégrité, inventaire physique, renouvellement du
+  parc) : chaque cellule, en-têtes compris, passe par un point unique, `Security\CsvCell`. Une
+  cellule qui commence par `=`, `+`, `-`, `@`, une tabulation ou un retour chariot est préfixée d'une
+  apostrophe, pour qu'un tableur ne l'interprète pas comme une formule ; les nombres restent
+  intacts. L'export du renouvellement du parc (nom du matériel, utilisateur, type) n'était pas
+  protégé ; les trois copies de la neutralisation dans les autres exports sont retirées.
+- Appels HTTP sortants (webhooks de messagerie, vérification de la dernière version) : en GLPI 11,
+  une adresse refusée par la liste des adresses autorisées côté serveur du cœur
+  (`GLPI_SERVERSIDE_URL_ALLOWLIST`, `Toolbox::isUrlSafe()`, comme pour les webhooks, flux RSS et
+  calendriers externes de GLPI) n'est plus jamais appelée, en plus du refus des adresses internes,
+  qui ne change pas. Les redirections restent jamais suivies. Le refus est expliqué à
+  l'enregistrement de l'adresse du webhook. GLPI 12 n'a plus cette liste (contextes
+  `GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS`, déjà pris en charge).
+  **Changement de comportement** : la liste par défaut de GLPI 11 refuse une adresse avec un port
+  explicite (`https://chat.example.org:8443/hooks/...`) ou des identifiants. Pour l'autoriser,
+  l'administrateur ajoute une expression régulière à la constante `GLPI_SERVERSIDE_URL_ALLOWLIST`
+  dans `config/local_define.php` (en reprenant les entrées par défaut).
+
+
 ## [2.33.1] - 2026-12-12
 
 - Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).

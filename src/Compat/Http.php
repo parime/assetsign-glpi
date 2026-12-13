@@ -30,6 +30,9 @@ use GlpiPlugin\Assetsign\Config;
  * - Redirections jamais suivies : une reponse 3xx est un echec (une redirection pourrait mener
  *   vers une adresse interne apres le controle, ou emmener le corps de la requete ailleurs).
  * - Schemas http et https seulement.
+ * - Liste des adresses autorisees cote serveur de GLPI 11 (GLPI_SERVERSIDE_URL_ALLOWLIST,
+ *   Toolbox::isUrlSafe()) respectee, comme pour les webhooks du cœur : par defaut, une adresse
+ *   avec un port explicite ou des identifiants est refusee.
  * - Adresses internes refusees (boucle locale, reseaux prives, lien local dont les metadonnees
  *   cloud 169.254.169.254, adresses reservees) : le nom est resolu, chaque adresse obtenue est
  *   controlee, et la connexion est epinglee sur l'adresse controlee (pas de second DNS qui
@@ -56,12 +59,22 @@ final class Http
    public const ERROR_INTERNAL = 'internal_address';
    public const ERROR_UNRESOLVED = 'unresolved_host';
    public const ERROR_GLPI_CONTEXT = 'glpi_private_network_context_required';
+   public const ERROR_ALLOWLIST = 'glpi_url_allowlist';
    public const ERROR_REDIRECT = 'redirect_refused';
    public const ERROR_STATUS = 'http_status';
    public const ERROR_TRANSPORT = 'transport_error';
 
     /** En-tetes jamais envoyes hors de GLPI. */
    private const FORBIDDEN_HEADER_PATTERN = '/^(session-token|app-token|x-glpi-.*|cookie)$/i';
+
+    /**
+     * Tests seulement (fixe par reflexion) : liste d'autorisation remplacant la constante du cœur,
+     * pour joindre le petit serveur local des tests (port explicite, refuse par la liste par
+     * defaut). Jamais modifiable par une saisie ; null en fonctionnement normal.
+     *
+     * @var list<string>|null
+     */
+   private static ?array $testAllowlist = null;
 
     /**
      * Les administrateurs ont-ils autorise les adresses internes (page de configuration) ?
@@ -126,7 +139,10 @@ final class Http
        $allowPrivate ??= self::allowsPrivateNetworks();
 
       if (filter_var($host, FILTER_VALIDATE_IP) !== false) {
-          return !$allowPrivate && self::isInternalIp($host) ? self::ERROR_INTERNAL : null;
+         if (!$allowPrivate && self::isInternalIp($host)) {
+             return self::ERROR_INTERNAL;
+         }
+          return self::isAllowedByGlpi($url) ? null : self::ERROR_ALLOWLIST;
       }
        // Ecritures numeriques d'une adresse (2130706433, 0x7f.1, 017700000001) que la resolution
        // transformerait en adresse IP : refusees, une vraie adresse s'ecrit en notation pointee.
@@ -135,6 +151,9 @@ final class Http
       }
       if (!$allowPrivate && preg_match('/(^|\.)(localhost|localdomain|local|internal|home\.arpa)\.?$/', $host) === 1) {
           return self::ERROR_INTERNAL;
+      }
+      if (!self::isAllowedByGlpi($url)) {
+          return self::ERROR_ALLOWLIST;
       }
       if (!$resolve) {
           return null;
@@ -284,6 +303,7 @@ final class Http
                self::CONTEXT
            ),
            self::ERROR_REDIRECT     => __('Le serveur a répondu par une redirection, qui n\'est jamais suivie : indiquez l\'adresse finale.', 'assetsign'),
+           self::ERROR_ALLOWLIST    => __('GLPI refuse cette adresse : elle ne figure pas dans la liste des adresses autorisées côté serveur (constante GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php). Par défaut, une adresse avec un port explicite ou des identifiants est refusée.', 'assetsign'),
            default                  => __('Adresse invalide.', 'assetsign'),
        };
    }
@@ -296,6 +316,24 @@ final class Http
        $contexts = defined('GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS')
            ? constant('GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS') : [];
        return is_array($contexts) && in_array(self::CONTEXT, $contexts, true);
+   }
+
+    /**
+     * Liste des adresses autorisees cote serveur de GLPI 11 (constante GLPI_SERVERSIDE_URL_ALLOWLIST,
+     * appliquee par le cœur aux webhooks, flux RSS et calendriers externes) : une adresse qu'elle
+     * refuse n'est jamais appelee, EN PLUS du controle des adresses internes. GLPI 12 a retire
+     * Toolbox::isUrlSafe() et la constante (remplacees par les contextes autorises a joindre un
+     * reseau prive, appliques par Glpi\Toolbox\HttpClient) : rien a controler ici.
+     */
+   public static function isAllowedByGlpi(string $url): bool {
+      if (!method_exists(\Toolbox::class, 'isUrlSafe')) {
+          return true;
+      }
+       $url = trim($url);
+      if (self::$testAllowlist !== null) {
+          return \Toolbox::isUrlSafe($url, self::$testAllowlist);
+      }
+       return \Toolbox::isUrlSafe($url);
    }
 
     /**

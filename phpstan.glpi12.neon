@@ -11,5 +11,5 @@ parameters:
         # Branches GLPI 11 de la couche de compatibilite (deja aiguillees par version de GLPI).
         - identifier: booleanAnd.rightAlwaysTrue
           path: src/Compat/GlpiVersion.php
-        - message: '#Toolbox::(getURLContent|getGuzzleClient)\(\)#'
+        - message: '#Toolbox::(getURLContent|getGuzzleClient|isUrlSafe)\(\)#'
           path: src/Compat/Http.php

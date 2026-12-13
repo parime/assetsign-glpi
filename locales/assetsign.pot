@@ -6396,6 +6396,14 @@ msgid ""
 "l'adresse finale."
 msgstr ""
 
+#: src/Compat/Http.php:306
+msgid ""
+"GLPI refuse cette adresse : elle ne figure pas dans la liste des adresses "
+"autorisées côté serveur (constante GLPI_SERVERSIDE_URL_ALLOWLIST, config/"
+"local_define.php). Par défaut, une adresse avec un port explicite ou des "
+"identifiants est refusée."
+msgstr ""
+
 #: src/Compat/Http.php:245
 msgid "Adresse invalide."
 msgstr ""
