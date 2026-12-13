@@ -112,7 +112,7 @@ final class NotificationTargetDepartureTest extends AssetsignTestCase
 
    public function testTemplateDataListsEveryItemToReturn(): void {
        $leaving = $this->createTestUser('Ines', 'Depart');
-       $tech = $this->createTestUser('Yves', 'Support');
+       $tech = $this->createTestUser('Yvon', 'Kerbrat');
        $departure = $this->departure($leaving, $tech, ['PHPUnit PC depart A' => 'SER-A', 'PHPUnit PC depart B' => '']);
 
        $target = new NotificationTargetDeparture(0, 'departure_created', $departure);
@@ -120,7 +120,7 @@ final class NotificationTargetDepartureTest extends AssetsignTestCase
 
        $this->assertSame($target->getEvents()['departure_created'], $target->data['##departure.action##']);
        $this->assertStringContainsString('Depart', $target->data['##departure.user##']);
-       $this->assertStringContainsString('Support', $target->data['##departure.tech##']);
+       $this->assertStringContainsString('Kerbrat', $target->data['##departure.tech##']);
        $this->assertSame(\Html::convDate('2030-06-30'), $target->data['##departure.date##']);
        $this->assertSame('2', $target->data['##departure.count##']);
        $this->assertSame(Departure::getTriggerLabels()[DepartureLogic::TRIGGER_END_DATE], $target->data['##departure.trigger##']);
