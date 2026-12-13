@@ -15,3 +15,4 @@
 /.yamllint.yml export-ignore
 /phpstan.glpi12.neon export-ignore
 /.glpi-security-exceptions export-ignore
+/sonar-project.properties export-ignore
