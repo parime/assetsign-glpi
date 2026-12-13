@@ -8096,3 +8096,6 @@ msgstr "Rückgabe Nr. %s unterschrieben: Benutzer vom Gerät entfernt"
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Wartungsprüfpunkte"
+
+msgid "GLPI refuse cette adresse : son protocole ou son hôte ne figure pas dans la liste des adresses autorisées côté serveur (constante GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php)."
+msgstr "GLPI lehnt diese Adresse ab: Ihr Protokoll oder Host steht nicht in der Liste der serverseitig erlaubten Adressen (Konstante GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php)."

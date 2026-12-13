@@ -716,12 +716,15 @@ class Config extends Compat\Base\ConfigBase
       if (!empty($input['chat_webhook_remove'])) {
           $data['chat_webhook_url'] = '';
       } else if ($chatUrl !== '') {
-         if (Notification\ChatWebhook::validateUrl($chatUrl) === null) {
+          $chatRefusal = Notification\ChatWebhook::validateUrl($chatUrl);
+         if ($chatRefusal === null) {
             $data['chat_webhook_url'] = Notification\ChatWebhook::encryptUrl($chatUrl);
          } else {
              \Session::addMessageAfterRedirect(
                  __('Adresse du webhook refusée : elle doit commencer par https:// et ne pas viser le serveur lui-même.', 'assetsign')
-                 . ' ' . Compat\Http::getErrorMessage(Compat\Http::ERROR_INTERNAL),
+                 . ' ' . Compat\Http::getErrorMessage(
+                     $chatRefusal === Compat\Http::ERROR_ALLOWLIST ? Compat\Http::ERROR_ALLOWLIST : Compat\Http::ERROR_INTERNAL
+                 ),
                  false,
                  ERROR
              );

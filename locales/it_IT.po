@@ -8043,3 +8043,6 @@ msgstr "Restituzione n. %s firmata: utente rimosso dall'apparecchiatura"
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Punti di controllo di manutenzione"
+
+msgid "GLPI refuse cette adresse : son protocole ou son hôte ne figure pas dans la liste des adresses autorisées côté serveur (constante GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php)."
+msgstr "GLPI rifiuta questo indirizzo: il suo protocollo o il suo host non è presente nell'elenco degli indirizzi autorizzati lato server (costante GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php)."

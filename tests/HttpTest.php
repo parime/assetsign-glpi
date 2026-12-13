@@ -97,6 +97,37 @@ final class HttpTest extends AssetsignTestCase
       }
    }
 
+   public function testGlpiServerSideAllowlistIsEnforced(): void {
+      if (!method_exists(\Toolbox::class, 'isUrlSafe')) {
+          $this->markTestSkipped('GLPI 12 : liste GLPI_SERVERSIDE_URL_ALLOWLIST retiree du cœur.');
+      }
+       // Liste par defaut du cœur : protocole et hote controles, port et identifiants ignores
+       // (adresse reconstruite sans eux), pour ne pas couper un webhook configure sur un port.
+      foreach (['https://allowlist.example.test/x', 'https://allowlist.example.test:8443/x', 'https://compte@allowlist.example.test:8443/x?a=1'] as $url) {
+          $this->assertTrue(Http::isAllowedByGlpi($url), $url);
+          $this->assertNull(Http::checkUrl($url, false, false), $url);
+      }
+       $this->assertTrue(Http::isAllowedByGlpi('http://[2001:db8::1]:8080/hook'));
+       $this->assertFalse(Http::isAllowedByGlpi('pas une adresse'));
+       // Hote refuse par la liste par defaut (etiquette vide) : refus avant tout appel reseau, y compris
+       // par request() et a l'enregistrement du webhook.
+       $refused = 'https://exemple..test:8443/hook';
+       $this->assertSame(Http::ERROR_ALLOWLIST, Http::checkUrl($refused, true, false));
+       $error = null;
+       $this->assertNull(Http::request('GET', $refused, [], $error));
+       $this->assertSame(Http::ERROR_ALLOWLIST, $error);
+       $this->assertSame(Http::ERROR_ALLOWLIST, \GlpiPlugin\Assetsign\Notification\ChatWebhook::validateUrl($refused));
+
+       // Liste stricte fournie par l'administrateur : tout autre hote est refuse, avec ou sans port,
+       // avant tout appel reseau (noms fictifs en .test, pas de DNS).
+       $only = ['#^https://only\.example\.test/#'];
+       $this->assertTrue(Http::isAllowedByGlpi('https://only.example.test/api', $only));
+       $this->assertTrue(Http::isAllowedByGlpi('https://only.example.test:9443/api', $only));
+      foreach (['https://other.example.test/api', 'https://other.example.test:9443/api', 'http://only.example.test/api'] as $url) {
+          $this->assertFalse(Http::isAllowedByGlpi($url, $only), $url);
+      }
+   }
+
    public function testRedirectIsNotFollowedAndGlpiTokensAreNeverSent(): void {
        $port = $this->startServer();
        Http::setAllowPrivateNetworks(true);

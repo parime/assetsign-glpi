@@ -25,6 +25,7 @@ use GlpiPlugin\Assetsign\Attestation;
 use GlpiPlugin\Assetsign\Campaign;
 use GlpiPlugin\Assetsign\CampaignLogic;
 use GlpiPlugin\Assetsign\Profile;
+use GlpiPlugin\Assetsign\Security\CsvCell;
 
 global $CFG_GLPI;
 
@@ -134,24 +135,23 @@ if ($id > 0 && ($_GET['export'] ?? '') === 'csv') {
    header('Content-Disposition: attachment; filename="attestations-campagne-' . $id . '.csv"');
    $out = fopen('php://output', 'w');
    fwrite($out, "\xEF\xBB\xBF");
-   fputcsv($out, [
+   fputcsv($out, CsvCell::neutralizeRow([
       __('Personne', 'assetsign'), __('Statut'), __('Matériels', 'assetsign'), __('Date de réponse', 'assetsign'),
       __('Écart', 'assetsign'), __('Commentaire', 'assetsign'), __('Ticket', 'assetsign'), __('Relances', 'assetsign'),
-   ], ';');
-   // Commentaire libre saisi par la personne attestee, noms de materiels : une cellule commencant
-   // par = + - @ (ou tabulation/retour) serait executee comme formule a l'ouverture dans un tableur.
-   $csvText = static fn (string $value): string => preg_match('/^[=+\-@\t\r]/', $value) ? "'" . $value : $value;
+   ]), ';');
+   // Toutes les cellules passent par CsvCell (injection de formule) : commentaire libre de la
+   // personne attestee, noms de materiels, mais aussi libelles et en-tetes.
    foreach ($campaign->getReportLines() as $line) {
-      fputcsv($out, [
-         $csvText((string) $line['user']),
+      fputcsv($out, CsvCell::neutralizeRow([
+         (string) $line['user'],
          $statusLabels[$line['status']] ?? '',
-         $csvText((string) $line['items']),
+         (string) $line['items'],
          $line['date_answered'] ?? '',
          implode(', ', array_map(static fn (string $g): string => $gapLabels[$g], $line['gaps'])),
-         $csvText((string) $line['comment']),
+         (string) $line['comment'],
          $line['tickets_id'] > 0 ? $line['tickets_id'] : '',
          $line['reminders'],
-      ], ';');
+      ]), ';');
    }
    fclose($out);
    exit;

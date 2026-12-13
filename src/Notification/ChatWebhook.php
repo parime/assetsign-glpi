@@ -45,7 +45,12 @@ final class ChatWebhook
       if (!is_array($parts) || strtolower((string) ($parts['scheme'] ?? '')) !== 'https' || empty($parts['host'])) {
           return 'https_required';
       }
-      if (Http::checkUrl(trim($url), false) !== null) {
+       $refusal = Http::checkUrl(trim($url), false);
+      if ($refusal === Http::ERROR_ALLOWLIST) {
+          // Liste des adresses autorisees cote serveur de GLPI 11 (constante GLPI_SERVERSIDE_URL_ALLOWLIST).
+          return Http::ERROR_ALLOWLIST;
+      }
+      if ($refusal !== null) {
           return 'forbidden_host';
       }
        return null;

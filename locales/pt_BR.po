@@ -7974,3 +7974,6 @@ msgstr[1] "%d acessórios constam como não devolvidos no documento."
 #, php-format
 msgid "Restitution n° %s signée : utilisateur retiré du matériel"
 msgstr "Devolução n.º %s assinada: usuário removido do equipamento"
+
+msgid "GLPI refuse cette adresse : son protocole ou son hôte ne figure pas dans la liste des adresses autorisées côté serveur (constante GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php)."
+msgstr "O GLPI recusa este endereço: seu protocolo ou host não consta na lista de endereços autorizados do lado do servidor (constante GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php)."

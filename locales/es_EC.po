@@ -8006,3 +8006,6 @@ msgstr "Devolución n.º %s firmada: usuario retirado del equipo"
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Puntos de control de mantenimiento"
+
+msgid "GLPI refuse cette adresse : son protocole ou son hôte ne figure pas dans la liste des adresses autorisées côté serveur (constante GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php)."
+msgstr "GLPI rechaza esta dirección: su protocolo o su host no figura en la lista de direcciones autorizadas del lado del servidor (constante GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php)."

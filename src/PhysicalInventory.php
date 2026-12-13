@@ -18,6 +18,7 @@
 namespace GlpiPlugin\Assetsign;
 
 use CommonDBTM;
+use GlpiPlugin\Assetsign\Security\CsvCell;
 use Migration;
 use Session;
 
@@ -459,16 +460,13 @@ class PhysicalInventory extends Compat\Base\PhysicalInventoryBase
    public static function toCsv(array $rows): string {
        $out = fopen('php://temp', 'r+');
        fwrite($out, "\xEF\xBB\xBF");
-       fputcsv($out, [
+       fputcsv($out, CsvCell::neutralizeRow([
            __('Résultat', 'assetsign'), __('Type', 'assetsign'), __('Matériel', 'assetsign'), __('Numéro de série', 'assetsign'),
            __('Numéro d\'inventaire', 'assetsign'), __('Emplacement dans GLPI', 'assetsign'), __('Code scanné', 'assetsign'),
            __('Date du scan', 'assetsign'), __('Scanné par', 'assetsign'),
-       ], ';', '"', '\\');
+       ]), ';', '"', '\\');
       foreach ($rows as $row) {
-          fputcsv($out, array_map(
-              static fn ($v): string => preg_match('/^[=+\-@\t\r]/', (string) $v) ? "'" . $v : (string) $v,
-              [$row['label'], $row['type'], $row['name'], $row['serial'], $row['otherserial'], $row['location'], $row['code'], $row['date_scan'], $row['scanned_by']]
-          ), ';', '"', '\\');
+          fputcsv($out, CsvCell::neutralizeRow([$row['label'], $row['type'], $row['name'], $row['serial'], $row['otherserial'], $row['location'], $row['code'], $row['date_scan'], $row['scanned_by']]), ';', '"', '\\');
       }
        rewind($out);
        $csv = (string) stream_get_contents($out);

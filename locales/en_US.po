@@ -7910,3 +7910,6 @@ msgstr "Return no. %s signed: user removed from the equipment"
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Maintenance checklist items"
+
+msgid "GLPI refuse cette adresse : son protocole ou son hôte ne figure pas dans la liste des adresses autorisées côté serveur (constante GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php)."
+msgstr "GLPI refuses this address: its protocol or host is not in the list of addresses allowed on the server side (constant GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php)."

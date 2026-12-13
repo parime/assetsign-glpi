@@ -23,6 +23,7 @@ use CommonDBTM;
 use CommonGLPI;
 use CronTask;
 use Glpi\Application\View\TemplateRenderer;
+use GlpiPlugin\Assetsign\Security\CsvCell;
 use Session;
 
 /**
@@ -173,12 +174,12 @@ class Renewal extends CommonGLPI
     */
    public static function toCsv(array $rows): string {
        $out = fopen('php://temp', 'r+');
-       fputcsv($out, [
+       fputcsv($out, CsvCell::neutralizeRow([
            __('Type', 'assetsign'), __('Matériel', 'assetsign'), __('Utilisateur', 'assetsign'),
            __('Mise en service', 'assetsign'), __('Fin d\'amortissement', 'assetsign'), __('Valeur d\'achat', 'assetsign'),
-       ], ';', '"', '');
+       ]), ';', '"', '');
       foreach ($rows as $row) {
-          fputcsv($out, [$row['type'], $row['name'], $row['user'], (string) $row['start'], $row['end_of_life'], number_format($row['value'], 2, ',', '')], ';', '"', '');
+          fputcsv($out, CsvCell::neutralizeRow([$row['type'], $row['name'], $row['user'], (string) $row['start'], $row['end_of_life'], number_format($row['value'], 2, ',', '')]), ';', '"', '');
       }
        rewind($out);
        return "\xEF\xBB\xBF" . stream_get_contents($out);
