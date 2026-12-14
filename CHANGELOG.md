@@ -56,6 +56,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- CI : gettext et les autres paquets sont installés même quand un dépôt tiers du runner GitHub
+  (packages.microsoft.com, 403 sur Ubuntu 26.04) fait échouer `apt-get update` ; contrôles communs
+  passés à v1.15.1 (même correctif dans les tests d'intégration).
 - Tests : couverture de la configuration. Installation neuve (configuration de l'entité racine
   semée) et mise à jour d'une base restée au premier schéma : mêmes colonnes et valeurs par défaut
   qu'une installation neuve, réglages existants conservés. Onglet de l'entité réservé au droit de
