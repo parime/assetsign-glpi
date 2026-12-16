@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.34.0] - 2026-12-16
+
 ### Tests
 
 - Couverture des objets métier : mouvements (signature à la création avec empreinte de l'image et
@@ -36,6 +38,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+- **Contrôles de sécurité communs v1.15.2** (parime/glpi-plugin-security#71) : la règle Semgrep
+  sur la liste d'adresses autorisées ne signale plus `Toolbox::callCurl()` appelé avec
+  `check_url_safeness` à `true`, déjà contrôlé par GLPI lui-même. Archive publiée allégée de
+  l'outillage de développement (`tools/`) et de la note de conception interne (`docs/design/`).
 - Webhook de messagerie refusé par la liste `GLPI_SERVERSIDE_URL_ALLOWLIST` : l'enregistrement n'affiche
   que le message de la liste, et l'envoi de test d'une adresse déjà enregistrée puis refusée indique
   cette cause au lieu d'un échec générique ; le refus est écrit au journal assetsign, sans appel
