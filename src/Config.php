@@ -720,11 +720,14 @@ class Config extends Compat\Base\ConfigBase
          if ($chatRefusal === null) {
             $data['chat_webhook_url'] = Notification\ChatWebhook::encryptUrl($chatUrl);
          } else {
+             // Refus par la liste de GLPI : son seul message (la règle https:// n'est pas en cause).
+             $httpsRule = __('Adresse du webhook refusée : elle doit commencer par https:// et ne pas viser le serveur lui-même.', 'assetsign');
              \Session::addMessageAfterRedirect(
-                 __('Adresse du webhook refusée : elle doit commencer par https:// et ne pas viser le serveur lui-même.', 'assetsign')
-                 . ' ' . Compat\Http::getErrorMessage(
-                     $chatRefusal === Compat\Http::ERROR_ALLOWLIST ? Compat\Http::ERROR_ALLOWLIST : Compat\Http::ERROR_INTERNAL
-                 ),
+                 match ($chatRefusal) {
+                     Compat\Http::ERROR_ALLOWLIST => Compat\Http::getErrorMessage(Compat\Http::ERROR_ALLOWLIST),
+                     'https_required'             => $httpsRule,
+                     default                      => $httpsRule . ' ' . Compat\Http::getErrorMessage(Compat\Http::ERROR_INTERNAL),
+                 },
                  false,
                  ERROR
              );
