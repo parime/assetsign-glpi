@@ -16,3 +16,7 @@
 /phpstan.glpi12.neon export-ignore
 /.glpi-security-exceptions export-ignore
 /sonar-project.properties export-ignore
+# Outillage de développement (traductions, en-tête de licence) et note de conception interne :
+# hors de l'archive publiée.
+/tools export-ignore
+/docs/design export-ignore
