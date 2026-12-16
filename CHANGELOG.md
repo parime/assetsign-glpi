@@ -74,6 +74,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   ni pour un utilisateur supprimé, balises des modèles, et installation, réparation (traduction
   manquante, ancienne cible « technicien en charge ») et désinstallation des notifications.
 
+### Fixed
+
+- Points de contrôle proposés à l'installation (maintenance et préparation de poste) traduits dans
+  la langue de la personne : onglet Maintenance, fiche, PDF et message des points obligatoires
+  manquants, triés sur le libellé affiché. Les points créés ou renommés par un administrateur restent
+  tels quels ; rien n'est modifié en base (#451).
+
 ## [2.33.1] - 2026-12-12
 
 - Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).

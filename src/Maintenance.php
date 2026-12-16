@@ -333,11 +333,13 @@ class Maintenance extends Compat\Base\MaintenanceBase
            'ORDER' => 'glpi_plugin_assetsign_maintenancechecklistitems.name',
        ]) as $row) {
           $results[] = [
-              'name'  => $row['name'],
+              'name'  => MaintenanceChecklistItem::displayName((string) $row['name']),
               'type'  => (int) $row['type'],
               'value' => $row['value'],
           ];
       }
+       // Issue #451 : ordre alphabétique des libellés affichés (traduits), pas des clés en base.
+       usort($results, static fn (array $a, array $b): int => strnatcasecmp($a['name'], $b['name']));
        return $results;
    }
 
@@ -421,12 +423,14 @@ class Maintenance extends Compat\Base\MaintenanceBase
           'ORDER' => 'name',
       ]) as $row) {
           $items[(int) $row['id']] = [
-              'name'      => $row['name'],
+              'name'      => MaintenanceChecklistItem::displayName((string) $row['name']),
               'type'      => (int) $row['type'],
               'options'   => MaintenanceChecklistItem::parseOptions((string) ($row['options'] ?? '')),
               'mandatory' => (bool) ($row['is_mandatory'] ?? false),
           ];
       }
+       // Issue #451 : ordre alphabétique des libellés affichés (traduits), identifiants conservés.
+       uasort($items, static fn (array $a, array $b): int => strnatcasecmp($a['name'], $b['name']));
        return $items;
    }
 

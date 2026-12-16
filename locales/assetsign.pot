@@ -8593,3 +8593,47 @@ msgid_plural "%d accessoires sont indiqués comme non rendus sur le document."
 msgstr[0] ""
 msgstr[1] ""
 
+
+#: src/MaintenanceChecklistItem.php
+msgid "Nettoyage physique"
+msgstr ""
+
+#: src/MaintenanceChecklistItem.php
+msgid "Mise à jour des pilotes"
+msgstr ""
+
+#: src/MaintenanceChecklistItem.php
+msgid "Mise à jour du système"
+msgstr ""
+
+#: src/MaintenanceChecklistItem.php
+msgid "Contrôle de la batterie"
+msgstr ""
+
+#: src/MaintenanceChecklistItem.php
+msgid "Contrôle antivirus"
+msgstr ""
+
+#: src/MaintenanceChecklistItem.php
+msgid "Vérification des ports/connectiques"
+msgstr ""
+
+#: src/MaintenanceChecklistItem.php
+msgid "Mise à jour du BIOS"
+msgstr ""
+
+#: src/MaintenanceChecklistItem.php
+msgid "Système et applications à jour"
+msgstr ""
+
+#: src/MaintenanceChecklistItem.php
+msgid "Antivirus installé et actif"
+msgstr ""
+
+#: src/MaintenanceChecklistItem.php
+msgid "Étiquette d'inventaire posée"
+msgstr ""
+
+#: src/MaintenanceChecklistItem.php
+msgid "Nettoyage de l'écran et du clavier"
+msgstr ""

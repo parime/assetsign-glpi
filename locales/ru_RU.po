@@ -9391,3 +9391,47 @@ msgstr "Возврат № %s подписан: пользователь отк�
 
 msgid "GLPI refuse cette adresse : son protocole ou son hôte ne figure pas dans la liste des adresses autorisées côté serveur (constante GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php)."
 msgstr "GLPI отклоняет этот адрес: его протокол или хост отсутствует в списке адресов, разрешённых на стороне сервера (константа GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php)."
+
+#: src/MaintenanceChecklistItem.php
+msgid "Nettoyage physique"
+msgstr "Физическая очистка"
+
+#: src/MaintenanceChecklistItem.php
+msgid "Mise à jour des pilotes"
+msgstr "Обновление драйверов"
+
+#: src/MaintenanceChecklistItem.php
+msgid "Mise à jour du système"
+msgstr "Обновление системы"
+
+#: src/MaintenanceChecklistItem.php
+msgid "Contrôle de la batterie"
+msgstr "Проверка батареи"
+
+#: src/MaintenanceChecklistItem.php
+msgid "Contrôle antivirus"
+msgstr "Проверка антивируса"
+
+#: src/MaintenanceChecklistItem.php
+msgid "Vérification des ports/connectiques"
+msgstr "Проверка портов и разъёмов"
+
+#: src/MaintenanceChecklistItem.php
+msgid "Mise à jour du BIOS"
+msgstr "Обновление BIOS"
+
+#: src/MaintenanceChecklistItem.php
+msgid "Système et applications à jour"
+msgstr "Система и приложения обновлены"
+
+#: src/MaintenanceChecklistItem.php
+msgid "Antivirus installé et actif"
+msgstr "Антивирус установлен и активен"
+
+#: src/MaintenanceChecklistItem.php
+msgid "Étiquette d'inventaire posée"
+msgstr "Инвентарная наклейка наклеена"
+
+#: src/MaintenanceChecklistItem.php
+msgid "Nettoyage de l'écran et du clavier"
+msgstr "Очистка экрана и клавиатуры"

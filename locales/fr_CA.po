@@ -8025,3 +8025,47 @@ msgstr "Restitution n° %s signée : utilisateur retiré du matériel"
 
 msgid "GLPI refuse cette adresse : son protocole ou son hôte ne figure pas dans la liste des adresses autorisées côté serveur (constante GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php)."
 msgstr "GLPI refuse cette adresse : son protocole ou son hôte ne figure pas dans la liste des adresses autorisées côté serveur (constante GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php)."
+
+#: src/MaintenanceChecklistItem.php
+msgid "Nettoyage physique"
+msgstr "Nettoyage physique"
+
+#: src/MaintenanceChecklistItem.php
+msgid "Mise à jour des pilotes"
+msgstr "Mise à jour des pilotes"
+
+#: src/MaintenanceChecklistItem.php
+msgid "Mise à jour du système"
+msgstr "Mise à jour du système"
+
+#: src/MaintenanceChecklistItem.php
+msgid "Contrôle de la batterie"
+msgstr "Contrôle de la batterie"
+
+#: src/MaintenanceChecklistItem.php
+msgid "Contrôle antivirus"
+msgstr "Contrôle antivirus"
+
+#: src/MaintenanceChecklistItem.php
+msgid "Vérification des ports/connectiques"
+msgstr "Vérification des ports/connectiques"
+
+#: src/MaintenanceChecklistItem.php
+msgid "Mise à jour du BIOS"
+msgstr "Mise à jour du BIOS"
+
+#: src/MaintenanceChecklistItem.php
+msgid "Système et applications à jour"
+msgstr "Système et applications à jour"
+
+#: src/MaintenanceChecklistItem.php
+msgid "Antivirus installé et actif"
+msgstr "Antivirus installé et actif"
+
+#: src/MaintenanceChecklistItem.php
+msgid "Étiquette d'inventaire posée"
+msgstr "Étiquette d'inventaire posée"
+
+#: src/MaintenanceChecklistItem.php
+msgid "Nettoyage de l'écran et du clavier"
+msgstr "Nettoyage de l'écran et du clavier"
