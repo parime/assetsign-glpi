@@ -96,7 +96,7 @@ if (isset($_POST['send_test_chat'])) {
     $storedUrl = ChatWebhook::decryptUrl((string) ($chatConfig->fields['chat_webhook_url'] ?? ''));
    if ($sent) {
        Session::addMessageAfterRedirect(__('Message de test envoyé.', 'assetsign'));
-   } elseif ($storedUrl !== '' && ChatWebhook::validateUrl($storedUrl) === \GlpiPlugin\Assetsign\Compat\Http::ERROR_ALLOWLIST) {
+   } else if ($storedUrl !== '' && ChatWebhook::validateUrl($storedUrl) === \GlpiPlugin\Assetsign\Compat\Http::ERROR_ALLOWLIST) {
        // Adresse enregistrée puis sortie de la liste GLPI_SERVERSIDE_URL_ALLOWLIST : la cause exacte.
        Session::addMessageAfterRedirect(
            \GlpiPlugin\Assetsign\Compat\Http::getErrorMessage(\GlpiPlugin\Assetsign\Compat\Http::ERROR_ALLOWLIST),
