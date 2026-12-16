@@ -56,36 +56,6 @@ class MaintenanceChecklistItem extends CommonDropdown
    }
 
     /**
-     * Issue #451 : points proposés à l'installation, enregistrés en français, qui servent de clé
-     * stable de traduction. Valeur en base => libellé dans la langue de la session.
-     *
-     * @return array<string, string>
-     */
-   public static function getDefaultLabels(): array {
-       return [
-           'Nettoyage physique'                  => __('Nettoyage physique', 'assetsign'),
-           'Mise à jour des pilotes'             => __('Mise à jour des pilotes', 'assetsign'),
-           'Mise à jour du système'              => __('Mise à jour du système', 'assetsign'),
-           'Contrôle de la batterie'             => __('Contrôle de la batterie', 'assetsign'),
-           'Contrôle antivirus'                  => __('Contrôle antivirus', 'assetsign'),
-           'Vérification des ports/connectiques' => __('Vérification des ports/connectiques', 'assetsign'),
-           'Mise à jour du BIOS'                 => __('Mise à jour du BIOS', 'assetsign'),
-           'Système et applications à jour'      => __('Système et applications à jour', 'assetsign'),
-           'Antivirus installé et actif'         => __('Antivirus installé et actif', 'assetsign'),
-           'Étiquette d\'inventaire posée'       => __('Étiquette d\'inventaire posée', 'assetsign'),
-           'Nettoyage de l\'écran et du clavier' => __('Nettoyage de l\'écran et du clavier', 'assetsign'),
-       ];
-   }
-
-    /**
-     * Issue #451 : libellé affiché d'un point de contrôle. Les points proposés à l'installation
-     * sont traduits ; un point créé ou renommé par un administrateur est rendu tel quel.
-     */
-   public static function displayName(string $name): string {
-       return self::getDefaultLabels()[$name] ?? $name;
-   }
-
-    /**
      * Issue #330 : intitulé natif, rangé dans Configuration > Intitulés (secteur 'config', comme
      * tout CommonDropdown) et non plus dans le menu Outils du plugin.
      */
@@ -243,5 +213,35 @@ class MaintenanceChecklistItem extends CommonDropdown
              ]);
          }
       }
+   }
+
+    /**
+     * Issue #451 : points proposés à l'installation, enregistrés en français, qui servent de clé
+     * stable de traduction. Valeur en base => libellé dans la langue de la session.
+     *
+     * @return array<string, string>
+     */
+   public static function getDefaultLabels(): array {
+       return [
+           'Nettoyage physique'                  => __('Nettoyage physique', 'assetsign'),
+           'Mise à jour des pilotes'             => __('Mise à jour des pilotes', 'assetsign'),
+           'Mise à jour du système'              => __('Mise à jour du système', 'assetsign'),
+           'Contrôle de la batterie'             => __('Contrôle de la batterie', 'assetsign'),
+           'Contrôle antivirus'                  => __('Contrôle antivirus', 'assetsign'),
+           'Vérification des ports/connectiques' => __('Vérification des ports/connectiques', 'assetsign'),
+           'Mise à jour du BIOS'                 => __('Mise à jour du BIOS', 'assetsign'),
+           'Système et applications à jour'      => __('Système et applications à jour', 'assetsign'),
+           'Antivirus installé et actif'         => __('Antivirus installé et actif', 'assetsign'),
+           'Étiquette d\'inventaire posée'       => __('Étiquette d\'inventaire posée', 'assetsign'),
+           'Nettoyage de l\'écran et du clavier' => __('Nettoyage de l\'écran et du clavier', 'assetsign'),
+       ];
+   }
+
+    /**
+     * Issue #451 : libellé affiché d'un point de contrôle. Les points proposés à l'installation
+     * sont traduits ; un point créé ou renommé par un administrateur est rendu tel quel.
+     */
+   public static function displayName(string $name): string {
+       return self::getDefaultLabels()[$name] ?? $name;
    }
 }

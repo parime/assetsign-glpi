@@ -44,3 +44,5 @@ translated-assertion tests/PassportEventDecisionAidTest.php::testLowResidualValu
 translated-assertion tests/PassportEventTemporalIndicatorsTest.php::testAgeUsesInfocomBuyDateWhenAvailable : texte composé avec un nombre, sans identifiant stable, langue forcée en anglais (trait ForcesEnglishLanguage)
 translated-assertion tests/PassportEventTemporalIndicatorsTest.php::testAgeFallsBackToDateCreationWithoutInfocom : texte composé avec un nombre, sans identifiant stable, langue forcée en anglais (trait ForcesEnglishLanguage)
 translated-assertion tests/PdfLanguageTest.php : la traduction du PDF dans la langue du bénéficiaire est l'objet même du test (langues fixées par le test)
+translated-assertion tests/MaintenanceChecklistTranslationTest.php::testDefaultItemsAreTranslated : c'est la traduction du libellé qui est testée (issue #451), langue forcée en anglais (trait ForcesEnglishLanguage)
+translated-assertion tests/MaintenanceChecklistTranslationTest.php::testActiveItemsAreShownTranslatedAndSortedByLabel : c'est la traduction du libellé qui est testée (issue #451), langue forcée en anglais (trait ForcesEnglishLanguage)
