@@ -7997,3 +7997,47 @@ msgstr "Zwrot nr %s podpisany: użytkownik usunięty ze sprzętu"
 
 msgid "GLPI refuse cette adresse : son protocole ou son hôte ne figure pas dans la liste des adresses autorisées côté serveur (constante GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php)."
 msgstr "GLPI odrzuca ten adres: jego protokół lub host nie znajduje się na liście adresów dozwolonych po stronie serwera (stała GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php)."
+
+#: src/MaintenanceChecklistItem.php
+msgid "Nettoyage physique"
+msgstr "Czyszczenie fizyczne"
+
+#: src/MaintenanceChecklistItem.php
+msgid "Mise à jour des pilotes"
+msgstr "Aktualizacja sterowników"
+
+#: src/MaintenanceChecklistItem.php
+msgid "Mise à jour du système"
+msgstr "Aktualizacja systemu"
+
+#: src/MaintenanceChecklistItem.php
+msgid "Contrôle de la batterie"
+msgstr "Kontrola baterii"
+
+#: src/MaintenanceChecklistItem.php
+msgid "Contrôle antivirus"
+msgstr "Kontrola antywirusowa"
+
+#: src/MaintenanceChecklistItem.php
+msgid "Vérification des ports/connectiques"
+msgstr "Kontrola portów i złączy"
+
+#: src/MaintenanceChecklistItem.php
+msgid "Mise à jour du BIOS"
+msgstr "Aktualizacja BIOS"
+
+#: src/MaintenanceChecklistItem.php
+msgid "Système et applications à jour"
+msgstr "System i aplikacje zaktualizowane"
+
+#: src/MaintenanceChecklistItem.php
+msgid "Antivirus installé et actif"
+msgstr "Antywirus zainstalowany i aktywny"
+
+#: src/MaintenanceChecklistItem.php
+msgid "Étiquette d'inventaire posée"
+msgstr "Etykieta inwentarzowa naklejona"
+
+#: src/MaintenanceChecklistItem.php
+msgid "Nettoyage de l'écran et du clavier"
+msgstr "Czyszczenie ekranu i klawiatury"
