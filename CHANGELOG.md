@@ -36,6 +36,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+- Webhook de messagerie refusé par la liste `GLPI_SERVERSIDE_URL_ALLOWLIST` : l'enregistrement n'affiche
+  que le message de la liste, et l'envoi de test d'une adresse déjà enregistrée puis refusée indique
+  cette cause au lieu d'un échec générique ; le refus est écrit au journal assetsign, sans appel
+  réseau (constat de la recette navigateur).
 - **Contrôles de sécurité communs v1.15.0** : règles Semgrep sur les exports CSV (formules
   neutralisées) et sur la liste d'adresses autorisées de GLPI pour les appels HTTP sortants ;
   analyse SonarQube Cloud par le même workflow commun ; `sonar-project.properties` exclu de

@@ -132,7 +132,14 @@ final class ChatWebhook
 
        $url = self::decryptUrl((string) ($config->fields['chat_webhook_url'] ?? ''));
        $format = (string) ($config->fields['chat_webhook_format'] ?? '');
-      if ($url === '' || !in_array($format, self::FORMATS, true) || self::validateUrl($url) !== null) {
+      if ($url === '' || !in_array($format, self::FORMATS, true)) {
+          return false;
+      }
+       // Adresse enregistrée puis refusée (liste GLPI_SERVERSIDE_URL_ALLOWLIST réglée après coup, par
+       // exemple) : aucun appel réseau, cause écrite au journal comme pour un envoi en échec.
+       $refusal = self::validateUrl($url);
+      if ($refusal !== null) {
+          \Toolbox::logInFile('assetsign', sprintf("Webhook %s refusé avant envoi : %s\n", $format, $refusal));
           return false;
       }
        $link = rtrim((string) $CFG_GLPI['url_base'], '/') . '/plugins/assetsign/front/mysignatures.php';

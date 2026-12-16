@@ -87,13 +87,22 @@ if (isset($_POST['send_test_chat'])) {
    if (!Session::haveAccessToEntity($entities_id)) {
        throw new \Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException();
    }
+    $chatConfig = Config::getForEntity($entities_id);
     $sent = ChatWebhook::send(
-        Config::getForEntity($entities_id),
+        $chatConfig,
         __('Message de test AssetSign', 'assetsign'),
         __('Les avis de signature de cette entité arriveront dans ce canal.', 'assetsign')
     );
+    $storedUrl = ChatWebhook::decryptUrl((string) ($chatConfig->fields['chat_webhook_url'] ?? ''));
    if ($sent) {
        Session::addMessageAfterRedirect(__('Message de test envoyé.', 'assetsign'));
+   } else if ($storedUrl !== '' && ChatWebhook::validateUrl($storedUrl) === \GlpiPlugin\Assetsign\Compat\Http::ERROR_ALLOWLIST) {
+       // Adresse enregistrée puis sortie de la liste GLPI_SERVERSIDE_URL_ALLOWLIST : la cause exacte.
+       Session::addMessageAfterRedirect(
+           \GlpiPlugin\Assetsign\Compat\Http::getErrorMessage(\GlpiPlugin\Assetsign\Compat\Http::ERROR_ALLOWLIST),
+           false,
+           ERROR
+       );
    } else {
        Session::addMessageAfterRedirect(
            __('Échec de l\'envoi : vérifiez l\'outil choisi et l\'adresse du webhook, enregistrez, puis réessayez (détail dans le journal assetsign).', 'assetsign'),

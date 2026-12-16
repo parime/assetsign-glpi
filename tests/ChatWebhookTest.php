@@ -99,6 +99,9 @@ final class ChatWebhookTest extends AssetsignTestCase
        $this->assertFalse(ChatWebhook::notify($assetsign, 'sent'));
        $this->assertFalse(ChatWebhook::notify($assetsign, 'reminder'));
        $this->assertFalse(ChatWebhook::send(Config::getForEntity($entityId), 'Titre', 'Texte'));
+       // Le refus est écrit au journal, comme l'annonce le message d'échec de l'envoi de test.
+       $log = (string) @file_get_contents(GLPI_LOG_DIR . '/assetsign.log');
+       $this->assertStringContainsString('Webhook mattermost refusé avant envoi : forbidden_host', $log);
    }
 
    public function testAnUnknownFormatOrAMissingAddressSendsNothing(): void {
