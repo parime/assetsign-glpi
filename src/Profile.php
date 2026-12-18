@@ -155,12 +155,21 @@ class Profile extends \CommonGLPI
     /**
      * Droit « profile » du coeur, et acces au plugin : on ne delegue pas des droits sur un
      * module qu'on ne voit pas. Un profil en interface simplifiee n'a pas acces au plugin.
+     *
+     * Issue #457 : un administrateur GLPI (droit `config` UPDATE du coeur) voit toujours
+     * l'onglet, meme sans droit du plugin. Sinon un profil renomme (ni « Super-Admin » ni
+     * « Admin »/« Technician » a l'installation) ne recoit aucun droit AssetSign, et personne
+     * ne peut plus les accorder. Meme regle que le coeur : ProfileRight::prepareInputForAdd()
+     * et prepareInputForUpdate() laissent un detenteur de `config` UPDATE accorder des droits
+     * qu'il ne detient pas, et les retirent a tout autre utilisateur. L'enregistrement reste
+     * celui du coeur (front/profile.form.php : droit `profile` UPDATE, jeton CSRF), cette
+     * methode ne decide que de l'affichage de l'onglet.
      */
    private static function canManage(\CommonGLPI $item): bool {
        return $item instanceof \Profile && !$item->isNewItem()
            && ($item->fields['interface'] ?? '') === 'central'
            && \Profile::canView()
-           && \Session::haveRightsOr(self::RIGHT_ASSETSIGN, [READ, UPDATE]);
+           && (\Session::haveRightsOr(self::RIGHT_ASSETSIGN, [READ, UPDATE]) || \Session::haveRight('config', UPDATE));
    }
 
    public static function uninstall(): void {

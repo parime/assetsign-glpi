@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Onglet « AssetSign » des profils : un administrateur GLPI (droit « Configuration » en
+  modification) le voit toujours, même sans droit AssetSign. Avec des profils renommés à
+  l'installation, plus personne ne recevait les droits du plugin ni ne pouvait les accorder,
+  et la page de paramétrage répondait « Vous n'avez pas les autorisations » (#457). Les autres
+  profils gardent la règle : droit « Profils » et accès à AssetSign ; l'enregistrement reste
+  celui du cœur (droit « Profils » en modification, jeton CSRF).
+
 ## [2.34.0] - 2026-12-16
 
 - Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).
