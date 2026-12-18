@@ -191,6 +191,9 @@ if (($argv[1] ?? '') === 'snapshot') {
         'physicalinventories_id' => array_merge([0], array_column(iterator_to_array($DB->request(['SELECT' => ['id'], 'FROM' => 'glpi_plugin_assetsign_physicalinventories', 'WHERE' => ['entities_id' => $b]])), 'id')),
     ]);
     $snapshot['config_B'] = hash('sha256', (string) json_encode(iterator_to_array($DB->request(['FROM' => 'glpi_plugin_assetsign_configs', 'WHERE' => ['entities_id' => $b]]))));
+    // Issue #456 : entite des tickets de signalement de A, que le technicien de A tente de regler
+    // sur B (refuse : B n'est pas dans ses entites).
+    $snapshot['config_A.report_ticket_entity'] = (int) ($DB->request(['SELECT' => ['report_ticket_entity'], 'FROM' => 'glpi_plugin_assetsign_configs', 'WHERE' => ['entities_id' => $a]])->current()['report_ticket_entity'] ?? -1);
     ksort($snapshot);
     echo json_encode($snapshot), "\n";
     exit(0);

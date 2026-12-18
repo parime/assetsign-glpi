@@ -75,6 +75,8 @@ final class ConfigTransfer
    public const INSTANCE_FIELDS = [
       'id', 'entities_id', 'is_recursive', 'date_creation', 'date_mod',
       'logo_documents_id', 'renewal_last_change',
+      // Issue #456 : identifiant d'entité, propre à cette instance.
+      'report_ticket_entity',
    ];
 
    /** Secrets : jamais exportés, ignorés (et signalés) s'ils figurent dans un fichier importé. */

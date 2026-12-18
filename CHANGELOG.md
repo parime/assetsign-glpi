@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Entité des tickets de signalement (Configuration, onglet Général) : les tickets ouverts depuis
+  « Mon matériel » (panne, casse, perte, vol) peuvent être créés dans une entité choisie, par
+  exemple celle du service informatique, quelle que soit l'entité sélectionnée par l'utilisateur
+  (#456). Par défaut, « Entité active du déclarant » : rien ne change. Le choix est réservé au
+  droit de modifier la configuration, parmi les entités de la personne qui règle, et refusé pour
+  une entité inexistante ; le déclarant ne choisit rien et le matériel ne change pas d'entité.
+  Sans profil sur l'entité choisie, GLPI ne l'ajoute pas comme demandeur : son nom est écrit dans
+  la description, aucun droit ne lui est donné.
+
 ### Fixed
 
 - Onglet « AssetSign » des profils : un administrateur GLPI (droit « Configuration » en

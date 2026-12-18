@@ -167,6 +167,24 @@ final class MyEquipment
    }
 
    /**
+    * Issue #456 : entité du ticket de signalement. Par défaut l'entité active du déclarant ; si
+    * l'administrateur a choisi une entité dans la configuration (celle qui s'applique à l'entité
+    * active), celle-ci. Le déclarant ne choisit rien : aucune donnée du formulaire n'intervient.
+    * Une entité supprimée depuis ramène au comportement par défaut (signalé dans le journal).
+    */
+   public static function ticketEntity(int $activeEntity): int {
+      $target = (int) (Config::getForEntity($activeEntity)->fields['report_ticket_entity'] ?? Config::REPORT_TICKET_ENTITY_ACTIVE);
+      if ($target < 0) {
+         return $activeEntity;
+      }
+      if (\Entity::getById($target) === false) {
+         \Toolbox::logInFile('assetsign', sprintf("Entite des tickets de signalement #%d introuvable : entite active #%d utilisee\n", $target, $activeEntity), true);
+         return $activeEntity;
+      }
+      return $target;
+   }
+
+   /**
     * Ticket à son nom, lié au matériel. Refusé si le matériel ne lui est pas affecté.
     *
     * @return int id du ticket
@@ -185,6 +203,12 @@ final class MyEquipment
       }
 
       $item = $owned[$key];
+      $entitiesId = self::ticketEntity((int) Session::getActiveEntity());
+      // GLPI n'ajoute un demandeur que s'il a un profil sur l'entite du ticket (cf. #456) : sinon,
+      // son nom figure dans la description pour que l'equipe sache qui recontacter.
+      $declarant = User::isValidUserForEntity($usersId, $entitiesId)
+         ? null
+         : sprintf(__('Déclaré par %s.', 'assetsign'), getUserName($usersId));
       $itemLabel = trim($item['type_label'] . ' « ' . $item['name'] . ' »');
       $details = array_filter([
          $item['model'],
@@ -198,13 +222,14 @@ final class MyEquipment
          in_array($problem, [self::PROBLEM_LOSS, self::PROBLEM_THEFT], true)
             ? TwigBlocks::p(__('Perte ou vol : le service informatique vous indiquera les démarches (déclaration, blocage des accès, remplacement).', 'assetsign'))
             : null,
+         $declarant !== null ? TwigBlocks::p($declarant) : null,
       ]);
 
       $ticketsId = (int) (new Ticket())->add([
          'name'                => sprintf(__('%1$s : %2$s', 'assetsign'), $types[$problem], $item['name']),
          'content'             => $content,
          'type'                => Ticket::INCIDENT_TYPE,
-         'entities_id'         => (int) Session::getActiveEntity(),
+         'entities_id'         => $entitiesId,
          '_users_id_requester' => $usersId,
       ]);
       if ($ticketsId <= 0) {

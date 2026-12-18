@@ -167,4 +167,51 @@ final class ConfigAccessTest extends AssetsignTestCase
        $this->assertNotContains('Glpi\\CustomAsset\\Phpunitold' . $suffix . 'Asset', $itemtypes);
        $this->assertContains('Computer', $itemtypes);
    }
+
+   /** Issue #456 : sans réglage, l'entité active du déclarant ; une entité choisie est enregistrée. */
+   public function testReportTicketEntityDefaultsToTheActiveEntityAndAcceptsAnAccessibleEntity(): void {
+       $entityId = $this->createTestEntity(0, 'PHPUnit Signalement reglee');
+       $targetId = $this->createTestEntity(0, 'PHPUnit Signalement TI');
+       $this->assertSame(Config::REPORT_TICKET_ENTITY_ACTIVE, (int) Config::getForEntity($entityId)->fields['report_ticket_entity']);
+
+       Config::upsertForEntity($entityId, ['report_ticket_entity' => $targetId]);
+
+       $this->assertSame($targetId, (int) Config::getForEntity($entityId)->fields['report_ticket_entity']);
+       $this->assertSame([], $this->errors());
+
+       Config::upsertForEntity($entityId, ['report_ticket_entity' => Config::REPORT_TICKET_ENTITY_ACTIVE]);
+       $this->assertSame(Config::REPORT_TICKET_ENTITY_ACTIVE, (int) Config::getForEntity($entityId)->fields['report_ticket_entity'], 'retour au comportement par défaut');
+   }
+
+   /** Issue #456 : une entité inexistante ou hors des entités de la personne qui règle est refusée. */
+   public function testReportTicketEntityRefusesAnUnknownOrInaccessibleEntity(): void {
+       $entityId = $this->createTestEntity(0, 'PHPUnit Signalement refus');
+       $allowedId = $this->createTestEntity(0, 'PHPUnit Signalement admise');
+       Config::upsertForEntity($entityId, ['report_ticket_entity' => $allowedId]);
+
+       Config::upsertForEntity($entityId, ['report_ticket_entity' => 987654321]);
+       $this->assertSame($allowedId, (int) Config::getForEntity($entityId)->fields['report_ticket_entity'], 'entité inexistante : réglage précédent conservé');
+       $this->assertCount(1, $this->errors());
+
+       $foreignId = $this->createTestEntity(0, 'PHPUnit Signalement hors perimetre');
+       $_SESSION['glpiactiveentities'] = array_values(array_diff($_SESSION['glpiactiveentities'], [$foreignId]));
+       $this->assertFalse(Config::isAllowedReportTicketEntity($foreignId, $allowedId));
+       Config::upsertForEntity($entityId, ['report_ticket_entity' => $foreignId]);
+       $this->assertSame($allowedId, (int) Config::getForEntity($entityId)->fields['report_ticket_entity'], 'entité hors des entités actives : refusée');
+       $this->assertCount(2, $this->errors());
+   }
+
+   /** Issue #456 : la valeur déjà en vigueur reste admise, même hors des entités de la personne. */
+   public function testReportTicketEntityKeepsTheCurrentValueWhenOtherSettingsAreSaved(): void {
+       global $DB;
+       $entityId = $this->createTestEntity(0, 'PHPUnit Signalement conservee');
+       $foreignId = $this->createTestEntity(0, 'PHPUnit Signalement choisie ailleurs');
+       $DB->insert(Config::getTable(), ['entities_id' => $entityId, 'report_ticket_entity' => $foreignId]);
+       $_SESSION['glpiactiveentities'] = array_values(array_diff($_SESSION['glpiactiveentities'], [$foreignId]));
+
+       Config::upsertForEntity($entityId, ['report_ticket_entity' => $foreignId, 'sender_name' => 'Parc fictif']);
+
+       $this->assertSame($foreignId, (int) Config::getForEntity($entityId)->fields['report_ticket_entity']);
+       $this->assertSame([], $this->errors());
+   }
 }
