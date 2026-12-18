@@ -170,21 +170,87 @@ final class ProfileTest extends AssetsignTestCase
       }
    }
 
-   public function testProfileTabIsRefusedWithoutTheCoreProfileRightOrThePluginRight(): void {
+    /**
+     * Fixe des droits de la session le temps d'un appel, puis les restaure.
+     *
+     * @param array<string, int> $rights
+     */
+   private function withSessionRights(array $rights, callable $callback): void {
+       $saved = [];
+      foreach ($rights as $name => $value) {
+          $saved[$name] = $_SESSION['glpiactiveprofile'][$name] ?? null;
+          $_SESSION['glpiactiveprofile'][$name] = $value;
+      }
+      try {
+          $callback();
+      } finally {
+         foreach ($saved as $name => $value) {
+            if ($value === null) {
+                unset($_SESSION['glpiactiveprofile'][$name]);
+            } else {
+                $_SESSION['glpiactiveprofile'][$name] = $value;
+            }
+         }
+      }
+   }
+
+   private function assertTabRefused(\Profile $profile): void {
+       $this->assertSame('', (new Profile())->getTabNameForItem($profile));
+       // ajax/common.tabs.php appelle directement le contenu : il doit refuser lui aussi.
+       $this->assertSame([false, ''], $this->tabContent($profile));
+   }
+
+   public function testProfileTabIsRefusedWithoutTheCoreProfileRight(): void {
        $profile = new \Profile();
        $this->assertTrue($profile->getFromDB($this->profileId('Technician')));
 
-      foreach (['profile', Profile::RIGHT_ASSETSIGN] as $right) {
-          $saved = $_SESSION['glpiactiveprofile'][$right] ?? 0;
-          $_SESSION['glpiactiveprofile'][$right] = 0;
-         try {
-             $this->assertSame('', (new Profile())->getTabNameForItem($profile));
-             // ajax/common.tabs.php appelle directement le contenu : il doit refuser lui aussi.
-             $this->assertSame([false, ''], $this->tabContent($profile));
-         } finally {
-             $_SESSION['glpiactiveprofile'][$right] = $saved;
-         }
-      }
+       $this->withSessionRights(['profile' => 0], fn () => $this->assertTabRefused($profile));
+   }
+
+    /**
+     * Droit `profile` du coeur, mais ni droit du plugin ni droit `config` UPDATE : on ne delegue
+     * pas des droits sur un module qu'on ne voit pas.
+     */
+   public function testProfileTabIsRefusedWithoutThePluginRightToANonAdministrator(): void {
+       $profile = new \Profile();
+       $this->assertTrue($profile->getFromDB($this->profileId('Technician')));
+
+       $this->withSessionRights(
+           ['profile' => ALLSTANDARDRIGHT, Profile::RIGHT_ASSETSIGN => 0, 'config' => READ],
+           fn () => $this->assertTabRefused($profile)
+       );
+   }
+
+    /**
+     * Issue #457 : un administrateur GLPI (`config` UPDATE) sans aucun droit du plugin (profil
+     * renomme a l'installation) voit l'onglet, sinon personne ne peut plus accorder ces droits.
+     */
+   public function testProfileTabIsShownToAGlpiAdministratorWithoutThePluginRight(): void {
+       $profile = new \Profile();
+       $this->assertTrue($profile->getFromDB($this->profileId('Technician')));
+
+       $this->withSessionRights(
+           ['profile' => ALLSTANDARDRIGHT, Profile::RIGHT_ASSETSIGN => 0, 'config' => READ | UPDATE],
+           function () use ($profile): void {
+               $this->assertNotSame('', (new Profile())->getTabNameForItem($profile));
+               [$shown, $html] = $this->tabContent($profile);
+               $this->assertTrue($shown);
+               $this->assertStringContainsString('name="_' . Profile::RIGHT_CONFIG . '[', $html);
+           }
+       );
+   }
+
+    /**
+     * Le droit `config` UPDATE n'ouvre l'onglet qu'avec le droit `profile` du coeur.
+     */
+   public function testProfileTabIsRefusedToAGlpiAdministratorWithoutTheCoreProfileRight(): void {
+       $profile = new \Profile();
+       $this->assertTrue($profile->getFromDB($this->profileId('Technician')));
+
+       $this->withSessionRights(
+           ['profile' => 0, Profile::RIGHT_ASSETSIGN => 0, 'config' => ALLSTANDARDRIGHT],
+           fn () => $this->assertTabRefused($profile)
+       );
    }
 
    public function testProfileTabIsHiddenOnSimplifiedInterfaceProfiles(): void {

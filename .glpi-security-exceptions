@@ -46,3 +46,10 @@ translated-assertion tests/PassportEventTemporalIndicatorsTest.php::testAgeFalls
 translated-assertion tests/PdfLanguageTest.php : la traduction du PDF dans la langue du bénéficiaire est l'objet même du test (langues fixées par le test)
 translated-assertion tests/MaintenanceChecklistTranslationTest.php::testDefaultItemsAreTranslated : c'est la traduction du libellé qui est testée (issue #451), langue forcée en anglais (trait ForcesEnglishLanguage)
 translated-assertion tests/MaintenanceChecklistTranslationTest.php::testActiveItemsAreShownTranslatedAndSortedByLabel : c'est la traduction du libellé qui est testée (issue #451), langue forcée en anglais (trait ForcesEnglishLanguage)
+
+# Issue #457 : l'onglet AssetSign des profils s'ouvre aussi à un administrateur GLPI (config UPDATE) sans droit du
+# plugin, sinon personne ne peut accorder ces droits sur des profils renommés. Le contrôle commun teste avec
+# tous les droits du super-administrateur sauf ceux du plugin, donc avec config UPDATE : il voit l'onglet par
+# conception. Le refus sans droit du plugin ni config UPDATE est vérifié par tests/ProfileTest.php ; l'enregistrement
+# reste celui du cœur (droit profile UPDATE, jeton CSRF, ProfileRight qui retire les droits non détenus).
+tab-content Profile/GlpiPlugin\Assetsign\Profile$1 : visible par conception pour un administrateur GLPI (config UPDATE), même règle que ProfileRight du cœur
