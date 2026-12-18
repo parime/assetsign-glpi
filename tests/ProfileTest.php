@@ -29,8 +29,10 @@ use ProfileRight;
  */
 final class ProfileTest extends AssetsignTestCase
 {
+   private const MIGRATION_VERSION = '1.0.0';
+
    private function allRights(): array {
-       return [Profile::RIGHT_ASSETSIGN, Profile::RIGHT_CONFIG, Profile::RIGHT_TEMPLATE, Profile::RIGHT_MAINTENANCE];
+       return [Profile::RIGHT_ASSETSIGN, Profile::RIGHT_CONFIG, Profile::RIGHT_TEMPLATE, Profile::RIGHT_MAINTENANCE, Profile::RIGHT_CUSTODY];
    }
 
    private function rightsRow(int $profilesId, string $right): ?array {
@@ -50,7 +52,7 @@ final class ProfileTest extends AssetsignTestCase
    }
 
    public function testInstallGrantsReadCreateUpdateToAdminAndTechnicianOnTheOperationalRights(): void {
-       Profile::install(new Migration('1.0.0'));
+       Profile::install(new Migration(self::MIGRATION_VERSION));
 
        $adminId = $this->profileId('Admin');
       foreach ([Profile::RIGHT_ASSETSIGN, Profile::RIGHT_MAINTENANCE] as $right) {
@@ -68,7 +70,7 @@ final class ProfileTest extends AssetsignTestCase
    }
 
    public function testInstallLeavesConfigAndTemplateRightsAtZeroForOperationalProfiles(): void {
-       Profile::install(new Migration('1.0.0'));
+       Profile::install(new Migration(self::MIGRATION_VERSION));
 
        $adminId = $this->profileId('Admin');
       foreach ([Profile::RIGHT_CONFIG, Profile::RIGHT_TEMPLATE] as $right) {
@@ -84,13 +86,13 @@ final class ProfileTest extends AssetsignTestCase
      * survive a plugin upgrade (which replays `install()`), not get silently re-granted.
      */
    public function testInstallDoesNotReGrantAnOperationalRightThatWasManuallyRevoked(): void {
-       Profile::install(new Migration('1.0.0'));
+       Profile::install(new Migration(self::MIGRATION_VERSION));
 
        global $DB;
        $adminId = $this->profileId('Admin');
        $DB->update(ProfileRight::getTable(), ['rights' => 0], ['profiles_id' => $adminId, 'name' => Profile::RIGHT_ASSETSIGN]);
 
-       Profile::install(new Migration('1.0.0'));
+       Profile::install(new Migration(self::MIGRATION_VERSION));
 
        $row = $this->rightsRow($adminId, Profile::RIGHT_ASSETSIGN);
        $this->assertSame(0, (int) $row['rights'], 'A manually revoked operational right must not be re-granted by a replayed install().');
@@ -102,21 +104,21 @@ final class ProfileTest extends AssetsignTestCase
      * usable by at least one profile, even if someone fat-fingered it away.
      */
    public function testInstallAlwaysResetsSuperAdminToFullRightsEvenIfPreviouslyRevoked(): void {
-       Profile::install(new Migration('1.0.0'));
+       Profile::install(new Migration(self::MIGRATION_VERSION));
 
        global $DB;
        $superAdminId = $this->profileId('Super-Admin');
        $DB->update(ProfileRight::getTable(), ['rights' => 0], ['profiles_id' => $superAdminId, 'name' => Profile::RIGHT_ASSETSIGN]);
 
-       Profile::install(new Migration('1.0.0'));
+       Profile::install(new Migration(self::MIGRATION_VERSION));
 
        $row = $this->rightsRow($superAdminId, Profile::RIGHT_ASSETSIGN);
        $this->assertSame(ALLSTANDARDRIGHT, (int) $row['rights'], "Super-Admin's rights must always be reset to full on every install() run.");
    }
 
    public function testInstallIsIdempotentAndDoesNotDuplicateRightsRows(): void {
-       Profile::install(new Migration('1.0.0'));
-       Profile::install(new Migration('1.0.0'));
+       Profile::install(new Migration(self::MIGRATION_VERSION));
+       Profile::install(new Migration(self::MIGRATION_VERSION));
 
        global $DB;
       foreach ($this->allRights() as $right) {
@@ -126,8 +128,95 @@ final class ProfileTest extends AssetsignTestCase
       }
    }
 
+    /**
+     * Cree un profil (dans la transaction du test) avec le droit `config` du coeur donne.
+     */
+   private function createProfile(string $name, int $configRights): int {
+       global $DB;
+
+       $DB->insert(\Profile::getTable(), ['name' => $name, 'interface' => 'central']);
+       $id = (int) $DB->insertId();
+       $DB->insert(ProfileRight::getTable(), ['profiles_id' => $id, 'name' => 'config', 'rights' => $configRights]);
+
+       return $id;
+   }
+
+    /**
+     * @return array<string, int|null> droit du plugin => valeur (null si la ligne manque)
+     */
+   private function pluginRights(int $profilesId): array {
+       $rights = [];
+      foreach ($this->allRights() as $right) {
+          $row = $this->rightsRow($profilesId, $right);
+          $rights[$right] = $row === null ? null : (int) $row['rights'];
+      }
+
+       return $rights;
+   }
+
+    /**
+     * Issue #457 : profils renommes (aucun ne s'appelle plus « Super-Admin »). Le profil
+     * administrateur est reconnu a son droit `config` UPDATE et recoit tous les droits du plugin.
+     */
+   public function testInstallGrantsAllRightsToARenamedProfileHoldingConfigUpdate(): void {
+       global $DB;
+       $superAdminId = $this->profileId('Super-Admin');
+       $DB->update(\Profile::getTable(), ['name' => 'Direction informatique'], ['id' => $superAdminId]);
+       $renamedAdminId = $this->createProfile('Administrateurs GLPI', READ | UPDATE);
+
+       Profile::install(new Migration(self::MIGRATION_VERSION));
+
+      foreach ([$superAdminId, $renamedAdminId] as $profileId) {
+          $this->assertSame(
+              array_fill_keys($this->allRights(), ALLSTANDARDRIGHT),
+              $this->pluginRights($profileId),
+              "Un profil qui detient `config` UPDATE recoit tous les droits du plugin, quel que soit son nom (profil $profileId)."
+          );
+      }
+   }
+
+    /**
+     * Aucun droit accorde sur une supposition : sans `config` UPDATE (lecture seule, ou rien),
+     * un profil qui n'est pas un preregle nomme recoit ses lignes a 0, rien d'autre.
+     */
+   public function testInstallGrantsNothingToAProfileWithoutConfigUpdate(): void {
+      foreach (['Lecture configuration' => READ, 'Sans configuration' => 0] as $name => $configRights) {
+          $profileId = $this->createProfile($name, $configRights);
+
+          Profile::install(new Migration(self::MIGRATION_VERSION));
+
+          $this->assertSame(
+              array_fill_keys($this->allRights(), 0),
+              $this->pluginRights($profileId),
+              "Profil '$name' (config = $configRights) : une ligne par droit du plugin, toutes a 0."
+          );
+      }
+   }
+
+    /**
+     * Deux installations de suite (montee de version) : une seule ligne par profil et par droit,
+     * le profil administrateur renomme garde tous les droits, et la revocation d'un droit d'usage
+     * par un administrateur sur Admin/Technician reste respectee.
+     */
+   public function testInstallTwiceWithARenamedAdministratorKeepsOneRowPerProfileAndRespectsRevocations(): void {
+       global $DB;
+       $renamedAdminId = $this->createProfile('Administrateurs GLPI', ALLSTANDARDRIGHT);
+       Profile::install(new Migration(self::MIGRATION_VERSION));
+       $technicianId = $this->profileId('Technician');
+       $DB->update(ProfileRight::getTable(), ['rights' => 0], ['profiles_id' => $technicianId, 'name' => Profile::RIGHT_ASSETSIGN]);
+
+       Profile::install(new Migration(self::MIGRATION_VERSION));
+
+       $profileCount = $DB->request(['FROM' => \Profile::getTable()])->count();
+      foreach ($this->allRights() as $right) {
+          $this->assertSame($profileCount, $DB->request(['FROM' => ProfileRight::getTable(), 'WHERE' => ['name' => $right]])->count());
+      }
+       $this->assertSame(array_fill_keys($this->allRights(), ALLSTANDARDRIGHT), $this->pluginRights($renamedAdminId));
+       $this->assertSame(0, $this->pluginRights($technicianId)[Profile::RIGHT_ASSETSIGN]);
+   }
+
    public function testUninstallRemovesEveryPluginRight(): void {
-       Profile::install(new Migration('1.0.0'));
+       Profile::install(new Migration(self::MIGRATION_VERSION));
 
        Profile::uninstall();
 
@@ -139,9 +228,9 @@ final class ProfileTest extends AssetsignTestCase
    }
 
    public function testUninstallThenReinstallRestoresSuperAdminAccess(): void {
-       Profile::install(new Migration('1.0.0'));
+       Profile::install(new Migration(self::MIGRATION_VERSION));
        Profile::uninstall();
-       Profile::install(new Migration('1.0.0'));
+       Profile::install(new Migration(self::MIGRATION_VERSION));
 
        $superAdminId = $this->profileId('Super-Admin');
       foreach ($this->allRights() as $right) {

@@ -73,7 +73,7 @@ php bin/console plugin:install assetsign
 php bin/console plugin:activate assetsign
 ```
 
-**3. Grant rights**: right after a fresh install, only Super-Admin has access. Admin and Technician automatically get everyday usage rights (enough to process handovers day-to-day). For any other profile, or to adjust what Admin/Technician get by default: **Administration > Profiles** > the profile > the **"Assetsign & signature"** tab.
+**3. Grant rights**: right after a fresh install, only administrator profiles have access (Super-Admin and any profile with the GLPI "Setup" update right, whatever its name). Admin and Technician automatically get everyday usage rights (enough to process handovers day-to-day). For any other profile, or to adjust what Admin/Technician get by default: **Administration > Profiles** > the profile > the **"Assetsign & signature"** tab.
 
 **4. Configure**: the **Setup > Plugins > AssetSign** page (click the plugin name) holds every setting, one form tab per sheet type (live PDF preview): shipping address, managed equipment types, triggers (by assignment or by Status). Configuration is independent per entity, with automatic inheritance.
 
