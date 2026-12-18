@@ -129,4 +129,80 @@ final class MyEquipmentTest extends AssetsignTestCase
        $this->expectException(\RuntimeException::class);
        MyEquipment::reportProblem($this->usersId, 'Computer:' . $computer->getID(), 'autre', '');
    }
+
+   /**
+    * Issue #456 : signalement fait depuis l'entité active $activeEntity, entité des tickets réglée à
+    * $reportEntity dans la configuration de l'entité de test.
+    */
+   private function reportFrom(int $activeEntity, int $reportEntity, \Computer $computer): Ticket {
+       global $DB;
+       $DB->update('glpi_plugin_assetsign_configs', ['report_ticket_entity' => $reportEntity], ['entities_id' => $this->entityId]);
+       $previous = $_SESSION['glpiactive_entity'] ?? null;
+       $_SESSION['glpiactive_entity'] = $activeEntity;
+       try {
+           $ticketsId = MyEquipment::reportProblem($this->usersId, 'Computer:' . $computer->getID(), MyEquipment::PROBLEM_THEFT, '');
+       } finally {
+           if ($previous === null) {
+               unset($_SESSION['glpiactive_entity']);
+           } else {
+               $_SESSION['glpiactive_entity'] = $previous;
+           }
+       }
+       $ticket = new Ticket();
+       $this->assertTrue($ticket->getFromDB($ticketsId));
+       return $ticket;
+   }
+
+   /** @return list<int> demandeurs du ticket */
+   private static function requesters(int $ticketsId): array {
+       $rows = (new \Ticket_User())->find(['tickets_id' => $ticketsId, 'type' => \CommonITILActor::REQUESTER]);
+       return array_map('intval', array_column(iterator_to_array($rows, false), 'users_id'));
+   }
+
+   public function testWithoutReportEntityTheTicketStaysInTheDeclarantActiveEntity(): void {
+       $computer = $this->assignedComputer($this->usersId, 'PHPUNIT-VOL-ACTIVE');
+
+       $ticket = $this->reportFrom($this->entityId, \GlpiPlugin\Assetsign\Config::REPORT_TICKET_ENTITY_ACTIVE, $computer);
+
+       $this->assertSame($this->entityId, (int) $ticket->fields['entities_id']);
+   }
+
+   public function testAConfiguredReportEntityReceivesTheTicketAndTheItemKeepsItsEntity(): void {
+       global $DB;
+       $targetId = $this->createTestEntity(0, 'PHPUnit Mon materiel TI ' . random_int(1, mt_getrandmax()));
+       $DB->insert('glpi_profiles_users', ['users_id' => $this->usersId, 'profiles_id' => 1, 'entities_id' => $targetId, 'is_recursive' => 0]);
+       $computer = $this->assignedComputer($this->usersId, 'PHPUNIT-VOL-TI');
+
+       $ticket = $this->reportFrom($this->entityId, $targetId, $computer);
+
+       $this->assertSame($targetId, (int) $ticket->fields['entities_id']);
+       $this->assertSame([$this->usersId], self::requesters($ticket->getID()));
+       $this->assertStringNotContainsString('Detentrice', html_entity_decode((string) $ticket->fields['content'], ENT_QUOTES), 'demandeur connu : pas de nom dans la description');
+       $this->assertSame(1, countElementsInTable(Item_Ticket::getTable(), ['tickets_id' => $ticket->getID(), 'itemtype' => 'Computer', 'items_id' => $computer->getID()]));
+       $computer->getFromDB($computer->getID());
+       $this->assertSame($this->entityId, (int) $computer->fields['entities_id'], 'le matériel ne change pas d\'entité');
+   }
+
+   public function testADeclarantWithoutProfileOnTheReportEntityGainsNoRightAndIsNamedInTheTicket(): void {
+       global $DB;
+       $targetId = $this->createTestEntity(0, 'PHPUnit Mon materiel TI sans profil ' . random_int(1, mt_getrandmax()));
+       // Indépendant du profil par défaut de l'instance : le déclarant n'a aucun profil sur l'entité.
+       $DB->delete('glpi_profiles_users', ['users_id' => $this->usersId]);
+       $computer = $this->assignedComputer($this->usersId, 'PHPUNIT-VOL-SANS-PROFIL');
+
+       $ticket = $this->reportFrom($this->entityId, $targetId, $computer);
+
+       $this->assertSame($targetId, (int) $ticket->fields['entities_id']);
+       $this->assertSame([], self::requesters($ticket->getID()), 'règle de GLPI : pas de demandeur sans profil sur l\'entité');
+       $this->assertSame(0, countElementsInTable('glpi_profiles_users', ['users_id' => $this->usersId, 'entities_id' => $targetId]), 'aucun droit ajouté');
+       $this->assertStringContainsString('Detentrice', html_entity_decode((string) $ticket->fields['content'], ENT_QUOTES));
+   }
+
+   public function testADeletedReportEntityFallsBackToTheActiveEntity(): void {
+       $computer = $this->assignedComputer($this->usersId, 'PHPUNIT-VOL-SUPPRIMEE');
+
+       $ticket = $this->reportFrom($this->entityId, 987654321, $computer);
+
+       $this->assertSame($this->entityId, (int) $ticket->fields['entities_id']);
+   }
 }

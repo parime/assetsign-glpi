@@ -8053,3 +8053,24 @@ msgstr "Etiqueta de inventario colocada"
 #: src/MaintenanceChecklistItem.php
 msgid "Nettoyage de l'écran et du clavier"
 msgstr "Limpieza de la pantalla y el teclado"
+
+#: src/Config.php
+msgid "Entité active du déclarant"
+msgstr "Entidad activa del declarante"
+
+#: templates/config_form.html.twig
+msgid "Entité des tickets de signalement"
+msgstr "Entidad de los tickets de aviso"
+
+#: templates/config_form.html.twig
+msgid "Tickets ouverts quand un utilisateur signale une panne, une casse, une perte ou un vol depuis « Mon matériel ». « Entité active du déclarant » : l'entité qu'il a sélectionnée, comme avant. Une entité précise : tous ces tickets y sont créés, par exemple l'entité du service informatique. Le matériel ne change pas d'entité. Un déclarant sans profil sur cette entité n'est pas ajouté comme demandeur et ne voit pas le ticket (règle de GLPI) : le ticket indique alors son nom."
+msgstr "Tickets abiertos cuando un usuario avisa de una avería, una rotura, una pérdida o un robo desde «Mi material». «Entidad activa del declarante»: la entidad que ha seleccionado, como antes. Una entidad concreta: todos estos tickets se crean en ella, por ejemplo la entidad del servicio informático. El equipo no cambia de entidad. Un declarante sin perfil en esa entidad no se añade como solicitante y no ve el ticket (regla de GLPI): el ticket indica entonces su nombre."
+
+#: src/MyEquipment.php
+#, php-format
+msgid "Déclaré par %s."
+msgstr "Declarado por %s."
+
+#: src/Config.php
+msgid "Entité des tickets de signalement refusée : choisissez une entité existante à laquelle vous avez accès. Le réglage précédent est conservé."
+msgstr "Entidad de los tickets de aviso rechazada: elija una entidad existente a la que tenga acceso. Se conserva el ajuste anterior."

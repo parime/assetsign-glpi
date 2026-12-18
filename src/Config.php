@@ -41,6 +41,12 @@ class Config extends Compat\Base\ConfigBase
    public const HANDED_STATE_SAME_AS_MAIN = -1; // meme statut que le materiel principal
    public const HANDED_STATE_UNCHANGED    = 0;  // ne pas changer le statut
 
+   /*
+    * Issue #456 : entite des tickets ouverts par un signalement de « Mon materiel » (report_ticket_entity).
+    * Valeur speciale ajoutee en tete du choix d'entite, comme Entity::CONFIG_PARENT dans le coeur.
+    */
+   public const REPORT_TICKET_ENTITY_ACTIVE = -1; // entite active du declarant (comportement historique)
+
    private const DEFAULTS = [
         'id'                                  => 0,
         'entities_id'                         => 0,
@@ -218,6 +224,9 @@ class Config extends Compat\Base\ConfigBase
         // defaut ; l'administrateur choisit d'avertir ou de bloquer, et pour quels types de fiche.
         'wipe_requirement'                    => 0,
         'wipe_required_types'                 => '[3,4]',
+        // Issue #456 : entite des tickets de signalement (« Mon materiel »). Par defaut, l'entite
+        // active du declarant, comme avant ; sinon l'entite choisie par l'administrateur.
+        'report_ticket_entity'                => self::REPORT_TICKET_ENTITY_ACTIVE,
     ];
 
    public static function getTypeName($nb = 0): string {
@@ -295,6 +304,17 @@ class Config extends Compat\Base\ConfigBase
                'entity'    => $_SESSION['glpiactiveentities'] ?? [],
                'on_change' => 'this.form.submit()',
                'display'   => false,
+           ]),
+           // Issue #456 : entite des tickets de signalement, choisie parmi les entites actives de la
+           // personne qui regle (controle refait a l'enregistrement), valeur speciale en tete comme
+           // les reglages d'entite du coeur (Entity::CONFIG_PARENT).
+           'report_ticket_entity_dropdown' => \Entity::dropdown([
+               'name'    => 'report_ticket_entity',
+               'value'   => (int) ($config->fields['report_ticket_entity'] ?? self::REPORT_TICKET_ENTITY_ACTIVE),
+               'entity'  => $_SESSION['glpiactiveentities'] ?? [],
+               'toadd'   => [self::REPORT_TICKET_ENTITY_ACTIVE => __('Entité active du déclarant', 'assetsign')],
+               'rand'    => 456,
+               'display' => false,
            ]),
            'csrf_token'      => \Session::getNewCSRFToken(),
            // Jeton CSRF DEDIE au canal d'apercu en direct (live-preview.js),
@@ -709,7 +729,7 @@ class Config extends Compat\Base\ConfigBase
    }
 
    public static function upsertForEntity(int $entities_id, array $input): void {
-       $data = self::buildRow($input);
+       $data = self::checkReportTicketEntity($entities_id, self::buildRow($input));
 
        // Issue #231 : adresse du webhook chiffree ; un champ vide conserve l'adresse enregistree.
        $chatUrl = trim((string) ($input['chat_webhook_url'] ?? ''));
@@ -766,6 +786,45 @@ class Config extends Compat\Base\ConfigBase
             );
          }
       }
+   }
+
+   /**
+    * Issue #456 : l'entite des tickets de signalement doit exister et etre accessible a la
+    * personne qui enregistre (le choix propose ne liste que ses entites actives). La valeur deja en
+    * vigueur pour cette entite reste admise, pour qu'enregistrer un autre reglage n'echoue pas
+    * quand un administrateur plus large l'a choisie. Refusee, l'ancienne valeur est conservee.
+    *
+    * @param array<string, mixed> $data ligne produite par buildRow()
+    * @return array<string, mixed>
+    */
+   private static function checkReportTicketEntity(int $entities_id, array $data): array {
+      if (!array_key_exists('report_ticket_entity', $data)) {
+          return $data;
+      }
+       $requested = (int) $data['report_ticket_entity'];
+       $current = (int) (self::getForEntity($entities_id)->fields['report_ticket_entity'] ?? self::REPORT_TICKET_ENTITY_ACTIVE);
+      if (self::isAllowedReportTicketEntity($requested, $current)) {
+          return $data;
+      }
+       $data['report_ticket_entity'] = $current;
+       \Session::addMessageAfterRedirect(
+           __('Entité des tickets de signalement refusée : choisissez une entité existante à laquelle vous avez accès. Le réglage précédent est conservé.', 'assetsign'),
+           false,
+           ERROR
+       );
+       return $data;
+   }
+
+   /**
+    * Issue #456 : valeur admise pour report_ticket_entity (cf. checkReportTicketEntity()).
+    */
+   public static function isAllowedReportTicketEntity(int $requested, int $current): bool {
+      if ($requested === self::REPORT_TICKET_ENTITY_ACTIVE || $requested === $current) {
+          return true;
+      }
+       return $requested >= 0
+           && \Entity::getById($requested) !== false
+           && \Session::haveAccessToEntity($requested);
    }
 
    /**
@@ -911,6 +970,12 @@ class Config extends Compat\Base\ConfigBase
            'wipe_requirement'    => WipeRequirement::normalizeMode($input['wipe_requirement'] ?? 0),
            'wipe_required_types' => json_encode(WipeRequirement::normalizeTypes($input['wipe_required_types'] ?? WipeRequirement::DEFAULT_TYPES)),
        ];
+
+       // Issue #456 : entite des tickets de signalement, controlee par upsertForEntity() (entite
+       // existante et accessible) ; absente du formulaire, la valeur enregistree ne change pas.
+       if (array_key_exists('report_ticket_entity', $input)) {
+           $data['report_ticket_entity'] = max(self::REPORT_TICKET_ENTITY_ACTIVE, (int) $input['report_ticket_entity']);
+       }
 
        // Issue #229 : sans le plugin Fields (desactive un temps), le choix enregistre est conserve.
        if (FieldsPluginValues::isAvailable()) {
@@ -1230,6 +1295,7 @@ class Config extends Compat\Base\ConfigBase
                 `technician_from_item` tinyint NOT NULL DEFAULT 0,
                 `wipe_requirement` int NOT NULL DEFAULT 0,
                 `wipe_required_types` varchar(255) NOT NULL DEFAULT '[3,4]',
+                `report_ticket_entity` int NOT NULL DEFAULT -1,
                 `date_creation` timestamp NULL DEFAULT NULL,
                 `date_mod` timestamp NULL DEFAULT NULL,
                 PRIMARY KEY (`id`),
@@ -1372,6 +1438,11 @@ class Config extends Compat\Base\ConfigBase
              // Issue #322 : attestation d'effacement exigee, desactivee par defaut.
              $migration->addField($table, 'wipe_requirement', 'integer', ['value' => 0]);
              $migration->addField($table, 'wipe_required_types', 'string', ['value' => '[3,4]']);
+             $migration->migrationOneTable($table);
+         }
+         // Issue #456 : entite des tickets de signalement, entite active du declarant (rien ne change).
+         if (!$DB->fieldExists($table, 'report_ticket_entity')) {
+             $migration->addField($table, 'report_ticket_entity', 'integer', ['value' => self::REPORT_TICKET_ENTITY_ACTIVE]);
              $migration->migrationOneTable($table);
          }
          // Issue #224 : re-signature quand la charte change.

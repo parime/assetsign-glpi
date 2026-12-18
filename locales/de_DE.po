@@ -8143,3 +8143,24 @@ msgstr "Inventaretikett angebracht"
 #: src/MaintenanceChecklistItem.php
 msgid "Nettoyage de l'écran et du clavier"
 msgstr "Reinigung von Bildschirm und Tastatur"
+
+#: src/Config.php
+msgid "Entité active du déclarant"
+msgstr "Aktive Entität der meldenden Person"
+
+#: templates/config_form.html.twig
+msgid "Entité des tickets de signalement"
+msgstr "Entität der Meldungstickets"
+
+#: templates/config_form.html.twig
+msgid "Tickets ouverts quand un utilisateur signale une panne, une casse, une perte ou un vol depuis « Mon matériel ». « Entité active du déclarant » : l'entité qu'il a sélectionnée, comme avant. Une entité précise : tous ces tickets y sont créés, par exemple l'entité du service informatique. Le matériel ne change pas d'entité. Un déclarant sans profil sur cette entité n'est pas ajouté comme demandeur et ne voit pas le ticket (règle de GLPI) : le ticket indique alors son nom."
+msgstr "Tickets, die geöffnet werden, wenn ein Benutzer unter „Meine Geräte“ einen Ausfall, eine Beschädigung, einen Verlust oder einen Diebstahl meldet. „Aktive Entität der meldenden Person“: die von ihr ausgewählte Entität, wie bisher. Eine bestimmte Entität: alle diese Tickets werden dort erstellt, zum Beispiel in der Entität der IT-Abteilung. Das Gerät behält seine Entität. Eine meldende Person ohne Profil in dieser Entität wird nicht als Anforderer hinzugefügt und sieht das Ticket nicht (GLPI-Regel): das Ticket nennt dann ihren Namen."
+
+#: src/MyEquipment.php
+#, php-format
+msgid "Déclaré par %s."
+msgstr "Gemeldet von %s."
+
+#: src/Config.php
+msgid "Entité des tickets de signalement refusée : choisissez une entité existante à laquelle vous avez accès. Le réglage précédent est conservé."
+msgstr "Entität der Meldungstickets abgelehnt: Wählen Sie eine bestehende Entität, auf die Sie Zugriff haben. Die vorherige Einstellung bleibt erhalten."

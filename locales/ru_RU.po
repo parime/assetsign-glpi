@@ -9435,3 +9435,24 @@ msgstr "Инвентарная наклейка наклеена"
 #: src/MaintenanceChecklistItem.php
 msgid "Nettoyage de l'écran et du clavier"
 msgstr "Очистка экрана и клавиатуры"
+
+#: src/Config.php
+msgid "Entité active du déclarant"
+msgstr "Активная организация заявителя"
+
+#: templates/config_form.html.twig
+msgid "Entité des tickets de signalement"
+msgstr "Организация заявок о проблемах"
+
+#: templates/config_form.html.twig
+msgid "Tickets ouverts quand un utilisateur signale une panne, une casse, une perte ou un vol depuis « Mon matériel ». « Entité active du déclarant » : l'entité qu'il a sélectionnée, comme avant. Une entité précise : tous ces tickets y sont créés, par exemple l'entité du service informatique. Le matériel ne change pas d'entité. Un déclarant sans profil sur cette entité n'est pas ajouté comme demandeur et ne voit pas le ticket (règle de GLPI) : le ticket indique alors son nom."
+msgstr "Заявки, открываемые, когда пользователь сообщает о поломке, повреждении, утере или краже в разделе «Моё оборудование». «Активная организация заявителя»: выбранная им организация, как раньше. Конкретная организация: все такие заявки создаются в ней, например в организации ИТ-отдела. Оборудование не меняет организацию. Заявитель без профиля в этой организации не добавляется как инициатор и не видит заявку (правило GLPI): тогда в заявке указано его имя."
+
+#: src/MyEquipment.php
+#, php-format
+msgid "Déclaré par %s."
+msgstr "Сообщил(а) %s."
+
+#: src/Config.php
+msgid "Entité des tickets de signalement refusée : choisissez une entité existante à laquelle vous avez accès. Le réglage précédent est conservé."
+msgstr "Организация заявок о проблемах отклонена: выберите существующую организацию, к которой у вас есть доступ. Предыдущая настройка сохранена."

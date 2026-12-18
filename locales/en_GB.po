@@ -7957,3 +7957,24 @@ msgstr "Inventory label applied"
 #: src/MaintenanceChecklistItem.php
 msgid "Nettoyage de l'écran et du clavier"
 msgstr "Screen and keyboard cleaning"
+
+#: src/Config.php
+msgid "Entité active du déclarant"
+msgstr "Active entity of the reporter"
+
+#: templates/config_form.html.twig
+msgid "Entité des tickets de signalement"
+msgstr "Entity of report tickets"
+
+#: templates/config_form.html.twig
+msgid "Tickets ouverts quand un utilisateur signale une panne, une casse, une perte ou un vol depuis « Mon matériel ». « Entité active du déclarant » : l'entité qu'il a sélectionnée, comme avant. Une entité précise : tous ces tickets y sont créés, par exemple l'entité du service informatique. Le matériel ne change pas d'entité. Un déclarant sans profil sur cette entité n'est pas ajouté comme demandeur et ne voit pas le ticket (règle de GLPI) : le ticket indique alors son nom."
+msgstr "Tickets opened when a user reports a breakdown, damage, loss or theft from \"My equipment\". \"Active entity of the reporter\": the entity they selected, as before. A specific entity: all these tickets are created there, for example the IT department's entity. The item keeps its entity. A reporter without a profile on that entity is not added as requester and does not see the ticket (GLPI rule): the ticket then shows their name."
+
+#: src/MyEquipment.php
+#, php-format
+msgid "Déclaré par %s."
+msgstr "Reported by %s."
+
+#: src/Config.php
+msgid "Entité des tickets de signalement refusée : choisissez une entité existante à laquelle vous avez accès. Le réglage précédent est conservé."
+msgstr "Entity of report tickets refused: choose an existing entity you have access to. The previous setting is kept."

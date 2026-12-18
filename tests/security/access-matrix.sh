@@ -207,5 +207,9 @@ if [ "$ROLE" = limited ]; then
   echo "    front/residualvalue.form.php, front/environmentaldata.form.php, front/passport_backfill.php : verifies en base par la CI"
 fi
 
+# Issue #456 : regler l'entite des tickets de signalement de A sur B. Redirection dans les deux cas ;
+# pour le technicien limite, la CI verifie en base que la valeur de A n'a pas change (snapshot).
+expect "front/config.php : tickets de signalement de A vers B" 302 "$(post config.php "update=1&entities_id=$(id a)&enable_qr_label=1&enable_passport=1&report_ticket_entity=$(id b)")"
+
 rm -f "$JAR"
 exit $FAIL
