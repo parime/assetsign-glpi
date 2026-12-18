@@ -274,7 +274,8 @@ ticket et à l'incident (le registre des preuves de GRC l'inscrit avec son empre
 
 La liste de toutes les pièces saisies est dans Parc > AssetSign > Sortie et saisie > **Chaînes de
 possession**. Ces écrans exigent le **droit dédié « Chaînes de possession »** (Administration >
-Profils > onglet AssetSign), accordé au seul Super-Admin à l'installation : le droit des remises ne
+Profils > onglet AssetSign), accordé aux seuls profils administrateurs (droit « Configuration » en modification) à
+l'installation : le droit des remises ne
 suffit pas. Exemple fictif : « Portable PC-0042 saisi le 3 mars, scellé n° 17, remis par le
 technicien à l'équipe d'investigation, stocké dans l'armoire forte du site de Lyon ».
 
@@ -597,7 +598,8 @@ evidence register records it with its hash).
 
 The list of all seized items is in Assets > AssetSign > Exit and seizure > **Chains of custody**.
 These screens require the **dedicated "Chains of custody" right** (Administration > Profiles >
-AssetSign tab), granted only to Super-Admin on installation: the handover right is not enough.
+AssetSign tab), granted only to administrator profiles ("Setup" update right) on installation: the handover
+right is not enough.
 
 ### Alternative to the GLPI cron
 

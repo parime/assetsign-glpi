@@ -39,7 +39,7 @@ class Profile extends \CommonGLPI
    public const RIGHT_MAINTENANCE = 'plugin_assetsign_maintenance';
     // Issue #326 : droit dedie a la chaine de possession d'un materiel saisi (incident, enquete) :
     // une piece saisie n'est visible que des personnes autorisees, pas de tous les techniciens
-    // qui gerent les remises. Accorde seulement a Super-Admin a l'installation.
+    // qui gerent les remises. Accorde seulement aux profils administrateurs a l'installation.
    public const RIGHT_CUSTODY = 'plugin_assetsign_custody';
 
    private const ALL_RIGHTS = [self::RIGHT_ASSETSIGN, self::RIGHT_CONFIG, self::RIGHT_TEMPLATE, self::RIGHT_MAINTENANCE, self::RIGHT_CUSTODY];
@@ -49,14 +49,14 @@ class Profile extends \CommonGLPI
      * des remises et des fiches de maintenance) accordes par defaut aux profils
      * "Admin" et "Technician" - ce sont eux qui traitent les remises/restitutions/
      * maintenances au quotidien, contrairement a RIGHT_CONFIG/RIGHT_TEMPLATE
-     * (parametrage du plugin) qui restent reserves a Super-Admin. Sans ce
+     * (parametrage du plugin) qui restent reserves aux administrateurs. Sans ce
      * pre-reglage, un technicien fraichement installe n'a acces a AUCUNE
      * fonctionnalite du plugin (verifie en conditions reelles : rights=0 sur
      * les 4 droits pour tout profil autre que Super-Admin) et un Super-Admin
      * doit deviner qu'il faut aller les accorder a la main dans Administration
      * > Profils avant que qui que ce soit d'autre ne puisse s'en servir.
      * READ+CREATE+UPDATE (pas DELETE/PURGE, plus prudent par defaut : la
-     * suppression d'une fiche signee reste une action reservee a Super-Admin).
+     * suppression d'une fiche signee reste une action reservee aux administrateurs).
      */
    private const DEFAULT_OPERATIONAL_PROFILES = ['Admin', 'Technician'];
    private const DEFAULT_OPERATIONAL_RIGHTS   = [self::RIGHT_ASSETSIGN, self::RIGHT_MAINTENANCE];
@@ -105,17 +105,48 @@ class Profile extends \CommonGLPI
          }
       }
 
-       // Octroie tous les droits standards au profil "Super-Admin" par defaut,
+       // Octroie tous les droits standards aux profils administrateurs,
        // pour que le plugin soit immediatement utilisable apres installation.
        // updateProfileRights() est deja idempotent (verifie l'existence avant
        // d'inserer/mettre a jour), contrairement a addProfileRights() ci-dessus.
        // Volontairement rejoue a chaque montee de version (contrairement au
-       // pre-reglage Admin/Technician ci-dessus) : Super-Admin doit toujours
+       // pre-reglage Admin/Technician ci-dessus) : un administrateur doit toujours
        // pouvoir tout faire, c'est le filet de securite du plugin.
-       $rows = $DB->request(['FROM' => \Profile::getTable(), 'WHERE' => ['name' => 'Super-Admin']]);
-      foreach ($rows as $row) {
-          \ProfileRight::updateProfileRights((int) $row['id'], array_fill_keys(self::ALL_RIGHTS, ALLSTANDARDRIGHT));
+      foreach (self::getAdministratorProfileIds() as $profileId) {
+          \ProfileRight::updateProfileRights($profileId, array_fill_keys(self::ALL_RIGHTS, ALLSTANDARDRIGHT));
       }
+   }
+
+    /**
+     * Profils administrateurs, reconnus a leurs droits et non a leur libelle (issue #457 : avec des
+     * profils renommes, `name = 'Super-Admin'` ne trouvait aucun profil et personne ne recevait les
+     * droits du plugin) : ceux qui ont le droit `config` du coeur en modification, plus le profil
+     * nomme « Super-Admin » s'il existe (comportement anterieur conserve).
+     *
+     * Aucune elevation : c'est le critere du coeur pour « controle toute l'instance ».
+     * ProfileRight::prepareInputForAdd()/prepareInputForUpdate() laissent un detenteur de `config`
+     * UPDATE accorder n'importe quel droit a n'importe quel profil, le sien compris : ce profil
+     * pouvait deja s'accorder lui-meme tous les droits du plugin.
+     *
+     * @return list<int>
+     */
+   private static function getAdministratorProfileIds(): array {
+       global $DB;
+
+       $ids = [];
+       $configAdmins = $DB->request([
+           'SELECT' => ['profiles_id'],
+           'FROM'   => \ProfileRight::getTable(),
+           'WHERE'  => ['name' => 'config', 'rights' => ['&', UPDATE]],
+       ]);
+      foreach ($configAdmins as $row) {
+          $ids[(int) $row['profiles_id']] = true;
+      }
+      foreach ($DB->request(['SELECT' => ['id'], 'FROM' => \Profile::getTable(), 'WHERE' => ['name' => 'Super-Admin']]) as $row) {
+          $ids[(int) $row['id']] = true;
+      }
+
+       return array_keys($ids);
    }
 
    public function getTabNameForItem(\CommonGLPI $item, $withtemplate = 0) {

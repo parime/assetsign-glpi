@@ -26,6 +26,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   et la page de paramétrage répondait « Vous n'avez pas les autorisations » (#457). Les autres
   profils gardent la règle : droit « Profils » et accès à AssetSign ; l'enregistrement reste
   celui du cœur (droit « Profils » en modification, jeton CSRF).
+- Droits accordés à l'installation : les profils administrateurs sont reconnus à leurs droits et
+  non plus à leur nom (#457). Tout profil qui a le droit « Configuration » de GLPI en modification
+  reçoit tous les droits AssetSign, comme le profil « Super-Admin », à l'installation et à chaque
+  mise à jour. Avec des profils renommés, aucun profil ne recevait ces droits. Aucune élévation :
+  ce droit permet déjà, dans GLPI, de s'accorder n'importe quel droit. Le préréglage d'usage
+  d'« Admin » et « Technician » ne change pas, et aucun autre profil ne reçoit de droit. Pour
+  rejouer l'installation sur une instance déjà installée : `php bin/console plugin:install
+  assetsign --force`, puis `php bin/console plugin:activate assetsign`.
 
 ## [2.34.0] - 2026-12-16
 
