@@ -35,6 +35,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   rejouer l'installation sur une instance déjà installée : `php bin/console plugin:install
   assetsign --force`, puis `php bin/console plugin:activate assetsign`.
 
+### Changed
+
+- signature_pad 5.1.9 : bibliothèque de signature embarquée mise à jour (fichier du paquet npm officiel,
+  empreinte vérifiée contre `package-lock.json`). Correctif amont uniquement (le dernier segment d'un
+  trait est maintenant dessiné jusqu'au dernier point), aucun changement d'API.
+
 ## [2.34.0] - 2026-12-16
 
 - Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).
