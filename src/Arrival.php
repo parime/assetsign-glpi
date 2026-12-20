@@ -170,11 +170,13 @@ class Arrival extends Compat\Base\ArrivalBase
          return (int) $this->fields['tickets_id'];
       }
       $usersId = (int) $this->fields['users_id'];
-      $entitiesId = (int) $this->fields['entities_id'];
+      $recordEntity = (int) $this->fields['entities_id'];
+      // Issue #456 : entité des tickets du plugin si l'administrateur l'a réglée, sinon celle du dossier.
+      $entitiesId = TicketEntity::resolve($recordEntity);
       $name = getUserName($usersId);
       // convDate(null) renvoie null : sans date de début, titre « Arrivée de X » sans « (le ) ».
       $date = (string) Html::convDate($this->fields['date_arrival'] ?? null);
-      $configuredTasks = (string) (Config::getForEntity($entitiesId)->fields['arrival_tasks'] ?? '');
+      $configuredTasks = (string) (Config::getForEntity($recordEntity)->fields['arrival_tasks'] ?? '');
       $tasks = self::effectiveTasks($configuredTasks);
       // grcmanager #362 : catégorie et gabarit de tâche d'arrivée de Configuration GLPI Auto.
       // Le gabarit remplace les tâches par défaut, jamais une liste configurée par l'administrateur.
@@ -201,12 +203,15 @@ class Arrival extends Compat\Base\ArrivalBase
          return $existing;
       }
 
+      $tech = (int) ($this->fields['users_id_tech'] ?? 0);
       $content = TwigBlocks::content([
          TwigBlocks::p($date !== ''
             ? sprintf(__('Arrivée de %1$s le %2$s : préparez son poste, ses accès et son matériel.', 'assetsign'), $name, $date)
             : sprintf(__('Arrivée de %s : préparez son poste, ses accès et son matériel.', 'assetsign'), $name)),
          TwigBlocks::list($templateTask !== '' ? [] : $tasks),
          TwigBlocks::p(__('Le matériel se remet depuis l\'onglet « Remise de matériel » de ce ticket : la fiche d\'attribution est envoyée à la personne pour signature.', 'assetsign')),
+         // Issue #456 : la personne arrivante a son nom dans le titre et un suivi la concerne plus bas.
+         ...TicketEntity::missingActorBlocks($entitiesId, [TicketEntity::ROLE_TECHNICIAN => $tech !== $usersId ? $tech : 0]),
       ]);
 
       $input = [
@@ -225,7 +230,6 @@ class Arrival extends Compat\Base\ArrivalBase
       if ($cga['itilcategories_id'] > 0) {
          $input['itilcategories_id'] = $cga['itilcategories_id'];
       }
-      $tech = (int) ($this->fields['users_id_tech'] ?? 0);
       if ($tech > 0 && $tech !== $usersId) {
          $input['_actors']['observer'] = [['itemtype' => User::class, 'items_id' => $tech, 'use_notification' => 1, 'alternative_email' => '']];
       }

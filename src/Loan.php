@@ -219,6 +219,12 @@ final class Loan
       $itemName = (string) ($item['name'] ?? ('#' . $row['items_id']));
       $dueDate = Html::convDate((string) $row['loan_until']);
 
+      $tech = (int) $row['users_id_tech'];
+      $borrower = (int) ($row['beneficiary_type'] ?? Assetsign::BENEFICIARY_INTERNAL) === Assetsign::BENEFICIARY_INTERNAL ? (int) $row['users_id'] : 0;
+      // Issue #456 : entité des tickets du plugin si l'administrateur l'a réglée, sinon celle de la
+      // feuille ; les personnes que GLPI n'y ajoutera pas (sans profil) sont nommées. L'emprunteur
+      // est déjà nommé dans la description.
+      $entitiesId = TicketEntity::resolve((int) $row['entities_id']);
       $content = TwigBlocks::content([
          TwigBlocks::p(sprintf(
             __('%1$s « %2$s » prêté à %3$s devait être rendu le %4$s. Le matériel est toujours affecté à cette personne.', 'assetsign'),
@@ -232,21 +238,21 @@ final class Loan
             Assetsign::getFormURLWithID((int) $row['id']),
             sprintf(__('Feuille de prêt n° %d', 'assetsign'), (int) $row['id'])
          ),
+         ...TicketEntity::missingActorBlocks($entitiesId, [TicketEntity::ROLE_TECHNICIAN => $tech]),
       ]);
 
       $input = [
          'name'        => sprintf(__('Retour de prêt en retard : %1$s (%2$s)', 'assetsign'), $itemName, $name),
          'content'     => $content,
-         'entities_id' => (int) $row['entities_id'],
+         'entities_id' => $entitiesId,
          'type'        => Ticket::DEMAND_TYPE,
       ];
-      $tech = (int) $row['users_id_tech'];
       if ($tech > 0) {
          $input['_users_id_requester'] = $tech;
          $input['_users_id_assign'] = $tech;
       }
-      if ((int) ($row['beneficiary_type'] ?? Assetsign::BENEFICIARY_INTERNAL) === Assetsign::BENEFICIARY_INTERNAL && (int) $row['users_id'] > 0) {
-         $input['_users_id_observer'] = (int) $row['users_id'];
+      if ($borrower > 0) {
+         $input['_users_id_observer'] = $borrower;
       }
 
       $ticketsId = (int) (new Ticket())->add($input);

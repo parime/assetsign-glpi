@@ -89,12 +89,17 @@ final class DepartureTicket
       }
 
       $tech = (int) ($departure->fields['users_id_tech'] ?? 0);
+      $requester = (int) (Session::getLoginUserID() ?: $departure->fields['users_id']);
+      // Issue #456 : entité des tickets du plugin si l'administrateur l'a réglée, sinon celle du
+      // départ ; les personnes que GLPI n'y ajoutera pas (sans profil) sont nommées.
+      $entitiesId = TicketEntity::resolve((int) $departure->fields['entities_id']);
+      $missing = TicketEntity::missingActorNotes($entitiesId, [TicketEntity::ROLE_REQUESTER => $requester, TicketEntity::ROLE_TECHNICIAN => $tech]);
       $input = [
          'name'                => $title,
-         'content'             => $content,
-         'entities_id'         => (int) $departure->fields['entities_id'],
+         'content'             => $missing === [] ? $content : $content . TwigBlocks::content(array_map(TwigBlocks::p(...), $missing)),
+         'entities_id'         => $entitiesId,
          'type'                => Ticket::DEMAND_TYPE,
-         '_users_id_requester' => (int) (Session::getLoginUserID() ?: $departure->fields['users_id']),
+         '_users_id_requester' => $requester,
       ];
       if ($tech > 0) {
          $input['_users_id_assign'] = $tech;

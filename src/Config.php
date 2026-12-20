@@ -42,10 +42,10 @@ class Config extends Compat\Base\ConfigBase
    public const HANDED_STATE_UNCHANGED    = 0;  // ne pas changer le statut
 
    /*
-    * Issue #456 : entite des tickets ouverts par un signalement de « Mon materiel » (report_ticket_entity).
+    * Issue #456 : entite de tous les tickets ouverts par le plugin (report_ticket_entity, TicketEntity).
     * Valeur speciale ajoutee en tete du choix d'entite, comme Entity::CONFIG_PARENT dans le coeur.
     */
-   public const REPORT_TICKET_ENTITY_ACTIVE = -1; // entite active du declarant (comportement historique)
+   public const REPORT_TICKET_ENTITY_ACTIVE = -1; // entite d'origine : active du declarant ou du dossier (comportement historique)
 
    private const DEFAULTS = [
         'id'                                  => 0,
@@ -224,8 +224,8 @@ class Config extends Compat\Base\ConfigBase
         // defaut ; l'administrateur choisit d'avertir ou de bloquer, et pour quels types de fiche.
         'wipe_requirement'                    => 0,
         'wipe_required_types'                 => '[3,4]',
-        // Issue #456 : entite des tickets de signalement (« Mon materiel »). Par defaut, l'entite
-        // active du declarant, comme avant ; sinon l'entite choisie par l'administrateur.
+        // Issue #456 : entite de tous les tickets du plugin. Par defaut, l'entite d'origine (active
+        // du declarant ou du dossier), comme avant ; sinon l'entite choisie par l'administrateur.
         'report_ticket_entity'                => self::REPORT_TICKET_ENTITY_ACTIVE,
     ];
 
@@ -312,7 +312,7 @@ class Config extends Compat\Base\ConfigBase
                'name'    => 'report_ticket_entity',
                'value'   => (int) ($config->fields['report_ticket_entity'] ?? self::REPORT_TICKET_ENTITY_ACTIVE),
                'entity'  => $_SESSION['glpiactiveentities'] ?? [],
-               'toadd'   => [self::REPORT_TICKET_ENTITY_ACTIVE => __('Entité active du déclarant', 'assetsign')],
+               'toadd'   => [self::REPORT_TICKET_ENTITY_ACTIVE => __('Entité d\'origine (déclarant ou dossier)', 'assetsign')],
                'rand'    => 456,
                'display' => false,
            ]),
@@ -808,7 +808,7 @@ class Config extends Compat\Base\ConfigBase
       }
        $data['report_ticket_entity'] = $current;
        \Session::addMessageAfterRedirect(
-           __('Entité des tickets de signalement refusée : choisissez une entité existante à laquelle vous avez accès. Le réglage précédent est conservé.', 'assetsign'),
+           __('Entité des tickets du plugin refusée : choisissez une entité existante à laquelle vous avez accès. Le réglage précédent est conservé.', 'assetsign'),
            false,
            ERROR
        );
