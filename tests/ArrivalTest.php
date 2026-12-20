@@ -201,7 +201,18 @@ final class ArrivalTest extends AssetsignTestCase
        global $DB;
        $DB->insert('glpi_profiles_users', ['users_id' => $usersId, 'profiles_id' => 1, 'entities_id' => $targetId, 'is_recursive' => 0]);
 
-       $arrival = Arrival::prepareFor($usersId, ArrivalLogic::TRIGGER_MANUAL);
+       // Technicien connecté (cf. testAValidAccountIsRequesterRightAway(), glpi-project/glpi#26375).
+       $previousLogin = $_SESSION['glpiID'] ?? null;
+       $_SESSION['glpiID'] = 2;
+       try {
+          $arrival = Arrival::prepareFor($usersId, ArrivalLogic::TRIGGER_MANUAL);
+       } finally {
+          if ($previousLogin === null) {
+             unset($_SESSION['glpiID']);
+          } else {
+             $_SESSION['glpiID'] = $previousLogin;
+          }
+       }
 
        $ticket = new Ticket();
        $this->assertTrue($ticket->getFromDB((int) $arrival->fields['tickets_id']));
