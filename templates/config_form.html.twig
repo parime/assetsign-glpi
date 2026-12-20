@@ -335,11 +335,11 @@
             <label class="form-check-label" for="loan_overdue_ticket"><i class="ti ti-ticket me-1"></i>{{ __('Ouvrir un ticket « Retour de prêt en retard » une fois l\'échéance passée', 'assetsign') }}</label>
             <div class="form-text">{{ __('Un ticket par prêt, lié au matériel, assigné au technicien. Le matériel n\'est jamais désaffecté ni changé de statut automatiquement : le retour passe par la restitution habituelle.', 'assetsign') }}</div>
           </div>
-          {# Issue #456 : entite des tickets ouverts depuis « Mon materiel » (panne, casse, perte, vol). #}
+          {# Issue #456 : entite de tous les tickets ouverts par le plugin (TicketEntity). #}
           <div class="mb-3">
-            <label class="form-label" for="dropdown_report_ticket_entity456"><i class="ti ti-building me-1"></i>{{ __('Entité des tickets de signalement', 'assetsign') }}</label>
+            <label class="form-label" for="dropdown_report_ticket_entity456"><i class="ti ti-building me-1"></i>{{ __('Entité des tickets du plugin', 'assetsign') }}</label>
             <div style="max-width: 32rem;">{{ report_ticket_entity_dropdown|raw }}</div>
-            <div class="form-text">{{ __('Tickets ouverts quand un utilisateur signale une panne, une casse, une perte ou un vol depuis « Mon matériel ». « Entité active du déclarant » : l\'entité qu\'il a sélectionnée, comme avant. Une entité précise : tous ces tickets y sont créés, par exemple l\'entité du service informatique. Le matériel ne change pas d\'entité. Un déclarant sans profil sur cette entité n\'est pas ajouté comme demandeur et ne voit pas le ticket (règle de GLPI) : le ticket indique alors son nom.', 'assetsign') }}</div>
+            <div class="form-text">{{ __('Tous les tickets ouverts par AssetSign : signalement depuis « Mon matériel » (panne, casse, perte, vol), arrivée, départ, matériel non rendu, prêt en retard, écart d\'attestation, charte non signée. « Entité d\'origine » : comme avant, l\'entité sélectionnée par le déclarant pour « Mon matériel », l\'entité du dossier pour les autres. Une entité précise : tous ces tickets y sont créés, par exemple l\'entité du service informatique. Le matériel et les dossiers ne changent pas d\'entité. Une personne sans profil sur cette entité n\'est pas ajoutée au ticket et ne le voit pas (règle de GLPI) : le ticket indique alors son nom. Pour remettre du matériel depuis un ticket d\'arrivée, la personne arrivante doit avoir un profil sur cette entité.', 'assetsign') }}</div>
           </div>
 
           <div class="mb-3 form-check">

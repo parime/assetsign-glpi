@@ -105,7 +105,9 @@ TemplateRenderer::getInstance()->display('@assetsign/attestation_form.html.twig'
     'gaps'          => CampaignLogic::sanitizeGaps(json_decode((string) ($attestation->fields['gaps'] ?? ''), true)),
     'can_answer'    => $isHolder && $attestation->isAnswerable(),
     'pdf_url'       => (int) $attestation->fields['documents_id'] > 0 ? $selfUrl . '?id=' . $id . '&pdf=1' : null,
-    'ticket_url'    => (int) $attestation->fields['tickets_id'] > 0 ? $CFG_GLPI['root_doc'] . '/front/ticket.form.php?id=' . (int) $attestation->fields['tickets_id'] : null,
+    // Issue #456 : le ticket peut être dans une entité où le déclarant n'a pas de profil ; le lien
+    // n'est proposé qu'à qui peut l'ouvrir, le numéro reste affiché pour tous.
+    'ticket_url'    => (int) $attestation->fields['tickets_id'] > 0 && (new Ticket())->can((int) $attestation->fields['tickets_id'], READ) ? $CFG_GLPI['root_doc'] . '/front/ticket.form.php?id=' . (int) $attestation->fields['tickets_id'] : null,
     'action'        => $selfUrl,
     'csrf_token'    => Session::getNewCSRFToken(),
 ]);

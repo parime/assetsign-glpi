@@ -191,4 +191,33 @@ final class ArrivalTest extends AssetsignTestCase
        $this->assertSame('', Config::normalizeArrivalTasks(ArrivalLogic::DEFAULT_TASKS));
        $this->assertSame("Badge\nPoste", Config::normalizeArrivalTasks("Badge\n\nPoste\nBadge"));
    }
+
+   /** Issue #456 : le ticket d'arrivée suit l'entité des tickets du plugin, la personne y reste demandeuse. */
+   public function testTheArrivalTicketGoesToTheConfiguredTicketEntity(): void {
+       $targetId = $this->createTestEntity(0, 'PHPUnit Arrivee tickets TI ' . random_int(1, mt_getrandmax()));
+       $entityId = $this->entityWithConfig('Vers TI', ['report_ticket_entity' => $targetId]);
+       $usersId = $this->createTestUser('Jade', 'Arrivante', ['entities_id' => $entityId]);
+       // Écriture directe : Profile_User::add() refuse une entité hors des entités actives du test.
+       global $DB;
+       $DB->insert('glpi_profiles_users', ['users_id' => $usersId, 'profiles_id' => 1, 'entities_id' => $targetId, 'is_recursive' => 0]);
+
+       // Technicien connecté (cf. testAValidAccountIsRequesterRightAway(), glpi-project/glpi#26375).
+       $previousLogin = $_SESSION['glpiID'] ?? null;
+       $_SESSION['glpiID'] = 2;
+       try {
+          $arrival = Arrival::prepareFor($usersId, ArrivalLogic::TRIGGER_MANUAL);
+       } finally {
+          if ($previousLogin === null) {
+             unset($_SESSION['glpiID']);
+          } else {
+             $_SESSION['glpiID'] = $previousLogin;
+          }
+       }
+
+       $ticket = new Ticket();
+       $this->assertTrue($ticket->getFromDB((int) $arrival->fields['tickets_id']));
+       $this->assertSame($targetId, (int) $ticket->fields['entities_id']);
+       $this->assertSame($entityId, (int) $arrival->fields['entities_id'], 'le dossier ne change pas d\'entité');
+       $this->assertSame(1, $this->requesterCount($ticket->getID(), $usersId));
+   }
 }

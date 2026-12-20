@@ -59,7 +59,7 @@
       <div><strong>{{ __('Écart signalé', 'assetsign') }}</strong></div>
       {% for gap in gaps %}<div>{{ gap_labels[gap] }}</div>{% endfor %}
       <div class="mt-1">« {{ attestation.comment }} »</div>
-      {% if ticket_url %}<a href="{{ ticket_url }}"><i class="ti ti-ticket me-1"></i>{{ __('Ticket n°%d', 'assetsign')|format(attestation.tickets_id) }}</a>{% endif %}
+      {% if ticket_url %}<a href="{{ ticket_url }}"><i class="ti ti-ticket me-1"></i>{{ __('Ticket n°%d', 'assetsign')|format(attestation.tickets_id) }}</a>{% elseif attestation.tickets_id > 0 %}<div><i class="ti ti-ticket me-1"></i>{{ __('Ticket n°%d', 'assetsign')|format(attestation.tickets_id) }}</div>{% endif %}
     </div>
   {% endif %}
 

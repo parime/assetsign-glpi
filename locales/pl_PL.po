@@ -8042,23 +8042,27 @@ msgstr "Etykieta inwentarzowa naklejona"
 msgid "Nettoyage de l'écran et du clavier"
 msgstr "Czyszczenie ekranu i klawiatury"
 
-#: src/Config.php
-msgid "Entité active du déclarant"
-msgstr "Aktywna jednostka zgłaszającego"
-
-#: templates/config_form.html.twig
-msgid "Entité des tickets de signalement"
-msgstr "Jednostka zgłoszeń"
-
-#: templates/config_form.html.twig
-msgid "Tickets ouverts quand un utilisateur signale une panne, une casse, une perte ou un vol depuis « Mon matériel ». « Entité active du déclarant » : l'entité qu'il a sélectionnée, comme avant. Une entité précise : tous ces tickets y sont créés, par exemple l'entité du service informatique. Le matériel ne change pas d'entité. Un déclarant sans profil sur cette entité n'est pas ajouté comme demandeur et ne voit pas le ticket (règle de GLPI) : le ticket indique alors son nom."
-msgstr "Zgłoszenia otwierane, gdy użytkownik zgłasza awarię, uszkodzenie, utratę lub kradzież w „Mój sprzęt”. „Aktywna jednostka zgłaszającego”: jednostka, którą wybrał, jak dotychczas. Konkretna jednostka: wszystkie te zgłoszenia są w niej tworzone, na przykład w jednostce działu IT. Sprzęt nie zmienia jednostki. Zgłaszający bez profilu w tej jednostce nie jest dodawany jako zgłaszający i nie widzi zgłoszenia (reguła GLPI): zgłoszenie zawiera wtedy jego nazwisko."
-
 #: src/MyEquipment.php
 #, php-format
 msgid "Déclaré par %s."
 msgstr "Zgłoszone przez %s."
 
-#: src/Config.php
-msgid "Entité des tickets de signalement refusée : choisissez une entité existante à laquelle vous avez accès. Le réglage précédent est conservé."
-msgstr "Odrzucono jednostkę zgłoszeń: wybierz istniejącą jednostkę, do której masz dostęp. Poprzednie ustawienie zostaje zachowane."
+msgid "Entité des tickets du plugin"
+msgstr "Jednostka zgłoszeń wtyczki"
+
+msgid "Entité d'origine (déclarant ou dossier)"
+msgstr "Jednostka pierwotna (zgłaszający lub sprawa)"
+
+msgid "Entité des tickets du plugin refusée : choisissez une entité existante à laquelle vous avez accès. Le réglage précédent est conservé."
+msgstr "Jednostka zgłoszeń wtyczki odrzucona: wybierz istniejącą jednostkę, do której masz dostęp. Poprzednie ustawienie zostaje zachowane."
+
+#, php-format
+msgid "Personne concernée : %s."
+msgstr "Osoba, której dotyczy: %s."
+
+#, php-format
+msgid "Technicien : %s."
+msgstr "Technik: %s."
+
+msgid "Tous les tickets ouverts par AssetSign : signalement depuis « Mon matériel » (panne, casse, perte, vol), arrivée, départ, matériel non rendu, prêt en retard, écart d'attestation, charte non signée. « Entité d'origine » : comme avant, l'entité sélectionnée par le déclarant pour « Mon matériel », l'entité du dossier pour les autres. Une entité précise : tous ces tickets y sont créés, par exemple l'entité du service informatique. Le matériel et les dossiers ne changent pas d'entité. Une personne sans profil sur cette entité n'est pas ajoutée au ticket et ne le voit pas (règle de GLPI) : le ticket indique alors son nom. Pour remettre du matériel depuis un ticket d'arrivée, la personne arrivante doit avoir un profil sur cette entité."
+msgstr "Wszystkie zgłoszenia otwierane przez AssetSign: zgłoszenie z „Mój sprzęt” (awaria, uszkodzenie, zgubienie, kradzież), przyjście, odejście, niezwrócony sprzęt, przeterminowane wypożyczenie, rozbieżność w poświadczeniu, niepodpisany regulamin. „Jednostka pierwotna”: jak dotąd jednostka wybrana przez zgłaszającego dla „Mój sprzęt”, jednostka sprawy dla pozostałych. Konkretna jednostka: wszystkie te zgłoszenia są w niej tworzone, na przykład w jednostce działu IT. Sprzęt i sprawy nie zmieniają jednostki. Osoba bez profilu w tej jednostce nie jest dodawana do zgłoszenia i go nie widzi (reguła GLPI): zgłoszenie podaje wtedy jej nazwisko. Aby wydać sprzęt ze zgłoszenia przyjścia, nowa osoba musi mieć profil w tej jednostce."

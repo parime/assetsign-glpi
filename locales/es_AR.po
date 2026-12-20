@@ -8054,23 +8054,27 @@ msgstr "Etiqueta de inventario colocada"
 msgid "Nettoyage de l'écran et du clavier"
 msgstr "Limpieza de la pantalla y el teclado"
 
-#: src/Config.php
-msgid "Entité active du déclarant"
-msgstr "Entidad activa del declarante"
-
-#: templates/config_form.html.twig
-msgid "Entité des tickets de signalement"
-msgstr "Entidad de los tickets de aviso"
-
-#: templates/config_form.html.twig
-msgid "Tickets ouverts quand un utilisateur signale une panne, une casse, une perte ou un vol depuis « Mon matériel ». « Entité active du déclarant » : l'entité qu'il a sélectionnée, comme avant. Une entité précise : tous ces tickets y sont créés, par exemple l'entité du service informatique. Le matériel ne change pas d'entité. Un déclarant sans profil sur cette entité n'est pas ajouté comme demandeur et ne voit pas le ticket (règle de GLPI) : le ticket indique alors son nom."
-msgstr "Tickets abiertos cuando un usuario avisa de una avería, una rotura, una pérdida o un robo desde «Mi material». «Entidad activa del declarante»: la entidad que ha seleccionado, como antes. Una entidad concreta: todos estos tickets se crean en ella, por ejemplo la entidad del servicio informático. El equipo no cambia de entidad. Un declarante sin perfil en esa entidad no se añade como solicitante y no ve el ticket (regla de GLPI): el ticket indica entonces su nombre."
-
 #: src/MyEquipment.php
 #, php-format
 msgid "Déclaré par %s."
 msgstr "Declarado por %s."
 
-#: src/Config.php
-msgid "Entité des tickets de signalement refusée : choisissez une entité existante à laquelle vous avez accès. Le réglage précédent est conservé."
-msgstr "Entidad de los tickets de aviso rechazada: elija una entidad existente a la que tenga acceso. Se conserva el ajuste anterior."
+msgid "Entité des tickets du plugin"
+msgstr "Entidad de los tickets del plugin"
+
+msgid "Entité d'origine (déclarant ou dossier)"
+msgstr "Entidad de origen (declarante o expediente)"
+
+msgid "Entité des tickets du plugin refusée : choisissez une entité existante à laquelle vous avez accès. Le réglage précédent est conservé."
+msgstr "Entidad de los tickets del plugin rechazada: elija una entidad existente a la que tenga acceso. Se conserva el ajuste anterior."
+
+#, php-format
+msgid "Personne concernée : %s."
+msgstr "Persona afectada: %s."
+
+#, php-format
+msgid "Technicien : %s."
+msgstr "Técnico: %s."
+
+msgid "Tous les tickets ouverts par AssetSign : signalement depuis « Mon matériel » (panne, casse, perte, vol), arrivée, départ, matériel non rendu, prêt en retard, écart d'attestation, charte non signée. « Entité d'origine » : comme avant, l'entité sélectionnée par le déclarant pour « Mon matériel », l'entité du dossier pour les autres. Une entité précise : tous ces tickets y sont créés, par exemple l'entité du service informatique. Le matériel et les dossiers ne changent pas d'entité. Une personne sans profil sur cette entité n'est pas ajoutée au ticket et ne le voit pas (règle de GLPI) : le ticket indique alors son nom. Pour remettre du matériel depuis un ticket d'arrivée, la personne arrivante doit avoir un profil sur cette entité."
+msgstr "Todos los tickets abiertos por AssetSign: aviso desde «Mi equipo» (avería, rotura, pérdida, robo), llegada, salida, equipo no devuelto, préstamo vencido, discrepancia de atestación, carta no firmada. «Entidad de origen»: como antes, la entidad seleccionada por el declarante para «Mi equipo», la entidad del expediente para los demás. Una entidad concreta: todos estos tickets se crean en ella, por ejemplo la entidad del servicio informático. El equipo y los expedientes no cambian de entidad. Una persona sin perfil en esta entidad no se añade al ticket y no lo ve (regla de GLPI): el ticket indica entonces su nombre. Para entregar equipo desde un ticket de llegada, la persona que llega necesita un perfil en esta entidad."

@@ -133,4 +133,19 @@ final class DepartureTicketTest extends AssetsignTestCase
        $ticket->getFromDB($ticketsId);
        $this->assertSame(Ticket::SOLVED, (int) $ticket->fields['status']);
    }
+
+   /** Issue #456 : le ticket de départ suit l'entité des tickets du plugin, le départ non. */
+   public function testTheDepartureTicketGoesToTheConfiguredTicketEntity(): void {
+       global $DB;
+       [$entityId, $usersId] = $this->personWithComputers('Ticket TI', 1);
+       $targetId = $this->createTestEntity(0, 'PHPUnit Depart ticket TI ' . random_int(1, mt_getrandmax()));
+       $DB->update('glpi_plugin_assetsign_configs', ['report_ticket_entity' => $targetId], ['entities_id' => $entityId]);
+
+       $departure = Departure::prepareFor($usersId, DepartureLogic::TRIGGER_MANUAL);
+
+       $ticket = new Ticket();
+       $this->assertTrue($ticket->getFromDB((int) $departure->fields['tickets_id']));
+       $this->assertSame($targetId, (int) $ticket->fields['entities_id']);
+       $this->assertSame($entityId, (int) $departure->fields['entities_id'], 'le départ ne change pas d\'entité');
+   }
 }

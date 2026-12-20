@@ -8638,23 +8638,27 @@ msgstr ""
 msgid "Nettoyage de l'écran et du clavier"
 msgstr ""
 
-#: src/Config.php
-msgid "Entité active du déclarant"
-msgstr ""
-
-#: templates/config_form.html.twig
-msgid "Entité des tickets de signalement"
-msgstr ""
-
-#: templates/config_form.html.twig
-msgid "Tickets ouverts quand un utilisateur signale une panne, une casse, une perte ou un vol depuis « Mon matériel ». « Entité active du déclarant » : l'entité qu'il a sélectionnée, comme avant. Une entité précise : tous ces tickets y sont créés, par exemple l'entité du service informatique. Le matériel ne change pas d'entité. Un déclarant sans profil sur cette entité n'est pas ajouté comme demandeur et ne voit pas le ticket (règle de GLPI) : le ticket indique alors son nom."
-msgstr ""
-
 #: src/MyEquipment.php
 #, php-format
 msgid "Déclaré par %s."
 msgstr ""
 
-#: src/Config.php
-msgid "Entité des tickets de signalement refusée : choisissez une entité existante à laquelle vous avez accès. Le réglage précédent est conservé."
+msgid "Entité des tickets du plugin"
+msgstr ""
+
+msgid "Entité d'origine (déclarant ou dossier)"
+msgstr ""
+
+msgid "Entité des tickets du plugin refusée : choisissez une entité existante à laquelle vous avez accès. Le réglage précédent est conservé."
+msgstr ""
+
+#, php-format
+msgid "Personne concernée : %s."
+msgstr ""
+
+#, php-format
+msgid "Technicien : %s."
+msgstr ""
+
+msgid "Tous les tickets ouverts par AssetSign : signalement depuis « Mon matériel » (panne, casse, perte, vol), arrivée, départ, matériel non rendu, prêt en retard, écart d'attestation, charte non signée. « Entité d'origine » : comme avant, l'entité sélectionnée par le déclarant pour « Mon matériel », l'entité du dossier pour les autres. Une entité précise : tous ces tickets y sont créés, par exemple l'entité du service informatique. Le matériel et les dossiers ne changent pas d'entité. Une personne sans profil sur cette entité n'est pas ajoutée au ticket et ne le voit pas (règle de GLPI) : le ticket indique alors son nom. Pour remettre du matériel depuis un ticket d'arrivée, la personne arrivante doit avoir un profil sur cette entité."
 msgstr ""

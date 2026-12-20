@@ -175,6 +175,9 @@ class Attestation extends Compat\Base\AttestationBase
 
        $campaign = $this->getCampaign();
        $gapLabels = self::getGapLabels();
+       // Issue #456 : entité des tickets du plugin si l'administrateur l'a réglée, sinon celle de
+       // l'attestation ; sans profil sur cette entité, le déclarant est nommé dans la description.
+       $entitiesId = TicketEntity::resolve((int) $this->fields['entities_id']);
        $content = TwigBlocks::content([
            TwigBlocks::p(sprintf(
                __('Écart d\'inventaire signalé lors de la campagne « %s ».', 'assetsign'),
@@ -187,13 +190,14 @@ class Attestation extends Compat\Base\AttestationBase
                static fn (array $item): string => trim($item['type_label'] . ' ' . $item['name'] . ' ' . $item['serial']),
                $this->getItems()
            )),
+           ...TicketEntity::missingActorBlocks($entitiesId, [TicketEntity::ROLE_REQUESTER => (int) $this->fields['users_id']]),
        ]);
 
        $ticket = new Ticket();
        $ticketId = (int) $ticket->add([
            'name'                => sprintf(__('Écart d\'inventaire : %s', 'assetsign'), getUserName((int) $this->fields['users_id'])),
            'content'             => $content,
-           'entities_id'         => (int) $this->fields['entities_id'],
+           'entities_id'         => $entitiesId,
            'type'                => Ticket::DEMAND_TYPE,
            '_users_id_requester' => (int) $this->fields['users_id'],
        ]);

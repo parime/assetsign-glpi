@@ -366,6 +366,9 @@ class Campaign extends Compat\Base\CampaignBase
          if (!CampaignLogic::charterTicketDue($row['date_deadline'], 0, count($pending), time())) {
              continue;
          }
+          // Issue #456 : entité des tickets du plugin si l'administrateur l'a réglée, sinon celle de
+          // la campagne ; sans profil sur cette entité, l'auteur de la campagne est nommé.
+          $entitiesId = TicketEntity::resolve((int) $campaign->fields['entities_id']);
           $content = TwigBlocks::content([
               TwigBlocks::p(sprintf(
                   __('La charte informatique de la campagne « %1$s » n\'a pas été signée avant le %2$s par :', 'assetsign'),
@@ -376,11 +379,12 @@ class Campaign extends Compat\Base\CampaignBase
                   static fn (array $attestation): string => (string) getUserName((int) $attestation['users_id']),
                   $pending
               )),
+              ...TicketEntity::missingActorBlocks($entitiesId, [TicketEntity::ROLE_REQUESTER => (int) $campaign->fields['users_id']]),
           ]);
           $ticketInput = [
               'name'        => sprintf(__('Charte informatique non signée : %1$d personne(s) (%2$s)', 'assetsign'), count($pending), $campaign->fields['name']),
               'content'     => $content,
-              'entities_id' => (int) $campaign->fields['entities_id'],
+              'entities_id' => $entitiesId,
               'type'        => Ticket::DEMAND_TYPE,
           ];
           if ((int) $campaign->fields['users_id'] > 0) {

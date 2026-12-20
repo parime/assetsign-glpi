@@ -3439,13 +3439,20 @@ class Assetsign extends Compat\Base\AssetsignBase
       if ($comment !== '') {
           $content .= "\n" . $comment;
       }
+       // Issue #456 : entité des tickets du plugin si l'administrateur l'a réglée, sinon celle de la
+       // feuille ; les personnes que GLPI n'y ajoutera pas (sans profil) sont nommées.
+       $entitiesId = TicketEntity::resolve((int) $this->fields['entities_id']);
+       $requester = (int) (Session::getLoginUserID() ?: 0);
+      foreach (TicketEntity::missingActorNotes($entitiesId, [TicketEntity::ROLE_REQUESTER => $requester, TicketEntity::ROLE_CONCERNED => (int) $this->fields['users_id']]) as $note) {
+          $content .= "\n" . $note;
+      }
        $ticket = new \Ticket();
        $tickets_id = (int) $ticket->add([
            'name'              => sprintf(__('Matériel non rendu : %s', 'assetsign'), $row['name']),
            'content'           => $content,
-           'entities_id'       => (int) $this->fields['entities_id'],
+           'entities_id'       => $entitiesId,
            'type'              => \Ticket::DEMAND_TYPE,
-           '_users_id_requester' => (int) (Session::getLoginUserID() ?: 0),
+           '_users_id_requester' => $requester,
            '_users_id_observer'  => (int) $this->fields['users_id'],
        ]);
       if ($tickets_id > 0) {

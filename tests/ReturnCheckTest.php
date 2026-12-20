@@ -163,4 +163,27 @@ final class ReturnCheckTest extends AssetsignTestCase
         $this->expectException(\RuntimeException::class);
         $sheet->saveReturnCheck([]);
     }
+
+    /** Issue #456 : le ticket d'un élément non rendu suit l'entité des tickets du plugin. */
+    public function testTheMissingItemTicketFollowsTheConfiguredEntity(): void
+    {
+        $targetId = $this->createTestEntity(0, 'PHPUnit Retour tickets TI ' . random_int(1, mt_getrandmax()));
+        $config = Config::getForEntity(0);
+        $config->update(['id' => $config->getID(), 'report_ticket_entity' => $targetId]);
+        [$computer, , $headset] = $this->handedOver(Assetsign::STATUS_SIGNED);
+        $computer->update(['id' => $computer->getID(), 'users_id' => 0]);
+        $sheet = $this->returnSheet($computer);
+        $rows = [];
+        foreach (AssetsignItem::getForAssetsign($sheet->getID()) as $row) {
+            $rows[$row['name']] = (int) $row['id'];
+        }
+
+        $sheet->saveReturnCheck([$rows['PHPUNIT-CASQUE'] => AssetsignItem::RETURN_MISSING]);
+
+        $links = (new \Item_Ticket())->find(['itemtype' => 'Peripheral', 'items_id' => $headset]);
+        $this->assertCount(1, $links);
+        $ticket = new \Ticket();
+        $this->assertTrue($ticket->getFromDB((int) current($links)['tickets_id']));
+        $this->assertSame($targetId, (int) $ticket->fields['entities_id']);
+    }
 }
