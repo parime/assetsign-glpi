@@ -191,4 +191,20 @@ final class ArrivalTest extends AssetsignTestCase
        $this->assertSame('', Config::normalizeArrivalTasks(ArrivalLogic::DEFAULT_TASKS));
        $this->assertSame("Badge\nPoste", Config::normalizeArrivalTasks("Badge\n\nPoste\nBadge"));
    }
+
+   /** Issue #456 : le ticket d'arrivée suit l'entité des tickets du plugin, la personne y reste demandeuse. */
+   public function testTheArrivalTicketGoesToTheConfiguredTicketEntity(): void {
+       $targetId = $this->createTestEntity(0, 'PHPUnit Arrivee tickets TI ' . random_int(1, mt_getrandmax()));
+       $entityId = $this->entityWithConfig('Vers TI', ['report_ticket_entity' => $targetId]);
+       $usersId = $this->createTestUser('Jade', 'Arrivante', ['entities_id' => $entityId]);
+       $this->grantProfile($usersId, $targetId);
+
+       $arrival = Arrival::prepareFor($usersId, ArrivalLogic::TRIGGER_MANUAL);
+
+       $ticket = new Ticket();
+       $this->assertTrue($ticket->getFromDB((int) $arrival->fields['tickets_id']));
+       $this->assertSame($targetId, (int) $ticket->fields['entities_id']);
+       $this->assertSame($entityId, (int) $arrival->fields['entities_id'], 'le dossier ne change pas d\'entité');
+       $this->assertSame(1, $this->requesterCount($ticket->getID(), $usersId));
+   }
 }

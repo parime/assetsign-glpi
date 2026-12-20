@@ -160,4 +160,23 @@ final class CampaignTest extends AssetsignTestCase
        $this->expectException(\RuntimeException::class);
        $attestation->confirm(self::fakeSignaturePng(), []);
    }
+
+   /** Issue #456 : sans profil sur l'entité des tickets, le détenteur n'est pas demandeur mais nommé. */
+   public function testADiscrepancyTicketFollowsTheConfiguredEntityAndNamesTheHolder(): void {
+       global $DB;
+       $entityId = $this->createTestEntity(0, 'PHPUnit Attestation Ecart TI');
+       $targetId = $this->createTestEntity(0, 'PHPUnit Attestation tickets TI ' . random_int(1, mt_getrandmax()));
+       $DB->insert('glpi_plugin_assetsign_configs', ['entities_id' => $entityId, 'report_ticket_entity' => $targetId]);
+       $holder = $this->holder($entityId, 'Gaelle', 1);
+       $attestation = $this->attestationFor($this->launch($entityId), $holder);
+
+       $attestation->reportDiscrepancy([CampaignLogic::GAP_MISSING], 'Le PC a été rendu.');
+
+       $attestation->getFromDB($attestation->getID());
+       $ticket = new \Ticket();
+       $this->assertTrue($ticket->getFromDB((int) $attestation->fields['tickets_id']));
+       $this->assertSame($targetId, (int) $ticket->fields['entities_id']);
+       $this->assertSame(0, countElementsInTable('glpi_tickets_users', ['tickets_id' => $ticket->getID(), 'users_id' => $holder]));
+       $this->assertStringContainsString('Detenteur', html_entity_decode((string) $ticket->fields['content'], ENT_QUOTES));
+   }
 }

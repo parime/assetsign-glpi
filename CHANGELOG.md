@@ -17,6 +17,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   une entité inexistante ; le déclarant ne choisit rien et le matériel ne change pas d'entité.
   Sans profil sur l'entité choisie, GLPI ne l'ajoute pas comme demandeur : son nom est écrit dans
   la description, aucun droit ne lui est donné.
+- Le même réglage, renommé « Entité des tickets du plugin », s'applique à **tous** les tickets
+  ouverts par AssetSign (#456) : arrivée, départ, matériel non rendu au contrôle du retour, prêt en
+  retard, écart signalé sur une attestation, charte non signée à l'échéance. Par défaut, « Entité
+  d'origine (déclarant ou dossier) » : chaque ticket reste dans l'entité de son dossier, rien ne
+  change. Les dossiers et le matériel gardent leur entité. Toute personne que GLPI n'ajoute pas au
+  ticket faute de profil sur l'entité (demandeur, personne concernée, technicien) est nommée dans
+  la description ; aucun droit n'est donné. Sur une attestation, le lien vers le ticket n'est
+  proposé qu'à qui peut l'ouvrir, le numéro reste affiché.
 
 ### Fixed
 

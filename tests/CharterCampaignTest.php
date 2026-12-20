@@ -309,4 +309,22 @@ final class CharterCampaignTest extends AssetsignTestCase
        Campaign::runCharterVersionChecks();
        $this->assertSame(2, $countFor(), 'Une seule campagne par version.');
    }
+
+   /** Issue #456 : le ticket des non-signataires suit l'entité des tickets du plugin. */
+   public function testTheNonSignersTicketFollowsTheConfiguredEntity(): void {
+       global $DB;
+       $entityId = $this->charterEntity('PHPUnit Charte Ticket TI');
+       $targetId = $this->createTestEntity(0, 'PHPUnit Charte tickets TI ' . random_int(1, mt_getrandmax()));
+       $DB->insert('glpi_plugin_assetsign_configs', ['entities_id' => $entityId, 'report_ticket_entity' => $targetId]);
+       $this->member($entityId, 'Oubli');
+       $campaign = $this->launchCharter($entityId);
+       $DB->update(Campaign::getTable(), ['date_deadline' => date('Y-m-d', strtotime('-1 day'))], ['id' => $campaign->getID()]);
+
+       Campaign::runCharterFollowUp();
+
+       $campaign->getFromDB($campaign->getID());
+       $ticket = new \Ticket();
+       $this->assertTrue($ticket->getFromDB((int) $campaign->fields['tickets_id']));
+       $this->assertSame($targetId, (int) $ticket->fields['entities_id']);
+   }
 }
