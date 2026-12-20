@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.35.0] - 2026-12-20
+
 ### Added
 
 - Entité des tickets de signalement (Configuration, onglet Général) : les tickets ouverts depuis
