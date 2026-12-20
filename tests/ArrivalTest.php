@@ -197,7 +197,9 @@ final class ArrivalTest extends AssetsignTestCase
        $targetId = $this->createTestEntity(0, 'PHPUnit Arrivee tickets TI ' . random_int(1, mt_getrandmax()));
        $entityId = $this->entityWithConfig('Vers TI', ['report_ticket_entity' => $targetId]);
        $usersId = $this->createTestUser('Jade', 'Arrivante', ['entities_id' => $entityId]);
-       $this->grantProfile($usersId, $targetId);
+       // Écriture directe : Profile_User::add() refuse une entité hors des entités actives du test.
+       global $DB;
+       $DB->insert('glpi_profiles_users', ['users_id' => $usersId, 'profiles_id' => 1, 'entities_id' => $targetId, 'is_recursive' => 0]);
 
        $arrival = Arrival::prepareFor($usersId, ArrivalLogic::TRIGGER_MANUAL);
 
