@@ -56,7 +56,8 @@ final class DepartureTicket
       }
 
       $name = self::personName((int) $departure->fields['users_id']);
-      $date = Html::convDate($departure->fields['date_departure'] ?? null);
+      // convDate(null) renvoie null : sans date de départ, titre sans « (départ le ) » vide.
+      $date = (string) Html::convDate($departure->fields['date_departure'] ?? null);
       $title = $date !== ''
          ? sprintf(__('Récupération du matériel de %1$s (départ le %2$s)', 'assetsign'), $name, $date)
          : sprintf(__('Récupération du matériel de %s', 'assetsign'), $name);

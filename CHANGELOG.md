@@ -28,6 +28,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Ticket de départ sans date de départ : le titre n'affiche plus « (départ le ) » vide.
 - Onglet « AssetSign » des profils : un administrateur GLPI (droit « Configuration » en
   modification) le voit toujours, même sans droit AssetSign. Avec des profils renommés à
   l'installation, plus personne ne recevait les droits du plugin ni ne pouvait les accorder,
