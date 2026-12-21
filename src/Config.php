@@ -227,6 +227,13 @@ class Config extends Compat\Base\ConfigBase
         // Issue #456 : entite de tous les tickets du plugin. Par defaut, l'entite d'origine (active
         // du declarant ou du dossier), comme avant ; sinon l'entite choisie par l'administrateur.
         'report_ticket_entity'                => self::REPORT_TICKET_ENTITY_ACTIVE,
+        // Issue #479 : comportement de « Signaler un probleme » (ReportRouting). Par defaut, le
+        // ticket direct, comme avant ; formulaires du catalogue choisis par type de probleme.
+        'report_mode'                         => ReportRouting::MODE_TICKET,
+        'report_form_breakdown'               => 0,
+        'report_form_damage'                  => 0,
+        'report_form_loss'                    => 0,
+        'report_form_theft'                   => 0,
     ];
 
    public static function getTypeName($nb = 0): string {
@@ -258,6 +265,35 @@ class Config extends Compat\Base\ConfigBase
      * Rendu du formulaire de la page du plugin (front/config.php, Configuration > Plugins >
      * AssetSign) pour l'entité choisie : seul endroit où se règle le plugin (issue #330).
      */
+    /**
+     * Issue #479 : sélecteurs du formulaire du catalogue, un par type de problème (formulaires
+     * actifs, publiés, non supprimés, des entités de la personne qui règle).
+     *
+     * @param array<string, mixed> $fields
+     * @return array<string, array{label: string, field: string, rand: int, form_dropdown: string}>
+     */
+   private static function reportFormDropdowns(array $fields): array {
+       $labels = MyEquipment::getProblemTypes();
+       $dropdowns = [];
+      foreach (ReportRouting::FORM_FIELDS as $problem => $field) {
+          $rand = crc32($field);
+          $dropdowns[$problem] = [
+              'label'    => $labels[$problem],
+              'field'    => $field,
+              'rand'     => $rand,
+              'form_dropdown' => (string) \Glpi\Form\Form::dropdown([
+                  'name'      => $field,
+                  'value'     => (int) ($fields[$field] ?? 0),
+                  'entity'    => $_SESSION['glpiactiveentities'] ?? [],
+                  'condition' => ['is_active' => 1, 'is_deleted' => 0, 'is_draft' => 0],
+                  'rand'      => $rand,
+                  'display'   => false,
+              ]),
+          ];
+      }
+       return $dropdowns;
+   }
+
    public static function showConfigForm(int $entities_id): void {
        $config = self::getForEntity($entities_id);
 
@@ -317,6 +353,9 @@ class Config extends Compat\Base\ConfigBase
                'display' => false,
            ]),
            'sample_rename'   => SampleNames::formData(),
+           // Issue #479 : signalement depuis « Mon matériel ».
+           'report_modes'          => ReportRouting::getModes(),
+           'report_form_dropdowns' => self::reportFormDropdowns($config->fields),
            'csrf_token'      => \Session::getNewCSRFToken(),
            // Jeton CSRF DEDIE au canal d'apercu en direct (live-preview.js),
            // totalement independant de celui du formulaire lui-meme
@@ -978,6 +1017,18 @@ class Config extends Compat\Base\ConfigBase
            $data['report_ticket_entity'] = max(self::REPORT_TICKET_ENTITY_ACTIVE, (int) $input['report_ticket_entity']);
        }
 
+       // Issue #479 : signalement depuis « Mon matériel ». Absents du formulaire, les réglages
+       // enregistrés ne changent pas ; un formulaire inexistant est remis à « aucun ».
+       if (array_key_exists('report_mode', $input)) {
+          $data['report_mode'] = ReportRouting::normalizeMode($input['report_mode']);
+       }
+       foreach (ReportRouting::FORM_FIELDS as $formField) {
+          if (array_key_exists($formField, $input)) {
+             $formsId = max(0, (int) $input[$formField]);
+             $data[$formField] = $formsId > 0 && \Glpi\Form\Form::getById($formsId) instanceof \Glpi\Form\Form ? $formsId : 0;
+          }
+       }
+
        // Issue #229 : sans le plugin Fields (desactive un temps), le choix enregistre est conserve.
        if (FieldsPluginValues::isAvailable()) {
            $data['fields_containers'] = FieldsPluginLogic::normalizeContainerIds(
@@ -1297,6 +1348,11 @@ class Config extends Compat\Base\ConfigBase
                 `wipe_requirement` int NOT NULL DEFAULT 0,
                 `wipe_required_types` varchar(255) NOT NULL DEFAULT '[3,4]',
                 `report_ticket_entity` int NOT NULL DEFAULT -1,
+                `report_mode` int NOT NULL DEFAULT 0,
+                `report_form_breakdown` int unsigned NOT NULL DEFAULT 0,
+                `report_form_damage` int unsigned NOT NULL DEFAULT 0,
+                `report_form_loss` int unsigned NOT NULL DEFAULT 0,
+                `report_form_theft` int unsigned NOT NULL DEFAULT 0,
                 `date_creation` timestamp NULL DEFAULT NULL,
                 `date_mod` timestamp NULL DEFAULT NULL,
                 PRIMARY KEY (`id`),
@@ -1698,6 +1754,14 @@ class Config extends Compat\Base\ConfigBase
           // Issue #369 : photos de l'etat des lieux dans le PDF signe (desactive par defaut).
          if (!$DB->fieldExists($table, 'photos_in_pdf')) {
              $migration->addField($table, 'photos_in_pdf', 'bool', ['value' => 0, 'after' => 'enable_damage_annotation']);
+             $migration->migrationOneTable($table);
+         }
+          // Issue #479 : signalement depuis « Mon matériel », ticket direct par defaut (rien ne change).
+         if (!$DB->fieldExists($table, 'report_mode')) {
+             $migration->addField($table, 'report_mode', 'integer', ['value' => ReportRouting::MODE_TICKET]);
+            foreach (ReportRouting::FORM_FIELDS as $formField) {
+                $migration->addField($table, $formField, 'fkey');
+            }
              $migration->migrationOneTable($table);
          }
          // Issue #449 : types des colonnes ajoutees par les migrations alignes sur l'installation neuve.
