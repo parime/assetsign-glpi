@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.37.0] - 2026-12-22
+
 ### Added
 
 - Passation groupée (#380) : tout le matériel d'un détenteur passe à une autre personne en une
