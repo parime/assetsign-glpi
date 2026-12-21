@@ -7984,144 +7984,6 @@ msgstr ""
 "over equipment from an arrival ticket, the newcomer needs a profile on this "
 "entity."
 
-#: src/SampleNames.php
-msgid "Chargeur"
-msgstr "Charger"
-
-#: src/SampleNames.php
-msgid "Station d'accueil"
-msgstr "Docking station"
-
-#: src/SampleNames.php
-msgid "Sacoche"
-msgstr "Laptop bag"
-
-#: src/SampleNames.php
-msgid "Souris"
-msgstr "Mouse"
-
-#: src/SampleNames.php
-msgid "Clavier"
-msgstr "Keyboard"
-
-#: src/SampleNames.php
-msgid "Casque"
-msgstr "Headset"
-
-#: src/SampleNames.php
-msgid "Écran additionnel"
-msgstr "Additional monitor"
-
-#: src/SampleNames.php
-msgid "Kit ordinateur portable standard"
-msgstr "Standard laptop kit"
-
-#: front/config.php
-#, php-format
-msgid "Noms renommés : %d"
-msgstr "Names renamed: %d"
-
-#: front/config.php
-msgid "Aucun nom à renommer."
-msgstr "No name to rename."
-
-#: templates/config_form.html.twig
-msgid "Exemples livrés dans une autre langue"
-msgstr "Sample data shipped in another language"
-
-#: templates/config_form.html.twig
-#, php-format
-msgid ""
-"%1$d accessoire(s) ou kit d'exemple portent encore le nom créé à "
-"l'installation. Vous pouvez les renommer dans la langue par défaut de GLPI "
-"(%2$s). Les noms que vous avez modifiés ne sont pas touchés."
-msgstr ""
-"%1$d sample accessory(ies) or kit still have the name created at "
-"installation. You can rename them in the GLPI default language (%2$s). Names "
-"you have changed are left untouched."
-
-#: templates/config_form.html.twig
-msgid "Renommer ces accessoires et ce kit dans la langue par défaut de GLPI ?"
-msgstr "Rename these accessories and this kit in the GLPI default language?"
-
-#: templates/config_form.html.twig
-msgid "Renommer dans la langue par défaut"
-msgstr "Rename in the default language"
-
-msgid "Continuer vers le formulaire"
-msgstr "Continue to the form"
-
-msgid "Créer directement un ticket (fonctionnement actuel)"
-msgstr "Create a ticket directly (current behaviour)"
-
-msgid "Désactiver le signalement"
-msgstr "Disable reporting"
-
-msgid "Formulaire du catalogue pour chaque problème"
-msgstr "Catalogue form for each problem"
-
-msgid ""
-"Le matériel qui vous est confié et les documents que vous avez signés. Un "
-"problème (panne, casse, perte, vol) ? « Signaler un problème » vous mène au "
-"Catalogue de services, où vous faites votre demande."
-msgstr ""
-"The equipment entrusted to you and the documents you have signed. A problem "
-"(breakdown, damage, loss, theft)? “Report a problem” takes you to the "
-"Service Catalog, where you make your request."
-
-msgid ""
-"Le matériel qui vous est confié et les documents que vous avez signés. Un "
-"problème avec un matériel ? Contactez le service informatique."
-msgstr ""
-"The equipment entrusted to you and the documents you have signed. A problem "
-"with an item? Contact the IT department."
-
-msgid ""
-"Le signalement depuis « Mon matériel » est désactivé : contactez le service "
-"informatique."
-msgstr "Reporting from “My equipment” is disabled: contact the IT department."
-
-msgid ""
-"Quand le Catalogue de services de GLPI est le point d'entrée des demandes, "
-"renvoyez-y les signalements : ses formulaires appliquent vos règles de "
-"qualification et d'attribution. « Désactiver » masque les boutons et refuse "
-"tout signalement, la liste du matériel et les documents restent visibles. "
-"Réglage de cette entité, repris par ses sous-entités sans réglage propre."
-msgstr ""
-"When the GLPI Service Catalog is the entry point for requests, send reports "
-"there: its forms apply your qualification and assignment rules. “Disable” "
-"hides the buttons and refuses any report; the equipment list and documents "
-"remain visible. Setting of this entity, used by its sub-entities that have "
-"no setting of their own."
-
-msgid "Renvoyer vers l'accueil du Catalogue de services"
-msgstr "Redirect to the Service Catalog home page"
-
-msgid "Renvoyer vers un formulaire du Catalogue de services selon le problème"
-msgstr "Redirect to a Service Catalog form depending on the problem"
-
-msgid ""
-"Utilisé avec le dernier mode. Le matériel concerné est prérempli dans les "
-"questions de type « Élément » du formulaire qui portent sur le même type de "
-"matériel (ordinateur, écran...). Les autres questions ne peuvent pas être "
-"préremplies par GLPI. Sans formulaire choisi pour un problème, ou si le "
-"formulaire est désactivé, l'utilisateur arrive sur l'accueil du catalogue."
-msgstr ""
-"Used with the last mode. The item concerned is prefilled in the form's "
-"“Item” questions that relate to the same type of equipment (computer, "
-"monitor...). Other questions cannot be prefilled by GLPI. Without a form "
-"chosen for a problem, or if the form is disabled, the user lands on the "
-"catalog home page."
-
-msgid ""
-"Vous allez être dirigé vers le formulaire du Catalogue de services prévu "
-"pour ce problème."
-msgstr ""
-"You will be taken to the Service Catalog form intended for this problem."
-
-msgid "« Signaler un problème » dans « Mon matériel »"
-msgstr "“Report a problem” in “My equipment”"
-
 msgid "Passation groupée"
 msgstr "Bulk handover"
 
@@ -8228,6 +8090,189 @@ msgstr "A data wipe certificate is required before reassignment."
 
 msgid "Cochez au moins un matériel à transférer."
 msgstr "Tick at least one item to transfer."
+
+#: src/SampleNames.php
+msgid "Chargeur"
+msgstr "Charger"
+
+#: src/SampleNames.php
+msgid "Station d'accueil"
+msgstr "Docking station"
+
+#: src/SampleNames.php
+msgid "Sacoche"
+msgstr "Laptop bag"
+
+#: src/SampleNames.php
+msgid "Souris"
+msgstr "Mouse"
+
+#: src/SampleNames.php
+msgid "Clavier"
+msgstr "Keyboard"
+
+#: src/SampleNames.php
+msgid "Casque"
+msgstr "Headset"
+
+#: src/SampleNames.php
+msgid "Écran additionnel"
+msgstr "Additional monitor"
+
+#: src/SampleNames.php
+msgid "Kit ordinateur portable standard"
+msgstr "Standard laptop kit"
+
+#: front/config.php
+#, php-format
+msgid "Noms renommés : %d"
+msgstr "Names renamed: %d"
+
+#: front/config.php
+msgid "Aucun nom à renommer."
+msgstr "No name to rename."
+
+#: templates/config_form.html.twig
+msgid "Exemples livrés dans une autre langue"
+msgstr "Sample data shipped in another language"
+
+#: templates/config_form.html.twig
+#, php-format
+msgid ""
+"%1$d accessoire(s) ou kit d'exemple portent encore le nom créé à "
+"l'installation. Vous pouvez les renommer dans la langue par défaut de GLPI "
+"(%2$s). Les noms que vous avez modifiés ne sont pas touchés."
+msgstr ""
+"%1$d sample accessory(ies) or kit still have the name created at "
+"installation. You can rename them in the GLPI default language (%2$s). Names "
+"you have changed are left untouched."
+
+#: templates/config_form.html.twig
+msgid "Renommer ces accessoires et ce kit dans la langue par défaut de GLPI ?"
+msgstr "Rename these accessories and this kit in the GLPI default language?"
+
+#: templates/config_form.html.twig
+msgid "Renommer dans la langue par défaut"
+msgstr "Rename in the default language"
+
+#, php-format
+msgid "PDF de passation joint : %s"
+msgstr "Transfer PDF attached: %s"
+
+msgid "Télécharger le PDF de passation (deux signatures)"
+msgstr "Download the transfer PDF (both signatures)"
+
+msgid "Passation de matériel"
+msgstr "Equipment transfer"
+
+#, php-format
+msgid "Restitution n° %1$s et remise n° %2$s"
+msgstr "Return no. %1$s and handover no. %2$s"
+
+msgid "Ancien détenteur"
+msgstr "Previous holder"
+
+msgid "Matériel transmis"
+msgstr "Equipment transferred"
+
+msgid "Signatures"
+msgstr "Signatures"
+
+msgid ""
+"L'ancien détenteur a signé la restitution du matériel listé ci-dessus et le "
+"nouveau détenteur sa remise ; l'attribution dans GLPI a changé après ces "
+"deux signatures."
+msgstr ""
+"The previous holder signed the return of the equipment listed above and the "
+"new holder signed its handover; the assignment in GLPI changed after both "
+"signatures."
+
+msgid "Restitution par l'ancien détenteur"
+msgstr "Return by the previous holder"
+
+msgid "Remise au nouveau détenteur"
+msgstr "Handover to the new holder"
+
+msgid "Signée sur papier (scan joint à la fiche)."
+msgstr "Signed on paper (scan attached to the form)."
+
+#, php-format
+msgid "Empreinte SHA-256 du PDF signé de la fiche : %s"
+msgstr "SHA-256 fingerprint of the form's signed PDF: %s"
+
+msgid "Continuer vers le formulaire"
+msgstr "Continue to the form"
+
+msgid "Créer directement un ticket (fonctionnement actuel)"
+msgstr "Create a ticket directly (current behaviour)"
+
+msgid "Désactiver le signalement"
+msgstr "Disable reporting"
+
+msgid "Formulaire du catalogue pour chaque problème"
+msgstr "Catalogue form for each problem"
+
+msgid ""
+"Le matériel qui vous est confié et les documents que vous avez signés. Un "
+"problème (panne, casse, perte, vol) ? « Signaler un problème » vous mène au "
+"Catalogue de services, où vous faites votre demande."
+msgstr ""
+"The equipment entrusted to you and the documents you have signed. A problem "
+"(breakdown, damage, loss, theft)? “Report a problem” takes you to the "
+"Service Catalog, where you make your request."
+
+msgid ""
+"Le matériel qui vous est confié et les documents que vous avez signés. Un "
+"problème avec un matériel ? Contactez le service informatique."
+msgstr ""
+"The equipment entrusted to you and the documents you have signed. A problem "
+"with an item? Contact the IT department."
+
+msgid ""
+"Le signalement depuis « Mon matériel » est désactivé : contactez le service "
+"informatique."
+msgstr "Reporting from “My equipment” is disabled: contact the IT department."
+
+msgid ""
+"Quand le Catalogue de services de GLPI est le point d'entrée des demandes, "
+"renvoyez-y les signalements : ses formulaires appliquent vos règles de "
+"qualification et d'attribution. « Désactiver » masque les boutons et refuse "
+"tout signalement, la liste du matériel et les documents restent visibles. "
+"Réglage de cette entité, repris par ses sous-entités sans réglage propre."
+msgstr ""
+"When the GLPI Service Catalog is the entry point for requests, send reports "
+"there: its forms apply your qualification and assignment rules. “Disable” "
+"hides the buttons and refuses any report; the equipment list and documents "
+"remain visible. Setting of this entity, used by its sub-entities that have "
+"no setting of their own."
+
+msgid "Renvoyer vers l'accueil du Catalogue de services"
+msgstr "Redirect to the Service Catalog home page"
+
+msgid "Renvoyer vers un formulaire du Catalogue de services selon le problème"
+msgstr "Redirect to a Service Catalog form depending on the problem"
+
+msgid ""
+"Utilisé avec le dernier mode. Le matériel concerné est prérempli dans les "
+"questions de type « Élément » du formulaire qui portent sur le même type de "
+"matériel (ordinateur, écran...). Les autres questions ne peuvent pas être "
+"préremplies par GLPI. Sans formulaire choisi pour un problème, ou si le "
+"formulaire est désactivé, l'utilisateur arrive sur l'accueil du catalogue."
+msgstr ""
+"Used with the last mode. The item concerned is prefilled in the form's "
+"“Item” questions that relate to the same type of equipment (computer, "
+"monitor...). Other questions cannot be prefilled by GLPI. Without a form "
+"chosen for a problem, or if the form is disabled, the user lands on the "
+"catalog home page."
+
+msgid ""
+"Vous allez être dirigé vers le formulaire du Catalogue de services prévu "
+"pour ce problème."
+msgstr ""
+"You will be taken to the Service Catalog form intended for this problem."
+
+msgid "« Signaler un problème » dans « Mon matériel »"
+msgstr "“Report a problem” in “My equipment”"
 
 #~ msgid "Configuration assetsign & signature"
 #~ msgstr "Handover & signature configuration"

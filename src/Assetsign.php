@@ -4829,6 +4829,8 @@ class Assetsign extends Compat\Base\AssetsignBase
                 `plugin_assetsign_kits_id` int unsigned NOT NULL DEFAULT 0,
                 `plugin_assetsign_departures_id` int unsigned NOT NULL DEFAULT 0,
                 `transfer_peer_id` int unsigned NOT NULL DEFAULT 0,
+                `transfer_signature` longtext,
+                `document_id_transfer` int unsigned NOT NULL DEFAULT 0,
                 `type` tinyint NOT NULL DEFAULT 0,
                 `status` tinyint NOT NULL DEFAULT 0,
                 `document_id_unsigned` int unsigned NOT NULL DEFAULT 0,
@@ -5025,6 +5027,13 @@ class Assetsign extends Compat\Base\AssetsignBase
              $migration->addField($table, 'transfer_peer_id', 'fkey', ['after' => 'plugin_assetsign_departures_id']);
              $migration->migrationOneTable($table);
              $migration->addKey($table, 'transfer_peer_id');
+         }
+         // Issue #482 : PDF unique de passation. transfer_signature garde l'image de la signature
+         // jusqu'a la seconde signature (effacee ensuite, elle est alors dans le PDF).
+         if (!$DB->fieldExists($table, 'transfer_signature')) {
+             $migration->addField($table, 'transfer_signature', 'longtext', ['after' => 'transfer_peer_id']);
+             $migration->addField($table, 'document_id_transfer', 'fkey', ['after' => 'transfer_signature']);
+             $migration->migrationOneTable($table);
          }
       }
 

@@ -24,6 +24,7 @@ use GlpiPlugin\Assetsign\Pdf\SignatureImageValidator;
 use GlpiPlugin\Assetsign\Pdf\SignatureStamper;
 use GlpiPlugin\Assetsign\Signature;
 use GlpiPlugin\Assetsign\Token;
+use GlpiPlugin\Assetsign\Transfer;
 use NotificationEvent;
 use RuntimeException;
 use Session;
@@ -225,6 +226,10 @@ final class SignController
            'witness_name'  => $witnessName,
            'signature_method' => $method,
        ];
+
+       // Issue #482 : passation : l'image est gardee pour le PDF de passation, avant le changement de
+       // statut qui peut terminer la passation (Transfer::onStatusChange()).
+       Transfer::keepSignature($assetsign, $signatureImagePng);
 
        $cosignerId = (int) ($assetsign->fields['cosigner_users_id'] ?? 0);
        if ($cosignerId > 0) {

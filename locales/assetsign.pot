@@ -8919,3 +8919,59 @@ msgstr ""
 #: src/ReportRouting.php:66
 msgid "Renvoyer vers un formulaire du Catalogue de services selon le problème"
 msgstr ""
+
+
+#: templates/pdf/transfer.html.twig
+msgid "Passation de matériel"
+msgstr ""
+
+#: templates/pdf/transfer.html.twig
+#, php-format
+msgid "Restitution n° %1$s et remise n° %2$s"
+msgstr ""
+
+#: templates/pdf/transfer.html.twig
+msgid "Ancien détenteur"
+msgstr ""
+
+#: templates/pdf/transfer.html.twig
+msgid "Matériel transmis"
+msgstr ""
+
+#: templates/pdf/transfer.html.twig
+msgid "Signatures"
+msgstr ""
+
+#: templates/pdf/transfer.html.twig
+msgid ""
+"L'ancien détenteur a signé la restitution du matériel listé ci-dessus et le "
+"nouveau détenteur sa remise ; l'attribution dans GLPI a changé après ces "
+"deux signatures."
+msgstr ""
+
+#: templates/pdf/transfer.html.twig
+msgid "Restitution par l'ancien détenteur"
+msgstr ""
+
+#: templates/pdf/transfer.html.twig
+msgid "Remise au nouveau détenteur"
+msgstr ""
+
+#: templates/pdf/transfer.html.twig
+msgid "Signée sur papier (scan joint à la fiche)."
+msgstr ""
+
+#: templates/pdf/transfer.html.twig
+#, php-format
+msgid "Empreinte SHA-256 du PDF signé de la fiche : %s"
+msgstr ""
+
+#: templates/assetsign_form.html.twig
+msgid "Télécharger le PDF de passation (deux signatures)"
+msgstr ""
+
+#: src/Transfer.php:164
+#, php-format
+msgid "PDF de passation joint : %s"
+msgstr ""
+

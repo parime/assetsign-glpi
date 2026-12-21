@@ -63,6 +63,10 @@
               </div>
             {% endfor %}
           </div>
+          {# Issue #482 : PDF unique de passation, joint aux deux fiches après les deux signatures. #}
+          {% if transfer.pdf_id|default(0) > 0 %}
+            <a class="btn btn-sm btn-outline-info mt-2" id="assetsign-transfer-pdf" href="{{ config('root_doc') }}/front/document.send.php?docid={{ transfer.pdf_id }}" target="_blank"><i class="ti ti-file-type-pdf me-1"></i>{{ __('Télécharger le PDF de passation (deux signatures)', 'assetsign') }}</a>
+          {% endif %}
         </div>
       </div>
     {% endif %}
