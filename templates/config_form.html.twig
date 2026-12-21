@@ -72,6 +72,12 @@
       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
       <input type="hidden" name="entities_id" value="{{ entity_id }}">
     </form>
+    {# Issue #474 : renommage des exemples livres, meme motif (formulaire independant). #}
+    {% if sample_rename %}
+      <form method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/config.php" id="assetsign-sample-names-form" style="display:none;">
+        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+      </form>
+    {% endif %}
     {# Une forme cachee par type, portant les champs non visibles (jeton CSRF,
        id, type, entite, is_default/is_active) : les champs visibles de
        l'editeur de gabarit integre (macro template_editor plus bas) y sont
@@ -119,6 +125,17 @@
               <i class="ti ti-file-export me-1"></i>{{ __('Exporter ou importer la configuration', 'assetsign') }}
             </a>
           </div>
+          {# Issue #474 : accessoires et kit d'exemple encore sous leur nom livre (en francais). #}
+          {% if sample_rename %}
+            <div class="alert alert-info py-2 px-3 mb-3" style="max-width: 900px;">
+              <div class="fw-bold"><i class="ti ti-language me-1"></i>{{ __('Exemples livrés dans une autre langue', 'assetsign') }}</div>
+              <div>{{ __('%1$d accessoire(s) ou kit d\'exemple portent encore le nom créé à l\'installation. Vous pouvez les renommer dans la langue par défaut de GLPI (%2$s). Les noms que vous avez modifiés ne sont pas touchés.', 'assetsign')|format(sample_rename.count, sample_rename.language) }}</div>
+              <div class="small text-muted mb-2">{{ sample_rename.examples|join(', ') }}</div>
+              <button type="submit" form="assetsign-sample-names-form" name="rename_samples" value="1" class="btn btn-outline-primary btn-sm" onclick="return confirm({{ __('Renommer ces accessoires et ce kit dans la langue par défaut de GLPI ?', 'assetsign')|json_encode }});">
+                <i class="ti ti-language me-1"></i>{{ __('Renommer dans la langue par défaut', 'assetsign') }}
+              </button>
+            </div>
+          {% endif %}
           <div class="mb-3">
             <label class="form-label" for="assetsign-config-form-sender-name">{{ __('Nom de l\'expéditeur', 'assetsign') }}</label>
             <input id="assetsign-config-form-sender-name" type="text" name="sender_name" class="form-control" value="{{ config.sender_name|default('') }}">
