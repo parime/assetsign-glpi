@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.36.1] - 2026-12-21
+
 ### Fixed
 
 - Langue des e-mails (#473) : la traduction par défaut des modèles de notification du plugin
@@ -17,9 +19,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   traduction par défaut encore identique au texte français livré par le plugin est remplacée : un
   modèle modifié par l'organisation reste tel quel. Les langues ajoutées depuis l'installation
   (ru_RU) sont aussi ajoutées aux modèles des campagnes et des départs.
-
-### Fixed
-
 - Langue des types de matériel (#471) : dans les campagnes d'attestation, les fiches de remise,
   les prêts, les kits, le passeport et les tickets créés par le plugin, les types de matériel
   (« Ordinateur », « Écran », « Périphérique », « Téléphone ») restaient en français quelle que
