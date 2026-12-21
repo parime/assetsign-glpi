@@ -130,7 +130,7 @@ final class TransferPdfBuilder
     * @return array<string, mixed>
     */
    private static function signature(Assetsign $sheet): array {
-      $proof = Signature::getAllForAssetsign($sheet->getID())[0] ?? [];
+      $proof = array_values(Signature::getAllForAssetsign($sheet->getID()))[0] ?? [];
       $user = new User();
       $user->getFromDB((int) $sheet->fields['users_id']);
       $signedAt = (string) ($proof['signed_at'] ?? $sheet->fields['date_signed'] ?? '');
