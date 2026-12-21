@@ -8168,3 +8168,77 @@ msgstr "Techniker: %s."
 
 msgid "Tous les tickets ouverts par AssetSign : signalement depuis « Mon matériel » (panne, casse, perte, vol), arrivée, départ, matériel non rendu, prêt en retard, écart d'attestation, charte non signée. « Entité d'origine » : comme avant, l'entité sélectionnée par le déclarant pour « Mon matériel », l'entité du dossier pour les autres. Une entité précise : tous ces tickets y sont créés, par exemple l'entité du service informatique. Le matériel et les dossiers ne changent pas d'entité. Une personne sans profil sur cette entité n'est pas ajoutée au ticket et ne le voit pas (règle de GLPI) : le ticket indique alors son nom. Pour remettre du matériel depuis un ticket d'arrivée, la personne arrivante doit avoir un profil sur cette entité."
 msgstr "Alle von AssetSign eröffneten Tickets: Meldung aus „Meine Geräte“ (Ausfall, Beschädigung, Verlust, Diebstahl), Eintritt, Austritt, nicht zurückgegebenes Gerät, überfällige Ausleihe, Abweichung bei der Bestätigung, nicht unterzeichnete Richtlinie. „Ursprungsentität“: wie bisher die von der meldenden Person gewählte Entität für „Meine Geräte“, die Entität des Vorgangs für die anderen. Eine bestimmte Entität: Alle diese Tickets werden dort erstellt, zum Beispiel in der Entität der IT-Abteilung. Geräte und Vorgänge behalten ihre Entität. Eine Person ohne Profil in dieser Entität wird dem Ticket nicht hinzugefügt und sieht es nicht (GLPI-Regel): Das Ticket nennt dann ihren Namen. Um Geräte aus einem Eintrittsticket zu übergeben, braucht die neue Person ein Profil in dieser Entität."
+
+msgid "Passation groupée"
+msgstr "Sammelübergabe"
+
+msgid "Transférez tout le matériel d'une personne à une autre en une fois. Le détenteur actuel signe une restitution, la nouvelle personne signe une remise ; le matériel reste attribué au détenteur actuel dans GLPI jusqu'à ce que les deux fiches soient signées."
+msgstr "Übertragen Sie die gesamte Ausrüstung einer Person in einem Schritt an eine andere. Der aktuelle Inhaber unterschreibt eine Rückgabe, die neue Person eine Übergabe; die Ausrüstung bleibt in GLPI dem aktuellen Inhaber zugewiesen, bis beide Formulare unterschrieben sind."
+
+msgid "1. Choisir les personnes"
+msgstr "1. Personen auswählen"
+
+msgid "Afficher le matériel"
+msgstr "Ausrüstung anzeigen"
+
+msgid "2. Vérifier le matériel à transférer"
+msgstr "2. Zu übertragende Ausrüstung prüfen"
+
+#, php-format
+msgid "Matériel de %1$s qui passera à %2$s."
+msgstr "Ausrüstung von %1$s, die an %2$s übergeht."
+
+#, php-format
+msgid "%d matériel hors de votre périmètre n'est pas listé."
+msgid_plural "%d matériels hors de votre périmètre ne sont pas listés."
+msgstr[0] "%d Gerät außerhalb Ihres Bereichs wird nicht aufgeführt."
+msgstr[1] "%d Geräte außerhalb Ihres Bereichs werden nicht aufgeführt."
+
+msgid "Aucun matériel à transférer pour cette personne."
+msgstr "Keine zu übertragende Ausrüstung für diese Person."
+
+msgid "Transférable"
+msgstr "Übertragbar"
+
+msgid "Le matériel est regroupé sur une restitution et une remise par entité quand c'est possible ; le matériel décoché reste à son détenteur actuel."
+msgstr "Die Ausrüstung wird nach Möglichkeit auf einer Rückgabe und einer Übergabe pro Entität zusammengefasst; nicht angehakte Ausrüstung bleibt beim aktuellen Inhaber."
+
+msgid "Préparer la passation groupée"
+msgstr "Sammelübergabe vorbereiten"
+
+msgid "Aucun matériel de cette personne ne peut être transféré pour le moment."
+msgstr "Derzeit kann keine Ausrüstung dieser Person übertragen werden."
+
+msgid "Transférer tout le matériel d'une personne à une autre (passation groupée)"
+msgstr "Gesamte Ausrüstung einer Person an eine andere übertragen (Sammelübergabe)"
+
+#, php-format
+msgid "Passation groupée préparée : %1$d matériel(s), %2$d restitution(s) et %2$d remise(s) envoyées pour signature. L'attribution dans GLPI changera après les deux signatures."
+msgstr "Sammelübergabe vorbereitet: %1$d Gerät(e), %2$d Rückgabe(n) und %2$d Übergabe(n) zur Unterschrift versandt. Die Zuweisung in GLPI ändert sich nach beiden Unterschriften."
+
+msgid "Transférer tout son matériel à une autre personne : une restitution et une remise à signer, l'attribution change après les deux signatures."
+msgstr "Die gesamte Ausrüstung an eine andere Person übertragen: eine Rückgabe und eine Übergabe zum Unterschreiben, die Zuweisung ändert sich nach beiden Unterschriften."
+
+msgid "Préparer une passation groupée"
+msgstr "Sammelübergabe vorbereiten"
+
+msgid "Le matériel remis avec n'est pas attribué automatiquement dans cette entité : passation groupée impossible."
+msgstr "Mitübergebene Ausrüstung wird in dieser Entität nicht automatisch zugewiesen: Sammelübergabe nicht möglich."
+
+msgid "Un matériel choisi ne peut plus être transféré (il a changé entre-temps). Vérifiez de nouveau l'aperçu."
+msgstr "Ein ausgewähltes Gerät kann nicht mehr übertragen werden (es hat sich inzwischen geändert). Prüfen Sie die Vorschau erneut."
+
+msgid "Ce type de matériel n'est pas géré par AssetSign dans son entité."
+msgstr "Dieser Gerätetyp wird in seiner Entität nicht von AssetSign verwaltet."
+
+msgid "Passation désactivée dans la configuration de l'entité."
+msgstr "Übergabe zwischen Inhabern ist in der Konfiguration der Entität deaktiviert."
+
+msgid "Une fiche est déjà en cours pour ce matériel : terminez-la ou annulez-la d'abord."
+msgstr "Für dieses Gerät ist bereits ein Formular in Bearbeitung: Schließen Sie es zuerst ab oder brechen Sie es ab."
+
+msgid "Attestation d'effacement des données exigée avant la réattribution."
+msgstr "Vor der Neuzuweisung ist ein Nachweis der Datenlöschung erforderlich."
+
+msgid "Cochez au moins un matériel à transférer."
+msgstr "Haken Sie mindestens ein zu übertragendes Gerät an."

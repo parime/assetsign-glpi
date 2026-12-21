@@ -8094,3 +8094,77 @@ msgstr "Technicien : %s."
 
 msgid "Tous les tickets ouverts par AssetSign : signalement depuis « Mon matériel » (panne, casse, perte, vol), arrivée, départ, matériel non rendu, prêt en retard, écart d'attestation, charte non signée. « Entité d'origine » : comme avant, l'entité sélectionnée par le déclarant pour « Mon matériel », l'entité du dossier pour les autres. Une entité précise : tous ces tickets y sont créés, par exemple l'entité du service informatique. Le matériel et les dossiers ne changent pas d'entité. Une personne sans profil sur cette entité n'est pas ajoutée au ticket et ne le voit pas (règle de GLPI) : le ticket indique alors son nom. Pour remettre du matériel depuis un ticket d'arrivée, la personne arrivante doit avoir un profil sur cette entité."
 msgstr "Tous les tickets ouverts par AssetSign : signalement depuis « Mon matériel » (panne, casse, perte, vol), arrivée, départ, matériel non rendu, prêt en retard, écart d'attestation, charte non signée. « Entité d'origine » : comme avant, l'entité sélectionnée par le déclarant pour « Mon matériel », l'entité du dossier pour les autres. Une entité précise : tous ces tickets y sont créés, par exemple l'entité du service informatique. Le matériel et les dossiers ne changent pas d'entité. Une personne sans profil sur cette entité n'est pas ajoutée au ticket et ne le voit pas (règle de GLPI) : le ticket indique alors son nom. Pour remettre du matériel depuis un ticket d'arrivée, la personne arrivante doit avoir un profil sur cette entité."
+
+msgid "Passation groupée"
+msgstr "Passation groupée"
+
+msgid "Transférez tout le matériel d'une personne à une autre en une fois. Le détenteur actuel signe une restitution, la nouvelle personne signe une remise ; le matériel reste attribué au détenteur actuel dans GLPI jusqu'à ce que les deux fiches soient signées."
+msgstr "Transférez tout le matériel d'une personne à une autre en une fois. Le détenteur actuel signe une restitution, la nouvelle personne signe une remise ; le matériel reste attribué au détenteur actuel dans GLPI jusqu'à ce que les deux fiches soient signées."
+
+msgid "1. Choisir les personnes"
+msgstr "1. Choisir les personnes"
+
+msgid "Afficher le matériel"
+msgstr "Afficher le matériel"
+
+msgid "2. Vérifier le matériel à transférer"
+msgstr "2. Vérifier le matériel à transférer"
+
+#, php-format
+msgid "Matériel de %1$s qui passera à %2$s."
+msgstr "Matériel de %1$s qui passera à %2$s."
+
+#, php-format
+msgid "%d matériel hors de votre périmètre n'est pas listé."
+msgid_plural "%d matériels hors de votre périmètre ne sont pas listés."
+msgstr[0] "%d matériel hors de votre périmètre n'est pas listé."
+msgstr[1] "%d matériels hors de votre périmètre ne sont pas listés."
+
+msgid "Aucun matériel à transférer pour cette personne."
+msgstr "Aucun matériel à transférer pour cette personne."
+
+msgid "Transférable"
+msgstr "Transférable"
+
+msgid "Le matériel est regroupé sur une restitution et une remise par entité quand c'est possible ; le matériel décoché reste à son détenteur actuel."
+msgstr "Le matériel est regroupé sur une restitution et une remise par entité quand c'est possible ; le matériel décoché reste à son détenteur actuel."
+
+msgid "Préparer la passation groupée"
+msgstr "Préparer la passation groupée"
+
+msgid "Aucun matériel de cette personne ne peut être transféré pour le moment."
+msgstr "Aucun matériel de cette personne ne peut être transféré pour le moment."
+
+msgid "Transférer tout le matériel d'une personne à une autre (passation groupée)"
+msgstr "Transférer tout le matériel d'une personne à une autre (passation groupée)"
+
+#, php-format
+msgid "Passation groupée préparée : %1$d matériel(s), %2$d restitution(s) et %2$d remise(s) envoyées pour signature. L'attribution dans GLPI changera après les deux signatures."
+msgstr "Passation groupée préparée : %1$d matériel(s), %2$d restitution(s) et %2$d remise(s) envoyées pour signature. L'attribution dans GLPI changera après les deux signatures."
+
+msgid "Transférer tout son matériel à une autre personne : une restitution et une remise à signer, l'attribution change après les deux signatures."
+msgstr "Transférer tout son matériel à une autre personne : une restitution et une remise à signer, l'attribution change après les deux signatures."
+
+msgid "Préparer une passation groupée"
+msgstr "Préparer une passation groupée"
+
+msgid "Le matériel remis avec n'est pas attribué automatiquement dans cette entité : passation groupée impossible."
+msgstr "Le matériel remis avec n'est pas attribué automatiquement dans cette entité : passation groupée impossible."
+
+msgid "Un matériel choisi ne peut plus être transféré (il a changé entre-temps). Vérifiez de nouveau l'aperçu."
+msgstr "Un matériel choisi ne peut plus être transféré (il a changé entre-temps). Vérifiez de nouveau l'aperçu."
+
+msgid "Ce type de matériel n'est pas géré par AssetSign dans son entité."
+msgstr "Ce type de matériel n'est pas géré par AssetSign dans son entité."
+
+msgid "Passation désactivée dans la configuration de l'entité."
+msgstr "Passation désactivée dans la configuration de l'entité."
+
+msgid "Une fiche est déjà en cours pour ce matériel : terminez-la ou annulez-la d'abord."
+msgstr "Une fiche est déjà en cours pour ce matériel : terminez-la ou annulez-la d'abord."
+
+msgid "Attestation d'effacement des données exigée avant la réattribution."
+msgstr "Attestation d'effacement des données exigée avant la réattribution."
+
+msgid "Cochez au moins un matériel à transférer."
+msgstr "Cochez au moins un matériel à transférer."
