@@ -9,6 +9,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Langue des e-mails (#473) : la traduction par défaut des modèles de notification du plugin
+  (fiches, campagnes d'attestation et chartes, départs) était en français. GLPI s'en sert pour un
+  destinataire dont la langue n'a pas de traduction propre (en_US, pt_BR, pl_PL…), qui recevait donc
+  l'e-mail en français. Elle est maintenant en anglais ; le français a ses propres traductions
+  (fr_FR, fr_BE, fr_CA) et les autres langues sont conservées. À la mise à jour, seule une
+  traduction par défaut encore identique au texte français livré par le plugin est remplacée : un
+  modèle modifié par l'organisation reste tel quel. Les langues ajoutées depuis l'installation
+  (ru_RU) sont aussi ajoutées aux modèles des campagnes et des départs.
+
+### Fixed
+
 - Langue des types de matériel (#471) : dans les campagnes d'attestation, les fiches de remise,
   les prêts, les kits, le passeport et les tickets créés par le plugin, les types de matériel
   (« Ordinateur », « Écran », « Périphérique », « Téléphone ») restaient en français quelle que

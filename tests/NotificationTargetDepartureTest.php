@@ -155,7 +155,7 @@ final class NotificationTargetDepartureTest extends AssetsignTestCase
            ]), false), 'items_id'));
            $this->assertEqualsCanonicalizing($targets, $found, $event);
            $link = $DB->request(['FROM' => Notification_NotificationTemplate::getTable(), 'WHERE' => ['notifications_id' => $notification->getID()]])->current();
-           $this->assertSame(6, countElementsInTable(NotificationTemplateTranslation::getTable(), ['notificationtemplates_id' => $link['notificationtemplates_id']]), $event);
+           $this->assertSame(9, countElementsInTable(NotificationTemplateTranslation::getTable(), ['notificationtemplates_id' => $link['notificationtemplates_id']]), $event . ' : anglais par défaut, fr_FR, fr_BE, fr_CA et cinq langues (#473)');
        }
    }
 }

@@ -18,6 +18,7 @@
 namespace GlpiPlugin\Assetsign;
 
 use GlpiPlugin\Assetsign\Notification\NotificationTexts;
+use GlpiPlugin\Assetsign\Notification\TemplateLanguages;
 use Html;
 use Notification;
 use Notification_NotificationTemplate;
@@ -173,18 +174,17 @@ class NotificationTargetAttestation extends NotificationTarget
       foreach (self::defaults() as $event => $def) {
           $existing = new Notification();
          if ($existing->getFromDBByCrit(['itemtype' => Attestation::class, 'event' => $event])) {
+             // Issue #473 : langues ajoutées depuis l'installation (ru_RU...), puis traduction par
+             // défaut en anglais si elle est encore le texte livré.
+             $templatesId = self::templateIdOf((int) $existing->getID());
+             foreach (self::LANGUAGES as $language) {
+                 TemplateLanguages::addMissing($templatesId, $language, $def['texts'][$language]);
+             }
+             TemplateLanguages::upgradeDefault($templatesId, $def['texts']);
              continue;
          }
-          $templatesId = (new NotificationTemplate())->add(['name' => $def['name'], 'itemtype' => Attestation::class]);
-         foreach (['' => 'fr_FR'] + array_combine(self::LANGUAGES, self::LANGUAGES) as $language => $key) {
-             (new NotificationTemplateTranslation())->add([
-                 'notificationtemplates_id' => $templatesId,
-                 'language'                 => $language,
-                 'subject'                  => $def['texts'][$key]['subject'],
-                 'content_html'             => $def['texts'][$key]['html'],
-                 'content_text'             => NotificationTexts::plainText($def['texts'][$key]['html']),
-             ]);
-         }
+          $templatesId = (int) (new NotificationTemplate())->add(['name' => $def['name'], 'itemtype' => Attestation::class]);
+          TemplateLanguages::seed($templatesId, $def['texts'], self::LANGUAGES);
           $notificationsId = (new Notification())->add([
               'name'         => $def['name'],
               'entities_id'  => 0,
@@ -206,6 +206,14 @@ class NotificationTargetAttestation extends NotificationTarget
              ]);
          }
       }
+   }
+
+   /** Modèle d'e-mail de la notification (0 si aucun). */
+   private static function templateIdOf(int $notificationsId): int {
+       $link = new Notification_NotificationTemplate();
+       return $link->getFromDBByCrit(['notifications_id' => $notificationsId, 'mode' => Notification_NotificationTemplate::MODE_MAIL])
+           ? (int) $link->fields['notificationtemplates_id']
+           : 0;
    }
 
    public static function uninstall(): void {

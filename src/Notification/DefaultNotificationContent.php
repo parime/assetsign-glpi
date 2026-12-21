@@ -39,7 +39,9 @@ use GlpiPlugin\Assetsign\Config;
  *
  * Ce contenu n'est utilise que par install() lors du premier semis (nouvelle
  * installation) : une installation existante garde le contenu tel qu'elle l'a
- * personnalise depuis Configuration > Notifications, jamais ecrase automatiquement.
+ * personnalise depuis Configuration > Notifications, jamais ecrase automatiquement. Seule
+ * exception (issue #473) : une traduction par defaut encore identique au texte francais livre
+ * passe en anglais, le francais gardant ses propres traductions (Notification\TemplateLanguages).
  */
 final class DefaultNotificationContent
 {

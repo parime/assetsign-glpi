@@ -354,6 +354,6 @@ class NotificationTargetAssetsignTest extends AssetsignTestCase
         $languages = array_column(iterator_to_array($DB->request([
             'FROM' => \NotificationTemplateTranslation::getTable(), 'WHERE' => ['notificationtemplates_id' => $link['notificationtemplates_id']],
         ]), false), 'language');
-        $this->assertEqualsCanonicalizing(['', 'en_GB', 'es_ES', 'de_DE', 'it_IT', 'ru_RU'], $languages, 'francais (langue par defaut) et cinq traductions');
+        $this->assertEqualsCanonicalizing(['', 'en_GB', 'es_ES', 'de_DE', 'it_IT', 'ru_RU', 'fr_FR', 'fr_BE', 'fr_CA'], $languages, 'anglais par defaut (#473), francais et cinq traductions');
     }
 }
