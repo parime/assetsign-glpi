@@ -17,6 +17,7 @@
 
 namespace GlpiPlugin\Assetsign\Tests;
 
+use Glpi\System\Diagnostic\DatabaseSchemaIntegrityChecker;
 use GlpiPlugin\Assetsign\Config;
 use Migration;
 
@@ -76,15 +77,19 @@ final class ConfigInstallTest extends AssetsignTestCase
    private static function describe(array $columns): array {
        $described = [];
        foreach ($columns as $name => $info) {
-           // Signe des entiers et longueur des chaînes ignorés : les migrations ajoutent des `int`
-           // signés et des `varchar(255)` là où la création écrit `int unsigned` et `varchar(7)`,
-           // sans effet sur les valeurs que le plugin enregistre.
-           $type = (string) preg_replace('/^(tinyint|smallint|int|bigint)(\(\d+\))?( unsigned)?$/', '$1', strtolower((string) $info['Type']));
-           $type = (string) preg_replace('/^varchar\(\d+\)$/', 'varchar', $type);
-           $described[$name] = $type . ' ' . $info['Null'] . ' ' . var_export($info['Default'], true);
+           // Type exact (signe des entiers, longueur des chaînes) : issue #449.
+           $described[$name] = strtolower((string) $info['Type']) . ' ' . $info['Null'] . ' ' . var_export($info['Default'], true);
        }
        ksort($described);
        return $described;
+   }
+
+   /** Requête de création de la table telle qu'elle existe, pour le contrôle d'intégrité de GLPI. */
+   private static function createTableSql(string $table): string {
+       global $DB;
+
+       $row = $DB->doQuery('SHOW CREATE TABLE ' . $DB->quoteName($table))->fetch_assoc();
+       return (string) $row['Create Table'];
    }
 
    public function testWithoutTableTheDefaultsAreUsedAndAFreshInstallSeedsTheRootEntity(): void {
@@ -119,9 +124,12 @@ final class ConfigInstallTest extends AssetsignTestCase
    public function testFirstSchemaIsUpgradedToTheFreshInstallSchemaWithoutLosingSettings(): void {
        global $DB;
 
-       $this->withRealTableAside(function (Migration $migration, array $columns) use ($DB): void {
+       $this->withRealTableAside(function (Migration $migration) use ($DB): void {
            $table = Config::getTable();
            Config::install($migration);
+           $DB->clearSchemaCache();
+           $fresh_sql = self::createTableSql($table);
+           $fresh_columns = $DB->listFields($table, false);
            $DB->update($table, ['sender_name' => 'PHPUnit Service informatique', 'link_validity_days' => 12], ['entities_id' => 0]);
 
            // Retour au schéma de la première version, avec la colonne retirée depuis.
@@ -139,16 +147,58 @@ final class ConfigInstallTest extends AssetsignTestCase
            Config::install($migration);
 
            $this->assertSame(
-               self::describe($columns),
+               self::describe($fresh_columns),
                self::describe($DB->listFields($table, false)),
                'après mise à jour, mêmes colonnes (type, valeur par défaut) qu\'une installation neuve'
            );
+           // Contrôle d'intégrité de GLPI (ordre des colonnes ignoré, comme glpi:database:check_schema_integrity).
+           $checker = new DatabaseSchemaIntegrityChecker($DB, false);
+           $this->assertSame('', $checker->getDiff($table, $fresh_sql), 'schéma identique à l\'installation neuve');
            $row = $DB->request(['FROM' => $table, 'WHERE' => ['entities_id' => 0]])->current();
            $this->assertSame('PHPUnit Service informatique', $row['sender_name'], 'réglage existant conservé');
            $this->assertSame(12, (int) $row['link_validity_days']);
            $this->assertSame(1, (int) $row['confirm_before_sending'], 'nouveau réglage : valeur par défaut documentée');
            $this->assertSame('[3,4]', $row['wipe_required_types']);
            $this->assertSame(-1, (int) $row['handed_items_state']);
+       });
+   }
+
+   public function testColumnsWithOldMigrationTypesAreAlignedWithoutLosingValues(): void {
+       global $DB;
+
+       $this->withRealTableAside(function (Migration $migration) use ($DB): void {
+           $table = Config::getTable();
+           Config::install($migration);
+           $DB->clearSchemaCache();
+           $fresh_sql = self::createTableSql($table);
+
+           // Types d'avant l'issue #449 : `int` signé et `varchar(255)`.
+           $migration->changeField($table, 'passport_retention_years', 'passport_retention_years', 'integer', ['value' => 3]);
+           $migration->changeField($table, 'health_weight_age', 'health_weight_age', 'integer', ['value' => 30]);
+           $migration->changeField($table, 'health_score_good_color', 'health_score_good_color', 'string', ['value' => '#2fb344']);
+           $migration->changeField($table, 'health_score_warning_color', 'health_score_warning_color', 'string', ['value' => '#f76707']);
+           $migration->migrationOneTable($table);
+           $DB->clearSchemaCache();
+           $DB->update($table, [
+               'passport_retention_years'   => -1,
+               'health_weight_age'          => 45,
+               'health_score_good_color'    => 'couleur-trop-longue',
+               'health_score_warning_color' => '#123456',
+           ], ['entities_id' => 0]);
+           $checker = new DatabaseSchemaIntegrityChecker($DB, false);
+           $this->assertNotSame('', $checker->getDiff($table, $fresh_sql), 'schéma d\'avant l\'alignement');
+
+           Config::install($migration);
+           $DB->clearSchemaCache();
+           Config::install($migration);
+           $DB->clearSchemaCache();
+
+           $this->assertSame('', $checker->getDiff($table, $fresh_sql), 'types alignés sur l\'installation neuve');
+           $row = $DB->request(['FROM' => $table, 'WHERE' => ['entities_id' => 0]])->current();
+           $this->assertSame(45, (int) $row['health_weight_age'], 'valeur valide conservée');
+           $this->assertSame('#123456', $row['health_score_warning_color'], 'couleur valide conservée');
+           $this->assertSame(3, (int) $row['passport_retention_years'], 'valeur négative : valeur par défaut');
+           $this->assertSame('#2fb344', $row['health_score_good_color'], 'couleur invalide : valeur par défaut');
        });
    }
 }

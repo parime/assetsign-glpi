@@ -41,6 +41,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   de la seconde, puis effacée (y compris si la passation est annulée).
   qu'après les deux signatures et chaque matériel reçoit son événement de passeport.
 
+### Fixed
+
+- Schéma de la configuration après une mise à jour (#449) : 31 colonnes ajoutées par les
+  migrations avaient un autre type qu'à l'installation neuve (`int` signé au lieu de
+  `int unsigned`, `varchar(255)` au lieu de `varchar(7)` pour les couleurs du score de santé).
+  La mise à jour aligne désormais ces types et conserve les réglages enregistrés ; seule une
+  valeur que le nouveau type ne peut pas contenir, déjà refusée par le plugin, reprend sa
+  valeur par défaut.
+
 ## [2.36.2] - 2026-12-21
 
 - Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).

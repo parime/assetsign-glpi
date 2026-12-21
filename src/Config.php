@@ -1764,6 +1764,69 @@ class Config extends Compat\Base\ConfigBase
             }
              $migration->migrationOneTable($table);
          }
+         // Issue #449 : types des colonnes ajoutees par les migrations alignes sur l'installation neuve.
+         self::alignMigratedColumnTypes($migration, $table);
+      }
+   }
+
+   /**
+    * Colonnes que les migrations ajoutaient en `int` signe (type 'integer' de Migration) alors que
+    * l'installation neuve les cree en `int unsigned` (issue #449).
+    */
+   private const UNSIGNED_INT_COLUMNS = [
+       'passport_retention_years', 'health_weight_age', 'health_weight_incidents', 'health_weight_damage',
+       'health_weight_movements', 'health_weight_energy', 'health_score_good_threshold',
+       'health_score_warning_threshold', 'charter_renewal_months', 'charter_deadline_days',
+       'expiry_warning_days', 'draft_reminder_days', 'preview_watermark_opacity', 'return_returned_state',
+       'return_damaged_state', 'residual_value_duration_months', 'residual_value_low_threshold_percent',
+       'departure_end_date_days', 'loan_reminder_days', 'arrival_begin_date_days', 'renewal_default_years',
+       'reference_seq_digits', 'qr_label_width', 'qr_label_height', 'qr_label_qr_size', 'qr_label_font_size',
+       'qr_label_spacing', 'qr_label_margin',
+   ];
+
+   /**
+    * Colonnes que les migrations ajoutaient en `varchar(255)` (type 'string' de Migration) alors que
+    * l'installation neuve les cree en `varchar(7)` (issue #449).
+    */
+   private const COLOR_COLUMNS = ['health_score_good_color', 'health_score_warning_color', 'health_score_critical_color'];
+
+   /**
+    * Aligne les types des colonnes ajoutees par les migrations sur ceux de l'installation neuve.
+    * Idempotent : une colonne deja au bon type n'est pas touchee. Sans perte : une valeur que le
+    * nouveau type ne peut pas contenir (entier negatif, couleur de plus de 7 caracteres), donc deja
+    * refusee par le plugin, est d'abord remplacee par la valeur par defaut de la colonne.
+    */
+   private static function alignMigratedColumnTypes(Migration $migration, string $table): void {
+       global $DB;
+
+       $fields = $DB->listFields($table, false);
+       $changed = false;
+      foreach (self::UNSIGNED_INT_COLUMNS as $column) {
+          $type = strtolower((string) ($fields[$column]['Type'] ?? ''));
+         if ($type === '' || str_contains($type, 'unsigned')) {
+             continue;
+         }
+          $default = (int) self::DEFAULTS[$column];
+          $DB->update($table, [$column => $default], [$column => ['<', 0]]);
+          $migration->changeField($table, $column, $column, "int unsigned NOT NULL DEFAULT $default");
+          $changed = true;
+      }
+      foreach (self::COLOR_COLUMNS as $column) {
+          $type = strtolower((string) ($fields[$column]['Type'] ?? ''));
+         if ($type === '' || $type === 'varchar(7)') {
+             continue;
+         }
+          $default = (string) self::DEFAULTS[$column];
+         foreach ($DB->request(['SELECT' => ['id', $column], 'FROM' => $table]) as $row) {
+            if (mb_strlen((string) $row[$column]) > 7) {
+                $DB->update($table, [$column => $default], ['id' => $row['id']]);
+            }
+         }
+          $migration->changeField($table, $column, $column, "varchar(7) NOT NULL DEFAULT '$default'");
+          $changed = true;
+      }
+      if ($changed) {
+          $migration->migrationOneTable($table);
       }
    }
 }
