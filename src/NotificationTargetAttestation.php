@@ -177,9 +177,9 @@ class NotificationTargetAttestation extends NotificationTarget
              // Issue #473 : langues ajoutées depuis l'installation (ru_RU...), puis traduction par
              // défaut en anglais si elle est encore le texte livré.
              $templatesId = self::templateIdOf((int) $existing->getID());
-             foreach (self::LANGUAGES as $language) {
+            foreach (self::LANGUAGES as $language) {
                  TemplateLanguages::addMissing($templatesId, $language, $def['texts'][$language]);
-             }
+            }
              TemplateLanguages::upgradeDefault($templatesId, $def['texts']);
              continue;
          }
