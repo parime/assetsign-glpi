@@ -1019,15 +1019,15 @@ class Config extends Compat\Base\ConfigBase
 
        // Issue #479 : signalement depuis « Mon matériel ». Absents du formulaire, les réglages
        // enregistrés ne changent pas ; un formulaire inexistant est remis à « aucun ».
-      if (array_key_exists('report_mode', $input)) {
+       if (array_key_exists('report_mode', $input)) {
           $data['report_mode'] = ReportRouting::normalizeMode($input['report_mode']);
-      }
-      foreach (ReportRouting::FORM_FIELDS as $formField) {
-         if (array_key_exists($formField, $input)) {
+       }
+       foreach (ReportRouting::FORM_FIELDS as $formField) {
+          if (array_key_exists($formField, $input)) {
              $formsId = max(0, (int) $input[$formField]);
              $data[$formField] = $formsId > 0 && \Glpi\Form\Form::getById($formsId) instanceof \Glpi\Form\Form ? $formsId : 0;
-         }
-      }
+          }
+       }
 
        // Issue #229 : sans le plugin Fields (desactive un temps), le choix enregistre est conserve.
        if (FieldsPluginValues::isAvailable()) {
