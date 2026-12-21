@@ -7993,38 +7993,14 @@ msgstr[1] "%d accessoires sont indiqués comme non rendus sur le document."
 msgid "Restitution n° %s signée : utilisateur retiré du matériel"
 msgstr "Restitution n° %s signée : utilisateur retiré du matériel"
 
-#~ msgid "Configuration assetsign & signature"
-#~ msgstr "Configuration assetsign & signature"
-
-#~ msgid "+ Nouveau gabarit"
-#~ msgstr "+ Nouveau gabarit"
-
-#~ msgid "Gérer les gabarits de ce type"
-#~ msgstr "Gérer les gabarits de ce type"
-
-#~ msgid "Accessoires d'attribution"
-#~ msgstr "Accessoires d'attribution"
-
-#~ msgid ""
-#~ "Ce matériel n'a pas d'utilisateur assigné : créez manuellement une fiche "
-#~ "de %s depuis l'onglet \"Assetsigns\" ci-dessous (bénéficiaire interne ou "
-#~ "externe)."
-#~ msgstr ""
-#~ "Ce matériel n'a pas d'utilisateur assigné : créez manuellement une fiche "
-#~ "de %s depuis l'onglet \"Assetsigns\" ci-dessous (bénéficiaire interne ou "
-#~ "externe)."
-
-#~ msgid "Fiches de maintenance"
-#~ msgstr "Fiches de maintenance"
-
-#~ msgid "Gabarits d'attribution"
-#~ msgstr "Gabarits d'attribution"
-
-#~ msgid "Points de contrôle de maintenance"
-#~ msgstr "Points de contrôle de maintenance"
-
-msgid "GLPI refuse cette adresse : son protocole ou son hôte ne figure pas dans la liste des adresses autorisées côté serveur (constante GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php)."
-msgstr "GLPI refuse cette adresse : son protocole ou son hôte ne figure pas dans la liste des adresses autorisées côté serveur (constante GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php)."
+msgid ""
+"GLPI refuse cette adresse : son protocole ou son hôte ne figure pas dans la "
+"liste des adresses autorisées côté serveur (constante "
+"GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php)."
+msgstr ""
+"GLPI refuse cette adresse : son protocole ou son hôte ne figure pas dans la "
+"liste des adresses autorisées côté serveur (constante "
+"GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php)."
 
 #: src/MaintenanceChecklistItem.php
 msgid "Nettoyage physique"
@@ -8081,8 +8057,12 @@ msgstr "Entité des tickets du plugin"
 msgid "Entité d'origine (déclarant ou dossier)"
 msgstr "Entité d'origine (déclarant ou dossier)"
 
-msgid "Entité des tickets du plugin refusée : choisissez une entité existante à laquelle vous avez accès. Le réglage précédent est conservé."
-msgstr "Entité des tickets du plugin refusée : choisissez une entité existante à laquelle vous avez accès. Le réglage précédent est conservé."
+msgid ""
+"Entité des tickets du plugin refusée : choisissez une entité existante à "
+"laquelle vous avez accès. Le réglage précédent est conservé."
+msgstr ""
+"Entité des tickets du plugin refusée : choisissez une entité existante à "
+"laquelle vous avez accès. Le réglage précédent est conservé."
 
 #, php-format
 msgid "Personne concernée : %s."
@@ -8092,14 +8072,42 @@ msgstr "Personne concernée : %s."
 msgid "Technicien : %s."
 msgstr "Technicien : %s."
 
-msgid "Tous les tickets ouverts par AssetSign : signalement depuis « Mon matériel » (panne, casse, perte, vol), arrivée, départ, matériel non rendu, prêt en retard, écart d'attestation, charte non signée. « Entité d'origine » : comme avant, l'entité sélectionnée par le déclarant pour « Mon matériel », l'entité du dossier pour les autres. Une entité précise : tous ces tickets y sont créés, par exemple l'entité du service informatique. Le matériel et les dossiers ne changent pas d'entité. Une personne sans profil sur cette entité n'est pas ajoutée au ticket et ne le voit pas (règle de GLPI) : le ticket indique alors son nom. Pour remettre du matériel depuis un ticket d'arrivée, la personne arrivante doit avoir un profil sur cette entité."
-msgstr "Tous les tickets ouverts par AssetSign : signalement depuis « Mon matériel » (panne, casse, perte, vol), arrivée, départ, matériel non rendu, prêt en retard, écart d'attestation, charte non signée. « Entité d'origine » : comme avant, l'entité sélectionnée par le déclarant pour « Mon matériel », l'entité du dossier pour les autres. Une entité précise : tous ces tickets y sont créés, par exemple l'entité du service informatique. Le matériel et les dossiers ne changent pas d'entité. Une personne sans profil sur cette entité n'est pas ajoutée au ticket et ne le voit pas (règle de GLPI) : le ticket indique alors son nom. Pour remettre du matériel depuis un ticket d'arrivée, la personne arrivante doit avoir un profil sur cette entité."
+msgid ""
+"Tous les tickets ouverts par AssetSign : signalement depuis « Mon matériel » "
+"(panne, casse, perte, vol), arrivée, départ, matériel non rendu, prêt en "
+"retard, écart d'attestation, charte non signée. « Entité d'origine » : comme "
+"avant, l'entité sélectionnée par le déclarant pour « Mon matériel », "
+"l'entité du dossier pour les autres. Une entité précise : tous ces tickets y "
+"sont créés, par exemple l'entité du service informatique. Le matériel et les "
+"dossiers ne changent pas d'entité. Une personne sans profil sur cette entité "
+"n'est pas ajoutée au ticket et ne le voit pas (règle de GLPI) : le ticket "
+"indique alors son nom. Pour remettre du matériel depuis un ticket d'arrivée, "
+"la personne arrivante doit avoir un profil sur cette entité."
+msgstr ""
+"Tous les tickets ouverts par AssetSign : signalement depuis « Mon matériel » "
+"(panne, casse, perte, vol), arrivée, départ, matériel non rendu, prêt en "
+"retard, écart d'attestation, charte non signée. « Entité d'origine » : comme "
+"avant, l'entité sélectionnée par le déclarant pour « Mon matériel », "
+"l'entité du dossier pour les autres. Une entité précise : tous ces tickets y "
+"sont créés, par exemple l'entité du service informatique. Le matériel et les "
+"dossiers ne changent pas d'entité. Une personne sans profil sur cette entité "
+"n'est pas ajoutée au ticket et ne le voit pas (règle de GLPI) : le ticket "
+"indique alors son nom. Pour remettre du matériel depuis un ticket d'arrivée, "
+"la personne arrivante doit avoir un profil sur cette entité."
 
 msgid "Passation groupée"
 msgstr "Passation groupée"
 
-msgid "Transférez tout le matériel d'une personne à une autre en une fois. Le détenteur actuel signe une restitution, la nouvelle personne signe une remise ; le matériel reste attribué au détenteur actuel dans GLPI jusqu'à ce que les deux fiches soient signées."
-msgstr "Transférez tout le matériel d'une personne à une autre en une fois. Le détenteur actuel signe une restitution, la nouvelle personne signe une remise ; le matériel reste attribué au détenteur actuel dans GLPI jusqu'à ce que les deux fiches soient signées."
+msgid ""
+"Transférez tout le matériel d'une personne à une autre en une fois. Le "
+"détenteur actuel signe une restitution, la nouvelle personne signe une "
+"remise ; le matériel reste attribué au détenteur actuel dans GLPI jusqu'à ce "
+"que les deux fiches soient signées."
+msgstr ""
+"Transférez tout le matériel d'une personne à une autre en une fois. Le "
+"détenteur actuel signe une restitution, la nouvelle personne signe une "
+"remise ; le matériel reste attribué au détenteur actuel dans GLPI jusqu'à ce "
+"que les deux fiches soient signées."
 
 msgid "1. Choisir les personnes"
 msgstr "1. Choisir les personnes"
@@ -8126,33 +8134,58 @@ msgstr "Aucun matériel à transférer pour cette personne."
 msgid "Transférable"
 msgstr "Transférable"
 
-msgid "Le matériel est regroupé sur une restitution et une remise par entité quand c'est possible ; le matériel décoché reste à son détenteur actuel."
-msgstr "Le matériel est regroupé sur une restitution et une remise par entité quand c'est possible ; le matériel décoché reste à son détenteur actuel."
+msgid ""
+"Le matériel est regroupé sur une restitution et une remise par entité quand "
+"c'est possible ; le matériel décoché reste à son détenteur actuel."
+msgstr ""
+"Le matériel est regroupé sur une restitution et une remise par entité quand "
+"c'est possible ; le matériel décoché reste à son détenteur actuel."
 
 msgid "Préparer la passation groupée"
 msgstr "Préparer la passation groupée"
 
 msgid "Aucun matériel de cette personne ne peut être transféré pour le moment."
-msgstr "Aucun matériel de cette personne ne peut être transféré pour le moment."
+msgstr ""
+"Aucun matériel de cette personne ne peut être transféré pour le moment."
 
-msgid "Transférer tout le matériel d'une personne à une autre (passation groupée)"
-msgstr "Transférer tout le matériel d'une personne à une autre (passation groupée)"
+msgid ""
+"Transférer tout le matériel d'une personne à une autre (passation groupée)"
+msgstr ""
+"Transférer tout le matériel d'une personne à une autre (passation groupée)"
 
 #, php-format
-msgid "Passation groupée préparée : %1$d matériel(s), %2$d restitution(s) et %2$d remise(s) envoyées pour signature. L'attribution dans GLPI changera après les deux signatures."
-msgstr "Passation groupée préparée : %1$d matériel(s), %2$d restitution(s) et %2$d remise(s) envoyées pour signature. L'attribution dans GLPI changera après les deux signatures."
+msgid ""
+"Passation groupée préparée : %1$d matériel(s), %2$d restitution(s) et %2$d "
+"remise(s) envoyées pour signature. L'attribution dans GLPI changera après "
+"les deux signatures."
+msgstr ""
+"Passation groupée préparée : %1$d matériel(s), %2$d restitution(s) et %2$d "
+"remise(s) envoyées pour signature. L'attribution dans GLPI changera après "
+"les deux signatures."
 
-msgid "Transférer tout son matériel à une autre personne : une restitution et une remise à signer, l'attribution change après les deux signatures."
-msgstr "Transférer tout son matériel à une autre personne : une restitution et une remise à signer, l'attribution change après les deux signatures."
+msgid ""
+"Transférer tout son matériel à une autre personne : une restitution et une "
+"remise à signer, l'attribution change après les deux signatures."
+msgstr ""
+"Transférer tout son matériel à une autre personne : une restitution et une "
+"remise à signer, l'attribution change après les deux signatures."
 
 msgid "Préparer une passation groupée"
 msgstr "Préparer une passation groupée"
 
-msgid "Le matériel remis avec n'est pas attribué automatiquement dans cette entité : passation groupée impossible."
-msgstr "Le matériel remis avec n'est pas attribué automatiquement dans cette entité : passation groupée impossible."
+msgid ""
+"Le matériel remis avec n'est pas attribué automatiquement dans cette "
+"entité : passation groupée impossible."
+msgstr ""
+"Le matériel remis avec n'est pas attribué automatiquement dans cette "
+"entité : passation groupée impossible."
 
-msgid "Un matériel choisi ne peut plus être transféré (il a changé entre-temps). Vérifiez de nouveau l'aperçu."
-msgstr "Un matériel choisi ne peut plus être transféré (il a changé entre-temps). Vérifiez de nouveau l'aperçu."
+msgid ""
+"Un matériel choisi ne peut plus être transféré (il a changé entre-temps). "
+"Vérifiez de nouveau l'aperçu."
+msgstr ""
+"Un matériel choisi ne peut plus être transféré (il a changé entre-temps). "
+"Vérifiez de nouveau l'aperçu."
 
 msgid "Ce type de matériel n'est pas géré par AssetSign dans son entité."
 msgstr "Ce type de matériel n'est pas géré par AssetSign dans son entité."
@@ -8160,11 +8193,109 @@ msgstr "Ce type de matériel n'est pas géré par AssetSign dans son entité."
 msgid "Passation désactivée dans la configuration de l'entité."
 msgstr "Passation désactivée dans la configuration de l'entité."
 
-msgid "Une fiche est déjà en cours pour ce matériel : terminez-la ou annulez-la d'abord."
-msgstr "Une fiche est déjà en cours pour ce matériel : terminez-la ou annulez-la d'abord."
+msgid ""
+"Une fiche est déjà en cours pour ce matériel : terminez-la ou annulez-la "
+"d'abord."
+msgstr ""
+"Une fiche est déjà en cours pour ce matériel : terminez-la ou annulez-la "
+"d'abord."
 
 msgid "Attestation d'effacement des données exigée avant la réattribution."
 msgstr "Attestation d'effacement des données exigée avant la réattribution."
 
 msgid "Cochez au moins un matériel à transférer."
 msgstr "Cochez au moins un matériel à transférer."
+
+#: src/SampleNames.php
+msgid "Chargeur"
+msgstr "Chargeur"
+
+#: src/SampleNames.php
+msgid "Station d'accueil"
+msgstr "Station d'accueil"
+
+#: src/SampleNames.php
+msgid "Sacoche"
+msgstr "Sacoche"
+
+#: src/SampleNames.php
+msgid "Souris"
+msgstr "Souris"
+
+#: src/SampleNames.php
+msgid "Clavier"
+msgstr "Clavier"
+
+#: src/SampleNames.php
+msgid "Casque"
+msgstr "Casque"
+
+#: src/SampleNames.php
+msgid "Écran additionnel"
+msgstr "Écran additionnel"
+
+#: src/SampleNames.php
+msgid "Kit ordinateur portable standard"
+msgstr "Kit ordinateur portable standard"
+
+#: front/config.php
+#, php-format
+msgid "Noms renommés : %d"
+msgstr "Noms renommés : %d"
+
+#: front/config.php
+msgid "Aucun nom à renommer."
+msgstr "Aucun nom à renommer."
+
+#: templates/config_form.html.twig
+msgid "Exemples livrés dans une autre langue"
+msgstr "Exemples livrés dans une autre langue"
+
+#: templates/config_form.html.twig
+#, php-format
+msgid ""
+"%1$d accessoire(s) ou kit d'exemple portent encore le nom créé à "
+"l'installation. Vous pouvez les renommer dans la langue par défaut de GLPI "
+"(%2$s). Les noms que vous avez modifiés ne sont pas touchés."
+msgstr ""
+"%1$d accessoire(s) ou kit d'exemple portent encore le nom créé à "
+"l'installation. Vous pouvez les renommer dans la langue par défaut de GLPI "
+"(%2$s). Les noms que vous avez modifiés ne sont pas touchés."
+
+#: templates/config_form.html.twig
+msgid "Renommer ces accessoires et ce kit dans la langue par défaut de GLPI ?"
+msgstr "Renommer ces accessoires et ce kit dans la langue par défaut de GLPI ?"
+
+#: templates/config_form.html.twig
+msgid "Renommer dans la langue par défaut"
+msgstr "Renommer dans la langue par défaut"
+
+#~ msgid "Configuration assetsign & signature"
+#~ msgstr "Configuration assetsign & signature"
+
+#~ msgid "+ Nouveau gabarit"
+#~ msgstr "+ Nouveau gabarit"
+
+#~ msgid "Gérer les gabarits de ce type"
+#~ msgstr "Gérer les gabarits de ce type"
+
+#~ msgid "Accessoires d'attribution"
+#~ msgstr "Accessoires d'attribution"
+
+#~ msgid ""
+#~ "Ce matériel n'a pas d'utilisateur assigné : créez manuellement une fiche "
+#~ "de %s depuis l'onglet \"Assetsigns\" ci-dessous (bénéficiaire interne ou "
+#~ "externe)."
+#~ msgstr ""
+#~ "Ce matériel n'a pas d'utilisateur assigné : créez manuellement une fiche "
+#~ "de %s depuis l'onglet \"Assetsigns\" ci-dessous (bénéficiaire interne ou "
+#~ "externe)."
+
+#~ msgid "Fiches de maintenance"
+#~ msgstr "Fiches de maintenance"
+
+#~ msgid "Gabarits d'attribution"
+#~ msgstr "Gabarits d'attribution"
+
+#~ msgid "Points de contrôle de maintenance"
+#~ msgstr "Points de contrôle de maintenance"

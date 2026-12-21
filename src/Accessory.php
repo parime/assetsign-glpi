@@ -61,11 +61,13 @@ class Accessory extends CommonDropdown
                 KEY `name` (`name`)
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;");
 
-         foreach (['Chargeur', 'Station d\'accueil', 'Sacoche', 'Souris', 'Clavier', 'Casque', 'Écran additionnel'] as $name) {
+          // Issue #474 : exemples crees dans la langue par defaut de GLPI.
+          $names = SampleNames::translations(SampleNames::defaultLanguage());
+         foreach (SampleNames::ACCESSORIES as $source) {
             $DB->insert($table, [
               'entities_id'   => 0,
               'is_recursive'  => 1,
-              'name'          => $name,
+              'name'          => $names[$source] ?? $source,
               'is_active'     => 1,
               'date_creation' => date('Y-m-d H:i:s'),
             ]);

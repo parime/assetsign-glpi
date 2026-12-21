@@ -8787,3 +8787,64 @@ msgstr ""
 #: src/BulkTransfer.php:217
 msgid "Cochez au moins un matériel à transférer."
 msgstr ""
+
+#: src/SampleNames.php:97
+msgid "Chargeur"
+msgstr ""
+
+#: src/SampleNames.php:98
+msgid "Station d'accueil"
+msgstr ""
+
+#: src/SampleNames.php:99
+msgid "Sacoche"
+msgstr ""
+
+#: src/SampleNames.php:100
+msgid "Souris"
+msgstr ""
+
+#: src/SampleNames.php:101
+msgid "Clavier"
+msgstr ""
+
+#: src/SampleNames.php:102
+msgid "Casque"
+msgstr ""
+
+#: src/SampleNames.php:103
+msgid "Écran additionnel"
+msgstr ""
+
+#: src/SampleNames.php:104
+msgid "Kit ordinateur portable standard"
+msgstr ""
+
+#: front/config.php:126
+#, php-format
+msgid "Noms renommés : %d"
+msgstr ""
+
+#: front/config.php:127
+msgid "Aucun nom à renommer."
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid "Exemples livrés dans une autre langue"
+msgstr ""
+
+#: templates/config_form.html.twig
+#, php-format
+msgid ""
+"%1$d accessoire(s) ou kit d'exemple portent encore le nom créé à "
+"l'installation. Vous pouvez les renommer dans la langue par défaut de GLPI "
+"(%2$s). Les noms que vous avez modifiés ne sont pas touchés."
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid "Renommer ces accessoires et ce kit dans la langue par défaut de GLPI ?"
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid "Renommer dans la langue par défaut"
+msgstr ""
