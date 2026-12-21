@@ -61,10 +61,11 @@ final class SampleNamesTest extends AssetsignTestCase
    }
 
    public function testTranslationsDoNotChangeTheSessionLanguage(): void {
-       $before = __('Chargeur', 'assetsign');
+       global $TRANSLATE;
+       $before = $TRANSLATE->getLocale();
        SampleNames::translations('en_GB');
        SampleNames::translations('de_DE');
-       $this->assertSame($before, __('Chargeur', 'assetsign'));
+       $this->assertSame($before, $TRANSLATE->getLocale());
    }
 
    public function testRenameOnlyTouchesRowsStillNamedAsShipped(): void {
