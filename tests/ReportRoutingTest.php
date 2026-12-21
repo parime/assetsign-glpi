@@ -77,7 +77,7 @@ final class ReportRoutingTest extends AssetsignTestCase
                'forms_sections_id' => $sectionsId,
                'name'              => 'Q' . $rank,
                'type'              => $itemtype === 'text' ? QuestionTypeShortText::class : QuestionTypeItem::class,
-               'extra_data'        => $itemtype === 'text' ? null : json_encode(['itemtype' => $itemtype]),
+               'extra_data'        => $itemtype === 'text' ? null : json_encode(['itemtype' => $itemtype, 'root_items_id' => 0, 'subtree_depth' => 0, 'selectable_tree_root' => 0]),
                'vertical_rank'     => $rank,
            ]);
            $this->assertGreaterThan(0, $id);
