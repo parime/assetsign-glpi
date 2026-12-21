@@ -9,6 +9,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Passation groupée (#380) : tout le matériel d'un détenteur passe à une autre personne en une
+  fois, depuis la carte « Passation groupée » de l'onglet AssetSign de l'utilisateur ou le lien de
+  la page « Nouvelle attribution ». Un aperçu liste son matériel par entité, coché quand il peut
+  être transféré, sinon grisé avec la raison (droit de modification, type non géré par l'entité,
+  passation désactivée, départ en cours, fiche déjà en cours, attestation d'effacement exigée) ; le
+  matériel hors du périmètre de l'utilisateur n'est pas listé, seulement compté. À la validation,
+  chaque matériel est contrôlé de nouveau, puis la passation directe (#370) est réutilisée : une
+  restitution pour le détenteur actuel et une remise pour la nouvelle personne par entité, le
+  premier ordinateur en matériel principal et le reste en matériel remis avec (une passation par
+  matériel si l'entité n'attribue pas le matériel remis avec). L'attribution GLPI ne change
+  qu'après les deux signatures et chaque matériel reçoit son événement de passeport. Le PDF unique
+  réunissant les deux signatures, proposé dans l'issue, n'est pas encore fait.
 - Signalement et Catalogue de services (#479) : un réglage par entité (Configuration du plugin,
   onglet Général) choisit ce que fait « Signaler un problème » dans « Mon matériel » :
   - créer directement le ticket, comme avant (par défaut, rien ne change à la mise à jour) ;
