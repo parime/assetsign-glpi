@@ -340,6 +340,8 @@ class Departure extends Compat\Base\DepartureBase
       $html = PdfLanguage::run(PdfLanguage::forUser((int) $this->fields['users_id']), fn (): string => TemplateRenderer::getInstance()->render('@assetsign/pdf/departure_summary.html.twig', [
          'html_lang'       => PdfLanguage::htmlLang(),
          'company_name'    => (string) ($config->fields['company_name'] ?? ''),
+         // Issue #481 : logo de l'entité (ou imposé par une entité parente), absent jusqu'ici.
+         'logo_data_uri'   => $this->getLogoDataUri((int) $this->fields['entities_id']),
          'user_name'       => trim(\formatUserName(0, $user->fields['name'] ?? '', $user->fields['realname'] ?? '', $user->fields['firstname'] ?? '')),
          'departure_date'  => Html::convDate($this->fields['date_departure'] ?? null),
          'lines'           => $this->getItemLines(),
