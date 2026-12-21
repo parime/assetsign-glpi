@@ -358,6 +358,28 @@
             <div style="max-width: 32rem;">{{ report_ticket_entity_dropdown|raw }}</div>
             <div class="form-text">{{ __('Tous les tickets ouverts par AssetSign : signalement depuis « Mon matériel » (panne, casse, perte, vol), arrivée, départ, matériel non rendu, prêt en retard, écart d\'attestation, charte non signée. « Entité d\'origine » : comme avant, l\'entité sélectionnée par le déclarant pour « Mon matériel », l\'entité du dossier pour les autres. Une entité précise : tous ces tickets y sont créés, par exemple l\'entité du service informatique. Le matériel et les dossiers ne changent pas d\'entité. Une personne sans profil sur cette entité n\'est pas ajoutée au ticket et ne le voit pas (règle de GLPI) : le ticket indique alors son nom. Pour remettre du matériel depuis un ticket d\'arrivée, la personne arrivante doit avoir un profil sur cette entité.', 'assetsign') }}</div>
           </div>
+          {# Issue #479 : comportement de « Signaler un problème » dans « Mon matériel ». #}
+          <div class="mb-3">
+            <label class="form-label" for="assetsign-report-mode"><i class="ti ti-alert-triangle me-1"></i>{{ __('« Signaler un problème » dans « Mon matériel »', 'assetsign') }}</label>
+            <select name="report_mode" id="assetsign-report-mode" class="form-select" style="max-width: 40rem;">
+              {% for value, label in report_modes %}
+                <option value="{{ value }}" {{ (config.report_mode|default(0)) == value ? 'selected' : '' }}>{{ label }}</option>
+              {% endfor %}
+            </select>
+            <div class="form-text">{{ __('Quand le Catalogue de services de GLPI est le point d\'entrée des demandes, renvoyez-y les signalements : ses formulaires appliquent vos règles de qualification et d\'attribution. « Désactiver » masque les boutons et refuse tout signalement, la liste du matériel et les documents restent visibles. Réglage de cette entité, repris par ses sous-entités sans réglage propre.', 'assetsign') }}</div>
+          </div>
+          <div class="mb-3">
+            <div class="form-label"><i class="ti ti-forms me-1"></i>{{ __('Formulaire du catalogue pour chaque problème', 'assetsign') }}</div>
+            <div class="row g-2" style="max-width: 48rem;">
+              {% for problem, entry in report_form_dropdowns %}
+                <div class="col-md-6">
+                  <label class="form-label small mb-1" for="dropdown_{{ entry.field }}{{ entry.rand }}">{{ entry.label }}</label>
+                  {{ entry.dropdown|raw }}
+                </div>
+              {% endfor %}
+            </div>
+            <div class="form-text">{{ __('Utilisé avec le dernier mode. Le matériel concerné est prérempli dans les questions de type « Élément » du formulaire qui portent sur le même type de matériel (ordinateur, écran...). Les autres questions ne peuvent pas être préremplies par GLPI. Sans formulaire choisi pour un problème, ou si le formulaire est désactivé, l\'utilisateur arrive sur l\'accueil du catalogue.', 'assetsign') }}</div>
+          </div>
 
           <div class="mb-3 form-check">
             <input type="hidden" name="enable_pending_signatures_banner" value="0">

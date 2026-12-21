@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Signalement et Catalogue de services (#479) : un réglage par entité (Configuration du plugin,
+  onglet Général) choisit ce que fait « Signaler un problème » dans « Mon matériel » :
+  - créer directement le ticket, comme avant (par défaut, rien ne change à la mise à jour) ;
+  - désactiver le signalement : boutons masqués et signalement refusé côté serveur, la liste du
+    matériel et les documents restent visibles ;
+  - renvoyer vers l'accueil du Catalogue de services de GLPI ;
+  - renvoyer vers un formulaire du catalogue choisi pour chaque problème (panne, casse, perte,
+    vol). Le matériel est prérempli dans les questions « Élément » du formulaire qui portent sur
+    son type (paramètre d'URL du cœur) ; les autres questions ne peuvent pas être préremplies.
+    Sans formulaire choisi, ou formulaire désactivé : accueil du catalogue.
+  Les sous-entités sans réglage propre reprennent celui de leur entité parente.
+
 ## [2.36.1] - 2026-12-21
 
 - Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).

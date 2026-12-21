@@ -8124,3 +8124,42 @@ msgstr "Zmienić nazwy tych akcesoriów i tego zestawu na domyślny język GLPI?
 #: templates/config_form.html.twig
 msgid "Renommer dans la langue par défaut"
 msgstr "Zmień na język domyślny"
+
+msgid "Continuer vers le formulaire"
+msgstr "Przejdź do formularza"
+
+msgid "Créer directement un ticket (fonctionnement actuel)"
+msgstr "Utwórz zgłoszenie bezpośrednio (obecne działanie)"
+
+msgid "Désactiver le signalement"
+msgstr "Wyłącz zgłaszanie"
+
+msgid "Formulaire du catalogue pour chaque problème"
+msgstr "Formularz katalogu dla każdego problemu"
+
+msgid "Le matériel qui vous est confié et les documents que vous avez signés. Un problème (panne, casse, perte, vol) ? « Signaler un problème » vous mène au Catalogue de services, où vous faites votre demande."
+msgstr "Sprzęt powierzony Ci i podpisane przez Ciebie dokumenty. Problem (awaria, uszkodzenie, zgubienie, kradzież)? „Zgłoś problem” przenosi do Katalogu usług, gdzie składasz wniosek."
+
+msgid "Le matériel qui vous est confié et les documents que vous avez signés. Un problème avec un matériel ? Contactez le service informatique."
+msgstr "Sprzęt powierzony Ci i podpisane przez Ciebie dokumenty. Problem ze sprzętem? Skontaktuj się z działem IT."
+
+msgid "Le signalement depuis « Mon matériel » est désactivé : contactez le service informatique."
+msgstr "Zgłaszanie z „Mój sprzęt” jest wyłączone: skontaktuj się z działem IT."
+
+msgid "Quand le Catalogue de services de GLPI est le point d'entrée des demandes, renvoyez-y les signalements : ses formulaires appliquent vos règles de qualification et d'attribution. « Désactiver » masque les boutons et refuse tout signalement, la liste du matériel et les documents restent visibles. Réglage de cette entité, repris par ses sous-entités sans réglage propre."
+msgstr "Gdy Katalog usług GLPI jest punktem wejścia dla wniosków, kieruj tam zgłoszenia: jego formularze stosują Twoje reguły kwalifikacji i przydziału. „Wyłącz” ukrywa przyciski i odrzuca każde zgłoszenie; lista sprzętu i dokumenty pozostają widoczne. Ustawienie tej jednostki, przejmowane przez podjednostki bez własnego ustawienia."
+
+msgid "Renvoyer vers l'accueil du Catalogue de services"
+msgstr "Przekieruj na stronę główną Katalogu usług"
+
+msgid "Renvoyer vers un formulaire du Catalogue de services selon le problème"
+msgstr "Przekieruj do formularza Katalogu usług zależnie od problemu"
+
+msgid "Utilisé avec le dernier mode. Le matériel concerné est prérempli dans les questions de type « Élément » du formulaire qui portent sur le même type de matériel (ordinateur, écran...). Les autres questions ne peuvent pas être préremplies par GLPI. Sans formulaire choisi pour un problème, ou si le formulaire est désactivé, l'utilisateur arrive sur l'accueil du catalogue."
+msgstr "Używane z ostatnim trybem. Sprzęt jest wstępnie wypełniany w pytaniach typu „Element” formularza dotyczących tego samego typu sprzętu (komputer, monitor...). Pozostałych pytań GLPI nie może wypełnić. Bez formularza wybranego dla problemu lub gdy formularz jest wyłączony, użytkownik trafia na stronę główną katalogu."
+
+msgid "Vous allez être dirigé vers le formulaire du Catalogue de services prévu pour ce problème."
+msgstr "Zostaniesz przekierowany do formularza Katalogu usług przewidzianego dla tego problemu."
+
+msgid "« Signaler un problème » dans « Mon matériel »"
+msgstr "„Zgłoś problem” w „Mój sprzęt”"

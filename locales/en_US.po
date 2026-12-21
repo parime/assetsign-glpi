@@ -8040,3 +8040,42 @@ msgstr "Rename these accessories and this kit in the GLPI default language?"
 #: templates/config_form.html.twig
 msgid "Renommer dans la langue par défaut"
 msgstr "Rename in the default language"
+
+msgid "Continuer vers le formulaire"
+msgstr "Continue to the form"
+
+msgid "Créer directement un ticket (fonctionnement actuel)"
+msgstr "Create a ticket directly (current behaviour)"
+
+msgid "Désactiver le signalement"
+msgstr "Disable reporting"
+
+msgid "Formulaire du catalogue pour chaque problème"
+msgstr "Catalogue form for each problem"
+
+msgid "Le matériel qui vous est confié et les documents que vous avez signés. Un problème (panne, casse, perte, vol) ? « Signaler un problème » vous mène au Catalogue de services, où vous faites votre demande."
+msgstr "The equipment entrusted to you and the documents you have signed. A problem (breakdown, damage, loss, theft)? “Report a problem” takes you to the Service Catalog, where you make your request."
+
+msgid "Le matériel qui vous est confié et les documents que vous avez signés. Un problème avec un matériel ? Contactez le service informatique."
+msgstr "The equipment entrusted to you and the documents you have signed. A problem with an item? Contact the IT department."
+
+msgid "Le signalement depuis « Mon matériel » est désactivé : contactez le service informatique."
+msgstr "Reporting from “My equipment” is disabled: contact the IT department."
+
+msgid "Quand le Catalogue de services de GLPI est le point d'entrée des demandes, renvoyez-y les signalements : ses formulaires appliquent vos règles de qualification et d'attribution. « Désactiver » masque les boutons et refuse tout signalement, la liste du matériel et les documents restent visibles. Réglage de cette entité, repris par ses sous-entités sans réglage propre."
+msgstr "When the GLPI Service Catalog is the entry point for requests, send reports there: its forms apply your qualification and assignment rules. “Disable” hides the buttons and refuses any report; the equipment list and documents remain visible. Setting of this entity, used by its sub-entities that have no setting of their own."
+
+msgid "Renvoyer vers l'accueil du Catalogue de services"
+msgstr "Redirect to the Service Catalog home page"
+
+msgid "Renvoyer vers un formulaire du Catalogue de services selon le problème"
+msgstr "Redirect to a Service Catalog form depending on the problem"
+
+msgid "Utilisé avec le dernier mode. Le matériel concerné est prérempli dans les questions de type « Élément » du formulaire qui portent sur le même type de matériel (ordinateur, écran...). Les autres questions ne peuvent pas être préremplies par GLPI. Sans formulaire choisi pour un problème, ou si le formulaire est désactivé, l'utilisateur arrive sur l'accueil du catalogue."
+msgstr "Used with the last mode. The item concerned is prefilled in the form's “Item” questions that relate to the same type of equipment (computer, monitor...). Other questions cannot be prefilled by GLPI. Without a form chosen for a problem, or if the form is disabled, the user lands on the catalog home page."
+
+msgid "Vous allez être dirigé vers le formulaire du Catalogue de services prévu pour ce problème."
+msgstr "You will be taken to the Service Catalog form intended for this problem."
+
+msgid "« Signaler un problème » dans « Mon matériel »"
+msgstr "“Report a problem” in “My equipment”"
