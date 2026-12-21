@@ -84,9 +84,9 @@ final class SampleNames
            // pas chargees par Session::loadLanguage().
            Plugin::loadLang('assetsign', $language);
            $names = [];
-          foreach (array_merge(self::ACCESSORIES, [self::KIT]) as $source) {
+         foreach (array_merge(self::ACCESSORIES, [self::KIT]) as $source) {
               $names[$source] = self::translate($source);
-          }
+         }
            return $names;
        });
    }
