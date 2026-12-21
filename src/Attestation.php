@@ -135,6 +135,8 @@ class Attestation extends Compat\Base\AttestationBase
            'is_charter'        => $campaign?->isCharter() ?? false,
            'charter_safe_html' => RichText::getSafeHtml((string) ($campaign?->fields['charter_content'] ?? '')),
            'company_name'    => (string) ($config->fields['company_name'] ?? ''),
+           // Issue #481 : logo de l'entité (ou imposé par une entité parente), absent jusqu'ici.
+           'logo_data_uri'   => $this->getLogoDataUri((int) $this->fields['entities_id']),
            'campaign_name'   => $campaign !== null ? (string) $campaign->fields['name'] : '',
            'user_name'       => trim(\formatUserName(0, $user->fields['name'] ?? '', $user->fields['realname'] ?? '', $user->fields['firstname'] ?? '')),
            // Libelle de type traduit a la lecture (getItems(), issue #471).
