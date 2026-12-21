@@ -17,6 +17,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   dans l'encadré de passation des deux fiches. L'image de la première signature est gardée le temps
   de la seconde, puis effacée (y compris si la passation est annulée).
 
+- Passation groupée (#380) : tout le matériel d'un détenteur passe à une autre personne en une
+  fois, depuis la carte « Passation groupée » de l'onglet AssetSign de l'utilisateur ou le lien de
+  la page « Nouvelle attribution ». Un aperçu liste son matériel par entité, coché quand il peut
+  être transféré, sinon grisé avec la raison (droit de modification, type non géré par l'entité,
+  passation désactivée, départ en cours, fiche déjà en cours, attestation d'effacement exigée) ; le
+  matériel hors du périmètre de l'utilisateur n'est pas listé, seulement compté. À la validation,
+  chaque matériel est contrôlé de nouveau, puis la passation directe (#370) est réutilisée : une
+  restitution pour le détenteur actuel et une remise pour la nouvelle personne par entité, le
+  premier ordinateur en matériel principal et le reste en matériel remis avec (une passation par
+  matériel si l'entité n'attribue pas le matériel remis avec). L'attribution GLPI ne change
+  qu'après les deux signatures et chaque matériel reçoit son événement de passeport.
+
+## [2.36.2] - 2026-12-21
+
+### Fixed
+
+- Logo absent du PDF de l'attestation de détention (#481) : le logo de l'entité, visible dans
+  l'aperçu, n'était pas transmis au PDF signé de l'attestation de détention (et de la charte
+  informatique), ni au rapport de campagne ni au récapitulatif de départ ; seul le nom de la
+  société y figurait. Ces trois documents portent désormais le logo, comme les fiches de remise,
+  de maintenance, d'effacement et la chaîne de détention. Un test génère ces PDF avec un logo PNG
+  transparent et entrelacé et vérifie que l'image y est bien incluse.
+
+- Langue des exemples (#474) : les accessoires (« Chargeur », « Souris »…) et le kit d'exemple
+  créés à l'installation étaient toujours en français. Une nouvelle installation les crée dans la
+  langue par défaut de GLPI. Une installation existante n'est pas renommée d'office : la page du
+  plugin (onglet Général) propose « Renommer dans la langue par défaut », avec confirmation, à qui
+  peut modifier ces intitulés ; seules les lignes encore nommées exactement comme à la livraison
+  sont renommées.
+
 ## [2.36.1] - 2026-12-21
 
 - Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).

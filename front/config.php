@@ -17,6 +17,7 @@
 
 use GlpiPlugin\Assetsign\Config;
 use GlpiPlugin\Assetsign\Notification\ChatWebhook;
+use GlpiPlugin\Assetsign\SampleNames;
 
 Session::checkRight(Config::$rightname, READ);
 
@@ -110,6 +111,21 @@ if (isset($_POST['send_test_chat'])) {
            ERROR
        );
    }
+    Html::back();
+}
+
+// Issue #474 : renommer les exemples livres (accessoires, kit) dans la langue par defaut de GLPI.
+// Ouvert a qui peut modifier ces intitules ; chaque ligne est encore verifiee (droit, entite).
+if (isset($_POST['rename_samples'])) {
+   if (!SampleNames::canRename()) {
+       throw new \Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException();
+   }
+    $renamed = SampleNames::renameToDefaultLanguage();
+    Session::addMessageAfterRedirect(
+        $renamed > 0
+            ? sprintf(__('Noms renommés : %d', 'assetsign'), $renamed)
+            : __('Aucun nom à renommer.', 'assetsign')
+    );
     Html::back();
 }
 

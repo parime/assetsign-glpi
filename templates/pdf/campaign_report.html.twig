@@ -26,8 +26,12 @@
 {# Issue #274 : en-tête de maîtrise documentaire, sur chaque page (si activé). #}
 {% include '@assetsign/pdf/_doc_header.html.twig' with {doc_header_title: __('Campagne d\'attestation de détention', 'assetsign')} %}
 
-{% if company_name %}
-<div class="header-logo"><div class="company-name">{{ company_name }}</div></div>
+{# Issue #481 : logo de l'entité, comme sur les autres PDF (data URI, cf. getLogoDataUri()). #}
+{% if logo_data_uri|default(null) or company_name %}
+<div class="header-logo">
+  {% if logo_data_uri|default(null) %}<img src="{{ logo_data_uri }}" alt="">{% endif %}
+  {% if company_name %}<div class="company-name">{{ company_name }}</div>{% endif %}
+</div>
 {% endif %}
 
 <h1>{{ __('Campagne d\'attestation de détention', 'assetsign') }}</h1>

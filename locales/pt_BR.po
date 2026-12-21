@@ -7975,8 +7975,14 @@ msgstr[1] "%d acessórios constam como não devolvidos no documento."
 msgid "Restitution n° %s signée : utilisateur retiré du matériel"
 msgstr "Devolução n.º %s assinada: usuário removido do equipamento"
 
-msgid "GLPI refuse cette adresse : son protocole ou son hôte ne figure pas dans la liste des adresses autorisées côté serveur (constante GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php)."
-msgstr "O GLPI recusa este endereço: seu protocolo ou host não consta na lista de endereços autorizados do lado do servidor (constante GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php)."
+msgid ""
+"GLPI refuse cette adresse : son protocole ou son hôte ne figure pas dans la "
+"liste des adresses autorisées côté serveur (constante "
+"GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php)."
+msgstr ""
+"O GLPI recusa este endereço: seu protocolo ou host não consta na lista de "
+"endereços autorizados do lado do servidor (constante "
+"GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php)."
 
 #: src/MaintenanceChecklistItem.php
 msgid "Nettoyage physique"
@@ -8033,8 +8039,12 @@ msgstr "Entidade dos chamados do plugin"
 msgid "Entité d'origine (déclarant ou dossier)"
 msgstr "Entidade de origem (declarante ou processo)"
 
-msgid "Entité des tickets du plugin refusée : choisissez une entité existante à laquelle vous avez accès. Le réglage précédent est conservé."
-msgstr "Entidade dos chamados do plugin recusada: escolha uma entidade existente à qual você tenha acesso. A configuração anterior é mantida."
+msgid ""
+"Entité des tickets du plugin refusée : choisissez une entité existante à "
+"laquelle vous avez accès. Le réglage précédent est conservé."
+msgstr ""
+"Entidade dos chamados do plugin recusada: escolha uma entidade existente à "
+"qual você tenha acesso. A configuração anterior é mantida."
 
 #, php-format
 msgid "Personne concernée : %s."
@@ -8044,8 +8054,204 @@ msgstr "Pessoa envolvida: %s."
 msgid "Technicien : %s."
 msgstr "Técnico: %s."
 
-msgid "Tous les tickets ouverts par AssetSign : signalement depuis « Mon matériel » (panne, casse, perte, vol), arrivée, départ, matériel non rendu, prêt en retard, écart d'attestation, charte non signée. « Entité d'origine » : comme avant, l'entité sélectionnée par le déclarant pour « Mon matériel », l'entité du dossier pour les autres. Une entité précise : tous ces tickets y sont créés, par exemple l'entité du service informatique. Le matériel et les dossiers ne changent pas d'entité. Une personne sans profil sur cette entité n'est pas ajoutée au ticket et ne le voit pas (règle de GLPI) : le ticket indique alors son nom. Pour remettre du matériel depuis un ticket d'arrivée, la personne arrivante doit avoir un profil sur cette entité."
-msgstr "Todos os chamados abertos pelo AssetSign: comunicação a partir de «Meu equipamento» (avaria, dano, perda, furto), chegada, saída, equipamento não devolvido, empréstimo vencido, divergência de atestado, carta não assinada. «Entidade de origem»: como antes, a entidade selecionada pelo declarante para «Meu equipamento», a entidade do processo para os demais. Uma entidade específica: todos esses chamados são criados nela, por exemplo a entidade do departamento de TI. Os equipamentos e os processos não mudam de entidade. Uma pessoa sem perfil nessa entidade não é adicionada ao chamado e não o vê (regra do GLPI): o chamado indica então o seu nome. Para entregar equipamento a partir de um chamado de chegada, a pessoa que chega precisa de um perfil nessa entidade."
+msgid ""
+"Tous les tickets ouverts par AssetSign : signalement depuis « Mon matériel » "
+"(panne, casse, perte, vol), arrivée, départ, matériel non rendu, prêt en "
+"retard, écart d'attestation, charte non signée. « Entité d'origine » : comme "
+"avant, l'entité sélectionnée par le déclarant pour « Mon matériel », "
+"l'entité du dossier pour les autres. Une entité précise : tous ces tickets y "
+"sont créés, par exemple l'entité du service informatique. Le matériel et les "
+"dossiers ne changent pas d'entité. Une personne sans profil sur cette entité "
+"n'est pas ajoutée au ticket et ne le voit pas (règle de GLPI) : le ticket "
+"indique alors son nom. Pour remettre du matériel depuis un ticket d'arrivée, "
+"la personne arrivante doit avoir un profil sur cette entité."
+msgstr ""
+"Todos os chamados abertos pelo AssetSign: comunicação a partir de «Meu "
+"equipamento» (avaria, dano, perda, furto), chegada, saída, equipamento não "
+"devolvido, empréstimo vencido, divergência de atestado, carta não assinada. "
+"«Entidade de origem»: como antes, a entidade selecionada pelo declarante "
+"para «Meu equipamento», a entidade do processo para os demais. Uma entidade "
+"específica: todos esses chamados são criados nela, por exemplo a entidade do "
+"departamento de TI. Os equipamentos e os processos não mudam de entidade. "
+"Uma pessoa sem perfil nessa entidade não é adicionada ao chamado e não o vê "
+"(regra do GLPI): o chamado indica então o seu nome. Para entregar "
+"equipamento a partir de um chamado de chegada, a pessoa que chega precisa de "
+"um perfil nessa entidade."
+
+msgid "Passation groupée"
+msgstr "Transferência agrupada"
+
+msgid ""
+"Transférez tout le matériel d'une personne à une autre en une fois. Le "
+"détenteur actuel signe une restitution, la nouvelle personne signe une "
+"remise ; le matériel reste attribué au détenteur actuel dans GLPI jusqu'à ce "
+"que les deux fiches soient signées."
+msgstr ""
+"Transfira todo o equipamento de uma pessoa para outra de uma só vez. O "
+"detentor atual assina uma devolução, a nova pessoa assina uma entrega; o "
+"equipamento continua atribuído ao detentor atual no GLPI até que as duas "
+"fichas sejam assinadas."
+
+msgid "1. Choisir les personnes"
+msgstr "1. Escolher as pessoas"
+
+msgid "Afficher le matériel"
+msgstr "Mostrar o equipamento"
+
+msgid "2. Vérifier le matériel à transférer"
+msgstr "2. Verificar o equipamento a transferir"
+
+#, php-format
+msgid "Matériel de %1$s qui passera à %2$s."
+msgstr "Equipamento de %1$s que passará para %2$s."
+
+#, php-format
+msgid "%d matériel hors de votre périmètre n'est pas listé."
+msgid_plural "%d matériels hors de votre périmètre ne sont pas listés."
+msgstr[0] "%d equipamento fora do seu âmbito não está listado."
+msgstr[1] "%d equipamentos fora do seu âmbito não estão listados."
+
+msgid "Aucun matériel à transférer pour cette personne."
+msgstr "Nenhum equipamento a transferir para esta pessoa."
+
+msgid "Transférable"
+msgstr "Transferível"
+
+msgid ""
+"Le matériel est regroupé sur une restitution et une remise par entité quand "
+"c'est possible ; le matériel décoché reste à son détenteur actuel."
+msgstr ""
+"O equipamento é agrupado numa devolução e numa entrega por entidade quando "
+"possível; o equipamento desmarcado fica com o detentor atual."
+
+msgid "Préparer la passation groupée"
+msgstr "Preparar a transferência agrupada"
+
+msgid "Aucun matériel de cette personne ne peut être transféré pour le moment."
+msgstr "Neste momento nenhum equipamento desta pessoa pode ser transferido."
+
+msgid ""
+"Transférer tout le matériel d'une personne à une autre (passation groupée)"
+msgstr ""
+"Transferir todo o equipamento de uma pessoa para outra (transferência "
+"agrupada)"
+
+#, php-format
+msgid ""
+"Passation groupée préparée : %1$d matériel(s), %2$d restitution(s) et %2$d "
+"remise(s) envoyées pour signature. L'attribution dans GLPI changera après "
+"les deux signatures."
+msgstr ""
+"Transferência agrupada preparada: %1$d equipamento(s), %2$d devolução(ões) e "
+"%2$d entrega(s) enviadas para assinatura. A atribuição no GLPI mudará após "
+"as duas assinaturas."
+
+msgid ""
+"Transférer tout son matériel à une autre personne : une restitution et une "
+"remise à signer, l'attribution change après les deux signatures."
+msgstr ""
+"Transferir todo o seu equipamento para outra pessoa: uma devolução e uma "
+"entrega a assinar, a atribuição muda após as duas assinaturas."
+
+msgid "Préparer une passation groupée"
+msgstr "Preparar uma transferência agrupada"
+
+msgid ""
+"Le matériel remis avec n'est pas attribué automatiquement dans cette "
+"entité : passation groupée impossible."
+msgstr ""
+"O equipamento entregue em conjunto não é atribuído automaticamente nesta "
+"entidade: transferência agrupada impossível."
+
+msgid ""
+"Un matériel choisi ne peut plus être transféré (il a changé entre-temps). "
+"Vérifiez de nouveau l'aperçu."
+msgstr ""
+"Um equipamento escolhido já não pode ser transferido (mudou entretanto). "
+"Verifique novamente a pré-visualização."
+
+msgid "Ce type de matériel n'est pas géré par AssetSign dans son entité."
+msgstr "Este tipo de equipamento não é gerido pelo AssetSign na sua entidade."
+
+msgid "Passation désactivée dans la configuration de l'entité."
+msgstr "Transferência desativada na configuração da entidade."
+
+msgid ""
+"Une fiche est déjà en cours pour ce matériel : terminez-la ou annulez-la "
+"d'abord."
+msgstr ""
+"Já existe uma ficha em curso para este equipamento: conclua-a ou cancele-a "
+"primeiro."
+
+msgid "Attestation d'effacement des données exigée avant la réattribution."
+msgstr "É exigido um certificado de eliminação de dados antes da reatribuição."
+
+msgid "Cochez au moins un matériel à transférer."
+msgstr "Marque pelo menos um equipamento a transferir."
+
+#: src/SampleNames.php
+msgid "Chargeur"
+msgstr "Carregador"
+
+#: src/SampleNames.php
+msgid "Station d'accueil"
+msgstr "Estação de acoplamento"
+
+#: src/SampleNames.php
+msgid "Sacoche"
+msgstr "Bolsa para notebook"
+
+#: src/SampleNames.php
+msgid "Souris"
+msgstr "Mouse"
+
+#: src/SampleNames.php
+msgid "Clavier"
+msgstr "Teclado"
+
+#: src/SampleNames.php
+msgid "Casque"
+msgstr "Headset"
+
+#: src/SampleNames.php
+msgid "Écran additionnel"
+msgstr "Monitor adicional"
+
+#: src/SampleNames.php
+msgid "Kit ordinateur portable standard"
+msgstr "Kit padrão de notebook"
+
+#: front/config.php
+#, php-format
+msgid "Noms renommés : %d"
+msgstr "Nomes renomeados: %d"
+
+#: front/config.php
+msgid "Aucun nom à renommer."
+msgstr "Nenhum nome a renomear."
+
+#: templates/config_form.html.twig
+msgid "Exemples livrés dans une autre langue"
+msgstr "Exemplos fornecidos em outro idioma"
+
+#: templates/config_form.html.twig
+#, php-format
+msgid ""
+"%1$d accessoire(s) ou kit d'exemple portent encore le nom créé à "
+"l'installation. Vous pouvez les renommer dans la langue par défaut de GLPI "
+"(%2$s). Les noms que vous avez modifiés ne sont pas touchés."
+msgstr ""
+"%1$d acessório(s) ou kit de exemplo ainda têm o nome criado na instalação. "
+"Você pode renomeá-los no idioma padrão do GLPI (%2$s). Os nomes que você "
+"alterou não são modificados."
+
+#: templates/config_form.html.twig
+msgid "Renommer ces accessoires et ce kit dans la langue par défaut de GLPI ?"
+msgstr "Renomear estes acessórios e este kit no idioma padrão do GLPI?"
+
+#: templates/config_form.html.twig
+msgid "Renommer dans la langue par défaut"
+msgstr "Renomear no idioma padrão"
 
 #, php-format
 msgid "PDF de passation joint : %s"

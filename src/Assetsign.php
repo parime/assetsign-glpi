@@ -1153,6 +1153,7 @@ class Assetsign extends Compat\Base\AssetsignBase
            'q'          => $search,
            'results'    => $search !== '' ? self::searchItems($search) : [],
            'csrf_token' => Session::getNewCSRFToken(),
+           'bulk_transfer_url' => Session::haveRight(self::$rightname, UPDATE) ? BulkTransfer::getFormURL() : '',
        ];
 
        if ($item !== null) {
@@ -1332,6 +1333,15 @@ class Assetsign extends Compat\Base\AssetsignBase
           // Issue #221 : arrivee de la personne : ticket de preparation et remise du materiel.
           self::showArrivalCard($users_id);
           self::showDepartureCard($users_id);
+          // Issue #380 : passation groupee de tout son materiel a une autre personne.
+          self::showLifecycleCard($users_id, [
+              'icon'       => 'ti-arrows-exchange',
+              'title'      => __('Passation groupée', 'assetsign'),
+              'open_url'   => BulkTransfer::getFormURL() . '?' . http_build_query(['from' => $users_id]),
+              'open_text'  => __('Transférer tout son matériel à une autre personne : une restitution et une remise à signer, l\'attribution change après les deux signatures.', 'assetsign'),
+              'open_icon'  => 'ti-arrows-exchange',
+              'open_label' => __('Préparer une passation groupée', 'assetsign'),
+          ]);
       }
 
        \Glpi\Application\View\TemplateRenderer::getInstance()->display('@assetsign/assetsign_tab.html.twig', [
@@ -2132,11 +2142,16 @@ class Assetsign extends Compat\Base\AssetsignBase
      * signatures (Transfer::onStatusChange()). Les fiches en attente de ce materiel sont annulees,
      * comme lors d'une reaffectation.
      *
+     * Issue #380 (passation groupee, BulkTransfer) : $handedItems donne la liste exacte du materiel
+     * remis avec, a la place de celui de la derniere remise ; chacun doit etre au meme detenteur,
+     * dans la meme entite, et modifiable par l'utilisateur courant.
+     *
+     * @param list<array{itemtype: string, items_id: int}>|null $handedItems
      * @return array{return: self, handover: self}
      *
      * @throws \RuntimeException|\InvalidArgumentException avant toute ecriture
      */
-   public static function createTransfer(string $itemtype, int $items_id, int $toUsersId): array {
+   public static function createTransfer(string $itemtype, int $items_id, int $toUsersId, ?array $handedItems = null): array {
        global $DB;
 
       if (!in_array($itemtype, Config::getAllManageableItemtypes(), true) || !is_subclass_of($itemtype, CommonDBTM::class)) {
@@ -2166,6 +2181,9 @@ class Assetsign extends Compat\Base\AssetsignBase
        $wipeMode = WipeRequirement::check($itemtype, $items_id, $entitiesId, self::TYPE_HANDOVER, $toUsersId);
       if ($wipeMode === WipeRequirement::MODE_BLOCK) {
           throw new \RuntimeException(WipeRequirement::message($wipeMode, self::TYPE_HANDOVER));
+      }
+      if ($handedItems !== null) {
+          self::checkTransferHandedItems($item, $handedItems, $config);
       }
 
        $handoverId = self::findLastHandoverId($item);
@@ -2203,8 +2221,12 @@ class Assetsign extends Compat\Base\AssetsignBase
        $DB->update(self::getTable(), ['transfer_peer_id' => $handover->getID()], ['id' => $return->getID()]);
        $return->fields['transfer_peer_id'] = $handover->getID();
 
-       // Issue #178 : la restitution reprend le materiel remis avec ce poste...
-       $return->copyHandedItemsFromLastHandover($handoverId);
+      if ($handedItems === null) {
+          // Issue #178 : la restitution reprend le materiel remis avec ce poste...
+          $return->copyHandedItemsFromLastHandover($handoverId);
+      } else {
+          self::attachTransferHandedItems($return, $handover, $handedItems, $handoverId);
+      }
        // ... et la remise a l'entrant le reprend aussi : il lui est attribue avec le materiel principal,
        // apres les deux signatures (Transfer::complete()).
       foreach (AssetsignItem::getForAssetsign($return->getID()) as $row) {
@@ -2226,6 +2248,52 @@ class Assetsign extends Compat\Base\AssetsignBase
       }
 
        return ['return' => $return, 'handover' => $handover];
+   }
+
+    /**
+     * Issue #380 : controle du materiel remis avec d'une passation groupee, avant toute ecriture.
+     *
+     * @param list<array{itemtype: string, items_id: int}> $handedItems
+     */
+   private static function checkTransferHandedItems(CommonDBTM $main, array $handedItems, Config $config): void {
+      if ($handedItems !== [] && (int) ($config->fields['assign_handed_items'] ?? 1) !== 1) {
+          throw new \RuntimeException(__('Le matériel remis avec n\'est pas attribué automatiquement dans cette entité : passation groupée impossible.', 'assetsign'));
+      }
+      foreach ($handedItems as $handed) {
+          $type = (string) $handed['itemtype'];
+          $id = (int) $handed['items_id'];
+          $extra = in_array($type, AssetsignItem::getAllowedItemtypes(), true) ? new $type() : null;
+         if ($extra === null
+             || ($type === $main->getType() && $id === $main->getID())
+             || !$extra->getFromDB($id)
+             || (int) ($extra->fields['users_id'] ?? 0) !== (int) $main->fields['users_id']
+             || (int) $extra->fields['entities_id'] !== (int) $main->fields['entities_id']
+             || !$extra->can($id, READ)
+             || !$extra->canUpdateItem()) {
+             throw new \RuntimeException(__('Un matériel choisi ne peut plus être transféré (il a changé entre-temps). Vérifiez de nouveau l\'aperçu.', 'assetsign'));
+         }
+      }
+   }
+
+    /**
+     * Issue #380 : inscrit le materiel remis avec choisi sur la restitution ; en cas
+     * d'echec, les deux fiches sont annulees (aucun materiel ne change de main sans fiche).
+     *
+     * @param list<array{itemtype: string, items_id: int}> $handedItems
+     */
+   private static function attachTransferHandedItems(self $return, self $handover, array $handedItems, ?int $lastHandoverId): void {
+       global $DB;
+
+      // La remise a l'entrant reprend ensuite la liste de la restitution (cf. createTransfer()).
+      foreach ($handedItems as $handed) {
+         if (AssetsignItem::attach($return, (string) $handed['itemtype'], (int) $handed['items_id']) !== null) {
+             $DB->update(self::getTable(), ['status' => self::STATUS_CANCELLED], ['id' => [$return->getID(), $handover->getID()]]);
+             throw new \RuntimeException(__('Un matériel choisi ne peut plus être transféré (il a changé entre-temps). Vérifiez de nouveau l\'aperçu.', 'assetsign'));
+         }
+      }
+      if ($lastHandoverId !== null) {
+          AssetsignAccessory::copyFromHandover($return, $lastHandoverId);
+      }
    }
 
     /**

@@ -316,6 +316,7 @@ class Config extends Compat\Base\ConfigBase
                'rand'    => 456,
                'display' => false,
            ]),
+           'sample_rename'   => SampleNames::formData(),
            'csrf_token'      => \Session::getNewCSRFToken(),
            // Jeton CSRF DEDIE au canal d'apercu en direct (live-preview.js),
            // totalement independant de celui du formulaire lui-meme
