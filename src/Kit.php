@@ -277,9 +277,11 @@ class Kit extends CommonDropdown
           // simple confort pour l'administrateur, jamais suppose exister par le
           // reste du code (un nom introuvable est simplement ignore, tableau vide
           // -> getExpectedAccessoryIds() renvoie [], jamais une erreur).
+          // Issue #474 : noms dans la langue par defaut de GLPI, comme les accessoires.
+          $names = SampleNames::translations(SampleNames::defaultLanguage());
           $seedAccessoryIds = [];
-         foreach (['Chargeur', 'Sacoche', 'Souris'] as $name) {
-             $row = $DB->request(['FROM' => Accessory::getTable(), 'WHERE' => ['name' => $name], 'LIMIT' => 1])->current();
+         foreach (SampleNames::KIT_ACCESSORIES as $source) {
+             $row = $DB->request(['FROM' => Accessory::getTable(), 'WHERE' => ['name' => $names[$source] ?? $source], 'LIMIT' => 1])->current();
             if ($row !== null) {
                 $seedAccessoryIds[] = (int) $row['id'];
             }
@@ -288,7 +290,7 @@ class Kit extends CommonDropdown
              $DB->insert($table, [
                'entities_id'    => 0,
                'is_recursive'   => 1,
-               'name'           => 'Kit ordinateur portable standard',
+               'name'           => $names[SampleNames::KIT] ?? SampleNames::KIT,
                'is_active'      => 1,
                'accessories_id' => json_encode($seedAccessoryIds),
                'date_creation'  => date('Y-m-d H:i:s'),

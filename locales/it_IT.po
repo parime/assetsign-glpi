@@ -8115,3 +8115,61 @@ msgstr "Tecnico: %s."
 
 msgid "Tous les tickets ouverts par AssetSign : signalement depuis « Mon matériel » (panne, casse, perte, vol), arrivée, départ, matériel non rendu, prêt en retard, écart d'attestation, charte non signée. « Entité d'origine » : comme avant, l'entité sélectionnée par le déclarant pour « Mon matériel », l'entité du dossier pour les autres. Une entité précise : tous ces tickets y sont créés, par exemple l'entité du service informatique. Le matériel et les dossiers ne changent pas d'entité. Une personne sans profil sur cette entité n'est pas ajoutée au ticket et ne le voit pas (règle de GLPI) : le ticket indique alors son nom. Pour remettre du matériel depuis un ticket d'arrivée, la personne arrivante doit avoir un profil sur cette entité."
 msgstr "Tutti i ticket aperti da AssetSign: segnalazione da «Le mie attrezzature» (guasto, danno, smarrimento, furto), arrivo, partenza, attrezzatura non restituita, prestito scaduto, discrepanza di attestazione, regolamento non firmato. «Entità di origine»: come prima, l'entità selezionata dal dichiarante per «Le mie attrezzature», l'entità della pratica per gli altri. Un'entità precisa: tutti questi ticket vi vengono creati, ad esempio l'entità del servizio informatico. Le attrezzature e le pratiche non cambiano entità. Una persona senza profilo su questa entità non viene aggiunta al ticket e non lo vede (regola di GLPI): il ticket indica allora il suo nome. Per consegnare attrezzature da un ticket di arrivo, la persona in arrivo deve avere un profilo su questa entità."
+
+#: src/SampleNames.php
+msgid "Chargeur"
+msgstr "Caricabatterie"
+
+#: src/SampleNames.php
+msgid "Station d'accueil"
+msgstr "Docking station"
+
+#: src/SampleNames.php
+msgid "Sacoche"
+msgstr "Borsa per portatile"
+
+#: src/SampleNames.php
+msgid "Souris"
+msgstr "Mouse"
+
+#: src/SampleNames.php
+msgid "Clavier"
+msgstr "Tastiera"
+
+#: src/SampleNames.php
+msgid "Casque"
+msgstr "Cuffie"
+
+#: src/SampleNames.php
+msgid "Écran additionnel"
+msgstr "Monitor aggiuntivo"
+
+#: src/SampleNames.php
+msgid "Kit ordinateur portable standard"
+msgstr "Kit portatile standard"
+
+#: front/config.php
+#, php-format
+msgid "Noms renommés : %d"
+msgstr "Nomi rinominati: %d"
+
+#: front/config.php
+msgid "Aucun nom à renommer."
+msgstr "Nessun nome da rinominare."
+
+#: templates/config_form.html.twig
+msgid "Exemples livrés dans une autre langue"
+msgstr "Esempi forniti in un'altra lingua"
+
+#: templates/config_form.html.twig
+#, php-format
+msgid "%1$d accessoire(s) ou kit d'exemple portent encore le nom créé à l'installation. Vous pouvez les renommer dans la langue par défaut de GLPI (%2$s). Les noms que vous avez modifiés ne sont pas touchés."
+msgstr "%1$d accessorio/i o kit di esempio hanno ancora il nome creato all'installazione. Può rinominarli nella lingua predefinita di GLPI (%2$s). I nomi modificati da voi non vengono toccati."
+
+#: templates/config_form.html.twig
+msgid "Renommer ces accessoires et ce kit dans la langue par défaut de GLPI ?"
+msgstr "Rinominare questi accessori e questo kit nella lingua predefinita di GLPI?"
+
+#: templates/config_form.html.twig
+msgid "Renommer dans la langue par défaut"
+msgstr "Rinomina nella lingua predefinita"
