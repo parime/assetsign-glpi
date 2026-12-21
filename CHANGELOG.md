@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Logo absent du PDF de l'attestation de détention (#481) : le logo de l'entité, visible dans
+  l'aperçu, n'était pas transmis au PDF signé de l'attestation de détention (et de la charte
+  informatique), ni au rapport de campagne ni au récapitulatif de départ ; seul le nom de la
+  société y figurait. Ces trois documents portent désormais le logo, comme les fiches de remise,
+  de maintenance, d'effacement et la chaîne de détention. Un test génère ces PDF avec un logo PNG
+  transparent et entrelacé et vérifie que l'image y est bien incluse.
+
 ### Added
 
 - Passation groupée (#380) : tout le matériel d'un détenteur passe à une autre personne en une
