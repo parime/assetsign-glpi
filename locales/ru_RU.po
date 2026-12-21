@@ -9465,7 +9465,7 @@ msgid "Passation groupée"
 msgstr "Групповая передача"
 
 msgid "Transférez tout le matériel d'une personne à une autre en une fois. Le détenteur actuel signe une restitution, la nouvelle personne signe une remise ; le matériel reste attribué au détenteur actuel dans GLPI jusqu'à ce que les deux fiches soient signées."
-msgstr "Передайте всё оборудование одного человека другому за один раз. Текущий владелец подписывает возврат, новый — выдачу; в GLPI оборудование остаётся за текущим владельцем, пока не подписаны обе формы."
+msgstr "Передайте всё оборудование одного человека другому за один раз. Текущий владелец подписывает возврат, а новый подписывает выдачу; в GLPI оборудование остаётся за текущим владельцем, пока не подписаны обе формы."
 
 msgid "1. Choisir les personnes"
 msgstr "1. Выберите людей"
@@ -9507,7 +9507,7 @@ msgstr "Передать всё оборудование одного челов
 
 #, php-format
 msgid "Passation groupée préparée : %1$d matériel(s), %2$d restitution(s) et %2$d remise(s) envoyées pour signature. L'attribution dans GLPI changera après les deux signatures."
-msgstr "Групповая передача подготовлена: оборудования — %1$d, возвратов — %2$d и выдач — %2$d отправлено на подпись. Назначение в GLPI изменится после обеих подписей."
+msgstr "Групповая передача подготовлена: оборудование: %1$d, возвраты: %2$d, выдачи: %2$d; всё отправлено на подпись. Назначение в GLPI изменится после обеих подписей."
 
 msgid "Transférer tout son matériel à une autre personne : une restitution et une remise à signer, l'attribution change après les deux signatures."
 msgstr "Передать всё его оборудование другому человеку: один возврат и одна выдача на подпись, назначение меняется после обеих подписей."
