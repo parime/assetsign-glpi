@@ -167,6 +167,26 @@ final class MyEquipment
    }
 
    /**
+    * Issue #479 : adresse du Catalogue de services (accueil ou formulaire du problème) vers
+    * laquelle renvoyer le déclarant, selon le réglage de l'entité. Mêmes contrôles que le ticket
+    * direct : matériel affecté au déclarant, type de problème connu (mode formulaire).
+    */
+   public static function reportRedirectUrl(int $usersId, string $key, string $problem, int $entitiesId): string {
+      $mode = ReportRouting::modeForEntity($entitiesId);
+      if ($mode === ReportRouting::MODE_DISABLED || $mode === ReportRouting::MODE_TICKET) {
+         throw new \LogicException('Report mode without redirection');
+      }
+      $owned = array_column(self::forUser($usersId), null, 'key');
+      if (!isset($owned[$key])) {
+         throw new \RuntimeException(__('Ce matériel ne vous est pas affecté.', 'assetsign'));
+      }
+      if ($mode === ReportRouting::MODE_FORM && !isset(self::getProblemTypes()[$problem])) {
+         throw new \RuntimeException(__('Choisissez le type de problème.', 'assetsign'));
+      }
+      return ReportRouting::redirectUrl($entitiesId, $problem, $owned[$key]);
+   }
+
+   /**
     * Ticket à son nom, lié au matériel. Refusé si le matériel ne lui est pas affecté.
     *
     * @return int id du ticket

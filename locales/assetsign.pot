@@ -8848,3 +8848,74 @@ msgstr ""
 #: templates/config_form.html.twig
 msgid "Renommer dans la langue par défaut"
 msgstr ""
+
+#: templates/_my_equipment.html.twig
+msgid ""
+"Le matériel qui vous est confié et les documents que vous avez signés. Un "
+"problème avec un matériel ? Contactez le service informatique."
+msgstr ""
+
+#: templates/_my_equipment.html.twig
+msgid ""
+"Le matériel qui vous est confié et les documents que vous avez signés. Un "
+"problème (panne, casse, perte, vol) ? « Signaler un problème » vous mène au "
+"Catalogue de services, où vous faites votre demande."
+msgstr ""
+
+#: templates/_my_equipment.html.twig
+msgid ""
+"Vous allez être dirigé vers le formulaire du Catalogue de services prévu "
+"pour ce problème."
+msgstr ""
+
+#: templates/_my_equipment.html.twig
+msgid "Continuer vers le formulaire"
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid "« Signaler un problème » dans « Mon matériel »"
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"Quand le Catalogue de services de GLPI est le point d'entrée des demandes, "
+"renvoyez-y les signalements : ses formulaires appliquent vos règles de "
+"qualification et d'attribution. « Désactiver » masque les boutons et refuse "
+"tout signalement, la liste du matériel et les documents restent visibles. "
+"Réglage de cette entité, repris par ses sous-entités sans réglage propre."
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid "Formulaire du catalogue pour chaque problème"
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"Utilisé avec le dernier mode. Le matériel concerné est prérempli dans les "
+"questions de type « Élément » du formulaire qui portent sur le même type de "
+"matériel (ordinateur, écran...). Les autres questions ne peuvent pas être "
+"préremplies par GLPI. Sans formulaire choisi pour un problème, ou si le "
+"formulaire est désactivé, l'utilisateur arrive sur l'accueil du catalogue."
+msgstr ""
+
+#: front/mysignatures.php:57
+msgid ""
+"Le signalement depuis « Mon matériel » est désactivé : contactez le service "
+"informatique."
+msgstr ""
+
+#: src/ReportRouting.php:63
+msgid "Créer directement un ticket (fonctionnement actuel)"
+msgstr ""
+
+#: src/ReportRouting.php:64
+msgid "Désactiver le signalement"
+msgstr ""
+
+#: src/ReportRouting.php:65
+msgid "Renvoyer vers l'accueil du Catalogue de services"
+msgstr ""
+
+#: src/ReportRouting.php:66
+msgid "Renvoyer vers un formulaire du Catalogue de services selon le problème"
+msgstr ""

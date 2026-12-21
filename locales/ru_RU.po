@@ -9664,3 +9664,42 @@ msgstr ""
 #: templates/config_form.html.twig
 msgid "Renommer dans la langue par défaut"
 msgstr "Переименовать на языке по умолчанию"
+
+msgid "Continuer vers le formulaire"
+msgstr "Перейти к форме"
+
+msgid "Créer directement un ticket (fonctionnement actuel)"
+msgstr "Создавать заявку напрямую (текущее поведение)"
+
+msgid "Désactiver le signalement"
+msgstr "Отключить сообщения о проблемах"
+
+msgid "Formulaire du catalogue pour chaque problème"
+msgstr "Форма каталога для каждой проблемы"
+
+msgid "Le matériel qui vous est confié et les documents que vous avez signés. Un problème (panne, casse, perte, vol) ? « Signaler un problème » vous mène au Catalogue de services, où vous faites votre demande."
+msgstr "Оборудование, доверенное вам, и подписанные вами документы. Проблема (неисправность, поломка, утеря, кража)? «Сообщить о проблеме» ведёт в каталог услуг, где вы оформляете запрос."
+
+msgid "Le matériel qui vous est confié et les documents que vous avez signés. Un problème avec un matériel ? Contactez le service informatique."
+msgstr "Оборудование, доверенное вам, и подписанные вами документы. Проблема с оборудованием? Обратитесь в ИТ-отдел."
+
+msgid "Le signalement depuis « Mon matériel » est désactivé : contactez le service informatique."
+msgstr "Сообщения из раздела «Моё оборудование» отключены: обратитесь в ИТ-отдел."
+
+msgid "Quand le Catalogue de services de GLPI est le point d'entrée des demandes, renvoyez-y les signalements : ses formulaires appliquent vos règles de qualification et d'attribution. « Désactiver » masque les boutons et refuse tout signalement, la liste du matériel et les documents restent visibles. Réglage de cette entité, repris par ses sous-entités sans réglage propre."
+msgstr "Когда каталог услуг GLPI является точкой входа для запросов, направляйте туда сообщения: его формы применяют ваши правила квалификации и назначения. «Отключить» скрывает кнопки и отклоняет любые сообщения; список оборудования и документы остаются видимыми. Настройка этой организации, наследуемая дочерними организациями без собственной настройки."
+
+msgid "Renvoyer vers l'accueil du Catalogue de services"
+msgstr "Перенаправлять на главную страницу каталога услуг"
+
+msgid "Renvoyer vers un formulaire du Catalogue de services selon le problème"
+msgstr "Перенаправлять на форму каталога услуг в зависимости от проблемы"
+
+msgid "Utilisé avec le dernier mode. Le matériel concerné est prérempli dans les questions de type « Élément » du formulaire qui portent sur le même type de matériel (ordinateur, écran...). Les autres questions ne peuvent pas être préremplies par GLPI. Sans formulaire choisi pour un problème, ou si le formulaire est désactivé, l'utilisateur arrive sur l'accueil du catalogue."
+msgstr "Используется с последним режимом. Оборудование подставляется в вопросы формы типа «Элемент», относящиеся к тому же типу оборудования (компьютер, монитор...). Остальные вопросы GLPI заполнить не может. Если для проблемы форма не выбрана или отключена, пользователь попадает на главную страницу каталога."
+
+msgid "Vous allez être dirigé vers le formulaire du Catalogue de services prévu pour ce problème."
+msgstr "Вы будете перенаправлены на форму каталога услуг для этой проблемы."
+
+msgid "« Signaler un problème » dans « Mon matériel »"
+msgstr "«Сообщить о проблеме» в разделе «Моё оборудование»"

@@ -21,6 +21,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   matériel si l'entité n'attribue pas le matériel remis avec). L'attribution GLPI ne change
   qu'après les deux signatures et chaque matériel reçoit son événement de passeport. Le PDF unique
   réunissant les deux signatures, proposé dans l'issue, n'est pas encore fait.
+- Signalement et Catalogue de services (#479) : un réglage par entité (Configuration du plugin,
+  onglet Général) choisit ce que fait « Signaler un problème » dans « Mon matériel » :
+  - créer directement le ticket, comme avant (par défaut, rien ne change à la mise à jour) ;
+  - désactiver le signalement : boutons masqués et signalement refusé côté serveur, la liste du
+    matériel et les documents restent visibles ;
+  - renvoyer vers l'accueil du Catalogue de services de GLPI ;
+  - renvoyer vers un formulaire du catalogue choisi pour chaque problème (panne, casse, perte,
+    vol). Le matériel est prérempli dans les questions « Élément » du formulaire qui portent sur
+    son type (paramètre d'URL du cœur) ; les autres questions ne peuvent pas être préremplies.
+    Sans formulaire choisi, ou formulaire désactivé : accueil du catalogue.
+  Les sous-entités sans réglage propre reprennent celui de leur entité parente.
 
 ## [2.36.2] - 2026-12-21
 

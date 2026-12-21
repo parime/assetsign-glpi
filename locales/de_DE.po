@@ -8171,6 +8171,149 @@ msgstr ""
 "Ticket nennt dann ihren Namen. Um Geräte aus einem Eintrittsticket zu "
 "übergeben, braucht die neue Person ein Profil in dieser Entität."
 
+#: src/SampleNames.php
+msgid "Chargeur"
+msgstr "Ladegerät"
+
+#: src/SampleNames.php
+msgid "Station d'accueil"
+msgstr "Dockingstation"
+
+#: src/SampleNames.php
+msgid "Sacoche"
+msgstr "Laptoptasche"
+
+#: src/SampleNames.php
+msgid "Souris"
+msgstr "Maus"
+
+#: src/SampleNames.php
+msgid "Clavier"
+msgstr "Tastatur"
+
+#: src/SampleNames.php
+msgid "Casque"
+msgstr "Headset"
+
+#: src/SampleNames.php
+msgid "Écran additionnel"
+msgstr "Zusätzlicher Bildschirm"
+
+#: src/SampleNames.php
+msgid "Kit ordinateur portable standard"
+msgstr "Standard-Laptop-Set"
+
+#: front/config.php
+#, php-format
+msgid "Noms renommés : %d"
+msgstr "Umbenannte Namen: %d"
+
+#: front/config.php
+msgid "Aucun nom à renommer."
+msgstr "Kein Name umzubenennen."
+
+#: templates/config_form.html.twig
+msgid "Exemples livrés dans une autre langue"
+msgstr "Beispieldaten in einer anderen Sprache geliefert"
+
+#: templates/config_form.html.twig
+#, php-format
+msgid ""
+"%1$d accessoire(s) ou kit d'exemple portent encore le nom créé à "
+"l'installation. Vous pouvez les renommer dans la langue par défaut de GLPI "
+"(%2$s). Les noms que vous avez modifiés ne sont pas touchés."
+msgstr ""
+"%1$d Beispiel-Zubehörteil(e) oder -Set tragen noch den bei der Installation "
+"erstellten Namen. Sie können sie in die Standardsprache von GLPI (%2$s) "
+"umbenennen. Von Ihnen geänderte Namen bleiben unverändert."
+
+#: templates/config_form.html.twig
+msgid "Renommer ces accessoires et ce kit dans la langue par défaut de GLPI ?"
+msgstr ""
+"Diese Zubehörteile und dieses Set in die Standardsprache von GLPI umbenennen?"
+
+#: templates/config_form.html.twig
+msgid "Renommer dans la langue par défaut"
+msgstr "In die Standardsprache umbenennen"
+
+msgid "Continuer vers le formulaire"
+msgstr "Weiter zum Formular"
+
+msgid "Créer directement un ticket (fonctionnement actuel)"
+msgstr "Direkt ein Ticket erstellen (bisheriges Verhalten)"
+
+msgid "Désactiver le signalement"
+msgstr "Meldung deaktivieren"
+
+msgid "Formulaire du catalogue pour chaque problème"
+msgstr "Katalogformular für jedes Problem"
+
+msgid ""
+"Le matériel qui vous est confié et les documents que vous avez signés. Un "
+"problème (panne, casse, perte, vol) ? « Signaler un problème » vous mène au "
+"Catalogue de services, où vous faites votre demande."
+msgstr ""
+"Die Ihnen anvertraute Ausstattung und die von Ihnen unterschriebenen "
+"Dokumente. Ein Problem (Defekt, Bruch, Verlust, Diebstahl)? „Problem melden“ "
+"führt Sie zum Servicekatalog, wo Sie Ihre Anfrage stellen."
+
+msgid ""
+"Le matériel qui vous est confié et les documents que vous avez signés. Un "
+"problème avec un matériel ? Contactez le service informatique."
+msgstr ""
+"Die Ihnen anvertraute Ausstattung und die von Ihnen unterschriebenen "
+"Dokumente. Ein Problem mit einem Gerät? Wenden Sie sich an die IT-Abteilung."
+
+msgid ""
+"Le signalement depuis « Mon matériel » est désactivé : contactez le service "
+"informatique."
+msgstr ""
+"Meldungen über „Meine Ausstattung“ sind deaktiviert: Wenden Sie sich an die "
+"IT-Abteilung."
+
+msgid ""
+"Quand le Catalogue de services de GLPI est le point d'entrée des demandes, "
+"renvoyez-y les signalements : ses formulaires appliquent vos règles de "
+"qualification et d'attribution. « Désactiver » masque les boutons et refuse "
+"tout signalement, la liste du matériel et les documents restent visibles. "
+"Réglage de cette entité, repris par ses sous-entités sans réglage propre."
+msgstr ""
+"Wenn der GLPI-Servicekatalog der Einstiegspunkt für Anfragen ist, leiten Sie "
+"Meldungen dorthin: Seine Formulare wenden Ihre Qualifizierungs- und "
+"Zuweisungsregeln an. „Deaktivieren“ blendet die Schaltflächen aus und lehnt "
+"jede Meldung ab; die Geräteliste und die Dokumente bleiben sichtbar. "
+"Einstellung dieser Entität, übernommen von Unterentitäten ohne eigene "
+"Einstellung."
+
+msgid "Renvoyer vers l'accueil du Catalogue de services"
+msgstr "Zur Startseite des Servicekatalogs weiterleiten"
+
+msgid "Renvoyer vers un formulaire du Catalogue de services selon le problème"
+msgstr "Je nach Problem zu einem Formular des Servicekatalogs weiterleiten"
+
+msgid ""
+"Utilisé avec le dernier mode. Le matériel concerné est prérempli dans les "
+"questions de type « Élément » du formulaire qui portent sur le même type de "
+"matériel (ordinateur, écran...). Les autres questions ne peuvent pas être "
+"préremplies par GLPI. Sans formulaire choisi pour un problème, ou si le "
+"formulaire est désactivé, l'utilisateur arrive sur l'accueil du catalogue."
+msgstr ""
+"Wird mit dem letzten Modus verwendet. Das betroffene Gerät wird in den "
+"Fragen vom Typ „Element“ des Formulars vorausgefüllt, die denselben "
+"Gerätetyp betreffen (Computer, Bildschirm...). Andere Fragen kann GLPI nicht "
+"vorausfüllen. Ohne gewähltes Formular für ein Problem oder wenn das Formular "
+"deaktiviert ist, landet der Benutzer auf der Startseite des Katalogs."
+
+msgid ""
+"Vous allez être dirigé vers le formulaire du Catalogue de services prévu "
+"pour ce problème."
+msgstr ""
+"Sie werden zum Formular des Servicekatalogs für dieses Problem "
+"weitergeleitet."
+
+msgid "« Signaler un problème » dans « Mon matériel »"
+msgstr "„Problem melden“ in „Meine Ausstattung“"
+
 msgid "Passation groupée"
 msgstr "Sammelübergabe"
 
@@ -8283,71 +8426,6 @@ msgstr "Vor der Neuzuweisung ist ein Nachweis der Datenlöschung erforderlich."
 
 msgid "Cochez au moins un matériel à transférer."
 msgstr "Haken Sie mindestens ein zu übertragendes Gerät an."
-
-#: src/SampleNames.php
-msgid "Chargeur"
-msgstr "Ladegerät"
-
-#: src/SampleNames.php
-msgid "Station d'accueil"
-msgstr "Dockingstation"
-
-#: src/SampleNames.php
-msgid "Sacoche"
-msgstr "Laptoptasche"
-
-#: src/SampleNames.php
-msgid "Souris"
-msgstr "Maus"
-
-#: src/SampleNames.php
-msgid "Clavier"
-msgstr "Tastatur"
-
-#: src/SampleNames.php
-msgid "Casque"
-msgstr "Headset"
-
-#: src/SampleNames.php
-msgid "Écran additionnel"
-msgstr "Zusätzlicher Bildschirm"
-
-#: src/SampleNames.php
-msgid "Kit ordinateur portable standard"
-msgstr "Standard-Laptop-Set"
-
-#: front/config.php
-#, php-format
-msgid "Noms renommés : %d"
-msgstr "Umbenannte Namen: %d"
-
-#: front/config.php
-msgid "Aucun nom à renommer."
-msgstr "Kein Name umzubenennen."
-
-#: templates/config_form.html.twig
-msgid "Exemples livrés dans une autre langue"
-msgstr "Beispieldaten in einer anderen Sprache geliefert"
-
-#: templates/config_form.html.twig
-#, php-format
-msgid ""
-"%1$d accessoire(s) ou kit d'exemple portent encore le nom créé à "
-"l'installation. Vous pouvez les renommer dans la langue par défaut de GLPI "
-"(%2$s). Les noms que vous avez modifiés ne sont pas touchés."
-msgstr ""
-"%1$d Beispiel-Zubehörteil(e) oder -Set tragen noch den bei der Installation "
-"erstellten Namen. Sie können sie in die Standardsprache von GLPI (%2$s) "
-"umbenennen. Von Ihnen geänderte Namen bleiben unverändert."
-
-#: templates/config_form.html.twig
-msgid "Renommer ces accessoires et ce kit dans la langue par défaut de GLPI ?"
-msgstr ""
-"Diese Zubehörteile und dieses Set in die Standardsprache von GLPI umbenennen?"
-
-#: templates/config_form.html.twig
-msgid "Renommer dans la langue par défaut"
-msgstr "In die Standardsprache umbenennen"
 
 #~ msgid "Configuration assetsign & signature"
 #~ msgstr "Konfiguration Übergabe & Unterschrift"
