@@ -18,6 +18,7 @@
 namespace GlpiPlugin\Assetsign;
 
 use GlpiPlugin\Assetsign\Notification\NotificationTexts;
+use GlpiPlugin\Assetsign\Notification\PluginNotifications;
 use Html;
 use Notification;
 use Notification_NotificationTemplate;
@@ -156,44 +157,8 @@ class NotificationTargetDeparture extends NotificationTarget
    }
 
    public static function install(): void {
-      foreach (self::defaults() as $event => $def) {
-         $existing = new Notification();
-         if ($existing->getFromDBByCrit(['itemtype' => Departure::class, 'event' => $event])) {
-            continue;
-         }
-
-         $templatesId = (new NotificationTemplate())->add(['name' => $def['name'], 'itemtype' => Departure::class]);
-         foreach (['' => 'fr_FR'] + array_combine(self::LANGUAGES, self::LANGUAGES) as $language => $key) {
-            (new NotificationTemplateTranslation())->add([
-               'notificationtemplates_id' => $templatesId,
-               'language'                 => $language,
-               'subject'                  => $def['texts'][$key]['subject'],
-               'content_html'             => $def['texts'][$key]['html'],
-               'content_text'             => NotificationTexts::plainText($def['texts'][$key]['html']),
-            ]);
-         }
-
-         $notificationsId = (new Notification())->add([
-            'name'         => $def['name'],
-            'entities_id'  => 0,
-            'is_recursive' => 1,
-            'itemtype'     => Departure::class,
-            'event'        => $event,
-            'is_active'    => 1,
-         ]);
-         (new Notification_NotificationTemplate())->add([
-            'notifications_id'         => $notificationsId,
-            'mode'                     => Notification_NotificationTemplate::MODE_MAIL,
-            'notificationtemplates_id' => $templatesId,
-         ]);
-         foreach ($def['targets'] as $target) {
-            (new NotificationTarget())->add([
-               'notifications_id' => $notificationsId,
-               'type'             => Notification::USER_TYPE,
-               'items_id'         => $target,
-            ]);
-         }
-      }
+      // Issue #473 : installation commune, anglais par défaut et français en traductions propres.
+      PluginNotifications::install(Departure::class, self::defaults(), self::LANGUAGES);
    }
 
    public static function uninstall(): void {

@@ -24,7 +24,7 @@ namespace GlpiPlugin\Assetsign;
 // --force echouait avec "Attempted to load class DefaultNotificationContent from
 // namespace Notification").
 use GlpiPlugin\Assetsign\Notification\DefaultNotificationContent;
-use GlpiPlugin\Assetsign\Notification\NotificationTexts;
+use GlpiPlugin\Assetsign\Notification\TemplateLanguages;
 use Notification;
 use Notification_NotificationTemplate;
 use NotificationTarget;
@@ -285,13 +285,10 @@ class NotificationTargetAssetsign extends NotificationTarget
    }
 
     /**
-     * Langues traduites (interface plugin ET notifications), en plus de la
-     * traduction universelle 'fr_FR' toujours semee sous 'language' => ''
-     * (cf. NotificationTemplate::getByLanguage() : `WHERE language IN
-     * ($language, '') ORDER BY language DESC LIMIT 1`). Sans une ligne dediee
-     * pour chacune, un destinataire dont le compte GLPI est dans une de ces
-     * langues recevrait quand meme l'e-mail en francais: contrairement a
-     * l'interface web du plugin (deja traduite via locales/<lang>.po).
+     * Langues traduites des notifications, en plus du francais (fr_FR, fr_BE, fr_CA) et de la
+     * traduction par defaut en anglais (issue #473, cf. Notification\TemplateLanguages ;
+     * NotificationTemplate::getByLanguage() : `WHERE language IN ($language, '') ORDER BY
+     * language DESC LIMIT 1`).
      */
    private const NOTIFICATION_LANGUAGES = ['en_GB', 'es_ES', 'de_DE', 'it_IT', 'ru_RU'];
 
@@ -300,8 +297,8 @@ class NotificationTargetAssetsign extends NotificationTarget
      * dans Configuration > Notifications comme n'importe quelle notification
      * native GLPI). Idempotent : ne recree rien si deja present.
      *
-     * Chaque gabarit recoit une traduction 'fr_FR' (ligne 'language' => '',
-     * universelle) PLUS une ligne par langue de self::NOTIFICATION_LANGUAGES.
+     * Chaque gabarit recoit une traduction par defaut en anglais (language ''), une par langue
+     * francaise et une par langue de self::NOTIFICATION_LANGUAGES (issue #473).
      */
    public static function install(): void {
        // Une seule notification par evenement, valable pour tous les types de
@@ -318,9 +315,12 @@ class NotificationTargetAssetsign extends NotificationTarget
             // Montee de version : ajoute uniquement les traductions manquantes
             // sur une installation existante (semee avant l'ajout de chaque
             // langue), sans toucher au reste ni recreer quoi que ce soit.
+            $templates_id = self::getTemplateIdForEvent($event);
             foreach (self::NOTIFICATION_LANGUAGES as $language) {
-                self::addMissingTranslation(self::getTemplateIdForEvent($event), $language, $def[$language]);
+                TemplateLanguages::addMissing($templates_id, $language, $def[$language]);
             }
+            // Issue #473 : traduction par défaut en anglais si elle est encore le texte livré.
+            TemplateLanguages::upgradeDefault($templates_id, array_diff_key($def, ['name' => true]));
 
             if (in_array($event, ['signed', 'expired', 'expiring_soon', 'draft_pending', 'loan_due'], true)) {
                 self::migrateTechnicianTarget((int) $existing->getID());
@@ -334,23 +334,7 @@ class NotificationTargetAssetsign extends NotificationTarget
               'itemtype' => Assetsign::class,
           ]);
 
-          (new NotificationTemplateTranslation())->add([
-              'notificationtemplates_id' => $templates_id,
-              'language'                 => '',
-              'subject'                  => $def['fr_FR']['subject'],
-              'content_html'             => $def['fr_FR']['html'],
-              'content_text'             => NotificationTexts::plainText($def['fr_FR']['html']),
-          ]);
-
-         foreach (self::NOTIFICATION_LANGUAGES as $language) {
-             (new NotificationTemplateTranslation())->add([
-                 'notificationtemplates_id' => $templates_id,
-                 'language'                 => $language,
-                 'subject'                  => $def[$language]['subject'],
-                 'content_html'             => $def[$language]['html'],
-                 'content_text'             => NotificationTexts::plainText($def[$language]['html']),
-             ]);
-         }
+          TemplateLanguages::seed((int) $templates_id, array_diff_key($def, ['name' => true]), self::NOTIFICATION_LANGUAGES);
 
           $notification = new Notification();
           $notifications_id = $notification->add([
@@ -448,29 +432,6 @@ class NotificationTargetAssetsign extends NotificationTarget
       }
 
        return 0;
-   }
-
-    /**
-     * Ajoute la traduction $language pour le gabarit $templates_id si elle
-     * n'existe pas deja (montee de version, idempotent).
-     */
-   private static function addMissingTranslation(int $templates_id, string $language, array $content): void {
-      if ($templates_id <= 0) {
-          return;
-      }
-
-       $translation = new NotificationTemplateTranslation();
-      if ($translation->getFromDBByCrit(['notificationtemplates_id' => $templates_id, 'language' => $language])) {
-          return;
-      }
-
-       $translation->add([
-           'notificationtemplates_id' => $templates_id,
-           'language'                 => $language,
-           'subject'                  => $content['subject'],
-           'content_html'             => $content['html'],
-           'content_text'             => NotificationTexts::plainText($content['html']),
-       ]);
    }
 
     /**

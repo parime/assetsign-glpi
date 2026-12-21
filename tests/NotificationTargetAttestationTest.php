@@ -191,7 +191,7 @@ final class NotificationTargetAttestationTest extends AssetsignTestCase
            $languages = array_column(iterator_to_array($DB->request([
                'FROM' => NotificationTemplateTranslation::getTable(), 'WHERE' => ['notificationtemplates_id' => $link['notificationtemplates_id']],
            ]), false), 'language');
-           $this->assertEqualsCanonicalizing(['', 'en_GB', 'es_ES', 'de_DE', 'it_IT', 'ru_RU'], $languages, $event);
+           $this->assertEqualsCanonicalizing(['', 'en_GB', 'es_ES', 'de_DE', 'it_IT', 'ru_RU', 'fr_FR', 'fr_BE', 'fr_CA'], $languages, $event);
        }
 
        $translation = $DB->request([
