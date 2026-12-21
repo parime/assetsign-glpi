@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Langue des types de matériel (#471) : dans les campagnes d'attestation, les fiches de remise,
+  les prêts, les kits, le passeport et les tickets créés par le plugin, les types de matériel
+  (« Ordinateur », « Écran », « Périphérique », « Téléphone ») restaient en français quelle que
+  soit la langue de la personne, et dans les e-mails des campagnes quelle que soit celle du
+  destinataire. Ils suivent maintenant la langue de la session, celle du destinataire pour les
+  e-mails et celle du bénéficiaire pour les PDF. Les libellés déjà enregistrés (instantanés des
+  campagnes lancées, lignes des fiches) sont recalculés à l'affichage depuis le type GLPI, qui
+  était déjà enregistré : aucune migration n'est nécessaire. Les événements déjà écrits dans le
+  passeport (« Remis avec Ordinateur... ») gardent leur texte d'origine.
+
 ## [2.36.0] - 2026-12-21
 
 - Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).

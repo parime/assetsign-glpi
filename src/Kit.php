@@ -181,7 +181,7 @@ class Kit extends CommonDropdown
          foreach (AssetsignItem::getAllowedItemtypes() as $itemtype) {
              $itemLines[] = [
                  'itemtype' => $itemtype,
-                 'label'    => Assetsign::getCanonicalItemtypeLabel($itemtype),
+                 'label'    => Assetsign::getItemtypeLabel($itemtype),
                  'count'    => (int) ($lines[$itemtype] ?? 0),
              ];
          }

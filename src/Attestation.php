@@ -80,7 +80,18 @@ class Attestation extends Compat\Base\AttestationBase
     */
    public function getItems(): array {
        $items = json_decode((string) ($this->fields['items'] ?? ''), true);
-       return is_array($items) ? array_values($items) : [];
+      if (!is_array($items)) {
+           return [];
+      }
+       // Issue #471 : le libelle de l'instantane est fige dans la langue du lancement de la
+       // campagne (souvent le francais) ; il est recalcule depuis l'itemtype, dans la langue de
+       // la session (ecran, PDF) ou du destinataire (e-mails).
+       return array_values(array_map(
+           static fn (array $item): array => ($item['itemtype'] ?? '') !== ''
+               ? ['type_label' => Assetsign::getItemtypeLabel((string) $item['itemtype'])] + $item
+               : $item,
+           array_filter($items, 'is_array')
+       ));
    }
 
    public function getCampaign(): ?Campaign {
@@ -126,11 +137,8 @@ class Attestation extends Compat\Base\AttestationBase
            'company_name'    => (string) ($config->fields['company_name'] ?? ''),
            'campaign_name'   => $campaign !== null ? (string) $campaign->fields['name'] : '',
            'user_name'       => trim(\formatUserName(0, $user->fields['name'] ?? '', $user->fields['realname'] ?? '', $user->fields['firstname'] ?? '')),
-           // Libelle de type re-traduit : celui de l'instantane est fige dans la langue du lancement.
-           'items'           => array_map(
-               static fn (array $item): array => ['type_label' => Assetsign::getItemtypeLabel($item['itemtype'])] + $item,
-               $this->getItems()
-           ),
+           // Libelle de type traduit a la lecture (getItems(), issue #471).
+           'items'           => $this->getItems(),
            'signature_image' => $signaturePngDataUrl,
            'signed_at'       => Html::convDateTime($signedAt),
            'ip_address'      => $meta['ip'] ?? '',

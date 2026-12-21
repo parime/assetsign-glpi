@@ -140,7 +140,7 @@ class PassportEvent extends Compat\Base\PassportEventBase
       foreach (AssetsignItem::getForAssetsign($assetsign->getID()) as $row) {
           $count += (int) self::upsertHandedItemEvent($assetsign, $row, self::TYPE_ATTRIBUTION, sprintf(
               __('Remis avec %1$s « %2$s »', 'assetsign'),
-              Assetsign::getCanonicalItemtypeLabel((string) $assetsign->fields['itemtype']),
+              Assetsign::getItemtypeLabel((string) $assetsign->fields['itemtype']),
               (string) ($assetsign->getTargetItem()['name'] ?? '')
           ));
       }
@@ -158,7 +158,7 @@ class PassportEvent extends Compat\Base\PassportEventBase
       }
        $main = sprintf(
            '%s « %s »',
-           Assetsign::getCanonicalItemtypeLabel((string) $assetsign->fields['itemtype']),
+           Assetsign::getItemtypeLabel((string) $assetsign->fields['itemtype']),
            (string) ($assetsign->getTargetItem()['name'] ?? '')
        );
        $comment = match ($state) {
