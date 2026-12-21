@@ -43,6 +43,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [2.36.2] - 2026-12-21
 
+- Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).
+
 ### Fixed
 
 - Logo absent du PDF de l'attestation de détention (#481) : le logo de l'entité, visible dans
