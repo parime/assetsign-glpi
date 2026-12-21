@@ -32,6 +32,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     son type (paramètre d'URL du cœur) ; les autres questions ne peuvent pas être préremplies.
     Sans formulaire choisi, ou formulaire désactivé : accueil du catalogue.
   Les sous-entités sans réglage propre reprennent celui de leur entité parente.
+- PDF de passation unique (#482) : quand l'ancien détenteur a signé la restitution et le nouveau
+  détenteur la remise, un seul PDF « Passation de matériel » est généré et joint aux deux fiches,
+  au matériel et aux deux personnes. Il liste le matériel transmis, les deux détenteurs et les deux
+  signatures datées (image, mode de signature, témoin, empreinte SHA-256 du PDF signé de chaque
+  fiche), dans la langue du nouveau détenteur. Un bouton « Télécharger le PDF de passation » apparaît
+  dans l'encadré de passation des deux fiches. L'image de la première signature est gardée le temps
+  de la seconde, puis effacée (y compris si la passation est annulée).
+  qu'après les deux signatures et chaque matériel reçoit son événement de passeport.
 
 ## [2.36.2] - 2026-12-21
 

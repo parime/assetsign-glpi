@@ -1,0 +1,85 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #482 : PDF unique d'une passation, généré quand les deux fiches jumelles sont signées
+   (cf. Pdf\TransferPdfBuilder). Mêmes styles et en-tête que les autres PDF du plugin ; chaque
+   fiche garde son propre PDF signé, dont l'empreinte SHA-256 est rappelée ici. #}
+<!DOCTYPE html>
+<html lang="{{ html_lang|default('fr') }}">
+<head>
+<meta charset="UTF-8">
+<title>{{ __('Passation de matériel', 'assetsign') }}</title>
+{% include '@assetsign/pdf/_pdf_style.html.twig' %}
+</head>
+<body>
+{% include '@assetsign/pdf/_doc_header.html.twig' with {doc_header_title: __('Passation de matériel', 'assetsign')} %}
+
+{% if company_name %}
+<div class="header-logo"><div class="company-name">{{ company_name }}</div></div>
+{% endif %}
+
+<h1>{{ __('Passation de matériel', 'assetsign') }}</h1>
+<p class="meta">{{ __('Restitution n° %1$s et remise n° %2$s', 'assetsign')|format(return_ref, handover_ref) }}</p>
+
+<table class="info-table">
+    <tr><th>{{ __('Ancien détenteur', 'assetsign') }}</th><td>{{ from_name }}</td></tr>
+    <tr><th>{{ __('Nouveau détenteur', 'assetsign') }}</th><td>{{ to_name }}</td></tr>
+</table>
+
+<h2>{{ __('Matériel transmis', 'assetsign') }}</h2>
+<table class="info-table">
+    <tr><th>{{ __('Type', 'assetsign') }}</th><th>{{ __('Matériel', 'assetsign') }}</th><th>{{ __('N° de série', 'assetsign') }}</th><th>{{ __('N° d\'inventaire', 'assetsign') }}</th></tr>
+    {% for line in lines %}
+    <tr data-assetsign-line>
+        <td>{{ line.type_label }}</td>
+        <td>{{ line.name ?: '-' }}</td>
+        <td>{{ line.serial ?: '-' }}</td>
+        <td>{{ line.otherserial ?: '-' }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h2>{{ __('Signatures', 'assetsign') }}</h2>
+<p>{{ __('L\'ancien détenteur a signé la restitution du matériel listé ci-dessus et le nouveau détenteur sa remise ; l\'attribution dans GLPI a changé après ces deux signatures.', 'assetsign') }}</p>
+<table style="width: 100%;">
+    <tr>
+    {% for role, sign in signatures %}
+        <td style="width: 50%; vertical-align: top;" data-assetsign-signature="{{ role }}">
+            <div class="signature-zone">
+                <strong>{{ role == 'return' ? __('Restitution par l\'ancien détenteur', 'assetsign') : __('Remise au nouveau détenteur', 'assetsign') }}</strong>
+                {% if sign.image %}
+                    <br><img src="{{ sign.image }}" class="signature-img" alt="">
+                {% elseif sign.method == 'paper' %}
+                    <p>{{ __('Signée sur papier (scan joint à la fiche).', 'assetsign') }}</p>
+                {% endif %}
+                <p class="signer-title">{{ sign.signer_title ?: __('Utilisateur', 'assetsign') }}</p>
+                <p class="proof">{{ __('Signataire : %s', 'assetsign')|format(sign.signer_name) }}</p>
+                <p class="proof">{{ __('Signée le %s', 'assetsign')|format(sign.signed_at ?: '-') }}</p>
+                {% if sign.method == 'typed' %}
+                    <p class="proof">{{ __('Signature saisie en tapant son nom', 'assetsign') }}</p>
+                {% endif %}
+                {% if sign.witness_name %}
+                    <p class="proof">{{ __('Signature recueillie sur place, en présence de : %s', 'assetsign')|format(sign.witness_name) }}</p>
+                {% endif %}
+                {% if sign.hash %}
+                    <p class="proof">{{ __('Empreinte SHA-256 du PDF signé de la fiche : %s', 'assetsign')|format(sign.hash) }}</p>
+                {% endif %}
+            </div>
+        </td>
+    {% endfor %}
+    </tr>
+</table>
+
+</body>
+</html>

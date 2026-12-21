@@ -108,6 +108,7 @@ final class Transfer {
 
       if (in_array($status, self::STATUSES_ABORTING, true)) {
          self::abortPeer($peer, $sheet);
+         self::forgetSignatures($sheet, $peer);
          return;
       }
 
@@ -115,6 +116,65 @@ final class Transfer {
       $return = $handover === $sheet ? $peer : $sheet;
       if (self::isComplete((int) $return->fields['status'], (int) $handover->fields['status'])) {
          self::complete($return, $handover);
+         self::attachTransferPdf($return, $handover);
+      }
+   }
+
+   /**
+    * Issue #482 : garde l'image de la signature d'une fiche de passation jusqu'a la seconde
+    * signature, pour le PDF de passation qui reunit les deux. Sans effet sur une fiche ordinaire.
+    * A appeler AVANT le changement de statut de la fiche (qui peut terminer la passation).
+    */
+   public static function keepSignature(Assetsign $sheet, string $signatureImage): void {
+      global $DB;
+
+      if ((int) ($sheet->fields['transfer_peer_id'] ?? 0) <= 0 || $signatureImage === '') {
+         return;
+      }
+      $DB->update(Assetsign::getTable(), ['transfer_signature' => $signatureImage], ['id' => $sheet->getID()]);
+      $sheet->fields['transfer_signature'] = $signatureImage;
+   }
+
+   /**
+    * Issue #482 : PDF unique de passation (materiel, ancien et nouveau detenteur, les deux
+    * signatures datees), joint aux deux fiches une seule fois. Un echec n'empeche pas
+    * l'attribution, deja faite : il est seulement journalise.
+    */
+   private static function attachTransferPdf(Assetsign $return, Assetsign $handover): void {
+      global $DB;
+
+      if ((int) ($handover->fields['document_id_transfer'] ?? 0) > 0) {
+         return;
+      }
+      try {
+         $document = (new Pdf\TransferPdfBuilder())->build($return, $handover);
+      } catch (\Throwable $e) {
+         \Toolbox::logInFile('assetsign', sprintf("PDF de passation de la fiche #%d : %s\n", $handover->getID(), $e->getMessage()), true);
+         return;
+      }
+      $DB->update(
+         Assetsign::getTable(),
+         ['document_id_transfer' => $document->getID(), 'transfer_signature' => ''],
+         ['id' => [$return->getID(), $handover->getID()]]
+      );
+      foreach ([$return, $handover] as $sheet) {
+         $sheet->fields['document_id_transfer'] = $document->getID();
+         $sheet->fields['transfer_signature'] = '';
+         Log::history($sheet->getID(), Assetsign::class, ['0', '', sprintf(
+            __('PDF de passation joint : %s', 'assetsign'),
+            (string) $document->fields['name']
+         )], 0, Log::HISTORY_LOG_SIMPLE_MESSAGE);
+      }
+   }
+
+   /** Passation annulee : les images de signature gardees n'ont plus d'usage. */
+   private static function forgetSignatures(Assetsign ...$sheets): void {
+      global $DB;
+
+      $ids = array_map(static fn (Assetsign $s): int => $s->getID(), $sheets);
+      $DB->update(Assetsign::getTable(), ['transfer_signature' => ''], ['id' => $ids]);
+      foreach ($sheets as $sheet) {
+         $sheet->fields['transfer_signature'] = '';
       }
    }
 
@@ -220,6 +280,8 @@ final class Transfer {
          'return'    => $returnLine,
          'handover'  => $handoverLine,
          'complete'  => self::isComplete($returnStatus, $handoverStatus),
+         // Issue #482 : PDF de passation, une fois les deux signatures obtenues.
+         'pdf_id'    => (int) ($handover->fields['document_id_transfer'] ?? 0),
          'aborted'   => in_array($returnStatus, self::STATUSES_ABORTING, true) || in_array($handoverStatus, self::STATUSES_ABORTING, true),
       ];
    }

@@ -8080,151 +8080,6 @@ msgstr ""
 "indica entonces su nombre. Para entregar equipo desde un ticket de llegada, "
 "la persona que llega necesita un perfil en esta entidad."
 
-#: src/SampleNames.php
-msgid "Chargeur"
-msgstr "Cargador"
-
-#: src/SampleNames.php
-msgid "Station d'accueil"
-msgstr "Estación de acoplamiento"
-
-#: src/SampleNames.php
-msgid "Sacoche"
-msgstr "Maletín"
-
-#: src/SampleNames.php
-msgid "Souris"
-msgstr "Ratón"
-
-#: src/SampleNames.php
-msgid "Clavier"
-msgstr "Teclado"
-
-#: src/SampleNames.php
-msgid "Casque"
-msgstr "Auriculares"
-
-#: src/SampleNames.php
-msgid "Écran additionnel"
-msgstr "Monitor adicional"
-
-#: src/SampleNames.php
-msgid "Kit ordinateur portable standard"
-msgstr "Kit estándar de portátil"
-
-#: front/config.php
-#, php-format
-msgid "Noms renommés : %d"
-msgstr "Nombres cambiados: %d"
-
-#: front/config.php
-msgid "Aucun nom à renommer."
-msgstr "Ningún nombre que cambiar."
-
-#: templates/config_form.html.twig
-msgid "Exemples livrés dans une autre langue"
-msgstr "Ejemplos entregados en otro idioma"
-
-#: templates/config_form.html.twig
-#, php-format
-msgid ""
-"%1$d accessoire(s) ou kit d'exemple portent encore le nom créé à "
-"l'installation. Vous pouvez les renommer dans la langue par défaut de GLPI "
-"(%2$s). Les noms que vous avez modifiés ne sont pas touchés."
-msgstr ""
-"%1$d accesorio(s) o kit de ejemplo conservan el nombre creado en la "
-"instalación. Puede cambiarles el nombre al idioma predeterminado de GLPI "
-"(%2$s). Los nombres que haya modificado no se tocan."
-
-#: templates/config_form.html.twig
-msgid "Renommer ces accessoires et ce kit dans la langue par défaut de GLPI ?"
-msgstr ""
-"¿Cambiar el nombre de estos accesorios y este kit al idioma predeterminado "
-"de GLPI?"
-
-#: templates/config_form.html.twig
-msgid "Renommer dans la langue par défaut"
-msgstr "Cambiar al idioma predeterminado"
-
-msgid "Continuer vers le formulaire"
-msgstr "Continuar al formulario"
-
-msgid "Créer directement un ticket (fonctionnement actuel)"
-msgstr "Crear directamente un ticket (funcionamiento actual)"
-
-msgid "Désactiver le signalement"
-msgstr "Desactivar la notificación"
-
-msgid "Formulaire du catalogue pour chaque problème"
-msgstr "Formulario del catálogo para cada problema"
-
-msgid ""
-"Le matériel qui vous est confié et les documents que vous avez signés. Un "
-"problème (panne, casse, perte, vol) ? « Signaler un problème » vous mène au "
-"Catalogue de services, où vous faites votre demande."
-msgstr ""
-"El material que se le ha confiado y los documentos que ha firmado. ¿Un "
-"problema (avería, rotura, pérdida, robo)? «Notificar un problema» le lleva "
-"al Catálogo de servicios, donde hace su solicitud."
-
-msgid ""
-"Le matériel qui vous est confié et les documents que vous avez signés. Un "
-"problème avec un matériel ? Contactez le service informatique."
-msgstr ""
-"El material que se le ha confiado y los documentos que ha firmado. ¿Un "
-"problema con un equipo? Contacte con el servicio informático."
-
-msgid ""
-"Le signalement depuis « Mon matériel » est désactivé : contactez le service "
-"informatique."
-msgstr ""
-"La notificación desde «Mi material» está desactivada: contacte con el "
-"servicio informático."
-
-msgid ""
-"Quand le Catalogue de services de GLPI est le point d'entrée des demandes, "
-"renvoyez-y les signalements : ses formulaires appliquent vos règles de "
-"qualification et d'attribution. « Désactiver » masque les boutons et refuse "
-"tout signalement, la liste du matériel et les documents restent visibles. "
-"Réglage de cette entité, repris par ses sous-entités sans réglage propre."
-msgstr ""
-"Cuando el Catálogo de servicios de GLPI es el punto de entrada de las "
-"solicitudes, envíe allí las notificaciones: sus formularios aplican sus "
-"reglas de calificación y asignación. «Desactivar» oculta los botones y "
-"rechaza cualquier notificación; la lista del material y los documentos "
-"siguen visibles. Ajuste de esta entidad, heredado por sus subentidades sin "
-"ajuste propio."
-
-msgid "Renvoyer vers l'accueil du Catalogue de services"
-msgstr "Redirigir a la página de inicio del Catálogo de servicios"
-
-msgid "Renvoyer vers un formulaire du Catalogue de services selon le problème"
-msgstr "Redirigir a un formulario del Catálogo de servicios según el problema"
-
-msgid ""
-"Utilisé avec le dernier mode. Le matériel concerné est prérempli dans les "
-"questions de type « Élément » du formulaire qui portent sur le même type de "
-"matériel (ordinateur, écran...). Les autres questions ne peuvent pas être "
-"préremplies par GLPI. Sans formulaire choisi pour un problème, ou si le "
-"formulaire est désactivé, l'utilisateur arrive sur l'accueil du catalogue."
-msgstr ""
-"Se usa con el último modo. El material afectado se rellena previamente en "
-"las preguntas de tipo «Elemento» del formulario que se refieren al mismo "
-"tipo de material (ordenador, monitor...). GLPI no puede rellenar previamente "
-"las demás preguntas. Sin formulario elegido para un problema, o si el "
-"formulario está desactivado, el usuario llega a la página de inicio del "
-"catálogo."
-
-msgid ""
-"Vous allez être dirigé vers le formulaire du Catalogue de services prévu "
-"pour ce problème."
-msgstr ""
-"Se le dirigirá al formulario del Catálogo de servicios previsto para este "
-"problema."
-
-msgid "« Signaler un problème » dans « Mon matériel »"
-msgstr "«Notificar un problema» en «Mi material»"
-
 msgid "Passation groupée"
 msgstr "Traspaso agrupado"
 
@@ -8332,6 +8187,195 @@ msgstr "Se exige un certificado de borrado de datos antes de la reasignación."
 
 msgid "Cochez au moins un matériel à transférer."
 msgstr "Marque al menos un equipo que transferir."
+
+#: src/SampleNames.php
+msgid "Chargeur"
+msgstr "Cargador"
+
+#: src/SampleNames.php
+msgid "Station d'accueil"
+msgstr "Estación de acoplamiento"
+
+#: src/SampleNames.php
+msgid "Sacoche"
+msgstr "Maletín"
+
+#: src/SampleNames.php
+msgid "Souris"
+msgstr "Ratón"
+
+#: src/SampleNames.php
+msgid "Clavier"
+msgstr "Teclado"
+
+#: src/SampleNames.php
+msgid "Casque"
+msgstr "Auriculares"
+
+#: src/SampleNames.php
+msgid "Écran additionnel"
+msgstr "Monitor adicional"
+
+#: src/SampleNames.php
+msgid "Kit ordinateur portable standard"
+msgstr "Kit estándar de portátil"
+
+#: front/config.php
+#, php-format
+msgid "Noms renommés : %d"
+msgstr "Nombres cambiados: %d"
+
+#: front/config.php
+msgid "Aucun nom à renommer."
+msgstr "Ningún nombre que cambiar."
+
+#: templates/config_form.html.twig
+msgid "Exemples livrés dans une autre langue"
+msgstr "Ejemplos entregados en otro idioma"
+
+#: templates/config_form.html.twig
+#, php-format
+msgid ""
+"%1$d accessoire(s) ou kit d'exemple portent encore le nom créé à "
+"l'installation. Vous pouvez les renommer dans la langue par défaut de GLPI "
+"(%2$s). Les noms que vous avez modifiés ne sont pas touchés."
+msgstr ""
+"%1$d accesorio(s) o kit de ejemplo conservan el nombre creado en la "
+"instalación. Puede cambiarles el nombre al idioma predeterminado de GLPI "
+"(%2$s). Los nombres que haya modificado no se tocan."
+
+#: templates/config_form.html.twig
+msgid "Renommer ces accessoires et ce kit dans la langue par défaut de GLPI ?"
+msgstr ""
+"¿Cambiar el nombre de estos accesorios y este kit al idioma predeterminado "
+"de GLPI?"
+
+#: templates/config_form.html.twig
+msgid "Renommer dans la langue par défaut"
+msgstr "Cambiar al idioma predeterminado"
+
+#, php-format
+msgid "PDF de passation joint : %s"
+msgstr "PDF de traspaso adjunto: %s"
+
+msgid "Télécharger le PDF de passation (deux signatures)"
+msgstr "Descargar el PDF de traspaso (ambas firmas)"
+
+msgid "Passation de matériel"
+msgstr "Traspaso de material"
+
+#, php-format
+msgid "Restitution n° %1$s et remise n° %2$s"
+msgstr "Devolución n.º %1$s y entrega n.º %2$s"
+
+msgid "Ancien détenteur"
+msgstr "Titular anterior"
+
+msgid "Matériel transmis"
+msgstr "Material transferido"
+
+msgid "Signatures"
+msgstr "Firmas"
+
+msgid ""
+"L'ancien détenteur a signé la restitution du matériel listé ci-dessus et le "
+"nouveau détenteur sa remise ; l'attribution dans GLPI a changé après ces "
+"deux signatures."
+msgstr ""
+"El titular anterior firmó la devolución del material indicado arriba y el "
+"nuevo titular su entrega; la asignación en GLPI cambió tras las dos firmas."
+
+msgid "Restitution par l'ancien détenteur"
+msgstr "Devolución por el titular anterior"
+
+msgid "Remise au nouveau détenteur"
+msgstr "Entrega al nuevo titular"
+
+msgid "Signée sur papier (scan joint à la fiche)."
+msgstr "Firmada en papel (escaneo adjunto a la ficha)."
+
+#, php-format
+msgid "Empreinte SHA-256 du PDF signé de la fiche : %s"
+msgstr "Huella SHA-256 del PDF firmado de la ficha: %s"
+
+msgid "Continuer vers le formulaire"
+msgstr "Continuar al formulario"
+
+msgid "Créer directement un ticket (fonctionnement actuel)"
+msgstr "Crear directamente un ticket (funcionamiento actual)"
+
+msgid "Désactiver le signalement"
+msgstr "Desactivar la notificación"
+
+msgid "Formulaire du catalogue pour chaque problème"
+msgstr "Formulario del catálogo para cada problema"
+
+msgid ""
+"Le matériel qui vous est confié et les documents que vous avez signés. Un "
+"problème (panne, casse, perte, vol) ? « Signaler un problème » vous mène au "
+"Catalogue de services, où vous faites votre demande."
+msgstr ""
+"El material que se le ha confiado y los documentos que ha firmado. ¿Un "
+"problema (avería, rotura, pérdida, robo)? «Notificar un problema» le lleva "
+"al Catálogo de servicios, donde hace su solicitud."
+
+msgid ""
+"Le matériel qui vous est confié et les documents que vous avez signés. Un "
+"problème avec un matériel ? Contactez le service informatique."
+msgstr ""
+"El material que se le ha confiado y los documentos que ha firmado. ¿Un "
+"problema con un equipo? Contacte con el servicio informático."
+
+msgid ""
+"Le signalement depuis « Mon matériel » est désactivé : contactez le service "
+"informatique."
+msgstr ""
+"La notificación desde «Mi material» está desactivada: contacte con el "
+"servicio informático."
+
+msgid ""
+"Quand le Catalogue de services de GLPI est le point d'entrée des demandes, "
+"renvoyez-y les signalements : ses formulaires appliquent vos règles de "
+"qualification et d'attribution. « Désactiver » masque les boutons et refuse "
+"tout signalement, la liste du matériel et les documents restent visibles. "
+"Réglage de cette entité, repris par ses sous-entités sans réglage propre."
+msgstr ""
+"Cuando el Catálogo de servicios de GLPI es el punto de entrada de las "
+"solicitudes, envíe allí las notificaciones: sus formularios aplican sus "
+"reglas de calificación y asignación. «Desactivar» oculta los botones y "
+"rechaza cualquier notificación; la lista del material y los documentos "
+"siguen visibles. Ajuste de esta entidad, heredado por sus subentidades sin "
+"ajuste propio."
+
+msgid "Renvoyer vers l'accueil du Catalogue de services"
+msgstr "Redirigir a la página de inicio del Catálogo de servicios"
+
+msgid "Renvoyer vers un formulaire du Catalogue de services selon le problème"
+msgstr "Redirigir a un formulario del Catálogo de servicios según el problema"
+
+msgid ""
+"Utilisé avec le dernier mode. Le matériel concerné est prérempli dans les "
+"questions de type « Élément » du formulaire qui portent sur le même type de "
+"matériel (ordinateur, écran...). Les autres questions ne peuvent pas être "
+"préremplies par GLPI. Sans formulaire choisi pour un problème, ou si le "
+"formulaire est désactivé, l'utilisateur arrive sur l'accueil du catalogue."
+msgstr ""
+"Se usa con el último modo. El material afectado se rellena previamente en "
+"las preguntas de tipo «Elemento» del formulario que se refieren al mismo "
+"tipo de material (ordenador, monitor...). GLPI no puede rellenar previamente "
+"las demás preguntas. Sin formulario elegido para un problema, o si el "
+"formulario está desactivado, el usuario llega a la página de inicio del "
+"catálogo."
+
+msgid ""
+"Vous allez être dirigé vers le formulaire du Catalogue de services prévu "
+"pour ce problème."
+msgstr ""
+"Se le dirigirá al formulario del Catálogo de servicios previsto para este "
+"problema."
+
+msgid "« Signaler un problème » dans « Mon matériel »"
+msgstr "«Notificar un problema» en «Mi material»"
 
 #~ msgid "Configuration assetsign & signature"
 #~ msgstr "Configuración de entrega y firma"
