@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.36.0] - 2026-12-21
+
 ### Changed
 
 - Tests (#465) : lecture des impacts du plugin Carbon (tables simulées le temps du test),
