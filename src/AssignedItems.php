@@ -68,7 +68,7 @@ final class AssignedItems
        return [
            'itemtype'    => $item->getType(),
            'items_id'    => $item->getID(),
-           'type_label'  => Assetsign::getCanonicalItemtypeLabel($item->getType()),
+           'type_label'  => Assetsign::getItemtypeLabel($item->getType()),
            'name'        => (string) ($item->fields['name'] ?? ('#' . $item->getID())),
            'serial'      => (string) ($item->fields['serial'] ?? ''),
            'otherserial' => (string) ($item->fields['otherserial'] ?? ''),

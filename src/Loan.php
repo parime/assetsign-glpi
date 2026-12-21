@@ -228,7 +228,7 @@ final class Loan
       $content = TwigBlocks::content([
          TwigBlocks::p(sprintf(
             __('%1$s « %2$s » prêté à %3$s devait être rendu le %4$s. Le matériel est toujours affecté à cette personne.', 'assetsign'),
-            Assetsign::getCanonicalItemtypeLabel((string) $row['itemtype']),
+            Assetsign::getItemtypeLabel((string) $row['itemtype']),
             $itemName,
             $name,
             $dueDate

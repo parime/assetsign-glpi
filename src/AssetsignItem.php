@@ -267,7 +267,7 @@ class AssetsignItem extends Compat\Base\AssetsignItemBase
          if ($itemtype === $assetsign->fields['itemtype']) {
              $where['NOT'] = ["$table.id" => (int) $assetsign->fields['items_id']];
          }
-          $label = Assetsign::getCanonicalItemtypeLabel($itemtype);
+          $label = Assetsign::getItemtypeLabel($itemtype);
          foreach ($DB->request([
              'SELECT' => ["$table.id", "$table.name"] + ($item->isField('serial') ? ["$table.serial"] : []),
              'FROM'   => $table,
@@ -312,11 +312,18 @@ class AssetsignItem extends Compat\Base\AssetsignItemBase
     /** @return list<array<string, mixed>> lignes de la fiche, dans l'ordre d'ajout */
    public static function getForAssetsign(int $assetsigns_id): array {
        global $DB;
-       return array_values(iterator_to_array($DB->request([
-           'FROM'  => self::getTable(),
-           'WHERE' => ['plugin_assetsign_assetsigns_id' => $assetsigns_id],
-           'ORDER' => 'id',
-       ])));
+       $rows = [];
+      foreach ($DB->request([
+          'FROM'  => self::getTable(),
+          'WHERE' => ['plugin_assetsign_assetsigns_id' => $assetsigns_id],
+          'ORDER' => 'id',
+      ]) as $row) {
+          // Issue #471 : la colonne type_label garde la langue de l'enregistrement ; le libelle
+          // affiche est recalcule depuis l'itemtype, dans la langue de la session.
+          $row['type_label'] = Assetsign::getItemtypeLabel((string) $row['itemtype']);
+          $rows[] = $row;
+      }
+       return $rows;
    }
 
     /**

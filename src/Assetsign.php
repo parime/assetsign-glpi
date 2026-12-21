@@ -1419,7 +1419,7 @@ class Assetsign extends Compat\Base\AssetsignBase
       if (!$item->getFromDB($items_id)) {
           return $itemtype . ' #' . $items_id;
       }
-       return self::getCanonicalItemtypeLabel($itemtype) . ' - ' . ($item->fields['name'] ?: ('#' . $items_id));
+       return self::getItemtypeLabel($itemtype) . ' - ' . ($item->fields['name'] ?: ('#' . $items_id));
    }
 
    public static function getStatuses(): array {
@@ -2069,7 +2069,7 @@ class Assetsign extends Compat\Base\AssetsignBase
            'item'                  => $this,
            'beneficiary_name'      => trim(\formatUserName(0, $beneficiary['name'] ?? '', $beneficiary['realname'] ?? '', $beneficiary['firstname'] ?? '')),
            'target_item'           => $this->getTargetItem(),
-           'target_type'           => self::getCanonicalItemtypeLabel((string) $this->fields['itemtype']),
+           'target_type'           => self::getItemtypeLabel((string) $this->fields['itemtype']),
            'inventoried_items'     => $this->getInventoriedItems(),
            'suggested_items'       => $this->getSuggestedConnectedItems(),
            'accessories'           => $this->getAccessories(),
@@ -3105,27 +3105,11 @@ class Assetsign extends Compat\Base\AssetsignBase
    }
 
     /**
-     * Libelle de materiel dans le PDF, meme logique que getCanonicalTypeLabel() :
-     * getTypeName() natif de GLPI (Computer::getTypeName()...) est traduit via
-     * __() cote coeur GLPI, donc lui aussi dependant de la session active.
-     * Fixe en dur pour les 4 types geres par defaut ; pour un actif personnalise,
-     * on garde son nom tel que defini par l'admin (getTypeName()) : un actif
-     * personnalise n'a pas cette ambiguite, son nom est saisi une fois par
-     * l'organisation, pas traduit dynamiquement par GLPI.
-     */
-   public static function getCanonicalItemtypeLabel(string $itemtype): string {
-       return match ($itemtype) {
-           'Computer'   => 'Ordinateur',
-           'Monitor'    => 'Écran',
-           'Peripheral' => 'Périphérique',
-           'Phone'      => 'Téléphone',
-           default      => $itemtype::getTypeName(1),
-       };
-   }
-
-    /**
-     * Meme libelle que getCanonicalItemtypeLabel(), traduit : contenu des PDF (rendus dans la
-     * langue du beneficiaire, cf. Pdf\PdfLanguage) et des ecrans.
+     * Libelle d'un type de materiel, traduit dans la langue de la session : ecrans, e-mails (GLPI
+     * charge la langue du destinataire avant addDataForTemplate()), tickets et PDF (rendus dans la
+     * langue du beneficiaire, cf. Pdf\PdfLanguage). Issue #471 : jamais stocke ni fige en francais ;
+     * un libelle deja enregistre (instantane d'attestation, ligne de feuille) est recalcule a la
+     * lecture depuis l'itemtype.
      */
    public static function getItemtypeLabel(string $itemtype): string {
        return match ($itemtype) {
@@ -3492,7 +3476,7 @@ class Assetsign extends Compat\Base\AssetsignBase
       foreach ($expected as $itemtype => $quantity) {
           $lines[] = [
               'itemtype'  => $itemtype,
-              'label'     => self::getCanonicalItemtypeLabel($itemtype),
+              'label'     => self::getItemtypeLabel($itemtype),
               'expected'  => $quantity,
               'provided'  => count($onSheet[$itemtype] ?? []),
               'names'     => $onSheet[$itemtype] ?? [],
@@ -3523,7 +3507,7 @@ class Assetsign extends Compat\Base\AssetsignBase
               'id'          => (int) $row['id'],
               'status'      => self::getStatuses()[(int) $row['status']] ?? '',
               'is_draft'    => (int) $row['status'] === self::STATUS_DRAFT,
-              'item'        => self::getCanonicalItemtypeLabel((string) $row['itemtype']) . ' « ' . ($target['name'] ?? '') . ' »',
+              'item'        => self::getItemtypeLabel((string) $row['itemtype']) . ' « ' . ($target['name'] ?? '') . ' »',
               'beneficiary' => \formatUserName(0, $beneficiary['name'] ?? '', $beneficiary['realname'] ?? '', $beneficiary['firstname'] ?? ''),
           ];
       }
@@ -3668,7 +3652,7 @@ class Assetsign extends Compat\Base\AssetsignBase
                : __('La feuille n° %1$d (%2$s) pour %3$s « %4$s » a été signée. Le document signé est joint au ticket.', 'assetsign'),
            $this->getID(),
            self::getTypes()[(int) $this->fields['type']] ?? '',
-           self::getCanonicalItemtypeLabel((string) $this->fields['itemtype']),
+           self::getItemtypeLabel((string) $this->fields['itemtype']),
            (string) ($target['name'] ?? '')
        );
        // La signature se fait dans la session du BENEFICIAIRE : les messages de GLPI lies au ticket

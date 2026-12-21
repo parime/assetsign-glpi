@@ -17,6 +17,7 @@
 
 namespace GlpiPlugin\Assetsign\Tests;
 
+use GlpiPlugin\Assetsign\Assetsign;
 use GlpiPlugin\Assetsign\Attestation;
 use GlpiPlugin\Assetsign\Campaign;
 use GlpiPlugin\Assetsign\CampaignLogic;
@@ -115,8 +116,8 @@ final class NotificationTargetAttestationTest extends AssetsignTestCase
    public function testTemplateDataDescribesTheCampaignAndEveryHeldItem(): void {
        $holder = $this->createTestUser('Paul', 'Porteur');
        $attestation = $this->attestation($holder, 2, [
-           ['type_label' => 'Ordinateur', 'name' => 'PHPUnit PC-001', 'serial' => 'SN-001'],
-           ['type_label' => 'Moniteur', 'name' => 'PHPUnit ECRAN-7', 'serial' => ''],
+           ['itemtype' => 'Computer', 'items_id' => 1, 'type_label' => 'Ordinateur', 'name' => 'PHPUnit PC-001', 'serial' => 'SN-001'],
+           ['itemtype' => 'Monitor', 'items_id' => 2, 'type_label' => 'Écran', 'name' => 'PHPUnit ECRAN-7', 'serial' => ''],
        ], ['comment' => 'Écran absent du bureau', 'tickets_id' => 4321]);
 
        $target = new NotificationTargetAttestation(0, 'attestation_discrepancy', $attestation);
@@ -131,8 +132,8 @@ final class NotificationTargetAttestationTest extends AssetsignTestCase
        $this->assertSame('4321', $target->data['##attestation.ticket##']);
        $this->assertStringContainsString('Porteur', $target->data['##attestation.user##']);
        $this->assertSame([
-           ['##item.type##' => 'Ordinateur', '##item.name##' => 'PHPUnit PC-001', '##item.serial##' => 'SN-001'],
-           ['##item.type##' => 'Moniteur', '##item.name##' => 'PHPUnit ECRAN-7', '##item.serial##' => ''],
+           ['##item.type##' => Assetsign::getItemtypeLabel('Computer'), '##item.name##' => 'PHPUnit PC-001', '##item.serial##' => 'SN-001'],
+           ['##item.type##' => Assetsign::getItemtypeLabel('Monitor'), '##item.name##' => 'PHPUnit ECRAN-7', '##item.serial##' => ''],
        ], $target->data['items']);
        // Libellés des balises (##lang.attestation.campaign##...) disponibles pour les modèles.
        $this->assertArrayHasKey('##lang.attestation.campaign##', $target->data);
