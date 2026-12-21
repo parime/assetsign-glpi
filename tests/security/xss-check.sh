@@ -69,7 +69,8 @@ for url in \
   assetsign.php maintenance.php movement.php departure.php campaign.php template.php kit.php accessory.php \
   checklistitem.php maintenancechecklistitem.php csr.php integrity.php physicalinventory.php \
   "physicalinventory.form.php?id=$(id physicalinventory_A)" \
-  "assetsign.form.php?itemtype=Computer&items_id=$(id computer_A)" "assetsign.form.php?q=onload"; do
+  "assetsign.form.php?itemtype=Computer&items_id=$(id computer_A)" "assetsign.form.php?q=onload" \
+  "bulktransfer.php?from=$(id partant_A)&to=$(id technician)"; do
   check "front/$url" "$P/$url"
 done
 for t in 'GlpiPlugin\Assetsign\Assetsign' 'GlpiPlugin\Assetsign\PassportEvent' 'GlpiPlugin\Assetsign\Maintenance' 'GlpiPlugin\Assetsign\Movement' 'GlpiPlugin\Assetsign\WipeAttestation' 'GlpiPlugin\Assetsign\CustodyCase'; do
