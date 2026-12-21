@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.36.2] - 2026-12-21
+
 ### Fixed
 
 - Logo absent du PDF de l'attestation de détention (#481) : le logo de l'entité, visible dans
@@ -16,18 +18,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   de maintenance, d'effacement et la chaîne de détention. Un test génère ces PDF avec un logo PNG
   transparent et entrelacé et vérifie que l'image y est bien incluse.
 
-## [2.36.1] - 2026-12-21
-
-- Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).
-
-### Fixed
-
 - Langue des exemples (#474) : les accessoires (« Chargeur », « Souris »…) et le kit d'exemple
   créés à l'installation étaient toujours en français. Une nouvelle installation les crée dans la
   langue par défaut de GLPI. Une installation existante n'est pas renommée d'office : la page du
   plugin (onglet Général) propose « Renommer dans la langue par défaut », avec confirmation, à qui
   peut modifier ces intitulés ; seules les lignes encore nommées exactement comme à la livraison
   sont renommées.
+
+## [2.36.1] - 2026-12-21
+
+- Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).
+
+### Fixed
 
 - Langue des e-mails (#473) : la traduction par défaut des modèles de notification du plugin
   (fiches, campagnes d'attestation et chartes, départs) était en français. GLPI s'en sert pour un
