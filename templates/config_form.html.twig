@@ -374,7 +374,8 @@
               {% for problem, entry in report_form_dropdowns %}
                 <div class="col-md-6">
                   <label class="form-label small mb-1" for="dropdown_{{ entry.field }}{{ entry.rand }}">{{ entry.label }}</label>
-                  {{ entry.dropdown|raw }}
+                  {% set form_dropdown = entry.form_dropdown %}
+                  {{ form_dropdown|raw }}
                 </div>
               {% endfor %}
             </div>

@@ -270,7 +270,7 @@ class Config extends Compat\Base\ConfigBase
      * actifs, publiés, non supprimés, des entités de la personne qui règle).
      *
      * @param array<string, mixed> $fields
-     * @return array<string, array{label: string, field: string, rand: int, dropdown: string}>
+     * @return array<string, array{label: string, field: string, rand: int, form_dropdown: string}>
      */
    private static function reportFormDropdowns(array $fields): array {
        $labels = MyEquipment::getProblemTypes();
@@ -281,7 +281,7 @@ class Config extends Compat\Base\ConfigBase
               'label'    => $labels[$problem],
               'field'    => $field,
               'rand'     => $rand,
-              'dropdown' => (string) \Glpi\Form\Form::dropdown([
+              'form_dropdown' => (string) \Glpi\Form\Form::dropdown([
                   'name'      => $field,
                   'value'     => (int) ($fields[$field] ?? 0),
                   'entity'    => $_SESSION['glpiactiveentities'] ?? [],
