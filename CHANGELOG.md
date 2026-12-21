@@ -7,15 +7,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Fixed
-
-- Logo absent du PDF de l'attestation de détention (#481) : le logo de l'entité, visible dans
-  l'aperçu, n'était pas transmis au PDF signé de l'attestation de détention (et de la charte
-  informatique), ni au rapport de campagne ni au récapitulatif de départ ; seul le nom de la
-  société y figurait. Ces trois documents portent désormais le logo, comme les fiches de remise,
-  de maintenance, d'effacement et la chaîne de détention. Un test génère ces PDF avec un logo PNG
-  transparent et entrelacé et vérifie que l'image y est bien incluse.
-
 ### Added
 
 - Signalement et Catalogue de services (#479) : un réglage par entité (Configuration du plugin,
@@ -30,11 +21,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     Sans formulaire choisi, ou formulaire désactivé : accueil du catalogue.
   Les sous-entités sans réglage propre reprennent celui de leur entité parente.
 
-## [2.36.1] - 2026-12-21
-
-- Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).
+## [2.36.2] - 2026-12-21
 
 ### Fixed
+
+- Logo absent du PDF de l'attestation de détention (#481) : le logo de l'entité, visible dans
+  l'aperçu, n'était pas transmis au PDF signé de l'attestation de détention (et de la charte
+  informatique), ni au rapport de campagne ni au récapitulatif de départ ; seul le nom de la
+  société y figurait. Ces trois documents portent désormais le logo, comme les fiches de remise,
+  de maintenance, d'effacement et la chaîne de détention. Un test génère ces PDF avec un logo PNG
+  transparent et entrelacé et vérifie que l'image y est bien incluse.
 
 - Langue des exemples (#474) : les accessoires (« Chargeur », « Souris »…) et le kit d'exemple
   créés à l'installation étaient toujours en français. Une nouvelle installation les crée dans la
@@ -42,6 +38,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   plugin (onglet Général) propose « Renommer dans la langue par défaut », avec confirmation, à qui
   peut modifier ces intitulés ; seules les lignes encore nommées exactement comme à la livraison
   sont renommées.
+
+## [2.36.1] - 2026-12-21
+
+- Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).
+
+### Fixed
 
 - Langue des e-mails (#473) : la traduction par défaut des modèles de notification du plugin
   (fiches, campagnes d'attestation et chartes, départs) était en français. GLPI s'en sert pour un
