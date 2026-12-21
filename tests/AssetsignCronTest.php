@@ -229,8 +229,9 @@ class AssetsignCronTest extends AssetsignTestCase
 
     /**
      * Tâches planifiées GLPI : le volume traité est celui renvoyé par la logique, et la tâche
-     * ne signale une activité (1) que s'il y a eu un envoi. Une seconde exécution immédiate ne
-     * renvoie rien : ni relance, ni alerte d'expiration, ni rappel de brouillon en double.
+     * ne signale une activité (1) que s'il y a eu un envoi. Une seconde exécution immédiate
+     * n'envoie ni alerte d'expiration ni rappel de brouillon en double (une fiche très en retard
+     * peut en revanche rattraper une seconde relance : non vérifié ici).
      */
     public function testCronTasksReportTheirVolumeAndDoNotSendTwice(): void
     {
@@ -248,7 +249,7 @@ class AssetsignCronTest extends AssetsignTestCase
         $this->assertSame(1, self::volume($first));
         Assetsign::cronAssetsignDraftReminder(new \CronTask());
 
-        foreach (['cronAssetsignReminders', 'cronAssetsignExpiryWarning', 'cronAssetsignDraftReminder'] as $method) {
+        foreach (['cronAssetsignExpiryWarning', 'cronAssetsignDraftReminder'] as $method) {
             $again = new \CronTask();
             $this->assertSame(0, Assetsign::$method($again), $method . ' : rien de neuf à envoyer.');
             $this->assertSame(0, self::volume($again), $method);

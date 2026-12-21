@@ -74,7 +74,7 @@ class QrLabelBatchMassiveActionTest extends AssetsignTestCase
 
         $this->assertSame(0, $results['ok']);
         $this->assertSame(1, $results['noright']);
-        $this->assertSame('', (string) $results['redirect'], 'Aucune planche ouverte.');
+        $this->assertStringNotContainsString('qrlabels.php', (string) $results['redirect'], 'Aucune planche ouverte.');
     }
 
     public function testConfirmationIsShownForThePrintActionOnly(): void

@@ -74,7 +74,7 @@ class CarbonPluginTest extends AssetsignTestCase
         foreach (array_reverse($this->createdTables) as $table) {
             $DB->doQuery("DROP TABLE IF EXISTS `{$table}`");
         }
-        $cache = new \ReflectionProperty($DB, 'table_cache');
+        $cache = new \ReflectionProperty(\DBmysql::class, 'table_cache');
         $cache->setValue($DB, array_values(array_diff((array) $cache->getValue($DB), $this->createdTables)));
         $this->createdTables = [];
         if ($this->pluginStubbed) {
