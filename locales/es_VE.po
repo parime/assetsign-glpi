@@ -7978,6 +7978,45 @@ msgstr[1] "%d accesorios figuran como no devueltos en el documento."
 msgid "Restitution n° %s signée : utilisateur retiré du matériel"
 msgstr "Devolución n.º %s firmada: usuario retirado del equipo"
 
+#, php-format
+msgid "PDF de passation joint : %s"
+msgstr "PDF de traspaso adjunto: %s"
+
+msgid "Télécharger le PDF de passation (deux signatures)"
+msgstr "Descargar el PDF de traspaso (ambas firmas)"
+
+msgid "Passation de matériel"
+msgstr "Traspaso de material"
+
+#, php-format
+msgid "Restitution n° %1$s et remise n° %2$s"
+msgstr "Devolución n.º %1$s y entrega n.º %2$s"
+
+msgid "Ancien détenteur"
+msgstr "Titular anterior"
+
+msgid "Matériel transmis"
+msgstr "Material transferido"
+
+msgid "Signatures"
+msgstr "Firmas"
+
+msgid "L'ancien détenteur a signé la restitution du matériel listé ci-dessus et le nouveau détenteur sa remise ; l'attribution dans GLPI a changé après ces deux signatures."
+msgstr "El titular anterior firmó la devolución del material indicado arriba y el nuevo titular su entrega; la asignación en GLPI cambió tras las dos firmas."
+
+msgid "Restitution par l'ancien détenteur"
+msgstr "Devolución por el titular anterior"
+
+msgid "Remise au nouveau détenteur"
+msgstr "Entrega al nuevo titular"
+
+msgid "Signée sur papier (scan joint à la fiche)."
+msgstr "Firmada en papel (escaneo adjunto a la ficha)."
+
+#, php-format
+msgid "Empreinte SHA-256 du PDF signé de la fiche : %s"
+msgstr "Huella SHA-256 del PDF firmado de la ficha: %s"
+
 #~ msgid "Configuration assetsign & signature"
 #~ msgstr "Configuración de entrega y firma"
 

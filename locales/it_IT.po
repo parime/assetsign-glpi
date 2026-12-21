@@ -8014,6 +8014,45 @@ msgstr[1] "%d accessori risultano non restituiti nel documento."
 msgid "Restitution n° %s signée : utilisateur retiré du matériel"
 msgstr "Restituzione n. %s firmata: utente rimosso dall'apparecchiatura"
 
+#, php-format
+msgid "PDF de passation joint : %s"
+msgstr "PDF del passaggio di consegne allegato: %s"
+
+msgid "Télécharger le PDF de passation (deux signatures)"
+msgstr "Scarica il PDF del passaggio di consegne (entrambe le firme)"
+
+msgid "Passation de matériel"
+msgstr "Passaggio di consegne dell'attrezzatura"
+
+#, php-format
+msgid "Restitution n° %1$s et remise n° %2$s"
+msgstr "Restituzione n. %1$s e consegna n. %2$s"
+
+msgid "Ancien détenteur"
+msgstr "Detentore precedente"
+
+msgid "Matériel transmis"
+msgstr "Attrezzatura trasferita"
+
+msgid "Signatures"
+msgstr "Firme"
+
+msgid "L'ancien détenteur a signé la restitution du matériel listé ci-dessus et le nouveau détenteur sa remise ; l'attribution dans GLPI a changé après ces deux signatures."
+msgstr "Il detentore precedente ha firmato la restituzione dell'attrezzatura elencata sopra e il nuovo detentore la sua consegna; l'assegnazione in GLPI è cambiata dopo le due firme."
+
+msgid "Restitution par l'ancien détenteur"
+msgstr "Restituzione da parte del detentore precedente"
+
+msgid "Remise au nouveau détenteur"
+msgstr "Consegna al nuovo detentore"
+
+msgid "Signée sur papier (scan joint à la fiche)."
+msgstr "Firmata su carta (scansione allegata alla scheda)."
+
+#, php-format
+msgid "Empreinte SHA-256 du PDF signé de la fiche : %s"
+msgstr "Impronta SHA-256 del PDF firmato della scheda: %s"
+
 #~ msgid "Configuration assetsign & signature"
 #~ msgstr "Configurazione consegna e firma"
 

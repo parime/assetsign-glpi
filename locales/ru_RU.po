@@ -9460,3 +9460,42 @@ msgstr "Техник: %s."
 
 msgid "Tous les tickets ouverts par AssetSign : signalement depuis « Mon matériel » (panne, casse, perte, vol), arrivée, départ, matériel non rendu, prêt en retard, écart d'attestation, charte non signée. « Entité d'origine » : comme avant, l'entité sélectionnée par le déclarant pour « Mon matériel », l'entité du dossier pour les autres. Une entité précise : tous ces tickets y sont créés, par exemple l'entité du service informatique. Le matériel et les dossiers ne changent pas d'entité. Une personne sans profil sur cette entité n'est pas ajoutée au ticket et ne le voit pas (règle de GLPI) : le ticket indique alors son nom. Pour remettre du matériel depuis un ticket d'arrivée, la personne arrivante doit avoir un profil sur cette entité."
 msgstr "Все заявки, открываемые AssetSign: сообщение из «Моё оборудование» (неисправность, повреждение, потеря, кража), приход, уход, невозвращённое оборудование, просроченная выдача, расхождение при подтверждении, неподписанные правила. «Исходная организация»: как раньше, организация, выбранная заявителем, для «Моё оборудование», организация дела для остальных. Конкретная организация: все эти заявки создаются в ней, например в организации ИТ-отдела. Оборудование и дела не меняют организацию. Лицо без профиля в этой организации не добавляется в заявку и не видит её (правило GLPI): тогда в заявке указывается его имя. Чтобы выдать оборудование из заявки о приходе, новому сотруднику нужен профиль в этой организации."
+
+#, php-format
+msgid "PDF de passation joint : %s"
+msgstr "PDF передачи прикреплён: %s"
+
+msgid "Télécharger le PDF de passation (deux signatures)"
+msgstr "Скачать PDF передачи (обе подписи)"
+
+msgid "Passation de matériel"
+msgstr "Передача оборудования"
+
+#, php-format
+msgid "Restitution n° %1$s et remise n° %2$s"
+msgstr "Возврат № %1$s и выдача № %2$s"
+
+msgid "Ancien détenteur"
+msgstr "Прежний владелец"
+
+msgid "Matériel transmis"
+msgstr "Переданное оборудование"
+
+msgid "Signatures"
+msgstr "Подписи"
+
+msgid "L'ancien détenteur a signé la restitution du matériel listé ci-dessus et le nouveau détenteur sa remise ; l'attribution dans GLPI a changé après ces deux signatures."
+msgstr "Прежний владелец подписал возврат перечисленного выше оборудования, а новый владелец подписал его выдачу; назначение в GLPI изменилось после обеих подписей."
+
+msgid "Restitution par l'ancien détenteur"
+msgstr "Возврат прежним владельцем"
+
+msgid "Remise au nouveau détenteur"
+msgstr "Выдача новому владельцу"
+
+msgid "Signée sur papier (scan joint à la fiche)."
+msgstr "Подписано на бумаге (скан приложен к форме)."
+
+#, php-format
+msgid "Empreinte SHA-256 du PDF signé de la fiche : %s"
+msgstr "Отпечаток SHA-256 подписанного PDF формы: %s"

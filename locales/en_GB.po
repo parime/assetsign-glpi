@@ -7882,6 +7882,45 @@ msgstr[1] "%d accessories are shown as not returned on the document."
 msgid "Restitution n° %s signée : utilisateur retiré du matériel"
 msgstr "Return no. %s signed: user removed from the equipment"
 
+#, php-format
+msgid "PDF de passation joint : %s"
+msgstr "Transfer PDF attached: %s"
+
+msgid "Télécharger le PDF de passation (deux signatures)"
+msgstr "Download the transfer PDF (both signatures)"
+
+msgid "Passation de matériel"
+msgstr "Equipment transfer"
+
+#, php-format
+msgid "Restitution n° %1$s et remise n° %2$s"
+msgstr "Return no. %1$s and handover no. %2$s"
+
+msgid "Ancien détenteur"
+msgstr "Previous holder"
+
+msgid "Matériel transmis"
+msgstr "Equipment transferred"
+
+msgid "Signatures"
+msgstr "Signatures"
+
+msgid "L'ancien détenteur a signé la restitution du matériel listé ci-dessus et le nouveau détenteur sa remise ; l'attribution dans GLPI a changé après ces deux signatures."
+msgstr "The previous holder signed the return of the equipment listed above and the new holder signed its handover; the assignment in GLPI changed after both signatures."
+
+msgid "Restitution par l'ancien détenteur"
+msgstr "Return by the previous holder"
+
+msgid "Remise au nouveau détenteur"
+msgstr "Handover to the new holder"
+
+msgid "Signée sur papier (scan joint à la fiche)."
+msgstr "Signed on paper (scan attached to the form)."
+
+#, php-format
+msgid "Empreinte SHA-256 du PDF signé de la fiche : %s"
+msgstr "SHA-256 fingerprint of the form's signed PDF: %s"
+
 #~ msgid "Configuration assetsign & signature"
 #~ msgstr "Handover & signature configuration"
 

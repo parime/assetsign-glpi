@@ -8662,3 +8662,57 @@ msgstr ""
 
 msgid "Tous les tickets ouverts par AssetSign : signalement depuis « Mon matériel » (panne, casse, perte, vol), arrivée, départ, matériel non rendu, prêt en retard, écart d'attestation, charte non signée. « Entité d'origine » : comme avant, l'entité sélectionnée par le déclarant pour « Mon matériel », l'entité du dossier pour les autres. Une entité précise : tous ces tickets y sont créés, par exemple l'entité du service informatique. Le matériel et les dossiers ne changent pas d'entité. Une personne sans profil sur cette entité n'est pas ajoutée au ticket et ne le voit pas (règle de GLPI) : le ticket indique alors son nom. Pour remettre du matériel depuis un ticket d'arrivée, la personne arrivante doit avoir un profil sur cette entité."
 msgstr ""
+
+#: templates/pdf/transfer.html.twig
+msgid "Passation de matériel"
+msgstr ""
+
+#: templates/pdf/transfer.html.twig
+#, php-format
+msgid "Restitution n° %1$s et remise n° %2$s"
+msgstr ""
+
+#: templates/pdf/transfer.html.twig
+msgid "Ancien détenteur"
+msgstr ""
+
+#: templates/pdf/transfer.html.twig
+msgid "Matériel transmis"
+msgstr ""
+
+#: templates/pdf/transfer.html.twig
+msgid "Signatures"
+msgstr ""
+
+#: templates/pdf/transfer.html.twig
+msgid ""
+"L'ancien détenteur a signé la restitution du matériel listé ci-dessus et le "
+"nouveau détenteur sa remise ; l'attribution dans GLPI a changé après ces "
+"deux signatures."
+msgstr ""
+
+#: templates/pdf/transfer.html.twig
+msgid "Restitution par l'ancien détenteur"
+msgstr ""
+
+#: templates/pdf/transfer.html.twig
+msgid "Remise au nouveau détenteur"
+msgstr ""
+
+#: templates/pdf/transfer.html.twig
+msgid "Signée sur papier (scan joint à la fiche)."
+msgstr ""
+
+#: templates/pdf/transfer.html.twig
+#, php-format
+msgid "Empreinte SHA-256 du PDF signé de la fiche : %s"
+msgstr ""
+
+#: templates/assetsign_form.html.twig
+msgid "Télécharger le PDF de passation (deux signatures)"
+msgstr ""
+
+#: src/Transfer.php:164
+#, php-format
+msgid "PDF de passation joint : %s"
+msgstr ""

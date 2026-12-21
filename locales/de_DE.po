@@ -8067,6 +8067,45 @@ msgstr[1] "%d Zubehörteile sind im Dokument als nicht zurückgegeben vermerkt."
 msgid "Restitution n° %s signée : utilisateur retiré du matériel"
 msgstr "Rückgabe Nr. %s unterschrieben: Benutzer vom Gerät entfernt"
 
+#, php-format
+msgid "PDF de passation joint : %s"
+msgstr "Übergabe-PDF angehängt: %s"
+
+msgid "Télécharger le PDF de passation (deux signatures)"
+msgstr "Übergabe-PDF herunterladen (beide Unterschriften)"
+
+msgid "Passation de matériel"
+msgstr "Übergabe von Ausrüstung"
+
+#, php-format
+msgid "Restitution n° %1$s et remise n° %2$s"
+msgstr "Rückgabe Nr. %1$s und Übergabe Nr. %2$s"
+
+msgid "Ancien détenteur"
+msgstr "Bisheriger Inhaber"
+
+msgid "Matériel transmis"
+msgstr "Übergebene Ausrüstung"
+
+msgid "Signatures"
+msgstr "Unterschriften"
+
+msgid "L'ancien détenteur a signé la restitution du matériel listé ci-dessus et le nouveau détenteur sa remise ; l'attribution dans GLPI a changé après ces deux signatures."
+msgstr "Der bisherige Inhaber hat die Rückgabe der oben aufgeführten Ausrüstung unterschrieben und der neue Inhaber deren Übergabe; die Zuweisung in GLPI wurde nach beiden Unterschriften geändert."
+
+msgid "Restitution par l'ancien détenteur"
+msgstr "Rückgabe durch den bisherigen Inhaber"
+
+msgid "Remise au nouveau détenteur"
+msgstr "Übergabe an den neuen Inhaber"
+
+msgid "Signée sur papier (scan joint à la fiche)."
+msgstr "Auf Papier unterschrieben (Scan am Formular angehängt)."
+
+#, php-format
+msgid "Empreinte SHA-256 du PDF signé de la fiche : %s"
+msgstr "SHA-256-Prüfsumme des unterschriebenen PDF des Formulars: %s"
+
 #~ msgid "Configuration assetsign & signature"
 #~ msgstr "Konfiguration Übergabe & Unterschrift"
 

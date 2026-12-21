@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- PDF de passation unique (#482) : quand l'ancien détenteur a signé la restitution et le nouveau
+  détenteur la remise, un seul PDF « Passation de matériel » est généré et joint aux deux fiches,
+  au matériel et aux deux personnes. Il liste le matériel transmis, les deux détenteurs et les deux
+  signatures datées (image, mode de signature, témoin, empreinte SHA-256 du PDF signé de chaque
+  fiche), dans la langue du nouveau détenteur. Un bouton « Télécharger le PDF de passation » apparaît
+  dans l'encadré de passation des deux fiches. L'image de la première signature est gardée le temps
+  de la seconde, puis effacée (y compris si la passation est annulée).
+
 ## [2.36.1] - 2026-12-21
 
 - Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).

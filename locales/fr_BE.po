@@ -7993,6 +7993,45 @@ msgstr[1] "%d accessoires sont indiqués comme non rendus sur le document."
 msgid "Restitution n° %s signée : utilisateur retiré du matériel"
 msgstr "Restitution n° %s signée : utilisateur retiré du matériel"
 
+#, php-format
+msgid "PDF de passation joint : %s"
+msgstr "PDF de passation joint : %s"
+
+msgid "Télécharger le PDF de passation (deux signatures)"
+msgstr "Télécharger le PDF de passation (deux signatures)"
+
+msgid "Passation de matériel"
+msgstr "Passation de matériel"
+
+#, php-format
+msgid "Restitution n° %1$s et remise n° %2$s"
+msgstr "Restitution n° %1$s et remise n° %2$s"
+
+msgid "Ancien détenteur"
+msgstr "Ancien détenteur"
+
+msgid "Matériel transmis"
+msgstr "Matériel transmis"
+
+msgid "Signatures"
+msgstr "Signatures"
+
+msgid "L'ancien détenteur a signé la restitution du matériel listé ci-dessus et le nouveau détenteur sa remise ; l'attribution dans GLPI a changé après ces deux signatures."
+msgstr "L'ancien détenteur a signé la restitution du matériel listé ci-dessus et le nouveau détenteur sa remise ; l'attribution dans GLPI a changé après ces deux signatures."
+
+msgid "Restitution par l'ancien détenteur"
+msgstr "Restitution par l'ancien détenteur"
+
+msgid "Remise au nouveau détenteur"
+msgstr "Remise au nouveau détenteur"
+
+msgid "Signée sur papier (scan joint à la fiche)."
+msgstr "Signée sur papier (scan joint à la fiche)."
+
+#, php-format
+msgid "Empreinte SHA-256 du PDF signé de la fiche : %s"
+msgstr "Empreinte SHA-256 du PDF signé de la fiche : %s"
+
 #~ msgid "Configuration assetsign & signature"
 #~ msgstr "Configuration assetsign & signature"
 
