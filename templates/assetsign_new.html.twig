@@ -64,6 +64,12 @@
         {% endif %}
       {% endif %}
     </div>
+    {# Issue #380 : passation groupée de tout le matériel d'une personne. #}
+    {% if bulk_transfer_url %}
+    <div class="card-footer">
+      <a href="{{ bulk_transfer_url }}" class="text-decoration-none"><i class="ti ti-arrows-exchange me-1"></i>{{ __('Transférer tout le matériel d\'une personne à une autre (passation groupée)', 'assetsign') }}</a>
+    </div>
+    {% endif %}
   </div>
 {% else %}
   <div class="card mb-3" style="border-left: 4px solid var(--tblr-primary);">

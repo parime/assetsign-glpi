@@ -27,13 +27,17 @@ use CommonDBTM;
 final class AssignedItems
 {
    /**
+    * Issue #380 : $itemtypes remplace les types geres par l'entite (passation groupee : tous les
+    * types gerables, le reglage de l'entite de chaque materiel etant verifie ensuite).
+    *
+    * @param list<string>|null $itemtypes
     * @return list<CommonDBTM>
     */
-   public static function find(int $usersId, int $entitiesId): array {
+   public static function find(int $usersId, int $entitiesId, ?array $itemtypes = null): array {
        global $DB;
 
        $items = [];
-      foreach (Config::getForEntity($entitiesId)->getManagedItemtypes() as $itemtype) {
+      foreach ($itemtypes ?? Config::getForEntity($entitiesId)->getManagedItemtypes() as $itemtype) {
          if (!is_subclass_of($itemtype, CommonDBTM::class)) {
              continue;
          }
