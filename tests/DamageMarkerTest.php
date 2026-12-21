@@ -173,6 +173,57 @@ class DamageMarkerTest extends AssetsignTestCase
         $this->assertNotSame($documentBefore, $documentAfter, "Le PDF non signe doit avoir ete regenere (nouveau Document) apres l'ajout d'un repere.");
     }
 
+    public function testHandleMutationRequestUpdatesThenDeletesAMarkerOfItsOwnSheet(): void
+    {
+        $entityId = $this->createTestEntity(0, 'PHPUnit DamageMarker Mutation');
+        $computer = $this->createTestComputer($entityId, 'PHPUnit PC DamageMarker Mutation');
+        $assetsign = Assetsign::createManual('Computer', $computer->getID(), Assetsign::TYPE_DON, 2);
+        $id = DamageMarker::addMarker($assetsign->getID(), 2, 10.0, 10.0, 'Avant', DamageMarker::SEVERITY_MINOR);
+
+        $updated = DamageMarker::handleMutationRequest($assetsign, [
+            'update'      => '1',
+            'id'          => $id,
+            'x'           => '33.5',
+            'y'           => '66.25',
+            'description' => 'Fissure de l\'écran',
+            'severity'    => DamageMarker::SEVERITY_MAJOR,
+        ]);
+        $this->assertSame(['success' => true], $updated);
+        $markers = DamageMarker::getForAssetsign($assetsign->getID());
+        $this->assertCount(1, $markers);
+        $this->assertEqualsWithDelta(33.5, (float) $markers[0]['x_percent'], 0.001);
+        $this->assertEqualsWithDelta(66.25, (float) $markers[0]['y_percent'], 0.001);
+        $this->assertSame('Fissure de l\'écran', $markers[0]['description']);
+        $this->assertSame(DamageMarker::SEVERITY_MAJOR, (int) $markers[0]['severity']);
+
+        $partial = DamageMarker::handleMutationRequest($assetsign, ['update' => '1', 'id' => $id, 'x' => '90']);
+        $this->assertTrue($partial['success'], 'Sans y, la position est laissée telle quelle.');
+        $this->assertEqualsWithDelta(33.5, (float) DamageMarker::getForAssetsign($assetsign->getID())[0]['x_percent'], 0.001);
+
+        $this->assertSame(['success' => true], DamageMarker::handleMutationRequest($assetsign, ['delete' => '1', 'id' => $id]));
+        $this->assertSame([], DamageMarker::getForAssetsign($assetsign->getID()));
+    }
+
+    public function testHandleMutationRequestRefusesAMarkerOfAnotherSheet(): void
+    {
+        $entityId = $this->createTestEntity(0, 'PHPUnit DamageMarker Mutation Autre');
+        $owner = $this->createBareAssetsign($entityId);
+        $intruder = $this->createBareAssetsign($entityId);
+        $id = DamageMarker::addMarker($owner->getID(), 0, 10.0, 10.0, 'Rayure', DamageMarker::SEVERITY_MINOR);
+
+        $this->assertSame(['success' => false], DamageMarker::handleMutationRequest($intruder, ['update' => '1', 'id' => $id, 'description' => 'Piratage']));
+        $this->assertSame(['success' => false], DamageMarker::handleMutationRequest($intruder, ['delete' => '1', 'id' => $id]));
+        $this->assertSame('Rayure', DamageMarker::getForAssetsign($owner->getID())[0]['description']);
+    }
+
+    public function testPhoneUsesItsOwnReferenceViews(): void
+    {
+        $phone = DamageMarker::getViewImageFilenames('Phone');
+        $this->assertSame([0, 1, 2], array_keys($phone));
+        $this->assertSame([], array_intersect($phone, DamageMarker::getViewImageFilenames('Computer')), 'Un téléphone ne reprend pas les photos d\'ordinateur.');
+        $this->assertSame(DamageMarker::getViewImageFilenames('Computer'), DamageMarker::getViewImageFilenames('Monitor'));
+    }
+
     public function testCreateMarkersForMaintenancePersistsAllValidMarkers(): void
     {
         $entityId = $this->createTestEntity(0, 'PHPUnit DamageMarker Maintenance');

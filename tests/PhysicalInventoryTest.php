@@ -124,6 +124,30 @@ final class PhysicalInventoryTest extends AssetsignTestCase
        $this->assertSame([], PhysicalInventory::resolveCode('https://glpi.example.org/front/computer.form.php?id=0', ['Computer'], [0]));
    }
 
+   public function testLaunchOpensTheCampaignOnAVisibleLocation(): void {
+       $room = $this->createTestLocation('PHPUnit salle 505');
+
+       $campaign = PhysicalInventory::launch([
+           'name'                 => '  Inventaire fictif du printemps  ',
+           'locations_id'         => $room,
+           'include_sublocations' => '1',
+           'comment'              => 'Campagne de démonstration',
+       ], 2);
+
+       $this->assertNotNull($campaign);
+       $this->assertSame('Inventaire fictif du printemps', $campaign->fields['name'], 'Nom sans espaces autour.');
+       $this->assertSame($room, (int) $campaign->fields['locations_id']);
+       $this->assertSame(1, (int) $campaign->fields['include_sublocations']);
+       $this->assertSame(2, (int) $campaign->fields['users_id']);
+       $this->assertSame(0, (int) $campaign->fields['is_closed'], 'Une campagne lancée est ouverte.');
+       $this->assertSame('Campagne de démonstration', $campaign->fields['comment']);
+
+       $long = PhysicalInventory::launch(['name' => str_repeat('é', 300), 'locations_id' => $room], 2);
+       $this->assertNotNull($long);
+       $this->assertSame(255, mb_strlen((string) $long->fields['name']), 'Nom coupé à 255 caractères, sans casser un caractère.');
+       $this->assertSame(0, (int) $long->fields['include_sublocations']);
+   }
+
    public function testRendersCampaignPageWithEscapedValues(): void {
        $entityId = $this->createTestEntity(0, 'PHPUnit Inventaire rendu');
        $room = $this->createTestLocation('PHPUnit salle 404');
