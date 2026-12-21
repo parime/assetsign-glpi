@@ -15,6 +15,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   action de masse des étiquettes QR, onglets du passeport, repères d'état des lieux modifiés ou
   supprimés, lancement d'une campagne d'inventaire physique. Aucun changement de comportement.
 
+### Fixed
+
+- Relances (#467) : une fiche en retard sur son calendrier de relances (tâche planifiée arrêtée
+  quelques jours, délais raccourcis, maximum relevé) recevait une relance à chaque passage de la
+  tâche `assetsignReminders` jusqu'à avoir rattrapé le calendrier. Le bénéficiaire recevait une
+  rafale d'e-mails. Elle reçoit maintenant une seule relance de rattrapage, puis la suivante
+  quand le délai de l'étape s'est écoulé depuis la précédente, comme les relances d'un départ.
+  Une relance manuelle (« Relancer maintenant ») repousse aussi la relance automatique suivante.
+  Nouvelle colonne `date_last_reminder`, vide pour les fiches existantes.
+
 ## [2.35.0] - 2026-12-20
 
 - Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).

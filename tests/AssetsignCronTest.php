@@ -230,8 +230,8 @@ class AssetsignCronTest extends AssetsignTestCase
     /**
      * Tâches planifiées GLPI : le volume traité est celui renvoyé par la logique, et la tâche
      * ne signale une activité (1) que s'il y a eu un envoi. Une seconde exécution immédiate
-     * n'envoie ni alerte d'expiration ni rappel de brouillon en double (une fiche très en retard
-     * peut en revanche rattraper une seconde relance : non vérifié ici).
+     * n'envoie rien en double : ni relance (issue #467), ni alerte d'expiration, ni rappel de
+     * brouillon.
      */
     public function testCronTasksReportTheirVolumeAndDoNotSendTwice(): void
     {
@@ -249,7 +249,7 @@ class AssetsignCronTest extends AssetsignTestCase
         $this->assertSame(1, self::volume($first));
         Assetsign::cronAssetsignDraftReminder(new \CronTask());
 
-        foreach (['cronAssetsignExpiryWarning', 'cronAssetsignDraftReminder'] as $method) {
+        foreach (['cronAssetsignReminders', 'cronAssetsignExpiryWarning', 'cronAssetsignDraftReminder'] as $method) {
             $again = new \CronTask();
             $this->assertSame(0, Assetsign::$method($again), $method . ' : rien de neuf à envoyer.');
             $this->assertSame(0, self::volume($again), $method);
@@ -259,6 +259,61 @@ class AssetsignCronTest extends AssetsignTestCase
     private static function volume(\CronTask $task): int
     {
         return (int) (new \ReflectionProperty(\CronTask::class, 'volume'))->getValue($task);
+    }
+
+    /**
+     * Issue #467 : une fiche en retard sur son calendrier (délais 3,7,7 : relances dues à J+3,
+     * J+10, J+17, J+24...) ne reçoit pas une relance à chaque passage de la tâche pour
+     * « rattraper » : une seule relance, puis la suivante quand le délai de l'étape s'est écoulé
+     * depuis la précédente. Même règle que les relances d'un départ.
+     */
+    public function testLateSheetGetsOneCatchUpReminderThenWaitsTheStepDelay(): void
+    {
+        $entityId = $this->createTestEntity(0, 'PHPUnit Cron Reminder Late');
+        $computer = $this->createTestComputer($entityId, 'PHPUnit PC Cron Reminder Late');
+        $assetsign = Assetsign::createManual('Computer', $computer->getID(), Assetsign::TYPE_DON, 2);
+        $this->backdateSentDate($assetsign, 28);
+
+        $this->assertSame(1, Assetsign::runReminders(), 'Une relance de rattrapage.');
+        $this->assertSame(0, Assetsign::runReminders(), 'Pas de seconde relance au passage suivant.');
+        $this->assertSame(0, Assetsign::runReminders());
+
+        $assetsign->getFromDB($assetsign->getID());
+        $this->assertSame(1, (int) $assetsign->fields['reminder_count']);
+        $this->assertSame(1, Reminder::countForAssetsign($assetsign->getID()));
+        $this->assertNotEmpty($assetsign->fields['date_last_reminder']);
+
+        // Six jours après la relance : le délai de l'étape suivante (7 jours) n'est pas écoulé.
+        $this->backdateLastReminder($assetsign, 6);
+        $this->assertSame(0, Assetsign::runReminders());
+
+        // Sept jours après : relance suivante, une seule.
+        $this->backdateLastReminder($assetsign, 7);
+        $this->assertSame(1, Assetsign::runReminders());
+        $this->assertSame(0, Assetsign::runReminders());
+        $assetsign->getFromDB($assetsign->getID());
+        $this->assertSame(2, (int) $assetsign->fields['reminder_count']);
+    }
+
+    public function testManualReminderAlsoDelaysTheNextAutomaticOne(): void
+    {
+        $entityId = $this->createTestEntity(0, 'PHPUnit Cron Reminder Manual');
+        $computer = $this->createTestComputer($entityId, 'PHPUnit PC Cron Reminder Manual');
+        $assetsign = Assetsign::createManual('Computer', $computer->getID(), Assetsign::TYPE_DON, 2);
+        $this->backdateSentDate($assetsign, 12);
+        $assetsign->getFromDB($assetsign->getID());
+
+        $assetsign->sendReminderNow();
+
+        $this->assertSame(0, Assetsign::runReminders(), 'Relance manuelle à l\'instant : pas de relance automatique dans la foulée.');
+    }
+
+    private function backdateLastReminder(Assetsign $assetsign, int $daysAgo): void
+    {
+        global $DB;
+        $DB->update(Assetsign::getTable(), [
+            'date_last_reminder' => date('Y-m-d H:i:s', time() - $daysAgo * DAY_TIMESTAMP - 60),
+        ], ['id' => $assetsign->getID()]);
     }
 
     private function backdateSentDate(Assetsign $assetsign, int $daysAgo): void

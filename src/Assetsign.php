@@ -4269,6 +4269,7 @@ class Assetsign extends Compat\Base\AssetsignBase
            'date_sent'                  => date('Y-m-d H:i:s'),
            'date_viewed'                => null,
            'reminder_count'             => 0,
+           'date_last_reminder'         => null,
        ]);
 
        // Jeton BENEFICIAIRE invalide (deja utilise pour cette signature) : un
@@ -4386,7 +4387,8 @@ class Assetsign extends Compat\Base\AssetsignBase
 
        $newCount = (int) $this->fields['reminder_count'] + 1;
        Reminder::log($this);
-       $this->update(['id' => $this->getID(), 'reminder_count' => $newCount]);
+       // Issue #467 : date de cette relance, pour ne jamais en envoyer deux rapprochées.
+       $this->update(['id' => $this->getID(), 'reminder_count' => $newCount, 'date_last_reminder' => date('Y-m-d H:i:s')]);
    }
 
     /**
@@ -4467,13 +4469,20 @@ class Assetsign extends Compat\Base\AssetsignBase
              continue;
          }
 
-          $delays = $assetsignConfig->getReminderDelays();
-          $daysSinceSend = self::daysSince($assetsign->fields['date_sent']);
-          $reminderIndex = (int) $assetsign->fields['reminder_count'];
-          $delayIndex = min($reminderIndex, count($delays) - 1);
-          $dueDay = array_sum(array_slice($delays, 0, $reminderIndex + 1, true)) ?: $delays[$delayIndex];
+          // Issue #467 : meme regle que les relances d'un depart. Une fiche en retard sur son
+          // calendrier (tache planifiee arretee, delais raccourcis, maximum releve) recoit une
+          // seule relance de rattrapage, puis attend le delai de l'etape avant la suivante, au
+          // lieu d'une relance a chaque passage de la tache.
+          $lastReminder = $assetsign->fields['date_last_reminder'] ?? null;
+          $due = DepartureLogic::reminderDue(
+              self::daysSince((string) $assetsign->fields['date_sent']),
+              $lastReminder ? self::daysSince((string) $lastReminder) : null,
+              (int) $assetsign->fields['reminder_count'],
+              $assetsignConfig->getReminderDelays(),
+              $max
+          );
 
-         if ($daysSinceSend >= $dueDay) {
+         if ($due) {
              $assetsign->sendReminderNow();
              $count++;
          }
@@ -4781,6 +4790,7 @@ class Assetsign extends Compat\Base\AssetsignBase
                 `paper_scan_users_id` int unsigned NOT NULL DEFAULT 0,
                 `paper_signature_date` date DEFAULT NULL,
                 `reminder_count` int unsigned NOT NULL DEFAULT 0,
+                `date_last_reminder` timestamp NULL DEFAULT NULL,
                 `date_sent` timestamp NULL DEFAULT NULL,
                 `date_viewed` timestamp NULL DEFAULT NULL,
                 `date_signed` timestamp NULL DEFAULT NULL,
@@ -4953,6 +4963,12 @@ class Assetsign extends Compat\Base\AssetsignBase
          }
          // Issue #370 : passation directe, fiche jumelle (restitution du detenteur sortant <->
          // remise a l'entrant). 0 = fiche ordinaire : aucun effet sur les fiches existantes.
+         // Issue #467 : date de la derniere relance (NULL pour les fiches existantes : leur
+         // prochaine relance due part, puis le delai de l'etape s'applique entre deux relances).
+         if (!$DB->fieldExists($table, 'date_last_reminder')) {
+             $migration->addField($table, 'date_last_reminder', 'timestamp', ['null' => true, 'after' => 'reminder_count']);
+             $migration->migrationOneTable($table);
+         }
          if (!$DB->fieldExists($table, 'transfer_peer_id')) {
              $migration->addField($table, 'transfer_peer_id', 'fkey', ['after' => 'plugin_assetsign_departures_id']);
              $migration->migrationOneTable($table);
