@@ -80,9 +80,9 @@ class Attestation extends Compat\Base\AttestationBase
     */
    public function getItems(): array {
        $items = json_decode((string) ($this->fields['items'] ?? ''), true);
-       if (!is_array($items)) {
+      if (!is_array($items)) {
            return [];
-       }
+      }
        // Issue #471 : le libelle de l'instantane est fige dans la langue du lancement de la
        // campagne (souvent le francais) ; il est recalcule depuis l'itemtype, dans la langue de
        // la session (ecran, PDF) ou du destinataire (e-mails).
