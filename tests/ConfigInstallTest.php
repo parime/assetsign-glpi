@@ -17,8 +17,8 @@
 
 namespace GlpiPlugin\Assetsign\Tests;
 
-use GlpiPlugin\Assetsign\Config;
 use Glpi\System\Diagnostic\DatabaseSchemaIntegrityChecker;
+use GlpiPlugin\Assetsign\Config;
 use Migration;
 
 /**
