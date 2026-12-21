@@ -227,6 +227,40 @@ class AssetsignCronTest extends AssetsignTestCase
         $this->assertSame(1, $count, 'La remise legitime doit etre relancee malgre la ligne corrompue dans le meme lot.');
     }
 
+    /**
+     * Tâches planifiées GLPI : le volume traité est celui renvoyé par la logique, et la tâche
+     * ne signale une activité (1) que s'il y a eu un envoi. Une seconde exécution immédiate
+     * n'envoie ni alerte d'expiration ni rappel de brouillon en double (une fiche très en retard
+     * peut en revanche rattraper une seconde relance : non vérifié ici).
+     */
+    public function testCronTasksReportTheirVolumeAndDoNotSendTwice(): void
+    {
+        $entityId = $this->createTestEntity(0, 'PHPUnit Cron Volume');
+        $reminded = Assetsign::createManual('Computer', $this->createTestComputer($entityId, 'PHPUnit PC Cron Volume 1')->getID(), Assetsign::TYPE_DON, 2);
+        $this->backdateSentDate($reminded, 4);
+        $warned = Assetsign::createManual('Computer', $this->createTestComputer($entityId, 'PHPUnit PC Cron Volume 2')->getID(), Assetsign::TYPE_DON, 2);
+        $this->backdateSentDate($warned, 28);
+
+        $first = new \CronTask();
+        $this->assertSame(1, Assetsign::cronAssetsignReminders($first));
+        $this->assertSame(2, self::volume($first), 'Les deux fiches en attente sont relancées.');
+        $first = new \CronTask();
+        $this->assertSame(1, Assetsign::cronAssetsignExpiryWarning($first));
+        $this->assertSame(1, self::volume($first));
+        Assetsign::cronAssetsignDraftReminder(new \CronTask());
+
+        foreach (['cronAssetsignExpiryWarning', 'cronAssetsignDraftReminder'] as $method) {
+            $again = new \CronTask();
+            $this->assertSame(0, Assetsign::$method($again), $method . ' : rien de neuf à envoyer.');
+            $this->assertSame(0, self::volume($again), $method);
+        }
+    }
+
+    private static function volume(\CronTask $task): int
+    {
+        return (int) (new \ReflectionProperty(\CronTask::class, 'volume'))->getValue($task);
+    }
+
     private function backdateSentDate(Assetsign $assetsign, int $daysAgo): void
     {
         $assetsign->update([

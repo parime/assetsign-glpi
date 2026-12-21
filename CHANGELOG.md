@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Tests (#465) : lecture des impacts du plugin Carbon (tables simulées le temps du test),
+  volumes proposés pour une attestation d'effacement, valeurs et onglets de la liste des fiches,
+  colonnes par défaut semées sans écraser une personnalisation, volume des tâches planifiées,
+  action de masse des étiquettes QR, onglets du passeport, repères d'état des lieux modifiés ou
+  supprimés, lancement d'une campagne d'inventaire physique. Aucun changement de comportement.
+
 ## [2.35.0] - 2026-12-20
 
 - Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).
