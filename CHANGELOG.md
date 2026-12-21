@@ -9,14 +9,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- PDF de passation unique (#482) : quand l'ancien détenteur a signé la restitution et le nouveau
-  détenteur la remise, un seul PDF « Passation de matériel » est généré et joint aux deux fiches,
-  au matériel et aux deux personnes. Il liste le matériel transmis, les deux détenteurs et les deux
-  signatures datées (image, mode de signature, témoin, empreinte SHA-256 du PDF signé de chaque
-  fiche), dans la langue du nouveau détenteur. Un bouton « Télécharger le PDF de passation » apparaît
-  dans l'encadré de passation des deux fiches. L'image de la première signature est gardée le temps
-  de la seconde, puis effacée (y compris si la passation est annulée).
-
 - Passation groupée (#380) : tout le matériel d'un détenteur passe à une autre personne en une
   fois, depuis la carte « Passation groupée » de l'onglet AssetSign de l'utilisateur ou le lien de
   la page « Nouvelle attribution ». Un aperçu liste son matériel par entité, coché quand il peut
@@ -27,6 +19,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   restitution pour le détenteur actuel et une remise pour la nouvelle personne par entité, le
   premier ordinateur en matériel principal et le reste en matériel remis avec (une passation par
   matériel si l'entité n'attribue pas le matériel remis avec). L'attribution GLPI ne change
+  qu'après les deux signatures et chaque matériel reçoit son événement de passeport. Le PDF unique
+  réunissant les deux signatures, proposé dans l'issue, n'est pas encore fait.
+- Signalement et Catalogue de services (#479) : un réglage par entité (Configuration du plugin,
+  onglet Général) choisit ce que fait « Signaler un problème » dans « Mon matériel » :
+  - créer directement le ticket, comme avant (par défaut, rien ne change à la mise à jour) ;
+  - désactiver le signalement : boutons masqués et signalement refusé côté serveur, la liste du
+    matériel et les documents restent visibles ;
+  - renvoyer vers l'accueil du Catalogue de services de GLPI ;
+  - renvoyer vers un formulaire du catalogue choisi pour chaque problème (panne, casse, perte,
+    vol). Le matériel est prérempli dans les questions « Élément » du formulaire qui portent sur
+    son type (paramètre d'URL du cœur) ; les autres questions ne peuvent pas être préremplies.
+    Sans formulaire choisi, ou formulaire désactivé : accueil du catalogue.
+  Les sous-entités sans réglage propre reprennent celui de leur entité parente.
+- PDF de passation unique (#482) : quand l'ancien détenteur a signé la restitution et le nouveau
+  détenteur la remise, un seul PDF « Passation de matériel » est généré et joint aux deux fiches,
+  au matériel et aux deux personnes. Il liste le matériel transmis, les deux détenteurs et les deux
+  signatures datées (image, mode de signature, témoin, empreinte SHA-256 du PDF signé de chaque
+  fiche), dans la langue du nouveau détenteur. Un bouton « Télécharger le PDF de passation » apparaît
+  dans l'encadré de passation des deux fiches. L'image de la première signature est gardée le temps
+  de la seconde, puis effacée (y compris si la passation est annulée).
   qu'après les deux signatures et chaque matériel reçoit son événement de passeport.
 
 ## [2.36.2] - 2026-12-21

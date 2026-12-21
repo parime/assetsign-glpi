@@ -77,6 +77,8 @@ final class ConfigTransfer
       'logo_documents_id', 'renewal_last_change',
       // Issue #456 : identifiant d'entité, propre à cette instance.
       'report_ticket_entity',
+      // Issue #479 : identifiants de formulaires du catalogue, propres à cette instance.
+      'report_form_breakdown', 'report_form_damage', 'report_form_loss', 'report_form_theft',
    ];
 
    /** Secrets : jamais exportés, ignorés (et signalés) s'ils figurent dans un fichier importé. */
@@ -217,6 +219,8 @@ final class ConfigTransfer
       'technician_from_item'                 => ['bool'],
       // Issue #322 : attestation d'effacement exigée avant une sortie de matériel.
       'wipe_requirement'                     => ['enum', [0, 1, 2]],
+      // Issue #479 : comportement de « Signaler un problème ».
+      'report_mode'                          => ['enum', [0, 1, 2, 3]],
       'wipe_required_types'                  => ['wipe_types'],
    ];
 
