@@ -8014,38 +8014,14 @@ msgstr[1] "%d accessori risultano non restituiti nel documento."
 msgid "Restitution n° %s signée : utilisateur retiré du matériel"
 msgstr "Restituzione n. %s firmata: utente rimosso dall'apparecchiatura"
 
-#~ msgid "Configuration assetsign & signature"
-#~ msgstr "Configurazione consegna e firma"
-
-#~ msgid "+ Nouveau gabarit"
-#~ msgstr "+ Nuovo modello"
-
-#~ msgid "Gérer les gabarits de ce type"
-#~ msgstr "Gestisci i modelli di questo tipo"
-
-#~ msgid "Accessoires d'attribution"
-#~ msgstr "Accessori di attribuzione"
-
-#~ msgid ""
-#~ "Ce matériel n'a pas d'utilisateur assigné : créez manuellement une fiche "
-#~ "de %s depuis l'onglet \"Assetsigns\" ci-dessous (bénéficiaire interne ou "
-#~ "externe)."
-#~ msgstr ""
-#~ "Questo dispositivo non ha un utente assegnato: creare manualmente una "
-#~ "scheda di %s dalla scheda \"Consegne\" qui sotto (beneficiario interno o "
-#~ "esterno)."
-
-#~ msgid "Fiches de maintenance"
-#~ msgstr "Schede di manutenzione"
-
-#~ msgid "Gabarits d'attribution"
-#~ msgstr "Modelli di attribuzione"
-
-#~ msgid "Points de contrôle de maintenance"
-#~ msgstr "Punti di controllo di manutenzione"
-
-msgid "GLPI refuse cette adresse : son protocole ou son hôte ne figure pas dans la liste des adresses autorisées côté serveur (constante GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php)."
-msgstr "GLPI rifiuta questo indirizzo: il suo protocollo o il suo host non è presente nell'elenco degli indirizzi autorizzati lato server (costante GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php)."
+msgid ""
+"GLPI refuse cette adresse : son protocole ou son hôte ne figure pas dans la "
+"liste des adresses autorisées côté serveur (constante "
+"GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php)."
+msgstr ""
+"GLPI rifiuta questo indirizzo: il suo protocollo o il suo host non è "
+"presente nell'elenco degli indirizzi autorizzati lato server (costante "
+"GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php)."
 
 #: src/MaintenanceChecklistItem.php
 msgid "Nettoyage physique"
@@ -8102,8 +8078,12 @@ msgstr "Entità dei ticket del plugin"
 msgid "Entité d'origine (déclarant ou dossier)"
 msgstr "Entità di origine (dichiarante o pratica)"
 
-msgid "Entité des tickets du plugin refusée : choisissez une entité existante à laquelle vous avez accès. Le réglage précédent est conservé."
-msgstr "Entità dei ticket del plugin rifiutata: scegliete un'entità esistente a cui avete accesso. L'impostazione precedente viene mantenuta."
+msgid ""
+"Entité des tickets du plugin refusée : choisissez une entité existante à "
+"laquelle vous avez accès. Le réglage précédent est conservé."
+msgstr ""
+"Entità dei ticket del plugin rifiutata: scegliete un'entità esistente a cui "
+"avete accesso. L'impostazione precedente viene mantenuta."
 
 #, php-format
 msgid "Personne concernée : %s."
@@ -8113,8 +8093,29 @@ msgstr "Persona interessata: %s."
 msgid "Technicien : %s."
 msgstr "Tecnico: %s."
 
-msgid "Tous les tickets ouverts par AssetSign : signalement depuis « Mon matériel » (panne, casse, perte, vol), arrivée, départ, matériel non rendu, prêt en retard, écart d'attestation, charte non signée. « Entité d'origine » : comme avant, l'entité sélectionnée par le déclarant pour « Mon matériel », l'entité du dossier pour les autres. Une entité précise : tous ces tickets y sont créés, par exemple l'entité du service informatique. Le matériel et les dossiers ne changent pas d'entité. Une personne sans profil sur cette entité n'est pas ajoutée au ticket et ne le voit pas (règle de GLPI) : le ticket indique alors son nom. Pour remettre du matériel depuis un ticket d'arrivée, la personne arrivante doit avoir un profil sur cette entité."
-msgstr "Tutti i ticket aperti da AssetSign: segnalazione da «Le mie attrezzature» (guasto, danno, smarrimento, furto), arrivo, partenza, attrezzatura non restituita, prestito scaduto, discrepanza di attestazione, regolamento non firmato. «Entità di origine»: come prima, l'entità selezionata dal dichiarante per «Le mie attrezzature», l'entità della pratica per gli altri. Un'entità precisa: tutti questi ticket vi vengono creati, ad esempio l'entità del servizio informatico. Le attrezzature e le pratiche non cambiano entità. Una persona senza profilo su questa entità non viene aggiunta al ticket e non lo vede (regola di GLPI): il ticket indica allora il suo nome. Per consegnare attrezzature da un ticket di arrivo, la persona in arrivo deve avere un profilo su questa entità."
+msgid ""
+"Tous les tickets ouverts par AssetSign : signalement depuis « Mon matériel » "
+"(panne, casse, perte, vol), arrivée, départ, matériel non rendu, prêt en "
+"retard, écart d'attestation, charte non signée. « Entité d'origine » : comme "
+"avant, l'entité sélectionnée par le déclarant pour « Mon matériel », "
+"l'entité du dossier pour les autres. Une entité précise : tous ces tickets y "
+"sont créés, par exemple l'entité du service informatique. Le matériel et les "
+"dossiers ne changent pas d'entité. Une personne sans profil sur cette entité "
+"n'est pas ajoutée au ticket et ne le voit pas (règle de GLPI) : le ticket "
+"indique alors son nom. Pour remettre du matériel depuis un ticket d'arrivée, "
+"la personne arrivante doit avoir un profil sur cette entité."
+msgstr ""
+"Tutti i ticket aperti da AssetSign: segnalazione da «Le mie attrezzature» "
+"(guasto, danno, smarrimento, furto), arrivo, partenza, attrezzatura non "
+"restituita, prestito scaduto, discrepanza di attestazione, regolamento non "
+"firmato. «Entità di origine»: come prima, l'entità selezionata dal "
+"dichiarante per «Le mie attrezzature», l'entità della pratica per gli altri. "
+"Un'entità precisa: tutti questi ticket vi vengono creati, ad esempio "
+"l'entità del servizio informatico. Le attrezzature e le pratiche non "
+"cambiano entità. Una persona senza profilo su questa entità non viene "
+"aggiunta al ticket e non lo vede (regola di GLPI): il ticket indica allora "
+"il suo nome. Per consegnare attrezzature da un ticket di arrivo, la persona "
+"in arrivo deve avere un profilo su questa entità."
 
 #: src/SampleNames.php
 msgid "Chargeur"
@@ -8163,13 +8164,243 @@ msgstr "Esempi forniti in un'altra lingua"
 
 #: templates/config_form.html.twig
 #, php-format
-msgid "%1$d accessoire(s) ou kit d'exemple portent encore le nom créé à l'installation. Vous pouvez les renommer dans la langue par défaut de GLPI (%2$s). Les noms que vous avez modifiés ne sont pas touchés."
-msgstr "%1$d accessorio/i o kit di esempio hanno ancora il nome creato all'installazione. Può rinominarli nella lingua predefinita di GLPI (%2$s). I nomi modificati da voi non vengono toccati."
+msgid ""
+"%1$d accessoire(s) ou kit d'exemple portent encore le nom créé à "
+"l'installation. Vous pouvez les renommer dans la langue par défaut de GLPI "
+"(%2$s). Les noms que vous avez modifiés ne sont pas touchés."
+msgstr ""
+"%1$d accessorio/i o kit di esempio hanno ancora il nome creato "
+"all'installazione. Può rinominarli nella lingua predefinita di GLPI (%2$s). "
+"I nomi modificati da voi non vengono toccati."
 
 #: templates/config_form.html.twig
 msgid "Renommer ces accessoires et ce kit dans la langue par défaut de GLPI ?"
-msgstr "Rinominare questi accessori e questo kit nella lingua predefinita di GLPI?"
+msgstr ""
+"Rinominare questi accessori e questo kit nella lingua predefinita di GLPI?"
 
 #: templates/config_form.html.twig
 msgid "Renommer dans la langue par défaut"
 msgstr "Rinomina nella lingua predefinita"
+
+msgid "Continuer vers le formulaire"
+msgstr "Continua al modulo"
+
+msgid "Créer directement un ticket (fonctionnement actuel)"
+msgstr "Creare direttamente un ticket (funzionamento attuale)"
+
+msgid "Désactiver le signalement"
+msgstr "Disattivare la segnalazione"
+
+msgid "Formulaire du catalogue pour chaque problème"
+msgstr "Modulo del catalogo per ogni problema"
+
+msgid ""
+"Le matériel qui vous est confié et les documents que vous avez signés. Un "
+"problème (panne, casse, perte, vol) ? « Signaler un problème » vous mène au "
+"Catalogue de services, où vous faites votre demande."
+msgstr ""
+"Il materiale che le è affidato e i documenti che ha firmato. Un problema "
+"(guasto, rottura, smarrimento, furto)? «Segnala un problema» la porta al "
+"Catalogo dei servizi, dove fa la sua richiesta."
+
+msgid ""
+"Le matériel qui vous est confié et les documents que vous avez signés. Un "
+"problème avec un matériel ? Contactez le service informatique."
+msgstr ""
+"Il materiale che le è affidato e i documenti che ha firmato. Un problema con "
+"un dispositivo? Contatti il servizio informatico."
+
+msgid ""
+"Le signalement depuis « Mon matériel » est désactivé : contactez le service "
+"informatique."
+msgstr ""
+"La segnalazione da «Il mio materiale» è disattivata: contatti il servizio "
+"informatico."
+
+msgid ""
+"Quand le Catalogue de services de GLPI est le point d'entrée des demandes, "
+"renvoyez-y les signalements : ses formulaires appliquent vos règles de "
+"qualification et d'attribution. « Désactiver » masque les boutons et refuse "
+"tout signalement, la liste du matériel et les documents restent visibles. "
+"Réglage de cette entité, repris par ses sous-entités sans réglage propre."
+msgstr ""
+"Quando il Catalogo dei servizi di GLPI è il punto di ingresso delle "
+"richieste, rinvii lì le segnalazioni: i suoi moduli applicano le sue regole "
+"di qualificazione e assegnazione. «Disattivare» nasconde i pulsanti e "
+"rifiuta ogni segnalazione; l'elenco del materiale e i documenti restano "
+"visibili. Impostazione di questa entità, ripresa dalle sotto-entità senza "
+"impostazione propria."
+
+msgid "Renvoyer vers l'accueil du Catalogue de services"
+msgstr "Reindirizzare alla pagina iniziale del Catalogo dei servizi"
+
+msgid "Renvoyer vers un formulaire du Catalogue de services selon le problème"
+msgstr "Reindirizzare a un modulo del Catalogo dei servizi in base al problema"
+
+msgid ""
+"Utilisé avec le dernier mode. Le matériel concerné est prérempli dans les "
+"questions de type « Élément » du formulaire qui portent sur le même type de "
+"matériel (ordinateur, écran...). Les autres questions ne peuvent pas être "
+"préremplies par GLPI. Sans formulaire choisi pour un problème, ou si le "
+"formulaire est désactivé, l'utilisateur arrive sur l'accueil du catalogue."
+msgstr ""
+"Usato con l'ultima modalità. Il materiale interessato è precompilato nelle "
+"domande di tipo «Elemento» del modulo che riguardano lo stesso tipo di "
+"materiale (computer, monitor...). Le altre domande non possono essere "
+"precompilate da GLPI. Senza modulo scelto per un problema, o se il modulo è "
+"disattivato, l'utente arriva alla pagina iniziale del catalogo."
+
+msgid ""
+"Vous allez être dirigé vers le formulaire du Catalogue de services prévu "
+"pour ce problème."
+msgstr ""
+"Sarà indirizzato al modulo del Catalogo dei servizi previsto per questo "
+"problema."
+
+msgid "« Signaler un problème » dans « Mon matériel »"
+msgstr "«Segnala un problema» in «Il mio materiale»"
+
+msgid "Passation groupée"
+msgstr "Passaggio di consegne cumulativo"
+
+msgid ""
+"Transférez tout le matériel d'une personne à une autre en une fois. Le "
+"détenteur actuel signe une restitution, la nouvelle personne signe une "
+"remise ; le matériel reste attribué au détenteur actuel dans GLPI jusqu'à ce "
+"que les deux fiches soient signées."
+msgstr ""
+"Trasferisci in una sola volta tutta l'attrezzatura di una persona a "
+"un'altra. L'attuale detentore firma una restituzione, la nuova persona firma "
+"una consegna; l'attrezzatura resta assegnata all'attuale detentore in GLPI "
+"finché entrambe le schede non sono firmate."
+
+msgid "1. Choisir les personnes"
+msgstr "1. Scegli le persone"
+
+msgid "Afficher le matériel"
+msgstr "Mostra l'attrezzatura"
+
+msgid "2. Vérifier le matériel à transférer"
+msgstr "2. Verifica l'attrezzatura da trasferire"
+
+#, php-format
+msgid "Matériel de %1$s qui passera à %2$s."
+msgstr "Attrezzatura di %1$s che passerà a %2$s."
+
+#, php-format
+msgid "%d matériel hors de votre périmètre n'est pas listé."
+msgid_plural "%d matériels hors de votre périmètre ne sont pas listés."
+msgstr[0] "%d dispositivo fuori dal tuo ambito non è elencato."
+msgstr[1] "%d dispositivi fuori dal tuo ambito non sono elencati."
+
+msgid "Aucun matériel à transférer pour cette personne."
+msgstr "Nessuna attrezzatura da trasferire per questa persona."
+
+msgid "Transférable"
+msgstr "Trasferibile"
+
+msgid ""
+"Le matériel est regroupé sur une restitution et une remise par entité quand "
+"c'est possible ; le matériel décoché reste à son détenteur actuel."
+msgstr ""
+"L'attrezzatura è raggruppata in una restituzione e una consegna per entità "
+"quando possibile; l'attrezzatura non selezionata resta all'attuale detentore."
+
+msgid "Préparer la passation groupée"
+msgstr "Prepara il passaggio di consegne cumulativo"
+
+msgid "Aucun matériel de cette personne ne peut être transféré pour le moment."
+msgstr ""
+"Al momento nessuna attrezzatura di questa persona può essere trasferita."
+
+msgid ""
+"Transférer tout le matériel d'une personne à une autre (passation groupée)"
+msgstr ""
+"Trasferisci tutta l'attrezzatura di una persona a un'altra (passaggio di "
+"consegne cumulativo)"
+
+#, php-format
+msgid ""
+"Passation groupée préparée : %1$d matériel(s), %2$d restitution(s) et %2$d "
+"remise(s) envoyées pour signature. L'attribution dans GLPI changera après "
+"les deux signatures."
+msgstr ""
+"Passaggio di consegne cumulativo preparato: %1$d dispositivo/i, %2$d "
+"restituzione/i e %2$d consegna/e inviate per la firma. L'assegnazione in "
+"GLPI cambierà dopo le due firme."
+
+msgid ""
+"Transférer tout son matériel à une autre personne : une restitution et une "
+"remise à signer, l'attribution change après les deux signatures."
+msgstr ""
+"Trasferisci tutta la sua attrezzatura a un'altra persona: una restituzione e "
+"una consegna da firmare, l'assegnazione cambia dopo le due firme."
+
+msgid "Préparer une passation groupée"
+msgstr "Prepara un passaggio di consegne cumulativo"
+
+msgid ""
+"Le matériel remis avec n'est pas attribué automatiquement dans cette "
+"entité : passation groupée impossible."
+msgstr ""
+"L'attrezzatura consegnata insieme non viene assegnata automaticamente in "
+"questa entità: passaggio di consegne cumulativo impossibile."
+
+msgid ""
+"Un matériel choisi ne peut plus être transféré (il a changé entre-temps). "
+"Vérifiez de nouveau l'aperçu."
+msgstr ""
+"Un dispositivo scelto non può più essere trasferito (è cambiato nel "
+"frattempo). Verifica di nuovo l'anteprima."
+
+msgid "Ce type de matériel n'est pas géré par AssetSign dans son entité."
+msgstr ""
+"Questo tipo di attrezzatura non è gestito da AssetSign nella sua entità."
+
+msgid "Passation désactivée dans la configuration de l'entité."
+msgstr "Passaggio di consegne disattivato nella configurazione dell'entità."
+
+msgid ""
+"Une fiche est déjà en cours pour ce matériel : terminez-la ou annulez-la "
+"d'abord."
+msgstr ""
+"Per questo dispositivo è già in corso una scheda: completala o annullala "
+"prima."
+
+msgid "Attestation d'effacement des données exigée avant la réattribution."
+msgstr ""
+"È richiesto un attestato di cancellazione dei dati prima della "
+"riassegnazione."
+
+msgid "Cochez au moins un matériel à transférer."
+msgstr "Seleziona almeno un dispositivo da trasferire."
+
+#~ msgid "Configuration assetsign & signature"
+#~ msgstr "Configurazione consegna e firma"
+
+#~ msgid "+ Nouveau gabarit"
+#~ msgstr "+ Nuovo modello"
+
+#~ msgid "Gérer les gabarits de ce type"
+#~ msgstr "Gestisci i modelli di questo tipo"
+
+#~ msgid "Accessoires d'attribution"
+#~ msgstr "Accessori di attribuzione"
+
+#~ msgid ""
+#~ "Ce matériel n'a pas d'utilisateur assigné : créez manuellement une fiche "
+#~ "de %s depuis l'onglet \"Assetsigns\" ci-dessous (bénéficiaire interne ou "
+#~ "externe)."
+#~ msgstr ""
+#~ "Questo dispositivo non ha un utente assegnato: creare manualmente una "
+#~ "scheda di %s dalla scheda \"Consegne\" qui sotto (beneficiario interno o "
+#~ "esterno)."
+
+#~ msgid "Fiches de maintenance"
+#~ msgstr "Schede di manutenzione"
+
+#~ msgid "Gabarits d'attribution"
+#~ msgstr "Modelli di attribuzione"
+
+#~ msgid "Points de contrôle de maintenance"
+#~ msgstr "Punti di controllo di manutenzione"

@@ -31,6 +31,7 @@ use GlpiPlugin\Assetsign\Assetsign;
 use GlpiPlugin\Assetsign\MenuSection;
 use GlpiPlugin\Assetsign\MyEquipment;
 use GlpiPlugin\Assetsign\PendingSignatures;
+use GlpiPlugin\Assetsign\ReportRouting;
 
 global $CFG_GLPI;
 
@@ -47,8 +48,22 @@ if (isset($_GET['pdf'])) {
 }
 
 // Issue #194 : signaler un probleme sur son materiel = un ticket lie au materiel.
+// Issue #479 : comportement réglé par entité (ticket direct, désactivé, Catalogue de services).
+$reportEntity = (int) Session::getActiveEntity();
+$reportMode = ReportRouting::modeForEntity($reportEntity);
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['report_problem'])) {
    try {
+      if ($reportMode === ReportRouting::MODE_DISABLED) {
+          throw new \RuntimeException(__('Le signalement depuis « Mon matériel » est désactivé : contactez le service informatique.', 'assetsign'));
+      }
+      if ($reportMode !== ReportRouting::MODE_TICKET) {
+          Html::redirect(MyEquipment::reportRedirectUrl(
+              $usersId,
+              (string) ($_POST['item'] ?? ''),
+              (string) ($_POST['problem'] ?? ''),
+              $reportEntity
+          ));
+      }
        $ticketsId = MyEquipment::reportProblem(
            $usersId,
            (string) ($_POST['item'] ?? ''),
@@ -144,7 +159,12 @@ TemplateRenderer::getInstance()->display('@assetsign/my_signatures.html.twig', [
     // Issue #194
     'equipment'     => MyEquipment::forUser($usersId),
     'problem_types' => MyEquipment::getProblemTypes(),
-    'can_report'    => Session::haveRight(Ticket::$rightname, CREATE),
+    'can_report'    => match ($reportMode) {
+        ReportRouting::MODE_DISABLED => false,
+        ReportRouting::MODE_TICKET   => Session::haveRight(Ticket::$rightname, CREATE),
+        default                      => true,
+    },
+    'report_mode'   => $reportMode,
     'action'     => $selfUrl,
     'csrf_token' => Session::getNewCSRFToken(),
 ]);

@@ -211,5 +211,19 @@ fi
 # pour le technicien limite, la CI verifie en base que la valeur de A n'a pas change (snapshot).
 expect "front/config.php : tickets de signalement de A vers B" 302 "$(post config.php "update=1&entities_id=$(id a)&enable_qr_label=1&enable_passport=1&report_ticket_entity=$(id b)")"
 
+# Issue #380 : passation groupee (page reservee au droit de modification AssetSign). Ajoutee a la
+# fin pour ne pas decaler les lignes citees dans .glpi-security-exceptions.
+expect "front/bulktransfer.php : la page s'affiche"            200   "$(code "$P/bulktransfer.php")"
+bulk_url="$P/bulktransfer.php?from=$(id partant_B)&to=$(id partant_A)"
+expect "front/bulktransfer.php : apercu du materiel d'une personne de B" 200 "$(code "$bulk_url")"
+shows  "front/bulktransfer.php : PC de B jamais propose" "value=\"Computer:$(id computer_B)\"" non "$(page "$bulk_url")"
+# Envoi sans jeton CSRF : refuse par GLPI avant le plugin, pour tous les profils.
+expect "front/bulktransfer.php : envoi sans jeton CSRF"         403   "$(code -d "create_bulk_transfer=1&from=$(id partant_B)&to=$(id partant_A)&items[]=Computer:$(id computer_B)" "$P/bulktransfer.php")"
+# PC de B (autre entite, autre detenteur) : refuse, retour a l'apercu ; aucune fiche creee pour le
+# PC de B (verifie en base par la CI, instantane setup.php snapshot).
+expect "front/bulktransfer.php : passation groupee d'un PC de B" 302 "$(post bulktransfer.php "create_bulk_transfer=1&from=$(id partant_B)&to=$(id partant_A)&items[]=Computer:$(id computer_B)")"
+# PC de A dont la personne choisie n'est pas detentrice : refuse de la meme facon.
+expect "front/bulktransfer.php : PC d'un autre detenteur"       302   "$(post bulktransfer.php "create_bulk_transfer=1&from=$(id partant_A)&to=$(id technician)&items[]=Computer:$(id computer_A)")"
+
 rm -f "$JAR"
 exit $FAIL

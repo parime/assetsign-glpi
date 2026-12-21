@@ -17,6 +17,8 @@
 {% set equipment = equipment|default([]) %}
 {% set problem_types = problem_types|default({}) %}
 {% set can_report = can_report|default(false) %}
+{# Issue #479 : 0 ticket direct, 1 désactivé, 2 accueil du catalogue, 3 formulaire par problème (ReportRouting). #}
+{% set report_mode = report_mode|default(0) %}
 <div class="card mt-3 assetsign-my-equipment">
   <div class="card-header">
     <h3 class="card-title">
@@ -35,7 +37,13 @@
     </div>
   {% else %}
     <div class="card-body pb-0">
-      <p class="text-muted">{{ __('Le matériel qui vous est confié et les documents que vous avez signés. Un problème (panne, casse, perte, vol) ? Signalez-le ici : le service informatique reçoit un ticket avec le matériel concerné.', 'assetsign') }}</p>
+      {% if report_mode == 1 %}
+        <p class="text-muted">{{ __('Le matériel qui vous est confié et les documents que vous avez signés. Un problème avec un matériel ? Contactez le service informatique.', 'assetsign') }}</p>
+      {% elseif report_mode >= 2 %}
+        <p class="text-muted">{{ __('Le matériel qui vous est confié et les documents que vous avez signés. Un problème (panne, casse, perte, vol) ? « Signaler un problème » vous mène au Catalogue de services, où vous faites votre demande.', 'assetsign') }}</p>
+      {% else %}
+        <p class="text-muted">{{ __('Le matériel qui vous est confié et les documents que vous avez signés. Un problème (panne, casse, perte, vol) ? Signalez-le ici : le service informatique reçoit un ticket avec le matériel concerné.', 'assetsign') }}</p>
+      {% endif %}
     </div>
     <div class="list-group list-group-flush">
       {% for e in equipment %}
@@ -59,14 +67,23 @@
                   {% endif %}
                 </a>
               {% endfor %}
-              {% if can_report %}
+              {% if can_report and report_mode == 2 %}
+                {# Accueil du catalogue : le serveur vérifie le réglage puis redirige. #}
+                <form method="post" action="{{ action }}" class="d-inline">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+                  <input type="hidden" name="item" value="{{ e.key }}">
+                  <button type="submit" name="report_problem" value="1" class="btn btn-sm btn-outline-warning">
+                    <i class="ti ti-alert-triangle me-1"></i>{{ __('Signaler un problème', 'assetsign') }}
+                  </button>
+                </form>
+              {% elseif can_report %}
                 <button class="btn btn-sm btn-outline-warning" type="button" data-bs-toggle="collapse" data-bs-target="#{{ collapse_id }}" aria-expanded="false" aria-controls="{{ collapse_id }}">
                   <i class="ti ti-alert-triangle me-1"></i>{{ __('Signaler un problème', 'assetsign') }}
                 </button>
               {% endif %}
             </div>
           </div>
-          {% if can_report %}
+          {% if can_report and report_mode != 2 %}
             <div class="collapse mt-3" id="{{ collapse_id }}">
               <form method="post" action="{{ action }}" class="border rounded p-3 bg-light">
                 <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
@@ -78,9 +95,14 @@
                     <label class="btn btn-outline-secondary" for="{{ collapse_id }}-{{ value }}"><i class="ti {{ problem_icons[value]|default('ti-alert-circle') }} me-1"></i>{{ label }}</label>
                   {% endfor %}
                 </div>
+                {% if report_mode == 3 %}
+                  <p class="text-muted small mb-3">{{ __('Vous allez être dirigé vers le formulaire du Catalogue de services prévu pour ce problème.', 'assetsign') }}</p>
+                  <button type="submit" name="report_problem" value="1" class="btn btn-warning"><i class="ti ti-arrow-right me-1"></i>{{ __('Continuer vers le formulaire', 'assetsign') }}</button>
+                {% else %}
                 <label class="form-label" for="{{ collapse_id }}-description">{{ __('Décrivez ce qui se passe (facultatif)', 'assetsign') }}</label>
                 <textarea class="form-control mb-3" name="description" id="{{ collapse_id }}-description" rows="3" placeholder="{{ __('Ex. : l\'écran ne s\'allume plus depuis ce matin.', 'assetsign') }}"></textarea>
                 <button type="submit" name="report_problem" value="1" class="btn btn-warning"><i class="ti ti-send me-1"></i>{{ __('Envoyer le signalement', 'assetsign') }}</button>
+                {% endif %}
               </form>
             </div>
           {% endif %}

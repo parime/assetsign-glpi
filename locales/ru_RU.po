@@ -9389,8 +9389,14 @@ msgstr[2] "%d аксессуаров отмечены в документе ка
 msgid "Restitution n° %s signée : utilisateur retiré du matériel"
 msgstr "Возврат № %s подписан: пользователь откреплён от оборудования"
 
-msgid "GLPI refuse cette adresse : son protocole ou son hôte ne figure pas dans la liste des adresses autorisées côté serveur (constante GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php)."
-msgstr "GLPI отклоняет этот адрес: его протокол или хост отсутствует в списке адресов, разрешённых на стороне сервера (константа GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php)."
+msgid ""
+"GLPI refuse cette adresse : son protocole ou son hôte ne figure pas dans la "
+"liste des adresses autorisées côté serveur (constante "
+"GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php)."
+msgstr ""
+"GLPI отклоняет этот адрес: его протокол или хост отсутствует в списке "
+"адресов, разрешённых на стороне сервера (константа "
+"GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php)."
 
 #: src/MaintenanceChecklistItem.php
 msgid "Nettoyage physique"
@@ -9447,8 +9453,12 @@ msgstr "Организация заявок плагина"
 msgid "Entité d'origine (déclarant ou dossier)"
 msgstr "Исходная организация (заявитель или дело)"
 
-msgid "Entité des tickets du plugin refusée : choisissez une entité existante à laquelle vous avez accès. Le réglage précédent est conservé."
-msgstr "Организация заявок плагина отклонена: выберите существующую организацию, к которой у вас есть доступ. Прежняя настройка сохранена."
+msgid ""
+"Entité des tickets du plugin refusée : choisissez une entité existante à "
+"laquelle vous avez accès. Le réglage précédent est conservé."
+msgstr ""
+"Организация заявок плагина отклонена: выберите существующую организацию, к "
+"которой у вас есть доступ. Прежняя настройка сохранена."
 
 #, php-format
 msgid "Personne concernée : %s."
@@ -9458,8 +9468,137 @@ msgstr "Затронутое лицо: %s."
 msgid "Technicien : %s."
 msgstr "Техник: %s."
 
-msgid "Tous les tickets ouverts par AssetSign : signalement depuis « Mon matériel » (panne, casse, perte, vol), arrivée, départ, matériel non rendu, prêt en retard, écart d'attestation, charte non signée. « Entité d'origine » : comme avant, l'entité sélectionnée par le déclarant pour « Mon matériel », l'entité du dossier pour les autres. Une entité précise : tous ces tickets y sont créés, par exemple l'entité du service informatique. Le matériel et les dossiers ne changent pas d'entité. Une personne sans profil sur cette entité n'est pas ajoutée au ticket et ne le voit pas (règle de GLPI) : le ticket indique alors son nom. Pour remettre du matériel depuis un ticket d'arrivée, la personne arrivante doit avoir un profil sur cette entité."
-msgstr "Все заявки, открываемые AssetSign: сообщение из «Моё оборудование» (неисправность, повреждение, потеря, кража), приход, уход, невозвращённое оборудование, просроченная выдача, расхождение при подтверждении, неподписанные правила. «Исходная организация»: как раньше, организация, выбранная заявителем, для «Моё оборудование», организация дела для остальных. Конкретная организация: все эти заявки создаются в ней, например в организации ИТ-отдела. Оборудование и дела не меняют организацию. Лицо без профиля в этой организации не добавляется в заявку и не видит её (правило GLPI): тогда в заявке указывается его имя. Чтобы выдать оборудование из заявки о приходе, новому сотруднику нужен профиль в этой организации."
+msgid ""
+"Tous les tickets ouverts par AssetSign : signalement depuis « Mon matériel » "
+"(panne, casse, perte, vol), arrivée, départ, matériel non rendu, prêt en "
+"retard, écart d'attestation, charte non signée. « Entité d'origine » : comme "
+"avant, l'entité sélectionnée par le déclarant pour « Mon matériel », "
+"l'entité du dossier pour les autres. Une entité précise : tous ces tickets y "
+"sont créés, par exemple l'entité du service informatique. Le matériel et les "
+"dossiers ne changent pas d'entité. Une personne sans profil sur cette entité "
+"n'est pas ajoutée au ticket et ne le voit pas (règle de GLPI) : le ticket "
+"indique alors son nom. Pour remettre du matériel depuis un ticket d'arrivée, "
+"la personne arrivante doit avoir un profil sur cette entité."
+msgstr ""
+"Все заявки, открываемые AssetSign: сообщение из «Моё оборудование» "
+"(неисправность, повреждение, потеря, кража), приход, уход, невозвращённое "
+"оборудование, просроченная выдача, расхождение при подтверждении, "
+"неподписанные правила. «Исходная организация»: как раньше, организация, "
+"выбранная заявителем, для «Моё оборудование», организация дела для "
+"остальных. Конкретная организация: все эти заявки создаются в ней, например "
+"в организации ИТ-отдела. Оборудование и дела не меняют организацию. Лицо без "
+"профиля в этой организации не добавляется в заявку и не видит её (правило "
+"GLPI): тогда в заявке указывается его имя. Чтобы выдать оборудование из "
+"заявки о приходе, новому сотруднику нужен профиль в этой организации."
+
+msgid "Passation groupée"
+msgstr "Групповая передача"
+
+msgid ""
+"Transférez tout le matériel d'une personne à une autre en une fois. Le "
+"détenteur actuel signe une restitution, la nouvelle personne signe une "
+"remise ; le matériel reste attribué au détenteur actuel dans GLPI jusqu'à ce "
+"que les deux fiches soient signées."
+msgstr ""
+"Передайте всё оборудование одного человека другому за один раз. Текущий "
+"владелец подписывает возврат, а новый подписывает выдачу; в GLPI "
+"оборудование остаётся за текущим владельцем, пока не подписаны обе формы."
+
+msgid "1. Choisir les personnes"
+msgstr "1. Выберите людей"
+
+msgid "Afficher le matériel"
+msgstr "Показать оборудование"
+
+msgid "2. Vérifier le matériel à transférer"
+msgstr "2. Проверьте передаваемое оборудование"
+
+#, php-format
+msgid "Matériel de %1$s qui passera à %2$s."
+msgstr "Оборудование %1$s, которое перейдёт к %2$s."
+
+#, php-format
+msgid "%d matériel hors de votre périmètre n'est pas listé."
+msgid_plural "%d matériels hors de votre périmètre ne sont pas listés."
+msgstr[0] "%d единица оборудования вне вашей области не показана."
+msgstr[1] "%d единицы оборудования вне вашей области не показаны."
+msgstr[2] "%d единиц оборудования вне вашей области не показано."
+
+msgid "Aucun matériel à transférer pour cette personne."
+msgstr "У этого человека нет оборудования для передачи."
+
+msgid "Transférable"
+msgstr "Можно передать"
+
+msgid ""
+"Le matériel est regroupé sur une restitution et une remise par entité quand "
+"c'est possible ; le matériel décoché reste à son détenteur actuel."
+msgstr ""
+"Оборудование по возможности объединяется в один возврат и одну выдачу на "
+"организацию; оборудование без отметки остаётся у текущего владельца."
+
+msgid "Préparer la passation groupée"
+msgstr "Подготовить групповую передачу"
+
+msgid "Aucun matériel de cette personne ne peut être transféré pour le moment."
+msgstr "Сейчас нельзя передать ни одной единицы оборудования этого человека."
+
+msgid ""
+"Transférer tout le matériel d'une personne à une autre (passation groupée)"
+msgstr "Передать всё оборудование одного человека другому (групповая передача)"
+
+#, php-format
+msgid ""
+"Passation groupée préparée : %1$d matériel(s), %2$d restitution(s) et %2$d "
+"remise(s) envoyées pour signature. L'attribution dans GLPI changera après "
+"les deux signatures."
+msgstr ""
+"Групповая передача подготовлена: оборудование: %1$d, возвраты: %2$d, выдачи: "
+"%2$d; всё отправлено на подпись. Назначение в GLPI изменится после обеих "
+"подписей."
+
+msgid ""
+"Transférer tout son matériel à une autre personne : une restitution et une "
+"remise à signer, l'attribution change après les deux signatures."
+msgstr ""
+"Передать всё его оборудование другому человеку: один возврат и одна выдача "
+"на подпись, назначение меняется после обеих подписей."
+
+msgid "Préparer une passation groupée"
+msgstr "Подготовить групповую передачу"
+
+msgid ""
+"Le matériel remis avec n'est pas attribué automatiquement dans cette "
+"entité : passation groupée impossible."
+msgstr ""
+"В этой организации оборудование, выдаваемое вместе с основным, не "
+"назначается автоматически: групповая передача невозможна."
+
+msgid ""
+"Un matériel choisi ne peut plus être transféré (il a changé entre-temps). "
+"Vérifiez de nouveau l'aperçu."
+msgstr ""
+"Выбранное оборудование больше нельзя передать (оно изменилось). Проверьте "
+"предпросмотр ещё раз."
+
+msgid "Ce type de matériel n'est pas géré par AssetSign dans son entité."
+msgstr "Этот тип оборудования не управляется AssetSign в его организации."
+
+msgid "Passation désactivée dans la configuration de l'entité."
+msgstr "Передача отключена в настройках организации."
+
+msgid ""
+"Une fiche est déjà en cours pour ce matériel : terminez-la ou annulez-la "
+"d'abord."
+msgstr ""
+"Для этого оборудования уже есть незавершённая форма: сначала завершите или "
+"отмените её."
+
+msgid "Attestation d'effacement des données exigée avant la réattribution."
+msgstr "Перед переназначением требуется акт об удалении данных."
+
+msgid "Cochez au moins un matériel à transférer."
+msgstr "Отметьте хотя бы одну единицу оборудования для передачи."
 
 #: src/SampleNames.php
 msgid "Chargeur"
@@ -9508,13 +9647,59 @@ msgstr "Примеры поставлены на другом языке"
 
 #: templates/config_form.html.twig
 #, php-format
-msgid "%1$d accessoire(s) ou kit d'exemple portent encore le nom créé à l'installation. Vous pouvez les renommer dans la langue par défaut de GLPI (%2$s). Les noms que vous avez modifiés ne sont pas touchés."
-msgstr "%1$d примеров аксессуаров или комплектов всё ещё носят название, созданное при установке. Их можно переименовать на языке GLPI по умолчанию (%2$s). Изменённые вами названия не затрагиваются."
+msgid ""
+"%1$d accessoire(s) ou kit d'exemple portent encore le nom créé à "
+"l'installation. Vous pouvez les renommer dans la langue par défaut de GLPI "
+"(%2$s). Les noms que vous avez modifiés ne sont pas touchés."
+msgstr ""
+"%1$d примеров аксессуаров или комплектов всё ещё носят название, созданное "
+"при установке. Их можно переименовать на языке GLPI по умолчанию (%2$s). "
+"Изменённые вами названия не затрагиваются."
 
 #: templates/config_form.html.twig
 msgid "Renommer ces accessoires et ce kit dans la langue par défaut de GLPI ?"
-msgstr "Переименовать эти аксессуары и этот комплект на языке GLPI по умолчанию?"
+msgstr ""
+"Переименовать эти аксессуары и этот комплект на языке GLPI по умолчанию?"
 
 #: templates/config_form.html.twig
 msgid "Renommer dans la langue par défaut"
 msgstr "Переименовать на языке по умолчанию"
+
+msgid "Continuer vers le formulaire"
+msgstr "Перейти к форме"
+
+msgid "Créer directement un ticket (fonctionnement actuel)"
+msgstr "Создавать заявку напрямую (текущее поведение)"
+
+msgid "Désactiver le signalement"
+msgstr "Отключить сообщения о проблемах"
+
+msgid "Formulaire du catalogue pour chaque problème"
+msgstr "Форма каталога для каждой проблемы"
+
+msgid "Le matériel qui vous est confié et les documents que vous avez signés. Un problème (panne, casse, perte, vol) ? « Signaler un problème » vous mène au Catalogue de services, où vous faites votre demande."
+msgstr "Оборудование, доверенное вам, и подписанные вами документы. Проблема (неисправность, поломка, утеря, кража)? «Сообщить о проблеме» ведёт в каталог услуг, где вы оформляете запрос."
+
+msgid "Le matériel qui vous est confié et les documents que vous avez signés. Un problème avec un matériel ? Contactez le service informatique."
+msgstr "Оборудование, доверенное вам, и подписанные вами документы. Проблема с оборудованием? Обратитесь в ИТ-отдел."
+
+msgid "Le signalement depuis « Mon matériel » est désactivé : contactez le service informatique."
+msgstr "Сообщения из раздела «Моё оборудование» отключены: обратитесь в ИТ-отдел."
+
+msgid "Quand le Catalogue de services de GLPI est le point d'entrée des demandes, renvoyez-y les signalements : ses formulaires appliquent vos règles de qualification et d'attribution. « Désactiver » masque les boutons et refuse tout signalement, la liste du matériel et les documents restent visibles. Réglage de cette entité, repris par ses sous-entités sans réglage propre."
+msgstr "Когда каталог услуг GLPI является точкой входа для запросов, направляйте туда сообщения: его формы применяют ваши правила квалификации и назначения. «Отключить» скрывает кнопки и отклоняет любые сообщения; список оборудования и документы остаются видимыми. Настройка этой организации, наследуемая дочерними организациями без собственной настройки."
+
+msgid "Renvoyer vers l'accueil du Catalogue de services"
+msgstr "Перенаправлять на главную страницу каталога услуг"
+
+msgid "Renvoyer vers un formulaire du Catalogue de services selon le problème"
+msgstr "Перенаправлять на форму каталога услуг в зависимости от проблемы"
+
+msgid "Utilisé avec le dernier mode. Le matériel concerné est prérempli dans les questions de type « Élément » du formulaire qui portent sur le même type de matériel (ordinateur, écran...). Les autres questions ne peuvent pas être préremplies par GLPI. Sans formulaire choisi pour un problème, ou si le formulaire est désactivé, l'utilisateur arrive sur l'accueil du catalogue."
+msgstr "Используется с последним режимом. Оборудование подставляется в вопросы формы типа «Элемент», относящиеся к тому же типу оборудования (компьютер, монитор...). Остальные вопросы GLPI заполнить не может. Если для проблемы форма не выбрана или отключена, пользователь попадает на главную страницу каталога."
+
+msgid "Vous allez être dirigé vers le formulaire du Catalogue de services prévu pour ce problème."
+msgstr "Вы будете перенаправлены на форму каталога услуг для этой проблемы."
+
+msgid "« Signaler un problème » dans « Mon matériel »"
+msgstr "«Сообщить о проблеме» в разделе «Моё оборудование»"
