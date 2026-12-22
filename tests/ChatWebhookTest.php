@@ -78,7 +78,11 @@ final class ChatWebhookTest extends AssetsignTestCase
     * une valeur vide, qui ne doit pas passer pour une adresse enregistree.
     */
    public function testWebhookUrlColumnFollowsTheGlpiKeyChange(): void {
-       $this->assertContains(Config::getTable() . '.chat_webhook_url', (new \GLPIKey())->getFields());
+       $this->assertSame([Config::getTable() . '.chat_webhook_url'], ChatWebhook::securedFields());
+       $glpiFields = (new \GLPIKey())->getFields();
+      foreach (ChatWebhook::securedFields() as $field) {
+          $this->assertContains($field, $glpiFields, 'colonne declaree a GLPI par setup.php');
+      }
 
        $this->assertFalse(ChatWebhook::isConfigured(''));
        $this->assertFalse(ChatWebhook::isConfigured((new \GLPIKey())->encrypt('')));
