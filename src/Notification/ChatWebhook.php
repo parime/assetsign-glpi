@@ -35,6 +35,24 @@ final class ChatWebhook
    public const FORMATS = ['teams', 'slack', 'mattermost'];
 
     /**
+     * Colonne chiffree par GLPIKey, declaree dans Hooks::SECURED_FIELDS (setup.php) pour que la
+     * commande de changement de cle de GLPI (security:change_key) la rechiffre.
+     *
+     * @return list<string>
+     */
+   public static function securedFields(): array {
+       return [Config::getTable() . '.chat_webhook_url'];
+   }
+
+    /**
+     * Vrai si une adresse est enregistree. La commande de changement de cle rechiffre aussi une
+     * valeur vide : seule l'adresse dechiffree compte.
+     */
+   public static function isConfigured(string $stored): bool {
+       return self::decryptUrl($stored) !== '';
+   }
+
+    /**
      * Code d'erreur si l'URL n'est pas acceptable, null sinon : https obligatoire (l'adresse vaut
      * mot de passe), puis les controles communs a tous les appels sortants (Compat\Http, #347 :
      * boucle locale, reseaux internes et metadonnees cloud refuses sauf autorisation de
