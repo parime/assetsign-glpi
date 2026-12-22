@@ -97,11 +97,6 @@ expect "front/qrlabels.php : jeton forgé"                     404   "$(code "$P
 expect "front/config.php : configuration de B"                $DENY "$(code "$P/config.php?entities_id=$(id b)")"
 # Ni technicien ni super-admin ne sont beneficiaires : le PDF d'une feuille d'autrui n'est jamais servi.
 expect "front/mysignatures.php : PDF de la feuille d'autrui"  404   "$(code "$P/mysignatures.php?pdf=$(id assetsign_B)")"
-# Issue #494 : document signé d'une personne de l'entité B, hors des entités du technicien.
-expect "front/mysignatures.php : feuille signée de B"         404   "$(code "$P/mysignatures.php?doc=sheet&id=$(id assetsign_B)")"
-expect "front/mysignatures.php : attestation de B"            404   "$(code "$P/mysignatures.php?doc=attestation&id=$(id attestation_B)")"
-expect "front/mysignatures.php : départ de B"                 404   "$(code "$P/mysignatures.php?doc=departure&id=$(id departure_B)")"
-expect "front/mysignatures.php : nature de document forgée"   404   "$(code "$P/mysignatures.php?doc=..%2Fsheet&id=$(id assetsign_A)")"
 # Issues #330 et #392 : une seule entrée AssetSign, dans le menu Parc (les autres écrans en sont les onglets).
 CENTRAL=$(curl -s -c "$JAR" -b "$JAR" "$BASE/front/central.php")
 expect "menu : une seule entrée AssetSign" 1 "$(grep -o '/plugins/assetsign/front/[a-z_.]*\.php' <<< "$CENTRAL" | sort -u | wc -l | tr -d ' ')"
@@ -210,6 +205,13 @@ if [ "$ROLE" = limited ]; then
   post assetsign.form.php "create_transfer=1&itemtype=Computer&items_id=$(id computer_B)&users_id=$(id partant_A)" > /dev/null
   echo "    front/assetsign.form.php (create_transfer sur un PC de B) : verifie en base par la CI"
   echo "    front/residualvalue.form.php, front/environmentaldata.form.php, front/passport_backfill.php : verifies en base par la CI"
+  # Issue #494 : document signé d'une personne de l'entité B, hors des entités du technicien
+  # (ajouté après les autres contrôles pour ne pas décaler les lignes citées dans
+  # .glpi-security-exceptions).
+  expect "front/mysignatures.php : feuille signée de B"         404   "$(code "$P/mysignatures.php?doc=sheet&id=$(id assetsign_B)")"
+  expect "front/mysignatures.php : attestation de B"            404   "$(code "$P/mysignatures.php?doc=attestation&id=$(id attestation_B)")"
+  expect "front/mysignatures.php : départ de B"                 404   "$(code "$P/mysignatures.php?doc=departure&id=$(id departure_B)")"
+  expect "front/mysignatures.php : nature de document forgée"   404   "$(code "$P/mysignatures.php?doc=..%2Fsheet&id=$(id assetsign_A)")"
 fi
 
 # Issue #456 : regler l'entite des tickets de signalement de A sur B. Redirection dans les deux cas ;
