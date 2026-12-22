@@ -93,4 +93,12 @@
   </div>
   {# Issue #194 #}
   {{ include('@assetsign/_my_equipment.html.twig') }}
+  {# Issue #494 #}
+  {{ include('@assetsign/_signed_documents.html.twig', {
+    'documents': signed_documents|default([]),
+    'documents_title': __('Mes documents signés', 'assetsign'),
+    'documents_intro': __('Tous les documents que vous avez signés, y compris pour du matériel que vous avez rendu. Cliquez sur « PDF » pour ouvrir le document.', 'assetsign'),
+    'documents_empty': __('Vous n\'avez encore signé aucun document.', 'assetsign'),
+    'download_url': action,
+  }, with_context = false) }}
 </div>

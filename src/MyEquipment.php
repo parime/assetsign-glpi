@@ -153,17 +153,7 @@ final class MyEquipment
     * fichier doit se trouver dans le dossier des documents GLPI (chemin résolu, pas de sortie).
     */
    public static function sendSignedPdf(int $assetsignsId, int $usersId): void {
-      $document = self::signedDocumentFor($assetsignsId, $usersId);
-      $root = realpath(GLPI_DOC_DIR);
-      $path = $document !== null ? realpath(GLPI_DOC_DIR . '/' . $document->fields['filepath']) : false;
-      if ($document === null || $root === false || $path === false || !str_starts_with($path, $root . DIRECTORY_SEPARATOR)) {
-         throw new \Glpi\Exception\Http\NotFoundHttpException();
-      }
-      // Issue #276 : un scan signé sur papier peut être une image (types contrôlés à l'envoi).
-      $mime = in_array((string) $document->fields['mime'], PaperSignature::ALLOWED_SCAN_TYPES, true) ? (string) $document->fields['mime'] : 'application/pdf';
-      header('Content-Type: ' . $mime);
-      header('Content-Disposition: inline; filename="' . basename((string) $document->fields['filename']) . '"');
-      readfile($path);
+      SignedDocuments::stream(self::signedDocumentFor($assetsignsId, $usersId));
    }
 
    /**

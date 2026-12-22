@@ -1356,6 +1356,16 @@ class Assetsign extends Compat\Base\AssetsignBase
            'item_dropdown_html'     => $itemDropdownHtml,
            'csrf_token'             => \Session::getNewCSRFToken(),
        ]);
+
+       // Issue #494 : documents signés de la personne (entités visibles du technicien), pour les
+       // récupérer depuis sa fiche ; même liste que « Mes documents signés » du libre-service.
+       \Glpi\Application\View\TemplateRenderer::getInstance()->display('@assetsign/_signed_documents.html.twig', [
+           'documents'       => SignedDocuments::forUser($users_id, true),
+           'documents_title' => __('Documents signés', 'assetsign'),
+           'documents_intro' => __('Documents signés par cette personne : feuilles, attestations, chartes et récapitulatifs de départ.', 'assetsign'),
+           'documents_empty' => __('Cette personne n\'a encore signé aucun document.', 'assetsign'),
+           'download_url'    => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/mysignatures.php',
+       ]);
    }
 
     /**
@@ -1421,7 +1431,7 @@ class Assetsign extends Compat\Base\AssetsignBase
      * colonne "Materiel" de showForUser() : un materiel peut avoir ete purge
      * depuis, d'ou le repli sur "type #id" plutot qu'un nom vide ou une erreur.
      */
-   private static function resolveItemDisplayName(string $itemtype, int $items_id): string {
+   public static function resolveItemDisplayName(string $itemtype, int $items_id): string {
       if (!is_subclass_of($itemtype, CommonDBTM::class)) {
           return $itemtype . ' #' . $items_id;
       }
