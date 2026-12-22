@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.38.0] - 2026-12-22
+
 ### Added
 
 - Documents signés (#494) : dans « Mon matériel et mes documents » (libre-service), une section
