@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.37.1] - 2026-12-22
+
 ### Security
 
 - Adresse du webhook Teams, Slack ou Mattermost reprise au changement de clé de GLPI : sa colonne,
