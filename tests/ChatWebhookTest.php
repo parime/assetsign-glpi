@@ -72,6 +72,23 @@ final class ChatWebhookTest extends AssetsignTestCase
        $this->assertSame('', (string) $config->fields['chat_webhook_format']);
    }
 
+   /**
+    * La colonne de l'adresse est declaree a GLPI : la commande de changement de cle
+    * (security:change_key) ne rechiffre que les colonnes de GLPIKey::getFields(). Elle rechiffre aussi
+    * une valeur vide, qui ne doit pas passer pour une adresse enregistree.
+    */
+   public function testWebhookUrlColumnFollowsTheGlpiKeyChange(): void {
+       $this->assertSame([Config::getTable() . '.chat_webhook_url'], ChatWebhook::securedFields());
+       $glpiFields = (new \GLPIKey())->getFields();
+      foreach (ChatWebhook::securedFields() as $field) {
+          $this->assertContains($field, $glpiFields, 'colonne declaree a GLPI par setup.php');
+      }
+
+       $this->assertFalse(ChatWebhook::isConfigured(''));
+       $this->assertFalse(ChatWebhook::isConfigured((new \GLPIKey())->encrypt('')));
+       $this->assertTrue(ChatWebhook::isConfigured(ChatWebhook::encryptUrl('https://hooks.slack.example/services/T/B/X')));
+   }
+
    public function testNoNoticeWithoutConfiguredTool(): void {
        $entityId = $this->createTestEntity(0, 'PHPUnit Chat sans outil');
        $assetsign = $this->createBareAssetsign($entityId, Assetsign::TYPE_HANDOVER, Assetsign::STATUS_SENT);

@@ -115,6 +115,11 @@ function plugin_init_assetsign(): void {
 
     $PLUGIN_HOOKS[Hooks::USE_MASSIVE_ACTION]['assetsign'] = true;
 
+    // Adresse du webhook (Teams, Slack, Mattermost), chiffree par GLPIKey : declaree pour que la
+    // commande de changement de cle de GLPI (security:change_key) la rechiffre.
+    $PLUGIN_HOOKS[Hooks::SECURED_FIELDS]['assetsign'] =
+        \GlpiPlugin\Assetsign\Notification\ChatWebhook::securedFields();
+
     // --- Accès direct à la configuration depuis Configuration > Plugins --------------
     // Rend le nom du plugin cliquable dans la liste des plugins (comme les plugins
     // officiels), lien direct vers la configuration sans passer par le menu Administration.

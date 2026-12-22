@@ -319,7 +319,9 @@ class Config extends Compat\Base\ConfigBase
            'fields_containers' => FieldsPluginValues::getContainers(),
            'fields_selected'   => FieldsPluginLogic::decodeContainerIds($config->fields['fields_containers'] ?? '[]'),
            // Issue #231 : seule la presence d'une adresse est transmise, jamais l'adresse elle-meme.
-           'chat_webhook_configured' => ($config->fields['chat_webhook_url'] ?? '') !== '',
+           'chat_webhook_configured' => Notification\ChatWebhook::isConfigured(
+               (string) ($config->fields['chat_webhook_url'] ?? '')
+           ),
            // Issue #347 : adresses internes pour les appels sortants (reglage global, administrateurs
            // de GLPI seulement) ; en GLPI 12, le cœur doit aussi autoriser le contexte du plugin.
            'http_allow_private'      => Compat\Http::allowsPrivateNetworks(),

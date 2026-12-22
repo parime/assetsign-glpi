@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- Adresse du webhook Teams, Slack ou Mattermost reprise au changement de clé de GLPI : sa colonne,
+  chiffrée par la clé de GLPI, est désormais déclarée à GLPI, si bien que la commande de changement
+  de clé (`glpi:security:change_key`) la rechiffre comme les autres secrets. Sans cela, les avis
+  n'étaient plus envoyés après un changement de clé. Une entité sans webhook n'apparaît plus comme
+  configurée après un changement de clé. Si la clé de GLPI a déjà été changée depuis
+  l'enregistrement d'un webhook, saisissez à nouveau son adresse dans la configuration du plugin.
+
 ## [2.37.0] - 2026-12-22
 
 - Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).
