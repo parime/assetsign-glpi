@@ -8421,3 +8421,27 @@ msgstr "« Signaler un problème » dans « Mon matériel »"
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Points de contrôle de maintenance"
+
+msgid "Récapitulatif de départ"
+msgstr "Récapitulatif de départ"
+
+msgid "Mes documents signés"
+msgstr "Mes documents signés"
+
+msgid "Tous les documents que vous avez signés, y compris pour du matériel que vous avez rendu. Cliquez sur « PDF » pour ouvrir le document."
+msgstr "Tous les documents que vous avez signés, y compris pour du matériel que vous avez rendu. Cliquez sur « PDF » pour ouvrir le document."
+
+msgid "Vous n'avez encore signé aucun document."
+msgstr "Vous n'avez encore signé aucun document."
+
+msgid "Concerne"
+msgstr "Concerne"
+
+msgid "Documents signés"
+msgstr "Documents signés"
+
+msgid "Documents signés par cette personne : feuilles, attestations, chartes et récapitulatifs de départ."
+msgstr "Documents signés par cette personne : feuilles, attestations, chartes et récapitulatifs de départ."
+
+msgid "Cette personne n'a encore signé aucun document."
+msgstr "Cette personne n'a encore signé aucun document."

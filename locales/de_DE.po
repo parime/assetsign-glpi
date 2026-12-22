@@ -8501,3 +8501,27 @@ msgstr "„Problem melden“ in „Meine Ausstattung“"
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Wartungsprüfpunkte"
+
+msgid "Récapitulatif de départ"
+msgstr "Austrittsübersicht"
+
+msgid "Mes documents signés"
+msgstr "Meine unterschriebenen Dokumente"
+
+msgid "Tous les documents que vous avez signés, y compris pour du matériel que vous avez rendu. Cliquez sur « PDF » pour ouvrir le document."
+msgstr "Alle Dokumente, die Sie unterschrieben haben, auch für zurückgegebene Geräte. Klicken Sie auf „PDF“, um das Dokument zu öffnen."
+
+msgid "Vous n'avez encore signé aucun document."
+msgstr "Sie haben noch kein Dokument unterschrieben."
+
+msgid "Concerne"
+msgstr "Betrifft"
+
+msgid "Documents signés"
+msgstr "Unterschriebene Dokumente"
+
+msgid "Documents signés par cette personne : feuilles, attestations, chartes et récapitulatifs de départ."
+msgstr "Von dieser Person unterschriebene Dokumente: Formulare, Bestätigungen, Richtlinien und Austrittsübersichten."
+
+msgid "Cette personne n'a encore signé aucun document."
+msgstr "Diese Person hat noch kein Dokument unterschrieben."

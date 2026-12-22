@@ -8975,3 +8975,34 @@ msgstr ""
 msgid "PDF de passation joint : %s"
 msgstr ""
 
+#: src/SignedDocuments.php
+msgid "Récapitulatif de départ"
+msgstr ""
+
+#: templates/my_signatures.html.twig
+msgid "Mes documents signés"
+msgstr ""
+
+#: templates/my_signatures.html.twig
+msgid "Tous les documents que vous avez signés, y compris pour du matériel que vous avez rendu. Cliquez sur « PDF » pour ouvrir le document."
+msgstr ""
+
+#: templates/my_signatures.html.twig
+msgid "Vous n'avez encore signé aucun document."
+msgstr ""
+
+#: templates/_signed_documents.html.twig
+msgid "Concerne"
+msgstr ""
+
+#: src/Assetsign.php
+msgid "Documents signés"
+msgstr ""
+
+#: src/Assetsign.php
+msgid "Documents signés par cette personne : feuilles, attestations, chartes et récapitulatifs de départ."
+msgstr ""
+
+#: src/Assetsign.php
+msgid "Cette personne n'a encore signé aucun document."
+msgstr ""

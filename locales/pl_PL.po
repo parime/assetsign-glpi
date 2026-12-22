@@ -8388,3 +8388,27 @@ msgstr ""
 
 msgid "« Signaler un problème » dans « Mon matériel »"
 msgstr "„Zgłoś problem” w „Mój sprzęt”"
+
+msgid "Récapitulatif de départ"
+msgstr "Podsumowanie odejścia"
+
+msgid "Mes documents signés"
+msgstr "Moje podpisane dokumenty"
+
+msgid "Tous les documents que vous avez signés, y compris pour du matériel que vous avez rendu. Cliquez sur « PDF » pour ouvrir le document."
+msgstr "Wszystkie podpisane przez Ciebie dokumenty, także dotyczące zwróconego sprzętu. Kliknij „PDF”, aby otworzyć dokument."
+
+msgid "Vous n'avez encore signé aucun document."
+msgstr "Nie podpisano jeszcze żadnego dokumentu."
+
+msgid "Concerne"
+msgstr "Dotyczy"
+
+msgid "Documents signés"
+msgstr "Podpisane dokumenty"
+
+msgid "Documents signés par cette personne : feuilles, attestations, chartes et récapitulatifs de départ."
+msgstr "Dokumenty podpisane przez tę osobę: formularze, oświadczenia, regulaminy i podsumowania odejścia."
+
+msgid "Cette personne n'a encore signé aucun document."
+msgstr "Ta osoba nie podpisała jeszcze żadnego dokumentu."
