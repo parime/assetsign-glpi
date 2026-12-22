@@ -8449,3 +8449,27 @@ msgstr "«Segnala un problema» in «Il mio materiale»"
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Punti di controllo di manutenzione"
+
+msgid "Récapitulatif de départ"
+msgstr "Riepilogo di uscita"
+
+msgid "Mes documents signés"
+msgstr "I miei documenti firmati"
+
+msgid "Tous les documents que vous avez signés, y compris pour du matériel que vous avez rendu. Cliquez sur « PDF » pour ouvrir le document."
+msgstr "Tutti i documenti che ha firmato, anche per le apparecchiature restituite. Faccia clic su «PDF» per aprire il documento."
+
+msgid "Vous n'avez encore signé aucun document."
+msgstr "Non ha ancora firmato alcun documento."
+
+msgid "Concerne"
+msgstr "Riguarda"
+
+msgid "Documents signés"
+msgstr "Documenti firmati"
+
+msgid "Documents signés par cette personne : feuilles, attestations, chartes et récapitulatifs de départ."
+msgstr "Documenti firmati da questa persona: schede, attestazioni, carte e riepiloghi di uscita."
+
+msgid "Cette personne n'a encore signé aucun document."
+msgstr "Questa persona non ha ancora firmato alcun documento."

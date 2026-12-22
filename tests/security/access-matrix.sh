@@ -205,6 +205,13 @@ if [ "$ROLE" = limited ]; then
   post assetsign.form.php "create_transfer=1&itemtype=Computer&items_id=$(id computer_B)&users_id=$(id partant_A)" > /dev/null
   echo "    front/assetsign.form.php (create_transfer sur un PC de B) : verifie en base par la CI"
   echo "    front/residualvalue.form.php, front/environmentaldata.form.php, front/passport_backfill.php : verifies en base par la CI"
+  # Issue #494 : document signé d'une personne de l'entité B, hors des entités du technicien
+  # (ajouté après les autres contrôles pour ne pas décaler les lignes citées dans
+  # .glpi-security-exceptions).
+  expect "front/mysignatures.php : feuille signée de B"         404   "$(code "$P/mysignatures.php?doc=sheet&id=$(id assetsign_B)")"
+  expect "front/mysignatures.php : attestation de B"            404   "$(code "$P/mysignatures.php?doc=attestation&id=$(id attestation_B)")"
+  expect "front/mysignatures.php : départ de B"                 404   "$(code "$P/mysignatures.php?doc=departure&id=$(id departure_B)")"
+  expect "front/mysignatures.php : nature de document forgée"   404   "$(code "$P/mysignatures.php?doc=..%2Fsheet&id=$(id assetsign_A)")"
 fi
 
 # Issue #456 : regler l'entite des tickets de signalement de A sur B. Redirection dans les deux cas ;

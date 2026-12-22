@@ -32,6 +32,7 @@ use GlpiPlugin\Assetsign\MenuSection;
 use GlpiPlugin\Assetsign\MyEquipment;
 use GlpiPlugin\Assetsign\PendingSignatures;
 use GlpiPlugin\Assetsign\ReportRouting;
+use GlpiPlugin\Assetsign\SignedDocuments;
 
 global $CFG_GLPI;
 
@@ -44,6 +45,14 @@ $selfUrl = $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/mysignatures.php';
 // necessaire sur le materiel ni sur les documents GLPI).
 if (isset($_GET['pdf'])) {
     MyEquipment::sendSignedPdf((int) $_GET['pdf'], $usersId);
+    exit;
+}
+
+// Issue #494 : document signé (feuille, attestation, charte, récapitulatif de départ) de
+// l'utilisateur connecté, ou d'une personne de ses entités pour un technicien qui a le droit de
+// lecture du plugin (onglet « Attributions » de la fiche Utilisateur). Sinon : introuvable.
+if (isset($_GET['doc'])) {
+    SignedDocuments::send((string) $_GET['doc'], (int) ($_GET['id'] ?? 0), $usersId);
     exit;
 }
 
@@ -165,6 +174,8 @@ TemplateRenderer::getInstance()->display('@assetsign/my_signatures.html.twig', [
         default                      => true,
     },
     'report_mode'   => $reportMode,
+    // Issue #494 : tous les documents signés de l'utilisateur connecté.
+    'signed_documents' => SignedDocuments::forUser($usersId),
     'action'     => $selfUrl,
     'csrf_token' => Session::getNewCSRFToken(),
 ]);

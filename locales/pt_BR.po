@@ -8376,3 +8376,27 @@ msgstr ""
 
 msgid "« Signaler un problème » dans « Mon matériel »"
 msgstr "“Relatar um problema” em “Meu equipamento”"
+
+msgid "Récapitulatif de départ"
+msgstr "Resumo de saída"
+
+msgid "Mes documents signés"
+msgstr "Meus documentos assinados"
+
+msgid "Tous les documents que vous avez signés, y compris pour du matériel que vous avez rendu. Cliquez sur « PDF » pour ouvrir le document."
+msgstr "Todos os documentos que você assinou, inclusive de equipamentos que você devolveu. Clique em \"PDF\" para abrir o documento."
+
+msgid "Vous n'avez encore signé aucun document."
+msgstr "Você ainda não assinou nenhum documento."
+
+msgid "Concerne"
+msgstr "Refere-se a"
+
+msgid "Documents signés"
+msgstr "Documentos assinados"
+
+msgid "Documents signés par cette personne : feuilles, attestations, chartes et récapitulatifs de départ."
+msgstr "Documentos assinados por esta pessoa: fichas, declarações, termos e resumos de saída."
+
+msgid "Cette personne n'a encore signé aucun document."
+msgstr "Esta pessoa ainda não assinou nenhum documento."

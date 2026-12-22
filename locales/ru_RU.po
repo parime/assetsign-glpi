@@ -9783,3 +9783,27 @@ msgstr "Вы будете перенаправлены на форму ката�
 
 msgid "« Signaler un problème » dans « Mon matériel »"
 msgstr "«Сообщить о проблеме» в разделе «Моё оборудование»"
+
+msgid "Récapitulatif de départ"
+msgstr "Сводка по уходу"
+
+msgid "Mes documents signés"
+msgstr "Мои подписанные документы"
+
+msgid "Tous les documents que vous avez signés, y compris pour du matériel que vous avez rendu. Cliquez sur « PDF » pour ouvrir le document."
+msgstr "Все подписанные вами документы, в том числе по возвращённому оборудованию. Нажмите «PDF», чтобы открыть документ."
+
+msgid "Vous n'avez encore signé aucun document."
+msgstr "Вы ещё не подписали ни одного документа."
+
+msgid "Concerne"
+msgstr "Касается"
+
+msgid "Documents signés"
+msgstr "Подписанные документы"
+
+msgid "Documents signés par cette personne : feuilles, attestations, chartes et récapitulatifs de départ."
+msgstr "Документы, подписанные этим человеком: акты, подтверждения, регламенты и сводки по уходу."
+
+msgid "Cette personne n'a encore signé aucun document."
+msgstr "Этот человек ещё не подписал ни одного документа."

@@ -1,0 +1,69 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #494 : documents signés d'une personne (libre-service et onglet « Attributions » de la
+ # fiche Utilisateur), cf. SignedDocuments. Le PDF passe par front/mysignatures.php, qui vérifie
+ # que le document est celui de l'utilisateur connecté ou que celui-ci a le droit de le lire. #}
+{% set kind_icons = {'sheet': 'ti-file-certificate', 'attestation': 'ti-clipboard-check', 'departure': 'ti-door-exit'} %}
+<div class="card mt-3 assetsign-signed-documents">
+  <div class="card-header">
+    <h3 class="card-title">
+      <i class="ti ti-file-certificate me-2"></i>{{ documents_title }}
+      {% if documents|length > 0 %}<span class="badge bg-success-subtle text-success-emphasis ms-2">{{ documents|length }}</span>{% endif %}
+    </h3>
+  </div>
+  {% if documents is empty %}
+    <div class="card-body py-3">
+      <i class="ti ti-info-circle text-muted me-1"></i><span class="text-muted">{{ documents_empty }}</span>
+    </div>
+  {% else %}
+    {% if documents_intro|default('') is not empty %}
+      <div class="card-body pb-0">
+        <p class="text-muted">{{ documents_intro }}</p>
+      </div>
+    {% endif %}
+    <div class="table-responsive">
+      <table class="table table-vcenter card-table">
+        <thead>
+          <tr>
+            <th>{{ __('Date de signature', 'assetsign') }}</th>
+            <th>{{ __('Document', 'assetsign') }}</th>
+            <th>{{ __('Concerne', 'assetsign') }}</th>
+            <th class="w-1"></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for d in documents %}
+            <tr>
+              <td class="text-nowrap">{{ d.date ? d.date|formatted_date : '' }}</td>
+              <td>
+                <i class="ti {{ kind_icons[d.kind]|default('ti-file') }} me-1 text-muted"></i>{{ d.label }}
+                {% if d.on_paper %}
+                  <span class="badge bg-secondary-subtle text-secondary-emphasis ms-1"><i class="ti ti-writing-sign me-1"></i>{{ __('Signé sur papier', 'assetsign') }}</span>
+                {% endif %}
+              </td>
+              <td>{{ d.detail }}</td>
+              <td>
+                <a class="btn btn-sm btn-outline-primary text-nowrap" target="_blank" rel="noopener"
+                   href="{{ download_url }}?{{ {'doc': d.kind, 'id': d.id}|url_encode }}">
+                  <i class="ti ti-file-type-pdf me-1"></i>{{ __('PDF', 'assetsign') }}
+                </a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% endif %}
+</div>

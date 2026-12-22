@@ -8302,3 +8302,27 @@ msgstr "“Report a problem” in “My equipment”"
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Maintenance checklist items"
+
+msgid "Récapitulatif de départ"
+msgstr "Departure summary"
+
+msgid "Mes documents signés"
+msgstr "My signed documents"
+
+msgid "Tous les documents que vous avez signés, y compris pour du matériel que vous avez rendu. Cliquez sur « PDF » pour ouvrir le document."
+msgstr "All the documents you have signed, including for equipment you have returned. Click \"PDF\" to open the document."
+
+msgid "Vous n'avez encore signé aucun document."
+msgstr "You have not signed any document yet."
+
+msgid "Concerne"
+msgstr "Concerns"
+
+msgid "Documents signés"
+msgstr "Signed documents"
+
+msgid "Documents signés par cette personne : feuilles, attestations, chartes et récapitulatifs de départ."
+msgstr "Documents signed by this person: sheets, attestations, charters and departure summaries."
+
+msgid "Cette personne n'a encore signé aucun document."
+msgstr "This person has not signed any document yet."
