@@ -134,9 +134,13 @@ final class SignedDocuments
       ];
    }
 
-   /** @return array<int|string, mixed> */
-   private static function entityCriteria(string $table, bool $restrict): array {
-      return $restrict ? getEntitiesRestrictCriteria($table, '', '', true) : [];
+   /**
+    * Entités visibles du technicien. Seules les feuilles ont une colonne is_recursive.
+    *
+    * @return array<int|string, mixed>
+    */
+   private static function entityCriteria(string $table, bool $restrict, bool $hasRecursive = false): array {
+      return $restrict ? getEntitiesRestrictCriteria($table, '', '', $hasRecursive) : [];
    }
 
    /** @return list<array{kind: string, id: int, label: string, detail: string, date: string, on_paper: bool}> */
@@ -154,7 +158,7 @@ final class SignedDocuments
             'is_deleted'       => 0,
             'status'           => self::SIGNED_SHEET_STATUSES,
             ['OR' => ['document_id_signed' => ['>', 0], 'document_id_paper_scan' => ['>', 0]]],
-         ] + self::entityCriteria($table, $restrict),
+         ] + self::entityCriteria($table, $restrict, true),
       ]) as $row) {
          $onPaper = (int) $row['status'] === Assetsign::STATUS_SIGNED_ON_PAPER;
          if ((int) ($onPaper ? $row['document_id_paper_scan'] : $row['document_id_signed']) <= 0) {

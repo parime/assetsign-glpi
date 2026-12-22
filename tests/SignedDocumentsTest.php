@@ -152,16 +152,36 @@ final class SignedDocumentsTest extends AssetsignTestCase
            $this->assertNull(SignedDocuments::documentFor(SignedDocuments::KIND_SHEET, $sheet, $technician), 'sans droit du plugin');
        });
 
-       $saved = [$_SESSION['glpiactiveentities'], $_SESSION['glpiactiveentities_string']];
+       $this->attestation($this->usersId, CampaignLogic::ATTESTATION_CONFIRMED, '2026-03-02 10:00:00', false);
+       $this->departure($this->usersId, DepartureLogic::STATUS_SIGNED, '2026-03-03 10:00:00');
        $otherEntity = $this->createTestEntity(0, 'PHPUnit Autre entite ' . random_int(1, mt_getrandmax()));
-       $_SESSION['glpiactiveentities'] = [$otherEntity];
-       $_SESSION['glpiactiveentities_string'] = "'" . $otherEntity . "'";
-       try {
+
+       $this->withActiveEntity($otherEntity, function () use ($sheet, $technician): void {
            $this->assertNull(SignedDocuments::documentFor(SignedDocuments::KIND_SHEET, $sheet, $technician), 'entité non visible');
            $this->assertSame([], SignedDocuments::forUser($this->usersId, true), 'liste limitée aux entités visibles');
+       });
+       // Entité fille de la racine : le critère d'entité porte aussi sur les entités parentes.
+       $this->withActiveEntity($this->entityId, function (): void {
+           $this->assertSame(
+               [SignedDocuments::KIND_DEPARTURE, SignedDocuments::KIND_ATTESTATION, SignedDocuments::KIND_SHEET],
+               array_column(SignedDocuments::forUser($this->usersId, true), 'kind')
+           );
+       });
+   }
+
+   /** Exécute $check avec $entityId pour seule entité active (entité racine pour parente). */
+   private function withActiveEntity(int $entityId, callable $check): void {
+       $keys = ['glpiactiveentities', 'glpiactiveentities_string', 'glpiparententities'];
+       $saved = array_map(static fn (string $key): mixed => $_SESSION[$key] ?? null, $keys);
+       $_SESSION['glpiactiveentities'] = [$entityId];
+       $_SESSION['glpiactiveentities_string'] = "'" . $entityId . "'";
+       $_SESSION['glpiparententities'] = [0];
+       try {
+           $check();
        } finally {
-           [$_SESSION['glpiactiveentities'], $_SESSION['glpiactiveentities_string']] = $saved;
+           foreach ($keys as $index => $key) {
+               $_SESSION[$key] = $saved[$index];
+           }
        }
-       $this->assertCount(1, SignedDocuments::forUser($this->usersId, true));
    }
 }
