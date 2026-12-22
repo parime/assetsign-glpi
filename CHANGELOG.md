@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Documents signés (#494) : dans « Mon matériel et mes documents » (libre-service), une section
+  « Mes documents signés » liste tous les documents que l'utilisateur a signés, y compris pour du
+  matériel déjà rendu : date de signature, nature du document (remise, restitution, don, vente,
+  attestation de détention, charte informatique, récapitulatif de départ), matériel ou campagne
+  concernés, et un bouton « PDF ». La même liste figure dans l'onglet « Attributions » de la fiche
+  d'un utilisateur, pour qu'un technicien récupère ses documents signés. Un document n'est servi
+  qu'à la personne concernée, ou à un utilisateur qui a le droit de lecture du plugin sur l'entité
+  du document.
+
 ## [2.37.1] - 2026-12-22
 
 - Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).
