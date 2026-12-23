@@ -250,9 +250,13 @@ final class MultipleChartersTest extends AssetsignTestCase
        $this->assertTrue($shown['can_view']);
        $this->assertStringContainsString('donnees sensibles', $shown['safe_html']);
 
-       // Sans droit sur la base de connaissances : ni le texte figé ni le lien.
+       // Personne en interface simplifiée, sans droit sur la base de connaissances, qui n'est pas
+       // l'auteur de l'article (l'auteur voit toujours son article) : ni le texte figé ni le lien.
+       $article->update(['id' => $articleId, 'users_id' => 0]);
        $rights = $_SESSION['glpiactiveprofile']['knowbase'] ?? null;
+       $interface = $_SESSION['glpiactiveprofile']['interface'] ?? null;
        $_SESSION['glpiactiveprofile']['knowbase'] = 0;
+       $_SESSION['glpiactiveprofile']['interface'] = 'helpdesk';
       try {
           $this->assertFalse($charter->canViewContent());
           $this->assertSame('', $charter->getReadUrl());
@@ -262,6 +266,7 @@ final class MultipleChartersTest extends AssetsignTestCase
           $this->assertSame('', $hidden['read_url']);
       } finally {
           $_SESSION['glpiactiveprofile']['knowbase'] = $rights;
+          $_SESSION['glpiactiveprofile']['interface'] = $interface;
       }
 
        // L'article change : la charte change d'empreinte (nouvelle version à faire signer).
