@@ -238,6 +238,7 @@ final class HandoverPdfBuilder
            // Issue #322 : effacement des donnees avant la sortie du materiel (don, vente, destruction).
            'wipe'                => $this->getWipeSection($assetsign, $config),
            'currency_symbol'     => $config->fields['currency_symbol'] ?: '€',
+           'currency_before'     => (int) ($config->fields['currency_before'] ?? 0) === 1,
            'damage_views'        => (bool) $config->fields['enable_damage_annotation']
                ? $this->getDamageViewsForPdf(DamageMarker::getForAssetsign($assetsign->getID()), $assetsign->fields['itemtype'])
                : [],
@@ -360,6 +361,10 @@ final class HandoverPdfBuilder
        $currencySymbol = array_key_exists('currency_symbol', $overrides)
            ? ((string) $overrides['currency_symbol'] ?: '€')
            : ($config->fields['currency_symbol'] ?: '€');
+       // Issue #498 : position du symbole monétaire.
+       $currencyBefore = array_key_exists('currency_before', $overrides)
+           ? (bool) $overrides['currency_before']
+           : (int) ($config->fields['currency_before'] ?? 0) === 1;
        $watermarkText = array_key_exists('preview_watermark_text', $overrides)
            ? ((string) $overrides['preview_watermark_text'] ?: 'APERÇU')
            : ($config->fields['preview_watermark_text'] ?: 'APERÇU');
@@ -432,6 +437,7 @@ final class HandoverPdfBuilder
            'logo_data_uri'       => $this->getLogoDataUri($entities_id),
            'company_name'        => $companyName,
            'currency_symbol'     => $currencySymbol,
+           'currency_before'     => $currencyBefore,
            'qr_data_uri'         => $qrEnabled
                ? QrCode::toDataUri(rtrim((string) ($GLOBALS['CFG_GLPI']['url_base'] ?? ''), '/') . '/plugins/assetsign/front/assetsign.form.php?id=0')
                : null,

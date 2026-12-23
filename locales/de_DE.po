@@ -867,10 +867,6 @@ msgid "Symbole monétaire"
 msgstr "Währungssymbol"
 
 #: templates/config_form.html.twig
-msgid "Affiché après le prix sur la fiche PDF (ex: €, $, CHF)."
-msgstr "Wird nach dem Preis auf dem PDF-Blatt angezeigt (z. B. €, $, CHF)."
-
-#: templates/config_form.html.twig
 msgid ""
 "Le prix et la date ne sont pas connus automatiquement : à compléter ensuite "
 "sur la fiche créée."
@@ -5093,9 +5089,6 @@ msgstr "Exportieren (CSV)"
 msgid "Créer le ticket de changement"
 msgstr "Änderung erstellen"
 
-msgid "Durée par défaut et changement mensuel : Configuration"
-msgstr "Standarddauer und monatliche Änderung: Konfiguration"
-
 msgid ""
 "Les matériels sans date de mise en service ni d'achat dans leur fiche "
 "financière ne sont pas comptés."
@@ -8525,3 +8518,42 @@ msgstr "Von dieser Person unterschriebene Dokumente: Formulare, Bestätigungen, 
 
 msgid "Cette personne n'a encore signé aucun document."
 msgstr "Diese Person hat noch kein Dokument unterschrieben."
+
+msgid "États d'un matériel retiré (exclu du renouvellement)"
+msgstr "Status eines ausgemusterten Geräts (von der Erneuerung ausgenommen)"
+
+msgid "Cochez les États qui signifient que le matériel n'est plus dans le parc : perdu, volé, recyclé, donné... Les États qui déclenchent un don, une vente, une destruction ou la réforme (autres onglets) sont aussi exclus."
+msgstr "Kreuzen Sie die Status an, die bedeuten, dass das Gerät nicht mehr im Bestand ist: verloren, gestohlen, recycelt, gespendet... Status, die eine Spende, einen Verkauf, eine Vernichtung oder die Ausmusterung auslösen (andere Registerkarten), werden ebenfalls ausgenommen."
+
+msgid "Aucun État n'existe encore dans GLPI (Configuration > Listes déroulantes > États)."
+msgstr "In GLPI gibt es noch keinen Status (Einrichtung > Auswahllisten > Status)."
+
+msgid "Position du symbole"
+msgstr "Position des Symbols"
+
+msgid "Après le montant (1 200 €)"
+msgstr "Nach dem Betrag (1.200 €)"
+
+msgid "Avant le montant ($ 1,200)"
+msgstr "Vor dem Betrag ($ 1.200)"
+
+msgid "Utilisés pour les montants du renouvellement du parc et le prix des fiches de vente (ex. : €, $, CHF). Les nombres suivent le format choisi dans vos préférences GLPI."
+msgstr "Verwendet für die Beträge der Bestandserneuerung und den Preis auf Verkaufsformularen (z. B. €, $, CHF). Zahlen folgen dem in Ihren GLPI-Einstellungen gewählten Format."
+
+msgid "Devise du prix : onglet Général, section Renouvellement du parc."
+msgstr "Währung des Preises: Registerkarte Allgemein, Abschnitt Erneuerung des Bestands."
+
+msgid "Durée par défaut, matériels retirés, devise et changement mensuel : Configuration"
+msgstr "Standarddauer, ausgemusterte Geräte, Währung und monatliche Änderung: Konfiguration"
+
+msgid "Hors liste : les matériels à la corbeille, les gabarits et ceux dont l'État signifie qu'ils sont retirés (États choisis dans la Configuration)."
+msgstr "Nicht aufgeführt: Geräte im Papierkorb, Vorlagen und Geräte, deren Status bedeutet, dass sie ausgemustert sind (in der Konfiguration gewählte Status)."
+
+msgid "Hors liste : les matériels à la corbeille et les gabarits. Pour écarter aussi les matériels perdus, volés, recyclés ou donnés, choisissez leurs États dans la Configuration."
+msgstr "Nicht aufgeführt: Geräte im Papierkorb und Vorlagen. Um auch verlorene, gestohlene, recycelte oder gespendete Geräte auszunehmen, wählen Sie deren Status in der Konfiguration."
+
+msgid "Déjà exclu par l'onglet Sortie du parc (don, vente, destruction ou réforme)"
+msgstr "Bereits über die Registerkarte Ausscheiden aus dem Bestand ausgenommen (Spende, Verkauf, Vernichtung oder Ausmusterung)"
+
+msgid "déjà exclu"
+msgstr "bereits ausgenommen"

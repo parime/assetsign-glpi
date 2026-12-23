@@ -849,10 +849,6 @@ msgid "Symbole monétaire"
 msgstr "Currency symbol"
 
 #: templates/config_form.html.twig
-msgid "Affiché après le prix sur la fiche PDF (ex: €, $, CHF)."
-msgstr "Shown after the price on the PDF sheet (e.g. €, $, CHF)."
-
-#: templates/config_form.html.twig
 msgid ""
 "Le prix et la date ne sont pas connus automatiquement : à compléter ensuite "
 "sur la fiche créée."
@@ -4984,9 +4980,6 @@ msgstr "Export (CSV)"
 msgid "Créer le ticket de changement"
 msgstr "Create the change"
 
-msgid "Durée par défaut et changement mensuel : Configuration"
-msgstr "Default period and monthly change: Configuration"
-
 msgid ""
 "Les matériels sans date de mise en service ni d'achat dans leur fiche "
 "financière ne sont pas comptés."
@@ -8326,3 +8319,42 @@ msgstr "Documents signed by this person: sheets, attestations, charters and depa
 
 msgid "Cette personne n'a encore signé aucun document."
 msgstr "This person has not signed any document yet."
+
+msgid "États d'un matériel retiré (exclu du renouvellement)"
+msgstr "Statuses of a retired item (left out of the renewal)"
+
+msgid "Cochez les États qui signifient que le matériel n'est plus dans le parc : perdu, volé, recyclé, donné... Les États qui déclenchent un don, une vente, une destruction ou la réforme (autres onglets) sont aussi exclus."
+msgstr "Tick the statuses that mean the item is no longer in the fleet: lost, stolen, recycled, donated... Statuses that trigger a donation, a sale, a destruction or the decommissioning (other tabs) are also left out."
+
+msgid "Aucun État n'existe encore dans GLPI (Configuration > Listes déroulantes > États)."
+msgstr "No status exists in GLPI yet (Setup > Dropdowns > Statuses of items)."
+
+msgid "Position du symbole"
+msgstr "Symbol position"
+
+msgid "Après le montant (1 200 €)"
+msgstr "After the amount (1,200 €)"
+
+msgid "Avant le montant ($ 1,200)"
+msgstr "Before the amount ($ 1,200)"
+
+msgid "Utilisés pour les montants du renouvellement du parc et le prix des fiches de vente (ex. : €, $, CHF). Les nombres suivent le format choisi dans vos préférences GLPI."
+msgstr "Used for the fleet renewal amounts and the price on sale forms (e.g. €, $, CHF). Numbers follow the format chosen in your GLPI preferences."
+
+msgid "Devise du prix : onglet Général, section Renouvellement du parc."
+msgstr "Price currency: General tab, Fleet renewal section."
+
+msgid "Durée par défaut, matériels retirés, devise et changement mensuel : Configuration"
+msgstr "Default period, retired items, currency and monthly change: Configuration"
+
+msgid "Hors liste : les matériels à la corbeille, les gabarits et ceux dont l'État signifie qu'ils sont retirés (États choisis dans la Configuration)."
+msgstr "Not listed: items in the trash, templates and items whose status means they are retired (statuses chosen in the Configuration)."
+
+msgid "Hors liste : les matériels à la corbeille et les gabarits. Pour écarter aussi les matériels perdus, volés, recyclés ou donnés, choisissez leurs États dans la Configuration."
+msgstr "Not listed: items in the trash and templates. To also leave out lost, stolen, recycled or donated items, choose their statuses in the Configuration."
+
+msgid "Déjà exclu par l'onglet Sortie du parc (don, vente, destruction ou réforme)"
+msgstr "Already left out by the Leaving the inventory tab (donation, sale, destruction or decommissioning)"
+
+msgid "déjà exclu"
+msgstr "already left out"

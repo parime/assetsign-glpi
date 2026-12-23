@@ -74,4 +74,81 @@ final class RenewalTest extends AssetsignTestCase
        Renewal::cronAssetsignRenewal($task);
        $this->assertSame($before + 1, $countFor(), 'Un seul changement par mois.');
    }
+
+   /** Issue #498 : matériel à renouveler (fin d'amortissement passée), avec un État. */
+   private function dueComputer(int $entityId, string $name, int $statesId): int {
+       global $DB;
+       $id = $this->computerWithInfocom($entityId, $name, date('Y-m-d', strtotime('-5 years')), 4, 500);
+       $DB->update('glpi_computers', ['states_id' => $statesId], ['id' => $id]);
+       return $id;
+   }
+
+   public function testRetiredItemsAreLeftOutOfTheRenewal(): void {
+       global $DB;
+
+       $entityId = $this->createTestEntity(0, 'PHPUnit Renouvellement retires ' . random_int(1, mt_getrandmax()));
+       $inUse = $this->createTestState('PHPUnit En service');
+       $lost = $this->createTestState('PHPUnit Perdu');
+       $stolen = $this->createTestState('PHPUnit Vole');
+       $reformed = $this->createTestState('PHPUnit Reforme');
+       $this->dueComputer($entityId, 'PC-EN-SERVICE', $inUse);
+       $this->dueComputer($entityId, 'PC-SANS-ETAT', 0);
+       $this->dueComputer($entityId, 'PC-PERDU', $lost);
+       $this->dueComputer($entityId, 'PC-VOLE', $stolen);
+       $this->dueComputer($entityId, 'PC-REFORME', $reformed);
+       $trashed = $this->dueComputer($entityId, 'PC-CORBEILLE', $inUse);
+       $DB->update('glpi_computers', ['is_deleted' => 1], ['id' => $trashed]);
+       $template = $this->dueComputer($entityId, 'PC-GABARIT', $inUse);
+       $DB->update('glpi_computers', ['is_template' => 1], ['id' => $template]);
+
+       $names = static function () use ($entityId): array {
+           $list = array_column(Renewal::collect(12, $entityId), 'name');
+           sort($list);
+           return $list;
+       };
+
+       // Sans réglage : seuls la corbeille et les gabarits sont écartés.
+       $this->assertSame(['PC-EN-SERVICE', 'PC-PERDU', 'PC-REFORME', 'PC-SANS-ETAT', 'PC-VOLE'], $names());
+
+       // États « retiré » choisis, plus l'État de réforme réglé dans son onglet.
+       Config::upsertForEntity($entityId, ['retired_states' => ['0', (string) $lost, (string) $stolen], 'reforme_states' => [$reformed]]);
+       $config = Config::getForEntity($entityId);
+       $this->assertSame([$lost, $stolen], $config->getOwnRetiredStates(), 'valeur vide du formulaire ignorée');
+       $retired = $config->getRetiredStates();
+       sort($retired);
+       $this->assertSame([$lost, $stolen, $reformed], $retired);
+       $this->assertSame(['PC-EN-SERVICE', 'PC-SANS-ETAT'], $names());
+
+       // Budget et ticket de changement : les matériels retirés n'y sont pas comptés.
+       $rows = Renewal::collect(12, $entityId);
+       $this->assertSame(1000.0, array_sum(array_column($rows, 'value')));
+
+       // Un enregistrement qui ne parle pas des États retirés les conserve.
+       Config::upsertForEntity($entityId, ['renewal_default_years' => 5, 'reforme_states' => [$reformed]]);
+       $this->assertSame([$lost, $stolen], Config::getForEntity($entityId)->getOwnRetiredStates());
+   }
+
+   public function testAmountsUseTheCurrencyOfTheEntity(): void {
+       $euro = $this->createTestEntity(0, 'PHPUnit Devise euro ' . random_int(1, mt_getrandmax()));
+       Config::upsertForEntity($euro, ['renewal_default_years' => 4]);
+       $this->assertStringEndsWith(' €', Config::getForEntity($euro)->formatAmount(1200.0), 'euro après le montant par défaut');
+
+       $dollar = $this->createTestEntity(0, 'PHPUnit Devise dollar ' . random_int(1, mt_getrandmax()));
+       Config::upsertForEntity($dollar, ['currency_symbol' => '$', 'currency_before' => '1']);
+       $config = Config::getForEntity($dollar);
+       $this->assertStringStartsWith('$ ', $config->formatAmount(1200.0));
+       $this->assertStringNotContainsString('€', $config->formatAmount(1200.0));
+
+       $this->computerWithInfocom($dollar, 'PC-DOLLAR', date('Y-m-d', strtotime('-5 years')), 4, 750);
+       $rows = Renewal::withAmountLabels(Renewal::collect(12, $dollar), $dollar);
+       $this->assertStringStartsWith('$ ', $rows[0]['value_label']);
+       $budget = Renewal::budgetWithLabels(\GlpiPlugin\Assetsign\RenewalLogic::budgetByYear($rows), $dollar, 0);
+       $this->assertStringStartsWith('$ ', array_values($budget)[0]['budget_label']);
+
+       $changeId = Renewal::createChange($rows, 12, $dollar);
+       $change = new \Change();
+       $this->assertTrue($change->getFromDB($changeId));
+       $this->assertStringContainsString('$ ', (string) $change->fields['name']);
+       $this->assertStringNotContainsString('€', (string) $change->fields['content']);
+   }
 }

@@ -340,6 +340,47 @@
             <input type="checkbox" name="renewal_monthly_change" value="1" class="form-check-input" id="renewal_monthly_change" {{ config.renewal_monthly_change|default(0) ? 'checked' : '' }}>
             <label class="form-check-label" for="renewal_monthly_change">{{ __('Créer chaque mois un ticket de changement listant les matériels à renouveler dans les 12 mois', 'assetsign') }}</label>
           </div>
+          {# Issue #498 : États d'un matériel retiré, exclu du renouvellement du parc. #}
+          <div class="mb-3">
+            <div class="form-label">{{ __('États d\'un matériel retiré (exclu du renouvellement)', 'assetsign') }}</div>
+            <div class="form-text mt-0 mb-2">{{ __('Cochez les États qui signifient que le matériel n\'est plus dans le parc : perdu, volé, recyclé, donné... Les États qui déclenchent un don, une vente, une destruction ou la réforme (autres onglets) sont aussi exclus.', 'assetsign') }}</div>
+            <input type="hidden" name="retired_states[]" value="0">
+            {% if all_states|length %}
+              <div class="d-flex flex-wrap column-gap-4">
+                {% for id, name in all_states %}
+                  {% if id in retired_by_other|default([]) %}
+                    <div class="form-check" title="{{ __('Déjà exclu par l\'onglet Sortie du parc (don, vente, destruction ou réforme)', 'assetsign') }}">
+                      <input type="checkbox" class="form-check-input" id="retired_state_{{ id }}" checked disabled>
+                      <label class="form-check-label" for="retired_state_{{ id }}">{{ name }}</label>
+                      <span class="badge bg-secondary-subtle text-secondary-emphasis ms-1">{{ __('déjà exclu', 'assetsign') }}</span>
+                    </div>
+                  {% else %}
+                    <div class="form-check">
+                      <input type="checkbox" name="retired_states[]" value="{{ id }}" class="form-check-input" id="retired_state_{{ id }}" {{ id in retired_states|default([]) ? 'checked' : '' }}>
+                      <label class="form-check-label" for="retired_state_{{ id }}">{{ name }}</label>
+                    </div>
+                  {% endif %}
+                {% endfor %}
+              </div>
+            {% else %}
+              <div class="text-muted small">{{ __('Aucun État n\'existe encore dans GLPI (Configuration > Listes déroulantes > États).', 'assetsign') }}</div>
+            {% endif %}
+          </div>
+          {# Issue #498 : devise des montants (renouvellement du parc, fiche de vente). #}
+          <div class="row g-3 mb-3" style="max-width: 600px;">
+            <div class="col-sm-4">
+              <label class="form-label" for="assetsign-config-form-currency-symbol">{{ __('Symbole monétaire', 'assetsign') }}</label>
+              <input id="assetsign-config-form-currency-symbol" type="text" name="currency_symbol" class="form-control" maxlength="8" value="{{ config.currency_symbol|default('€') }}">
+            </div>
+            <div class="col-sm-8">
+              <label class="form-label" for="assetsign-config-form-currency-before">{{ __('Position du symbole', 'assetsign') }}</label>
+              <select id="assetsign-config-form-currency-before" name="currency_before" class="form-select">
+                <option value="0" {{ config.currency_before|default(0) ? '' : 'selected' }}>{{ __('Après le montant (1 200 €)', 'assetsign') }}</option>
+                <option value="1" {{ config.currency_before|default(0) ? 'selected' : '' }}>{{ __('Avant le montant ($ 1,200)', 'assetsign') }}</option>
+              </select>
+            </div>
+            <div class="col-12 form-text mt-1">{{ __('Utilisés pour les montants du renouvellement du parc et le prix des fiches de vente (ex. : €, $, CHF). Les nombres suivent le format choisi dans vos préférences GLPI.', 'assetsign') }}</div>
+          </div>
           {# Issue #193 : pret temporaire #}
           <div class="mb-3">
             <label class="form-label" for="assetsign-config-form-loan-reminder-days"><i class="ti ti-clock-share me-1"></i>{{ __('Prêt temporaire : rappeler le retour prévu (jours avant, 0 = désactivé)', 'assetsign') }}</label>
@@ -585,11 +626,8 @@
             <div class="form-text">{{ __('Ajoute un bouton « Créer une fiche de vente » (avec prix et date) sur l\'onglet Attribution de chaque matériel géré par le plugin.', 'assetsign') }}</div>
           </div>
 
-          <div class="mb-3">
-            <label class="form-label" for="assetsign-config-form-currency-symbol">{{ __('Symbole monétaire', 'assetsign') }}</label>
-            <input id="assetsign-config-form-currency-symbol" type="text" name="currency_symbol" class="form-control" style="width: 80px;" maxlength="8" value="{{ config.currency_symbol|default('€') }}">
-            <div class="form-text">{{ __('Affiché après le prix sur la fiche PDF (ex: €, $, CHF).', 'assetsign') }}</div>
-          </div>
+          {# Issue #498 : devise réglée une seule fois, onglet Général. #}
+          <p class="text-muted small"><i class="ti ti-currency me-1"></i>{{ __('Devise du prix : onglet Général, section Renouvellement du parc.', 'assetsign') }}</p>
 
           {% if all_states|length %}
             <h4 class="mt-4">{{ __('Déclenchement par État du matériel (optionnel)', 'assetsign') }}</h4>

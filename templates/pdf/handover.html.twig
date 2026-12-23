@@ -107,7 +107,7 @@
 {% if vente_price is not null %}
 <h2>{{ __('Détails de la vente', 'assetsign') }}</h2>
 <table class="info-table">
-    <tr><th>{{ __('Prix', 'assetsign') }}</th><td>{{ vente_price|number_format(2, ',', ' ') }} {{ currency_symbol|default('€') }}</td></tr>
+    <tr><th>{{ __('Prix', 'assetsign') }}</th><td>{% if currency_before|default(false) %}{{ currency_symbol|default('€') }} {{ vente_price|number_format(2, ',', ' ') }}{% else %}{{ vente_price|number_format(2, ',', ' ') }} {{ currency_symbol|default('€') }}{% endif %}</td></tr>
     <tr><th>{{ __('Date de vente', 'assetsign') }}</th><td>{{ vente_sale_date|default('-') }}</td></tr>
 </table>
 {% endif %}
