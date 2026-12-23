@@ -77,6 +77,8 @@ class Renewal extends CommonGLPI
            : array_values(getSonsOf('glpi_entities', $entitiesId));
        $config = Config::getForEntity($entitiesId ?? (int) Session::getActiveEntity());
        $defaultYears = (int) ($config->fields['renewal_default_years'] ?? 4);
+       // Issue #498 : matériel retiré (perdu, volé, recyclé, donné...) : hors du renouvellement.
+       $retiredStates = $config->getRetiredStates();
        $today = date('Y-m-d');
 
        $rows = [];
@@ -90,6 +92,9 @@ class Renewal extends CommonGLPI
             if ($DB->fieldExists($table, $field)) {
                $where["$table.$field"] = $value;
             }
+         }
+         if ($retiredStates !== [] && $DB->fieldExists($table, 'states_id')) {
+            $where[] = ['NOT' => ["$table.states_id" => $retiredStates]];
          }
           $select = ["$table.id", "$table.name", "$table.entities_id", 'glpi_infocoms.buy_date',
               'glpi_infocoms.use_date', 'glpi_infocoms.sink_time', 'glpi_infocoms.value'];
@@ -145,15 +150,15 @@ class Renewal extends CommonGLPI
        $budget = RenewalLogic::budgetByYear($rows);
        $total = array_sum(array_column($budget, 'budget'));
        $content = TemplateRenderer::getInstance()->render('@assetsign/renewal_change.html.twig', [
-           'rows'    => $rows,
-           'budget'  => $budget,
+           'rows'    => self::withAmountLabels($rows, $entitiesId),
+           'budget'  => self::budgetWithLabels($budget, $entitiesId),
            'horizon' => $horizonMonths,
        ]);
        $changeId = (int) (new Change())->add([
            'name'        => sprintf(
                __('Renouvellement du parc : %1$d matériel(s), budget estimé %2$s', 'assetsign'),
                count($rows),
-               \Html::formatNumber($total) . ' €'
+               Config::getForEntity($entitiesId)->formatAmount((float) $total)
            ),
            'content'     => $content,
            'entities_id' => $entitiesId,
@@ -165,6 +170,33 @@ class Renewal extends CommonGLPI
           (new Change_Item())->add(['changes_id' => $changeId, 'itemtype' => $row['itemtype'], 'items_id' => $row['items_id']]);
       }
        return $changeId;
+   }
+
+   /**
+    * Issue #498 : montant de chaque ligne avec la devise de l'entité (« value_label »).
+    *
+    * @param list<array<string, mixed>> $rows
+    * @return list<array<string, mixed>>
+    */
+   public static function withAmountLabels(array $rows, int $entitiesId): array {
+       $config = Config::getForEntity($entitiesId);
+       return array_map(static fn (array $row): array => $row + [
+           'value_label' => (float) $row['value'] > 0 ? $config->formatAmount((float) $row['value']) : '',
+       ], $rows);
+   }
+
+   /**
+    * Issue #498 : budget de chaque année avec la devise de l'entité (« budget_label »), avec
+    * $decimals décimales (0 pour les compteurs de la page).
+    *
+    * @param array<int|string, array{budget: float, count: int}> $budget
+    * @return array<int|string, array{budget: float, count: int, budget_label: string}>
+    */
+   public static function budgetWithLabels(array $budget, int $entitiesId, int $decimals = 2): array {
+       $config = Config::getForEntity($entitiesId);
+       return array_map(static fn (array $year): array => $year + [
+           'budget_label' => $config->formatAmount((float) $year['budget'], $decimals),
+       ], $budget);
    }
 
    /**

@@ -48,7 +48,7 @@ if (!Session::haveAccessToEntity($entities_id)) {
 $type = (int) ($_POST['type'] ?? Assetsign::TYPE_HANDOVER);
 
 $overrides = [];
-foreach (['include_content', 'include_charter', 'enable_observations', 'enable_damage_annotation', 'show_qr_code', 'doc_header_enabled'] as $boolField) {
+foreach (['include_content', 'include_charter', 'enable_observations', 'enable_damage_annotation', 'show_qr_code', 'doc_header_enabled', 'currency_before'] as $boolField) {
    if (isset($_POST[$boolField])) {
        $overrides[$boolField] = $_POST[$boolField] === '1';
    }

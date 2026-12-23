@@ -56,8 +56,10 @@ Html::header(Renewal::getTypeName(), $_SERVER['PHP_SELF'], 'assets', \GlpiPlugin
 \GlpiPlugin\Assetsign\MenuSection::show(\GlpiPlugin\Assetsign\Renewal::class);
 
 TemplateRenderer::getInstance()->display('@assetsign/renewal.html.twig', [
-   'rows'          => $rows,
-   'budget'        => RenewalLogic::budgetByYear($rows),
+   // Issue #498 : montants avec la devise de l'entité active.
+   'rows'          => Renewal::withAmountLabels($rows, (int) Session::getActiveEntity()),
+   'budget'        => Renewal::budgetWithLabels(RenewalLogic::budgetByYear($rows), (int) Session::getActiveEntity(), 0),
+   'retired_count' => count(\GlpiPlugin\Assetsign\Config::getForEntity((int) Session::getActiveEntity())->getRetiredStates()),
    'horizon'       => $horizon,
    'horizons'      => RenewalLogic::HORIZONS,
    'self_url'      => $selfUrl,

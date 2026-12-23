@@ -25,12 +25,16 @@
     </div>
     <div class="card-body">
       <p class="text-muted">{{ __('Matériels dont l\'amortissement se termine dans la période choisie (fins déjà passées comprises), d\'après leur fiche financière : mise en service, ou à défaut achat, et durée d\'amortissement, ou à défaut celle de la Configuration. Rien n\'est modifié sur les matériels.', 'assetsign') }}</p>
+      {# Issue #498 #}
+      <p class="text-muted small"><i class="ti ti-filter me-1"></i>{{ retired_count|default(0) > 0
+        ? _n('Hors liste : les matériels à la corbeille, les gabarits et ceux dont l\'État signifie qu\'ils sont retirés (%d État choisi dans la Configuration).', 'Hors liste : les matériels à la corbeille, les gabarits et ceux dont l\'État signifie qu\'ils sont retirés (%d États choisis dans la Configuration).', retired_count, 'assetsign')|format(retired_count)
+        : __('Hors liste : les matériels à la corbeille et les gabarits. Pour écarter aussi les matériels perdus, volés, recyclés ou donnés, choisissez leurs États dans la Configuration.', 'assetsign') }}</p>
       {% if budget is not empty %}
         <div class="row row-cards mb-2">
           {% for year, b in budget %}
             <div class="col-sm-6 col-lg-3"><div class="card card-sm"><div class="card-body">
               <div class="text-muted">{{ year < today[:4] ? __('Déjà amortis (%s)', 'assetsign')|format(year) : year }}</div>
-              <div class="h2 mb-0">{{ b.budget|number_format(0, ',', ' ') }} €</div>
+              <div class="h2 mb-0">{{ b.budget_label }}</div>
               <div class="text-muted small">{{ __('%d matériel(s)', 'assetsign')|format(b.count) }}</div>
             </div></div></div>
           {% endfor %}
@@ -47,7 +51,7 @@
           <button type="submit" name="create_change" value="1" class="btn btn-primary"><i class="ti ti-clipboard-plus me-1"></i>{{ __('Créer le ticket de changement', 'assetsign') }}</button>
         </form>
       {% endif %}
-      <a class="ms-auto align-self-center" href="{{ config_url }}">{{ __('Durée par défaut et changement mensuel : Configuration', 'assetsign') }}</a>
+      <a class="ms-auto align-self-center" href="{{ config_url }}">{{ __('Durée par défaut, matériels retirés, devise et changement mensuel : Configuration', 'assetsign') }}</a>
     </div>
   </div>
 
@@ -73,7 +77,7 @@
                 <td>{{ r.user }}</td>
                 <td>{{ r.start ? r.start|formatted_date : '' }}</td>
                 <td><span class="badge {{ r.end_of_life < today ? 'bg-danger-subtle text-danger-emphasis' : 'bg-warning-subtle text-warning-emphasis' }}">{{ r.end_of_life|formatted_date }}</span></td>
-                <td class="text-end">{{ r.value > 0 ? r.value|number_format(2, ',', ' ') ~ ' €' : '-' }}</td>
+                <td class="text-end text-nowrap">{{ r.value_label ?: '-' }}</td>
               </tr>
             {% endfor %}
           </tbody>

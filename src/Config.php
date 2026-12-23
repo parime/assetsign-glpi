@@ -234,6 +234,10 @@ class Config extends Compat\Base\ConfigBase
         'report_form_damage'                  => 0,
         'report_form_loss'                    => 0,
         'report_form_theft'                   => 0,
+        // Issue #498 : États d'un matériel retiré (perdu, volé, recyclé...), exclu du
+        // renouvellement du parc, et place du symbole monétaire (après le montant par défaut).
+        'retired_states'                      => '[]',
+        'currency_before'                     => 0,
     ];
 
    public static function getTypeName($nb = 0): string {
@@ -400,6 +404,8 @@ class Config extends Compat\Base\ConfigBase
            'vente_states'    => $config->getVenteStates(),
            'destruction_states' => $config->getDestructionStates(),
            'reforme_states'  => $config->getReformeStates(),
+           // Issue #498
+           'retired_states'  => $config->getOwnRetiredStates(),
            'logo_document'   => $logoDocument,
            'logo_is_forced'  => $logoIsForced,
            // Issue #396 : encadre commun « Version du plugin » et son reglage global.
@@ -1024,6 +1030,17 @@ class Config extends Compat\Base\ConfigBase
        if (array_key_exists('report_mode', $input)) {
           $data['report_mode'] = ReportRouting::normalizeMode($input['report_mode']);
        }
+       // Issue #498 : absents de l'appel, les réglages enregistrés ne changent pas (le formulaire
+       // envoie toujours la liste, au moins vide).
+       if (array_key_exists('retired_states', $input)) {
+          $data['retired_states'] = json_encode(array_values(array_unique(array_filter(
+              array_map('intval', (array) $input['retired_states']),
+              static fn (int $id): bool => $id > 0
+          ))));
+       }
+       if (array_key_exists('currency_before', $input)) {
+          $data['currency_before'] = (int) $input['currency_before'] === 1 ? 1 : 0;
+       }
        foreach (ReportRouting::FORM_FIELDS as $formField) {
           if (array_key_exists($formField, $input)) {
              $formsId = max(0, (int) $input[$formField]);
@@ -1195,6 +1212,36 @@ class Config extends Compat\Base\ConfigBase
        return is_array($decoded) ? array_map('intval', $decoded) : [];
    }
 
+    /**
+     * Issue #498 : États d'un matériel retiré (perdu, volé, recyclé, donné...), exclu du
+     * renouvellement du parc : ceux choisis pour cela, plus les États qui déclenchent un don, une
+     * vente, une destruction ou la réforme, qui signifient aussi que le matériel a quitté le parc.
+     *
+     * @return list<int>
+     */
+   public function getRetiredStates(): array {
+       $ids = array_merge($this->getOwnRetiredStates(), $this->getDonationStates(), $this->getVenteStates(), $this->getDestructionStates(), $this->getReformeStates());
+
+       return array_values(array_unique(array_filter($ids, static fn (int $id): bool => $id > 0)));
+   }
+
+   /** Issue #498 : États choisis comme « retiré » dans la configuration (sans ceux des autres onglets). */
+   public function getOwnRetiredStates(): array {
+       $decoded = json_decode($this->fields['retired_states'] ?? '', true);
+       return is_array($decoded) ? array_map('intval', $decoded) : [];
+   }
+
+   /**
+    * Issue #498 : montant suivi (ou précédé) du symbole monétaire de l'entité, nombre au format
+    * choisi par l'utilisateur dans GLPI (Html::formatNumber). L'euro après le montant par défaut.
+    */
+   public function formatAmount(float $amount, int $decimals = 2): string {
+       $number = \Html::formatNumber($amount, false, $decimals);
+       $symbol = trim((string) ($this->fields['currency_symbol'] ?? '')) ?: (string) self::DEFAULTS['currency_symbol'];
+
+       return (int) ($this->fields['currency_before'] ?? 0) === 1 ? $symbol . ' ' . $number : $number . ' ' . $symbol;
+   }
+
     /** Types d'evenement (PassportEvent::TYPE_*) a afficher dans la frise du Passeport materiel. */
    public function getPassportVisibleTypes(): array {
        $decoded = json_decode($this->fields['passport_visible_types'] ?? '', true);
@@ -1355,6 +1402,8 @@ class Config extends Compat\Base\ConfigBase
                 `report_form_damage` int unsigned NOT NULL DEFAULT 0,
                 `report_form_loss` int unsigned NOT NULL DEFAULT 0,
                 `report_form_theft` int unsigned NOT NULL DEFAULT 0,
+                `retired_states` text,
+                `currency_before` tinyint NOT NULL DEFAULT 0,
                 `date_creation` timestamp NULL DEFAULT NULL,
                 `date_mod` timestamp NULL DEFAULT NULL,
                 PRIMARY KEY (`id`),
@@ -1764,6 +1813,12 @@ class Config extends Compat\Base\ConfigBase
             foreach (ReportRouting::FORM_FIELDS as $formField) {
                 $migration->addField($table, $formField, 'fkey');
             }
+             $migration->migrationOneTable($table);
+         }
+         // Issue #498 : États d'un matériel retiré et place du symbole monétaire (rien ne change).
+         if (!$DB->fieldExists($table, 'retired_states')) {
+             $migration->addField($table, 'retired_states', 'text', []);
+             $migration->addField($table, 'currency_before', 'bool', ['value' => 0]);
              $migration->migrationOneTable($table);
          }
          // Issue #449 : types des colonnes ajoutees par les migrations alignes sur l'installation neuve.
