@@ -7891,13 +7891,6 @@ msgstr ""
 msgid "Cette campagne est clôturée : elle ne reçoit plus de scan."
 msgstr ""
 
-#: src/PhysicalInventory.php:310
-#, php-format
-msgid ""
-"Plusieurs matériels correspondent à « %s » : scannez l'étiquette QR ou "
-"saisissez le numéro de série."
-msgstr ""
-
 #: src/PhysicalInventory.php:319
 #, php-format
 msgid "« %s » est déjà scanné dans cette campagne."
@@ -9034,6 +9027,41 @@ msgstr ""
 msgid "inclus par le parent"
 msgstr ""
 
+#: templates/physicalinventory_form.html.twig
+msgid ""
+"Une douchette (lecteur de codes-barres) peut scanner à la suite : chaque "
+"code validé par Entrée est enregistré et le champ reste prêt pour le suivant."
+msgstr ""
+
+#: templates/physicalinventory_report.html.twig
+msgid ""
+"En trop (doublon) : code porté par plusieurs matériels, dont aucun n'est "
+"attendu dans ce lieu. Quand l'un d'eux est attendu ici, il est marqué trouvé."
+msgstr ""
+
+#: src/PhysicalInventory.php:81
+msgid "En trop (doublon)"
+msgstr ""
+
+#: src/PhysicalInventory.php:363
+#, php-format
+msgid ""
+"« %1$s » : %2$d matériels portent ce code, aucun n'est attendu dans ce lieu "
+"(en trop, doublon)."
+msgstr ""
+
+#: src/PhysicalInventory.php:381
+#, php-format
+msgid ""
+"« %1$s » : %2$d matériel attendu dans ce lieu porte ce code (doublon), "
+"marqué trouvé."
+msgid_plural ""
+"« %1$s » : %2$d matériels attendus dans ce lieu portent ce code (doublon), "
+"marqués trouvés."
+msgstr[0] ""
+msgstr[1] ""
+
+
 #: templates/campaign_list.html.twig
 #, php-format
 msgid "révision %s"
@@ -9368,3 +9396,4 @@ msgstr ""
 #: src/Charter.php:436
 msgid "Vous avez déjà signé cette révision de la charte."
 msgstr ""
+
