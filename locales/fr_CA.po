@@ -8541,8 +8541,8 @@ msgstr "Charte"
 msgid "Charte : %1$s, révision %2$s"
 msgstr "Charte : %1$s, révision %2$s"
 
-msgid "Charte d'avant les chartes multiples : texte de la charte du gabarit d'attribution par défaut de chaque entité, suivi du lien vers la charte complète de l'onglet Général."
-msgstr "Charte d'avant les chartes multiples : texte de la charte du gabarit d'attribution par défaut de chaque entité, suivi du lien vers la charte complète de l'onglet Général."
+msgid "Charte d'avant les chartes multiples : texte de la charte du gabarit d'attribution par défaut de chaque entité, suivi du lien vers la charte complète de la rubrique Chartes informatiques."
+msgstr "Charte d'avant les chartes multiples : texte de la charte du gabarit d'attribution par défaut de chaque entité, suivi du lien vers la charte complète de la rubrique Chartes informatiques."
 
 msgid "Charte du gabarit d'attribution par défaut (historique)"
 msgstr "Charte du gabarit d'attribution par défaut (historique)"

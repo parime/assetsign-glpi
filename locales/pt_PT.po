@@ -8496,8 +8496,8 @@ msgstr "Política"
 msgid "Charte : %1$s, révision %2$s"
 msgstr "Política: %1$s, revisão %2$s"
 
-msgid "Charte d'avant les chartes multiples : texte de la charte du gabarit d'attribution par défaut de chaque entité, suivi du lien vers la charte complète de l'onglet Général."
-msgstr "Política anterior às políticas múltiplas: texto da política do modelo de atribuição padrão de cada entidade, seguido do link para a política completa da aba Geral."
+msgid "Charte d'avant les chartes multiples : texte de la charte du gabarit d'attribution par défaut de chaque entité, suivi du lien vers la charte complète de la rubrique Chartes informatiques."
+msgstr "Política anterior às políticas múltiplas: texto da política do modelo de atribuição padrão de cada entidade, seguido do link para a política completa da seção Políticas de uso de TI."
 
 msgid "Charte du gabarit d'attribution par défaut (historique)"
 msgstr "Política do modelo de atribuição padrão (histórica)"

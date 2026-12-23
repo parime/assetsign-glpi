@@ -8621,8 +8621,8 @@ msgstr "Richtlinie"
 msgid "Charte : %1$s, révision %2$s"
 msgstr "Richtlinie: %1$s, Revision %2$s"
 
-msgid "Charte d'avant les chartes multiples : texte de la charte du gabarit d'attribution par défaut de chaque entité, suivi du lien vers la charte complète de l'onglet Général."
-msgstr "Richtlinie aus der Zeit vor mehreren Richtlinien: Richtlinientext der Standardvorlage für die Übergabe jeder Entität, gefolgt vom Link zur vollständigen Richtlinie aus dem Reiter Allgemein."
+msgid "Charte d'avant les chartes multiples : texte de la charte du gabarit d'attribution par défaut de chaque entité, suivi du lien vers la charte complète de la rubrique Chartes informatiques."
+msgstr "Richtlinie aus der Zeit vor mehreren Richtlinien: Richtlinientext der Standardvorlage für die Übergabe jeder Entität, gefolgt vom Link zur vollständigen Richtlinie aus dem Bereich IT-Nutzungsrichtlinien."
 
 msgid "Charte du gabarit d'attribution par défaut (historique)"
 msgstr "Richtlinie der Standardvorlage für die Übergabe (bisherige)"

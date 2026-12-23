@@ -8569,8 +8569,8 @@ msgstr "Regolamento"
 msgid "Charte : %1$s, révision %2$s"
 msgstr "Regolamento: %1$s, revisione %2$s"
 
-msgid "Charte d'avant les chartes multiples : texte de la charte du gabarit d'attribution par défaut de chaque entité, suivi du lien vers la charte complète de l'onglet Général."
-msgstr "Regolamento precedente ai regolamenti multipli: testo del regolamento del modello di assegnazione predefinito di ogni entità, seguito dal link al regolamento completo della scheda Generale."
+msgid "Charte d'avant les chartes multiples : texte de la charte du gabarit d'attribution par défaut de chaque entité, suivi du lien vers la charte complète de la rubrique Chartes informatiques."
+msgstr "Regolamento precedente ai regolamenti multipli: testo del regolamento del modello di assegnazione predefinito di ogni entità, seguito dal link al regolamento completo della sezione Regolamenti informatici."
 
 msgid "Charte du gabarit d'attribution par défaut (historique)"
 msgstr "Regolamento del modello di assegnazione predefinito (storico)"

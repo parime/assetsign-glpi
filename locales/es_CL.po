@@ -8525,8 +8525,8 @@ msgstr "Normativa"
 msgid "Charte : %1$s, révision %2$s"
 msgstr "Normativa: %1$s, revisión %2$s"
 
-msgid "Charte d'avant les chartes multiples : texte de la charte du gabarit d'attribution par défaut de chaque entité, suivi du lien vers la charte complète de l'onglet Général."
-msgstr "Normativa anterior a las normativas múltiples: texto de la normativa de la plantilla de asignación predeterminada de cada entidad, seguido del enlace a la normativa completa de la pestaña General."
+msgid "Charte d'avant les chartes multiples : texte de la charte du gabarit d'attribution par défaut de chaque entité, suivi du lien vers la charte complète de la rubrique Chartes informatiques."
+msgstr "Normativa anterior a las normativas múltiples: texto de la normativa de la plantilla de asignación predeterminada de cada entidad, seguido del enlace a la normativa completa de la sección Normativas informáticas."
 
 msgid "Charte du gabarit d'attribution par défaut (historique)"
 msgstr "Normativa de la plantilla de asignación predeterminada (histórica)"

@@ -9902,8 +9902,8 @@ msgstr "Регламент"
 msgid "Charte : %1$s, révision %2$s"
 msgstr "Регламент: %1$s, редакция %2$s"
 
-msgid "Charte d'avant les chartes multiples : texte de la charte du gabarit d'attribution par défaut de chaque entité, suivi du lien vers la charte complète de l'onglet Général."
-msgstr "Регламент до появления нескольких регламентов: текст регламента из шаблона выдачи по умолчанию каждой организации, затем ссылка на полный регламент со вкладки «Общие»."
+msgid "Charte d'avant les chartes multiples : texte de la charte du gabarit d'attribution par défaut de chaque entité, suivi du lien vers la charte complète de la rubrique Chartes informatiques."
+msgstr "Регламент до появления нескольких регламентов: текст регламента из шаблона выдачи по умолчанию каждой организации, затем ссылка на полный регламент из раздела «ИТ-регламенты»."
 
 msgid "Charte du gabarit d'attribution par défaut (historique)"
 msgstr "Регламент из шаблона выдачи по умолчанию (прежний)"

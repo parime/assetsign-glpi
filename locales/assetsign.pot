@@ -9246,7 +9246,7 @@ msgstr ""
 msgid ""
 "Charte d'avant les chartes multiples : texte de la charte du gabarit "
 "d'attribution par défaut de chaque entité, suivi du lien vers la charte "
-"complète de l'onglet Général."
+"complète de la rubrique Chartes informatiques."
 msgstr ""
 
 #: templates/charter_form.html.twig
