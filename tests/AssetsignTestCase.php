@@ -154,9 +154,12 @@ abstract class AssetsignTestCase extends TestCase
      * hierarchie des Etats : seul un id valide a referencer dans states_id
      * est necessaire ici.
      */
-    protected function createTestState(string $name): int
+    protected function createTestState(string $name, int $parentId = 0): int
     {
         global $DB;
+
+        // Issue #504 : sous-État facultatif, nom complet « Parent > Enfant » comme dans GLPI.
+        $parent = $parentId > 0 ? $DB->request(['FROM' => 'glpi_states', 'WHERE' => ['id' => $parentId]])->current() : null;
 
         static $nextId = null;
         if ($nextId === null) {
@@ -167,10 +170,10 @@ abstract class AssetsignTestCase extends TestCase
         $DB->insert('glpi_states', [
             'id'              => $id,
             'name'            => $name,
-            'completename'    => $name,
+            'completename'    => $parent ? $parent['completename'] . ' > ' . $name : $name,
             'entities_id'     => 0,
-            'states_id'       => 0,
-            'level'           => 1,
+            'states_id'       => $parent ? $parentId : 0,
+            'level'           => $parent ? (int) $parent['level'] + 1 : 1,
             'ancestors_cache' => '[]',
             'sons_cache'      => '[]',
         ]);

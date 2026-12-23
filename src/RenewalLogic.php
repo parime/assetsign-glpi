@@ -67,6 +67,38 @@ final class RenewalLogic
        return $years;
    }
 
+   /**
+    * Issue #504 : États exclus, augmentés de tous leurs sous-États (enfants, petits-enfants...).
+    * Dans GLPI, un sous-État précise son parent (« Retiré > Perdu / Vol ») : exclure le parent
+    * exclut donc toute sa branche, y compris les sous-États créés plus tard.
+    *
+    * @param list<int>        $ids      États choisis
+    * @param array<int, int>  $parentOf id d'État => id de son parent (0 à la racine)
+    * @return list<int>
+    */
+   public static function withDescendants(array $ids, array $parentOf): array {
+       $result = [];
+      foreach ($ids as $id) {
+         if ($id > 0) {
+             $result[$id] = $id;
+         }
+      }
+       // Parcours en largeur : chaque État est ajouté au plus une fois, même si la hiérarchie
+       // en base est incohérente (boucle).
+       $queue = array_values($result);
+      while ($queue !== []) {
+          $current = array_shift($queue);
+         foreach ($parentOf as $child => $parent) {
+            if ($parent === $current && !isset($result[$child])) {
+                $result[$child] = $child;
+                $queue[] = $child;
+            }
+         }
+      }
+       sort($result);
+       return $result;
+   }
+
    public static function normalizeHorizon(int $months): int {
        return in_array($months, self::HORIZONS, true) ? $months : 12;
    }

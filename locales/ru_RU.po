@@ -9838,3 +9838,12 @@ msgstr "Уже исключено на вкладке «Выбытие из ин
 
 msgid "déjà exclu"
 msgstr "уже исключено"
+
+msgid "Un État parent exclut aussi tous ses sous-États."
+msgstr "Родительский статус исключает также все свои подстатусы."
+
+msgid "Exclu avec son État parent : pour choisir ce sous-État séparément, n'excluez plus le parent"
+msgstr "Исключено вместе с родительским статусом: чтобы выбрать этот подстатус отдельно, перестаньте исключать родителя"
+
+msgid "inclus par le parent"
+msgstr "через родителя"

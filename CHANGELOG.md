@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **États parents dans les exclusions du renouvellement du parc** (#504) : les listes d'États de la
+  Configuration affichent le nom complet (« Retiré > Perdu / Vol »), triées pour que chaque État
+  parent précède ses sous-États ; un parent ne se confond plus avec un sous-État de même nom.
+  Un État parent exclu du renouvellement (coché ici ou réglé dans l'onglet Sortie du parc) exclut
+  aussi tous ses sous-États, y compris ceux créés plus tard ; ils apparaissent cochés et grisés,
+  avec la mention « inclus par le parent ».
+
 ## [2.38.3] - 2026-12-23
 
 - Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).

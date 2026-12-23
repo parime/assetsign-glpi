@@ -8477,3 +8477,12 @@ msgstr "Déjà exclu par l'onglet Sortie du parc (don, vente, destruction ou ré
 
 msgid "déjà exclu"
 msgstr "déjà exclu"
+
+msgid "Un État parent exclut aussi tous ses sous-États."
+msgstr "Un État parent exclut aussi tous ses sous-États."
+
+msgid "Exclu avec son État parent : pour choisir ce sous-État séparément, n'excluez plus le parent"
+msgstr "Exclu avec son État parent : pour choisir ce sous-État séparément, n'excluez plus le parent"
+
+msgid "inclus par le parent"
+msgstr "inclus par le parent"

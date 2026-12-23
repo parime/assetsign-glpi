@@ -407,7 +407,9 @@ class Config extends Compat\Base\ConfigBase
            // Issue #498
            'retired_states'  => $config->getOwnRetiredStates(),
            // États déjà exclus par un autre onglet (don, vente, destruction, réforme).
-           'retired_by_other' => array_values(array_diff($config->getRetiredStates(), $config->getOwnRetiredStates())),
+           'retired_by_other' => array_values(array_diff($config->getDirectRetiredStates(), $config->getOwnRetiredStates())),
+           // Issue #504 : sous-États exclus parce que leur État parent l'est.
+           'retired_by_parent' => array_values(array_diff($config->getRetiredStates(), $config->getDirectRetiredStates())),
            'logo_document'   => $logoDocument,
            'logo_is_forced'  => $logoIsForced,
            // Issue #396 : encadre commun « Version du plugin » et son reglage global.
@@ -637,18 +639,37 @@ class Config extends Compat\Base\ConfigBase
    }
 
     /**
-     * Liste (id => nom) de tous les Etats GLPI (glpi_states), pour peupler les
+     * Liste (id => nom complet) de tous les Etats GLPI (glpi_states), pour peupler les
      * menus deroulants de declenchement par statut. Volontairement toutes
      * entites confondues : un Etat est une liste deroulante globale dans GLPI.
+     * Issue #504 : nom complet (« Retiré > Perdu / Vol ») et tri sur ce nom, pour que chaque
+     * État parent apparaisse avant ses sous-États et qu'un sous-État ne se confonde pas avec un
+     * État de même nom ailleurs dans l'arborescence.
      */
    public static function getAllStates(): array {
        global $DB;
 
        $states = [];
-      foreach ($DB->request(['FROM' => State::getTable(), 'ORDER' => 'name']) as $row) {
-          $states[(int) $row['id']] = $row['name'];
+      foreach ($DB->request(['FROM' => State::getTable(), 'ORDER' => ['completename', 'name']]) as $row) {
+          $label = trim((string) ($row['completename'] ?? ''));
+          $states[(int) $row['id']] = $label !== '' ? $label : (string) $row['name'];
       }
        return $states;
+   }
+
+   /**
+    * Issue #504 : parent de chaque État GLPI (id => id du parent, 0 à la racine).
+    *
+    * @return array<int, int>
+    */
+   public static function getStateParents(): array {
+       global $DB;
+
+       $parents = [];
+      foreach ($DB->request(['SELECT' => ['id', 'states_id'], 'FROM' => State::getTable()]) as $row) {
+          $parents[(int) $row['id']] = (int) $row['states_id'];
+      }
+       return $parents;
    }
 
     /**
@@ -1218,10 +1239,21 @@ class Config extends Compat\Base\ConfigBase
      * Issue #498 : États d'un matériel retiré (perdu, volé, recyclé, donné...), exclu du
      * renouvellement du parc : ceux choisis pour cela, plus les États qui déclenchent un don, une
      * vente, une destruction ou la réforme, qui signifient aussi que le matériel a quitté le parc.
+     * Issue #504 : un État parent exclut aussi tous ses sous-États.
      *
      * @return list<int>
      */
    public function getRetiredStates(): array {
+       return RenewalLogic::withDescendants($this->getDirectRetiredStates(), self::getStateParents());
+   }
+
+   /**
+    * Issue #504 : États exclus tels qu'ils sont cochés (cet onglet et les autres), sans les
+    * sous-États ajoutés par leur parent.
+    *
+    * @return list<int>
+    */
+   public function getDirectRetiredStates(): array {
        $ids = array_merge($this->getOwnRetiredStates(), $this->getDonationStates(), $this->getVenteStates(), $this->getDestructionStates(), $this->getReformeStates());
 
        return array_values(array_unique(array_filter($ids, static fn (int $id): bool => $id > 0)));

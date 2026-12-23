@@ -8557,3 +8557,12 @@ msgstr "Bereits über die Registerkarte Ausscheiden aus dem Bestand ausgenommen 
 
 msgid "déjà exclu"
 msgstr "bereits ausgenommen"
+
+msgid "Un État parent exclut aussi tous ses sous-États."
+msgstr "Ein übergeordneter Status schließt auch alle seine Unterstatus aus."
+
+msgid "Exclu avec son État parent : pour choisir ce sous-État séparément, n'excluez plus le parent"
+msgstr "Mit dem übergeordneten Status ausgenommen: Um diesen Unterstatus einzeln zu wählen, nehmen Sie den übergeordneten Status nicht mehr aus"
+
+msgid "inclus par le parent"
+msgstr "durch übergeordneten Status"

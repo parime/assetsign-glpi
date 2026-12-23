@@ -52,4 +52,16 @@ final class RenewalLogicTest extends TestCase
        $this->assertSame(12, RenewalLogic::normalizeHorizon(7));
        $this->assertSame(24, RenewalLogic::normalizeHorizon(24));
    }
+
+   /** Issue #504 : un État parent exclu emporte toute sa branche, et rien d'autre. */
+   public function testParentStateBringsAllItsSubStates(): void {
+       // 10 Retiré > 11 Perdu > 12 Perdu en transit ; 10 > 13 Recyclage ; 20 En service > 21 Prêt.
+       $parentOf = [10 => 0, 11 => 10, 12 => 11, 13 => 10, 20 => 0, 21 => 20];
+       $this->assertSame([10, 11, 12, 13], RenewalLogic::withDescendants([10], $parentOf));
+       $this->assertSame([11, 12], RenewalLogic::withDescendants([11], $parentOf), 'Un sous-État n\'exclut pas son parent.');
+       $this->assertSame([12, 21], RenewalLogic::withDescendants([0, 21, 12], $parentOf), 'Valeur vide ignorée.');
+       $this->assertSame([], RenewalLogic::withDescendants([], $parentOf));
+       // Hiérarchie incohérente en base (boucle) : pas de boucle infinie.
+       $this->assertSame([1, 2], RenewalLogic::withDescendants([1], [1 => 2, 2 => 1]));
+   }
 }
