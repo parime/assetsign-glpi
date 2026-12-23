@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.38.4] - 2026-12-23
+
 ### Fixed
 
 - **États parents dans les exclusions du renouvellement du parc** (#504) : les listes d'États de la
