@@ -74,7 +74,7 @@ final class PhysicalInventoryTest extends AssetsignTestCase
 
        $report = $campaign->getReport($entities);
        $this->assertSame(
-           [PhysicalInventory::STATUS_FOUND => 1, PhysicalInventory::STATUS_MOVED => 1, PhysicalInventory::STATUS_MISSING => 1, PhysicalInventory::STATUS_EXTRA => 2],
+           [PhysicalInventory::STATUS_FOUND => 1, PhysicalInventory::STATUS_MOVED => 1, PhysicalInventory::STATUS_MISSING => 1, PhysicalInventory::STATUS_EXTRA => 2, PhysicalInventory::STATUS_EXTRA_DUPLICATE => 0],
            $report['counts']
        );
        $names = array_column($report['rows'], 'name', 'status');
