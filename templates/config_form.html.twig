@@ -356,7 +356,7 @@
                     </div>
                   {% elseif id in retired_by_parent|default([]) %}
                     {# Issue #504 : sous-État d'un État parent exclu. #}
-                    <div class="form-check" title="{{ __('Exclu avec son État parent : décochez le parent pour choisir ce sous-État séparément', 'assetsign') }}">
+                    <div class="form-check" title="{{ __('Exclu avec son État parent : pour choisir ce sous-État séparément, n\'excluez plus le parent', 'assetsign') }}">
                       <input type="checkbox" class="form-check-input" id="retired_state_{{ id }}" checked disabled>
                       <label class="form-check-label" for="retired_state_{{ id }}">{{ name }}</label>
                       <span class="badge bg-info-subtle text-info-emphasis ms-1"><i class="ti ti-sitemap me-1"></i>{{ __('inclus par le parent', 'assetsign') }}</span>

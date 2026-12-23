@@ -9049,3 +9049,17 @@ msgstr ""
 #: templates/config_form.html.twig
 msgid "déjà exclu"
 msgstr ""
+
+#: templates/config_form.html.twig
+msgid "Un État parent exclut aussi tous ses sous-États."
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"Exclu avec son État parent : pour choisir ce sous-État séparément, n'excluez "
+"plus le parent"
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid "inclus par le parent"
+msgstr ""

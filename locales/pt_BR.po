@@ -8436,8 +8436,8 @@ msgstr "já excluído"
 msgid "Un État parent exclut aussi tous ses sous-États."
 msgstr "Um status pai também exclui todos os seus substatus."
 
-msgid "Exclu avec son État parent : décochez le parent pour choisir ce sous-État séparément"
-msgstr "Excluído com o status pai: desmarque o pai para escolher este substatus separadamente"
+msgid "Exclu avec son État parent : pour choisir ce sous-État séparément, n'excluez plus le parent"
+msgstr "Excluído com o status pai: para escolher este substatus separadamente, deixe de excluir o pai"
 
 msgid "inclus par le parent"
 msgstr "incluído pelo pai"

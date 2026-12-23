@@ -8481,8 +8481,8 @@ msgstr "déjà exclu"
 msgid "Un État parent exclut aussi tous ses sous-États."
 msgstr "Un État parent exclut aussi tous ses sous-États."
 
-msgid "Exclu avec son État parent : décochez le parent pour choisir ce sous-État séparément"
-msgstr "Exclu avec son État parent : décochez le parent pour choisir ce sous-État séparément"
+msgid "Exclu avec son État parent : pour choisir ce sous-État séparément, n'excluez plus le parent"
+msgstr "Exclu avec son État parent : pour choisir ce sous-État séparément, n'excluez plus le parent"
 
 msgid "inclus par le parent"
 msgstr "inclus par le parent"
