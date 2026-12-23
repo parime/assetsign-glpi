@@ -410,7 +410,8 @@ class Charter extends Compat\Base\CharterBase
     * la campagne permanente de la révision en vigueur (créée au premier besoin, sans date limite,
     * sans relance ni ticket). Aucune invitation n'est envoyée : la personne est déjà sur la page.
     *
-    * @throws \RuntimeException charte inconnue, inactive, sans contenu ou qui ne concerne pas la personne
+    * @throws \RuntimeException charte inconnue, inactive, sans contenu, illisible pour la personne
+    *                           (droits de GLPI) ou qui ne la concerne pas
     */
    public static function startSelfSignature(int $chartersId, int $usersId): Attestation {
        $charter = null;
@@ -422,6 +423,10 @@ class Charter extends Compat\Base\CharterBase
        $entitiesId = (int) ($charter?->fields['entities_id'] ?? 0);
       if ($charter === null || !$charter->isConfigured($entitiesId)) {
           throw new \RuntimeException(__('Cette charte n\'est pas disponible à la signature.', 'assetsign'));
+      }
+      if (!$charter->canViewContent()) {
+          // Article ou document que la personne ne peut pas lire dans GLPI : rien à signer.
+          throw new \RuntimeException(__('Vous n\'avez pas accès au contenu de cette charte : contactez le service informatique.', 'assetsign'));
       }
        $pending = Campaign::pendingAttestationFor($usersId, $chartersId);
       if ($pending !== null) {
@@ -449,8 +454,9 @@ class Charter extends Compat\Base\CharterBase
    }
 
    /**
-    * Chartes de l'onglet « Chartes informatiques » de la configuration : celles que voit
-    * l'entité réglée, avec leur état de diffusion.
+    * Chartes de l'onglet « Chartes informatiques » de la configuration : celles de l'entité
+    * réglée et de ses sous-entités, et celles des entités parentes qui la concernent, avec leur
+    * nombre de signataires de la révision en vigueur.
     *
     * @return list<array{id: int, name: string, source: string, revision: string, revision_date: string, is_active: bool, is_recursive: bool, entity: string, configured: bool, signers: int}>
     */
@@ -460,7 +466,11 @@ class Charter extends Compat\Base\CharterBase
        $rows = [];
       foreach ($DB->request([
               'FROM'  => self::getTable(),
-              'WHERE' => getEntitiesRestrictCriteria(self::getTable(), '', [$entitiesId], true),
+              // Chartes de l'entité, de ses sous-entités, et des entités parentes qui la concernent.
+              'WHERE' => ['OR' => [
+                  [self::getTable() . '.entities_id' => array_values(array_map('intval', getSonsOf('glpi_entities', $entitiesId)))],
+                  getEntitiesRestrictCriteria(self::getTable(), '', [$entitiesId], true),
+              ]],
               'ORDER' => ['is_active DESC', 'name ASC', 'id ASC'],
           ]) as $row
       ) {

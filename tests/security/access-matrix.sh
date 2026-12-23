@@ -95,6 +95,12 @@ expect "front/qrlabel.php : etiquette d'un PC de B"           $NF   "$(code "$P/
 expect "front/qrlabels.php : lot d'une autre session"          404   "$(code "$P/qrlabels.php?batch=0123456789abcdef0123456789abcdef")"
 expect "front/qrlabels.php : jeton forgé"                     404   "$(code "$P/qrlabels.php?batch=..%2F..%2Fetc")"
 expect "front/config.php : configuration de B"                $DENY "$(code "$P/config.php?entities_id=$(id b)")"
+# Issue #517 : fiche et historique d'une charte informatique ; lecture d'une charte dans le
+# libre-service (seulement une charte qui concerne la personne connectée).
+expect "front/charter.form.php : charte de A"                 200   "$(code "$P/charter.form.php?id=$(id charter_A)")"
+expect "front/charter.form.php : charte de B"                 $DENY "$(code "$P/charter.form.php?id=$(id charter_B)")"
+expect "front/charterversions.php : historique de la charte de B" $NF "$(code "$P/charterversions.php?charters_id=$(id charter_B)")"
+expect "front/mysignatures.php : lecture d'une charte inexistante" 404 "$(code "$P/mysignatures.php?charter=999999999")"
 # Ni technicien ni super-admin ne sont beneficiaires : le PDF d'une feuille d'autrui n'est jamais servi.
 expect "front/mysignatures.php : PDF de la feuille d'autrui"  404   "$(code "$P/mysignatures.php?pdf=$(id assetsign_B)")"
 # Issues #330 et #392 : une seule entrée AssetSign, dans le menu Parc (les autres écrans en sont les onglets).
@@ -176,6 +182,9 @@ expect "front/configtransfer.php : simuler un import dans B"    $DENY_W "$(post 
 # Jeton de simulation inconnu : rien n'est applique, retour au formulaire.
 expect "front/configtransfer.php : appliquer avec un jeton forge" 302  "$(post configtransfer.php "apply=1&import_token=0123456789abcdef0123456789abcdef")"
 expect "front/campaign.form.php : lancer une campagne en B"  $DENY_POST "$(post campaign.form.php "launch=1&name=securite&entities_id=$(id b)&date_deadline=2099-01-01")"
+# Issue #517 : modifier une charte de B, en créer une dans B, la signer sans être concerné.
+expect "front/charter.form.php : modifier la charte de B"    $DENY_POST "$(post charter.form.php "update=1&id=$(id charter_B)&name=securite")"
+expect "front/charter.form.php : créer une charte dans B"    $DENY_POST "$(post charter.form.php "add=1&entities_id=$(id b)&name=securite&content_source=0&content=securite")"
 # Issue #224 : re-signature de la charte de B.
 expect "front/campaign.form.php : re-signature de la charte de B" $DENY_POST "$(post campaign.form.php "launch_resign=1&entities_id=$(id b)")"
 # Issue #368 : scan (saisie manuelle) et cloture d'un inventaire de B.

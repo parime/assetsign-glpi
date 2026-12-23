@@ -3,7 +3,7 @@
 
 # Jeton de simulation volontairement forgé (32 caractères hexadécimaux 0123…) : la matrice d'accès
 # vérifie qu'un jeton inconnu n'applique aucun import. Ce n'est le secret d'aucun service.
-gitleaks tests/security/access-matrix.sh:generic-api-key:177 : jeton forgé du test d'accès (import refusé), aucun secret réel
+gitleaks tests/security/access-matrix.sh:generic-api-key:183 : jeton forgé du test d'accès (import refusé), aucun secret réel
 
 # Issue #392 : l'unique entrée d'usage du plugin est rangée dans le secteur natif Parc. Remise,
 # restitution, mouvements, effacement, maintenance, inventaire physique et renouvellement sont la vie
@@ -53,3 +53,5 @@ translated-assertion tests/MaintenanceChecklistTranslationTest.php::testActiveIt
 # conception. Le refus sans droit du plugin ni config UPDATE est vérifié par tests/ProfileTest.php ; l'enregistrement
 # reste celui du cœur (droit profile UPDATE, jeton CSRF, ProfileRight qui retire les droits non détenus).
 tab-content Profile/GlpiPlugin\Assetsign\Profile$1 : visible par conception pour un administrateur GLPI (config UPDATE), même règle que ProfileRight du cœur
+# Issue #517 : même éditeur TinyMCE du cœur pour le texte d'une charte informatique.
+crawl axe:aria-prohibited-attr front/charter.form.php : poignée de redimensionnement de l'éditeur TinyMCE du cœur GLPI
