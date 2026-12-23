@@ -44,6 +44,13 @@ if ($chartersId > 0) {
 } else {
     $charter = Charter::defaultForEntity($entitiesId);
 }
+// La charte historique dépend de l'entité : celle d'une sous-entité se lit dans son entité.
+$versionsEntity = $entitiesId;
+if ($charter !== null && $charter->isHandoverTemplateSource()
+    && in_array((int) $charter->fields['entities_id'], array_map('intval', getSonsOf('glpi_entities', $entitiesId)), true)
+) {
+    $versionsEntity = (int) $charter->fields['entities_id'];
+}
 // Un article ou un document que la personne ne peut pas lire dans GLPI n'est pas montré ici.
 $canViewContent = $charter === null || $charter->canViewContent();
 
@@ -53,16 +60,17 @@ TemplateRenderer::getInstance()->display('@assetsign/charter_versions.html.twig'
     // Texte assaini a l'affichage, comme sur la page de signature d'une attestation.
     'versions'      => array_map(
         static fn (array $v): array => $v + ['safe_html' => $canViewContent ? \Glpi\RichText\RichText::getSafeHtml($v['content']) : ''],
-        Campaign::charterVersions($entitiesId, $charter)
+        Campaign::charterVersions($versionsEntity, $charter)
     ),
     'charter_name'     => $charter !== null ? (string) $charter->fields['name'] : '',
     'can_view_content' => $canViewContent,
     'charters'      => array_map(
-        static fn (Charter $c): array => ['id' => $c->getID(), 'name' => (string) $c->fields['name']],
-        Charter::forEntity($entitiesId)
+        // Mêmes chartes que la rubrique Chartes informatiques de la configuration.
+        static fn (array $c): array => ['id' => $c['id'], 'name' => $c['name']],
+        Charter::listForConfig($entitiesId)
     ),
     'current_id'    => $charter?->getID() ?? 0,
-    'undistributed' => Campaign::isCurrentCharterUndistributed($entitiesId, $charter),
+    'undistributed' => Campaign::isCurrentCharterUndistributed($versionsEntity, $charter),
     'campaigns_url' => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/campaign.php',
     'self_url'      => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/charterversions.php',
 ]);
