@@ -75,6 +75,8 @@ php bin/console plugin:activate assetsign
 
 **3. Grant rights**: right after a fresh install, only administrator profiles have access (Super-Admin and any profile with the GLPI "Setup" update right, whatever its name). Admin and Technician automatically get everyday usage rights (enough to process handovers day-to-day). For any other profile, or to adjust what Admin/Technician get by default: **Administration > Profiles** > the profile > the **"Assetsign & signature"** tab.
 
+Staff arrivals and departures: on top of the AssetSign rights, the profile needs the GLPI **"Users: Read"** right (as the Technician profile has) and access to an entity where the person is authorized. The person's default entity may stay the root entity: the record is created in the person's entity that the technician can see. No GLPI setup right is needed.
+
 **4. Configure**: the **Setup > Plugins > AssetSign** page (click the plugin name) holds every setting, one form tab per sheet type (live PDF preview): shipping address, managed equipment types, triggers (by assignment or by Status). Configuration is independent per entity, with automatic inheritance.
 
 📖 Full detail (diagrams, screenshots, every setting, the `update.sh` update script, Twig/OPcache caching pitfalls) is in **[INSTALLATION.md](INSTALLATION.md)** (French).

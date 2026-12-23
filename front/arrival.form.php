@@ -24,6 +24,7 @@
 use GlpiPlugin\Assetsign\Arrival;
 use GlpiPlugin\Assetsign\ArrivalLogic;
 use GlpiPlugin\Assetsign\Profile;
+use GlpiPlugin\Assetsign\StaffEntity;
 
 Session::checkLoginUser();
 // Issue #392 : page d'action, appelée par un formulaire en POST. Ouverte directement (lien,
@@ -34,11 +35,19 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
 
 if (isset($_POST['prepare'])) {
    Session::checkRight(Profile::RIGHT_ASSETSIGN, UPDATE);
-   // Le dossier et son ticket sont créés dans l'entité par défaut de la personne : une entité hors
-   // du périmètre du technicien est refusée, comme pour le départ.
+   // Issue #522 : même contrôle que GLPI pour lire la fiche de la personne (droit « Utilisateurs :
+   // Lire », entités de ses habilitations), et non plus l'accès à son entité par défaut, souvent la
+   // racine. Le dossier et son ticket sont créés dans une entité de la personne visible du
+   // technicien (StaffEntity::forRecord()). Refus avec un message qui nomme la cause.
    $newcomer = new User();
-   if (!$newcomer->getFromDB((int) ($_POST['users_id'] ?? 0)) || !Session::haveAccessToEntity((int) $newcomer->fields['entities_id'])) {
+   if (!$newcomer->getFromDB((int) ($_POST['users_id'] ?? 0))) {
       throw new \Glpi\Exception\Http\AccessDeniedHttpException();
+   }
+   $denialReason = StaffEntity::denialReason($newcomer);
+   if ($denialReason !== null) {
+      $exception = new \Glpi\Exception\Http\AccessDeniedHttpException();
+      $exception->setMessageToDisplay($denialReason);
+      throw $exception;
    }
    $alreadyOpen = Arrival::findOpenFor($newcomer->getID()) !== null;
    $arrival = Arrival::prepareFor($newcomer->getID(), ArrivalLogic::TRIGGER_MANUAL);

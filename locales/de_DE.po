@@ -8566,3 +8566,9 @@ msgstr "Mit dem übergeordneten Status ausgenommen: Um diesen Unterstatus einzel
 
 msgid "inclus par le parent"
 msgstr "durch übergeordneten Status"
+
+msgid "Votre profil n'a pas le droit GLPI « Utilisateurs : Lire » (Administration > Profils > onglet Administration) : il est nécessaire pour préparer une arrivée ou un départ."
+msgstr "Ihrem Profil fehlt das GLPI-Recht „Benutzer: Lesen“ (Verwaltung > Profile > Registerkarte Verwaltung): Es ist erforderlich, um einen Eintritt oder einen Austritt vorzubereiten."
+
+msgid "Cette personne n'a de profil dans aucune entité de votre périmètre : demandez à un administrateur de l'habiliter dans votre entité, ou de vous donner accès à la sienne."
+msgstr "Diese Person hat in keiner Entität Ihres Bereichs ein Profil: Bitten Sie einen Administrator, sie in Ihrer Entität zu berechtigen oder Ihnen Zugriff auf ihre Entität zu geben."

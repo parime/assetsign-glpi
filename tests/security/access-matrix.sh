@@ -232,5 +232,12 @@ expect "front/bulktransfer.php : passation groupee d'un PC de B" 302 "$(post bul
 # PC de A dont la personne choisie n'est pas detentrice : refuse de la meme facon.
 expect "front/bulktransfer.php : PC d'un autre detenteur"       302   "$(post bulktransfer.php "create_bulk_transfer=1&from=$(id partant_A)&to=$(id technician)&items[]=Computer:$(id computer_A)")"
 
+# Issue #522 : personne habilitee dans A dont l'entite par defaut est la racine. Le technicien de A
+# (droits du plugin, lecture des utilisateurs, aucun droit de configuration GLPI) prepare son
+# arrivee et son depart : redirection vers le ticket ou le dossier, plus de 403. Ajoute a la fin
+# pour ne pas decaler les lignes citees dans .glpi-security-exceptions.
+expect "front/arrival.form.php : arrivee d'une personne de A (entite par defaut racine)" 302 "$(post arrival.form.php "prepare=1&users_id=$(id racine_A)")"
+expect "front/departure.form.php : depart d'une personne de A (entite par defaut racine)" 302 "$(post departure.form.php "prepare=1&users_id=$(id racine_A)")"
+
 rm -f "$JAR"
 exit $FAIL

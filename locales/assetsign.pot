@@ -9063,3 +9063,11 @@ msgstr ""
 #: templates/config_form.html.twig
 msgid "inclus par le parent"
 msgstr ""
+
+#: src/StaffEntity.php
+msgid "Votre profil n'a pas le droit GLPI « Utilisateurs : Lire » (Administration > Profils > onglet Administration) : il est nécessaire pour préparer une arrivée ou un départ."
+msgstr ""
+
+#: src/StaffEntity.php
+msgid "Cette personne n'a de profil dans aucune entité de votre périmètre : demandez à un administrateur de l'habiliter dans votre entité, ou de vous donner accès à la sienne."
+msgstr ""

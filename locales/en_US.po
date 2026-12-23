@@ -8367,3 +8367,9 @@ msgstr "Left out with its parent status: to choose this sub-status separately, s
 
 msgid "inclus par le parent"
 msgstr "included by the parent"
+
+msgid "Votre profil n'a pas le droit GLPI « Utilisateurs : Lire » (Administration > Profils > onglet Administration) : il est nécessaire pour préparer une arrivée ou un départ."
+msgstr "Your profile lacks the GLPI \"Users: Read\" right (Administration > Profiles > Administration tab): it is required to prepare an arrival or a departure."
+
+msgid "Cette personne n'a de profil dans aucune entité de votre périmètre : demandez à un administrateur de l'habiliter dans votre entité, ou de vous donner accès à la sienne."
+msgstr "This person has no profile in any entity within your scope: ask an administrator to authorize them in your entity, or to give you access to theirs."

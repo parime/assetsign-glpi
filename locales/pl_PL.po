@@ -8453,3 +8453,9 @@ msgstr "Pominięty razem ze statusem nadrzędnym: aby wybrać ten podstatus osob
 
 msgid "inclus par le parent"
 msgstr "objęty przez nadrzędny"
+
+msgid "Votre profil n'a pas le droit GLPI « Utilisateurs : Lire » (Administration > Profils > onglet Administration) : il est nécessaire pour préparer une arrivée ou un départ."
+msgstr "Twój profil nie ma uprawnienia GLPI „Użytkownicy: Odczyt” (Administracja > Profile > karta Administracja): jest ono wymagane do przygotowania przyjęcia lub odejścia."
+
+msgid "Cette personne n'a de profil dans aucune entité de votre périmètre : demandez à un administrateur de l'habiliter dans votre entité, ou de vous donner accès à la sienne."
+msgstr "Ta osoba nie ma profilu w żadnej jednostce z Twojego zakresu: poproś administratora o nadanie jej uprawnień w Twojej jednostce lub o dostęp do jej jednostki."

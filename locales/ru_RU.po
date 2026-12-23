@@ -9847,3 +9847,9 @@ msgstr "Исключено вместе с родительским статус
 
 msgid "inclus par le parent"
 msgstr "через родителя"
+
+msgid "Votre profil n'a pas le droit GLPI « Utilisateurs : Lire » (Administration > Profils > onglet Administration) : il est nécessaire pour préparer une arrivée ou un départ."
+msgstr "У вашего профиля нет права GLPI «Пользователи: Чтение» (Администрирование > Профили > вкладка Администрирование): оно необходимо для подготовки прихода или ухода сотрудника."
+
+msgid "Cette personne n'a de profil dans aucune entité de votre périmètre : demandez à un administrateur de l'habiliter dans votre entité, ou de vous donner accès à la sienne."
+msgstr "У этого человека нет профиля ни в одной организации вашей области: попросите администратора назначить его в вашу организацию или дать вам доступ к его организации."

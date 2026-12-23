@@ -8514,3 +8514,9 @@ msgstr "Escluso con il suo stato padre: per scegliere questo sottostato separata
 
 msgid "inclus par le parent"
 msgstr "incluso dal padre"
+
+msgid "Votre profil n'a pas le droit GLPI « Utilisateurs : Lire » (Administration > Profils > onglet Administration) : il est nécessaire pour préparer une arrivée ou un départ."
+msgstr "Il suo profilo non ha il diritto GLPI «Utenti: Lettura» (Amministrazione > Profili > scheda Amministrazione): è necessario per preparare un arrivo o una partenza."
+
+msgid "Cette personne n'a de profil dans aucune entité de votre périmètre : demandez à un administrateur de l'habiliter dans votre entité, ou de vous donner accès à la sienne."
+msgstr "Questa persona non ha alcun profilo in un'entità del suo perimetro: chieda a un amministratore di abilitarla nella sua entità o di darle accesso alla sua."
