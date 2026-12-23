@@ -128,7 +128,7 @@ for list in front/assetsign.php front/maintenance.php front/movement.php front/w
   # Ces listes nomment les objets : le super-admin y voit B, le technicien jamais. Les autres ne
   # nomment pas les objets : elles doivent seulement s'afficher sans erreur et sans B.
   case "$list" in
-    front/assetsign.php|front/maintenance.php|front/wipeattestation.php|front/custodycase.php|front/campaign.php|front/template.php|front/kit.php|front/accessory.php|front/checklistitem.php|front/maintenancechecklistitem.php|front/integrity.php|front/physicalinventory.php)
+    front/assetsign.php|front/maintenance.php|front/wipeattestation.php|front/custodycase.php|front/campaign.php|front/charterversions.php|front/template.php|front/kit.php|front/accessory.php|front/checklistitem.php|front/maintenancechecklistitem.php|front/integrity.php|front/physicalinventory.php)
       shows "$list : objets de B" "securite B" "$SEE_B" "$body" ;;
     *)
       shows "$list : aucun objet de B" "securite B" non "$body" ;;
