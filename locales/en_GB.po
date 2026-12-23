@@ -8358,3 +8358,12 @@ msgstr "Already left out by the Leaving the inventory tab (donation, sale, destr
 
 msgid "déjà exclu"
 msgstr "already left out"
+
+msgid "Un État parent exclut aussi tous ses sous-États."
+msgstr "A parent status also leaves out all its sub-statuses."
+
+msgid "Exclu avec son État parent : décochez le parent pour choisir ce sous-État séparément"
+msgstr "Left out with its parent status: untick the parent to choose this sub-status separately"
+
+msgid "inclus par le parent"
+msgstr "included by the parent"

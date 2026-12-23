@@ -128,6 +128,46 @@ final class RenewalTest extends AssetsignTestCase
        $this->assertSame([$lost, $stolen], Config::getForEntity($entityId)->getOwnRetiredStates());
    }
 
+   /**
+    * Issue #504 : les États parents sont proposés (nom complet, avant leurs sous-États) et un État
+    * parent exclu écarte aussi les matériels de ses sous-États.
+    */
+   public function testParentStateIsListedAndExcludesItsSubStates(): void {
+       $entityId = $this->createTestEntity(0, 'PHPUnit Renouvellement parent ' . random_int(1, mt_getrandmax()));
+       $suffix = (string) random_int(1, mt_getrandmax());
+       $parent = $this->createTestState('PHPUnit Retire ' . $suffix);
+       $lost = $this->createTestState('PHPUnit Perdu', $parent);
+       $inTransit = $this->createTestState('PHPUnit En transit', $lost);
+       $inUse = $this->createTestState('PHPUnit En service ' . $suffix);
+       $this->dueComputer($entityId, 'PC-PARENT', $parent);
+       $this->dueComputer($entityId, 'PC-ENFANT', $lost);
+       $this->dueComputer($entityId, 'PC-PETIT-ENFANT', $inTransit);
+       $this->dueComputer($entityId, 'PC-EN-SERVICE', $inUse);
+
+       $states = Config::getAllStates();
+       $this->assertArrayHasKey($parent, $states, 'L\'État parent est proposé.');
+       $this->assertSame($states[$parent] . ' > PHPUnit Perdu', $states[$lost]);
+       $order = array_keys($states);
+       $this->assertLessThan(array_search($lost, $order, true), array_search($parent, $order, true), 'Le parent avant son sous-État.');
+
+       $names = static function () use ($entityId): array {
+           $list = array_column(Renewal::collect(12, $entityId), 'name');
+           sort($list);
+           return $list;
+       };
+
+       // Seul le parent est coché : toute sa branche est écartée.
+       Config::upsertForEntity($entityId, ['retired_states' => ['0', (string) $parent]]);
+       $config = Config::getForEntity($entityId);
+       $this->assertSame([$parent], $config->getDirectRetiredStates());
+       $this->assertSame([$parent, $lost, $inTransit], $config->getRetiredStates());
+       $this->assertSame(['PC-EN-SERVICE'], $names());
+
+       // Seul le sous-État est coché : le parent reste dans le renouvellement.
+       Config::upsertForEntity($entityId, ['retired_states' => ['0', (string) $lost]]);
+       $this->assertSame(['PC-EN-SERVICE', 'PC-PARENT'], $names());
+   }
+
    public function testAmountsUseTheCurrencyOfTheEntity(): void {
        $euro = $this->createTestEntity(0, 'PHPUnit Devise euro ' . random_int(1, mt_getrandmax()));
        Config::upsertForEntity($euro, ['renewal_default_years' => 4]);

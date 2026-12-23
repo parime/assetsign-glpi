@@ -8444,3 +8444,12 @@ msgstr "Już pominięty przez kartę Wycofanie z zasobów (darowizna, sprzedaż,
 
 msgid "déjà exclu"
 msgstr "już pominięty"
+
+msgid "Un État parent exclut aussi tous ses sous-États."
+msgstr "Status nadrzędny pomija również wszystkie swoje podstatusy."
+
+msgid "Exclu avec son État parent : décochez le parent pour choisir ce sous-État séparément"
+msgstr "Pominięty razem ze statusem nadrzędnym: odznacz status nadrzędny, aby wybrać ten podstatus osobno"
+
+msgid "inclus par le parent"
+msgstr "objęty przez nadrzędny"

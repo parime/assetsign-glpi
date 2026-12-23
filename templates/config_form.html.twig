@@ -343,7 +343,7 @@
           {# Issue #498 : États d'un matériel retiré, exclu du renouvellement du parc. #}
           <div class="mb-3">
             <div class="form-label">{{ __('États d\'un matériel retiré (exclu du renouvellement)', 'assetsign') }}</div>
-            <div class="form-text mt-0 mb-2">{{ __('Cochez les États qui signifient que le matériel n\'est plus dans le parc : perdu, volé, recyclé, donné... Les États qui déclenchent un don, une vente, une destruction ou la réforme (autres onglets) sont aussi exclus.', 'assetsign') }}</div>
+            <div class="form-text mt-0 mb-2">{{ __('Cochez les États qui signifient que le matériel n\'est plus dans le parc : perdu, volé, recyclé, donné... Les États qui déclenchent un don, une vente, une destruction ou la réforme (autres onglets) sont aussi exclus.', 'assetsign') }} {{ __('Un État parent exclut aussi tous ses sous-États.', 'assetsign') }}</div>
             <input type="hidden" name="retired_states[]" value="0">
             {% if all_states|length %}
               <div class="d-flex flex-wrap column-gap-4">
@@ -353,6 +353,13 @@
                       <input type="checkbox" class="form-check-input" id="retired_state_{{ id }}" checked disabled>
                       <label class="form-check-label" for="retired_state_{{ id }}">{{ name }}</label>
                       <span class="badge bg-secondary-subtle text-secondary-emphasis ms-1">{{ __('déjà exclu', 'assetsign') }}</span>
+                    </div>
+                  {% elseif id in retired_by_parent|default([]) %}
+                    {# Issue #504 : sous-État d'un État parent exclu. #}
+                    <div class="form-check" title="{{ __('Exclu avec son État parent : décochez le parent pour choisir ce sous-État séparément', 'assetsign') }}">
+                      <input type="checkbox" class="form-check-input" id="retired_state_{{ id }}" checked disabled>
+                      <label class="form-check-label" for="retired_state_{{ id }}">{{ name }}</label>
+                      <span class="badge bg-info-subtle text-info-emphasis ms-1"><i class="ti ti-sitemap me-1"></i>{{ __('inclus par le parent', 'assetsign') }}</span>
                     </div>
                   {% else %}
                     <div class="form-check">

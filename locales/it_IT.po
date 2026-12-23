@@ -8505,3 +8505,12 @@ msgstr "Già escluso dalla scheda Uscita dal parco (donazione, vendita, distruzi
 
 msgid "déjà exclu"
 msgstr "già escluso"
+
+msgid "Un État parent exclut aussi tous ses sous-États."
+msgstr "Uno stato padre esclude anche tutti i suoi sottostati."
+
+msgid "Exclu avec son État parent : décochez le parent pour choisir ce sous-État séparément"
+msgstr "Escluso con il suo stato padre: deselezionare il padre per scegliere questo sottostato separatamente"
+
+msgid "inclus par le parent"
+msgstr "incluso dal padre"
