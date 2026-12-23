@@ -5,45 +5,71 @@
    <logo>https://raw.githubusercontent.com/parime/assetsign-glpi/main/logo-40.png</logo>
    <description>
       <short>
-         <en>Automates handover/return/donation/sale sheets with electronic signature when equipment is assigned, returned, donated or sold in GLPI: plus maintenance checklists and visual damage annotation.</en>
-         <fr>Automatise les fiches de remise/restitution/don/vente avec signature électronique lors de l'affectation, de la restitution, du don ou de la vente d'un matériel dans GLPI : plus fiches de maintenance et état des lieux visuel.</fr>
+         <en>Get a signed, archived proof for every equipment handover, return, donation or sale in GLPI, and track each device from arrival to end of life: charter signing, physical inventory, fleet renewal.</en>
+         <fr>Obtenez une preuve signée et archivée de chaque remise, restitution, don ou vente de matériel dans GLPI, et suivez chaque appareil de l’arrivée à la fin de vie : charte, inventaire physique, renouvellement du parc.</fr>
       </short>
       <long>
          <en>
-When equipment (computer, monitor, phone...) is handed over to someone, a written trace is often needed: that the recipient acknowledges receiving it, in a given condition, on a given date, and accepts the terms of use (IT charter, terms and conditions...). In practice this step is often skipped, done on paper, or handled by hand in a spreadsheet.
+When a laptop, a monitor or a phone changes hands, you need a written trace: who received what, in which condition, on which date, under which terms of use. In practice it is done on paper, lost, or never done, until a dispute or an audit asks for it. AssetSign makes this trace automatic from GLPI, the tool your technicians already use, with no external signing service and no subscription.
 
-This plugin automates it entirely from GLPI, the tool your technicians already use to manage assets:
+Compatible with GLPI 11 and 12, PHP 8.2 and later.
 
-1. A technician assigns equipment to a user in GLPI (as usual).
-2. The plugin detects it automatically and generates a **handover sheet PDF** (equipment, recipient, accessories, terms and conditions, IT charter).
-3. The recipient gets an **e-mail** with a link to the document.
-4. They log in to GLPI with their own account, **review the PDF and sign on screen** (mouse, finger or stylus).
-5. The **signed PDF** is automatically archived: on the equipment record *and* on the user's record.
-6. If the recipient doesn't sign, the plugin **sends automatic reminders**, then marks the document as expired after a configurable delay.
+**Every handover signed, without chasing anyone**
 
-The same mechanism also works when equipment is **returned** (unassigned). Two more workflows are available for a **donation** or a **sale** of equipment. A separate **maintenance checklist** sub-system lets technicians record maintenance visits with a configurable checklist and photo evidence.
+- A technician assigns equipment as usual: the plugin prepares the handover sheet as a PDF (equipment, accessories, terms, IT charter) and e-mails the recipient.
+- The recipient signs on screen from their own GLPI session (mouse, finger or stylus); the signed PDF is archived on the equipment and on the user, with a proof: signer, IP address, SHA-256 fingerprint, timestamp.
+- Automatic reminders, then expiry after a configurable delay. Paper version for people without an account, with the scan attached.
+- Same flow for returns, temporary loans, direct transfers between two holders, donations, sales and destruction.
 
-Other notable features: per-entity configuration (including logo inheritance across child entities), visual damage annotation on photos (before/after/underside), automatic reminder/expiration crons, a dashboard with widgets, an optional QR code on PDF sheets, a configurable currency symbol, and a full UI plus e-mail notifications in 5 languages (French, English, Spanish, German, Italian).
+**The whole life of the device**
 
-**Security**: the signature page is never reachable via a plain anonymous link: a GLPI login is required, and the link only works for the actual recipient of the document.
+- Equipment passport: timeline of handovers, returns, maintenance, purchase, warranty and tickets, with a health score out of 100.
+- Arrivals and departures: one ticket per arrival with its steps, one grouped return sheet signed at once when someone leaves.
+- Maintenance sheets with a configurable checklist, visual damage markers on photos, signed data wipe attestation (NIST SP 800-88 level, tool report).
+- Fleet renewal: equipment reaching the end of its depreciation, forecast budget per year, CSV export and a grouped change ticket.
+
+**Audit-ready proof**
+
+- IT charter signing campaigns, with a new signature asked when the charter changes.
+- Annual holding attestation campaigns, a two-way inventory: everyone confirms their equipment list or reports a gap.
+- Physical inventory room by room: QR labels scanned with the browser camera, report of found, missing, misplaced and unknown items.
+- Self-service: “My equipment”, “My documents to sign” and “My signed documents” for every user.
+- Periodic integrity check of the signed PDFs, chain of custody for equipment seized during an incident.
+
+**Fits your organization**
+
+Settings, logo, charter and terms per entity with inheritance, QR labels printed in bulk, CSR dashboard built only from the data you entered, custom assets supported. Free software (GPL), self-hosted. Interface and e-mails in 8 languages. The signature page is never reachable through an anonymous link: a GLPI login is required and the link only works for the actual recipient.
          </en>
          <fr>
-Quand un ordinateur, un écran, un téléphone ou tout autre matériel est remis à quelqu'un dans l'entreprise, il faut souvent une trace écrite : que le bénéficiaire reconnaît avoir reçu tel matériel, dans tel état, à telle date, et qu'il accepte les conditions d'usage (charte informatique, conditions générales...). En pratique, cette étape est souvent oubliée, faite sur papier et jamais archivée, ou gérée à la main dans un tableur.
+Quand un portable, un écran ou un téléphone change de mains, il faut une trace écrite : qui a reçu quoi, dans quel état, à quelle date, avec quelles conditions d’usage. En pratique, elle est faite sur papier, perdue, ou jamais faite, jusqu’au jour où un litige ou un audit la réclame. AssetSign rend cette trace automatique depuis GLPI, l’outil que vos techniciens utilisent déjà, sans service de signature externe ni abonnement.
 
-Ce plugin l'automatise entièrement à partir de GLPI, l'outil que vos techniciens utilisent déjà pour gérer le parc :
+Compatible GLPI 11 et 12, PHP 8.2 et plus.
 
-1. Un technicien affecte un matériel à un utilisateur dans GLPI (comme il le fait déjà normalement).
-2. Le plugin le détecte automatiquement et génère une **fiche de remise en PDF** (matériel, bénéficiaire, accessoires, conditions générales, charte informatique).
-3. Le bénéficiaire reçoit un **e-mail** avec un lien vers cette fiche.
-4. Il se connecte à GLPI avec son propre compte, **consulte le PDF et signe à l'écran** (souris, doigt ou stylet).
-5. Le **PDF signé** est automatiquement archivé : sur la fiche du matériel *et* sur la fiche de l'utilisateur.
-6. Si le bénéficiaire ne signe pas, le plugin **relance automatiquement** puis marque le document comme expiré au bout d'un délai configurable.
+**Chaque remise signée, sans courir après personne**
 
-Le même mécanisme fonctionne aussi pour une **restitution** (désaffectation), un **don** ou une **vente** de matériel. Un sous-système séparé de **fiches de maintenance** permet aux techniciens de consigner une visite de maintenance avec une liste de points de contrôle configurable et des photos.
+- Le technicien affecte un matériel comme d’habitude : le plugin prépare la fiche de remise en PDF (matériel, accessoires, conditions, charte informatique) et l’envoie par e-mail au bénéficiaire.
+- Le bénéficiaire signe à l’écran depuis sa propre session GLPI (souris, doigt ou stylet) ; le PDF signé est archivé sur le matériel et sur l’utilisateur, avec une preuve : signataire, adresse IP, empreinte SHA-256, horodatage.
+- Relances automatiques, puis expiration après un délai réglable. Version papier pour les personnes sans compte, avec le scan joint.
+- Même parcours pour la restitution, le prêt temporaire, la passation directe entre deux détenteurs, le don, la vente et la destruction.
 
-Autres fonctionnalités : configuration par entité (avec héritage du logo entre entités enfants), état des lieux visuel avec repères de dommage sur photo (avant/arrière/dessous), relances et expiration automatiques par tâches planifiées, tableau de bord avec widgets, QR code optionnel sur les fiches PDF, devise configurable, interface et notifications e-mail en 5 langues (français, anglais, espagnol, allemand, italien).
+**Toute la vie du matériel**
 
-**Sécurité** : la page de signature n'est jamais accessible par un simple lien anonyme : il faut être connecté à GLPI, et le lien ne fonctionne que pour le bénéficiaire réel du document.
+- Passeport matériel : frise des remises, restitutions, maintenances, achat, garantie et tickets, avec un score de santé sur 100.
+- Arrivées et départs : un ticket par arrivée avec ses étapes, une restitution groupée signée en une fois au départ.
+- Fiches de maintenance avec checklist réglable, repères de dommage sur photo, attestation d’effacement des données signée (niveau NIST SP 800-88, rapport de l’outil).
+- Renouvellement du parc : matériels en fin d’amortissement, budget prévisionnel par année, export CSV et ticket de changement groupé.
+
+**Des preuves prêtes pour l’audit**
+
+- Campagnes de signature de la charte informatique, avec nouvelle signature demandée quand la charte change.
+- Campagnes annuelles d’attestation de détention, un inventaire contradictoire : chacun confirme la liste de son matériel ou signale un écart.
+- Inventaire physique salle par salle : étiquettes QR scannées avec la caméra du navigateur, rapport des matériels trouvés, absents, déplacés ou inconnus.
+- Libre-service : « Mon matériel », « Mes documents à signer » et « Mes documents signés » pour chaque utilisateur.
+- Contrôle périodique de l’intégrité des PDF signés, chaîne de possession d’un matériel saisi lors d’un incident.
+
+**Adapté à votre organisation**
+
+Réglages, logo, charte et conditions par entité avec héritage, étiquettes QR imprimées en lot, tableau de bord RSE construit uniquement à partir des données saisies, actifs personnalisés pris en charge. Logiciel libre (GPL), auto-hébergé. Interface et e-mails en 8 langues. La page de signature n’est jamais accessible par un lien anonyme : il faut être connecté à GLPI, et le lien ne fonctionne que pour le bénéficiaire réel.
          </fr>
       </long>
    </description>
@@ -424,23 +450,37 @@ Autres fonctionnalités : configuration par entité (avec héritage du logo entr
    <license>GPL-3.0-or-later</license>
    <tags>
       <en>
-         <tag>signature</tag>
          <tag>electronic signature</tag>
-         <tag>handover</tag>
+         <tag>equipment handover</tag>
          <tag>asset management</tag>
+         <tag>IT charter</tag>
+         <tag>physical inventory</tag>
+         <tag>fleet renewal</tag>
+         <tag>equipment return</tag>
+         <tag>onboarding</tag>
+         <tag>offboarding</tag>
          <tag>donation</tag>
          <tag>sale</tag>
          <tag>maintenance</tag>
+         <tag>data wipe</tag>
+         <tag>QR code</tag>
          <tag>PDF</tag>
       </en>
       <fr>
-         <tag>signature</tag>
          <tag>signature électronique</tag>
          <tag>remise de matériel</tag>
          <tag>gestion de parc</tag>
+         <tag>charte informatique</tag>
+         <tag>inventaire physique</tag>
+         <tag>renouvellement du parc</tag>
+         <tag>restitution</tag>
+         <tag>arrivée</tag>
+         <tag>départ</tag>
          <tag>don</tag>
          <tag>vente</tag>
          <tag>maintenance</tag>
+         <tag>effacement des données</tag>
+         <tag>QR code</tag>
          <tag>PDF</tag>
       </fr>
    </tags>
@@ -451,6 +491,7 @@ Autres fonctionnalités : configuration par entité (avec héritage du logo entr
       <screenshot>https://raw.githubusercontent.com/parime/assetsign-glpi/main/docs/screenshots/config.png</screenshot>
       <screenshot>https://raw.githubusercontent.com/parime/assetsign-glpi/main/docs/screenshots/liste-assetsigns.png</screenshot>
       <screenshot>https://raw.githubusercontent.com/parime/assetsign-glpi/main/docs/screenshots/maintenance.png</screenshot>
+      <screenshot>https://raw.githubusercontent.com/parime/assetsign-glpi/main/docs/screenshots/passeport-score-sante.png</screenshot>
       <screenshot>https://raw.githubusercontent.com/parime/assetsign-glpi/main/docs/screenshots/onglet-utilisateur-assetsign.png</screenshot>
    </screenshots>
 </root>

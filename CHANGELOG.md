@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Documentation
+
+- **Présentation du plugin revue** (catalogue des plugins GLPI et README) : description courte et
+  longue réécrites en sections avec de vraies listes Markdown, apostrophes typographiques que le
+  catalogue n'échappe pas, et mises à jour avec les fonctions existantes qu'elles ne citaient pas
+  (renouvellement du parc, inventaire physique, documents signés en libre-service, campagnes de
+  charte, arrivées, prêts, passations, effacement des données, intégrité des preuves). Mots-clés :
+  15 par langue, alignés FR/EN. Capture du passeport matériel ajoutée au catalogue. Le plugin est
+  traduit en 8 langues, pas 5 comme l'annonçaient le catalogue et le README.
+
 ## [2.38.4] - 2026-12-23
 
 - Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).
