@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [2.38.3] - 2026-12-23
 
+- Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).
+
 ### Fixed
 
 - **Archive publiée sans consignes des assistants de code** : `AGENTS.md`, destiné aux assistants
