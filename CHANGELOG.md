@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [2.39.0] - 2026-12-23
 
+- Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).
+
 ### Changed
 
 - **Inventaire physique : saisie à la douchette sans souris** (#519) : le champ « Saisie manuelle »
