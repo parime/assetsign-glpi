@@ -96,7 +96,7 @@ final class RenewalLogic
          }
       }
        sort($result);
-       return array_values($result);
+       return $result;
    }
 
    public static function normalizeHorizon(int $months): int {
