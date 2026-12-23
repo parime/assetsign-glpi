@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.38.2] - 2026-12-23
+
+### Security
+
+- **Contrôles de sécurité communs v1.15.3** : l'archive publiée est contrôlée aussi pour les
+  documents et scripts internes (`composer.lock` de dev, `CHARTE.md`, `tools/`, brouillons sous
+  `docs/`), et un contrôle dans un vrai GLPI vérifie que tout secret chiffré par GLPIKey est déclaré
+  à GLPI (rechiffré par `php bin/console security:change_key`).
+
 ## [2.38.1] - 2026-12-23
 
 - Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).
