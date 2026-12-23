@@ -20,6 +20,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   « Trouvé » ; sinon le code est ajouté au rapport avec le nouveau statut « En trop (doublon) »,
   repris dans l'export CSV. Nouvelle colonne `is_duplicate` dans la table des scans (migration).
 
+### Fixed
+
+- **Inventaire physique : scans par la caméra refusés** (#519) : sur GLPI 11 et 12, chaque envoi
+  de la caméra recevait « L'action que vous avez réalisée n'est pas autorisée » (jeton CSRF attendu
+  dans l'en-tête `X-Glpi-Csrf-Token` des requêtes AJAX). Le jeton y est désormais envoyé.
+
 ## [2.38.4] - 2026-12-23
 
 - Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).

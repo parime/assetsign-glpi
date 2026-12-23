@@ -41,7 +41,6 @@
     var manualForm = root.querySelector('[data-manual-form]');
     var manualInput = root.querySelector('[data-manual-code]');
     var feedback = root.querySelector('[data-manual-feedback]');
-    var report = document.getElementById('assetsign-inventory-report');
     var token = root.dataset.token || '';
     var stream = null;
     var timer = null;
@@ -95,6 +94,8 @@
     }
 
     function refreshReport() {
+        // Cherche a chaque fois : le rapport est plus bas dans la page que ce script.
+        var report = document.getElementById('assetsign-inventory-report');
         if (!report) {
             return;
         }
@@ -152,7 +153,13 @@
         fetch(root.dataset.scanUrl, {
             method: 'POST',
             credentials: 'same-origin',
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'X-Requested-With': 'XMLHttpRequest' },
+            // GLPI 11/12 : une requete AJAX (X-Requested-With) est controlee par l'en-tete
+            // X-Glpi-Csrf-Token, pas par le champ du formulaire (sinon 403, issue #519).
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+                'X-Requested-With': 'XMLHttpRequest',
+                'X-Glpi-Csrf-Token': token
+            },
             body: body.toString()
         }).then(function (res) {
             var fresh = res.headers.get('X-Assetsign-Csrf-Token');
