@@ -7,6 +7,37 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Plusieurs chartes informatiques** (#517) : responsabilité du matériel, usage de l'IA,
+  éthique, confidentialité... Chaque charte a un nom, une révision (indicatif et date) et un
+  contenu. Les signatures sont suivies par charte et par révision : une nouvelle révision demande
+  une nouvelle signature, les signatures précédentes restent dans l'historique de la charte. Les
+  chartes se gèrent dans la Configuration du plugin, nouvelle rubrique « Chartes informatiques »
+  (avec les réglages de signature périodique et de re-signature), sans nouveau menu. Le lancement
+  d'une campagne de charte propose la charte à faire signer ; le renouvellement automatique et la
+  re-signature automatique traitent chaque charte active de l'entité.
+- **« Mes chartes informatiques »** dans « Mon matériel et mes documents » (interface simplifiée
+  comprise) : les chartes qui concernent la personne, avec le lien vers la charte, la révision en
+  vigueur, la révision signée et sa date (PDF), ou le bouton « Signer ». Sans campagne en cours, la
+  personne peut signer la révision en vigueur à tout moment (signature à la demande, sans relance
+  ni ticket). Le même état apparaît sur la fiche Utilisateur, onglet du plugin.
+- **Charte tirée de la base de connaissances ou d'un document GLPI** (#517) : le contenu d'une
+  charte peut être son propre texte, un article de la base de connaissances ou un document GLPI,
+  sans recopie. Les droits de GLPI s'appliquent à chaque lecteur : une personne qui ne peut pas
+  lire l'article ou ouvrir le document ne le voit ni sur la page de signature ni dans
+  l'historique, et la page lui explique qu'elle ne peut pas signer. Un texte figé (titre et texte
+  de l'article, ou nom et empreinte du document) reste la preuve de ce qui a été signé ; un
+  article modifié change l'empreinte et l'administrateur est invité à indiquer une nouvelle
+  révision.
+
+### Changed
+
+- **Migration de la charte unique** (#517) : la charte d'avant (texte du gabarit d'attribution
+  par défaut et lien vers la charte complète) devient automatiquement la première charte,
+  « Charte informatique », révision 1, avec ses campagnes et ses signatures existantes. Elle est
+  active si des campagnes de charte ou la signature périodique existaient, inactive sinon.
+
 ## [2.38.4] - 2026-12-23
 
 - Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).

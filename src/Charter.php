@@ -559,7 +559,7 @@ class Charter extends Compat\Base\CharterBase
              KEY `documents_id` (`documents_id`)
          ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;");
 
-       self::seedHistoricalCharters($migration);
+       self::migrateHistoricalCharters($migration);
    }
 
    /**
@@ -572,15 +572,20 @@ class Charter extends Compat\Base\CharterBase
     * inactive : « Mes chartes informatiques » ne propose rien tant que l'administrateur ne l'a pas
     * activée.
     */
-   private static function seedHistoricalCharters(Migration $migration): void {
+   public static function migrateHistoricalCharters(Migration $migration): void {
        global $DB;
 
        $campaigns = 'glpi_plugin_assetsign_campaigns';
        $firstByEntity = [];
       if ($DB->tableExists($campaigns) && $DB->fieldExists($campaigns, 'type')) {
+          $where = ['type' => CampaignLogic::TYPE_CHARTER];
+         if ($DB->fieldExists($campaigns, 'plugin_assetsign_charters_id')) {
+             // Campagnes pas encore rattachées à une charte.
+             $where['plugin_assetsign_charters_id'] = 0;
+         }
          foreach ($DB->request([
                  'FROM'  => $campaigns,
-                 'WHERE' => ['type' => CampaignLogic::TYPE_CHARTER],
+                 'WHERE' => $where,
                  'ORDER' => 'date_creation ASC',
              ]) as $row
          ) {
