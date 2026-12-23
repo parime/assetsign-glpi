@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [2.38.1] - 2026-12-23
 
+- Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).
+
 ### Fixed
 
 - Renouvellement du parc (#498) : les matériels dont l'État signifie qu'ils ne sont plus dans le
