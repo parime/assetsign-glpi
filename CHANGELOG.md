@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Inventaire physique : saisie à la douchette sans souris** (#519) : le champ « Saisie manuelle »
+  a le focus à l'ouverture de la campagne et le garde après chaque saisie, validée par Entrée (flux
+  d'une douchette CODE128) ou par le bouton Enregistrer. Les codes partent l'un après l'autre sans
+  recharger la page : on peut enchaîner les scans rapidement sans en perdre ni en envoyer deux
+  fois. Le résultat de chaque scan s'affiche discrètement sous le champ et le rapport se met à jour
+  seul.
+- **Numéros d'inventaire en doublon** (#519) : le message d'avertissement disparaît. Si au moins un
+  des matériels portant ce numéro est attendu dans le lieu, il est (ou ils sont) marqué(s)
+  « Trouvé » ; sinon le code est ajouté au rapport avec le nouveau statut « En trop (doublon) »,
+  repris dans l'export CSV. Nouvelle colonne `is_duplicate` dans la table des scans (migration).
+
 ## [2.38.4] - 2026-12-23
 
 - Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).

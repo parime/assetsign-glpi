@@ -7118,13 +7118,6 @@ msgid "Cette campagne est clôturée : elle ne reçoit plus de scan."
 msgstr "Ta kampania jest zamknięta: nie przyjmuje już skanów."
 
 #, php-format
-msgid ""
-"Plusieurs matériels correspondent à « %s » : scannez l'étiquette QR ou "
-"saisissez le numéro de série."
-msgstr ""
-"Kilka urządzeń pasuje do „%s”: zeskanuj etykietę QR lub wpisz numer seryjny."
-
-#, php-format
 msgid "« %s » est déjà scanné dans cette campagne."
 msgstr "„%s” został już zeskanowany w tej kampanii."
 
@@ -8453,3 +8446,23 @@ msgstr "Pominięty razem ze statusem nadrzędnym: aby wybrać ten podstatus osob
 
 msgid "inclus par le parent"
 msgstr "objęty przez nadrzędny"
+
+msgid "Une douchette (lecteur de codes-barres) peut scanner à la suite : chaque code validé par Entrée est enregistré et le champ reste prêt pour le suivant."
+msgstr "Czytnik kodów kreskowych może skanować kolejno: każdy kod zatwierdzony klawiszem Enter jest zapisywany, a pole pozostaje gotowe na następny."
+
+msgid "En trop (doublon) : code porté par plusieurs matériels, dont aucun n'est attendu dans ce lieu. Quand l'un d'eux est attendu ici, il est marqué trouvé."
+msgstr "Nadmiarowy (duplikat): kod noszony przez kilka urządzeń, z których żadne nie jest oczekiwane w tej lokalizacji. Gdy jedno z nich jest tu oczekiwane, zostaje oznaczone jako znalezione."
+
+msgid "En trop (doublon)"
+msgstr "Nadmiarowy (duplikat)"
+
+#, php-format
+msgid "« %1$s » : %2$d matériels portent ce code, aucun n'est attendu dans ce lieu (en trop, doublon)."
+msgstr "„%1$s”: liczba urządzeń z tym kodem: %2$d, żadne nie jest oczekiwane w tej lokalizacji (nadmiarowy, duplikat)."
+
+#, php-format
+msgid "« %1$s » : %2$d matériel attendu dans ce lieu porte ce code (doublon), marqué trouvé."
+msgid_plural "« %1$s » : %2$d matériels attendus dans ce lieu portent ce code (doublon), marqués trouvés."
+msgstr[0] "„%1$s”: %2$d urządzenie oczekiwane w tej lokalizacji ma ten kod (duplikat), oznaczone jako znalezione."
+msgstr[1] "„%1$s”: %2$d urządzenia oczekiwane w tej lokalizacji mają ten kod (duplikat), oznaczone jako znalezione."
+msgstr[2] "„%1$s”: %2$d urządzeń oczekiwanych w tej lokalizacji ma ten kod (duplikat), oznaczono jako znalezione."

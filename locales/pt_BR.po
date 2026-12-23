@@ -7097,14 +7097,6 @@ msgid "Cette campagne est clôturée : elle ne reçoit plus de scan."
 msgstr "Esta campanha está encerrada: não aceita mais leituras."
 
 #, php-format
-msgid ""
-"Plusieurs matériels correspondent à « %s » : scannez l'étiquette QR ou "
-"saisissez le numéro de série."
-msgstr ""
-"Vários equipamentos correspondem a \"%s\": escaneie a etiqueta QR ou digite "
-"o número de série."
-
-#, php-format
 msgid "« %s » est déjà scanné dans cette campagne."
 msgstr "\"%s\" já foi lido nesta campanha."
 
@@ -8441,3 +8433,22 @@ msgstr "Excluído com o status pai: para escolher este substatus separadamente, 
 
 msgid "inclus par le parent"
 msgstr "incluído pelo pai"
+
+msgid "Une douchette (lecteur de codes-barres) peut scanner à la suite : chaque code validé par Entrée est enregistré et le champ reste prêt pour le suivant."
+msgstr "Um leitor de código de barras pode ler um código após o outro: cada código confirmado com Enter é salvo e o campo fica pronto para o próximo."
+
+msgid "En trop (doublon) : code porté par plusieurs matériels, dont aucun n'est attendu dans ce lieu. Quand l'un d'eux est attendu ici, il est marqué trouvé."
+msgstr "Excedente (duplicado): código usado por vários equipamentos, nenhum deles esperado neste local. Quando um deles é esperado aqui, é marcado como encontrado."
+
+msgid "En trop (doublon)"
+msgstr "Excedente (duplicado)"
+
+#, php-format
+msgid "« %1$s » : %2$d matériels portent ce code, aucun n'est attendu dans ce lieu (en trop, doublon)."
+msgstr "\"%1$s\": %2$d equipamentos usam este código, nenhum é esperado neste local (excedente, duplicado)."
+
+#, php-format
+msgid "« %1$s » : %2$d matériel attendu dans ce lieu porte ce code (doublon), marqué trouvé."
+msgid_plural "« %1$s » : %2$d matériels attendus dans ce lieu portent ce code (doublon), marqués trouvés."
+msgstr[0] "\"%1$s\": %2$d equipamento esperado neste local usa este código (duplicado), marcado como encontrado."
+msgstr[1] "\"%1$s\": %2$d equipamentos esperados neste local usam este código (duplicado), marcados como encontrados."
