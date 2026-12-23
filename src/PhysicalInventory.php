@@ -39,6 +39,8 @@ class PhysicalInventory extends Compat\Base\PhysicalInventoryBase
    public const STATUS_MOVED   = 'moved';
    public const STATUS_MISSING = 'missing';
    public const STATUS_EXTRA   = 'extra';
+    /** Issue #519 : code porte par plusieurs materiels, dont aucun n'est attendu dans le lieu. */
+   public const STATUS_EXTRA_DUPLICATE = 'extra_duplicate';
 
     /** Longueur maximale d'un code scanne ou saisi (colonne `code`). */
    public const CODE_MAX_LENGTH = 255;
@@ -76,6 +78,7 @@ class PhysicalInventory extends Compat\Base\PhysicalInventoryBase
            self::STATUS_MOVED   => __('À un autre emplacement', 'assetsign'),
            self::STATUS_MISSING => __('Absent', 'assetsign'),
            self::STATUS_EXTRA   => __('En trop', 'assetsign'),
+           self::STATUS_EXTRA_DUPLICATE => __('En trop (doublon)', 'assetsign'),
        ];
    }
 
@@ -86,6 +89,7 @@ class PhysicalInventory extends Compat\Base\PhysicalInventoryBase
            self::STATUS_MOVED   => 'warning',
            self::STATUS_MISSING => 'danger',
            self::STATUS_EXTRA   => 'secondary',
+           self::STATUS_EXTRA_DUPLICATE => 'info',
        ];
    }
 
@@ -293,7 +297,7 @@ class PhysicalInventory extends Compat\Base\PhysicalInventoryBase
      *
      * @param list<int> $activeEntities
      * @return array{result: string, status: string, message: string}
-     *   result : recorded, duplicate, ambiguous, empty ou closed
+     *   result : recorded, duplicate, empty ou closed
      */
    public function recordScan(string $code, int $usersId, array $activeEntities): array {
        global $DB;
@@ -308,26 +312,17 @@ class PhysicalInventory extends Compat\Base\PhysicalInventoryBase
 
        $matches = self::resolveCode($code, $this->getItemtypes(), $this->getScopeEntities($activeEntities));
       if (count($matches) > 1) {
-          return ['result' => 'ambiguous', 'status' => '', 'message' => sprintf(__('Plusieurs matériels correspondent à « %s » : scannez l\'étiquette QR ou saisissez le numéro de série.', 'assetsign'), $code)];
+          return $this->recordDuplicateCode($code, $matches, $usersId);
       }
 
        $itemtype = $matches[0]['itemtype'] ?? '';
        $itemsId = $matches[0]['items_id'] ?? 0;
-       $existing = ['physicalinventories_id' => $this->getID()]
-           + ($itemsId > 0 ? ['itemtype' => $itemtype, 'items_id' => $itemsId] : ['items_id' => 0, 'code' => $code]);
        $name = $itemsId > 0 ? self::itemName($itemtype, $itemsId) : $code;
-      if ($DB->request(['SELECT' => ['id'], 'FROM' => self::SCANS_TABLE, 'WHERE' => $existing])->count() > 0) {
+      if ($this->isAlreadyScanned($code, $itemtype, $itemsId)) {
           return ['result' => 'duplicate', 'status' => '', 'message' => sprintf(__('« %s » est déjà scanné dans cette campagne.', 'assetsign'), $name)];
       }
 
-       $DB->insert(self::SCANS_TABLE, [
-           'physicalinventories_id' => $this->getID(),
-           'code'                   => $code,
-           'itemtype'               => $itemtype,
-           'items_id'               => $itemsId,
-           'users_id'               => $usersId,
-           'date_scan'              => $_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s'),
-       ]);
+       $this->insertScan($code, $itemtype, $itemsId, $usersId, false);
 
       if ($itemsId === 0) {
           $status = self::STATUS_EXTRA;
@@ -340,6 +335,76 @@ class PhysicalInventory extends Compat\Base\PhysicalInventoryBase
           );
       }
        return ['result' => 'recorded', 'status' => $status, 'message' => $message];
+   }
+
+    /**
+     * Issue #519 : code porte par plusieurs materiels (numero d'inventaire en doublon). Ceux qui
+     * sont attendus dans le lieu de la campagne sont marques trouves ; si aucun ne l'est, le code
+     * est enregistre une fois, en trop (doublon), pour apparaitre dans le rapport.
+     *
+     * @param list<array{itemtype: class-string<CommonDBTM>, items_id: int}> $matches
+     * @return array{result: string, status: string, message: string}
+     */
+   private function recordDuplicateCode(string $code, array $matches, int $usersId): array {
+       $locations = $this->getLocationIds();
+       $expected = array_values(array_filter(
+           $matches,
+           static fn (array $match): bool => in_array(self::itemLocation($match['itemtype'], $match['items_id']), $locations, true)
+       ));
+
+      if ($expected === []) {
+         if ($this->isAlreadyScanned($code, '', 0)) {
+             return ['result' => 'duplicate', 'status' => '', 'message' => sprintf(__('« %s » est déjà scanné dans cette campagne.', 'assetsign'), $code)];
+         }
+          $this->insertScan($code, '', 0, $usersId, true);
+          return [
+              'result'  => 'recorded',
+              'status'  => self::STATUS_EXTRA_DUPLICATE,
+              'message' => sprintf(__('« %1$s » : %2$d matériels portent ce code, aucun n\'est attendu dans ce lieu (en trop, doublon).', 'assetsign'), $code, count($matches)),
+          ];
+      }
+
+       $added = 0;
+      foreach ($expected as $match) {
+         if (!$this->isAlreadyScanned($code, $match['itemtype'], $match['items_id'])) {
+             $this->insertScan($code, $match['itemtype'], $match['items_id'], $usersId, false);
+             $added++;
+         }
+      }
+      if ($added === 0) {
+          return ['result' => 'duplicate', 'status' => '', 'message' => sprintf(__('« %s » est déjà scanné dans cette campagne.', 'assetsign'), $code)];
+      }
+       return [
+           'result'  => 'recorded',
+           'status'  => self::STATUS_FOUND,
+           'message' => sprintf(
+               _n('« %1$s » : %2$d matériel attendu dans ce lieu porte ce code (doublon), marqué trouvé.', '« %1$s » : %2$d matériels attendus dans ce lieu portent ce code (doublon), marqués trouvés.', $added, 'assetsign'),
+               $code,
+               $added
+           ),
+       ];
+   }
+
+   private function isAlreadyScanned(string $code, string $itemtype, int $itemsId): bool {
+       global $DB;
+
+       $where = ['physicalinventories_id' => $this->getID()]
+           + ($itemsId > 0 ? ['itemtype' => $itemtype, 'items_id' => $itemsId] : ['items_id' => 0, 'code' => $code]);
+       return $DB->request(['SELECT' => ['id'], 'FROM' => self::SCANS_TABLE, 'WHERE' => $where])->count() > 0;
+   }
+
+   private function insertScan(string $code, string $itemtype, int $itemsId, int $usersId, bool $isDuplicate): void {
+       global $DB;
+
+       $DB->insert(self::SCANS_TABLE, [
+           'physicalinventories_id' => $this->getID(),
+           'code'                   => $code,
+           'itemtype'               => $itemtype,
+           'items_id'               => $itemsId,
+           'is_duplicate'           => $isDuplicate ? 1 : 0,
+           'users_id'               => $usersId,
+           'date_scan'              => $_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s'),
+       ]);
    }
 
     /** @param class-string<CommonDBTM>|string $itemtype */
@@ -395,7 +460,7 @@ class PhysicalInventory extends Compat\Base\PhysicalInventoryBase
              // Materiel supprime depuis, ou hors des entites de l'utilisateur : rien n'en est montre.
              continue;
          }
-          $status = self::STATUS_EXTRA;
+          $status = !empty($scan['is_duplicate']) ? self::STATUS_EXTRA_DUPLICATE : self::STATUS_EXTRA;
          if ($item !== null) {
              $scanned[$itemtype . ':' . $itemsId] = true;
              $status = in_array((int) ($item->fields['locations_id'] ?? 0), $locations, true) ? self::STATUS_FOUND : self::STATUS_MOVED;
@@ -430,7 +495,7 @@ class PhysicalInventory extends Compat\Base\PhysicalInventoryBase
       foreach ($rows as $row) {
           $counts[$row['status']]++;
       }
-       $order = array_flip([self::STATUS_MISSING, self::STATUS_MOVED, self::STATUS_EXTRA, self::STATUS_FOUND]);
+       $order = array_flip([self::STATUS_MISSING, self::STATUS_MOVED, self::STATUS_EXTRA_DUPLICATE, self::STATUS_EXTRA, self::STATUS_FOUND]);
        usort($rows, static fn (array $a, array $b): int => $order[$a['status']] <=> $order[$b['status']]);
 
        return ['counts' => $counts, 'rows' => $rows];
@@ -512,12 +577,18 @@ class PhysicalInventory extends Compat\Base\PhysicalInventoryBase
                 `code` varchar(255) NOT NULL DEFAULT \'\',
                 `itemtype` varchar(255) NOT NULL DEFAULT \'\',
                 `items_id` int unsigned NOT NULL DEFAULT 0,
+                `is_duplicate` tinyint NOT NULL DEFAULT 0,
                 `users_id` int unsigned NOT NULL DEFAULT 0,
                 `date_scan` timestamp NULL DEFAULT NULL,
                 PRIMARY KEY (`id`),
                 KEY `physicalinventories_id` (`physicalinventories_id`),
                 KEY `item` (`itemtype`, `items_id`)
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;');
+      }
+      if (!$DB->fieldExists(self::SCANS_TABLE, 'is_duplicate')) {
+          // Issue #519 : code porte par plusieurs materiels dont aucun n'est attendu (en trop, doublon).
+          $migration->addField(self::SCANS_TABLE, 'is_duplicate', 'bool', ['value' => 0, 'after' => 'items_id']);
+          $migration->migrationOneTable(self::SCANS_TABLE);
       }
    }
 }
