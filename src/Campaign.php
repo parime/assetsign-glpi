@@ -929,7 +929,7 @@ class Campaign extends Compat\Base\CampaignBase
        // campagnes existantes a la charte historique est fait par Charter::install().
       if (!$DB->fieldExists($table, 'plugin_assetsign_charters_id')) {
           $migration->addField($table, 'plugin_assetsign_charters_id', 'fkey', ['after' => 'charter_hash']);
-          $migration->addField($table, 'charter_revision', 'string', ['value' => '', 'after' => 'plugin_assetsign_charters_id']);
+          $migration->addField($table, 'charter_revision', "varchar(50) NOT NULL DEFAULT ''", ['after' => 'plugin_assetsign_charters_id']);
           $migration->addField($table, 'charter_revision_date', 'date', ['after' => 'charter_revision']);
           $migration->addField($table, 'is_on_demand', 'bool', ['value' => 0, 'after' => 'charter_revision_date']);
           $migration->addKey($table, 'plugin_assetsign_charters_id');

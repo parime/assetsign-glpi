@@ -22,9 +22,9 @@
     <div class="card-body">
       {# Issue #517 : une charte à la fois. #}
       {% if charters|default([])|length > 1 %}
-        <ul class="nav nav-pills mb-3">
+        <ul class="nav nav-pills mb-3" role="tablist">
           {% for c in charters %}
-            <li class="nav-item"><a class="nav-link {{ c.id == current_id ? 'active' : '' }}" href="{{ self_url }}?charters_id={{ c.id }}">{{ c.name }}</a></li>
+            <li class="nav-item" role="presentation"><a class="nav-link {{ c.id == current_id ? 'active' : 'text-body' }}" role="tab" aria-selected="{{ c.id == current_id ? 'true' : 'false' }}" href="{{ self_url }}?charters_id={{ c.id }}">{{ c.name }}</a></li>
           {% endfor %}
         </ul>
       {% endif %}

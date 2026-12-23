@@ -467,10 +467,14 @@ class Charter extends Compat\Base\CharterBase
       foreach ($DB->request([
               'FROM'  => self::getTable(),
               // Chartes de l'entité, de ses sous-entités, et des entités parentes qui la concernent.
-              'WHERE' => ['OR' => [
-                  [self::getTable() . '.entities_id' => array_values(array_map('intval', getSonsOf('glpi_entities', $entitiesId)))],
-                  getEntitiesRestrictCriteria(self::getTable(), '', [$entitiesId], true),
-              ]],
+              'WHERE' => [
+                  ['OR' => [
+                      [self::getTable() . '.entities_id' => array_values(array_map('intval', getSonsOf('glpi_entities', $entitiesId)))],
+                      getEntitiesRestrictCriteria(self::getTable(), '', [$entitiesId], true),
+                  ]],
+                  // Jamais une charte d'une entité à laquelle la session n'a pas accès.
+                  getEntitiesRestrictCriteria(self::getTable(), '', '', true),
+              ],
               'ORDER' => ['is_active DESC', 'name ASC', 'id ASC'],
           ]) as $row
       ) {
