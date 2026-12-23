@@ -59,6 +59,18 @@ if (($_GET['export'] ?? '') === 'csv') {
    return;
 }
 
+// Issue #519 : apres chaque saisie (douchette ou clavier), js/inventory/scan.js recharge seulement
+// le rapport, sans recharger la page : le champ de saisie garde le focus et aucun scan n'est perdu.
+if (($_GET['fragment'] ?? '') === 'report') {
+   TemplateRenderer::getInstance()->display('@assetsign/physicalinventory_report.html.twig', [
+       'report'   => $report,
+       'labels'   => PhysicalInventory::getStatusLabels(),
+       'colors'   => PhysicalInventory::getStatusColors(),
+       'self_url' => $selfUrl,
+   ]);
+   return;
+}
+
 Html::header(PhysicalInventory::getTypeName(2), $_SERVER['PHP_SELF'], 'assets', \GlpiPlugin\Assetsign\Menu::class, PhysicalInventory::class);
 \GlpiPlugin\Assetsign\MenuSection::show(PhysicalInventory::class);
 

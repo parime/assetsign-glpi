@@ -7011,13 +7011,6 @@ msgid "Cette campagne est clôturée : elle ne reçoit plus de scan."
 msgstr "This campaign is closed: it no longer accepts scans."
 
 #, php-format
-msgid ""
-"Plusieurs matériels correspondent à « %s » : scannez l'étiquette QR ou "
-"saisissez le numéro de série."
-msgstr ""
-"Several items match \"%s\": scan the QR label or type the serial number."
-
-#, php-format
 msgid "« %s » est déjà scanné dans cette campagne."
 msgstr "\"%s\" is already scanned in this campaign."
 
@@ -8367,6 +8360,25 @@ msgstr "Left out with its parent status: to choose this sub-status separately, s
 
 msgid "inclus par le parent"
 msgstr "included by the parent"
+
+msgid "Une douchette (lecteur de codes-barres) peut scanner à la suite : chaque code validé par Entrée est enregistré et le champ reste prêt pour le suivant."
+msgstr "A barcode scanner can scan one code after another: each code confirmed with Enter is saved and the field stays ready for the next one."
+
+msgid "En trop (doublon) : code porté par plusieurs matériels, dont aucun n'est attendu dans ce lieu. Quand l'un d'eux est attendu ici, il est marqué trouvé."
+msgstr "Extra (duplicate): code carried by several items, none of which is expected at this location. When one of them is expected here, it is marked found."
+
+msgid "En trop (doublon)"
+msgstr "Extra (duplicate)"
+
+#, php-format
+msgid "« %1$s » : %2$d matériels portent ce code, aucun n'est attendu dans ce lieu (en trop, doublon)."
+msgstr "\"%1$s\": %2$d items carry this code, none is expected at this location (extra, duplicate)."
+
+#, php-format
+msgid "« %1$s » : %2$d matériel attendu dans ce lieu porte ce code (doublon), marqué trouvé."
+msgid_plural "« %1$s » : %2$d matériels attendus dans ce lieu portent ce code (doublon), marqués trouvés."
+msgstr[0] "\"%1$s\": %2$d item expected at this location carries this code (duplicate), marked found."
+msgstr[1] "\"%1$s\": %2$d items expected at this location carry this code (duplicate), marked found."
 
 msgid "Votre profil n'a pas le droit GLPI « Utilisateurs : Lire » (Administration > Profils > onglet Administration) : il est nécessaire pour préparer une arrivée ou un départ."
 msgstr "Your profile lacks the GLPI \"Users: Read\" right (Administration > Profiles > Administration tab): it is required to prepare an arrival or a departure."

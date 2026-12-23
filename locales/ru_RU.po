@@ -8691,15 +8691,6 @@ msgstr "Введите или отсканируйте код."
 msgid "Cette campagne est clôturée : elle ne reçoit plus de scan."
 msgstr "Эта кампания закрыта: она больше не принимает сканирования."
 
-#: src/PhysicalInventory.php:310
-#, php-format
-msgid ""
-"Plusieurs matériels correspondent à « %s » : scannez l'étiquette QR ou "
-"saisissez le numéro de série."
-msgstr ""
-"Коду «%s» соответствует несколько позиций: отсканируйте QR-этикетку или "
-"введите серийный номер."
-
 #: src/PhysicalInventory.php:319
 #, php-format
 msgid "« %s » est déjà scanné dans cette campagne."
@@ -9847,6 +9838,26 @@ msgstr "Исключено вместе с родительским статус
 
 msgid "inclus par le parent"
 msgstr "через родителя"
+
+msgid "Une douchette (lecteur de codes-barres) peut scanner à la suite : chaque code validé par Entrée est enregistré et le champ reste prêt pour le suivant."
+msgstr "Сканер штрихкодов может сканировать коды один за другим: каждый код, подтверждённый клавишей Enter, сохраняется, а поле остаётся готовым к следующему."
+
+msgid "En trop (doublon) : code porté par plusieurs matériels, dont aucun n'est attendu dans ce lieu. Quand l'un d'eux est attendu ici, il est marqué trouvé."
+msgstr "Лишнее (дубликат): код, который носят несколько устройств, ни одно из которых не ожидается в этом месте. Если одно из них ожидается здесь, оно отмечается как найденное."
+
+msgid "En trop (doublon)"
+msgstr "Лишнее (дубликат)"
+
+#, php-format
+msgid "« %1$s » : %2$d matériels portent ce code, aucun n'est attendu dans ce lieu (en trop, doublon)."
+msgstr "«%1$s»: этот код носят устройства (%2$d), ни одно не ожидается в этом месте (лишнее, дубликат)."
+
+#, php-format
+msgid "« %1$s » : %2$d matériel attendu dans ce lieu porte ce code (doublon), marqué trouvé."
+msgid_plural "« %1$s » : %2$d matériels attendus dans ce lieu portent ce code (doublon), marqués trouvés."
+msgstr[0] "«%1$s»: %2$d устройство, ожидаемое в этом месте, носит этот код (дубликат), отмечено как найденное."
+msgstr[1] "«%1$s»: %2$d устройства, ожидаемые в этом месте, носят этот код (дубликат), отмечены как найденные."
+msgstr[2] "«%1$s»: %2$d устройств, ожидаемых в этом месте, носят этот код (дубликат), отмечены как найденные."
 
 msgid "Votre profil n'a pas le droit GLPI « Utilisateurs : Lire » (Administration > Profils > onglet Administration) : il est nécessaire pour préparer une arrivée ou un départ."
 msgstr "У вашего профиля нет права GLPI «Пользователи: Чтение» (Администрирование > Профили > вкладка Администрирование): оно необходимо для подготовки прихода или ухода сотрудника."

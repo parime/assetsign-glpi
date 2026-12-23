@@ -7173,14 +7173,6 @@ msgid "Cette campagne est clôturée : elle ne reçoit plus de scan."
 msgstr "Diese Kampagne ist abgeschlossen: Sie nimmt keine Scans mehr an."
 
 #, php-format
-msgid ""
-"Plusieurs matériels correspondent à « %s » : scannez l'étiquette QR ou "
-"saisissez le numéro de série."
-msgstr ""
-"Mehrere Geräte passen zu „%s“: Scannen Sie das QR-Etikett oder geben Sie die "
-"Seriennummer ein."
-
-#, php-format
 msgid "« %s » est déjà scanné dans cette campagne."
 msgstr "„%s“ wurde in dieser Kampagne bereits gescannt."
 
@@ -8566,6 +8558,25 @@ msgstr "Mit dem übergeordneten Status ausgenommen: Um diesen Unterstatus einzel
 
 msgid "inclus par le parent"
 msgstr "durch übergeordneten Status"
+
+msgid "Une douchette (lecteur de codes-barres) peut scanner à la suite : chaque code validé par Entrée est enregistré et le champ reste prêt pour le suivant."
+msgstr "Ein Barcode-Scanner kann nacheinander scannen: Jeder mit der Eingabetaste bestätigte Code wird gespeichert und das Feld ist bereit für den nächsten."
+
+msgid "En trop (doublon) : code porté par plusieurs matériels, dont aucun n'est attendu dans ce lieu. Quand l'un d'eux est attendu ici, il est marqué trouvé."
+msgstr "Überzählig (Duplikat): Code, den mehrere Geräte tragen, von denen keines an diesem Standort erwartet wird. Wird eines davon hier erwartet, wird es als gefunden markiert."
+
+msgid "En trop (doublon)"
+msgstr "Überzählig (Duplikat)"
+
+#, php-format
+msgid "« %1$s » : %2$d matériels portent ce code, aucun n'est attendu dans ce lieu (en trop, doublon)."
+msgstr "„%1$s“: %2$d Geräte tragen diesen Code, keines wird an diesem Standort erwartet (überzählig, Duplikat)."
+
+#, php-format
+msgid "« %1$s » : %2$d matériel attendu dans ce lieu porte ce code (doublon), marqué trouvé."
+msgid_plural "« %1$s » : %2$d matériels attendus dans ce lieu portent ce code (doublon), marqués trouvés."
+msgstr[0] "„%1$s“: %2$d an diesem Standort erwartetes Gerät trägt diesen Code (Duplikat), als gefunden markiert."
+msgstr[1] "„%1$s“: %2$d an diesem Standort erwartete Geräte tragen diesen Code (Duplikat), als gefunden markiert."
 
 msgid "Votre profil n'a pas le droit GLPI « Utilisateurs : Lire » (Administration > Profils > onglet Administration) : il est nécessaire pour préparer une arrivée ou un départ."
 msgstr "Ihrem Profil fehlt das GLPI-Recht „Benutzer: Lesen“ (Verwaltung > Profile > Registerkarte Verwaltung): Es ist erforderlich, um einen Eintritt oder einen Austritt vorzubereiten."

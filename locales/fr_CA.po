@@ -7108,14 +7108,6 @@ msgid "Cette campagne est clôturée : elle ne reçoit plus de scan."
 msgstr "Cette campagne est clôturée : elle ne reçoit plus de scan."
 
 #, php-format
-msgid ""
-"Plusieurs matériels correspondent à « %s » : scannez l'étiquette QR ou "
-"saisissez le numéro de série."
-msgstr ""
-"Plusieurs matériels correspondent à « %s » : scannez l'étiquette QR ou "
-"saisissez le numéro de série."
-
-#, php-format
 msgid "« %s » est déjà scanné dans cette campagne."
 msgstr "« %s » est déjà scanné dans cette campagne."
 
@@ -8486,6 +8478,25 @@ msgstr "Exclu avec son État parent : pour choisir ce sous-État séparément, n
 
 msgid "inclus par le parent"
 msgstr "inclus par le parent"
+
+msgid "Une douchette (lecteur de codes-barres) peut scanner à la suite : chaque code validé par Entrée est enregistré et le champ reste prêt pour le suivant."
+msgstr "Une douchette (lecteur de codes-barres) peut scanner à la suite : chaque code validé par Entrée est enregistré et le champ reste prêt pour le suivant."
+
+msgid "En trop (doublon) : code porté par plusieurs matériels, dont aucun n'est attendu dans ce lieu. Quand l'un d'eux est attendu ici, il est marqué trouvé."
+msgstr "En trop (doublon) : code porté par plusieurs matériels, dont aucun n'est attendu dans ce lieu. Quand l'un d'eux est attendu ici, il est marqué trouvé."
+
+msgid "En trop (doublon)"
+msgstr "En trop (doublon)"
+
+#, php-format
+msgid "« %1$s » : %2$d matériels portent ce code, aucun n'est attendu dans ce lieu (en trop, doublon)."
+msgstr "« %1$s » : %2$d matériels portent ce code, aucun n'est attendu dans ce lieu (en trop, doublon)."
+
+#, php-format
+msgid "« %1$s » : %2$d matériel attendu dans ce lieu porte ce code (doublon), marqué trouvé."
+msgid_plural "« %1$s » : %2$d matériels attendus dans ce lieu portent ce code (doublon), marqués trouvés."
+msgstr[0] "« %1$s » : %2$d matériel attendu dans ce lieu porte ce code (doublon), marqué trouvé."
+msgstr[1] "« %1$s » : %2$d matériels attendus dans ce lieu portent ce code (doublon), marqués trouvés."
 
 msgid "Votre profil n'a pas le droit GLPI « Utilisateurs : Lire » (Administration > Profils > onglet Administration) : il est nécessaire pour préparer une arrivée ou un départ."
 msgstr "Votre profil n'a pas le droit GLPI « Utilisateurs : Lire » (Administration > Profils > onglet Administration) : il est nécessaire pour préparer une arrivée ou un départ."

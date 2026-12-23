@@ -74,7 +74,7 @@ final class PhysicalInventoryTest extends AssetsignTestCase
 
        $report = $campaign->getReport($entities);
        $this->assertSame(
-           [PhysicalInventory::STATUS_FOUND => 1, PhysicalInventory::STATUS_MOVED => 1, PhysicalInventory::STATUS_MISSING => 1, PhysicalInventory::STATUS_EXTRA => 2],
+           [PhysicalInventory::STATUS_FOUND => 1, PhysicalInventory::STATUS_MOVED => 1, PhysicalInventory::STATUS_MISSING => 1, PhysicalInventory::STATUS_EXTRA => 2, PhysicalInventory::STATUS_EXTRA_DUPLICATE => 0],
            $report['counts']
        );
        $names = array_column($report['rows'], 'name', 'status');
@@ -96,15 +96,72 @@ final class PhysicalInventoryTest extends AssetsignTestCase
        $this->assertStringContainsString('SN-INV-003', $csv);
    }
 
-   public function testClosedCampaignRefusesScansAndAmbiguousCodeIsNotRecorded(): void {
+   public function testDuplicateCodeMarksExpectedItemsFound(): void {
+       $entityId = $this->createTestEntity(0, 'PHPUnit Inventaire doublon attendu');
+       $room = $this->createTestLocation('PHPUnit salle 606');
+       $elsewhere = $this->createTestLocation('PHPUnit salle 707');
+       $this->computer($entityId, 'PHPUNIT-INV-DBL-A', $room, 'SN-INV-DBL');
+       $this->computer($entityId, 'PHPUNIT-INV-DBL-B', $room, 'SN-INV-DBL');
+       $this->computer($entityId, 'PHPUNIT-INV-DBL-C', $elsewhere, 'SN-INV-DBL');
+
+       $campaign = $this->campaign($entityId, $room);
+       $result = $campaign->recordScan('SN-INV-DBL', 2, [$entityId]);
+       $this->assertSame('recorded', $result['result']);
+       $this->assertSame(PhysicalInventory::STATUS_FOUND, $result['status']);
+       // Seuls les deux materiels attendus dans la salle sont marques trouves.
+       $this->assertSame(2, $campaign->countScans());
+       // Deuxieme passage de la douchette : rien de plus.
+       $this->assertSame('duplicate', $campaign->recordScan('SN-INV-DBL', 2, [$entityId])['result']);
+       $this->assertSame(2, $campaign->countScans());
+
+       $report = $campaign->getReport([$entityId]);
+       $this->assertSame(2, $report['counts'][PhysicalInventory::STATUS_FOUND]);
+       $this->assertSame(0, $report['counts'][PhysicalInventory::STATUS_MISSING]);
+       $this->assertSame(0, $report['counts'][PhysicalInventory::STATUS_EXTRA_DUPLICATE]);
+       $this->assertNotContains('PHPUNIT-INV-DBL-C', array_column($report['rows'], 'name'));
+   }
+
+   public function testDuplicateCodeWithNoExpectedItemIsExtraDuplicate(): void {
+       $entityId = $this->createTestEntity(0, 'PHPUnit Inventaire doublon en trop');
+       $room = $this->createTestLocation('PHPUnit salle 808');
+       $elsewhere = $this->createTestLocation('PHPUnit salle 909');
+       $this->computer($entityId, 'PHPUNIT-INV-TROP-A', $elsewhere, 'SN-INV-TROP');
+       $this->computer($entityId, 'PHPUNIT-INV-TROP-B', $elsewhere, 'SN-INV-TROP');
+
+       $campaign = $this->campaign($entityId, $room);
+       $result = $campaign->recordScan('SN-INV-TROP', 2, [$entityId]);
+       $this->assertSame('recorded', $result['result']);
+       $this->assertSame(PhysicalInventory::STATUS_EXTRA_DUPLICATE, $result['status']);
+       $this->assertSame(1, $campaign->countScans());
+       $this->assertSame('duplicate', $campaign->recordScan('SN-INV-TROP', 2, [$entityId])['result']);
+       $this->assertSame(1, $campaign->countScans());
+
+       $report = $campaign->getReport([$entityId]);
+       $this->assertSame(1, $report['counts'][PhysicalInventory::STATUS_EXTRA_DUPLICATE]);
+       $this->assertSame(0, $report['counts'][PhysicalInventory::STATUS_EXTRA]);
+       $row = $report['rows'][0];
+       $this->assertSame(PhysicalInventory::STATUS_EXTRA_DUPLICATE, $row['status']);
+       $this->assertSame('SN-INV-TROP', $row['code']);
+       $this->assertSame(PhysicalInventory::getStatusLabels()[PhysicalInventory::STATUS_EXTRA_DUPLICATE], $row['label']);
+       // Export CSV : la ligne porte le meme libelle que le rapport.
+       $this->assertStringContainsString($row['label'], PhysicalInventory::toCsv($report['rows']));
+
+       // Le rapport seul (rechargé apres chaque saisie) affiche le statut.
+       $html = \Glpi\Application\View\TemplateRenderer::getInstance()->render('@assetsign/physicalinventory_report.html.twig', [
+           'report'   => $report,
+           'labels'   => PhysicalInventory::getStatusLabels(),
+           'colors'   => PhysicalInventory::getStatusColors(),
+           'self_url' => '/plugins/assetsign/front/physicalinventory.form.php?id=' . $campaign->getID(),
+       ]);
+       $this->assertStringContainsString('SN-INV-TROP', $html);
+       $this->assertStringContainsString('bg-info-subtle', $html);
+   }
+
+   public function testClosedCampaignRefusesScans(): void {
        $entityId = $this->createTestEntity(0, 'PHPUnit Inventaire clos');
        $room = $this->createTestLocation('PHPUnit salle 303');
        $this->computer($entityId, 'PHPUNIT-INV-DOUBLE', $room, 'SN-INV-DOUBLE');
-       $this->computer($entityId, 'PHPUNIT-INV-DOUBLE-2', $room, 'SN-INV-DOUBLE');
-
        $campaign = $this->campaign($entityId, $room);
-       $this->assertSame('ambiguous', $campaign->recordScan('SN-INV-DOUBLE', 2, [$entityId])['result']);
-       $this->assertSame(0, $campaign->countScans());
 
        $this->assertTrue($campaign->close());
        $campaign->getFromDB($campaign->getID());
@@ -169,5 +226,8 @@ final class PhysicalInventoryTest extends AssetsignTestCase
        $this->assertStringNotContainsString('<b>x</b>', $html);
        $this->assertStringContainsString('assetsign-inventory-scanner', $html);
        $this->assertStringContainsString('lib/scan/jsQR.js', $html);
+       // Issue #519 : le champ de saisie a le focus a l'ouverture, et le rapport peut etre recharge seul.
+       $this->assertMatchesRegularExpression('/<input[^>]*id="pi-code"[^>]*autofocus/', $html);
+       $this->assertStringContainsString('fragment=report', $html);
    }
 }

@@ -7131,14 +7131,6 @@ msgid "Cette campagne est clôturée : elle ne reçoit plus de scan."
 msgstr "Questa campagna è chiusa: non accetta più scansioni."
 
 #, php-format
-msgid ""
-"Plusieurs matériels correspondent à « %s » : scannez l'étiquette QR ou "
-"saisissez le numéro de série."
-msgstr ""
-"Più dispositivi corrispondono a «%s»: scansionare l'etichetta QR o digitare "
-"il numero di serie."
-
-#, php-format
 msgid "« %s » est déjà scanné dans cette campagne."
 msgstr "«%s» è già stato scansionato in questa campagna."
 
@@ -8514,6 +8506,25 @@ msgstr "Escluso con il suo stato padre: per scegliere questo sottostato separata
 
 msgid "inclus par le parent"
 msgstr "incluso dal padre"
+
+msgid "Une douchette (lecteur de codes-barres) peut scanner à la suite : chaque code validé par Entrée est enregistré et le champ reste prêt pour le suivant."
+msgstr "Un lettore di codici a barre può scansionare in sequenza: ogni codice confermato con Invio viene registrato e il campo resta pronto per il successivo."
+
+msgid "En trop (doublon) : code porté par plusieurs matériels, dont aucun n'est attendu dans ce lieu. Quand l'un d'eux est attendu ici, il est marqué trouvé."
+msgstr "In eccesso (duplicato): codice portato da più dispositivi, nessuno dei quali atteso in questa ubicazione. Quando uno di essi è atteso qui, viene segnato come trovato."
+
+msgid "En trop (doublon)"
+msgstr "In eccesso (duplicato)"
+
+#, php-format
+msgid "« %1$s » : %2$d matériels portent ce code, aucun n'est attendu dans ce lieu (en trop, doublon)."
+msgstr "«%1$s»: %2$d dispositivi portano questo codice, nessuno è atteso in questa ubicazione (in eccesso, duplicato)."
+
+#, php-format
+msgid "« %1$s » : %2$d matériel attendu dans ce lieu porte ce code (doublon), marqué trouvé."
+msgid_plural "« %1$s » : %2$d matériels attendus dans ce lieu portent ce code (doublon), marqués trouvés."
+msgstr[0] "«%1$s»: %2$d dispositivo atteso in questa ubicazione porta questo codice (duplicato), segnato come trovato."
+msgstr[1] "«%1$s»: %2$d dispositivi attesi in questa ubicazione portano questo codice (duplicato), segnati come trovati."
 
 msgid "Votre profil n'a pas le droit GLPI « Utilisateurs : Lire » (Administration > Profils > onglet Administration) : il est nécessaire pour préparer une arrivée ou un départ."
 msgstr "Il suo profilo non ha il diritto GLPI «Utenti: Lettura» (Amministrazione > Profili > scheda Amministrazione): è necessario per preparare un arrivo o una partenza."
