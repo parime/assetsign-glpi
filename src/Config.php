@@ -316,6 +316,10 @@ class Config extends Compat\Base\ConfigBase
 
        \Glpi\Application\View\TemplateRenderer::getInstance()->display('@assetsign/config_form.html.twig', [
            'config'          => $config->fields,
+           // Issue #517 : chartes informatiques de l'entité réglée (onglet Chartes informatiques).
+           'charters'          => Charter::listForConfig($entities_id),
+           'can_edit_charters' => Charter::canCreate(),
+           'charter_form_url'  => Charter::getFormURL(),
            // Issue #221 : liste effective des taches d'arrivee (la liste par defaut si vide).
            'arrival_tasks'   => implode("\n", Arrival::effectiveTasks((string) ($config->fields['arrival_tasks'] ?? ''))),
            // Issue #229 : blocs du plugin Fields proposes, et ceux deja retenus.

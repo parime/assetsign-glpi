@@ -1,0 +1,625 @@
+<?php
+
+/**
+ * -------------------------------------------------------------------------
+ * AssetSign for GLPI
+ * Copyright (C) 2026 Vincent GUILLOTTE
+ * https://github.com/parime/assetsign-glpi
+ * -------------------------------------------------------------------------
+ * LICENSE
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version. See LICENSE for the full text.
+ * -------------------------------------------------------------------------
+ */
+
+namespace GlpiPlugin\Assetsign;
+
+use Document;
+use Glpi\Application\View\TemplateRenderer;
+use Glpi\RichText\RichText;
+use KnowbaseItem;
+use Migration;
+use Session;
+
+/**
+ * Issue #517 : chartes informatiques multiples (responsabilité des actifs, usage de l'IA, éthique
+ * et confidentialité...). Chaque charte a un nom, une révision (indicatif et date) et un contenu ;
+ * les signatures sont suivies par charte et par révision, sur le mécanisme des campagnes (#204,
+ * #224) : une campagne de charte fige la charte, sa révision et l'empreinte de son contenu.
+ *
+ * Le contenu vient de l'une de ces sources :
+ * - un texte saisi dans la charte ;
+ * - un article de la base de connaissances de GLPI, ou un document GLPI : rien n'est recopié à la
+ *   saisie, et la visibilité de GLPI s'applique à chaque lecteur (canViewItem(), canViewFile()) ;
+ * - la charte historique (charte du gabarit d'attribution par défaut et lien de la Configuration,
+ *   #204), dont la migration fait la première charte, signatures existantes comprises.
+ */
+class Charter extends Compat\Base\CharterBase
+{
+   public const RIGHTNAME = Profile::RIGHT_CONFIG;
+
+   public const SOURCE_TEXT             = 0;
+   public const SOURCE_KNOWBASE         = 1;
+   public const SOURCE_DOCUMENT         = 2;
+   public const SOURCE_HANDOVER_TEMPLATE = 3;
+
+   /** États d'une charte pour une personne (« Mes chartes informatiques »). */
+   public const STATE_SIGNED   = 'signed';
+   public const STATE_OUTDATED = 'outdated';
+   public const STATE_PENDING  = 'pending';
+   public const STATE_TO_SIGN  = 'to_sign';
+
+   public const REVISION_MAX_LENGTH = 50;
+
+   public static function getTypeName($nb = 0): string {
+       return _n('Charte informatique', 'Chartes informatiques', $nb, 'assetsign');
+   }
+
+   public static function getIcon(): string {
+       return 'ti ti-file-certificate';
+   }
+
+   // Le droit de configuration du plugin n'a que lecture et modification : créer ou supprimer une
+   // charte relève de la modification de la configuration.
+   public static function canCreate(): bool {
+       return (bool) Session::haveRight(static::$rightname, UPDATE);
+   }
+
+   public static function canPurge(): bool {
+       return (bool) Session::haveRight(static::$rightname, UPDATE);
+   }
+
+   public static function canDelete(): bool {
+       return (bool) Session::haveRight(static::$rightname, UPDATE);
+   }
+
+   /** @return array<int, string> */
+   public static function getSources(): array {
+       return [
+           self::SOURCE_TEXT              => __('Texte saisi ici', 'assetsign'),
+           self::SOURCE_KNOWBASE          => __('Article de la base de connaissances', 'assetsign'),
+           self::SOURCE_DOCUMENT          => __('Document GLPI', 'assetsign'),
+           self::SOURCE_HANDOVER_TEMPLATE => __('Charte du gabarit d\'attribution par défaut (historique)', 'assetsign'),
+       ];
+   }
+
+   public function getSource(): int {
+       $source = (int) ($this->fields['content_source'] ?? self::SOURCE_TEXT);
+       return array_key_exists($source, self::getSources()) ? $source : self::SOURCE_TEXT;
+   }
+
+   public function isHandoverTemplateSource(): bool {
+       return $this->getSource() === self::SOURCE_HANDOVER_TEMPLATE;
+   }
+
+   public function prepareInputForAdd($input) {
+       $input = self::normalizeInput($input);
+       if (trim((string) ($input['name'] ?? '')) === '') {
+          Session::addMessageAfterRedirect(__('Donnez un nom à la charte.', 'assetsign'), false, ERROR);
+          return false;
+       }
+       $input['revision'] = (string) ($input['revision'] ?? '') !== '' ? $input['revision'] : '1';
+       $input['revision_date'] ??= date('Y-m-d');
+       return $this->checkSourceTarget($input) ? $input : false;
+   }
+
+   public function prepareInputForUpdate($input) {
+       $input = self::normalizeInput($input);
+       if (array_key_exists('name', $input) && trim((string) $input['name']) === '') {
+          Session::addMessageAfterRedirect(__('Donnez un nom à la charte.', 'assetsign'), false, ERROR);
+          return false;
+       }
+       if (array_key_exists('revision', $input) && $input['revision'] === '') {
+          unset($input['revision']);
+       }
+       return $this->checkSourceTarget($input + $this->fields) ? $input : false;
+   }
+
+   /**
+    * Nettoie la saisie : source connue, révision coupée, date valide, identifiants entiers.
+    *
+    * @param array<string, mixed> $input
+    * @return array<string, mixed>
+    */
+   public static function normalizeInput(array $input): array {
+      if (array_key_exists('name', $input)) {
+          $input['name'] = mb_substr(trim((string) $input['name']), 0, 255);
+      }
+      if (array_key_exists('content_source', $input)) {
+          $source = (int) $input['content_source'];
+          $input['content_source'] = array_key_exists($source, self::getSources()) ? $source : self::SOURCE_TEXT;
+      }
+      if (array_key_exists('revision', $input)) {
+          $input['revision'] = mb_substr(trim((string) $input['revision']), 0, self::REVISION_MAX_LENGTH);
+      }
+      if (array_key_exists('revision_date', $input)) {
+          $date = trim((string) $input['revision_date']);
+          $parsed = \DateTime::createFromFormat('!Y-m-d', $date);
+          $input['revision_date'] = $parsed !== false && $parsed->format('Y-m-d') === $date ? $date : date('Y-m-d');
+      }
+      foreach (['knowbaseitems_id', 'documents_id', 'entities_id'] as $key) {
+         if (array_key_exists($key, $input)) {
+             $input[$key] = max(0, (int) $input[$key]);
+         }
+      }
+      foreach (['is_active', 'is_recursive'] as $key) {
+         if (array_key_exists($key, $input)) {
+             $input[$key] = empty($input[$key]) ? 0 : 1;
+         }
+      }
+       return $input;
+   }
+
+   /**
+    * Un article ou un document doit être choisi quand il est la source du contenu.
+    *
+    * @param array<string, mixed> $input
+    */
+   private function checkSourceTarget(array $input): bool {
+       $source = (int) ($input['content_source'] ?? self::SOURCE_TEXT);
+      if ($source === self::SOURCE_KNOWBASE && (int) ($input['knowbaseitems_id'] ?? 0) <= 0) {
+          Session::addMessageAfterRedirect(__('Choisissez l\'article de la base de connaissances de la charte.', 'assetsign'), false, ERROR);
+          return false;
+      }
+      if ($source === self::SOURCE_DOCUMENT && (int) ($input['documents_id'] ?? 0) <= 0) {
+          Session::addMessageAfterRedirect(__('Choisissez le document GLPI de la charte.', 'assetsign'), false, ERROR);
+          return false;
+      }
+       return true;
+   }
+
+   /**
+    * Une charte déjà diffusée par une campagne n'est pas supprimée (preuves de signature) : elle se
+    * désactive.
+    */
+   public function pre_deleteItem() {
+      if (countElementsInTable(Campaign::getTable(), ['plugin_assetsign_charters_id' => $this->getID()]) > 0) {
+          Session::addMessageAfterRedirect(__('Cette charte a déjà été diffusée : désactivez-la plutôt que de la supprimer, ses signatures restent des preuves.', 'assetsign'), false, ERROR);
+          return false;
+      }
+       return true;
+   }
+
+   /**
+    * Contenu de la charte tel qu'il est figé dans une campagne : HTML assaini, chaîne vide si la
+    * charte n'a pas de contenu. Pour la charte historique, le contenu dépend de l'entité
+    * ($contextEntityId), comme avant (gabarit par défaut et lien de l'entité).
+    */
+   public function getContentHtml(int $contextEntityId): string {
+       return match ($this->getSource()) {
+           self::SOURCE_HANDOVER_TEMPLATE => Campaign::getCharterContent($contextEntityId),
+           self::SOURCE_KNOWBASE          => $this->knowbaseSnapshot(),
+           self::SOURCE_DOCUMENT          => $this->documentSnapshot(),
+           default                        => trim((string) ($this->fields['content'] ?? '')) === ''
+               ? ''
+               : RichText::getSafeHtml((string) $this->fields['content']),
+       };
+   }
+
+   public function getContentHash(int $contextEntityId): string {
+       return CampaignLogic::charterHash($this->getContentHtml($contextEntityId));
+   }
+
+   /** Clé de la version en vigueur : révision et empreinte du contenu. */
+   public function getVersionKey(int $contextEntityId): string {
+       return CampaignLogic::versionKey((string) ($this->fields['revision'] ?? ''), $this->getContentHash($contextEntityId));
+   }
+
+   public function isConfigured(int $contextEntityId): bool {
+       return $this->getContentHtml($contextEntityId) !== '';
+   }
+
+   private function getKnowbaseItem(): ?KnowbaseItem {
+       $item = new KnowbaseItem();
+       $id = (int) ($this->fields['knowbaseitems_id'] ?? 0);
+       return $id > 0 && $item->getFromDB($id) ? $item : null;
+   }
+
+   private function getDocument(): ?Document {
+       $document = new Document();
+       $id = (int) ($this->fields['documents_id'] ?? 0);
+       return $id > 0 && $document->getFromDB($id) ? $document : null;
+   }
+
+   /** Titre et texte de l'article, pour la preuve figée et l'empreinte (jamais montrés sans droit). */
+   private function knowbaseSnapshot(): string {
+       $item = $this->getKnowbaseItem();
+      if ($item === null) {
+          return '';
+      }
+       return RichText::getSafeHtml(
+           TwigBlocks::content([TwigBlocks::p((string) $item->fields['name'])]) . (string) $item->fields['answer']
+       );
+   }
+
+   /** Nom, fichier et empreinte du document : son contenu change, l'empreinte change. */
+   private function documentSnapshot(): string {
+       $document = $this->getDocument();
+      if ($document === null) {
+          return '';
+      }
+       return RichText::getSafeHtml(TwigBlocks::content([
+           TwigBlocks::p(sprintf(
+               __('Document %1$s (fichier %2$s, empreinte SHA-1 %3$s)', 'assetsign'),
+               (string) $document->fields['name'],
+               (string) $document->fields['filename'],
+               (string) $document->fields['sha1sum']
+           )),
+       ]));
+   }
+
+   /**
+    * L'utilisateur connecté peut-il lire le contenu de la charte ? Les droits de GLPI décident pour
+    * un article (cibles, FAQ en interface simplifiée) et un document ; un texte saisi ici ou la
+    * charte historique sont lisibles de toute personne concernée.
+    */
+   public function canViewContent(): bool {
+       return match ($this->getSource()) {
+           self::SOURCE_KNOWBASE => (bool) ($this->getKnowbaseItem()?->canViewItem() ?? false),
+           self::SOURCE_DOCUMENT => (bool) ($this->getDocument()?->canViewFile() ?? false),
+           default               => true,
+       };
+   }
+
+   /**
+    * Lien vers la charte pour l'utilisateur connecté : l'article ou le document dans GLPI, la page
+    * de lecture du plugin sinon. Chaîne vide s'il n'a pas le droit de la lire.
+    */
+   public function getReadUrl(): string {
+       global $CFG_GLPI;
+
+      if (!$this->canViewContent()) {
+          return '';
+      }
+       return match ($this->getSource()) {
+           self::SOURCE_KNOWBASE => KnowbaseItem::getFormURLWithID((int) $this->fields['knowbaseitems_id']),
+           self::SOURCE_DOCUMENT => $CFG_GLPI['root_doc'] . '/front/document.send.php?docid=' . (int) $this->fields['documents_id'],
+           default               => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/mysignatures.php?charter=' . $this->getID(),
+       };
+   }
+
+   /**
+    * Ce que voit le lecteur d'une campagne (page de signature, consultation) : le texte figé, sauf
+    * pour un article ou un document qu'il n'a pas le droit de lire dans GLPI.
+    *
+    * @return array{safe_html: string, read_url: string, can_view: bool, source: int}
+    */
+   public static function displayForCampaign(?Campaign $campaign): array {
+       $snapshot = RichText::getSafeHtml((string) ($campaign?->fields['charter_content'] ?? ''));
+       $charter = $campaign?->getCharter();
+      if ($charter === null || in_array($charter->getSource(), [self::SOURCE_TEXT, self::SOURCE_HANDOVER_TEMPLATE], true)) {
+          return ['safe_html' => $snapshot, 'read_url' => '', 'can_view' => true, 'source' => $charter?->getSource() ?? self::SOURCE_HANDOVER_TEMPLATE];
+      }
+       $canView = $charter->canViewContent();
+       return [
+           'safe_html' => $canView ? $snapshot : '',
+           'read_url'  => $charter->getReadUrl(),
+           'can_view'  => $canView,
+           'source'    => $charter->getSource(),
+       ];
+   }
+
+   /**
+    * Chartes actives qui concernent une entité : celles de l'entité, et celles des entités parentes
+    * diffusées aux sous-entités.
+    *
+    * @return list<self>
+    */
+   public static function forEntity(int $entitiesId): array {
+       return self::findActive(getEntitiesRestrictCriteria(self::getTable(), '', [$entitiesId], true));
+   }
+
+   /**
+    * Chartes actives qui concernent une personne : celles des entités de ses habilitations.
+    *
+    * @return list<self>
+    */
+   public static function forUser(int $usersId): array {
+       $entities = array_values(array_map('intval', \Profile_User::getUserEntities($usersId, true)));
+      if ($entities === []) {
+          return [];
+      }
+       return self::findActive(getEntitiesRestrictCriteria(self::getTable(), '', $entities, true));
+   }
+
+   /**
+    * @param array<int|string, mixed> $entityCriteria
+    * @return list<self>
+    */
+   private static function findActive(array $entityCriteria): array {
+       global $DB;
+
+       $charters = [];
+      foreach ($DB->request([
+              'FROM'  => self::getTable(),
+              'WHERE' => ['is_active' => 1] + $entityCriteria,
+              'ORDER' => ['name ASC', 'id ASC'],
+          ]) as $row
+      ) {
+          $charter = new self();
+          $charter->getFromResultSet($row);
+          $charter->post_getFromDB();
+          $charters[] = $charter;
+      }
+       return $charters;
+   }
+
+   /**
+    * Charte utilisée quand aucune n'est précisée (renouvellement d'avant #517, appels existants) :
+    * la charte historique qui concerne l'entité, sinon la première charte active. Null si aucune.
+    */
+   public static function defaultForEntity(int $entitiesId): ?self {
+       $charters = self::forEntity($entitiesId);
+      foreach ($charters as $charter) {
+         if ($charter->isHandoverTemplateSource()) {
+             return $charter;
+         }
+      }
+       return $charters[0] ?? null;
+   }
+
+   /**
+    * « Mes chartes informatiques » : chartes qui concernent la personne, avec sa signature de la
+    * révision en vigueur, une signature à refaire, ou l'invitation à signer.
+    *
+    * @return list<array{id: int, name: string, revision: string, revision_date: string, state: string, signed_date: string, signed_revision: string, signed_attestation_id: int, sign_url: string, read_url: string}>
+    */
+   public static function statusForUser(int $usersId): array {
+       $rows = [];
+      foreach (self::forUser($usersId) as $charter) {
+          $contextEntity = (int) $charter->fields['entities_id'];
+         if (!$charter->isConfigured($contextEntity)) {
+             continue;
+         }
+          $signed = Campaign::lastSignatureFor($usersId, $charter->getID());
+          $pending = Campaign::pendingAttestationFor($usersId, $charter->getID());
+         if ($signed !== null && $charter->isHandoverTemplateSource()) {
+             // Charte historique : contenu de l'entité de la campagne signée.
+             $contextEntity = $signed['entities_id'];
+         }
+          $current = $charter->getVersionKey($contextEntity);
+          $state = match (true) {
+              $pending !== null                             => self::STATE_PENDING,
+              $signed !== null && $signed['key'] === $current => self::STATE_SIGNED,
+              $signed !== null                              => self::STATE_OUTDATED,
+              default                                       => self::STATE_TO_SIGN,
+          };
+          $rows[] = [
+              'id'                    => $charter->getID(),
+              'name'                  => (string) $charter->fields['name'],
+              'revision'              => (string) $charter->fields['revision'],
+              'revision_date'         => (string) ($charter->fields['revision_date'] ?? ''),
+              'state'                 => $state,
+              'signed_date'           => $signed['date'] ?? '',
+              'signed_revision'       => $signed['revision'] ?? '',
+              'signed_attestation_id' => $signed['attestation_id'] ?? 0,
+              'sign_url'              => $pending?->getUrl() ?? '',
+              'read_url'              => $charter->getReadUrl(),
+          ];
+      }
+       return $rows;
+   }
+
+   /**
+    * Signature à la demande depuis « Mes chartes informatiques » : attestation de la personne dans
+    * la campagne permanente de la révision en vigueur (créée au premier besoin, sans date limite,
+    * sans relance ni ticket). Aucune invitation n'est envoyée : la personne est déjà sur la page.
+    *
+    * @throws \RuntimeException charte inconnue, inactive, sans contenu ou qui ne concerne pas la personne
+    */
+   public static function startSelfSignature(int $chartersId, int $usersId): Attestation {
+       $charter = null;
+      foreach (self::forUser($usersId) as $candidate) {
+         if ($candidate->getID() === $chartersId) {
+             $charter = $candidate;
+         }
+      }
+       $entitiesId = (int) ($charter?->fields['entities_id'] ?? 0);
+      if ($charter === null || !$charter->isConfigured($entitiesId)) {
+          throw new \RuntimeException(__('Cette charte n\'est pas disponible à la signature.', 'assetsign'));
+      }
+       $pending = Campaign::pendingAttestationFor($usersId, $chartersId);
+      if ($pending !== null) {
+          return $pending;
+      }
+       $campaign = Campaign::onDemandCampaign($charter, $entitiesId);
+       $attestation = new Attestation();
+      if ($attestation->getFromDBByCrit(['plugin_assetsign_campaigns_id' => $campaign->getID(), 'users_id' => $usersId])) {
+         if ($attestation->isAnswerable()) {
+             return $attestation;
+         }
+          throw new \RuntimeException(__('Vous avez déjà signé cette révision de la charte.', 'assetsign'));
+      }
+       $id = $attestation->add([
+           'plugin_assetsign_campaigns_id' => $campaign->getID(),
+           'users_id'                      => $usersId,
+           'entities_id'                   => $entitiesId,
+           'status'                        => CampaignLogic::ATTESTATION_PENDING,
+           'items'                         => '[]',
+       ]);
+      if (!$id || !$attestation->getFromDB((int) $id)) {
+          throw new \RuntimeException(__('Cette charte n\'est pas disponible à la signature.', 'assetsign'));
+      }
+       return $attestation;
+   }
+
+   /**
+    * Chartes de l'onglet « Chartes informatiques » de la configuration : celles que voit
+    * l'entité réglée, avec leur état de diffusion.
+    *
+    * @return list<array{id: int, name: string, source: string, revision: string, revision_date: string, is_active: bool, is_recursive: bool, entity: string, configured: bool, signers: int}>
+    */
+   public static function listForConfig(int $entitiesId): array {
+       global $DB;
+
+       $rows = [];
+      foreach ($DB->request([
+              'FROM'  => self::getTable(),
+              'WHERE' => getEntitiesRestrictCriteria(self::getTable(), '', [$entitiesId], true),
+              'ORDER' => ['is_active DESC', 'name ASC', 'id ASC'],
+          ]) as $row
+      ) {
+          $charter = new self();
+          $charter->getFromResultSet($row);
+          $rows[] = [
+              'id'            => (int) $row['id'],
+              'name'          => (string) $row['name'],
+              'source'        => self::getSources()[$charter->getSource()],
+              'revision'      => (string) $row['revision'],
+              'revision_date' => (string) ($row['revision_date'] ?? ''),
+              'is_active'     => (bool) $row['is_active'],
+              'is_recursive'  => (bool) $row['is_recursive'],
+              'entity'        => (string) \Dropdown::getDropdownName('glpi_entities', (int) $row['entities_id']),
+              'configured'    => $charter->isConfigured((int) $row['entities_id']),
+              'signers'       => Campaign::countCurrentSigners($charter),
+          ];
+      }
+       return $rows;
+   }
+
+   /**
+    * Formulaire d'une charte (page du plugin, ouverte depuis l'onglet de la configuration).
+    *
+    * @param array<string, mixed> $options
+    */
+   public function showForm($ID, array $options = []): bool {
+       global $CFG_GLPI;
+
+       $isNew = $ID <= 0;
+      if ($isNew) {
+          $this->getEmpty();
+          $this->fields['entities_id'] = (int) ($options['entities_id'] ?? Session::getActiveEntity());
+          $this->fields['is_recursive'] = 1;
+          $this->fields['is_active'] = 1;
+          $this->fields['revision'] = '1';
+          $this->fields['revision_date'] = date('Y-m-d');
+      }
+       $entitiesId = (int) $this->fields['entities_id'];
+       $configured = !$isNew && $this->isConfigured($entitiesId);
+       TemplateRenderer::getInstance()->display('@assetsign/charter_form.html.twig', [
+           'item'              => $this->fields,
+           'is_new'            => $isNew,
+           'sources'           => self::getSources(),
+           'source'            => $this->getSource(),
+           'can_edit'          => $isNew ? self::canCreate() : $this->can($ID, UPDATE),
+           'entity_name'       => \Dropdown::getDropdownName('glpi_entities', $entitiesId),
+           'knowbase_dropdown' => KnowbaseItem::dropdown([
+               'name'    => 'knowbaseitems_id',
+               'value'   => (int) ($this->fields['knowbaseitems_id'] ?? 0),
+               'display' => false,
+               'rand'    => mt_rand(),
+           ]),
+           'document_dropdown' => Document::dropdown([
+               'name'    => 'documents_id',
+               'value'   => (int) ($this->fields['documents_id'] ?? 0),
+               'entity'  => $entitiesId,
+               'display' => false,
+           ]),
+           'configured'        => $configured,
+           'content_changed'   => $configured && Campaign::contentChangedSinceRevision($this, $entitiesId),
+           'outdated_signers'  => $configured ? count(Campaign::outdatedSignerIds($entitiesId, $this)) : 0,
+           'versions_url'      => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/charterversions.php?charters_id=' . $this->getID(),
+           'config_url'        => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/config.php?entities_id=' . $entitiesId . '#tab-charters',
+           'action'            => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/charter.form.php',
+       ]);
+       return true;
+   }
+
+   public static function install(Migration $migration): void {
+       global $DB;
+
+       $table = self::getTable();
+      if ($DB->tableExists($table)) {
+          return;
+      }
+       $migration->displayMessage('Création de la table ' . $table);
+       $DB->doQuery("CREATE TABLE `$table` (
+             `id` int unsigned NOT NULL AUTO_INCREMENT,
+             `name` varchar(255) NOT NULL DEFAULT '',
+             `entities_id` int unsigned NOT NULL DEFAULT 0,
+             `is_recursive` tinyint NOT NULL DEFAULT 1,
+             `is_active` tinyint NOT NULL DEFAULT 1,
+             `content_source` tinyint NOT NULL DEFAULT 0,
+             `content` longtext,
+             `knowbaseitems_id` int unsigned NOT NULL DEFAULT 0,
+             `documents_id` int unsigned NOT NULL DEFAULT 0,
+             `revision` varchar(50) NOT NULL DEFAULT '1',
+             `revision_date` date DEFAULT NULL,
+             `date_creation` timestamp NULL DEFAULT NULL,
+             `date_mod` timestamp NULL DEFAULT NULL,
+             PRIMARY KEY (`id`),
+             KEY `entities_id` (`entities_id`),
+             KEY `is_active` (`is_active`),
+             KEY `knowbaseitems_id` (`knowbaseitems_id`),
+             KEY `documents_id` (`documents_id`)
+         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;");
+
+       self::seedHistoricalCharters($migration);
+   }
+
+   /**
+    * Migration (#517) : la charte unique d'avant devient la première charte, de source
+    * « historique » (son contenu reste celui du gabarit d'attribution par défaut et du lien de la
+    * Configuration). Une charte par entité qui a déjà lancé des campagnes de charte, sinon une
+    * seule à la racine, diffusée aux sous-entités. Les campagnes existantes de l'entité, et donc
+    * leurs signatures, deviennent la révision 1 de cette charte (Campaign::install() a ajouté les
+    * colonnes juste avant). Sans campagne ni signature périodique réglée, la charte est créée
+    * inactive : « Mes chartes informatiques » ne propose rien tant que l'administrateur ne l'a pas
+    * activée.
+    */
+   private static function seedHistoricalCharters(Migration $migration): void {
+       global $DB;
+
+       $campaigns = 'glpi_plugin_assetsign_campaigns';
+       $firstByEntity = [];
+      if ($DB->tableExists($campaigns) && $DB->fieldExists($campaigns, 'type')) {
+         foreach ($DB->request([
+                 'FROM'  => $campaigns,
+                 'WHERE' => ['type' => CampaignLogic::TYPE_CHARTER],
+                 'ORDER' => 'date_creation ASC',
+             ]) as $row
+         ) {
+             $firstByEntity[(int) $row['entities_id']] ??= substr((string) ($row['date_creation'] ?? ''), 0, 10);
+         }
+      }
+       $inUse = $firstByEntity !== [];
+      if (!$inUse && $DB->tableExists('glpi_plugin_assetsign_configs')) {
+          $inUse = $DB->request([
+              'FROM'  => 'glpi_plugin_assetsign_configs',
+              'WHERE' => ['OR' => ['charter_campaign_enabled' => 1, 'charter_resign_on_change' => 1]],
+          ])->count() > 0;
+      }
+      if ($firstByEntity === []) {
+          $firstByEntity = [0 => date('Y-m-d')];
+      }
+      foreach ($firstByEntity as $entitiesId => $firstDate) {
+          $DB->insert(self::getTable(), [
+              'name'           => __('Charte informatique', 'assetsign'),
+              'entities_id'    => $entitiesId,
+              'is_recursive'   => 1,
+              'is_active'      => $inUse ? 1 : 0,
+              'content_source' => self::SOURCE_HANDOVER_TEMPLATE,
+              'revision'       => '1',
+              'revision_date'  => $firstDate !== '' ? $firstDate : date('Y-m-d'),
+              'date_creation'  => date('Y-m-d H:i:s'),
+              'date_mod'       => date('Y-m-d H:i:s'),
+          ]);
+          $chartersId = (int) $DB->insertId();
+          // Campagnes de charte de l'entité, signatures comprises : révision 1 de cette charte.
+         if ($chartersId > 0 && $DB->tableExists($campaigns) && $DB->fieldExists($campaigns, 'plugin_assetsign_charters_id')) {
+             $DB->update($campaigns, [
+                 'plugin_assetsign_charters_id' => $chartersId,
+                 'charter_revision'             => '1',
+             ], [
+                 'type'                         => CampaignLogic::TYPE_CHARTER,
+                 'entities_id'                  => $entitiesId,
+                 'plugin_assetsign_charters_id' => 0,
+             ]);
+         }
+      }
+       $migration->displayMessage(sprintf('Charte informatique historique : %d charte(s) créée(s)', count($firstByEntity)));
+   }
+}

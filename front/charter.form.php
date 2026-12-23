@@ -1,0 +1,61 @@
+<?php
+
+/**
+ * -------------------------------------------------------------------------
+ * AssetSign for GLPI
+ * Copyright (C) 2026 Vincent GUILLOTTE
+ * https://github.com/parime/assetsign-glpi
+ * -------------------------------------------------------------------------
+ * LICENSE
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version. See LICENSE for the full text.
+ * -------------------------------------------------------------------------
+ */
+
+/**
+ * Issue #517 : fiche d'une charte informatique (nom, révision, source du contenu), ouverte depuis
+ * l'onglet « Chartes informatiques » de la configuration du plugin. Aucune entrée de menu.
+ */
+
+use GlpiPlugin\Assetsign\Charter;
+use GlpiPlugin\Assetsign\Config;
+
+global $CFG_GLPI;
+
+$item = new Charter();
+$configUrl = static fn (int $entitiesId): string => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/config.php?entities_id=' . $entitiesId;
+
+if (isset($_POST['add'])) {
+    $item->check(-1, CREATE, $_POST);
+    $id = $item->add($_POST);
+    Html::redirect($id ? Charter::getFormURLWithID((int) $id) : $configUrl((int) ($_POST['entities_id'] ?? 0)));
+} else if (isset($_POST['update'])) {
+    $item->check((int) $_POST['id'], UPDATE);
+    $item->update($_POST);
+    Html::back();
+} else if (isset($_POST['purge'])) {
+    $item->check((int) $_POST['id'], PURGE);
+    $entitiesId = (int) $item->fields['entities_id'];
+    if ($item->delete(['id' => (int) $_POST['id']], true)) {
+        Html::redirect($configUrl($entitiesId));
+    }
+    Html::back();
+}
+
+Session::checkRight(Config::$rightname, READ);
+$id = (int) ($_GET['id'] ?? 0);
+if ($id > 0) {
+    $item->check($id, READ);
+} else {
+    $entitiesId = (int) ($_GET['entities_id'] ?? Session::getActiveEntity());
+    if (!Session::haveAccessToEntity($entitiesId)) {
+        throw new \Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException();
+    }
+}
+
+Html::header(Charter::getTypeName(1), $_SERVER['PHP_SELF'], 'config', \Plugin::class);
+$item->showForm($id, ['entities_id' => $entitiesId ?? Session::getActiveEntity()]);
+Html::footer();
