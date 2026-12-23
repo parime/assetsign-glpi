@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.39.0] - 2026-12-23
+
 ### Changed
 
 - **Inventaire physique : saisie à la douchette sans souris** (#519) : le champ « Saisie manuelle »
