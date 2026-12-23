@@ -584,7 +584,8 @@ class PhysicalInventory extends Compat\Base\PhysicalInventoryBase
                 KEY `physicalinventories_id` (`physicalinventories_id`),
                 KEY `item` (`itemtype`, `items_id`)
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;');
-      } elseif (!$DB->fieldExists(self::SCANS_TABLE, 'is_duplicate')) {
+      }
+      if (!$DB->fieldExists(self::SCANS_TABLE, 'is_duplicate')) {
           // Issue #519 : code porte par plusieurs materiels dont aucun n'est attendu (en trop, doublon).
           $migration->addField(self::SCANS_TABLE, 'is_duplicate', 'bool', ['value' => 0, 'after' => 'items_id']);
           $migration->migrationOneTable(self::SCANS_TABLE);
