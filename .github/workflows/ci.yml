@@ -712,7 +712,7 @@ jobs:
     needs: test
     if: ${{ !cancelled() }}
     # Commit de parime/glpi-plugin-security#63, a remplacer par l'etiquette v1.14.0 une fois publiee.
-    uses: parime/glpi-plugin-security/.github/workflows/sonar.yml@v1.15.3
+    uses: parime/glpi-plugin-security/.github/workflows/sonar.yml@v1.15.4
     secrets:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
     with:
