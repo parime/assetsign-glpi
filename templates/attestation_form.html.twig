@@ -25,7 +25,22 @@
       <div class="text-muted">{{ campaign_name }}{% if deadline %} - {{ __('à rendre avant le %s', 'assetsign')|format(deadline|formatted_date) }}{% endif %}</div>
     </div>
     {% if is_charter %}
-    <div class="card-body border-top" style="max-height: 60vh; overflow-y: auto;">{{ charter_safe_html|raw }}</div>
+    {# Issue #517 : charte et révision ; article ou document de GLPI selon les droits du lecteur. #}
+    {% if charter_title|default('') %}
+      <div class="card-body border-top py-2"><i class="ti ti-file-certificate me-1 text-muted"></i><strong>{{ charter_title }}</strong></div>
+    {% endif %}
+    {% if not charter_can_view|default(true) %}
+      <div class="card-body border-top">
+        <div class="alert alert-warning mb-0"><i class="ti ti-lock me-1"></i>{{ __('Cette charte est un article ou un document de GLPI que votre compte ne peut pas ouvrir : vous ne pouvez pas la signer pour le moment. Contactez le service informatique.', 'assetsign') }}</div>
+      </div>
+    {% else %}
+      {% if charter_read_url|default('') %}
+        <div class="card-body border-top py-2"><a href="{{ charter_read_url }}" target="_blank" rel="noopener"><i class="ti ti-external-link me-1"></i>{{ __('Ouvrir la charte dans GLPI', 'assetsign') }}</a></div>
+      {% endif %}
+      {% if charter_safe_html %}
+        <div class="card-body border-top" style="max-height: 60vh; overflow-y: auto;">{{ charter_safe_html|raw }}</div>
+      {% endif %}
+    {% endif %}
     {% else %}
     <div class="table-responsive">
       <table class="table table-vcenter card-table">

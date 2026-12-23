@@ -198,7 +198,10 @@ final class SignedDocuments
          $rows[] = [
             'kind'     => self::KIND_ATTESTATION,
             'id'       => (int) $row['id'],
-            'label'    => $isCharter ? __('Charte informatique', 'assetsign') : _n('Attestation de détention', 'Attestations de détention', 1, 'assetsign'),
+            // Issue #517 : nom de la charte signée quand elle a une fiche.
+            'label'    => $isCharter
+               ? (string) ($campaign->getCharter()?->fields['name'] ?? __('Charte informatique', 'assetsign'))
+               : _n('Attestation de détention', 'Attestations de détention', 1, 'assetsign'),
             'detail'   => $hasCampaign ? (string) $campaign->fields['name'] : '',
             'date'     => (string) $row['date_answered'],
             'on_paper' => false,

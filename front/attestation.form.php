@@ -23,6 +23,7 @@
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Assetsign\Attestation;
 use GlpiPlugin\Assetsign\CampaignLogic;
+use GlpiPlugin\Assetsign\Charter;
 
 global $CFG_GLPI;
 
@@ -58,6 +59,10 @@ if (isset($_GET['pdf'])) {
 if ($isHolder && (isset($_POST['confirm']) || isset($_POST['report']))) {
    try {
       if (isset($_POST['confirm'])) {
+         // Issue #517 : un article ou un document que la personne ne peut pas lire ne se signe pas.
+         if ($attestation->isCharter() && !Charter::displayForCampaign($attestation->getCampaign())['can_view']) {
+            throw new \RuntimeException(__('Vous n\'avez pas accès au contenu de cette charte : contactez le service informatique.', 'assetsign'));
+         }
          if (empty($_POST['consent'])) {
             throw new \RuntimeException(__('Merci de cocher la case de confirmation avant de signer.', 'assetsign'));
          }
@@ -91,11 +96,19 @@ if ($isHelpdesk) {
 }
 
 $campaign = $attestation->getCampaign();
+// Issue #517 : contenu montré selon la source de la charte et les droits du lecteur dans GLPI.
+$charterDisplay = $isCharter ? Charter::displayForCampaign($campaign) : ['safe_html' => '', 'read_url' => '', 'can_view' => true];
+$charterItem = $isCharter ? $campaign?->getCharter() : null;
 TemplateRenderer::getInstance()->display('@assetsign/attestation_form.html.twig', [
     'attestation'   => $attestation->fields,
     // Issue #204 : charte figée au lancement, assainie à nouveau à l'affichage.
     'is_charter'        => $isCharter,
-    'charter_safe_html' => $isCharter ? \Glpi\RichText\RichText::getSafeHtml((string) ($campaign?->fields['charter_content'] ?? '')) : '',
+    'charter_safe_html' => $charterDisplay['safe_html'],
+    'charter_read_url'  => $charterDisplay['read_url'],
+    'charter_can_view'  => $charterDisplay['can_view'],
+    'charter_title'     => $charterItem !== null
+        ? sprintf(__('%1$s, révision %2$s', 'assetsign'), $charterItem->fields['name'], $campaign->fields['charter_revision'])
+        : '',
     'user_name'     => getUserName((int) $attestation->fields['users_id']),
     'campaign_name' => $campaign !== null ? (string) $campaign->fields['name'] : '',
     'deadline'      => $campaign !== null ? $campaign->fields['date_deadline'] : null,
@@ -103,7 +116,7 @@ TemplateRenderer::getInstance()->display('@assetsign/attestation_form.html.twig'
     'status_label'  => Attestation::getStatusLabels()[(int) $attestation->fields['status']] ?? '',
     'gap_labels'    => Attestation::getGapLabels(),
     'gaps'          => CampaignLogic::sanitizeGaps(json_decode((string) ($attestation->fields['gaps'] ?? ''), true)),
-    'can_answer'    => $isHolder && $attestation->isAnswerable(),
+    'can_answer'    => $isHolder && $attestation->isAnswerable() && $charterDisplay['can_view'],
     'pdf_url'       => (int) $attestation->fields['documents_id'] > 0 ? $selfUrl . '?id=' . $id . '&pdf=1' : null,
     // Issue #456 : le ticket peut être dans une entité où le déclarant n'a pas de profil ; le lien
     // n'est proposé qu'à qui peut l'ouvrir, le numéro reste affiché pour tous.

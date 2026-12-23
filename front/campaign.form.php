@@ -45,6 +45,8 @@ if (isset($_POST['launch_resign'])) {
       $campaign = Campaign::launch([
          'name'          => '',
          'type'          => CampaignLogic::TYPE_CHARTER,
+         // Issue #517 : charte dont la nouvelle version est à signer.
+         'charters_id'   => (int) ($_POST['charters_id'] ?? 0),
          'only_outdated' => true,
          'entities_id'   => $launchEntityId,
          'is_recursive'  => true,
@@ -79,6 +81,7 @@ if (isset($_POST['launch'])) {
       $campaign = Campaign::launch([
          'name'          => (string) ($_POST['name'] ?? ''),
          'type'          => (int) ($_POST['type'] ?? CampaignLogic::TYPE_HOLDING),
+         'charters_id'   => (int) ($_POST['charters_id'] ?? 0),
          'entities_id'   => $launchEntityId,
          'is_recursive'  => !empty($_POST['is_recursive']),
          'groups_id'     => (int) ($_POST['groups_id'] ?? 0),
@@ -179,10 +182,23 @@ if ($id === 0) {
    $profileDropdown = \Profile::dropdown(['name' => 'profiles_id', 'display' => false]);
 }
 
+$launchCharters = [];
+if ($id === 0) {
+   foreach (\GlpiPlugin\Assetsign\Charter::forEntity(Session::getActiveEntity()) as $charter) {
+      if ($charter->isConfigured(Session::getActiveEntity())) {
+         $launchCharters[] = ['id' => $charter->getID(), 'name' => (string) $charter->fields['name'], 'revision' => (string) $charter->fields['revision']];
+      }
+   }
+}
+
 TemplateRenderer::getInstance()->display('@assetsign/campaign_form.html.twig', [
    'campaign'         => $id > 0 ? $campaign->fields : null,
    'is_charter'       => $id > 0 && $campaign->isCharter(),
-   'charter_ready'    => Campaign::getCharterContent(Session::getActiveEntity()) !== '',
+   // Issue #517 : chartes actives et renseignées de l'entité, au choix ; sans fiche de charte, la
+   // charte historique.
+   'charters'         => $launchCharters,
+   'charter_ready'    => $launchCharters !== [] || Campaign::getCharterContent(Session::getActiveEntity()) !== '',
+   'charter'          => $id > 0 ? $campaign->getCharter()?->fields : null,
    'is_open'          => $id > 0 && $campaign->isOpen(),
    'is_past_deadline' => $id > 0 && CampaignLogic::isPastDeadline($campaign->fields['date_deadline'], time()),
    'stats'            => $id > 0 ? $campaign->getStats() : null,

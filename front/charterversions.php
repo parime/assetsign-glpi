@@ -22,6 +22,7 @@
 
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Assetsign\Campaign;
+use GlpiPlugin\Assetsign\Charter;
 use GlpiPlugin\Assetsign\Profile;
 
 global $CFG_GLPI;
@@ -30,16 +31,41 @@ Session::checkRight(Profile::RIGHT_ASSETSIGN, READ);
 
 $entitiesId = Session::getActiveEntity();
 
+// Issue #517 : historique d'une charte précise (sinon la charte par défaut de l'entité active).
+$charter = null;
+$chartersId = (int) ($_GET['charters_id'] ?? 0);
+if ($chartersId > 0) {
+    $charter = new Charter();
+    if (
+        !$charter->getFromDB($chartersId)
+        || !Session::haveAccessToEntity((int) $charter->fields['entities_id'], (bool) $charter->fields['is_recursive'])
+    ) {
+        throw new \Glpi\Exception\Http\NotFoundHttpException();
+    }
+} else {
+    $charter = Charter::defaultForEntity($entitiesId);
+}
+// Un article ou un document que la personne ne peut pas lire dans GLPI n'est pas montré ici.
+$canViewContent = $charter === null || $charter->canViewContent();
+
 Html::header(__('Historique des versions de la charte', 'assetsign'), $_SERVER['PHP_SELF'], 'assets', \GlpiPlugin\Assetsign\Menu::class, \GlpiPlugin\Assetsign\Campaign::class);
 
 TemplateRenderer::getInstance()->display('@assetsign/charter_versions.html.twig', [
     // Texte assaini a l'affichage, comme sur la page de signature d'une attestation.
     'versions'      => array_map(
-        static fn (array $v): array => $v + ['safe_html' => \Glpi\RichText\RichText::getSafeHtml($v['content'])],
-        Campaign::charterVersions($entitiesId)
+        static fn (array $v): array => $v + ['safe_html' => $canViewContent ? \Glpi\RichText\RichText::getSafeHtml($v['content']) : ''],
+        Campaign::charterVersions($entitiesId, $charter)
     ),
-    'undistributed' => Campaign::isCurrentCharterUndistributed($entitiesId),
+    'charter_name'     => $charter !== null ? (string) $charter->fields['name'] : '',
+    'can_view_content' => $canViewContent,
+    'charters'      => array_map(
+        static fn (Charter $c): array => ['id' => $c->getID(), 'name' => (string) $c->fields['name']],
+        Charter::forEntity($entitiesId)
+    ),
+    'current_id'    => $charter?->getID() ?? 0,
+    'undistributed' => Campaign::isCurrentCharterUndistributed($entitiesId, $charter),
     'campaigns_url' => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/campaign.php',
+    'self_url'      => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/charterversions.php',
 ]);
 
 Html::footer();

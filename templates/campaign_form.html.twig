@@ -31,7 +31,18 @@
             <label class="form-check">
               <input type="radio" class="form-check-input" name="type" value="1"{{ charter_ready ? '' : ' disabled' }}>
               <span class="form-check-label"><strong>{{ __('Signature de la charte informatique', 'assetsign') }}</strong>
-                <span class="d-block text-muted">{{ __('Chaque personne du périmètre signe la charte informatique (charte du gabarit d\'attribution par défaut et lien vers la charte complète, figés au lancement). À la date limite, un ticket liste les personnes qui ne l\'ont pas signée.', 'assetsign') }}</span>
+                <span class="d-block text-muted">{{ __('Chaque personne du périmètre signe la charte choisie, dans sa révision en vigueur (texte figé au lancement). À la date limite, un ticket liste les personnes qui ne l\'ont pas signée.', 'assetsign') }}</span>
+                {# Issue #517 : charte à faire signer, parmi celles de l'entité. #}
+                {% if charters|length > 0 %}
+                  <span class="d-block mt-1">
+                    <span class="form-label mb-1 d-block">{{ __('Charte', 'assetsign') }}</span>
+                    <select class="form-select" name="charters_id" id="campaign-charter" aria-label="{{ __('Charte', 'assetsign') }}">
+                      {% for c in charters %}
+                        <option value="{{ c.id }}">{{ __('%1$s, révision %2$s', 'assetsign')|format(c.name, c.revision) }}</option>
+                      {% endfor %}
+                    </select>
+                  </span>
+                {% endif %}
                 {% if not charter_ready %}<span class="d-block text-warning">{{ __('Aucune charte informatique n\'est configurée pour cette entité : renseignez la charte du gabarit d\'attribution par défaut ou le lien vers la charte dans la Configuration.', 'assetsign') }}</span>{% endif %}</span>
             </label>
           </div>
@@ -82,6 +93,11 @@
           <div class="col"><div class="h1 mb-0 text-muted">{{ stats.pending }}</div><div class="text-muted small">{{ __('Sans réponse', 'assetsign') }}</div></div>
         </div>
         <div class="text-muted small mt-2">{{ __('Date limite', 'assetsign') }} : {{ campaign.date_deadline ? campaign.date_deadline|formatted_date : '-' }}</div>
+        {# Issue #517 : charte et révision diffusées par la campagne. #}
+        {% if is_charter and charter %}
+          <div class="small mt-1"><i class="ti ti-file-certificate me-1 text-muted"></i>{{ __('Charte : %1$s, révision %2$s', 'assetsign')|format(charter.name, campaign.charter_revision) }}{% if campaign.charter_revision_date %} ({{ campaign.charter_revision_date|formatted_date }}){% endif %}
+          {% if campaign.is_on_demand %} <span class="badge bg-info-subtle text-info-emphasis">{{ __('Signature à la demande', 'assetsign') }}</span>{% endif %}</div>
+        {% endif %}
         {% if is_charter and campaign.tickets_id > 0 %}
           <div class="small mt-1"><a href="{{ ticket_url ~ campaign.tickets_id }}"><i class="ti ti-ticket me-1"></i>{{ __('Ticket des non-signataires n°%d', 'assetsign')|format(campaign.tickets_id) }}</a></div>
         {% endif %}

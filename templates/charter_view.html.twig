@@ -1,0 +1,39 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #517 : lecture d'une charte (texte saisi dans le plugin ou charte historique) depuis
+   « Mes chartes informatiques ». Un article ou un document s'ouvre dans GLPI. #}
+<div class="container-lg my-3">
+  <div class="card">
+    <div class="card-header d-flex align-items-center gap-2 flex-wrap">
+      <h3 class="card-title mb-0"><i class="ti ti-file-certificate me-2"></i>{{ charter.name }}</h3>
+      <span class="badge bg-secondary-subtle text-secondary-emphasis">{{ __('Révision %s', 'assetsign')|format(charter.revision) }}{% if charter.revision_date %} - {{ charter.revision_date|formatted_date }}{% endif %}</span>
+      <a href="{{ back_url }}" class="btn btn-outline-secondary ms-auto"><i class="ti ti-arrow-left me-1"></i>{{ __('Mes chartes informatiques', 'assetsign') }}</a>
+    </div>
+    <div class="card-body">{{ safe_html|raw }}</div>
+    {% if can_sign %}
+      <div class="card-footer">
+        {% if sign_url %}
+          <a href="{{ sign_url }}" class="btn btn-primary"><i class="ti ti-writing-sign me-1"></i>{{ __('Signer', 'assetsign') }}</a>
+        {% else %}
+          <form method="post" action="{{ action }}" class="m-0">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+            <input type="hidden" name="charters_id" value="{{ charter.id }}">
+            <button type="submit" name="sign_charter" value="1" class="btn btn-primary"><i class="ti ti-writing-sign me-1"></i>{{ __('Signer', 'assetsign') }}</button>
+          </form>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</div>

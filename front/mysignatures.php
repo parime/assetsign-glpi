@@ -28,6 +28,7 @@
 
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Assetsign\Assetsign;
+use GlpiPlugin\Assetsign\Charter;
 use GlpiPlugin\Assetsign\MenuSection;
 use GlpiPlugin\Assetsign\MyEquipment;
 use GlpiPlugin\Assetsign\PendingSignatures;
@@ -86,6 +87,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['report_problem'])) {
     Html::redirect($selfUrl);
 }
 
+// Issue #517 : signer une charte depuis « Mes chartes informatiques » (sans campagne en cours :
+// signature à la demande de la révision en vigueur).
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['sign_charter'])) {
+   try {
+       $attestation = Charter::startSelfSignature((int) ($_POST['charters_id'] ?? 0), $usersId);
+       Html::redirect($attestation->getUrl());
+   } catch (\RuntimeException $e) {
+       Session::addMessageAfterRedirect(htmlescape($e->getMessage()), false, ERROR);
+       Html::redirect($selfUrl . '#assetsign-my-charters');
+   }
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['sign'])) {
    try {
        $token = PendingSignatures::createSigningToken((int) ($_POST['id'] ?? 0), $usersId);
@@ -96,6 +109,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['sign'])) {
    }
 }
 
+// Issue #517 : lecture d'une charte qui concerne l'utilisateur connecté (texte saisi dans le
+// plugin, ou charte historique). Un article ou un document s'ouvre dans GLPI, avec ses droits.
+$charterView = null;
+if (isset($_GET['charter'])) {
+    foreach (Charter::statusForUser($usersId) as $row) {
+        if ($row['id'] === (int) $_GET['charter']) {
+            $charterView = $row;
+        }
+    }
+    $charter = new Charter();
+    if ($charterView === null || !$charter->getFromDB($charterView['id'])) {
+        throw new \Glpi\Exception\Http\NotFoundHttpException();
+    }
+    if (in_array($charter->getSource(), [Charter::SOURCE_KNOWBASE, Charter::SOURCE_DOCUMENT], true)) {
+        if ($charterView['read_url'] === '') {
+            throw new \Glpi\Exception\Http\NotFoundHttpException();
+        }
+        Html::redirect($charterView['read_url']);
+    }
+}
+
 $title = __('Mon matériel et mes documents', 'assetsign');
 $isHelpdesk = Session::getCurrentInterface() === 'helpdesk';
 if ($isHelpdesk) {
@@ -104,6 +138,24 @@ if ($isHelpdesk) {
     // Issue #392 : interface standard, page rangée sous l'entrée du plugin (fil d'Ariane
     // « Parc > AssetSign »), comme les autres écrans d'usage.
     Html::header($title, $selfUrl, 'assets', \GlpiPlugin\Assetsign\Menu::class);
+}
+
+if ($charterView !== null) {
+    TemplateRenderer::getInstance()->display('@assetsign/charter_view.html.twig', [
+        'charter'    => $charter->fields,
+        'safe_html'  => $charter->getContentHtml((int) $charter->fields['entities_id']),
+        'can_sign'   => $charterView['state'] !== Charter::STATE_SIGNED,
+        'sign_url'   => $charterView['sign_url'],
+        'back_url'   => $selfUrl . '#assetsign-my-charters',
+        'action'     => $selfUrl,
+        'csrf_token' => Session::getNewCSRFToken(),
+    ]);
+    if ($isHelpdesk) {
+        Html::helpFooter();
+    } else {
+        Html::footer();
+    }
+    return;
 }
 
 $types = Assetsign::getTypes();
@@ -176,6 +228,8 @@ TemplateRenderer::getInstance()->display('@assetsign/my_signatures.html.twig', [
     'report_mode'   => $reportMode,
     // Issue #494 : tous les documents signés de l'utilisateur connecté.
     'signed_documents' => SignedDocuments::forUser($usersId),
+    // Issue #517 : chartes informatiques qui concernent l'utilisateur connecté.
+    'charters'         => Charter::statusForUser($usersId),
     'action'     => $selfUrl,
     'csrf_token' => Session::getNewCSRFToken(),
 ]);
