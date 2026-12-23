@@ -51,16 +51,18 @@
         <ul class="list-unstyled mt-2 mb-0" data-scan-log aria-live="polite"></ul>
       </div>
       <div class="card-footer">
-        <form method="post" action="{{ self_url }}" class="row g-2 align-items-end">
+        <form method="post" action="{{ self_url }}" class="row g-2 align-items-end" data-manual-form>
           <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
           <input type="hidden" name="id" value="{{ campaign.id }}">
           <div class="col-md-6">
             <label class="form-label" for="pi-code">{{ __('Saisie manuelle : numéro de série, numéro d\'inventaire ou nom', 'assetsign') }}</label>
-            <input type="text" id="pi-code" name="code" class="form-control" maxlength="255" required autocomplete="off">
+            <input type="text" id="pi-code" name="code" class="form-control" maxlength="255" required autocomplete="off" autofocus data-manual-code>
           </div>
           <div class="col-md-auto">
             <button type="submit" name="scan" value="1" class="btn btn-outline-secondary"><i class="ti ti-keyboard me-1"></i>{{ __('Enregistrer', 'assetsign') }}</button>
           </div>
+          <div class="col-12 small" data-manual-feedback role="status" aria-live="polite"></div>
+          <div class="col-12 form-text">{{ __('Une douchette (lecteur de codes-barres) peut scanner à la suite : chaque code validé par Entrée est enregistré et le champ reste prêt pour le suivant.', 'assetsign') }}</div>
         </form>
       </div>
     </div>
@@ -68,50 +70,10 @@
     <script src="{{ config('root_doc') }}/plugins/assetsign/js/inventory/scan.js?v={{ constant('PLUGIN_ASSETSIGN_VERSION') }}"></script>
   {% endif %}
 
-  <div class="card">
-    <div class="card-header d-flex flex-wrap align-items-center gap-2">
-      <h4 class="card-title mb-0"><i class="ti ti-report-analytics me-2"></i>{{ __('Rapport de rapprochement', 'assetsign') }}</h4>
-      {% for status, label in labels %}
-        <span class="badge bg-{{ colors[status] }}-subtle text-{{ colors[status] }}-emphasis">{{ label }} : {{ report.counts[status] }}</span>
-      {% endfor %}
-      <div class="ms-auto d-flex gap-2">
-        <a class="btn btn-outline-secondary btn-sm" href="{{ self_url }}"><i class="ti ti-refresh me-1"></i>{{ __('Actualiser', 'assetsign') }}</a>
-        <a class="btn btn-outline-secondary btn-sm" href="{{ self_url }}&amp;export=csv"><i class="ti ti-file-spreadsheet me-1"></i>{{ __('Exporter (CSV)', 'assetsign') }}</a>
-      </div>
+  <div class="card" id="assetsign-inventory-report" data-report-url="{{ self_url }}&amp;fragment=report">
+    <div data-report-content>
+      {{ include('@assetsign/physicalinventory_report.html.twig') }}
     </div>
-    <div class="card-body pb-0">
-      <p class="text-muted">{{ __('Trouvé : scanné et rangé dans ce lieu dans GLPI. À un autre emplacement : scanné ici, mais GLPI le place ailleurs. Absent : attendu dans ce lieu, pas scanné. En trop : code scanné qui ne correspond à aucun matériel de vos entités. Rien n\'est modifié dans GLPI : corrigez les écarts depuis la fiche du matériel.', 'assetsign') }}</p>
-    </div>
-    {% if report.rows is empty %}
-      <div class="card-body"><div class="empty"><p class="empty-title">{{ __('Aucun matériel attendu ni scanné pour l\'instant.', 'assetsign') }}</p></div></div>
-    {% else %}
-      <div class="table-responsive">
-        <table class="table table-vcenter card-table">
-          <thead>
-            <tr>
-              <th>{{ __('Résultat', 'assetsign') }}</th>
-              <th>{{ __('Matériel', 'assetsign') }}</th>
-              <th>{{ __('Numéro de série', 'assetsign') }}</th>
-              <th>{{ __('Emplacement dans GLPI', 'assetsign') }}</th>
-              <th>{{ __('Scan', 'assetsign') }}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {% for row in report.rows %}
-              <tr>
-                <td><span class="badge bg-{{ row.color }}-subtle text-{{ row.color }}-emphasis">{{ row.label }}</span></td>
-                <td>
-                  {% if row.url %}<a href="{{ row.url }}">{{ row.name ?: '-' }}</a> <span class="text-muted small">{{ row.type }}</span>{% else %}<code>{{ row.code }}</code>{% endif %}
-                </td>
-                <td>{{ row.serial }}{% if row.otherserial %}<div class="text-muted small">{{ row.otherserial }}</div>{% endif %}</td>
-                <td>{{ row.location }}</td>
-                <td>{% if row.date_scan %}{{ row.date_scan|formatted_datetime }}<div class="text-muted small">{{ row.scanned_by }}</div>{% else %}-{% endif %}</td>
-              </tr>
-            {% endfor %}
-          </tbody>
-        </table>
-      </div>
-    {% endif %}
     {% if can_scan %}
       <div class="card-footer">
         <form method="post" action="{{ self_url }}" data-assetsign-confirm="{{ __('Clôturer la campagne ? Elle ne recevra plus de scan.', 'assetsign') }}">

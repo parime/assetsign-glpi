@@ -38,41 +38,116 @@
     var canvas = root.querySelector('[data-scan-canvas]');
     var status = root.querySelector('[data-scan-status]');
     var log = root.querySelector('[data-scan-log]');
+    var manualForm = root.querySelector('[data-manual-form]');
+    var manualInput = root.querySelector('[data-manual-code]');
+    var feedback = root.querySelector('[data-manual-feedback]');
+    var report = document.getElementById('assetsign-inventory-report');
     var token = root.dataset.token || '';
     var stream = null;
     var timer = null;
     var detector = null;
-    var busy = false;
     var recent = {};
+    // Issue #519 : file d'attente des codes. Une douchette tape le code puis Entree, parfois plus
+    // vite que la reponse du serveur : chaque code est mis en file et envoye a son tour (le jeton
+    // CSRF est renouvele a chaque reponse), sans rechargement de la page ni scan perdu.
+    var queue = [];
+    var sending = false;
+    var reportTimer = null;
+    var reportLoading = false;
+    var reportAgain = false;
 
-    var colors = { found: 'success', moved: 'warning', missing: 'danger', extra: 'secondary' };
+    // found... : statuts du rapport ; warning : deja scanne ou refuse ; error : envoi en echec.
+    var colors = { found: 'success', moved: 'warning', missing: 'danger', extra: 'secondary', extra_duplicate: 'info', warning: 'warning', error: 'danger' };
 
     function say(text) {
         status.textContent = text;
     }
 
-    function addLog(message, statusCode) {
-        var li = document.createElement('li');
+    function badgeFor(statusCode, text) {
         var badge = document.createElement('span');
         var color = colors[statusCode] || 'info';
         badge.className = 'badge me-2 bg-' + color + '-subtle text-' + color + '-emphasis';
-        badge.textContent = new Date().toLocaleTimeString();
-        li.appendChild(badge);
+        badge.textContent = text;
+        return badge;
+    }
+
+    function addLog(message, statusCode) {
+        var li = document.createElement('li');
+        li.appendChild(badgeFor(statusCode, new Date().toLocaleTimeString()));
         li.appendChild(document.createTextNode(message));
         log.insertBefore(li, log.firstChild);
     }
 
-    function send(code) {
-        var now = Date.now();
-        // Meme etiquette vue a chaque image : un seul envoi toutes les 4 secondes.
-        if (busy || (recent[code] && now - recent[code] < 4000)) {
+    // Retour discret sous le champ de saisie : le dernier resultat, sans fenetre a fermer.
+    function showFeedback(message, statusCode) {
+        if (!feedback) {
             return;
         }
-        recent[code] = now;
-        busy = true;
+        feedback.textContent = '';
+        feedback.appendChild(badgeFor(statusCode, new Date().toLocaleTimeString()));
+        feedback.appendChild(document.createTextNode(message));
+    }
+
+    function focusManual() {
+        if (manualInput && document.activeElement !== manualInput) {
+            manualInput.focus();
+        }
+    }
+
+    function refreshReport() {
+        if (!report) {
+            return;
+        }
+        if (reportLoading) {
+            reportAgain = true;
+            return;
+        }
+        reportLoading = true;
+        fetch(report.dataset.reportUrl, { credentials: 'same-origin', headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+            .then(function (res) {
+                if (!res.ok) {
+                    throw new Error(String(res.status));
+                }
+                return res.text();
+            }).then(function (html) {
+                var target = report.querySelector('[data-report-content]');
+                if (target) {
+                    target.innerHTML = html;
+                }
+            }).catch(function () {
+                // Le rapport reste celui affiche : le bouton Actualiser le recharge.
+            }).then(function () {
+                reportLoading = false;
+                if (reportAgain) {
+                    reportAgain = false;
+                    scheduleReport();
+                }
+            });
+    }
+
+    function scheduleReport() {
+        if (reportTimer) {
+            clearTimeout(reportTimer);
+        }
+        reportTimer = setTimeout(function () {
+            reportTimer = null;
+            if (sending || queue.length) {
+                scheduleReport();
+                return;
+            }
+            refreshReport();
+        }, 600);
+    }
+
+    function pump() {
+        if (sending || !queue.length) {
+            return;
+        }
+        var entry = queue.shift();
+        sending = true;
         var body = new URLSearchParams();
         body.set('id', root.dataset.campaign);
-        body.set('code', code);
+        body.set('code', entry.code);
         body.set('_glpi_csrf_token', token);
         fetch(root.dataset.scanUrl, {
             method: 'POST',
@@ -86,15 +161,55 @@
             }
             return res.json();
         }).then(function (data) {
-            addLog(String(data.message || ''), data.status || '');
+            var message = String(data.message || '');
+            var statusCode = data.success ? (data.status || '') : 'warning';
+            addLog(message, statusCode);
+            if (entry.manual) {
+                showFeedback(message, statusCode);
+            }
             if (navigator.vibrate && data.success) {
                 navigator.vibrate(80);
             }
         }).catch(function () {
-            addLog(root.dataset.msgError, '');
+            var message = root.dataset.msgError + ' (' + entry.code + ')';
+            addLog(message, 'error');
+            showFeedback(message, 'error');
         }).then(function () {
-            busy = false;
+            sending = false;
+            scheduleReport();
+            pump();
         });
+    }
+
+    function enqueue(code, manual) {
+        queue.push({ code: code, manual: manual });
+        pump();
+    }
+
+    function send(code) {
+        var now = Date.now();
+        // Camera : meme etiquette vue a chaque image, un seul envoi toutes les 4 secondes.
+        if (recent[code] && now - recent[code] < 4000) {
+            return;
+        }
+        recent[code] = now;
+        enqueue(code, false);
+    }
+
+    if (manualForm && manualInput) {
+        manualForm.addEventListener('submit', function (event) {
+            // Sans JavaScript, le formulaire part normalement (rechargement, puis autofocus).
+            event.preventDefault();
+            var code = manualInput.value.trim();
+            manualInput.value = '';
+            focusManual();
+            if (code !== '') {
+                enqueue(code, true);
+            }
+        });
+        // Champ vide : Entree ne doit pas afficher la bulle de validation du navigateur.
+        manualInput.removeAttribute('required');
+        focusManual();
     }
 
     function decode() {
@@ -164,6 +279,9 @@
             say(root.dataset.msgDenied);
         });
     });
-    stopBtn.addEventListener('click', stop);
+    stopBtn.addEventListener('click', function () {
+        stop();
+        focusManual();
+    });
     window.addEventListener('pagehide', stop);
 })();
