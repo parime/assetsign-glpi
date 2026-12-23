@@ -858,10 +858,6 @@ msgid "Symbole monétaire"
 msgstr "Símbolo da moeda"
 
 #: templates/config_form.html.twig
-msgid "Affiché après le prix sur la fiche PDF (ex: €, $, CHF)."
-msgstr "Exibido após o preço no PDF (ex.: R$, €, $)."
-
-#: templates/config_form.html.twig
 msgid ""
 "Le prix et la date ne sont pas connus automatiquement : à compléter ensuite "
 "sur la fiche créée."
@@ -5041,9 +5037,6 @@ msgstr "Exportar (CSV)"
 msgid "Créer le ticket de changement"
 msgstr "Criar a mudança"
 
-msgid "Durée par défaut et changement mensuel : Configuration"
-msgstr "Período padrão e mudança mensal: Configuração"
-
 msgid ""
 "Les matériels sans date de mise en service ni d'achat dans leur fiche "
 "financière ne sont pas comptés."
@@ -8400,3 +8393,36 @@ msgstr "Documentos assinados por esta pessoa: fichas, declarações, termos e re
 
 msgid "Cette personne n'a encore signé aucun document."
 msgstr "Esta pessoa ainda não assinou nenhum documento."
+
+msgid "États d'un matériel retiré (exclu du renouvellement)"
+msgstr "Status de um equipamento retirado (excluído da renovação)"
+
+msgid "Cochez les États qui signifient que le matériel n'est plus dans le parc : perdu, volé, recyclé, donné... Les États qui déclenchent un don, une vente, une destruction ou la réforme (autres onglets) sont aussi exclus."
+msgstr "Marque os status que significam que o equipamento não está mais no parque: perdido, roubado, reciclado, doado... Os status que acionam uma doação, uma venda, uma destruição ou a baixa (outras abas) também são excluídos."
+
+msgid "Aucun État n'existe encore dans GLPI (Configuration > Listes déroulantes > États)."
+msgstr "Ainda não existe nenhum status no GLPI (Configuração > Listas suspensas > Status)."
+
+msgid "Position du symbole"
+msgstr "Posição do símbolo"
+
+msgid "Après le montant (1 200 €)"
+msgstr "Depois do valor (1.200 €)"
+
+msgid "Avant le montant ($ 1,200)"
+msgstr "Antes do valor ($ 1.200)"
+
+msgid "Utilisés pour les montants du renouvellement du parc et le prix des fiches de vente (ex. : €, $, CHF). Les nombres suivent le format choisi dans vos préférences GLPI."
+msgstr "Usados nos valores da renovação do parque e no preço das fichas de venda (ex.: €, $, CHF). Os números seguem o formato escolhido nas suas preferências do GLPI."
+
+msgid "Devise du prix : onglet Général, section Renouvellement du parc."
+msgstr "Moeda do preço: aba Geral, seção Renovação do parque."
+
+msgid "Durée par défaut, matériels retirés, devise et changement mensuel : Configuration"
+msgstr "Duração padrão, equipamentos retirados, moeda e mudança mensal: Configuração"
+
+msgid "Hors liste : les matériels à la corbeille, les gabarits et ceux dont l'État signifie qu'ils sont retirés (États choisis dans la Configuration)."
+msgstr "Fora da lista: equipamentos na lixeira, modelos e equipamentos cujo status significa que foram retirados (status escolhidos na Configuração)."
+
+msgid "Hors liste : les matériels à la corbeille et les gabarits. Pour écarter aussi les matériels perdus, volés, recyclés ou donnés, choisissez leurs États dans la Configuration."
+msgstr "Fora da lista: equipamentos na lixeira e modelos. Para excluir também equipamentos perdidos, roubados, reciclados ou doados, escolha os status deles na Configuração."

@@ -3095,10 +3095,6 @@ msgid "Symbole monétaire"
 msgstr ""
 
 #: templates/config_form.html.twig
-msgid "Affiché après le prix sur la fiche PDF (ex: €, $, CHF)."
-msgstr ""
-
-#: templates/config_form.html.twig
 msgid ""
 "Le prix et la date ne sont pas connus automatiquement : à compléter ensuite "
 "sur la fiche créée."
@@ -4299,10 +4295,6 @@ msgstr ""
 
 #: templates/renewal.html.twig
 msgid "Créer le ticket de changement"
-msgstr ""
-
-#: templates/renewal.html.twig
-msgid "Durée par défaut et changement mensuel : Configuration"
 msgstr ""
 
 #: templates/renewal.html.twig front/renewal.php:42
@@ -8920,7 +8912,6 @@ msgstr ""
 msgid "Renvoyer vers un formulaire du Catalogue de services selon le problème"
 msgstr ""
 
-
 #: templates/pdf/transfer.html.twig
 msgid "Passation de matériel"
 msgstr ""
@@ -9005,4 +8996,48 @@ msgstr ""
 
 #: src/Assetsign.php
 msgid "Cette personne n'a encore signé aucun document."
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid "États d'un matériel retiré (exclu du renouvellement)"
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid "Cochez les États qui signifient que le matériel n'est plus dans le parc : perdu, volé, recyclé, donné... Les États qui déclenchent un don, une vente, une destruction ou la réforme (autres onglets) sont aussi exclus."
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid "Aucun État n'existe encore dans GLPI (Configuration > Listes déroulantes > États)."
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid "Position du symbole"
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid "Après le montant (1 200 €)"
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid "Avant le montant ($ 1,200)"
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid "Utilisés pour les montants du renouvellement du parc et le prix des fiches de vente (ex. : €, $, CHF). Les nombres suivent le format choisi dans vos préférences GLPI."
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid "Devise du prix : onglet Général, section Renouvellement du parc."
+msgstr ""
+
+#: templates/renewal.html.twig
+msgid "Durée par défaut, matériels retirés, devise et changement mensuel : Configuration"
+msgstr ""
+
+#: templates/renewal.html.twig
+msgid "Hors liste : les matériels à la corbeille, les gabarits et ceux dont l'État signifie qu'ils sont retirés (États choisis dans la Configuration)."
+msgstr ""
+
+#: templates/renewal.html.twig
+msgid "Hors liste : les matériels à la corbeille et les gabarits. Pour écarter aussi les matériels perdus, volés, recyclés ou donnés, choisissez leurs États dans la Configuration."
 msgstr ""

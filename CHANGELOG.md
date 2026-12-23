@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Renouvellement du parc (#498) : les matériels dont l'État signifie qu'ils ne sont plus dans le
+  parc (perdu, volé, recyclé, donné...) sont exclus des listes, des compteurs et des montants. Les
+  États se choisissent dans la Configuration (onglet Général, section Renouvellement du parc) ; les
+  États qui déclenchent un don, une vente, une destruction ou la réforme sont aussi exclus. Les
+  matériels à la corbeille et les gabarits restent exclus.
+- Devise réglable (#498) : le symbole monétaire (euro par défaut) et sa position (avant ou après le
+  montant) s'appliquent aux montants du renouvellement du parc, au changement mensuel et au prix des
+  fiches de vente. Les nombres suivent le format choisi dans les préférences GLPI.
+
 ## [2.38.0] - 2026-12-22
 
 - Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).

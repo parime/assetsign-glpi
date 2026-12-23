@@ -27,7 +27,7 @@
       <p class="text-muted">{{ __('Matériels dont l\'amortissement se termine dans la période choisie (fins déjà passées comprises), d\'après leur fiche financière : mise en service, ou à défaut achat, et durée d\'amortissement, ou à défaut celle de la Configuration. Rien n\'est modifié sur les matériels.', 'assetsign') }}</p>
       {# Issue #498 #}
       <p class="text-muted small"><i class="ti ti-filter me-1"></i>{{ retired_count|default(0) > 0
-        ? _n('Hors liste : les matériels à la corbeille, les gabarits et ceux dont l\'État signifie qu\'ils sont retirés (%d État choisi dans la Configuration).', 'Hors liste : les matériels à la corbeille, les gabarits et ceux dont l\'État signifie qu\'ils sont retirés (%d États choisis dans la Configuration).', retired_count, 'assetsign')|format(retired_count)
+        ? __('Hors liste : les matériels à la corbeille, les gabarits et ceux dont l\'État signifie qu\'ils sont retirés (États choisis dans la Configuration).', 'assetsign')
         : __('Hors liste : les matériels à la corbeille et les gabarits. Pour écarter aussi les matériels perdus, volés, recyclés ou donnés, choisissez leurs États dans la Configuration.', 'assetsign') }}</p>
       {% if budget is not empty %}
         <div class="row row-cards mb-2">

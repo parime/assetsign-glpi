@@ -3350,10 +3350,6 @@ msgid "Symbole monétaire"
 msgstr "Символ валюты"
 
 #: templates/config_form.html.twig
-msgid "Affiché après le prix sur la fiche PDF (ex: €, $, CHF)."
-msgstr "Отображается после цены в PDF-акте (например, сўм, $, €)."
-
-#: templates/config_form.html.twig
 msgid ""
 "Le prix et la date ne sont pas connus automatiquement : à compléter ensuite "
 "sur la fiche créée."
@@ -4788,10 +4784,6 @@ msgstr ""
 #: templates/renewal.html.twig
 msgid "Créer le ticket de changement"
 msgstr "Создать изменение"
-
-#: templates/renewal.html.twig
-msgid "Durée par défaut et changement mensuel : Configuration"
-msgstr "Период по умолчанию и ежемесячное изменение: Конфигурация"
 
 #: templates/renewal.html.twig front/renewal.php:42
 msgid "Aucun matériel à renouveler sur cette période."
@@ -9807,3 +9799,36 @@ msgstr "Документы, подписанные этим человеком: 
 
 msgid "Cette personne n'a encore signé aucun document."
 msgstr "Этот человек ещё не подписал ни одного документа."
+
+msgid "États d'un matériel retiré (exclu du renouvellement)"
+msgstr "Статусы выведенного оборудования (не учитывается при обновлении)"
+
+msgid "Cochez les États qui signifient que le matériel n'est plus dans le parc : perdu, volé, recyclé, donné... Les États qui déclenchent un don, une vente, une destruction ou la réforme (autres onglets) sont aussi exclus."
+msgstr "Отметьте статусы, означающие, что оборудования больше нет в парке: утеряно, украдено, утилизировано, передано... Статусы, запускающие дарение, продажу, уничтожение или списание (другие вкладки), также исключаются."
+
+msgid "Aucun État n'existe encore dans GLPI (Configuration > Listes déroulantes > États)."
+msgstr "В GLPI пока нет ни одного статуса (Настройка > Выпадающие списки > Статусы)."
+
+msgid "Position du symbole"
+msgstr "Положение символа"
+
+msgid "Après le montant (1 200 €)"
+msgstr "После суммы (1 200 €)"
+
+msgid "Avant le montant ($ 1,200)"
+msgstr "Перед суммой ($ 1 200)"
+
+msgid "Utilisés pour les montants du renouvellement du parc et le prix des fiches de vente (ex. : €, $, CHF). Les nombres suivent le format choisi dans vos préférences GLPI."
+msgstr "Используются для сумм обновления парка и цены в актах продажи (например, €, $, CHF). Числа отображаются в формате, выбранном в ваших настройках GLPI."
+
+msgid "Devise du prix : onglet Général, section Renouvellement du parc."
+msgstr "Валюта цены: вкладка «Общие», раздел «Обновление парка»."
+
+msgid "Durée par défaut, matériels retirés, devise et changement mensuel : Configuration"
+msgstr "Период по умолчанию, выведенное оборудование, валюта и ежемесячное изменение: Конфигурация"
+
+msgid "Hors liste : les matériels à la corbeille, les gabarits et ceux dont l'État signifie qu'ils sont retirés (États choisis dans la Configuration)."
+msgstr "Не показаны: оборудование в корзине, шаблоны и оборудование, статус которого означает вывод из эксплуатации (статусы, выбранные в Конфигурации)."
+
+msgid "Hors liste : les matériels à la corbeille et les gabarits. Pour écarter aussi les matériels perdus, volés, recyclés ou donnés, choisissez leurs États dans la Configuration."
+msgstr "Не показаны: оборудование в корзине и шаблоны. Чтобы исключить также утерянное, украденное, утилизированное или переданное оборудование, выберите его статусы в Конфигурации."
