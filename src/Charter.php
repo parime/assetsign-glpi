@@ -279,7 +279,7 @@ class Charter extends Compat\Base\CharterBase
        return match ($this->getSource()) {
            self::SOURCE_KNOWBASE => KnowbaseItem::getFormURLWithID((int) $this->fields['knowbaseitems_id']),
            self::SOURCE_DOCUMENT => $CFG_GLPI['root_doc'] . '/front/document.send.php?docid=' . (int) $this->fields['documents_id'],
-           default               => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/mysignatures.php?charter=' . $this->getID(),
+           default               => SignedDocuments::charterReadUrl($this->getID()),
        };
    }
 
@@ -533,7 +533,8 @@ class Charter extends Compat\Base\CharterBase
            'configured'        => $configured,
            'content_changed'   => $configured && Campaign::contentChangedSinceRevision($this, $entitiesId),
            'outdated_signers'  => $configured ? count(Campaign::outdatedSignerIds($entitiesId, $this)) : 0,
-           'versions_url'      => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/charterversions.php?charters_id=' . $this->getID(),
+           // L'historique se consulte depuis la page des campagnes (exploitation), pas depuis les réglages.
+           'campaigns_label'   => Campaign::getTypeName(2),
            'config_url'        => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/config.php?entities_id=' . $entitiesId . '#tab-charters',
            'action'            => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/charter.form.php',
        ]);

@@ -9097,11 +9097,6 @@ msgstr ""
 msgid "À signer"
 msgstr ""
 
-#: templates/_my_charters.html.twig templates/config_form.html.twig
-#: templates/campaign_form.html.twig
-msgid "Charte"
-msgstr ""
-
 #: templates/_my_charters.html.twig
 msgid "Révision en vigueur"
 msgstr ""

@@ -8612,9 +8612,6 @@ msgstr ""
 "in vigore (testo fissato al lancio). Alla scadenza, un ticket elenca le "
 "persone che non lo hanno firmato."
 
-msgid "Charte"
-msgstr "Regolamento"
-
 msgid "Charte : %1$s, révision %2$s"
 msgstr "Regolamento: %1$s, revisione %2$s"
 

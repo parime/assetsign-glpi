@@ -37,6 +37,16 @@ final class SignedDocuments
    private const SIGNED_SHEET_STATUSES = [Assetsign::STATUS_SIGNED, Assetsign::STATUS_AWAITING_COSIGNATURE, Assetsign::STATUS_SIGNED_ON_PAPER];
 
    /**
+    * Issue #517 : page de lecture d'une charte saisie dans le plugin, dans « Mon matériel et mes
+    * documents » (interface simplifiée comprise).
+    */
+   public static function charterReadUrl(int $chartersId): string {
+       global $CFG_GLPI;
+
+       return $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/mysignatures.php?charter=' . $chartersId;
+   }
+
+   /**
     * Documents signés de $usersId, du plus récent au plus ancien.
     *
     * @param bool $restrictToActiveEntities vrai côté technicien : seulement les entités qu'il voit

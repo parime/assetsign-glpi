@@ -8583,9 +8583,6 @@ msgstr ""
 "vigueur (texte figé au lancement). À la date limite, un ticket liste les "
 "personnes qui ne l'ont pas signée."
 
-msgid "Charte"
-msgstr "Charte"
-
 msgid "Charte : %1$s, révision %2$s"
 msgstr "Charte : %1$s, révision %2$s"
 

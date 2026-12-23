@@ -8666,9 +8666,6 @@ msgstr ""
 "ihrer gültigen Revision (Text beim Start eingefroren). Zum Stichtag listet "
 "ein Ticket die Personen auf, die sie nicht unterschrieben haben."
 
-msgid "Charte"
-msgstr "Richtlinie"
-
 msgid "Charte : %1$s, révision %2$s"
 msgstr "Richtlinie: %1$s, Revision %2$s"
 

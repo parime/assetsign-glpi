@@ -8459,9 +8459,6 @@ msgstr ""
 "frozen at launch). At the deadline, a ticket lists the people who have not "
 "signed it."
 
-msgid "Charte"
-msgstr "Charter"
-
 msgid "Charte : %1$s, révision %2$s"
 msgstr "Charter: %1$s, revision %2$s"
 

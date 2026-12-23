@@ -8575,9 +8575,6 @@ msgstr ""
 "(tekst zamrożony przy uruchomieniu). W terminie zgłoszenie wymienia osoby, "
 "które go nie podpisały."
 
-msgid "Charte"
-msgstr "Regulamin"
-
 msgid "Charte : %1$s, révision %2$s"
 msgstr "Regulamin: %1$s, wersja %2$s"
 

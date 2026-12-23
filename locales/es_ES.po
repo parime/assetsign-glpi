@@ -8569,9 +8569,6 @@ msgstr ""
 "vigente (texto fijado al lanzamiento). En la fecha límite, un ticket enumera "
 "a las personas que no la han firmado."
 
-msgid "Charte"
-msgstr "Normativa"
-
 msgid "Charte : %1$s, révision %2$s"
 msgstr "Normativa: %1$s, revisión %2$s"
 

@@ -8566,9 +8566,6 @@ msgstr ""
 "(texto fixado no lançamento). Na data limite, um chamado lista as pessoas "
 "que não a assinaram."
 
-msgid "Charte"
-msgstr "Política"
-
 msgid "Charte : %1$s, révision %2$s"
 msgstr "Política: %1$s, revisão %2$s"
 

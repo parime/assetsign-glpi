@@ -35,8 +35,8 @@
                 {# Issue #517 : charte à faire signer, parmi celles de l'entité. #}
                 {% if charters|length > 0 %}
                   <span class="d-block mt-1">
-                    <span class="form-label mb-1 d-block">{{ __('Charte', 'assetsign') }}</span>
-                    <select class="form-select" name="charters_id" id="campaign-charter" aria-label="{{ __('Charte', 'assetsign') }}">
+                    <span class="form-label mb-1 d-block">{{ __('Charte informatique', 'assetsign') }}</span>
+                    <select class="form-select" name="charters_id" id="campaign-charter" aria-label="{{ __('Charte informatique', 'assetsign') }}">
                       {% for c in charters %}
                         <option value="{{ c.id }}">{{ __('%1$s, révision %2$s', 'assetsign')|format(c.name, c.revision) }}</option>
                       {% endfor %}

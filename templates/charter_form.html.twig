@@ -99,7 +99,7 @@
       </fieldset>
 
       {% if not is_new %}
-        <p class="mt-3 mb-0"><a href="{{ versions_url }}"><i class="ti ti-history me-1"></i>{{ __('Historique des révisions et des signatures', 'assetsign') }}</a></p>
+        <p class="mt-3 mb-0 text-muted"><i class="ti ti-history me-1"></i>{{ __('Historique des révisions et des signatures', 'assetsign') }} : {{ campaigns_label }} &gt; {{ __('Historique des versions de la charte', 'assetsign') }}</p>
       {% endif %}
     </div>
     {% if can_edit %}
