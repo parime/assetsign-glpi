@@ -8453,3 +8453,207 @@ msgstr "Pominięty razem ze statusem nadrzędnym: aby wybrać ten podstatus osob
 
 msgid "inclus par le parent"
 msgstr "objęty przez nadrzędny"
+
+msgid "%1$s, révision %2$s"
+msgstr "%1$s, wersja %2$s"
+
+msgid "%1$s, révision %2$s (signature à la demande)"
+msgstr "%1$s, wersja %2$s (podpis na żądanie)"
+
+msgid "%d personne(s) ont signé une révision précédente : lancez une campagne depuis la page des campagnes pour leur faire signer celle-ci."
+msgstr "%d osoba(y) podpisały poprzednią wersję: uruchom kampanię na stronie kampanii, aby podpisały tę."
+
+msgid "Active"
+msgstr "Aktywny"
+
+msgid "Ajouter une charte"
+msgstr "Dodaj regulamin"
+
+msgid "Article de la base de connaissances"
+msgstr "Artykuł bazy wiedzy"
+
+msgid "Aucune charte informatique ne concerne cette personne."
+msgstr "Żaden regulamin IT nie dotyczy tej osoby."
+
+msgid "Aucune charte informatique ne vous concerne pour le moment."
+msgstr "Obecnie nie dotyczy Cię żaden regulamin IT."
+
+msgid "Aucune charte pour cette entité"
+msgstr "Brak regulaminu dla tej jednostki"
+
+msgid "Cette charte a déjà été diffusée : désactivez-la plutôt que de la supprimer, ses signatures restent des preuves."
+msgstr "Ten regulamin został już rozesłany: wyłącz go zamiast usuwać, jego podpisy pozostają dowodami."
+
+msgid "Cette charte est un article ou un document de GLPI que votre compte ne peut pas ouvrir : vous ne pouvez pas la signer pour le moment. Contactez le service informatique."
+msgstr "Ten regulamin to artykuł lub dokument GLPI, którego Twoje konto nie może otworzyć: na razie nie możesz go podpisać. Skontaktuj się z działem IT."
+
+msgid "Cette charte n'est pas active ou ne concerne pas cette entité."
+msgstr "Ten regulamin nie jest aktywny lub nie dotyczy tej jednostki."
+
+msgid "Cette charte n'est pas disponible à la signature."
+msgstr "Ten regulamin nie jest dostępny do podpisu."
+
+msgid "Chaque charte (responsabilité du matériel, usage de l'IA, confidentialité...) a sa révision et ses signatures. Une nouvelle révision demande une nouvelle signature ; les personnes retrouvent leurs chartes dans « Mon matériel et mes documents »."
+msgstr "Każdy regulamin (odpowiedzialność za sprzęt, korzystanie z AI, poufność...) ma swoją wersję i swoje podpisy. Nowa wersja wymaga nowego podpisu; osoby znajdują swoje regulaminy w „Mój sprzęt i moje dokumenty”."
+
+msgid "Chaque nouvelle révision, ou modification du texte, crée une nouvelle version. Les fiches et les campagnes déjà signées gardent la version en vigueur au moment de la signature."
+msgstr "Każda nowa wersja lub zmiana tekstu tworzy nową wersję. Już podpisane karty i kampanie zachowują wersję obowiązującą w chwili podpisu."
+
+msgid "Chaque personne du périmètre signe la charte choisie, dans sa révision en vigueur (texte figé au lancement). À la date limite, un ticket liste les personnes qui ne l'ont pas signée."
+msgstr "Każda osoba z zakresu podpisuje wybrany regulamin w obowiązującej wersji (tekst zamrożony przy uruchomieniu). W terminie zgłoszenie wymienia osoby, które go nie podpisały."
+
+msgid "Charte"
+msgstr "Regulamin"
+
+msgid "Charte : %1$s, révision %2$s"
+msgstr "Regulamin: %1$s, wersja %2$s"
+
+msgid "Charte d'avant les chartes multiples : texte de la charte du gabarit d'attribution par défaut de chaque entité, suivi du lien vers la charte complète de l'onglet Général."
+msgstr "Regulamin sprzed wielu regulaminów: tekst regulaminu z domyślnego szablonu przekazania każdej jednostki, a po nim link do pełnego regulaminu z karty Ogólne."
+
+msgid "Charte du gabarit d'attribution par défaut (historique)"
+msgstr "Regulamin z domyślnego szablonu przekazania (dotychczasowy)"
+
+msgid "Chartes informatiques"
+msgstr "Regulaminy IT"
+
+msgid "Chartes informatiques qui concernent cette personne et révision qu'elle a signée."
+msgstr "Regulaminy IT dotyczące tej osoby i podpisana przez nią wersja."
+
+msgid "Choisissez d'où vient le texte. Quand la charte change, indiquez une nouvelle révision : chacun devra la signer de nouveau, les signatures précédentes restent dans l'historique."
+msgstr "Wybierz, skąd pochodzi tekst. Gdy regulamin się zmieni, podaj nową wersję: wszyscy będą musieli podpisać go ponownie, poprzednie podpisy pozostają w historii."
+
+msgid "Choisissez l'article de la base de connaissances de la charte."
+msgstr "Wybierz artykuł bazy wiedzy dla regulaminu."
+
+msgid "Choisissez le document GLPI de la charte."
+msgstr "Wybierz dokument GLPI dla regulaminu."
+
+msgid "Concerne aussi les sous-entités"
+msgstr "Dotyczy także jednostek podrzędnych"
+
+msgid "Contenu"
+msgstr "Treść"
+
+msgid "Contenu de la charte"
+msgstr "Treść regulaminu"
+
+msgid "Contenu non accessible avec ce compte"
+msgstr "Treść niedostępna dla tego konta"
+
+msgid "Document %1$s (fichier %2$s, empreinte SHA-1 %3$s)"
+msgstr "Dokument %1$s (plik %2$s, odcisk SHA-1 %3$s)"
+
+msgid "Document GLPI"
+msgstr "Dokument GLPI"
+
+msgid "Donnez un nom à la charte."
+msgstr "Nadaj nazwę regulaminowi."
+
+msgid "En attente de signature"
+msgstr "Oczekuje na podpis"
+
+msgid "Historique des révisions et des signatures"
+msgstr "Historia wersji i podpisów"
+
+msgid "Inactive"
+msgstr "Nieaktywny"
+
+msgid "La charte « %s » n'a pas de contenu : complétez-la dans la Configuration, onglet Chartes informatiques."
+msgstr "Regulamin „%s” nie ma treści: uzupełnij go w Konfiguracji, karta Regulaminy IT."
+
+msgid "Le contenu a changé depuis la diffusion de cette révision : indiquez une nouvelle révision pour que le changement soit clair pour les signataires."
+msgstr "Treść zmieniła się od rozesłania tej wersji: podaj nową wersję, aby zmiana była jasna dla podpisujących."
+
+msgid "Le contenu de cette charte vient d'un article ou d'un document de GLPI que vous n'avez pas le droit de lire : il n'est pas affiché."
+msgstr "Treść tego regulaminu pochodzi z artykułu lub dokumentu GLPI, którego nie masz prawa czytać: nie jest wyświetlana."
+
+msgid "Le document reste dans GLPI et ses droits s'appliquent : par exemple, joignez-le à un article de la FAQ pour que tout le monde puisse l'ouvrir. Une personne qui ne peut pas l'ouvrir ne peut pas signer."
+msgstr "Dokument pozostaje w GLPI i obowiązują jego uprawnienia: na przykład dołącz go do artykułu FAQ, aby każdy mógł go otworzyć. Osoba, która nie może go otworzyć, nie może podpisać."
+
+msgid "Le texte reste dans la base de connaissances : rien n'est recopié. Chaque personne doit pouvoir lire l'article dans GLPI (cibles de l'article ; en interface simplifiée, seuls les articles de la FAQ sont visibles), sinon elle ne peut pas signer et la page le lui explique."
+msgstr "Tekst pozostaje w bazie wiedzy: nic nie jest kopiowane. Każda osoba musi móc przeczytać artykuł w GLPI (odbiorcy artykułu; w uproszczonym interfejsie widoczne są tylko artykuły FAQ), w przeciwnym razie nie może podpisać, a strona jej to wyjaśnia."
+
+msgid "Les chartes informatiques qui vous concernent. Cliquez sur le nom pour lire une charte ; quand une nouvelle révision paraît, elle est à signer de nouveau."
+msgstr "Regulaminy IT, które Cię dotyczą. Kliknij nazwę, aby przeczytać regulamin; gdy pojawi się nowa wersja, trzeba ją podpisać ponownie."
+
+msgid "Mes chartes informatiques"
+msgstr "Moje regulaminy IT"
+
+msgid "Nom de la charte"
+msgstr "Nazwa regulaminu"
+
+msgid "Nouvelle charte informatique"
+msgstr "Nowy regulamin IT"
+
+msgid "Nouvelle révision à signer"
+msgstr "Nowa wersja do podpisu"
+
+msgid "Ouvrir la charte dans GLPI"
+msgstr "Otwórz regulamin w GLPI"
+
+msgid "Proposée à la signature"
+msgstr "Udostępniony do podpisu"
+
+msgid "Quand une charte change de révision ou de texte, une campagne est lancée pour les seules personnes qui ont signé une version précédente. Sinon, elle est proposée sur la page des campagnes."
+msgstr "Gdy regulamin zmienia wersję lub tekst, kampania jest uruchamiana tylko dla osób, które podpisały poprzednią wersję. W przeciwnym razie jest proponowana na stronie kampanii."
+
+msgid "Retour à la configuration"
+msgstr "Powrót do konfiguracji"
+
+msgid "Révision %1$s signée le %2$s"
+msgstr "Wersja %1$s podpisana %2$s"
+
+msgid "Révision %1$s, diffusée le %2$s"
+msgstr "Wersja %1$s, rozesłana %2$s"
+
+msgid "Révision en vigueur"
+msgstr "Obowiązująca wersja"
+
+msgid "Sans contenu"
+msgstr "Bez treści"
+
+msgid "Signataires de la révision"
+msgstr "Podpisujący wersję"
+
+msgid "Signature et renouvellement"
+msgstr "Podpis i odnowienie"
+
+msgid "Signature à la demande"
+msgstr "Podpis na żądanie"
+
+msgid "Signée"
+msgstr "Podpisany"
+
+msgid "Supprimer définitivement cette charte ?"
+msgstr "Trwale usunąć ten regulamin?"
+
+msgid "Texte de la charte"
+msgstr "Tekst regulaminu"
+
+msgid "Texte saisi ici"
+msgstr "Tekst wpisany tutaj"
+
+msgid "Une charte informatique que les personnes de l'entité signent : son nom, sa révision et son contenu."
+msgstr "Regulamin IT podpisywany przez osoby z jednostki: jego nazwa, wersja i treść."
+
+msgid "Usage de l'intelligence artificielle"
+msgstr "Korzystanie ze sztucznej inteligencji"
+
+msgid "Vous avez déjà signé cette révision de la charte."
+msgstr "Ta wersja regulaminu została już przez Ciebie podpisana."
+
+msgid "Vous n'avez pas accès au contenu de cette charte : contactez le service informatique."
+msgstr "Nie masz dostępu do treści tego regulaminu: skontaktuj się z działem IT."
+
+msgid "et sous-entités"
+msgstr "i jednostki podrzędne"
+
+msgid "révision %s"
+msgstr "wersja %s"
+
+msgid "À chaque période, une campagne est lancée pour chaque charte active de cette entité et de ses sous-entités (tâche planifiée assetsignCampaigns), avec les relances habituelles. À la date limite, un ticket liste les personnes qui ne l'ont pas signée ; aucun compte n'est bloqué."
+msgstr "W każdym okresie uruchamiana jest kampania dla każdego aktywnego regulaminu tej jednostki i jej jednostek podrzędnych (zadanie zaplanowane assetsignCampaigns), ze zwykłymi przypomnieniami. W terminie zgłoszenie wymienia osoby, które go nie podpisały; żadne konto nie jest blokowane."
+
+msgid "À signer"
+msgstr "Do podpisu"

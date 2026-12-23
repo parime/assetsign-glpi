@@ -36,12 +36,11 @@ $charter = null;
 $chartersId = (int) ($_GET['charters_id'] ?? 0);
 if ($chartersId > 0) {
     $charter = new Charter();
-    if (
-        !$charter->getFromDB($chartersId)
+   if (!$charter->getFromDB($chartersId)
         || !Session::haveAccessToEntity((int) $charter->fields['entities_id'], (bool) $charter->fields['is_recursive'])
     ) {
-        throw new \Glpi\Exception\Http\NotFoundHttpException();
-    }
+       throw new \Glpi\Exception\Http\NotFoundHttpException();
+   }
 } else {
     $charter = Charter::defaultForEntity($entitiesId);
 }

@@ -8470,3 +8470,207 @@ msgstr "Excluido con su estado padre: para elegir este subestado por separado, d
 
 msgid "inclus par le parent"
 msgstr "incluido por el padre"
+
+msgid "%1$s, révision %2$s"
+msgstr "%1$s, revisión %2$s"
+
+msgid "%1$s, révision %2$s (signature à la demande)"
+msgstr "%1$s, revisión %2$s (firma a petición)"
+
+msgid "%d personne(s) ont signé une révision précédente : lancez une campagne depuis la page des campagnes pour leur faire signer celle-ci."
+msgstr "%d persona(s) firmaron una revisión anterior: lance una campaña desde la página de campañas para que firmen esta."
+
+msgid "Active"
+msgstr "Activa"
+
+msgid "Ajouter une charte"
+msgstr "Añadir una normativa"
+
+msgid "Article de la base de connaissances"
+msgstr "Artículo de la base de conocimiento"
+
+msgid "Aucune charte informatique ne concerne cette personne."
+msgstr "Ninguna normativa informática se aplica a esta persona."
+
+msgid "Aucune charte informatique ne vous concerne pour le moment."
+msgstr "Por ahora ninguna normativa informática se aplica a usted."
+
+msgid "Aucune charte pour cette entité"
+msgstr "Ninguna normativa para esta entidad"
+
+msgid "Cette charte a déjà été diffusée : désactivez-la plutôt que de la supprimer, ses signatures restent des preuves."
+msgstr "Esta normativa ya se ha distribuido: desactívela en lugar de eliminarla, sus firmas siguen siendo pruebas."
+
+msgid "Cette charte est un article ou un document de GLPI que votre compte ne peut pas ouvrir : vous ne pouvez pas la signer pour le moment. Contactez le service informatique."
+msgstr "Esta normativa es un artículo o un documento de GLPI que su cuenta no puede abrir: por ahora no puede firmarla. Contacte con el servicio informático."
+
+msgid "Cette charte n'est pas active ou ne concerne pas cette entité."
+msgstr "Esta normativa no está activa o no se aplica a esta entidad."
+
+msgid "Cette charte n'est pas disponible à la signature."
+msgstr "Esta normativa no está disponible para firmar."
+
+msgid "Chaque charte (responsabilité du matériel, usage de l'IA, confidentialité...) a sa révision et ses signatures. Une nouvelle révision demande une nouvelle signature ; les personnes retrouvent leurs chartes dans « Mon matériel et mes documents »."
+msgstr "Cada normativa (responsabilidad del material, uso de la IA, confidencialidad...) tiene su revisión y sus firmas. Una nueva revisión requiere una nueva firma; las personas encuentran sus normativas en «Mi material y mis documentos»."
+
+msgid "Chaque nouvelle révision, ou modification du texte, crée une nouvelle version. Les fiches et les campagnes déjà signées gardent la version en vigueur au moment de la signature."
+msgstr "Cada nueva revisión, o modificación del texto, crea una nueva versión. Las fichas y campañas ya firmadas conservan la versión vigente en el momento de la firma."
+
+msgid "Chaque personne du périmètre signe la charte choisie, dans sa révision en vigueur (texte figé au lancement). À la date limite, un ticket liste les personnes qui ne l'ont pas signée."
+msgstr "Cada persona del perímetro firma la normativa elegida, en su revisión vigente (texto fijado al lanzamiento). En la fecha límite, un ticket enumera a las personas que no la han firmado."
+
+msgid "Charte"
+msgstr "Normativa"
+
+msgid "Charte : %1$s, révision %2$s"
+msgstr "Normativa: %1$s, revisión %2$s"
+
+msgid "Charte d'avant les chartes multiples : texte de la charte du gabarit d'attribution par défaut de chaque entité, suivi du lien vers la charte complète de l'onglet Général."
+msgstr "Normativa anterior a las normativas múltiples: texto de la normativa de la plantilla de asignación predeterminada de cada entidad, seguido del enlace a la normativa completa de la pestaña General."
+
+msgid "Charte du gabarit d'attribution par défaut (historique)"
+msgstr "Normativa de la plantilla de asignación predeterminada (histórica)"
+
+msgid "Chartes informatiques"
+msgstr "Normativas informáticas"
+
+msgid "Chartes informatiques qui concernent cette personne et révision qu'elle a signée."
+msgstr "Normativas informáticas que se aplican a esta persona y revisión que ha firmado."
+
+msgid "Choisissez d'où vient le texte. Quand la charte change, indiquez une nouvelle révision : chacun devra la signer de nouveau, les signatures précédentes restent dans l'historique."
+msgstr "Elija de dónde procede el texto. Cuando la normativa cambie, indique una nueva revisión: todos tendrán que volver a firmarla, las firmas anteriores quedan en el historial."
+
+msgid "Choisissez l'article de la base de connaissances de la charte."
+msgstr "Elija el artículo de la base de conocimiento de la normativa."
+
+msgid "Choisissez le document GLPI de la charte."
+msgstr "Elija el documento GLPI de la normativa."
+
+msgid "Concerne aussi les sous-entités"
+msgstr "Se aplica también a las subentidades"
+
+msgid "Contenu"
+msgstr "Contenido"
+
+msgid "Contenu de la charte"
+msgstr "Contenido de la normativa"
+
+msgid "Contenu non accessible avec ce compte"
+msgstr "Contenido no accesible con esta cuenta"
+
+msgid "Document %1$s (fichier %2$s, empreinte SHA-1 %3$s)"
+msgstr "Documento %1$s (archivo %2$s, huella SHA-1 %3$s)"
+
+msgid "Document GLPI"
+msgstr "Documento GLPI"
+
+msgid "Donnez un nom à la charte."
+msgstr "Dé un nombre a la normativa."
+
+msgid "En attente de signature"
+msgstr "Pendiente de firma"
+
+msgid "Historique des révisions et des signatures"
+msgstr "Historial de revisiones y firmas"
+
+msgid "Inactive"
+msgstr "Inactiva"
+
+msgid "La charte « %s » n'a pas de contenu : complétez-la dans la Configuration, onglet Chartes informatiques."
+msgstr "La normativa «%s» no tiene contenido: complétela en la Configuración, pestaña Normativas informáticas."
+
+msgid "Le contenu a changé depuis la diffusion de cette révision : indiquez une nouvelle révision pour que le changement soit clair pour les signataires."
+msgstr "El contenido ha cambiado desde la distribución de esta revisión: indique una nueva revisión para que el cambio quede claro para los firmantes."
+
+msgid "Le contenu de cette charte vient d'un article ou d'un document de GLPI que vous n'avez pas le droit de lire : il n'est pas affiché."
+msgstr "El contenido de esta normativa procede de un artículo o un documento de GLPI que no tiene derecho a leer: no se muestra."
+
+msgid "Le document reste dans GLPI et ses droits s'appliquent : par exemple, joignez-le à un article de la FAQ pour que tout le monde puisse l'ouvrir. Une personne qui ne peut pas l'ouvrir ne peut pas signer."
+msgstr "El documento permanece en GLPI y se aplican sus derechos: por ejemplo, adjúntelo a un artículo de las preguntas frecuentes para que todos puedan abrirlo. Una persona que no puede abrirlo no puede firmar."
+
+msgid "Le texte reste dans la base de connaissances : rien n'est recopié. Chaque personne doit pouvoir lire l'article dans GLPI (cibles de l'article ; en interface simplifiée, seuls les articles de la FAQ sont visibles), sinon elle ne peut pas signer et la page le lui explique."
+msgstr "El texto permanece en la base de conocimiento: no se copia nada. Cada persona debe poder leer el artículo en GLPI (destinatarios del artículo; en la interfaz simplificada solo se ven los artículos de las preguntas frecuentes), de lo contrario no puede firmar y la página se lo explica."
+
+msgid "Les chartes informatiques qui vous concernent. Cliquez sur le nom pour lire une charte ; quand une nouvelle révision paraît, elle est à signer de nouveau."
+msgstr "Las normativas informáticas que se le aplican. Haga clic en el nombre para leer una normativa; cuando se publica una nueva revisión, hay que volver a firmarla."
+
+msgid "Mes chartes informatiques"
+msgstr "Mis normativas informáticas"
+
+msgid "Nom de la charte"
+msgstr "Nombre de la normativa"
+
+msgid "Nouvelle charte informatique"
+msgstr "Nueva normativa informática"
+
+msgid "Nouvelle révision à signer"
+msgstr "Nueva revisión por firmar"
+
+msgid "Ouvrir la charte dans GLPI"
+msgstr "Abrir la normativa en GLPI"
+
+msgid "Proposée à la signature"
+msgstr "Propuesta para firmar"
+
+msgid "Quand une charte change de révision ou de texte, une campagne est lancée pour les seules personnes qui ont signé une version précédente. Sinon, elle est proposée sur la page des campagnes."
+msgstr "Cuando una normativa cambia de revisión o de texto, se lanza una campaña solo para las personas que firmaron una versión anterior. Si no, se propone en la página de campañas."
+
+msgid "Retour à la configuration"
+msgstr "Volver a la configuración"
+
+msgid "Révision %1$s signée le %2$s"
+msgstr "Revisión %1$s firmada el %2$s"
+
+msgid "Révision %1$s, diffusée le %2$s"
+msgstr "Revisión %1$s, distribuida el %2$s"
+
+msgid "Révision en vigueur"
+msgstr "Revisión vigente"
+
+msgid "Sans contenu"
+msgstr "Sin contenido"
+
+msgid "Signataires de la révision"
+msgstr "Firmantes de la revisión"
+
+msgid "Signature et renouvellement"
+msgstr "Firma y renovación"
+
+msgid "Signature à la demande"
+msgstr "Firma a petición"
+
+msgid "Signée"
+msgstr "Firmada"
+
+msgid "Supprimer définitivement cette charte ?"
+msgstr "¿Eliminar definitivamente esta normativa?"
+
+msgid "Texte de la charte"
+msgstr "Texto de la normativa"
+
+msgid "Texte saisi ici"
+msgstr "Texto introducido aquí"
+
+msgid "Une charte informatique que les personnes de l'entité signent : son nom, sa révision et son contenu."
+msgstr "Una normativa informática que firman las personas de la entidad: su nombre, su revisión y su contenido."
+
+msgid "Usage de l'intelligence artificielle"
+msgstr "Uso de la inteligencia artificial"
+
+msgid "Vous avez déjà signé cette révision de la charte."
+msgstr "Ya ha firmado esta revisión de la normativa."
+
+msgid "Vous n'avez pas accès au contenu de cette charte : contactez le service informatique."
+msgstr "No tiene acceso al contenido de esta normativa: contacte con el servicio informático."
+
+msgid "et sous-entités"
+msgstr "y subentidades"
+
+msgid "révision %s"
+msgstr "revisión %s"
+
+msgid "À chaque période, une campagne est lancée pour chaque charte active de cette entité et de ses sous-entités (tâche planifiée assetsignCampaigns), avec les relances habituelles. À la date limite, un ticket liste les personnes qui ne l'ont pas signée ; aucun compte n'est bloqué."
+msgstr "En cada periodo se lanza una campaña para cada normativa activa de esta entidad y de sus subentidades (tarea programada assetsignCampaigns), con los recordatorios habituales. En la fecha límite, un ticket enumera a las personas que no la han firmado; no se bloquea ninguna cuenta."
+
+msgid "À signer"
+msgstr "Por firmar"

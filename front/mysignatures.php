@@ -113,21 +113,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['sign'])) {
 // plugin, ou charte historique). Un article ou un document s'ouvre dans GLPI, avec ses droits.
 $charterView = null;
 if (isset($_GET['charter'])) {
-    foreach (Charter::statusForUser($usersId) as $row) {
-        if ($row['id'] === (int) $_GET['charter']) {
-            $charterView = $row;
-        }
-    }
+   foreach (Charter::statusForUser($usersId) as $row) {
+      if ($row['id'] === (int) $_GET['charter']) {
+          $charterView = $row;
+      }
+   }
     $charter = new Charter();
-    if ($charterView === null || !$charter->getFromDB($charterView['id'])) {
-        throw new \Glpi\Exception\Http\NotFoundHttpException();
-    }
-    if (in_array($charter->getSource(), [Charter::SOURCE_KNOWBASE, Charter::SOURCE_DOCUMENT], true)) {
-        if ($charterView['read_url'] === '') {
-            throw new \Glpi\Exception\Http\NotFoundHttpException();
-        }
-        Html::redirect($charterView['read_url']);
-    }
+   if ($charterView === null || !$charter->getFromDB($charterView['id'])) {
+       throw new \Glpi\Exception\Http\NotFoundHttpException();
+   }
+   if (in_array($charter->getSource(), [Charter::SOURCE_KNOWBASE, Charter::SOURCE_DOCUMENT], true)) {
+      if ($charterView['read_url'] === '') {
+          throw new \Glpi\Exception\Http\NotFoundHttpException();
+      }
+       Html::redirect($charterView['read_url']);
+   }
 }
 
 $title = __('Mon matériel et mes documents', 'assetsign');
@@ -150,11 +150,11 @@ if ($charterView !== null) {
         'action'     => $selfUrl,
         'csrf_token' => Session::getNewCSRFToken(),
     ]);
-    if ($isHelpdesk) {
-        Html::helpFooter();
-    } else {
-        Html::footer();
-    }
+   if ($isHelpdesk) {
+       Html::helpFooter();
+   } else {
+       Html::footer();
+   }
     return;
 }
 

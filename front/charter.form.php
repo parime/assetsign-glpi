@@ -39,9 +39,9 @@ if (isset($_POST['add'])) {
 } else if (isset($_POST['purge'])) {
     $item->check((int) $_POST['id'], PURGE);
     $entitiesId = (int) $item->fields['entities_id'];
-    if ($item->delete(['id' => (int) $_POST['id']], true)) {
-        Html::redirect($configUrl($entitiesId));
-    }
+   if ($item->delete(['id' => (int) $_POST['id']], true)) {
+       Html::redirect($configUrl($entitiesId));
+   }
     Html::back();
 }
 
@@ -51,9 +51,9 @@ if ($id > 0) {
     $item->check($id, READ);
 } else {
     $entitiesId = (int) ($_GET['entities_id'] ?? Session::getActiveEntity());
-    if (!Session::haveAccessToEntity($entitiesId)) {
-        throw new \Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException();
-    }
+   if (!Session::haveAccessToEntity($entitiesId)) {
+       throw new \Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException();
+   }
 }
 
 Html::header(Charter::getTypeName(1), $_SERVER['PHP_SELF'], 'config', \Plugin::class);

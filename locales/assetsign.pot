@@ -2653,22 +2653,7 @@ msgid "Délai pour signer (jours)"
 msgstr ""
 
 #: templates/config_form.html.twig
-msgid ""
-"Une campagne de charte est lancée pour cette entité et ses sous-entités à "
-"chaque période (tâche planifiée assetsignCampaigns), avec les relances "
-"habituelles. À la date limite, un ticket liste les personnes qui ne l'ont "
-"pas signée ; aucun compte n'est bloqué."
-msgstr ""
-
-#: templates/config_form.html.twig
 msgid "Faire re-signer automatiquement quand la charte change"
-msgstr ""
-
-#: templates/config_form.html.twig
-msgid ""
-"Quand le texte de la charte est modifié, une campagne est lancée pour les "
-"seules personnes qui ont signé une ancienne version. Sinon, elle est "
-"proposée sur la page des campagnes."
 msgstr ""
 
 #: templates/config_form.html.twig
@@ -4166,14 +4151,6 @@ msgstr ""
 msgid "Signature de la charte informatique"
 msgstr ""
 
-#: templates/campaign_form.html.twig
-msgid ""
-"Chaque personne du périmètre signe la charte informatique (charte du gabarit "
-"d'attribution par défaut et lien vers la charte complète, figés au "
-"lancement). À la date limite, un ticket liste les personnes qui ne l'ont pas "
-"signée."
-msgstr ""
-
 #: templates/campaign_form.html.twig src/Campaign.php:99
 msgid ""
 "Aucune charte informatique n'est configurée pour cette entité : renseignez "
@@ -4861,13 +4838,6 @@ msgstr ""
 
 #: templates/charter_versions.html.twig
 msgid "Campagnes"
-msgstr ""
-
-#: templates/charter_versions.html.twig
-msgid ""
-"Chaque modification du texte de la charte crée une nouvelle version. Les "
-"fiches et les campagnes déjà signées gardent la version en vigueur au moment "
-"de la signature."
 msgstr ""
 
 #: templates/charter_versions.html.twig
@@ -9062,4 +9032,339 @@ msgstr ""
 
 #: templates/config_form.html.twig
 msgid "inclus par le parent"
+msgstr ""
+
+#: templates/campaign_list.html.twig
+#, php-format
+msgid "révision %s"
+msgstr ""
+
+#: templates/campaign_list.html.twig templates/campaign_form.html.twig
+msgid "Signature à la demande"
+msgstr ""
+
+#: templates/pdf/attestation.html.twig templates/campaign_form.html.twig
+#: front/attestation.form.php:110 src/Campaign.php:133
+#, php-format
+msgid "%1$s, révision %2$s"
+msgstr ""
+
+#: templates/charter_view.html.twig templates/my_signatures.html.twig
+msgid "Mes chartes informatiques"
+msgstr ""
+
+#: templates/_my_charters.html.twig
+msgid "Signée"
+msgstr ""
+
+#: templates/_my_charters.html.twig
+msgid "Nouvelle révision à signer"
+msgstr ""
+
+#: templates/_my_charters.html.twig
+msgid "En attente de signature"
+msgstr ""
+
+#: templates/_my_charters.html.twig
+msgid "À signer"
+msgstr ""
+
+#: templates/_my_charters.html.twig templates/config_form.html.twig
+#: templates/campaign_form.html.twig
+msgid "Charte"
+msgstr ""
+
+#: templates/_my_charters.html.twig
+msgid "Révision en vigueur"
+msgstr ""
+
+#: templates/_my_charters.html.twig
+msgid "Contenu non accessible avec ce compte"
+msgstr ""
+
+#: templates/_my_charters.html.twig
+#, php-format
+msgid "Révision %1$s signée le %2$s"
+msgstr ""
+
+#: templates/config_form.html.twig src/Charter.php:60
+msgid "Chartes informatiques"
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid "Ajouter une charte"
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"Chaque charte (responsabilité du matériel, usage de l'IA, "
+"confidentialité...) a sa révision et ses signatures. Une nouvelle révision "
+"demande une nouvelle signature ; les personnes retrouvent leurs chartes dans "
+"« Mon matériel et mes documents »."
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid "Aucune charte pour cette entité"
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid "Contenu"
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid "Signataires de la révision"
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid "et sous-entités"
+msgstr ""
+
+#: templates/config_form.html.twig templates/charter_form.html.twig
+msgid "Sans contenu"
+msgstr ""
+
+#: templates/config_form.html.twig templates/charter_form.html.twig
+msgid "Active"
+msgstr ""
+
+#: templates/config_form.html.twig templates/charter_form.html.twig
+msgid "Inactive"
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid "Signature et renouvellement"
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"À chaque période, une campagne est lancée pour chaque charte active de cette "
+"entité et de ses sous-entités (tâche planifiée assetsignCampaigns), avec les "
+"relances habituelles. À la date limite, un ticket liste les personnes qui ne "
+"l'ont pas signée ; aucun compte n'est bloqué."
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"Quand une charte change de révision ou de texte, une campagne est lancée "
+"pour les seules personnes qui ont signé une version précédente. Sinon, elle "
+"est proposée sur la page des campagnes."
+msgstr ""
+
+#: templates/my_signatures.html.twig
+msgid ""
+"Les chartes informatiques qui vous concernent. Cliquez sur le nom pour lire "
+"une charte ; quand une nouvelle révision paraît, elle est à signer de "
+"nouveau."
+msgstr ""
+
+#: templates/my_signatures.html.twig
+msgid "Aucune charte informatique ne vous concerne pour le moment."
+msgstr ""
+
+#: templates/charter_form.html.twig
+msgid ""
+"Une charte informatique que les personnes de l'entité signent : son nom, sa "
+"révision et son contenu."
+msgstr ""
+
+#: templates/charter_form.html.twig
+msgid ""
+"Choisissez d'où vient le texte. Quand la charte change, indiquez une "
+"nouvelle révision : chacun devra la signer de nouveau, les signatures "
+"précédentes restent dans l'historique."
+msgstr ""
+
+#: templates/charter_form.html.twig
+msgid "Nouvelle charte informatique"
+msgstr ""
+
+#: templates/charter_form.html.twig
+msgid "Retour à la configuration"
+msgstr ""
+
+#: templates/charter_form.html.twig
+msgid ""
+"Le contenu a changé depuis la diffusion de cette révision : indiquez une "
+"nouvelle révision pour que le changement soit clair pour les signataires."
+msgstr ""
+
+#: templates/charter_form.html.twig
+#, php-format
+msgid ""
+"%d personne(s) ont signé une révision précédente : lancez une campagne "
+"depuis la page des campagnes pour leur faire signer celle-ci."
+msgstr ""
+
+#: templates/charter_form.html.twig
+msgid "Nom de la charte"
+msgstr ""
+
+#: templates/charter_form.html.twig
+msgid "Usage de l'intelligence artificielle"
+msgstr ""
+
+#: templates/charter_form.html.twig
+msgid "Proposée à la signature"
+msgstr ""
+
+#: templates/charter_form.html.twig
+msgid "Concerne aussi les sous-entités"
+msgstr ""
+
+#: templates/charter_form.html.twig
+msgid "Contenu de la charte"
+msgstr ""
+
+#: templates/charter_form.html.twig
+msgid "Texte de la charte"
+msgstr ""
+
+#: templates/charter_form.html.twig src/Charter.php:85
+msgid "Article de la base de connaissances"
+msgstr ""
+
+#: templates/charter_form.html.twig
+msgid ""
+"Le texte reste dans la base de connaissances : rien n'est recopié. Chaque "
+"personne doit pouvoir lire l'article dans GLPI (cibles de l'article ; en "
+"interface simplifiée, seuls les articles de la FAQ sont visibles), sinon "
+"elle ne peut pas signer et la page le lui explique."
+msgstr ""
+
+#: templates/charter_form.html.twig src/Charter.php:86
+msgid "Document GLPI"
+msgstr ""
+
+#: templates/charter_form.html.twig
+msgid ""
+"Le document reste dans GLPI et ses droits s'appliquent : par exemple, "
+"joignez-le à un article de la FAQ pour que tout le monde puisse l'ouvrir. "
+"Une personne qui ne peut pas l'ouvrir ne peut pas signer."
+msgstr ""
+
+#: templates/charter_form.html.twig
+msgid ""
+"Charte d'avant les chartes multiples : texte de la charte du gabarit "
+"d'attribution par défaut de chaque entité, suivi du lien vers la charte "
+"complète de l'onglet Général."
+msgstr ""
+
+#: templates/charter_form.html.twig
+msgid "Historique des révisions et des signatures"
+msgstr ""
+
+#: templates/charter_form.html.twig
+msgid "Supprimer définitivement cette charte ?"
+msgstr ""
+
+#: templates/campaign_form.html.twig
+msgid ""
+"Chaque personne du périmètre signe la charte choisie, dans sa révision en "
+"vigueur (texte figé au lancement). À la date limite, un ticket liste les "
+"personnes qui ne l'ont pas signée."
+msgstr ""
+
+#: templates/campaign_form.html.twig
+#, php-format
+msgid "Charte : %1$s, révision %2$s"
+msgstr ""
+
+#: templates/attestation_form.html.twig
+msgid ""
+"Cette charte est un article ou un document de GLPI que votre compte ne peut "
+"pas ouvrir : vous ne pouvez pas la signer pour le moment. Contactez le "
+"service informatique."
+msgstr ""
+
+#: templates/attestation_form.html.twig
+msgid "Ouvrir la charte dans GLPI"
+msgstr ""
+
+#: templates/charter_versions.html.twig
+msgid ""
+"Chaque nouvelle révision, ou modification du texte, crée une nouvelle "
+"version. Les fiches et les campagnes déjà signées gardent la version en "
+"vigueur au moment de la signature."
+msgstr ""
+
+#: templates/charter_versions.html.twig
+msgid ""
+"Le contenu de cette charte vient d'un article ou d'un document de GLPI que "
+"vous n'avez pas le droit de lire : il n'est pas affiché."
+msgstr ""
+
+#: templates/charter_versions.html.twig
+#, php-format
+msgid "Révision %1$s, diffusée le %2$s"
+msgstr ""
+
+#: front/attestation.form.php:64
+msgid ""
+"Vous n'avez pas accès au contenu de cette charte : contactez le service "
+"informatique."
+msgstr ""
+
+#: src/Assetsign.php:1374
+msgid ""
+"Chartes informatiques qui concernent cette personne et révision qu'elle a "
+"signée."
+msgstr ""
+
+#: src/Assetsign.php:1375
+msgid "Aucune charte informatique ne concerne cette personne."
+msgstr ""
+
+#: src/Campaign.php:110
+#, php-format
+msgid ""
+"La charte « %s » n'a pas de contenu : complétez-la dans la Configuration, "
+"onglet Chartes informatiques."
+msgstr ""
+
+#: src/Campaign.php:247
+msgid "Cette charte n'est pas active ou ne concerne pas cette entité."
+msgstr ""
+
+#: src/Campaign.php:737
+#, php-format
+msgid "%1$s, révision %2$s (signature à la demande)"
+msgstr ""
+
+#: src/Campaign.php:754 src/Charter.php:424 src/Charter.php:446
+msgid "Cette charte n'est pas disponible à la signature."
+msgstr ""
+
+#: src/Charter.php:84
+msgid "Texte saisi ici"
+msgstr ""
+
+#: src/Charter.php:87
+msgid "Charte du gabarit d'attribution par défaut (historique)"
+msgstr ""
+
+#: src/Charter.php:103 src/Charter.php:114
+msgid "Donnez un nom à la charte."
+msgstr ""
+
+#: src/Charter.php:166
+msgid "Choisissez l'article de la base de connaissances de la charte."
+msgstr ""
+
+#: src/Charter.php:170
+msgid "Choisissez le document GLPI de la charte."
+msgstr ""
+
+#: src/Charter.php:182
+msgid ""
+"Cette charte a déjà été diffusée : désactivez-la plutôt que de la supprimer, "
+"ses signatures restent des preuves."
+msgstr ""
+
+#: src/Charter.php:248
+#, php-format
+msgid "Document %1$s (fichier %2$s, empreinte SHA-1 %3$s)"
+msgstr ""
+
+#: src/Charter.php:436
+msgid "Vous avez déjà signé cette révision de la charte."
 msgstr ""

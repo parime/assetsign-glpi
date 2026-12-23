@@ -18,8 +18,8 @@
 namespace GlpiPlugin\Assetsign\Compat\Base;
 
 use CommonDBTM;
-use GlpiPlugin\Assetsign\Compat\GlpiVersion;
 use GlpiPlugin\Assetsign\Charter;
+use GlpiPlugin\Assetsign\Compat\GlpiVersion;
 
 /*
  * Parent of \GlpiPlugin\Assetsign\Charter.

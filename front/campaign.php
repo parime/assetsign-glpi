@@ -62,14 +62,14 @@ $followed = array_values(array_filter(
 ));
 foreach ($followed !== [] ? $followed : [null] as $charter) {
     $outdated = Campaign::isCurrentCharterUndistributed($activeEntity, $charter) ? count(Campaign::outdatedSignerIds($activeEntity, $charter)) : 0;
-    if ($outdated > 0) {
-        $outdatedCharters[] = [
-            'id'       => $charter?->getID() ?? 0,
-            'name'     => $charter !== null ? (string) $charter->fields['name'] : Charter::getTypeName(1),
-            'revision' => (string) ($charter?->fields['revision'] ?? ''),
-            'signers'  => $outdated,
-        ];
-    }
+   if ($outdated > 0) {
+       $outdatedCharters[] = [
+           'id'       => $charter?->getID() ?? 0,
+           'name'     => $charter !== null ? (string) $charter->fields['name'] : Charter::getTypeName(1),
+           'revision' => (string) ($charter?->fields['revision'] ?? ''),
+           'signers'  => $outdated,
+       ];
+   }
 }
 
 TemplateRenderer::getInstance()->display('@assetsign/campaign_list.html.twig', [

@@ -269,9 +269,9 @@ class Campaign extends Compat\Base\CampaignBase
            self::getTable() . '.type'                         => CampaignLogic::TYPE_CHARTER,
            self::getTable() . '.plugin_assetsign_charters_id' => $charter?->getID() ?? 0,
        ];
-      if ($charter === null || $charter->isHandoverTemplateSource()) {
+       if ($charter === null || $charter->isHandoverTemplateSource()) {
           $criteria[self::getTable() . '.entities_id'] = $entitiesId;
-      }
+       }
        return $criteria;
    }
 

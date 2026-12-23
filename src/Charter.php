@@ -55,7 +55,9 @@ class Charter extends Compat\Base\CharterBase
    public const REVISION_MAX_LENGTH = 50;
 
    public static function getTypeName($nb = 0): string {
-       return _n('Charte informatique', 'Chartes informatiques', $nb, 'assetsign');
+       // Pas de _n() : « Charte informatique » est déjà une chaîne simple du plugin, et une forme
+       // plurielle sur la même chaîne changerait sa traduction partout.
+       return $nb > 1 ? __('Chartes informatiques', 'assetsign') : __('Charte informatique', 'assetsign');
    }
 
    public static function getIcon(): string {
@@ -97,10 +99,10 @@ class Charter extends Compat\Base\CharterBase
 
    public function prepareInputForAdd($input) {
        $input = self::normalizeInput($input);
-       if (trim((string) ($input['name'] ?? '')) === '') {
-          Session::addMessageAfterRedirect(__('Donnez un nom à la charte.', 'assetsign'), false, ERROR);
-          return false;
-       }
+      if (trim((string) ($input['name'] ?? '')) === '') {
+         Session::addMessageAfterRedirect(__('Donnez un nom à la charte.', 'assetsign'), false, ERROR);
+         return false;
+      }
        $input['revision'] = (string) ($input['revision'] ?? '') !== '' ? $input['revision'] : '1';
        $input['revision_date'] ??= date('Y-m-d');
        return $this->checkSourceTarget($input) ? $input : false;
@@ -108,13 +110,13 @@ class Charter extends Compat\Base\CharterBase
 
    public function prepareInputForUpdate($input) {
        $input = self::normalizeInput($input);
-       if (array_key_exists('name', $input) && trim((string) $input['name']) === '') {
-          Session::addMessageAfterRedirect(__('Donnez un nom à la charte.', 'assetsign'), false, ERROR);
-          return false;
-       }
-       if (array_key_exists('revision', $input) && $input['revision'] === '') {
-          unset($input['revision']);
-       }
+      if (array_key_exists('name', $input) && trim((string) $input['name']) === '') {
+         Session::addMessageAfterRedirect(__('Donnez un nom à la charte.', 'assetsign'), false, ERROR);
+         return false;
+      }
+      if (array_key_exists('revision', $input) && $input['revision'] === '') {
+         unset($input['revision']);
+      }
        return $this->checkSourceTarget($input + $this->fields) ? $input : false;
    }
 

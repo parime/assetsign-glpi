@@ -8441,3 +8441,207 @@ msgstr "Excluído com o status pai: para escolher este substatus separadamente, 
 
 msgid "inclus par le parent"
 msgstr "incluído pelo pai"
+
+msgid "%1$s, révision %2$s"
+msgstr "%1$s, revisão %2$s"
+
+msgid "%1$s, révision %2$s (signature à la demande)"
+msgstr "%1$s, revisão %2$s (assinatura sob demanda)"
+
+msgid "%d personne(s) ont signé une révision précédente : lancez une campagne depuis la page des campagnes pour leur faire signer celle-ci."
+msgstr "%d pessoa(s) assinaram uma revisão anterior: lance uma campanha na página de campanhas para que assinem esta."
+
+msgid "Active"
+msgstr "Ativa"
+
+msgid "Ajouter une charte"
+msgstr "Adicionar uma política"
+
+msgid "Article de la base de connaissances"
+msgstr "Artigo da base de conhecimento"
+
+msgid "Aucune charte informatique ne concerne cette personne."
+msgstr "Nenhuma política de uso de TI se aplica a esta pessoa."
+
+msgid "Aucune charte informatique ne vous concerne pour le moment."
+msgstr "No momento, nenhuma política de uso de TI se aplica a você."
+
+msgid "Aucune charte pour cette entité"
+msgstr "Nenhuma política para esta entidade"
+
+msgid "Cette charte a déjà été diffusée : désactivez-la plutôt que de la supprimer, ses signatures restent des preuves."
+msgstr "Esta política já foi distribuída: desative-a em vez de excluí-la, suas assinaturas continuam sendo provas."
+
+msgid "Cette charte est un article ou un document de GLPI que votre compte ne peut pas ouvrir : vous ne pouvez pas la signer pour le moment. Contactez le service informatique."
+msgstr "Esta política é um artigo ou documento do GLPI que sua conta não pode abrir: no momento você não pode assiná-la. Entre em contato com o departamento de TI."
+
+msgid "Cette charte n'est pas active ou ne concerne pas cette entité."
+msgstr "Esta política não está ativa ou não se aplica a esta entidade."
+
+msgid "Cette charte n'est pas disponible à la signature."
+msgstr "Esta política não está disponível para assinatura."
+
+msgid "Chaque charte (responsabilité du matériel, usage de l'IA, confidentialité...) a sa révision et ses signatures. Une nouvelle révision demande une nouvelle signature ; les personnes retrouvent leurs chartes dans « Mon matériel et mes documents »."
+msgstr "Cada política (responsabilidade pelo equipamento, uso de IA, confidencialidade...) tem sua revisão e suas assinaturas. Uma nova revisão exige uma nova assinatura; as pessoas encontram suas políticas em \"Meus equipamentos e documentos\"."
+
+msgid "Chaque nouvelle révision, ou modification du texte, crée une nouvelle version. Les fiches et les campagnes déjà signées gardent la version en vigueur au moment de la signature."
+msgstr "Cada nova revisão, ou alteração do texto, cria uma nova versão. As fichas e campanhas já assinadas mantêm a versão vigente no momento da assinatura."
+
+msgid "Chaque personne du périmètre signe la charte choisie, dans sa révision en vigueur (texte figé au lancement). À la date limite, un ticket liste les personnes qui ne l'ont pas signée."
+msgstr "Cada pessoa do escopo assina a política escolhida, em sua revisão vigente (texto fixado no lançamento). Na data limite, um chamado lista as pessoas que não a assinaram."
+
+msgid "Charte"
+msgstr "Política"
+
+msgid "Charte : %1$s, révision %2$s"
+msgstr "Política: %1$s, revisão %2$s"
+
+msgid "Charte d'avant les chartes multiples : texte de la charte du gabarit d'attribution par défaut de chaque entité, suivi du lien vers la charte complète de l'onglet Général."
+msgstr "Política anterior às políticas múltiplas: texto da política do modelo de atribuição padrão de cada entidade, seguido do link para a política completa da aba Geral."
+
+msgid "Charte du gabarit d'attribution par défaut (historique)"
+msgstr "Política do modelo de atribuição padrão (histórica)"
+
+msgid "Chartes informatiques"
+msgstr "Políticas de uso de TI"
+
+msgid "Chartes informatiques qui concernent cette personne et révision qu'elle a signée."
+msgstr "Políticas de uso de TI que se aplicam a esta pessoa e a revisão que ela assinou."
+
+msgid "Choisissez d'où vient le texte. Quand la charte change, indiquez une nouvelle révision : chacun devra la signer de nouveau, les signatures précédentes restent dans l'historique."
+msgstr "Escolha de onde vem o texto. Quando a política mudar, indique uma nova revisão: todos terão de assiná-la novamente, as assinaturas anteriores ficam no histórico."
+
+msgid "Choisissez l'article de la base de connaissances de la charte."
+msgstr "Escolha o artigo da base de conhecimento da política."
+
+msgid "Choisissez le document GLPI de la charte."
+msgstr "Escolha o documento GLPI da política."
+
+msgid "Concerne aussi les sous-entités"
+msgstr "Aplica-se também às subentidades"
+
+msgid "Contenu"
+msgstr "Conteúdo"
+
+msgid "Contenu de la charte"
+msgstr "Conteúdo da política"
+
+msgid "Contenu non accessible avec ce compte"
+msgstr "Conteúdo não acessível com esta conta"
+
+msgid "Document %1$s (fichier %2$s, empreinte SHA-1 %3$s)"
+msgstr "Documento %1$s (arquivo %2$s, impressão SHA-1 %3$s)"
+
+msgid "Document GLPI"
+msgstr "Documento GLPI"
+
+msgid "Donnez un nom à la charte."
+msgstr "Dê um nome à política."
+
+msgid "En attente de signature"
+msgstr "Aguardando assinatura"
+
+msgid "Historique des révisions et des signatures"
+msgstr "Histórico de revisões e assinaturas"
+
+msgid "Inactive"
+msgstr "Inativa"
+
+msgid "La charte « %s » n'a pas de contenu : complétez-la dans la Configuration, onglet Chartes informatiques."
+msgstr "A política \"%s\" não tem conteúdo: complete-a na Configuração, aba Políticas de uso de TI."
+
+msgid "Le contenu a changé depuis la diffusion de cette révision : indiquez une nouvelle révision pour que le changement soit clair pour les signataires."
+msgstr "O conteúdo mudou desde a distribuição desta revisão: indique uma nova revisão para que a mudança fique clara para os signatários."
+
+msgid "Le contenu de cette charte vient d'un article ou d'un document de GLPI que vous n'avez pas le droit de lire : il n'est pas affiché."
+msgstr "O conteúdo desta política vem de um artigo ou documento do GLPI que você não tem permissão para ler: ele não é exibido."
+
+msgid "Le document reste dans GLPI et ses droits s'appliquent : par exemple, joignez-le à un article de la FAQ pour que tout le monde puisse l'ouvrir. Une personne qui ne peut pas l'ouvrir ne peut pas signer."
+msgstr "O documento permanece no GLPI e seus direitos se aplicam: por exemplo, anexe-o a um artigo do FAQ para que todos possam abri-lo. Uma pessoa que não pode abri-lo não pode assinar."
+
+msgid "Le texte reste dans la base de connaissances : rien n'est recopié. Chaque personne doit pouvoir lire l'article dans GLPI (cibles de l'article ; en interface simplifiée, seuls les articles de la FAQ sont visibles), sinon elle ne peut pas signer et la page le lui explique."
+msgstr "O texto permanece na base de conhecimento: nada é copiado. Cada pessoa deve poder ler o artigo no GLPI (destinatários do artigo; na interface simplificada, só os artigos do FAQ são visíveis), caso contrário não pode assinar e a página explica o motivo."
+
+msgid "Les chartes informatiques qui vous concernent. Cliquez sur le nom pour lire une charte ; quand une nouvelle révision paraît, elle est à signer de nouveau."
+msgstr "As políticas de uso de TI que se aplicam a você. Clique no nome para ler uma política; quando uma nova revisão é publicada, ela deve ser assinada novamente."
+
+msgid "Mes chartes informatiques"
+msgstr "Minhas políticas de uso de TI"
+
+msgid "Nom de la charte"
+msgstr "Nome da política"
+
+msgid "Nouvelle charte informatique"
+msgstr "Nova política de uso de TI"
+
+msgid "Nouvelle révision à signer"
+msgstr "Nova revisão a assinar"
+
+msgid "Ouvrir la charte dans GLPI"
+msgstr "Abrir a política no GLPI"
+
+msgid "Proposée à la signature"
+msgstr "Proposta para assinatura"
+
+msgid "Quand une charte change de révision ou de texte, une campagne est lancée pour les seules personnes qui ont signé une version précédente. Sinon, elle est proposée sur la page des campagnes."
+msgstr "Quando uma política muda de revisão ou de texto, uma campanha é lançada apenas para as pessoas que assinaram uma versão anterior. Caso contrário, ela é proposta na página de campanhas."
+
+msgid "Retour à la configuration"
+msgstr "Voltar à configuração"
+
+msgid "Révision %1$s signée le %2$s"
+msgstr "Revisão %1$s assinada em %2$s"
+
+msgid "Révision %1$s, diffusée le %2$s"
+msgstr "Revisão %1$s, distribuída em %2$s"
+
+msgid "Révision en vigueur"
+msgstr "Revisão vigente"
+
+msgid "Sans contenu"
+msgstr "Sem conteúdo"
+
+msgid "Signataires de la révision"
+msgstr "Signatários da revisão"
+
+msgid "Signature et renouvellement"
+msgstr "Assinatura e renovação"
+
+msgid "Signature à la demande"
+msgstr "Assinatura sob demanda"
+
+msgid "Signée"
+msgstr "Assinada"
+
+msgid "Supprimer définitivement cette charte ?"
+msgstr "Excluir definitivamente esta política?"
+
+msgid "Texte de la charte"
+msgstr "Texto da política"
+
+msgid "Texte saisi ici"
+msgstr "Texto digitado aqui"
+
+msgid "Une charte informatique que les personnes de l'entité signent : son nom, sa révision et son contenu."
+msgstr "Uma política de uso de TI que as pessoas da entidade assinam: seu nome, sua revisão e seu conteúdo."
+
+msgid "Usage de l'intelligence artificielle"
+msgstr "Uso de inteligência artificial"
+
+msgid "Vous avez déjà signé cette révision de la charte."
+msgstr "Você já assinou esta revisão da política."
+
+msgid "Vous n'avez pas accès au contenu de cette charte : contactez le service informatique."
+msgstr "Você não tem acesso ao conteúdo desta política: entre em contato com o departamento de TI."
+
+msgid "et sous-entités"
+msgstr "e subentidades"
+
+msgid "révision %s"
+msgstr "revisão %s"
+
+msgid "À chaque période, une campagne est lancée pour chaque charte active de cette entité et de ses sous-entités (tâche planifiée assetsignCampaigns), avec les relances habituelles. À la date limite, un ticket liste les personnes qui ne l'ont pas signée ; aucun compte n'est bloqué."
+msgstr "A cada período, uma campanha é lançada para cada política ativa desta entidade e de suas subentidades (tarefa agendada assetsignCampaigns), com os lembretes habituais. Na data limite, um chamado lista as pessoas que não a assinaram; nenhuma conta é bloqueada."
+
+msgid "À signer"
+msgstr "A assinar"
