@@ -522,7 +522,7 @@ class Charter extends Compat\Base\CharterBase
                'name'    => 'knowbaseitems_id',
                'value'   => (int) ($this->fields['knowbaseitems_id'] ?? 0),
                'display' => false,
-               'rand'    => mt_rand(),
+               'rand'    => random_int(1, mt_getrandmax()),
            ]),
            'document_dropdown' => Document::dropdown([
                'name'    => 'documents_id',
