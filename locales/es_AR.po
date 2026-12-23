@@ -8455,3 +8455,9 @@ msgstr "Fuera de la lista: los equipos en la papelera, las plantillas y los equi
 
 msgid "Hors liste : les matériels à la corbeille et les gabarits. Pour écarter aussi les matériels perdus, volés, recyclés ou donnés, choisissez leurs États dans la Configuration."
 msgstr "Fuera de la lista: los equipos en la papelera y las plantillas. Para excluir también los equipos perdidos, robados, reciclados o donados, elija sus estados en la Configuración."
+
+msgid "Déjà exclu par l'onglet Sortie du parc (don, vente, destruction ou réforme)"
+msgstr "Ya excluido por la pestaña Salida del parque (donación, venta, destrucción o baja)"
+
+msgid "déjà exclu"
+msgstr "ya excluido"

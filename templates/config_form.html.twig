@@ -348,10 +348,18 @@
             {% if all_states|length %}
               <div class="d-flex flex-wrap column-gap-4">
                 {% for id, name in all_states %}
-                  <div class="form-check">
-                    <input type="checkbox" name="retired_states[]" value="{{ id }}" class="form-check-input" id="retired_state_{{ id }}" {{ id in retired_states|default([]) ? 'checked' : '' }}>
-                    <label class="form-check-label" for="retired_state_{{ id }}">{{ name }}</label>
-                  </div>
+                  {% if id in retired_by_other|default([]) %}
+                    <div class="form-check" title="{{ __('Déjà exclu par l\'onglet Sortie du parc (don, vente, destruction ou réforme)', 'assetsign') }}">
+                      <input type="checkbox" class="form-check-input" id="retired_state_{{ id }}" checked disabled>
+                      <label class="form-check-label" for="retired_state_{{ id }}">{{ name }}</label>
+                      <span class="badge bg-secondary-subtle text-secondary-emphasis ms-1">{{ __('déjà exclu', 'assetsign') }}</span>
+                    </div>
+                  {% else %}
+                    <div class="form-check">
+                      <input type="checkbox" name="retired_states[]" value="{{ id }}" class="form-check-input" id="retired_state_{{ id }}" {{ id in retired_states|default([]) ? 'checked' : '' }}>
+                      <label class="form-check-label" for="retired_state_{{ id }}">{{ name }}</label>
+                    </div>
+                  {% endif %}
                 {% endfor %}
               </div>
             {% else %}

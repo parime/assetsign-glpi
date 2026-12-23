@@ -8426,3 +8426,9 @@ msgstr "Fora da lista: equipamentos na lixeira, modelos e equipamentos cujo stat
 
 msgid "Hors liste : les matériels à la corbeille et les gabarits. Pour écarter aussi les matériels perdus, volés, recyclés ou donnés, choisissez leurs États dans la Configuration."
 msgstr "Fora da lista: equipamentos na lixeira e modelos. Para excluir também equipamentos perdidos, roubados, reciclados ou doados, escolha os status deles na Configuração."
+
+msgid "Déjà exclu par l'onglet Sortie du parc (don, vente, destruction ou réforme)"
+msgstr "Já excluído pela aba Saída do parque (doação, venda, destruição ou baixa)"
+
+msgid "déjà exclu"
+msgstr "já excluído"

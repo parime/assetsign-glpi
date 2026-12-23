@@ -8499,3 +8499,9 @@ msgstr "Esclusi dall'elenco: le apparecchiature nel cestino, i modelli e quelle 
 
 msgid "Hors liste : les matériels à la corbeille et les gabarits. Pour écarter aussi les matériels perdus, volés, recyclés ou donnés, choisissez leurs États dans la Configuration."
 msgstr "Esclusi dall'elenco: le apparecchiature nel cestino e i modelli. Per escludere anche quelle perse, rubate, riciclate o donate, scelga i loro stati nella Configurazione."
+
+msgid "Déjà exclu par l'onglet Sortie du parc (don, vente, destruction ou réforme)"
+msgstr "Già escluso dalla scheda Uscita dal parco (donazione, vendita, distruzione o dismissione)"
+
+msgid "déjà exclu"
+msgstr "già escluso"

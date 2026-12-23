@@ -8471,3 +8471,9 @@ msgstr "Hors liste : les matériels à la corbeille, les gabarits et ceux dont l
 
 msgid "Hors liste : les matériels à la corbeille et les gabarits. Pour écarter aussi les matériels perdus, volés, recyclés ou donnés, choisissez leurs États dans la Configuration."
 msgstr "Hors liste : les matériels à la corbeille et les gabarits. Pour écarter aussi les matériels perdus, volés, recyclés ou donnés, choisissez leurs États dans la Configuration."
+
+msgid "Déjà exclu par l'onglet Sortie du parc (don, vente, destruction ou réforme)"
+msgstr "Déjà exclu par l'onglet Sortie du parc (don, vente, destruction ou réforme)"
+
+msgid "déjà exclu"
+msgstr "déjà exclu"

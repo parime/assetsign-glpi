@@ -406,6 +406,8 @@ class Config extends Compat\Base\ConfigBase
            'reforme_states'  => $config->getReformeStates(),
            // Issue #498
            'retired_states'  => $config->getOwnRetiredStates(),
+           // États déjà exclus par un autre onglet (don, vente, destruction, réforme).
+           'retired_by_other' => array_values(array_diff($config->getRetiredStates(), $config->getOwnRetiredStates())),
            'logo_document'   => $logoDocument,
            'logo_is_forced'  => $logoIsForced,
            // Issue #396 : encadre commun « Version du plugin » et son reglage global.

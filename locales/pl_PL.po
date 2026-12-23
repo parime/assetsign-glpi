@@ -8438,3 +8438,9 @@ msgstr "Poza listą: sprzęt w koszu, szablony oraz sprzęt, którego status ozn
 
 msgid "Hors liste : les matériels à la corbeille et les gabarits. Pour écarter aussi les matériels perdus, volés, recyclés ou donnés, choisissez leurs États dans la Configuration."
 msgstr "Poza listą: sprzęt w koszu i szablony. Aby pominąć również sprzęt zgubiony, skradziony, zutylizowany lub przekazany, wybierz jego statusy w Konfiguracji."
+
+msgid "Déjà exclu par l'onglet Sortie du parc (don, vente, destruction ou réforme)"
+msgstr "Już pominięty przez kartę Wycofanie z zasobów (darowizna, sprzedaż, zniszczenie lub wycofanie)"
+
+msgid "déjà exclu"
+msgstr "już pominięty"

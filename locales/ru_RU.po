@@ -9832,3 +9832,9 @@ msgstr "Не показаны: оборудование в корзине, ша�
 
 msgid "Hors liste : les matériels à la corbeille et les gabarits. Pour écarter aussi les matériels perdus, volés, recyclés ou donnés, choisissez leurs États dans la Configuration."
 msgstr "Не показаны: оборудование в корзине и шаблоны. Чтобы исключить также утерянное, украденное, утилизированное или переданное оборудование, выберите его статусы в Конфигурации."
+
+msgid "Déjà exclu par l'onglet Sortie du parc (don, vente, destruction ou réforme)"
+msgstr "Уже исключено на вкладке «Выбытие из инвентаря» (дарение, продажа, уничтожение или списание)"
+
+msgid "déjà exclu"
+msgstr "уже исключено"

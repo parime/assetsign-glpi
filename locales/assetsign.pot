@@ -9041,3 +9041,11 @@ msgstr ""
 #: templates/renewal.html.twig
 msgid "Hors liste : les matériels à la corbeille et les gabarits. Pour écarter aussi les matériels perdus, volés, recyclés ou donnés, choisissez leurs États dans la Configuration."
 msgstr ""
+
+#: templates/config_form.html.twig
+msgid "Déjà exclu par l'onglet Sortie du parc (don, vente, destruction ou réforme)"
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid "déjà exclu"
+msgstr ""

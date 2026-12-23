@@ -8551,3 +8551,9 @@ msgstr "Nicht aufgeführt: Geräte im Papierkorb, Vorlagen und Geräte, deren St
 
 msgid "Hors liste : les matériels à la corbeille et les gabarits. Pour écarter aussi les matériels perdus, volés, recyclés ou donnés, choisissez leurs États dans la Configuration."
 msgstr "Nicht aufgeführt: Geräte im Papierkorb und Vorlagen. Um auch verlorene, gestohlene, recycelte oder gespendete Geräte auszunehmen, wählen Sie deren Status in der Konfiguration."
+
+msgid "Déjà exclu par l'onglet Sortie du parc (don, vente, destruction ou réforme)"
+msgstr "Bereits über die Registerkarte Ausscheiden aus dem Bestand ausgenommen (Spende, Verkauf, Vernichtung oder Ausmusterung)"
+
+msgid "déjà exclu"
+msgstr "bereits ausgenommen"

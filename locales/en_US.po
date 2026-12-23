@@ -8352,3 +8352,9 @@ msgstr "Not listed: items in the trash, templates and items whose status means t
 
 msgid "Hors liste : les matériels à la corbeille et les gabarits. Pour écarter aussi les matériels perdus, volés, recyclés ou donnés, choisissez leurs États dans la Configuration."
 msgstr "Not listed: items in the trash and templates. To also leave out lost, stolen, recycled or donated items, choose their statuses in the Configuration."
+
+msgid "Déjà exclu par l'onglet Sortie du parc (don, vente, destruction ou réforme)"
+msgstr "Already left out by the Leaving the inventory tab (donation, sale, destruction or decommissioning)"
+
+msgid "déjà exclu"
+msgstr "already left out"
