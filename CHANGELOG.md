@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [2.41.0] - 2026-12-24
 
+- Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).
+
 ### Changed
 
 - **Entrée dans le bandeau de l'interface simplifiée** (#523) : AssetSign a sa propre entrée au
