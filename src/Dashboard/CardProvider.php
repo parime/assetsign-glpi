@@ -19,6 +19,8 @@ namespace GlpiPlugin\Assetsign\Dashboard;
 
 use GlpiPlugin\Assetsign\Assetsign;
 use GlpiPlugin\Assetsign\CreationFailure;
+use GlpiPlugin\Assetsign\Recovery;
+use GlpiPlugin\Assetsign\RecoveryLogic;
 
 /**
  * Fonctions "provider" des cartes de tableau de bord du plugin (widgets
@@ -73,6 +75,30 @@ final class CardProvider
            'url'    => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/config.php',
            'label'  => __('Échecs de création (30 derniers jours)', 'assetsign'),
            'icon'   => 'ti ti-alert-triangle',
+       ];
+   }
+
+    /**
+     * Issue #507 (ISO 27001 A.5.11) : personnes dont le matériel est à récupérer (compte
+     * désactivé, supprimé, date de fin passée ou dans les 30 jours). Zéro sans les droits de la vue.
+     */
+   public static function recoveryPeople(array $params = []): array {
+       return self::recovery('people', __('Personnes dont le matériel est à récupérer', 'assetsign'));
+   }
+
+    /** Issue #507 : matériels à récupérer, même périmètre que recoveryPeople(). */
+   public static function recoveryItems(array $params = []): array {
+       return self::recovery('items', __('Matériels à récupérer', 'assetsign'));
+   }
+
+   private static function recovery(string $what, string $label): array {
+       global $CFG_GLPI;
+
+       return [
+           'number' => Recovery::counts(RecoveryLogic::DEFAULT_DAYS)[$what],
+           'url'    => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/recovery.php',
+           'label'  => $label,
+           'icon'   => Recovery::getIcon(),
        ];
    }
 

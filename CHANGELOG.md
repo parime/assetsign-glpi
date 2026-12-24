@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Matériel à récupérer** (#507, ISO 27001 A.5.11, restitution des actifs) : nouvelle page
+  Parc > AssetSign > Attributions > Matériel à récupérer. Elle liste le matériel géré par AssetSign,
+  dans vos entités, encore attribué à un compte GLPI désactivé, supprimé, dont la date de fin est
+  passée ou arrive dans le délai choisi (7 à 90 jours, 30 par défaut) : personne, état du compte,
+  date de fin, matériel, date de la dernière attribution signée, départ en cours ou non. Elle
+  couvre ce que les déclencheurs de départ ne voient pas : compte désactivé avant l'installation du
+  plugin ou l'activation du déclencheur, compte supprimé, date de fin passée sans désactivation.
+  Le bouton « Préparer le départ » de chaque personne lance le départ manuel existant ; rien n'est
+  fait automatiquement et rien n'est stocké (calcul à la volée sur les champs du compte). Page
+  réservée aux profils qui lisent les attributions et les utilisateurs. Deux cartes pour le tableau
+  de bord de GLPI (« Personnes dont le matériel est à récupérer », « Matériels à récupérer »)
+  mènent à la page.
+
 ### Changed
 
 - **CI : une PR de documentation seule ne lance plus les jobs lourds** (glpi-plugin-security

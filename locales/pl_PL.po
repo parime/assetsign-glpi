@@ -8863,3 +8863,59 @@ msgstr "Nazwa pozycji w uproszczonym interfejsie"
 #, php-format
 msgid "Entrée du bandeau principal de l'interface simplifiée (à côté de Tickets, Réservations et FAQ) qui mène à « Mon matériel et mes documents ». Laissez vide pour l'intitulé par défaut, « %1$s », traduit dans la langue de chaque personne. Un intitulé saisi s'affiche tel quel pour tout le monde, dans toutes les entités (%2$d caractères au plus)."
 msgstr "Pozycja głównego paska nawigacji uproszczonego interfejsu (obok Zgłoszeń, Rezerwacji i FAQ) prowadząca do „Mój sprzęt i dokumenty”. Pozostaw puste, aby użyć nazwy domyślnej „%1$s”, tłumaczonej na język każdej osoby. Wpisana nazwa jest wyświetlana wszystkim bez zmian, we wszystkich jednostkach (maksymalnie %2$d znaków)."
+
+msgid "Matériel à récupérer"
+msgstr "Sprzęt do odzyskania"
+
+msgid "Fin de compte proche : délai"
+msgstr "Zbliżający się koniec konta: okres"
+
+#, php-format
+msgid "%d jours"
+msgstr "%d dni"
+
+msgid "Matériel géré par AssetSign encore attribué à un compte désactivé, supprimé, dont la date de fin est passée ou arrive dans le délai choisi. Rien n'est fait automatiquement : préparez le départ de chaque personne pour obtenir la restitution signée."
+msgstr "Sprzęt zarządzany przez AssetSign nadal przypisany do konta wyłączonego, usuniętego lub którego data zakończenia minęła albo przypada w wybranym okresie. Nic nie dzieje się automatycznie: przygotuj odejście każdej osoby, aby uzyskać podpisany zwrot."
+
+#, php-format
+msgid "%1$d personne(s), %2$d matériel(s)"
+msgstr "Osoby: %1$d, sprzęt: %2$d"
+
+msgid "Aucun matériel à récupérer"
+msgstr "Brak sprzętu do odzyskania"
+
+msgid "État du compte"
+msgstr "Stan konta"
+
+msgid "Date de fin"
+msgstr "Data zakończenia"
+
+msgid "Dernière attribution signée"
+msgstr "Ostatnie podpisane przypisanie"
+
+msgid "Départ en cours"
+msgstr "Odejście w toku"
+
+msgid "Personnes dont le matériel est à récupérer"
+msgstr "Osoby, od których trzeba odzyskać sprzęt"
+
+msgid "Matériels à récupérer"
+msgstr "Urządzenia do odzyskania"
+
+msgid "Le matériel encore attribué à un compte désactivé, supprimé, ou dont la date de fin est passée ou proche : la question posée en audit sur la restitution des actifs."
+msgstr "Sprzęt nadal przypisany do konta wyłączonego, usuniętego lub którego data zakończenia minęła albo się zbliża: pytanie zadawane podczas audytu o zwrot aktywów."
+
+msgid "Pour chaque personne, préparez le départ : une restitution groupée lui est envoyée à signer. Rien n'est fait sans votre action."
+msgstr "Dla każdej osoby przygotuj odejście: zostanie jej wysłany zbiorczy zwrot do podpisu. Nic nie dzieje się bez Twojego działania."
+
+msgid "Supprimé"
+msgstr "Usunięte"
+
+msgid "Fin dépassée"
+msgstr "Data zakończenia minęła"
+
+msgid "Fin proche"
+msgstr "Zbliża się koniec"
+
+msgid "Compte introuvable."
+msgstr "Nie znaleziono konta."
