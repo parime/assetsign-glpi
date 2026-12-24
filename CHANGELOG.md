@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Documentation
+
+- **Fiche du catalogue : section « Avec nos autres plugins »** (`assetsign.xml`). Une liste dit ce
+  qu'AssetSign fait avec Configuration GLPI Auto (déclencheurs, nom de l'entreprise et lien de la
+  charte renseignés, catégories et gabarits d'arrivée et de départ repris) et avec GRC Manager
+  (preuves ISO 27001, version approuvée de la charte, départs dans les revues des accès, chaîne de
+  possession sur les incidents), et présente Inventaire Docker et FinOps en complément. Les
+  phrases « Logiciel libre (GPL), auto-hébergé. Interface et e-mails en 8 langues. » et « ni
+  abonnement » sont retirées : elles n'apprenaient rien.
+
 ## [2.41.0] - 2026-12-24
 
 - Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).
