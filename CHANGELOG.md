@@ -15,6 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   simplifiée avec son entrée dans le bandeau, signature d'une charte informatique, inventaire
   physique avec son rapport de rapprochement, renouvellement du parc et passeport du matériel.
   Les captures du README (fiche de remise, page de signature) et le PDF du guide sont mis à jour.
+  Les nouvelles captures sont déclarées dans `assetsign.xml` par une seconde PR, une fois les
+  fichiers présents sur main (la CI vérifie que chaque URL du XML répond).
 
 ## [2.41.0] - 2026-12-24
 

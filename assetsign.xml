@@ -503,12 +503,13 @@ Réglages, logo, charte et conditions par entité avec héritage, étiquettes QR
       </fr>
    </tags>
    <screenshots>
+      <screenshot>https://raw.githubusercontent.com/parime/assetsign-glpi/main/docs/screenshots/assetsign-fiche.png</screenshot>
       <screenshot>https://raw.githubusercontent.com/parime/assetsign-glpi/main/docs/screenshots/sign-page.png</screenshot>
       <screenshot>https://raw.githubusercontent.com/parime/assetsign-glpi/main/docs/screenshots/pdf-genere.png</screenshot>
-      <screenshot>https://raw.githubusercontent.com/parime/assetsign-glpi/main/docs/screenshots/mes-equipements.png</screenshot>
-      <screenshot>https://raw.githubusercontent.com/parime/assetsign-glpi/main/docs/screenshots/charte-signature.png</screenshot>
-      <screenshot>https://raw.githubusercontent.com/parime/assetsign-glpi/main/docs/screenshots/inventaire-physique.png</screenshot>
-      <screenshot>https://raw.githubusercontent.com/parime/assetsign-glpi/main/docs/screenshots/renouvellement-parc.png</screenshot>
-      <screenshot>https://raw.githubusercontent.com/parime/assetsign-glpi/main/docs/screenshots/passeport-materiel.png</screenshot>
+      <screenshot>https://raw.githubusercontent.com/parime/assetsign-glpi/main/docs/screenshots/config.png</screenshot>
+      <screenshot>https://raw.githubusercontent.com/parime/assetsign-glpi/main/docs/screenshots/liste-assetsigns.png</screenshot>
+      <screenshot>https://raw.githubusercontent.com/parime/assetsign-glpi/main/docs/screenshots/maintenance.png</screenshot>
+      <screenshot>https://raw.githubusercontent.com/parime/assetsign-glpi/main/docs/screenshots/passeport-score-sante.png</screenshot>
+      <screenshot>https://raw.githubusercontent.com/parime/assetsign-glpi/main/docs/screenshots/onglet-utilisateur-assetsign.png</screenshot>
    </screenshots>
 </root>
