@@ -268,5 +268,15 @@ expect "front/departure.form.php : départ d'une personne de B à récupérer" $
 expect "front/config.php : délai d'alerte de B"                $DENY_W "$(post config.php "update=1&entities_id=$(id b)&recovery_end_date_days=5")"
 expect "front/config.php : délai d'alerte sans jeton CSRF"     403   "$(code -d "update=1&entities_id=$(id a)&recovery_end_date_days=5" "$P/config.php")"
 
+# Issue #506 : signature du technicien de la fiche. Sans jeton CSRF : refusée par GLPI pour tous les
+# profils. Fiche de B (dont le technicien est pourtant le technicien de A) : introuvable pour le
+# technicien de A ; refusée au super-admin, qui n'est pas le technicien de la fiche (aucune
+# signature enregistrée, vérifié en base par la CI).
+expect "front/assetsign.form.php : signature du technicien sans jeton CSRF" 403 "$(code -d "technician_sign=1&id=$(id techsign_A)&technician_signature=x" "$P/assetsign.form.php")"
+expect "front/assetsign.form.php : signature du technicien sur la feuille de B" $NF_POST "$(post assetsign.form.php "technician_sign=1&id=$(id techsign_B)&technician_signature=x")"
+techsign_page=$(page "$P/assetsign.form.php?id=$(id techsign_A)")
+if [ "$ROLE" = limited ]; then TECH_PAD=oui; else TECH_PAD=non; fi
+shows  "front/assetsign.form.php : pavé de signature réservé au technicien de la fiche" 'id="technician-signature-pad"' "$TECH_PAD" "$techsign_page"
+
 rm -f "$JAR"
 exit $FAIL

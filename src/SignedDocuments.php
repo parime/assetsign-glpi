@@ -34,7 +34,7 @@ final class SignedDocuments
    public const KIND_ATTESTATION = 'attestation';
    public const KIND_DEPARTURE   = 'departure';
 
-   private const SIGNED_SHEET_STATUSES = [Assetsign::STATUS_SIGNED, Assetsign::STATUS_AWAITING_COSIGNATURE, Assetsign::STATUS_SIGNED_ON_PAPER];
+   private const SIGNED_SHEET_STATUSES = [Assetsign::STATUS_SIGNED, Assetsign::STATUS_AWAITING_COSIGNATURE, Assetsign::STATUS_SIGNED_ON_PAPER, Assetsign::STATUS_AWAITING_TECHNICIAN];
 
    /**
     * Issue #517 : page de lecture d'une charte saisie dans le plugin, dans « Mon matériel et mes
@@ -129,7 +129,7 @@ final class SignedDocuments
          return null;
       }
       $documentsId = match ($kind) {
-         self::KIND_SHEET       => (int) $row['status'] === Assetsign::STATUS_SIGNED_ON_PAPER ? (int) $row['document_id_paper_scan'] : (int) $row['document_id_signed'],
+         self::KIND_SHEET       => (int) $row['status'] === Assetsign::STATUS_SIGNED_ON_PAPER ? (int) $row['document_id_paper_scan'] : TechnicianSignature::signedDocumentId($row),
          self::KIND_ATTESTATION => (int) $row['documents_id'],
          default                => (int) $row['document_id_summary'],
       };
@@ -171,7 +171,7 @@ final class SignedDocuments
          ] + self::entityCriteria($table, $restrict, true),
       ]) as $row) {
          $onPaper = (int) $row['status'] === Assetsign::STATUS_SIGNED_ON_PAPER;
-         if ((int) ($onPaper ? $row['document_id_paper_scan'] : $row['document_id_signed']) <= 0) {
+         if (($onPaper ? (int) $row['document_id_paper_scan'] : TechnicianSignature::signedDocumentId($row)) <= 0) {
             continue;
          }
          $rows[] = [

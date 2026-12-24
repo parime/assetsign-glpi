@@ -50,6 +50,7 @@ final class Loan
       Assetsign::STATUS_SIGNED_ON_PAPER,
       Assetsign::STATUS_COMPLETED_NO_SIGNATURE,
       Assetsign::STATUS_AWAITING_COSIGNATURE,
+      Assetsign::STATUS_AWAITING_TECHNICIAN,
    ];
 
    /**

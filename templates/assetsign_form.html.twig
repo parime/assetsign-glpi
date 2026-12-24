@@ -223,6 +223,9 @@
           {% if item.fields.document_id_paper_scan|default(0) %}
             {# Issue #276 : scan du papier signé à la main (aucun PDF signé électroniquement). #}
             <a href="{{ config('root_doc') }}/front/document.send.php?docid={{ item.fields.document_id_paper_scan }}" target="_blank"><i class="ti ti-writing-sign me-1"></i>{{ __('Télécharger (scan signé sur papier)', 'assetsign') }}</a>
+          {% elseif item.fields.document_id_techsigned|default(0) %}
+            {# Issue #506 : PDF final, signé aussi par le technicien de la fiche. #}
+            <a href="{{ config('root_doc') }}/front/document.send.php?docid={{ item.fields.document_id_techsigned }}" target="_blank">{{ __('Télécharger (signé, technicien compris)', 'assetsign') }}</a>
           {% elseif item.fields.document_id_cosigned %}
             {# Signatures multiples (issue #143) : PDF final a deux signatures,
                prioritaire sur document_id_signed ci-dessous (qui ne reste alors
@@ -413,6 +416,33 @@
       </div>
     {% endif %}
 
+    {% if technician_signature|default(null) %}
+      {# Issue #506 : signature du technicien de la fiche, toujours la dernière. Le pavé de
+         signature des fiches de maintenance n'est proposé qu'au technicien de la fiche. #}
+      <div class="alert {{ technician_signature.signed ? 'alert-success' : 'alert-info' }} mt-4" id="assetsign-technician-signature">
+        <i class="ti ti-tool"></i>
+        {% if technician_signature.signed %}
+          {{ __('Signé par le technicien', 'assetsign') }} <strong>{{ technician_signature.name }}</strong>
+        {% elseif technician_signature.pending %}
+          {{ __('En attente de la signature du technicien', 'assetsign') }} <strong>{{ technician_signature.name }}</strong>
+        {% else %}
+          {{ __('Le technicien signera la fiche après le bénéficiaire :', 'assetsign') }} <strong>{{ technician_signature.name }}</strong>
+        {% endif %}
+      </div>
+      {% if technician_signature.can_sign %}
+        <form method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/assetsign.form.php" class="mb-3">
+          <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+          <input type="hidden" name="id" value="{{ item.fields.id }}">
+          {% include '@assetsign/technician_signature_edit.html.twig' with {
+              signature_required: true,
+              signature_hint: __('Vérifiez le PDF signé par le bénéficiaire, puis signez ci-dessous.', 'assetsign'),
+              signature_required_message: __('Merci de signer avant de valider.', 'assetsign')
+          } %}
+          <button type="submit" name="technician_sign" value="1" class="btn btn-primary"><i class="ti ti-writing-sign me-1"></i>{{ __('Signer la fiche', 'assetsign') }}</button>
+        </form>
+      {% endif %}
+    {% endif %}
+
     {% if signature_proofs|length %}
       <h3 class="mt-4">{{ __('Preuve de signature', 'assetsign') }}</h3>
       {% for proof in signature_proofs %}
@@ -421,7 +451,8 @@
            il y en a plus d'une, pour ne rien changer visuellement au cas
            mono-signataire habituel. #}
         {% if signature_proofs|length > 1 %}
-          <h4 class="mt-3">{{ loop.first ? __('Bénéficiaire', 'assetsign') : __('Responsable hiérarchique', 'assetsign') }}</h4>
+          {# Issue #506 : la preuve du technicien porte son rôle. #}
+          <h4 class="mt-3">{{ proof.signer_role|default('') == 'technician' ? __('Technicien', 'assetsign') : (loop.first ? __('Bénéficiaire', 'assetsign') : __('Responsable hiérarchique', 'assetsign')) }}</h4>
         {% endif %}
         <table class="table table-striped">
           <tr>

@@ -203,6 +203,18 @@ if (isset($_POST['sign_in_person'])) {
     Html::redirect($CFG_GLPI['root_doc'] . '/plugins/assetsign/front/sign.php?t=' . urlencode($inPersonToken));
 }
 
+// Issue #506 : signature du technicien de la fiche. Droit READ sur la fiche (verifie plus haut) ;
+// seul le technicien de la fiche peut signer, controle par TechnicianSignature::sign().
+if (isset($_POST['technician_sign'])) {
+    Session::checkRight(Assetsign::$rightname, READ);
+   try {
+       Session::addMessageAfterRedirect($controller->signAsTechnician($assetsign, $_POST));
+   } catch (\Throwable $e) {
+       Session::addMessageAfterRedirect($e->getMessage(), false, ERROR);
+   }
+    Html::back();
+}
+
 if (isset($_POST['cancel_request'])) {
     Session::checkRight(Assetsign::$rightname, UPDATE);
    try {

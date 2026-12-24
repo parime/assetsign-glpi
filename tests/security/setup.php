@@ -154,6 +154,13 @@ if (($argv[1] ?? '') === 'xss') {
     ]);
     $DB->update('glpi_computers', ['name' => $canary, 'serial' => $canary], ['id' => $ids['computer_A']]);
     $DB->update('glpi_users', ['realname' => $canary, 'firstname' => $canary], ['id' => $ids['partant_A']]);
+    // Issue #506 : fiche en attente du technicien (nom du technicien, preuve du beneficiaire).
+    $DB->update('glpi_users', ['realname' => $canary, 'firstname' => $canary], ['id' => $ids['technician']]);
+    $DB->insert('glpi_plugin_assetsign_signatures', [
+        'plugin_assetsign_assetsigns_id' => $ids['techsign_A'], 'signer_name' => $canary, 'signer_email' => $canary,
+        'ip_address' => '192.0.2.1', 'user_agent' => $canary, 'document_hash' => str_repeat('0', 64),
+        'signed_at' => date('Y-m-d H:i:s'), 'witness_name' => $canary,
+    ]);
     // Issue #507 : personne au compte desactive et PC a recuperer (vue « Materiel a recuperer »).
     $DB->update('glpi_users', ['realname' => $canary, 'firstname' => $canary], ['id' => $ids['inactif_A']]);
     $DB->update('glpi_computers', ['name' => $canary], ['id' => $ids['recovery_pc_A']]);
@@ -188,6 +195,13 @@ if (($argv[1] ?? '') === 'snapshot') {
         // Issue #276 : version papier (impression tracee, scan joint).
         $snapshot['assetsign_B.paper'] = (string) ($row['paper_printed_at'] ?? '') . '/' . (int) ($row['document_id_paper_scan'] ?? 0);
     }
+    // Issue #506 : fiche de B en attente de son technicien (personne ne doit pouvoir la signer depuis
+    // A, ni un autre compte que son technicien).
+    $techsignB = $DB->request(['FROM' => 'glpi_plugin_assetsign_assetsigns', 'WHERE' => [
+        'entities_id' => $b, 'status' => [Assetsign::STATUS_AWAITING_TECHNICIAN, Assetsign::STATUS_SIGNED], 'technician_signature_required' => 1,
+    ], 'ORDER' => 'id DESC', 'LIMIT' => 1])->current();
+    $snapshot['techsign_B'] = (int) ($techsignB['status'] ?? -1) . '/' . (int) ($techsignB['document_id_techsigned'] ?? -1)
+        . '/' . countElementsInTable('glpi_plugin_assetsign_signatures', ['plugin_assetsign_assetsigns_id' => (int) ($techsignB['id'] ?? 0)]);
     // Issue #326 : etapes des chaines de possession de l'entite B (aucune ne doit s'ajouter).
     $snapshot['custodyevents_B'] = countElementsInTable('glpi_plugin_assetsign_custodyevents', [
         'plugin_assetsign_custodycases_id' => array_merge([0], array_column(iterator_to_array($DB->request(['SELECT' => ['id'], 'FROM' => 'glpi_plugin_assetsign_custodycases', 'WHERE' => ['entities_id' => $b]])), 'id')),
@@ -306,6 +320,15 @@ foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
     $insert('glpi_plugin_assetsign_assetsigns', [
         'entities_id' => $entity, 'itemtype' => 'Computer', 'items_id' => $proofComputer,
         'users_id' => $leaving, 'type' => Assetsign::TYPE_HANDOVER, 'status' => Assetsign::STATUS_SIGNED,
+    ]);
+    // Issue #506 : fiche signee par le beneficiaire, en attente de la signature de son technicien
+    // (le technicien de l'entite A), sur un PC distinct pour ne pas fausser l'etat de assetsign_B.
+    $techsignComputer = (int) $computer->add(['name' => 'PC securite ' . $suffix . ' technicien', 'entities_id' => $entity]);
+    $ids['techsign_' . $suffix] = $insert('glpi_plugin_assetsign_assetsigns', [
+        'entities_id' => $entity, 'itemtype' => 'Computer', 'items_id' => $techsignComputer,
+        'users_id' => $leaving, 'users_id_tech' => $technician, 'type' => Assetsign::TYPE_HANDOVER,
+        'status' => Assetsign::STATUS_AWAITING_TECHNICIAN, 'technician_signature_required' => 1,
+        'technician_pending_images' => '{"beneficiary":"data:image/png;base64,AA=="}',
     ]);
     // Issue #322 : attestation d'effacement des donnees.
     $ids['wipe_' . $suffix] = $insert('glpi_plugin_assetsign_wipeattestations', [
