@@ -7,8 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **CI : une PR de documentation seule ne lance plus les jobs lourds** (glpi-plugin-security
+  v1.15.6). README et autres `.md` de la racine, `.md` et captures de `docs/`, fragments de
+  CHANGELOG, formulaires d'issue et fiche du catalogue : installations dans un vrai GLPI, PHPUnit,
+  parcours des pages, mise à jour et tests d'intégration sont sautés (« skipped », accepté pour un
+  contrôle exigé). Tout autre fichier, même inconnu, lance tout ; push, nuit et lancement manuel
+  aussi. Les contrôles légers (charte, fiche du catalogue par xmllint, archive, secrets, Semgrep,
+  CodeQL) et l'analyse SonarQube Cloud tournent toujours. « Quality Gate » échoue désormais si un
+  job attendu échoue ou est annulé : avant, il était sauté, ce que GitHub compte comme réussi.
+
 ### Documentation
 
+- **Fiche du catalogue : section « Avec nos autres plugins »** (`assetsign.xml`). Une liste dit ce
+  qu'AssetSign fait avec Configuration GLPI Auto (déclencheurs, nom de l'entreprise et lien de la
+  charte renseignés, catégories et gabarits d'arrivée et de départ repris) et avec GRC Manager
+  (preuves ISO 27001, version approuvée de la charte, départs dans les revues des accès, chaîne de
+  possession sur les incidents), et présente Inventaire Docker et FinOps en complément. Les
+  phrases « Logiciel libre (GPL), auto-hébergé. Interface et e-mails en 8 langues. » et « ni
+  abonnement » sont retirées : elles n'apprenaient rien.
+- **Badge de traduction retiré des README** : le badge Weblate s'affichait cassé en tête de
+  `README.md` et `README.en.md`. Il quitte la ligne des badges et la section des traductions, qui
+  garde son lien texte vers Hosted Weblate.
 - **Captures d'écran du catalogue refaites** : sept nouvelles captures pour la fiche du plugin sur
   la marketplace GLPI (`assetsign.xml`), sur des données entièrement fictives (« Démo SA ») :
   page de signature, fiche de remise PDF signée, « Mes équipements et documents » en interface
@@ -17,6 +38,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Les captures du README (fiche de remise, page de signature) et le PDF du guide sont mis à jour.
   Les nouvelles captures sont déclarées dans `assetsign.xml` par une seconde PR, une fois les
   fichiers présents sur main (la CI vérifie que chaque URL du XML répond).
+
+### Security
+
+- **Contrôles de sécurité communs v1.15.5** (parime/glpi-plugin-security#80) : le badge Weblate
+  sort du jeu commun de badges du README et donne un avertissement s'il revient.
 
 ## [2.41.0] - 2026-12-24
 

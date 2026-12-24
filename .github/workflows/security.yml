@@ -24,13 +24,14 @@ concurrency:
 
 jobs:
   security:
-    uses: parime/glpi-plugin-security/.github/workflows/plugin-security.yml@v1.15.4
+    uses: parime/glpi-plugin-security/.github/workflows/plugin-security.yml@v1.15.6
     with:
       plugin-key: assetsign
       # Contrôles lourds (vrai GLPI : onglets et notifications, intégration en français, mise à
-      # jour, parcours des pages) seulement si la PR touche autre chose que la documentation ; tout
-      # tourne sur les push (main).
-      heavy-paths: '* !docs/* !changes/* !*.md !*.png !*.jpg !*.jpeg !*.gif !*.svg !*.webp'
+      # jour, parcours des pages) seulement si la PR touche autre chose que la documentation : liste
+      # blanche commune @documentation (.md de la racine, docs/, captures, fragments de CHANGELOG,
+      # fiche du catalogue assetsign.xml). Tout autre fichier, push, lancement manuel : tout tourne.
+      heavy-paths: '@documentation'
       seed-command: php plugins/assetsign/tests/security/setup.php
       # Charte commune bloquante : licence, en-têtes, documentation et langues conformes (#342).
       charter-mode: error

@@ -38,6 +38,13 @@ env:
   GLPI_IMAGE: glpi/glpi:11.0.12
 
 jobs:
+  # PR de documentation seule (liste blanche commune @documentation de glpi-plugin-security : README
+  # et .md de la racine, docs/, captures, fragments de CHANGELOG, fiche du catalogue) : les jobs
+  # lourds ne tournent pas ; un job à matrice exigé sous son nom développé passe en vert sans rien
+  # lancer. Push, nuit, lancement manuel, publication, tout autre fichier : tout tourne.
+  changes:
+    uses: parime/glpi-plugin-security/.github/workflows/changes.yml@v1.15.6
+
   # CI officielle GLPI (glpi-project/plugin-ci-workflows, meme mecanisme que le plugin jumeau
   # Configuration-glpi-auto) : installation et suite de tests du plugin sur la derniere GLPI 11.0.x,
   # sous PHP 8.2/MySQL 8.0 et PHP 8.5/MariaDB 10.6. Les jobs `test`/`test-glpi12` ci-dessous ne
@@ -49,6 +56,9 @@ jobs:
     with:
       glpi-version: "11.0.x"
 
+  # Pas sautée sur une PR de documentation seule : ses noms développés (« GLPI 11.0.x - php:8.2 -
+  # mysql:8.0 / Continuous integration »...) sont exigés par la protection de branche, et un appel
+  # en matrice sauté ne publierait que le nom non développé, laissant ces contrôles en attente.
   glpi-official-ci:
     name: "GLPI ${{ matrix.glpi-version }} - php:${{ matrix.php-version }} - ${{ matrix.db-image }}"
     needs: "generate-ci-matrix"
@@ -63,6 +73,8 @@ jobs:
       db-image: "${{ matrix.db-image }}"
 
   test:
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.heavy != 'false' }}
     runs-on: ubuntu-latest
     steps:
       - name: Récupère le code du plugin
@@ -411,6 +423,8 @@ jobs:
   # ci-dessus. Job separe plutot qu'une matrice sur `test` : une matrice renommerait le check
   # requis par la protection de branche.
   test-glpi12:
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.heavy != 'false' }}
     runs-on: ubuntu-latest
     env:
       GLPI12_IMAGE: glpi/glpi:12.0.1
@@ -530,6 +544,8 @@ jobs:
 
   php-compat:
     name: "Compatibilite PHP 8.2-8.5 x GLPI 11/12 (chargement des classes)"
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.heavy != 'false' }}
     # Les jobs d'installation reelle tournent sur la seule version de PHP de l'image GLPI officielle
     # (8.5) : c'est ainsi qu'un mecanisme de compatibilite fonctionnant uniquement en PHP 8.5 (traits
     # redeclarant une propriete heritee, erreur fatale ou valeur partagee avec le parent en 8.2-8.4)
@@ -639,6 +655,8 @@ jobs:
     # code actuel (vendor/bin/extract-locales, meme outil qu'un contributeur
     # humain utiliserait a la main, pas une regex maison) et echoue si une
     # chaine qu'il trouve n'a pas de traduction dans une des 5 langues.
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.heavy != 'false' }}
     runs-on: ubuntu-latest
     steps:
       - name: Récupère le code du plugin
@@ -712,7 +730,7 @@ jobs:
     needs: test
     if: ${{ !cancelled() }}
     # Commit de parime/glpi-plugin-security#63, a remplacer par l'etiquette v1.14.0 une fois publiee.
-    uses: parime/glpi-plugin-security/.github/workflows/sonar.yml@v1.15.4
+    uses: parime/glpi-plugin-security/.github/workflows/sonar.yml@v1.15.6
     secrets:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
     with:
