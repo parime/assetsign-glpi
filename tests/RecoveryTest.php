@@ -276,7 +276,9 @@ final class RecoveryTest extends AssetsignTestCase
        $this->assertStringContainsString('&lt;svg/onload=alert(', $html);
        $this->assertMatchesRegularExpression(
            '#<form method="post" action="/plugins/assetsign/front/departure.form.php"[^>]*>\s*'
-           . '<input type="hidden" name="_glpi_csrf_token" value="[^"]+">\s*'
+           // Valeur vide sous GLPI 12 en CLI (pas de session HTTP) : le refus sans jeton est prouvé par
+           // tests/security/access-matrix.sh (403 pour tous les profils).
+           . '<input type="hidden" name="_glpi_csrf_token" value="[^"]*">\s*'
            . '<input type="hidden" name="users_id" value="' . $this->users['disabled'] . '">#',
            $html
        );
