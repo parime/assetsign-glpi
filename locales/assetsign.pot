@@ -9493,3 +9493,25 @@ msgstr ""
 #: src/Recovery.php:258
 msgid "Compte introuvable."
 msgstr ""
+
+#: templates/recovery_list.html.twig
+#, php-format
+msgid ""
+"Délai d'alerte réglé pour vos entités : %d jours. Les autres choix ci-dessus "
+"servent à consulter, sans rien enregistrer."
+msgstr ""
+
+#: templates/recovery_list.html.twig
+msgid "Modifier dans la configuration"
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid "Délai d'alerte avant la date de fin (jours)"
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"Matériel à récupérer et ses cartes du tableau de bord : un compte dont la "
+"date de fin arrive dans ce délai est signalé « Fin proche ». De 1 à 365 "
+"jours."
+msgstr ""

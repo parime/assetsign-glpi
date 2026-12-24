@@ -649,6 +649,11 @@
             <input type="number" min="0" max="90" name="departure_end_date_days" id="departure_end_date_days" class="form-control" value="{{ config.departure_end_date_days|default(7) }}">
             <div class="form-text">{{ __('Vérifié chaque jour par l\'action automatique « assetsignDepartures », qui envoie aussi les relances des départs non signés.', 'assetsign') }}</div>
           </div>
+          <div class="mb-3" style="max-width: 320px;">
+            <label class="form-label" for="recovery_end_date_days">{{ __('Délai d\'alerte avant la date de fin (jours)', 'assetsign') }}</label>
+            <input type="number" min="1" max="365" name="recovery_end_date_days" id="recovery_end_date_days" class="form-control" value="{{ config.recovery_end_date_days|default(30) }}">
+            <div class="form-text">{{ __('Matériel à récupérer et ses cartes du tableau de bord : un compte dont la date de fin arrive dans ce délai est signalé « Fin proche ». De 1 à 365 jours.', 'assetsign') }}</div>
+          </div>
           <div class="mb-3 form-check">
             <input type="hidden" name="departure_ticket" value="0">
             <input type="checkbox" name="departure_ticket" value="1" class="form-check-input" id="departure_ticket" {{ config.departure_ticket|default(1) ? 'checked' : '' }}>

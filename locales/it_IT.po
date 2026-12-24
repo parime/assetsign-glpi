@@ -8987,3 +8987,16 @@ msgstr "Fine vicina"
 
 msgid "Compte introuvable."
 msgstr "Account non trovato."
+
+#, php-format
+msgid "Délai d'alerte réglé pour vos entités : %d jours. Les autres choix ci-dessus servent à consulter, sans rien enregistrer."
+msgstr "Intervallo di avviso impostato per le vostre entità: %d giorni. Le altre scelte qui sopra servono solo a consultare, senza salvare nulla."
+
+msgid "Modifier dans la configuration"
+msgstr "Modifica nella configurazione"
+
+msgid "Délai d'alerte avant la date de fin (jours)"
+msgstr "Intervallo di avviso prima della data di fine (giorni)"
+
+msgid "Matériel à récupérer et ses cartes du tableau de bord : un compte dont la date de fin arrive dans ce délai est signalé « Fin proche ». De 1 à 365 jours."
+msgstr "Materiale da recuperare e relative schede della dashboard: un account la cui data di fine cade in questo intervallo è segnalato come «Fine vicina». Da 1 a 365 giorni."

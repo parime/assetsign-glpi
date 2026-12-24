@@ -31,6 +31,8 @@
     </div>
     <div class="card-body pb-0">
       <p class="text-muted">{{ __('Matériel géré par AssetSign encore attribué à un compte désactivé, supprimé, dont la date de fin est passée ou arrive dans le délai choisi. Rien n\'est fait automatiquement : préparez le départ de chaque personne pour obtenir la restitution signée.', 'assetsign') }}</p>
+      <p class="text-muted small" data-recovery-setting="{{ setting_days|default(30) }}"><i class="ti ti-adjustments me-1"></i>{{ __('Délai d\'alerte réglé pour vos entités : %d jours. Les autres choix ci-dessus servent à consulter, sans rien enregistrer.', 'assetsign')|format(setting_days|default(30)) }}
+        {% if config_url %}<a href="{{ config_url }}">{{ __('Modifier dans la configuration', 'assetsign') }}</a>{% endif %}</p>
       {% if count > 0 %}
         <p class="fw-bold" data-recovery-count="{{ count }}" data-recovery-items="{{ item_count }}">{{ __('%1$d personne(s), %2$d matériel(s)', 'assetsign')|format(count, item_count) }}</p>
       {% endif %}

@@ -10319,3 +10319,16 @@ msgstr "Скоро окончание"
 
 msgid "Compte introuvable."
 msgstr "Учётная запись не найдена."
+
+#, php-format
+msgid "Délai d'alerte réglé pour vos entités : %d jours. Les autres choix ci-dessus servent à consulter, sans rien enregistrer."
+msgstr "Срок предупреждения, заданный для ваших организаций: %d дн. Остальные варианты выше служат только для просмотра и ничего не сохраняют."
+
+msgid "Modifier dans la configuration"
+msgstr "Изменить в настройках"
+
+msgid "Délai d'alerte avant la date de fin (jours)"
+msgstr "Срок предупреждения до даты окончания (дни)"
+
+msgid "Matériel à récupérer et ses cartes du tableau de bord : un compte dont la date de fin arrive dans ce délai est signalé « Fin proche ». De 1 à 365 jours."
+msgstr "Оборудование к возврату и его карточки на панели: учётная запись, дата окончания которой наступает в этот срок, отмечается как «Скоро окончание». От 1 до 365 дней."

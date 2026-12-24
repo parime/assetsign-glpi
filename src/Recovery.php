@@ -67,6 +67,37 @@ class Recovery extends CommonGLPI
        ];
    }
 
+    /**
+     * Délai d'alerte par défaut (réglage « Délai d'alerte avant la date de fin (jours) »), pour la
+     * page et les cartes du tableau de bord : celui de l'entité active, ou le plus grand parmi les
+     * entités actives quand plusieurs le sont (entité active avec ses sous-entités). Le plus grand
+     * délai ne cache jamais une personne qu'une des entités visibles voudrait voir signalée ; il
+     * ajoute au plus des comptes en « fin proche » d'une entité au délai plus court.
+     *
+     * Deux requêtes, quel que soit le nombre d'entités : chaque entité active a sa propre ligne de
+     * configuration, ou hérite de son ancêtre le plus proche. Cet ancêtre est soit une entité active
+     * (sa ligne est lue), soit un ancêtre de l'entité active (même réglage que celle-ci).
+     */
+   public static function defaultDays(): int {
+       global $DB;
+
+       $active = (int) Session::getActiveEntity();
+       $entities = array_map('intval', (array) ($_SESSION['glpiactiveentities'] ?? [$active]));
+       $values = [(int) (Config::getForEntity($active)->fields['recovery_end_date_days'] ?? RecoveryLogic::DEFAULT_DAYS)];
+      if (count($entities) > 1) {
+         foreach ($DB->request([
+                'SELECT' => ['recovery_end_date_days'],
+                'FROM'   => Config::getTable(),
+                'WHERE'  => ['entities_id' => $entities],
+            ]) as $row
+         ) {
+             $values[] = (int) $row['recovery_end_date_days'];
+         }
+      }
+
+       return RecoveryLogic::clampSettingDays(max($values));
+   }
+
     /** @return array<string, string> libellé de chaque état du compte */
    public static function getStateLabels(): array {
        return [
@@ -217,16 +248,16 @@ class Recovery extends CommonGLPI
    }
 
    /**
-    * Nombre de personnes et de matériels à récupérer (carte du tableau de bord), zéro sans les
-    * droits de la vue.
+    * Nombre de personnes et de matériels à récupérer (carte du tableau de bord, délai par défaut :
+    * defaultDays()), zéro sans les droits de la vue.
     *
     * @return array{people: int, items: int}
     */
-   public static function counts(int $days = RecoveryLogic::DEFAULT_DAYS): array {
+   public static function counts(?int $days = null): array {
       if (!self::isVisible()) {
           return ['people' => 0, 'items' => 0];
       }
-       $persons = self::collect($days);
+       $persons = self::collect($days ?? self::defaultDays());
 
        return [
            'people' => count($persons),

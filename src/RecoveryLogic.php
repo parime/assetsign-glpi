@@ -61,9 +61,37 @@ final class RecoveryLogic
        return $end <= $now + max(0, $days) * 86400 ? self::STATE_ENDING : null;
    }
 
-    /** Délai demandé, ramené à l'un des choix proposés (le délai par défaut sinon). */
-   public static function normalizeDays(int $days): int {
-       return in_array($days, self::DAY_CHOICES, true) ? $days : self::DEFAULT_DAYS;
+    /** Bornes du réglage par entité « Délai d'alerte avant la date de fin (jours) ». */
+   public const SETTING_MIN_DAYS = 1;
+   public const SETTING_MAX_DAYS = 365;
+
+    /**
+     * Délai affiché : celui choisi dans la page s'il fait partie des choix proposés, sinon celui du
+     * réglage de l'entité ($default, ramené dans ses bornes). Rien n'est enregistré.
+     */
+   public static function normalizeDays(?int $requested, int $default = self::DEFAULT_DAYS): int {
+      if ($requested !== null && in_array($requested, self::DAY_CHOICES, true)) {
+          return $requested;
+      }
+
+       return self::clampSettingDays($default);
+   }
+
+    /** Réglage par entité ramené entre SETTING_MIN_DAYS et SETTING_MAX_DAYS (validation serveur). */
+   public static function clampSettingDays(int $days): int {
+       return max(self::SETTING_MIN_DAYS, min(self::SETTING_MAX_DAYS, $days));
+   }
+
+    /**
+     * Choix proposés dans la page : les délais usuels plus celui du réglage de l'entité.
+     *
+     * @return list<int>
+     */
+   public static function dayChoices(int $setting): array {
+       $choices = array_unique([...self::DAY_CHOICES, self::clampSettingDays($setting)]);
+       sort($choices);
+
+       return $choices;
    }
 
     /** Rang d'un état dans STATE_ORDER (tri des personnes, la plus urgente d'abord). */
