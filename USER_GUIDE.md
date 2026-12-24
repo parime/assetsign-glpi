@@ -281,6 +281,31 @@ l'installation : le droit des remises ne
 suffit pas. Exemple fictif : « Portable PC-0042 saisi le 3 mars, scellé n° 17, remis par le
 technicien à l'équipe d'investigation, stocké dans l'armoire forte du site de Lyon ».
 
+### Compte rendu d'intervention signé
+
+Après une intervention (sur site ou à distance), ouvrez l'onglet **Compte rendu d'intervention** du
+ticket. L'écran montre ce que contiendra le compte rendu, repris du ticket tel qu'il est : demandeurs,
+techniciens, matériels liés, tâches avec leur date et leur durée (les tâches **publiques** seulement,
+sauf si vous cochez « Inclure aussi les tâches privées »), solution et temps passé. Choisissez qui
+signe (un demandeur du ticket qui a un compte GLPI), complétez le **reste à faire** et vos
+**remarques**, puis cliquez sur **Générer le PDF et l'envoyer pour signature**.
+
+Le demandeur reçoit le lien de signature habituel (e-mail, bandeau « Mes documents à signer ») ; il
+peut aussi signer **sur place**, sur votre écran, avec le bouton « Faire signer sur place » de l'onglet
+(si la signature sur place est activée pour l'entité). Le compte rendu suit le circuit des fiches
+signées : PDF figé avec empreinte, relances, expiration, version papier. Le contenu est figé à
+l'envoi : une tâche ajoutée ensuite au ticket n'y apparaît pas. À la signature, le **PDF signé est
+joint au ticket** (onglet Documents, visible du demandeur) **et aux matériels** du compte rendu, et un
+suivi l'annonce dans le ticket ; le ticket n'est **jamais résolu automatiquement**. Rien n'est créé
+sans action du technicien.
+
+Le texte d'attestation affiché au-dessus de la signature se règle par entité dans Configuration >
+Plugins > AssetSign > Fiches signées > **Compte rendu d'intervention**. L'onglet exige le **droit
+« Comptes rendus d'intervention »** (Administration > Profils > onglet AssetSign : lire, créer, faire
+signer sur place), accordé à l'installation aux profils Admin et Technician. Exemple fictif :
+« Ticket 1234, imprimante du 2e étage : rouleau remplacé en 1 h 15, reste à faire : commander un
+rouleau de rechange ».
+
 ### Alternative au cron GLPI
 
 Le CronTask GLPI (**Administration > Actions automatiques** > `assetsignReminders` / `assetsignExpire` / `assetsignExpiryWarning`) est actif par défaut et suffit dans la plupart des cas.
@@ -603,6 +628,29 @@ The list of all seized items is in Assets > AssetSign > Exit and seizure > **Cha
 These screens require the **dedicated "Chains of custody" right** (Administration > Profiles >
 AssetSign tab), granted only to administrator profiles ("Setup" update right) on installation: the handover
 right is not enough.
+
+### Signed intervention report
+
+After an intervention (on site or remote), open the **Intervention report** tab of the ticket. The
+screen shows what the report will contain, taken from the ticket as it is: requesters, technicians,
+linked items, tasks with their date and duration (**public** tasks only, unless you tick "Also include
+private tasks"), solution and time spent. Choose who signs (a requester of the ticket who has a GLPI
+account), fill in the **remaining work** and your **remarks**, then click **Generate the PDF and send
+it for signature**.
+
+The requester gets the usual signature link (e-mail, "My documents to sign" banner); they can also
+sign **on the spot**, on your screen, with the "Have it signed on site" button of the tab (when in-person
+signature is enabled for the entity). The report follows the signed sheet workflow: frozen PDF with
+its hash, reminders, expiry, paper version. Its content is frozen when it is sent: a task added to
+the ticket afterwards does not appear in it. Once signed, the **signed PDF is attached to the ticket**
+(Documents tab, visible to the requester) **and to the items** of the report, and a follow-up
+announces it in the ticket; the ticket is **never solved automatically**. Nothing is created without
+an action from the technician.
+
+The statement text shown above the signature is set per entity in Setup > Plugins > AssetSign >
+Signed forms > **Intervention report**. The tab requires the **"Intervention reports" right**
+(Administration > Profiles > AssetSign tab: read, create, sign in person), granted on installation to
+the Admin and Technician profiles.
 
 ### Alternative to the GLPI cron
 
