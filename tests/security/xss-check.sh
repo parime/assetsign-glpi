@@ -92,6 +92,20 @@ if [ "$recovery_code" = 403 ]; then
 else
   echo "::error::front/recovery.php : attendu 403 pour le bénéficiaire, obtenu $recovery_code"; FAIL=1
 fi
+# Issue #507 : le délai d'alerte (réglage par entité) ne se modifie qu'avec le droit de configuration
+# du plugin : refusé (403) au bénéficiaire, avec un jeton CSRF valide.
+config_token=$(curl -s -c "$JAR" -b "$JAR" "$BASE/front/preference.php" | grep -o 'glpi:csrf_token" content="[^"]*"' | sed 's/.*content="//;s/"//')
+if [ -z "$config_token" ]; then
+  echo "::error::jeton CSRF introuvable pour le bénéficiaire : le refus du réglage ne serait pas prouvé"; FAIL=1
+else
+  config_code=$(curl -s -o /dev/null -w '%{http_code}' -c "$JAR" -b "$JAR" \
+    -d "update=1&entities_id=$(id a)&recovery_end_date_days=5&_glpi_csrf_token=$config_token" "$P/config.php")
+  if [ "$config_code" = 403 ]; then
+    echo "OK  front/config.php : délai d'alerte refusé au bénéficiaire (403)"
+  else
+    echo "::error::front/config.php : délai d'alerte, attendu 403 pour le bénéficiaire, obtenu $config_code"; FAIL=1
+  fi
+fi
 # Issue #523 : entrée du bandeau principal de l'interface simplifiée (page complète, sans l'en-tête
 # AJAX), intitulé piégé : présente au premier niveau, menant à « Mon matériel », échappée.
 helpdesk=$(curl -s -c "$JAR" -b "$JAR" "$P/mysignatures.php")

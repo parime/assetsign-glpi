@@ -9043,3 +9043,16 @@ msgstr "Enddatum nahe"
 
 msgid "Compte introuvable."
 msgstr "Konto nicht gefunden."
+
+#, php-format
+msgid "Délai d'alerte réglé pour vos entités : %d jours. Les autres choix ci-dessus servent à consulter, sans rien enregistrer."
+msgstr "Für Ihre Einheiten eingestellter Warnzeitraum: %d Tage. Die anderen Auswahlmöglichkeiten oben dienen nur der Ansicht und speichern nichts."
+
+msgid "Modifier dans la configuration"
+msgstr "In der Konfiguration ändern"
+
+msgid "Délai d'alerte avant la date de fin (jours)"
+msgstr "Warnzeitraum vor dem Enddatum (Tage)"
+
+msgid "Matériel à récupérer et ses cartes du tableau de bord : un compte dont la date de fin arrive dans ce délai est signalé « Fin proche ». De 1 à 365 jours."
+msgstr "Zurückzuholende Ausstattung und ihre Dashboard-Karten: Ein Konto, dessen Enddatum in diesen Zeitraum fällt, wird als „Enddatum nahe“ gekennzeichnet. 1 bis 365 Tage."

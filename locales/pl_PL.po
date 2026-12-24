@@ -8919,3 +8919,16 @@ msgstr "Zbliża się koniec"
 
 msgid "Compte introuvable."
 msgstr "Nie znaleziono konta."
+
+#, php-format
+msgid "Délai d'alerte réglé pour vos entités : %d jours. Les autres choix ci-dessus servent à consulter, sans rien enregistrer."
+msgstr "Okres ostrzegania ustawiony dla Twoich jednostek: %d dni. Pozostałe opcje powyżej służą tylko do przeglądania i niczego nie zapisują."
+
+msgid "Modifier dans la configuration"
+msgstr "Zmień w konfiguracji"
+
+msgid "Délai d'alerte avant la date de fin (jours)"
+msgstr "Okres ostrzegania przed datą zakończenia (dni)"
+
+msgid "Matériel à récupérer et ses cartes du tableau de bord : un compte dont la date de fin arrive dans ce délai est signalé « Fin proche ». De 1 à 365 jours."
+msgstr "Sprzęt do odzyskania i jego karty pulpitu: konto, którego data zakończenia przypada w tym okresie, jest oznaczane jako „Zbliża się koniec”. Od 1 do 365 dni."

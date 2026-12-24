@@ -268,6 +268,8 @@ final class RecoveryTest extends AssetsignTestCase
            'limit'       => 2,
            'days'        => 30,
            'day_choices' => RecoveryLogic::DAY_CHOICES,
+           'setting_days' => 30,
+           'config_url'  => '/plugins/assetsign/front/config.php',
            'self_url'    => '/plugins/assetsign/front/recovery.php',
            'prepare_url' => '/plugins/assetsign/front/departure.form.php',
        ]);
@@ -286,14 +288,80 @@ final class RecoveryTest extends AssetsignTestCase
        $this->assertStringContainsString('data-recovery-state="' . RecoveryLogic::STATE_DISABLED . '"', $html);
        $this->assertStringContainsString('data-recovery-count="4" data-recovery-items="5"', $html);
        $this->assertStringContainsString('search-pager', $html, 'pagination au-delà de la limite');
+       $this->assertStringContainsString('data-recovery-setting="30"', $html);
+       $this->assertStringContainsString('class="text-decoration-underline" href="/plugins/assetsign/front/config.php"', $html, 'lien vers le réglage, souligné (accessibilité)');
    }
 
    public function testEmptyListRendersWithoutTable(): void {
        $html = TemplateRenderer::getInstance()->render('@assetsign/recovery_list.html.twig', [
            'persons' => [], 'count' => 0, 'item_count' => 0, 'start' => 0, 'limit' => 15, 'days' => 30,
-           'day_choices' => RecoveryLogic::DAY_CHOICES, 'self_url' => '/r.php', 'prepare_url' => '/d.php',
+           'day_choices' => RecoveryLogic::DAY_CHOICES, 'setting_days' => 45, 'config_url' => null, 'self_url' => '/r.php', 'prepare_url' => '/d.php',
        ]);
        $this->assertStringNotContainsString('<table', $html);
        $this->assertStringNotContainsString('name="prepare"', $html);
+       $this->assertStringContainsString('data-recovery-setting="45"', $html);
+       $this->assertStringNotContainsString('front/config.php', $html, 'pas de lien sans droit de configuration');
+   }
+   public function testEntitySettingIsInheritedBoundedAndValidatedOnTheServer(): void {
+       $parent = $this->createTestEntity(0, 'PHPUnit Recuperation reglage parent');
+       $child = $this->createTestEntity($parent, 'PHPUnit Recuperation reglage enfant');
+
+       Config::upsertForEntity($parent, ['recovery_end_date_days' => 45]);
+       $this->assertSame(45, (int) Config::getForEntity($child)->fields['recovery_end_date_days'], 'hérité du parent');
+       $_SESSION['glpiactiveentities'] = [$child];
+       $_SESSION['glpiactive_entity'] = $child;
+       $this->assertSame(45, Recovery::defaultDays());
+
+       Config::upsertForEntity($child, ['recovery_end_date_days' => 12]);
+       $this->assertSame(12, Recovery::defaultDays(), 'réglage propre de l\'entité');
+
+       foreach (['0' => 1, '-5' => 1, '366' => 365, '99999' => 365, 'abc' => 1] as $posted => $stored) {
+           Config::upsertForEntity($child, ['recovery_end_date_days' => (string) $posted]);
+           $this->assertSame($stored, (int) Config::getForEntity($child)->fields['recovery_end_date_days'], (string) $posted);
+       }
+       Config::upsertForEntity($child, []);
+       $this->assertSame(RecoveryLogic::DEFAULT_DAYS, (int) Config::getForEntity($child)->fields['recovery_end_date_days'], 'valeur par défaut');
+   }
+
+   public function testCardsUseTheActiveEntitySettingOrTheLargestAmongActiveEntities(): void {
+       $this->scenario();
+       // La personne « fin proche » de A part dans 10 jours.
+       Config::upsertForEntity($this->entityA, ['manage_Computer' => 1, 'manage_Monitor' => 1, 'recovery_end_date_days' => 7]);
+       $this->assertSame(7, Recovery::defaultDays());
+       $this->assertSame(['people' => 3, 'items' => 4], Recovery::counts());
+       $this->assertSame(3, CardProvider::recoveryPeople()['number']);
+       $this->assertSame(4, CardProvider::recoveryItems()['number']);
+
+       Config::upsertForEntity($this->entityA, ['manage_Computer' => 1, 'manage_Monitor' => 1, 'recovery_end_date_days' => 15]);
+       $this->assertSame(4, CardProvider::recoveryPeople()['number']);
+
+       // A (7 jours) et B (60 jours) actives : le plus grand délai, pour ne cacher personne.
+       Config::upsertForEntity($this->entityA, ['manage_Computer' => 1, 'manage_Monitor' => 1, 'recovery_end_date_days' => 7]);
+       Config::upsertForEntity($this->entityB, ['manage_Computer' => 1, 'manage_Monitor' => 1, 'recovery_end_date_days' => 60]);
+       $_SESSION['glpiactiveentities'] = [$this->entityA, $this->entityB];
+       $_SESSION['glpiactiveentities_string'] = $this->entityA . "','" . $this->entityB;
+       $this->assertSame(60, Recovery::defaultDays());
+       $this->assertSame(4, CardProvider::recoveryPeople()['number'], 'fin proche de A comptée avec le délai de B');
+       $this->assertSame(6, CardProvider::recoveryItems()['number'], 'plus le PC de B');
+
+       // Sans les droits de la vue : rien, quel que soit le réglage.
+       $_SESSION['glpiactiveprofile']['user'] = 0;
+       $this->assertSame(0, CardProvider::recoveryPeople()['number']);
+   }
+
+   public function testConfigFormOffersTheSettingWithBoundsAndCsrfToken(): void {
+       $entityId = $this->createTestEntity(0, 'PHPUnit Recuperation formulaire');
+       Config::upsertForEntity($entityId, ['recovery_end_date_days' => 21]);
+
+       ob_start();
+       Config::showConfigForm($entityId);
+       $html = (string) ob_get_clean();
+
+       $this->assertMatchesRegularExpression(
+           '#<input type="number" min="1" max="365" name="recovery_end_date_days" id="recovery_end_date_days"[^>]*value="21">#',
+           $html
+       );
+       $this->assertMatchesRegularExpression('#<form [^>]*action="[^"]*/plugins/assetsign/front/config\.php"#', $html);
+       $this->assertStringContainsString('name="_glpi_csrf_token"', $html);
    }
 }

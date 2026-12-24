@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Matériel à récupérer : délai d'alerte réglable par entité** (#507). Configuration, onglet
+  Restitution : « Délai d'alerte avant la date de fin (jours) », de 1 à 365, 30 par défaut, hérité
+  des entités parentes comme les autres réglages. La page l'utilise par défaut ; les choix 7, 15,
+  30, 60 et 90 jours restent proposés pour consulter, sans rien enregistrer. Les cartes du tableau
+  de bord suivent le réglage de l'entité active, ou le plus grand délai des entités actives quand
+  plusieurs le sont, pour ne cacher aucune personne. Seul un profil qui peut modifier la
+  configuration du plugin change le réglage.
+
 - **Matériel à récupérer** (#507, ISO 27001 A.5.11, restitution des actifs) : nouvelle page
   Parc > AssetSign > Attributions > Matériel à récupérer. Elle liste le matériel géré par AssetSign,
   dans vos entités, encore attribué à un compte GLPI désactivé, supprimé, dont la date de fin est
