@@ -85,13 +85,13 @@ Staff arrivals and departures: on top of the AssetSign rights, the profile needs
 
 ## Screenshots
 
-**A handover record, technician side** - status, observations, visual condition report with damage markers, accessories handed over:
+**A handover record, technician side** - observations and visual condition report with damage markers:
 
-![Fiche de remise avec état des lieux visuel et accessoires](docs/screenshots/assetsign-fiche.png)
+![Handover record: observations and visual condition report](docs/screenshots/assetsign-fiche.png)
 
-**The signature page, recipient side** - PDF review, visual condition report, free-text remark, on-screen signature:
+**The signature page, recipient side** - PDF review, free-text remark, signature drawn or typed on screen:
 
-![Page de signature côté bénéficiaire](docs/screenshots/sign-page.png)
+![Signature page, recipient side](docs/screenshots/sign-page.png)
 
 All other screenshots (settings, dashboard, lists, tabs, dropdowns...) are in the [user guide](USER_GUIDE.md#screenshots).
 

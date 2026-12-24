@@ -53,6 +53,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Badge de traduction retiré des README** : le badge Weblate s'affichait cassé en tête de
   `README.md` et `README.en.md`. Il quitte la ligne des badges et la section des traductions, qui
   garde son lien texte vers Hosted Weblate.
+- **Captures d'écran du catalogue refaites** : sept nouvelles captures pour la fiche du plugin sur
+  la marketplace GLPI (`assetsign.xml`), sur des données entièrement fictives (« Démo SA ») :
+  page de signature, fiche de remise PDF signée, « Mes équipements et documents » en interface
+  simplifiée avec son entrée dans le bandeau, signature d'une charte informatique, inventaire
+  physique avec son rapport de rapprochement, renouvellement du parc et passeport du matériel.
+  Les captures du README (fiche de remise, page de signature) et le PDF du guide sont mis à jour.
+  Les nouvelles captures sont déclarées dans `assetsign.xml` par une seconde PR, une fois les
+  fichiers présents sur main (la CI vérifie que chaque URL du XML répond).
 
 ### Security
 
