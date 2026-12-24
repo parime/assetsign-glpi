@@ -8829,3 +8829,16 @@ msgstr "End date near"
 
 msgid "Compte introuvable."
 msgstr "Account not found."
+
+#, php-format
+msgid "Délai d'alerte réglé pour vos entités : %d jours. Les autres choix ci-dessus servent à consulter, sans rien enregistrer."
+msgstr "Alert time frame set for your entities: %d days. The other choices above are for viewing only and save nothing."
+
+msgid "Modifier dans la configuration"
+msgstr "Change in the configuration"
+
+msgid "Délai d'alerte avant la date de fin (jours)"
+msgstr "Alert time frame before the end date (days)"
+
+msgid "Matériel à récupérer et ses cartes du tableau de bord : un compte dont la date de fin arrive dans ce délai est signalé « Fin proche ». De 1 à 365 jours."
+msgstr "Equipment to recover and its dashboard cards: an account whose end date falls within this time frame is flagged \"End date near\". From 1 to 365 days."

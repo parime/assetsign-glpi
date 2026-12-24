@@ -52,11 +52,26 @@ final class RecoveryLogicTest extends TestCase
        $this->assertNull(RecoveryLogic::accountState(true, false, 'pas une date', 30, self::NOW));
    }
 
-   public function testDelayIsOneOfTheProposedChoices(): void {
-       $this->assertSame(RecoveryLogic::DEFAULT_DAYS, RecoveryLogic::normalizeDays(0));
-       $this->assertSame(RecoveryLogic::DEFAULT_DAYS, RecoveryLogic::normalizeDays(1000));
-       $this->assertSame(90, RecoveryLogic::normalizeDays(90));
+   public function testDelayIsOneOfTheProposedChoicesOrTheEntitySetting(): void {
+       $this->assertSame(RecoveryLogic::DEFAULT_DAYS, RecoveryLogic::normalizeDays(null));
+       $this->assertSame(45, RecoveryLogic::normalizeDays(null, 45), 'réglage de l\'entité par défaut');
+       $this->assertSame(45, RecoveryLogic::normalizeDays(1000, 45), 'choix inconnu : réglage');
+       $this->assertSame(90, RecoveryLogic::normalizeDays(90, 45), 'choix de consultation');
+       $this->assertSame(365, RecoveryLogic::normalizeDays(null, 5000), 'réglage ramené dans ses bornes');
        $this->assertSame(30, RecoveryLogic::DEFAULT_DAYS);
+   }
+
+   public function testSettingIsBoundedFromOneToThreeHundredSixtyFiveDays(): void {
+       $this->assertSame(1, RecoveryLogic::clampSettingDays(0));
+       $this->assertSame(1, RecoveryLogic::clampSettingDays(-20));
+       $this->assertSame(365, RecoveryLogic::clampSettingDays(366));
+       $this->assertSame(45, RecoveryLogic::clampSettingDays(45));
+   }
+
+   public function testChoicesIncludeTheEntitySetting(): void {
+       $this->assertSame([7, 15, 30, 45, 60, 90], RecoveryLogic::dayChoices(45));
+       $this->assertSame([7, 15, 30, 60, 90], RecoveryLogic::dayChoices(30));
+       $this->assertSame([7, 15, 30, 60, 90, 365], RecoveryLogic::dayChoices(9999));
    }
 
    public function testStateRankFollowsUrgency(): void {

@@ -263,5 +263,10 @@ expect "front/recovery.php : paramètres forgés"                200   "$(code "
 expect "front/departure.form.php : préparer le départ sans jeton CSRF" 403 "$(code -d "prepare=1&users_id=$(id inactif_A)" "$P/departure.form.php")"
 expect "front/departure.form.php : départ d'une personne de B à récupérer" $DENY_POST "$(post departure.form.php "prepare=1&users_id=$(id inactif_B)")"
 
+# Issue #507 : délai d'alerte du Matériel à récupérer (réglage par entité). Celui de B, modifié par le
+# technicien de A : refusé (instantané config_B vérifié par la CI) ; sans jeton CSRF : 403 pour tous.
+expect "front/config.php : délai d'alerte de B"                $DENY_W "$(post config.php "update=1&entities_id=$(id b)&recovery_end_date_days=5")"
+expect "front/config.php : délai d'alerte sans jeton CSRF"     403   "$(code -d "update=1&entities_id=$(id a)&recovery_end_date_days=5" "$P/config.php")"
+
 rm -f "$JAR"
 exit $FAIL

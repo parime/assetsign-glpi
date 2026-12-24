@@ -8943,3 +8943,16 @@ msgstr "Fin próximo"
 
 msgid "Compte introuvable."
 msgstr "Cuenta no encontrada."
+
+#, php-format
+msgid "Délai d'alerte réglé pour vos entités : %d jours. Les autres choix ci-dessus servent à consulter, sans rien enregistrer."
+msgstr "Plazo de alerta configurado para sus entidades: %d días. Las demás opciones de arriba sirven para consultar, sin guardar nada."
+
+msgid "Modifier dans la configuration"
+msgstr "Modificar en la configuración"
+
+msgid "Délai d'alerte avant la date de fin (jours)"
+msgstr "Plazo de alerta antes de la fecha de fin (días)"
+
+msgid "Matériel à récupérer et ses cartes du tableau de bord : un compte dont la date de fin arrive dans ce délai est signalé « Fin proche ». De 1 à 365 jours."
+msgstr "Material por recuperar y sus tarjetas del panel: una cuenta cuya fecha de fin llega dentro de este plazo se marca como «Fin próximo». De 1 a 365 días."

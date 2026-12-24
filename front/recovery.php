@@ -31,7 +31,10 @@ global $CFG_GLPI;
 Session::checkRight(Profile::RIGHT_ASSETSIGN, READ);
 Session::checkRight(User::$rightname, READ);
 
-$days = RecoveryLogic::normalizeDays((int) ($_GET['days'] ?? RecoveryLogic::DEFAULT_DAYS));
+// Délai du réglage de l'entité par défaut ; un autre choix de la page sert à la consultation,
+// rien n'est enregistré.
+$settingDays = Recovery::defaultDays();
+$days = RecoveryLogic::normalizeDays(isset($_GET['days']) ? (int) $_GET['days'] : null, $settingDays);
 $persons = Recovery::collect($days);
 $limit = max(1, (int) ($_SESSION['glpilist_limit'] ?? 15));
 $start = max(0, (int) ($_GET['start'] ?? 0));
@@ -49,7 +52,11 @@ TemplateRenderer::getInstance()->display('@assetsign/recovery_list.html.twig', [
    'start'       => $start,
    'limit'       => $limit,
    'days'        => $days,
-   'day_choices' => RecoveryLogic::DAY_CHOICES,
+   'day_choices' => RecoveryLogic::dayChoices($settingDays),
+   'setting_days' => $settingDays,
+   'config_url'   => \GlpiPlugin\Assetsign\Config::canUpdate()
+      ? $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/config.php'
+      : null,
    'self_url'    => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/recovery.php',
    'prepare_url' => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/departure.form.php',
 ]);
