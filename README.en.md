@@ -4,7 +4,7 @@
 
 <p align="center"><img src="docs/banner.png" alt="AssetSign : Signature, suivi, traçabilité" width="180"></p>
 
-<p align="center"><strong>Written proof of every equipment handover: no paper, no spreadsheet, no extra effort.</strong></p>
+<p align="center"><strong>Written proof of every equipment handover: no paper, no spreadsheet, no extra effort. And every device tracked from arrival to end of life.</strong></p>
 
 Created by **Vincent GUILLOTTE**.
 
@@ -49,7 +49,9 @@ The same mechanism also works in reverse: when equipment is **returned** (unassi
 - **Complete handover document, no re-typing**: monitors, docking stations, phones… already inventoried in GLPI are added to the handover with their model, serial number and inventory number; those connected to the computer (Connections tab) are suggested, or added automatically. On assignment, a window lets you complete and edit the form (with a preview), then send it now, later or not at all; a fully manual mode and an "ignore automatic inventory" option prevent any unwanted sending.
 - **CSR dashboard**: manufacturing footprint of the fleet, impact avoided through reuse, age and actual lifetime, end-of-life channels (donations, sales, destructions): only from data actually entered, with its coverage rate.
 - **Installs without breaking anything**: works immediately with your existing custom assets, respects native GLPI rights, no data duplicated beyond what the signature workflow genuinely requires.
-- **Interface in 5 languages** (French, English, Spanish, German, Italian), detected automatically from the recipient's account language.
+- **IT charter, physical inventory, renewal**: charter signing campaigns (a new signature is asked when it changes); room-by-room physical inventory, QR labels scanned with the browser camera and a report of found, missing, misplaced or unknown items; equipment reaching the end of its depreciation with a forecast budget per year, CSV export and a grouped change ticket.
+- **Self-service for every user**: "My equipment", "My documents to sign" and "My signed documents" (sheets, attestations, charters, departure summaries), with no particular right in GLPI.
+- **Interface in 8 languages** (French, English, Spanish, German, Italian, Polish, Portuguese, Russian), detected automatically from the recipient's account language.
 
 ## Installation
 
