@@ -16,6 +16,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   possession sur les incidents), et présente Inventaire Docker et FinOps en complément. Les
   phrases « Logiciel libre (GPL), auto-hébergé. Interface et e-mails en 8 langues. » et « ni
   abonnement » sont retirées : elles n'apprenaient rien.
+- **Badge de traduction retiré des README** : le badge Weblate s'affichait cassé en tête de
+  `README.md` et `README.en.md`. Il quitte la ligne des badges et la section des traductions, qui
+  garde son lien texte vers Hosted Weblate.
+
+### Security
+
+- **Contrôles de sécurité communs v1.15.5** (parime/glpi-plugin-security#80) : le badge Weblate
+  sort du jeu commun de badges du README et donne un avertissement s'il revient.
 
 ## [2.41.0] - 2026-12-24
 
