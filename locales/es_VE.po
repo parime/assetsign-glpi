@@ -7098,14 +7098,6 @@ msgid "Cette campagne est clôturée : elle ne reçoit plus de scan."
 msgstr "Esta campaña está cerrada: ya no acepta escaneos."
 
 #, php-format
-msgid ""
-"Plusieurs matériels correspondent à « %s » : scannez l'étiquette QR ou "
-"saisissez le numéro de série."
-msgstr ""
-"Varios equipos coinciden con «%s»: escanee la etiqueta QR o introduzca el "
-"número de serie."
-
-#, php-format
 msgid "« %s » est déjà scanné dans cette campagne."
 msgstr "«%s» ya está escaneado en esta campaña."
 
@@ -8470,3 +8462,22 @@ msgstr "Excluido con su estado padre: para elegir este subestado por separado, d
 
 msgid "inclus par le parent"
 msgstr "incluido por el padre"
+
+msgid "Une douchette (lecteur de codes-barres) peut scanner à la suite : chaque code validé par Entrée est enregistré et le champ reste prêt pour le suivant."
+msgstr "Un lector de códigos de barras puede escanear uno tras otro: cada código validado con Intro se guarda y el campo queda listo para el siguiente."
+
+msgid "En trop (doublon) : code porté par plusieurs matériels, dont aucun n'est attendu dans ce lieu. Quand l'un d'eux est attendu ici, il est marqué trouvé."
+msgstr "Sobrante (duplicado): código que llevan varios equipos, ninguno de ellos esperado en esta ubicación. Cuando uno de ellos se espera aquí, se marca como encontrado."
+
+msgid "En trop (doublon)"
+msgstr "Sobrante (duplicado)"
+
+#, php-format
+msgid "« %1$s » : %2$d matériels portent ce code, aucun n'est attendu dans ce lieu (en trop, doublon)."
+msgstr "«%1$s»: %2$d equipos llevan este código, ninguno se espera en esta ubicación (sobrante, duplicado)."
+
+#, php-format
+msgid "« %1$s » : %2$d matériel attendu dans ce lieu porte ce code (doublon), marqué trouvé."
+msgid_plural "« %1$s » : %2$d matériels attendus dans ce lieu portent ce code (doublon), marqués trouvés."
+msgstr[0] "«%1$s»: %2$d equipo esperado en esta ubicación lleva este código (duplicado), marcado como encontrado."
+msgstr[1] "«%1$s»: %2$d equipos esperados en esta ubicación llevan este código (duplicado), marcados como encontrados."
