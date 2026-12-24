@@ -39,6 +39,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Inventaire physique : scans par la caméra refusés** (#519) : sur GLPI 11 et 12, chaque envoi
   de la caméra recevait « L'action que vous avez réalisée n'est pas autorisée » (jeton CSRF attendu
   dans l'en-tête `X-Glpi-Csrf-Token` des requêtes AJAX). Le jeton y est désormais envoyé.
+- **Accès refusé sur l'arrivée ou le départ avec un profil non super-admin** (#522) : « Préparer
+  l'arrivée » et « Préparer le départ » exigeaient l'accès à l'entité **par défaut** de la personne,
+  souvent restée la racine (import LDAP, compte créé sans règle d'entité). Un technicien limité à
+  une entité fille, avec tous les droits AssetSign, obtenait donc un 403 alors que GLPI lui laissait
+  ouvrir la fiche de la personne. Le contrôle est désormais celui de GLPI (droit « Utilisateurs :
+  Lire », entités où la personne est habilitée) et le dossier est créé dans une entité de la
+  personne que le technicien voit. Une personne hors de son périmètre reste refusée, avec un message
+  qui nomme la cause. Droits minimaux documentés dans le README.
 
 ## [2.38.4] - 2026-12-23
 

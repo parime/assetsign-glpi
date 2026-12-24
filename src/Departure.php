@@ -94,7 +94,8 @@ class Departure extends Compat\Base\DepartureBase
       if ($usersId <= 0 || !$user->getFromDB($usersId)) {
          return null;
       }
-      $entitiesId = (int) ($user->fields['entities_id'] ?? 0);
+      // Issue #522 : entité de la personne visible du technicien (l'entité par défaut si possible).
+      $entitiesId = StaffEntity::forRecord($user);
       $items = self::findAssignedItems($usersId, $entitiesId);
 
       $departure = self::findOpenFor($usersId);

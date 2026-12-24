@@ -77,6 +77,8 @@ php bin/console plugin:activate assetsign
 
 **3. Accorder les droits** : après une installation fraîche, seuls les profils administrateurs ont accès (Super-Admin et tout profil qui a le droit « Configuration » de GLPI en modification, quel que soit son nom). Admin et Technician reçoivent automatiquement un droit d'usage courant (suffisant pour traiter les remises au quotidien). Pour un autre profil, ou ajuster ce qui est accordé par défaut : **Administration > Profils** > profil concerné > onglet **« Assetsign & signature »**.
 
+Arrivées et départs du personnel : en plus des droits AssetSign, le profil a besoin du droit GLPI **« Utilisateurs : Lire »** (comme le profil Technicien) et d'un accès à une entité où la personne est habilitée. Son entité par défaut peut rester la racine : le dossier est créé dans l'entité de la personne que le technicien voit. Aucun droit de configuration GLPI n'est nécessaire.
+
 **4. Configurer** : la page **Configuration > Plugins > AssetSign** (clic sur le nom du plugin) regroupe tous les réglages, un formulaire par onglet (aperçu PDF en direct) : adresse d'expédition, types de matériel gérés, déclencheurs (par affectation ou par État). La configuration est indépendante par entité, avec héritage automatique.
 
 📖 Le détail complet (schémas, captures d'écran, chaque réglage, script de mise à jour `update.sh`, pièges de cache Twig/OPcache) est dans **[INSTALLATION.md](INSTALLATION.md)**.

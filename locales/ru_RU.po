@@ -9858,3 +9858,9 @@ msgid_plural "« %1$s » : %2$d matériels attendus dans ce lieu portent ce code
 msgstr[0] "«%1$s»: %2$d устройство, ожидаемое в этом месте, носит этот код (дубликат), отмечено как найденное."
 msgstr[1] "«%1$s»: %2$d устройства, ожидаемые в этом месте, носят этот код (дубликат), отмечены как найденные."
 msgstr[2] "«%1$s»: %2$d устройств, ожидаемых в этом месте, носят этот код (дубликат), отмечены как найденные."
+
+msgid "Votre profil n'a pas le droit GLPI « Utilisateurs : Lire » (Administration > Profils > onglet Administration) : il est nécessaire pour préparer une arrivée ou un départ."
+msgstr "У вашего профиля нет права GLPI «Пользователи: Чтение» (Администрирование > Профили > вкладка Администрирование): оно необходимо для подготовки прихода или ухода сотрудника."
+
+msgid "Cette personne n'a de profil dans aucune entité de votre périmètre : demandez à un administrateur de l'habiliter dans votre entité, ou de vous donner accès à la sienne."
+msgstr "У этого человека нет профиля ни в одной организации вашей области: попросите администратора назначить его в вашу организацию или дать вам доступ к его организации."

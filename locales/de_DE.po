@@ -8577,3 +8577,9 @@ msgid "« %1$s » : %2$d matériel attendu dans ce lieu porte ce code (doublon),
 msgid_plural "« %1$s » : %2$d matériels attendus dans ce lieu portent ce code (doublon), marqués trouvés."
 msgstr[0] "„%1$s“: %2$d an diesem Standort erwartetes Gerät trägt diesen Code (Duplikat), als gefunden markiert."
 msgstr[1] "„%1$s“: %2$d an diesem Standort erwartete Geräte tragen diesen Code (Duplikat), als gefunden markiert."
+
+msgid "Votre profil n'a pas le droit GLPI « Utilisateurs : Lire » (Administration > Profils > onglet Administration) : il est nécessaire pour préparer une arrivée ou un départ."
+msgstr "Ihrem Profil fehlt das GLPI-Recht „Benutzer: Lesen“ (Verwaltung > Profile > Registerkarte Verwaltung): Es ist erforderlich, um einen Eintritt oder einen Austritt vorzubereiten."
+
+msgid "Cette personne n'a de profil dans aucune entité de votre périmètre : demandez à un administrateur de l'habiliter dans votre entité, ou de vous donner accès à la sienne."
+msgstr "Diese Person hat in keiner Entität Ihres Bereichs ein Profil: Bitten Sie einen Administrator, sie in Ihrer Entität zu berechtigen oder Ihnen Zugriff auf ihre Entität zu geben."
