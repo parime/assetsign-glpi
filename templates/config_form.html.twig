@@ -121,6 +121,19 @@
               <div class="form-text"><i class="ti ti-lock me-1"></i>{{ __('Seul un administrateur de GLPI (droit de modifier la configuration générale) peut changer ce réglage.', 'assetsign') }}</div>
             {% endif %}
           </div>
+          {# Issue #523 : intitulé de l'entrée du bandeau de l'interface simplifiée. Réglage global
+             (toutes les entités), comme la vérification des versions : administrateurs de GLPI. #}
+          <div class="mb-3" style="max-width: 900px;">
+            <label class="form-label" for="assetsign-helpdesk-menu-label"><i class="ti ti-devices me-1"></i>{{ __('Intitulé de l\'entrée dans l\'interface simplifiée', 'assetsign') }}</label>
+            {% if http_can_edit_private %}
+              <input type="text" name="helpdesk_menu_label" id="assetsign-helpdesk-menu-label" class="form-control" style="max-width: 30rem;"
+                     maxlength="{{ helpdesk_menu.max_length }}" value="{{ helpdesk_menu.custom }}" placeholder="{{ helpdesk_menu.default }}">
+              <div class="form-text">{{ __('Entrée du bandeau principal de l\'interface simplifiée (à côté de Tickets, Réservations et FAQ) qui mène à « Mon matériel et mes documents ». Laissez vide pour l\'intitulé par défaut, « %1$s », traduit dans la langue de chaque personne. Un intitulé saisi s\'affiche tel quel pour tout le monde, dans toutes les entités (%2$d caractères au plus).', 'assetsign')|format(helpdesk_menu.default, helpdesk_menu.max_length) }}</div>
+            {% else %}
+              <div class="form-control-plaintext py-0">{{ helpdesk_menu.label }}</div>
+              <div class="form-text"><i class="ti ti-lock me-1"></i>{{ __('Seul un administrateur de GLPI (droit de modifier la configuration générale) peut changer ce réglage.', 'assetsign') }}</div>
+            {% endif %}
+          </div>
           {# Issue #279 : export et import de cette configuration (page dediee, droits verifies la-bas). #}
           <div class="mb-3">
             <a href="{{ config('root_doc') }}/plugins/assetsign/front/configtransfer.php?entities_id={{ entity_id }}" class="btn btn-outline-secondary btn-sm">

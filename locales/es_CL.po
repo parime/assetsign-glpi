@@ -8877,3 +8877,13 @@ msgstr ""
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Puntos de control de mantenimiento"
+
+msgid "Mes équipements et documents"
+msgstr "Mis equipos y documentos"
+
+msgid "Intitulé de l'entrée dans l'interface simplifiée"
+msgstr "Nombre de la entrada en la interfaz simplificada"
+
+#, php-format
+msgid "Entrée du bandeau principal de l'interface simplifiée (à côté de Tickets, Réservations et FAQ) qui mène à « Mon matériel et mes documents ». Laissez vide pour l'intitulé par défaut, « %1$s », traduit dans la langue de chaque personne. Un intitulé saisi s'affiche tel quel pour tout le monde, dans toutes les entités (%2$d caractères au plus)."
+msgstr "Entrada de la barra de navegación principal de la interfaz simplificada (junto a Tickets, Reservas y FAQ) que lleva a «Mi material y mis documentos». Déjelo vacío para el nombre predeterminado, «%1$s», traducido al idioma de cada persona. Un nombre introducido se muestra tal cual a todos, en todas las entidades (%2$d caracteres como máximo)."

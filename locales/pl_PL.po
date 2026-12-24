@@ -8853,3 +8853,13 @@ msgstr ""
 "Ta osoba nie ma profilu w żadnej jednostce z Twojego zakresu: poproś "
 "administratora o nadanie jej uprawnień w Twojej jednostce lub o dostęp do "
 "jej jednostki."
+
+msgid "Mes équipements et documents"
+msgstr "Mój sprzęt i dokumenty"
+
+msgid "Intitulé de l'entrée dans l'interface simplifiée"
+msgstr "Nazwa pozycji w uproszczonym interfejsie"
+
+#, php-format
+msgid "Entrée du bandeau principal de l'interface simplifiée (à côté de Tickets, Réservations et FAQ) qui mène à « Mon matériel et mes documents ». Laissez vide pour l'intitulé par défaut, « %1$s », traduit dans la langue de chaque personne. Un intitulé saisi s'affiche tel quel pour tout le monde, dans toutes les entités (%2$d caractères au plus)."
+msgstr "Pozycja głównego paska nawigacji uproszczonego interfejsu (obok Zgłoszeń, Rezerwacji i FAQ) prowadząca do „Mój sprzęt i dokumenty”. Pozostaw puste, aby użyć nazwy domyślnej „%1$s”, tłumaczonej na język każdej osoby. Wpisana nazwa jest wyświetlana wszystkim bez zmian, we wszystkich jednostkach (maksymalnie %2$d znaków)."

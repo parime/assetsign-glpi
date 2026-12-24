@@ -419,6 +419,13 @@ class Config extends Compat\Base\ConfigBase
            // Issue #396 : encadre commun « Version du plugin » et son reglage global.
            'plugin_version'        => self::getPluginVersionStatus(),
            'version_check_enabled' => self::isVersionCheckEnabled(),
+           // Issue #523 : intitulé de l'entrée du bandeau de l'interface simplifiée (réglage global).
+           'helpdesk_menu'         => [
+               'custom'     => HelpdeskMenu::getCustomLabel(),
+               'default'    => HelpdeskMenu::getDefaultLabel(),
+               'label'      => HelpdeskMenu::getLabel(),
+               'max_length' => HelpdeskMenu::MAX_LENGTH,
+           ],
            // Gabarit par defaut de chaque type, edite directement dans l'onglet
            // correspondant plutot que sur l'ecran separe front/template.form.php
            // (cf. ROADMAP.md, "Rapprocher la gestion des gabarits de

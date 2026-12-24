@@ -19,8 +19,8 @@
  * "Mes documents a signer" (issue #150) : documents qui attendent la signature de l'utilisateur
  * connecte, quel que soit son profil ou ses droits sur le plugin - seuls SES documents sont
  * listes (cf. PendingSignatures). Point d'entree pour les utilisateurs sans adresse e-mail, qui
- * ne recoivent jamais le lien de signature : bandeau de la page d'accueil et menu de
- * l'interface simplifiee.
+ * ne recoivent jamais le lien de signature : bandeau de la page d'accueil et entree du bandeau
+ * principal de l'interface simplifiee (issue #523, HelpdeskMenu).
  *
  * POST "sign" : emet un lien de signature pour l'utilisateur connecte et redirige vers
  * front/sign.php, qui refait lui-meme tous les controles d'identite (SignController).
@@ -29,6 +29,7 @@
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Assetsign\Assetsign;
 use GlpiPlugin\Assetsign\Charter;
+use GlpiPlugin\Assetsign\HelpdeskMenu;
 use GlpiPlugin\Assetsign\MenuSection;
 use GlpiPlugin\Assetsign\MyEquipment;
 use GlpiPlugin\Assetsign\PendingSignatures;
@@ -133,7 +134,8 @@ if (isset($_GET['charter'])) {
 $title = __('Mon matériel et mes documents', 'assetsign');
 $isHelpdesk = Session::getCurrentInterface() === 'helpdesk';
 if ($isHelpdesk) {
-    Html::helpHeader($title);
+    // Issue #523 : secteur = clé de l'entrée du bandeau, pour la surligner.
+    Html::helpHeader($title, HelpdeskMenu::MENU_KEY);
 } else {
     // Issue #392 : interface standard, page rangée sous l'entrée du plugin (fil d'Ariane
     // « Parc > AssetSign »), comme les autres écrans d'usage.

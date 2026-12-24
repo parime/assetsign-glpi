@@ -62,6 +62,10 @@ if (isset($_POST['update'])) {
    if (isset($_POST['version_check']) && Session::haveRight('config', UPDATE)) {
        Config::setVersionCheckEnabled(!empty($_POST['version_check']));
    }
+    // Issue #523 : intitulé de l'entrée du bandeau de l'interface simplifiée, réglage global.
+   if (isset($_POST['helpdesk_menu_label']) && Session::haveRight('config', UPDATE)) {
+       \GlpiPlugin\Assetsign\HelpdeskMenu::setCustomLabel((string) $_POST['helpdesk_menu_label']);
+   }
     Session::addMessageAfterRedirect(__('Configuration enregistrée.', 'assetsign'));
     Html::back();
 }

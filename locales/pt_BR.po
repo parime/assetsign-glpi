@@ -8845,3 +8845,13 @@ msgid ""
 msgstr ""
 "Esta pessoa não tem perfil em nenhuma entidade do seu escopo: peça a um "
 "administrador que a habilite na sua entidade ou que lhe dê acesso à dela."
+
+msgid "Mes équipements et documents"
+msgstr "Meus equipamentos e documentos"
+
+msgid "Intitulé de l'entrée dans l'interface simplifiée"
+msgstr "Rótulo da entrada na interface simplificada"
+
+#, php-format
+msgid "Entrée du bandeau principal de l'interface simplifiée (à côté de Tickets, Réservations et FAQ) qui mène à « Mon matériel et mes documents ». Laissez vide pour l'intitulé par défaut, « %1$s », traduit dans la langue de chaque personne. Un intitulé saisi s'affiche tel quel pour tout le monde, dans toutes les entités (%2$d caractères au plus)."
+msgstr "Entrada da barra de navegação principal da interface simplificada (ao lado de Chamados, Reservas e FAQ) que leva a “Meus equipamentos e documentos”. Deixe vazio para o rótulo padrão, “%1$s”, traduzido para o idioma de cada pessoa. Um rótulo digitado é exibido como está para todos, em todas as entidades (no máximo %2$d caracteres)."
