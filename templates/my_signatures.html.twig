@@ -93,6 +93,19 @@
   </div>
   {# Issue #194 #}
   {{ include('@assetsign/_my_equipment.html.twig') }}
+  {# Issue #517 #}
+  <div id="assetsign-my-charters">
+  {{ include('@assetsign/_my_charters.html.twig', {
+    'charters': charters|default([]),
+    'charters_title': __('Mes chartes informatiques', 'assetsign'),
+    'charters_intro': __('Les chartes informatiques qui vous concernent. Cliquez sur le nom pour lire une charte ; quand une nouvelle révision paraît, elle est à signer de nouveau.', 'assetsign'),
+    'charters_empty': __('Aucune charte informatique ne vous concerne pour le moment.', 'assetsign'),
+    'download_url': action,
+    'show_actions': true,
+    'action': action,
+    'csrf_token': csrf_token,
+  }, with_context = false) }}
+  </div>
   {# Issue #494 #}
   {{ include('@assetsign/_signed_documents.html.twig', {
     'documents': signed_documents|default([]),

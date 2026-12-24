@@ -114,6 +114,8 @@ if (($argv[1] ?? '') === 'xss') {
         'comment' => $canary,
     ]);
     $set('campaigns', ['name' => $canary], ['id' => $ids['campaign_A']]);
+    // Issue #517 : nom, revision et texte d'une charte.
+    $set('charters', ['name' => $canary, 'revision' => $canary, 'content' => $canary], ['id' => $ids['charter_A']]);
     // Issue #368 : campagne d'inventaire physique (nom, commentaire, code scanne inconnu).
     $set('physicalinventories', ['name' => $canary, 'comment' => $canary], ['id' => $ids['physicalinventory_A']]);
     $DB->insert('glpi_plugin_assetsign_physicalinventoryscans', [
@@ -190,6 +192,9 @@ if (($argv[1] ?? '') === 'snapshot') {
     $snapshot['physicalinventoryscans_B'] = countElementsInTable('glpi_plugin_assetsign_physicalinventoryscans', [
         'physicalinventories_id' => array_merge([0], array_column(iterator_to_array($DB->request(['SELECT' => ['id'], 'FROM' => 'glpi_plugin_assetsign_physicalinventories', 'WHERE' => ['entities_id' => $b]])), 'id')),
     ]);
+    // Issue #517 : chartes et attestations de l'entite B (aucune modification, aucune signature).
+    $snapshot['charters_B'] = hash('sha256', (string) json_encode(iterator_to_array($DB->request(['FROM' => 'glpi_plugin_assetsign_charters', 'WHERE' => ['entities_id' => $b]]))));
+    $snapshot['attestations_B'] = countElementsInTable('glpi_plugin_assetsign_attestations', ['entities_id' => $b]);
     $snapshot['config_B'] = hash('sha256', (string) json_encode(iterator_to_array($DB->request(['FROM' => 'glpi_plugin_assetsign_configs', 'WHERE' => ['entities_id' => $b]]))));
     // Issue #456 : entite des tickets de signalement de A, que le technicien de A tente de regler
     // sur B (refuse : B n'est pas dans ses entites).
@@ -308,6 +313,11 @@ foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
     ]);
     $ids['campaign_' . $suffix] = $insert('glpi_plugin_assetsign_campaigns', [
         'entities_id' => $entity, 'name' => 'Campagne securite ' . $suffix,
+    ]);
+    // Issue #517 : charte informatique propre a l'entite (sans les sous-entites).
+    $ids['charter_' . $suffix] = $insert('glpi_plugin_assetsign_charters', [
+        'entities_id' => $entity, 'is_recursive' => 0, 'is_active' => 1, 'name' => 'Charte securite ' . $suffix,
+        'content' => '<p>Charte securite ' . $suffix . '</p>', 'revision' => '1', 'revision_date' => date('Y-m-d'),
     ]);
     // Issue #368 : campagne d'inventaire physique (lieu de l'entite), PC de l'entite scanne.
     $location = new Location();

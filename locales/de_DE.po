@@ -7173,6 +7173,14 @@ msgid "Cette campagne est clôturée : elle ne reçoit plus de scan."
 msgstr "Diese Kampagne ist abgeschlossen: Sie nimmt keine Scans mehr an."
 
 #, php-format
+msgid ""
+"Plusieurs matériels correspondent à « %s » : scannez l'étiquette QR ou "
+"saisissez le numéro de série."
+msgstr ""
+"Mehrere Geräte passen zu „%s“: Scannen Sie das QR-Etikett oder geben Sie die "
+"Seriennummer ein."
+
+#, php-format
 msgid "« %s » est déjà scanné dans cette campagne."
 msgstr "„%s“ wurde in dieser Kampagne bereits gescannt."
 
@@ -8457,6 +8465,489 @@ msgstr ""
 msgid "« Signaler un problème » dans « Mon matériel »"
 msgstr "„Problem melden“ in „Meine Ausstattung“"
 
+msgid "Récapitulatif de départ"
+msgstr "Austrittsübersicht"
+
+msgid "Mes documents signés"
+msgstr "Meine unterschriebenen Dokumente"
+
+msgid ""
+"Tous les documents que vous avez signés, y compris pour du matériel que vous "
+"avez rendu. Cliquez sur « PDF » pour ouvrir le document."
+msgstr ""
+"Alle Dokumente, die Sie unterschrieben haben, auch für zurückgegebene "
+"Geräte. Klicken Sie auf „PDF“, um das Dokument zu öffnen."
+
+msgid "Vous n'avez encore signé aucun document."
+msgstr "Sie haben noch kein Dokument unterschrieben."
+
+msgid "Concerne"
+msgstr "Betrifft"
+
+msgid "Documents signés"
+msgstr "Unterschriebene Dokumente"
+
+msgid ""
+"Documents signés par cette personne : feuilles, attestations, chartes et "
+"récapitulatifs de départ."
+msgstr ""
+"Von dieser Person unterschriebene Dokumente: Formulare, Bestätigungen, "
+"Richtlinien und Austrittsübersichten."
+
+msgid "Cette personne n'a encore signé aucun document."
+msgstr "Diese Person hat noch kein Dokument unterschrieben."
+
+msgid "États d'un matériel retiré (exclu du renouvellement)"
+msgstr "Status eines ausgemusterten Geräts (von der Erneuerung ausgenommen)"
+
+msgid ""
+"Cochez les États qui signifient que le matériel n'est plus dans le parc : "
+"perdu, volé, recyclé, donné... Les États qui déclenchent un don, une vente, "
+"une destruction ou la réforme (autres onglets) sont aussi exclus."
+msgstr ""
+"Kreuzen Sie die Status an, die bedeuten, dass das Gerät nicht mehr im "
+"Bestand ist: verloren, gestohlen, recycelt, gespendet... Status, die eine "
+"Spende, einen Verkauf, eine Vernichtung oder die Ausmusterung auslösen "
+"(andere Registerkarten), werden ebenfalls ausgenommen."
+
+msgid ""
+"Aucun État n'existe encore dans GLPI (Configuration > Listes déroulantes > "
+"États)."
+msgstr ""
+"In GLPI gibt es noch keinen Status (Einrichtung > Auswahllisten > Status)."
+
+msgid "Position du symbole"
+msgstr "Position des Symbols"
+
+msgid "Après le montant (1 200 €)"
+msgstr "Nach dem Betrag (1.200 €)"
+
+msgid "Avant le montant ($ 1,200)"
+msgstr "Vor dem Betrag ($ 1.200)"
+
+msgid ""
+"Utilisés pour les montants du renouvellement du parc et le prix des fiches "
+"de vente (ex. : €, $, CHF). Les nombres suivent le format choisi dans vos "
+"préférences GLPI."
+msgstr ""
+"Verwendet für die Beträge der Bestandserneuerung und den Preis auf "
+"Verkaufsformularen (z. B. €, $, CHF). Zahlen folgen dem in Ihren GLPI-"
+"Einstellungen gewählten Format."
+
+msgid "Devise du prix : onglet Général, section Renouvellement du parc."
+msgstr ""
+"Währung des Preises: Registerkarte Allgemein, Abschnitt Erneuerung des "
+"Bestands."
+
+msgid ""
+"Durée par défaut, matériels retirés, devise et changement mensuel : "
+"Configuration"
+msgstr ""
+"Standarddauer, ausgemusterte Geräte, Währung und monatliche Änderung: "
+"Konfiguration"
+
+msgid ""
+"Hors liste : les matériels à la corbeille, les gabarits et ceux dont l'État "
+"signifie qu'ils sont retirés (États choisis dans la Configuration)."
+msgstr ""
+"Nicht aufgeführt: Geräte im Papierkorb, Vorlagen und Geräte, deren Status "
+"bedeutet, dass sie ausgemustert sind (in der Konfiguration gewählte Status)."
+
+msgid ""
+"Hors liste : les matériels à la corbeille et les gabarits. Pour écarter "
+"aussi les matériels perdus, volés, recyclés ou donnés, choisissez leurs "
+"États dans la Configuration."
+msgstr ""
+"Nicht aufgeführt: Geräte im Papierkorb und Vorlagen. Um auch verlorene, "
+"gestohlene, recycelte oder gespendete Geräte auszunehmen, wählen Sie deren "
+"Status in der Konfiguration."
+
+msgid ""
+"Déjà exclu par l'onglet Sortie du parc (don, vente, destruction ou réforme)"
+msgstr ""
+"Bereits über die Registerkarte Ausscheiden aus dem Bestand ausgenommen "
+"(Spende, Verkauf, Vernichtung oder Ausmusterung)"
+
+msgid "déjà exclu"
+msgstr "bereits ausgenommen"
+
+msgid "Un État parent exclut aussi tous ses sous-États."
+msgstr "Ein übergeordneter Status schließt auch alle seine Unterstatus aus."
+
+msgid ""
+"Exclu avec son État parent : pour choisir ce sous-État séparément, n'excluez "
+"plus le parent"
+msgstr ""
+"Mit dem übergeordneten Status ausgenommen: Um diesen Unterstatus einzeln zu "
+"wählen, nehmen Sie den übergeordneten Status nicht mehr aus"
+
+msgid "inclus par le parent"
+msgstr "durch übergeordneten Status"
+
+msgid "%1$s, révision %2$s"
+msgstr "%1$s, Revision %2$s"
+
+msgid "%1$s, révision %2$s (signature à la demande)"
+msgstr "%1$s, Revision %2$s (Unterschrift auf Anfrage)"
+
+msgid ""
+"%d personne(s) ont signé une révision précédente : lancez une campagne "
+"depuis la page des campagnes pour leur faire signer celle-ci."
+msgstr ""
+"%d Person(en) haben eine frühere Revision unterschrieben: Starten Sie auf "
+"der Seite der Kampagnen eine Kampagne, damit sie diese unterschreiben."
+
+msgid "Active"
+msgstr "Aktiv"
+
+msgid "Ajouter une charte"
+msgstr "Richtlinie hinzufügen"
+
+msgid "Article de la base de connaissances"
+msgstr "Artikel der Wissensdatenbank"
+
+msgid "Aucune charte informatique ne concerne cette personne."
+msgstr "Für diese Person gilt keine IT-Nutzungsrichtlinie."
+
+msgid "Aucune charte informatique ne vous concerne pour le moment."
+msgstr "Derzeit gilt für Sie keine IT-Nutzungsrichtlinie."
+
+msgid "Aucune charte pour cette entité"
+msgstr "Keine Richtlinie für diese Entität"
+
+msgid ""
+"Cette charte a déjà été diffusée : désactivez-la plutôt que de la supprimer, "
+"ses signatures restent des preuves."
+msgstr ""
+"Diese Richtlinie wurde bereits verteilt: Deaktivieren Sie sie, statt sie zu "
+"löschen; ihre Unterschriften bleiben Nachweise."
+
+msgid ""
+"Cette charte est un article ou un document de GLPI que votre compte ne peut "
+"pas ouvrir : vous ne pouvez pas la signer pour le moment. Contactez le "
+"service informatique."
+msgstr ""
+"Diese Richtlinie ist ein GLPI-Artikel oder -Dokument, das Ihr Konto nicht "
+"öffnen kann: Sie können sie derzeit nicht unterschreiben. Wenden Sie sich an "
+"die IT-Abteilung."
+
+msgid "Cette charte n'est pas active ou ne concerne pas cette entité."
+msgstr "Diese Richtlinie ist nicht aktiv oder gilt nicht für diese Entität."
+
+msgid "Cette charte n'est pas disponible à la signature."
+msgstr "Diese Richtlinie steht nicht zur Unterschrift bereit."
+
+msgid ""
+"Chaque charte (responsabilité du matériel, usage de l'IA, "
+"confidentialité...) a sa révision et ses signatures. Une nouvelle révision "
+"demande une nouvelle signature ; les personnes retrouvent leurs chartes dans "
+"« Mon matériel et mes documents »."
+msgstr ""
+"Jede Richtlinie (Verantwortung für Geräte, KI-Nutzung, Vertraulichkeit...) "
+"hat ihre Revision und ihre Unterschriften. Eine neue Revision erfordert eine "
+"neue Unterschrift; die Personen finden ihre Richtlinien unter „Meine Geräte "
+"und Dokumente“."
+
+msgid ""
+"Chaque nouvelle révision, ou modification du texte, crée une nouvelle "
+"version. Les fiches et les campagnes déjà signées gardent la version en "
+"vigueur au moment de la signature."
+msgstr ""
+"Jede neue Revision oder Textänderung erzeugt eine neue Version. Bereits "
+"unterschriebene Formulare und Kampagnen behalten die zum Zeitpunkt der "
+"Unterschrift gültige Version."
+
+msgid ""
+"Chaque personne du périmètre signe la charte choisie, dans sa révision en "
+"vigueur (texte figé au lancement). À la date limite, un ticket liste les "
+"personnes qui ne l'ont pas signée."
+msgstr ""
+"Jede Person im Geltungsbereich unterschreibt die gewählte Richtlinie in "
+"ihrer gültigen Revision (Text beim Start eingefroren). Zum Stichtag listet "
+"ein Ticket die Personen auf, die sie nicht unterschrieben haben."
+
+msgid "Charte : %1$s, révision %2$s"
+msgstr "Richtlinie: %1$s, Revision %2$s"
+
+msgid ""
+"Charte d'avant les chartes multiples : texte de la charte du gabarit "
+"d'attribution par défaut de chaque entité, suivi du lien vers la charte "
+"complète de la rubrique Chartes informatiques."
+msgstr ""
+"Richtlinie aus der Zeit vor mehreren Richtlinien: Richtlinientext der "
+"Standardvorlage für die Übergabe jeder Entität, gefolgt vom Link zur "
+"vollständigen Richtlinie aus dem Bereich IT-Nutzungsrichtlinien."
+
+msgid "Charte du gabarit d'attribution par défaut (historique)"
+msgstr "Richtlinie der Standardvorlage für die Übergabe (bisherige)"
+
+msgid "Chartes informatiques"
+msgstr "IT-Nutzungsrichtlinien"
+
+msgid ""
+"Chartes informatiques qui concernent cette personne et révision qu'elle a "
+"signée."
+msgstr ""
+"IT-Nutzungsrichtlinien, die für diese Person gelten, und die von ihr "
+"unterschriebene Revision."
+
+msgid ""
+"Choisissez d'où vient le texte. Quand la charte change, indiquez une "
+"nouvelle révision : chacun devra la signer de nouveau, les signatures "
+"précédentes restent dans l'historique."
+msgstr ""
+"Wählen Sie, woher der Text stammt. Wenn sich die Richtlinie ändert, geben "
+"Sie eine neue Revision an: Alle müssen sie erneut unterschreiben, frühere "
+"Unterschriften bleiben im Verlauf."
+
+msgid "Choisissez l'article de la base de connaissances de la charte."
+msgstr "Wählen Sie den Artikel der Wissensdatenbank für die Richtlinie."
+
+msgid "Choisissez le document GLPI de la charte."
+msgstr "Wählen Sie das GLPI-Dokument der Richtlinie."
+
+msgid "Concerne aussi les sous-entités"
+msgstr "Gilt auch für Unterentitäten"
+
+msgid "Contenu"
+msgstr "Inhalt"
+
+msgid "Contenu de la charte"
+msgstr "Inhalt der Richtlinie"
+
+msgid "Contenu non accessible avec ce compte"
+msgstr "Inhalt mit diesem Konto nicht zugänglich"
+
+msgid "Document %1$s (fichier %2$s, empreinte SHA-1 %3$s)"
+msgstr "Dokument %1$s (Datei %2$s, SHA-1-Fingerabdruck %3$s)"
+
+msgid "Document GLPI"
+msgstr "GLPI-Dokument"
+
+msgid "Donnez un nom à la charte."
+msgstr "Geben Sie der Richtlinie einen Namen."
+
+msgid "En attente de signature"
+msgstr "Wartet auf Unterschrift"
+
+msgid "Historique des révisions et des signatures"
+msgstr "Verlauf der Revisionen und Unterschriften"
+
+msgid "Inactive"
+msgstr "Inaktiv"
+
+msgid ""
+"La charte « %s » n'a pas de contenu : complétez-la dans la Configuration, "
+"onglet Chartes informatiques."
+msgstr ""
+"Die Richtlinie „%s“ hat keinen Inhalt: Ergänzen Sie sie in der "
+"Konfiguration, Reiter IT-Nutzungsrichtlinien."
+
+msgid ""
+"Le contenu a changé depuis la diffusion de cette révision : indiquez une "
+"nouvelle révision pour que le changement soit clair pour les signataires."
+msgstr ""
+"Der Inhalt hat sich seit der Verteilung dieser Revision geändert: Geben Sie "
+"eine neue Revision an, damit die Änderung für die Unterzeichnenden klar ist."
+
+msgid ""
+"Le contenu de cette charte vient d'un article ou d'un document de GLPI que "
+"vous n'avez pas le droit de lire : il n'est pas affiché."
+msgstr ""
+"Der Inhalt dieser Richtlinie stammt aus einem GLPI-Artikel oder -Dokument, "
+"das Sie nicht lesen dürfen: Er wird nicht angezeigt."
+
+msgid ""
+"Le document reste dans GLPI et ses droits s'appliquent : par exemple, "
+"joignez-le à un article de la FAQ pour que tout le monde puisse l'ouvrir. "
+"Une personne qui ne peut pas l'ouvrir ne peut pas signer."
+msgstr ""
+"Das Dokument bleibt in GLPI und seine Rechte gelten: Hängen Sie es zum "
+"Beispiel an einen FAQ-Artikel an, damit alle es öffnen können. Wer es nicht "
+"öffnen kann, kann nicht unterschreiben."
+
+msgid ""
+"Le texte reste dans la base de connaissances : rien n'est recopié. Chaque "
+"personne doit pouvoir lire l'article dans GLPI (cibles de l'article ; en "
+"interface simplifiée, seuls les articles de la FAQ sont visibles), sinon "
+"elle ne peut pas signer et la page le lui explique."
+msgstr ""
+"Der Text bleibt in der Wissensdatenbank: Nichts wird kopiert. Jede Person "
+"muss den Artikel in GLPI lesen können (Ziele des Artikels; in der "
+"vereinfachten Oberfläche sind nur FAQ-Artikel sichtbar), sonst kann sie "
+"nicht unterschreiben und die Seite erklärt es ihr."
+
+msgid ""
+"Les chartes informatiques qui vous concernent. Cliquez sur le nom pour lire "
+"une charte ; quand une nouvelle révision paraît, elle est à signer de "
+"nouveau."
+msgstr ""
+"Die IT-Nutzungsrichtlinien, die für Sie gelten. Klicken Sie auf den Namen, "
+"um eine Richtlinie zu lesen; erscheint eine neue Revision, ist sie erneut zu "
+"unterschreiben."
+
+msgid "Mes chartes informatiques"
+msgstr "Meine IT-Nutzungsrichtlinien"
+
+msgid "Nom de la charte"
+msgstr "Name der Richtlinie"
+
+msgid "Nouvelle charte informatique"
+msgstr "Neue IT-Nutzungsrichtlinie"
+
+msgid "Nouvelle révision à signer"
+msgstr "Neue Revision zu unterschreiben"
+
+msgid "Ouvrir la charte dans GLPI"
+msgstr "Richtlinie in GLPI öffnen"
+
+msgid "Proposée à la signature"
+msgstr "Zur Unterschrift angeboten"
+
+msgid ""
+"Quand une charte change de révision ou de texte, une campagne est lancée "
+"pour les seules personnes qui ont signé une version précédente. Sinon, elle "
+"est proposée sur la page des campagnes."
+msgstr ""
+"Wenn sich Revision oder Text einer Richtlinie ändern, wird nur für die "
+"Personen eine Kampagne gestartet, die eine frühere Version unterschrieben "
+"haben. Andernfalls wird sie auf der Seite der Kampagnen vorgeschlagen."
+
+msgid "Retour à la configuration"
+msgstr "Zurück zur Konfiguration"
+
+msgid "Révision %1$s signée le %2$s"
+msgstr "Revision %1$s unterschrieben am %2$s"
+
+msgid "Révision %1$s, diffusée le %2$s"
+msgstr "Revision %1$s, verteilt am %2$s"
+
+msgid "Révision en vigueur"
+msgstr "Gültige Revision"
+
+msgid "Sans contenu"
+msgstr "Ohne Inhalt"
+
+msgid "Signataires de la révision"
+msgstr "Unterzeichnende der Revision"
+
+msgid "Signature et renouvellement"
+msgstr "Unterschrift und Erneuerung"
+
+msgid "Signature à la demande"
+msgstr "Unterschrift auf Anfrage"
+
+msgid "Signée"
+msgstr "Unterschrieben"
+
+msgid "Supprimer définitivement cette charte ?"
+msgstr "Diese Richtlinie endgültig löschen?"
+
+msgid "Texte de la charte"
+msgstr "Text der Richtlinie"
+
+msgid "Texte saisi ici"
+msgstr "Hier eingegebener Text"
+
+msgid ""
+"Une charte informatique que les personnes de l'entité signent : son nom, sa "
+"révision et son contenu."
+msgstr ""
+"Eine IT-Nutzungsrichtlinie, die die Personen der Entität unterschreiben: ihr "
+"Name, ihre Revision und ihr Inhalt."
+
+msgid "Usage de l'intelligence artificielle"
+msgstr "Nutzung künstlicher Intelligenz"
+
+msgid "Vous avez déjà signé cette révision de la charte."
+msgstr "Sie haben diese Revision der Richtlinie bereits unterschrieben."
+
+msgid ""
+"Vous n'avez pas accès au contenu de cette charte : contactez le service "
+"informatique."
+msgstr ""
+"Sie haben keinen Zugriff auf den Inhalt dieser Richtlinie: Wenden Sie sich "
+"an die IT-Abteilung."
+
+msgid "et sous-entités"
+msgstr "und Unterentitäten"
+
+msgid "révision %s"
+msgstr "Revision %s"
+
+msgid ""
+"À chaque période, une campagne est lancée pour chaque charte active de cette "
+"entité et de ses sous-entités (tâche planifiée assetsignCampaigns), avec les "
+"relances habituelles. À la date limite, un ticket liste les personnes qui ne "
+"l'ont pas signée ; aucun compte n'est bloqué."
+msgstr ""
+"In jedem Zeitraum wird für jede aktive Richtlinie dieser Entität und ihrer "
+"Unterentitäten eine Kampagne gestartet (geplante Aufgabe "
+"assetsignCampaigns), mit den üblichen Erinnerungen. Zum Stichtag listet ein "
+"Ticket die Personen auf, die sie nicht unterschrieben haben; kein Konto wird "
+"gesperrt."
+
+msgid "À signer"
+msgstr "Zu unterschreiben"
+
+msgid ""
+"Une douchette (lecteur de codes-barres) peut scanner à la suite : chaque "
+"code validé par Entrée est enregistré et le champ reste prêt pour le suivant."
+msgstr ""
+"Ein Barcode-Scanner kann nacheinander scannen: Jeder mit der Eingabetaste "
+"bestätigte Code wird gespeichert und das Feld ist bereit für den nächsten."
+
+msgid ""
+"En trop (doublon) : code porté par plusieurs matériels, dont aucun n'est "
+"attendu dans ce lieu. Quand l'un d'eux est attendu ici, il est marqué trouvé."
+msgstr ""
+"Überzählig (Duplikat): Code, den mehrere Geräte tragen, von denen keines an "
+"diesem Standort erwartet wird. Wird eines davon hier erwartet, wird es als "
+"gefunden markiert."
+
+msgid "En trop (doublon)"
+msgstr "Überzählig (Duplikat)"
+
+#, php-format
+msgid ""
+"« %1$s » : %2$d matériels portent ce code, aucun n'est attendu dans ce lieu "
+"(en trop, doublon)."
+msgstr ""
+"„%1$s“: %2$d Geräte tragen diesen Code, keines wird an diesem Standort "
+"erwartet (überzählig, Duplikat)."
+
+#, php-format
+msgid ""
+"« %1$s » : %2$d matériel attendu dans ce lieu porte ce code (doublon), "
+"marqué trouvé."
+msgid_plural ""
+"« %1$s » : %2$d matériels attendus dans ce lieu portent ce code (doublon), "
+"marqués trouvés."
+msgstr[0] ""
+"„%1$s“: %2$d an diesem Standort erwartetes Gerät trägt diesen Code "
+"(Duplikat), als gefunden markiert."
+msgstr[1] ""
+"„%1$s“: %2$d an diesem Standort erwartete Geräte tragen diesen Code "
+"(Duplikat), als gefunden markiert."
+
+msgid ""
+"Votre profil n'a pas le droit GLPI « Utilisateurs : Lire » (Administration > "
+"Profils > onglet Administration) : il est nécessaire pour préparer une "
+"arrivée ou un départ."
+msgstr ""
+"Ihrem Profil fehlt das GLPI-Recht „Benutzer: Lesen“ (Verwaltung > Profile > "
+"Registerkarte Verwaltung): Es ist erforderlich, um einen Eintritt oder einen "
+"Austritt vorzubereiten."
+
+msgid ""
+"Cette personne n'a de profil dans aucune entité de votre périmètre : "
+"demandez à un administrateur de l'habiliter dans votre entité, ou de vous "
+"donner accès à la sienne."
+msgstr ""
+"Diese Person hat in keiner Entität Ihres Bereichs ein Profil: Bitten Sie "
+"einen Administrator, sie in Ihrer Entität zu berechtigen oder Ihnen Zugriff "
+"auf ihre Entität zu geben."
+
 #~ msgid "Configuration assetsign & signature"
 #~ msgstr "Konfiguration Übergabe & Unterschrift"
 
@@ -8486,100 +8977,3 @@ msgstr "„Problem melden“ in „Meine Ausstattung“"
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Wartungsprüfpunkte"
-
-msgid "Récapitulatif de départ"
-msgstr "Austrittsübersicht"
-
-msgid "Mes documents signés"
-msgstr "Meine unterschriebenen Dokumente"
-
-msgid "Tous les documents que vous avez signés, y compris pour du matériel que vous avez rendu. Cliquez sur « PDF » pour ouvrir le document."
-msgstr "Alle Dokumente, die Sie unterschrieben haben, auch für zurückgegebene Geräte. Klicken Sie auf „PDF“, um das Dokument zu öffnen."
-
-msgid "Vous n'avez encore signé aucun document."
-msgstr "Sie haben noch kein Dokument unterschrieben."
-
-msgid "Concerne"
-msgstr "Betrifft"
-
-msgid "Documents signés"
-msgstr "Unterschriebene Dokumente"
-
-msgid "Documents signés par cette personne : feuilles, attestations, chartes et récapitulatifs de départ."
-msgstr "Von dieser Person unterschriebene Dokumente: Formulare, Bestätigungen, Richtlinien und Austrittsübersichten."
-
-msgid "Cette personne n'a encore signé aucun document."
-msgstr "Diese Person hat noch kein Dokument unterschrieben."
-
-msgid "États d'un matériel retiré (exclu du renouvellement)"
-msgstr "Status eines ausgemusterten Geräts (von der Erneuerung ausgenommen)"
-
-msgid "Cochez les États qui signifient que le matériel n'est plus dans le parc : perdu, volé, recyclé, donné... Les États qui déclenchent un don, une vente, une destruction ou la réforme (autres onglets) sont aussi exclus."
-msgstr "Kreuzen Sie die Status an, die bedeuten, dass das Gerät nicht mehr im Bestand ist: verloren, gestohlen, recycelt, gespendet... Status, die eine Spende, einen Verkauf, eine Vernichtung oder die Ausmusterung auslösen (andere Registerkarten), werden ebenfalls ausgenommen."
-
-msgid "Aucun État n'existe encore dans GLPI (Configuration > Listes déroulantes > États)."
-msgstr "In GLPI gibt es noch keinen Status (Einrichtung > Auswahllisten > Status)."
-
-msgid "Position du symbole"
-msgstr "Position des Symbols"
-
-msgid "Après le montant (1 200 €)"
-msgstr "Nach dem Betrag (1.200 €)"
-
-msgid "Avant le montant ($ 1,200)"
-msgstr "Vor dem Betrag ($ 1.200)"
-
-msgid "Utilisés pour les montants du renouvellement du parc et le prix des fiches de vente (ex. : €, $, CHF). Les nombres suivent le format choisi dans vos préférences GLPI."
-msgstr "Verwendet für die Beträge der Bestandserneuerung und den Preis auf Verkaufsformularen (z. B. €, $, CHF). Zahlen folgen dem in Ihren GLPI-Einstellungen gewählten Format."
-
-msgid "Devise du prix : onglet Général, section Renouvellement du parc."
-msgstr "Währung des Preises: Registerkarte Allgemein, Abschnitt Erneuerung des Bestands."
-
-msgid "Durée par défaut, matériels retirés, devise et changement mensuel : Configuration"
-msgstr "Standarddauer, ausgemusterte Geräte, Währung und monatliche Änderung: Konfiguration"
-
-msgid "Hors liste : les matériels à la corbeille, les gabarits et ceux dont l'État signifie qu'ils sont retirés (États choisis dans la Configuration)."
-msgstr "Nicht aufgeführt: Geräte im Papierkorb, Vorlagen und Geräte, deren Status bedeutet, dass sie ausgemustert sind (in der Konfiguration gewählte Status)."
-
-msgid "Hors liste : les matériels à la corbeille et les gabarits. Pour écarter aussi les matériels perdus, volés, recyclés ou donnés, choisissez leurs États dans la Configuration."
-msgstr "Nicht aufgeführt: Geräte im Papierkorb und Vorlagen. Um auch verlorene, gestohlene, recycelte oder gespendete Geräte auszunehmen, wählen Sie deren Status in der Konfiguration."
-
-msgid "Déjà exclu par l'onglet Sortie du parc (don, vente, destruction ou réforme)"
-msgstr "Bereits über die Registerkarte Ausscheiden aus dem Bestand ausgenommen (Spende, Verkauf, Vernichtung oder Ausmusterung)"
-
-msgid "déjà exclu"
-msgstr "bereits ausgenommen"
-
-msgid "Un État parent exclut aussi tous ses sous-États."
-msgstr "Ein übergeordneter Status schließt auch alle seine Unterstatus aus."
-
-msgid "Exclu avec son État parent : pour choisir ce sous-État séparément, n'excluez plus le parent"
-msgstr "Mit dem übergeordneten Status ausgenommen: Um diesen Unterstatus einzeln zu wählen, nehmen Sie den übergeordneten Status nicht mehr aus"
-
-msgid "inclus par le parent"
-msgstr "durch übergeordneten Status"
-
-msgid "Une douchette (lecteur de codes-barres) peut scanner à la suite : chaque code validé par Entrée est enregistré et le champ reste prêt pour le suivant."
-msgstr "Ein Barcode-Scanner kann nacheinander scannen: Jeder mit der Eingabetaste bestätigte Code wird gespeichert und das Feld ist bereit für den nächsten."
-
-msgid "En trop (doublon) : code porté par plusieurs matériels, dont aucun n'est attendu dans ce lieu. Quand l'un d'eux est attendu ici, il est marqué trouvé."
-msgstr "Überzählig (Duplikat): Code, den mehrere Geräte tragen, von denen keines an diesem Standort erwartet wird. Wird eines davon hier erwartet, wird es als gefunden markiert."
-
-msgid "En trop (doublon)"
-msgstr "Überzählig (Duplikat)"
-
-#, php-format
-msgid "« %1$s » : %2$d matériels portent ce code, aucun n'est attendu dans ce lieu (en trop, doublon)."
-msgstr "„%1$s“: %2$d Geräte tragen diesen Code, keines wird an diesem Standort erwartet (überzählig, Duplikat)."
-
-#, php-format
-msgid "« %1$s » : %2$d matériel attendu dans ce lieu porte ce code (doublon), marqué trouvé."
-msgid_plural "« %1$s » : %2$d matériels attendus dans ce lieu portent ce code (doublon), marqués trouvés."
-msgstr[0] "„%1$s“: %2$d an diesem Standort erwartetes Gerät trägt diesen Code (Duplikat), als gefunden markiert."
-msgstr[1] "„%1$s“: %2$d an diesem Standort erwartete Geräte tragen diesen Code (Duplikat), als gefunden markiert."
-
-msgid "Votre profil n'a pas le droit GLPI « Utilisateurs : Lire » (Administration > Profils > onglet Administration) : il est nécessaire pour préparer une arrivée ou un départ."
-msgstr "Ihrem Profil fehlt das GLPI-Recht „Benutzer: Lesen“ (Verwaltung > Profile > Registerkarte Verwaltung): Es ist erforderlich, um einen Eintritt oder einen Austritt vorzubereiten."
-
-msgid "Cette personne n'a de profil dans aucune entité de votre périmètre : demandez à un administrateur de l'habiliter dans votre entité, ou de vous donner accès à la sienne."
-msgstr "Diese Person hat in keiner Entität Ihres Bereichs ein Profil: Bitten Sie einen Administrator, sie in Ihrer Entität zu berechtigen oder Ihnen Zugriff auf ihre Entität zu geben."

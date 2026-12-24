@@ -1366,6 +1366,16 @@ class Assetsign extends Compat\Base\AssetsignBase
            'documents_empty' => __('Cette personne n\'a encore signé aucun document.', 'assetsign'),
            'download_url'    => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/mysignatures.php',
        ]);
+
+       // Issue #517 : chartes informatiques qui concernent la personne, et sa signature de chacune.
+       \Glpi\Application\View\TemplateRenderer::getInstance()->display('@assetsign/_my_charters.html.twig', [
+           'charters'       => Charter::statusForUser($users_id),
+           'charters_title' => Charter::getTypeName(\Session::getPluralNumber()),
+           'charters_intro' => __('Chartes informatiques qui concernent cette personne et révision qu\'elle a signée.', 'assetsign'),
+           'charters_empty' => __('Aucune charte informatique ne concerne cette personne.', 'assetsign'),
+           'download_url'   => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/mysignatures.php',
+           'show_actions'   => false,
+       ]);
    }
 
     /**

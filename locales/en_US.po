@@ -7011,6 +7011,13 @@ msgid "Cette campagne est clôturée : elle ne reçoit plus de scan."
 msgstr "This campaign is closed: it no longer accepts scans."
 
 #, php-format
+msgid ""
+"Plusieurs matériels correspondent à « %s » : scannez l'étiquette QR ou "
+"saisissez le numéro de série."
+msgstr ""
+"Several items match \"%s\": scan the QR label or type the serial number."
+
+#, php-format
 msgid "« %s » est déjà scanné dans cette campagne."
 msgstr "\"%s\" is already scanned in this campaign."
 
@@ -8260,6 +8267,474 @@ msgstr ""
 msgid "« Signaler un problème » dans « Mon matériel »"
 msgstr "“Report a problem” in “My equipment”"
 
+msgid "Récapitulatif de départ"
+msgstr "Departure summary"
+
+msgid "Mes documents signés"
+msgstr "My signed documents"
+
+msgid ""
+"Tous les documents que vous avez signés, y compris pour du matériel que vous "
+"avez rendu. Cliquez sur « PDF » pour ouvrir le document."
+msgstr ""
+"All the documents you have signed, including for equipment you have "
+"returned. Click \"PDF\" to open the document."
+
+msgid "Vous n'avez encore signé aucun document."
+msgstr "You have not signed any document yet."
+
+msgid "Concerne"
+msgstr "Concerns"
+
+msgid "Documents signés"
+msgstr "Signed documents"
+
+msgid ""
+"Documents signés par cette personne : feuilles, attestations, chartes et "
+"récapitulatifs de départ."
+msgstr ""
+"Documents signed by this person: sheets, attestations, charters and "
+"departure summaries."
+
+msgid "Cette personne n'a encore signé aucun document."
+msgstr "This person has not signed any document yet."
+
+msgid "États d'un matériel retiré (exclu du renouvellement)"
+msgstr "Statuses of a retired item (left out of the renewal)"
+
+msgid ""
+"Cochez les États qui signifient que le matériel n'est plus dans le parc : "
+"perdu, volé, recyclé, donné... Les États qui déclenchent un don, une vente, "
+"une destruction ou la réforme (autres onglets) sont aussi exclus."
+msgstr ""
+"Tick the statuses that mean the item is no longer in the fleet: lost, "
+"stolen, recycled, donated... Statuses that trigger a donation, a sale, a "
+"destruction or the decommissioning (other tabs) are also left out."
+
+msgid ""
+"Aucun État n'existe encore dans GLPI (Configuration > Listes déroulantes > "
+"États)."
+msgstr "No status exists in GLPI yet (Setup > Dropdowns > Statuses of items)."
+
+msgid "Position du symbole"
+msgstr "Symbol position"
+
+msgid "Après le montant (1 200 €)"
+msgstr "After the amount (1,200 €)"
+
+msgid "Avant le montant ($ 1,200)"
+msgstr "Before the amount ($ 1,200)"
+
+msgid ""
+"Utilisés pour les montants du renouvellement du parc et le prix des fiches "
+"de vente (ex. : €, $, CHF). Les nombres suivent le format choisi dans vos "
+"préférences GLPI."
+msgstr ""
+"Used for the fleet renewal amounts and the price on sale forms (e.g. €, $, "
+"CHF). Numbers follow the format chosen in your GLPI preferences."
+
+msgid "Devise du prix : onglet Général, section Renouvellement du parc."
+msgstr "Price currency: General tab, Fleet renewal section."
+
+msgid ""
+"Durée par défaut, matériels retirés, devise et changement mensuel : "
+"Configuration"
+msgstr ""
+"Default period, retired items, currency and monthly change: Configuration"
+
+msgid ""
+"Hors liste : les matériels à la corbeille, les gabarits et ceux dont l'État "
+"signifie qu'ils sont retirés (États choisis dans la Configuration)."
+msgstr ""
+"Not listed: items in the trash, templates and items whose status means they "
+"are retired (statuses chosen in the Configuration)."
+
+msgid ""
+"Hors liste : les matériels à la corbeille et les gabarits. Pour écarter "
+"aussi les matériels perdus, volés, recyclés ou donnés, choisissez leurs "
+"États dans la Configuration."
+msgstr ""
+"Not listed: items in the trash and templates. To also leave out lost, "
+"stolen, recycled or donated items, choose their statuses in the "
+"Configuration."
+
+msgid ""
+"Déjà exclu par l'onglet Sortie du parc (don, vente, destruction ou réforme)"
+msgstr ""
+"Already left out by the Leaving the inventory tab (donation, sale, "
+"destruction or decommissioning)"
+
+msgid "déjà exclu"
+msgstr "already left out"
+
+msgid "Un État parent exclut aussi tous ses sous-États."
+msgstr "A parent status also leaves out all its sub-statuses."
+
+msgid ""
+"Exclu avec son État parent : pour choisir ce sous-État séparément, n'excluez "
+"plus le parent"
+msgstr ""
+"Left out with its parent status: to choose this sub-status separately, stop "
+"leaving out the parent"
+
+msgid "inclus par le parent"
+msgstr "included by the parent"
+
+msgid "%1$s, révision %2$s"
+msgstr "%1$s, revision %2$s"
+
+msgid "%1$s, révision %2$s (signature à la demande)"
+msgstr "%1$s, revision %2$s (on-demand signature)"
+
+msgid ""
+"%d personne(s) ont signé une révision précédente : lancez une campagne "
+"depuis la page des campagnes pour leur faire signer celle-ci."
+msgstr ""
+"%d person(s) signed a previous revision: launch a campaign from the "
+"campaigns page to have them sign this one."
+
+msgid "Active"
+msgstr "Active"
+
+msgid "Ajouter une charte"
+msgstr "Add a charter"
+
+msgid "Article de la base de connaissances"
+msgstr "Knowledge base article"
+
+msgid "Aucune charte informatique ne concerne cette personne."
+msgstr "No IT charter applies to this person."
+
+msgid "Aucune charte informatique ne vous concerne pour le moment."
+msgstr "No IT charter applies to you for now."
+
+msgid "Aucune charte pour cette entité"
+msgstr "No charter for this entity"
+
+msgid ""
+"Cette charte a déjà été diffusée : désactivez-la plutôt que de la supprimer, "
+"ses signatures restent des preuves."
+msgstr ""
+"This charter has already been distributed: deactivate it rather than "
+"deleting it, its signatures remain evidence."
+
+msgid ""
+"Cette charte est un article ou un document de GLPI que votre compte ne peut "
+"pas ouvrir : vous ne pouvez pas la signer pour le moment. Contactez le "
+"service informatique."
+msgstr ""
+"This charter is a GLPI article or document that your account cannot open: "
+"you cannot sign it for now. Contact the IT department."
+
+msgid "Cette charte n'est pas active ou ne concerne pas cette entité."
+msgstr "This charter is not active or does not apply to this entity."
+
+msgid "Cette charte n'est pas disponible à la signature."
+msgstr "This charter is not available for signature."
+
+msgid ""
+"Chaque charte (responsabilité du matériel, usage de l'IA, "
+"confidentialité...) a sa révision et ses signatures. Une nouvelle révision "
+"demande une nouvelle signature ; les personnes retrouvent leurs chartes dans "
+"« Mon matériel et mes documents »."
+msgstr ""
+"Each charter (equipment responsibility, AI use, confidentiality...) has its "
+"own revision and signatures. A new revision requires a new signature; people "
+"find their charters in \"My equipment and documents\"."
+
+msgid ""
+"Chaque nouvelle révision, ou modification du texte, crée une nouvelle "
+"version. Les fiches et les campagnes déjà signées gardent la version en "
+"vigueur au moment de la signature."
+msgstr ""
+"Each new revision, or change to the text, creates a new version. Sheets and "
+"campaigns already signed keep the version in force at the time of signature."
+
+msgid ""
+"Chaque personne du périmètre signe la charte choisie, dans sa révision en "
+"vigueur (texte figé au lancement). À la date limite, un ticket liste les "
+"personnes qui ne l'ont pas signée."
+msgstr ""
+"Each person in scope signs the chosen charter, in its current revision (text "
+"frozen at launch). At the deadline, a ticket lists the people who have not "
+"signed it."
+
+msgid "Charte : %1$s, révision %2$s"
+msgstr "Charter: %1$s, revision %2$s"
+
+msgid ""
+"Charte d'avant les chartes multiples : texte de la charte du gabarit "
+"d'attribution par défaut de chaque entité, suivi du lien vers la charte "
+"complète de la rubrique Chartes informatiques."
+msgstr ""
+"Charter from before multiple charters: charter text of each entity's default "
+"assignment template, followed by the link to the full charter from the IT "
+"charters section."
+
+msgid "Charte du gabarit d'attribution par défaut (historique)"
+msgstr "Charter of the default assignment template (legacy)"
+
+msgid "Chartes informatiques"
+msgstr "IT charters"
+
+msgid ""
+"Chartes informatiques qui concernent cette personne et révision qu'elle a "
+"signée."
+msgstr "IT charters that apply to this person and the revision they signed."
+
+msgid ""
+"Choisissez d'où vient le texte. Quand la charte change, indiquez une "
+"nouvelle révision : chacun devra la signer de nouveau, les signatures "
+"précédentes restent dans l'historique."
+msgstr ""
+"Choose where the text comes from. When the charter changes, enter a new "
+"revision: everyone will have to sign it again, previous signatures stay in "
+"the history."
+
+msgid "Choisissez l'article de la base de connaissances de la charte."
+msgstr "Choose the knowledge base article of the charter."
+
+msgid "Choisissez le document GLPI de la charte."
+msgstr "Choose the GLPI document of the charter."
+
+msgid "Concerne aussi les sous-entités"
+msgstr "Also applies to sub-entities"
+
+msgid "Contenu"
+msgstr "Content"
+
+msgid "Contenu de la charte"
+msgstr "Charter content"
+
+msgid "Contenu non accessible avec ce compte"
+msgstr "Content not accessible with this account"
+
+msgid "Document %1$s (fichier %2$s, empreinte SHA-1 %3$s)"
+msgstr "Document %1$s (file %2$s, SHA-1 fingerprint %3$s)"
+
+msgid "Document GLPI"
+msgstr "GLPI document"
+
+msgid "Donnez un nom à la charte."
+msgstr "Give the charter a name."
+
+msgid "En attente de signature"
+msgstr "Awaiting signature"
+
+msgid "Historique des révisions et des signatures"
+msgstr "Revision and signature history"
+
+msgid "Inactive"
+msgstr "Inactive"
+
+msgid ""
+"La charte « %s » n'a pas de contenu : complétez-la dans la Configuration, "
+"onglet Chartes informatiques."
+msgstr ""
+"The charter \"%s\" has no content: complete it in the Configuration, IT "
+"charters tab."
+
+msgid ""
+"Le contenu a changé depuis la diffusion de cette révision : indiquez une "
+"nouvelle révision pour que le changement soit clair pour les signataires."
+msgstr ""
+"The content has changed since this revision was distributed: enter a new "
+"revision so that the change is clear to signers."
+
+msgid ""
+"Le contenu de cette charte vient d'un article ou d'un document de GLPI que "
+"vous n'avez pas le droit de lire : il n'est pas affiché."
+msgstr ""
+"The content of this charter comes from a GLPI article or document that you "
+"are not allowed to read: it is not displayed."
+
+msgid ""
+"Le document reste dans GLPI et ses droits s'appliquent : par exemple, "
+"joignez-le à un article de la FAQ pour que tout le monde puisse l'ouvrir. "
+"Une personne qui ne peut pas l'ouvrir ne peut pas signer."
+msgstr ""
+"The document stays in GLPI and its rights apply: for example, attach it to a "
+"FAQ article so that everyone can open it. A person who cannot open it cannot "
+"sign."
+
+msgid ""
+"Le texte reste dans la base de connaissances : rien n'est recopié. Chaque "
+"personne doit pouvoir lire l'article dans GLPI (cibles de l'article ; en "
+"interface simplifiée, seuls les articles de la FAQ sont visibles), sinon "
+"elle ne peut pas signer et la page le lui explique."
+msgstr ""
+"The text stays in the knowledge base: nothing is copied. Each person must be "
+"able to read the article in GLPI (article targets; in the simplified "
+"interface, only FAQ articles are visible), otherwise they cannot sign and "
+"the page explains why."
+
+msgid ""
+"Les chartes informatiques qui vous concernent. Cliquez sur le nom pour lire "
+"une charte ; quand une nouvelle révision paraît, elle est à signer de "
+"nouveau."
+msgstr ""
+"The IT charters that apply to you. Click the name to read a charter; when a "
+"new revision is published, it must be signed again."
+
+msgid "Mes chartes informatiques"
+msgstr "My IT charters"
+
+msgid "Nom de la charte"
+msgstr "Charter name"
+
+msgid "Nouvelle charte informatique"
+msgstr "New IT charter"
+
+msgid "Nouvelle révision à signer"
+msgstr "New revision to sign"
+
+msgid "Ouvrir la charte dans GLPI"
+msgstr "Open the charter in GLPI"
+
+msgid "Proposée à la signature"
+msgstr "Offered for signature"
+
+msgid ""
+"Quand une charte change de révision ou de texte, une campagne est lancée "
+"pour les seules personnes qui ont signé une version précédente. Sinon, elle "
+"est proposée sur la page des campagnes."
+msgstr ""
+"When a charter gets a new revision or text, a campaign is launched only for "
+"the people who signed a previous version. Otherwise, it is offered on the "
+"campaigns page."
+
+msgid "Retour à la configuration"
+msgstr "Back to configuration"
+
+msgid "Révision %1$s signée le %2$s"
+msgstr "Revision %1$s signed on %2$s"
+
+msgid "Révision %1$s, diffusée le %2$s"
+msgstr "Revision %1$s, distributed on %2$s"
+
+msgid "Révision en vigueur"
+msgstr "Current revision"
+
+msgid "Sans contenu"
+msgstr "No content"
+
+msgid "Signataires de la révision"
+msgstr "Signers of the revision"
+
+msgid "Signature et renouvellement"
+msgstr "Signature and renewal"
+
+msgid "Signature à la demande"
+msgstr "On-demand signature"
+
+msgid "Signée"
+msgstr "Signed"
+
+msgid "Supprimer définitivement cette charte ?"
+msgstr "Permanently delete this charter?"
+
+msgid "Texte de la charte"
+msgstr "Charter text"
+
+msgid "Texte saisi ici"
+msgstr "Text entered here"
+
+msgid ""
+"Une charte informatique que les personnes de l'entité signent : son nom, sa "
+"révision et son contenu."
+msgstr ""
+"An IT charter signed by the people of the entity: its name, revision and "
+"content."
+
+msgid "Usage de l'intelligence artificielle"
+msgstr "Use of artificial intelligence"
+
+msgid "Vous avez déjà signé cette révision de la charte."
+msgstr "You have already signed this revision of the charter."
+
+msgid ""
+"Vous n'avez pas accès au contenu de cette charte : contactez le service "
+"informatique."
+msgstr ""
+"You do not have access to the content of this charter: contact the IT "
+"department."
+
+msgid "et sous-entités"
+msgstr "and sub-entities"
+
+msgid "révision %s"
+msgstr "revision %s"
+
+msgid ""
+"À chaque période, une campagne est lancée pour chaque charte active de cette "
+"entité et de ses sous-entités (tâche planifiée assetsignCampaigns), avec les "
+"relances habituelles. À la date limite, un ticket liste les personnes qui ne "
+"l'ont pas signée ; aucun compte n'est bloqué."
+msgstr ""
+"At each period, a campaign is launched for each active charter of this "
+"entity and its sub-entities (scheduled task assetsignCampaigns), with the "
+"usual reminders. At the deadline, a ticket lists the people who have not "
+"signed it; no account is blocked."
+
+msgid "À signer"
+msgstr "To sign"
+
+msgid ""
+"Une douchette (lecteur de codes-barres) peut scanner à la suite : chaque "
+"code validé par Entrée est enregistré et le champ reste prêt pour le suivant."
+msgstr ""
+"A barcode scanner can scan one code after another: each code confirmed with "
+"Enter is saved and the field stays ready for the next one."
+
+msgid ""
+"En trop (doublon) : code porté par plusieurs matériels, dont aucun n'est "
+"attendu dans ce lieu. Quand l'un d'eux est attendu ici, il est marqué trouvé."
+msgstr ""
+"Extra (duplicate): code carried by several items, none of which is expected "
+"at this location. When one of them is expected here, it is marked found."
+
+msgid "En trop (doublon)"
+msgstr "Extra (duplicate)"
+
+#, php-format
+msgid ""
+"« %1$s » : %2$d matériels portent ce code, aucun n'est attendu dans ce lieu "
+"(en trop, doublon)."
+msgstr ""
+"\"%1$s\": %2$d items carry this code, none is expected at this location "
+"(extra, duplicate)."
+
+#, php-format
+msgid ""
+"« %1$s » : %2$d matériel attendu dans ce lieu porte ce code (doublon), "
+"marqué trouvé."
+msgid_plural ""
+"« %1$s » : %2$d matériels attendus dans ce lieu portent ce code (doublon), "
+"marqués trouvés."
+msgstr[0] ""
+"\"%1$s\": %2$d item expected at this location carries this code (duplicate), "
+"marked found."
+msgstr[1] ""
+"\"%1$s\": %2$d items expected at this location carry this code (duplicate), "
+"marked found."
+
+msgid ""
+"Votre profil n'a pas le droit GLPI « Utilisateurs : Lire » (Administration > "
+"Profils > onglet Administration) : il est nécessaire pour préparer une "
+"arrivée ou un départ."
+msgstr ""
+"Your profile lacks the GLPI \"Users: Read\" right (Administration > Profiles "
+"> Administration tab): it is required to prepare an arrival or a departure."
+
+msgid ""
+"Cette personne n'a de profil dans aucune entité de votre périmètre : "
+"demandez à un administrateur de l'habiliter dans votre entité, ou de vous "
+"donner accès à la sienne."
+msgstr ""
+"This person has no profile in any entity within your scope: ask an "
+"administrator to authorize them in your entity, or to give you access to "
+"theirs."
+
 #~ msgid "Configuration assetsign & signature"
 #~ msgstr "Handover & signature configuration"
 
@@ -8288,100 +8763,3 @@ msgstr "“Report a problem” in “My equipment”"
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Maintenance checklist items"
-
-msgid "Récapitulatif de départ"
-msgstr "Departure summary"
-
-msgid "Mes documents signés"
-msgstr "My signed documents"
-
-msgid "Tous les documents que vous avez signés, y compris pour du matériel que vous avez rendu. Cliquez sur « PDF » pour ouvrir le document."
-msgstr "All the documents you have signed, including for equipment you have returned. Click \"PDF\" to open the document."
-
-msgid "Vous n'avez encore signé aucun document."
-msgstr "You have not signed any document yet."
-
-msgid "Concerne"
-msgstr "Concerns"
-
-msgid "Documents signés"
-msgstr "Signed documents"
-
-msgid "Documents signés par cette personne : feuilles, attestations, chartes et récapitulatifs de départ."
-msgstr "Documents signed by this person: sheets, attestations, charters and departure summaries."
-
-msgid "Cette personne n'a encore signé aucun document."
-msgstr "This person has not signed any document yet."
-
-msgid "États d'un matériel retiré (exclu du renouvellement)"
-msgstr "Statuses of a retired item (left out of the renewal)"
-
-msgid "Cochez les États qui signifient que le matériel n'est plus dans le parc : perdu, volé, recyclé, donné... Les États qui déclenchent un don, une vente, une destruction ou la réforme (autres onglets) sont aussi exclus."
-msgstr "Tick the statuses that mean the item is no longer in the fleet: lost, stolen, recycled, donated... Statuses that trigger a donation, a sale, a destruction or the decommissioning (other tabs) are also left out."
-
-msgid "Aucun État n'existe encore dans GLPI (Configuration > Listes déroulantes > États)."
-msgstr "No status exists in GLPI yet (Setup > Dropdowns > Statuses of items)."
-
-msgid "Position du symbole"
-msgstr "Symbol position"
-
-msgid "Après le montant (1 200 €)"
-msgstr "After the amount (1,200 €)"
-
-msgid "Avant le montant ($ 1,200)"
-msgstr "Before the amount ($ 1,200)"
-
-msgid "Utilisés pour les montants du renouvellement du parc et le prix des fiches de vente (ex. : €, $, CHF). Les nombres suivent le format choisi dans vos préférences GLPI."
-msgstr "Used for the fleet renewal amounts and the price on sale forms (e.g. €, $, CHF). Numbers follow the format chosen in your GLPI preferences."
-
-msgid "Devise du prix : onglet Général, section Renouvellement du parc."
-msgstr "Price currency: General tab, Fleet renewal section."
-
-msgid "Durée par défaut, matériels retirés, devise et changement mensuel : Configuration"
-msgstr "Default period, retired items, currency and monthly change: Configuration"
-
-msgid "Hors liste : les matériels à la corbeille, les gabarits et ceux dont l'État signifie qu'ils sont retirés (États choisis dans la Configuration)."
-msgstr "Not listed: items in the trash, templates and items whose status means they are retired (statuses chosen in the Configuration)."
-
-msgid "Hors liste : les matériels à la corbeille et les gabarits. Pour écarter aussi les matériels perdus, volés, recyclés ou donnés, choisissez leurs États dans la Configuration."
-msgstr "Not listed: items in the trash and templates. To also leave out lost, stolen, recycled or donated items, choose their statuses in the Configuration."
-
-msgid "Déjà exclu par l'onglet Sortie du parc (don, vente, destruction ou réforme)"
-msgstr "Already left out by the Leaving the inventory tab (donation, sale, destruction or decommissioning)"
-
-msgid "déjà exclu"
-msgstr "already left out"
-
-msgid "Un État parent exclut aussi tous ses sous-États."
-msgstr "A parent status also leaves out all its sub-statuses."
-
-msgid "Exclu avec son État parent : pour choisir ce sous-État séparément, n'excluez plus le parent"
-msgstr "Left out with its parent status: to choose this sub-status separately, stop leaving out the parent"
-
-msgid "inclus par le parent"
-msgstr "included by the parent"
-
-msgid "Une douchette (lecteur de codes-barres) peut scanner à la suite : chaque code validé par Entrée est enregistré et le champ reste prêt pour le suivant."
-msgstr "A barcode scanner can scan one code after another: each code confirmed with Enter is saved and the field stays ready for the next one."
-
-msgid "En trop (doublon) : code porté par plusieurs matériels, dont aucun n'est attendu dans ce lieu. Quand l'un d'eux est attendu ici, il est marqué trouvé."
-msgstr "Extra (duplicate): code carried by several items, none of which is expected at this location. When one of them is expected here, it is marked found."
-
-msgid "En trop (doublon)"
-msgstr "Extra (duplicate)"
-
-#, php-format
-msgid "« %1$s » : %2$d matériels portent ce code, aucun n'est attendu dans ce lieu (en trop, doublon)."
-msgstr "\"%1$s\": %2$d items carry this code, none is expected at this location (extra, duplicate)."
-
-#, php-format
-msgid "« %1$s » : %2$d matériel attendu dans ce lieu porte ce code (doublon), marqué trouvé."
-msgid_plural "« %1$s » : %2$d matériels attendus dans ce lieu portent ce code (doublon), marqués trouvés."
-msgstr[0] "\"%1$s\": %2$d item expected at this location carries this code (duplicate), marked found."
-msgstr[1] "\"%1$s\": %2$d items expected at this location carry this code (duplicate), marked found."
-
-msgid "Votre profil n'a pas le droit GLPI « Utilisateurs : Lire » (Administration > Profils > onglet Administration) : il est nécessaire pour préparer une arrivée ou un départ."
-msgstr "Your profile lacks the GLPI \"Users: Read\" right (Administration > Profiles > Administration tab): it is required to prepare an arrival or a departure."
-
-msgid "Cette personne n'a de profil dans aucune entité de votre périmètre : demandez à un administrateur de l'habiliter dans votre entité, ou de vous donner accès à la sienne."
-msgstr "This person has no profile in any entity within your scope: ask an administrator to authorize them in your entity, or to give you access to theirs."

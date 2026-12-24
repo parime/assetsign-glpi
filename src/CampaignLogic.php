@@ -120,6 +120,14 @@ final class CampaignLogic
    }
 
    /**
+    * Issue #517 : clé d'une version de charte, révision et empreinte du contenu : une nouvelle
+    * révision ou un contenu modifié demandent une nouvelle signature. Chaîne vide sans contenu.
+    */
+   public static function versionKey(string $revision, string $hash): string {
+       return $hash === '' ? '' : $revision . '|' . $hash;
+   }
+
+   /**
     * Issue #224 : personnes dont la derniere signature porte sur une autre version que la charte en
     * vigueur. Une personne qui n'a jamais signe n'en fait pas partie : la campagne habituelle la
     * concerne deja.

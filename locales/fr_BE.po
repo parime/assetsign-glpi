@@ -7108,6 +7108,14 @@ msgid "Cette campagne est clôturée : elle ne reçoit plus de scan."
 msgstr "Cette campagne est clôturée : elle ne reçoit plus de scan."
 
 #, php-format
+msgid ""
+"Plusieurs matériels correspondent à « %s » : scannez l'étiquette QR ou "
+"saisissez le numéro de série."
+msgstr ""
+"Plusieurs matériels correspondent à « %s » : scannez l'étiquette QR ou "
+"saisissez le numéro de série."
+
+#, php-format
 msgid "« %s » est déjà scanné dans cette campagne."
 msgstr "« %s » est déjà scanné dans cette campagne."
 
@@ -8377,6 +8385,484 @@ msgstr ""
 msgid "« Signaler un problème » dans « Mon matériel »"
 msgstr "« Signaler un problème » dans « Mon matériel »"
 
+msgid "Récapitulatif de départ"
+msgstr "Récapitulatif de départ"
+
+msgid "Mes documents signés"
+msgstr "Mes documents signés"
+
+msgid ""
+"Tous les documents que vous avez signés, y compris pour du matériel que vous "
+"avez rendu. Cliquez sur « PDF » pour ouvrir le document."
+msgstr ""
+"Tous les documents que vous avez signés, y compris pour du matériel que vous "
+"avez rendu. Cliquez sur « PDF » pour ouvrir le document."
+
+msgid "Vous n'avez encore signé aucun document."
+msgstr "Vous n'avez encore signé aucun document."
+
+msgid "Concerne"
+msgstr "Concerne"
+
+msgid "Documents signés"
+msgstr "Documents signés"
+
+msgid ""
+"Documents signés par cette personne : feuilles, attestations, chartes et "
+"récapitulatifs de départ."
+msgstr ""
+"Documents signés par cette personne : feuilles, attestations, chartes et "
+"récapitulatifs de départ."
+
+msgid "Cette personne n'a encore signé aucun document."
+msgstr "Cette personne n'a encore signé aucun document."
+
+msgid "États d'un matériel retiré (exclu du renouvellement)"
+msgstr "États d'un matériel retiré (exclu du renouvellement)"
+
+msgid ""
+"Cochez les États qui signifient que le matériel n'est plus dans le parc : "
+"perdu, volé, recyclé, donné... Les États qui déclenchent un don, une vente, "
+"une destruction ou la réforme (autres onglets) sont aussi exclus."
+msgstr ""
+"Cochez les États qui signifient que le matériel n'est plus dans le parc : "
+"perdu, volé, recyclé, donné... Les États qui déclenchent un don, une vente, "
+"une destruction ou la réforme (autres onglets) sont aussi exclus."
+
+msgid ""
+"Aucun État n'existe encore dans GLPI (Configuration > Listes déroulantes > "
+"États)."
+msgstr ""
+"Aucun État n'existe encore dans GLPI (Configuration > Listes déroulantes > "
+"États)."
+
+msgid "Position du symbole"
+msgstr "Position du symbole"
+
+msgid "Après le montant (1 200 €)"
+msgstr "Après le montant (1 200 €)"
+
+msgid "Avant le montant ($ 1,200)"
+msgstr "Avant le montant ($ 1,200)"
+
+msgid ""
+"Utilisés pour les montants du renouvellement du parc et le prix des fiches "
+"de vente (ex. : €, $, CHF). Les nombres suivent le format choisi dans vos "
+"préférences GLPI."
+msgstr ""
+"Utilisés pour les montants du renouvellement du parc et le prix des fiches "
+"de vente (ex. : €, $, CHF). Les nombres suivent le format choisi dans vos "
+"préférences GLPI."
+
+msgid "Devise du prix : onglet Général, section Renouvellement du parc."
+msgstr "Devise du prix : onglet Général, section Renouvellement du parc."
+
+msgid ""
+"Durée par défaut, matériels retirés, devise et changement mensuel : "
+"Configuration"
+msgstr ""
+"Durée par défaut, matériels retirés, devise et changement mensuel : "
+"Configuration"
+
+msgid ""
+"Hors liste : les matériels à la corbeille, les gabarits et ceux dont l'État "
+"signifie qu'ils sont retirés (États choisis dans la Configuration)."
+msgstr ""
+"Hors liste : les matériels à la corbeille, les gabarits et ceux dont l'État "
+"signifie qu'ils sont retirés (États choisis dans la Configuration)."
+
+msgid ""
+"Hors liste : les matériels à la corbeille et les gabarits. Pour écarter "
+"aussi les matériels perdus, volés, recyclés ou donnés, choisissez leurs "
+"États dans la Configuration."
+msgstr ""
+"Hors liste : les matériels à la corbeille et les gabarits. Pour écarter "
+"aussi les matériels perdus, volés, recyclés ou donnés, choisissez leurs "
+"États dans la Configuration."
+
+msgid ""
+"Déjà exclu par l'onglet Sortie du parc (don, vente, destruction ou réforme)"
+msgstr ""
+"Déjà exclu par l'onglet Sortie du parc (don, vente, destruction ou réforme)"
+
+msgid "déjà exclu"
+msgstr "déjà exclu"
+
+msgid "Un État parent exclut aussi tous ses sous-États."
+msgstr "Un État parent exclut aussi tous ses sous-États."
+
+msgid ""
+"Exclu avec son État parent : pour choisir ce sous-État séparément, n'excluez "
+"plus le parent"
+msgstr ""
+"Exclu avec son État parent : pour choisir ce sous-État séparément, n'excluez "
+"plus le parent"
+
+msgid "inclus par le parent"
+msgstr "inclus par le parent"
+
+msgid "%1$s, révision %2$s"
+msgstr "%1$s, révision %2$s"
+
+msgid "%1$s, révision %2$s (signature à la demande)"
+msgstr "%1$s, révision %2$s (signature à la demande)"
+
+msgid ""
+"%d personne(s) ont signé une révision précédente : lancez une campagne "
+"depuis la page des campagnes pour leur faire signer celle-ci."
+msgstr ""
+"%d personne(s) ont signé une révision précédente : lancez une campagne "
+"depuis la page des campagnes pour leur faire signer celle-ci."
+
+msgid "Active"
+msgstr "Active"
+
+msgid "Ajouter une charte"
+msgstr "Ajouter une charte"
+
+msgid "Article de la base de connaissances"
+msgstr "Article de la base de connaissances"
+
+msgid "Aucune charte informatique ne concerne cette personne."
+msgstr "Aucune charte informatique ne concerne cette personne."
+
+msgid "Aucune charte informatique ne vous concerne pour le moment."
+msgstr "Aucune charte informatique ne vous concerne pour le moment."
+
+msgid "Aucune charte pour cette entité"
+msgstr "Aucune charte pour cette entité"
+
+msgid ""
+"Cette charte a déjà été diffusée : désactivez-la plutôt que de la supprimer, "
+"ses signatures restent des preuves."
+msgstr ""
+"Cette charte a déjà été diffusée : désactivez-la plutôt que de la supprimer, "
+"ses signatures restent des preuves."
+
+msgid ""
+"Cette charte est un article ou un document de GLPI que votre compte ne peut "
+"pas ouvrir : vous ne pouvez pas la signer pour le moment. Contactez le "
+"service informatique."
+msgstr ""
+"Cette charte est un article ou un document de GLPI que votre compte ne peut "
+"pas ouvrir : vous ne pouvez pas la signer pour le moment. Contactez le "
+"service informatique."
+
+msgid "Cette charte n'est pas active ou ne concerne pas cette entité."
+msgstr "Cette charte n'est pas active ou ne concerne pas cette entité."
+
+msgid "Cette charte n'est pas disponible à la signature."
+msgstr "Cette charte n'est pas disponible à la signature."
+
+msgid ""
+"Chaque charte (responsabilité du matériel, usage de l'IA, "
+"confidentialité...) a sa révision et ses signatures. Une nouvelle révision "
+"demande une nouvelle signature ; les personnes retrouvent leurs chartes dans "
+"« Mon matériel et mes documents »."
+msgstr ""
+"Chaque charte (responsabilité du matériel, usage de l'IA, "
+"confidentialité...) a sa révision et ses signatures. Une nouvelle révision "
+"demande une nouvelle signature ; les personnes retrouvent leurs chartes dans "
+"« Mon matériel et mes documents »."
+
+msgid ""
+"Chaque nouvelle révision, ou modification du texte, crée une nouvelle "
+"version. Les fiches et les campagnes déjà signées gardent la version en "
+"vigueur au moment de la signature."
+msgstr ""
+"Chaque nouvelle révision, ou modification du texte, crée une nouvelle "
+"version. Les fiches et les campagnes déjà signées gardent la version en "
+"vigueur au moment de la signature."
+
+msgid ""
+"Chaque personne du périmètre signe la charte choisie, dans sa révision en "
+"vigueur (texte figé au lancement). À la date limite, un ticket liste les "
+"personnes qui ne l'ont pas signée."
+msgstr ""
+"Chaque personne du périmètre signe la charte choisie, dans sa révision en "
+"vigueur (texte figé au lancement). À la date limite, un ticket liste les "
+"personnes qui ne l'ont pas signée."
+
+msgid "Charte : %1$s, révision %2$s"
+msgstr "Charte : %1$s, révision %2$s"
+
+msgid ""
+"Charte d'avant les chartes multiples : texte de la charte du gabarit "
+"d'attribution par défaut de chaque entité, suivi du lien vers la charte "
+"complète de la rubrique Chartes informatiques."
+msgstr ""
+"Charte d'avant les chartes multiples : texte de la charte du gabarit "
+"d'attribution par défaut de chaque entité, suivi du lien vers la charte "
+"complète de la rubrique Chartes informatiques."
+
+msgid "Charte du gabarit d'attribution par défaut (historique)"
+msgstr "Charte du gabarit d'attribution par défaut (historique)"
+
+msgid "Chartes informatiques"
+msgstr "Chartes informatiques"
+
+msgid ""
+"Chartes informatiques qui concernent cette personne et révision qu'elle a "
+"signée."
+msgstr ""
+"Chartes informatiques qui concernent cette personne et révision qu'elle a "
+"signée."
+
+msgid ""
+"Choisissez d'où vient le texte. Quand la charte change, indiquez une "
+"nouvelle révision : chacun devra la signer de nouveau, les signatures "
+"précédentes restent dans l'historique."
+msgstr ""
+"Choisissez d'où vient le texte. Quand la charte change, indiquez une "
+"nouvelle révision : chacun devra la signer de nouveau, les signatures "
+"précédentes restent dans l'historique."
+
+msgid "Choisissez l'article de la base de connaissances de la charte."
+msgstr "Choisissez l'article de la base de connaissances de la charte."
+
+msgid "Choisissez le document GLPI de la charte."
+msgstr "Choisissez le document GLPI de la charte."
+
+msgid "Concerne aussi les sous-entités"
+msgstr "Concerne aussi les sous-entités"
+
+msgid "Contenu"
+msgstr "Contenu"
+
+msgid "Contenu de la charte"
+msgstr "Contenu de la charte"
+
+msgid "Contenu non accessible avec ce compte"
+msgstr "Contenu non accessible avec ce compte"
+
+msgid "Document %1$s (fichier %2$s, empreinte SHA-1 %3$s)"
+msgstr "Document %1$s (fichier %2$s, empreinte SHA-1 %3$s)"
+
+msgid "Document GLPI"
+msgstr "Document GLPI"
+
+msgid "Donnez un nom à la charte."
+msgstr "Donnez un nom à la charte."
+
+msgid "En attente de signature"
+msgstr "En attente de signature"
+
+msgid "Historique des révisions et des signatures"
+msgstr "Historique des révisions et des signatures"
+
+msgid "Inactive"
+msgstr "Inactive"
+
+msgid ""
+"La charte « %s » n'a pas de contenu : complétez-la dans la Configuration, "
+"onglet Chartes informatiques."
+msgstr ""
+"La charte « %s » n'a pas de contenu : complétez-la dans la Configuration, "
+"onglet Chartes informatiques."
+
+msgid ""
+"Le contenu a changé depuis la diffusion de cette révision : indiquez une "
+"nouvelle révision pour que le changement soit clair pour les signataires."
+msgstr ""
+"Le contenu a changé depuis la diffusion de cette révision : indiquez une "
+"nouvelle révision pour que le changement soit clair pour les signataires."
+
+msgid ""
+"Le contenu de cette charte vient d'un article ou d'un document de GLPI que "
+"vous n'avez pas le droit de lire : il n'est pas affiché."
+msgstr ""
+"Le contenu de cette charte vient d'un article ou d'un document de GLPI que "
+"vous n'avez pas le droit de lire : il n'est pas affiché."
+
+msgid ""
+"Le document reste dans GLPI et ses droits s'appliquent : par exemple, "
+"joignez-le à un article de la FAQ pour que tout le monde puisse l'ouvrir. "
+"Une personne qui ne peut pas l'ouvrir ne peut pas signer."
+msgstr ""
+"Le document reste dans GLPI et ses droits s'appliquent : par exemple, "
+"joignez-le à un article de la FAQ pour que tout le monde puisse l'ouvrir. "
+"Une personne qui ne peut pas l'ouvrir ne peut pas signer."
+
+msgid ""
+"Le texte reste dans la base de connaissances : rien n'est recopié. Chaque "
+"personne doit pouvoir lire l'article dans GLPI (cibles de l'article ; en "
+"interface simplifiée, seuls les articles de la FAQ sont visibles), sinon "
+"elle ne peut pas signer et la page le lui explique."
+msgstr ""
+"Le texte reste dans la base de connaissances : rien n'est recopié. Chaque "
+"personne doit pouvoir lire l'article dans GLPI (cibles de l'article ; en "
+"interface simplifiée, seuls les articles de la FAQ sont visibles), sinon "
+"elle ne peut pas signer et la page le lui explique."
+
+msgid ""
+"Les chartes informatiques qui vous concernent. Cliquez sur le nom pour lire "
+"une charte ; quand une nouvelle révision paraît, elle est à signer de "
+"nouveau."
+msgstr ""
+"Les chartes informatiques qui vous concernent. Cliquez sur le nom pour lire "
+"une charte ; quand une nouvelle révision paraît, elle est à signer de "
+"nouveau."
+
+msgid "Mes chartes informatiques"
+msgstr "Mes chartes informatiques"
+
+msgid "Nom de la charte"
+msgstr "Nom de la charte"
+
+msgid "Nouvelle charte informatique"
+msgstr "Nouvelle charte informatique"
+
+msgid "Nouvelle révision à signer"
+msgstr "Nouvelle révision à signer"
+
+msgid "Ouvrir la charte dans GLPI"
+msgstr "Ouvrir la charte dans GLPI"
+
+msgid "Proposée à la signature"
+msgstr "Proposée à la signature"
+
+msgid ""
+"Quand une charte change de révision ou de texte, une campagne est lancée "
+"pour les seules personnes qui ont signé une version précédente. Sinon, elle "
+"est proposée sur la page des campagnes."
+msgstr ""
+"Quand une charte change de révision ou de texte, une campagne est lancée "
+"pour les seules personnes qui ont signé une version précédente. Sinon, elle "
+"est proposée sur la page des campagnes."
+
+msgid "Retour à la configuration"
+msgstr "Retour à la configuration"
+
+msgid "Révision %1$s signée le %2$s"
+msgstr "Révision %1$s signée le %2$s"
+
+msgid "Révision %1$s, diffusée le %2$s"
+msgstr "Révision %1$s, diffusée le %2$s"
+
+msgid "Révision en vigueur"
+msgstr "Révision en vigueur"
+
+msgid "Sans contenu"
+msgstr "Sans contenu"
+
+msgid "Signataires de la révision"
+msgstr "Signataires de la révision"
+
+msgid "Signature et renouvellement"
+msgstr "Signature et renouvellement"
+
+msgid "Signature à la demande"
+msgstr "Signature à la demande"
+
+msgid "Signée"
+msgstr "Signée"
+
+msgid "Supprimer définitivement cette charte ?"
+msgstr "Supprimer définitivement cette charte ?"
+
+msgid "Texte de la charte"
+msgstr "Texte de la charte"
+
+msgid "Texte saisi ici"
+msgstr "Texte saisi ici"
+
+msgid ""
+"Une charte informatique que les personnes de l'entité signent : son nom, sa "
+"révision et son contenu."
+msgstr ""
+"Une charte informatique que les personnes de l'entité signent : son nom, sa "
+"révision et son contenu."
+
+msgid "Usage de l'intelligence artificielle"
+msgstr "Usage de l'intelligence artificielle"
+
+msgid "Vous avez déjà signé cette révision de la charte."
+msgstr "Vous avez déjà signé cette révision de la charte."
+
+msgid ""
+"Vous n'avez pas accès au contenu de cette charte : contactez le service "
+"informatique."
+msgstr ""
+"Vous n'avez pas accès au contenu de cette charte : contactez le service "
+"informatique."
+
+msgid "et sous-entités"
+msgstr "et sous-entités"
+
+msgid "révision %s"
+msgstr "révision %s"
+
+msgid ""
+"À chaque période, une campagne est lancée pour chaque charte active de cette "
+"entité et de ses sous-entités (tâche planifiée assetsignCampaigns), avec les "
+"relances habituelles. À la date limite, un ticket liste les personnes qui ne "
+"l'ont pas signée ; aucun compte n'est bloqué."
+msgstr ""
+"À chaque période, une campagne est lancée pour chaque charte active de cette "
+"entité et de ses sous-entités (tâche planifiée assetsignCampaigns), avec les "
+"relances habituelles. À la date limite, un ticket liste les personnes qui ne "
+"l'ont pas signée ; aucun compte n'est bloqué."
+
+msgid "À signer"
+msgstr "À signer"
+
+msgid ""
+"Une douchette (lecteur de codes-barres) peut scanner à la suite : chaque "
+"code validé par Entrée est enregistré et le champ reste prêt pour le suivant."
+msgstr ""
+"Une douchette (lecteur de codes-barres) peut scanner à la suite : chaque "
+"code validé par Entrée est enregistré et le champ reste prêt pour le suivant."
+
+msgid ""
+"En trop (doublon) : code porté par plusieurs matériels, dont aucun n'est "
+"attendu dans ce lieu. Quand l'un d'eux est attendu ici, il est marqué trouvé."
+msgstr ""
+"En trop (doublon) : code porté par plusieurs matériels, dont aucun n'est "
+"attendu dans ce lieu. Quand l'un d'eux est attendu ici, il est marqué trouvé."
+
+msgid "En trop (doublon)"
+msgstr "En trop (doublon)"
+
+#, php-format
+msgid ""
+"« %1$s » : %2$d matériels portent ce code, aucun n'est attendu dans ce lieu "
+"(en trop, doublon)."
+msgstr ""
+"« %1$s » : %2$d matériels portent ce code, aucun n'est attendu dans ce lieu "
+"(en trop, doublon)."
+
+#, php-format
+msgid ""
+"« %1$s » : %2$d matériel attendu dans ce lieu porte ce code (doublon), "
+"marqué trouvé."
+msgid_plural ""
+"« %1$s » : %2$d matériels attendus dans ce lieu portent ce code (doublon), "
+"marqués trouvés."
+msgstr[0] ""
+"« %1$s » : %2$d matériel attendu dans ce lieu porte ce code (doublon), "
+"marqué trouvé."
+msgstr[1] ""
+"« %1$s » : %2$d matériels attendus dans ce lieu portent ce code (doublon), "
+"marqués trouvés."
+
+msgid ""
+"Votre profil n'a pas le droit GLPI « Utilisateurs : Lire » (Administration > "
+"Profils > onglet Administration) : il est nécessaire pour préparer une "
+"arrivée ou un départ."
+msgstr ""
+"Votre profil n'a pas le droit GLPI « Utilisateurs : Lire » (Administration > "
+"Profils > onglet Administration) : il est nécessaire pour préparer une "
+"arrivée ou un départ."
+
+msgid ""
+"Cette personne n'a de profil dans aucune entité de votre périmètre : "
+"demandez à un administrateur de l'habiliter dans votre entité, ou de vous "
+"donner accès à la sienne."
+msgstr ""
+"Cette personne n'a de profil dans aucune entité de votre périmètre : "
+"demandez à un administrateur de l'habiliter dans votre entité, ou de vous "
+"donner accès à la sienne."
+
 #~ msgid "Configuration assetsign & signature"
 #~ msgstr "Configuration assetsign & signature"
 
@@ -8406,100 +8892,3 @@ msgstr "« Signaler un problème » dans « Mon matériel »"
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Points de contrôle de maintenance"
-
-msgid "Récapitulatif de départ"
-msgstr "Récapitulatif de départ"
-
-msgid "Mes documents signés"
-msgstr "Mes documents signés"
-
-msgid "Tous les documents que vous avez signés, y compris pour du matériel que vous avez rendu. Cliquez sur « PDF » pour ouvrir le document."
-msgstr "Tous les documents que vous avez signés, y compris pour du matériel que vous avez rendu. Cliquez sur « PDF » pour ouvrir le document."
-
-msgid "Vous n'avez encore signé aucun document."
-msgstr "Vous n'avez encore signé aucun document."
-
-msgid "Concerne"
-msgstr "Concerne"
-
-msgid "Documents signés"
-msgstr "Documents signés"
-
-msgid "Documents signés par cette personne : feuilles, attestations, chartes et récapitulatifs de départ."
-msgstr "Documents signés par cette personne : feuilles, attestations, chartes et récapitulatifs de départ."
-
-msgid "Cette personne n'a encore signé aucun document."
-msgstr "Cette personne n'a encore signé aucun document."
-
-msgid "États d'un matériel retiré (exclu du renouvellement)"
-msgstr "États d'un matériel retiré (exclu du renouvellement)"
-
-msgid "Cochez les États qui signifient que le matériel n'est plus dans le parc : perdu, volé, recyclé, donné... Les États qui déclenchent un don, une vente, une destruction ou la réforme (autres onglets) sont aussi exclus."
-msgstr "Cochez les États qui signifient que le matériel n'est plus dans le parc : perdu, volé, recyclé, donné... Les États qui déclenchent un don, une vente, une destruction ou la réforme (autres onglets) sont aussi exclus."
-
-msgid "Aucun État n'existe encore dans GLPI (Configuration > Listes déroulantes > États)."
-msgstr "Aucun État n'existe encore dans GLPI (Configuration > Listes déroulantes > États)."
-
-msgid "Position du symbole"
-msgstr "Position du symbole"
-
-msgid "Après le montant (1 200 €)"
-msgstr "Après le montant (1 200 €)"
-
-msgid "Avant le montant ($ 1,200)"
-msgstr "Avant le montant ($ 1,200)"
-
-msgid "Utilisés pour les montants du renouvellement du parc et le prix des fiches de vente (ex. : €, $, CHF). Les nombres suivent le format choisi dans vos préférences GLPI."
-msgstr "Utilisés pour les montants du renouvellement du parc et le prix des fiches de vente (ex. : €, $, CHF). Les nombres suivent le format choisi dans vos préférences GLPI."
-
-msgid "Devise du prix : onglet Général, section Renouvellement du parc."
-msgstr "Devise du prix : onglet Général, section Renouvellement du parc."
-
-msgid "Durée par défaut, matériels retirés, devise et changement mensuel : Configuration"
-msgstr "Durée par défaut, matériels retirés, devise et changement mensuel : Configuration"
-
-msgid "Hors liste : les matériels à la corbeille, les gabarits et ceux dont l'État signifie qu'ils sont retirés (États choisis dans la Configuration)."
-msgstr "Hors liste : les matériels à la corbeille, les gabarits et ceux dont l'État signifie qu'ils sont retirés (États choisis dans la Configuration)."
-
-msgid "Hors liste : les matériels à la corbeille et les gabarits. Pour écarter aussi les matériels perdus, volés, recyclés ou donnés, choisissez leurs États dans la Configuration."
-msgstr "Hors liste : les matériels à la corbeille et les gabarits. Pour écarter aussi les matériels perdus, volés, recyclés ou donnés, choisissez leurs États dans la Configuration."
-
-msgid "Déjà exclu par l'onglet Sortie du parc (don, vente, destruction ou réforme)"
-msgstr "Déjà exclu par l'onglet Sortie du parc (don, vente, destruction ou réforme)"
-
-msgid "déjà exclu"
-msgstr "déjà exclu"
-
-msgid "Un État parent exclut aussi tous ses sous-États."
-msgstr "Un État parent exclut aussi tous ses sous-États."
-
-msgid "Exclu avec son État parent : pour choisir ce sous-État séparément, n'excluez plus le parent"
-msgstr "Exclu avec son État parent : pour choisir ce sous-État séparément, n'excluez plus le parent"
-
-msgid "inclus par le parent"
-msgstr "inclus par le parent"
-
-msgid "Une douchette (lecteur de codes-barres) peut scanner à la suite : chaque code validé par Entrée est enregistré et le champ reste prêt pour le suivant."
-msgstr "Une douchette (lecteur de codes-barres) peut scanner à la suite : chaque code validé par Entrée est enregistré et le champ reste prêt pour le suivant."
-
-msgid "En trop (doublon) : code porté par plusieurs matériels, dont aucun n'est attendu dans ce lieu. Quand l'un d'eux est attendu ici, il est marqué trouvé."
-msgstr "En trop (doublon) : code porté par plusieurs matériels, dont aucun n'est attendu dans ce lieu. Quand l'un d'eux est attendu ici, il est marqué trouvé."
-
-msgid "En trop (doublon)"
-msgstr "En trop (doublon)"
-
-#, php-format
-msgid "« %1$s » : %2$d matériels portent ce code, aucun n'est attendu dans ce lieu (en trop, doublon)."
-msgstr "« %1$s » : %2$d matériels portent ce code, aucun n'est attendu dans ce lieu (en trop, doublon)."
-
-#, php-format
-msgid "« %1$s » : %2$d matériel attendu dans ce lieu porte ce code (doublon), marqué trouvé."
-msgid_plural "« %1$s » : %2$d matériels attendus dans ce lieu portent ce code (doublon), marqués trouvés."
-msgstr[0] "« %1$s » : %2$d matériel attendu dans ce lieu porte ce code (doublon), marqué trouvé."
-msgstr[1] "« %1$s » : %2$d matériels attendus dans ce lieu portent ce code (doublon), marqués trouvés."
-
-msgid "Votre profil n'a pas le droit GLPI « Utilisateurs : Lire » (Administration > Profils > onglet Administration) : il est nécessaire pour préparer une arrivée ou un départ."
-msgstr "Votre profil n'a pas le droit GLPI « Utilisateurs : Lire » (Administration > Profils > onglet Administration) : il est nécessaire pour préparer une arrivée ou un départ."
-
-msgid "Cette personne n'a de profil dans aucune entité de votre périmètre : demandez à un administrateur de l'habiliter dans votre entité, ou de vous donner accès à la sienne."
-msgstr "Cette personne n'a de profil dans aucune entité de votre périmètre : demandez à un administrateur de l'habiliter dans votre entité, ou de vous donner accès à la sienne."

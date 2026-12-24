@@ -37,6 +37,16 @@ final class SignedDocuments
    private const SIGNED_SHEET_STATUSES = [Assetsign::STATUS_SIGNED, Assetsign::STATUS_AWAITING_COSIGNATURE, Assetsign::STATUS_SIGNED_ON_PAPER];
 
    /**
+    * Issue #517 : page de lecture d'une charte saisie dans le plugin, dans « Mon matériel et mes
+    * documents » (interface simplifiée comprise).
+    */
+   public static function charterReadUrl(int $chartersId): string {
+       global $CFG_GLPI;
+
+       return $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/mysignatures.php?charter=' . $chartersId;
+   }
+
+   /**
     * Documents signés de $usersId, du plus récent au plus ancien.
     *
     * @param bool $restrictToActiveEntities vrai côté technicien : seulement les entités qu'il voit
@@ -198,7 +208,10 @@ final class SignedDocuments
          $rows[] = [
             'kind'     => self::KIND_ATTESTATION,
             'id'       => (int) $row['id'],
-            'label'    => $isCharter ? __('Charte informatique', 'assetsign') : _n('Attestation de détention', 'Attestations de détention', 1, 'assetsign'),
+            // Issue #517 : nom de la charte signée quand elle a une fiche.
+            'label'    => $isCharter
+               ? (string) ($campaign->getCharter()?->fields['name'] ?? __('Charte informatique', 'assetsign'))
+               : _n('Attestation de détention', 'Attestations de détention', 1, 'assetsign'),
             'detail'   => $hasCampaign ? (string) $campaign->fields['name'] : '',
             'date'     => (string) $row['date_answered'],
             'on_paper' => false,

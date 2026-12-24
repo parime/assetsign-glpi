@@ -30,6 +30,7 @@ use GlpiPlugin\Assetsign\AssetsignAccessory;
 use GlpiPlugin\Assetsign\AssetsignItem;
 use GlpiPlugin\Assetsign\Attestation;
 use GlpiPlugin\Assetsign\Campaign;
+use GlpiPlugin\Assetsign\Charter;
 use GlpiPlugin\Assetsign\ChecklistItem;
 use GlpiPlugin\Assetsign\Config;
 use GlpiPlugin\Assetsign\CreationFailure;
@@ -418,6 +419,9 @@ function plugin_assetsign_install(): bool {
     Arrival::install($migration);
     // Issue #158 : campagnes d'attestation annuelle de detention.
     Campaign::install($migration);
+    // Issue #517 : chartes multiples, après Campaign::install() (colonnes de rattachement des
+    // campagnes existantes à la charte historique).
+    Charter::install($migration);
     Attestation::install($migration);
     AssetsignAccessory::install($migration);
     // Issue #166 : objets du parc GLPI remis avec le materiel (n° de serie, modele...).
@@ -654,6 +658,7 @@ function plugin_assetsign_uninstall(): bool {
         'glpi_plugin_assetsign_arrivals',
         'glpi_plugin_assetsign_attestations',
         'glpi_plugin_assetsign_campaigns',
+        'glpi_plugin_assetsign_charters',
         'glpi_plugin_assetsign_checklistitems',
         'glpi_plugin_assetsign_maintenancechecklistvalues',
         'glpi_plugin_assetsign_maintenances',

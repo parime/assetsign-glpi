@@ -1,0 +1,94 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #517 : « Mes chartes informatiques » (libre-service) et état des chartes d'une personne
+   (onglet « Attributions » de la fiche Utilisateur), cf. Charter::statusForUser().
+   Paramètres : charters, charters_title, charters_intro, charters_empty, download_url,
+   show_actions (signature, seulement pour la personne elle-même), action, csrf_token. #}
+{% set state_badges = {
+  'signed':   ['bg-success-subtle text-success-emphasis', 'ti-circle-check', __('Signée', 'assetsign')],
+  'outdated': ['bg-warning-subtle text-warning-emphasis', 'ti-refresh-alert', __('Nouvelle révision à signer', 'assetsign')],
+  'pending':  ['bg-info-subtle text-info-emphasis', 'ti-clock', __('En attente de signature', 'assetsign')],
+  'to_sign':  ['bg-secondary-subtle text-secondary-emphasis', 'ti-writing-sign', __('À signer', 'assetsign')],
+} %}
+<div class="card mt-3 assetsign-my-charters">
+  <div class="card-header">
+    <h3 class="card-title">
+      <i class="ti ti-file-certificate me-2"></i>{{ charters_title }}
+      {% if charters|length > 0 %}<span class="badge bg-primary-subtle text-primary-emphasis ms-2">{{ charters|length }}</span>{% endif %}
+    </h3>
+  </div>
+  {% if charters is empty %}
+    <div class="card-body py-3">
+      <i class="ti ti-info-circle text-muted me-1"></i><span class="text-muted">{{ charters_empty }}</span>
+    </div>
+  {% else %}
+    {% if charters_intro|default('') is not empty %}
+      <div class="card-body pb-0"><p class="text-muted">{{ charters_intro }}</p></div>
+    {% endif %}
+    <div class="table-responsive">
+      <table class="table table-vcenter card-table">
+        <thead>
+          <tr>
+            <th>{{ __('Charte informatique', 'assetsign') }}</th>
+            <th>{{ __('Révision en vigueur', 'assetsign') }}</th>
+            <th>{{ __('État', 'assetsign') }}</th>
+            <th class="w-1"></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for c in charters %}
+            {% set badge = state_badges[c.state] %}
+            <tr>
+              <td>
+                {% if c.read_url %}
+                  <a href="{{ c.read_url }}" target="_blank" rel="noopener">{{ c.name }}</a>
+                {% else %}
+                  {{ c.name }}
+                  <div class="text-muted small"><i class="ti ti-lock me-1"></i>{{ __('Contenu non accessible avec ce compte', 'assetsign') }}</div>
+                {% endif %}
+              </td>
+              <td class="text-nowrap">{{ c.revision }}{% if c.revision_date %}<div class="text-muted small">{{ c.revision_date|formatted_date }}</div>{% endif %}</td>
+              <td>
+                <span class="badge {{ badge[0] }}"><i class="ti {{ badge[1] }} me-1"></i>{{ badge[2] }}</span>
+                {% if c.signed_date %}
+                  <div class="text-muted small">{{ __('Révision %1$s signée le %2$s', 'assetsign')|format(c.signed_revision, c.signed_date|formatted_date) }}</div>
+                {% endif %}
+              </td>
+              <td class="text-nowrap">
+                {% if c.signed_attestation_id > 0 %}
+                  <a class="btn btn-sm btn-outline-primary" target="_blank" rel="noopener"
+                     href="{{ download_url }}?{{ {'doc': 'attestation', 'id': c.signed_attestation_id}|url_encode }}">
+                    <i class="ti ti-file-type-pdf me-1"></i>{{ __('PDF', 'assetsign') }}
+                  </a>
+                {% endif %}
+                {% if show_actions|default(false) and c.state != 'signed' %}
+                  {% if c.sign_url %}
+                    <a href="{{ c.sign_url }}" class="btn btn-sm btn-primary"><i class="ti ti-writing-sign me-1"></i>{{ __('Signer', 'assetsign') }}</a>
+                  {% elseif c.read_url %}
+                    <form method="post" action="{{ action }}" class="d-inline m-0">
+                      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+                      <input type="hidden" name="charters_id" value="{{ c.id }}">
+                      <button type="submit" name="sign_charter" value="1" class="btn btn-sm btn-primary"><i class="ti ti-writing-sign me-1"></i>{{ __('Signer', 'assetsign') }}</button>
+                    </form>
+                  {% endif %}
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% endif %}
+</div>

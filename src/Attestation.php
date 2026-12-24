@@ -127,6 +127,7 @@ class Attestation extends Compat\Base\AttestationBase
        $user->getFromDB((int) $this->fields['users_id']);
        $campaign = $this->getCampaign();
        $config = Config::getForEntity((int) $this->fields['entities_id']);
+       $charterItem = $campaign?->getCharter();
 
        // Issue #208 : dans la langue de la personne qui atteste.
        $html = PdfLanguage::run(PdfLanguage::forUser((int) $this->fields['users_id']), fn (): string => TemplateRenderer::getInstance()->render('@assetsign/pdf/attestation.html.twig', [
@@ -134,6 +135,9 @@ class Attestation extends Compat\Base\AttestationBase
            // Issue #204 : charte figée au lancement de la campagne, déjà assainie (getCharterContent()).
            'is_charter'        => $campaign?->isCharter() ?? false,
            'charter_safe_html' => RichText::getSafeHtml((string) ($campaign?->fields['charter_content'] ?? '')),
+           // Issue #517 : nom et révision de la charte signée.
+           'charter_name'      => (string) ($charterItem?->fields['name'] ?? ''),
+           'charter_revision'  => (string) ($campaign?->fields['charter_revision'] ?? ''),
            'company_name'    => (string) ($config->fields['company_name'] ?? ''),
            // Issue #481 : logo de l'entité (ou imposé par une entité parente), absent jusqu'ici.
            'logo_data_uri'   => $this->getLogoDataUri((int) $this->fields['entities_id']),

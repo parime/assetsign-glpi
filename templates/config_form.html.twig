@@ -22,8 +22,8 @@
     <span class="text-muted small">{{ __('Les réglages s\'appliquent à l\'entité choisie (et à ses sous-entités qui n\'ont pas leurs propres réglages).', 'assetsign') }}</span>
   </div>
 </form>
-{# Charte commune (au plus 7 onglets par barre, une seule ligne) : 18 écrans de réglages rangés en
-   6 rubriques. La barre des pages de la rubrique ouverte est remplie depuis son <template> : les
+{# Charte commune (au plus 7 onglets par barre, une seule ligne) : 19 écrans de réglages rangés en
+   7 rubriques. La barre des pages de la rubrique ouverte est remplie depuis son <template> : les
    pages des autres rubriques ne sont pas dans le document, donc jamais atteintes au clavier. #}
 <ul class="nav nav-tabs mb-2" role="tablist" aria-label="{{ __('Rubriques de la configuration', 'assetsign') }}" id="assetsign-config-groups">
   <li class="nav-item" role="presentation"><button class="nav-link text-body active" type="button" role="tab" aria-selected="true" data-assetsign-config-group="general" data-assetsign-first-tab="#tab-general">{{ __('Général', 'assetsign') }}</button></li>
@@ -32,6 +32,8 @@
   <li class="nav-item" role="presentation"><button class="nav-link text-body" type="button" role="tab" aria-selected="false" data-assetsign-config-group="operations" data-assetsign-first-tab="#tab-maintenance">{{ __('Maintenance et mouvements', 'assetsign') }}</button></li>
   <li class="nav-item" role="presentation"><button class="nav-link text-body" type="button" role="tab" aria-selected="false" data-assetsign-config-group="passports" data-assetsign-first-tab="#tab-passport">{{ __('Passeports', 'assetsign') }}</button></li>
   <li class="nav-item" role="presentation"><button class="nav-link text-body" type="button" role="tab" aria-selected="false" data-assetsign-config-group="steering" data-assetsign-first-tab="#tab-health">{{ __('Pilotage du parc', 'assetsign') }}</button></li>
+  {# Issue #517 : chartes informatiques (une seule page, sans barre). #}
+  <li class="nav-item" role="presentation"><button class="nav-link text-body" type="button" role="tab" aria-selected="false" data-assetsign-config-group="charters" data-assetsign-first-tab="#tab-charters">{{ __('Chartes informatiques', 'assetsign') }}</button></li>
 </ul>
 <ul class="nav nav-tabs mb-3" role="tablist" id="assetsign-config-pages"></ul>
 <template data-assetsign-config-pages="documents">
@@ -189,39 +191,6 @@
             <label class="form-label" for="assetsign-config-form-company-name">{{ __('Nom de l\'entreprise', 'assetsign') }}</label>
             <input id="assetsign-config-form-company-name" type="text" name="company_name" class="form-control" value="{{ config.company_name|default('') }}">
             <div class="form-text">{{ __('Optionnel : affiché à côté du logo sur les fiches PDF, en complément (pas en remplacement) du logo.', 'assetsign') }}</div>
-          </div>
-
-          <div class="mb-3">
-            <label class="form-label" for="assetsign-config-form-charter-url">{{ __('Lien vers la charte informatique complète', 'assetsign') }}</label>
-            <input id="assetsign-config-form-charter-url" type="url" name="charter_url" class="form-control" placeholder="https://intranet.exemple.fr/charte-informatique.pdf" value="{{ config.charter_url|default('') }}">
-            <div class="form-text">{{ __('Optionnel : URL vers un document ou une page existante (intranet, PDF déjà en ligne...). Si renseigné, un lien cliquable apparaît sur la fiche PDF, en plus du texte de la charte défini dans le gabarit : commun à tous les types.', 'assetsign') }}</div>
-          </div>
-
-          {# Issue #204 : signature periodique de la charte par chaque personne de l'entite. #}
-          <div class="mb-3">
-            <label class="form-check form-switch">
-              <input type="hidden" name="charter_campaign_enabled" value="0">
-              <input type="checkbox" class="form-check-input" name="charter_campaign_enabled" value="1" {{ config.charter_campaign_enabled|default(0) ? 'checked' : '' }}>
-              <span class="form-check-label">{{ __('Faire signer la charte informatique périodiquement', 'assetsign') }}</span>
-            </label>
-            <div class="row g-2 mt-1">
-              <div class="col-sm-6">
-                <label class="form-label" for="assetsign-config-form-charter-renewal-months">{{ __('Renouvellement (mois)', 'assetsign') }}</label>
-                <input id="assetsign-config-form-charter-renewal-months" type="number" name="charter_renewal_months" class="form-control" min="1" max="60" value="{{ config.charter_renewal_months|default(12) }}">
-              </div>
-              <div class="col-sm-6">
-                <label class="form-label" for="assetsign-config-form-charter-deadline-days">{{ __('Délai pour signer (jours)', 'assetsign') }}</label>
-                <input id="assetsign-config-form-charter-deadline-days" type="number" name="charter_deadline_days" class="form-control" min="1" max="365" value="{{ config.charter_deadline_days|default(30) }}">
-              </div>
-            </div>
-            <div class="form-text">{{ __('Une campagne de charte est lancée pour cette entité et ses sous-entités à chaque période (tâche planifiée assetsignCampaigns), avec les relances habituelles. À la date limite, un ticket liste les personnes qui ne l\'ont pas signée ; aucun compte n\'est bloqué.', 'assetsign') }}</div>
-            {# Issue #224 : nouvelle version de la charte. #}
-            <label class="form-check form-switch mt-2">
-              <input type="hidden" name="charter_resign_on_change" value="0">
-              <input type="checkbox" class="form-check-input" name="charter_resign_on_change" value="1" {{ config.charter_resign_on_change|default(0) ? 'checked' : '' }}>
-              <span class="form-check-label">{{ __('Faire re-signer automatiquement quand la charte change', 'assetsign') }}</span>
-            </label>
-            <div class="form-text">{{ __('Quand le texte de la charte est modifié, une campagne est lancée pour les seules personnes qui ont signé une ancienne version. Sinon, elle est proposée sur la page des campagnes.', 'assetsign') }}</div>
           </div>
 
           <div class="mb-3">
@@ -500,6 +469,79 @@
         </div>
 
         {# ---------------------------------------------------------------- Assetsign #}
+        {# ---------------------------------------------------------------- Chartes informatiques (#517) #}
+        <div class="tab-pane fade" id="tab-charters" role="tabpanel">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <h3 class="mb-0"><i class="ti ti-file-certificate me-2"></i>{{ __('Chartes informatiques', 'assetsign') }}</h3>
+            {% if can_edit_charters %}
+              <a href="{{ charter_form_url }}?entities_id={{ entity_id }}" class="btn btn-primary btn-sm ms-auto"><i class="ti ti-plus me-1"></i>{{ __('Ajouter une charte', 'assetsign') }}</a>
+            {% endif %}
+          </div>
+          <p class="text-muted">{{ __('Chaque charte (responsabilité du matériel, usage de l\'IA, confidentialité...) a sa révision et ses signatures. Une nouvelle révision demande une nouvelle signature ; les personnes retrouvent leurs chartes dans « Mon matériel et mes documents ».', 'assetsign') }}</p>
+          {% if charters is empty %}
+            <div class="empty py-3"><p class="empty-title">{{ __('Aucune charte pour cette entité', 'assetsign') }}</p></div>
+          {% else %}
+            <div class="table-responsive mb-3">
+              <table class="table table-vcenter card-table border">
+                <thead>
+                  <tr>
+                    <th>{{ __('Charte informatique', 'assetsign') }}</th>
+                    <th>{{ __('Révision', 'assetsign') }}</th>
+                    <th>{{ __('Contenu', 'assetsign') }}</th>
+                    <th>{{ __('Signataires de la révision', 'assetsign') }}</th>
+                    <th>{{ __('Statut') }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for c in charters %}
+                    <tr>
+                      <td><a href="{{ charter_form_url }}?id={{ c.id }}">{{ c.name }}</a><div class="text-muted small">{{ c.entity }}{% if c.is_recursive %} ({{ __('et sous-entités', 'assetsign') }}){% endif %}</div></td>
+                      <td>{{ c.revision }}{% if c.revision_date %}<div class="text-muted small">{{ c.revision_date|formatted_date }}</div>{% endif %}</td>
+                      <td>{{ c.source }}{% if not c.configured %} <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-alert-triangle me-1"></i>{{ __('Sans contenu', 'assetsign') }}</span>{% endif %}</td>
+                      <td>{{ c.signers }}</td>
+                      <td>{% if c.is_active %}<span class="badge bg-success-subtle text-success-emphasis">{{ __('Active', 'assetsign') }}</span>{% else %}<span class="badge bg-secondary-subtle text-secondary-emphasis">{{ __('Inactive', 'assetsign') }}</span>{% endif %}</td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          {% endif %}
+          <h4 class="mt-3">{{ __('Signature et renouvellement', 'assetsign') }}</h4>
+          <div class="mb-3">
+            <label class="form-label" for="assetsign-config-form-charter-url">{{ __('Lien vers la charte informatique complète', 'assetsign') }}</label>
+            <input id="assetsign-config-form-charter-url" type="url" name="charter_url" class="form-control" placeholder="https://intranet.exemple.fr/charte-informatique.pdf" value="{{ config.charter_url|default('') }}">
+            <div class="form-text">{{ __('Optionnel : URL vers un document ou une page existante (intranet, PDF déjà en ligne...). Si renseigné, un lien cliquable apparaît sur la fiche PDF, en plus du texte de la charte défini dans le gabarit : commun à tous les types.', 'assetsign') }}</div>
+          </div>
+
+          {# Issue #204 : signature periodique de la charte par chaque personne de l'entite. #}
+          <div class="mb-3">
+            <label class="form-check form-switch">
+              <input type="hidden" name="charter_campaign_enabled" value="0">
+              <input type="checkbox" class="form-check-input" name="charter_campaign_enabled" value="1" {{ config.charter_campaign_enabled|default(0) ? 'checked' : '' }}>
+              <span class="form-check-label">{{ __('Faire signer la charte informatique périodiquement', 'assetsign') }}</span>
+            </label>
+            <div class="row g-2 mt-1">
+              <div class="col-sm-6">
+                <label class="form-label" for="assetsign-config-form-charter-renewal-months">{{ __('Renouvellement (mois)', 'assetsign') }}</label>
+                <input id="assetsign-config-form-charter-renewal-months" type="number" name="charter_renewal_months" class="form-control" min="1" max="60" value="{{ config.charter_renewal_months|default(12) }}">
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label" for="assetsign-config-form-charter-deadline-days">{{ __('Délai pour signer (jours)', 'assetsign') }}</label>
+                <input id="assetsign-config-form-charter-deadline-days" type="number" name="charter_deadline_days" class="form-control" min="1" max="365" value="{{ config.charter_deadline_days|default(30) }}">
+              </div>
+            </div>
+            <div class="form-text">{{ __('À chaque période, une campagne est lancée pour chaque charte active de cette entité et de ses sous-entités (tâche planifiée assetsignCampaigns), avec les relances habituelles. À la date limite, un ticket liste les personnes qui ne l\'ont pas signée ; aucun compte n\'est bloqué.', 'assetsign') }}</div>
+            {# Issue #224 : nouvelle version de la charte. #}
+            <label class="form-check form-switch mt-2">
+              <input type="hidden" name="charter_resign_on_change" value="0">
+              <input type="checkbox" class="form-check-input" name="charter_resign_on_change" value="1" {{ config.charter_resign_on_change|default(0) ? 'checked' : '' }}>
+              <span class="form-check-label">{{ __('Faire re-signer automatiquement quand la charte change', 'assetsign') }}</span>
+            </label>
+            <div class="form-text">{{ __('Quand une charte change de révision ou de texte, une campagne est lancée pour les seules personnes qui ont signé une version précédente. Sinon, elle est proposée sur la page des campagnes.', 'assetsign') }}</div>
+          </div>
+
+        </div>
+
         <div class="tab-pane fade" id="tab-handover" role="tabpanel">
           {{ _self.template_editor(0, templates[0], entity_id) }}
           <h4>{{ __('Déclenchement par affectation d\'utilisateur', 'assetsign') }}</h4>
@@ -1297,6 +1339,14 @@
       }
     });
   });
+
+  // Issue #517 : lien direct vers une rubrique (#tab-charters depuis la fiche d'une charte).
+  if (window.location.hash) {
+    var target = document.querySelector('[data-assetsign-config-group][data-assetsign-first-tab="' + window.location.hash.replace(/[^#\w-]/g, '') + '"]');
+    if (target) {
+      target.click();
+    }
+  }
 
   // Delegation de signature (issue #115) : "auto-delegation" (self-service)
   // n'a de sens que si la delegation technicien/admin est deja active : la

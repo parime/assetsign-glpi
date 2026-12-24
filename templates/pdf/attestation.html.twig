@@ -39,6 +39,8 @@
 {% if is_charter|default(false) %}
 <h1>{{ __('Charte informatique', 'assetsign') }}</h1>
 <p class="meta">{{ __('%1$s : signée le %2$s', 'assetsign')|format(campaign_name, signed_at) }}</p>
+{# Issue #517 : charte et révision signées. #}
+{% if charter_name|default('') %}<p class="meta">{{ __('%1$s, révision %2$s', 'assetsign')|format(charter_name, charter_revision) }}</p>{% endif %}
 
 <p>{{ __('Je soussigné(e) %s déclare avoir pris connaissance de la charte informatique ci-dessous et m\'engage à la respecter.', 'assetsign')|format(user_name) }}</p>
 

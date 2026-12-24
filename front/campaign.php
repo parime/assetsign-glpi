@@ -21,6 +21,7 @@
 
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Assetsign\Campaign;
+use GlpiPlugin\Assetsign\Charter;
 use GlpiPlugin\Assetsign\Profile;
 
 global $CFG_GLPI, $DB;
@@ -44,6 +45,7 @@ foreach ($DB->request([
         'name'          => (string) $row['name'],
         'is_open'       => $campaign->isOpen(),
         'is_charter'    => $campaign->isCharter(),
+        'is_on_demand'  => $campaign->isOnDemand(),
         'date_deadline' => $row['date_deadline'],
         'date_creation' => $row['date_creation'],
         'stats'         => $campaign->getStats(),
@@ -51,12 +53,28 @@ foreach ($DB->request([
 }
 
 // Issue #224 : la charte de l'entite active a change depuis sa derniere diffusion.
+// Issue #517 : une alerte par charte de l'entite (charte historique sans fiche comprise).
 $activeEntity = Session::getActiveEntity();
-$outdated = Campaign::isCurrentCharterUndistributed($activeEntity) ? count(Campaign::outdatedSignerIds($activeEntity)) : 0;
+$outdatedCharters = [];
+$followed = array_values(array_filter(
+    Charter::forEntity($activeEntity),
+    static fn (Charter $charter): bool => $charter->isConfigured($activeEntity)
+));
+foreach ($followed !== [] ? $followed : [null] as $charter) {
+    $outdated = Campaign::isCurrentCharterUndistributed($activeEntity, $charter) ? count(Campaign::outdatedSignerIds($activeEntity, $charter)) : 0;
+   if ($outdated > 0) {
+       $outdatedCharters[] = [
+           'id'       => $charter?->getID() ?? 0,
+           'name'     => $charter !== null ? (string) $charter->fields['name'] : Charter::getTypeName(1),
+           'revision' => (string) ($charter?->fields['revision'] ?? ''),
+           'signers'  => $outdated,
+       ];
+   }
+}
 
 TemplateRenderer::getInstance()->display('@assetsign/campaign_list.html.twig', [
     'rows'       => $rows,
-    'outdated_signers' => $outdated,
+    'outdated_charters' => $outdatedCharters,
     'versions_url'     => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/charterversions.php',
     'active_entity'    => $activeEntity,
     'form_url'   => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/campaign.form.php',

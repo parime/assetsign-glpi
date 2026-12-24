@@ -87,7 +87,11 @@ class Campaign extends Compat\Base\CampaignBase
     * une campagne de charte (issue #204), par personne du périmètre, la charte en vigueur étant
     * figée dans la campagne au lancement.
     *
-    * @param array{name: string, entities_id: int, is_recursive: bool, groups_id: int, profiles_id: int, date_deadline: string, type?: int, only_outdated?: bool} $input
+    * Issue #517 : `charters_id` choisit la charte (une de celles qui concernent l'entité) ; sans
+    * elle, la charte historique de l'entité, comme avant. La révision et l'empreinte du contenu
+    * sont figées avec le texte.
+    *
+    * @param array{name: string, entities_id: int, is_recursive: bool, groups_id: int, profiles_id: int, date_deadline: string, type?: int, only_outdated?: bool, charters_id?: int} $input
     * @throws \RuntimeException campagne de charte sans charte configurée pour l'entité
     */
    public static function launch(array $input): ?self {
@@ -95,14 +99,20 @@ class Campaign extends Compat\Base\CampaignBase
            ? CampaignLogic::TYPE_CHARTER
            : CampaignLogic::TYPE_HOLDING;
        $charter = '';
+       $charterItem = null;
       if ($type === CampaignLogic::TYPE_CHARTER) {
-          $charter = self::getCharterContent((int) $input['entities_id']);
+          $charterItem = self::resolveCharter((int) $input['entities_id'], (int) ($input['charters_id'] ?? 0));
+          $charter = $charterItem !== null
+              ? $charterItem->getContentHtml((int) $input['entities_id'])
+              : self::getCharterContent((int) $input['entities_id']);
          if ($charter === '') {
-             throw new \RuntimeException(__('Aucune charte informatique n\'est configurée pour cette entité : renseignez la charte du gabarit d\'attribution par défaut ou le lien vers la charte dans la Configuration.', 'assetsign'));
+             throw new \RuntimeException($charterItem !== null && !$charterItem->isHandoverTemplateSource()
+                 ? sprintf(__('La charte « %s » n\'a pas de contenu : complétez-la dans la Configuration, onglet Chartes informatiques.', 'assetsign'), $charterItem->fields['name'])
+                 : __('Aucune charte informatique n\'est configurée pour cette entité : renseignez la charte du gabarit d\'attribution par défaut ou le lien vers la charte dans la Configuration.', 'assetsign'));
          }
           // Deux campagnes de charte en cours sur la même entité : chacun devrait signer deux fois,
           // et le taux de signature (repris par grcmanager) ne suivrait que la plus récente.
-          $running = self::findRunningCharter((int) $input['entities_id']);
+          $running = self::findRunningCharter((int) $input['entities_id'], $charterItem);
          if ($running !== null) {
              throw new \RuntimeException(sprintf(
                  __('La campagne de charte « %s » est encore en cours pour cette entité : attendez sa date limite ou clôturez-la avant d\'en lancer une nouvelle.', 'assetsign'),
@@ -114,12 +124,15 @@ class Campaign extends Compat\Base\CampaignBase
        // signature porte sur une ancienne version.
        $restrictTo = null;
       if ($type === CampaignLogic::TYPE_CHARTER && !empty($input['only_outdated'])) {
-          $restrictTo = array_flip(self::outdatedSignerIds((int) $input['entities_id']));
+          $restrictTo = array_flip(self::outdatedSignerIds((int) $input['entities_id'], $charterItem));
          if ($restrictTo === []) {
              throw new \RuntimeException(__('Personne n\'a signé une ancienne version de la charte : aucune re-signature à lancer.', 'assetsign'));
          }
       }
-       $defaultName = $type === CampaignLogic::TYPE_CHARTER
+       $defaultName = $type === CampaignLogic::TYPE_CHARTER && $charterItem !== null && !$charterItem->isHandoverTemplateSource()
+           ? sprintf(__('%1$s, révision %2$s', 'assetsign'), $charterItem->fields['name'], $charterItem->fields['revision'])
+           : null;
+       $defaultName ??= $type === CampaignLogic::TYPE_CHARTER
            ? ($restrictTo !== null
                ? sprintf(__('Charte informatique, nouvelle version du %s', 'assetsign'), \Html::convDate(date('Y-m-d')))
                : sprintf(__('Charte informatique %s', 'assetsign'), date('Y')))
@@ -131,6 +144,9 @@ class Campaign extends Compat\Base\CampaignBase
            'type'            => $type,
            'charter_content' => $charter,
            'charter_hash'    => CampaignLogic::charterHash($charter),
+           'plugin_assetsign_charters_id' => $charterItem?->getID() ?? 0,
+           'charter_revision'      => (string) ($charterItem?->fields['revision'] ?? ''),
+           'charter_revision_date' => $charterItem?->fields['revision_date'] ?? null,
            'entities_id'     => $input['entities_id'],
            'is_recursive'    => $input['is_recursive'] ? 1 : 0,
            'groups_id'       => $input['groups_id'],
@@ -173,14 +189,18 @@ class Campaign extends Compat\Base\CampaignBase
     * Nom de la campagne de charte encore en cours (ouverte et non échue) de l'entité, ou null.
     * Une campagne échue reste ouverte pour les signatures tardives sans bloquer la suivante.
     */
-   public static function findRunningCharter(int $entitiesId): ?string {
+   public static function findRunningCharter(int $entitiesId, ?Charter $charter = null): ?string {
        global $DB;
 
+       $charter ??= Charter::defaultForEntity($entitiesId);
        $row = $DB->request([
            'SELECT' => ['name'],
            'FROM'   => self::getTable(),
            'WHERE'  => [
                'type'        => CampaignLogic::TYPE_CHARTER,
+               // Issue #517 : une campagne par charte ; la signature à la demande n'en est pas une.
+               'plugin_assetsign_charters_id' => $charter?->getID() ?? 0,
+               'is_on_demand' => 0,
                'status'      => CampaignLogic::CAMPAIGN_OPEN,
                'entities_id' => $entitiesId,
                'OR'          => [
@@ -195,6 +215,64 @@ class Campaign extends Compat\Base\CampaignBase
 
    public function isCharter(): bool {
        return (int) ($this->fields['type'] ?? CampaignLogic::TYPE_HOLDING) === CampaignLogic::TYPE_CHARTER;
+   }
+
+   /** Issue #517 : charte diffusée par la campagne, null pour une attestation de détention. */
+   public function getCharter(): ?Charter {
+       $id = (int) ($this->fields['plugin_assetsign_charters_id'] ?? 0);
+       $charter = new Charter();
+       return $this->isCharter() && $id > 0 && $charter->getFromDB($id) ? $charter : null;
+   }
+
+   /** Issue #517 : campagne permanente des signatures à la demande (« Mes chartes informatiques »). */
+   public function isOnDemand(): bool {
+       return !empty($this->fields['is_on_demand']);
+   }
+
+   /**
+    * Issue #517 : charte choisie pour une campagne de l'entité : celle demandée, si elle concerne
+    * l'entité, sinon la charte par défaut de l'entité (null : charte historique sans fiche).
+    *
+    * @throws \RuntimeException charte demandée qui ne concerne pas l'entité
+    */
+   public static function resolveCharter(int $entitiesId, int $chartersId): ?Charter {
+      if ($chartersId <= 0) {
+          return Charter::defaultForEntity($entitiesId);
+      }
+      foreach (Charter::forEntity($entitiesId) as $charter) {
+         if ($charter->getID() === $chartersId) {
+             return $charter;
+         }
+      }
+       throw new \RuntimeException(__('Cette charte n\'est pas active ou ne concerne pas cette entité.', 'assetsign'));
+   }
+
+   /**
+    * Issue #517 : clé de la version en vigueur (révision et empreinte), pour une charte ou, sans
+    * charte, pour la charte historique de l'entité.
+    */
+   public static function currentVersionKey(int $entitiesId, ?Charter $charter): string {
+       return $charter !== null
+           ? $charter->getVersionKey($entitiesId)
+           : CampaignLogic::versionKey('', CampaignLogic::charterHash(self::getCharterContent($entitiesId)));
+   }
+
+   /**
+    * Issue #517 : critères des campagnes d'une charte. La charte historique varie selon l'entité
+    * (gabarit et lien de chaque entité) : ses campagnes se comparent entité par entité, comme
+    * avant. Les autres chartes ont le même contenu partout.
+    *
+    * @return array<string, mixed>
+    */
+   private static function charterCriteria(int $entitiesId, ?Charter $charter): array {
+       $criteria = [
+           self::getTable() . '.type'                         => CampaignLogic::TYPE_CHARTER,
+           self::getTable() . '.plugin_assetsign_charters_id' => $charter?->getID() ?? 0,
+       ];
+       if ($charter === null || $charter->isHandoverTemplateSource()) {
+          $criteria[self::getTable() . '.entities_id'] = $entitiesId;
+       }
+       return $criteria;
    }
 
    /**
@@ -354,7 +432,7 @@ class Campaign extends Compat\Base\CampaignBase
        $count = 0;
       foreach ($DB->request([
               'FROM'  => self::getTable(),
-              'WHERE' => ['status' => CampaignLogic::CAMPAIGN_OPEN, 'type' => CampaignLogic::TYPE_CHARTER, 'tickets_id' => 0],
+              'WHERE' => ['status' => CampaignLogic::CAMPAIGN_OPEN, 'type' => CampaignLogic::TYPE_CHARTER, 'tickets_id' => 0, 'is_on_demand' => 0],
           ]) as $row
       ) {
           $campaign = new self();
@@ -406,6 +484,9 @@ class Campaign extends Compat\Base\CampaignBase
     * Configuration : une nouvelle campagne (entité et sous-entités) dès que la précédente date de
     * la période choisie. Une entité sans charte configurée est ignorée.
     *
+    * Issue #517 : une campagne par charte active qui concerne l'entité et a un contenu ; sans
+    * fiche de charte, la charte historique de l'entité, comme avant.
+    *
     * @return int nombre de campagnes lancées
     */
    public static function runCharterRenewals(): int {
@@ -414,35 +495,56 @@ class Campaign extends Compat\Base\CampaignBase
        $count = 0;
       foreach ($DB->request(['FROM' => Config::getTable(), 'WHERE' => ['charter_campaign_enabled' => 1]]) as $config) {
           $entitiesId = (int) $config['entities_id'];
-          $last = $DB->request([
-              'SELECT' => ['date_creation'],
-              'FROM'   => self::getTable(),
-              'WHERE'  => ['type' => CampaignLogic::TYPE_CHARTER, 'entities_id' => $entitiesId],
-              'ORDER'  => 'date_creation DESC',
-              'LIMIT'  => 1,
-          ])->current();
-         if (!CampaignLogic::charterRenewalDue($last['date_creation'] ?? null, (int) $config['charter_renewal_months'], time())) {
-             continue;
-         }
-         try {
-             $campaign = self::launch([
-                 'name'          => '',
-                 'type'          => CampaignLogic::TYPE_CHARTER,
-                 'entities_id'   => $entitiesId,
-                 'is_recursive'  => true,
-                 'groups_id'     => 0,
-                 'profiles_id'   => 0,
-                 'date_deadline' => date('Y-m-d', strtotime('+' . max(1, (int) $config['charter_deadline_days']) . ' days')),
-             ]);
-         } catch (\RuntimeException $e) {
-             \Glpi\Error\ErrorHandler::logCaughtException($e);
-             continue;
-         }
-         if ($campaign !== null) {
-             $count++;
+         foreach (self::chartersToFollow($entitiesId) as $charter) {
+             $last = $DB->request([
+                 'SELECT' => ['date_creation'],
+                 'FROM'   => self::getTable(),
+                 'WHERE'  => self::charterCriteria($entitiesId, $charter) + ['entities_id' => $entitiesId, 'is_on_demand' => 0],
+                 'ORDER'  => 'date_creation DESC',
+                 'LIMIT'  => 1,
+             ])->current();
+            if (!CampaignLogic::charterRenewalDue($last['date_creation'] ?? null, (int) $config['charter_renewal_months'], time())) {
+                continue;
+            }
+             $count += self::launchFollowUp($entitiesId, $charter, (int) $config['charter_deadline_days'], false);
          }
       }
        return $count;
+   }
+
+   /**
+    * Issue #517 : chartes suivies par les tâches automatiques d'une entité : ses chartes actives
+    * qui ont un contenu, sinon la charte historique sans fiche (null).
+    *
+    * @return list<Charter|null>
+    */
+   private static function chartersToFollow(int $entitiesId): array {
+       $charters = array_values(array_filter(
+           Charter::forEntity($entitiesId),
+           static fn (Charter $charter): bool => $charter->isConfigured($entitiesId)
+       ));
+       return $charters !== [] ? $charters : [null];
+   }
+
+   /** Campagne lancée par une tâche automatique (renouvellement ou nouvelle version) : 1 ou 0. */
+   private static function launchFollowUp(int $entitiesId, ?Charter $charter, int $deadlineDays, bool $onlyOutdated): int {
+      try {
+          $campaign = self::launch([
+              'name'          => '',
+              'type'          => CampaignLogic::TYPE_CHARTER,
+              'charters_id'   => $charter?->getID() ?? 0,
+              'only_outdated' => $onlyOutdated,
+              'entities_id'   => $entitiesId,
+              'is_recursive'  => true,
+              'groups_id'     => 0,
+              'profiles_id'   => 0,
+              'date_deadline' => date('Y-m-d', strtotime('+' . max(1, $deadlineDays) . ' days')),
+          ]);
+      } catch (\RuntimeException $e) {
+          \Glpi\Error\ErrorHandler::logCaughtException($e);
+          return 0;
+      }
+       return $campaign !== null ? 1 : 0;
    }
 
    /**
@@ -454,7 +556,7 @@ class Campaign extends Compat\Base\CampaignBase
 
        $count = 0;
        $now = time();
-      foreach ($DB->request(['FROM' => self::getTable(), 'WHERE' => ['status' => CampaignLogic::CAMPAIGN_OPEN]]) as $campaignRow) {
+      foreach ($DB->request(['FROM' => self::getTable(), 'WHERE' => ['status' => CampaignLogic::CAMPAIGN_OPEN, 'is_on_demand' => 0]]) as $campaignRow) {
          if (CampaignLogic::isPastDeadline($campaignRow['date_deadline'], $now)) {
              continue;
          }
@@ -489,31 +591,33 @@ class Campaign extends Compat\Base\CampaignBase
    }
 
    /**
-    * Issue #224 : empreinte de la derniere charte signee par chaque personne de l'entite.
+    * Issue #224 : version de la derniere charte signee par chaque personne de l'entite.
+    *
+    * Issue #517 : pour une charte donnee (la charte par defaut de l'entite sinon) ; la version est
+    * la revision et l'empreinte du contenu (CampaignLogic::versionKey()).
     *
     * @return array<int, string>
     */
-   public static function lastSignedHashByUser(int $entitiesId): array {
+   public static function lastSignedHashByUser(int $entitiesId, ?Charter $charter = null): array {
        global $DB;
 
+       $charter ??= Charter::defaultForEntity($entitiesId);
        $campaigns = self::getTable();
        $attestations = Attestation::getTable();
        $map = [];
       foreach ($DB->request([
-              'SELECT'     => ["$attestations.users_id", "$campaigns.charter_hash"],
+              'SELECT'     => ["$attestations.users_id", "$campaigns.charter_hash", "$campaigns.charter_revision"],
               'FROM'       => $attestations,
               'INNER JOIN' => [
                   $campaigns => ['FKEY' => [$attestations => 'plugin_assetsign_campaigns_id', $campaigns => 'id']],
               ],
-              'WHERE'      => [
-                  "$campaigns.type"        => CampaignLogic::TYPE_CHARTER,
-                  "$campaigns.entities_id" => $entitiesId,
-                  "$attestations.status"   => CampaignLogic::ATTESTATION_CONFIRMED,
+              'WHERE'      => self::charterCriteria($entitiesId, $charter) + [
+                  "$attestations.status" => CampaignLogic::ATTESTATION_CONFIRMED,
               ],
               'ORDER'      => ["$attestations.date_answered ASC", "$attestations.id ASC"],
           ]) as $row
       ) {
-          $map[(int) $row['users_id']] = (string) $row['charter_hash'];
+          $map[(int) $row['users_id']] = CampaignLogic::versionKey((string) $row['charter_revision'], (string) $row['charter_hash']);
       }
        return $map;
    }
@@ -523,41 +627,173 @@ class Campaign extends Compat\Base\CampaignBase
     *
     * @return list<int>
     */
-   public static function outdatedSignerIds(int $entitiesId): array {
+   public static function outdatedSignerIds(int $entitiesId, ?Charter $charter = null): array {
+       $charter ??= Charter::defaultForEntity($entitiesId);
        return CampaignLogic::outdatedSigners(
-           self::lastSignedHashByUser($entitiesId),
-           CampaignLogic::charterHash(self::getCharterContent($entitiesId))
+           self::lastSignedHashByUser($entitiesId, $charter),
+           self::currentVersionKey($entitiesId, $charter)
        );
+   }
+
+   /**
+    * Issue #517 : nombre de personnes dont la derniere signature porte sur la version en vigueur.
+    */
+   public static function countCurrentSigners(Charter $charter): int {
+       $entitiesId = (int) $charter->fields['entities_id'];
+       $current = self::currentVersionKey($entitiesId, $charter);
+       return $current === '' ? 0 : count(array_filter(
+           self::lastSignedHashByUser($entitiesId, $charter),
+           static fn (string $key): bool => $key === $current
+       ));
+   }
+
+   /**
+    * Issue #517 : derniere signature d'une personne pour une charte, toutes entites confondues.
+    *
+    * @return array{key: string, revision: string, date: string, attestation_id: int, entities_id: int}|null
+    */
+   public static function lastSignatureFor(int $usersId, int $chartersId): ?array {
+       global $DB;
+
+       $campaigns = self::getTable();
+       $attestations = Attestation::getTable();
+       $row = $DB->request([
+           'SELECT'     => ["$attestations.id", "$attestations.date_answered", "$campaigns.charter_hash", "$campaigns.charter_revision", "$campaigns.entities_id"],
+           'FROM'       => $attestations,
+           'INNER JOIN' => [
+               $campaigns => ['FKEY' => [$attestations => 'plugin_assetsign_campaigns_id', $campaigns => 'id']],
+           ],
+           'WHERE'      => [
+               "$campaigns.type"                         => CampaignLogic::TYPE_CHARTER,
+               "$campaigns.plugin_assetsign_charters_id" => $chartersId,
+               "$attestations.users_id"                  => $usersId,
+               "$attestations.status"                    => CampaignLogic::ATTESTATION_CONFIRMED,
+           ],
+           'ORDER'      => ["$attestations.date_answered DESC", "$attestations.id DESC"],
+           'LIMIT'      => 1,
+       ])->current();
+       return $row === null ? null : [
+           'key'            => CampaignLogic::versionKey((string) $row['charter_revision'], (string) $row['charter_hash']),
+           'revision'       => (string) $row['charter_revision'],
+           'date'           => (string) $row['date_answered'],
+           'attestation_id' => (int) $row['id'],
+           'entities_id'    => (int) $row['entities_id'],
+       ];
+   }
+
+   /**
+    * Issue #517 : attestation d'une charte qui attend la signature de la personne (campagne
+    * ouverte), la plus recente.
+    */
+   public static function pendingAttestationFor(int $usersId, int $chartersId): ?Attestation {
+       global $DB;
+
+       $campaigns = self::getTable();
+       $attestations = Attestation::getTable();
+      foreach ($DB->request([
+              'SELECT'     => ["$attestations.id"],
+              'FROM'       => $attestations,
+              'INNER JOIN' => [
+                  $campaigns => ['FKEY' => [$attestations => 'plugin_assetsign_campaigns_id', $campaigns => 'id']],
+              ],
+              'WHERE'      => [
+                  "$campaigns.type"                         => CampaignLogic::TYPE_CHARTER,
+                  "$campaigns.plugin_assetsign_charters_id" => $chartersId,
+                  "$campaigns.status"                       => CampaignLogic::CAMPAIGN_OPEN,
+                  "$attestations.users_id"                  => $usersId,
+                  "$attestations.status"                    => CampaignLogic::ATTESTATION_PENDING,
+              ],
+              'ORDER'      => ["$attestations.id DESC"],
+          ]) as $row
+      ) {
+          $attestation = new Attestation();
+         if ($attestation->getFromDB((int) $row['id']) && $attestation->isAnswerable()) {
+             return $attestation;
+         }
+      }
+       return null;
+   }
+
+   /**
+    * Issue #517 : campagne permanente des signatures a la demande de la revision en vigueur d'une
+    * charte (sans date limite, sans relance ni ticket), creee au premier besoin.
+    */
+   public static function onDemandCampaign(Charter $charter, int $entitiesId): self {
+       $content = $charter->getContentHtml($entitiesId);
+       $hash = CampaignLogic::charterHash($content);
+       $campaign = new self();
+      if ($campaign->getFromDBByCrit([
+          'type'                         => CampaignLogic::TYPE_CHARTER,
+          'plugin_assetsign_charters_id' => $charter->getID(),
+          'is_on_demand'                 => 1,
+          'status'                       => CampaignLogic::CAMPAIGN_OPEN,
+          'entities_id'                  => $entitiesId,
+          'charter_revision'             => (string) $charter->fields['revision'],
+          'charter_hash'                 => $hash,
+      ])) {
+          return $campaign;
+      }
+       $id = $campaign->add([
+           'name'                         => sprintf(__('%1$s, révision %2$s (signature à la demande)', 'assetsign'), $charter->fields['name'], $charter->fields['revision']),
+           'type'                         => CampaignLogic::TYPE_CHARTER,
+           'charter_content'              => $content,
+           'charter_hash'                 => $hash,
+           'plugin_assetsign_charters_id' => $charter->getID(),
+           'charter_revision'             => (string) $charter->fields['revision'],
+           'charter_revision_date'        => $charter->fields['revision_date'] ?? null,
+           'is_on_demand'                 => 1,
+           'entities_id'                  => $entitiesId,
+           'is_recursive'                 => 1,
+           'groups_id'                    => 0,
+           'profiles_id'                  => 0,
+           'date_deadline'                => null,
+           'status'                       => CampaignLogic::CAMPAIGN_OPEN,
+           'users_id'                     => 0,
+       ]);
+      if (!$id || !$campaign->getFromDB((int) $id)) {
+          throw new \RuntimeException(__('Cette charte n\'est pas disponible à la signature.', 'assetsign'));
+      }
+       return $campaign;
    }
 
    /**
     * Issue #224 : versions successives de la charte de l'entite, la plus recente d'abord : date de
     * premiere diffusion, campagnes, nombre de signataires et texte.
     *
-    * @return list<array{hash: string, first_date: string, campaigns: list<string>, signers: int, content: string, is_current: bool}>
+    * Issue #517 : pour une charte donnee ; une version est une revision et un contenu.
+    *
+    * @return list<array{hash: string, revision: string, revision_date: string, first_date: string, campaigns: list<string>, signers: int, content: string, is_current: bool}>
     */
-   public static function charterVersions(int $entitiesId): array {
+   public static function charterVersions(int $entitiesId, ?Charter $charter = null): array {
        global $DB;
 
-       $current = CampaignLogic::charterHash(self::getCharterContent($entitiesId));
+       $charter ??= Charter::defaultForEntity($entitiesId);
+       $current = self::currentVersionKey($entitiesId, $charter);
+       $where = self::charterCriteria($entitiesId, $charter);
+      if ($charter !== null && !$charter->isHandoverTemplateSource()) {
+          // Campagnes des entites que voit la personne qui consulte l'historique.
+          $where += getEntitiesRestrictCriteria(self::getTable(), '', '', true);
+      }
        $versions = [];
       foreach ($DB->request([
               'FROM'  => self::getTable(),
-              'WHERE' => ['type' => CampaignLogic::TYPE_CHARTER, 'entities_id' => $entitiesId],
+              'WHERE' => $where,
               'ORDER' => 'date_creation ASC',
           ]) as $row
       ) {
-          $hash = (string) $row['charter_hash'];
-          $versions[$hash] ??= [
-              'hash'       => $hash,
-              'first_date' => (string) $row['date_creation'],
-              'campaigns'  => [],
-              'ids'        => [],
-              'content'    => (string) $row['charter_content'],
-              'is_current' => $hash === $current,
+          $key = CampaignLogic::versionKey((string) $row['charter_revision'], (string) $row['charter_hash']);
+          $versions[$key] ??= [
+              'hash'          => (string) $row['charter_hash'],
+              'revision'      => (string) $row['charter_revision'],
+              'revision_date' => (string) ($row['charter_revision_date'] ?? ''),
+              'first_date'    => (string) $row['date_creation'],
+              'campaigns'     => [],
+              'ids'           => [],
+              'content'       => (string) $row['charter_content'],
+              'is_current'    => $key === $current,
           ];
-          $versions[$hash]['campaigns'][] = (string) $row['name'];
-          $versions[$hash]['ids'][] = (int) $row['id'];
+          $versions[$key]['campaigns'][] = (string) $row['name'];
+          $versions[$key]['ids'][] = (int) $row['id'];
       }
        $result = [];
       foreach ($versions as $version) {
@@ -578,14 +814,37 @@ class Campaign extends Compat\Base\CampaignBase
 
    /**
     * Issue #224 : la charte en vigueur n'a encore ete diffusee par aucune campagne de l'entite.
+    * Les signatures a la demande (#517) ne comptent pas : elles ne previennent personne.
     */
-   public static function isCurrentCharterUndistributed(int $entitiesId): bool {
+   public static function isCurrentCharterUndistributed(int $entitiesId, ?Charter $charter = null): bool {
        global $DB;
 
-       $current = CampaignLogic::charterHash(self::getCharterContent($entitiesId));
-       return $current !== '' && $DB->request([
+       $charter ??= Charter::defaultForEntity($entitiesId);
+       $hash = $charter !== null
+           ? $charter->getContentHash($entitiesId)
+           : CampaignLogic::charterHash(self::getCharterContent($entitiesId));
+       return $hash !== '' && $DB->request([
            'FROM'  => self::getTable(),
-           'WHERE' => ['type' => CampaignLogic::TYPE_CHARTER, 'entities_id' => $entitiesId, 'charter_hash' => $current],
+           'WHERE' => self::charterCriteria($entitiesId, $charter) + [
+               'charter_hash'     => $hash,
+               'charter_revision' => (string) ($charter?->fields['revision'] ?? ''),
+               'is_on_demand'     => 0,
+           ],
+       ])->count() === 0;
+   }
+
+   /**
+    * Issue #517 : le contenu a change depuis la diffusion de la revision en vigueur, sans nouvelle
+    * revision (article ou document modifie, texte retouche) : a signaler a l'administrateur.
+    */
+   public static function contentChangedSinceRevision(Charter $charter, int $entitiesId): bool {
+       global $DB;
+
+       $where = self::charterCriteria($entitiesId, $charter) + ['charter_revision' => (string) $charter->fields['revision']];
+       $distributed = $DB->request(['FROM' => self::getTable(), 'WHERE' => $where])->count() > 0;
+       return $distributed && $DB->request([
+           'FROM'  => self::getTable(),
+           'WHERE' => $where + ['charter_hash' => $charter->getContentHash($entitiesId)],
        ])->count() === 0;
    }
 
@@ -593,6 +852,9 @@ class Campaign extends Compat\Base\CampaignBase
     * Issue #224 : pour chaque entite qui l'a choisi dans sa Configuration, une campagne de
     * re-signature des que la charte change, limitee aux signataires d'une ancienne version. Une
     * seule fois par version : une version deja diffusee ne relance rien.
+    *
+    * Issue #517 : pour chaque charte suivie par l'entite ; une nouvelle revision est une nouvelle
+    * version.
     *
     * @return int nombre de campagnes lancees
     */
@@ -602,29 +864,14 @@ class Campaign extends Compat\Base\CampaignBase
        $count = 0;
       foreach ($DB->request(['FROM' => Config::getTable(), 'WHERE' => ['charter_resign_on_change' => 1]]) as $config) {
           $entitiesId = (int) $config['entities_id'];
-         if (!self::isCurrentCharterUndistributed($entitiesId)
-             || self::findRunningCharter($entitiesId) !== null
-             || self::outdatedSignerIds($entitiesId) === []
-         ) {
-             continue;
-         }
-         try {
-             $campaign = self::launch([
-                 'name'          => '',
-                 'type'          => CampaignLogic::TYPE_CHARTER,
-                 'only_outdated' => true,
-                 'entities_id'   => $entitiesId,
-                 'is_recursive'  => true,
-                 'groups_id'     => 0,
-                 'profiles_id'   => 0,
-                 'date_deadline' => date('Y-m-d', strtotime('+' . max(1, (int) $config['charter_deadline_days']) . ' days')),
-             ]);
-         } catch (\RuntimeException $e) {
-             \Glpi\Error\ErrorHandler::logCaughtException($e);
-             continue;
-         }
-         if ($campaign !== null) {
-             $count++;
+         foreach (self::chartersToFollow($entitiesId) as $charter) {
+            if (!self::isCurrentCharterUndistributed($entitiesId, $charter)
+                || self::findRunningCharter($entitiesId, $charter) !== null
+                || self::outdatedSignerIds($entitiesId, $charter) === []
+            ) {
+                continue;
+            }
+             $count += self::launchFollowUp($entitiesId, $charter, (int) $config['charter_deadline_days'], true);
          }
       }
        return $count;
@@ -642,6 +889,10 @@ class Campaign extends Compat\Base\CampaignBase
                 `type` tinyint NOT NULL DEFAULT 0,
                 `charter_content` longtext,
                 `charter_hash` varchar(64) NOT NULL DEFAULT '',
+                `plugin_assetsign_charters_id` int unsigned NOT NULL DEFAULT 0,
+                `charter_revision` varchar(50) NOT NULL DEFAULT '',
+                `charter_revision_date` date DEFAULT NULL,
+                `is_on_demand` tinyint NOT NULL DEFAULT 0,
                 `entities_id` int unsigned NOT NULL DEFAULT 0,
                 `is_recursive` tinyint NOT NULL DEFAULT 1,
                 `groups_id` int unsigned NOT NULL DEFAULT 0,
@@ -655,7 +906,8 @@ class Campaign extends Compat\Base\CampaignBase
                 PRIMARY KEY (`id`),
                 KEY `entities_id` (`entities_id`),
                 KEY `status` (`status`),
-                KEY `type` (`type`)
+                KEY `type` (`type`),
+                KEY `plugin_assetsign_charters_id` (`plugin_assetsign_charters_id`)
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;");
       } else if (!$DB->fieldExists($table, 'type')) {
           // Issue #204 : campagnes de charte informatique.
@@ -672,6 +924,16 @@ class Campaign extends Compat\Base\CampaignBase
          foreach ($DB->request(['FROM' => $table, 'WHERE' => ['type' => CampaignLogic::TYPE_CHARTER]]) as $row) {
              $DB->update($table, ['charter_hash' => CampaignLogic::charterHash((string) $row['charter_content'])], ['id' => $row['id']]);
          }
+      }
+       // Issue #517 : charte et revision diffusees, signature a la demande. Le rattachement des
+       // campagnes existantes a la charte historique est fait par Charter::install().
+      if (!$DB->fieldExists($table, 'plugin_assetsign_charters_id')) {
+          $migration->addField($table, 'plugin_assetsign_charters_id', 'fkey', ['after' => 'charter_hash']);
+          $migration->addField($table, 'charter_revision', "varchar(50) NOT NULL DEFAULT ''", ['after' => 'plugin_assetsign_charters_id']);
+          $migration->addField($table, 'charter_revision_date', 'date', ['after' => 'charter_revision']);
+          $migration->addField($table, 'is_on_demand', 'bool', ['value' => 0, 'after' => 'charter_revision_date']);
+          $migration->addKey($table, 'plugin_assetsign_charters_id');
+          $migration->migrationOneTable($table);
       }
    }
 }
