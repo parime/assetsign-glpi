@@ -1780,11 +1780,10 @@ class Config extends Compat\Base\ConfigBase
              $migration->addField($table, 'departure_end_date_days', 'integer', ['value' => 7, 'after' => 'departure_on_end_date']);
              $migration->migrationOneTable($table);
          }
-         if (!$DB->fieldExists($table, 'recovery_end_date_days')) {
-             // Issue #507 : delai d'alerte du Materiel a recuperer, 30 jours par defaut.
-             $migration->addField($table, 'recovery_end_date_days', 'integer', ['value' => 30, 'after' => 'departure_end_date_days']);
-             $migration->migrationOneTable($table);
-         }
+         // Issue #507 : delai d'alerte du Materiel a recuperer, 30 jours par defaut (addField() ne fait
+         // rien si la colonne existe deja).
+         $migration->addField($table, 'recovery_end_date_days', 'integer', ['value' => 30, 'after' => 'departure_end_date_days']);
+         $migration->migrationOneTable($table);
          if (!$DB->fieldExists($table, 'show_qr_code')) {
              $migration->addField($table, 'show_qr_code', 'bool', ['value' => 0, 'after' => 'enable_maintenance_signature']);
              $migration->addField($table, 'currency_symbol', 'string', ['value' => '€', 'after' => 'show_qr_code']);

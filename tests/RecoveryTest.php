@@ -289,7 +289,7 @@ final class RecoveryTest extends AssetsignTestCase
        $this->assertStringContainsString('data-recovery-count="4" data-recovery-items="5"', $html);
        $this->assertStringContainsString('search-pager', $html, 'pagination au-delà de la limite');
        $this->assertStringContainsString('data-recovery-setting="30"', $html);
-       $this->assertStringContainsString('href="/plugins/assetsign/front/config.php"', $html, 'lien vers le réglage');
+       $this->assertStringContainsString('class="text-decoration-underline" href="/plugins/assetsign/front/config.php"', $html, 'lien vers le réglage, souligné (accessibilité)');
    }
 
    public function testEmptyListRendersWithoutTable(): void {
