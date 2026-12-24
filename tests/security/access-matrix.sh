@@ -268,5 +268,11 @@ expect "front/departure.form.php : départ d'une personne de B à récupérer" $
 expect "front/config.php : délai d'alerte de B"                $DENY_W "$(post config.php "update=1&entities_id=$(id b)&recovery_end_date_days=5")"
 expect "front/config.php : délai d'alerte sans jeton CSRF"     403   "$(code -d "update=1&entities_id=$(id a)&recovery_end_date_days=5" "$P/config.php")"
 
+# Issue #536 : compte rendu d'intervention sur un ticket de B : introuvable pour le technicien de A
+# (rien n'est créé, instantané vérifié par la CI) ; le super-admin est renvoyé au ticket (signataire
+# hors demandeurs). Sans jeton CSRF : 403 pour tous.
+expect "front/intervention.form.php : compte rendu d'un ticket de B" $NF_POST "$(post intervention.form.php "create=1&tickets_id=$(id ticket_B)&users_id=$(id partant_B)")"
+expect "front/intervention.form.php : sans jeton CSRF"        403   "$(code -d "create=1&tickets_id=$(id ticket_A)&users_id=$(id partant_A)" "$P/intervention.form.php")"
+
 rm -f "$JAR"
 exit $FAIL

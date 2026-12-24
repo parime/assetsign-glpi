@@ -198,6 +198,8 @@ if (($argv[1] ?? '') === 'snapshot') {
     // « Materiel a recuperer » : aucun ne doit etre cree par le technicien de A).
     $snapshot['departures_B'] = countElementsInTable('glpi_plugin_assetsign_departures', ['entities_id' => $b]);
     $snapshot['tickets_B'] = countElementsInTable('glpi_tickets', ['entities_id' => $b]);
+    // Issue #536 : comptes rendus d'intervention des tickets de l'entite B.
+    $snapshot['interventionreports_B'] = countElementsInTable('glpi_plugin_assetsign_assetsigns', ['entities_id' => $b, 'type' => 6]);
     // Issue #368 : scans des campagnes d'inventaire physique de l'entite B.
     $snapshot['physicalinventoryscans_B'] = countElementsInTable('glpi_plugin_assetsign_physicalinventoryscans', [
         'physicalinventories_id' => array_merge([0], array_column(iterator_to_array($DB->request(['SELECT' => ['id'], 'FROM' => 'glpi_plugin_assetsign_physicalinventories', 'WHERE' => ['entities_id' => $b]])), 'id')),
@@ -253,6 +255,7 @@ ProfileRight::updateProfileRights($profileId, [
     'plugin_assetsign_assetsign'   => ALLSTANDARDRIGHT,
     'plugin_assetsign_maintenance' => ALLSTANDARDRIGHT,
     'plugin_assetsign_custody'     => ALLSTANDARDRIGHT,
+    'plugin_assetsign_intervention' => ALLSTANDARDRIGHT,
     'plugin_assetsign_template'    => ALLSTANDARDRIGHT,
     'plugin_assetsign_config'      => ALLSTANDARDRIGHT,
     'dropdown'                     => ALLSTANDARDRIGHT,
