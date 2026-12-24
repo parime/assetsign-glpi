@@ -10332,3 +10332,108 @@ msgstr "Срок предупреждения до даты окончания (
 
 msgid "Matériel à récupérer et ses cartes du tableau de bord : un compte dont la date de fin arrive dans ce délai est signalé « Fin proche ». De 1 à 365 jours."
 msgstr "Оборудование к возврату и его карточки на панели: учётная запись, дата окончания которой наступает в этот срок, отмечается как «Скоро окончание». От 1 до 365 дней."
+
+msgid "Signatures supplémentaires"
+msgstr "Дополнительные подписи"
+
+msgid "Le technicien de la fiche signe à son tour, depuis la fiche, une fois les autres signatures recueillies (sans lien ni e-mail). La fiche n'est signée qu'après sa signature ; le PDF porte alors chaque signature avec sa preuve."
+msgstr "Техник карточки подписывает её последним, прямо в карточке, после сбора остальных подписей (без ссылки и электронной почты). Карточка считается подписанной только после его подписи; PDF содержит каждую подпись с её доказательством."
+
+msgid "Faire signer le technicien sur les fiches d'attribution"
+msgstr "Требовать подпись техника на карточках выдачи"
+
+msgid "Faire signer le technicien sur les fiches de restitution"
+msgstr "Требовать подпись техника на карточках возврата"
+
+msgid "S'applique aux fiches envoyées après l'activation. Les fiches d'un dossier de départ, signées depuis le dossier, ne sont pas concernées."
+msgstr "Применяется к карточкам, отправленным после включения. Карточки дела об увольнении, подписываемые из дела, не затрагиваются."
+
+msgid "Télécharger (signé, technicien compris)"
+msgstr "Скачать (подписано, включая техника)"
+
+msgid "Signé par le technicien"
+msgstr "Подписано техником"
+
+msgid "En attente de la signature du technicien"
+msgstr "Ожидает подписи техника"
+
+msgid "Le technicien signera la fiche après le bénéficiaire :"
+msgstr "Техник подпишет карточку после получателя:"
+
+msgid "Vérifiez le PDF signé par le bénéficiaire, puis signez ci-dessous."
+msgstr "Проверьте PDF, подписанный получателем, затем подпишите ниже."
+
+msgid "Merci de signer avant de valider."
+msgstr "Подпишите перед подтверждением."
+
+msgid "Signer la fiche"
+msgstr "Подписать карточку"
+
+#, php-format
+msgid "Signé électroniquement par le technicien le %1$s à %2$s"
+msgstr "Подписано техником электронно %1$s в %2$s"
+
+#, php-format
+msgid "Technicien : %s"
+msgstr "Техник: %s"
+
+msgid "Preuves de signature"
+msgstr "Доказательства подписи"
+
+msgid "Rôle"
+msgstr "Роль"
+
+msgid "Empreinte du document signé (SHA-256)"
+msgstr "Отпечаток подписанного документа (SHA-256)"
+
+msgid "Ce document : empreinte enregistrée dans GLPI avec la preuve de signature"
+msgstr "Этот документ: отпечаток сохранён в GLPI вместе с доказательством подписи"
+
+msgid "Fiche signée par le technicien."
+msgstr "Карточка подписана техником."
+
+msgid "Signé par le bénéficiaire, en attente du technicien"
+msgstr "Подписано получателем, ожидает техника"
+
+msgid "Seul le technicien de la fiche peut la signer, une fois les autres signatures recueillies."
+msgstr "Подписать карточку может только её техник, после сбора остальных подписей."
+
+msgid "Vous ne pouvez pas modifier cette fiche."
+msgstr "Вы не можете изменить эту карточку."
+
+msgid "Choisissez un compte actif."
+msgstr "Выберите активную учётную запись."
+
+msgid "Choisissez un autre technicien que le technicien actuel et le bénéficiaire."
+msgstr "Выберите техника, отличного от текущего техника и получателя."
+
+msgid "Ce compte n'a pas accès à l'entité de la fiche."
+msgstr "У этой учётной записи нет доступа к организации карточки."
+
+#, php-format
+msgid "Signature du technicien réattribuée : %1$s remplace %2$s"
+msgstr "Подпись техника переназначена: %1$s вместо %2$s"
+
+msgid "Fiche annulée alors qu'elle attendait la signature du technicien"
+msgstr "Карточка отменена в ожидании подписи техника"
+
+msgid "Technicien de la fiche réattribué."
+msgstr "Техник карточки переназначен."
+
+msgid "Fiche annulée."
+msgstr "Карточка отменена."
+
+msgid "Technicien indisponible"
+msgstr "Техник недоступен"
+
+msgid "Réattribuer à"
+msgstr "Кому переназначить"
+
+msgid "Réattribuer"
+msgstr "Переназначить"
+
+msgid "Annuler cette fiche ? Les signatures déjà recueillies restent dans l'historique."
+msgstr "Отменить эту карточку? Уже собранные подписи остаются в истории."
+
+msgid "Annuler la fiche"
+msgstr "Отменить карточку"

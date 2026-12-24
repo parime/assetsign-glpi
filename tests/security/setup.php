@@ -196,11 +196,11 @@ if (($argv[1] ?? '') === 'snapshot') {
         $snapshot['assetsign_B.paper'] = (string) ($row['paper_printed_at'] ?? '') . '/' . (int) ($row['document_id_paper_scan'] ?? 0);
     }
     // Issue #506 : fiche de B en attente de son technicien (personne ne doit pouvoir la signer depuis
-    // A, ni un autre compte que son technicien).
+    // A, ni un autre compte que son technicien, ni la reattribuer ou l'annuler).
     $techsignB = $DB->request(['FROM' => 'glpi_plugin_assetsign_assetsigns', 'WHERE' => [
-        'entities_id' => $b, 'status' => [Assetsign::STATUS_AWAITING_TECHNICIAN, Assetsign::STATUS_SIGNED], 'technician_signature_required' => 1,
+        'entities_id' => $b, 'status' => [Assetsign::STATUS_AWAITING_TECHNICIAN, Assetsign::STATUS_SIGNED, Assetsign::STATUS_CANCELLED], 'technician_signature_required' => 1,
     ], 'ORDER' => 'id DESC', 'LIMIT' => 1])->current();
-    $snapshot['techsign_B'] = (int) ($techsignB['status'] ?? -1) . '/' . (int) ($techsignB['document_id_techsigned'] ?? -1)
+    $snapshot['techsign_B'] = (int) ($techsignB['status'] ?? -1) . '/' . (int) ($techsignB['users_id_tech'] ?? -1) . '/' . (int) ($techsignB['document_id_techsigned'] ?? -1)
         . '/' . countElementsInTable('glpi_plugin_assetsign_signatures', ['plugin_assetsign_assetsigns_id' => (int) ($techsignB['id'] ?? 0)]);
     // Issue #326 : etapes des chaines de possession de l'entite B (aucune ne doit s'ajouter).
     $snapshot['custodyevents_B'] = countElementsInTable('glpi_plugin_assetsign_custodyevents', [

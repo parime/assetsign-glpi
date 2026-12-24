@@ -119,6 +119,16 @@ else
   echo "OK  bandeau de l'interface simplifiee (intitule echappe)"
 fi
 
+# Issue #506 : la fiche qui attend le technicien de A figure dans ses documents à signer (bénéficiaire
+# piégé, échappé), avec un lien vers le pavé de la fiche.
+login securite-tech 'Secrev#2026'
+check "front/mysignatures.php (technicien de la fiche)" "$P/mysignatures.php"
+if curl -s -c "$JAR" -b "$JAR" "$P/mysignatures.php" | grep -q "assetsign\.form\.php?id=$(id techsign_A)#assetsign-technician-signature"; then
+  echo "OK  front/mysignatures.php : fiche en attente du technicien listée"
+else
+  echo "::error::front/mysignatures.php : la fiche en attente du technicien n'est pas listée"; FAIL=1
+fi
+
 rm -f "$JAR"
 if [ "$RENDERED" -lt 5 ]; then
   echo "::error::la charge n'apparait (echappee) que sur $RENDERED page(s) : les donnees piegees ne sont pas affichees, le test ne prouve rien"

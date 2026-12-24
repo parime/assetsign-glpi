@@ -8932,3 +8932,108 @@ msgstr "Okres ostrzegania przed datą zakończenia (dni)"
 
 msgid "Matériel à récupérer et ses cartes du tableau de bord : un compte dont la date de fin arrive dans ce délai est signalé « Fin proche ». De 1 à 365 jours."
 msgstr "Sprzęt do odzyskania i jego karty pulpitu: konto, którego data zakończenia przypada w tym okresie, jest oznaczane jako „Zbliża się koniec”. Od 1 do 365 dni."
+
+msgid "Signatures supplémentaires"
+msgstr "Dodatkowe podpisy"
+
+msgid "Le technicien de la fiche signe à son tour, depuis la fiche, une fois les autres signatures recueillies (sans lien ni e-mail). La fiche n'est signée qu'après sa signature ; le PDF porte alors chaque signature avec sa preuve."
+msgstr "Technik karty podpisuje ją jako ostatni, bezpośrednio w karcie, po zebraniu pozostałych podpisów (bez linku i e-maila). Karta jest podpisana dopiero po jego podpisie; PDF zawiera wtedy każdy podpis wraz z dowodem."
+
+msgid "Faire signer le technicien sur les fiches d'attribution"
+msgstr "Wymagaj podpisu technika na kartach przekazania"
+
+msgid "Faire signer le technicien sur les fiches de restitution"
+msgstr "Wymagaj podpisu technika na kartach zwrotu"
+
+msgid "S'applique aux fiches envoyées après l'activation. Les fiches d'un dossier de départ, signées depuis le dossier, ne sont pas concernées."
+msgstr "Dotyczy kart wysłanych po włączeniu. Nie dotyczy kart z teczki odejścia, podpisywanych z poziomu teczki."
+
+msgid "Télécharger (signé, technicien compris)"
+msgstr "Pobierz (podpisany, z technikiem)"
+
+msgid "Signé par le technicien"
+msgstr "Podpisane przez technika"
+
+msgid "En attente de la signature du technicien"
+msgstr "Oczekuje na podpis technika"
+
+msgid "Le technicien signera la fiche après le bénéficiaire :"
+msgstr "Technik podpisze kartę po odbiorcy:"
+
+msgid "Vérifiez le PDF signé par le bénéficiaire, puis signez ci-dessous."
+msgstr "Sprawdź PDF podpisany przez odbiorcę, a następnie podpisz poniżej."
+
+msgid "Merci de signer avant de valider."
+msgstr "Podpisz przed zatwierdzeniem."
+
+msgid "Signer la fiche"
+msgstr "Podpisz kartę"
+
+#, php-format
+msgid "Signé électroniquement par le technicien le %1$s à %2$s"
+msgstr "Podpisane elektronicznie przez technika dnia %1$s o %2$s"
+
+#, php-format
+msgid "Technicien : %s"
+msgstr "Technik: %s"
+
+msgid "Preuves de signature"
+msgstr "Dowody podpisu"
+
+msgid "Rôle"
+msgstr "Rola"
+
+msgid "Empreinte du document signé (SHA-256)"
+msgstr "Odcisk podpisanego dokumentu (SHA-256)"
+
+msgid "Ce document : empreinte enregistrée dans GLPI avec la preuve de signature"
+msgstr "Ten dokument: odcisk zapisany w GLPI wraz z dowodem podpisu"
+
+msgid "Fiche signée par le technicien."
+msgstr "Karta podpisana przez technika."
+
+msgid "Signé par le bénéficiaire, en attente du technicien"
+msgstr "Podpisane przez odbiorcę, oczekuje na technika"
+
+msgid "Seul le technicien de la fiche peut la signer, une fois les autres signatures recueillies."
+msgstr "Tylko technik karty może ją podpisać, po zebraniu pozostałych podpisów."
+
+msgid "Vous ne pouvez pas modifier cette fiche."
+msgstr "Nie możesz modyfikować tej karty."
+
+msgid "Choisissez un compte actif."
+msgstr "Wybierz aktywne konto."
+
+msgid "Choisissez un autre technicien que le technicien actuel et le bénéficiaire."
+msgstr "Wybierz innego technika niż obecny technik i odbiorca."
+
+msgid "Ce compte n'a pas accès à l'entité de la fiche."
+msgstr "To konto nie ma dostępu do jednostki karty."
+
+#, php-format
+msgid "Signature du technicien réattribuée : %1$s remplace %2$s"
+msgstr "Podpis technika przypisany ponownie: %1$s zastępuje %2$s"
+
+msgid "Fiche annulée alors qu'elle attendait la signature du technicien"
+msgstr "Karta anulowana podczas oczekiwania na podpis technika"
+
+msgid "Technicien de la fiche réattribué."
+msgstr "Technik karty przypisany ponownie."
+
+msgid "Fiche annulée."
+msgstr "Karta anulowana."
+
+msgid "Technicien indisponible"
+msgstr "Technik niedostępny"
+
+msgid "Réattribuer à"
+msgstr "Przypisz ponownie do"
+
+msgid "Réattribuer"
+msgstr "Przypisz ponownie"
+
+msgid "Annuler cette fiche ? Les signatures déjà recueillies restent dans l'historique."
+msgstr "Anulować tę kartę? Zebrane już podpisy pozostają w historii."
+
+msgid "Annuler la fiche"
+msgstr "Anuluj kartę"

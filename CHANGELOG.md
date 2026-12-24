@@ -42,7 +42,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   preuves (signataire, adresse IP, horodatage, empreinte SHA-256 de chaque document signé) ; il est
   contrôlé par le contrôle d'intégrité des preuves. Seul le technicien de la fiche peut signer,
   contrôlé côté serveur. L'exigence est figée à l'envoi de la fiche : les fiches déjà envoyées, et
-  celles d'un dossier de départ, ne changent pas. Réglages désactivés : rien ne change.
+  celles d'un dossier de départ, ne changent pas. Technicien indisponible : qui peut déjà modifier
+  la fiche peut la réattribuer à un autre technicien (compte actif ayant accès à l'entité de la
+  fiche) ou l'annuler, les deux actions étant tracées dans l'historique GLPI. Les fiches qui
+  attendent un technicien apparaissent dans son bandeau et sa page « Mes documents à signer ». Une fiche sans
+  technicien renseigné reste à une seule signature. Réglages désactivés : rien ne change.
 
 ### Changed
 

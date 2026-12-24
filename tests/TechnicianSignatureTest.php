@@ -22,6 +22,7 @@ use GlpiPlugin\Assetsign\Api\SignController;
 use GlpiPlugin\Assetsign\Assetsign;
 use GlpiPlugin\Assetsign\Config;
 use GlpiPlugin\Assetsign\IntegrityCheck;
+use GlpiPlugin\Assetsign\PendingSignatures;
 use GlpiPlugin\Assetsign\Signature;
 use GlpiPlugin\Assetsign\TechnicianSignature;
 use GlpiPlugin\Assetsign\Token;
@@ -433,5 +434,167 @@ final class TechnicianSignatureTest extends AssetsignTestCase
        $this->assertStringNotContainsString('id="technician-signature-pad"', $other);
        $this->assertStringNotContainsString('name="technician_sign"', $other);
        $this->assertStringContainsString('TechFormNom', $other, 'Le technicien attendu est nomme.');
+   }
+
+   private function grantProfile(int $usersId, int $entityId): void {
+       global $DB;
+       $profile = $DB->request(['SELECT' => 'id', 'FROM' => 'glpi_profiles', 'WHERE' => ['interface' => 'central'], 'LIMIT' => 1])->current();
+       (new \Profile_User())->add(['users_id' => $usersId, 'profiles_id' => (int) $profile['id'], 'entities_id' => $entityId, 'is_recursive' => 0]);
+   }
+
+   private static function historyCount(string $itemtype, int $itemsId): int {
+       return countElementsInTable(\Log::getTable(), [
+           'itemtype'         => $itemtype,
+           'items_id'         => $itemsId,
+           'linked_action'    => \Log::HISTORY_LOG_SIMPLE_MESSAGE,
+       ]);
+   }
+
+   public function testUnavailableTechnicianCanBeReassignedToAnActiveAccountOfTheEntity(): void {
+       $entityId = $this->createTestEntity(0, 'PHPUnit TechSign Reassign');
+       $otherEntityId = $this->createTestEntity(0, 'PHPUnit TechSign Reassign Autre');
+       $beneficiaryId = $this->createTestUser('Bene', 'TechReassign');
+       $technicianId = $this->createTestUser('Tech', 'TechReassign');
+       $replacementId = $this->createTestUser('Remplacant', 'TechReassign');
+       $foreignId = $this->createTestUser('Etranger', 'TechReassign');
+       $inactiveId = $this->createTestUser('Inactif', 'TechReassign', ['is_active' => 0]);
+       $this->grantProfile($replacementId, $entityId);
+       $this->grantProfile($foreignId, $otherEntityId);
+       $this->grantProfile($inactiveId, $entityId);
+       $sheet = $this->createSheet($entityId, $beneficiaryId, $technicianId);
+       $controller = new AssetsignFormController();
+
+       // Avant la signature du beneficiaire : rien a debloquer.
+       $_SESSION['glpiID'] = 2;
+       $this->assertFalse(TechnicianSignature::canManage($sheet));
+
+       $this->beneficiarySigns($sheet, $beneficiaryId);
+       $_SESSION['glpiID'] = 2;
+       $this->assertTrue(TechnicianSignature::canManage($sheet));
+       $this->assertTrue(TechnicianSignature::getDisplayData($sheet)['can_manage']);
+
+       // Sans droit de modification : refuse.
+       $saved = $_SESSION['glpiactiveprofile'][Assetsign::$rightname];
+       $_SESSION['glpiactiveprofile'][Assetsign::$rightname] = READ;
+      try {
+          $this->assertFalse(TechnicianSignature::canManage($sheet));
+          $this->assertFalse(TechnicianSignature::getDisplayData($sheet)['can_manage']);
+         foreach ([
+             fn () => $controller->reassignTechnician($sheet, ['users_id_tech' => $replacementId]),
+             fn () => $controller->cancelAwaitingTechnician($sheet),
+         ] as $action) {
+            try {
+                $action();
+                $this->fail('Sans droit de modification, la fiche ne change pas.');
+            } catch (\RuntimeException $e) {
+                $sheet->getFromDB($sheet->getID());
+                $this->assertSame($technicianId, (int) $sheet->fields['users_id_tech']);
+                $this->assertSame(Assetsign::STATUS_AWAITING_TECHNICIAN, (int) $sheet->fields['status']);
+            }
+         }
+      } finally {
+          $_SESSION['glpiactiveprofile'][Assetsign::$rightname] = $saved;
+      }
+
+       // Comptes refuses : autre entite, inactif, inexistant, technicien actuel, beneficiaire.
+      foreach ([$foreignId, $inactiveId, 0, 99999999, $technicianId, $beneficiaryId] as $usersId) {
+         try {
+             $controller->reassignTechnician($sheet, ['users_id_tech' => $usersId]);
+             $this->fail('Compte refuse : ' . $usersId);
+         } catch (\RuntimeException $e) {
+             $sheet->getFromDB($sheet->getID());
+             $this->assertSame($technicianId, (int) $sheet->fields['users_id_tech']);
+         }
+      }
+
+       $before = self::historyCount(Assetsign::class, $sheet->getID());
+       $beforeItem = self::historyCount('Computer', (int) $sheet->fields['items_id']);
+       $this->assertNotSame('', $controller->reassignTechnician($sheet, ['users_id_tech' => $replacementId]));
+       $sheet->getFromDB($sheet->getID());
+       $this->assertSame($replacementId, (int) $sheet->fields['users_id_tech']);
+       $this->assertSame(Assetsign::STATUS_AWAITING_TECHNICIAN, (int) $sheet->fields['status']);
+       $this->assertSame($before + 1, self::historyCount(Assetsign::class, $sheet->getID()), 'Reattribution tracee sur la fiche.');
+       $this->assertSame($beforeItem + 1, self::historyCount('Computer', (int) $sheet->fields['items_id']), 'Et sur le materiel.');
+
+       // L'ancien technicien ne peut plus signer ; le nouveau signe et la fiche se termine.
+       $this->assertFalse(TechnicianSignature::canSign($sheet, $technicianId));
+       $this->assertTrue(TechnicianSignature::canSign($sheet, $replacementId));
+       $this->technicianSigns($sheet, $replacementId);
+       $this->assertSame(Assetsign::STATUS_SIGNED, (int) $sheet->fields['status']);
+       $proofs = array_values(Signature::getAllForAssetsign($sheet->getID()));
+       $this->assertSame('technician', $proofs[1]['signer_role']);
+   }
+
+   public function testSheetAwaitingAnUnavailableTechnicianCanBeCancelled(): void {
+       $entityId = $this->createTestEntity(0, 'PHPUnit TechSign Cancel');
+       $beneficiaryId = $this->createTestUser('Bene', 'TechCancel');
+       $technicianId = $this->createTestUser('Tech', 'TechCancel');
+       $sheet = $this->createSheet($entityId, $beneficiaryId, $technicianId);
+       $this->beneficiarySigns($sheet, $beneficiaryId);
+       $this->assertNotEmpty($sheet->fields['technician_pending_images']);
+
+       $_SESSION['glpiID'] = 2;
+       $before = self::historyCount(Assetsign::class, $sheet->getID());
+       $this->assertNotSame('', (new AssetsignFormController())->cancelAwaitingTechnician($sheet));
+       $sheet->getFromDB($sheet->getID());
+       $this->assertSame(Assetsign::STATUS_CANCELLED, (int) $sheet->fields['status']);
+       $this->assertSame('', (string) $sheet->fields['technician_pending_images']);
+       $this->assertSame($before + 1, self::historyCount(Assetsign::class, $sheet->getID()), 'Annulation tracee.');
+       $this->assertFalse(TechnicianSignature::canSign($sheet, $technicianId));
+       $this->assertFalse(TechnicianSignature::canManage($sheet), 'Une fiche annulee ne s\'annule pas deux fois.');
+       $this->assertSame(0, $this->signedNotificationsFor(self::EMAIL_BENEFICIARY));
+   }
+
+   public function testFormOffersReassignAndCancelWithCsrfTokenOnlyWithUpdateRight(): void {
+       $entityId = $this->createTestEntity(0, 'PHPUnit TechSign FormManage');
+       $beneficiaryId = $this->createTestUser('Bene', 'TechFormManage');
+       $sheet = $this->createSheet($entityId, $beneficiaryId, $this->createTestUser('Tech', 'TechFormManage'));
+       $this->beneficiarySigns($sheet, $beneficiaryId);
+       $_SESSION['glpiID'] = 2;
+
+       $render = function () use ($sheet): string {
+           ob_start();
+           $sheet->showForm($sheet->getID());
+           return (string) ob_get_clean();
+       };
+       $html = $render();
+       foreach (['assetsign-technician-reassign' => 'technician_reassign', 'assetsign-technician-cancel' => 'technician_cancel'] as $formId => $button) {
+           $this->assertMatchesRegularExpression('/<form[^>]*id="' . $formId . '"[^>]*>\s*<input type="hidden" name="_glpi_csrf_token" value="[^"]*">\s*<input type="hidden" name="id" value="' . $sheet->getID() . '">/', $html);
+           $this->assertStringContainsString('name="' . $button . '"', $html);
+       }
+
+       $saved = $_SESSION['glpiactiveprofile'][Assetsign::$rightname];
+       $_SESSION['glpiactiveprofile'][Assetsign::$rightname] = READ;
+      try {
+          $html = $render();
+      } finally {
+          $_SESSION['glpiactiveprofile'][Assetsign::$rightname] = $saved;
+      }
+       $this->assertStringNotContainsString('name="technician_reassign"', $html);
+       $this->assertStringNotContainsString('name="technician_cancel"', $html);
+   }
+
+   public function testPendingBannerListsOnlyTheTechnicianOwnAwaitingSheets(): void {
+       $entityId = $this->createTestEntity(0, 'PHPUnit TechSign Banner');
+       $beneficiaryId = $this->createTestUser('Bene', 'TechBanner');
+       $technicianId = $this->createTestUser('Tech', 'TechBanner');
+       $otherTechnicianId = $this->createTestUser('Autre', 'TechBanner');
+
+       $mine = $this->createSheet($entityId, $beneficiaryId, $technicianId);
+       $this->beneficiarySigns($mine, $beneficiaryId);
+       $other = $this->createSheet($entityId, $beneficiaryId, $otherTechnicianId);
+       $this->beneficiarySigns($other, $beneficiaryId);
+       // Encore chez le beneficiaire, ou terminee : pas dans le bandeau du technicien.
+       $this->createSheet($entityId, $beneficiaryId, $technicianId);
+       $done = $this->createSheet($entityId, $beneficiaryId, $technicianId);
+       $this->beneficiarySigns($done, $beneficiaryId);
+       $this->technicianSigns($done, $technicianId);
+
+       $ids = array_map(static fn (Assetsign $sheet): int => $sheet->getID(), PendingSignatures::technicianSheetsForUser($technicianId));
+       $this->assertSame([$mine->getID()], $ids);
+       $this->assertSame([$other->getID()], array_map(static fn (Assetsign $sheet): int => $sheet->getID(), PendingSignatures::technicianSheetsForUser($otherTechnicianId)));
+       $this->assertSame([], PendingSignatures::technicianSheetsForUser(0));
+       $this->assertSame(1, PendingSignatures::countForUser($technicianId));
+       $this->assertSame(1, PendingSignatures::countForUser($otherTechnicianId));
    }
 }

@@ -178,6 +178,20 @@ final class AssetsignFormController
        return __('Fiche signée par le technicien.', 'assetsign');
    }
 
+    /** Technicien indisponible (issue #506) : la fiche en attente de sa signature passe a un autre technicien. */
+   public function reassignTechnician(Assetsign $assetsign, array $post): string {
+       TechnicianSignature::reassign($assetsign, (int) ($post['users_id_tech'] ?? 0));
+
+       return __('Technicien de la fiche réattribué.', 'assetsign');
+   }
+
+    /** Technicien indisponible (issue #506) : annulation de la fiche en attente de sa signature. */
+   public function cancelAwaitingTechnician(Assetsign $assetsign): string {
+       TechnicianSignature::cancel($assetsign);
+
+       return __('Fiche annulée.', 'assetsign');
+   }
+
     /** Delegation par un technicien/admin depuis la fiche (issue #115). */
    public function delegateSignature(Assetsign $assetsign, array $post): string {
        $assetsign->delegateSignatureTo(

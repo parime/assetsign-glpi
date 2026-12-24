@@ -441,6 +441,27 @@
           <button type="submit" name="technician_sign" value="1" class="btn btn-primary"><i class="ti ti-writing-sign me-1"></i>{{ __('Signer la fiche', 'assetsign') }}</button>
         </form>
       {% endif %}
+      {% if technician_signature.can_manage|default(false) %}
+        {# Technicien indisponible : la fiche ne reste jamais bloquée. Réservé à qui peut déjà
+           modifier la fiche ; le compte choisi doit être actif et avoir accès à l'entité. #}
+        <h4 class="mt-3">{{ __('Technicien indisponible', 'assetsign') }}</h4>
+        <form method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/assetsign.form.php" class="row g-2 align-items-end mb-2" id="assetsign-technician-reassign">
+          <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+          <input type="hidden" name="id" value="{{ item.fields.id }}">
+          <div class="col-auto">
+            <label class="form-label">{{ __('Réattribuer à', 'assetsign') }}</label>
+            {% do call('User::dropdown', [{'name': 'users_id_tech', 'right': 'all', 'entity': item.fields.entities_id}]) %}
+          </div>
+          <div class="col-auto">
+            <button type="submit" name="technician_reassign" value="1" class="btn btn-secondary">{{ __('Réattribuer', 'assetsign') }}</button>
+          </div>
+        </form>
+        <form method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/assetsign.form.php" class="mb-3" id="assetsign-technician-cancel">
+          <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+          <input type="hidden" name="id" value="{{ item.fields.id }}">
+          <button type="submit" name="technician_cancel" value="1" class="btn btn-outline-danger" onclick="return confirm('{{ __('Annuler cette fiche ? Les signatures déjà recueillies restent dans l\'historique.', 'assetsign')|e('js') }}');">{{ __('Annuler la fiche', 'assetsign') }}</button>
+        </form>
+      {% endif %}
     {% endif %}
 
     {% if signature_proofs|length %}

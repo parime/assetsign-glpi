@@ -278,5 +278,13 @@ techsign_page=$(page "$P/assetsign.form.php?id=$(id techsign_A)")
 if [ "$ROLE" = limited ]; then TECH_PAD=oui; else TECH_PAD=non; fi
 shows  "front/assetsign.form.php : pavé de signature réservé au technicien de la fiche" 'id="technician-signature-pad"' "$TECH_PAD" "$techsign_page"
 
+# Technicien indisponible (#506) : réattribuer ou annuler une fiche qui attend le technicien. Sans
+# jeton CSRF : 403 pour tous. Fiche de B : introuvable pour le technicien de A (technicien et statut
+# inchangés, vérifiés en base par la CI) ; le super-admin peut, lui, la débloquer.
+expect "front/assetsign.form.php : réattribution du technicien sans jeton CSRF" 403 "$(code -d "technician_reassign=1&id=$(id techsign_A)&users_id_tech=$(id techsign_A)" "$P/assetsign.form.php")"
+expect "front/assetsign.form.php : annulation (technicien indisponible) sans jeton CSRF" 403 "$(code -d "technician_cancel=1&id=$(id techsign_A)" "$P/assetsign.form.php")"
+expect "front/assetsign.form.php : réattribution du technicien de la fiche de B" $NF_POST "$(post assetsign.form.php "technician_reassign=1&id=$(id techsign_B)&users_id_tech=0")"
+expect "front/assetsign.form.php : annulation de la fiche de B (technicien indisponible)" $NF_POST "$(post assetsign.form.php "technician_cancel=1&id=$(id techsign_B)")"
+
 rm -f "$JAR"
 exit $FAIL

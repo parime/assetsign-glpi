@@ -213,6 +213,75 @@ final class TechnicianSignature
    }
 
     /**
+     * Une fiche en attente du technicien ne reste jamais bloquee (technicien parti, desactive...) :
+     * qui peut deja modifier la fiche (droit de modification des attributions ET fiche modifiable
+     * dans ses entites, aucun contournement) peut reattribuer le technicien ou annuler la fiche.
+     */
+   public static function canManage(Assetsign $assetsign): bool {
+       return (int) $assetsign->fields['status'] === Assetsign::STATUS_AWAITING_TECHNICIAN
+           && Session::haveRight(Assetsign::$rightname, UPDATE)
+           && $assetsign->can($assetsign->getID(), UPDATE);
+   }
+
+    /**
+     * Reattribue la signature a un autre technicien : compte actif, non supprime, avec acces a
+     * l'entite de la fiche, autre que le beneficiaire. Trace dans l'historique de la fiche.
+     *
+     * @throws \RuntimeException si l'action n'est pas permise ou le compte pas valable
+     */
+   public static function reassign(Assetsign $assetsign, int $usersId): void {
+      if (!self::canManage($assetsign)) {
+          throw new \RuntimeException(__('Vous ne pouvez pas modifier cette fiche.', 'assetsign'));
+      }
+       $previousId = (int) ($assetsign->fields['users_id_tech'] ?? 0);
+       $technician = new \User();
+      if ($usersId <= 0 || !$technician->getFromDB($usersId)
+           || empty($technician->fields['is_active']) || !empty($technician->fields['is_deleted'])
+       ) {
+          throw new \RuntimeException(__('Choisissez un compte actif.', 'assetsign'));
+      }
+      if ($usersId === $previousId || $usersId === (int) $assetsign->fields['users_id']) {
+          throw new \RuntimeException(__('Choisissez un autre technicien que le technicien actuel et le bénéficiaire.', 'assetsign'));
+      }
+      if (!in_array((int) $assetsign->fields['entities_id'], \Profile_User::getUserEntities($usersId, true), true)) {
+          throw new \RuntimeException(__('Ce compte n\'a pas accès à l\'entité de la fiche.', 'assetsign'));
+      }
+
+       $assetsign->update(['id' => $assetsign->getID(), 'users_id_tech' => $usersId]);
+       self::history($assetsign, sprintf(
+           __('Signature du technicien réattribuée : %1$s remplace %2$s', 'assetsign'),
+           PdfMetadata::personName($technician->fields),
+           $previousId > 0 ? (string) \User::getFriendlyNameById($previousId) : '-'
+       ));
+   }
+
+    /**
+     * Annule une fiche en attente du technicien (cancelRequest() ne s'applique qu'aux fiches encore
+     * modifiables). Les PDF et preuves deja enregistres restent ; les images conservees sont effacees.
+     *
+     * @throws \RuntimeException si l'action n'est pas permise
+     */
+   public static function cancel(Assetsign $assetsign): void {
+      if (!self::canManage($assetsign)) {
+          throw new \RuntimeException(__('Vous ne pouvez pas modifier cette fiche.', 'assetsign'));
+      }
+       $assetsign->update([
+           'id'                        => $assetsign->getID(),
+           'status'                    => Assetsign::STATUS_CANCELLED,
+           'technician_pending_images' => '',
+       ]);
+       self::history($assetsign, __('Fiche annulée alors qu\'elle attendait la signature du technicien', 'assetsign'));
+   }
+
+   private static function history(Assetsign $assetsign, string $message): void {
+       \Log::history($assetsign->getID(), Assetsign::class, ['0', '', $message], 0, \Log::HISTORY_LOG_SIMPLE_MESSAGE);
+       $itemtype = (string) $assetsign->fields['itemtype'];
+      if ($itemtype !== '' && (int) $assetsign->fields['items_id'] > 0) {
+          \Log::history((int) $assetsign->fields['items_id'], $itemtype, ['0', '', $message], 0, \Log::HISTORY_LOG_SIMPLE_MESSAGE);
+      }
+   }
+
+    /**
      * PDF signe a remettre au beneficiaire (« Mon materiel », documents signes) : le PDF final une
      * fois le technicien signe, sinon celui que le beneficiaire a signe (comme avant).
      *
@@ -240,6 +309,7 @@ final class TechnicianSignature
            'name'     => $name,
            'pending'  => (int) $assetsign->fields['status'] === Assetsign::STATUS_AWAITING_TECHNICIAN,
            'can_sign' => self::canSign($assetsign, (int) Session::getLoginUserID()),
+           'can_manage' => self::canManage($assetsign),
            'signed'   => (int) ($assetsign->fields['document_id_techsigned'] ?? 0) > 0,
        ];
    }
