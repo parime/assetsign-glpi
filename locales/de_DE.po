@@ -9056,3 +9056,175 @@ msgstr "Warnzeitraum vor dem Enddatum (Tage)"
 
 msgid "Matériel à récupérer et ses cartes du tableau de bord : un compte dont la date de fin arrive dans ce délai est signalé « Fin proche ». De 1 à 365 jours."
 msgstr "Zurückzuholende Ausstattung und ihre Dashboard-Karten: Ein Konto, dessen Enddatum in diesen Zeitraum fällt, wird als „Enddatum nahe“ gekennzeichnet. 1 bis 365 Tage."
+
+msgid "Compte rendu d'intervention"
+msgid_plural "Comptes rendus d'intervention"
+msgstr[0] "Einsatzbericht"
+msgstr[1] "Einsatzberichte"
+
+#, php-format
+msgid "%1$d h %2$02d min"
+msgstr "%1$d h %2$02d min"
+
+#, php-format
+msgid "%d min"
+msgstr "%d min"
+
+msgid "Aucun compte rendu d'intervention pour ce ticket."
+msgstr "Noch kein Einsatzbericht für dieses Ticket."
+
+msgid "Aucun demandeur de ce ticket n'a de compte GLPI : ajoutez un demandeur (onglet Ticket, acteurs) pour pouvoir faire signer le compte rendu."
+msgstr "Keiner der Anforderer dieses Tickets hat ein GLPI-Konto: Fügen Sie einen Anforderer hinzu (Registerkarte Ticket, Akteure), um den Bericht unterschreiben zu lassen."
+
+msgid "Aucun matériel lié au ticket."
+msgstr "Kein Gerät mit dem Ticket verknüpft."
+
+msgid "Aucune tâche enregistrée dans le ticket."
+msgstr "Keine Aufgabe im Ticket erfasst."
+
+msgid "Ce qui figurera dans le compte rendu"
+msgstr "Inhalt des Berichts"
+
+msgid "Commander un rouleau de rechange."
+msgstr "Eine Ersatzrolle bestellen."
+
+#, php-format
+msgid "Compte rendu d'intervention #%d : Document généré par GLPI (plugin assetsign)"
+msgstr "Einsatzbericht #%d: von GLPI erzeugtes Dokument (Plugin assetsign)"
+
+#, php-format
+msgid "Compte rendu d'intervention envoyé pour signature à %s. Le PDF signé sera joint au ticket."
+msgstr "Einsatzbericht an %s zur Unterschrift gesendet. Das unterschriebene PDF wird dem Ticket beigefügt."
+
+#, php-format
+msgid "Compte rendu d'intervention n° %1$s envoyé pour signature à %2$s."
+msgstr "Einsatzbericht Nr. %1$s an %2$s zur Unterschrift gesendet."
+
+msgid "Comptes rendus de ce ticket"
+msgstr "Berichte zu diesem Ticket"
+
+msgid "Contenu du compte rendu"
+msgstr "Inhalt des Berichts"
+
+msgid "Demandeur(s)"
+msgstr "Anforderer"
+
+msgid "Diagnostic : rouleau d'entraînement usé."
+msgstr "Diagnose: Einzugsrolle abgenutzt."
+
+msgid "Durée"
+msgstr "Dauer"
+
+msgid "Exemple : commander une pièce, repasser vendredi."
+msgstr "Beispiel: Teil bestellen, am Freitag wiederkommen."
+
+msgid "Générer le PDF et l'envoyer pour signature"
+msgstr "PDF erzeugen und zur Unterschrift senden"
+
+msgid "Imprimante du 2e étage hors service"
+msgstr "Drucker im 2. Stock außer Betrieb"
+
+msgid "Imprimante remise en service."
+msgstr "Drucker wieder in Betrieb."
+
+msgid "Inclure aussi les tâches privées"
+msgstr "Auch private Aufgaben einbeziehen"
+
+msgid "Intervention"
+msgstr "Einsatz"
+
+#, php-format
+msgid "Le compte rendu d'intervention n° %1$s a été signé par %2$s. Le document signé est joint au ticket."
+msgstr "Einsatzbericht Nr. %1$s wurde von %2$s unterschrieben. Das unterschriebene Dokument ist dem Ticket beigefügt."
+
+#, php-format
+msgid "Le compte rendu d'intervention n° %1$s a été signé sur papier par %2$s. Le scan du document signé est joint au ticket."
+msgstr "Einsatzbericht Nr. %1$s wurde von %2$s auf Papier unterschrieben. Der Scan des unterschriebenen Dokuments ist dem Ticket beigefügt."
+
+msgid "Le compte rendu d'intervention se rédige depuis l'onglet « Compte rendu d'intervention » d'un ticket, pour les profils qui ont le droit « Comptes rendus d'intervention » (Administration > Profils, onglet AssetSign). Il reprend les tâches, les durées et la solution du ticket ; le texte ci-dessous figure dans la rubrique « Attestation » du PDF, au-dessus de la signature du demandeur."
+msgstr "Der Einsatzbericht wird auf der Registerkarte „Einsatzbericht“ eines Tickets verfasst, von Profilen mit dem Recht „Einsatzberichte“ (Verwaltung > Profile, Registerkarte AssetSign). Er übernimmt Aufgaben, Dauer und Lösung des Tickets; der folgende Text erscheint im Abschnitt „Bestätigung“ des PDF, über der Unterschrift des Anforderers."
+
+msgid "Le compte rendu reprend le ticket tel qu'il est maintenant : demandeurs, matériels liés, tâches et leur durée, solution. Complétez le reste à faire et vos remarques, puis envoyez-le : le demandeur reçoit un lien pour le signer, ou le signe sur place. Le PDF signé est joint au ticket et aux matériels."
+msgstr "Der Bericht übernimmt das Ticket in seinem jetzigen Stand: Anforderer, verknüpfte Geräte, Aufgaben und ihre Dauer, Lösung. Ergänzen Sie die offenen Punkte und Ihre Anmerkungen und senden Sie ihn dann: Der Anforderer erhält einen Link zum Unterschreiben oder unterschreibt vor Ort. Das unterschriebene PDF wird dem Ticket und den Geräten beigefügt."
+
+msgid "Le demandeur signe sur cet écran, en votre présence."
+msgstr "Der Anforderer unterschreibt auf diesem Bildschirm in Ihrer Anwesenheit."
+
+msgid "Le signataire doit être un demandeur du ticket qui a un compte GLPI."
+msgstr "Der Unterzeichner muss ein Anforderer des Tickets mit GLPI-Konto sein."
+
+msgid "Matériels concernés"
+msgstr "Betroffene Geräte"
+
+msgid "Numéro"
+msgstr "Nummer"
+
+msgid "Ouvert le"
+msgstr "Eröffnet am"
+
+msgid "Ouvrir la fiche"
+msgstr "Blatt öffnen"
+
+msgid "PDF à signer"
+msgstr "Zu unterschreibendes PDF"
+
+msgid "Par défaut, seules les tâches publiques figurent dans le compte rendu."
+msgstr "Standardmäßig erscheinen nur öffentliche Aufgaben im Bericht."
+
+msgid "Privée"
+msgstr "Privat"
+
+msgid "Qui signe ?"
+msgstr "Wer unterschreibt?"
+
+msgid "Remarques"
+msgstr "Anmerkungen"
+
+msgid "Remplacement du rouleau et impression de test."
+msgstr "Rolle ersetzt und Testseite gedruckt."
+
+msgid "Reste à faire"
+msgstr "Offene Punkte"
+
+msgid "Rédiger un compte rendu d'intervention"
+msgstr "Einsatzbericht verfassen"
+
+msgid "Signataire (demandeur)"
+msgstr "Unterzeichner (Anforderer)"
+
+msgid "Signature du compte rendu d'intervention"
+msgstr "Unterschrift des Einsatzberichts"
+
+msgid "Solution"
+msgstr "Lösung"
+
+msgid "Technicien(s)"
+msgstr "Techniker"
+
+msgid "Temps passé (tâches ci-dessus)"
+msgstr "Aufgewendete Zeit (Aufgaben oben)"
+
+msgid "Temps passé total sur le ticket"
+msgstr "Gesamte aufgewendete Zeit am Ticket"
+
+#, php-format
+msgid "Texte trop long : %d caractères au plus."
+msgstr "Text zu lang: höchstens %d Zeichen."
+
+msgid "Titre"
+msgstr "Titel"
+
+msgid "Travaux réalisés"
+msgstr "Durchgeführte Arbeiten"
+
+msgid "Un demandeur du ticket qui a un compte GLPI."
+msgstr "Ein Anforderer des Tickets mit GLPI-Konto."
+
+msgid "Vous n'avez pas le droit de rédiger un compte rendu d'intervention pour ce ticket."
+msgstr "Sie dürfen für dieses Ticket keinen Einsatzbericht verfassen."
+
+msgid "Vérifiez les informations, puis faites signer chaque cadre. Le scan du document signé est ensuite joint au ticket dans GLPI."
+msgstr "Prüfen Sie die Angaben und lassen Sie dann jedes Feld unterschreiben. Der Scan des unterschriebenen Dokuments wird anschließend dem Ticket in GLPI beigefügt."
+
+msgid "Échec de la création du compte rendu d'intervention."
+msgstr "Der Einsatzbericht konnte nicht erstellt werden."

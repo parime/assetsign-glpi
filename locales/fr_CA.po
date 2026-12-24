@@ -8971,3 +8971,175 @@ msgstr "Délai d'alerte avant la date de fin (jours)"
 
 msgid "Matériel à récupérer et ses cartes du tableau de bord : un compte dont la date de fin arrive dans ce délai est signalé « Fin proche ». De 1 à 365 jours."
 msgstr "Matériel à récupérer et ses cartes du tableau de bord : un compte dont la date de fin arrive dans ce délai est signalé « Fin proche ». De 1 à 365 jours."
+
+msgid "Compte rendu d'intervention"
+msgid_plural "Comptes rendus d'intervention"
+msgstr[0] "Compte rendu d'intervention"
+msgstr[1] "Comptes rendus d'intervention"
+
+#, php-format
+msgid "%1$d h %2$02d min"
+msgstr "%1$d h %2$02d min"
+
+#, php-format
+msgid "%d min"
+msgstr "%d min"
+
+msgid "Aucun compte rendu d'intervention pour ce ticket."
+msgstr "Aucun compte rendu d'intervention pour ce ticket."
+
+msgid "Aucun demandeur de ce ticket n'a de compte GLPI : ajoutez un demandeur (onglet Ticket, acteurs) pour pouvoir faire signer le compte rendu."
+msgstr "Aucun demandeur de ce ticket n'a de compte GLPI : ajoutez un demandeur (onglet Ticket, acteurs) pour pouvoir faire signer le compte rendu."
+
+msgid "Aucun matériel lié au ticket."
+msgstr "Aucun matériel lié au ticket."
+
+msgid "Aucune tâche enregistrée dans le ticket."
+msgstr "Aucune tâche enregistrée dans le ticket."
+
+msgid "Ce qui figurera dans le compte rendu"
+msgstr "Ce qui figurera dans le compte rendu"
+
+msgid "Commander un rouleau de rechange."
+msgstr "Commander un rouleau de rechange."
+
+#, php-format
+msgid "Compte rendu d'intervention #%d : Document généré par GLPI (plugin assetsign)"
+msgstr "Compte rendu d'intervention #%d : Document généré par GLPI (plugin assetsign)"
+
+#, php-format
+msgid "Compte rendu d'intervention envoyé pour signature à %s. Le PDF signé sera joint au ticket."
+msgstr "Compte rendu d'intervention envoyé pour signature à %s. Le PDF signé sera joint au ticket."
+
+#, php-format
+msgid "Compte rendu d'intervention n° %1$s envoyé pour signature à %2$s."
+msgstr "Compte rendu d'intervention n° %1$s envoyé pour signature à %2$s."
+
+msgid "Comptes rendus de ce ticket"
+msgstr "Comptes rendus de ce ticket"
+
+msgid "Contenu du compte rendu"
+msgstr "Contenu du compte rendu"
+
+msgid "Demandeur(s)"
+msgstr "Demandeur(s)"
+
+msgid "Diagnostic : rouleau d'entraînement usé."
+msgstr "Diagnostic : rouleau d'entraînement usé."
+
+msgid "Durée"
+msgstr "Durée"
+
+msgid "Exemple : commander une pièce, repasser vendredi."
+msgstr "Exemple : commander une pièce, repasser vendredi."
+
+msgid "Générer le PDF et l'envoyer pour signature"
+msgstr "Générer le PDF et l'envoyer pour signature"
+
+msgid "Imprimante du 2e étage hors service"
+msgstr "Imprimante du 2e étage hors service"
+
+msgid "Imprimante remise en service."
+msgstr "Imprimante remise en service."
+
+msgid "Inclure aussi les tâches privées"
+msgstr "Inclure aussi les tâches privées"
+
+msgid "Intervention"
+msgstr "Intervention"
+
+#, php-format
+msgid "Le compte rendu d'intervention n° %1$s a été signé par %2$s. Le document signé est joint au ticket."
+msgstr "Le compte rendu d'intervention n° %1$s a été signé par %2$s. Le document signé est joint au ticket."
+
+#, php-format
+msgid "Le compte rendu d'intervention n° %1$s a été signé sur papier par %2$s. Le scan du document signé est joint au ticket."
+msgstr "Le compte rendu d'intervention n° %1$s a été signé sur papier par %2$s. Le scan du document signé est joint au ticket."
+
+msgid "Le compte rendu d'intervention se rédige depuis l'onglet « Compte rendu d'intervention » d'un ticket, pour les profils qui ont le droit « Comptes rendus d'intervention » (Administration > Profils, onglet AssetSign). Il reprend les tâches, les durées et la solution du ticket ; le texte ci-dessous figure dans la rubrique « Attestation » du PDF, au-dessus de la signature du demandeur."
+msgstr "Le compte rendu d'intervention se rédige depuis l'onglet « Compte rendu d'intervention » d'un ticket, pour les profils qui ont le droit « Comptes rendus d'intervention » (Administration > Profils, onglet AssetSign). Il reprend les tâches, les durées et la solution du ticket ; le texte ci-dessous figure dans la rubrique « Attestation » du PDF, au-dessus de la signature du demandeur."
+
+msgid "Le compte rendu reprend le ticket tel qu'il est maintenant : demandeurs, matériels liés, tâches et leur durée, solution. Complétez le reste à faire et vos remarques, puis envoyez-le : le demandeur reçoit un lien pour le signer, ou le signe sur place. Le PDF signé est joint au ticket et aux matériels."
+msgstr "Le compte rendu reprend le ticket tel qu'il est maintenant : demandeurs, matériels liés, tâches et leur durée, solution. Complétez le reste à faire et vos remarques, puis envoyez-le : le demandeur reçoit un lien pour le signer, ou le signe sur place. Le PDF signé est joint au ticket et aux matériels."
+
+msgid "Le demandeur signe sur cet écran, en votre présence."
+msgstr "Le demandeur signe sur cet écran, en votre présence."
+
+msgid "Le signataire doit être un demandeur du ticket qui a un compte GLPI."
+msgstr "Le signataire doit être un demandeur du ticket qui a un compte GLPI."
+
+msgid "Matériels concernés"
+msgstr "Matériels concernés"
+
+msgid "Numéro"
+msgstr "Numéro"
+
+msgid "Ouvert le"
+msgstr "Ouvert le"
+
+msgid "Ouvrir la fiche"
+msgstr "Ouvrir la fiche"
+
+msgid "PDF à signer"
+msgstr "PDF à signer"
+
+msgid "Par défaut, seules les tâches publiques figurent dans le compte rendu."
+msgstr "Par défaut, seules les tâches publiques figurent dans le compte rendu."
+
+msgid "Privée"
+msgstr "Privée"
+
+msgid "Qui signe ?"
+msgstr "Qui signe ?"
+
+msgid "Remarques"
+msgstr "Remarques"
+
+msgid "Remplacement du rouleau et impression de test."
+msgstr "Remplacement du rouleau et impression de test."
+
+msgid "Reste à faire"
+msgstr "Reste à faire"
+
+msgid "Rédiger un compte rendu d'intervention"
+msgstr "Rédiger un compte rendu d'intervention"
+
+msgid "Signataire (demandeur)"
+msgstr "Signataire (demandeur)"
+
+msgid "Signature du compte rendu d'intervention"
+msgstr "Signature du compte rendu d'intervention"
+
+msgid "Solution"
+msgstr "Solution"
+
+msgid "Technicien(s)"
+msgstr "Technicien(s)"
+
+msgid "Temps passé (tâches ci-dessus)"
+msgstr "Temps passé (tâches ci-dessus)"
+
+msgid "Temps passé total sur le ticket"
+msgstr "Temps passé total sur le ticket"
+
+#, php-format
+msgid "Texte trop long : %d caractères au plus."
+msgstr "Texte trop long : %d caractères au plus."
+
+msgid "Titre"
+msgstr "Titre"
+
+msgid "Travaux réalisés"
+msgstr "Travaux réalisés"
+
+msgid "Un demandeur du ticket qui a un compte GLPI."
+msgstr "Un demandeur du ticket qui a un compte GLPI."
+
+msgid "Vous n'avez pas le droit de rédiger un compte rendu d'intervention pour ce ticket."
+msgstr "Vous n'avez pas le droit de rédiger un compte rendu d'intervention pour ce ticket."
+
+msgid "Vérifiez les informations, puis faites signer chaque cadre. Le scan du document signé est ensuite joint au ticket dans GLPI."
+msgstr "Vérifiez les informations, puis faites signer chaque cadre. Le scan du document signé est ensuite joint au ticket dans GLPI."
+
+msgid "Échec de la création du compte rendu d'intervention."
+msgstr "Échec de la création du compte rendu d'intervention."
