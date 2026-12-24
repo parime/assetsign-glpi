@@ -104,18 +104,18 @@ final class HelpdeskMenu
 
        $result = [];
        $added = false;
-      foreach ($menu as $key => $value) {
-         if ($key === 'plugins' && !$added) {
+       foreach ($menu as $key => $value) {
+          if ($key === 'plugins' && !$added) {
              $result[self::MENU_KEY] = $entry;
              $added = true;
-         }
-         if ($key !== self::MENU_KEY) {
+          }
+          if ($key !== self::MENU_KEY) {
              $result[$key] = $value;
-         }
-      }
-      if (!$added) {
+          }
+       }
+       if (!$added) {
           $result[self::MENU_KEY] = $entry;
-      }
+       }
        return $result;
    }
 

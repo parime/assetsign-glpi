@@ -49,13 +49,13 @@ final class HelpdeskMenuTest extends AssetsignTestCase
            'tickets' => ['default' => '/front/ticket.php', 'title' => 'Tickets', 'icon' => 'ti ti-alert-circle'],
            'faq'     => ['default' => '/front/helpdesk.faq.php', 'title' => 'FAQ', 'icon' => 'ti ti-lifebuoy'],
        ];
-      if ($withPlugins) {
+       if ($withPlugins) {
           $menu['plugins'] = [
               'title'   => 'Plugins',
               'icon'    => 'ti ti-puzzle',
               'content' => ['other' => ['page' => '/plugins/other/front/page.php', 'title' => 'Other']],
           ];
-      }
+       }
        return $menu;
    }
 
