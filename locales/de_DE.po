@@ -8977,3 +8977,13 @@ msgstr ""
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Wartungsprüfpunkte"
+
+msgid "Mes équipements et documents"
+msgstr "Meine Geräte und Dokumente"
+
+msgid "Intitulé de l'entrée dans l'interface simplifiée"
+msgstr "Bezeichnung des Eintrags in der vereinfachten Oberfläche"
+
+#, php-format
+msgid "Entrée du bandeau principal de l'interface simplifiée (à côté de Tickets, Réservations et FAQ) qui mène à « Mon matériel et mes documents ». Laissez vide pour l'intitulé par défaut, « %1$s », traduit dans la langue de chaque personne. Un intitulé saisi s'affiche tel quel pour tout le monde, dans toutes les entités (%2$d caractères au plus)."
+msgstr "Eintrag in der Hauptnavigationsleiste der vereinfachten Oberfläche (neben Tickets, Reservierungen und FAQ), der zu „Meine Geräte und Dokumente“ führt. Leer lassen für die Standardbezeichnung „%1$s“, übersetzt in die Sprache jeder Person. Eine eingegebene Bezeichnung wird allen unverändert angezeigt, in allen Einheiten (höchstens %2$d Zeichen)."

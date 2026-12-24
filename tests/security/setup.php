@@ -148,6 +148,10 @@ if (($argv[1] ?? '') === 'xss') {
         'reference_format' => $canary, 'reference_prefix' => $canary,
         'doc_header_enabled' => 1, 'doc_header_doc_type' => $canary,
     ], ['entities_id' => $ids['a']]);
+    // Issue #523 : intitulé de l'entrée du bandeau de l'interface simplifiée (réglage global).
+    \Config::setConfigurationValues(\GlpiPlugin\Assetsign\Compat\Http::CONFIG_CONTEXT, [
+        \GlpiPlugin\Assetsign\HelpdeskMenu::CONFIG_KEY => $canary,
+    ]);
     $DB->update('glpi_computers', ['name' => $canary, 'serial' => $canary], ['id' => $ids['computer_A']]);
     $DB->update('glpi_users', ['realname' => $canary, 'firstname' => $canary], ['id' => $ids['partant_A']]);
     // Le beneficiaire doit pouvoir se connecter (page de signature, « Mon materiel ») : profil

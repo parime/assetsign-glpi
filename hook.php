@@ -296,6 +296,16 @@ function plugin_assetsign_central_row(string $template, array $variables): void 
     ]);
 }
 
+/**
+ * Issue #523 : entree d'AssetSign au premier niveau du bandeau de l'interface simplifiee.
+ *
+ * @param array<string, mixed> $menu
+ * @return array<string, mixed>
+ */
+function plugin_assetsign_redefine_menus(array $menu): array {
+    return \GlpiPlugin\Assetsign\HelpdeskMenu::redefineForSession($menu);
+}
+
 function plugin_assetsign_display_central(): void {
     global $CFG_GLPI;
 
@@ -684,6 +694,8 @@ function plugin_assetsign_uninstall(): bool {
         \GlpiPlugin\Assetsign\Compat\Http::CONFIG_ALLOW_PRIVATE,
         // Issue #396 : reglage du composant « Version du plugin », et son etat dans le cache de GLPI.
         \GlpiPlugin\Assetsign\Config::VERSION_CHECK_KEY,
+        // Issue #523 : intitule de l'entree du bandeau de l'interface simplifiee.
+        \GlpiPlugin\Assetsign\HelpdeskMenu::CONFIG_KEY,
     ]);
     \GlpiPlugin\Assetsign\PluginVersion::uninstall('assetsign');
     Profile::uninstall();

@@ -84,6 +84,18 @@ done
 login securite-partant-a 'Secrev#2026'
 check "front/sign.php (beneficiaire)" "$P/sign.php?t=$(id token_A)"
 check "front/mysignatures.php (beneficiaire)" "$P/mysignatures.php"
+# Issue #523 : entrée du bandeau principal de l'interface simplifiée (page complète, sans l'en-tête
+# AJAX), intitulé piégé : présente au premier niveau, menant à « Mon matériel », échappée.
+helpdesk=$(curl -s -c "$JAR" -b "$JAR" "$P/mysignatures.php")
+if grep -qF "$CANARY" <<< "$helpdesk"; then
+  echo "::error::bandeau de l'interface simplifiee : intitule restitue sans echappement"; FAIL=1
+elif ! grep -q 'class="nav-link" href="[^"]*/plugins/assetsign/front/mysignatures\.php"' <<< "$helpdesk"; then
+  echo "::error::bandeau de l'interface simplifiee : pas d'entree de premier niveau vers front/mysignatures.php"; FAIL=1
+elif ! grep -q 'menu-label">&lt;svg/onload' <<< "$helpdesk"; then
+  echo "::error::bandeau de l'interface simplifiee : l'intitule piege n'est pas affiche, le test ne prouve rien"; FAIL=1
+else
+  echo "OK  bandeau de l'interface simplifiee (intitule echappe)"
+fi
 
 rm -f "$JAR"
 if [ "$RENDERED" -lt 5 ]; then

@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Entrée dans le bandeau de l'interface simplifiée** (#523) : AssetSign a sa propre entrée au
+  premier niveau du bandeau principal, à côté de Tickets, Réservations et FAQ, au lieu du
+  sous-menu « Assetsign & Signatures » du menu Plugins. Elle mène à « Mon matériel et mes
+  documents » (signatures à faire, documents signés, chartes informatiques) et reste surlignée
+  sur cette page. Intitulé par défaut « Mes équipements et documents », traduit dans la langue de
+  chaque personne ; un administrateur de GLPI peut le remplacer (Configuration > Plugins >
+  AssetSign, onglet Général, 50 caractères au plus, une valeur pour toutes les entités). L'entrée
+  apparaît pour toute personne connectée en interface simplifiée, comme la page. L'interface
+  standard ne change pas. Le crochet des plugins de GLPI pour l'interface simplifiée ne sait
+  ranger une entrée que dans le menu Plugins : l'entrée passe par le crochet de redéfinition des
+  menus, que GLPI 11 et 12 appliquent au bandeau de l'interface simplifiée.
+
 ## [2.40.0] - 2026-12-24
 
 - Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).
