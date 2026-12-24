@@ -10,7 +10,7 @@
       </short>
       <long>
          <en>
-When a laptop, a monitor or a phone changes hands, you need a written trace: who received what, in which condition, on which date, under which terms of use. In practice it is done on paper, lost, or never done, until a dispute or an audit asks for it. AssetSign makes this trace automatic from GLPI, the tool your technicians already use, with no external signing service and no subscription.
+When a laptop, a monitor or a phone changes hands, you need a written trace: who received what, in which condition, on which date, under which terms of use. In practice it is done on paper, lost, or never done, until a dispute or an audit asks for it. AssetSign makes this trace automatic from GLPI, the tool your technicians already use, with no external signing service.
 
 Compatible with GLPI 11 and 12, PHP 8.2 and later.
 
@@ -38,10 +38,17 @@ Compatible with GLPI 11 and 12, PHP 8.2 and later.
 
 **Fits your organization**
 
-Settings, logo, charter and terms per entity with inheritance, QR labels printed in bulk, CSR dashboard built only from the data you entered, custom assets supported. Free software (GPL), self-hosted. Interface and e-mails in 8 languages. The signature page is never reachable through an anonymous link: a GLPI login is required and the link only works for the actual recipient.
+Settings, logo, charter and terms per entity with inheritance, QR labels printed in bulk, CSR dashboard built only from the data you entered, custom assets supported. The signature page is never reachable through an anonymous link: a GLPI login is required and the link only works for the actual recipient.
+
+**With our other plugins**
+
+- Configuration GLPI Auto: its wizard links the handover and return triggers to the statuses it creates and fills in the company name and charter link; arrivals and departures reuse its categories and task templates.
+- GRC Manager: signed sheets and the charter signature rate become ISO 27001 evidence, the approved charter version heads the signed charter, departures are flagged in access reviews, chain of custody on security incidents.
+- Docker Inventory: what runs in your containers, in which version, up to date or vulnerable.
+- FinOps: cloud and virtualisation costs tied to GLPI assets.
          </en>
          <fr>
-Quand un portable, un écran ou un téléphone change de mains, il faut une trace écrite : qui a reçu quoi, dans quel état, à quelle date, avec quelles conditions d’usage. En pratique, elle est faite sur papier, perdue, ou jamais faite, jusqu’au jour où un litige ou un audit la réclame. AssetSign rend cette trace automatique depuis GLPI, l’outil que vos techniciens utilisent déjà, sans service de signature externe ni abonnement.
+Quand un portable, un écran ou un téléphone change de mains, il faut une trace écrite : qui a reçu quoi, dans quel état, à quelle date, avec quelles conditions d’usage. En pratique, elle est faite sur papier, perdue, ou jamais faite, jusqu’au jour où un litige ou un audit la réclame. AssetSign rend cette trace automatique depuis GLPI, l’outil que vos techniciens utilisent déjà, sans service de signature externe.
 
 Compatible GLPI 11 et 12, PHP 8.2 et plus.
 
@@ -69,7 +76,14 @@ Compatible GLPI 11 et 12, PHP 8.2 et plus.
 
 **Adapté à votre organisation**
 
-Réglages, logo, charte et conditions par entité avec héritage, étiquettes QR imprimées en lot, tableau de bord RSE construit uniquement à partir des données saisies, actifs personnalisés pris en charge. Logiciel libre (GPL), auto-hébergé. Interface et e-mails en 8 langues. La page de signature n’est jamais accessible par un lien anonyme : il faut être connecté à GLPI, et le lien ne fonctionne que pour le bénéficiaire réel.
+Réglages, logo, charte et conditions par entité avec héritage, étiquettes QR imprimées en lot, tableau de bord RSE construit uniquement à partir des données saisies, actifs personnalisés pris en charge. La page de signature n’est jamais accessible par un lien anonyme : il faut être connecté à GLPI, et le lien ne fonctionne que pour le bénéficiaire réel.
+
+**Avec nos autres plugins**
+
+- Configuration GLPI Auto : son assistant relie les déclencheurs de remise et de restitution aux statuts qu’il crée et renseigne le nom de l’entreprise et le lien de la charte ; arrivées et départs reprennent ses catégories et gabarits de tâches.
+- GRC Manager : fiches signées et taux de signature de la charte repris comme preuves ISO 27001, version approuvée de la charte en tête de la charte signée, départs signalés aux revues des accès, chaîne de possession sur les incidents de sécurité.
+- Inventaire Docker : ce qui tourne dans vos conteneurs, en quelle version, à jour ou vulnérable.
+- FinOps : les coûts du cloud et de la virtualisation rattachés aux actifs de GLPI.
          </fr>
       </long>
    </description>
