@@ -154,6 +154,9 @@ if (($argv[1] ?? '') === 'xss') {
     ]);
     $DB->update('glpi_computers', ['name' => $canary, 'serial' => $canary], ['id' => $ids['computer_A']]);
     $DB->update('glpi_users', ['realname' => $canary, 'firstname' => $canary], ['id' => $ids['partant_A']]);
+    // Issue #507 : personne au compte desactive et PC a recuperer (vue « Materiel a recuperer »).
+    $DB->update('glpi_users', ['realname' => $canary, 'firstname' => $canary], ['id' => $ids['inactif_A']]);
+    $DB->update('glpi_computers', ['name' => $canary], ['id' => $ids['recovery_pc_A']]);
     // Le beneficiaire doit pouvoir se connecter (page de signature, « Mon materiel ») : profil
     // natif Self-Service dans son entite.
     $selfService = new Profile();
@@ -191,6 +194,9 @@ if (($argv[1] ?? '') === 'snapshot') {
     ]);
     // Issue #221 : dossiers d'arrivee et tickets de l'entite B.
     $snapshot['arrivals_B'] = countElementsInTable('glpi_plugin_assetsign_arrivals', ['entities_id' => $b]);
+    // Issue #507 : dossiers de depart de l'entite B (bouton « Preparer le depart » de la vue
+    // « Materiel a recuperer » : aucun ne doit etre cree par le technicien de A).
+    $snapshot['departures_B'] = countElementsInTable('glpi_plugin_assetsign_departures', ['entities_id' => $b]);
     $snapshot['tickets_B'] = countElementsInTable('glpi_tickets', ['entities_id' => $b]);
     // Issue #368 : scans des campagnes d'inventaire physique de l'entite B.
     $snapshot['physicalinventoryscans_B'] = countElementsInTable('glpi_plugin_assetsign_physicalinventoryscans', [
@@ -361,6 +367,26 @@ if ($selfServiceProfile->getFromDBByCrit(['name' => 'Self-Service'])) {
         'users_id' => $ids['racine_A'], 'profiles_id' => $selfServiceProfile->getID(), 'entities_id' => $a,
         'is_recursive' => 0, 'is_dynamic' => 0, 'is_default_profile' => 1,
     ]);
+}
+
+// Issue #507 : dans chaque entite, une personne au compte desactive (profil Self-Service dans son
+// entite) qui detient encore un PC : vue « Materiel a recuperer » (front/recovery.php). Affectation
+// directe en base, sans fiche d'attribution.
+foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
+    $inactive = $userId('securite-inactif-' . strtolower($suffix), $entity);
+    $DB->update('glpi_users', ['is_active' => 1, 'entities_id' => $entity], ['id' => $inactive]);
+    $DB->delete('glpi_profiles_users', ['users_id' => $inactive]);
+    if ($selfServiceProfile->getID() > 0) {
+        $DB->insert('glpi_profiles_users', [
+            'users_id' => $inactive, 'profiles_id' => $selfServiceProfile->getID(), 'entities_id' => $entity,
+            'is_recursive' => 0, 'is_dynamic' => 0, 'is_default_profile' => 1,
+        ]);
+    }
+    $DB->update('glpi_users', ['is_active' => 0], ['id' => $inactive]);
+    $recoveryPc = (int) (new Computer())->add(['name' => 'PC a recuperer securite ' . $suffix, 'entities_id' => $entity]);
+    $DB->update('glpi_computers', ['users_id' => $inactive], ['id' => $recoveryPc]);
+    $ids['inactif_' . $suffix] = $inactive;
+    $ids['recovery_pc_' . $suffix] = $recoveryPc;
 }
 
 // Issue #371 : un controle d'integrite enregistre, pour la page front/integrity.php.

@@ -8902,3 +8902,59 @@ msgstr "Intitulé de l'entrée dans l'interface simplifiée"
 #, php-format
 msgid "Entrée du bandeau principal de l'interface simplifiée (à côté de Tickets, Réservations et FAQ) qui mène à « Mon matériel et mes documents ». Laissez vide pour l'intitulé par défaut, « %1$s », traduit dans la langue de chaque personne. Un intitulé saisi s'affiche tel quel pour tout le monde, dans toutes les entités (%2$d caractères au plus)."
 msgstr "Entrée du bandeau principal de l'interface simplifiée (à côté de Tickets, Réservations et FAQ) qui mène à « Mon matériel et mes documents ». Laissez vide pour l'intitulé par défaut, « %1$s », traduit dans la langue de chaque personne. Un intitulé saisi s'affiche tel quel pour tout le monde, dans toutes les entités (%2$d caractères au plus)."
+
+msgid "Matériel à récupérer"
+msgstr "Matériel à récupérer"
+
+msgid "Fin de compte proche : délai"
+msgstr "Fin de compte proche : délai"
+
+#, php-format
+msgid "%d jours"
+msgstr "%d jours"
+
+msgid "Matériel géré par AssetSign encore attribué à un compte désactivé, supprimé, dont la date de fin est passée ou arrive dans le délai choisi. Rien n'est fait automatiquement : préparez le départ de chaque personne pour obtenir la restitution signée."
+msgstr "Matériel géré par AssetSign encore attribué à un compte désactivé, supprimé, dont la date de fin est passée ou arrive dans le délai choisi. Rien n'est fait automatiquement : préparez le départ de chaque personne pour obtenir la restitution signée."
+
+#, php-format
+msgid "%1$d personne(s), %2$d matériel(s)"
+msgstr "%1$d personne(s), %2$d matériel(s)"
+
+msgid "Aucun matériel à récupérer"
+msgstr "Aucun matériel à récupérer"
+
+msgid "État du compte"
+msgstr "État du compte"
+
+msgid "Date de fin"
+msgstr "Date de fin"
+
+msgid "Dernière attribution signée"
+msgstr "Dernière attribution signée"
+
+msgid "Départ en cours"
+msgstr "Départ en cours"
+
+msgid "Personnes dont le matériel est à récupérer"
+msgstr "Personnes dont le matériel est à récupérer"
+
+msgid "Matériels à récupérer"
+msgstr "Matériels à récupérer"
+
+msgid "Le matériel encore attribué à un compte désactivé, supprimé, ou dont la date de fin est passée ou proche : la question posée en audit sur la restitution des actifs."
+msgstr "Le matériel encore attribué à un compte désactivé, supprimé, ou dont la date de fin est passée ou proche : la question posée en audit sur la restitution des actifs."
+
+msgid "Pour chaque personne, préparez le départ : une restitution groupée lui est envoyée à signer. Rien n'est fait sans votre action."
+msgstr "Pour chaque personne, préparez le départ : une restitution groupée lui est envoyée à signer. Rien n'est fait sans votre action."
+
+msgid "Supprimé"
+msgstr "Supprimé"
+
+msgid "Fin dépassée"
+msgstr "Fin dépassée"
+
+msgid "Fin proche"
+msgstr "Fin proche"
+
+msgid "Compte introuvable."
+msgstr "Compte introuvable."

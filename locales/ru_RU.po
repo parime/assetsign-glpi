@@ -10263,3 +10263,59 @@ msgstr "Название пункта в упрощённом интерфейс
 #, php-format
 msgid "Entrée du bandeau principal de l'interface simplifiée (à côté de Tickets, Réservations et FAQ) qui mène à « Mon matériel et mes documents ». Laissez vide pour l'intitulé par défaut, « %1$s », traduit dans la langue de chaque personne. Un intitulé saisi s'affiche tel quel pour tout le monde, dans toutes les entités (%2$d caractères au plus)."
 msgstr "Пункт главной панели навигации упрощённого интерфейса (рядом с «Заявками», «Бронированием» и FAQ), ведущий к «Моё оборудование и документы». Оставьте пустым для названия по умолчанию «%1$s», переведённого на язык каждого пользователя. Введённое название показывается всем как есть, во всех организациях (не более %2$d символов)."
+
+msgid "Matériel à récupérer"
+msgstr "Оборудование к возврату"
+
+msgid "Fin de compte proche : délai"
+msgstr "Скорое окончание учётной записи: срок"
+
+#, php-format
+msgid "%d jours"
+msgstr "%d дн."
+
+msgid "Matériel géré par AssetSign encore attribué à un compte désactivé, supprimé, dont la date de fin est passée ou arrive dans le délai choisi. Rien n'est fait automatiquement : préparez le départ de chaque personne pour obtenir la restitution signée."
+msgstr "Оборудование под управлением AssetSign, всё ещё закреплённое за отключённой или удалённой учётной записью либо за записью, дата окончания которой прошла или наступает в выбранный срок. Ничего не делается автоматически: подготовьте уход каждого сотрудника, чтобы получить подписанный возврат."
+
+#, php-format
+msgid "%1$d personne(s), %2$d matériel(s)"
+msgstr "Сотрудников: %1$d, единиц оборудования: %2$d"
+
+msgid "Aucun matériel à récupérer"
+msgstr "Нет оборудования к возврату"
+
+msgid "État du compte"
+msgstr "Состояние учётной записи"
+
+msgid "Date de fin"
+msgstr "Дата окончания"
+
+msgid "Dernière attribution signée"
+msgstr "Последняя подписанная выдача"
+
+msgid "Départ en cours"
+msgstr "Уход в процессе"
+
+msgid "Personnes dont le matériel est à récupérer"
+msgstr "Сотрудники, у которых нужно вернуть оборудование"
+
+msgid "Matériels à récupérer"
+msgstr "Единицы оборудования к возврату"
+
+msgid "Le matériel encore attribué à un compte désactivé, supprimé, ou dont la date de fin est passée ou proche : la question posée en audit sur la restitution des actifs."
+msgstr "Оборудование, всё ещё закреплённое за отключённой или удалённой учётной записью либо за записью, дата окончания которой прошла или близка: вопрос, который задают на аудите о возврате активов."
+
+msgid "Pour chaque personne, préparez le départ : une restitution groupée lui est envoyée à signer. Rien n'est fait sans votre action."
+msgstr "Для каждого сотрудника подготовьте уход: ему будет отправлен сводный возврат на подпись. Без вашего действия ничего не происходит."
+
+msgid "Supprimé"
+msgstr "Удалена"
+
+msgid "Fin dépassée"
+msgstr "Срок истёк"
+
+msgid "Fin proche"
+msgstr "Скоро окончание"
+
+msgid "Compte introuvable."
+msgstr "Учётная запись не найдена."

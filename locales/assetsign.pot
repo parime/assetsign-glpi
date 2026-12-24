@@ -9410,3 +9410,86 @@ msgstr ""
 #, php-format
 msgid "Entrée du bandeau principal de l'interface simplifiée (à côté de Tickets, Réservations et FAQ) qui mène à « Mon matériel et mes documents ». Laissez vide pour l'intitulé par défaut, « %1$s », traduit dans la langue de chaque personne. Un intitulé saisi s'affiche tel quel pour tout le monde, dans toutes les entités (%2$d caractères au plus)."
 msgstr ""
+
+#: templates/recovery_list.html.twig src/Recovery.php:40
+msgid "Matériel à récupérer"
+msgstr ""
+
+#: templates/recovery_list.html.twig
+msgid "Fin de compte proche : délai"
+msgstr ""
+
+#: templates/recovery_list.html.twig
+#, php-format
+msgid "%d jours"
+msgstr ""
+
+#: templates/recovery_list.html.twig
+msgid ""
+"Matériel géré par AssetSign encore attribué à un compte désactivé, supprimé, "
+"dont la date de fin est passée ou arrive dans le délai choisi. Rien n'est "
+"fait automatiquement : préparez le départ de chaque personne pour obtenir la "
+"restitution signée."
+msgstr ""
+
+#: templates/recovery_list.html.twig
+#, php-format
+msgid "%1$d personne(s), %2$d matériel(s)"
+msgstr ""
+
+#: templates/recovery_list.html.twig
+msgid "Aucun matériel à récupérer"
+msgstr ""
+
+#: templates/recovery_list.html.twig
+msgid "État du compte"
+msgstr ""
+
+#: templates/recovery_list.html.twig
+msgid "Date de fin"
+msgstr ""
+
+#: templates/recovery_list.html.twig
+msgid "Dernière attribution signée"
+msgstr ""
+
+#: templates/recovery_list.html.twig
+msgid "Départ en cours"
+msgstr ""
+
+#: src/Dashboard/CardProvider.php:86 hook.php:278
+msgid "Personnes dont le matériel est à récupérer"
+msgstr ""
+
+#: src/Dashboard/CardProvider.php:91 hook.php:285
+msgid "Matériels à récupérer"
+msgstr ""
+
+#: src/MenuSection.php:89
+msgid ""
+"Le matériel encore attribué à un compte désactivé, supprimé, ou dont la date "
+"de fin est passée ou proche : la question posée en audit sur la restitution "
+"des actifs."
+msgstr ""
+
+#: src/MenuSection.php:90
+msgid ""
+"Pour chaque personne, préparez le départ : une restitution groupée lui est "
+"envoyée à signer. Rien n'est fait sans votre action."
+msgstr ""
+
+#: src/Recovery.php:73
+msgid "Supprimé"
+msgstr ""
+
+#: src/Recovery.php:75
+msgid "Fin dépassée"
+msgstr ""
+
+#: src/Recovery.php:76
+msgid "Fin proche"
+msgstr ""
+
+#: src/Recovery.php:258
+msgid "Compte introuvable."
+msgstr ""

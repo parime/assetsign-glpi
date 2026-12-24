@@ -1,0 +1,108 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #507 (ISO 27001 A.5.11) : matériel à récupérer. #}
+{% set state_classes = {
+  'deleted': 'bg-danger-subtle text-danger-emphasis',
+  'disabled': 'bg-danger-subtle text-danger-emphasis',
+  'ended': 'bg-warning-subtle text-warning-emphasis',
+  'ending': 'bg-info-subtle text-info-emphasis'
+} %}
+<div class="container-lg my-3">
+  <div class="card">
+    <div class="card-header d-flex flex-wrap align-items-center gap-2">
+      <h3 class="card-title mb-0"><i class="ti ti-package-import me-2"></i>{{ __('Matériel à récupérer', 'assetsign') }}</h3>
+      <div class="btn-group ms-auto" role="group" aria-label="{{ __('Fin de compte proche : délai', 'assetsign') }}">
+        {% for d in day_choices %}
+          <a class="btn btn-sm {{ d == days ? 'btn-primary' : 'btn-outline-secondary' }}" href="{{ self_url }}?days={{ d }}">{{ __('%d jours', 'assetsign')|format(d) }}</a>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="card-body pb-0">
+      <p class="text-muted">{{ __('Matériel géré par AssetSign encore attribué à un compte désactivé, supprimé, dont la date de fin est passée ou arrive dans le délai choisi. Rien n\'est fait automatiquement : préparez le départ de chaque personne pour obtenir la restitution signée.', 'assetsign') }}</p>
+      {% if count > 0 %}
+        <p class="fw-bold" data-recovery-count="{{ count }}" data-recovery-items="{{ item_count }}">{{ __('%1$d personne(s), %2$d matériel(s)', 'assetsign')|format(count, item_count) }}</p>
+      {% endif %}
+    </div>
+    {% if persons is empty %}
+      <div class="card-body"><div class="empty"><p class="empty-title">{{ __('Aucun matériel à récupérer', 'assetsign') }}</p></div></div>
+    {% else %}
+      <div class="table-responsive">
+        <table class="table table-vcenter card-table">
+          <thead>
+            <tr>
+              <th>{{ __('Personne', 'assetsign') }}</th>
+              <th>{{ __('État du compte', 'assetsign') }}</th>
+              <th>{{ __('Date de fin', 'assetsign') }}</th>
+              <th>{{ __('Matériel', 'assetsign') }}</th>
+              <th>{{ __('Dernière attribution signée', 'assetsign') }}</th>
+              <th>{{ __('Départ en cours', 'assetsign') }}</th>
+              <th><span class="visually-hidden">{{ __('Actions') }}</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for person in persons %}
+              {% set span = person.items|length %}
+              {% for item in person.items %}
+                <tr data-recovery-user="{{ person.users_id }}">
+                  {% if loop.first %}
+                    <td rowspan="{{ span }}">
+                      {% if person.user_url %}<a href="{{ person.user_url }}">{{ person.name }}</a>{% else %}{{ person.name }}{% endif %}
+                    </td>
+                    <td rowspan="{{ span }}"><span class="badge {{ state_classes[person.state]|default('bg-secondary-subtle text-secondary-emphasis') }}" data-recovery-state="{{ person.state }}">{{ person.state_label }}</span></td>
+                    <td rowspan="{{ span }}">{{ person.end_date ? person.end_date|formatted_date : '-' }}</td>
+                  {% endif %}
+                  <td><a href="{{ item.url }}">{{ item.name }}</a> <span class="text-muted small">{{ item.type_label }}</span></td>
+                  <td>{{ item.last_signed ? item.last_signed|formatted_date : '-' }}</td>
+                  {% if loop.first %}
+                    <td rowspan="{{ span }}">
+                      {% if person.departure_id > 0 %}
+                        {% if person.departure_url %}<a href="{{ person.departure_url }}">{{ __('Yes') }}</a>{% else %}{{ __('Yes') }}{% endif %}
+                      {% else %}
+                        {{ __('No') }}
+                      {% endif %}
+                    </td>
+                    <td rowspan="{{ span }}">
+                      {% if person.can_prepare %}
+                        <form method="post" action="{{ prepare_url }}" class="m-0">
+                          <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                          <input type="hidden" name="users_id" value="{{ person.users_id }}">
+                          <button type="submit" name="prepare" value="1" class="btn btn-sm btn-primary"><i class="ti ti-door-exit me-1"></i>{{ __('Préparer le départ', 'assetsign') }}</button>
+                        </form>
+                      {% elseif person.denial %}
+                        <span class="text-muted small">{{ person.denial }}</span>
+                      {% endif %}
+                    </td>
+                  {% endif %}
+                </tr>
+              {% endfor %}
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% if count > limit %}
+        <div class="card-footer">
+          {% include 'components/pager.html.twig' with {
+            'start': start,
+            'count': count,
+            'limit': limit,
+            'href': self_url,
+            'additional_params': 'days=' ~ days,
+            'no_limit_display': true
+          } %}
+        </div>
+      {% endif %}
+    {% endif %}
+  </div>
+</div>
