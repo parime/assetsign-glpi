@@ -64,6 +64,7 @@ final class HelpdeskMenuTest extends AssetsignTestCase
 
        $this->assertSame('plugin_assetsign_redefine_menus', $PLUGIN_HOOKS[Hooks::REDEFINE_MENUS]['assetsign'] ?? null);
        $this->assertArrayNotHasKey('assetsign', $PLUGIN_HOOKS[Hooks::HELPDESK_MENU_ENTRY] ?? []);
+       \Plugin::includeHook('assetsign');
        $this->assertTrue(function_exists('plugin_assetsign_redefine_menus'));
    }
 
@@ -108,11 +109,22 @@ final class HelpdeskMenuTest extends AssetsignTestCase
    public function testSessionHookFollowsTheCurrentInterface(): void {
        $_SESSION['glpiactiveprofile']['interface'] = 'central';
        $central = ['assets' => ['title' => 'Assets']];
-       $this->assertSame($central, plugin_assetsign_redefine_menus($central));
+       // Même appel que Html::header() et Html::helpHeader() du cœur.
+       $this->assertSame($central, \Plugin::doHookFunction(Hooks::REDEFINE_MENUS, $central));
 
        $_SESSION['glpiactiveprofile']['interface'] = 'helpdesk';
-       $menu = plugin_assetsign_redefine_menus(self::helpdeskMenu(true));
-       $this->assertSame(HelpdeskMenu::getDefaultLabel(), $menu['assetsign']['title']);
+       $savedId = $_SESSION['glpiID'] ?? null;
+       $_SESSION['glpiID'] = 0;
+       $this->assertArrayNotHasKey('assetsign', \Plugin::doHookFunction(Hooks::REDEFINE_MENUS, self::helpdeskMenu(true)), 'non connecté');
+
+       $_SESSION['glpiID'] = 2;
+       $menu = \Plugin::doHookFunction(Hooks::REDEFINE_MENUS, self::helpdeskMenu(true));
+      if ($savedId === null) {
+          unset($_SESSION['glpiID']);
+      } else {
+          $_SESSION['glpiID'] = $savedId;
+      }
+       $this->assertSame(HelpdeskMenu::getDefaultLabel(), $menu['assetsign']['title'] ?? null);
    }
 
    public function testDefaultAndCustomLabel(): void {
