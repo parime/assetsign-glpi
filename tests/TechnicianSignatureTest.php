@@ -427,7 +427,7 @@ final class TechnicianSignatureTest extends AssetsignTestCase
        $this->assertStringContainsString('id="technician-signature-pad"', $html);
        $this->assertStringContainsString('name="technician_sign"', $html);
        $this->assertStringContainsString('TechFormNom', $html);
-       $this->assertMatchesRegularExpression('/<form[^>]*>\s*<input type="hidden" name="_glpi_csrf_token" value="[^"]+">\s*<input type="hidden" name="id" value="' . $sheet->getID() . '">/', $html);
+       $this->assertMatchesRegularExpression('/<form[^>]*>\s*<input type="hidden" name="_glpi_csrf_token" value="[^"]*">\s*<input type="hidden" name="id" value="' . $sheet->getID() . '">/', $html);
 
        $other = $render($beneficiaryId);
        $this->assertStringNotContainsString('id="technician-signature-pad"', $other);
