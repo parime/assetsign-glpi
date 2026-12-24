@@ -48,15 +48,20 @@
 {% set is_paper = paper_mode|default(false) %}
 {% if is_paper %}
 {# Issue #276 : version papier, à signer à la main (rien n'est enregistré comme signé). #}
-<p class="paper-notice"><strong>{{ __('Version papier, à signer à la main.', 'assetsign') }}</strong> {{ __('Vérifiez les informations, complétez l\'état des lieux en dernière page, puis faites signer chaque cadre. Le scan du document signé est ensuite joint à la fiche dans GLPI.', 'assetsign') }}</p>
+<p class="paper-notice"><strong>{{ __('Version papier, à signer à la main.', 'assetsign') }}</strong> {% if intervention|default(null) %}{{ __('Vérifiez les informations, puis faites signer chaque cadre. Le scan du document signé est ensuite joint au ticket dans GLPI.', 'assetsign') }}{% else %}{{ __('Vérifiez les informations, complétez l\'état des lieux en dernière page, puis faites signer chaque cadre. Le scan du document signé est ensuite joint à la fiche dans GLPI.', 'assetsign') }}{% endif %}</p>
 {% endif %}
 
-<h2>{{ beneficiary_is_external|default(false) ? __('Bénéficiaire (externe, sans compte GLPI)', 'assetsign') : __('Bénéficiaire', 'assetsign') }}</h2>
+{% set intervention = intervention|default(null) %}
+<h2>{{ intervention ? __('Signataire (demandeur)', 'assetsign') : (beneficiary_is_external|default(false) ? __('Bénéficiaire (externe, sans compte GLPI)', 'assetsign') : __('Bénéficiaire', 'assetsign')) }}</h2>
 <table class="info-table">
     <tr><th>{{ __('Nom', 'assetsign') }}</th><td>{{ beneficiary_name }}</td></tr>
     <tr><th>{{ beneficiary_is_external|default(false) ? __('Contact', 'assetsign') : __('E-mail', 'assetsign') }}</th><td>{{ user.email|default('') }}</td></tr>
 </table>
 
+{% if intervention %}
+{# Issue #536 : compte rendu d'intervention, à la place du matériel remis. #}
+{% include '@assetsign/pdf/_intervention.html.twig' %}
+{% else %}
 <h2>{{ material_heading }}</h2>
 <table class="info-table">
     <tr><th>{{ __('Type', 'assetsign') }}</th><td>{{ itemtype }}</td></tr>
@@ -158,9 +163,10 @@
 
 {# Issue #369 : photos de l'etat des lieux (empreintes toujours, images si le reglage est actif). #}
 {% include '@assetsign/pdf/_condition_photos.html.twig' %}
+{% endif %}
 
 {% if include_content %}
-<h2>{{ __('Conditions générales', 'assetsign') }}</h2>
+<h2>{{ intervention ? __('Attestation', 'assetsign') : __('Conditions générales', 'assetsign') }}</h2>
 <div class="legal-text">{{ contract_safe_html|raw }}</div>
 {% endif %}
 
@@ -269,9 +275,14 @@
 
 {% if is_paper %}
 {% include '@assetsign/pdf/_paper_footer.html.twig' %}
-{# Issue #276 : état des lieux imprimable, sur une nouvelle page. #}
+{# Issue #276 : état des lieux imprimable, sur une nouvelle page (aucun matériel remis sur un
+   compte rendu d'intervention, issue #536). #}
+{% if not intervention %}
 <div class="paper-page-break"></div>
 {% include '@assetsign/pdf/_paper_condition.html.twig' %}
+{% endif %}
+{% elseif intervention %}
+<div class="footer">{{ __('Compte rendu d\'intervention #%d : Document généré par GLPI (plugin assetsign)', 'assetsign')|format(assetsign.id) }}</div>
 {% else %}
 <div class="footer">{{ __('Attribution #%d : Document généré par GLPI (plugin assetsign)', 'assetsign')|format(assetsign.id) }}</div>
 {% endif %}

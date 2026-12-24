@@ -15,7 +15,13 @@
 {% import '@assetsign/components/_badge_colors.html.twig' as badge_colors %}
 <div class="card">
   <div class="card-body">
-    <h2>{{ _n('Attribution', 'Attributions', 1, 'assetsign') }} #{{ item.fields.id }} - {{ types[item.fields.type] }}</h2>
+    {% set is_intervention = is_intervention|default(false) %}
+    {% if is_intervention %}
+      {# Issue #536 : compte rendu d'intervention rattaché à un ticket. #}
+      <h2><i class="ti ti-clipboard-check me-1"></i>{{ types[item.fields.type] }} #{{ item.fields.id }}</h2>
+    {% else %}
+      <h2>{{ _n('Attribution', 'Attributions', 1, 'assetsign') }} #{{ item.fields.id }} - {{ types[item.fields.type] }}</h2>
+    {% endif %}
     {# Issue #273 : reference de document, quand elle differe de l'identifiant interne #}
     {% if item.fields.reference|default('') is not empty and item.fields.reference != item.fields.id ~ '' %}
       <p class="text-muted mb-2"><i class="ti ti-hash me-1"></i>{{ __('Référence : %s', 'assetsign')|format(item.fields.reference) }}</p>
@@ -179,12 +185,14 @@
           </span>
         </td>
       </tr>
+      {% if not is_intervention %}
       <tr>
         <th>{{ __('Matériel', 'assetsign') }}</th>
         <td>{{ item.fields.itemtype }} - {{ target_item.name|default('') }}</td>
       </tr>
+      {% endif %}
       <tr>
-        <th>{{ __('Bénéficiaire', 'assetsign') }}</th>
+        <th>{{ is_intervention ? __('Signataire (demandeur)', 'assetsign') : __('Bénéficiaire', 'assetsign') }}</th>
         <td>
           {% set beneficiary_name = (beneficiary.firstname|default('') ~ ' ' ~ beneficiary.realname|default(''))|trim %}
           {{ beneficiary_name is empty ? beneficiary.name|default('') : beneficiary_name }}
@@ -560,6 +568,13 @@
       <p class="text-muted" style="white-space: pre-line;">{{ item.fields.beneficiary_comment }}</p>
     {% endif %}
 
+    {% if intervention|default(null) %}
+      {% include '@assetsign/_intervention_summary.html.twig' with {report: intervention} %}
+    {% endif %}
+
+    {# Issue #536 : rien de ce qui suit (état des lieux, contrôle qualité, kit, accessoires, objets
+       du parc) ne concerne un compte rendu d'intervention. #}
+    {% if not is_intervention %}
     {% if damage_annotation_enabled %}
       <h3 class="mt-4">{{ __('État des lieux visuel', 'assetsign') }}</h3>
       <p class="text-muted small">{{ __('Cliquez sur une vue pour y déposer un repère de dommage ; cliquez sur un repère existant pour le décrire ou le supprimer, glissez-le pour le repositionner.', 'assetsign') }}</p>
@@ -912,6 +927,7 @@
           <button type="submit" name="add_inventoried_item" class="btn btn-secondary">{{ __('Ajouter', 'assetsign') }}</button>
         </div>
       </form>
+    {% endif %}
     {% endif %}
   </div>
 </div>

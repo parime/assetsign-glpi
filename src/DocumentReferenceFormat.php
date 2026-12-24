@@ -55,6 +55,7 @@ final class DocumentReferenceFormat
        Assetsign::TYPE_DON         => 'DON',
        Assetsign::TYPE_VENTE       => 'VEN',
        Assetsign::TYPE_DESTRUCTION => 'DES',
+       Assetsign::TYPE_INTERVENTION => 'CRI',
    ];
 
    /** Format vide : comportement historique, la reference est l'identifiant interne de la fiche. */

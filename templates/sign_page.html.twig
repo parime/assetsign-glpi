@@ -59,7 +59,12 @@
     {% if not error %}
     {% set beneficiary_name = (user.firstname|default('') ~ ' ' ~ user.realname|default(''))|trim %}
     {% if beneficiary_name is empty %}{% set beneficiary_name = user.name|default('') %}{% endif %}
+    {% if is_intervention|default(false) %}
+      {# Issue #536 : compte rendu d'intervention, la fiche porte sur un ticket. #}
+      <p>{{ __('Ticket', 'assetsign') }} : <strong>{{ item.id|default('') }} - {{ item.name|default('') }}</strong> - {{ __('Signataire', 'assetsign') }} : <strong>{{ beneficiary_name }}</strong></p>
+    {% else %}
     <p>{{ __('Matériel', 'assetsign') }} : <strong>{{ item.name|default('') }}</strong> - {{ __('Bénéficiaire', 'assetsign') }} : <strong>{{ beneficiary_name }}</strong></p>
+    {% endif %}
     {% if is_delegate_signer %}
       <p>{{ __('Vous signez en tant que délégué de', 'assetsign') }} <strong>{{ beneficiary_name }}</strong>.</p>
     {% endif %}

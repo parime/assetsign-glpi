@@ -42,6 +42,8 @@
   <li class="nav-item" role="presentation"><button class="nav-link text-body" data-bs-toggle="tab" data-bs-target="#tab-complements" type="button" role="tab" data-assetsign-preview-type="0">{{ __('Compléments', 'assetsign') }}</button></li>
   <li class="nav-item" role="presentation"><button class="nav-link text-body" data-bs-toggle="tab" data-bs-target="#tab-delegation" type="button" role="tab" data-assetsign-preview-type="0">{{ __('Délégation de signature', 'assetsign') }}</button></li>
   <li class="nav-item" role="presentation"><button class="nav-link text-body" data-bs-toggle="tab" data-bs-target="#tab-cosignature" type="button" role="tab" data-assetsign-preview-type="0">{{ __('Contre-signature', 'assetsign') }}</button></li>
+  {# Issue #536 : gabarit du compte rendu d'intervention (onglet des tickets). #}
+  <li class="nav-item" role="presentation"><button class="nav-link text-body" data-bs-toggle="tab" data-bs-target="#tab-intervention" type="button" role="tab" data-assetsign-preview-type="6">{{ __('Compte rendu d\'intervention', 'assetsign') }}</button></li>
 </template>
 <template data-assetsign-config-pages="exit">
   <li class="nav-item" role="presentation"><button class="nav-link text-body" data-bs-toggle="tab" data-bs-target="#tab-don" type="button" role="tab" data-assetsign-preview-type="3">{{ __('Don', 'assetsign') }}</button></li>
@@ -1024,6 +1026,14 @@
             <label class="form-check-label" for="enable_self_service_delegation">{{ __('Autoriser le bénéficiaire à se déléguer lui-même depuis la page de signature', 'assetsign') }}</label>
             <div class="form-text">{{ __('Nécessite le réglage ci-dessus. Le bénéficiaire choisit lui-même un autre compte GLPI (motif obligatoire) depuis son lien de signature ; ce lien devient alors invalide, seul le nouveau lien envoyé au délégué fonctionne.', 'assetsign') }}</div>
           </div>
+        </div>
+
+        {# ---------------------------------------------------------------- Compte rendu d'intervention (issue #536) #}
+        <div class="tab-pane fade" id="tab-intervention" role="tabpanel">
+          <div class="alert alert-info" role="status">
+            <i class="ti ti-clipboard-check me-1"></i>{{ __('Le compte rendu d\'intervention se rédige depuis l\'onglet « Compte rendu d\'intervention » d\'un ticket, pour les profils qui ont le droit « Comptes rendus d\'intervention » (Administration > Profils, onglet AssetSign). Il reprend les tâches, les durées et la solution du ticket ; le texte ci-dessous figure dans la rubrique « Attestation » du PDF, au-dessus de la signature du demandeur.', 'assetsign') }}
+          </div>
+          {{ _self.template_editor(6, templates[6], entity_id) }}
         </div>
 
         {# ---------------------------------------------------------------- Contre-signature (signatures multiples) #}
