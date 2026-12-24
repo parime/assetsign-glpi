@@ -8773,3 +8773,59 @@ msgstr "Label of the entry in the simplified interface"
 #, php-format
 msgid "Entrée du bandeau principal de l'interface simplifiée (à côté de Tickets, Réservations et FAQ) qui mène à « Mon matériel et mes documents ». Laissez vide pour l'intitulé par défaut, « %1$s », traduit dans la langue de chaque personne. Un intitulé saisi s'affiche tel quel pour tout le monde, dans toutes les entités (%2$d caractères au plus)."
 msgstr "Entry of the main navigation bar of the simplified interface (next to Tickets, Reservations and FAQ) that leads to \"My equipment and documents\". Leave empty for the default label, \"%1$s\", translated into each person's language. A label you enter is shown as is to everyone, in every entity (%2$d characters at most)."
+
+msgid "Matériel à récupérer"
+msgstr "Equipment to recover"
+
+msgid "Fin de compte proche : délai"
+msgstr "Upcoming account end: time frame"
+
+#, php-format
+msgid "%d jours"
+msgstr "%d days"
+
+msgid "Matériel géré par AssetSign encore attribué à un compte désactivé, supprimé, dont la date de fin est passée ou arrive dans le délai choisi. Rien n'est fait automatiquement : préparez le départ de chaque personne pour obtenir la restitution signée."
+msgstr "Equipment managed by AssetSign still assigned to an account that is disabled, deleted, or whose end date has passed or falls within the chosen time frame. Nothing is done automatically: prepare each person's departure to obtain the signed return."
+
+#, php-format
+msgid "%1$d personne(s), %2$d matériel(s)"
+msgstr "%1$d person(s), %2$d item(s)"
+
+msgid "Aucun matériel à récupérer"
+msgstr "No equipment to recover"
+
+msgid "État du compte"
+msgstr "Account status"
+
+msgid "Date de fin"
+msgstr "End date"
+
+msgid "Dernière attribution signée"
+msgstr "Last signed assignment"
+
+msgid "Départ en cours"
+msgstr "Departure in progress"
+
+msgid "Personnes dont le matériel est à récupérer"
+msgstr "People whose equipment must be recovered"
+
+msgid "Matériels à récupérer"
+msgstr "Items to recover"
+
+msgid "Le matériel encore attribué à un compte désactivé, supprimé, ou dont la date de fin est passée ou proche : la question posée en audit sur la restitution des actifs."
+msgstr "Equipment still assigned to an account that is disabled, deleted, or whose end date has passed or is near: the question asked in audits about the return of assets."
+
+msgid "Pour chaque personne, préparez le départ : une restitution groupée lui est envoyée à signer. Rien n'est fait sans votre action."
+msgstr "For each person, prepare the departure: a grouped return is sent to them to sign. Nothing happens without your action."
+
+msgid "Supprimé"
+msgstr "Deleted"
+
+msgid "Fin dépassée"
+msgstr "End date passed"
+
+msgid "Fin proche"
+msgstr "End date near"
+
+msgid "Compte introuvable."
+msgstr "Account not found."

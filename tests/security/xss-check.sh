@@ -67,7 +67,7 @@ for url in \
   "checklistitem.form.php?id=$(id checklistitems_A)" "maintenancechecklistitem.form.php?id=$(id maintenancechecklistitems_A)" \
   "config.php?entities_id=$(id a)" "charter.form.php?id=$(id charter_A)" "charterversions.php?charters_id=$(id charter_A)" "qrlabel.php?itemtype=Computer&items_id=$(id computer_A)" \
   assetsign.php maintenance.php movement.php departure.php campaign.php template.php kit.php accessory.php \
-  checklistitem.php maintenancechecklistitem.php csr.php integrity.php physicalinventory.php \
+  checklistitem.php maintenancechecklistitem.php csr.php integrity.php physicalinventory.php recovery.php \
   "physicalinventory.form.php?id=$(id physicalinventory_A)" \
   "assetsign.form.php?itemtype=Computer&items_id=$(id computer_A)" "assetsign.form.php?q=onload" \
   "bulktransfer.php?from=$(id partant_A)&to=$(id technician)"; do
@@ -84,6 +84,14 @@ done
 login securite-partant-a 'Secrev#2026'
 check "front/sign.php (beneficiaire)" "$P/sign.php?t=$(id token_A)"
 check "front/mysignatures.php (beneficiaire)" "$P/mysignatures.php"
+# Issue #507 : « Matériel à récupérer » exige la lecture des attributions et des utilisateurs : refusée
+# au bénéficiaire (profil Self-Service, sans ces droits).
+recovery_code=$(curl -s -o /dev/null -w '%{http_code}' -c "$JAR" -b "$JAR" "$P/recovery.php")
+if [ "$recovery_code" = 403 ]; then
+  echo "OK  front/recovery.php refusée au bénéficiaire (403)"
+else
+  echo "::error::front/recovery.php : attendu 403 pour le bénéficiaire, obtenu $recovery_code"; FAIL=1
+fi
 # Issue #523 : entrée du bandeau principal de l'interface simplifiée (page complète, sans l'en-tête
 # AJAX), intitulé piégé : présente au premier niveau, menant à « Mon matériel », échappée.
 helpdesk=$(curl -s -c "$JAR" -b "$JAR" "$P/mysignatures.php")
