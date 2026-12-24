@@ -23,6 +23,7 @@ use GlpiPlugin\Assetsign\Pdf\PdfMetadata;
 use GlpiPlugin\Assetsign\Pdf\SignatureImageValidator;
 use GlpiPlugin\Assetsign\Pdf\SignatureStamper;
 use GlpiPlugin\Assetsign\Signature;
+use GlpiPlugin\Assetsign\TechnicianSignature;
 use GlpiPlugin\Assetsign\Token;
 use GlpiPlugin\Assetsign\Transfer;
 use NotificationEvent;
@@ -251,6 +252,13 @@ final class SignController
           return $raw;
        }
 
+       // Issue #506 : la signature du technicien de la fiche reste a recueillir : la fiche n'est pas
+       // encore signee (ni notification, ni suites de la signature), cf. TechnicianSignature.
+       if (TechnicianSignature::isPending($assetsign)) {
+           TechnicianSignature::awaitTechnician($assetsign, $result['path'], $proof, [TechnicianSignature::IMAGE_BENEFICIARY => $signatureImagePng], false);
+           return null;
+       }
+
        $assetsign->markSigned($result['path'], $proof);
        return null;
    }
@@ -296,14 +304,23 @@ final class SignController
        $stamper = new SignatureStamper();
        $result = $stamper->applyCosignature($assetsign, $beneficiarySigner, $cosignerSigner);
 
-       $assetsign->markCosigned($result['path'], [
+       $cosignerProof = [
            'signer_name'   => $cosignerSigner['signer_name'],
            'signer_email'  => $cosignerSigner['signer_email'],
            'ip_address'    => $meta['ip'] ?? '',
            'user_agent'    => $meta['user_agent'] ?? '',
            'document_hash' => $result['hash'],
            'signed_at'     => $signedAt,
-       ]);
+       ];
+       // Issue #506 : signature du technicien encore attendue apres la contre-signature.
+       if (TechnicianSignature::isPending($assetsign)) {
+           TechnicianSignature::awaitTechnician($assetsign, $result['path'], $cosignerProof, [
+               TechnicianSignature::IMAGE_BENEFICIARY => $beneficiaryPendingSignature,
+               TechnicianSignature::IMAGE_COSIGNER    => $signatureImagePng,
+           ], true);
+           return;
+       }
+       $assetsign->markCosigned($result['path'], $cosignerProof);
    }
 
     /**

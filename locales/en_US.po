@@ -8842,3 +8842,108 @@ msgstr "Alert time frame before the end date (days)"
 
 msgid "Matériel à récupérer et ses cartes du tableau de bord : un compte dont la date de fin arrive dans ce délai est signalé « Fin proche ». De 1 à 365 jours."
 msgstr "Equipment to recover and its dashboard cards: an account whose end date falls within this time frame is flagged \"End date near\". From 1 to 365 days."
+
+msgid "Signatures supplémentaires"
+msgstr "Additional signatures"
+
+msgid "Le technicien de la fiche signe à son tour, depuis la fiche, une fois les autres signatures recueillies (sans lien ni e-mail). La fiche n'est signée qu'après sa signature ; le PDF porte alors chaque signature avec sa preuve."
+msgstr "The sheet's technician signs in turn, from the sheet, once the other signatures have been collected (no link or email). The sheet is only signed after their signature; the PDF then carries each signature with its proof."
+
+msgid "Faire signer le technicien sur les fiches d'attribution"
+msgstr "Have the technician sign handover sheets"
+
+msgid "Faire signer le technicien sur les fiches de restitution"
+msgstr "Have the technician sign return sheets"
+
+msgid "S'applique aux fiches envoyées après l'activation. Les fiches d'un dossier de départ, signées depuis le dossier, ne sont pas concernées."
+msgstr "Applies to sheets sent after activation. Sheets of a departure file, signed from the file, are not affected."
+
+msgid "Télécharger (signé, technicien compris)"
+msgstr "Download (signed, including technician)"
+
+msgid "Signé par le technicien"
+msgstr "Signed by the technician"
+
+msgid "En attente de la signature du technicien"
+msgstr "Awaiting the signature of technician"
+
+msgid "Le technicien signera la fiche après le bénéficiaire :"
+msgstr "The technician will sign the sheet after the beneficiary:"
+
+msgid "Vérifiez le PDF signé par le bénéficiaire, puis signez ci-dessous."
+msgstr "Check the PDF signed by the beneficiary, then sign below."
+
+msgid "Merci de signer avant de valider."
+msgstr "Please sign before confirming."
+
+msgid "Signer la fiche"
+msgstr "Sign the sheet"
+
+#, php-format
+msgid "Signé électroniquement par le technicien le %1$s à %2$s"
+msgstr "Electronically signed by the technician on %1$s at %2$s"
+
+#, php-format
+msgid "Technicien : %s"
+msgstr "Technician: %s"
+
+msgid "Preuves de signature"
+msgstr "Signature proofs"
+
+msgid "Rôle"
+msgstr "Role"
+
+msgid "Empreinte du document signé (SHA-256)"
+msgstr "Fingerprint of the signed document (SHA-256)"
+
+msgid "Ce document : empreinte enregistrée dans GLPI avec la preuve de signature"
+msgstr "This document: fingerprint recorded in GLPI with the signature proof"
+
+msgid "Fiche signée par le technicien."
+msgstr "Sheet signed by the technician."
+
+msgid "Signé par le bénéficiaire, en attente du technicien"
+msgstr "Signed by the beneficiary, awaiting the technician"
+
+msgid "Seul le technicien de la fiche peut la signer, une fois les autres signatures recueillies."
+msgstr "Only the sheet's technician can sign it, once the other signatures have been collected."
+
+msgid "Vous ne pouvez pas modifier cette fiche."
+msgstr "You cannot modify this sheet."
+
+msgid "Choisissez un compte actif."
+msgstr "Choose an active account."
+
+msgid "Choisissez un autre technicien que le technicien actuel et le bénéficiaire."
+msgstr "Choose a technician other than the current technician and the beneficiary."
+
+msgid "Ce compte n'a pas accès à l'entité de la fiche."
+msgstr "This account has no access to the sheet's entity."
+
+#, php-format
+msgid "Signature du technicien réattribuée : %1$s remplace %2$s"
+msgstr "Technician signature reassigned: %1$s replaces %2$s"
+
+msgid "Fiche annulée alors qu'elle attendait la signature du technicien"
+msgstr "Sheet cancelled while it was awaiting the signature of technician"
+
+msgid "Technicien de la fiche réattribué."
+msgstr "Sheet's technician reassigned."
+
+msgid "Fiche annulée."
+msgstr "Sheet cancelled."
+
+msgid "Technicien indisponible"
+msgstr "Technician unavailable"
+
+msgid "Réattribuer à"
+msgstr "Reassign to"
+
+msgid "Réattribuer"
+msgstr "Reassign"
+
+msgid "Annuler cette fiche ? Les signatures déjà recueillies restent dans l'historique."
+msgstr "Cancel this sheet? The signatures already collected remain in the history."
+
+msgid "Annuler la fiche"
+msgstr "Cancel the sheet"

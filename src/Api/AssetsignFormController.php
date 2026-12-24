@@ -20,6 +20,7 @@ namespace GlpiPlugin\Assetsign\Api;
 use GlpiPlugin\Assetsign\Assetsign;
 use GlpiPlugin\Assetsign\ConditionPhoto;
 use GlpiPlugin\Assetsign\PaperSignature;
+use GlpiPlugin\Assetsign\TechnicianSignature;
 
 /**
  * Logique partagee par front/assetsign.form.php : une methode par action POST,
@@ -159,6 +160,36 @@ final class AssetsignFormController
        $assetsign->cancelRequest();
 
        return __('Demande annulée.', 'assetsign');
+   }
+
+    /**
+     * Issue #506 : signature du technicien de la fiche, depuis la fiche (session deja ouverte,
+     * jeton CSRF verifie par GLPI). Le droit est controle cote serveur par
+     * TechnicianSignature::sign() : seul le technicien de la fiche, quand elle l'attend.
+     *
+     * @param array<string, mixed> $post
+     */
+   public function signAsTechnician(Assetsign $assetsign, array $post): string {
+       TechnicianSignature::sign($assetsign, (string) ($post['technician_signature'] ?? ''), [
+           'ip'         => (string) ($_SERVER['REMOTE_ADDR'] ?? ''),
+           'user_agent' => (string) ($_SERVER['HTTP_USER_AGENT'] ?? ''),
+       ]);
+
+       return __('Fiche signée par le technicien.', 'assetsign');
+   }
+
+    /** Technicien indisponible (issue #506) : la fiche en attente de sa signature passe a un autre technicien. */
+   public function reassignTechnician(Assetsign $assetsign, array $post): string {
+       TechnicianSignature::reassign($assetsign, (int) ($post['users_id_tech'] ?? 0));
+
+       return __('Technicien de la fiche réattribué.', 'assetsign');
+   }
+
+    /** Technicien indisponible (issue #506) : annulation de la fiche en attente de sa signature. */
+   public function cancelAwaitingTechnician(Assetsign $assetsign): string {
+       TechnicianSignature::cancel($assetsign);
+
+       return __('Fiche annulée.', 'assetsign');
    }
 
     /** Delegation par un technicien/admin depuis la fiche (issue #115). */

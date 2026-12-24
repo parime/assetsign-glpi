@@ -46,6 +46,7 @@ final class Transfer {
       Assetsign::STATUS_SENT,
       Assetsign::STATUS_VIEWED,
       Assetsign::STATUS_AWAITING_COSIGNATURE,
+      Assetsign::STATUS_AWAITING_TECHNICIAN,
    ];
 
    public static function getIcon(): string {

@@ -80,6 +80,14 @@ class Assetsign extends Compat\Base\AssetsignBase
      * fichier joint), pas un PDF signe et horodate par le plugin.
      */
    public const STATUS_SIGNED_ON_PAPER = 10;
+    /**
+     * Issue #506 : le beneficiaire (et le responsable qui contresigne, s'il y en a un) a signe ; la
+     * fiche attend la signature de son technicien (Config::technician_signature_handover/_return,
+     * snapshote dans technician_signature_required au lancement). Statut intermediaire, comme
+     * STATUS_AWAITING_COSIGNATURE : la fiche ne devient STATUS_SIGNED qu'apres cette signature
+     * (cf. TechnicianSignature).
+     */
+   public const STATUS_AWAITING_TECHNICIAN = 11;
 
     /** Issue #276 : fiche entierement signee, electroniquement ou a la main (scan joint). */
    public const STATUSES_SIGNED = [self::STATUS_SIGNED, self::STATUS_SIGNED_ON_PAPER];
@@ -593,11 +601,13 @@ class Assetsign extends Compat\Base\AssetsignBase
            // beneficiaire deviendrait invisible cote admin des que le responsable
            // contre-signe (Signature::getForAssetsign() ne renverrait plus alors
            // que la preuve la plus recente, celle du responsable).
-           'signature_proofs' => (!$this->isNewID($ID) && in_array((int) $this->fields['status'], [...self::STATUSES_SIGNED, self::STATUS_AWAITING_COSIGNATURE], true))
+           'signature_proofs' => (!$this->isNewID($ID) && in_array((int) $this->fields['status'], [...self::STATUSES_SIGNED, self::STATUS_AWAITING_COSIGNATURE, self::STATUS_AWAITING_TECHNICIAN], true))
                ? Signature::getAllForAssetsign((int) $ID)
                : [],
            'cosigner'         => $this->isNewID($ID) ? null : $this->getCosigner(),
            'cosigner_pending' => !$this->isNewID($ID) && (int) $this->fields['status'] === self::STATUS_AWAITING_COSIGNATURE,
+           // Issue #506 : signature du technicien de la fiche (attente, pave de signature, signee).
+           'technician_signature' => $this->isNewID($ID) ? null : TechnicianSignature::getDisplayData($this),
            // Delegation de signature (issue #115) : bouton "Deleguer" affiche
            // seulement si le reglage entite est actif ET que le beneficiaire
            // est interne (cf. delegateSignatureTo()) : meme droit/garde que le
@@ -934,6 +944,7 @@ class Assetsign extends Compat\Base\AssetsignBase
            self::STATUS_AWAITING_COSIGNATURE   => 'bg-warning-subtle text-warning-emphasis',
            // Issue #276 : couleur distincte du vert de la signature electronique.
            self::STATUS_SIGNED_ON_PAPER        => 'bg-info-subtle text-info-emphasis',
+           self::STATUS_AWAITING_TECHNICIAN    => 'bg-warning-subtle text-warning-emphasis',
        ];
    }
 
@@ -1464,6 +1475,7 @@ class Assetsign extends Compat\Base\AssetsignBase
            self::STATUS_COMPLETED_NO_SIGNATURE => __('Remis (bénéficiaire externe, sans signature)', 'assetsign'),
            self::STATUS_AWAITING_COSIGNATURE => __('Signé par le bénéficiaire, en attente du responsable', 'assetsign'),
            self::STATUS_SIGNED_ON_PAPER => __('Signé sur papier', 'assetsign'),
+           self::STATUS_AWAITING_TECHNICIAN => __('Signé par le bénéficiaire, en attente du technicien', 'assetsign'),
        ];
    }
 
@@ -2855,6 +2867,10 @@ class Assetsign extends Compat\Base\AssetsignBase
           ]);
           return;
       }
+
+       // Issue #506 : signature du technicien exigee pour cette fiche, figee au lancement comme le
+       // contre-signataire ci-dessus (hors dossier de depart, signe en une fois depuis le dossier).
+       TechnicianSignature::snapshotAtLaunch($this, $config);
 
        $provider = Provider\ProviderFactory::for($config);
        $provider->createRequest($this, GLPI_DOC_DIR . '/' . $document->fields['filepath']);
@@ -4379,7 +4395,8 @@ class Assetsign extends Compat\Base\AssetsignBase
        NotificationEvent::raiseEvent('signed', $this);
    }
 
-   private function attachDocument(string $filePath, string $name): Document {
+    /** Publique depuis l'issue #506 : TechnicianSignature joint aussi ses PDF signes a la fiche. */
+   public function attachDocument(string $filePath, string $name): Document {
        // Document::moveDocument() lit le fichier source dans GLPI_TMP_DIR :
        // $filePath doit y avoir ete ecrit prealablement (cf. SignatureStamper::apply()).
        // Messages techniques du coeur (« Document copie avec succes ») : la signature se fait dans la
@@ -4858,6 +4875,9 @@ class Assetsign extends Compat\Base\AssetsignBase
                 `cosigner_users_id` int unsigned NOT NULL DEFAULT 0,
                 `cosigner_pending_signature` longtext,
                 `document_id_cosigned` int unsigned NOT NULL DEFAULT 0,
+                `technician_signature_required` tinyint NOT NULL DEFAULT 0,
+                `technician_pending_images` longtext,
+                `document_id_techsigned` int unsigned NOT NULL DEFAULT 0,
                 `paper_printed_at` timestamp NULL DEFAULT NULL,
                 `paper_printed_by_users_id` int unsigned NOT NULL DEFAULT 0,
                 `document_id_paper_scan` int unsigned NOT NULL DEFAULT 0,
@@ -5053,6 +5073,14 @@ class Assetsign extends Compat\Base\AssetsignBase
          if (!$DB->fieldExists($table, 'transfer_signature')) {
              $migration->addField($table, 'transfer_signature', 'longtext', ['after' => 'transfer_peer_id']);
              $migration->addField($table, 'document_id_transfer', 'fkey', ['after' => 'transfer_signature']);
+             $migration->migrationOneTable($table);
+         }
+         // Issue #506 : signature du technicien de la fiche. 0 pour les fiches existantes : aucune
+         // n'attend de signature du technicien, leur comportement ne change pas.
+         if (!$DB->fieldExists($table, 'technician_signature_required')) {
+             $migration->addField($table, 'technician_signature_required', 'bool', ['value' => 0, 'after' => 'document_id_cosigned']);
+             $migration->addField($table, 'technician_pending_images', 'longtext', ['after' => 'technician_signature_required']);
+             $migration->addField($table, 'document_id_techsigned', 'fkey', ['after' => 'technician_pending_images']);
              $migration->migrationOneTable($table);
          }
       }

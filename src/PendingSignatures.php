@@ -76,8 +76,44 @@ final class PendingSignatures
       }
 
        return countElementsInTable(Assetsign::getTable(), self::criteria($usersId))
+           + countElementsInTable(Assetsign::getTable(), self::technicianCriteria($usersId))
            + count(self::openDeparturesForUser($usersId))
            + count(self::pendingAttestationsForUser($usersId));
+   }
+
+    /**
+     * Issue #506 : fiches qui attendent la signature de $usersId en tant que technicien de la fiche
+     * (signee depuis la fiche, pas depuis la page de signature : aucun jeton n'est emis).
+     *
+     * @return list<Assetsign> Du plus ancien envoi au plus recent.
+     */
+   public static function technicianSheetsForUser(int $usersId): array {
+       global $DB;
+
+      if ($usersId <= 0) {
+          return [];
+      }
+       $sheets = [];
+      foreach ($DB->request([
+          'FROM'  => Assetsign::getTable(),
+          'WHERE' => self::technicianCriteria($usersId),
+          'ORDER' => ['date_sent ASC', 'id ASC'],
+      ]) as $row) {
+          $assetsign = new Assetsign();
+          $assetsign->fields = $row;
+          $sheets[] = $assetsign;
+      }
+       return $sheets;
+   }
+
+    /** Issue #506 : ses propres fiches seulement (users_id_tech), en attente du technicien. */
+   private static function technicianCriteria(int $usersId): array {
+       return [
+           'is_deleted'                    => 0,
+           'status'                        => Assetsign::STATUS_AWAITING_TECHNICIAN,
+           'technician_signature_required' => 1,
+           'users_id_tech'                 => $usersId,
+       ];
    }
 
     /**

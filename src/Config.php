@@ -147,6 +147,10 @@ class Config extends Compat\Base\ConfigBase
         // (TYPE_HANDOVER) uniquement. Desactive par defaut, meme convention
         // "enable_*" opt-in que le reste de ce bloc.
         'enable_co_signature'                 => 0,
+        // Issue #506 : signature du technicien de la fiche, en plus de celle du beneficiaire, sur les
+        // fiches d'attribution et de restitution. Desactivee par defaut : rien ne change sans decision.
+        'technician_signature_handover'       => 0,
+        'technician_signature_return'         => 0,
         // Bandeau "documents a signer" sur la page d'accueil (issue #150) : ACTIF
         // par defaut, contrairement aux modules opt-in ci-dessus - c'est le seul
         // moyen pour un utilisateur sans adresse e-mail d'apprendre qu'un
@@ -1023,6 +1027,8 @@ class Config extends Compat\Base\ConfigBase
            'enable_environmental_passport' => (int) ($input['enable_environmental_passport'] ?? 0),
            'enable_reuse_benefit' => (int) ($input['enable_reuse_benefit'] ?? 0),
            'enable_co_signature' => (int) ($input['enable_co_signature'] ?? 0),
+           'technician_signature_handover' => (int) !empty($input['technician_signature_handover']),
+           'technician_signature_return' => (int) !empty($input['technician_signature_return']),
            'enable_pending_signatures_banner' => (int) ($input['enable_pending_signatures_banner'] ?? 0),
            'enable_in_person_signature' => (int) ($input['enable_in_person_signature'] ?? 0),
            'allow_typed_signature' => (int) ($input['allow_typed_signature'] ?? 0),
@@ -1404,6 +1410,8 @@ class Config extends Compat\Base\ConfigBase
                 `enable_environmental_passport` tinyint NOT NULL DEFAULT 0,
                 `enable_reuse_benefit` tinyint NOT NULL DEFAULT 0,
                 `enable_co_signature` tinyint NOT NULL DEFAULT 0,
+                `technician_signature_handover` tinyint NOT NULL DEFAULT 0,
+                `technician_signature_return` tinyint NOT NULL DEFAULT 0,
                 `enable_pending_signatures_banner` tinyint NOT NULL DEFAULT 1,
                 `enable_in_person_signature` tinyint NOT NULL DEFAULT 0,
                 `allow_typed_signature` tinyint NOT NULL DEFAULT 1,
@@ -1766,6 +1774,13 @@ class Config extends Compat\Base\ConfigBase
              // compris pour les entites deja configurees - cf. son commentaire
              // dans DEFAULTS ci-dessus.
              $migration->addField($table, 'enable_pending_signatures_banner', 'bool', ['value' => 1, 'after' => 'enable_co_signature']);
+             $migration->migrationOneTable($table);
+         }
+         // Issue #506 : signature du technicien sur les attributions et les restitutions, desactivee
+         // pour toutes les entites existantes (rien ne change sans decision de l'administrateur).
+         if (!$DB->fieldExists($table, 'technician_signature_handover')) {
+             $migration->addField($table, 'technician_signature_handover', 'bool', ['value' => 0, 'after' => 'enable_co_signature']);
+             $migration->addField($table, 'technician_signature_return', 'bool', ['value' => 0, 'after' => 'technician_signature_handover']);
              $migration->migrationOneTable($table);
          }
          if (!$DB->fieldExists($table, 'enable_in_person_signature')) {

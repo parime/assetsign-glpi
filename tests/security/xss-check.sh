@@ -61,7 +61,7 @@ login glpi glpi
 for url in \
   "assetsign.form.php?id=$(id assetsign_A)" "campaign.form.php?id=$(id campaign_A)" \
   "attestation.form.php?id=$(id attestation_A)" "departure.form.php?id=$(id departure_A)" \
-  "maintenance.form.php?id=$(id maintenance_A)" "movement.form.php?id=$(id movement_A)"   "wipeattestation.form.php?id=$(id wipe_A)" wipeattestation.php \
+  "maintenance.form.php?id=$(id maintenance_A)" "movement.form.php?id=$(id movement_A)" "assetsign.form.php?id=$(id techsign_A)"   "wipeattestation.form.php?id=$(id wipe_A)" wipeattestation.php \
   "custodycase.form.php?id=$(id custody_A)" custodycase.php \
   "template.form.php?id=$(id templates_A)" "kit.form.php?id=$(id kits_A)" "accessory.form.php?id=$(id accessories_A)" \
   "checklistitem.form.php?id=$(id checklistitems_A)" "maintenancechecklistitem.form.php?id=$(id maintenancechecklistitems_A)" \
@@ -117,6 +117,16 @@ elif ! grep -q 'menu-label">&lt;svg/onload' <<< "$helpdesk"; then
   echo "::error::bandeau de l'interface simplifiee : l'intitule piege n'est pas affiche, le test ne prouve rien"; FAIL=1
 else
   echo "OK  bandeau de l'interface simplifiee (intitule echappe)"
+fi
+
+# Issue #506 : la fiche qui attend le technicien de A figure dans ses documents à signer (bénéficiaire
+# piégé, échappé), avec un lien vers le pavé de la fiche.
+login securite-tech 'Secrev#2026'
+check "front/mysignatures.php (technicien de la fiche)" "$P/mysignatures.php"
+if curl -s -c "$JAR" -b "$JAR" "$P/mysignatures.php" | grep -q "assetsign\.form\.php?id=$(id techsign_A)#assetsign-technician-signature"; then
+  echo "OK  front/mysignatures.php : fiche en attente du technicien listée"
+else
+  echo "::error::front/mysignatures.php : la fiche en attente du technicien n'est pas listée"; FAIL=1
 fi
 
 rm -f "$JAR"
