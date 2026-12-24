@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Documentation
+
+- **Présentation du plugin revue** (catalogue des plugins GLPI et README) : description courte et
+  longue réécrites en sections avec de vraies listes Markdown, apostrophes typographiques que le
+  catalogue n'échappe pas, et mises à jour avec les fonctions existantes qu'elles ne citaient pas
+  (renouvellement du parc, inventaire physique, documents signés en libre-service, campagnes de
+  charte, arrivées, prêts, passations, effacement des données, intégrité des preuves). Mots-clés :
+  15 par langue, alignés FR/EN. Capture du passeport matériel ajoutée au catalogue. Le plugin est
+  traduit en 8 langues, pas 5 comme l'annonçaient le catalogue et le README.
+
+## [2.39.0] - 2026-12-23
+
+- Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).
+
 ### Changed
 
 - **Inventaire physique : saisie à la douchette sans souris** (#519) : le champ « Saisie manuelle »
@@ -29,6 +43,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Inventaire physique : scans par la caméra refusés** (#519) : sur GLPI 11 et 12, chaque envoi
   de la caméra recevait « L'action que vous avez réalisée n'est pas autorisée » (jeton CSRF attendu
   dans l'en-tête `X-Glpi-Csrf-Token` des requêtes AJAX). Le jeton y est désormais envoyé.
+- **Accès refusé sur l'arrivée ou le départ avec un profil non super-admin** (#522) : « Préparer
+  l'arrivée » et « Préparer le départ » exigeaient l'accès à l'entité **par défaut** de la personne,
+  souvent restée la racine (import LDAP, compte créé sans règle d'entité). Un technicien limité à
+  une entité fille, avec tous les droits AssetSign, obtenait donc un 403 alors que GLPI lui laissait
+  ouvrir la fiche de la personne. Le contrôle est désormais celui de GLPI (droit « Utilisateurs :
+  Lire », entités où la personne est habilitée) et le dossier est créé dans une entité de la
+  personne que le technicien voit. Une personne hors de son périmètre reste refusée, avec un message
+  qui nomme la cause. Droits minimaux documentés dans le README.
 
 ### Added
 

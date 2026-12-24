@@ -27,6 +27,7 @@ use GlpiPlugin\Assetsign\Config;
 use GlpiPlugin\Assetsign\Departure;
 use GlpiPlugin\Assetsign\DepartureLogic;
 use GlpiPlugin\Assetsign\Profile;
+use GlpiPlugin\Assetsign\StaffEntity;
 
 global $CFG_GLPI;
 
@@ -37,11 +38,19 @@ $selfUrl = $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/departure.form.php'
 
 if (isset($_POST['prepare'])) {
    Session::checkRight(Profile::RIGHT_ASSETSIGN, UPDATE);
-   // Le dossier est cree dans l'entite par defaut de la personne (Departure::prepareFor()) : une
-   // entite hors du perimetre du technicien est refusee, comme partout ailleurs dans le plugin.
+   // Issue #522 : même contrôle que GLPI pour lire la fiche de la personne (droit « Utilisateurs :
+   // Lire », entités de ses habilitations), et non plus l'accès à son entité par défaut, souvent la
+   // racine. Le dossier est créé dans une entité de la personne visible du technicien
+   // (StaffEntity::forRecord()) : une personne hors de son périmètre reste refusée.
    $leavingUser = new User();
-   if (!$leavingUser->getFromDB((int) ($_POST['users_id'] ?? 0)) || !Session::haveAccessToEntity((int) $leavingUser->fields['entities_id'])) {
+   if (!$leavingUser->getFromDB((int) ($_POST['users_id'] ?? 0))) {
       throw new \Glpi\Exception\Http\AccessDeniedHttpException();
+   }
+   $denialReason = StaffEntity::denialReason($leavingUser);
+   if ($denialReason !== null) {
+      $exception = new \Glpi\Exception\Http\AccessDeniedHttpException();
+      $exception->setMessageToDisplay($denialReason);
+      throw $exception;
    }
    // Messages techniques de Document::add() (« Création du répertoire PDF/… », un par PDF
    // généré) retirés : seul le message de synthèse ci-dessous a du sens pour l'utilisateur.

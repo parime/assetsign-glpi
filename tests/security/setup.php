@@ -345,6 +345,20 @@ foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
     ]);
 }
 
+// Issue #522 : personne habilitee dans A (profil Self-Service) dont l'entite par defaut est restee
+// la racine (import LDAP sans regle d'entite) : le technicien de A doit pouvoir preparer son arrivee
+// et son depart, le dossier etant cree dans A.
+$ids['racine_A'] = $userId('securite-arrivant-racine-a', 0);
+$DB->update('glpi_users', ['entities_id' => 0], ['id' => $ids['racine_A']]);
+$DB->delete('glpi_profiles_users', ['users_id' => $ids['racine_A']]);
+$selfServiceProfile = new Profile();
+if ($selfServiceProfile->getFromDBByCrit(['name' => 'Self-Service'])) {
+    $DB->insert('glpi_profiles_users', [
+        'users_id' => $ids['racine_A'], 'profiles_id' => $selfServiceProfile->getID(), 'entities_id' => $a,
+        'is_recursive' => 0, 'is_dynamic' => 0, 'is_default_profile' => 1,
+    ]);
+}
+
 // Issue #371 : un controle d'integrite enregistre, pour la page front/integrity.php.
 \GlpiPlugin\Assetsign\IntegrityCheck::run();
 echo json_encode($ids), "\n";

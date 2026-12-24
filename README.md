@@ -4,7 +4,7 @@
 
 <p align="center"><img src="docs/banner.png" alt="AssetSign : Signature, suivi, traçabilité" width="180"></p>
 
-<p align="center"><strong>La preuve écrite de chaque remise de matériel, sans papier, sans tableur, sans y penser.</strong></p>
+<p align="center"><strong>La preuve écrite de chaque remise de matériel, sans papier, sans tableur, sans y penser. Et le suivi de chaque appareil, de l'arrivée à la fin de vie.</strong></p>
 
 Créé par **Vincent GUILLOTTE**.
 
@@ -49,7 +49,9 @@ Le même mécanisme fonctionne aussi en sens inverse : quand un matériel est **
 - **Effacement des données attesté** : avant un don, une vente, une destruction ou une réattribution, le technicien enregistre et signe une attestation d'effacement (méthode, niveau NIST SP 800-88, disques repris de l'inventaire, rapport de l'outil avec empreinte SHA-256) ; l'entité peut l'exiger (avertissement ou blocage) : preuve attendue en audit ISO 27001 (A.7.14, A.8.10).
 - **Tableau de bord RSE** : empreinte de fabrication du parc, impact évité par le réemploi, âge et durée de vie réelle, filières de fin de vie (dons, ventes, destructions) : uniquement à partir des données réellement saisies, avec leur taux de couverture.
 - **S'installe sans rien casser** : fonctionne immédiatement avec vos actifs personnalisés existants, respecte les droits GLPI natifs, aucune donnée dupliquée hors de ce que le workflow de signature exige réellement.
-- **Interface en 5 langues** (français, anglais, espagnol, allemand, italien), détectée automatiquement selon la langue du compte du destinataire.
+- **Charte informatique, inventaire physique, renouvellement** : campagnes de signature de la charte (nouvelle signature demandée quand elle change) ; inventaire physique salle par salle, étiquettes QR scannées avec la caméra du navigateur et rapport des matériels trouvés, absents, déplacés ou inconnus ; liste des matériels en fin d'amortissement avec budget prévisionnel par année, export CSV et ticket de changement groupé.
+- **Libre-service pour chaque utilisateur** : « Mon matériel », « Mes documents à signer » et « Mes documents signés » (fiches, attestations, chartes, récapitulatifs de départ), sans droit particulier sur GLPI.
+- **Interface en 8 langues** (français, anglais, espagnol, allemand, italien, polonais, portugais, russe), détectée automatiquement selon la langue du compte du destinataire.
 
 ## Installation
 
@@ -74,6 +76,8 @@ php bin/console plugin:activate assetsign
 ```
 
 **3. Accorder les droits** : après une installation fraîche, seuls les profils administrateurs ont accès (Super-Admin et tout profil qui a le droit « Configuration » de GLPI en modification, quel que soit son nom). Admin et Technician reçoivent automatiquement un droit d'usage courant (suffisant pour traiter les remises au quotidien). Pour un autre profil, ou ajuster ce qui est accordé par défaut : **Administration > Profils** > profil concerné > onglet **« Assetsign & signature »**.
+
+Arrivées et départs du personnel : en plus des droits AssetSign, le profil a besoin du droit GLPI **« Utilisateurs : Lire »** (comme le profil Technicien) et d'un accès à une entité où la personne est habilitée. Son entité par défaut peut rester la racine : le dossier est créé dans l'entité de la personne que le technicien voit. Aucun droit de configuration GLPI n'est nécessaire.
 
 **4. Configurer** : la page **Configuration > Plugins > AssetSign** (clic sur le nom du plugin) regroupe tous les réglages, un formulaire par onglet (aperçu PDF en direct) : adresse d'expédition, types de matériel gérés, déclencheurs (par affectation ou par État). La configuration est indépendante par entité, avec héritage automatique.
 

@@ -112,7 +112,8 @@ class Arrival extends Compat\Base\ArrivalBase
 
       $arrival = new self();
       $id = $arrival->add([
-         'entities_id'   => (int) ($user->fields['entities_id'] ?? 0),
+         // Issue #522 : entité de la personne visible du technicien (l'entité par défaut si possible).
+         'entities_id'   => StaffEntity::forRecord($user),
          'users_id'      => $usersId,
          'users_id_tech' => Session::getLoginUserID() ?: 0,
          'trigger_type'  => $trigger,

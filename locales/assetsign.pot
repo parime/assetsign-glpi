@@ -9061,6 +9061,15 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
+#: src/StaffEntity.php
+msgid "Votre profil n'a pas le droit GLPI « Utilisateurs : Lire » (Administration > Profils > onglet Administration) : il est nécessaire pour préparer une arrivée ou un départ."
+msgstr ""
+
+#: src/StaffEntity.php
+msgid "Cette personne n'a de profil dans aucune entité de votre périmètre : demandez à un administrateur de l'habiliter dans votre entité, ou de vous donner accès à la sienne."
+msgstr ""
+
+
 
 #: templates/campaign_list.html.twig
 #, php-format
@@ -9391,4 +9400,3 @@ msgstr ""
 #: src/Charter.php:436
 msgid "Vous avez déjà signé cette révision de la charte."
 msgstr ""
-
