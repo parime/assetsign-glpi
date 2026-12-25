@@ -9172,3 +9172,7 @@ msgstr "Verificate le informazioni, poi fate firmare ogni riquadro. La scansione
 
 msgid "Échec de la création du compte rendu d'intervention."
 msgstr "Impossibile creare il rapporto di intervento."
+
+#, php-format
+msgid "+ %s de tâches privées, si vous les incluez"
+msgstr "+ %s di attività private, se le includete"

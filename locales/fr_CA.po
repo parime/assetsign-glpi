@@ -9143,3 +9143,7 @@ msgstr "Vérifiez les informations, puis faites signer chaque cadre. Le scan du 
 
 msgid "Échec de la création du compte rendu d'intervention."
 msgstr "Échec de la création du compte rendu d'intervention."
+
+#, php-format
+msgid "+ %s de tâches privées, si vous les incluez"
+msgstr "+ %s de tâches privées, si vous les incluez"

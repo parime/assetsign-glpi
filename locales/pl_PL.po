@@ -9105,3 +9105,7 @@ msgstr "Sprawdź informacje, a następnie poproś o podpisanie każdego pola. Sk
 
 msgid "Échec de la création du compte rendu d'intervention."
 msgstr "Nie udało się utworzyć raportu z interwencji."
+
+#, php-format
+msgid "+ %s de tâches privées, si vous les incluez"
+msgstr "+ %s zadań prywatnych, jeśli je uwzględnisz"

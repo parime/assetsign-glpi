@@ -80,13 +80,19 @@ class InterventionReport extends Compat\Base\InterventionReportBase
        global $CFG_GLPI;
 
        $canCreate = self::canCreateFor($ticket);
+       // Apercu : toutes les taches (les privees marquees), mais le temps affiche est celui du
+       // compte rendu par defaut (taches publiques) ; celui des taches privees est indique a part.
        $preview = self::buildSnapshot($ticket, true);
+       $publicTime = self::buildSnapshot($ticket, false)['tasks_time'];
+       $formatted = self::formatSnapshot(['tasks_time' => $publicTime] + $preview);
+       $formatted['private_time'] = $preview['tasks_time'] > $publicTime ? self::formatDuration($preview['tasks_time'] - $publicTime) : '';
+       $formatted['show_ticket_time'] = false;
        TemplateRenderer::getInstance()->display('@assetsign/intervention_tab.html.twig', [
            'ticket'      => $ticket,
            'reports'     => self::getReportsForTicket($ticket),
            'can_create'  => $canCreate,
            'requesters'  => self::getSignableRequesters($ticket),
-           'preview'     => self::formatSnapshot($preview),
+           'preview'     => $formatted,
            'has_private' => array_filter($preview['tasks'], static fn (array $t): bool => !empty($t['is_private'])) !== [],
            'max_length'  => self::MAX_TEXT_LENGTH,
            'form_url'    => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/intervention.form.php',
@@ -458,7 +464,9 @@ class InterventionReport extends Compat\Base\InterventionReportBase
            'solution'       => $snapshot['solution'],
            'tasks_time'     => self::formatDuration($snapshot['tasks_time']),
            'ticket_time'    => self::formatDuration($snapshot['ticket_time']),
-           'show_ticket_time' => $snapshot['ticket_time'] !== $snapshot['tasks_time'],
+           // Temps total du ticket (taches privees comprises) : seulement si les taches privees sont
+           // incluses, sinon il devoilerait leur duree au demandeur.
+           'show_ticket_time' => $snapshot['include_private_tasks'] && $snapshot['ticket_time'] !== $snapshot['tasks_time'],
            'include_private_tasks' => $snapshot['include_private_tasks'],
            'remaining_work' => $remainingWork,
            'remarks'        => $remarks,
@@ -518,7 +526,8 @@ class InterventionReport extends Compat\Base\InterventionReportBase
 
     /** Texte libre : sans caracteres de controle, fins de ligne unifiees, longueur bornee. */
    public static function cleanText(string $text): string {
-       $text = str_replace(["\r\n", "\r"], "\n", $text);
+       // Octets hors UTF-8 remplaces (sinon preg_replace() rendait null et le texte entier etait perdu).
+       $text = str_replace(["\r\n", "\r"], "\n", mb_scrub($text, 'UTF-8'));
        $text = (string) preg_replace('/[^\P{C}\n\t]/u', '', $text);
        $text = trim($text);
       if (mb_strlen($text) > self::MAX_TEXT_LENGTH) {

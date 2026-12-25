@@ -9014,3 +9014,7 @@ msgstr "Check the information, then have each box signed. The scan of the signed
 
 msgid "Échec de la création du compte rendu d'intervention."
 msgstr "The intervention report could not be created."
+
+#, php-format
+msgid "+ %s de tâches privées, si vous les incluez"
+msgstr "+ %s of private tasks, if you include them"

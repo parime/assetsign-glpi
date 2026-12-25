@@ -9128,3 +9128,7 @@ msgstr "Compruebe la información y haga firmar cada recuadro. El escaneo del do
 
 msgid "Échec de la création du compte rendu d'intervention."
 msgstr "No se pudo crear el informe de intervención."
+
+#, php-format
+msgid "+ %s de tâches privées, si vous les incluez"
+msgstr "+ %s de tareas privadas, si las incluye"

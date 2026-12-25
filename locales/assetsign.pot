@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 23:47+0000\n"
+"POT-Creation-Date: 2026-12-25 00:14+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -117,7 +117,8 @@ msgstr ""
 #: templates/sign_page.html.twig templates/pdf/_intervention.html.twig
 #: templates/_intervention_summary.html.twig
 #: templates/maintenance_tab.html.twig front/campaign.form.php:143
-#: src/NotificationTargetAttestation.php:126 src/PassportEvent.php:1074
+#: front/mysignatures.php:173 src/NotificationTargetAttestation.php:126
+#: src/PassportEvent.php:1074
 msgid "Ticket"
 msgstr ""
 
@@ -454,7 +455,7 @@ msgstr ""
 #: templates/pdf/attestation.html.twig templates/_my_charters.html.twig
 #: templates/template_form.html.twig templates/config_form.html.twig
 #: templates/campaign_form.html.twig front/attestation.form.php:90
-#: front/mysignatures.php:205 src/Charter.php:60 src/Charter.php:622
+#: front/mysignatures.php:208 src/Charter.php:60 src/Charter.php:622
 #: src/SignedDocuments.php:213
 msgid "Charte informatique"
 msgstr ""
@@ -2514,6 +2515,11 @@ msgstr ""
 
 #: templates/_intervention_summary.html.twig
 msgid "Aucun matériel lié au ticket."
+msgstr ""
+
+#: templates/_intervention_summary.html.twig
+#, php-format
+msgid "+ %s de tâches privées, si vous les incluez"
 msgstr ""
 
 #: templates/_intervention_summary.html.twig
@@ -6893,25 +6899,25 @@ msgstr ""
 msgid "Mon matériel et mes documents"
 msgstr ""
 
-#: front/mysignatures.php:186
+#: front/mysignatures.php:189
 msgid "Restitution de départ"
 msgstr ""
 
-#: front/mysignatures.php:187 front/mysignatures.php:206
+#: front/mysignatures.php:190 front/mysignatures.php:209
 #, php-format
 msgid "%d matériel"
 msgid_plural "%d matériels"
 msgstr[0] ""
 msgstr[1] ""
 
-#: front/mysignatures.php:205 src/Attestation.php:53
+#: front/mysignatures.php:208 src/Attestation.php:53
 #: src/SignedDocuments.php:214
 msgid "Attestation de détention"
 msgid_plural "Attestations de détention"
 msgstr[0] ""
 msgstr[1] ""
 
-#: front/mysignatures.php:218
+#: front/mysignatures.php:221
 msgid "Mes documents à signer"
 msgstr ""
 
@@ -7254,7 +7260,7 @@ msgid "Ce document ne correspond pas à votre compte utilisateur."
 msgstr ""
 
 #: src/Api/SignController.php:408 src/Assetsign.php:3073
-#: src/InterventionReport.php:261
+#: src/InterventionReport.php:272
 msgid "La signature sur place n'est pas possible pour cette fiche."
 msgstr ""
 
@@ -7725,8 +7731,8 @@ msgstr ""
 msgid "Délégation de signature révoquée"
 msgstr ""
 
-#: src/Assetsign.php:3070 src/InterventionReport.php:251
-#: src/InterventionReport.php:258
+#: src/Assetsign.php:3070 src/InterventionReport.php:262
+#: src/InterventionReport.php:269
 msgid "Vous n'avez pas le droit de faire signer cette fiche."
 msgstr ""
 
@@ -8553,70 +8559,70 @@ msgid ""
 "document rattaché)"
 msgstr ""
 
-#: src/InterventionReport.php:172
+#: src/InterventionReport.php:183
 msgid ""
 "Vous n'avez pas le droit de rédiger un compte rendu d'intervention pour ce "
 "ticket."
 msgstr ""
 
-#: src/InterventionReport.php:176
+#: src/InterventionReport.php:187
 msgid "Le signataire doit être un demandeur du ticket qui a un compte GLPI."
 msgstr ""
 
-#: src/InterventionReport.php:200 src/InterventionReport.php:216
+#: src/InterventionReport.php:211 src/InterventionReport.php:227
 msgid "Échec de la création du compte rendu d'intervention."
 msgstr ""
 
-#: src/InterventionReport.php:230
+#: src/InterventionReport.php:241
 #, php-format
 msgid "Compte rendu d'intervention n° %1$s envoyé pour signature à %2$s."
 msgstr ""
 
-#: src/InterventionReport.php:293
+#: src/InterventionReport.php:304
 #, php-format
 msgid ""
 "Le compte rendu d'intervention n° %1$s a été signé sur papier par %2$s. Le "
 "scan du document signé est joint au ticket."
 msgstr ""
 
-#: src/InterventionReport.php:294
+#: src/InterventionReport.php:305
 #, php-format
 msgid ""
 "Le compte rendu d'intervention n° %1$s a été signé par %2$s. Le document "
 "signé est joint au ticket."
 msgstr ""
 
-#: src/InterventionReport.php:479
+#: src/InterventionReport.php:492
 msgid "Imprimante du 2e étage hors service"
 msgstr ""
 
-#: src/InterventionReport.php:484
+#: src/InterventionReport.php:497
 msgid "Diagnostic : rouleau d'entraînement usé."
 msgstr ""
 
-#: src/InterventionReport.php:485
+#: src/InterventionReport.php:498
 msgid "Remplacement du rouleau et impression de test."
 msgstr ""
 
-#: src/InterventionReport.php:487
+#: src/InterventionReport.php:500
 msgid "Imprimante remise en service."
 msgstr ""
 
-#: src/InterventionReport.php:490
+#: src/InterventionReport.php:503
 msgid "Commander un rouleau de rechange."
 msgstr ""
 
-#: src/InterventionReport.php:502
+#: src/InterventionReport.php:515
 #, php-format
 msgid "%d min"
 msgstr ""
 
-#: src/InterventionReport.php:504
+#: src/InterventionReport.php:517
 #, php-format
 msgid "%1$d h %2$02d min"
 msgstr ""
 
-#: src/InterventionReport.php:520
+#: src/InterventionReport.php:534
 #, php-format
 msgid "Texte trop long : %d caractères au plus."
 msgstr ""

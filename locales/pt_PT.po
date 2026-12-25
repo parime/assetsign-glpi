@@ -9096,3 +9096,7 @@ msgstr "Verifique as informações e mande assinar cada quadro. A digitalizaçã
 
 msgid "Échec de la création du compte rendu d'intervention."
 msgstr "Não foi possível criar o relatório de intervenção."
+
+#, php-format
+msgid "+ %s de tâches privées, si vous les incluez"
+msgstr "+ %s de tarefas privadas, se você as incluir"

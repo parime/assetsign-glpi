@@ -10505,3 +10505,7 @@ msgstr "Проверьте сведения, затем попросите по�
 
 msgid "Échec de la création du compte rendu d'intervention."
 msgstr "Не удалось создать отчёт о выполненных работах."
+
+#, php-format
+msgid "+ %s de tâches privées, si vous les incluez"
+msgstr "+ %s частных задач, если вы их включите"

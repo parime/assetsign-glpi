@@ -205,5 +205,14 @@ final class InterventionReportTest extends AssetsignTestCase
     {
         $this->assertSame("ligne 1\nligne 2", InterventionReport::cleanText("  ligne 1\r\nligne 2\x07  "));
         $this->assertSame('-', InterventionReport::formatDuration(0));
+        // Octets hors UTF-8 : remplacés, le reste du texte est gardé.
+        $this->assertStringContainsString('remarque', InterventionReport::cleanText("remarque \xE9t\xE9"));
+    }
+
+    public function testTheTicketTotalTimeIsHiddenWhenPrivateTasksAreExcluded(): void
+    {
+        $snapshot = ['tasks_time' => 2700, 'ticket_time' => 3600];
+        $this->assertFalse(InterventionReport::formatSnapshot($snapshot + ['include_private_tasks' => false])['show_ticket_time']);
+        $this->assertTrue(InterventionReport::formatSnapshot($snapshot + ['include_private_tasks' => true])['show_ticket_time']);
     }
 }

@@ -9228,3 +9228,7 @@ msgstr "Prüfen Sie die Angaben und lassen Sie dann jedes Feld unterschreiben. D
 
 msgid "Échec de la création du compte rendu d'intervention."
 msgstr "Der Einsatzbericht konnte nicht erstellt werden."
+
+#, php-format
+msgid "+ %s de tâches privées, si vous les incluez"
+msgstr "+ %s private Aufgaben, wenn Sie sie einbeziehen"
