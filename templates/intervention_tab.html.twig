@@ -1,0 +1,116 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+{# Issue #536 : onglet « Compte rendu d'intervention » d'un ticket (cf. InterventionReport::showForTicket()). #}
+<div class="card mb-3">
+  <div class="card-header">
+    <h3 class="card-title"><i class="ti ti-clipboard-check me-1"></i>{{ __('Comptes rendus de ce ticket', 'assetsign') }}</h3>
+  </div>
+  <div class="card-body">
+    {% if reports|length %}
+      <table class="table table-sm table-vcenter">
+        <thead>
+          <tr>
+            <th>{{ __('Référence', 'assetsign') }}</th>
+            <th>{{ __('Date', 'assetsign') }}</th>
+            <th>{{ __('Signataire', 'assetsign') }}</th>
+            <th>{{ __('Statut', 'assetsign') }}</th>
+            <th class="text-end">{{ __('Actions', 'assetsign') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in reports %}
+            <tr>
+              <td>{{ r.reference }}</td>
+              <td>{{ r.date }}</td>
+              <td>{{ r.signer }}</td>
+              <td><span class="badge {{ r.badge }}">{% if r.is_signed %}<i class="ti ti-check me-1"></i>{% endif %}{{ r.status }}</span></td>
+              <td class="text-end">
+                <div class="d-inline-flex gap-1 flex-wrap justify-content-end">
+                  {% if r.signed_doc %}
+                    <a class="btn btn-sm btn-success" href="{{ doc_url }}?docid={{ r.signed_doc }}" target="_blank"><i class="ti ti-download me-1"></i>{{ __('PDF signé', 'assetsign') }}</a>
+                  {% elseif r.unsigned_doc %}
+                    <a class="btn btn-sm btn-outline-secondary" href="{{ doc_url }}?docid={{ r.unsigned_doc }}" target="_blank"><i class="ti ti-file-text me-1"></i>{{ __('PDF à signer', 'assetsign') }}</a>
+                  {% endif %}
+                  {% if r.can_sign_in_person %}
+                    <form method="post" action="{{ form_url }}" class="d-inline">
+                      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+                      <input type="hidden" name="id" value="{{ r.id }}">
+                      <button type="submit" name="sign_in_person" class="btn btn-sm btn-outline-primary" title="{{ __('Le demandeur signe sur cet écran, en votre présence.', 'assetsign') }}"><i class="ti ti-device-tablet me-1"></i>{{ __('Faire signer sur place', 'assetsign') }}</button>
+                    </form>
+                  {% endif %}
+                  {% if can_open_sheet %}
+                    <a class="btn btn-sm btn-ghost-secondary" href="{{ sheet_url }}?id={{ r.sheet_id }}"><i class="ti ti-external-link me-1"></i>{{ __('Ouvrir la fiche', 'assetsign') }}</a>
+                  {% endif %}
+                </div>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="text-muted mb-0">{{ __('Aucun compte rendu d\'intervention pour ce ticket.', 'assetsign') }}</p>
+    {% endif %}
+  </div>
+</div>
+
+{% if can_create %}
+<div class="card">
+  <div class="card-header">
+    <h3 class="card-title"><i class="ti ti-pencil me-1"></i>{{ __('Rédiger un compte rendu d\'intervention', 'assetsign') }}</h3>
+  </div>
+  <div class="card-body">
+    <p class="text-muted">{{ __('Le compte rendu reprend le ticket tel qu\'il est maintenant : demandeurs, matériels liés, tâches et leur durée, solution. Complétez le reste à faire et vos remarques, puis envoyez-le : le demandeur reçoit un lien pour le signer, ou le signe sur place. Le PDF signé est joint au ticket et aux matériels.', 'assetsign') }}</p>
+
+    <h4 class="mt-3"><i class="ti ti-eye me-1"></i>{{ __('Ce qui figurera dans le compte rendu', 'assetsign') }}</h4>
+    {% include '@assetsign/_intervention_summary.html.twig' with {report: preview, show_private_badge: true, compact: true} %}
+
+    {% if requesters|length %}
+      <form method="post" action="{{ form_url }}" class="mt-3">
+        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="tickets_id" value="{{ ticket.fields.id }}">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label" for="assetsign-intervention-users-id"><i class="ti ti-signature me-1"></i>{{ __('Qui signe ?', 'assetsign') }}</label>
+            <select id="assetsign-intervention-users-id" name="users_id" class="form-select">
+              {% for id, name in requesters %}<option value="{{ id }}">{{ name }}</option>{% endfor %}
+            </select>
+            <div class="form-text">{{ __('Un demandeur du ticket qui a un compte GLPI.', 'assetsign') }}</div>
+          </div>
+          <div class="col-md-6 d-flex align-items-center">
+            {% if has_private %}
+              <div class="form-check">
+                <input type="hidden" name="include_private_tasks" value="0">
+                <input type="checkbox" name="include_private_tasks" value="1" class="form-check-input" id="assetsign-intervention-private">
+                <label class="form-check-label" for="assetsign-intervention-private">{{ __('Inclure aussi les tâches privées', 'assetsign') }}</label>
+                <div class="form-text">{{ __('Par défaut, seules les tâches publiques figurent dans le compte rendu.', 'assetsign') }}</div>
+              </div>
+            {% endif %}
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="assetsign-intervention-remaining"><i class="ti ti-list-check me-1"></i>{{ __('Reste à faire', 'assetsign') }}</label>
+            <textarea id="assetsign-intervention-remaining" name="remaining_work" class="form-control" rows="4" maxlength="{{ max_length }}" placeholder="{{ __('Exemple : commander une pièce, repasser vendredi.', 'assetsign') }}"></textarea>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="assetsign-intervention-remarks"><i class="ti ti-message me-1"></i>{{ __('Remarques', 'assetsign') }}</label>
+            <textarea id="assetsign-intervention-remarks" name="remarks" class="form-control" rows="4" maxlength="{{ max_length }}"></textarea>
+          </div>
+        </div>
+        <button type="submit" name="create" class="btn btn-primary mt-3"><i class="ti ti-send me-1"></i>{{ __('Générer le PDF et l\'envoyer pour signature', 'assetsign') }}</button>
+      </form>
+    {% else %}
+      <div class="alert alert-warning mt-3 mb-0" role="status"><i class="ti ti-alert-triangle me-1"></i>{{ __('Aucun demandeur de ce ticket n\'a de compte GLPI : ajoutez un demandeur (onglet Ticket, acteurs) pour pouvoir faire signer le compte rendu.', 'assetsign') }}</div>
+    {% endif %}
+  </div>
+</div>
+{% endif %}

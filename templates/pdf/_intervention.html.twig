@@ -1,0 +1,70 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+{# Issue #536 : contenu du compte rendu d'intervention dans le PDF (à la place du matériel remis).
+   Données : intervention (InterventionReport::formatSnapshot()), mises en forme dans la langue du
+   PDF. Textes saisis (tâches, solution, reste à faire, remarques) échappés, sauts de ligne gardés. #}
+<h2>{{ __('Ticket', 'assetsign') }}</h2>
+<table class="info-table">
+    <tr><th>{{ __('Numéro', 'assetsign') }}</th><td>{{ intervention.ticket_id }}</td></tr>
+    <tr><th>{{ __('Titre', 'assetsign') }}</th><td>{{ intervention.ticket_name }}</td></tr>
+    {% if intervention.ticket_date %}<tr><th>{{ __('Ouvert le', 'assetsign') }}</th><td>{{ intervention.ticket_date }}</td></tr>{% endif %}
+    {% if intervention.requesters %}<tr><th>{{ __('Demandeur(s)', 'assetsign') }}</th><td>{{ intervention.requesters }}</td></tr>{% endif %}
+    {% if intervention.technicians %}<tr><th>{{ __('Technicien(s)', 'assetsign') }}</th><td>{{ intervention.technicians }}</td></tr>{% endif %}
+</table>
+
+{% if intervention.items|length %}
+<h2>{{ __('Matériels concernés', 'assetsign') }}</h2>
+<table class="data-table">
+    <tr><th>{{ __('Type', 'assetsign') }}</th><th>{{ __('Désignation', 'assetsign') }}</th><th>{{ __('N° de série', 'assetsign') }}</th><th>{{ __('N° d\'inventaire', 'assetsign') }}</th></tr>
+    {% for i in intervention.items %}
+    <tr><td>{{ i.type_label }}</td><td>{{ i.name|default('-') }}</td><td>{{ i.serial|default('-') }}</td><td>{{ i.otherserial|default('-') }}</td></tr>
+    {% endfor %}
+</table>
+{% endif %}
+
+<h2>{{ __('Travaux réalisés', 'assetsign') }}</h2>
+{% if intervention.tasks|length %}
+<table class="data-table">
+    <tr><th style="width: 18%;">{{ __('Date', 'assetsign') }}</th><th style="width: 18%;">{{ __('Technicien', 'assetsign') }}</th><th>{{ __('Description', 'assetsign') }}</th><th style="width: 12%;">{{ __('Durée', 'assetsign') }}</th></tr>
+    {% for t in intervention.tasks %}
+    <tr>
+        <td>{{ t.date|default('-') }}</td>
+        <td>{{ t.technician|default('-') }}</td>
+        <td style="white-space: pre-line;">{{ t.content }}</td>
+        <td>{{ t.duration }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p class="legal-text">{{ __('Aucune tâche enregistrée dans le ticket.', 'assetsign') }}</p>
+{% endif %}
+<table class="info-table">
+    <tr><th>{{ __('Temps passé (tâches ci-dessus)', 'assetsign') }}</th><td><strong>{{ intervention.tasks_time }}</strong></td></tr>
+    {% if intervention.show_ticket_time %}<tr><th>{{ __('Temps passé total sur le ticket', 'assetsign') }}</th><td>{{ intervention.ticket_time }}</td></tr>{% endif %}
+</table>
+
+{% if intervention.solution %}
+<h2>{{ __('Solution', 'assetsign') }}</h2>
+<p class="legal-text" style="white-space: pre-line;">{{ intervention.solution }}</p>
+{% endif %}
+
+{% if intervention.remaining_work %}
+<h2>{{ __('Reste à faire', 'assetsign') }}</h2>
+<p class="legal-text" style="white-space: pre-line;">{{ intervention.remaining_work }}</p>
+{% endif %}
+
+{% if intervention.remarks %}
+<h2>{{ __('Remarques', 'assetsign') }}</h2>
+<p class="legal-text" style="white-space: pre-line;">{{ intervention.remarks }}</p>
+{% endif %}

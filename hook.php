@@ -456,6 +456,8 @@ function plugin_assetsign_install(): bool {
     // structuree") : Don et Destruction ont chacun leur propre table dediee.
     DonDetails::install($migration);
     DestructionDetails::install($migration);
+    // Issue #536 : comptes rendus d'intervention (cle etrangere vers les fiches).
+    \GlpiPlugin\Assetsign\InterventionReport::install($migration);
     MaintenanceChecklistItem::install($migration);
     Maintenance::install($migration);
     // Apres Maintenance : la contrainte de cle etrangere ajoutee par
@@ -674,6 +676,7 @@ function plugin_assetsign_uninstall(): bool {
         'glpi_plugin_assetsign_ventedetails',
         'glpi_plugin_assetsign_dondetails',
         'glpi_plugin_assetsign_destructiondetails',
+        'glpi_plugin_assetsign_interventionreports',
         'glpi_plugin_assetsign_damagemarkers',
         // Issue #369 : avant glpi_plugin_assetsign_assetsigns (cle etrangere).
         'glpi_plugin_assetsign_conditionphotos',

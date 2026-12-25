@@ -441,6 +441,7 @@ class Config extends Compat\Base\ConfigBase
                Assetsign::TYPE_DON         => Template::getDefaultFor(Assetsign::TYPE_DON, $entities_id),
                Assetsign::TYPE_VENTE       => Template::getDefaultFor(Assetsign::TYPE_VENTE, $entities_id),
                Assetsign::TYPE_DESTRUCTION => Template::getDefaultFor(Assetsign::TYPE_DESTRUCTION, $entities_id),
+               Assetsign::TYPE_INTERVENTION => Template::getDefaultFor(Assetsign::TYPE_INTERVENTION, $entities_id),
            ],
            'passport_type_labels'   => PassportEvent::getTypeLabels(),
            'passport_visible_types' => $config->getPassportVisibleTypes(),

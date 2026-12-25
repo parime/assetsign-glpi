@@ -143,7 +143,9 @@ try {
     $data = $controller->show($token);
     $assetsign = $data['assetsign'];
     $config = \GlpiPlugin\Assetsign\Config::getForEntity((int) $assetsign->fields['entities_id']);
-    $damageEnabled = (bool) $config->fields['enable_damage_annotation'];
+    // Issue #536 : aucun etat des lieux sur un compte rendu d'intervention (pas de materiel remis).
+    $isIntervention = (int) $assetsign->fields['type'] === Assetsign::TYPE_INTERVENTION;
+    $damageEnabled = (bool) $config->fields['enable_damage_annotation'] && !$isIntervention;
     // Auto-delegation (issue #115) : formulaire affiche uniquement au beneficiaire
     // D'ORIGINE connecte (pas au delegue lui-meme), et seulement si la fiche est
     // encore modifiable ET le reglage self-service actif pour l'entite.
@@ -161,6 +163,7 @@ try {
         'assetsign'     => $assetsign->fields,
         'user'       => $data['user'],
         'item'       => $data['item'],
+        'is_intervention' => $isIntervention,
         'expiry'     => $data['expiry'],
         'can_edit_damage_markers' => $assetsign->isStillEditable(),
         'damage_annotation_enabled' => $damageEnabled,
@@ -197,6 +200,7 @@ try {
             ? __('Contre-signature d\'attribution de matériel', 'assetsign')
             : match ((int) $data['assetsign']->fields['type']) {
                 Assetsign::TYPE_RETURN => __('Signature de restitution de matériel', 'assetsign'),
+                Assetsign::TYPE_INTERVENTION => __('Signature du compte rendu d\'intervention', 'assetsign'),
                 default              => __('Signature d\'attribution de matériel', 'assetsign'),
             },
         // $CFG_GLPI['root_doc'] (pas un chemin fixe depuis la racine du domaine) :

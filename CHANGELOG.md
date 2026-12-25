@@ -9,6 +9,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Compte rendu d'intervention signé, rattaché au ticket** (#536). Nouvel onglet « Compte rendu
+  d'intervention » sur les tickets : le technicien voit ce que contiendra le compte rendu (demandeurs,
+  techniciens, matériels liés, tâches publiques avec date et durée, solution, temps passé ; tâches
+  privées seulement sur demande), choisit le demandeur qui signe, complète le reste à faire et ses
+  remarques, puis l'envoie. C'est une variante du circuit des fiches signées, pas un nouveau moteur :
+  gabarit par entité (Configuration, Fiches signées, onglet « Compte rendu d'intervention »), PDF figé
+  avec empreinte, lien de signature et notification, signature sur place depuis l'onglet, relances,
+  expiration et version papier. Le contenu est figé à l'envoi. À la signature, le PDF signé est joint
+  au ticket et aux matériels du compte rendu, un suivi public l'annonce ; le ticket n'est jamais résolu
+  automatiquement. Droit dédié « Comptes rendus d'intervention » (lire, créer, faire signer sur place),
+  accordé à l'installation aux profils Admin et Technician. Référence de document : code « CRI ».
+
 - **Matériel à récupérer : délai d'alerte réglable par entité** (#507). Configuration, onglet
   Restitution : « Délai d'alerte avant la date de fin (jours) », de 1 à 365, 30 par défaut, hérité
   des entités parentes comme les autres réglages. La page l'utilise par défaut ; les choix 7, 15,

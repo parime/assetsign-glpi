@@ -41,8 +41,11 @@ class Profile extends \CommonGLPI
     // une piece saisie n'est visible que des personnes autorisees, pas de tous les techniciens
     // qui gerent les remises. Accorde seulement aux profils administrateurs a l'installation.
    public const RIGHT_CUSTODY = 'plugin_assetsign_custody';
+    // Issue #536 : comptes rendus d'intervention signes, depuis l'onglet du ticket. Droit dedie : un
+    // service peut l'ouvrir a des techniciens du support qui ne gerent pas les attributions.
+   public const RIGHT_INTERVENTION = 'plugin_assetsign_intervention';
 
-   private const ALL_RIGHTS = [self::RIGHT_ASSETSIGN, self::RIGHT_CONFIG, self::RIGHT_TEMPLATE, self::RIGHT_MAINTENANCE, self::RIGHT_CUSTODY];
+   private const ALL_RIGHTS = [self::RIGHT_ASSETSIGN, self::RIGHT_CONFIG, self::RIGHT_TEMPLATE, self::RIGHT_MAINTENANCE, self::RIGHT_CUSTODY, self::RIGHT_INTERVENTION];
 
     /**
      * Droits operationnels (utilisation quotidienne : consulter/creer/modifier
@@ -59,7 +62,7 @@ class Profile extends \CommonGLPI
      * suppression d'une fiche signee reste une action reservee aux administrateurs).
      */
    private const DEFAULT_OPERATIONAL_PROFILES = ['Admin', 'Technician'];
-   private const DEFAULT_OPERATIONAL_RIGHTS   = [self::RIGHT_ASSETSIGN, self::RIGHT_MAINTENANCE];
+   private const DEFAULT_OPERATIONAL_RIGHTS   = [self::RIGHT_ASSETSIGN, self::RIGHT_MAINTENANCE, self::RIGHT_INTERVENTION];
 
    public static function install(Migration $migration): void {
        global $DB;
@@ -176,6 +179,8 @@ class Profile extends \CommonGLPI
        return [
            ['itemtype' => Assetsign::class, 'label' => Assetsign::getTypeName(\Session::getPluralNumber()), 'field' => self::RIGHT_ASSETSIGN],
            ['itemtype' => Maintenance::class, 'label' => Maintenance::getTypeName(\Session::getPluralNumber()), 'field' => self::RIGHT_MAINTENANCE],
+           // Issue #536 : lire (onglet du ticket), créer (rédiger et envoyer), modifier (faire signer sur place).
+           ['rights' => [READ => __('Read'), CREATE => __('Create'), UPDATE => __('Update')], 'label' => InterventionReport::getTypeName(\Session::getPluralNumber()), 'field' => self::RIGHT_INTERVENTION],
            ['itemtype' => Template::class, 'label' => Template::getTypeName(\Session::getPluralNumber()), 'field' => self::RIGHT_TEMPLATE],
            ['itemtype' => CustodyCase::class, 'label' => CustodyCase::getTypeName(\Session::getPluralNumber()), 'field' => self::RIGHT_CUSTODY],
            // Seule la modification du parametrage est controlee (Config::RIGHTNAME, UPDATE).

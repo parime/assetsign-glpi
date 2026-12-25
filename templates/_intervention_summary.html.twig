@@ -1,0 +1,61 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+{# Issue #536 : contenu d'un compte rendu d'intervention à l'écran (onglet du ticket : aperçu avant
+   envoi ; fiche signée : contenu envoyé). Données : report (InterventionReport::formatSnapshot()). #}
+<div class="card card-sm mb-3" style="border-left: 4px solid var(--tblr-primary);">
+  <div class="card-body">
+    {% if not compact|default(false) %}
+      <h3 class="card-title mb-2"><i class="ti ti-clipboard-check me-1"></i>{{ __('Contenu du compte rendu', 'assetsign') }}</h3>
+      <p class="mb-2"><i class="ti ti-ticket me-1"></i>{{ __('Ticket', 'assetsign') }} {{ report.ticket_id }} - {{ report.ticket_name }}</p>
+    {% endif %}
+    <dl class="row mb-2">
+      {% if report.requesters %}<dt class="col-sm-3">{{ __('Demandeur(s)', 'assetsign') }}</dt><dd class="col-sm-9">{{ report.requesters }}</dd>{% endif %}
+      {% if report.technicians %}<dt class="col-sm-3">{{ __('Technicien(s)', 'assetsign') }}</dt><dd class="col-sm-9">{{ report.technicians }}</dd>{% endif %}
+      <dt class="col-sm-3">{{ __('Matériels concernés', 'assetsign') }}</dt>
+      <dd class="col-sm-9">
+        {% for i in report.items %}<span class="badge bg-secondary-subtle text-secondary-emphasis me-1"><i class="ti ti-device-desktop me-1"></i>{{ i.type_label }} {{ i.name }}</span>{% else %}<span class="text-muted">{{ __('Aucun matériel lié au ticket.', 'assetsign') }}</span>{% endfor %}
+      </dd>
+      <dt class="col-sm-3">{{ __('Temps passé (tâches ci-dessus)', 'assetsign') }}</dt><dd class="col-sm-9"><span class="badge bg-info-subtle text-info-emphasis"><i class="ti ti-clock me-1"></i>{{ report.tasks_time }}</span>{% if report.private_time|default('') %} <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-lock me-1"></i>{{ __('+ %s de tâches privées, si vous les incluez', 'assetsign')|format(report.private_time) }}</span>{% endif %}{% if report.show_ticket_time %} <span class="text-muted small">({{ __('Temps passé total sur le ticket', 'assetsign') }} : {{ report.ticket_time }})</span>{% endif %}</dd>
+    </dl>
+    {% if report.tasks|length %}
+      <table class="table table-sm table-vcenter mb-2">
+        <thead><tr><th>{{ __('Date', 'assetsign') }}</th><th>{{ __('Technicien', 'assetsign') }}</th><th>{{ __('Description', 'assetsign') }}</th><th>{{ __('Durée', 'assetsign') }}</th></tr></thead>
+        <tbody>
+          {% for t in report.tasks %}
+            <tr>
+              <td class="text-nowrap">{{ t.date }}</td>
+              <td>{{ t.technician }}</td>
+              <td style="white-space: pre-line;">{% if show_private_badge|default(false) and t.is_private %}<span class="badge bg-warning-subtle text-warning-emphasis me-1"><i class="ti ti-lock me-1"></i>{{ __('Privée', 'assetsign') }}</span>{% endif %}{{ t.content }}</td>
+              <td class="text-nowrap">{{ t.duration }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="text-muted">{{ __('Aucune tâche enregistrée dans le ticket.', 'assetsign') }}</p>
+    {% endif %}
+    {% if report.solution %}
+      <p class="mb-1 fw-bold"><i class="ti ti-circle-check me-1"></i>{{ __('Solution', 'assetsign') }}</p>
+      <p style="white-space: pre-line;">{{ report.solution }}</p>
+    {% endif %}
+    {% if report.remaining_work %}
+      <p class="mb-1 fw-bold"><i class="ti ti-list-check me-1"></i>{{ __('Reste à faire', 'assetsign') }}</p>
+      <p style="white-space: pre-line;">{{ report.remaining_work }}</p>
+    {% endif %}
+    {% if report.remarks %}
+      <p class="mb-1 fw-bold"><i class="ti ti-message me-1"></i>{{ __('Remarques', 'assetsign') }}</p>
+      <p class="mb-0" style="white-space: pre-line;">{{ report.remarks }}</p>
+    {% endif %}
+  </div>
+</div>

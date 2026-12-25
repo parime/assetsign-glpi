@@ -10332,3 +10332,180 @@ msgstr "Срок предупреждения до даты окончания (
 
 msgid "Matériel à récupérer et ses cartes du tableau de bord : un compte dont la date de fin arrive dans ce délai est signalé « Fin proche ». De 1 à 365 jours."
 msgstr "Оборудование к возврату и его карточки на панели: учётная запись, дата окончания которой наступает в этот срок, отмечается как «Скоро окончание». От 1 до 365 дней."
+
+msgid "Compte rendu d'intervention"
+msgid_plural "Comptes rendus d'intervention"
+msgstr[0] "Отчёт о выполненных работах"
+msgstr[1] "Отчёта о выполненных работах"
+msgstr[2] "Отчётов о выполненных работах"
+
+#, php-format
+msgid "%1$d h %2$02d min"
+msgstr "%1$d h %2$02d min"
+
+#, php-format
+msgid "%d min"
+msgstr "%d мин"
+
+msgid "Aucun compte rendu d'intervention pour ce ticket."
+msgstr "Для этой заявки ещё нет отчёта о выполненных работах."
+
+msgid "Aucun demandeur de ce ticket n'a de compte GLPI : ajoutez un demandeur (onglet Ticket, acteurs) pour pouvoir faire signer le compte rendu."
+msgstr "Ни у одного инициатора этой заявки нет учётной записи GLPI: добавьте инициатора (вкладка «Заявка», участники), чтобы отчёт можно было подписать."
+
+msgid "Aucun matériel lié au ticket."
+msgstr "К заявке не привязано оборудование."
+
+msgid "Aucune tâche enregistrée dans le ticket."
+msgstr "В заявке нет задач."
+
+msgid "Ce qui figurera dans le compte rendu"
+msgstr "Что войдёт в отчёт"
+
+msgid "Commander un rouleau de rechange."
+msgstr "Заказать запасной ролик."
+
+#, php-format
+msgid "Compte rendu d'intervention #%d : Document généré par GLPI (plugin assetsign)"
+msgstr "Отчёт о выполненных работах № %d: документ создан GLPI (плагин assetsign)"
+
+#, php-format
+msgid "Compte rendu d'intervention envoyé pour signature à %s. Le PDF signé sera joint au ticket."
+msgstr "Отчёт о выполненных работах отправлен на подпись: %s. Подписанный PDF будет приложен к заявке."
+
+#, php-format
+msgid "Compte rendu d'intervention n° %1$s envoyé pour signature à %2$s."
+msgstr "Отчёт о выполненных работах № %1$s отправлен на подпись: %2$s."
+
+msgid "Comptes rendus de ce ticket"
+msgstr "Отчёты по этой заявке"
+
+msgid "Contenu du compte rendu"
+msgstr "Содержание отчёта"
+
+msgid "Demandeur(s)"
+msgstr "Инициатор(ы)"
+
+msgid "Diagnostic : rouleau d'entraînement usé."
+msgstr "Диагностика: изношен ролик подачи."
+
+msgid "Durée"
+msgstr "Длительность"
+
+msgid "Exemple : commander une pièce, repasser vendredi."
+msgstr "Например: заказать деталь, прийти в пятницу."
+
+msgid "Générer le PDF et l'envoyer pour signature"
+msgstr "Создать PDF и отправить на подпись"
+
+msgid "Imprimante du 2e étage hors service"
+msgstr "Принтер на 2-м этаже не работает"
+
+msgid "Imprimante remise en service."
+msgstr "Принтер снова работает."
+
+msgid "Inclure aussi les tâches privées"
+msgstr "Включить также частные задачи"
+
+msgid "Intervention"
+msgstr "Работы"
+
+#, php-format
+msgid "Le compte rendu d'intervention n° %1$s a été signé par %2$s. Le document signé est joint au ticket."
+msgstr "Отчёт о выполненных работах № %1$s подписан: %2$s. Подписанный документ приложен к заявке."
+
+#, php-format
+msgid "Le compte rendu d'intervention n° %1$s a été signé sur papier par %2$s. Le scan du document signé est joint au ticket."
+msgstr "Отчёт о выполненных работах № %1$s подписан на бумаге: %2$s. Скан подписанного документа приложен к заявке."
+
+msgid "Le compte rendu d'intervention se rédige depuis l'onglet « Compte rendu d'intervention » d'un ticket, pour les profils qui ont le droit « Comptes rendus d'intervention » (Administration > Profils, onglet AssetSign). Il reprend les tâches, les durées et la solution du ticket ; le texte ci-dessous figure dans la rubrique « Attestation » du PDF, au-dessus de la signature du demandeur."
+msgstr "Отчёт о выполненных работах составляется на вкладке «Отчёт о выполненных работах» заявки, в профилях с правом «Отчёты о выполненных работах» (Администрирование > Профили, вкладка AssetSign). В него входят задачи, их длительность и решение заявки; текст ниже выводится в разделе «Подтверждение» PDF над подписью инициатора."
+
+msgid "Le compte rendu reprend le ticket tel qu'il est maintenant : demandeurs, matériels liés, tâches et leur durée, solution. Complétez le reste à faire et vos remarques, puis envoyez-le : le demandeur reçoit un lien pour le signer, ou le signe sur place. Le PDF signé est joint au ticket et aux matériels."
+msgstr "Отчёт отражает заявку в текущем виде: инициаторы, привязанное оборудование, задачи и их длительность, решение. Заполните оставшиеся работы и свои замечания и отправьте его: инициатор получит ссылку для подписи или подпишет на месте. Подписанный PDF прикрепляется к заявке и к оборудованию."
+
+msgid "Le demandeur signe sur cet écran, en votre présence."
+msgstr "Инициатор подписывает на этом экране в вашем присутствии."
+
+msgid "Le signataire doit être un demandeur du ticket qui a un compte GLPI."
+msgstr "Подписант должен быть инициатором заявки с учётной записью GLPI."
+
+msgid "Matériels concernés"
+msgstr "Затронутое оборудование"
+
+msgid "Numéro"
+msgstr "Номер"
+
+msgid "Ouvert le"
+msgstr "Открыта"
+
+msgid "Ouvrir la fiche"
+msgstr "Открыть карточку"
+
+msgid "PDF à signer"
+msgstr "PDF для подписи"
+
+msgid "Par défaut, seules les tâches publiques figurent dans le compte rendu."
+msgstr "По умолчанию в отчёт входят только публичные задачи."
+
+msgid "Privée"
+msgstr "Частная"
+
+msgid "Qui signe ?"
+msgstr "Кто подписывает?"
+
+msgid "Remarques"
+msgstr "Замечания"
+
+msgid "Remplacement du rouleau et impression de test."
+msgstr "Замена ролика и пробная печать."
+
+msgid "Reste à faire"
+msgstr "Осталось сделать"
+
+msgid "Rédiger un compte rendu d'intervention"
+msgstr "Составить отчёт о выполненных работах"
+
+msgid "Signataire (demandeur)"
+msgstr "Подписант (инициатор)"
+
+msgid "Signature du compte rendu d'intervention"
+msgstr "Подпись отчёта о выполненных работах"
+
+msgid "Solution"
+msgstr "Решение"
+
+msgid "Technicien(s)"
+msgstr "Специалист(ы)"
+
+msgid "Temps passé (tâches ci-dessus)"
+msgstr "Затраченное время (задачи выше)"
+
+msgid "Temps passé total sur le ticket"
+msgstr "Всего затрачено времени на заявку"
+
+#, php-format
+msgid "Texte trop long : %d caractères au plus."
+msgstr "Слишком длинный текст: не более %d символов."
+
+msgid "Titre"
+msgstr "Заголовок"
+
+msgid "Travaux réalisés"
+msgstr "Выполненные работы"
+
+msgid "Un demandeur du ticket qui a un compte GLPI."
+msgstr "Инициатор заявки с учётной записью GLPI."
+
+msgid "Vous n'avez pas le droit de rédiger un compte rendu d'intervention pour ce ticket."
+msgstr "У вас нет права составлять отчёт о выполненных работах по этой заявке."
+
+msgid "Vérifiez les informations, puis faites signer chaque cadre. Le scan du document signé est ensuite joint au ticket dans GLPI."
+msgstr "Проверьте сведения, затем попросите подписать каждое поле. Скан подписанного документа затем прикрепляется к заявке в GLPI."
+
+msgid "Échec de la création du compte rendu d'intervention."
+msgstr "Не удалось создать отчёт о выполненных работах."
+
+#, php-format
+msgid "+ %s de tâches privées, si vous les incluez"
+msgstr "+ %s частных задач, если вы их включите"
