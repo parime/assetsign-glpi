@@ -97,12 +97,17 @@ class InterventionReport extends Compat\Base\InterventionReportBase
        ]);
    }
 
-    /** Droit de creation du plugin et droit de modifier le ticket (meme regle que la remise depuis un ticket). */
+    /**
+     * Droit de creation du compte rendu, ticket visible, et droit d'y intervenir : le modifier, ou au
+     * moins y ajouter un suivi (le compte rendu en ajoute un). Un profil technicien sans droit global
+     * de modification des tickets (cas du profil Technician livre avec GLPI) peut ainsi rediger le
+     * compte rendu d'un ticket dont il n'est pas l'attributaire, comme il peut y ecrire un suivi.
+     */
    public static function canCreateFor(\Ticket $ticket): bool {
        return Session::haveRight(self::$rightname, CREATE)
            && !$ticket->isNewItem()
            && $ticket->can($ticket->getID(), READ)
-           && $ticket->canUpdateItem();
+           && ($ticket->canUpdateItem() || $ticket->canAddFollowups());
    }
 
     /**
