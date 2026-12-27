@@ -175,6 +175,11 @@ class Deadline extends CommonGLPI
                  'begin'                       => $event['date'] . ' 00:00:00',
                  'end'                         => date('Y-m-d', (int) strtotime($event['date'] . ' +1 day')) . ' 00:00:00',
                  'editable'                    => false,
+                 // Couleurs choisies dans le planning (personne affichée, filtre « Échéances »),
+                 // comme les événements du cœur ; sans couleur de filtre, GLPI calculerait la
+                 // bordure à partir du nom de la classe et échouerait.
+                 'color'                       => (string) ($params['color'] ?? ''),
+                 'event_type_color'            => (string) (($params['event_type_color'] ?? '') ?: '#4299e1'),
                  'url'                         => $prefix . $event['url'],
                  'kind'                        => $event['kind'],
                  'icon'                        => $styles[$event['kind']]['icon'] ?? 'ti ti-calendar',

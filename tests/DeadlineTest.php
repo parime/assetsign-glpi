@@ -286,6 +286,7 @@ final class DeadlineTest extends AssetsignTestCase
           $this->assertStringEndsWith(' 00:00:00', $item['begin']);
           $this->assertSame(86400, strtotime($item['end']) - strtotime($item['begin']), 'journée entière');
           $this->assertSame($item['id'], $item[Deadline::getForeignKeyField()]);
+          $this->assertNotSame('', $item['event_type_color'], 'couleur du filtre, ou couleur par défaut');
       }
        $this->assertSame(self::MONTH . '-05 00:00:00', $items[0]['begin']);
        $this->assertStringEndsWith('assetsign.form.php?id=' . $this->ids['A']['loan'], $items[0]['url']);
