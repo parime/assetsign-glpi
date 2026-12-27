@@ -30,7 +30,7 @@ use GlpiPlugin\Assetsign\Recovery;
 final class CardProvider
 {
    public static function pending(array $params = []): array {
-       return self::countByStatus(Assetsign::STATUSES_AWAITING_SIGNATURE, 'En attente de signature', $params);
+       return self::countByStatus([...Assetsign::STATUSES_AWAITING_SIGNATURE, Assetsign::STATUS_AWAITING_TECHNICIAN], 'En attente de signature', $params);
    }
 
    public static function signed(array $params = []): array {

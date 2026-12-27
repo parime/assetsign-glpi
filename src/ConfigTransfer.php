@@ -176,6 +176,8 @@ final class ConfigTransfer
       'enable_environmental_passport'        => ['bool'],
       'enable_reuse_benefit'                 => ['bool'],
       'enable_co_signature'                  => ['bool'],
+      'technician_signature_handover'        => ['bool'],
+      'technician_signature_return'          => ['bool'],
       'enable_pending_signatures_banner'     => ['bool'],
       'enable_in_person_signature'           => ['bool'],
       'allow_typed_signature'                => ['bool'],

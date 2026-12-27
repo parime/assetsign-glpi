@@ -178,6 +178,24 @@ foreach (PendingSignatures::forUser($usersId) as $pending) {
     ];
 }
 
+// Issue #506 : fiches qui attendent la signature du technicien connecte, signees depuis la fiche.
+foreach (PendingSignatures::technicianSheetsForUser($usersId) as $assetsign) {
+    $item = $assetsign->getTargetItem();
+    $rows[] = [
+        'id'            => 0,
+        'type'          => $types[(int) $assetsign->fields['type']] ?? '',
+        'item'          => (string) ($item['name'] ?? ''),
+        'serial'        => (string) ($item['serial'] ?? '') !== '' ? sprintf(__('N° de série : %s', 'assetsign'), $item['serial']) : '',
+        'date_sent'     => $assetsign->fields['date_sent'],
+        'technician'    => getUserName((int) $assetsign->fields['users_id_tech']),
+        'is_cosigner'   => false,
+        'is_delegate'   => false,
+        'is_technician' => true,
+        'beneficiary'   => getUserName((int) $assetsign->fields['users_id']),
+        'departure_url' => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/assetsign.form.php?id=' . (int) $assetsign->getID() . '#assetsign-technician-signature',
+    ];
+}
+
 // Issue #157 : un dossier de depart = une seule ligne, signee depuis la page du dossier.
 foreach (PendingSignatures::openDeparturesForUser($usersId) as $departure) {
     $lines = $departure->getItemLines();

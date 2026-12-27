@@ -203,6 +203,40 @@ if (isset($_POST['sign_in_person'])) {
     Html::redirect($CFG_GLPI['root_doc'] . '/plugins/assetsign/front/sign.php?t=' . urlencode($inPersonToken));
 }
 
+// Issue #506 : signature du technicien de la fiche. Droit READ sur la fiche (verifie plus haut) ;
+// seul le technicien de la fiche peut signer, controle par TechnicianSignature::sign().
+if (isset($_POST['technician_sign'])) {
+    Session::checkRight(Assetsign::$rightname, READ);
+   try {
+       Session::addMessageAfterRedirect($controller->signAsTechnician($assetsign, $_POST));
+   } catch (\Throwable $e) {
+       Session::addMessageAfterRedirect($e->getMessage(), false, ERROR);
+   }
+    Html::back();
+}
+
+// Issue #506 : technicien indisponible. Droit UPDATE (meme controle que les autres modifications
+// de la fiche), revérifié sur la fiche par TechnicianSignature::canManage().
+if (isset($_POST['technician_reassign'])) {
+    Session::checkRight(Assetsign::$rightname, UPDATE);
+   try {
+       Session::addMessageAfterRedirect($controller->reassignTechnician($assetsign, $_POST));
+   } catch (\Throwable $e) {
+       Session::addMessageAfterRedirect($e->getMessage(), false, ERROR);
+   }
+    Html::back();
+}
+
+if (isset($_POST['technician_cancel'])) {
+    Session::checkRight(Assetsign::$rightname, UPDATE);
+   try {
+       Session::addMessageAfterRedirect($controller->cancelAwaitingTechnician($assetsign));
+   } catch (\Throwable $e) {
+       Session::addMessageAfterRedirect($e->getMessage(), false, ERROR);
+   }
+    Html::back();
+}
+
 if (isset($_POST['cancel_request'])) {
     Session::checkRight(Assetsign::$rightname, UPDATE);
    try {

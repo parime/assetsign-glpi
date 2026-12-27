@@ -41,7 +41,7 @@
   <li class="nav-item" role="presentation"><button class="nav-link text-body" data-bs-toggle="tab" data-bs-target="#tab-return" type="button" role="tab" data-assetsign-preview-type="1">{{ __('Restitution', 'assetsign') }}</button></li>
   <li class="nav-item" role="presentation"><button class="nav-link text-body" data-bs-toggle="tab" data-bs-target="#tab-complements" type="button" role="tab" data-assetsign-preview-type="0">{{ __('Compléments', 'assetsign') }}</button></li>
   <li class="nav-item" role="presentation"><button class="nav-link text-body" data-bs-toggle="tab" data-bs-target="#tab-delegation" type="button" role="tab" data-assetsign-preview-type="0">{{ __('Délégation de signature', 'assetsign') }}</button></li>
-  <li class="nav-item" role="presentation"><button class="nav-link text-body" data-bs-toggle="tab" data-bs-target="#tab-cosignature" type="button" role="tab" data-assetsign-preview-type="0">{{ __('Contre-signature', 'assetsign') }}</button></li>
+  <li class="nav-item" role="presentation"><button class="nav-link text-body" data-bs-toggle="tab" data-bs-target="#tab-cosignature" type="button" role="tab" data-assetsign-preview-type="0">{{ __('Signatures supplémentaires', 'assetsign') }}</button></li>
 </template>
 <template data-assetsign-config-pages="exit">
   <li class="nav-item" role="presentation"><button class="nav-link text-body" data-bs-toggle="tab" data-bs-target="#tab-don" type="button" role="tab" data-assetsign-preview-type="3">{{ __('Don', 'assetsign') }}</button></li>
@@ -1028,12 +1028,28 @@
 
         {# ---------------------------------------------------------------- Contre-signature (signatures multiples) #}
         <div class="tab-pane fade" id="tab-cosignature" role="tabpanel">
+          <h4>{{ __('Contre-signature', 'assetsign') }}</h4>
           <p class="text-muted">{{ __('Exige, en plus de la signature du bénéficiaire, celle de son responsable hiérarchique (renseigné dans sa fiche utilisateur) pour une Attribution. Le bénéficiaire signe d\'abord ; le document lui est ensuite transmis au responsable pour contre-signature avant d\'être considéré comme définitivement signé. Sans responsable renseigné pour le bénéficiaire, l\'attribution reste mono-signataire, comme aujourd\'hui.', 'assetsign') }}</p>
           <div class="mb-3 form-check">
             <input type="hidden" name="enable_co_signature" value="0">
             <input type="checkbox" name="enable_co_signature" value="1" class="form-check-input" id="enable_co_signature" {{ config.enable_co_signature|default(0) ? 'checked' : '' }}>
             <label class="form-check-label" for="enable_co_signature">{{ __('Exiger la contre-signature du responsable hiérarchique', 'assetsign') }}</label>
             <div class="form-text">{{ __('Limité aux Attributions (pas aux restitutions, dons, ventes, destructions, maintenances ou mouvements).', 'assetsign') }}</div>
+          </div>
+
+          {# Issue #506 : signature du technicien de la fiche, en plus de celle du bénéficiaire. #}
+          <h4 class="mt-4">{{ __('Signature du technicien', 'assetsign') }}</h4>
+          <p class="text-muted">{{ __('Le technicien de la fiche signe à son tour, depuis la fiche, une fois les autres signatures recueillies (sans lien ni e-mail). La fiche n\'est signée qu\'après sa signature ; le PDF porte alors chaque signature avec sa preuve.', 'assetsign') }}</p>
+          <div class="mb-3 form-check">
+            <input type="hidden" name="technician_signature_handover" value="0">
+            <input type="checkbox" name="technician_signature_handover" value="1" class="form-check-input" id="technician_signature_handover" {{ config.technician_signature_handover|default(0) ? 'checked' : '' }}>
+            <label class="form-check-label" for="technician_signature_handover">{{ __('Faire signer le technicien sur les fiches d\'attribution', 'assetsign') }}</label>
+          </div>
+          <div class="mb-3 form-check">
+            <input type="hidden" name="technician_signature_return" value="0">
+            <input type="checkbox" name="technician_signature_return" value="1" class="form-check-input" id="technician_signature_return" {{ config.technician_signature_return|default(0) ? 'checked' : '' }}>
+            <label class="form-check-label" for="technician_signature_return">{{ __('Faire signer le technicien sur les fiches de restitution', 'assetsign') }}</label>
+            <div class="form-text">{{ __('S\'applique aux fiches envoyées après l\'activation. Les fiches d\'un dossier de départ, signées depuis le dossier, ne sont pas concernées.', 'assetsign') }}</div>
           </div>
         </div>
 
