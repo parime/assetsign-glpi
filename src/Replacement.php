@@ -526,7 +526,7 @@ final class Replacement {
          'reason'      => self::getReasons()[(int) $row['reason']] ?? '',
          'state'       => (int) $row['old_states_id'] > 0 ? (string) \Dropdown::getDropdownName('glpi_states', (int) $row['old_states_id']) : '',
          'condition'   => (string) $row['old_condition'],
-         'carry'       => array_values(array_map(static fn (string $key): string => $labels[$key], self::carryOf($row))),
+         'carry'       => array_map(static fn (string $key): string => $labels[$key], self::carryOf($row)),
          'done'        => !empty($row['date_done']),
          'date_done'   => (string) ($row['date_done'] ?? ''),
       ];
