@@ -81,6 +81,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   fichiers présents sur main (la CI vérifie que chaque URL du XML répond).
   Les sept captures sont déclarées dans `assetsign.xml` à la place des anciennes.
 
+### Fixed
+
+- **Commentaires CSRF** : le hook `csrf_compliant`, ignoré par GLPI depuis la version 11.0, est
+  retiré de `setup.php` ; les commentaires de `front/config.php`, `front/configtransfer.php` et
+  `TROUBLESHOOTING.md` décrivent le contrôle central des deux versions (jeton sous GLPI 11, en-têtes
+  `Origin` et `Sec-Fetch-Site` sous GLPI 12). Aucun changement de comportement.
+
 ### Security
 
 - **Contrôles de sécurité communs v1.15.5** (parime/glpi-plugin-security#80) : le badge Weblate
