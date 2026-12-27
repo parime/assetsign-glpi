@@ -79,6 +79,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Les captures du README (fiche de remise, page de signature) et le PDF du guide sont mis à jour.
   Les nouvelles captures sont déclarées dans `assetsign.xml` par une seconde PR, une fois les
   fichiers présents sur main (la CI vérifie que chaque URL du XML répond).
+  Les sept captures sont déclarées dans `assetsign.xml` à la place des anciennes.
 
 ### Security
 
