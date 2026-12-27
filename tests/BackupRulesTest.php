@@ -80,9 +80,13 @@ final class BackupRulesTest extends TestCase
         $this->assertFalse(Backup::DOCUMENT_FILES_INCLUDED);
 
         $this->assertTrue(BackupRestore::isDocumentColumn('documents_id'));
-        $this->assertTrue(BackupRestore::isDocumentColumn('signed_documents_id'));
+        $this->assertTrue(BackupRestore::isDocumentColumn('logo_documents_id'));
+        $this->assertTrue(BackupRestore::isDocumentColumn('document_id'));
+        $this->assertTrue(BackupRestore::isDocumentColumn('document_id_signed'));
+        $this->assertTrue(BackupRestore::isDocumentColumn('document_id_paper_scan'));
         $this->assertFalse(BackupRestore::isDocumentColumn('documents_idx'));
         $this->assertFalse(BackupRestore::isDocumentColumn('nb_documents'));
+        $this->assertFalse(BackupRestore::isDocumentColumn('documentation_url'));
     }
 
     public function testPathAcceptsOnlyAFileNameOfTheDirectory(): void

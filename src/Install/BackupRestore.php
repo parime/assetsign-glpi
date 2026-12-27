@@ -222,9 +222,12 @@ final class BackupRestore
       }
    }
 
-    /** Colonne qui désigne un document GLPI (documents_id, signed_documents_id...). */
+    /**
+     * Colonne qui désigne un document GLPI : documents_id, logo_documents_id, document_id,
+     * document_id_signed (PDF signé d'une fiche), document_id_unsigned...
+     */
    public static function isDocumentColumn(string $column): bool {
-       return preg_match('/(^|_)documents_id$/', $column) === 1;
+       return preg_match('/(^|_)documents?_id(_|$)/', $column) === 1;
    }
 
     /**

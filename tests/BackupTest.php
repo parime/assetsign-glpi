@@ -440,6 +440,19 @@ final class BackupTest extends TestCase
     {
         global $DB;
 
+        $backup = new Backup(
+            'assetsign',
+            PLUGIN_ASSETSIGN_VERSION,
+            [self::TABLE],
+            [],
+            [],
+            $this->dir,
+            self::KEY,
+            [],
+            Backup::DOCUMENT_LINK_ITEMTYPE,
+        );
+        // Liens déjà présents sur l'instance de test : comptés à part.
+        $baseline = (new BackupRestore($backup))->plan($backup->create(Backup::REASON_MANUAL));
         $marker = 'contenu-du-pdf-' . bin2hex(random_bytes(4));
         $DB->insert(Document::getTable(), [
             'name'     => 'Fiche signée fictive.pdf',
@@ -460,17 +473,6 @@ final class BackupTest extends TestCase
         foreach ($links as $link) {
             $DB->insert(Document_Item::getTable(), $link + ['users_id' => 0]);
         }
-        $backup = new Backup(
-            'assetsign',
-            PLUGIN_ASSETSIGN_VERSION,
-            [self::TABLE],
-            [],
-            [],
-            $this->dir,
-            self::KEY,
-            [],
-            Backup::DOCUMENT_LINK_ITEMTYPE,
-        );
 
         try {
             $name = $backup->create(Backup::REASON_UNINSTALL);
@@ -483,9 +485,9 @@ final class BackupTest extends TestCase
             $this->assertStringNotContainsString('987656', $content);
 
             $plan = (new BackupRestore($backup))->plan($name);
-            $this->assertSame(2, $plan['document_links']);
-            $this->assertSame(2, $plan['documents']);
-            $this->assertSame(1, $plan['missing_documents']);
+            $this->assertSame($baseline['document_links'] + 2, $plan['document_links']);
+            $this->assertSame($baseline['documents'] + 2, $plan['documents']);
+            $this->assertSame($baseline['missing_documents'] + 1, $plan['missing_documents']);
 
             // Comme la désinstallation : liens des objets du plugin retirés, document gardé.
             $DB->delete(Document_Item::getTable(), ['items_id' => [987654, 987655]]);
