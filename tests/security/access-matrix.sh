@@ -56,11 +56,7 @@ for try in 1 2 3 4 5; do
   sleep 3
 done
 
-P=$BASE/plugins/assetsign/front
-# Issue #512 : à la première visite de la configuration dans une session, l'assistant de configuration
-# s'ouvre à la place de la page (302) tant qu'une étape reste à faire. Il est vu une fois d'abord,
-# comme le ferait un administrateur : la configuration s'affiche ensuite normalement.
-code "$P/setup.php" >/dev/null
+P=$BASE/plugins/assetsign/front; code "$P/setup.php" >/dev/null # #512 : assistant vu d'abord, sinon config.php l'ouvre à sa place (302)
 if [ "$ROLE" = limited ]; then
   SEE_B=non; NF=404; DENY=403; DENY_POST=403; NF_POST=404; DENY_W=403
 else
