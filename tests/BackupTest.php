@@ -597,7 +597,10 @@ final class BackupTest extends TestCase
             [],
             $this->dir,
             self::KEY,
-            Backup::NOT_SECRET_COLUMNS,
+            array_values(array_filter(
+                Backup::NOT_SECRET_COLUMNS,
+                static fn (string $column): bool => str_starts_with($column, $configs . '.'),
+            )),
         );
 
         try {

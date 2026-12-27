@@ -491,13 +491,11 @@ final class Backup
 
           return;
       }
-       $last = null;
+       // Au-dessous de tout identifiant : la première page part du début de la table.
+       $last = -1;
       do {
           $count = 0;
-          $criteria = ['FROM' => $table, 'ORDER' => 'id', 'LIMIT' => self::PAGE_SIZE];
-         if ($last !== null) {
-             $criteria['WHERE'] = ['id' => ['>', $last]];
-         }
+          $criteria = ['FROM' => $table, 'WHERE' => ['id' => ['>', $last]], 'ORDER' => 'id', 'LIMIT' => self::PAGE_SIZE];
          foreach ($DB->request($criteria) as $row) {
              $count++;
              $last = $row['id'];
