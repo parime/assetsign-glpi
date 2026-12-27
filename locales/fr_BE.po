@@ -9360,3 +9360,84 @@ msgstr "Annuler la fiche"
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Points de contrôle de maintenance"
+
+msgid "%1$d réponse(s) attendue(s) sur %2$d"
+msgstr "%1$d réponse(s) attendue(s) sur %2$d"
+
+msgid "%d matériel(s) à récupérer, aucun départ préparé"
+msgstr "%d matériel(s) à récupérer, aucun départ préparé"
+
+msgid "Apparaissent ici : les retours de prêt prévus, les liens de signature qui expirent, les dates limites des campagnes d'attestation ouvertes, les départs, les fins de compte d'une personne qui détient encore du matériel et les fins de garantie renseignées dans la gestion financière du matériel."
+msgstr "Apparaissent ici : les retours de prêt prévus, les liens de signature qui expirent, les dates limites des campagnes d'attestation ouvertes, les départs, les fins de compte d'une personne qui détient encore du matériel et les fins de garantie renseignées dans la gestion financière du matériel."
+
+msgid "Aucune échéance ce mois-ci"
+msgstr "Aucune échéance ce mois-ci"
+
+msgid "Aucune échéance ne correspond aux filtres"
+msgstr "Aucune échéance ne correspond aux filtres"
+
+msgid "Aujourd'hui"
+msgstr "Aujourd'hui"
+
+msgid "Changer de mois"
+msgstr "Changer de mois"
+
+msgid "Dossier de départ n° %d, restitution à signer"
+msgstr "Dossier de départ n° %d, restitution à signer"
+
+msgid "Détail des échéances du mois"
+msgstr "Détail des échéances du mois"
+
+msgid "Feuille n° %d en attente de signature"
+msgstr "Feuille n° %d en attente de signature"
+
+msgid "Filtrer"
+msgstr "Filtrer"
+
+msgid "Fin de campagne d'attestation"
+msgstr "Fin de campagne d'attestation"
+
+msgid "Fin de compte, matériel à récupérer"
+msgstr "Fin de compte, matériel à récupérer"
+
+msgid "Le mois compte d'autres échéances : élargissez les filtres pour les voir."
+msgstr "Le mois compte d'autres échéances : élargissez les filtres pour les voir."
+
+msgid "Les échéances du mois au même endroit : retours de prêt, liens de signature qui expirent, fins de campagne d'attestation, départs, fins de compte avec du matériel à récupérer et fins de garantie."
+msgstr "Les échéances du mois au même endroit : retours de prêt, liens de signature qui expirent, fins de campagne d'attestation, départs, fins de compte avec du matériel à récupérer et fins de garantie."
+
+msgid "Lien de signature qui expire"
+msgstr "Lien de signature qui expire"
+
+msgid "Mois en cours"
+msgstr "Mois en cours"
+
+msgid "Mois précédent"
+msgstr "Mois précédent"
+
+msgid "Mois suivant"
+msgstr "Mois suivant"
+
+msgid "Parcourez les mois, filtrez par entité, par technicien ou par type, puis ouvrez chaque fiche pour agir. Rien n'est modifié depuis cette page."
+msgstr "Parcourez les mois, filtrez par entité, par technicien ou par type, puis ouvrez chaque fiche pour agir. Rien n'est modifié depuis cette page."
+
+msgid "Retour de prêt"
+msgstr "Retour de prêt"
+
+msgid "Réinitialiser"
+msgstr "Réinitialiser"
+
+msgid "Tous les techniciens"
+msgstr "Tous les techniciens"
+
+msgid "Toutes mes entités"
+msgstr "Toutes mes entités"
+
+msgid "Types d'échéance (aucun coché : tous)"
+msgstr "Types d'échéance (aucun coché : tous)"
+
+msgid "Échéance"
+msgstr "Échéance"
+
+msgid "Échéances"
+msgstr "Échéances"

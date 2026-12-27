@@ -9341,3 +9341,84 @@ msgstr "Cancelar la ficha"
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Puntos de control de mantenimiento"
+
+msgid "%1$d réponse(s) attendue(s) sur %2$d"
+msgstr "%1$d respuesta(s) pendiente(s) de %2$d"
+
+msgid "%d matériel(s) à récupérer, aucun départ préparé"
+msgstr "%d equipo(s) por recuperar, ninguna salida preparada"
+
+msgid "Apparaissent ici : les retours de prêt prévus, les liens de signature qui expirent, les dates limites des campagnes d'attestation ouvertes, les départs, les fins de compte d'une personne qui détient encore du matériel et les fins de garantie renseignées dans la gestion financière du matériel."
+msgstr "Aparecen aquí: las devoluciones de préstamo previstas, los enlaces de firma que caducan, las fechas límite de las campañas de certificación abiertas, las salidas, los fines de cuenta de una persona que aún tiene equipos y los fines de garantía indicados en la información financiera del equipo."
+
+msgid "Aucune échéance ce mois-ci"
+msgstr "Ningún vencimiento este mes"
+
+msgid "Aucune échéance ne correspond aux filtres"
+msgstr "Ningún vencimiento coincide con los filtros"
+
+msgid "Changer de mois"
+msgstr "Cambiar de mes"
+
+msgid "Dossier de départ n° %d, restitution à signer"
+msgstr "Expediente de salida n.º %d, devolución por firmar"
+
+msgid "Détail des échéances du mois"
+msgstr "Detalle de los vencimientos del mes"
+
+msgid "Feuille n° %d en attente de signature"
+msgstr "Ficha n.º %d pendiente de firma"
+
+msgid "Filtrer"
+msgstr "Filtrar"
+
+msgid "Fin de campagne d'attestation"
+msgstr "Fin de campaña de certificación"
+
+msgid "Fin de compte, matériel à récupérer"
+msgstr "Fin de cuenta, equipo por recuperar"
+
+msgid "Le mois compte d'autres échéances : élargissez les filtres pour les voir."
+msgstr "El mes tiene otros vencimientos: amplíe los filtros para verlos."
+
+msgid "Les échéances du mois au même endroit : retours de prêt, liens de signature qui expirent, fins de campagne d'attestation, départs, fins de compte avec du matériel à récupérer et fins de garantie."
+msgstr "Los vencimientos del mes en un mismo lugar: devoluciones de préstamo, enlaces de firma que caducan, fines de campaña de certificación, salidas, fines de cuenta con equipos por recuperar y fines de garantía."
+
+msgid "Lien de signature qui expire"
+msgstr "Enlace de firma que caduca"
+
+msgid "Mois en cours"
+msgstr "Mes actual"
+
+msgid "Mois précédent"
+msgstr "Mes anterior"
+
+msgid "Mois suivant"
+msgstr "Mes siguiente"
+
+msgid "Parcourez les mois, filtrez par entité, par technicien ou par type, puis ouvrez chaque fiche pour agir. Rien n'est modifié depuis cette page."
+msgstr "Recorra los meses, filtre por entidad, técnico o tipo y luego abra cada ficha para actuar. Desde esta página no se modifica nada."
+
+msgid "Retour de prêt"
+msgstr "Devolución de préstamo"
+
+msgid "Réinitialiser"
+msgstr "Restablecer"
+
+msgid "Tous les techniciens"
+msgstr "Todos los técnicos"
+
+msgid "Toutes mes entités"
+msgstr "Todas mis entidades"
+
+msgid "Types d'échéance (aucun coché : tous)"
+msgstr "Tipos de vencimiento (ninguno marcado: todos)"
+
+msgid "Échéance"
+msgstr "Vencimiento"
+
+msgid "Échéances"
+msgstr "Vencimientos"
+
+msgid "Aujourd'hui"
+msgstr "Hoy"
