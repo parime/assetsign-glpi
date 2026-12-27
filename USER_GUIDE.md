@@ -31,6 +31,8 @@ En tête de chaque page, un encadré **« À quoi sert cette page ? »** rappell
 
 **Tous les réglages** se font depuis la page du plugin : **Configuration > Plugins**, clic sur **AssetSign**. Un sélecteur en haut de la page choisit l'entité réglée ; l'onglet AssetSign de la fiche d'une entité mène à cette même page. Les listes (gabarits, accessoires, kits, points de contrôle) sont des intitulés de GLPI : **Configuration > Intitulés**.
 
+**Assistant de configuration** : à la première visite de la page du plugin par un administrateur, tant qu'un réglage indispensable manque, un assistant s'ouvre à la place de la page. Il liste les étapes (types de matériel, déclencheurs, modèles de fiche, nom et logo, signatures supplémentaires, charte informatique, notifications et envoi d'e-mails de GLPI, droits des profils) avec leur état, calculé à chaque affichage : **Fait** (vert), **À faire** (orange), **Facultatif** (gris). Chaque étape explique le réglage, donne le chemin du menu et un bouton **Ouvrir le réglage** ; la page de configuration affiche alors **Retour à l'assistant de configuration**. L'assistant ne modifie aucun réglage lui-même. **Passer** écarte une étape, **Passer l'assistant** et **Terminer** l'empêchent de se rouvrir seul ; l'encadré sous « Version du plugin » y ramène à tout moment.
+
 ### Aperçu
 
 **Le paramétrage, organisé par onglet, avec aperçu du PDF en direct** (avant même d'enregistrer) : voir [INSTALLATION.md](INSTALLATION.md#3-configurer) pour le détail des réglages :
@@ -376,6 +378,8 @@ Each tab only appears if your profile has the matching right (for instance, a pr
 At the top of each page, a **"What is this page for?"** box recalls its purpose and what is expected from you; the "My equipment and documents" page has its own. Clicking its title folds it, and the browser remembers it for that page.
 
 **All settings** are made from the plugin's page: **Setup > Plugins**, click **AssetSign**. A selector at the top of the page picks the entity being configured; the AssetSign tab of an entity record leads to this same page. Lists (templates, accessories, kits, checklist items) are GLPI dropdowns: **Setup > Dropdowns**.
+
+**Setup assistant**: the first time an administrator opens the plugin's page, while an essential setting is missing, an assistant opens instead of the page. It lists the steps (item types, triggers, form templates, name and logo, additional signatures, IT charter, GLPI notifications and email sending, profile rights) with their status, computed at each display: **Done** (green), **To do** (orange), **Optional** (grey). Each step explains the setting, gives the menu path and an **Open the setting** button; the settings page then shows **Back to the setup assistant**. The assistant never changes a setting itself. **Skip** sets a step aside, **Skip the assistant** and **Finish** stop it from opening on its own; the box under "Plugin version" brings it back at any time.
 
 ### Screenshots
 

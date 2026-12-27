@@ -9664,3 +9664,137 @@ msgstr ""
 #: src/TechnicianSignature.php:273
 msgid "Fiche annulée alors qu'elle attendait la signature du technicien"
 msgstr ""
+
+#, php-format
+msgid "%1$d étape(s) faite(s) sur %2$d"
+msgstr ""
+
+msgid "Activer les notifications et l'envoi d'e-mails de GLPI"
+msgstr ""
+
+msgid "Administration > Profils > (profil) > AssetSign"
+msgstr ""
+
+msgid "Ajouter la charte informatique"
+msgstr ""
+
+#, php-format
+msgid "Assistant de configuration : %1$d étape(s) à faire"
+msgstr ""
+
+msgid "Assistant de configuration : rien d'indispensable à faire"
+msgstr ""
+
+msgid "Assistant de configuration terminé"
+msgstr ""
+
+msgid "Assistant de configuration"
+msgstr ""
+
+msgid "Assistant terminé"
+msgstr ""
+
+msgid "Aucune étape à afficher avec votre profil."
+msgstr ""
+
+msgid "Choisir ce qui déclenche une fiche"
+msgstr ""
+
+msgid "Choisir les types de matériel suivis"
+msgstr ""
+
+msgid "Choisir qui signe en plus de l'utilisateur"
+msgstr ""
+
+msgid "Configuration > Notifications"
+msgstr ""
+
+msgid "Configuration > Plugins > AssetSign"
+msgstr ""
+
+msgid "Donner les droits aux profils"
+msgstr ""
+
+msgid "Délégation de signature, contre-signature d'un responsable et signature du technicien. Facultatif : sans ces options, seul l'utilisateur qui reçoit ou rend le matériel signe."
+msgstr ""
+
+msgid "Facultatif"
+msgstr ""
+
+msgid "Fait"
+msgstr ""
+
+msgid "Guide les premiers réglages d'AssetSign, une étape à la fois, pour qu'une première fiche puisse partir."
+msgstr ""
+
+msgid "L'assistant ne s'ouvrira plus seul ; un bouton de la page de configuration y ramène."
+msgstr ""
+
+msgid "La charte informatique peut être signée avec la fiche ou par campagne. Facultatif tant que la campagne de signature est désactivée ; à faire si elle est activée sans charte active."
+msgstr ""
+
+msgid "Le lien de signature et les relances partent par les notifications de GLPI. Activez les notifications et le suivi par e-mail, réglez le serveur d'envoi (SMTP), puis envoyez un e-mail de test."
+msgstr ""
+
+msgid "Le modèle donne le texte de la fiche d'attribution et de la fiche de restitution. Des modèles sont livrés : relisez-les et adaptez-les à votre organisation avant le premier envoi."
+msgstr ""
+
+msgid "Le nom de la société et le logo s'impriment en tête des fiches signées. Facultatif : sans eux, la fiche reste valable."
+msgstr ""
+
+msgid "Mettre le nom et le logo de l'organisation"
+msgstr ""
+
+msgid "Ne plus passer"
+msgstr ""
+
+msgid "Ouvrez chaque étape « À faire », faites le réglage, puis revenez ici. Passez ce qui ne vous concerne pas, puis terminez. L'assistant ne modifie aucun réglage lui-même."
+msgstr ""
+
+msgid "Ouvrir l'assistant de configuration"
+msgstr ""
+
+msgid "Ouvrir le réglage"
+msgstr ""
+
+msgid "Passer l'assistant"
+msgstr ""
+
+msgid "Passer"
+msgstr ""
+
+msgid "Passée"
+msgstr ""
+
+msgid "Plus rien d'indispensable à régler : une première fiche peut partir. Vous pouvez terminer l'assistant."
+msgstr ""
+
+msgid "Relire les modèles de fiche"
+msgstr ""
+
+msgid "Retour aux réglages"
+msgstr ""
+
+msgid "Retour à l'assistant de configuration"
+msgstr ""
+
+msgid "Rouvrir l'assistant"
+msgstr ""
+
+msgid "Seuls les types de matériel cochés déclenchent une fiche à signer (ordinateurs, écrans, téléphones...). Sans choix enregistré, les ordinateurs, écrans, périphériques et téléphones sont suivis."
+msgstr ""
+
+msgid "Terminer"
+msgstr ""
+
+msgid "Une fiche part quand un matériel est affecté à un utilisateur, quand il est rendu, ou quand son état change. Sans aucun déclencheur, aucune fiche ne part seule : il faut alors la créer à la main."
+msgstr ""
+
+msgid "À faire"
+msgstr ""
+
+msgid "À l'installation, seuls les profils Admin et Technician reçoivent le droit de créer des fiches. Ouvrez l'onglet AssetSign de chaque profil qui remet du matériel."
+msgstr ""
+
+msgid "Action inconnue."
+msgstr ""

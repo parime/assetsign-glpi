@@ -9,6 +9,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Assistant de première configuration** (#512), composant commun de la charte
+  (parime/glpi-plugin-template#37). Configuration > Plugins > AssetSign : à la première visite d'un
+  administrateur, tant qu'une étape reste à faire, l'assistant s'ouvre à la place de la page (une
+  fois par session). Huit étapes pour l'entité réglée : types de matériel, déclencheurs, modèles de
+  fiche, nom et logo, signatures supplémentaires, charte informatique, notifications et envoi
+  d'e-mails de GLPI, droits des profils. L'état de chacune (Fait, À faire, Facultatif) est calculé à
+  chaque affichage à partir de la configuration réelle, avec un badge de couleur et une icône, le
+  chemin du menu et un bouton vers l'onglet concerné ; la page de configuration propose alors le
+  retour à l'assistant. « Passer » écarte une étape ; « Passer l'assistant » et « Terminer »
+  l'empêchent de se rouvrir seul ; un encadré sous « Version du plugin » y ramène. L'assistant ne
+  modifie aucun réglage ; son propre état est retiré à la désinstallation. Un lien vers une page
+  d'une rubrique de la configuration (#tab-delegation...) ouvre désormais la bonne page.
+
 - **Matériel à récupérer : délai d'alerte réglable par entité** (#507). Configuration, onglet
   Restitution : « Délai d'alerte avant la date de fin (jours) », de 1 à 365, 30 par défaut, hérité
   des entités parentes comme les autres réglages. La page l'utilise par défaut ; les choix 7, 15,
