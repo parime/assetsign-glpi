@@ -9311,3 +9311,179 @@ msgstr ""
 
 msgid "Annuler la fiche"
 msgstr "Cancelar a ficha"
+
+msgid "Garantie"
+msgstr "Garantia"
+
+msgid "Renouvellement"
+msgstr "Renovação"
+
+msgid "Autre"
+msgstr "Outro"
+
+msgid "Groupe"
+msgstr "Grupo"
+
+msgid "Contact (usager et numéro)"
+msgstr "Contato (usuário e número)"
+
+msgid "Contrats"
+msgstr "Contratos"
+
+msgid "Documents"
+msgstr "Documentos"
+
+msgid "Une fiche de ce matériel attend déjà une signature : terminez-la ou annulez-la d'abord."
+msgstr "Uma ficha deste equipamento já aguarda assinatura: conclua-a ou cancele-a primeiro."
+
+msgid "Choisissez un autre matériel que celui à remplacer."
+msgstr "Escolha um equipamento diferente do que será substituído."
+
+msgid "Ce type de matériel ne peut pas être attribué à une personne."
+msgstr "Este tipo de equipamento não pode ser atribuído a uma pessoa."
+
+msgid "Ce matériel est déjà attribué à quelqu'un."
+msgstr "Este equipamento já está atribuído a alguém."
+
+#, php-format
+msgid "Remplace %1$s « %2$s »"
+msgstr "Substitui %1$s \"%2$s\""
+
+#, php-format
+msgid "Remplacement demandé : %1$s « %2$s » remplacé par %3$s « %4$s », fiche n° %5$s à signer"
+msgstr "Substituição solicitada: %1$s \"%2$s\" substituído por %3$s \"%4$s\", ficha n.º %5$s a assinar"
+
+#, php-format
+msgid "Remplacé par %1$s « %2$s » (%3$s)"
+msgstr "Substituído por %1$s \"%2$s\" (%3$s)"
+
+#, php-format
+msgid "Remplacement n° %1$s signé : %2$s « %3$s » attribué, %4$s « %5$s » restitué"
+msgstr "Substituição n.º %1$s assinada: %2$s \"%3$s\" atribuído, %4$s \"%5$s\" devolvido"
+
+msgid "Remplacement"
+msgstr "Substituição"
+
+msgid "Remplacer ce matériel par un autre pour la même personne : une seule fiche signée, rattachements reportés au choix."
+msgstr "Substituir este equipamento por outro para a mesma pessoa: uma única ficha assinada, vínculos transferidos à escolha."
+
+#, php-format
+msgid "Fiche de remplacement n° %s envoyée pour signature. Le nouveau matériel sera attribué et l'ancien restitué à la signature."
+msgstr "Ficha de substituição n.º %s enviada para assinatura. O novo equipamento será atribuído e o antigo devolvido na assinatura."
+
+msgid "Retour"
+msgstr "Voltar"
+
+msgid "Remplacer le matériel d'une personne (panne, garantie, renouvellement) en une seule fiche : elle restitue l'ancien et reçoit le nouveau avec une seule signature."
+msgstr "Substituir o equipamento de uma pessoa (falha, garantia, renovação) em uma única ficha: ela devolve o antigo e recebe o novo com uma única assinatura."
+
+msgid "Choisissez le nouveau matériel, le motif et ce qui doit suivre sur le nouveau matériel. Rien ne change dans GLPI avant la signature."
+msgstr "Escolha o novo equipamento, o motivo e o que deve passar para o novo equipamento. Nada muda no GLPI antes da assinatura."
+
+msgid "Matériel à remplacer"
+msgstr "Equipamento a substituir"
+
+msgid "1. Choisir le nouveau matériel"
+msgstr "1. Escolher o novo equipamento"
+
+msgid "Seul le matériel libre (sans utilisateur) de vos entités est proposé."
+msgstr "Apenas os equipamentos livres (sem usuário) das suas entidades são propostos."
+
+msgid "Aucun matériel libre trouvé."
+msgstr "Nenhum equipamento livre encontrado."
+
+msgid "Changez le type ou la recherche, ou libérez d'abord le matériel voulu."
+msgstr "Altere o tipo ou a pesquisa, ou libere primeiro o equipamento desejado."
+
+msgid "Nouveau matériel"
+msgstr "Novo equipamento"
+
+msgid "2. Préparer la fiche de remplacement"
+msgstr "2. Preparar a ficha de substituição"
+
+msgid "Statut de l'ancien matériel à la signature"
+msgstr "Status do equipamento antigo na assinatura"
+
+msgid "Par exemple en stock, en réparation ou à réformer. Laissé vide, le statut ne change pas."
+msgstr "Por exemplo em estoque, em reparo ou a descartar. Deixado vazio, o status não muda."
+
+msgid "État constaté de l'ancien matériel"
+msgstr "Estado constatado do equipamento antigo"
+
+msgid "Par exemple : écran fissuré, chargeur rendu"
+msgstr "Por exemplo: tela trincada, carregador devolvido"
+
+msgid "Reporter sur le nouveau matériel"
+msgstr "Transferir para o novo equipamento"
+
+msgid "Cochez ce qui doit suivre sur le nouveau matériel : rien n'est reporté sans être coché. Le report est fait à la signature."
+msgstr "Marque o que deve passar para o novo equipamento: nada é transferido sem ser marcado. A transferência é feita na assinatura."
+
+msgid "Rattachement"
+msgstr "Vínculo"
+
+msgid "Ancien matériel"
+msgstr "Equipamento antigo"
+
+msgid "Nouveau matériel aujourd'hui"
+msgstr "Novo equipamento hoje"
+
+#, php-format
+msgid "Toujours : le nouveau matériel est remis à %s"
+msgstr "Sempre: o novo equipamento é entregue a %s"
+
+msgid "Les contrats et documents sont ajoutés au nouveau matériel sans être retirés de l'ancien ; les fiches AssetSign de l'ancien matériel ne sont pas reportées."
+msgstr "Contratos e documentos são adicionados ao novo equipamento sem serem retirados do antigo; as fichas AssetSign do equipamento antigo não são transferidas."
+
+#, php-format
+msgid "%s recevra une seule fiche à signer : la restitution de l'ancien matériel et la remise du nouveau."
+msgstr "%s receberá uma única ficha para assinar: a devolução do equipamento antigo e a entrega do novo."
+
+msgid "Préparer la fiche de remplacement"
+msgstr "Preparar a ficha de substituição"
+
+msgid "Fait : nouveau matériel attribué, ancien restitué"
+msgstr "Feito: novo equipamento atribuído, antigo devolvido"
+
+msgid "Appliqué à la signature"
+msgstr "Aplicado na assinatura"
+
+msgid "Cette fiche remet le nouveau matériel et reprend l'ancien en une seule signature. Rien ne change dans GLPI avant la signature."
+msgstr "Esta ficha entrega o novo equipamento e recolhe o antigo com uma única assinatura. Nada muda no GLPI antes da assinatura."
+
+msgid "Matériel remplacé"
+msgstr "Equipamento substituído"
+
+msgid "Statut de l'ancien matériel"
+msgstr "Status do equipamento antigo"
+
+msgid "Inchangé"
+msgstr "Inalterado"
+
+msgid "Reports vers le nouveau matériel"
+msgstr "Transferências para o novo equipamento"
+
+msgid "Aucun"
+msgstr "Nenhum"
+
+msgid "Matériel restitué (remplacement)"
+msgstr "Equipamento devolvido (substituição)"
+
+msgid "Reporté sur le nouveau matériel"
+msgstr "Transferido para o novo equipamento"
+
+msgid "En signant, le bénéficiaire reçoit le matériel décrit ci-dessus et restitue le matériel remplacé."
+msgstr "Ao assinar, o beneficiário recebe o equipamento descrito acima e devolve o equipamento substituído."
+
+#, php-format
+msgid "%s signera une seule fiche : la restitution de ce matériel et la remise du nouveau."
+msgstr "%s assinará uma única ficha: a devolução deste equipamento e a entrega do novo."
+
+msgid "Choisir le nouveau matériel"
+msgstr "Escolher o novo equipamento"
+
+msgid "Remplacer ce matériel par un autre (une seule fiche signée)"
+msgstr "Substituir este equipamento por outro (uma única ficha assinada)"
+
+msgid "Remplacer"
+msgstr "Substituir"

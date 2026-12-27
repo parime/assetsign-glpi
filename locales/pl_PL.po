@@ -9316,3 +9316,179 @@ msgstr "Anulować tę kartę? Zebrane już podpisy pozostają w historii."
 
 msgid "Annuler la fiche"
 msgstr "Anuluj kartę"
+
+msgid "Garantie"
+msgstr "Gwarancja"
+
+msgid "Renouvellement"
+msgstr "Odnowienie"
+
+msgid "Autre"
+msgstr "Inne"
+
+msgid "Groupe"
+msgstr "Grupa"
+
+msgid "Contact (usager et numéro)"
+msgstr "Kontakt (użytkownik i numer)"
+
+msgid "Contrats"
+msgstr "Umowy"
+
+msgid "Documents"
+msgstr "Dokumenty"
+
+msgid "Une fiche de ce matériel attend déjà une signature : terminez-la ou annulez-la d'abord."
+msgstr "Karta tego sprzętu już czeka na podpis: najpierw ją zakończ lub anuluj."
+
+msgid "Choisissez un autre matériel que celui à remplacer."
+msgstr "Wybierz inny sprzęt niż ten, który jest zastępowany."
+
+msgid "Ce type de matériel ne peut pas être attribué à une personne."
+msgstr "Tego typu sprzętu nie można przypisać osobie."
+
+msgid "Ce matériel est déjà attribué à quelqu'un."
+msgstr "Ten sprzęt jest już komuś przypisany."
+
+#, php-format
+msgid "Remplace %1$s « %2$s »"
+msgstr "Zastępuje %1$s „%2$s”"
+
+#, php-format
+msgid "Remplacement demandé : %1$s « %2$s » remplacé par %3$s « %4$s », fiche n° %5$s à signer"
+msgstr "Zlecono wymianę: %1$s „%2$s” zastąpiony przez %3$s „%4$s”, karta nr %5$s do podpisu"
+
+#, php-format
+msgid "Remplacé par %1$s « %2$s » (%3$s)"
+msgstr "Zastąpiony przez %1$s „%2$s” (%3$s)"
+
+#, php-format
+msgid "Remplacement n° %1$s signé : %2$s « %3$s » attribué, %4$s « %5$s » restitué"
+msgstr "Wymiana nr %1$s podpisana: %2$s „%3$s” przypisany, %4$s „%5$s” zwrócony"
+
+msgid "Remplacement"
+msgstr "Wymiana"
+
+msgid "Remplacer ce matériel par un autre pour la même personne : une seule fiche signée, rattachements reportés au choix."
+msgstr "Zastąp ten sprzęt innym dla tej samej osoby: jedna podpisana karta, powiązania przenoszone według wyboru."
+
+#, php-format
+msgid "Fiche de remplacement n° %s envoyée pour signature. Le nouveau matériel sera attribué et l'ancien restitué à la signature."
+msgstr "Karta wymiany nr %s wysłana do podpisu. Nowy sprzęt zostanie przypisany, a stary zwrócony po podpisaniu."
+
+msgid "Retour"
+msgstr "Wstecz"
+
+msgid "Remplacer le matériel d'une personne (panne, garantie, renouvellement) en une seule fiche : elle restitue l'ancien et reçoit le nouveau avec une seule signature."
+msgstr "Wymień sprzęt osoby (awaria, gwarancja, odnowienie) na jednej karcie: zwraca stary i odbiera nowy jednym podpisem."
+
+msgid "Choisissez le nouveau matériel, le motif et ce qui doit suivre sur le nouveau matériel. Rien ne change dans GLPI avant la signature."
+msgstr "Wybierz nowy sprzęt, powód i to, co ma przejść na nowy sprzęt. Przed podpisaniem nic się nie zmienia w GLPI."
+
+msgid "Matériel à remplacer"
+msgstr "Sprzęt do wymiany"
+
+msgid "1. Choisir le nouveau matériel"
+msgstr "1. Wybierz nowy sprzęt"
+
+msgid "Seul le matériel libre (sans utilisateur) de vos entités est proposé."
+msgstr "Proponowany jest tylko wolny sprzęt (bez użytkownika) z Twoich jednostek."
+
+msgid "Aucun matériel libre trouvé."
+msgstr "Nie znaleziono wolnego sprzętu."
+
+msgid "Changez le type ou la recherche, ou libérez d'abord le matériel voulu."
+msgstr "Zmień typ lub wyszukiwanie albo najpierw zwolnij wybrany sprzęt."
+
+msgid "Nouveau matériel"
+msgstr "Nowy sprzęt"
+
+msgid "2. Préparer la fiche de remplacement"
+msgstr "2. Przygotuj kartę wymiany"
+
+msgid "Statut de l'ancien matériel à la signature"
+msgstr "Status starego sprzętu po podpisaniu"
+
+msgid "Par exemple en stock, en réparation ou à réformer. Laissé vide, le statut ne change pas."
+msgstr "Na przykład w magazynie, w naprawie lub do wycofania. Pozostawione puste, status się nie zmienia."
+
+msgid "État constaté de l'ancien matériel"
+msgstr "Stwierdzony stan starego sprzętu"
+
+msgid "Par exemple : écran fissuré, chargeur rendu"
+msgstr "Na przykład: pęknięty ekran, ładowarka zwrócona"
+
+msgid "Reporter sur le nouveau matériel"
+msgstr "Przenieś na nowy sprzęt"
+
+msgid "Cochez ce qui doit suivre sur le nouveau matériel : rien n'est reporté sans être coché. Le report est fait à la signature."
+msgstr "Zaznacz, co ma przejść na nowy sprzęt: nic nie jest przenoszone bez zaznaczenia. Przeniesienie następuje po podpisaniu."
+
+msgid "Rattachement"
+msgstr "Powiązanie"
+
+msgid "Ancien matériel"
+msgstr "Stary sprzęt"
+
+msgid "Nouveau matériel aujourd'hui"
+msgstr "Nowy sprzęt obecnie"
+
+#, php-format
+msgid "Toujours : le nouveau matériel est remis à %s"
+msgstr "Zawsze: nowy sprzęt jest przekazywany %s"
+
+msgid "Les contrats et documents sont ajoutés au nouveau matériel sans être retirés de l'ancien ; les fiches AssetSign de l'ancien matériel ne sont pas reportées."
+msgstr "Umowy i dokumenty są dodawane do nowego sprzętu bez usuwania ze starego; karty AssetSign starego sprzętu nie są przenoszone."
+
+#, php-format
+msgid "%s recevra une seule fiche à signer : la restitution de l'ancien matériel et la remise du nouveau."
+msgstr "%s otrzyma jedną kartę do podpisu: zwrot starego sprzętu i przekazanie nowego."
+
+msgid "Préparer la fiche de remplacement"
+msgstr "Przygotuj kartę wymiany"
+
+msgid "Fait : nouveau matériel attribué, ancien restitué"
+msgstr "Gotowe: nowy sprzęt przypisany, stary zwrócony"
+
+msgid "Appliqué à la signature"
+msgstr "Stosowane po podpisaniu"
+
+msgid "Cette fiche remet le nouveau matériel et reprend l'ancien en une seule signature. Rien ne change dans GLPI avant la signature."
+msgstr "Ta karta przekazuje nowy sprzęt i odbiera stary jednym podpisem. Przed podpisaniem nic się nie zmienia w GLPI."
+
+msgid "Matériel remplacé"
+msgstr "Wymieniony sprzęt"
+
+msgid "Statut de l'ancien matériel"
+msgstr "Status starego sprzętu"
+
+msgid "Inchangé"
+msgstr "Bez zmian"
+
+msgid "Reports vers le nouveau matériel"
+msgstr "Przeniesienia na nowy sprzęt"
+
+msgid "Aucun"
+msgstr "Brak"
+
+msgid "Matériel restitué (remplacement)"
+msgstr "Zwrócony sprzęt (wymiana)"
+
+msgid "Reporté sur le nouveau matériel"
+msgstr "Przeniesione na nowy sprzęt"
+
+msgid "En signant, le bénéficiaire reçoit le matériel décrit ci-dessus et restitue le matériel remplacé."
+msgstr "Podpisując, odbiorca otrzymuje opisany powyżej sprzęt i zwraca sprzęt wymieniony."
+
+#, php-format
+msgid "%s signera une seule fiche : la restitution de ce matériel et la remise du nouveau."
+msgstr "%s podpisze jedną kartę: zwrot tego sprzętu i przekazanie nowego."
+
+msgid "Choisir le nouveau matériel"
+msgstr "Wybierz nowy sprzęt"
+
+msgid "Remplacer ce matériel par un autre (une seule fiche signée)"
+msgstr "Zastąp ten sprzęt innym (jedna podpisana karta)"
+
+msgid "Remplacer"
+msgstr "Wymień"
