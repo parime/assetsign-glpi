@@ -29,6 +29,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   réservée aux profils qui lisent les attributions et les utilisateurs. Deux cartes pour le tableau
   de bord de GLPI (« Personnes dont le matériel est à récupérer », « Matériels à récupérer »)
   mènent à la page.
+- **Signature du technicien sur les fiches d'attribution et de restitution** (#506, en option) :
+  deux réglages par entité, désactivés par défaut et hérités comme les autres (Configuration >
+  AssetSign, onglet « Signatures supplémentaires ») : « Faire signer le technicien sur les fiches
+  d'attribution » et « … de restitution ». Une fois le bénéficiaire (et le responsable qui
+  contresigne, s'il y en a un) signé, la fiche passe à « Signé par le bénéficiaire, en attente du
+  technicien » ; le technicien de la fiche la signe ensuite depuis la fiche, déjà connecté, avec le
+  pavé de signature des fiches de maintenance (sans lien ni e-mail). Elle ne devient « Signée »
+  qu'après sa signature : notification « signée », ticket lié, désaffectation d'une restitution et
+  passation attendent cette étape, et la fiche n'est ni relancée ni expirée entre-temps. Le PDF
+  final porte toutes les signatures, le titre GLPI du technicien sous la sienne, et un tableau des
+  preuves (signataire, adresse IP, horodatage, empreinte SHA-256 de chaque document signé) ; il est
+  contrôlé par le contrôle d'intégrité des preuves. Seul le technicien de la fiche peut signer,
+  contrôlé côté serveur. L'exigence est figée à l'envoi de la fiche : les fiches déjà envoyées, et
+  celles d'un dossier de départ, ne changent pas. Technicien indisponible : qui peut déjà modifier
+  la fiche peut la réattribuer à un autre technicien (compte actif ayant accès à l'entité de la
+  fiche) ou l'annuler, les deux actions étant tracées dans l'historique GLPI. Les fiches qui
+  attendent un technicien apparaissent dans son bandeau et sa page « Mes documents à signer ». Une fiche sans
+  technicien renseigné reste à une seule signature. Réglages désactivés : rien ne change.
 
 ### Changed
 

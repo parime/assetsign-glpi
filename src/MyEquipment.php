@@ -41,7 +41,7 @@ final class MyEquipment
    public const PROBLEM_THEFT     = 'theft';
 
    /** Statuts d'une feuille dont le PDF signé (ou le scan signé sur papier, #276) peut être consulté. */
-   private const SIGNED_STATUSES = [Assetsign::STATUS_SIGNED, Assetsign::STATUS_AWAITING_COSIGNATURE, Assetsign::STATUS_SIGNED_ON_PAPER];
+   private const SIGNED_STATUSES = [Assetsign::STATUS_SIGNED, Assetsign::STATUS_AWAITING_COSIGNATURE, Assetsign::STATUS_SIGNED_ON_PAPER, Assetsign::STATUS_AWAITING_TECHNICIAN];
 
    /**
     * @return array<string, string>
@@ -143,7 +143,7 @@ final class MyEquipment
       $document = new Document();
       $documentId = (int) $sheet->fields['status'] === Assetsign::STATUS_SIGNED_ON_PAPER
          ? (int) $sheet->fields['document_id_paper_scan']
-         : (int) $sheet->fields['document_id_signed'];
+         : TechnicianSignature::signedDocumentId($sheet->fields);
 
       return $documentId > 0 && $document->getFromDB($documentId) ? $document : null;
    }

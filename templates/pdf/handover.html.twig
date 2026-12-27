@@ -263,6 +263,39 @@
 </div>
 {% endif %}
 
+{% if technician is defined and technician %}
+{# Issue #506 : signature du technicien de la fiche, toujours la derniere : uniquement presente sur
+   le PDF final produit par SignatureStamper::applyTechnicianSignature(), avec le tableau des
+   preuves de chaque signature (signataire, adresse IP, horodatage, empreinte SHA-256). #}
+<div class="signature-zone">
+    <p>{{ __('Signé électroniquement par le technicien le %1$s à %2$s', 'assetsign')|format(technician.signed_at|date('d/m/Y'), technician.signed_at|date('H:i')) }}</p>
+    <img src="{{ technician.signature_image }}" class="signature-img">
+    <p class="signer-title">{{ technician.signer_title|default('') ?: __('Technicien', 'assetsign') }}</p>
+    <p class="proof">
+        {{ __('Technicien : %s', 'assetsign')|format(technician.signer_name) }}{% if technician.signer_email|default('') is not empty %} ({{ technician.signer_email }}){% endif %}
+    </p>
+</div>
+<h2>{{ __('Preuves de signature', 'assetsign') }}</h2>
+<table class="data-table">
+    <tr>
+        <th>{{ __('Rôle', 'assetsign') }}</th>
+        <th>{{ __('Signataire', 'assetsign') }}</th>
+        <th>{{ __('Adresse IP', 'assetsign') }}</th>
+        <th>{{ __('Horodatage', 'assetsign') }}</th>
+        <th>{{ __('Empreinte du document signé (SHA-256)', 'assetsign') }}</th>
+    </tr>
+    {% for proof in signature_proofs|default([]) %}
+    <tr>
+        <td>{{ proof.role == 'technician' ? __('Technicien', 'assetsign') : (proof.role == 'cosigner' ? __('Responsable hiérarchique', 'assetsign') : __('Bénéficiaire', 'assetsign')) }}</td>
+        <td>{{ proof.signer_name }}</td>
+        <td>{{ proof.ip_address }}</td>
+        <td>{{ proof.signed_at|date('d/m/Y H:i:s') }}</td>
+        <td style="word-break: break-all; font-size: 0.85em;">{{ proof.document_hash ?: __('Ce document : empreinte enregistrée dans GLPI avec la preuve de signature', 'assetsign') }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endif %}
+
 {% if qr_data_uri %}
 <div class="qr-block"><img src="{{ qr_data_uri }}" alt=""></div>
 {% endif %}

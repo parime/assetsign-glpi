@@ -97,7 +97,7 @@ class IntegrityCheck extends CommonGLPI
 
        $where = [
            'is_deleted' => 0,
-           'status'     => [...Assetsign::STATUSES_SIGNED, Assetsign::STATUS_AWAITING_COSIGNATURE],
+           'status'     => [...Assetsign::STATUSES_SIGNED, Assetsign::STATUS_AWAITING_COSIGNATURE, Assetsign::STATUS_AWAITING_TECHNICIAN],
        ];
        if ($entityIds !== null) {
           $where['entities_id'] = $entityIds === [] ? [-1] : $entityIds;
@@ -137,7 +137,7 @@ class IntegrityCheck extends CommonGLPI
 
        $documents = (int) $row['status'] === Assetsign::STATUS_SIGNED_ON_PAPER
            ? [(int) $row['document_id_paper_scan']]
-           : [(int) $row['document_id_signed'], (int) $row['document_id_cosigned']];
+           : [(int) $row['document_id_signed'], (int) $row['document_id_cosigned'], (int) ($row['document_id_techsigned'] ?? 0)];
        $documents = array_values(array_filter($documents, static fn (int $id): bool => $id > 0));
 
        $anomalies = [];

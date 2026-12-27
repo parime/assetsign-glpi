@@ -8956,3 +8956,108 @@ msgstr "Plazo de alerta antes de la fecha de fin (días)"
 
 msgid "Matériel à récupérer et ses cartes du tableau de bord : un compte dont la date de fin arrive dans ce délai est signalé « Fin proche ». De 1 à 365 jours."
 msgstr "Material por recuperar y sus tarjetas del panel: una cuenta cuya fecha de fin llega dentro de este plazo se marca como «Fin próximo». De 1 a 365 días."
+
+msgid "Signatures supplémentaires"
+msgstr "Firmas adicionales"
+
+msgid "Le technicien de la fiche signe à son tour, depuis la fiche, une fois les autres signatures recueillies (sans lien ni e-mail). La fiche n'est signée qu'après sa signature ; le PDF porte alors chaque signature avec sa preuve."
+msgstr "El técnico de la ficha firma a continuación, desde la ficha, una vez recogidas las demás firmas (sin enlace ni correo electrónico). La ficha solo queda firmada tras su firma; el PDF incluye entonces cada firma con su prueba."
+
+msgid "Faire signer le technicien sur les fiches d'attribution"
+msgstr "Hacer firmar al técnico las fichas de entrega"
+
+msgid "Faire signer le technicien sur les fiches de restitution"
+msgstr "Hacer firmar al técnico las fichas de devolución"
+
+msgid "S'applique aux fiches envoyées après l'activation. Les fiches d'un dossier de départ, signées depuis le dossier, ne sont pas concernées."
+msgstr "Se aplica a las fichas enviadas después de la activación. Las fichas de un expediente de salida, firmadas desde el expediente, no se ven afectadas."
+
+msgid "Télécharger (signé, technicien compris)"
+msgstr "Descargar (firmado, técnico incluido)"
+
+msgid "Signé par le technicien"
+msgstr "Firmado por el técnico"
+
+msgid "En attente de la signature du technicien"
+msgstr "Pendiente de la firma del técnico"
+
+msgid "Le technicien signera la fiche après le bénéficiaire :"
+msgstr "El técnico firmará la ficha después del beneficiario:"
+
+msgid "Vérifiez le PDF signé par le bénéficiaire, puis signez ci-dessous."
+msgstr "Revise el PDF firmado por el beneficiario y luego firme a continuación."
+
+msgid "Merci de signer avant de valider."
+msgstr "Firme antes de validar."
+
+msgid "Signer la fiche"
+msgstr "Firmar la ficha"
+
+#, php-format
+msgid "Signé électroniquement par le technicien le %1$s à %2$s"
+msgstr "Firmado electrónicamente por el técnico el %1$s a las %2$s"
+
+#, php-format
+msgid "Technicien : %s"
+msgstr "Técnico: %s"
+
+msgid "Preuves de signature"
+msgstr "Pruebas de firma"
+
+msgid "Rôle"
+msgstr "Función"
+
+msgid "Empreinte du document signé (SHA-256)"
+msgstr "Huella del documento firmado (SHA-256)"
+
+msgid "Ce document : empreinte enregistrée dans GLPI avec la preuve de signature"
+msgstr "Este documento: huella registrada en GLPI con la prueba de firma"
+
+msgid "Fiche signée par le technicien."
+msgstr "Ficha firmada por el técnico."
+
+msgid "Signé par le bénéficiaire, en attente du technicien"
+msgstr "Firmado por el beneficiario, pendiente del técnico"
+
+msgid "Seul le technicien de la fiche peut la signer, une fois les autres signatures recueillies."
+msgstr "Solo el técnico de la ficha puede firmarla, una vez recogidas las demás firmas."
+
+msgid "Vous ne pouvez pas modifier cette fiche."
+msgstr "No puede modificar esta ficha."
+
+msgid "Choisissez un compte actif."
+msgstr "Elija una cuenta activa."
+
+msgid "Choisissez un autre technicien que le technicien actuel et le bénéficiaire."
+msgstr "Elija un técnico distinto del técnico actual y del beneficiario."
+
+msgid "Ce compte n'a pas accès à l'entité de la fiche."
+msgstr "Esta cuenta no tiene acceso a la entidad de la ficha."
+
+#, php-format
+msgid "Signature du technicien réattribuée : %1$s remplace %2$s"
+msgstr "Firma del técnico reasignada: %1$s sustituye a %2$s"
+
+msgid "Fiche annulée alors qu'elle attendait la signature du technicien"
+msgstr "Ficha cancelada mientras esperaba la firma del técnico"
+
+msgid "Technicien de la fiche réattribué."
+msgstr "Técnico de la ficha reasignado."
+
+msgid "Fiche annulée."
+msgstr "Ficha cancelada."
+
+msgid "Technicien indisponible"
+msgstr "Técnico no disponible"
+
+msgid "Réattribuer à"
+msgstr "Reasignar a"
+
+msgid "Réattribuer"
+msgstr "Reasignar"
+
+msgid "Annuler cette fiche ? Les signatures déjà recueillies restent dans l'historique."
+msgstr "¿Cancelar esta ficha? Las firmas ya recogidas permanecen en el historial."
+
+msgid "Annuler la fiche"
+msgstr "Cancelar la ficha"

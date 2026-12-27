@@ -9056,3 +9056,108 @@ msgstr "Warnzeitraum vor dem Enddatum (Tage)"
 
 msgid "Matériel à récupérer et ses cartes du tableau de bord : un compte dont la date de fin arrive dans ce délai est signalé « Fin proche ». De 1 à 365 jours."
 msgstr "Zurückzuholende Ausstattung und ihre Dashboard-Karten: Ein Konto, dessen Enddatum in diesen Zeitraum fällt, wird als „Enddatum nahe“ gekennzeichnet. 1 bis 365 Tage."
+
+msgid "Signatures supplémentaires"
+msgstr "Zusätzliche Unterschriften"
+
+msgid "Le technicien de la fiche signe à son tour, depuis la fiche, une fois les autres signatures recueillies (sans lien ni e-mail). La fiche n'est signée qu'après sa signature ; le PDF porte alors chaque signature avec sa preuve."
+msgstr "Der Techniker des Formulars unterschreibt anschließend direkt im Formular, sobald die anderen Unterschriften vorliegen (ohne Link oder E-Mail). Das Formular gilt erst nach seiner Unterschrift als unterschrieben; das PDF enthält dann jede Unterschrift mit ihrem Nachweis."
+
+msgid "Faire signer le technicien sur les fiches d'attribution"
+msgstr "Techniker die Übergabeformulare unterschreiben lassen"
+
+msgid "Faire signer le technicien sur les fiches de restitution"
+msgstr "Techniker die Rückgabeformulare unterschreiben lassen"
+
+msgid "S'applique aux fiches envoyées après l'activation. Les fiches d'un dossier de départ, signées depuis le dossier, ne sont pas concernées."
+msgstr "Gilt für Formulare, die nach der Aktivierung versendet werden. Formulare eines Austrittsvorgangs, die im Vorgang unterschrieben werden, sind nicht betroffen."
+
+msgid "Télécharger (signé, technicien compris)"
+msgstr "Herunterladen (unterschrieben, inklusive Techniker)"
+
+msgid "Signé par le technicien"
+msgstr "Vom Techniker unterschrieben"
+
+msgid "En attente de la signature du technicien"
+msgstr "Warten auf die Unterschrift des Technikers"
+
+msgid "Le technicien signera la fiche après le bénéficiaire :"
+msgstr "Der Techniker unterschreibt das Formular nach dem Empfänger:"
+
+msgid "Vérifiez le PDF signé par le bénéficiaire, puis signez ci-dessous."
+msgstr "Prüfen Sie das vom Empfänger unterschriebene PDF und unterschreiben Sie dann unten."
+
+msgid "Merci de signer avant de valider."
+msgstr "Bitte vor dem Bestätigen unterschreiben."
+
+msgid "Signer la fiche"
+msgstr "Formular unterschreiben"
+
+#, php-format
+msgid "Signé électroniquement par le technicien le %1$s à %2$s"
+msgstr "Vom Techniker elektronisch unterschrieben am %1$s um %2$s"
+
+#, php-format
+msgid "Technicien : %s"
+msgstr "Techniker: %s"
+
+msgid "Preuves de signature"
+msgstr "Unterschriftsnachweise"
+
+msgid "Rôle"
+msgstr "Rolle"
+
+msgid "Empreinte du document signé (SHA-256)"
+msgstr "Fingerabdruck des unterschriebenen Dokuments (SHA-256)"
+
+msgid "Ce document : empreinte enregistrée dans GLPI avec la preuve de signature"
+msgstr "Dieses Dokument: Fingerabdruck in GLPI mit dem Unterschriftsnachweis gespeichert"
+
+msgid "Fiche signée par le technicien."
+msgstr "Formular vom Techniker unterschrieben."
+
+msgid "Signé par le bénéficiaire, en attente du technicien"
+msgstr "Vom Empfänger unterschrieben, wartet auf den Techniker"
+
+msgid "Seul le technicien de la fiche peut la signer, une fois les autres signatures recueillies."
+msgstr "Nur der Techniker des Formulars kann es unterschreiben, sobald die anderen Unterschriften vorliegen."
+
+msgid "Vous ne pouvez pas modifier cette fiche."
+msgstr "Sie können dieses Blatt nicht ändern."
+
+msgid "Choisissez un compte actif."
+msgstr "Wählen Sie ein aktives Konto."
+
+msgid "Choisissez un autre technicien que le technicien actuel et le bénéficiaire."
+msgstr "Wählen Sie einen anderen Techniker als den aktuellen Techniker und den Empfänger."
+
+msgid "Ce compte n'a pas accès à l'entité de la fiche."
+msgstr "Dieses Konto hat keinen Zugriff auf die Einheit des Blatts."
+
+#, php-format
+msgid "Signature du technicien réattribuée : %1$s remplace %2$s"
+msgstr "Unterschrift des Technikers neu zugewiesen: %1$s ersetzt %2$s"
+
+msgid "Fiche annulée alors qu'elle attendait la signature du technicien"
+msgstr "Blatt storniert, während es auf die Unterschrift des Technikers wartete"
+
+msgid "Technicien de la fiche réattribué."
+msgstr "Techniker des Blatts neu zugewiesen."
+
+msgid "Fiche annulée."
+msgstr "Blatt storniert."
+
+msgid "Technicien indisponible"
+msgstr "Techniker nicht verfügbar"
+
+msgid "Réattribuer à"
+msgstr "Neu zuweisen an"
+
+msgid "Réattribuer"
+msgstr "Neu zuweisen"
+
+msgid "Annuler cette fiche ? Les signatures déjà recueillies restent dans l'historique."
+msgstr "Dieses Blatt stornieren? Die bereits gesammelten Unterschriften bleiben im Verlauf."
+
+msgid "Annuler la fiche"
+msgstr "Blatt stornieren"
