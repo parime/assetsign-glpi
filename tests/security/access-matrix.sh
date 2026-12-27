@@ -286,5 +286,11 @@ expect "front/assetsign.form.php : annulation (technicien indisponible) sans jet
 expect "front/assetsign.form.php : réattribution du technicien de la fiche de B" $NF_POST "$(post assetsign.form.php "technician_reassign=1&id=$(id techsign_B)&users_id_tech=0")"
 expect "front/assetsign.form.php : annulation de la fiche de B (technicien indisponible)" $NF_POST "$(post assetsign.form.php "technician_cancel=1&id=$(id techsign_B)")"
 
+# Issue #536 : compte rendu d'intervention sur un ticket de B : introuvable pour le technicien de A
+# (rien n'est créé, instantané vérifié par la CI) ; le super-admin est renvoyé au ticket (signataire
+# hors demandeurs). Sans jeton CSRF : 403 pour tous.
+expect "front/intervention.form.php : compte rendu d'un ticket de B" $NF_POST "$(post intervention.form.php "create=1&tickets_id=$(id ticket_B)&users_id=$(id partant_B)")"
+expect "front/intervention.form.php : sans jeton CSRF"        403   "$(code -d "create=1&tickets_id=$(id ticket_A)&users_id=$(id partant_A)" "$P/intervention.form.php")"
+
 rm -f "$JAR"
 exit $FAIL

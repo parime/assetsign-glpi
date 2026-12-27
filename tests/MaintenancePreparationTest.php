@@ -65,11 +65,11 @@ class MaintenancePreparationTest extends AssetsignTestCase
    public function testMissingMandatoryPoints(): void {
        $items = [
            1 => ['name' => 'BIOS', 'type' => MaintenanceChecklistItem::TYPE_CHECKBOX, 'mandatory' => true],
-           2 => ['name' => 'Numéro', 'type' => MaintenanceChecklistItem::TYPE_TEXT, 'mandatory' => true],
+           2 => ['name' => 'Code atelier', 'type' => MaintenanceChecklistItem::TYPE_TEXT, 'mandatory' => true],
            3 => ['name' => 'Facultatif', 'type' => MaintenanceChecklistItem::TYPE_CHECKBOX, 'mandatory' => false],
        ];
-       $this->assertSame(['BIOS', 'Numéro'], Maintenance::missingMandatory($items, []));
-       $this->assertSame(['Numéro'], Maintenance::missingMandatory($items, [1 => '1', 2 => '  ']));
+       $this->assertSame(['BIOS', 'Code atelier'], Maintenance::missingMandatory($items, []));
+       $this->assertSame(['Code atelier'], Maintenance::missingMandatory($items, [1 => '1', 2 => '  ']));
        $this->assertSame([], Maintenance::missingMandatory($items, ['1' => '1', '2' => 'PC-042']));
    }
 
