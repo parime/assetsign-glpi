@@ -9037,3 +9037,123 @@ msgstr "Anulować tę kartę? Zebrane już podpisy pozostają w historii."
 
 msgid "Annuler la fiche"
 msgstr "Anuluj kartę"
+
+#: hook.php:410
+#, php-format
+msgid "La sauvegarde avant la mise à jour a échoué, la mise à jour n'a donc pas été lancée : %s"
+msgstr "Kopia zapasowa przed aktualizacją nie powiodła się, więc aktualizacja nie została uruchomiona: %s"
+
+#: hook.php:677
+#, php-format
+msgid "La sauvegarde des données a échoué, rien n'a donc été supprimé : %s"
+msgstr "Kopia zapasowa danych nie powiodła się, więc nic nie zostało usunięte: %s"
+
+#: hook.php:691
+#, php-format
+msgid "Données du plugin sauvegardées dans %s avant la désinstallation. Les documents (PDF signés, pièces jointes, photos) ne sont pas dans ce fichier : ils restent dans GLPI."
+msgstr "Dane wtyczki zapisano w %s przed odinstalowaniem. Dokumenty (podpisane pliki PDF, załączniki, zdjęcia) nie znajdują się w tym pliku: pozostają w GLPI."
+
+#: src/Console/AbstractBackupCommand.php:46
+msgid "Écrire la restauration (sans cette option : simulation seulement)"
+msgstr "Zapisz przywracanie (bez tej opcji: tylko symulacja)"
+
+#: src/Console/AbstractBackupCommand.php:61
+msgid "Simulation seulement, rien n'a été écrit. Relancez avec --apply pour restaurer."
+msgstr "Tylko symulacja, nic nie zapisano. Uruchom ponownie z --apply, aby przywrócić."
+
+#: src/Console/AbstractBackupCommand.php:69
+#, php-format
+msgid "Restauration refusée : %s"
+msgstr "Przywracanie odrzucone: %s"
+
+#: src/Console/AbstractBackupCommand.php:75
+#, php-format
+msgid "Données remplacées par la restauration sauvegardées d'abord dans %s."
+msgstr "Dane zastąpione przez przywracanie zapisano wcześniej w %s."
+
+#: src/Console/AbstractBackupCommand.php:79
+msgid "Restauration terminée."
+msgstr "Przywracanie zakończone."
+
+#: src/Console/AbstractBackupCommand.php:98
+msgid "Ce fichier ne contient pas les documents eux-mêmes (PDF signés, pièces jointes, photos) : ils restent dans GLPI et se sauvegardent avec GLPI (base de données et dossier files/). Il contient les tables, les réglages et les droits du plugin, et les liens vers ces documents."
+msgstr "Ten plik nie zawiera samych dokumentów (podpisanych plików PDF, załączników, zdjęć): pozostają one w GLPI i są archiwizowane razem z GLPI (baza danych i folder files/). Zawiera tabele, ustawienia i uprawnienia wtyczki oraz powiązania z tymi dokumentami."
+
+#: src/Console/AbstractBackupCommand.php:115
+#, php-format
+msgid "Sauvegarde %1$s : version %2$s, faite le %3$s (%4$s)."
+msgstr "Kopia zapasowa %1$s: wersja %2$s, wykonana %3$s (%4$s)."
+
+#: src/Console/AbstractBackupCommand.php:124
+#, php-format
+msgid "Table %1$s : %2$d ligne(s) de la sauvegarde remplacent les %3$d ligne(s) actuelle(s)."
+msgstr "Tabela %1$s: %2$d wiersz(y) z kopii zapasowej zastąpią %3$d bieżący(ch) wiersz(y)."
+
+#: src/Console/AbstractBackupCommand.php:133
+#, php-format
+msgid "Réglages : %1$d valeur(s). Droits : %2$d droit(s) de profil."
+msgstr "Ustawienia: %1$d wartość(i). Uprawnienia: %2$d uprawnienie(a) profili."
+
+#: src/Console/AbstractBackupCommand.php:139
+#, php-format
+msgid "Documents : %1$d lien(s) de document à remettre ; %2$d document(s) cité(s), dont %3$d introuvable(s) dans GLPI."
+msgstr "Dokumenty: powiązania z dokumentami do przywrócenia: %1$d; przywołane dokumenty: %2$d, w tym nieodnalezione w GLPI: %3$d."
+
+#: src/Console/AbstractBackupCommand.php:150
+msgid "Des documents cités n'existent plus dans GLPI : les fiches concernées seront restaurées sans leur fichier. Restaurez d'abord ces documents depuis la sauvegarde de GLPI."
+msgstr "Niektóre przywołane dokumenty nie istnieją już w GLPI: odpowiednie karty zostaną przywrócone bez pliku. Najpierw przywróć te dokumenty z kopii zapasowej GLPI."
+
+#: src/Console/AbstractBackupCommand.php:157
+msgid "Données plus anciennes : le plugin passe « à mettre à jour », sa mise à jour rejoue la migration."
+msgstr "Starsze dane: wtyczka zostaje oznaczona do aktualizacji, uruchom jej aktualizację, aby ponownie wykonać migrację."
+
+#: src/Console/BackupCreateCommand.php:33
+msgid "Sauvegarder les données du plugin"
+msgstr "Utwórz kopię zapasową danych wtyczki"
+
+#: src/Console/BackupCreateCommand.php:40
+#, php-format
+msgid "Échec de la sauvegarde : %s"
+msgstr "Tworzenie kopii zapasowej nie powiodło się: %s"
+
+#: src/Console/BackupCreateCommand.php:45
+#, php-format
+msgid "Sauvegarde écrite : %s"
+msgstr "Zapisano kopię zapasową: %s"
+
+#: src/Console/BackupListCommand.php:33
+msgid "Lister les sauvegardes des données du plugin"
+msgstr "Wyświetl kopie zapasowe danych wtyczki"
+
+#: src/Console/BackupListCommand.php:39
+#, php-format
+msgid "Dossier des sauvegardes : %s"
+msgstr "Katalog kopii zapasowych: %s"
+
+#: src/Console/BackupListCommand.php:43
+msgid "Aucune sauvegarde pour l'instant."
+msgstr "Brak kopii zapasowych."
+
+#: src/Console/BackupListCommand.php:56
+msgid "Tables, réglages, droits et liens de documents (sans les fichiers)"
+msgstr "Tabele, ustawienia, uprawnienia i powiązania z dokumentami (bez plików)"
+
+#: src/Console/BackupListCommand.php:57
+msgid "Tables, réglages et droits (sans les documents)"
+msgstr "Tabele, ustawienia i uprawnienia (bez dokumentów)"
+
+#: src/Console/BackupRestoreCommand.php:36
+msgid "Restaurer une sauvegarde des données du plugin (simulation sans --apply)"
+msgstr "Przywróć kopię zapasową danych wtyczki (symulacja bez --apply)"
+
+#: src/Console/BackupRestoreCommand.php:38
+msgid "Nom du fichier de sauvegarde, tel qu'affiché par la commande de liste"
+msgstr "Nazwa pliku kopii zapasowej, jak pokazuje polecenie listy"
+
+#: src/Console/BackupRollbackCommand.php:36
+msgid "Restaurer la copie prise avant la dernière mise à jour (simulation sans --apply)"
+msgstr "Przywróć kopię wykonaną przed ostatnią aktualizacją (symulacja bez --apply)"
+
+#: src/Console/BackupRollbackCommand.php:45
+msgid "Aucune copie prise avant une mise à jour."
+msgstr "Brak kopii wykonanej przed aktualizacją."

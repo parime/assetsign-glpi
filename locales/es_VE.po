@@ -9061,3 +9061,123 @@ msgstr "¿Cancelar esta ficha? Las firmas ya recogidas permanecen en el historia
 
 msgid "Annuler la fiche"
 msgstr "Cancelar la ficha"
+
+#: hook.php:410
+#, php-format
+msgid "La sauvegarde avant la mise à jour a échoué, la mise à jour n'a donc pas été lancée : %s"
+msgstr "La copia de seguridad previa a la actualización falló, por lo que la actualización no se ejecutó: %s"
+
+#: hook.php:677
+#, php-format
+msgid "La sauvegarde des données a échoué, rien n'a donc été supprimé : %s"
+msgstr "La copia de seguridad de los datos falló, por lo que no se eliminó nada: %s"
+
+#: hook.php:691
+#, php-format
+msgid "Données du plugin sauvegardées dans %s avant la désinstallation. Les documents (PDF signés, pièces jointes, photos) ne sont pas dans ce fichier : ils restent dans GLPI."
+msgstr "Datos del plugin guardados en %s antes de la desinstalación. Los documentos (PDF firmados, adjuntos, fotos) no están en este archivo: permanecen en GLPI."
+
+#: src/Console/AbstractBackupCommand.php:46
+msgid "Écrire la restauration (sans cette option : simulation seulement)"
+msgstr "Escribir la restauración (sin esta opción: solo simulación)"
+
+#: src/Console/AbstractBackupCommand.php:61
+msgid "Simulation seulement, rien n'a été écrit. Relancez avec --apply pour restaurer."
+msgstr "Solo simulación, no se ha escrito nada. Vuelva a ejecutar con --apply para restaurar."
+
+#: src/Console/AbstractBackupCommand.php:69
+#, php-format
+msgid "Restauration refusée : %s"
+msgstr "Restauración rechazada: %s"
+
+#: src/Console/AbstractBackupCommand.php:75
+#, php-format
+msgid "Données remplacées par la restauration sauvegardées d'abord dans %s."
+msgstr "Los datos sustituidos por la restauración se guardaron antes en %s."
+
+#: src/Console/AbstractBackupCommand.php:79
+msgid "Restauration terminée."
+msgstr "Restauración completada."
+
+#: src/Console/AbstractBackupCommand.php:98
+msgid "Ce fichier ne contient pas les documents eux-mêmes (PDF signés, pièces jointes, photos) : ils restent dans GLPI et se sauvegardent avec GLPI (base de données et dossier files/). Il contient les tables, les réglages et les droits du plugin, et les liens vers ces documents."
+msgstr "Este archivo no contiene los documentos en sí (PDF firmados, adjuntos, fotos): permanecen en GLPI y se respaldan con GLPI (base de datos y carpeta files/). Contiene las tablas, los ajustes y los derechos del plugin, y los vínculos a esos documentos."
+
+#: src/Console/AbstractBackupCommand.php:115
+#, php-format
+msgid "Sauvegarde %1$s : version %2$s, faite le %3$s (%4$s)."
+msgstr "Copia de seguridad %1$s: versión %2$s, realizada el %3$s (%4$s)."
+
+#: src/Console/AbstractBackupCommand.php:124
+#, php-format
+msgid "Table %1$s : %2$d ligne(s) de la sauvegarde remplacent les %3$d ligne(s) actuelle(s)."
+msgstr "Tabla %1$s: %2$d fila(s) de la copia de seguridad sustituyen las %3$d fila(s) actual(es)."
+
+#: src/Console/AbstractBackupCommand.php:133
+#, php-format
+msgid "Réglages : %1$d valeur(s). Droits : %2$d droit(s) de profil."
+msgstr "Ajustes: %1$d valor(es). Derechos: %2$d derecho(s) de perfil."
+
+#: src/Console/AbstractBackupCommand.php:139
+#, php-format
+msgid "Documents : %1$d lien(s) de document à remettre ; %2$d document(s) cité(s), dont %3$d introuvable(s) dans GLPI."
+msgstr "Documentos: %1$d vínculo(s) de documento por restaurar; %2$d documento(s) citado(s), de los cuales %3$d no se encuentra(n) en GLPI."
+
+#: src/Console/AbstractBackupCommand.php:150
+msgid "Des documents cités n'existent plus dans GLPI : les fiches concernées seront restaurées sans leur fichier. Restaurez d'abord ces documents depuis la sauvegarde de GLPI."
+msgstr "Algunos documentos citados ya no existen en GLPI: las fichas afectadas se restaurarán sin su archivo. Restaure primero esos documentos desde la copia de seguridad de GLPI."
+
+#: src/Console/AbstractBackupCommand.php:157
+msgid "Données plus anciennes : le plugin passe « à mettre à jour », sa mise à jour rejoue la migration."
+msgstr "Datos más antiguos: el plugin se marca como pendiente de actualizar, ejecute su actualización para repetir la migración."
+
+#: src/Console/BackupCreateCommand.php:33
+msgid "Sauvegarder les données du plugin"
+msgstr "Hacer una copia de seguridad de los datos del plugin"
+
+#: src/Console/BackupCreateCommand.php:40
+#, php-format
+msgid "Échec de la sauvegarde : %s"
+msgstr "Error en la copia de seguridad: %s"
+
+#: src/Console/BackupCreateCommand.php:45
+#, php-format
+msgid "Sauvegarde écrite : %s"
+msgstr "Copia de seguridad escrita: %s"
+
+#: src/Console/BackupListCommand.php:33
+msgid "Lister les sauvegardes des données du plugin"
+msgstr "Listar las copias de seguridad de los datos del plugin"
+
+#: src/Console/BackupListCommand.php:39
+#, php-format
+msgid "Dossier des sauvegardes : %s"
+msgstr "Carpeta de copias de seguridad: %s"
+
+#: src/Console/BackupListCommand.php:43
+msgid "Aucune sauvegarde pour l'instant."
+msgstr "Todavía no hay ninguna copia de seguridad."
+
+#: src/Console/BackupListCommand.php:56
+msgid "Tables, réglages, droits et liens de documents (sans les fichiers)"
+msgstr "Tablas, ajustes, derechos y vínculos de documentos (sin los archivos)"
+
+#: src/Console/BackupListCommand.php:57
+msgid "Tables, réglages et droits (sans les documents)"
+msgstr "Tablas, ajustes y derechos (sin los documentos)"
+
+#: src/Console/BackupRestoreCommand.php:36
+msgid "Restaurer une sauvegarde des données du plugin (simulation sans --apply)"
+msgstr "Restaurar una copia de seguridad de los datos del plugin (simulación sin --apply)"
+
+#: src/Console/BackupRestoreCommand.php:38
+msgid "Nom du fichier de sauvegarde, tel qu'affiché par la commande de liste"
+msgstr "Nombre del archivo de copia de seguridad, tal como lo muestra el comando de lista"
+
+#: src/Console/BackupRollbackCommand.php:36
+msgid "Restaurer la copie prise avant la dernière mise à jour (simulation sans --apply)"
+msgstr "Restaurar la copia realizada antes de la última actualización (simulación sin --apply)"
+
+#: src/Console/BackupRollbackCommand.php:45
+msgid "Aucune copie prise avant une mise à jour."
+msgstr "No hay ninguna copia realizada antes de una actualización."

@@ -9161,3 +9161,123 @@ msgstr "Dieses Blatt stornieren? Die bereits gesammelten Unterschriften bleiben 
 
 msgid "Annuler la fiche"
 msgstr "Blatt stornieren"
+
+#: hook.php:410
+#, php-format
+msgid "La sauvegarde avant la mise à jour a échoué, la mise à jour n'a donc pas été lancée : %s"
+msgstr "Die Sicherung vor der Aktualisierung ist fehlgeschlagen, daher wurde die Aktualisierung nicht ausgeführt: %s"
+
+#: hook.php:677
+#, php-format
+msgid "La sauvegarde des données a échoué, rien n'a donc été supprimé : %s"
+msgstr "Die Datensicherung ist fehlgeschlagen, daher wurde nichts gelöscht: %s"
+
+#: hook.php:691
+#, php-format
+msgid "Données du plugin sauvegardées dans %s avant la désinstallation. Les documents (PDF signés, pièces jointes, photos) ne sont pas dans ce fichier : ils restent dans GLPI."
+msgstr "Plugin-Daten vor der Deinstallation in %s gesichert. Die Dokumente (signierte PDFs, Anhänge, Fotos) sind nicht in dieser Datei: Sie bleiben in GLPI."
+
+#: src/Console/AbstractBackupCommand.php:46
+msgid "Écrire la restauration (sans cette option : simulation seulement)"
+msgstr "Wiederherstellung schreiben (ohne diese Option: nur Simulation)"
+
+#: src/Console/AbstractBackupCommand.php:61
+msgid "Simulation seulement, rien n'a été écrit. Relancez avec --apply pour restaurer."
+msgstr "Nur Simulation, nichts wurde geschrieben. Mit --apply erneut ausführen, um wiederherzustellen."
+
+#: src/Console/AbstractBackupCommand.php:69
+#, php-format
+msgid "Restauration refusée : %s"
+msgstr "Wiederherstellung abgelehnt: %s"
+
+#: src/Console/AbstractBackupCommand.php:75
+#, php-format
+msgid "Données remplacées par la restauration sauvegardées d'abord dans %s."
+msgstr "Die durch die Wiederherstellung ersetzten Daten wurden zuvor in %s gesichert."
+
+#: src/Console/AbstractBackupCommand.php:79
+msgid "Restauration terminée."
+msgstr "Wiederherstellung abgeschlossen."
+
+#: src/Console/AbstractBackupCommand.php:98
+msgid "Ce fichier ne contient pas les documents eux-mêmes (PDF signés, pièces jointes, photos) : ils restent dans GLPI et se sauvegardent avec GLPI (base de données et dossier files/). Il contient les tables, les réglages et les droits du plugin, et les liens vers ces documents."
+msgstr "Diese Datei enthält nicht die Dokumente selbst (signierte PDFs, Anhänge, Fotos): Sie bleiben in GLPI und werden mit GLPI gesichert (Datenbank und Ordner files/). Sie enthält die Tabellen, Einstellungen und Rechte des Plugins sowie die Verknüpfungen zu diesen Dokumenten."
+
+#: src/Console/AbstractBackupCommand.php:115
+#, php-format
+msgid "Sauvegarde %1$s : version %2$s, faite le %3$s (%4$s)."
+msgstr "Sicherung %1$s: Version %2$s, erstellt am %3$s (%4$s)."
+
+#: src/Console/AbstractBackupCommand.php:124
+#, php-format
+msgid "Table %1$s : %2$d ligne(s) de la sauvegarde remplacent les %3$d ligne(s) actuelle(s)."
+msgstr "Tabelle %1$s: %2$d Zeile(n) der Sicherung ersetzen die %3$d aktuelle(n) Zeile(n)."
+
+#: src/Console/AbstractBackupCommand.php:133
+#, php-format
+msgid "Réglages : %1$d valeur(s). Droits : %2$d droit(s) de profil."
+msgstr "Einstellungen: %1$d Wert(e). Rechte: %2$d Profilrecht(e)."
+
+#: src/Console/AbstractBackupCommand.php:139
+#, php-format
+msgid "Documents : %1$d lien(s) de document à remettre ; %2$d document(s) cité(s), dont %3$d introuvable(s) dans GLPI."
+msgstr "Dokumente: %1$d wiederherzustellende Dokumentverknüpfung(en); %2$d referenzierte(s) Dokument(e), davon %3$d in GLPI nicht auffindbar."
+
+#: src/Console/AbstractBackupCommand.php:150
+msgid "Des documents cités n'existent plus dans GLPI : les fiches concernées seront restaurées sans leur fichier. Restaurez d'abord ces documents depuis la sauvegarde de GLPI."
+msgstr "Einige referenzierte Dokumente existieren in GLPI nicht mehr: Die betroffenen Formulare werden ohne ihre Datei wiederhergestellt. Stellen Sie diese Dokumente zuerst aus der GLPI-Sicherung wieder her."
+
+#: src/Console/AbstractBackupCommand.php:157
+msgid "Données plus anciennes : le plugin passe « à mettre à jour », sa mise à jour rejoue la migration."
+msgstr "Ältere Daten: Das Plugin wird als zu aktualisieren markiert, starten Sie seine Aktualisierung, um die Migration erneut auszuführen."
+
+#: src/Console/BackupCreateCommand.php:33
+msgid "Sauvegarder les données du plugin"
+msgstr "Daten des Plugins sichern"
+
+#: src/Console/BackupCreateCommand.php:40
+#, php-format
+msgid "Échec de la sauvegarde : %s"
+msgstr "Sicherung fehlgeschlagen: %s"
+
+#: src/Console/BackupCreateCommand.php:45
+#, php-format
+msgid "Sauvegarde écrite : %s"
+msgstr "Sicherung geschrieben: %s"
+
+#: src/Console/BackupListCommand.php:33
+msgid "Lister les sauvegardes des données du plugin"
+msgstr "Sicherungen der Plugin-Daten auflisten"
+
+#: src/Console/BackupListCommand.php:39
+#, php-format
+msgid "Dossier des sauvegardes : %s"
+msgstr "Sicherungsverzeichnis: %s"
+
+#: src/Console/BackupListCommand.php:43
+msgid "Aucune sauvegarde pour l'instant."
+msgstr "Noch keine Sicherung."
+
+#: src/Console/BackupListCommand.php:56
+msgid "Tables, réglages, droits et liens de documents (sans les fichiers)"
+msgstr "Tabellen, Einstellungen, Rechte und Dokumentverknüpfungen (ohne die Dateien)"
+
+#: src/Console/BackupListCommand.php:57
+msgid "Tables, réglages et droits (sans les documents)"
+msgstr "Tabellen, Einstellungen und Rechte (ohne die Dokumente)"
+
+#: src/Console/BackupRestoreCommand.php:36
+msgid "Restaurer une sauvegarde des données du plugin (simulation sans --apply)"
+msgstr "Eine Sicherung der Plugin-Daten wiederherstellen (Simulation ohne --apply)"
+
+#: src/Console/BackupRestoreCommand.php:38
+msgid "Nom du fichier de sauvegarde, tel qu'affiché par la commande de liste"
+msgstr "Name der Sicherungsdatei, wie vom Listenbefehl angezeigt"
+
+#: src/Console/BackupRollbackCommand.php:36
+msgid "Restaurer la copie prise avant la dernière mise à jour (simulation sans --apply)"
+msgstr "Die vor der letzten Aktualisierung erstellte Kopie wiederherstellen (Simulation ohne --apply)"
+
+#: src/Console/BackupRollbackCommand.php:45
+msgid "Aucune copie prise avant une mise à jour."
+msgstr "Keine vor einer Aktualisierung erstellte Kopie."
