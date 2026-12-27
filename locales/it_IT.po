@@ -4818,8 +4818,8 @@ msgstr ""
 
 msgid ""
 "Les champs renseignés des blocs cochés s'ajoutent au tableau du matériel sur "
-"la fiche. Dans le texte du gabarit, un champ s'insère avec {champ:"
-"nom_du_champ} (nom système du champ dans Fields)."
+"la fiche. Dans le texte du gabarit, un champ s'insère avec "
+"{champ:nom_du_champ} (nom système du champ dans Fields)."
 msgstr ""
 "I campi compilati dei blocchi selezionati si aggiungono alla tabella "
 "dell'attrezzatura sulla scheda. Nel testo del modello, un campo si inserisce "
@@ -6697,8 +6697,8 @@ msgstr ""
 #, php-format
 msgid ""
 "GLPI refuse les adresses internes pour ce plugin : ajoutez %s à la constante "
-"GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/local_define."
-"php)."
+"GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/"
+"local_define.php)."
 msgstr ""
 "GLPI rifiuta gli indirizzi interni per questo plugin: aggiungere %s alla "
 "costante GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/"
@@ -8892,36 +8892,6 @@ msgstr ""
 "Questa persona non ha alcun profilo in un'entità del suo perimetro: chieda a "
 "un amministratore di abilitarla nella sua entità o di darle accesso alla sua."
 
-#~ msgid "Configuration assetsign & signature"
-#~ msgstr "Configurazione consegna e firma"
-
-#~ msgid "+ Nouveau gabarit"
-#~ msgstr "+ Nuovo modello"
-
-#~ msgid "Gérer les gabarits de ce type"
-#~ msgstr "Gestisci i modelli di questo tipo"
-
-#~ msgid "Accessoires d'attribution"
-#~ msgstr "Accessori di attribuzione"
-
-#~ msgid ""
-#~ "Ce matériel n'a pas d'utilisateur assigné : créez manuellement une fiche "
-#~ "de %s depuis l'onglet \"Assetsigns\" ci-dessous (bénéficiaire interne ou "
-#~ "externe)."
-#~ msgstr ""
-#~ "Questo dispositivo non ha un utente assegnato: creare manualmente una "
-#~ "scheda di %s dalla scheda \"Consegne\" qui sotto (beneficiario interno o "
-#~ "esterno)."
-
-#~ msgid "Fiches de maintenance"
-#~ msgstr "Schede di manutenzione"
-
-#~ msgid "Gabarits d'attribution"
-#~ msgstr "Modelli di attribuzione"
-
-#~ msgid "Points de contrôle de maintenance"
-#~ msgstr "Punti di controllo di manutenzione"
-
 msgid "Mes équipements et documents"
 msgstr "Le mie attrezzature e i miei documenti"
 
@@ -8929,8 +8899,18 @@ msgid "Intitulé de l'entrée dans l'interface simplifiée"
 msgstr "Etichetta della voce nell'interfaccia semplificata"
 
 #, php-format
-msgid "Entrée du bandeau principal de l'interface simplifiée (à côté de Tickets, Réservations et FAQ) qui mène à « Mon matériel et mes documents ». Laissez vide pour l'intitulé par défaut, « %1$s », traduit dans la langue de chaque personne. Un intitulé saisi s'affiche tel quel pour tout le monde, dans toutes les entités (%2$d caractères au plus)."
-msgstr "Voce della barra di navigazione principale dell'interfaccia semplificata (accanto a Ticket, Prenotazioni e FAQ) che porta a «La mia attrezzatura e i miei documenti». Lasciare vuoto per l'etichetta predefinita, «%1$s», tradotta nella lingua di ogni persona. Un'etichetta inserita viene mostrata così com'è a tutti, in tutte le entità (al massimo %2$d caratteri)."
+msgid ""
+"Entrée du bandeau principal de l'interface simplifiée (à côté de Tickets, "
+"Réservations et FAQ) qui mène à « Mon matériel et mes documents ». Laissez "
+"vide pour l'intitulé par défaut, « %1$s », traduit dans la langue de chaque "
+"personne. Un intitulé saisi s'affiche tel quel pour tout le monde, dans "
+"toutes les entités (%2$d caractères au plus)."
+msgstr ""
+"Voce della barra di navigazione principale dell'interfaccia semplificata "
+"(accanto a Ticket, Prenotazioni e FAQ) che porta a «La mia attrezzatura e i "
+"miei documenti». Lasciare vuoto per l'etichetta predefinita, «%1$s», "
+"tradotta nella lingua di ogni persona. Un'etichetta inserita viene mostrata "
+"così com'è a tutti, in tutte le entità (al massimo %2$d caratteri)."
 
 msgid "Matériel à récupérer"
 msgstr "Materiale da recuperare"
@@ -8942,8 +8922,16 @@ msgstr "Fine account vicina: intervallo"
 msgid "%d jours"
 msgstr "%d giorni"
 
-msgid "Matériel géré par AssetSign encore attribué à un compte désactivé, supprimé, dont la date de fin est passée ou arrive dans le délai choisi. Rien n'est fait automatiquement : préparez le départ de chaque personne pour obtenir la restitution signée."
-msgstr "Dispositivi gestiti da AssetSign ancora assegnati a un account disattivato, eliminato, o la cui data di fine è passata o cade nell'intervallo scelto. Nulla avviene automaticamente: preparate l'uscita di ogni persona per ottenere la restituzione firmata."
+msgid ""
+"Matériel géré par AssetSign encore attribué à un compte désactivé, supprimé, "
+"dont la date de fin est passée ou arrive dans le délai choisi. Rien n'est "
+"fait automatiquement : préparez le départ de chaque personne pour obtenir la "
+"restitution signée."
+msgstr ""
+"Dispositivi gestiti da AssetSign ancora assegnati a un account disattivato, "
+"eliminato, o la cui data di fine è passata o cade nell'intervallo scelto. "
+"Nulla avviene automaticamente: preparate l'uscita di ogni persona per "
+"ottenere la restituzione firmata."
 
 #, php-format
 msgid "%1$d personne(s), %2$d matériel(s)"
@@ -8970,11 +8958,21 @@ msgstr "Persone i cui dispositivi vanno recuperati"
 msgid "Matériels à récupérer"
 msgstr "Dispositivi da recuperare"
 
-msgid "Le matériel encore attribué à un compte désactivé, supprimé, ou dont la date de fin est passée ou proche : la question posée en audit sur la restitution des actifs."
-msgstr "I dispositivi ancora assegnati a un account disattivato, eliminato, o la cui data di fine è passata o vicina: la domanda posta in audit sulla restituzione degli asset."
+msgid ""
+"Le matériel encore attribué à un compte désactivé, supprimé, ou dont la date "
+"de fin est passée ou proche : la question posée en audit sur la restitution "
+"des actifs."
+msgstr ""
+"I dispositivi ancora assegnati a un account disattivato, eliminato, o la cui "
+"data di fine è passata o vicina: la domanda posta in audit sulla "
+"restituzione degli asset."
 
-msgid "Pour chaque personne, préparez le départ : une restitution groupée lui est envoyée à signer. Rien n'est fait sans votre action."
-msgstr "Per ogni persona, preparate l'uscita: le viene inviata una restituzione raggruppata da firmare. Nulla avviene senza il vostro intervento."
+msgid ""
+"Pour chaque personne, préparez le départ : une restitution groupée lui est "
+"envoyée à signer. Rien n'est fait sans votre action."
+msgstr ""
+"Per ogni persona, preparate l'uscita: le viene inviata una restituzione "
+"raggruppata da firmare. Nulla avviene senza il vostro intervento."
 
 msgid "Supprimé"
 msgstr "Eliminato"
@@ -8989,8 +8987,12 @@ msgid "Compte introuvable."
 msgstr "Account non trovato."
 
 #, php-format
-msgid "Délai d'alerte réglé pour vos entités : %d jours. Les autres choix ci-dessus servent à consulter, sans rien enregistrer."
-msgstr "Intervallo di avviso impostato per le vostre entità: %d giorni. Le altre scelte qui sopra servono solo a consultare, senza salvare nulla."
+msgid ""
+"Délai d'alerte réglé pour vos entités : %d jours. Les autres choix ci-dessus "
+"servent à consulter, sans rien enregistrer."
+msgstr ""
+"Intervallo di avviso impostato per le vostre entità: %d giorni. Le altre "
+"scelte qui sopra servono solo a consultare, senza salvare nulla."
 
 msgid "Modifier dans la configuration"
 msgstr "Modifica nella configurazione"
@@ -8998,14 +9000,26 @@ msgstr "Modifica nella configurazione"
 msgid "Délai d'alerte avant la date de fin (jours)"
 msgstr "Intervallo di avviso prima della data di fine (giorni)"
 
-msgid "Matériel à récupérer et ses cartes du tableau de bord : un compte dont la date de fin arrive dans ce délai est signalé « Fin proche ». De 1 à 365 jours."
-msgstr "Materiale da recuperare e relative schede della dashboard: un account la cui data di fine cade in questo intervallo è segnalato come «Fine vicina». Da 1 a 365 giorni."
+msgid ""
+"Matériel à récupérer et ses cartes du tableau de bord : un compte dont la "
+"date de fin arrive dans ce délai est signalé « Fin proche ». De 1 à 365 "
+"jours."
+msgstr ""
+"Materiale da recuperare e relative schede della dashboard: un account la cui "
+"data di fine cade in questo intervallo è segnalato come «Fine vicina». Da 1 "
+"a 365 giorni."
 
 msgid "Signatures supplémentaires"
 msgstr "Firme aggiuntive"
 
-msgid "Le technicien de la fiche signe à son tour, depuis la fiche, une fois les autres signatures recueillies (sans lien ni e-mail). La fiche n'est signée qu'après sa signature ; le PDF porte alors chaque signature avec sa preuve."
-msgstr "Il tecnico della scheda firma a sua volta, dalla scheda, una volta raccolte le altre firme (senza link né e-mail). La scheda risulta firmata solo dopo la sua firma; il PDF riporta allora ogni firma con la relativa prova."
+msgid ""
+"Le technicien de la fiche signe à son tour, depuis la fiche, une fois les "
+"autres signatures recueillies (sans lien ni e-mail). La fiche n'est signée "
+"qu'après sa signature ; le PDF porte alors chaque signature avec sa preuve."
+msgstr ""
+"Il tecnico della scheda firma a sua volta, dalla scheda, una volta raccolte "
+"le altre firme (senza link né e-mail). La scheda risulta firmata solo dopo "
+"la sua firma; il PDF riporta allora ogni firma con la relativa prova."
 
 msgid "Faire signer le technicien sur les fiches d'attribution"
 msgstr "Far firmare il tecnico sulle schede di consegna"
@@ -9013,8 +9027,12 @@ msgstr "Far firmare il tecnico sulle schede di consegna"
 msgid "Faire signer le technicien sur les fiches de restitution"
 msgstr "Far firmare il tecnico sulle schede di restituzione"
 
-msgid "S'applique aux fiches envoyées après l'activation. Les fiches d'un dossier de départ, signées depuis le dossier, ne sont pas concernées."
-msgstr "Si applica alle schede inviate dopo l'attivazione. Le schede di una pratica di uscita, firmate dalla pratica, non sono interessate."
+msgid ""
+"S'applique aux fiches envoyées après l'activation. Les fiches d'un dossier "
+"de départ, signées depuis le dossier, ne sont pas concernées."
+msgstr ""
+"Si applica alle schede inviate dopo l'attivazione. Le schede di una pratica "
+"di uscita, firmate dalla pratica, non sono interessate."
 
 msgid "Télécharger (signé, technicien compris)"
 msgstr "Scarica (firmato, tecnico incluso)"
@@ -9054,7 +9072,8 @@ msgstr "Ruolo"
 msgid "Empreinte du document signé (SHA-256)"
 msgstr "Impronta del documento firmato (SHA-256)"
 
-msgid "Ce document : empreinte enregistrée dans GLPI avec la preuve de signature"
+msgid ""
+"Ce document : empreinte enregistrée dans GLPI avec la preuve de signature"
 msgstr "Questo documento: impronta registrata in GLPI con la prova di firma"
 
 msgid "Fiche signée par le technicien."
@@ -9063,8 +9082,11 @@ msgstr "Scheda firmata dal tecnico."
 msgid "Signé par le bénéficiaire, en attente du technicien"
 msgstr "Firmato dal beneficiario, in attesa del tecnico"
 
-msgid "Seul le technicien de la fiche peut la signer, une fois les autres signatures recueillies."
-msgstr "Solo il tecnico della scheda può firmarla, una volta raccolte le altre firme."
+msgid ""
+"Seul le technicien de la fiche peut la signer, une fois les autres "
+"signatures recueillies."
+msgstr ""
+"Solo il tecnico della scheda può firmarla, una volta raccolte le altre firme."
 
 msgid "Vous ne pouvez pas modifier cette fiche."
 msgstr "Non può modificare questa scheda."
@@ -9072,7 +9094,8 @@ msgstr "Non può modificare questa scheda."
 msgid "Choisissez un compte actif."
 msgstr "Scelga un account attivo."
 
-msgid "Choisissez un autre technicien que le technicien actuel et le bénéficiaire."
+msgid ""
+"Choisissez un autre technicien que le technicien actuel et le bénéficiaire."
 msgstr "Scelga un tecnico diverso dal tecnico attuale e dal beneficiario."
 
 msgid "Ce compte n'a pas accès à l'entité de la fiche."
@@ -9100,8 +9123,314 @@ msgstr "Riassegna a"
 msgid "Réattribuer"
 msgstr "Riassegna"
 
-msgid "Annuler cette fiche ? Les signatures déjà recueillies restent dans l'historique."
-msgstr "Annullare questa scheda? Le firme già raccolte restano nella cronologia."
+msgid ""
+"Annuler cette fiche ? Les signatures déjà recueillies restent dans "
+"l'historique."
+msgstr ""
+"Annullare questa scheda? Le firme già raccolte restano nella cronologia."
 
 msgid "Annuler la fiche"
 msgstr "Annulla la scheda"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Le RGPD demande une durée de conservation définie pour les données "
+"personnelles. Passé le délai choisi, une fiche terminée perd l'identité de "
+"son bénéficiaire et les traces de sa signature, mais garde ce qui sert au "
+"suivi du parc. Fixez ce délai avec votre délégué à la protection des données."
+msgstr ""
+"Il GDPR richiede un periodo di conservazione definito per i dati personali. "
+"Trascorso il periodo scelto, una scheda conclusa perde l'identità del "
+"beneficiario e le tracce della firma, ma conserva ciò che serve al "
+"monitoraggio del parco. Stabilite questo periodo con il vostro responsabile "
+"della protezione dei dati."
+
+#: templates/_retention_settings.html.twig
+msgid "Anonymisation des fiches terminées"
+msgstr "Anonimizzazione delle schede concluse"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Commencez par la simulation : la tâche automatique compte chaque jour les "
+"fiches qui seraient anonymisées, sans rien modifier. Passez en mode actif "
+"une fois le résultat vérifié."
+msgstr ""
+"Iniziate con la simulazione: l'azione automatica conta ogni giorno le schede "
+"che verrebbero anonimizzate, senza modificare nulla. Passate alla modalità "
+"attiva dopo aver verificato il risultato."
+
+#: templates/_retention_settings.html.twig
+msgid "Anonymiser les fiches terminées depuis plus de (années)"
+msgstr "Anonimizzare le schede concluse da più di (anni)"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Le délai court à partir de la fin de la détention : la restitution ou la "
+"sortie du parc du matériel, la fiche suivante du matériel, ou la date de la "
+"fiche si elle a été annulée ou a expiré."
+msgstr ""
+"Il periodo decorre dalla fine della detenzione: la restituzione o l'uscita "
+"dal parco del materiale, la scheda successiva del materiale, o la data della "
+"scheda se è stata annullata o è scaduta."
+
+#: templates/_retention_settings.html.twig
+msgid "Aperçu, avant d'enregistrer"
+msgstr "Anteprima, prima di salvare"
+
+#: templates/_retention_settings.html.twig
+msgid "Fiches qui seraient anonymisées aujourd'hui avec ce délai :"
+msgstr "Schede che verrebbero anonimizzate oggi con questo periodo:"
+
+#: templates/_retention_settings.html.twig
+msgid "PDF rattachés à ces fiches :"
+msgstr "PDF collegati a queste schede:"
+
+#: templates/_retention_settings.html.twig
+#, php-format
+msgid ""
+"Fiches déjà anonymisées : %d. Entités concernées : %d (celle-ci et ses sous-"
+"entités sans réglages propres)."
+msgstr ""
+"Schede già anonimizzate: %d. Entità interessate: %d (questa e le sue sotto-"
+"entità senza impostazioni proprie)."
+
+#: templates/_retention_settings.html.twig
+msgid "Effacé de la fiche"
+msgstr "Cancellato dalla scheda"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Le bénéficiaire : son compte, ou le nom et le contact d'un bénéficiaire "
+"extérieur"
+msgstr ""
+"Il beneficiario: il suo account, o il nome e il contatto di un beneficiario "
+"esterno"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"La personne déléguée, le motif de la délégation et le responsable qui "
+"contresigne"
+msgstr ""
+"La persona delegata, il motivo della delega e il responsabile che controfirma"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Les traces de signature : nom et e-mail du signataire, adresse IP, "
+"navigateur, témoin"
+msgstr ""
+"Le tracce della firma: nome ed e-mail del firmatario, indirizzo IP, browser, "
+"testimone"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Les commentaires libres : observations, remarques du bénéficiaire, "
+"description des dommages"
+msgstr ""
+"I commenti liberi: osservazioni, note del beneficiario, descrizione dei danni"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Les liens de signature et l'historique propre de la fiche, remplacé par une "
+"ligne « Fiche anonymisée »"
+msgstr ""
+"I link di firma e la cronologia propria della scheda, sostituita da una riga "
+"«Scheda anonimizzata»"
+
+#: templates/_retention_settings.html.twig
+msgid "Gardé"
+msgstr "Conservato"
+
+#: templates/_retention_settings.html.twig
+msgid "Le matériel, la référence, le type de fiche et son statut"
+msgstr "Il materiale, il riferimento, il tipo di scheda e il suo stato"
+
+#: templates/_retention_settings.html.twig
+msgid "Les dates : création, envoi, signature"
+msgstr "Le date: creazione, invio, firma"
+
+#: templates/_retention_settings.html.twig
+msgid "Le technicien de la fiche"
+msgstr "Il tecnico della scheda"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"L'état des lieux : points de contrôle, emplacement et gravité des dommages, "
+"photos"
+msgstr ""
+"Lo stato del materiale: punti di controllo, posizione e gravità dei danni, "
+"foto"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"L'empreinte du PDF signé, et le PDF lui-même sauf si vous choisissez de le "
+"supprimer ci-dessous"
+msgstr ""
+"L'impronta del PDF firmato, e il PDF stesso a meno che scegliate di "
+"eliminarlo qui sotto"
+
+#: templates/_retention_settings.html.twig
+msgid "Pourquoi"
+msgstr "Perché"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Le suivi du parc a besoin de savoir quel matériel a été remis, rendu ou "
+"sorti, et quand ; il n'a plus besoin, des années après, de savoir à qui."
+msgstr ""
+"Il monitoraggio del parco deve sapere quale materiale è stato consegnato, "
+"restituito o dismesso, e quando; anni dopo, non ha più bisogno di sapere a "
+"chi."
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Jamais concernées : les fiches en cours, et la dernière fiche d'un matériel "
+"encore attribué. Hors du plugin, l'historique du matériel et les tickets "
+"tenus par GLPI ne changent pas."
+msgstr ""
+"Mai interessate: le schede in corso e l'ultima scheda di un materiale ancora "
+"assegnato. Fuori dal plugin, la cronologia del materiale e i ticket tenuti "
+"da GLPI non cambiano."
+
+#: templates/_retention_settings.html.twig
+msgid "Supprimer aussi les PDF des fiches anonymisées"
+msgstr "Eliminare anche i PDF delle schede anonimizzate"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Décoché (par défaut) : les PDF signés restent joints au matériel et à "
+"l'utilisateur ; ils font preuve, mais contiennent toujours le nom et la "
+"signature du bénéficiaire. Coché : la fiche, le PDF signé et le scan d'une "
+"fiche signée à la main sont supprimés définitivement de GLPI."
+msgstr ""
+"Non selezionato (predefinito): i PDF firmati restano collegati al materiale "
+"e all'utente; fanno da prova, ma contengono sempre il nome e la firma del "
+"beneficiario. Selezionato: la scheda, il PDF firmato e la scansione di una "
+"scheda firmata a mano vengono eliminati definitivamente da GLPI."
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Les PDF supprimés ne peuvent pas être récupérés et ne pourront plus servir "
+"de preuve."
+msgstr ""
+"I PDF eliminati non possono essere recuperati e non potranno più servire da "
+"prova."
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Je confirme la suppression définitive des PDF signés des fiches anonymisées."
+msgstr ""
+"Confermo l'eliminazione definitiva dei PDF firmati delle schede anonimizzate."
+
+#: templates/_retention_settings.html.twig
+#, php-format
+msgid ""
+"La tâche automatique « %s » passe chaque jour. Son résultat, simulation "
+"comprise, figure dans son journal (Configuration > Actions automatiques) et "
+"dans les journaux de GLPI (Administration > Journaux)."
+msgstr ""
+"L'azione automatica «%s» viene eseguita ogni giorno. Il suo risultato, "
+"simulazione compresa, compare nel suo registro (Configurazione > Azioni "
+"automatiche) e nei registri di GLPI (Amministrazione > Registri)."
+
+#: templates/assetsign_form.html.twig
+#, php-format
+msgid ""
+"Fiche anonymisée le %s, au terme de la durée de conservation : le "
+"bénéficiaire, les traces de signature et les commentaires ont été effacés."
+msgstr ""
+"Scheda anonimizzata il %s, al termine del periodo di conservazione: il "
+"beneficiario, le tracce della firma e i commenti sono stati cancellati."
+
+#: templates/config_form.html.twig
+msgid "Durée de conservation"
+msgstr "Periodo di conservazione"
+
+#: src/Config.php:936
+msgid ""
+"Suppression des PDF non retenue : cochez la confirmation qui l'accompagne. "
+"Les PDF signés restent conservés."
+msgstr ""
+"Eliminazione dei PDF non applicata: selezionate la conferma che la "
+"accompagna. I PDF firmati restano conservati."
+
+#: src/Retention.php:109
+msgid "Désactivée : rien n'est anonymisé"
+msgstr "Disattivata: nulla viene anonimizzato"
+
+#: src/Retention.php:110
+msgid "Simulation : la tâche compte les fiches concernées sans rien modifier"
+msgstr ""
+"Simulazione: l'azione conta le schede interessate senza modificare nulla"
+
+#: src/Retention.php:111
+msgid "Active : la tâche anonymise les fiches concernées"
+msgstr "Attiva: l'azione anonimizza le schede interessate"
+
+#: src/Retention.php:440
+#, php-format
+msgid "Fiche anonymisée : durée de conservation de %d an dépassée"
+msgid_plural "Fiche anonymisée : durée de conservation de %d ans dépassée"
+msgstr[0] "Scheda anonimizzata: periodo di conservazione di %d anno superato"
+msgstr[1] "Scheda anonimizzata: periodo di conservazione di %d anni superato"
+
+#: src/Retention.php:545
+#, php-format
+msgid "%d fiche anonymisée"
+msgid_plural "%d fiches anonymisées"
+msgstr[0] "%d scheda anonimizzata"
+msgstr[1] "%d schede anonimizzate"
+
+#: src/Retention.php:546
+#, php-format
+msgid "%d PDF supprimé"
+msgid_plural "%d PDF supprimés"
+msgstr[0] "%d PDF eliminato"
+msgstr[1] "%d PDF eliminati"
+
+#: src/Retention.php:549
+#, php-format
+msgid "simulation : %d fiche serait anonymisée"
+msgid_plural "simulation : %d fiches seraient anonymisées"
+msgstr[0] "simulazione: %d scheda verrebbe anonimizzata"
+msgstr[1] "simulazione: %d schede verrebbero anonimizzate"
+
+#: src/Retention.php:551
+msgid "Durée de conservation des fiches"
+msgstr "Periodo di conservazione delle schede"
+
+#: src/Retention.php:557
+msgid ""
+"Anonymise les fiches terminées au-delà de la durée de conservation (si "
+"activée)"
+msgstr ""
+"Anonimizza le schede concluse oltre il periodo di conservazione (se attivata)"
+
+#~ msgid "Configuration assetsign & signature"
+#~ msgstr "Configurazione consegna e firma"
+
+#~ msgid "+ Nouveau gabarit"
+#~ msgstr "+ Nuovo modello"
+
+#~ msgid "Gérer les gabarits de ce type"
+#~ msgstr "Gestisci i modelli di questo tipo"
+
+#~ msgid "Accessoires d'attribution"
+#~ msgstr "Accessori di attribuzione"
+
+#~ msgid ""
+#~ "Ce matériel n'a pas d'utilisateur assigné : créez manuellement une fiche "
+#~ "de %s depuis l'onglet \"Assetsigns\" ci-dessous (bénéficiaire interne ou "
+#~ "externe)."
+#~ msgstr ""
+#~ "Questo dispositivo non ha un utente assegnato: creare manualmente una "
+#~ "scheda di %s dalla scheda \"Consegne\" qui sotto (beneficiario interno o "
+#~ "esterno)."
+
+#~ msgid "Fiches de maintenance"
+#~ msgstr "Schede di manutenzione"
+
+#~ msgid "Gabarits d'attribution"
+#~ msgstr "Modelli di attribuzione"
+
+#~ msgid "Points de contrôle de maintenance"
+#~ msgstr "Punti di controllo di manutenzione"

@@ -8938,7 +8938,9 @@ msgid "Mes documents signés"
 msgstr ""
 
 #: templates/my_signatures.html.twig
-msgid "Tous les documents que vous avez signés, y compris pour du matériel que vous avez rendu. Cliquez sur « PDF » pour ouvrir le document."
+msgid ""
+"Tous les documents que vous avez signés, y compris pour du matériel que vous "
+"avez rendu. Cliquez sur « PDF » pour ouvrir le document."
 msgstr ""
 
 #: templates/my_signatures.html.twig
@@ -8954,7 +8956,9 @@ msgid "Documents signés"
 msgstr ""
 
 #: src/Assetsign.php
-msgid "Documents signés par cette personne : feuilles, attestations, chartes et récapitulatifs de départ."
+msgid ""
+"Documents signés par cette personne : feuilles, attestations, chartes et "
+"récapitulatifs de départ."
 msgstr ""
 
 #: src/Assetsign.php
@@ -8966,11 +8970,16 @@ msgid "États d'un matériel retiré (exclu du renouvellement)"
 msgstr ""
 
 #: templates/config_form.html.twig
-msgid "Cochez les États qui signifient que le matériel n'est plus dans le parc : perdu, volé, recyclé, donné... Les États qui déclenchent un don, une vente, une destruction ou la réforme (autres onglets) sont aussi exclus."
+msgid ""
+"Cochez les États qui signifient que le matériel n'est plus dans le parc : "
+"perdu, volé, recyclé, donné... Les États qui déclenchent un don, une vente, "
+"une destruction ou la réforme (autres onglets) sont aussi exclus."
 msgstr ""
 
 #: templates/config_form.html.twig
-msgid "Aucun État n'existe encore dans GLPI (Configuration > Listes déroulantes > États)."
+msgid ""
+"Aucun État n'existe encore dans GLPI (Configuration > Listes déroulantes > "
+"États)."
 msgstr ""
 
 #: templates/config_form.html.twig
@@ -8986,7 +8995,10 @@ msgid "Avant le montant ($ 1,200)"
 msgstr ""
 
 #: templates/config_form.html.twig
-msgid "Utilisés pour les montants du renouvellement du parc et le prix des fiches de vente (ex. : €, $, CHF). Les nombres suivent le format choisi dans vos préférences GLPI."
+msgid ""
+"Utilisés pour les montants du renouvellement du parc et le prix des fiches "
+"de vente (ex. : €, $, CHF). Les nombres suivent le format choisi dans vos "
+"préférences GLPI."
 msgstr ""
 
 #: templates/config_form.html.twig
@@ -8994,19 +9006,27 @@ msgid "Devise du prix : onglet Général, section Renouvellement du parc."
 msgstr ""
 
 #: templates/renewal.html.twig
-msgid "Durée par défaut, matériels retirés, devise et changement mensuel : Configuration"
+msgid ""
+"Durée par défaut, matériels retirés, devise et changement mensuel : "
+"Configuration"
 msgstr ""
 
 #: templates/renewal.html.twig
-msgid "Hors liste : les matériels à la corbeille, les gabarits et ceux dont l'État signifie qu'ils sont retirés (États choisis dans la Configuration)."
+msgid ""
+"Hors liste : les matériels à la corbeille, les gabarits et ceux dont l'État "
+"signifie qu'ils sont retirés (États choisis dans la Configuration)."
 msgstr ""
 
 #: templates/renewal.html.twig
-msgid "Hors liste : les matériels à la corbeille et les gabarits. Pour écarter aussi les matériels perdus, volés, recyclés ou donnés, choisissez leurs États dans la Configuration."
+msgid ""
+"Hors liste : les matériels à la corbeille et les gabarits. Pour écarter "
+"aussi les matériels perdus, volés, recyclés ou donnés, choisissez leurs "
+"États dans la Configuration."
 msgstr ""
 
 #: templates/config_form.html.twig
-msgid "Déjà exclu par l'onglet Sortie du parc (don, vente, destruction ou réforme)"
+msgid ""
+"Déjà exclu par l'onglet Sortie du parc (don, vente, destruction ou réforme)"
 msgstr ""
 
 #: templates/config_form.html.twig
@@ -9062,14 +9082,18 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: src/StaffEntity.php
-msgid "Votre profil n'a pas le droit GLPI « Utilisateurs : Lire » (Administration > Profils > onglet Administration) : il est nécessaire pour préparer une arrivée ou un départ."
+msgid ""
+"Votre profil n'a pas le droit GLPI « Utilisateurs : Lire » (Administration > "
+"Profils > onglet Administration) : il est nécessaire pour préparer une "
+"arrivée ou un départ."
 msgstr ""
 
 #: src/StaffEntity.php
-msgid "Cette personne n'a de profil dans aucune entité de votre périmètre : demandez à un administrateur de l'habiliter dans votre entité, ou de vous donner accès à la sienne."
+msgid ""
+"Cette personne n'a de profil dans aucune entité de votre périmètre : "
+"demandez à un administrateur de l'habiliter dans votre entité, ou de vous "
+"donner accès à la sienne."
 msgstr ""
-
-
 
 #: templates/campaign_list.html.twig
 #, php-format
@@ -9408,7 +9432,12 @@ msgid "Intitulé de l'entrée dans l'interface simplifiée"
 msgstr ""
 
 #, php-format
-msgid "Entrée du bandeau principal de l'interface simplifiée (à côté de Tickets, Réservations et FAQ) qui mène à « Mon matériel et mes documents ». Laissez vide pour l'intitulé par défaut, « %1$s », traduit dans la langue de chaque personne. Un intitulé saisi s'affiche tel quel pour tout le monde, dans toutes les entités (%2$d caractères au plus)."
+msgid ""
+"Entrée du bandeau principal de l'interface simplifiée (à côté de Tickets, "
+"Réservations et FAQ) qui mène à « Mon matériel et mes documents ». Laissez "
+"vide pour l'intitulé par défaut, « %1$s », traduit dans la langue de chaque "
+"personne. Un intitulé saisi s'affiche tel quel pour tout le monde, dans "
+"toutes les entités (%2$d caractères au plus)."
 msgstr ""
 
 #: templates/recovery_list.html.twig src/Recovery.php:40
@@ -9515,6 +9544,7 @@ msgid ""
 "date de fin arrive dans ce délai est signalé « Fin proche ». De 1 à 365 "
 "jours."
 msgstr ""
+
 #: templates/config_form.html.twig
 msgid "Signatures supplémentaires"
 msgstr ""
@@ -9663,4 +9693,230 @@ msgstr ""
 
 #: src/TechnicianSignature.php:273
 msgid "Fiche annulée alors qu'elle attendait la signature du technicien"
+msgstr ""
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Le RGPD demande une durée de conservation définie pour les données "
+"personnelles. Passé le délai choisi, une fiche terminée perd l'identité de "
+"son bénéficiaire et les traces de sa signature, mais garde ce qui sert au "
+"suivi du parc. Fixez ce délai avec votre délégué à la protection des données."
+msgstr ""
+
+#: templates/_retention_settings.html.twig
+msgid "Anonymisation des fiches terminées"
+msgstr ""
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Commencez par la simulation : la tâche automatique compte chaque jour les "
+"fiches qui seraient anonymisées, sans rien modifier. Passez en mode actif "
+"une fois le résultat vérifié."
+msgstr ""
+
+#: templates/_retention_settings.html.twig
+msgid "Anonymiser les fiches terminées depuis plus de (années)"
+msgstr ""
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Le délai court à partir de la fin de la détention : la restitution ou la "
+"sortie du parc du matériel, la fiche suivante du matériel, ou la date de la "
+"fiche si elle a été annulée ou a expiré."
+msgstr ""
+
+#: templates/_retention_settings.html.twig
+msgid "Aperçu, avant d'enregistrer"
+msgstr ""
+
+#: templates/_retention_settings.html.twig
+msgid "Fiches qui seraient anonymisées aujourd'hui avec ce délai :"
+msgstr ""
+
+#: templates/_retention_settings.html.twig
+msgid "PDF rattachés à ces fiches :"
+msgstr ""
+
+#: templates/_retention_settings.html.twig
+#, php-format
+msgid ""
+"Fiches déjà anonymisées : %d. Entités concernées : %d (celle-ci et ses sous-"
+"entités sans réglages propres)."
+msgstr ""
+
+#: templates/_retention_settings.html.twig
+msgid "Effacé de la fiche"
+msgstr ""
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Le bénéficiaire : son compte, ou le nom et le contact d'un bénéficiaire "
+"extérieur"
+msgstr ""
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"La personne déléguée, le motif de la délégation et le responsable qui "
+"contresigne"
+msgstr ""
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Les traces de signature : nom et e-mail du signataire, adresse IP, "
+"navigateur, témoin"
+msgstr ""
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Les commentaires libres : observations, remarques du bénéficiaire, "
+"description des dommages"
+msgstr ""
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Les liens de signature et l'historique propre de la fiche, remplacé par une "
+"ligne « Fiche anonymisée »"
+msgstr ""
+
+#: templates/_retention_settings.html.twig
+msgid "Gardé"
+msgstr ""
+
+#: templates/_retention_settings.html.twig
+msgid "Le matériel, la référence, le type de fiche et son statut"
+msgstr ""
+
+#: templates/_retention_settings.html.twig
+msgid "Les dates : création, envoi, signature"
+msgstr ""
+
+#: templates/_retention_settings.html.twig
+msgid "Le technicien de la fiche"
+msgstr ""
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"L'état des lieux : points de contrôle, emplacement et gravité des dommages, "
+"photos"
+msgstr ""
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"L'empreinte du PDF signé, et le PDF lui-même sauf si vous choisissez de le "
+"supprimer ci-dessous"
+msgstr ""
+
+#: templates/_retention_settings.html.twig
+msgid "Pourquoi"
+msgstr ""
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Le suivi du parc a besoin de savoir quel matériel a été remis, rendu ou "
+"sorti, et quand ; il n'a plus besoin, des années après, de savoir à qui."
+msgstr ""
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Jamais concernées : les fiches en cours, et la dernière fiche d'un matériel "
+"encore attribué. Hors du plugin, l'historique du matériel et les tickets "
+"tenus par GLPI ne changent pas."
+msgstr ""
+
+#: templates/_retention_settings.html.twig
+msgid "Supprimer aussi les PDF des fiches anonymisées"
+msgstr ""
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Décoché (par défaut) : les PDF signés restent joints au matériel et à "
+"l'utilisateur ; ils font preuve, mais contiennent toujours le nom et la "
+"signature du bénéficiaire. Coché : la fiche, le PDF signé et le scan d'une "
+"fiche signée à la main sont supprimés définitivement de GLPI."
+msgstr ""
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Les PDF supprimés ne peuvent pas être récupérés et ne pourront plus servir "
+"de preuve."
+msgstr ""
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Je confirme la suppression définitive des PDF signés des fiches anonymisées."
+msgstr ""
+
+#: templates/_retention_settings.html.twig
+#, php-format
+msgid ""
+"La tâche automatique « %s » passe chaque jour. Son résultat, simulation "
+"comprise, figure dans son journal (Configuration > Actions automatiques) et "
+"dans les journaux de GLPI (Administration > Journaux)."
+msgstr ""
+
+#: templates/assetsign_form.html.twig
+#, php-format
+msgid ""
+"Fiche anonymisée le %s, au terme de la durée de conservation : le "
+"bénéficiaire, les traces de signature et les commentaires ont été effacés."
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid "Durée de conservation"
+msgstr ""
+
+#: src/Config.php:936
+msgid ""
+"Suppression des PDF non retenue : cochez la confirmation qui l'accompagne. "
+"Les PDF signés restent conservés."
+msgstr ""
+
+#: src/Retention.php:109
+msgid "Désactivée : rien n'est anonymisé"
+msgstr ""
+
+#: src/Retention.php:110
+msgid "Simulation : la tâche compte les fiches concernées sans rien modifier"
+msgstr ""
+
+#: src/Retention.php:111
+msgid "Active : la tâche anonymise les fiches concernées"
+msgstr ""
+
+#: src/Retention.php:440
+#, php-format
+msgid "Fiche anonymisée : durée de conservation de %d an dépassée"
+msgid_plural "Fiche anonymisée : durée de conservation de %d ans dépassée"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Retention.php:545
+#, php-format
+msgid "%d fiche anonymisée"
+msgid_plural "%d fiches anonymisées"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Retention.php:546
+#, php-format
+msgid "%d PDF supprimé"
+msgid_plural "%d PDF supprimés"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Retention.php:549
+#, php-format
+msgid "simulation : %d fiche serait anonymisée"
+msgid_plural "simulation : %d fiches seraient anonymisées"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Retention.php:551
+msgid "Durée de conservation des fiches"
+msgstr ""
+
+#: src/Retention.php:557
+msgid ""
+"Anonymise les fiches terminées au-delà de la durée de conservation (si "
+"activée)"
 msgstr ""

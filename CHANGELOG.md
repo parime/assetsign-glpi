@@ -9,6 +9,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Durée de conservation des fiches terminées** (#510, RGPD). Configuration, rubrique Fiches
+  signées, page « Durée de conservation », par entité : désactivée par défaut, mode simulation (la
+  tâche automatique `assetsignRetention` compte chaque jour les fiches concernées sans rien modifier)
+  ou mode actif, délai de 1 à 100 ans (5 par défaut). Passé le délai, une fiche terminée perd
+  l'identité du bénéficiaire (compte, bénéficiaire extérieur, délégué, responsable qui
+  contresigne), les traces de signature (nom, e-mail, adresse IP, navigateur, témoin), les
+  commentaires libres, ses liens de signature et son historique propre ; le matériel, la
+  référence, le type, le statut, les dates, le technicien, l'état des lieux et l'empreinte du PDF
+  restent. Jamais une fiche en cours ni la dernière fiche d'un matériel encore attribué. La page
+  affiche avant activation ce qui est effacé, ce qui est gardé et pourquoi, et un aperçu du
+  nombre de fiches et de PDF concernés qui suit le délai saisi. Les PDF signés sont gardés par
+  défaut ; leur suppression définitive est une option à part, enregistrée seulement avec une case
+  de confirmation. Chaque passage est consigné dans les journaux de GLPI ; une fiche anonymisée
+  porte un bandeau et une ligne d'historique ; le contrôle d'intégrité ignore les fiches dont les
+  PDF ont été supprimés à dessein.
+
 - **Matériel à récupérer : délai d'alerte réglable par entité** (#507). Configuration, onglet
   Restitution : « Délai d'alerte avant la date de fin (jours) », de 1 à 365, 30 par défaut, hérité
   des entités parentes comme les autres réglages. La page l'utilise par défaut ; les choix 7, 15,
