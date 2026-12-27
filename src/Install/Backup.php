@@ -86,6 +86,7 @@ final class Backup
         'glpi_plugin_assetsign_assetsigns',
         'glpi_plugin_assetsign_checklistvalues',
         'glpi_plugin_assetsign_conditionphotos',
+        'glpi_plugin_assetsign_replacements',
         'glpi_plugin_assetsign_damagemarkers',
         'glpi_plugin_assetsign_interventionreports',
         'glpi_plugin_assetsign_destructiondetails',

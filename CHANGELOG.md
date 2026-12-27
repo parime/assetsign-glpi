@@ -23,6 +23,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   cités devenus introuvables ; tables liées par clé étrangère restaurées dans l'ordre. Procédure SQL
   documentée pour lancer le retour arrière quand le plugin ne s'active plus.
 
+- **Remplacement d'un matériel par un autre : une seule fiche signée** (#538). Sur la page
+  Nouvelle attribution, carte « Remplacement », ou bouton « Remplacer » de chaque ligne du
+  Renouvellement du parc : choix du nouveau matériel libre (même type ou autre type géré), motif
+  (panne, garantie, renouvellement, autre), statut à donner à l'ancien matériel, état constaté, puis
+  report case par case vers le nouveau matériel, avec un aperçu des valeurs de l'ancien et du
+  nouveau : groupe, lieu, contact, contrats, documents (rien n'est reporté sans être coché). La
+  fiche est une remise ordinaire du nouveau matériel (même PDF, lien, signature sur place ou
+  papier, délégation, droits) qui porte une section « Matériel restitué » : la personne signe une
+  seule fois. Rien ne change dans GLPI avant la signature ; à la signature, le nouveau matériel lui
+  est attribué avec les reports cochés, l'ancien lui est retiré avec le statut choisi, sans fiche
+  supplémentaire, et chaque passeport garde le lien (« Remplace », « Remplacé par »). Une fiche
+  annulée ou expirée ne change rien. Réservé au droit de modification des attributions et des deux
+  matériels.
+
 - **Compte rendu d'intervention signé, rattaché au ticket** (#536). Nouvel onglet « Compte rendu
   d'intervention » sur les tickets : le technicien voit ce que contiendra le compte rendu (demandeurs,
   techniciens, matériels liés, tâches publiques avec date et durée, solution, temps passé ; tâches

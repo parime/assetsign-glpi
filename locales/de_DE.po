@@ -9065,6 +9065,380 @@ msgstr ""
 "Enddatum in diesen Zeitraum fällt, wird als „Enddatum nahe“ gekennzeichnet. "
 "1 bis 365 Tage."
 
+msgid "Signatures supplémentaires"
+msgstr "Zusätzliche Unterschriften"
+
+msgid ""
+"Le technicien de la fiche signe à son tour, depuis la fiche, une fois les "
+"autres signatures recueillies (sans lien ni e-mail). La fiche n'est signée "
+"qu'après sa signature ; le PDF porte alors chaque signature avec sa preuve."
+msgstr ""
+"Der Techniker des Formulars unterschreibt anschließend direkt im Formular, "
+"sobald die anderen Unterschriften vorliegen (ohne Link oder E-Mail). Das "
+"Formular gilt erst nach seiner Unterschrift als unterschrieben; das PDF "
+"enthält dann jede Unterschrift mit ihrem Nachweis."
+
+msgid "Faire signer le technicien sur les fiches d'attribution"
+msgstr "Techniker die Übergabeformulare unterschreiben lassen"
+
+msgid "Faire signer le technicien sur les fiches de restitution"
+msgstr "Techniker die Rückgabeformulare unterschreiben lassen"
+
+msgid ""
+"S'applique aux fiches envoyées après l'activation. Les fiches d'un dossier "
+"de départ, signées depuis le dossier, ne sont pas concernées."
+msgstr ""
+"Gilt für Formulare, die nach der Aktivierung versendet werden. Formulare "
+"eines Austrittsvorgangs, die im Vorgang unterschrieben werden, sind nicht "
+"betroffen."
+
+msgid "Télécharger (signé, technicien compris)"
+msgstr "Herunterladen (unterschrieben, inklusive Techniker)"
+
+msgid "Signé par le technicien"
+msgstr "Vom Techniker unterschrieben"
+
+msgid "En attente de la signature du technicien"
+msgstr "Warten auf die Unterschrift des Technikers"
+
+msgid "Le technicien signera la fiche après le bénéficiaire :"
+msgstr "Der Techniker unterschreibt das Formular nach dem Empfänger:"
+
+msgid "Vérifiez le PDF signé par le bénéficiaire, puis signez ci-dessous."
+msgstr ""
+"Prüfen Sie das vom Empfänger unterschriebene PDF und unterschreiben Sie dann "
+"unten."
+
+msgid "Merci de signer avant de valider."
+msgstr "Bitte vor dem Bestätigen unterschreiben."
+
+msgid "Signer la fiche"
+msgstr "Formular unterschreiben"
+
+#, php-format
+msgid "Signé électroniquement par le technicien le %1$s à %2$s"
+msgstr "Vom Techniker elektronisch unterschrieben am %1$s um %2$s"
+
+#, php-format
+msgid "Technicien : %s"
+msgstr "Techniker: %s"
+
+msgid "Preuves de signature"
+msgstr "Unterschriftsnachweise"
+
+msgid "Rôle"
+msgstr "Rolle"
+
+msgid "Empreinte du document signé (SHA-256)"
+msgstr "Fingerabdruck des unterschriebenen Dokuments (SHA-256)"
+
+msgid ""
+"Ce document : empreinte enregistrée dans GLPI avec la preuve de signature"
+msgstr ""
+"Dieses Dokument: Fingerabdruck in GLPI mit dem Unterschriftsnachweis "
+"gespeichert"
+
+msgid "Fiche signée par le technicien."
+msgstr "Formular vom Techniker unterschrieben."
+
+msgid "Signé par le bénéficiaire, en attente du technicien"
+msgstr "Vom Empfänger unterschrieben, wartet auf den Techniker"
+
+msgid ""
+"Seul le technicien de la fiche peut la signer, une fois les autres "
+"signatures recueillies."
+msgstr ""
+"Nur der Techniker des Formulars kann es unterschreiben, sobald die anderen "
+"Unterschriften vorliegen."
+
+msgid "Vous ne pouvez pas modifier cette fiche."
+msgstr "Sie können dieses Blatt nicht ändern."
+
+msgid "Choisissez un compte actif."
+msgstr "Wählen Sie ein aktives Konto."
+
+msgid ""
+"Choisissez un autre technicien que le technicien actuel et le bénéficiaire."
+msgstr ""
+"Wählen Sie einen anderen Techniker als den aktuellen Techniker und den "
+"Empfänger."
+
+msgid "Ce compte n'a pas accès à l'entité de la fiche."
+msgstr "Dieses Konto hat keinen Zugriff auf die Einheit des Blatts."
+
+#, php-format
+msgid "Signature du technicien réattribuée : %1$s remplace %2$s"
+msgstr "Unterschrift des Technikers neu zugewiesen: %1$s ersetzt %2$s"
+
+msgid "Fiche annulée alors qu'elle attendait la signature du technicien"
+msgstr ""
+"Blatt storniert, während es auf die Unterschrift des Technikers wartete"
+
+msgid "Technicien de la fiche réattribué."
+msgstr "Techniker des Blatts neu zugewiesen."
+
+msgid "Fiche annulée."
+msgstr "Blatt storniert."
+
+msgid "Technicien indisponible"
+msgstr "Techniker nicht verfügbar"
+
+msgid "Réattribuer à"
+msgstr "Neu zuweisen an"
+
+msgid "Réattribuer"
+msgstr "Neu zuweisen"
+
+msgid ""
+"Annuler cette fiche ? Les signatures déjà recueillies restent dans "
+"l'historique."
+msgstr ""
+"Dieses Blatt stornieren? Die bereits gesammelten Unterschriften bleiben im "
+"Verlauf."
+
+msgid "Annuler la fiche"
+msgstr "Blatt stornieren"
+
+msgid "Garantie"
+msgstr "Garantie"
+
+msgid "Renouvellement"
+msgstr "Erneuerung"
+
+msgid "Autre"
+msgstr "Sonstiges"
+
+msgid "Groupe"
+msgstr "Gruppe"
+
+msgid "Contact (usager et numéro)"
+msgstr "Kontakt (Benutzer und Nummer)"
+
+msgid "Contrats"
+msgstr "Verträge"
+
+msgid "Documents"
+msgstr "Dokumente"
+
+msgid ""
+"Une fiche de ce matériel attend déjà une signature : terminez-la ou annulez-"
+"la d'abord."
+msgstr ""
+"Für dieses Gerät wartet bereits ein Formular auf Unterschrift: Schließen Sie "
+"es zuerst ab oder stornieren Sie es."
+
+msgid "Choisissez un autre matériel que celui à remplacer."
+msgstr "Wählen Sie ein anderes Gerät als das zu ersetzende."
+
+msgid "Ce type de matériel ne peut pas être attribué à une personne."
+msgstr "Dieser Gerätetyp kann keiner Person zugewiesen werden."
+
+msgid "Ce matériel est déjà attribué à quelqu'un."
+msgstr "Dieses Gerät ist bereits jemandem zugewiesen."
+
+#, php-format
+msgid "Remplace %1$s « %2$s »"
+msgstr "Ersetzt %1$s „%2$s“"
+
+#, php-format
+msgid ""
+"Remplacement demandé : %1$s « %2$s » remplacé par %3$s « %4$s », fiche n° "
+"%5$s à signer"
+msgstr ""
+"Ersatz angefordert: %1$s „%2$s“ ersetzt durch %3$s „%4$s“, Formular Nr. %5$s "
+"zu unterschreiben"
+
+#, php-format
+msgid "Remplacé par %1$s « %2$s » (%3$s)"
+msgstr "Ersetzt durch %1$s „%2$s“ (%3$s)"
+
+#, php-format
+msgid ""
+"Remplacement n° %1$s signé : %2$s « %3$s » attribué, %4$s « %5$s » restitué"
+msgstr ""
+"Ersatz Nr. %1$s unterschrieben: %2$s „%3$s“ zugewiesen, %4$s „%5$s“ "
+"zurückgegeben"
+
+msgid "Remplacement"
+msgstr "Ersatz"
+
+msgid ""
+"Remplacer ce matériel par un autre pour la même personne : une seule fiche "
+"signée, rattachements reportés au choix."
+msgstr ""
+"Dieses Gerät für dieselbe Person durch ein anderes ersetzen: ein einziges "
+"unterschriebenes Formular, Verknüpfungen nach Wahl übernommen."
+
+#, php-format
+msgid ""
+"Fiche de remplacement n° %s envoyée pour signature. Le nouveau matériel sera "
+"attribué et l'ancien restitué à la signature."
+msgstr ""
+"Ersatzformular Nr. %s zur Unterschrift gesendet. Das neue Gerät wird bei der "
+"Unterschrift zugewiesen und das alte zurückgegeben."
+
+msgid "Retour"
+msgstr "Zurück"
+
+msgid ""
+"Remplacer le matériel d'une personne (panne, garantie, renouvellement) en "
+"une seule fiche : elle restitue l'ancien et reçoit le nouveau avec une seule "
+"signature."
+msgstr ""
+"Das Gerät einer Person (Defekt, Garantie, Erneuerung) mit einem einzigen "
+"Formular ersetzen: Sie gibt das alte zurück und erhält das neue mit einer "
+"einzigen Unterschrift."
+
+msgid ""
+"Choisissez le nouveau matériel, le motif et ce qui doit suivre sur le "
+"nouveau matériel. Rien ne change dans GLPI avant la signature."
+msgstr ""
+"Wählen Sie das neue Gerät, den Grund und was auf das neue Gerät übernommen "
+"werden soll. Vor der Unterschrift ändert sich in GLPI nichts."
+
+msgid "Matériel à remplacer"
+msgstr "Zu ersetzendes Gerät"
+
+msgid "1. Choisir le nouveau matériel"
+msgstr "1. Neues Gerät wählen"
+
+msgid "Seul le matériel libre (sans utilisateur) de vos entités est proposé."
+msgstr "Es werden nur freie Geräte (ohne Benutzer) Ihrer Einheiten angeboten."
+
+msgid "Aucun matériel libre trouvé."
+msgstr "Kein freies Gerät gefunden."
+
+msgid "Changez le type ou la recherche, ou libérez d'abord le matériel voulu."
+msgstr ""
+"Ändern Sie den Typ oder die Suche, oder geben Sie das gewünschte Gerät "
+"zuerst frei."
+
+msgid "Nouveau matériel"
+msgstr "Neues Gerät"
+
+msgid "2. Préparer la fiche de remplacement"
+msgstr "2. Ersatzformular vorbereiten"
+
+msgid "Statut de l'ancien matériel à la signature"
+msgstr "Status des alten Geräts bei der Unterschrift"
+
+msgid ""
+"Par exemple en stock, en réparation ou à réformer. Laissé vide, le statut ne "
+"change pas."
+msgstr ""
+"Zum Beispiel auf Lager, in Reparatur oder auszumustern. Leer gelassen, "
+"ändert sich der Status nicht."
+
+msgid "État constaté de l'ancien matériel"
+msgstr "Festgestellter Zustand des alten Geräts"
+
+msgid "Par exemple : écran fissuré, chargeur rendu"
+msgstr "Zum Beispiel: Bildschirm gesprungen, Ladegerät zurückgegeben"
+
+msgid "Reporter sur le nouveau matériel"
+msgstr "Auf das neue Gerät übernehmen"
+
+msgid ""
+"Cochez ce qui doit suivre sur le nouveau matériel : rien n'est reporté sans "
+"être coché. Le report est fait à la signature."
+msgstr ""
+"Kreuzen Sie an, was auf das neue Gerät übernommen werden soll: Nichts wird "
+"ohne Häkchen übernommen. Die Übernahme erfolgt bei der Unterschrift."
+
+msgid "Rattachement"
+msgstr "Verknüpfung"
+
+msgid "Ancien matériel"
+msgstr "Altes Gerät"
+
+msgid "Nouveau matériel aujourd'hui"
+msgstr "Neues Gerät heute"
+
+#, php-format
+msgid "Toujours : le nouveau matériel est remis à %s"
+msgstr "Immer: Das neue Gerät wird an %s übergeben"
+
+msgid ""
+"Les contrats et documents sont ajoutés au nouveau matériel sans être retirés "
+"de l'ancien ; les fiches AssetSign de l'ancien matériel ne sont pas "
+"reportées."
+msgstr ""
+"Verträge und Dokumente werden dem neuen Gerät hinzugefügt, ohne vom alten "
+"entfernt zu werden; die AssetSign-Formulare des alten Geräts werden nicht "
+"übernommen."
+
+#, php-format
+msgid ""
+"%s recevra une seule fiche à signer : la restitution de l'ancien matériel et "
+"la remise du nouveau."
+msgstr ""
+"%s erhält ein einziges Formular zur Unterschrift: die Rückgabe des alten "
+"Geräts und die Übergabe des neuen."
+
+msgid "Préparer la fiche de remplacement"
+msgstr "Ersatzformular vorbereiten"
+
+msgid "Fait : nouveau matériel attribué, ancien restitué"
+msgstr "Erledigt: neues Gerät zugewiesen, altes zurückgegeben"
+
+msgid "Appliqué à la signature"
+msgstr "Wird bei der Unterschrift angewendet"
+
+msgid ""
+"Cette fiche remet le nouveau matériel et reprend l'ancien en une seule "
+"signature. Rien ne change dans GLPI avant la signature."
+msgstr ""
+"Dieses Formular übergibt das neue Gerät und nimmt das alte mit einer "
+"einzigen Unterschrift zurück. Vor der Unterschrift ändert sich in GLPI "
+"nichts."
+
+msgid "Matériel remplacé"
+msgstr "Ersetztes Gerät"
+
+msgid "Statut de l'ancien matériel"
+msgstr "Status des alten Geräts"
+
+msgid "Inchangé"
+msgstr "Unverändert"
+
+msgid "Reports vers le nouveau matériel"
+msgstr "Übernahmen auf das neue Gerät"
+
+msgid "Aucun"
+msgstr "Keine"
+
+msgid "Matériel restitué (remplacement)"
+msgstr "Zurückgegebenes Gerät (Ersatz)"
+
+msgid "Reporté sur le nouveau matériel"
+msgstr "Auf das neue Gerät übernommen"
+
+msgid ""
+"En signant, le bénéficiaire reçoit le matériel décrit ci-dessus et restitue "
+"le matériel remplacé."
+msgstr ""
+"Mit der Unterschrift erhält der Empfänger das oben beschriebene Gerät und "
+"gibt das ersetzte Gerät zurück."
+
+#, php-format
+msgid ""
+"%s signera une seule fiche : la restitution de ce matériel et la remise du "
+"nouveau."
+msgstr ""
+"%s unterschreibt ein einziges Formular: die Rückgabe dieses Geräts und die "
+"Übergabe des neuen."
+
+msgid "Choisir le nouveau matériel"
+msgstr "Neues Gerät wählen"
+
+msgid "Remplacer ce matériel par un autre (une seule fiche signée)"
+msgstr ""
+"Dieses Gerät durch ein anderes ersetzen (ein einziges unterschriebenes "
+"Formular)"
+
+msgid "Remplacer"
+msgstr "Ersetzen"
+
 msgid "Compte rendu d'intervention"
 msgid_plural "Comptes rendus d'intervention"
 msgstr[0] "Einsatzbericht"
@@ -9287,140 +9661,6 @@ msgstr "Der Einsatzbericht konnte nicht erstellt werden."
 #, php-format
 msgid "+ %s de tâches privées, si vous les incluez"
 msgstr "+ %s private Aufgaben, wenn Sie sie einbeziehen"
-
-msgid "Signatures supplémentaires"
-msgstr "Zusätzliche Unterschriften"
-
-msgid ""
-"Le technicien de la fiche signe à son tour, depuis la fiche, une fois les "
-"autres signatures recueillies (sans lien ni e-mail). La fiche n'est signée "
-"qu'après sa signature ; le PDF porte alors chaque signature avec sa preuve."
-msgstr ""
-"Der Techniker des Formulars unterschreibt anschließend direkt im Formular, "
-"sobald die anderen Unterschriften vorliegen (ohne Link oder E-Mail). Das "
-"Formular gilt erst nach seiner Unterschrift als unterschrieben; das PDF "
-"enthält dann jede Unterschrift mit ihrem Nachweis."
-
-msgid "Faire signer le technicien sur les fiches d'attribution"
-msgstr "Techniker die Übergabeformulare unterschreiben lassen"
-
-msgid "Faire signer le technicien sur les fiches de restitution"
-msgstr "Techniker die Rückgabeformulare unterschreiben lassen"
-
-msgid ""
-"S'applique aux fiches envoyées après l'activation. Les fiches d'un dossier "
-"de départ, signées depuis le dossier, ne sont pas concernées."
-msgstr ""
-"Gilt für Formulare, die nach der Aktivierung versendet werden. Formulare "
-"eines Austrittsvorgangs, die im Vorgang unterschrieben werden, sind nicht "
-"betroffen."
-
-msgid "Télécharger (signé, technicien compris)"
-msgstr "Herunterladen (unterschrieben, inklusive Techniker)"
-
-msgid "Signé par le technicien"
-msgstr "Vom Techniker unterschrieben"
-
-msgid "En attente de la signature du technicien"
-msgstr "Warten auf die Unterschrift des Technikers"
-
-msgid "Le technicien signera la fiche après le bénéficiaire :"
-msgstr "Der Techniker unterschreibt das Formular nach dem Empfänger:"
-
-msgid "Vérifiez le PDF signé par le bénéficiaire, puis signez ci-dessous."
-msgstr ""
-"Prüfen Sie das vom Empfänger unterschriebene PDF und unterschreiben Sie dann "
-"unten."
-
-msgid "Merci de signer avant de valider."
-msgstr "Bitte vor dem Bestätigen unterschreiben."
-
-msgid "Signer la fiche"
-msgstr "Formular unterschreiben"
-
-#, php-format
-msgid "Signé électroniquement par le technicien le %1$s à %2$s"
-msgstr "Vom Techniker elektronisch unterschrieben am %1$s um %2$s"
-
-#, php-format
-msgid "Technicien : %s"
-msgstr "Techniker: %s"
-
-msgid "Preuves de signature"
-msgstr "Unterschriftsnachweise"
-
-msgid "Rôle"
-msgstr "Rolle"
-
-msgid "Empreinte du document signé (SHA-256)"
-msgstr "Fingerabdruck des unterschriebenen Dokuments (SHA-256)"
-
-msgid ""
-"Ce document : empreinte enregistrée dans GLPI avec la preuve de signature"
-msgstr ""
-"Dieses Dokument: Fingerabdruck in GLPI mit dem Unterschriftsnachweis "
-"gespeichert"
-
-msgid "Fiche signée par le technicien."
-msgstr "Formular vom Techniker unterschrieben."
-
-msgid "Signé par le bénéficiaire, en attente du technicien"
-msgstr "Vom Empfänger unterschrieben, wartet auf den Techniker"
-
-msgid ""
-"Seul le technicien de la fiche peut la signer, une fois les autres "
-"signatures recueillies."
-msgstr ""
-"Nur der Techniker des Formulars kann es unterschreiben, sobald die anderen "
-"Unterschriften vorliegen."
-
-msgid "Vous ne pouvez pas modifier cette fiche."
-msgstr "Sie können dieses Blatt nicht ändern."
-
-msgid "Choisissez un compte actif."
-msgstr "Wählen Sie ein aktives Konto."
-
-msgid ""
-"Choisissez un autre technicien que le technicien actuel et le bénéficiaire."
-msgstr ""
-"Wählen Sie einen anderen Techniker als den aktuellen Techniker und den "
-"Empfänger."
-
-msgid "Ce compte n'a pas accès à l'entité de la fiche."
-msgstr "Dieses Konto hat keinen Zugriff auf die Einheit des Blatts."
-
-#, php-format
-msgid "Signature du technicien réattribuée : %1$s remplace %2$s"
-msgstr "Unterschrift des Technikers neu zugewiesen: %1$s ersetzt %2$s"
-
-msgid "Fiche annulée alors qu'elle attendait la signature du technicien"
-msgstr ""
-"Blatt storniert, während es auf die Unterschrift des Technikers wartete"
-
-msgid "Technicien de la fiche réattribué."
-msgstr "Techniker des Blatts neu zugewiesen."
-
-msgid "Fiche annulée."
-msgstr "Blatt storniert."
-
-msgid "Technicien indisponible"
-msgstr "Techniker nicht verfügbar"
-
-msgid "Réattribuer à"
-msgstr "Neu zuweisen an"
-
-msgid "Réattribuer"
-msgstr "Neu zuweisen"
-
-msgid ""
-"Annuler cette fiche ? Les signatures déjà recueillies restent dans "
-"l'historique."
-msgstr ""
-"Dieses Blatt stornieren? Die bereits gesammelten Unterschriften bleiben im "
-"Verlauf."
-
-msgid "Annuler la fiche"
-msgstr "Blatt stornieren"
 
 #~ msgid "Configuration assetsign & signature"
 #~ msgstr "Konfiguration Übergabe & Unterschrift"

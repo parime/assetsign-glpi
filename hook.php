@@ -485,6 +485,8 @@ function plugin_assetsign_install(): bool {
     // Issue #369 : photos de l'etat des lieux (cle etrangere vers glpi_plugin_assetsign_assetsigns).
     \GlpiPlugin\Assetsign\ConditionPhoto::install($migration);
     PassportEvent::install($migration);
+    // Issue #538 : remplacement d'un materiel par un autre (apres Assetsign::install(), cle etrangere).
+    \GlpiPlugin\Assetsign\Replacement::install($migration);
     // Aucune contrainte de cle etrangere (reference itemtype/items_id arbitraire,
     // comme Movement/PassportEvent - jamais un type natif GLPI precis) : aucun
     // ordre requis par rapport aux tables ci-dessus, placee ici pour rester

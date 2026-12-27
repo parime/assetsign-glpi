@@ -1,0 +1,174 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #538 : remplacement d'un matériel par un autre. Étape 1 : choisir le nouveau matériel
+   (libre) ; étape 2 : motif, statut de l'ancien, état constaté, reports cochés avec leur aperçu,
+   puis une seule fiche à signer. #}
+<div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+  <h2 class="mb-0 me-auto"><i class="ti ti-replace me-2"></i>{{ __('Remplacement', 'assetsign') }}</h2>
+  <a href="{{ back_url }}" class="btn btn-outline-secondary"><i class="ti ti-arrow-left me-1"></i>{{ __('Retour', 'assetsign') }}</a>
+</div>
+
+{% include '@assetsign/_page_help.html.twig' with {
+  page: 'replacement',
+  purpose: __('Remplacer le matériel d\'une personne (panne, garantie, renouvellement) en une seule fiche : elle restitue l\'ancien et reçoit le nouveau avec une seule signature.', 'assetsign'),
+  expected: __('Choisissez le nouveau matériel, le motif et ce qui doit suivre sur le nouveau matériel. Rien ne change dans GLPI avant la signature.', 'assetsign')
+} %}
+
+<div class="card mb-3" style="border-left: 4px solid var(--tblr-secondary);">
+  <div class="card-header"><h3 class="card-title"><i class="ti ti-arrow-back-up me-1"></i>{{ __('Matériel à remplacer', 'assetsign') }}</h3></div>
+  <div class="card-body">
+    {% include '@assetsign/_item_summary.html.twig' with {summary: summary, show_link: true} %}
+  </div>
+</div>
+
+{% if unavailable %}
+  <div class="alert alert-warning d-flex gap-2" id="assetsign-replacement-unavailable">
+    <i class="ti ti-lock"></i>
+    <div>{{ unavailable }}</div>
+  </div>
+{% elseif new is null %}
+  <div class="card mb-3" id="assetsign-replacement-choose">
+    <div class="card-header"><h3 class="card-title">{{ __('1. Choisir le nouveau matériel', 'assetsign') }}</h3></div>
+    <div class="card-body">
+      <form method="get" action="{{ form_url }}" class="row g-2 align-items-end" role="search">
+        <input type="hidden" name="itemtype" value="{{ old.getType() }}">
+        <input type="hidden" name="items_id" value="{{ old.getID() }}">
+        <div class="col-12 col-md-auto">
+          <label class="form-label" for="assetsign-replacement-type">{{ __('Type de matériel', 'assetsign') }}</label>
+          <select name="new_itemtype" id="assetsign-replacement-type" class="form-select">
+            {% for value, label in types %}
+              <option value="{{ value }}" {{ value == new_itemtype ? 'selected' : '' }}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-12 col-md">
+          <label class="form-label" for="assetsign-replacement-search">{{ __('Rechercher le matériel', 'assetsign') }}</label>
+          <input type="search" name="q" id="assetsign-replacement-search" class="form-control" value="{{ q }}"
+                 placeholder="{{ __('Nom, n° de série ou n° d\'inventaire', 'assetsign') }}">
+        </div>
+        <div class="col-12 col-md-auto">
+          <button type="submit" class="btn btn-primary w-100"><i class="ti ti-search me-1"></i>{{ __('Rechercher', 'assetsign') }}</button>
+        </div>
+      </form>
+      <p class="small text-secondary mt-2 mb-0">{{ __('Seul le matériel libre (sans utilisateur) de vos entités est proposé.', 'assetsign') }}</p>
+
+      {% if candidates is empty %}
+        <div class="empty py-4">
+          <div class="empty-icon"><i class="ti ti-package-off fs-1 text-secondary"></i></div>
+          <p class="empty-title">{{ __('Aucun matériel libre trouvé.', 'assetsign') }}</p>
+          <p class="empty-subtitle text-secondary">{{ __('Changez le type ou la recherche, ou libérez d\'abord le matériel voulu.', 'assetsign') }}</p>
+        </div>
+      {% else %}
+        <div class="list-group mt-3">
+          {% for c in candidates %}
+            <a href="{{ self_url }}&{{ {new_itemtype: c.itemtype, new_items_id: c.id}|url_encode }}" class="list-group-item list-group-item-action">
+              <div class="d-flex align-items-center gap-3">
+                <span class="avatar bg-success-subtle text-success-emphasis"><i class="ti ti-package"></i></span>
+                <div class="flex-fill">
+                  <div class="fw-bold">{{ c.name }}</div>
+                  <div class="small text-secondary">
+                    {{ __('N° de série', 'assetsign') }} : {{ c.serial ?: '-' }} · {{ __('N° d\'inventaire', 'assetsign') }} : {{ c.otherserial ?: '-' }}
+                    {% if c.location %} · <i class="ti ti-map-pin"></i> {{ c.location }}{% endif %}
+                  </div>
+                </div>
+                <i class="ti ti-chevron-right text-secondary"></i>
+              </div>
+            </a>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+{% else %}
+  <div class="card mb-3" style="border-left: 4px solid var(--tblr-success);">
+    <div class="card-header"><h3 class="card-title"><i class="ti ti-user-check me-1"></i>{{ __('Nouveau matériel', 'assetsign') }}</h3></div>
+    <div class="card-body">
+      {% include '@assetsign/_item_summary.html.twig' with {summary: new_summary, show_link: true} %}
+      <div class="mt-2"><a href="{{ self_url }}" class="small"><i class="ti ti-arrow-left me-1"></i>{{ __('Choisir un autre matériel', 'assetsign') }}</a></div>
+    </div>
+  </div>
+
+  {% if new_problem %}
+    <div class="alert alert-warning d-flex gap-2" id="assetsign-replacement-problem">
+      <i class="ti ti-alert-triangle"></i>
+      <div>{{ new_problem }}</div>
+    </div>
+  {% else %}
+    <form method="post" action="{{ form_url }}" class="card mb-3" id="assetsign-replacement-form">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="itemtype" value="{{ old.getType() }}">
+      <input type="hidden" name="items_id" value="{{ old.getID() }}">
+      <input type="hidden" name="new_itemtype" value="{{ new.getType() }}">
+      <input type="hidden" name="new_items_id" value="{{ new.getID() }}">
+      <div class="card-header"><h3 class="card-title">{{ __('2. Préparer la fiche de remplacement', 'assetsign') }}</h3></div>
+      <div class="card-body">
+        <div class="row g-3">
+          <div class="col-12 col-md-4">
+            <label class="form-label" for="assetsign-replacement-reason">{{ __('Motif', 'assetsign') }}</label>
+            <select name="reason" id="assetsign-replacement-reason" class="form-select">
+              {% for value, label in reasons %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+            </select>
+          </div>
+          <div class="col-12 col-md-8">
+            <label class="form-label">{{ __('Statut de l\'ancien matériel à la signature', 'assetsign') }}</label>
+            {% do call('Dropdown::show', ['State', {'name': 'old_states_id', 'value': 0, 'entity': old.fields.entities_id, 'width': '100%'}]) %}
+            <div class="form-hint">{{ __('Par exemple en stock, en réparation ou à réformer. Laissé vide, le statut ne change pas.', 'assetsign') }}</div>
+          </div>
+          <div class="col-12">
+            <label class="form-label" for="assetsign-replacement-condition">{{ __('État constaté de l\'ancien matériel', 'assetsign') }}</label>
+            <textarea name="old_condition" id="assetsign-replacement-condition" class="form-control" rows="2" maxlength="2000"
+                      placeholder="{{ __('Par exemple : écran fissuré, chargeur rendu', 'assetsign') }}"></textarea>
+          </div>
+        </div>
+
+        <h4 class="mt-4 mb-2">{{ __('Reporter sur le nouveau matériel', 'assetsign') }}</h4>
+        <p class="small text-secondary">{{ __('Cochez ce qui doit suivre sur le nouveau matériel : rien n\'est reporté sans être coché. Le report est fait à la signature.', 'assetsign') }}</p>
+        <div class="table-responsive">
+          <table class="table table-sm table-vcenter" id="assetsign-replacement-preview">
+            <thead>
+              <tr>
+                <th class="w-1"></th>
+                <th>{{ __('Rattachement', 'assetsign') }}</th>
+                <th>{{ __('Ancien matériel', 'assetsign') }}</th>
+                <th>{{ __('Nouveau matériel aujourd\'hui', 'assetsign') }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><input type="checkbox" class="form-check-input" checked disabled aria-label="{{ __('Utilisateur', 'assetsign') }}"></td>
+                <td><i class="ti ti-user me-1"></i>{{ __('Utilisateur', 'assetsign') }}</td>
+                <td>{{ summary.user }}</td>
+                <td><span class="badge bg-info-subtle text-info-emphasis">{{ __('Toujours : le nouveau matériel est remis à %s', 'assetsign')|format(summary.user) }}</span></td>
+              </tr>
+              {% for line in preview %}
+                <tr class="{{ line.available ? '' : 'text-secondary' }}">
+                  <td><input type="checkbox" class="form-check-input" name="carry[]" value="{{ line.key }}" id="assetsign-carry-{{ line.key }}" {{ line.available ? '' : 'disabled' }}></td>
+                  <td><label for="assetsign-carry-{{ line.key }}" class="mb-0">{{ line.label }}</label></td>
+                  <td>{{ line.old ?: '-' }}</td>
+                  <td>{{ line.new ?: '-' }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <p class="small text-secondary mb-0">{{ __('Les contrats et documents sont ajoutés au nouveau matériel sans être retirés de l\'ancien ; les fiches AssetSign de l\'ancien matériel ne sont pas reportées.', 'assetsign') }}</p>
+      </div>
+      <div class="card-footer d-flex flex-wrap gap-2 align-items-center">
+        <span class="small text-secondary me-auto">{{ __('%s recevra une seule fiche à signer : la restitution de l\'ancien matériel et la remise du nouveau.', 'assetsign')|format(summary.user) }}</span>
+        <button type="submit" name="create_replacement" value="1" class="btn btn-primary"><i class="ti ti-send me-1"></i>{{ __('Préparer la fiche de remplacement', 'assetsign') }}</button>
+      </div>
+    </form>
+  {% endif %}
+{% endif %}

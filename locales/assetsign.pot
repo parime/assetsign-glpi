@@ -10032,6 +10032,182 @@ msgstr ""
 msgid "Fiche annulée alors qu'elle attendait la signature du technicien"
 msgstr ""
 
+msgid "Garantie"
+msgstr ""
+
+msgid "Renouvellement"
+msgstr ""
+
+msgid "Autre"
+msgstr ""
+
+msgid "Groupe"
+msgstr ""
+
+msgid "Contact (usager et numéro)"
+msgstr ""
+
+msgid "Contrats"
+msgstr ""
+
+msgid "Documents"
+msgstr ""
+
+msgid "Une fiche de ce matériel attend déjà une signature : terminez-la ou annulez-la d'abord."
+msgstr ""
+
+msgid "Choisissez un autre matériel que celui à remplacer."
+msgstr ""
+
+msgid "Ce type de matériel ne peut pas être attribué à une personne."
+msgstr ""
+
+msgid "Ce matériel est déjà attribué à quelqu'un."
+msgstr ""
+
+#, php-format
+msgid "Remplace %1$s « %2$s »"
+msgstr ""
+
+#, php-format
+msgid "Remplacement demandé : %1$s « %2$s » remplacé par %3$s « %4$s », fiche n° %5$s à signer"
+msgstr ""
+
+#, php-format
+msgid "Remplacé par %1$s « %2$s » (%3$s)"
+msgstr ""
+
+#, php-format
+msgid "Remplacement n° %1$s signé : %2$s « %3$s » attribué, %4$s « %5$s » restitué"
+msgstr ""
+
+msgid "Remplacement"
+msgstr ""
+
+msgid "Remplacer ce matériel par un autre pour la même personne : une seule fiche signée, rattachements reportés au choix."
+msgstr ""
+
+#, php-format
+msgid "Fiche de remplacement n° %s envoyée pour signature. Le nouveau matériel sera attribué et l'ancien restitué à la signature."
+msgstr ""
+
+msgid "Retour"
+msgstr ""
+
+msgid "Remplacer le matériel d'une personne (panne, garantie, renouvellement) en une seule fiche : elle restitue l'ancien et reçoit le nouveau avec une seule signature."
+msgstr ""
+
+msgid "Choisissez le nouveau matériel, le motif et ce qui doit suivre sur le nouveau matériel. Rien ne change dans GLPI avant la signature."
+msgstr ""
+
+msgid "Matériel à remplacer"
+msgstr ""
+
+msgid "1. Choisir le nouveau matériel"
+msgstr ""
+
+msgid "Seul le matériel libre (sans utilisateur) de vos entités est proposé."
+msgstr ""
+
+msgid "Aucun matériel libre trouvé."
+msgstr ""
+
+msgid "Changez le type ou la recherche, ou libérez d'abord le matériel voulu."
+msgstr ""
+
+msgid "Nouveau matériel"
+msgstr ""
+
+msgid "2. Préparer la fiche de remplacement"
+msgstr ""
+
+msgid "Statut de l'ancien matériel à la signature"
+msgstr ""
+
+msgid "Par exemple en stock, en réparation ou à réformer. Laissé vide, le statut ne change pas."
+msgstr ""
+
+msgid "État constaté de l'ancien matériel"
+msgstr ""
+
+msgid "Par exemple : écran fissuré, chargeur rendu"
+msgstr ""
+
+msgid "Reporter sur le nouveau matériel"
+msgstr ""
+
+msgid "Cochez ce qui doit suivre sur le nouveau matériel : rien n'est reporté sans être coché. Le report est fait à la signature."
+msgstr ""
+
+msgid "Rattachement"
+msgstr ""
+
+msgid "Ancien matériel"
+msgstr ""
+
+msgid "Nouveau matériel aujourd'hui"
+msgstr ""
+
+#, php-format
+msgid "Toujours : le nouveau matériel est remis à %s"
+msgstr ""
+
+msgid "Les contrats et documents sont ajoutés au nouveau matériel sans être retirés de l'ancien ; les fiches AssetSign de l'ancien matériel ne sont pas reportées."
+msgstr ""
+
+#, php-format
+msgid "%s recevra une seule fiche à signer : la restitution de l'ancien matériel et la remise du nouveau."
+msgstr ""
+
+msgid "Préparer la fiche de remplacement"
+msgstr ""
+
+msgid "Fait : nouveau matériel attribué, ancien restitué"
+msgstr ""
+
+msgid "Appliqué à la signature"
+msgstr ""
+
+msgid "Cette fiche remet le nouveau matériel et reprend l'ancien en une seule signature. Rien ne change dans GLPI avant la signature."
+msgstr ""
+
+msgid "Matériel remplacé"
+msgstr ""
+
+msgid "Statut de l'ancien matériel"
+msgstr ""
+
+msgid "Inchangé"
+msgstr ""
+
+msgid "Reports vers le nouveau matériel"
+msgstr ""
+
+msgid "Aucun"
+msgstr ""
+
+msgid "Matériel restitué (remplacement)"
+msgstr ""
+
+msgid "Reporté sur le nouveau matériel"
+msgstr ""
+
+msgid "En signant, le bénéficiaire reçoit le matériel décrit ci-dessus et restitue le matériel remplacé."
+msgstr ""
+
+#, php-format
+msgid "%s signera une seule fiche : la restitution de ce matériel et la remise du nouveau."
+msgstr ""
+
+msgid "Choisir le nouveau matériel"
+msgstr ""
+
+msgid "Remplacer ce matériel par un autre (une seule fiche signée)"
+msgstr ""
+
+msgid "Remplacer"
+msgstr ""
+
 #: hook.php:410
 #, php-format
 msgid "La sauvegarde avant la mise à jour a échoué, la mise à jour n'a donc pas été lancée : %s"
