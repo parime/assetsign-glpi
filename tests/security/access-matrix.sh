@@ -268,5 +268,19 @@ expect "front/departure.form.php : départ d'une personne de B à récupérer" $
 expect "front/config.php : délai d'alerte de B"                $DENY_W "$(post config.php "update=1&entities_id=$(id b)&recovery_end_date_days=5")"
 expect "front/config.php : délai d'alerte sans jeton CSRF"     403   "$(code -d "update=1&entities_id=$(id a)&recovery_end_date_days=5" "$P/config.php")"
 
+# Issue #538 : remplacement d'un matériel par un autre (page réservée au droit de modification
+# AssetSign). Ajouté à la fin pour ne pas décaler les lignes citées dans .glpi-security-exceptions.
+replacement_a=$(page "$P/replacement.php?itemtype=Computer&items_id=$(id computer_A)")
+expect "front/replacement.php : PC de A"                       200   "$(code "$P/replacement.php?itemtype=Computer&items_id=$(id computer_A)")"
+shows  "front/replacement.php : encadré d'aide"                "assetsign-page-help" oui "$replacement_a"
+shows  "front/replacement.php : PC de B jamais proposé"        "new_items_id=$(id computer_B)" non "$replacement_a"
+expect "front/replacement.php : PC de B"                       $NF   "$(code "$P/replacement.php?itemtype=Computer&items_id=$(id computer_B)")"
+expect "front/replacement.php : type forgé"                    404   "$(code "$P/replacement.php?itemtype=User&items_id=$(id computer_A)")"
+expect "front/replacement.php : envoi sans jeton CSRF"         403   "$(code -d "create_replacement=1&itemtype=Computer&items_id=$(id computer_B)&new_itemtype=Computer&new_items_id=$(id computer_A)" "$P/replacement.php")"
+# Remplacement du PC de B : introuvable pour le technicien limité, aucune fiche créée (vérifié en
+# base par la CI, instantané setup.php snapshot). Pour le super-admin, le nouveau PC (A) a déjà un
+# utilisateur : refus avec message, retour à la page.
+expect "front/replacement.php : remplacement du PC de B"       $NF_POST "$(post replacement.php "create_replacement=1&itemtype=Computer&items_id=$(id computer_B)&new_itemtype=Computer&new_items_id=$(id computer_A)")"
+
 rm -f "$JAR"
 exit $FAIL

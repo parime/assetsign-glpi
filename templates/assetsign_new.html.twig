@@ -156,6 +156,17 @@
         </div>
       </form>
 
+      {# Issue #538 : remplacement par un autre matériel, sur sa propre page (choix du nouveau
+         matériel, aperçu des reports, puis une seule fiche à signer). #}
+      <form method="get" action="{{ config('root_doc') }}/plugins/assetsign/front/replacement.php" class="mt-3 assetsign-action-form" data-action="replacement" hidden>
+        <input type="hidden" name="itemtype" value="{{ item.getType() }}">
+        <input type="hidden" name="items_id" value="{{ item.getID() }}">
+        {% if summary.user %}
+          <p class="mb-2">{{ __('%s signera une seule fiche : la restitution de ce matériel et la remise du nouveau.', 'assetsign')|format(summary.user) }}</p>
+        {% endif %}
+        <button type="submit" class="btn btn-primary"><i class="ti ti-replace me-1"></i>{{ __('Choisir le nouveau matériel', 'assetsign') }}</button>
+      </form>
+
       {# Don, vente, destruction : création manuelle, mêmes champs que l'onglet du matériel. #}
       <form method="post" action="{{ form_url }}" enctype="multipart/form-data" class="row g-2 align-items-end mt-3 assetsign-action-form" data-action="manual" id="assetsign-manual-form" hidden>
         <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">

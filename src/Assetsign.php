@@ -397,6 +397,15 @@ class Assetsign extends Compat\Base\AssetsignBase
              \Toolbox::logInFile('assetsign', sprintf("Desaffectation apres la restitution #%d : %s\n", $this->getID(), $e->getMessage()), true);
          }
       }
+      // Issue #538 : remplacement d'un materiel par un autre (une seule fiche) : a la signature,
+      // le nouveau est attribue avec les reports coches et l'ancien restitue (cf. Replacement).
+      if (in_array('status', $this->updates, true) && in_array((int) $this->fields['status'], self::STATUSES_SIGNED, true)) {
+         try {
+             Replacement::onSigned($this);
+         } catch (\Throwable $e) {
+             \Toolbox::logInFile('assetsign', sprintf("Remplacement de la fiche #%d : %s\n", $this->getID(), $e->getMessage()), true);
+         }
+      }
    }
 
     /**
@@ -629,6 +638,7 @@ class Assetsign extends Compat\Base\AssetsignBase
            // Issue #181 : lignes « type d'element GLPI » du kit et objets reels choisis.
            'kit_item_lines'   => $this->isNewID($ID) ? [] : $this->getKitItemLines(),
            'transfer'         => $this->isNewID($ID) ? null : Transfer::getDisplayData($this),
+           'replacement'      => $this->isNewID($ID) ? null : Replacement::getSummary($this),
            // Issue #369 : photos de l'etat des lieux (avant/apres pour une restitution).
            'condition_photos' => $this->isNewID($ID) ? null : ConditionPhoto::getDisplayData($this),
            'csrf_token'   => \Session::getNewCSRFToken(),
@@ -1240,6 +1250,10 @@ class Assetsign extends Compat\Base\AssetsignBase
        $cards[] = ['action' => 'transfer', 'type' => 'transfer', 'reason' => Transfer::unavailableReason($item, $config),
            'label' => __('Passation', 'assetsign'), 'icon' => Transfer::getIcon(),
            'help' => __('Passer le matériel de son utilisateur actuel à un autre : chacun signe, l\'attribution GLPI suit après les deux signatures.', 'assetsign')];
+       // Issue #538 : remplacement par un autre materiel (une seule fiche, une seule signature).
+       $cards[] = ['action' => 'replacement', 'type' => 'replacement', 'reason' => Replacement::unavailableReason($item),
+           'label' => __('Remplacement', 'assetsign'), 'icon' => Replacement::getIcon(),
+           'help' => __('Remplacer ce matériel par un autre pour la même personne : une seule fiche signée, rattachements reportés au choix.', 'assetsign')];
        foreach ([
           self::TYPE_DON         => __('Céder le matériel à une personne ou un organisme.', 'assetsign'),
           self::TYPE_VENTE       => __('Vendre le matériel, avec son prix et sa date de vente.', 'assetsign'),

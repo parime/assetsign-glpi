@@ -71,6 +71,10 @@
       </div>
     {% endif %}
 
+    {% if replacement|default(null) %}
+      {% include '@assetsign/_replacement_card.html.twig' %}
+    {% endif %}
+
     {# Issue #170 : brouillon pas encore envoye (attribution confirmee plus tard) #}
     {% if item.fields.status == 0 and can_edit_accessories %}
       <div class="alert alert-warning d-flex align-items-center gap-2">
