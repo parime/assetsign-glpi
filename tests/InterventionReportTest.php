@@ -21,6 +21,7 @@ use GlpiPlugin\Assetsign\Assetsign;
 use GlpiPlugin\Assetsign\InterventionReport;
 use GlpiPlugin\Assetsign\Pdf\HandoverPdfBuilder;
 use GlpiPlugin\Assetsign\Profile;
+use GlpiPlugin\Assetsign\Token;
 
 /**
  * Issue #536 : compte rendu d'intervention signe, rattache au ticket. Aucun libelle traduit n'est
@@ -214,5 +215,66 @@ final class InterventionReportTest extends AssetsignTestCase
         $snapshot = ['tasks_time' => 2700, 'ticket_time' => 3600];
         $this->assertFalse(InterventionReport::formatSnapshot($snapshot + ['include_private_tasks' => false])['show_ticket_time']);
         $this->assertTrue(InterventionReport::formatSnapshot($snapshot + ['include_private_tasks' => true])['show_ticket_time']);
+    }
+
+    public function testTheTicketTabListsTheReportsAndOffersInPersonSigning(): void
+    {
+        global $DB;
+        [$ticket] = $this->ticketWithTasksAndItem();
+        $DB->updateOrInsert('glpi_plugin_assetsign_configs', ['enable_in_person_signature' => 1], ['entities_id' => 0]);
+        $sheet = InterventionReport::createForTicket($ticket, ['users_id' => $this->requester, 'remarks' => 'PHPUNIT-REMARQUE-ONGLET']);
+
+        $reports = InterventionReport::getReportsForTicket($ticket);
+        $this->assertCount(1, $reports);
+        $this->assertSame($sheet->getID(), $reports[0]['sheet_id']);
+        $this->assertFalse($reports[0]['is_signed']);
+        $this->assertSame(0, $reports[0]['signed_doc']);
+        $this->assertGreaterThan(0, $reports[0]['unsigned_doc']);
+        $this->assertTrue($reports[0]['can_sign_in_person']);
+
+        ob_start();
+        $shown = InterventionReport::displayTabContentForItem($ticket);
+        $html = (string) ob_get_clean();
+        $this->assertTrue($shown);
+        $this->assertStringContainsString('PHPUNIT-TACHE-PUBLIQUE', $html);
+        $this->assertStringContainsString('name="sign_in_person"', $html);
+        $this->assertStringContainsString('value="' . $reports[0]['id'] . '"', $html);
+
+        $raw = InterventionReport::startInPersonSignature($reports[0]['id']);
+        $this->assertNotSame('', $raw);
+        $this->assertGreaterThan(0, countElementsInTable(Token::getTable(), [
+            'plugin_assetsign_assetsigns_id' => $sheet->getID(), 'witness_users_id' => (int) \Session::getLoginUserID(),
+        ]));
+    }
+
+    public function testInPersonSigningIsRefusedWithoutTheRightOrForAnUnknownReport(): void
+    {
+        $ticket = $this->ticket();
+        InterventionReport::createForTicket($ticket, ['users_id' => $this->requester]);
+        $reportId = InterventionReport::getReportsForTicket($ticket)[0]['id'];
+
+        try {
+            InterventionReport::startInPersonSignature(PHP_INT_MAX);
+            $this->fail('Compte rendu inconnu accepte');
+        } catch (\RuntimeException) {
+            $this->addToAssertionCount(1);
+        }
+
+        $saved = $_SESSION['glpiactiveprofile'][Profile::RIGHT_INTERVENTION] ?? null;
+        $_SESSION['glpiactiveprofile'][Profile::RIGHT_INTERVENTION] = READ | CREATE;
+        try {
+            $this->expectException(\RuntimeException::class);
+            InterventionReport::startInPersonSignature($reportId);
+        } finally {
+            $_SESSION['glpiactiveprofile'][Profile::RIGHT_INTERVENTION] = $saved;
+        }
+    }
+
+    public function testTheSampleUsedForTheTemplatePreviewIsComplete(): void
+    {
+        $sample = InterventionReport::getSampleDisplayData();
+        $this->assertNotEmpty($sample['tasks']);
+        $this->assertNotEmpty($sample['items']);
+        $this->assertSame('1 h 05 min', InterventionReport::formatDuration(3900));
     }
 }
