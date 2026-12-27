@@ -114,7 +114,7 @@ class Recovery extends CommonGLPI
     * Restreint aux entités actives de la session (entité du matériel).
     *
     * @return list<array{users_id: int, name: string, state: string, end_date: ?string,
-    *     departure_id: int, items: list<array{itemtype: string, items_id: int, type_label: string,
+    *     departure_id: int, items: list<array{itemtype: string, items_id: int, entities_id: int, type_label: string,
     *     name: string, url: string, last_signed: ?string}>}>
     */
    public static function collect(int $days, ?int $now = null): array {
@@ -190,6 +190,8 @@ class Recovery extends CommonGLPI
              $persons[$usersId]['items'][] = [
                  'itemtype'    => $itemtype,
                  'items_id'    => (int) $row['id'],
+                 // Issue #374 : filtre par entité du calendrier des échéances.
+                 'entities_id' => (int) $row['entities_id'],
                  'type_label'  => Assetsign::getItemtypeLabel($itemtype),
                  'name'        => (string) ($row['name'] ?: '#' . $row['id']),
                  'url'         => $itemtype::getFormURLWithID((int) $row['id']),

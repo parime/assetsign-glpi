@@ -573,10 +573,8 @@ class PassportEvent extends Compat\Base\PassportEventBase
        $infocom = new \Infocom();
       if (\Infocom::canApplyOn($item->getType()) && $infocom->getFromDBforDevice($item->getType(), $item->getID())) {
           $buyDate = $infocom->fields['buy_date'] ?: null;
-          $warrantyMonths = (int) ($infocom->fields['warranty_duration'] ?? 0);
-         if (!empty($infocom->fields['warranty_date']) && $warrantyMonths > 0) {
-             $warrantyEnd = date('Y-m-d', strtotime($infocom->fields['warranty_date'] . " +{$warrantyMonths} months"));
-         }
+          // Issue #374 : même calcul que le calendrier des échéances.
+          $warrantyEnd = DeadlineLogic::warrantyEnd($infocom->fields['warranty_date'] ?? null, (int) ($infocom->fields['warranty_duration'] ?? 0));
       }
 
        $ageStart = $buyDate ?: ($item->fields['date_creation'] ?? null);
@@ -1018,12 +1016,12 @@ class PassportEvent extends Compat\Base\PassportEventBase
           ];
        }
 
-       $warrantyMonths = (int) ($infocom->fields['warranty_duration'] ?? 0);
-       if (!empty($infocom->fields['warranty_date']) && $warrantyMonths > 0) {
+       $warrantyEnd = DeadlineLogic::warrantyEnd($infocom->fields['warranty_date'] ?? null, (int) ($infocom->fields['warranty_duration'] ?? 0));
+       if ($warrantyEnd !== null) {
           $events[] = [
               'key'           => 'warranty_end',
               'type_label'    => __('Fin de garantie', 'assetsign'),
-              'date'          => date('Y-m-d', strtotime($infocom->fields['warranty_date'] . " +{$warrantyMonths} months")) . ' 00:00:00',
+              'date'          => $warrantyEnd . ' 00:00:00',
               'source_url'    => null,
               'snapshot_name' => '',
               'is_anonymized' => 0,
