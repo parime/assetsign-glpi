@@ -239,6 +239,8 @@ final class HandoverPdfBuilder
            'destruction_provider_name'    => $destructionDetails?->fields['provider_name'] ?: null,
            // Issue #322 : effacement des donnees avant la sortie du materiel (don, vente, destruction).
            'wipe'                => $this->getWipeSection($assetsign, $config),
+           // Issue #538 : fiche de remplacement, section du materiel restitue (null sinon).
+           'replacement'         => $assetsign->isNewItem() ? null : \GlpiPlugin\Assetsign\Replacement::getSummary($assetsign),
            'currency_symbol'     => $config->fields['currency_symbol'] ?: '€',
            'currency_before'     => (int) ($config->fields['currency_before'] ?? 0) === 1,
            'damage_views'        => (bool) $config->fields['enable_damage_annotation']

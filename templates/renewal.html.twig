@@ -68,6 +68,7 @@
               <th>{{ __('Mise en service', 'assetsign') }}</th>
               <th>{{ __('Fin d\'amortissement', 'assetsign') }}</th>
               <th class="text-end">{{ __('Valeur d\'achat', 'assetsign') }}</th>
+              {% if can_replace|default(false) %}<th class="w-1"></th>{% endif %}
             </tr>
           </thead>
           <tbody>
@@ -78,6 +79,13 @@
                 <td>{{ r.start ? r.start|formatted_date : '' }}</td>
                 <td><span class="badge {{ r.end_of_life < today ? 'bg-danger-subtle text-danger-emphasis' : 'bg-warning-subtle text-warning-emphasis' }}">{{ r.end_of_life|formatted_date }}</span></td>
                 <td class="text-end text-nowrap">{{ r.value_label ?: '-' }}</td>
+                {% if can_replace|default(false) %}
+                  <td class="text-nowrap">
+                    {% if r.replace_url|default('') %}
+                      <a href="{{ r.replace_url }}" class="btn btn-sm btn-outline-primary" title="{{ __('Remplacer ce matériel par un autre (une seule fiche signée)', 'assetsign') }}"><i class="ti ti-replace me-1"></i>{{ __('Remplacer', 'assetsign') }}</a>
+                    {% endif %}
+                  </td>
+                {% endif %}
               </tr>
             {% endfor %}
           </tbody>

@@ -173,6 +173,30 @@ class PassportEvent extends Compat\Base\PassportEventBase
    }
 
     /**
+     * Issue #538 : remplacement signe : evenement « Restitution » dans le passeport de l'ancien
+     * materiel (« Remplace par ... »), rattache a la fiche du remplacement.
+     */
+   public static function recordReplacedItem(Assetsign $assetsign, CommonDBTM $old, string $comment): bool {
+       return self::upsertHandedItemEvent($assetsign, ['itemtype' => $old->getType(), 'items_id' => $old->getID()], self::TYPE_RETURN, $comment);
+   }
+
+    /**
+     * Issue #538 : l'evenement « Attribution » du nouveau materiel porte le lien vers celui qu'il
+     * remplace (« Remplace ... »), visible dans sa frise.
+     */
+   public static function annotateReplacement(Assetsign $assetsign, CommonDBTM $new, string $comment): void {
+       global $DB;
+
+       $DB->update(self::getTable(), ['comment' => $comment], [
+           'itemtype'        => $new->getType(),
+           'items_id'        => $new->getID(),
+           'event_type'      => self::TYPE_ATTRIBUTION,
+           'source_itemtype' => Assetsign::class,
+           'source_items_id' => $assetsign->getID(),
+       ]);
+   }
+
+    /**
      * Issue #182 : rattrape, pour un element, les evenements des feuilles deja envoyees ou signees
      * qui le listent (feuilles anterieures a cette fonctionnalite).
      */

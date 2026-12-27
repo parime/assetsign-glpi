@@ -1,0 +1,50 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #538 : encadré « Remplacement » d'une fiche qui remplace un matériel par un autre. #}
+<div class="card mb-3" style="border-left: 4px solid var(--tblr-primary);" id="assetsign-replacement">
+  <div class="card-header">
+    <h3 class="card-title"><i class="ti ti-replace me-1"></i>{{ __('Remplacement', 'assetsign') }}</h3>
+    <div class="card-actions">
+      {% if replacement.done %}
+        <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-check me-1"></i>{{ __('Fait : nouveau matériel attribué, ancien restitué', 'assetsign') }}</span>
+      {% else %}
+        <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-hourglass me-1"></i>{{ __('Appliqué à la signature', 'assetsign') }}</span>
+      {% endif %}
+    </div>
+  </div>
+  <div class="card-body">
+    <p class="text-secondary small mb-2">{{ __('Cette fiche remet le nouveau matériel et reprend l\'ancien en une seule signature. Rien ne change dans GLPI avant la signature.', 'assetsign') }}</p>
+    <dl class="row mb-0">
+      <dt class="col-sm-4">{{ __('Matériel remplacé', 'assetsign') }}</dt>
+      <dd class="col-sm-8">
+        <span class="text-secondary">{{ replacement.itemtype }}</span>
+        {% if replacement.url %}<a href="{{ replacement.url }}">{{ replacement.name }}</a>{% else %}{{ replacement.name }}{% endif %}
+        {% if replacement.serial %}<span class="small text-secondary"> · {{ __('N° de série', 'assetsign') }} : {{ replacement.serial }}</span>{% endif %}
+      </dd>
+      <dt class="col-sm-4">{{ __('Motif', 'assetsign') }}</dt>
+      <dd class="col-sm-8">{{ replacement.reason }}</dd>
+      <dt class="col-sm-4">{{ __('Statut de l\'ancien matériel', 'assetsign') }}</dt>
+      <dd class="col-sm-8">{{ replacement.state ?: __('Inchangé', 'assetsign') }}</dd>
+      {% if replacement.condition %}
+        <dt class="col-sm-4">{{ __('État constaté de l\'ancien matériel', 'assetsign') }}</dt>
+        <dd class="col-sm-8" style="white-space: pre-line;">{{ replacement.condition }}</dd>
+      {% endif %}
+      <dt class="col-sm-4">{{ __('Reports vers le nouveau matériel', 'assetsign') }}</dt>
+      <dd class="col-sm-8">
+        {% for label in replacement.carry %}<span class="badge bg-info-subtle text-info-emphasis me-1">{{ label }}</span>{% else %}<span class="text-secondary">{{ __('Aucun', 'assetsign') }}</span>{% endfor %}
+      </dd>
+    </dl>
+  </div>
+</div>

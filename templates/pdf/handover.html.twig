@@ -109,6 +109,10 @@
 </table>
 {% endif %}
 
+{% if replacement|default(null) %}
+{% include '@assetsign/pdf/_replacement.html.twig' %}
+{% endif %}
+
 {% if vente_price is not null %}
 <h2>{{ __('Détails de la vente', 'assetsign') }}</h2>
 <table class="info-table">
