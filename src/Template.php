@@ -208,6 +208,7 @@ class Template extends Compat\Base\TemplateBase
           self::seedDefaultTemplate(\GlpiPlugin\Assetsign\Assetsign::TYPE_DON, 'Gabarit de don par défaut');
           self::seedDefaultTemplate(\GlpiPlugin\Assetsign\Assetsign::TYPE_VENTE, 'Gabarit de vente par défaut');
           self::seedDefaultTemplate(\GlpiPlugin\Assetsign\Assetsign::TYPE_DESTRUCTION, 'Gabarit de destruction par défaut');
+          self::seedDefaultTemplate(\GlpiPlugin\Assetsign\Assetsign::TYPE_INTERVENTION, 'Gabarit de compte rendu d\'intervention par défaut');
       } else {
           // Montee de version : desactive les gabarits de l'ancien type "Echange"
           // (valeur 2, retiree : cf. Assetsign::TYPE_EXCHANGE) sans les supprimer,
@@ -239,6 +240,8 @@ class Template extends Compat\Base\TemplateBase
           self::seedIfMissing($table, \GlpiPlugin\Assetsign\Assetsign::TYPE_DON, 'Gabarit de don par défaut');
           self::seedIfMissing($table, \GlpiPlugin\Assetsign\Assetsign::TYPE_VENTE, 'Gabarit de vente par défaut');
           self::seedIfMissing($table, \GlpiPlugin\Assetsign\Assetsign::TYPE_DESTRUCTION, 'Gabarit de destruction par défaut');
+          // Issue #536 : compte rendu d'intervention.
+          self::seedIfMissing($table, \GlpiPlugin\Assetsign\Assetsign::TYPE_INTERVENTION, 'Gabarit de compte rendu d\'intervention par défaut');
       }
 
        self::seedDefaultDisplayPreferences();

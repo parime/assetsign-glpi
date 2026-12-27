@@ -93,6 +93,8 @@ function plugin_init_assetsign(): void {
     \GlpiPlugin\Assetsign\Workflow\WorkflowTypeRegistry::register(new \GlpiPlugin\Assetsign\Workflow\DonType());
     \GlpiPlugin\Assetsign\Workflow\WorkflowTypeRegistry::register(new \GlpiPlugin\Assetsign\Workflow\VenteType());
     \GlpiPlugin\Assetsign\Workflow\WorkflowTypeRegistry::register(new \GlpiPlugin\Assetsign\Workflow\DestructionType());
+    // Issue #536 : compte rendu d'intervention signe, rattache a un ticket.
+    \GlpiPlugin\Assetsign\Workflow\WorkflowTypeRegistry::register(new \GlpiPlugin\Assetsign\Workflow\InterventionType());
 
     // --- Declenchement du workflow : affectation / restitution / echange -------------
     // Types geres en dur (Computer, Monitor, Peripheral, Phone) + tous les actifs
@@ -228,6 +230,8 @@ function plugin_init_assetsign(): void {
    }
     Plugin::registerClass(\GlpiPlugin\Assetsign\CustodyCase::class, ['addtabon' => $custodyTabs]);
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Assetsign\CustodyCase::class;
+    // Issue #536 : onglet « Compte rendu d'intervention » des tickets.
+    Plugin::registerClass(\GlpiPlugin\Assetsign\InterventionReport::class, ['addtabon' => ['Ticket']]);
 
     // --- Notifications ------------------------------------------------------------
     // Rien a enregistrer explicitement : pour un itemtype namespace (GlpiPlugin\Assetsign\Assetsign),

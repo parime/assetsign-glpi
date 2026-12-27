@@ -1,0 +1,27 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #538 : section « Matériel restitué » d'une fiche de remplacement (une seule fiche pour la
+   restitution de l'ancien matériel et la remise du nouveau). #}
+<h2 data-assetsign-block="replacement">{{ __('Matériel restitué (remplacement)', 'assetsign') }}</h2>
+<table>
+  <tr><th>{{ __('Type', 'assetsign') }}</th><td>{{ replacement.itemtype }}</td></tr>
+  <tr><th>{{ __('Désignation', 'assetsign') }}</th><td>{{ replacement.name }}</td></tr>
+  <tr><th>{{ __('N° de série', 'assetsign') }}</th><td>{{ replacement.serial ?: '-' }}</td></tr>
+  <tr><th>{{ __('N° d\'inventaire', 'assetsign') }}</th><td>{{ replacement.otherserial ?: '-' }}</td></tr>
+  <tr><th>{{ __('Motif', 'assetsign') }}</th><td>{{ replacement.reason }}</td></tr>
+  {% if replacement.condition %}<tr><th>{{ __('État constaté', 'assetsign') }}</th><td style="white-space: pre-line;">{{ replacement.condition }}</td></tr>{% endif %}
+  {% if replacement.carry is not empty %}<tr><th>{{ __('Reporté sur le nouveau matériel', 'assetsign') }}</th><td>{{ replacement.carry|join(', ') }}</td></tr>{% endif %}
+</table>
+<p>{{ __('En signant, le bénéficiaire reçoit le matériel décrit ci-dessus et restitue le matériel remplacé.', 'assetsign') }}</p>

@@ -25,6 +25,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   porte un bandeau et une ligne d'historique ; le contrôle d'intégrité ignore les fiches dont les
   PDF ont été supprimés à dessein.
 
+- **Remplacement d'un matériel par un autre : une seule fiche signée** (#538). Sur la page
+  Nouvelle attribution, carte « Remplacement », ou bouton « Remplacer » de chaque ligne du
+  Renouvellement du parc : choix du nouveau matériel libre (même type ou autre type géré), motif
+  (panne, garantie, renouvellement, autre), statut à donner à l'ancien matériel, état constaté, puis
+  report case par case vers le nouveau matériel, avec un aperçu des valeurs de l'ancien et du
+  nouveau : groupe, lieu, contact, contrats, documents (rien n'est reporté sans être coché). La
+  fiche est une remise ordinaire du nouveau matériel (même PDF, lien, signature sur place ou
+  papier, délégation, droits) qui porte une section « Matériel restitué » : la personne signe une
+  seule fois. Rien ne change dans GLPI avant la signature ; à la signature, le nouveau matériel lui
+  est attribué avec les reports cochés, l'ancien lui est retiré avec le statut choisi, sans fiche
+  supplémentaire, et chaque passeport garde le lien (« Remplace », « Remplacé par »). Une fiche
+  annulée ou expirée ne change rien. Réservé au droit de modification des attributions et des deux
+  matériels.
+
+- **Compte rendu d'intervention signé, rattaché au ticket** (#536). Nouvel onglet « Compte rendu
+  d'intervention » sur les tickets : le technicien voit ce que contiendra le compte rendu (demandeurs,
+  techniciens, matériels liés, tâches publiques avec date et durée, solution, temps passé ; tâches
+  privées seulement sur demande), choisit le demandeur qui signe, complète le reste à faire et ses
+  remarques, puis l'envoie. C'est une variante du circuit des fiches signées, pas un nouveau moteur :
+  gabarit par entité (Configuration, Fiches signées, onglet « Compte rendu d'intervention »), PDF figé
+  avec empreinte, lien de signature et notification, signature sur place depuis l'onglet, relances,
+  expiration et version papier. Le contenu est figé à l'envoi. À la signature, le PDF signé est joint
+  au ticket et aux matériels du compte rendu, un suivi public l'annonce ; le ticket n'est jamais résolu
+  automatiquement. Droit dédié « Comptes rendus d'intervention » (lire, créer, faire signer sur place),
+  accordé à l'installation aux profils Admin et Technician. Référence de document : code « CRI ».
+
 - **Matériel à récupérer : délai d'alerte réglable par entité** (#507). Configuration, onglet
   Restitution : « Délai d'alerte avant la date de fin (jours) », de 1 à 365, 30 par défaut, hérité
   des entités parentes comme les autres réglages. La page l'utilise par défaut ; les choix 7, 15,

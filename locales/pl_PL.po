@@ -4808,8 +4808,8 @@ msgstr ""
 
 msgid ""
 "Les champs renseignés des blocs cochés s'ajoutent au tableau du matériel sur "
-"la fiche. Dans le texte du gabarit, un champ s'insère avec "
-"{champ:nom_du_champ} (nom système du champ dans Fields)."
+"la fiche. Dans le texte du gabarit, un champ s'insère avec {champ:"
+"nom_du_champ} (nom système du champ dans Fields)."
 msgstr ""
 "Wypełnione pola zaznaczonych bloków są dodawane do tabeli sprzętu w "
 "formularzu. W tekście szablonu wstaw pole za pomocą {champ:nazwa_pola} "
@@ -6688,12 +6688,12 @@ msgstr ""
 #, php-format
 msgid ""
 "GLPI refuse les adresses internes pour ce plugin : ajoutez %s à la constante "
-"GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/"
-"local_define.php)."
+"GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/local_define."
+"php)."
 msgstr ""
 "GLPI odrzuca adresy wewnętrzne dla tej wtyczki: dodaj %s do stałej "
-"GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/"
-"local_define.php)."
+"GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/local_define."
+"php)."
 
 msgid ""
 "Le serveur a répondu par une redirection, qui n'est jamais suivie : indiquez "
@@ -6724,8 +6724,8 @@ msgstr ""
 "Ze względów bezpieczeństwa wtyczka nigdy nie wywołuje adresu wewnętrznego "
 "(samego serwera, sieci prywatnej, metadanych dostawcy chmury) i nigdy nie "
 "wykonuje przekierowań. Zezwalaj na adresy wewnętrzne tylko wtedy, gdy "
-"narzędzie do komunikacji jest hostowane w Twojej sieci (Mattermost, "
-"Rocket.Chat). To ustawienie dotyczy wszystkich jednostek."
+"narzędzie do komunikacji jest hostowane w Twojej sieci (Mattermost, Rocket."
+"Chat). To ustawienie dotyczy wszystkich jednostek."
 
 msgid "Autoriser les adresses internes"
 msgstr "Zezwalaj na adresy wewnętrzne"
@@ -9367,3 +9367,457 @@ msgid ""
 msgstr ""
 "Anonimizuje zakończone formularze po upływie okresu przechowywania (jeśli "
 "włączone)"
+
+msgid "Compte rendu d'intervention"
+msgid_plural "Comptes rendus d'intervention"
+msgstr[0] "Raport z interwencji"
+msgstr[1] "Raporty z interwencji"
+msgstr[2] "Raportów z interwencji"
+
+#, php-format
+msgid "%1$d h %2$02d min"
+msgstr "%1$d h %2$02d min"
+
+#, php-format
+msgid "%d min"
+msgstr "%d min"
+
+msgid "Aucun compte rendu d'intervention pour ce ticket."
+msgstr "Brak raportu z interwencji dla tego zgłoszenia."
+
+msgid ""
+"Aucun demandeur de ce ticket n'a de compte GLPI : ajoutez un demandeur "
+"(onglet Ticket, acteurs) pour pouvoir faire signer le compte rendu."
+msgstr ""
+"Żaden zgłaszający tego zgłoszenia nie ma konta GLPI: dodaj zgłaszającego "
+"(karta Zgłoszenie, uczestnicy), aby można było podpisać raport."
+
+msgid "Aucun matériel lié au ticket."
+msgstr "Brak sprzętu powiązanego ze zgłoszeniem."
+
+msgid "Aucune tâche enregistrée dans le ticket."
+msgstr "Brak zadań zapisanych w zgłoszeniu."
+
+msgid "Ce qui figurera dans le compte rendu"
+msgstr "Co znajdzie się w raporcie"
+
+msgid "Commander un rouleau de rechange."
+msgstr "Zamówić zapasową rolkę."
+
+#, php-format
+msgid ""
+"Compte rendu d'intervention #%d : Document généré par GLPI (plugin assetsign)"
+msgstr ""
+"Raport z interwencji nr %d: dokument wygenerowany przez GLPI (wtyczka "
+"assetsign)"
+
+#, php-format
+msgid ""
+"Compte rendu d'intervention envoyé pour signature à %s. Le PDF signé sera "
+"joint au ticket."
+msgstr ""
+"Raport z interwencji wysłany do podpisu do: %s. Podpisany PDF zostanie "
+"dołączony do zgłoszenia."
+
+#, php-format
+msgid "Compte rendu d'intervention n° %1$s envoyé pour signature à %2$s."
+msgstr "Raport z interwencji nr %1$s wysłany do podpisu do: %2$s."
+
+msgid "Comptes rendus de ce ticket"
+msgstr "Raporty tego zgłoszenia"
+
+msgid "Contenu du compte rendu"
+msgstr "Treść raportu"
+
+msgid "Demandeur(s)"
+msgstr "Zgłaszający"
+
+msgid "Diagnostic : rouleau d'entraînement usé."
+msgstr "Diagnoza: zużyta rolka podająca."
+
+msgid "Durée"
+msgstr "Czas trwania"
+
+msgid "Exemple : commander une pièce, repasser vendredi."
+msgstr "Przykład: zamówić część, wrócić w piątek."
+
+msgid "Générer le PDF et l'envoyer pour signature"
+msgstr "Wygeneruj PDF i wyślij do podpisu"
+
+msgid "Imprimante du 2e étage hors service"
+msgstr "Drukarka na 2. piętrze nie działa"
+
+msgid "Imprimante remise en service."
+msgstr "Drukarka ponownie działa."
+
+msgid "Inclure aussi les tâches privées"
+msgstr "Uwzględnij także zadania prywatne"
+
+msgid "Intervention"
+msgstr "Interwencja"
+
+#, php-format
+msgid ""
+"Le compte rendu d'intervention n° %1$s a été signé par %2$s. Le document "
+"signé est joint au ticket."
+msgstr ""
+"Raport z interwencji nr %1$s został podpisany przez: %2$s. Podpisany "
+"dokument jest dołączony do zgłoszenia."
+
+#, php-format
+msgid ""
+"Le compte rendu d'intervention n° %1$s a été signé sur papier par %2$s. Le "
+"scan du document signé est joint au ticket."
+msgstr ""
+"Raport z interwencji nr %1$s został podpisany na papierze przez: %2$s. Skan "
+"podpisanego dokumentu jest dołączony do zgłoszenia."
+
+msgid ""
+"Le compte rendu d'intervention se rédige depuis l'onglet « Compte rendu "
+"d'intervention » d'un ticket, pour les profils qui ont le droit « Comptes "
+"rendus d'intervention » (Administration > Profils, onglet AssetSign). Il "
+"reprend les tâches, les durées et la solution du ticket ; le texte ci-"
+"dessous figure dans la rubrique « Attestation » du PDF, au-dessus de la "
+"signature du demandeur."
+msgstr ""
+"Raport z interwencji sporządza się na karcie „Raport z interwencji” "
+"zgłoszenia, w profilach z uprawnieniem „Raporty z interwencji” "
+"(Administracja > Profile, karta AssetSign). Zawiera zadania, czasy trwania i "
+"rozwiązanie ze zgłoszenia; poniższy tekst pojawia się w sekcji "
+"„Oświadczenie” pliku PDF, nad podpisem zgłaszającego."
+
+msgid ""
+"Le compte rendu reprend le ticket tel qu'il est maintenant : demandeurs, "
+"matériels liés, tâches et leur durée, solution. Complétez le reste à faire "
+"et vos remarques, puis envoyez-le : le demandeur reçoit un lien pour le "
+"signer, ou le signe sur place. Le PDF signé est joint au ticket et aux "
+"matériels."
+msgstr ""
+"Raport przejmuje zgłoszenie w obecnym stanie: zgłaszający, powiązany sprzęt, "
+"zadania i ich czas trwania, rozwiązanie. Uzupełnij pozostałe prace i swoje "
+"uwagi, a następnie wyślij go: zgłaszający otrzyma link do podpisu lub "
+"podpisze na miejscu. Podpisany PDF zostanie dołączony do zgłoszenia i "
+"sprzętu."
+
+msgid "Le demandeur signe sur cet écran, en votre présence."
+msgstr "Zgłaszający podpisuje na tym ekranie w Twojej obecności."
+
+msgid "Le signataire doit être un demandeur du ticket qui a un compte GLPI."
+msgstr "Podpisujący musi być zgłaszającym tego zgłoszenia z kontem GLPI."
+
+msgid "Matériels concernés"
+msgstr "Sprzęt, którego dotyczy"
+
+msgid "Numéro"
+msgstr "Numer"
+
+msgid "Ouvert le"
+msgstr "Otwarte"
+
+msgid "Ouvrir la fiche"
+msgstr "Otwórz kartę"
+
+msgid "PDF à signer"
+msgstr "PDF do podpisu"
+
+msgid "Par défaut, seules les tâches publiques figurent dans le compte rendu."
+msgstr "Domyślnie w raporcie pojawiają się tylko zadania publiczne."
+
+msgid "Privée"
+msgstr "Prywatne"
+
+msgid "Qui signe ?"
+msgstr "Kto podpisuje?"
+
+msgid "Remarques"
+msgstr "Uwagi"
+
+msgid "Remplacement du rouleau et impression de test."
+msgstr "Wymiana rolki i wydruk testowy."
+
+msgid "Reste à faire"
+msgstr "Pozostało do zrobienia"
+
+msgid "Rédiger un compte rendu d'intervention"
+msgstr "Sporządź raport z interwencji"
+
+msgid "Signataire (demandeur)"
+msgstr "Podpisujący (zgłaszający)"
+
+msgid "Signature du compte rendu d'intervention"
+msgstr "Podpis raportu z interwencji"
+
+msgid "Solution"
+msgstr "Rozwiązanie"
+
+msgid "Technicien(s)"
+msgstr "Technik(cy)"
+
+msgid "Temps passé (tâches ci-dessus)"
+msgstr "Poświęcony czas (zadania powyżej)"
+
+msgid "Temps passé total sur le ticket"
+msgstr "Łączny czas poświęcony na zgłoszenie"
+
+#, php-format
+msgid "Texte trop long : %d caractères au plus."
+msgstr "Tekst jest za długi: maksymalnie %d znaków."
+
+msgid "Titre"
+msgstr "Tytuł"
+
+msgid "Travaux réalisés"
+msgstr "Wykonane prace"
+
+msgid "Un demandeur du ticket qui a un compte GLPI."
+msgstr "Zgłaszający tego zgłoszenia z kontem GLPI."
+
+msgid ""
+"Vous n'avez pas le droit de rédiger un compte rendu d'intervention pour ce "
+"ticket."
+msgstr ""
+"Nie masz uprawnień do sporządzenia raportu z interwencji dla tego zgłoszenia."
+
+msgid ""
+"Vérifiez les informations, puis faites signer chaque cadre. Le scan du "
+"document signé est ensuite joint au ticket dans GLPI."
+msgstr ""
+"Sprawdź informacje, a następnie poproś o podpisanie każdego pola. Skan "
+"podpisanego dokumentu zostanie następnie dołączony do zgłoszenia w GLPI."
+
+msgid "Échec de la création du compte rendu d'intervention."
+msgstr "Nie udało się utworzyć raportu z interwencji."
+
+#, php-format
+msgid "+ %s de tâches privées, si vous les incluez"
+msgstr "+ %s zadań prywatnych, jeśli je uwzględnisz"
+
+msgid "Garantie"
+msgstr "Gwarancja"
+
+msgid "Renouvellement"
+msgstr "Odnowienie"
+
+msgid "Autre"
+msgstr "Inne"
+
+msgid "Groupe"
+msgstr "Grupa"
+
+msgid "Contact (usager et numéro)"
+msgstr "Kontakt (użytkownik i numer)"
+
+msgid "Contrats"
+msgstr "Umowy"
+
+msgid "Documents"
+msgstr "Dokumenty"
+
+msgid ""
+"Une fiche de ce matériel attend déjà une signature : terminez-la ou annulez-"
+"la d'abord."
+msgstr ""
+"Karta tego sprzętu już czeka na podpis: najpierw ją zakończ lub anuluj."
+
+msgid "Choisissez un autre matériel que celui à remplacer."
+msgstr "Wybierz inny sprzęt niż ten, który jest zastępowany."
+
+msgid "Ce type de matériel ne peut pas être attribué à une personne."
+msgstr "Tego typu sprzętu nie można przypisać osobie."
+
+msgid "Ce matériel est déjà attribué à quelqu'un."
+msgstr "Ten sprzęt jest już komuś przypisany."
+
+#, php-format
+msgid "Remplace %1$s « %2$s »"
+msgstr "Zastępuje %1$s „%2$s”"
+
+#, php-format
+msgid ""
+"Remplacement demandé : %1$s « %2$s » remplacé par %3$s « %4$s », fiche n° "
+"%5$s à signer"
+msgstr ""
+"Zlecono wymianę: %1$s „%2$s” zastąpiony przez %3$s „%4$s”, karta nr %5$s do "
+"podpisu"
+
+#, php-format
+msgid "Remplacé par %1$s « %2$s » (%3$s)"
+msgstr "Zastąpiony przez %1$s „%2$s” (%3$s)"
+
+#, php-format
+msgid ""
+"Remplacement n° %1$s signé : %2$s « %3$s » attribué, %4$s « %5$s » restitué"
+msgstr ""
+"Wymiana nr %1$s podpisana: %2$s „%3$s” przypisany, %4$s „%5$s” zwrócony"
+
+msgid "Remplacement"
+msgstr "Wymiana"
+
+msgid ""
+"Remplacer ce matériel par un autre pour la même personne : une seule fiche "
+"signée, rattachements reportés au choix."
+msgstr ""
+"Zastąp ten sprzęt innym dla tej samej osoby: jedna podpisana karta, "
+"powiązania przenoszone według wyboru."
+
+#, php-format
+msgid ""
+"Fiche de remplacement n° %s envoyée pour signature. Le nouveau matériel sera "
+"attribué et l'ancien restitué à la signature."
+msgstr ""
+"Karta wymiany nr %s wysłana do podpisu. Nowy sprzęt zostanie przypisany, a "
+"stary zwrócony po podpisaniu."
+
+msgid "Retour"
+msgstr "Wstecz"
+
+msgid ""
+"Remplacer le matériel d'une personne (panne, garantie, renouvellement) en "
+"une seule fiche : elle restitue l'ancien et reçoit le nouveau avec une seule "
+"signature."
+msgstr ""
+"Wymień sprzęt osoby (awaria, gwarancja, odnowienie) na jednej karcie: zwraca "
+"stary i odbiera nowy jednym podpisem."
+
+msgid ""
+"Choisissez le nouveau matériel, le motif et ce qui doit suivre sur le "
+"nouveau matériel. Rien ne change dans GLPI avant la signature."
+msgstr ""
+"Wybierz nowy sprzęt, powód i to, co ma przejść na nowy sprzęt. Przed "
+"podpisaniem nic się nie zmienia w GLPI."
+
+msgid "Matériel à remplacer"
+msgstr "Sprzęt do wymiany"
+
+msgid "1. Choisir le nouveau matériel"
+msgstr "1. Wybierz nowy sprzęt"
+
+msgid "Seul le matériel libre (sans utilisateur) de vos entités est proposé."
+msgstr ""
+"Proponowany jest tylko wolny sprzęt (bez użytkownika) z Twoich jednostek."
+
+msgid "Aucun matériel libre trouvé."
+msgstr "Nie znaleziono wolnego sprzętu."
+
+msgid "Changez le type ou la recherche, ou libérez d'abord le matériel voulu."
+msgstr "Zmień typ lub wyszukiwanie albo najpierw zwolnij wybrany sprzęt."
+
+msgid "Nouveau matériel"
+msgstr "Nowy sprzęt"
+
+msgid "2. Préparer la fiche de remplacement"
+msgstr "2. Przygotuj kartę wymiany"
+
+msgid "Statut de l'ancien matériel à la signature"
+msgstr "Status starego sprzętu po podpisaniu"
+
+msgid ""
+"Par exemple en stock, en réparation ou à réformer. Laissé vide, le statut ne "
+"change pas."
+msgstr ""
+"Na przykład w magazynie, w naprawie lub do wycofania. Pozostawione puste, "
+"status się nie zmienia."
+
+msgid "État constaté de l'ancien matériel"
+msgstr "Stwierdzony stan starego sprzętu"
+
+msgid "Par exemple : écran fissuré, chargeur rendu"
+msgstr "Na przykład: pęknięty ekran, ładowarka zwrócona"
+
+msgid "Reporter sur le nouveau matériel"
+msgstr "Przenieś na nowy sprzęt"
+
+msgid ""
+"Cochez ce qui doit suivre sur le nouveau matériel : rien n'est reporté sans "
+"être coché. Le report est fait à la signature."
+msgstr ""
+"Zaznacz, co ma przejść na nowy sprzęt: nic nie jest przenoszone bez "
+"zaznaczenia. Przeniesienie następuje po podpisaniu."
+
+msgid "Rattachement"
+msgstr "Powiązanie"
+
+msgid "Ancien matériel"
+msgstr "Stary sprzęt"
+
+msgid "Nouveau matériel aujourd'hui"
+msgstr "Nowy sprzęt obecnie"
+
+#, php-format
+msgid "Toujours : le nouveau matériel est remis à %s"
+msgstr "Zawsze: nowy sprzęt jest przekazywany %s"
+
+msgid ""
+"Les contrats et documents sont ajoutés au nouveau matériel sans être retirés "
+"de l'ancien ; les fiches AssetSign de l'ancien matériel ne sont pas "
+"reportées."
+msgstr ""
+"Umowy i dokumenty są dodawane do nowego sprzętu bez usuwania ze starego; "
+"karty AssetSign starego sprzętu nie są przenoszone."
+
+#, php-format
+msgid ""
+"%s recevra une seule fiche à signer : la restitution de l'ancien matériel et "
+"la remise du nouveau."
+msgstr ""
+"%s otrzyma jedną kartę do podpisu: zwrot starego sprzętu i przekazanie "
+"nowego."
+
+msgid "Préparer la fiche de remplacement"
+msgstr "Przygotuj kartę wymiany"
+
+msgid "Fait : nouveau matériel attribué, ancien restitué"
+msgstr "Gotowe: nowy sprzęt przypisany, stary zwrócony"
+
+msgid "Appliqué à la signature"
+msgstr "Stosowane po podpisaniu"
+
+msgid ""
+"Cette fiche remet le nouveau matériel et reprend l'ancien en une seule "
+"signature. Rien ne change dans GLPI avant la signature."
+msgstr ""
+"Ta karta przekazuje nowy sprzęt i odbiera stary jednym podpisem. Przed "
+"podpisaniem nic się nie zmienia w GLPI."
+
+msgid "Matériel remplacé"
+msgstr "Wymieniony sprzęt"
+
+msgid "Statut de l'ancien matériel"
+msgstr "Status starego sprzętu"
+
+msgid "Inchangé"
+msgstr "Bez zmian"
+
+msgid "Reports vers le nouveau matériel"
+msgstr "Przeniesienia na nowy sprzęt"
+
+msgid "Aucun"
+msgstr "Brak"
+
+msgid "Matériel restitué (remplacement)"
+msgstr "Zwrócony sprzęt (wymiana)"
+
+msgid "Reporté sur le nouveau matériel"
+msgstr "Przeniesione na nowy sprzęt"
+
+msgid ""
+"En signant, le bénéficiaire reçoit le matériel décrit ci-dessus et restitue "
+"le matériel remplacé."
+msgstr ""
+"Podpisując, odbiorca otrzymuje opisany powyżej sprzęt i zwraca sprzęt "
+"wymieniony."
+
+#, php-format
+msgid ""
+"%s signera une seule fiche : la restitution de ce matériel et la remise du "
+"nouveau."
+msgstr "%s podpisze jedną kartę: zwrot tego sprzętu i przekazanie nowego."
+
+msgid "Choisir le nouveau matériel"
+msgstr "Wybierz nowy sprzęt"
+
+msgid "Remplacer ce matériel par un autre (une seule fiche signée)"
+msgstr "Zastąp ten sprzęt innym (jedna podpisana karta)"
+
+msgid "Remplacer"
+msgstr "Wymień"
