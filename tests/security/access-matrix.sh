@@ -292,5 +292,29 @@ expect "front/assetsign.form.php : annulation de la fiche de B (technicien indis
 expect "front/intervention.form.php : compte rendu d'un ticket de B" $NF_POST "$(post intervention.form.php "create=1&tickets_id=$(id ticket_B)&users_id=$(id partant_B)")"
 expect "front/intervention.form.php : sans jeton CSRF"        403   "$(code -d "create=1&tickets_id=$(id ticket_A)&users_id=$(id partant_A)" "$P/intervention.form.php")"
 
+# Issue #374 : calendrier des échéances (mois en cours, lecture seule) : prêt, campagne, départ et
+# garantie de chaque entité. Le technicien de A ne voit jamais B, même en forçant le filtre
+# d'entité sur B (filtre ignoré hors de ses entités : il retrouve les siennes) ; le super-admin voit
+# les deux, et le filtre sur B ne lui montre que B. Ajouté à la fin pour ne pas décaler les lignes
+# citées dans .glpi-security-exceptions.
+deadline=$(page "$P/deadline.php")
+expect "front/deadline.php : le calendrier s'affiche"           200   "$(code "$P/deadline.php")"
+shows  "front/deadline.php : encadré d'aide"                    "assetsign-page-help" oui "$deadline"
+shows  "front/deadline.php : prêt de A"                         "PC pret echeance securite A" oui "$deadline"
+shows  "front/deadline.php : prêt de B"                         "PC pret echeance securite B" "$SEE_B" "$deadline"
+shows  "front/deadline.php : campagne de A"                     "Campagne securite A" oui "$deadline"
+shows  "front/deadline.php : campagne de B"                     "Campagne securite B" "$SEE_B" "$deadline"
+shows  "front/deadline.php : départ de A"                       "departure.form.php?id=$(id deadline_departure_A)\"" oui "$deadline"
+shows  "front/deadline.php : départ de B"                       "departure.form.php?id=$(id deadline_departure_B)\"" "$SEE_B" "$deadline"
+shows  "front/deadline.php : garantie de A"                     "PC garantie securite A" oui "$deadline"
+shows  "front/deadline.php : garantie de B"                     "PC garantie securite B" "$SEE_B" "$deadline"
+forced=$(page "$P/deadline.php?entities_id=$(id b)")
+if [ "$ROLE" = limited ]; then FORCED_A=oui; else FORCED_A=non; fi
+shows  "front/deadline.php : filtre forcé sur B, prêt de B"     "PC pret echeance securite B" "$SEE_B" "$forced"
+shows  "front/deadline.php : filtre forcé sur B, prêt de A"     "PC pret echeance securite A" "$FORCED_A" "$forced"
+expect "front/deadline.php : paramètres forgés"                 200   "$(code "$P/deadline.php?month=2026-13%27&entities_id=abc&users_id_tech=-1&kinds%5B%5D=x%27&kinds=y")"
+# Page en lecture seule : un envoi POST sans jeton CSRF est refusé par GLPI pour tous les profils.
+expect "front/deadline.php : envoi sans jeton CSRF"             403   "$(code -d "month=2026-01" "$P/deadline.php")"
+
 rm -f "$JAR"
 exit $FAIL

@@ -276,6 +276,8 @@ ProfileRight::updateProfileRights($profileId, [
     'computer'                     => ALLSTANDARDRIGHT,
     'ticket'                       => ALLSTANDARDRIGHT,
     'user'                         => READ,
+    // Issue #374 : fins de garantie du calendrier des echeances (gestion financiere du materiel).
+    'infocom'                      => READ,
     'config'                       => 0,
     'entity'                       => 0,
 ]);
@@ -413,6 +415,35 @@ foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
     $DB->update('glpi_computers', ['users_id' => $inactive], ['id' => $recoveryPc]);
     $ids['inactif_' . $suffix] = $inactive;
     $ids['recovery_pc_' . $suffix] = $recoveryPc;
+}
+
+// Issue #374 : echeances du mois en cours dans chaque entite, pour le calendrier
+// (front/deadline.php) : la campagne de l'entite se termine aujourd'hui, un pret est a rendre
+// aujourd'hui, un depart ouvert est date d'aujourd'hui et une garantie se termine ce mois-ci. Le
+// pret porte sur un PC distinct (pas sur computer_B, suivi par l'instantane) et sa feuille est
+// terminee sans signature (hors du controle d'integrite).
+$today = date('Y-m-d');
+foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
+    $DB->update('glpi_plugin_assetsign_campaigns', ['date_deadline' => $today, 'status' => 0], ['id' => $ids['campaign_' . $suffix]]);
+    $loanPc = (int) (new Computer())->add(['name' => 'PC pret echeance securite ' . $suffix, 'entities_id' => $entity]);
+    $DB->update('glpi_computers', ['users_id' => $ids['partant_' . $suffix]], ['id' => $loanPc]);
+    $insert('glpi_plugin_assetsign_assetsigns', [
+        'entities_id' => $entity, 'itemtype' => 'Computer', 'items_id' => $loanPc, 'users_id' => $ids['partant_' . $suffix],
+        'type' => Assetsign::TYPE_HANDOVER, 'status' => Assetsign::STATUS_COMPLETED_NO_SIGNATURE, 'loan_until' => $today,
+    ]);
+    $ids['deadline_departure_' . $suffix] = $insert('glpi_plugin_assetsign_departures', [
+        'entities_id' => $entity, 'users_id' => $ids['partant_' . $suffix], 'status' => 0, 'trigger_type' => 0, 'date_departure' => $today,
+    ]);
+    $warrantyPc = (int) (new Computer())->add(['name' => 'PC garantie securite ' . $suffix, 'entities_id' => $entity]);
+    // Debut de garantie un an avant le premier jour du mois, pour douze mois : fin ce mois-ci. La
+    // fiche financiere peut deja exister (creation automatique des informations financieres).
+    $warranty = ['warranty_date' => ((int) date('Y') - 1) . date('-m') . '-01', 'warranty_duration' => 12];
+    $infocom = new Infocom();
+    if ($infocom->getFromDBforDevice('Computer', $warrantyPc)) {
+        $DB->update('glpi_infocoms', $warranty, ['id' => $infocom->getID()]);
+    } else {
+        $DB->insert('glpi_infocoms', $warranty + ['itemtype' => 'Computer', 'items_id' => $warrantyPc, 'entities_id' => $entity]);
+    }
 }
 
 // Issue #371 : un controle d'integrite enregistre, pour la page front/integrity.php.

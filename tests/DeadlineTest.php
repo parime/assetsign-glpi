@@ -129,9 +129,9 @@ final class DeadlineTest extends AssetsignTestCase
               'status' => CampaignLogic::CAMPAIGN_OPEN, 'date_deadline' => self::MONTH . '-25', 'users_id' => $this->technician,
           ]);
           $ids['campaign'] = (int) $DB->insertId();
-         foreach ([CampaignLogic::ATTESTATION_PENDING, CampaignLogic::ATTESTATION_PENDING] as $status) {
+         foreach ([$borrower => CampaignLogic::ATTESTATION_PENDING, $leaving => CampaignLogic::ATTESTATION_CONFIRMED] as $usersId => $status) {
              $DB->insert(Attestation::getTable(), [
-                 'entities_id' => $entity, 'users_id' => $borrower, 'plugin_assetsign_campaigns_id' => $ids['campaign'], 'status' => $status,
+                 'entities_id' => $entity, 'users_id' => $usersId, 'plugin_assetsign_campaigns_id' => $ids['campaign'], 'status' => $status,
              ]);
          }
 
