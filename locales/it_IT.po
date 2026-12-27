@@ -9467,3 +9467,6 @@ msgstr "Scadenze"
 
 msgid "Aujourd'hui"
 msgstr "Oggi"
+
+msgid "et %d autre(s), voir la liste"
+msgstr "e altre %d, vedi l'elenco"

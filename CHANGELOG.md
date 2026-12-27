@@ -15,8 +15,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   d'une personne qui détient encore du matériel sans départ préparé et les fins de garantie du
   matériel géré. Pastilles de couleur par type dans la grille, liste détaillée avec un lien vers
   chaque fiche, mention « En retard » pour ce qui reste à faire, filtres par entité, technicien et
-  type conservés d'un mois à l'autre. Lecture seule, sans réglage ; chaque technicien ne voit que
-  ses entités. Les calculs existants sont réutilisés (prêts en cours, matériel à récupérer) et la
+  type conservés d'un mois à l'autre. Les échéances d'un technicien apparaissent aussi dans le
+  planning de GLPI (Assistance > Planning, filtre « Échéances », journées entières non modifiables,
+  export iCal compris), sans occuper sa journée dans la recherche de disponibilités. Lecture seule,
+  sans réglage ; chaque technicien ne voit que ses entités. Les calculs existants sont réutilisés (prêts en cours, matériel à récupérer) et la
   fin de garantie n'est plus calculée qu'à un seul endroit, partagé avec le passeport du matériel.
 
 - **Compte rendu d'intervention signé, rattaché au ticket** (#536). Nouvel onglet « Compte rendu

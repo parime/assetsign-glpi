@@ -267,6 +267,56 @@ final class DeadlineTest extends AssetsignTestCase
        $this->assertSame('/plugins/assetsign/front/deadline.php', $menu['page']);
    }
 
+   public function testDeadlinesArePublishedInTheGlpiPlanningOfTheirTechnician(): void {
+       global $CFG_GLPI;
+       $this->scenario();
+
+       $this->assertContains(Deadline::class, $CFG_GLPI['planning_types'], 'filtre « Échéances » du planning');
+       $view = ['who' => $this->technician, 'whogroup' => 0, 'planning_type' => Deadline::class,
+           'begin' => self::MONTH . '-01 00:00:00', 'end' => '2031-06-01 00:00:00'];
+       $items = Deadline::populatePlanning($view);
+       $this->assertSame(
+           [DeadlineLogic::KIND_LOAN, DeadlineLogic::KIND_WARRANTY, DeadlineLogic::KIND_LINK, DeadlineLogic::KIND_CAMPAIGN, DeadlineLogic::KIND_DEPARTURE],
+           array_column($items, 'kind'),
+           'entité active seulement, sans les fins de compte (sans technicien)'
+       );
+      foreach ($items as $item) {
+          $this->assertSame(Deadline::class, $item['itemtype']);
+          $this->assertFalse($item['editable']);
+          $this->assertStringEndsWith(' 00:00:00', $item['begin']);
+          $this->assertSame(86400, strtotime($item['end']) - strtotime($item['begin']), 'journée entière');
+          $this->assertSame($item['id'], $item[Deadline::getForeignKeyField()]);
+      }
+       $this->assertSame(self::MONTH . '-05 00:00:00', $items[0]['begin']);
+       $this->assertStringEndsWith('assetsign.form.php?id=' . $this->ids['A']['loan'], $items[0]['url']);
+
+       // Autre technicien, groupe, recherche de disponibilités, période sans échéance : rien.
+       $this->assertSame([], Deadline::populatePlanning(['who' => $this->ids['A']['borrower']] + $view));
+       $this->assertSame([], Deadline::populatePlanning(['who' => 0, 'whogroup' => 1] + $view));
+       $this->assertSame([], Deadline::populatePlanning(['who' => $this->technician, 'whogroup' => 0, 'begin' => $view['begin'], 'end' => $view['end']]));
+       $this->assertSame([], Deadline::populatePlanning(['begin' => '2031-06-01 00:00:00', 'end' => '2031-07-01 00:00:00'] + $view));
+       $this->assertSame([], Deadline::populateNotPlanned($view));
+       // Export iCal : adresses complètes.
+       $ical = Deadline::populatePlanning(['genical' => true] + $view);
+       $this->assertCount(5, $ical);
+
+       $_SESSION['glpiactiveprofile'][Profile::RIGHT_ASSETSIGN] = 0;
+       $this->assertFalse(Deadline::canView());
+       $this->assertSame([], Deadline::populatePlanning($view));
+   }
+
+   public function testPlanningItemIsEscaped(): void {
+       $html = Deadline::displayPlanningItem([
+           'kind' => DeadlineLogic::KIND_LOAN, 'icon' => 'ti ti-arrow-back-up', 'overdue' => true,
+           'name' => "<svg/onload=alert('xss-canary')>", 'content' => '<b>detail</b>',
+       ], 2, 'in', true);
+       $this->assertStringNotContainsString('<svg', $html);
+       $this->assertStringNotContainsString('<b>', $html);
+       $this->assertStringContainsString('data-deadline-planning="' . DeadlineLogic::KIND_LOAN . '"', $html);
+       $this->assertStringContainsString('&lt;b&gt;detail', $html, 'détail dans l\'infobulle');
+       $this->assertStringContainsString('bg-danger-subtle', $html, 'en retard');
+   }
+
     /** @return array<string, mixed> variables du gabarit, comme front/deadline.php */
    private function templateVars(array $events, int $total): array {
        return [
@@ -303,6 +353,23 @@ final class DeadlineTest extends AssetsignTestCase
        $this->assertStringContainsString('name="kinds[]" value="' . DeadlineLogic::KIND_WARRANTY . '"', $html);
        $this->assertStringContainsString('<form method="get"', $html, 'filtres en lecture seule');
        $this->assertStringNotContainsString('data-deadline-empty', $html);
+   }
+
+   public function testABusyDayShowsFourDeadlinesAndPointsToTheList(): void {
+       $events = [];
+      foreach (range(1, 6) as $n) {
+          $events[] = ['kind' => DeadlineLogic::KIND_WARRANTY, 'date' => self::MONTH . '-11', 'title' => 'PC ' . $n, 'person' => '',
+              'detail' => '', 'url' => '/front/computer.form.php?id=' . $n, 'entities_id' => 0, 'users_id_tech' => 0];
+      }
+       $html = TemplateRenderer::getInstance()->render(
+           '@assetsign/deadline_calendar.html.twig',
+           $this->templateVars(Deadline::forDisplay($events, self::MONTH . '-15'), 6)
+       );
+       $this->assertSame(4, substr_count($html, 'data-deadline-event='));
+       $this->assertStringContainsString('data-deadline-more="2"', $html);
+       $this->assertStringContainsString('href="#assetsign-deadline-list"', $html);
+       $this->assertStringContainsString('id="assetsign-deadline-list"', $html);
+       $this->assertSame(6, substr_count($html, 'data-deadline-row='), 'toutes dans la liste');
    }
 
    public function testEmptyMonthAndEmptyFilterAreExplained(): void {

@@ -9397,3 +9397,6 @@ msgstr "Terminy"
 
 msgid "Aujourd'hui"
 msgstr "Dzisiaj"
+
+msgid "et %d autre(s), voir la liste"
+msgstr "i %d więcej, zobacz listę"

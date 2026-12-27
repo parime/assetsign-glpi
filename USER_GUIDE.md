@@ -280,7 +280,14 @@ fiche concernée (feuille, campagne, départ, compte de la personne, onglet Gest
 est marquée **En retard**. Les boutons **Mois précédent**, **Mois en cours** et **Mois suivant**
 changent de mois ; les filtres **Entité** (quand plusieurs entités sont actives), **Technicien**
 (technicien de la feuille, du départ ou du matériel, lanceur de la campagne) et **Types d'échéance**
-restent appliqués d'un mois à l'autre. Rien n'est modifié depuis cette page.
+restent appliqués d'un mois à l'autre. Une journée chargée montre ses quatre premières échéances et
+renvoie à la liste pour les autres. Rien n'est modifié depuis cette page.
+
+Les mêmes échéances apparaissent aussi dans le **planning de GLPI** (Assistance > Planning), filtre
+**Échéances** : chaque technicien y retrouve, en journées entières, celles dont il est le technicien
+(les fins de compte, sans technicien, restent dans la page du plugin). Un clic ouvre la fiche ; elles
+ne se déplacent pas dans le planning et n'occupent pas la journée dans la recherche de
+disponibilités. Elles suivent aussi l'export iCal du planning.
 
 Droits : lecture AssetSign. Les fins de compte demandent en plus la lecture des utilisateurs, les
 fins de garantie la lecture de la gestion financière et du type de matériel. Un technicien ne voit

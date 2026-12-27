@@ -19,6 +19,7 @@ namespace GlpiPlugin\Assetsign;
 
 use CommonDBTM;
 use CommonGLPI;
+use Glpi\Application\View\TemplateRenderer;
 use Infocom;
 use Session;
 use User;
@@ -82,26 +83,133 @@ class Deadline extends CommonGLPI
    /**
     * Échéances du mois (« AAAA-MM ») dans les entités actives, triées par date. Chaque échéance :
     * type, date (« AAAA-MM-JJ »), intitulé, personne concernée, détail, lien vers sa fiche, entité
-    * et technicien (0 sans technicien).
+    * et technicien (0 sans technicien). $kinds limite les sources interrogées.
     *
+    * @param list<string> $kinds
     * @return list<array{kind: string, date: string, title: string, person: string, detail: string,
     *     url: string, entities_id: int, users_id_tech: int}>
     */
-   public static function collect(string $month, ?int $now = null): array {
+   public static function collect(string $month, ?int $now = null, array $kinds = DeadlineLogic::KINDS): array {
       if (!Session::haveRight(Profile::RIGHT_ASSETSIGN, READ)) {
           return [];
       }
        $now ??= time();
        [$first, $last] = DeadlineLogic::monthBounds($month);
+       $sources = [
+           DeadlineLogic::KIND_LOAN        => static fn (): array => self::loans($first, $last),
+           DeadlineLogic::KIND_LINK        => static fn (): array => self::expiringLinks($first, $last),
+           DeadlineLogic::KIND_CAMPAIGN    => static fn (): array => self::campaigns($first, $last),
+           DeadlineLogic::KIND_DEPARTURE   => static fn (): array => self::departures($first, $last),
+           DeadlineLogic::KIND_ACCOUNT_END => static fn (): array => self::accountEnds($month, $last, $now),
+           DeadlineLogic::KIND_WARRANTY    => static fn (): array => self::warranties($month, $first, $last),
+       ];
+       $events = [];
+       foreach ($sources as $kind => $source) {
+          if (in_array($kind, $kinds, true)) {
+             $events = array_merge($events, $source());
+          }
+       }
 
-       return DeadlineLogic::sort(array_merge(
-           self::loans($first, $last),
-           self::expiringLinks($first, $last),
-           self::campaigns($first, $last),
-           self::departures($first, $last),
-           self::accountEnds($month, $last, $now),
-           self::warranties($month, $first, $last)
-       ));
+       return DeadlineLogic::sort($events);
+   }
+
+    /** Droit de lecture AssetSign : filtre « Échéances » du planning de GLPI (issue #374). */
+   public static function canView(): bool {
+       return (bool) Session::haveRight(Profile::RIGHT_ASSETSIGN, READ);
+   }
+
+    /**
+     * Clé d'identifiant des échéances publiées dans le planning (export iCal et CSV du planning,
+     * qui la lisent sur chaque élément).
+     */
+   public static function getForeignKeyField(): string {
+       return 'plugin_assetsign_deadlines_id';
+   }
+
+   /**
+    * Issue #374 : échéances publiées dans le planning de GLPI (Assistance > Planning), filtre
+    * « Échéances ». Seules celles dont la personne affichée est le technicien (technicien de la
+    * feuille, du départ ou du matériel, lanceur de la campagne) ; jamais pour un groupe. Journées
+    * entières, non modifiables, chacune avec le lien vers sa fiche.
+    *
+    * Publiées dans la vue du planning et l'export iCal seulement : la recherche de disponibilités
+    * (et la vérification d'un créneau déjà pris) appelle aussi cette méthode, sans « planning_type »
+    * ni « genical » ; une échéance n'occupe pas la journée du technicien.
+    *
+    * @param array<string, mixed> $params
+    * @return list<array<string, mixed>>
+    */
+   public static function populatePlanning(array $params = []): array {
+       global $CFG_GLPI;
+
+       $who = (int) ($params['who'] ?? 0);
+       $inView = isset($params['planning_type']) || !empty($params['genical']);
+      if ($who <= 0 || !$inView || !empty($params['check_planned']) || !self::canView()
+          || empty($params['begin']) || empty($params['end'])
+      ) {
+          return [];
+      }
+       $now = time();
+       $today = date('Y-m-d', $now);
+       [$begin, $end] = DeadlineLogic::planningRange((string) $params['begin'], (string) $params['end'], $today);
+       $kinds = array_values(array_diff(DeadlineLogic::KINDS, [DeadlineLogic::KIND_ACCOUNT_END]));
+       $labels = self::getKindLabels();
+       $styles = DeadlineLogic::styles();
+       $prefix = !empty($params['genical']) ? rtrim((string) ($CFG_GLPI['url_base'] ?? ''), '/') : '';
+
+       $items = [];
+      foreach (DeadlineLogic::monthsBetween($begin, $end) as $month) {
+         foreach (DeadlineLogic::filter(self::collect($month, $now, $kinds), null, $who) as $event) {
+            if ($event['date'] < $begin || $event['date'] > $end) {
+                continue;
+            }
+             $id = DeadlineLogic::eventId($event);
+             $items[] = [
+                 'itemtype'                    => self::class,
+                 self::getForeignKeyField()    => $id,
+                 'id'                          => $id,
+                 'users_id'                    => $who,
+                 'users_id_tech'               => $who,
+                 'name'                        => ($labels[$event['kind']] ?? '') . ' : ' . $event['title'],
+                 'content'                     => trim($event['person'] . ' ' . $event['detail']),
+                 'begin'                       => $event['date'] . ' 00:00:00',
+                 'end'                         => date('Y-m-d', (int) strtotime($event['date'] . ' +1 day')) . ' 00:00:00',
+                 'editable'                    => false,
+                 'url'                         => $prefix . $event['url'],
+                 'kind'                        => $event['kind'],
+                 'icon'                        => $styles[$event['kind']]['icon'] ?? 'ti ti-calendar',
+                 'overdue'                     => in_array($event['kind'], DeadlineLogic::KINDS_WITH_DELAY, true)
+                     && DeadlineLogic::isOverdue($event['date'], $today),
+             ];
+         }
+      }
+
+       return $items;
+   }
+
+   /**
+    * Aucune échéance « non planifiée » : toutes ont une date.
+    *
+    * @param array<string, mixed> $params
+    * @return list<array<string, mixed>>
+    */
+   public static function populateNotPlanned(array $params = []): array {
+       return [];
+   }
+
+   /**
+    * Contenu d'une échéance dans le planning (pastille et infobulle).
+    *
+    * @param array<string, mixed> $val élément de populatePlanning()
+    * @param mixed $who
+    * @param string $type
+    * @param bool $complete
+    */
+   public static function displayPlanningItem(array $val, $who, $type = '', $complete = false): string {
+       return TemplateRenderer::getInstance()->render('@assetsign/_deadline_planning_item.html.twig', [
+           'item'     => $val,
+           'complete' => (bool) $complete,
+       ]);
    }
 
     /** Nom d'un matériel (ou « #id » s'il n'existe plus). */

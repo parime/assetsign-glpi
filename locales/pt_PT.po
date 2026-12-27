@@ -9392,3 +9392,6 @@ msgstr "Prazos"
 
 msgid "Aujourd'hui"
 msgstr "Hoje"
+
+msgid "et %d autre(s), voir la liste"
+msgstr "e mais %d, ver a lista"

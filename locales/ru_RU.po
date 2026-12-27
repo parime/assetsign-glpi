@@ -10796,3 +10796,6 @@ msgstr "Сроки"
 
 msgid "Aujourd'hui"
 msgstr "Сегодня"
+
+msgid "et %d autre(s), voir la liste"
+msgstr "и еще %d, см. список"

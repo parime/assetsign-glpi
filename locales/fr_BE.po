@@ -9441,3 +9441,6 @@ msgstr "Échéance"
 
 msgid "Échéances"
 msgstr "Échéances"
+
+msgid "et %d autre(s), voir la liste"
+msgstr "et %d autre(s), voir la liste"

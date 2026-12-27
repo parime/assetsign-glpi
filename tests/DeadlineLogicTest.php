@@ -137,6 +137,25 @@ final class DeadlineLogicTest extends TestCase
        $this->assertSame(0, $counts[DeadlineLogic::KIND_WARRANTY]);
    }
 
+   public function testMonthsBetweenAndPlanningRange(): void {
+       $this->assertSame(['2026-11', '2026-12', '2027-01'], DeadlineLogic::monthsBetween('2026-11-28', '2027-01-03'));
+       $this->assertSame(['2026-12'], DeadlineLogic::monthsBetween('2026-12-01', '2026-12-31'));
+
+       // Vue mois du planning : fin exclusive, un jour retiré.
+       $this->assertSame(['2026-11-30', '2027-01-10'], DeadlineLogic::planningRange('2026-11-30T00:00:00', '2027-01-11T00:00:00', '2026-12-27'));
+       // Vue liste sur des années : trois mois à partir d'aujourd'hui.
+       $this->assertSame(['2026-12-27', '2027-03-27'], DeadlineLogic::planningRange('2016-01-01 00:00:00', '2036-01-01 00:00:00', '2026-12-27'));
+       // Fin illisible : un seul jour.
+       $this->assertSame(['2026-12-01', '2026-12-01'], DeadlineLogic::planningRange('2026-12-01', 'pas une date', '2026-12-27'));
+   }
+
+   public function testEventIdIsStableAndDistinct(): void {
+       $loan = ['kind' => DeadlineLogic::KIND_LOAN, 'url' => '/a?id=1', 'date' => '2026-12-01'];
+       $this->assertSame(DeadlineLogic::eventId($loan), DeadlineLogic::eventId($loan));
+       $this->assertGreaterThanOrEqual(0, DeadlineLogic::eventId($loan));
+       $this->assertNotSame(DeadlineLogic::eventId($loan), DeadlineLogic::eventId(['kind' => DeadlineLogic::KIND_LINK] + $loan));
+   }
+
    public function testEveryKindHasAStyleWithAThemeColor(): void {
        $styles = DeadlineLogic::styles();
        $this->assertSame(DeadlineLogic::KINDS, array_keys($styles));

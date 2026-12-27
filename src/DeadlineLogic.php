@@ -230,6 +230,52 @@ final class DeadlineLogic
        return $counts;
    }
 
+   /**
+    * Mois (« AAAA-MM ») couverts par une période, du premier au dernier jour inclus.
+    *
+    * @return list<string>
+    */
+   public static function monthsBetween(string $begin, string $end): array {
+       $months = [];
+       $month = substr($begin, 0, 7);
+       $last = substr($end, 0, 7);
+      while ($month <= $last) {
+          $months[] = $month;
+          $month = self::shiftMonth($month, 1);
+      }
+
+       return $months;
+   }
+
+   /**
+    * Période interrogée pour le planning de GLPI (« AAAA-MM-JJ », bornes incluses). La vue liste
+    * du planning demande parfois des années : la période est alors ramenée à trois mois à partir
+    * d'aujourd'hui (ou de son début s'il est plus tard), comme le planning de GLPI qui n'y montre
+    * que les événements à venir. La fin est exclusive dans le planning : un jour retiré.
+    *
+    * @return array{0: string, 1: string}
+    */
+   public static function planningRange(string $begin, string $end, string $today): array {
+       $begin = substr($begin, 0, 10);
+       $endTime = strtotime($end);
+       $end = date('Y-m-d', ($endTime === false ? (int) strtotime($begin) : $endTime) - 1);
+      if ((int) strtotime($end) - (int) strtotime($begin) > 93 * 86400) {
+          $begin = max($begin, $today);
+          $end = min($end, date('Y-m-d', (int) strtotime($begin . ' +3 months')));
+      }
+
+       return [$begin, max($begin, $end)];
+   }
+
+   /**
+    * Identifiant numérique stable d'une échéance (type, fiche, date) pour le planning et l'iCal.
+    *
+    * @param array<string, mixed> $event
+    */
+   public static function eventId(array $event): int {
+       return (int) sprintf('%u', crc32($event['kind'] . '|' . $event['url'] . '|' . $event['date']));
+   }
+
     /** Échéance passée (avant aujourd'hui) : pastille « en retard » pour un retour de prêt, etc. */
    public static function isOverdue(string $date, string $today): bool {
        return substr($date, 0, 10) < $today;

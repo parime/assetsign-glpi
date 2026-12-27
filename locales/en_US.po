@@ -9305,3 +9305,6 @@ msgstr "Deadlines"
 
 msgid "Aujourd'hui"
 msgstr "Today"
+
+msgid "et %d autre(s), voir la liste"
+msgstr "and %d more, see the list"

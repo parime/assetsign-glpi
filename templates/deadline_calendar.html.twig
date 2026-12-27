@@ -102,11 +102,15 @@
                         <span class="{{ day.in_month ? 'fw-bold' : '' }}">{{ day.day }}</span>
                       {% endif %}
                     </div>
-                    {% for event in by_day[day.date]|default([]) %}
+                    {% set day_events = by_day[day.date]|default([]) %}
+                    {% for event in day_events|slice(0, 4) %}
                       <a class="badge bg-{{ event.color }}-subtle text-{{ event.color }}-emphasis d-block text-start text-truncate fw-normal mb-1{{ event.overdue ? ' border border-danger' : '' }}" href="{{ event.url }}" title="{{ event.kind_label }} : {{ event.title }}{{ event.person ? ' (' ~ event.person ~ ')' : '' }}" data-deadline-event="{{ event.kind }}">
                         <i class="{{ event.icon }} me-1" aria-hidden="true"></i><span class="visually-hidden">{{ event.kind_label }} : </span>{{ event.title }}
                       </a>
                     {% endfor %}
+                    {% if day_events|length > 4 %}
+                      <a class="small text-decoration-underline" href="#assetsign-deadline-list" data-deadline-more="{{ day_events|length - 4 }}">{{ __('et %d autre(s), voir la liste', 'assetsign')|format(day_events|length - 4) }}</a>
+                    {% endif %}
                   </td>
                 {% endfor %}
               </tr>
@@ -116,7 +120,7 @@
       </div>
 
       <div class="card-body pb-0">
-        <h4 class="mb-2"><i class="ti ti-list-details me-1"></i>{{ __('Détail des échéances du mois', 'assetsign') }}
+        <h4 class="mb-2" id="assetsign-deadline-list"><i class="ti ti-list-details me-1"></i>{{ __('Détail des échéances du mois', 'assetsign') }}
           <span class="badge bg-secondary-subtle text-secondary-emphasis ms-1" data-deadline-total="{{ events|length }}">{{ events|length }}</span></h4>
       </div>
       {% if events is empty %}

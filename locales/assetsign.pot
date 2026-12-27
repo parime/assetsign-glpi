@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 21:17+0000\n"
+"POT-Creation-Date: 2026-12-27 21:46+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2002,6 +2002,12 @@ msgstr ""
 msgid "Annuler le mouvement"
 msgstr ""
 
+#: templates/_deadline_planning_item.html.twig
+#: templates/assetsign_form.html.twig templates/deadline_calendar.html.twig
+#: templates/loans_in_progress.html.twig
+msgid "En retard"
+msgstr ""
+
 #: templates/qr_label.html.twig
 msgid "Étiquette QR code"
 msgstr ""
@@ -2168,7 +2174,7 @@ msgstr ""
 msgid "Aucun mouvement enregistré pour ce matériel."
 msgstr ""
 
-#: templates/movement_tab.html.twig src/Deadline.php:76 src/Departure.php:58
+#: templates/movement_tab.html.twig src/Deadline.php:77 src/Departure.php:58
 msgid "Départ"
 msgid_plural "Départs"
 msgstr[0] ""
@@ -2717,11 +2723,6 @@ msgstr ""
 msgid "retour prévu le %s"
 msgstr ""
 
-#: templates/assetsign_form.html.twig templates/deadline_calendar.html.twig
-#: templates/loans_in_progress.html.twig
-msgid "En retard"
-msgstr ""
-
 #: templates/assetsign_form.html.twig templates/loans_in_progress.html.twig
 #, php-format
 msgid "Ticket n° %d"
@@ -3210,7 +3211,7 @@ msgstr ""
 msgid "Ajouter un élément du parc"
 msgstr ""
 
-#: templates/deadline_calendar.html.twig src/Deadline.php:45
+#: templates/deadline_calendar.html.twig src/Deadline.php:46
 msgid "Échéances"
 msgstr ""
 
@@ -3270,6 +3271,11 @@ msgstr ""
 
 #: templates/deadline_calendar.html.twig
 msgid "Aujourd'hui"
+msgstr ""
+
+#: templates/deadline_calendar.html.twig
+#, php-format
+msgid "et %d autre(s), voir la liste"
 msgstr ""
 
 #: templates/deadline_calendar.html.twig
@@ -6130,7 +6136,7 @@ msgstr ""
 msgid "Achat"
 msgstr ""
 
-#: templates/passport_tab.html.twig src/Deadline.php:78
+#: templates/passport_tab.html.twig src/Deadline.php:79
 #: src/PassportEvent.php:1023
 msgid "Fin de garantie"
 msgstr ""
@@ -7202,7 +7208,7 @@ msgid ""
 "document dans %s."
 msgstr ""
 
-#: setup.php:322
+#: setup.php:324
 msgid "Aucune verification de configuration bloquante."
 msgstr ""
 
@@ -8618,43 +8624,43 @@ msgstr ""
 msgid "Taux de seconde vie en pourcentage (dons et ventes, 12 mois)"
 msgstr ""
 
-#: src/Deadline.php:73
+#: src/Deadline.php:74
 msgid "Retour de prêt"
 msgstr ""
 
-#: src/Deadline.php:74
+#: src/Deadline.php:75
 msgid "Lien de signature qui expire"
 msgstr ""
 
-#: src/Deadline.php:75
+#: src/Deadline.php:76
 msgid "Fin de campagne d'attestation"
 msgstr ""
 
-#: src/Deadline.php:77
+#: src/Deadline.php:78
 msgid "Fin de compte, matériel à récupérer"
 msgstr ""
 
-#: src/Deadline.php:155 src/Loan.php:257
+#: src/Deadline.php:263 src/Loan.php:257
 #, php-format
 msgid "Feuille de prêt n° %d"
 msgstr ""
 
-#: src/Deadline.php:203
+#: src/Deadline.php:311
 #, php-format
 msgid "Feuille n° %d en attente de signature"
 msgstr ""
 
-#: src/Deadline.php:237
+#: src/Deadline.php:345
 #, php-format
 msgid "%1$d réponse(s) attendue(s) sur %2$d"
 msgstr ""
 
-#: src/Deadline.php:271
+#: src/Deadline.php:379
 #, php-format
 msgid "Dossier de départ n° %d, restitution à signer"
 msgstr ""
 
-#: src/Deadline.php:308
+#: src/Deadline.php:416
 #, php-format
 msgid "%d matériel(s) à récupérer, aucun départ préparé"
 msgstr ""

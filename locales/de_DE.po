@@ -9532,3 +9532,6 @@ msgstr "Fälligkeiten"
 
 msgid "Aujourd'hui"
 msgstr "Heute"
+
+msgid "et %d autre(s), voir la liste"
+msgstr "und %d weitere, siehe Liste"
