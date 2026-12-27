@@ -431,9 +431,20 @@ foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
         'entities_id' => $entity, 'itemtype' => 'Computer', 'items_id' => $loanPc, 'users_id' => $ids['partant_' . $suffix],
         'type' => Assetsign::TYPE_HANDOVER, 'status' => Assetsign::STATUS_COMPLETED_NO_SIGNATURE, 'loan_until' => $today,
     ]);
-    $ids['deadline_departure_' . $suffix] = $insert('glpi_plugin_assetsign_departures', [
-        'entities_id' => $entity, 'users_id' => $ids['partant_' . $suffix], 'status' => 0, 'trigger_type' => 0, 'date_departure' => $today,
-    ]);
+    // Un seul depart ouvert par personne (Departure::findOpenFor()) : la CI lance ce script plusieurs
+    // fois, le depart ouvert existant est repris.
+    $open = $DB->request([
+        'SELECT' => ['id'], 'FROM' => 'glpi_plugin_assetsign_departures',
+        'WHERE'  => ['users_id' => $ids['partant_' . $suffix], 'status' => 0],
+    ])->current();
+    if ($open !== null) {
+        $DB->update('glpi_plugin_assetsign_departures', ['date_departure' => $today], ['id' => (int) $open['id']]);
+        $ids['deadline_departure_' . $suffix] = (int) $open['id'];
+    } else {
+        $ids['deadline_departure_' . $suffix] = $insert('glpi_plugin_assetsign_departures', [
+            'entities_id' => $entity, 'users_id' => $ids['partant_' . $suffix], 'status' => 0, 'trigger_type' => 0, 'date_departure' => $today,
+        ]);
+    }
     $warrantyPc = (int) (new Computer())->add(['name' => 'PC garantie securite ' . $suffix, 'entities_id' => $entity]);
     // Debut de garantie un an avant le premier jour du mois, pour douze mois : fin ce mois-ci. La
     // fiche financiere peut deja exister (creation automatique des informations financieres).
