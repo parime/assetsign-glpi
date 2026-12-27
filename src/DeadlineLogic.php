@@ -120,10 +120,10 @@ final class DeadlineLogic
               'in_month' => substr($date, 0, 7) === $month,
               'is_today' => $date === $today,
           ];
-         if (count($week) === 7) {
+          if (count($week) === 7) {
              $weeks[] = $week;
              $week = [];
-         }
+          }
           $cursor = $cursor->modify('+1 day');
       }
 
