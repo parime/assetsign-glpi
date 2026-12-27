@@ -9,6 +9,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Sauvegarde des données du plugin avant la désinstallation et avant chaque mise à jour, avec
+  restauration** (#511). Composant commun du modèle de plugin (parime/glpi-plugin-template#41),
+  comme l'inventaire Docker : export complet sous `files/_plugins/assetsign/backups/` avant la
+  désinstallation (arrêtée avant toute suppression si l'export ou l'archive des références de
+  document échoue, actions automatiques réenregistrées), copie `pre-update-<version>` avant chaque
+  migration (jamais écrasée après un échec ; mise à jour non lancée si la copie échoue), commandes
+  console `plugins:assetsign:backup:list`, `create`, `restore` et `rollback`, simulées sans
+  `--apply`. Fichiers signés avec la clé de GLPI, hors de la racine web, jamais servis par une page ;
+  adresse du webhook copiée chiffrée. Propre à AssetSign : le fichier contient les liens entre les
+  fiches et les documents GLPI, jamais les documents eux-mêmes (PDF signés, pièces jointes, photos),
+  ce que l'en-tête, la liste et chaque restauration affichent ; la simulation compte les documents
+  cités devenus introuvables ; tables liées par clé étrangère restaurées dans l'ordre. Procédure SQL
+  documentée pour lancer le retour arrière quand le plugin ne s'active plus.
+
 - **Matériel à récupérer : délai d'alerte réglable par entité** (#507). Configuration, onglet
   Restitution : « Délai d'alerte avant la date de fin (jours) », de 1 à 365, 30 par défaut, hérité
   des entités parentes comme les autres réglages. La page l'utilise par défaut ; les choix 7, 15,

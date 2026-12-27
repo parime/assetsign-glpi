@@ -81,6 +81,8 @@ Staff arrivals and departures: on top of the AssetSign rights, the profile needs
 
 **4. Configure**: the **Setup > Plugins > AssetSign** page (click the plugin name) holds every setting, one form tab per sheet type (live PDF preview): shipping address, managed equipment types, triggers (by assignment or by Status). Configuration is independent per entity, with automatic inheritance.
 
+**Data backup**: before an uninstall and before every update, the plugin backs up its tables, settings, rights and document links under `files/_plugins/assetsign/backups/` (if the backup fails, nothing is deleted or migrated). Signed PDFs and attachments are not in this file: they are GLPI documents, kept by the uninstall and backed up with GLPI. Restore from the console, always simulated first: `php bin/console plugins:assetsign:backup:restore <file> [--apply]`. Details: [INSTALLATION.md](INSTALLATION.md#sauvegarde-des-données-du-plugin) (French).
+
 📖 Full detail (diagrams, screenshots, every setting, the `update.sh` update script, Twig/OPcache caching pitfalls) is in **[INSTALLATION.md](INSTALLATION.md)** (French).
 
 ## Screenshots

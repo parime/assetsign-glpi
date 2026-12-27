@@ -81,6 +81,8 @@ Arrivées et départs du personnel : en plus des droits AssetSign, le profil a b
 
 **4. Configurer** : la page **Configuration > Plugins > AssetSign** (clic sur le nom du plugin) regroupe tous les réglages, un formulaire par onglet (aperçu PDF en direct) : adresse d'expédition, types de matériel gérés, déclencheurs (par affectation ou par État). La configuration est indépendante par entité, avec héritage automatique.
 
+**Sauvegarde des données** : avant une désinstallation et avant chaque mise à jour, le plugin sauvegarde ses tables, ses réglages, ses droits et les liens vers les documents sous `files/_plugins/assetsign/backups/` (si la sauvegarde échoue, rien n'est supprimé ni migré). Les PDF signés et les pièces jointes ne sont pas dans ce fichier : ce sont des documents GLPI, que la désinstallation garde et qui se sauvegardent avec GLPI. Restauration en console, toujours simulée d'abord : `php bin/console plugins:assetsign:backup:restore <fichier> [--apply]`. Détails : [INSTALLATION.md](INSTALLATION.md#sauvegarde-des-données-du-plugin).
+
 📖 Le détail complet (schémas, captures d'écran, chaque réglage, script de mise à jour `update.sh`, pièges de cache Twig/OPcache) est dans **[INSTALLATION.md](INSTALLATION.md)**.
 
 ## Aperçu
