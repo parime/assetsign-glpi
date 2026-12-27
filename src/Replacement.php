@@ -520,8 +520,8 @@ final class Replacement {
       return [
          'itemtype'    => Assetsign::getItemtypeLabel((string) $row['old_itemtype']),
          'name'        => $old !== null ? self::itemName($old) : '#' . (int) $row['old_items_id'],
-         'serial'      => (string) ($old->fields['serial'] ?? ''),
-         'otherserial' => (string) ($old->fields['otherserial'] ?? ''),
+         'serial'      => (string) ($old?->fields['serial'] ?? ''),
+         'otherserial' => (string) ($old?->fields['otherserial'] ?? ''),
          'url'         => $old !== null && $old->canViewItem() ? $old->getLinkURL() : '',
          'reason'      => self::getReasons()[(int) $row['reason']] ?? '',
          'state'       => (int) $row['old_states_id'] > 0 ? (string) \Dropdown::getDropdownName('glpi_states', (int) $row['old_states_id']) : '',

@@ -8842,3 +8842,179 @@ msgstr "Alert time frame before the end date (days)"
 
 msgid "Matériel à récupérer et ses cartes du tableau de bord : un compte dont la date de fin arrive dans ce délai est signalé « Fin proche ». De 1 à 365 jours."
 msgstr "Equipment to recover and its dashboard cards: an account whose end date falls within this time frame is flagged \"End date near\". From 1 to 365 days."
+
+msgid "Garantie"
+msgstr "Warranty"
+
+msgid "Renouvellement"
+msgstr "Renewal"
+
+msgid "Autre"
+msgstr "Other"
+
+msgid "Groupe"
+msgstr "Group"
+
+msgid "Contact (usager et numéro)"
+msgstr "Contact (user and number)"
+
+msgid "Contrats"
+msgstr "Contracts"
+
+msgid "Documents"
+msgstr "Documents"
+
+msgid "Une fiche de ce matériel attend déjà une signature : terminez-la ou annulez-la d'abord."
+msgstr "A sheet for this asset is already awaiting signature: complete or cancel it first."
+
+msgid "Choisissez un autre matériel que celui à remplacer."
+msgstr "Choose an asset other than the one being replaced."
+
+msgid "Ce type de matériel ne peut pas être attribué à une personne."
+msgstr "This type of asset cannot be assigned to a person."
+
+msgid "Ce matériel est déjà attribué à quelqu'un."
+msgstr "This asset is already assigned to someone."
+
+#, php-format
+msgid "Remplace %1$s « %2$s »"
+msgstr "Replaces %1$s \"%2$s\""
+
+#, php-format
+msgid "Remplacement demandé : %1$s « %2$s » remplacé par %3$s « %4$s », fiche n° %5$s à signer"
+msgstr "Replacement requested: %1$s \"%2$s\" replaced by %3$s \"%4$s\", sheet no. %5$s to sign"
+
+#, php-format
+msgid "Remplacé par %1$s « %2$s » (%3$s)"
+msgstr "Replaced by %1$s \"%2$s\" (%3$s)"
+
+#, php-format
+msgid "Remplacement n° %1$s signé : %2$s « %3$s » attribué, %4$s « %5$s » restitué"
+msgstr "Replacement no. %1$s signed: %2$s \"%3$s\" assigned, %4$s \"%5$s\" returned"
+
+msgid "Remplacement"
+msgstr "Replacement"
+
+msgid "Remplacer ce matériel par un autre pour la même personne : une seule fiche signée, rattachements reportés au choix."
+msgstr "Replace this asset with another for the same person: a single signed sheet, links carried over as chosen."
+
+#, php-format
+msgid "Fiche de remplacement n° %s envoyée pour signature. Le nouveau matériel sera attribué et l'ancien restitué à la signature."
+msgstr "Replacement sheet no. %s sent for signature. The new asset will be assigned and the old one returned upon signature."
+
+msgid "Retour"
+msgstr "Back"
+
+msgid "Remplacer le matériel d'une personne (panne, garantie, renouvellement) en une seule fiche : elle restitue l'ancien et reçoit le nouveau avec une seule signature."
+msgstr "Replace a person's asset (failure, warranty, renewal) with a single sheet: they return the old one and receive the new one with a single signature."
+
+msgid "Choisissez le nouveau matériel, le motif et ce qui doit suivre sur le nouveau matériel. Rien ne change dans GLPI avant la signature."
+msgstr "Choose the new asset, the reason and what should carry over to the new asset. Nothing changes in GLPI before the signature."
+
+msgid "Matériel à remplacer"
+msgstr "Asset to replace"
+
+msgid "1. Choisir le nouveau matériel"
+msgstr "1. Choose the new asset"
+
+msgid "Seul le matériel libre (sans utilisateur) de vos entités est proposé."
+msgstr "Only free assets (without a user) from your entities are offered."
+
+msgid "Aucun matériel libre trouvé."
+msgstr "No free asset found."
+
+msgid "Changez le type ou la recherche, ou libérez d'abord le matériel voulu."
+msgstr "Change the type or the search, or free the desired asset first."
+
+msgid "Nouveau matériel"
+msgstr "New asset"
+
+msgid "2. Préparer la fiche de remplacement"
+msgstr "2. Prepare the replacement sheet"
+
+msgid "Statut de l'ancien matériel à la signature"
+msgstr "Status of the old asset upon signature"
+
+msgid "Par exemple en stock, en réparation ou à réformer. Laissé vide, le statut ne change pas."
+msgstr "For example in stock, under repair or to be retired. Left empty, the status does not change."
+
+msgid "État constaté de l'ancien matériel"
+msgstr "Observed condition of the old asset"
+
+msgid "Par exemple : écran fissuré, chargeur rendu"
+msgstr "For example: cracked screen, charger returned"
+
+msgid "Reporter sur le nouveau matériel"
+msgstr "Carry over to the new asset"
+
+msgid "Cochez ce qui doit suivre sur le nouveau matériel : rien n'est reporté sans être coché. Le report est fait à la signature."
+msgstr "Tick what should carry over to the new asset: nothing is carried over unless ticked. It is done upon signature."
+
+msgid "Rattachement"
+msgstr "Link"
+
+msgid "Ancien matériel"
+msgstr "Old asset"
+
+msgid "Nouveau matériel aujourd'hui"
+msgstr "New asset today"
+
+#, php-format
+msgid "Toujours : le nouveau matériel est remis à %s"
+msgstr "Always: the new asset is handed over to %s"
+
+msgid "Les contrats et documents sont ajoutés au nouveau matériel sans être retirés de l'ancien ; les fiches AssetSign de l'ancien matériel ne sont pas reportées."
+msgstr "Contracts and documents are added to the new asset without being removed from the old one; the AssetSign sheets of the old asset are not carried over."
+
+#, php-format
+msgid "%s recevra une seule fiche à signer : la restitution de l'ancien matériel et la remise du nouveau."
+msgstr "%s will receive a single sheet to sign: the return of the old asset and the handover of the new one."
+
+msgid "Préparer la fiche de remplacement"
+msgstr "Prepare the replacement sheet"
+
+msgid "Fait : nouveau matériel attribué, ancien restitué"
+msgstr "Done: new asset assigned, old one returned"
+
+msgid "Appliqué à la signature"
+msgstr "Applied upon signature"
+
+msgid "Cette fiche remet le nouveau matériel et reprend l'ancien en une seule signature. Rien ne change dans GLPI avant la signature."
+msgstr "This sheet hands over the new asset and takes back the old one with a single signature. Nothing changes in GLPI before the signature."
+
+msgid "Matériel remplacé"
+msgstr "Replaced asset"
+
+msgid "Statut de l'ancien matériel"
+msgstr "Status of the old asset"
+
+msgid "Inchangé"
+msgstr "Unchanged"
+
+msgid "Reports vers le nouveau matériel"
+msgstr "Carried over to the new asset"
+
+msgid "Aucun"
+msgstr "None"
+
+msgid "Matériel restitué (remplacement)"
+msgstr "Returned asset (replacement)"
+
+msgid "Reporté sur le nouveau matériel"
+msgstr "Carried over to the new asset"
+
+msgid "En signant, le bénéficiaire reçoit le matériel décrit ci-dessus et restitue le matériel remplacé."
+msgstr "By signing, the recipient receives the asset described above and returns the replaced asset."
+
+#, php-format
+msgid "%s signera une seule fiche : la restitution de ce matériel et la remise du nouveau."
+msgstr "%s will sign a single sheet: the return of this asset and the handover of the new one."
+
+msgid "Choisir le nouveau matériel"
+msgstr "Choose the new asset"
+
+msgid "Remplacer ce matériel par un autre (une seule fiche signée)"
+msgstr "Replace this asset with another (a single signed sheet)"
+
+msgid "Remplacer"
+msgstr "Replace"

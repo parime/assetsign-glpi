@@ -9,6 +9,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Remplacement d'un matériel par un autre : une seule fiche signée** (#538). Sur la page
+  Nouvelle attribution, carte « Remplacement », ou bouton « Remplacer » de chaque ligne du
+  Renouvellement du parc : choix du nouveau matériel libre (même type ou autre type géré), motif
+  (panne, garantie, renouvellement, autre), statut à donner à l'ancien matériel, état constaté, puis
+  report case par case vers le nouveau matériel, avec un aperçu des valeurs de l'ancien et du
+  nouveau : groupe, lieu, contact, contrats, documents (rien n'est reporté sans être coché). La
+  fiche est une remise ordinaire du nouveau matériel (même PDF, lien, signature sur place ou
+  papier, délégation, droits) qui porte une section « Matériel restitué » : la personne signe une
+  seule fois. Rien ne change dans GLPI avant la signature ; à la signature, le nouveau matériel lui
+  est attribué avec les reports cochés, l'ancien lui est retiré avec le statut choisi, sans fiche
+  supplémentaire, et chaque passeport garde le lien (« Remplace », « Remplacé par »). Une fiche
+  annulée ou expirée ne change rien. Réservé au droit de modification des attributions et des deux
+  matériels.
+
 - **Matériel à récupérer : délai d'alerte réglable par entité** (#507). Configuration, onglet
   Restitution : « Délai d'alerte avant la date de fin (jours) », de 1 à 365, 30 par défaut, hérité
   des entités parentes comme les autres réglages. La page l'utilise par défaut ; les choix 7, 15,

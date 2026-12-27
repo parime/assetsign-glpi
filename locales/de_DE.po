@@ -9056,3 +9056,179 @@ msgstr "Warnzeitraum vor dem Enddatum (Tage)"
 
 msgid "Matériel à récupérer et ses cartes du tableau de bord : un compte dont la date de fin arrive dans ce délai est signalé « Fin proche ». De 1 à 365 jours."
 msgstr "Zurückzuholende Ausstattung und ihre Dashboard-Karten: Ein Konto, dessen Enddatum in diesen Zeitraum fällt, wird als „Enddatum nahe“ gekennzeichnet. 1 bis 365 Tage."
+
+msgid "Garantie"
+msgstr "Garantie"
+
+msgid "Renouvellement"
+msgstr "Erneuerung"
+
+msgid "Autre"
+msgstr "Sonstiges"
+
+msgid "Groupe"
+msgstr "Gruppe"
+
+msgid "Contact (usager et numéro)"
+msgstr "Kontakt (Benutzer und Nummer)"
+
+msgid "Contrats"
+msgstr "Verträge"
+
+msgid "Documents"
+msgstr "Dokumente"
+
+msgid "Une fiche de ce matériel attend déjà une signature : terminez-la ou annulez-la d'abord."
+msgstr "Für dieses Gerät wartet bereits ein Formular auf Unterschrift: Schließen Sie es zuerst ab oder stornieren Sie es."
+
+msgid "Choisissez un autre matériel que celui à remplacer."
+msgstr "Wählen Sie ein anderes Gerät als das zu ersetzende."
+
+msgid "Ce type de matériel ne peut pas être attribué à une personne."
+msgstr "Dieser Gerätetyp kann keiner Person zugewiesen werden."
+
+msgid "Ce matériel est déjà attribué à quelqu'un."
+msgstr "Dieses Gerät ist bereits jemandem zugewiesen."
+
+#, php-format
+msgid "Remplace %1$s « %2$s »"
+msgstr "Ersetzt %1$s „%2$s“"
+
+#, php-format
+msgid "Remplacement demandé : %1$s « %2$s » remplacé par %3$s « %4$s », fiche n° %5$s à signer"
+msgstr "Ersatz angefordert: %1$s „%2$s“ ersetzt durch %3$s „%4$s“, Formular Nr. %5$s zu unterschreiben"
+
+#, php-format
+msgid "Remplacé par %1$s « %2$s » (%3$s)"
+msgstr "Ersetzt durch %1$s „%2$s“ (%3$s)"
+
+#, php-format
+msgid "Remplacement n° %1$s signé : %2$s « %3$s » attribué, %4$s « %5$s » restitué"
+msgstr "Ersatz Nr. %1$s unterschrieben: %2$s „%3$s“ zugewiesen, %4$s „%5$s“ zurückgegeben"
+
+msgid "Remplacement"
+msgstr "Ersatz"
+
+msgid "Remplacer ce matériel par un autre pour la même personne : une seule fiche signée, rattachements reportés au choix."
+msgstr "Dieses Gerät für dieselbe Person durch ein anderes ersetzen: ein einziges unterschriebenes Formular, Verknüpfungen nach Wahl übernommen."
+
+#, php-format
+msgid "Fiche de remplacement n° %s envoyée pour signature. Le nouveau matériel sera attribué et l'ancien restitué à la signature."
+msgstr "Ersatzformular Nr. %s zur Unterschrift gesendet. Das neue Gerät wird bei der Unterschrift zugewiesen und das alte zurückgegeben."
+
+msgid "Retour"
+msgstr "Zurück"
+
+msgid "Remplacer le matériel d'une personne (panne, garantie, renouvellement) en une seule fiche : elle restitue l'ancien et reçoit le nouveau avec une seule signature."
+msgstr "Das Gerät einer Person (Defekt, Garantie, Erneuerung) mit einem einzigen Formular ersetzen: Sie gibt das alte zurück und erhält das neue mit einer einzigen Unterschrift."
+
+msgid "Choisissez le nouveau matériel, le motif et ce qui doit suivre sur le nouveau matériel. Rien ne change dans GLPI avant la signature."
+msgstr "Wählen Sie das neue Gerät, den Grund und was auf das neue Gerät übernommen werden soll. Vor der Unterschrift ändert sich in GLPI nichts."
+
+msgid "Matériel à remplacer"
+msgstr "Zu ersetzendes Gerät"
+
+msgid "1. Choisir le nouveau matériel"
+msgstr "1. Neues Gerät wählen"
+
+msgid "Seul le matériel libre (sans utilisateur) de vos entités est proposé."
+msgstr "Es werden nur freie Geräte (ohne Benutzer) Ihrer Einheiten angeboten."
+
+msgid "Aucun matériel libre trouvé."
+msgstr "Kein freies Gerät gefunden."
+
+msgid "Changez le type ou la recherche, ou libérez d'abord le matériel voulu."
+msgstr "Ändern Sie den Typ oder die Suche, oder geben Sie das gewünschte Gerät zuerst frei."
+
+msgid "Nouveau matériel"
+msgstr "Neues Gerät"
+
+msgid "2. Préparer la fiche de remplacement"
+msgstr "2. Ersatzformular vorbereiten"
+
+msgid "Statut de l'ancien matériel à la signature"
+msgstr "Status des alten Geräts bei der Unterschrift"
+
+msgid "Par exemple en stock, en réparation ou à réformer. Laissé vide, le statut ne change pas."
+msgstr "Zum Beispiel auf Lager, in Reparatur oder auszumustern. Leer gelassen, ändert sich der Status nicht."
+
+msgid "État constaté de l'ancien matériel"
+msgstr "Festgestellter Zustand des alten Geräts"
+
+msgid "Par exemple : écran fissuré, chargeur rendu"
+msgstr "Zum Beispiel: Bildschirm gesprungen, Ladegerät zurückgegeben"
+
+msgid "Reporter sur le nouveau matériel"
+msgstr "Auf das neue Gerät übernehmen"
+
+msgid "Cochez ce qui doit suivre sur le nouveau matériel : rien n'est reporté sans être coché. Le report est fait à la signature."
+msgstr "Kreuzen Sie an, was auf das neue Gerät übernommen werden soll: Nichts wird ohne Häkchen übernommen. Die Übernahme erfolgt bei der Unterschrift."
+
+msgid "Rattachement"
+msgstr "Verknüpfung"
+
+msgid "Ancien matériel"
+msgstr "Altes Gerät"
+
+msgid "Nouveau matériel aujourd'hui"
+msgstr "Neues Gerät heute"
+
+#, php-format
+msgid "Toujours : le nouveau matériel est remis à %s"
+msgstr "Immer: Das neue Gerät wird an %s übergeben"
+
+msgid "Les contrats et documents sont ajoutés au nouveau matériel sans être retirés de l'ancien ; les fiches AssetSign de l'ancien matériel ne sont pas reportées."
+msgstr "Verträge und Dokumente werden dem neuen Gerät hinzugefügt, ohne vom alten entfernt zu werden; die AssetSign-Formulare des alten Geräts werden nicht übernommen."
+
+#, php-format
+msgid "%s recevra une seule fiche à signer : la restitution de l'ancien matériel et la remise du nouveau."
+msgstr "%s erhält ein einziges Formular zur Unterschrift: die Rückgabe des alten Geräts und die Übergabe des neuen."
+
+msgid "Préparer la fiche de remplacement"
+msgstr "Ersatzformular vorbereiten"
+
+msgid "Fait : nouveau matériel attribué, ancien restitué"
+msgstr "Erledigt: neues Gerät zugewiesen, altes zurückgegeben"
+
+msgid "Appliqué à la signature"
+msgstr "Wird bei der Unterschrift angewendet"
+
+msgid "Cette fiche remet le nouveau matériel et reprend l'ancien en une seule signature. Rien ne change dans GLPI avant la signature."
+msgstr "Dieses Formular übergibt das neue Gerät und nimmt das alte mit einer einzigen Unterschrift zurück. Vor der Unterschrift ändert sich in GLPI nichts."
+
+msgid "Matériel remplacé"
+msgstr "Ersetztes Gerät"
+
+msgid "Statut de l'ancien matériel"
+msgstr "Status des alten Geräts"
+
+msgid "Inchangé"
+msgstr "Unverändert"
+
+msgid "Reports vers le nouveau matériel"
+msgstr "Übernahmen auf das neue Gerät"
+
+msgid "Aucun"
+msgstr "Keine"
+
+msgid "Matériel restitué (remplacement)"
+msgstr "Zurückgegebenes Gerät (Ersatz)"
+
+msgid "Reporté sur le nouveau matériel"
+msgstr "Auf das neue Gerät übernommen"
+
+msgid "En signant, le bénéficiaire reçoit le matériel décrit ci-dessus et restitue le matériel remplacé."
+msgstr "Mit der Unterschrift erhält der Empfänger das oben beschriebene Gerät und gibt das ersetzte Gerät zurück."
+
+#, php-format
+msgid "%s signera une seule fiche : la restitution de ce matériel et la remise du nouveau."
+msgstr "%s unterschreibt ein einziges Formular: die Rückgabe dieses Geräts und die Übergabe des neuen."
+
+msgid "Choisir le nouveau matériel"
+msgstr "Neues Gerät wählen"
+
+msgid "Remplacer ce matériel par un autre (une seule fiche signée)"
+msgstr "Dieses Gerät durch ein anderes ersetzen (ein einziges unterschriebenes Formular)"
+
+msgid "Remplacer"
+msgstr "Ersetzen"
