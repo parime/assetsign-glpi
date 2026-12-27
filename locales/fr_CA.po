@@ -8863,36 +8863,6 @@ msgstr ""
 "demandez à un administrateur de l'habiliter dans votre entité, ou de vous "
 "donner accès à la sienne."
 
-#~ msgid "Configuration assetsign & signature"
-#~ msgstr "Configuration assetsign & signature"
-
-#~ msgid "+ Nouveau gabarit"
-#~ msgstr "+ Nouveau gabarit"
-
-#~ msgid "Gérer les gabarits de ce type"
-#~ msgstr "Gérer les gabarits de ce type"
-
-#~ msgid "Accessoires d'attribution"
-#~ msgstr "Accessoires d'attribution"
-
-#~ msgid ""
-#~ "Ce matériel n'a pas d'utilisateur assigné : créez manuellement une fiche "
-#~ "de %s depuis l'onglet \"Assetsigns\" ci-dessous (bénéficiaire interne ou "
-#~ "externe)."
-#~ msgstr ""
-#~ "Ce matériel n'a pas d'utilisateur assigné : créez manuellement une fiche "
-#~ "de %s depuis l'onglet \"Assetsigns\" ci-dessous (bénéficiaire interne ou "
-#~ "externe)."
-
-#~ msgid "Fiches de maintenance"
-#~ msgstr "Fiches de maintenance"
-
-#~ msgid "Gabarits d'attribution"
-#~ msgstr "Gabarits d'attribution"
-
-#~ msgid "Points de contrôle de maintenance"
-#~ msgstr "Points de contrôle de maintenance"
-
 msgid "Mes équipements et documents"
 msgstr "Mes équipements et documents"
 
@@ -8900,8 +8870,18 @@ msgid "Intitulé de l'entrée dans l'interface simplifiée"
 msgstr "Intitulé de l'entrée dans l'interface simplifiée"
 
 #, php-format
-msgid "Entrée du bandeau principal de l'interface simplifiée (à côté de Tickets, Réservations et FAQ) qui mène à « Mon matériel et mes documents ». Laissez vide pour l'intitulé par défaut, « %1$s », traduit dans la langue de chaque personne. Un intitulé saisi s'affiche tel quel pour tout le monde, dans toutes les entités (%2$d caractères au plus)."
-msgstr "Entrée du bandeau principal de l'interface simplifiée (à côté de Tickets, Réservations et FAQ) qui mène à « Mon matériel et mes documents ». Laissez vide pour l'intitulé par défaut, « %1$s », traduit dans la langue de chaque personne. Un intitulé saisi s'affiche tel quel pour tout le monde, dans toutes les entités (%2$d caractères au plus)."
+msgid ""
+"Entrée du bandeau principal de l'interface simplifiée (à côté de Tickets, "
+"Réservations et FAQ) qui mène à « Mon matériel et mes documents ». Laissez "
+"vide pour l'intitulé par défaut, « %1$s », traduit dans la langue de chaque "
+"personne. Un intitulé saisi s'affiche tel quel pour tout le monde, dans "
+"toutes les entités (%2$d caractères au plus)."
+msgstr ""
+"Entrée du bandeau principal de l'interface simplifiée (à côté de Tickets, "
+"Réservations et FAQ) qui mène à « Mon matériel et mes documents ». Laissez "
+"vide pour l'intitulé par défaut, « %1$s », traduit dans la langue de chaque "
+"personne. Un intitulé saisi s'affiche tel quel pour tout le monde, dans "
+"toutes les entités (%2$d caractères au plus)."
 
 msgid "Matériel à récupérer"
 msgstr "Matériel à récupérer"
@@ -8913,8 +8893,16 @@ msgstr "Fin de compte proche : délai"
 msgid "%d jours"
 msgstr "%d jours"
 
-msgid "Matériel géré par AssetSign encore attribué à un compte désactivé, supprimé, dont la date de fin est passée ou arrive dans le délai choisi. Rien n'est fait automatiquement : préparez le départ de chaque personne pour obtenir la restitution signée."
-msgstr "Matériel géré par AssetSign encore attribué à un compte désactivé, supprimé, dont la date de fin est passée ou arrive dans le délai choisi. Rien n'est fait automatiquement : préparez le départ de chaque personne pour obtenir la restitution signée."
+msgid ""
+"Matériel géré par AssetSign encore attribué à un compte désactivé, supprimé, "
+"dont la date de fin est passée ou arrive dans le délai choisi. Rien n'est "
+"fait automatiquement : préparez le départ de chaque personne pour obtenir la "
+"restitution signée."
+msgstr ""
+"Matériel géré par AssetSign encore attribué à un compte désactivé, supprimé, "
+"dont la date de fin est passée ou arrive dans le délai choisi. Rien n'est "
+"fait automatiquement : préparez le départ de chaque personne pour obtenir la "
+"restitution signée."
 
 #, php-format
 msgid "%1$d personne(s), %2$d matériel(s)"
@@ -8941,11 +8929,21 @@ msgstr "Personnes dont le matériel est à récupérer"
 msgid "Matériels à récupérer"
 msgstr "Matériels à récupérer"
 
-msgid "Le matériel encore attribué à un compte désactivé, supprimé, ou dont la date de fin est passée ou proche : la question posée en audit sur la restitution des actifs."
-msgstr "Le matériel encore attribué à un compte désactivé, supprimé, ou dont la date de fin est passée ou proche : la question posée en audit sur la restitution des actifs."
+msgid ""
+"Le matériel encore attribué à un compte désactivé, supprimé, ou dont la date "
+"de fin est passée ou proche : la question posée en audit sur la restitution "
+"des actifs."
+msgstr ""
+"Le matériel encore attribué à un compte désactivé, supprimé, ou dont la date "
+"de fin est passée ou proche : la question posée en audit sur la restitution "
+"des actifs."
 
-msgid "Pour chaque personne, préparez le départ : une restitution groupée lui est envoyée à signer. Rien n'est fait sans votre action."
-msgstr "Pour chaque personne, préparez le départ : une restitution groupée lui est envoyée à signer. Rien n'est fait sans votre action."
+msgid ""
+"Pour chaque personne, préparez le départ : une restitution groupée lui est "
+"envoyée à signer. Rien n'est fait sans votre action."
+msgstr ""
+"Pour chaque personne, préparez le départ : une restitution groupée lui est "
+"envoyée à signer. Rien n'est fait sans votre action."
 
 msgid "Supprimé"
 msgstr "Supprimé"
@@ -8960,8 +8958,12 @@ msgid "Compte introuvable."
 msgstr "Compte introuvable."
 
 #, php-format
-msgid "Délai d'alerte réglé pour vos entités : %d jours. Les autres choix ci-dessus servent à consulter, sans rien enregistrer."
-msgstr "Délai d'alerte réglé pour vos entités : %d jours. Les autres choix ci-dessus servent à consulter, sans rien enregistrer."
+msgid ""
+"Délai d'alerte réglé pour vos entités : %d jours. Les autres choix ci-dessus "
+"servent à consulter, sans rien enregistrer."
+msgstr ""
+"Délai d'alerte réglé pour vos entités : %d jours. Les autres choix ci-dessus "
+"servent à consulter, sans rien enregistrer."
 
 msgid "Modifier dans la configuration"
 msgstr "Modifier dans la configuration"
@@ -8969,14 +8971,26 @@ msgstr "Modifier dans la configuration"
 msgid "Délai d'alerte avant la date de fin (jours)"
 msgstr "Délai d'alerte avant la date de fin (jours)"
 
-msgid "Matériel à récupérer et ses cartes du tableau de bord : un compte dont la date de fin arrive dans ce délai est signalé « Fin proche ». De 1 à 365 jours."
-msgstr "Matériel à récupérer et ses cartes du tableau de bord : un compte dont la date de fin arrive dans ce délai est signalé « Fin proche ». De 1 à 365 jours."
+msgid ""
+"Matériel à récupérer et ses cartes du tableau de bord : un compte dont la "
+"date de fin arrive dans ce délai est signalé « Fin proche ». De 1 à 365 "
+"jours."
+msgstr ""
+"Matériel à récupérer et ses cartes du tableau de bord : un compte dont la "
+"date de fin arrive dans ce délai est signalé « Fin proche ». De 1 à 365 "
+"jours."
 
 msgid "Signatures supplémentaires"
 msgstr "Signatures supplémentaires"
 
-msgid "Le technicien de la fiche signe à son tour, depuis la fiche, une fois les autres signatures recueillies (sans lien ni e-mail). La fiche n'est signée qu'après sa signature ; le PDF porte alors chaque signature avec sa preuve."
-msgstr "Le technicien de la fiche signe à son tour, depuis la fiche, une fois les autres signatures recueillies (sans lien ni e-mail). La fiche n'est signée qu'après sa signature ; le PDF porte alors chaque signature avec sa preuve."
+msgid ""
+"Le technicien de la fiche signe à son tour, depuis la fiche, une fois les "
+"autres signatures recueillies (sans lien ni e-mail). La fiche n'est signée "
+"qu'après sa signature ; le PDF porte alors chaque signature avec sa preuve."
+msgstr ""
+"Le technicien de la fiche signe à son tour, depuis la fiche, une fois les "
+"autres signatures recueillies (sans lien ni e-mail). La fiche n'est signée "
+"qu'après sa signature ; le PDF porte alors chaque signature avec sa preuve."
 
 msgid "Faire signer le technicien sur les fiches d'attribution"
 msgstr "Faire signer le technicien sur les fiches d'attribution"
@@ -8984,8 +8998,12 @@ msgstr "Faire signer le technicien sur les fiches d'attribution"
 msgid "Faire signer le technicien sur les fiches de restitution"
 msgstr "Faire signer le technicien sur les fiches de restitution"
 
-msgid "S'applique aux fiches envoyées après l'activation. Les fiches d'un dossier de départ, signées depuis le dossier, ne sont pas concernées."
-msgstr "S'applique aux fiches envoyées après l'activation. Les fiches d'un dossier de départ, signées depuis le dossier, ne sont pas concernées."
+msgid ""
+"S'applique aux fiches envoyées après l'activation. Les fiches d'un dossier "
+"de départ, signées depuis le dossier, ne sont pas concernées."
+msgstr ""
+"S'applique aux fiches envoyées après l'activation. Les fiches d'un dossier "
+"de départ, signées depuis le dossier, ne sont pas concernées."
 
 msgid "Télécharger (signé, technicien compris)"
 msgstr "Télécharger (signé, technicien compris)"
@@ -9025,8 +9043,10 @@ msgstr "Rôle"
 msgid "Empreinte du document signé (SHA-256)"
 msgstr "Empreinte du document signé (SHA-256)"
 
-msgid "Ce document : empreinte enregistrée dans GLPI avec la preuve de signature"
-msgstr "Ce document : empreinte enregistrée dans GLPI avec la preuve de signature"
+msgid ""
+"Ce document : empreinte enregistrée dans GLPI avec la preuve de signature"
+msgstr ""
+"Ce document : empreinte enregistrée dans GLPI avec la preuve de signature"
 
 msgid "Fiche signée par le technicien."
 msgstr "Fiche signée par le technicien."
@@ -9034,8 +9054,12 @@ msgstr "Fiche signée par le technicien."
 msgid "Signé par le bénéficiaire, en attente du technicien"
 msgstr "Signé par le bénéficiaire, en attente du technicien"
 
-msgid "Seul le technicien de la fiche peut la signer, une fois les autres signatures recueillies."
-msgstr "Seul le technicien de la fiche peut la signer, une fois les autres signatures recueillies."
+msgid ""
+"Seul le technicien de la fiche peut la signer, une fois les autres "
+"signatures recueillies."
+msgstr ""
+"Seul le technicien de la fiche peut la signer, une fois les autres "
+"signatures recueillies."
 
 msgid "Vous ne pouvez pas modifier cette fiche."
 msgstr "Vous ne pouvez pas modifier cette fiche."
@@ -9043,8 +9067,10 @@ msgstr "Vous ne pouvez pas modifier cette fiche."
 msgid "Choisissez un compte actif."
 msgstr "Choisissez un compte actif."
 
-msgid "Choisissez un autre technicien que le technicien actuel et le bénéficiaire."
-msgstr "Choisissez un autre technicien que le technicien actuel et le bénéficiaire."
+msgid ""
+"Choisissez un autre technicien que le technicien actuel et le bénéficiaire."
+msgstr ""
+"Choisissez un autre technicien que le technicien actuel et le bénéficiaire."
 
 msgid "Ce compte n'a pas accès à l'entité de la fiche."
 msgstr "Ce compte n'a pas accès à l'entité de la fiche."
@@ -9071,8 +9097,12 @@ msgstr "Réattribuer à"
 msgid "Réattribuer"
 msgstr "Réattribuer"
 
-msgid "Annuler cette fiche ? Les signatures déjà recueillies restent dans l'historique."
-msgstr "Annuler cette fiche ? Les signatures déjà recueillies restent dans l'historique."
+msgid ""
+"Annuler cette fiche ? Les signatures déjà recueillies restent dans "
+"l'historique."
+msgstr ""
+"Annuler cette fiche ? Les signatures déjà recueillies restent dans "
+"l'historique."
 
 msgid "Annuler la fiche"
 msgstr "Annuler la fiche"
@@ -9098,8 +9128,12 @@ msgstr "Contrats"
 msgid "Documents"
 msgstr "Documents"
 
-msgid "Une fiche de ce matériel attend déjà une signature : terminez-la ou annulez-la d'abord."
-msgstr "Une fiche de ce matériel attend déjà une signature : terminez-la ou annulez-la d'abord."
+msgid ""
+"Une fiche de ce matériel attend déjà une signature : terminez-la ou annulez-"
+"la d'abord."
+msgstr ""
+"Une fiche de ce matériel attend déjà une signature : terminez-la ou annulez-"
+"la d'abord."
 
 msgid "Choisissez un autre matériel que celui à remplacer."
 msgstr "Choisissez un autre matériel que celui à remplacer."
@@ -9115,35 +9149,59 @@ msgid "Remplace %1$s « %2$s »"
 msgstr "Remplace %1$s « %2$s »"
 
 #, php-format
-msgid "Remplacement demandé : %1$s « %2$s » remplacé par %3$s « %4$s », fiche n° %5$s à signer"
-msgstr "Remplacement demandé : %1$s « %2$s » remplacé par %3$s « %4$s », fiche n° %5$s à signer"
+msgid ""
+"Remplacement demandé : %1$s « %2$s » remplacé par %3$s « %4$s », fiche n° "
+"%5$s à signer"
+msgstr ""
+"Remplacement demandé : %1$s « %2$s » remplacé par %3$s « %4$s », fiche n° "
+"%5$s à signer"
 
 #, php-format
 msgid "Remplacé par %1$s « %2$s » (%3$s)"
 msgstr "Remplacé par %1$s « %2$s » (%3$s)"
 
 #, php-format
-msgid "Remplacement n° %1$s signé : %2$s « %3$s » attribué, %4$s « %5$s » restitué"
-msgstr "Remplacement n° %1$s signé : %2$s « %3$s » attribué, %4$s « %5$s » restitué"
+msgid ""
+"Remplacement n° %1$s signé : %2$s « %3$s » attribué, %4$s « %5$s » restitué"
+msgstr ""
+"Remplacement n° %1$s signé : %2$s « %3$s » attribué, %4$s « %5$s » restitué"
 
 msgid "Remplacement"
 msgstr "Remplacement"
 
-msgid "Remplacer ce matériel par un autre pour la même personne : une seule fiche signée, rattachements reportés au choix."
-msgstr "Remplacer ce matériel par un autre pour la même personne : une seule fiche signée, rattachements reportés au choix."
+msgid ""
+"Remplacer ce matériel par un autre pour la même personne : une seule fiche "
+"signée, rattachements reportés au choix."
+msgstr ""
+"Remplacer ce matériel par un autre pour la même personne : une seule fiche "
+"signée, rattachements reportés au choix."
 
 #, php-format
-msgid "Fiche de remplacement n° %s envoyée pour signature. Le nouveau matériel sera attribué et l'ancien restitué à la signature."
-msgstr "Fiche de remplacement n° %s envoyée pour signature. Le nouveau matériel sera attribué et l'ancien restitué à la signature."
+msgid ""
+"Fiche de remplacement n° %s envoyée pour signature. Le nouveau matériel sera "
+"attribué et l'ancien restitué à la signature."
+msgstr ""
+"Fiche de remplacement n° %s envoyée pour signature. Le nouveau matériel sera "
+"attribué et l'ancien restitué à la signature."
 
 msgid "Retour"
 msgstr "Retour"
 
-msgid "Remplacer le matériel d'une personne (panne, garantie, renouvellement) en une seule fiche : elle restitue l'ancien et reçoit le nouveau avec une seule signature."
-msgstr "Remplacer le matériel d'une personne (panne, garantie, renouvellement) en une seule fiche : elle restitue l'ancien et reçoit le nouveau avec une seule signature."
+msgid ""
+"Remplacer le matériel d'une personne (panne, garantie, renouvellement) en "
+"une seule fiche : elle restitue l'ancien et reçoit le nouveau avec une seule "
+"signature."
+msgstr ""
+"Remplacer le matériel d'une personne (panne, garantie, renouvellement) en "
+"une seule fiche : elle restitue l'ancien et reçoit le nouveau avec une seule "
+"signature."
 
-msgid "Choisissez le nouveau matériel, le motif et ce qui doit suivre sur le nouveau matériel. Rien ne change dans GLPI avant la signature."
-msgstr "Choisissez le nouveau matériel, le motif et ce qui doit suivre sur le nouveau matériel. Rien ne change dans GLPI avant la signature."
+msgid ""
+"Choisissez le nouveau matériel, le motif et ce qui doit suivre sur le "
+"nouveau matériel. Rien ne change dans GLPI avant la signature."
+msgstr ""
+"Choisissez le nouveau matériel, le motif et ce qui doit suivre sur le "
+"nouveau matériel. Rien ne change dans GLPI avant la signature."
 
 msgid "Matériel à remplacer"
 msgstr "Matériel à remplacer"
@@ -9169,8 +9227,12 @@ msgstr "2. Préparer la fiche de remplacement"
 msgid "Statut de l'ancien matériel à la signature"
 msgstr "Statut de l'ancien matériel à la signature"
 
-msgid "Par exemple en stock, en réparation ou à réformer. Laissé vide, le statut ne change pas."
-msgstr "Par exemple en stock, en réparation ou à réformer. Laissé vide, le statut ne change pas."
+msgid ""
+"Par exemple en stock, en réparation ou à réformer. Laissé vide, le statut ne "
+"change pas."
+msgstr ""
+"Par exemple en stock, en réparation ou à réformer. Laissé vide, le statut ne "
+"change pas."
 
 msgid "État constaté de l'ancien matériel"
 msgstr "État constaté de l'ancien matériel"
@@ -9181,8 +9243,12 @@ msgstr "Par exemple : écran fissuré, chargeur rendu"
 msgid "Reporter sur le nouveau matériel"
 msgstr "Reporter sur le nouveau matériel"
 
-msgid "Cochez ce qui doit suivre sur le nouveau matériel : rien n'est reporté sans être coché. Le report est fait à la signature."
-msgstr "Cochez ce qui doit suivre sur le nouveau matériel : rien n'est reporté sans être coché. Le report est fait à la signature."
+msgid ""
+"Cochez ce qui doit suivre sur le nouveau matériel : rien n'est reporté sans "
+"être coché. Le report est fait à la signature."
+msgstr ""
+"Cochez ce qui doit suivre sur le nouveau matériel : rien n'est reporté sans "
+"être coché. Le report est fait à la signature."
 
 msgid "Rattachement"
 msgstr "Rattachement"
@@ -9197,12 +9263,22 @@ msgstr "Nouveau matériel aujourd'hui"
 msgid "Toujours : le nouveau matériel est remis à %s"
 msgstr "Toujours : le nouveau matériel est remis à %s"
 
-msgid "Les contrats et documents sont ajoutés au nouveau matériel sans être retirés de l'ancien ; les fiches AssetSign de l'ancien matériel ne sont pas reportées."
-msgstr "Les contrats et documents sont ajoutés au nouveau matériel sans être retirés de l'ancien ; les fiches AssetSign de l'ancien matériel ne sont pas reportées."
+msgid ""
+"Les contrats et documents sont ajoutés au nouveau matériel sans être retirés "
+"de l'ancien ; les fiches AssetSign de l'ancien matériel ne sont pas "
+"reportées."
+msgstr ""
+"Les contrats et documents sont ajoutés au nouveau matériel sans être retirés "
+"de l'ancien ; les fiches AssetSign de l'ancien matériel ne sont pas "
+"reportées."
 
 #, php-format
-msgid "%s recevra une seule fiche à signer : la restitution de l'ancien matériel et la remise du nouveau."
-msgstr "%s recevra une seule fiche à signer : la restitution de l'ancien matériel et la remise du nouveau."
+msgid ""
+"%s recevra une seule fiche à signer : la restitution de l'ancien matériel et "
+"la remise du nouveau."
+msgstr ""
+"%s recevra une seule fiche à signer : la restitution de l'ancien matériel et "
+"la remise du nouveau."
 
 msgid "Préparer la fiche de remplacement"
 msgstr "Préparer la fiche de remplacement"
@@ -9213,8 +9289,12 @@ msgstr "Fait : nouveau matériel attribué, ancien restitué"
 msgid "Appliqué à la signature"
 msgstr "Appliqué à la signature"
 
-msgid "Cette fiche remet le nouveau matériel et reprend l'ancien en une seule signature. Rien ne change dans GLPI avant la signature."
-msgstr "Cette fiche remet le nouveau matériel et reprend l'ancien en une seule signature. Rien ne change dans GLPI avant la signature."
+msgid ""
+"Cette fiche remet le nouveau matériel et reprend l'ancien en une seule "
+"signature. Rien ne change dans GLPI avant la signature."
+msgstr ""
+"Cette fiche remet le nouveau matériel et reprend l'ancien en une seule "
+"signature. Rien ne change dans GLPI avant la signature."
 
 msgid "Matériel remplacé"
 msgstr "Matériel remplacé"
@@ -9237,12 +9317,20 @@ msgstr "Matériel restitué (remplacement)"
 msgid "Reporté sur le nouveau matériel"
 msgstr "Reporté sur le nouveau matériel"
 
-msgid "En signant, le bénéficiaire reçoit le matériel décrit ci-dessus et restitue le matériel remplacé."
-msgstr "En signant, le bénéficiaire reçoit le matériel décrit ci-dessus et restitue le matériel remplacé."
+msgid ""
+"En signant, le bénéficiaire reçoit le matériel décrit ci-dessus et restitue "
+"le matériel remplacé."
+msgstr ""
+"En signant, le bénéficiaire reçoit le matériel décrit ci-dessus et restitue "
+"le matériel remplacé."
 
 #, php-format
-msgid "%s signera une seule fiche : la restitution de ce matériel et la remise du nouveau."
-msgstr "%s signera une seule fiche : la restitution de ce matériel et la remise du nouveau."
+msgid ""
+"%s signera une seule fiche : la restitution de ce matériel et la remise du "
+"nouveau."
+msgstr ""
+"%s signera une seule fiche : la restitution de ce matériel et la remise du "
+"nouveau."
 
 msgid "Choisir le nouveau matériel"
 msgstr "Choisir le nouveau matériel"
@@ -9252,3 +9340,257 @@ msgstr "Remplacer ce matériel par un autre (une seule fiche signée)"
 
 msgid "Remplacer"
 msgstr "Remplacer"
+
+msgid "Compte rendu d'intervention"
+msgid_plural "Comptes rendus d'intervention"
+msgstr[0] "Compte rendu d'intervention"
+msgstr[1] "Comptes rendus d'intervention"
+
+#, php-format
+msgid "%1$d h %2$02d min"
+msgstr "%1$d h %2$02d min"
+
+#, php-format
+msgid "%d min"
+msgstr "%d min"
+
+msgid "Aucun compte rendu d'intervention pour ce ticket."
+msgstr "Aucun compte rendu d'intervention pour ce ticket."
+
+msgid ""
+"Aucun demandeur de ce ticket n'a de compte GLPI : ajoutez un demandeur "
+"(onglet Ticket, acteurs) pour pouvoir faire signer le compte rendu."
+msgstr ""
+"Aucun demandeur de ce ticket n'a de compte GLPI : ajoutez un demandeur "
+"(onglet Ticket, acteurs) pour pouvoir faire signer le compte rendu."
+
+msgid "Aucun matériel lié au ticket."
+msgstr "Aucun matériel lié au ticket."
+
+msgid "Aucune tâche enregistrée dans le ticket."
+msgstr "Aucune tâche enregistrée dans le ticket."
+
+msgid "Ce qui figurera dans le compte rendu"
+msgstr "Ce qui figurera dans le compte rendu"
+
+msgid "Commander un rouleau de rechange."
+msgstr "Commander un rouleau de rechange."
+
+#, php-format
+msgid ""
+"Compte rendu d'intervention #%d : Document généré par GLPI (plugin assetsign)"
+msgstr ""
+"Compte rendu d'intervention #%d : Document généré par GLPI (plugin assetsign)"
+
+#, php-format
+msgid ""
+"Compte rendu d'intervention envoyé pour signature à %s. Le PDF signé sera "
+"joint au ticket."
+msgstr ""
+"Compte rendu d'intervention envoyé pour signature à %s. Le PDF signé sera "
+"joint au ticket."
+
+#, php-format
+msgid "Compte rendu d'intervention n° %1$s envoyé pour signature à %2$s."
+msgstr "Compte rendu d'intervention n° %1$s envoyé pour signature à %2$s."
+
+msgid "Comptes rendus de ce ticket"
+msgstr "Comptes rendus de ce ticket"
+
+msgid "Contenu du compte rendu"
+msgstr "Contenu du compte rendu"
+
+msgid "Demandeur(s)"
+msgstr "Demandeur(s)"
+
+msgid "Diagnostic : rouleau d'entraînement usé."
+msgstr "Diagnostic : rouleau d'entraînement usé."
+
+msgid "Durée"
+msgstr "Durée"
+
+msgid "Exemple : commander une pièce, repasser vendredi."
+msgstr "Exemple : commander une pièce, repasser vendredi."
+
+msgid "Générer le PDF et l'envoyer pour signature"
+msgstr "Générer le PDF et l'envoyer pour signature"
+
+msgid "Imprimante du 2e étage hors service"
+msgstr "Imprimante du 2e étage hors service"
+
+msgid "Imprimante remise en service."
+msgstr "Imprimante remise en service."
+
+msgid "Inclure aussi les tâches privées"
+msgstr "Inclure aussi les tâches privées"
+
+msgid "Intervention"
+msgstr "Intervention"
+
+#, php-format
+msgid ""
+"Le compte rendu d'intervention n° %1$s a été signé par %2$s. Le document "
+"signé est joint au ticket."
+msgstr ""
+"Le compte rendu d'intervention n° %1$s a été signé par %2$s. Le document "
+"signé est joint au ticket."
+
+#, php-format
+msgid ""
+"Le compte rendu d'intervention n° %1$s a été signé sur papier par %2$s. Le "
+"scan du document signé est joint au ticket."
+msgstr ""
+"Le compte rendu d'intervention n° %1$s a été signé sur papier par %2$s. Le "
+"scan du document signé est joint au ticket."
+
+msgid ""
+"Le compte rendu d'intervention se rédige depuis l'onglet « Compte rendu "
+"d'intervention » d'un ticket, pour les profils qui ont le droit « Comptes "
+"rendus d'intervention » (Administration > Profils, onglet AssetSign). Il "
+"reprend les tâches, les durées et la solution du ticket ; le texte ci-"
+"dessous figure dans la rubrique « Attestation » du PDF, au-dessus de la "
+"signature du demandeur."
+msgstr ""
+"Le compte rendu d'intervention se rédige depuis l'onglet « Compte rendu "
+"d'intervention » d'un ticket, pour les profils qui ont le droit « Comptes "
+"rendus d'intervention » (Administration > Profils, onglet AssetSign). Il "
+"reprend les tâches, les durées et la solution du ticket ; le texte ci-"
+"dessous figure dans la rubrique « Attestation » du PDF, au-dessus de la "
+"signature du demandeur."
+
+msgid ""
+"Le compte rendu reprend le ticket tel qu'il est maintenant : demandeurs, "
+"matériels liés, tâches et leur durée, solution. Complétez le reste à faire "
+"et vos remarques, puis envoyez-le : le demandeur reçoit un lien pour le "
+"signer, ou le signe sur place. Le PDF signé est joint au ticket et aux "
+"matériels."
+msgstr ""
+"Le compte rendu reprend le ticket tel qu'il est maintenant : demandeurs, "
+"matériels liés, tâches et leur durée, solution. Complétez le reste à faire "
+"et vos remarques, puis envoyez-le : le demandeur reçoit un lien pour le "
+"signer, ou le signe sur place. Le PDF signé est joint au ticket et aux "
+"matériels."
+
+msgid "Le demandeur signe sur cet écran, en votre présence."
+msgstr "Le demandeur signe sur cet écran, en votre présence."
+
+msgid "Le signataire doit être un demandeur du ticket qui a un compte GLPI."
+msgstr "Le signataire doit être un demandeur du ticket qui a un compte GLPI."
+
+msgid "Matériels concernés"
+msgstr "Matériels concernés"
+
+msgid "Numéro"
+msgstr "Numéro"
+
+msgid "Ouvert le"
+msgstr "Ouvert le"
+
+msgid "Ouvrir la fiche"
+msgstr "Ouvrir la fiche"
+
+msgid "PDF à signer"
+msgstr "PDF à signer"
+
+msgid "Par défaut, seules les tâches publiques figurent dans le compte rendu."
+msgstr "Par défaut, seules les tâches publiques figurent dans le compte rendu."
+
+msgid "Privée"
+msgstr "Privée"
+
+msgid "Qui signe ?"
+msgstr "Qui signe ?"
+
+msgid "Remarques"
+msgstr "Remarques"
+
+msgid "Remplacement du rouleau et impression de test."
+msgstr "Remplacement du rouleau et impression de test."
+
+msgid "Reste à faire"
+msgstr "Reste à faire"
+
+msgid "Rédiger un compte rendu d'intervention"
+msgstr "Rédiger un compte rendu d'intervention"
+
+msgid "Signataire (demandeur)"
+msgstr "Signataire (demandeur)"
+
+msgid "Signature du compte rendu d'intervention"
+msgstr "Signature du compte rendu d'intervention"
+
+msgid "Solution"
+msgstr "Solution"
+
+msgid "Technicien(s)"
+msgstr "Technicien(s)"
+
+msgid "Temps passé (tâches ci-dessus)"
+msgstr "Temps passé (tâches ci-dessus)"
+
+msgid "Temps passé total sur le ticket"
+msgstr "Temps passé total sur le ticket"
+
+#, php-format
+msgid "Texte trop long : %d caractères au plus."
+msgstr "Texte trop long : %d caractères au plus."
+
+msgid "Titre"
+msgstr "Titre"
+
+msgid "Travaux réalisés"
+msgstr "Travaux réalisés"
+
+msgid "Un demandeur du ticket qui a un compte GLPI."
+msgstr "Un demandeur du ticket qui a un compte GLPI."
+
+msgid ""
+"Vous n'avez pas le droit de rédiger un compte rendu d'intervention pour ce "
+"ticket."
+msgstr ""
+"Vous n'avez pas le droit de rédiger un compte rendu d'intervention pour ce "
+"ticket."
+
+msgid ""
+"Vérifiez les informations, puis faites signer chaque cadre. Le scan du "
+"document signé est ensuite joint au ticket dans GLPI."
+msgstr ""
+"Vérifiez les informations, puis faites signer chaque cadre. Le scan du "
+"document signé est ensuite joint au ticket dans GLPI."
+
+msgid "Échec de la création du compte rendu d'intervention."
+msgstr "Échec de la création du compte rendu d'intervention."
+
+#, php-format
+msgid "+ %s de tâches privées, si vous les incluez"
+msgstr "+ %s de tâches privées, si vous les incluez"
+
+#~ msgid "Configuration assetsign & signature"
+#~ msgstr "Configuration assetsign & signature"
+
+#~ msgid "+ Nouveau gabarit"
+#~ msgstr "+ Nouveau gabarit"
+
+#~ msgid "Gérer les gabarits de ce type"
+#~ msgstr "Gérer les gabarits de ce type"
+
+#~ msgid "Accessoires d'attribution"
+#~ msgstr "Accessoires d'attribution"
+
+#~ msgid ""
+#~ "Ce matériel n'a pas d'utilisateur assigné : créez manuellement une fiche "
+#~ "de %s depuis l'onglet \"Assetsigns\" ci-dessous (bénéficiaire interne ou "
+#~ "externe)."
+#~ msgstr ""
+#~ "Ce matériel n'a pas d'utilisateur assigné : créez manuellement une fiche "
+#~ "de %s depuis l'onglet \"Assetsigns\" ci-dessous (bénéficiaire interne ou "
+#~ "externe)."
+
+#~ msgid "Fiches de maintenance"
+#~ msgstr "Fiches de maintenance"
+
+#~ msgid "Gabarits d'attribution"
+#~ msgstr "Gabarits d'attribution"
+
+#~ msgid "Points de contrôle de maintenance"
+#~ msgstr "Points de contrôle de maintenance"

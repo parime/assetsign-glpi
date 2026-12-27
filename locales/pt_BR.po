@@ -8853,8 +8853,18 @@ msgid "Intitulé de l'entrée dans l'interface simplifiée"
 msgstr "Rótulo da entrada na interface simplificada"
 
 #, php-format
-msgid "Entrée du bandeau principal de l'interface simplifiée (à côté de Tickets, Réservations et FAQ) qui mène à « Mon matériel et mes documents ». Laissez vide pour l'intitulé par défaut, « %1$s », traduit dans la langue de chaque personne. Un intitulé saisi s'affiche tel quel pour tout le monde, dans toutes les entités (%2$d caractères au plus)."
-msgstr "Entrada da barra de navegação principal da interface simplificada (ao lado de Chamados, Reservas e FAQ) que leva a “Meus equipamentos e documentos”. Deixe vazio para o rótulo padrão, “%1$s”, traduzido para o idioma de cada pessoa. Um rótulo digitado é exibido como está para todos, em todas as entidades (no máximo %2$d caracteres)."
+msgid ""
+"Entrée du bandeau principal de l'interface simplifiée (à côté de Tickets, "
+"Réservations et FAQ) qui mène à « Mon matériel et mes documents ». Laissez "
+"vide pour l'intitulé par défaut, « %1$s », traduit dans la langue de chaque "
+"personne. Un intitulé saisi s'affiche tel quel pour tout le monde, dans "
+"toutes les entités (%2$d caractères au plus)."
+msgstr ""
+"Entrada da barra de navegação principal da interface simplificada (ao lado "
+"de Chamados, Reservas e FAQ) que leva a “Meus equipamentos e documentos”. "
+"Deixe vazio para o rótulo padrão, “%1$s”, traduzido para o idioma de cada "
+"pessoa. Um rótulo digitado é exibido como está para todos, em todas as "
+"entidades (no máximo %2$d caracteres)."
 
 msgid "Matériel à récupérer"
 msgstr "Material a recuperar"
@@ -8866,8 +8876,16 @@ msgstr "Fim de conta próximo: prazo"
 msgid "%d jours"
 msgstr "%d dias"
 
-msgid "Matériel géré par AssetSign encore attribué à un compte désactivé, supprimé, dont la date de fin est passée ou arrive dans le délai choisi. Rien n'est fait automatiquement : préparez le départ de chaque personne pour obtenir la restitution signée."
-msgstr "Equipamentos gerenciados pelo AssetSign ainda atribuídos a uma conta desativada, excluída, ou cuja data de término já passou ou cai no prazo escolhido. Nada é feito automaticamente: prepare a saída de cada pessoa para obter a devolução assinada."
+msgid ""
+"Matériel géré par AssetSign encore attribué à un compte désactivé, supprimé, "
+"dont la date de fin est passée ou arrive dans le délai choisi. Rien n'est "
+"fait automatiquement : préparez le départ de chaque personne pour obtenir la "
+"restitution signée."
+msgstr ""
+"Equipamentos gerenciados pelo AssetSign ainda atribuídos a uma conta "
+"desativada, excluída, ou cuja data de término já passou ou cai no prazo "
+"escolhido. Nada é feito automaticamente: prepare a saída de cada pessoa para "
+"obter a devolução assinada."
 
 #, php-format
 msgid "%1$d personne(s), %2$d matériel(s)"
@@ -8894,11 +8912,21 @@ msgstr "Pessoas cujos equipamentos devem ser recuperados"
 msgid "Matériels à récupérer"
 msgstr "Equipamentos a recuperar"
 
-msgid "Le matériel encore attribué à un compte désactivé, supprimé, ou dont la date de fin est passée ou proche : la question posée en audit sur la restitution des actifs."
-msgstr "Os equipamentos ainda atribuídos a uma conta desativada, excluída, ou cuja data de término já passou ou está próxima: a pergunta feita em auditoria sobre a devolução de ativos."
+msgid ""
+"Le matériel encore attribué à un compte désactivé, supprimé, ou dont la date "
+"de fin est passée ou proche : la question posée en audit sur la restitution "
+"des actifs."
+msgstr ""
+"Os equipamentos ainda atribuídos a uma conta desativada, excluída, ou cuja "
+"data de término já passou ou está próxima: a pergunta feita em auditoria "
+"sobre a devolução de ativos."
 
-msgid "Pour chaque personne, préparez le départ : une restitution groupée lui est envoyée à signer. Rien n'est fait sans votre action."
-msgstr "Para cada pessoa, prepare a saída: uma devolução agrupada é enviada para ela assinar. Nada é feito sem a sua ação."
+msgid ""
+"Pour chaque personne, préparez le départ : une restitution groupée lui est "
+"envoyée à signer. Rien n'est fait sans votre action."
+msgstr ""
+"Para cada pessoa, prepare a saída: uma devolução agrupada é enviada para ela "
+"assinar. Nada é feito sem a sua ação."
 
 msgid "Supprimé"
 msgstr "Excluído"
@@ -8913,8 +8941,12 @@ msgid "Compte introuvable."
 msgstr "Conta não encontrada."
 
 #, php-format
-msgid "Délai d'alerte réglé pour vos entités : %d jours. Les autres choix ci-dessus servent à consulter, sans rien enregistrer."
-msgstr "Prazo de alerta configurado para suas entidades: %d dias. As outras opções acima servem para consultar, sem salvar nada."
+msgid ""
+"Délai d'alerte réglé pour vos entités : %d jours. Les autres choix ci-dessus "
+"servent à consulter, sans rien enregistrer."
+msgstr ""
+"Prazo de alerta configurado para suas entidades: %d dias. As outras opções "
+"acima servem para consultar, sem salvar nada."
 
 msgid "Modifier dans la configuration"
 msgstr "Alterar na configuração"
@@ -8922,14 +8954,249 @@ msgstr "Alterar na configuração"
 msgid "Délai d'alerte avant la date de fin (jours)"
 msgstr "Prazo de alerta antes da data de término (dias)"
 
-msgid "Matériel à récupérer et ses cartes du tableau de bord : un compte dont la date de fin arrive dans ce délai est signalé « Fin proche ». De 1 à 365 jours."
-msgstr "Material a recuperar e seus cartões do painel: uma conta cuja data de término cai neste prazo é sinalizada como «Término próximo». De 1 a 365 dias."
+msgid ""
+"Matériel à récupérer et ses cartes du tableau de bord : un compte dont la "
+"date de fin arrive dans ce délai est signalé « Fin proche ». De 1 à 365 "
+"jours."
+msgstr ""
+"Material a recuperar e seus cartões do painel: uma conta cuja data de "
+"término cai neste prazo é sinalizada como «Término próximo». De 1 a 365 dias."
+
+msgid "Compte rendu d'intervention"
+msgid_plural "Comptes rendus d'intervention"
+msgstr[0] "Relatório de intervenção"
+msgstr[1] "Relatórios de intervenção"
+
+#, php-format
+msgid "%1$d h %2$02d min"
+msgstr "%1$d h %2$02d min"
+
+#, php-format
+msgid "%d min"
+msgstr "%d min"
+
+msgid "Aucun compte rendu d'intervention pour ce ticket."
+msgstr "Nenhum relatório de intervenção para este chamado."
+
+msgid ""
+"Aucun demandeur de ce ticket n'a de compte GLPI : ajoutez un demandeur "
+"(onglet Ticket, acteurs) pour pouvoir faire signer le compte rendu."
+msgstr ""
+"Nenhum requerente deste chamado tem conta no GLPI: adicione um requerente "
+"(aba Chamado, atores) para poder mandar assinar o relatório."
+
+msgid "Aucun matériel lié au ticket."
+msgstr "Nenhum equipamento vinculado ao chamado."
+
+msgid "Aucune tâche enregistrée dans le ticket."
+msgstr "Nenhuma tarefa registrada no chamado."
+
+msgid "Ce qui figurera dans le compte rendu"
+msgstr "O que constará no relatório"
+
+msgid "Commander un rouleau de rechange."
+msgstr "Encomendar um rolo de reposição."
+
+#, php-format
+msgid ""
+"Compte rendu d'intervention #%d : Document généré par GLPI (plugin assetsign)"
+msgstr ""
+"Relatório de intervenção nº %d: documento gerado pelo GLPI (plugin assetsign)"
+
+#, php-format
+msgid ""
+"Compte rendu d'intervention envoyé pour signature à %s. Le PDF signé sera "
+"joint au ticket."
+msgstr ""
+"Relatório de intervenção enviado a %s para assinatura. O PDF assinado será "
+"anexado ao chamado."
+
+#, php-format
+msgid "Compte rendu d'intervention n° %1$s envoyé pour signature à %2$s."
+msgstr "Relatório de intervenção nº %1$s enviado a %2$s para assinatura."
+
+msgid "Comptes rendus de ce ticket"
+msgstr "Relatórios deste chamado"
+
+msgid "Contenu du compte rendu"
+msgstr "Conteúdo do relatório"
+
+msgid "Demandeur(s)"
+msgstr "Requerente(s)"
+
+msgid "Diagnostic : rouleau d'entraînement usé."
+msgstr "Diagnóstico: rolo de tração desgastado."
+
+msgid "Durée"
+msgstr "Duração"
+
+msgid "Exemple : commander une pièce, repasser vendredi."
+msgstr "Exemplo: encomendar uma peça, voltar na sexta-feira."
+
+msgid "Générer le PDF et l'envoyer pour signature"
+msgstr "Gerar o PDF e enviá-lo para assinatura"
+
+msgid "Imprimante du 2e étage hors service"
+msgstr "Impressora do 2º andar fora de serviço"
+
+msgid "Imprimante remise en service."
+msgstr "Impressora de volta ao serviço."
+
+msgid "Inclure aussi les tâches privées"
+msgstr "Incluir também as tarefas privadas"
+
+msgid "Intervention"
+msgstr "Intervenção"
+
+#, php-format
+msgid ""
+"Le compte rendu d'intervention n° %1$s a été signé par %2$s. Le document "
+"signé est joint au ticket."
+msgstr ""
+"O relatório de intervenção nº %1$s foi assinado por %2$s. O documento "
+"assinado está anexado ao chamado."
+
+#, php-format
+msgid ""
+"Le compte rendu d'intervention n° %1$s a été signé sur papier par %2$s. Le "
+"scan du document signé est joint au ticket."
+msgstr ""
+"O relatório de intervenção nº %1$s foi assinado em papel por %2$s. A "
+"digitalização do documento assinado está anexada ao chamado."
+
+msgid ""
+"Le compte rendu d'intervention se rédige depuis l'onglet « Compte rendu "
+"d'intervention » d'un ticket, pour les profils qui ont le droit « Comptes "
+"rendus d'intervention » (Administration > Profils, onglet AssetSign). Il "
+"reprend les tâches, les durées et la solution du ticket ; le texte ci-"
+"dessous figure dans la rubrique « Attestation » du PDF, au-dessus de la "
+"signature du demandeur."
+msgstr ""
+"O relatório de intervenção é redigido na aba «Relatório de intervenção» de "
+"um chamado, pelos perfis que têm o direito «Relatórios de intervenção» "
+"(Administração > Perfis, aba AssetSign). Ele retoma as tarefas, as durações "
+"e a solução do chamado; o texto abaixo aparece na seção «Declaração» do PDF, "
+"acima da assinatura do requerente."
+
+msgid ""
+"Le compte rendu reprend le ticket tel qu'il est maintenant : demandeurs, "
+"matériels liés, tâches et leur durée, solution. Complétez le reste à faire "
+"et vos remarques, puis envoyez-le : le demandeur reçoit un lien pour le "
+"signer, ou le signe sur place. Le PDF signé est joint au ticket et aux "
+"matériels."
+msgstr ""
+"O relatório retoma o chamado como está agora: requerentes, equipamentos "
+"vinculados, tarefas e sua duração, solução. Preencha o que falta fazer e "
+"suas observações e envie-o: o requerente recebe um link para assiná-lo, ou "
+"assina no local. O PDF assinado é anexado ao chamado e aos equipamentos."
+
+msgid "Le demandeur signe sur cet écran, en votre présence."
+msgstr "O requerente assina nesta tela, na sua presença."
+
+msgid "Le signataire doit être un demandeur du ticket qui a un compte GLPI."
+msgstr ""
+"O signatário deve ser um requerente do chamado que tenha conta no GLPI."
+
+msgid "Matériels concernés"
+msgstr "Equipamentos envolvidos"
+
+msgid "Numéro"
+msgstr "Número"
+
+msgid "Ouvert le"
+msgstr "Aberto em"
+
+msgid "Ouvrir la fiche"
+msgstr "Abrir a ficha"
+
+msgid "PDF à signer"
+msgstr "PDF a assinar"
+
+msgid "Par défaut, seules les tâches publiques figurent dans le compte rendu."
+msgstr "Por padrão, apenas as tarefas públicas aparecem no relatório."
+
+msgid "Privée"
+msgstr "Privada"
+
+msgid "Qui signe ?"
+msgstr "Quem assina?"
+
+msgid "Remarques"
+msgstr "Observações"
+
+msgid "Remplacement du rouleau et impression de test."
+msgstr "Substituição do rolo e impressão de teste."
+
+msgid "Reste à faire"
+msgstr "O que falta fazer"
+
+msgid "Rédiger un compte rendu d'intervention"
+msgstr "Redigir um relatório de intervenção"
+
+msgid "Signataire (demandeur)"
+msgstr "Signatário (requerente)"
+
+msgid "Signature du compte rendu d'intervention"
+msgstr "Assinatura do relatório de intervenção"
+
+msgid "Solution"
+msgstr "Solução"
+
+msgid "Technicien(s)"
+msgstr "Técnico(s)"
+
+msgid "Temps passé (tâches ci-dessus)"
+msgstr "Tempo gasto (tarefas acima)"
+
+msgid "Temps passé total sur le ticket"
+msgstr "Tempo total gasto no chamado"
+
+#, php-format
+msgid "Texte trop long : %d caractères au plus."
+msgstr "Texto longo demais: no máximo %d caracteres."
+
+msgid "Titre"
+msgstr "Título"
+
+msgid "Travaux réalisés"
+msgstr "Trabalhos realizados"
+
+msgid "Un demandeur du ticket qui a un compte GLPI."
+msgstr "Um requerente do chamado que tenha conta no GLPI."
+
+msgid ""
+"Vous n'avez pas le droit de rédiger un compte rendu d'intervention pour ce "
+"ticket."
+msgstr ""
+"Você não tem permissão para redigir um relatório de intervenção para este "
+"chamado."
+
+msgid ""
+"Vérifiez les informations, puis faites signer chaque cadre. Le scan du "
+"document signé est ensuite joint au ticket dans GLPI."
+msgstr ""
+"Verifique as informações e mande assinar cada quadro. A digitalização do "
+"documento assinado é depois anexada ao chamado no GLPI."
+
+msgid "Échec de la création du compte rendu d'intervention."
+msgstr "Não foi possível criar o relatório de intervenção."
+
+#, php-format
+msgid "+ %s de tâches privées, si vous les incluez"
+msgstr "+ %s de tarefas privadas, se você as incluir"
 
 msgid "Signatures supplémentaires"
 msgstr "Assinaturas adicionais"
 
-msgid "Le technicien de la fiche signe à son tour, depuis la fiche, une fois les autres signatures recueillies (sans lien ni e-mail). La fiche n'est signée qu'après sa signature ; le PDF porte alors chaque signature avec sa preuve."
-msgstr "O técnico da ficha assina em seguida, pela própria ficha, depois que as demais assinaturas forem coletadas (sem link nem e-mail). A ficha só fica assinada após a assinatura dele; o PDF passa a conter cada assinatura com a respectiva prova."
+msgid ""
+"Le technicien de la fiche signe à son tour, depuis la fiche, une fois les "
+"autres signatures recueillies (sans lien ni e-mail). La fiche n'est signée "
+"qu'après sa signature ; le PDF porte alors chaque signature avec sa preuve."
+msgstr ""
+"O técnico da ficha assina em seguida, pela própria ficha, depois que as "
+"demais assinaturas forem coletadas (sem link nem e-mail). A ficha só fica "
+"assinada após a assinatura dele; o PDF passa a conter cada assinatura com a "
+"respectiva prova."
 
 msgid "Faire signer le technicien sur les fiches d'attribution"
 msgstr "Fazer o técnico assinar as fichas de entrega"
@@ -8937,8 +9204,12 @@ msgstr "Fazer o técnico assinar as fichas de entrega"
 msgid "Faire signer le technicien sur les fiches de restitution"
 msgstr "Fazer o técnico assinar as fichas de devolução"
 
-msgid "S'applique aux fiches envoyées après l'activation. Les fiches d'un dossier de départ, signées depuis le dossier, ne sont pas concernées."
-msgstr "Aplica-se às fichas enviadas após a ativação. As fichas de um processo de desligamento, assinadas pelo processo, não são afetadas."
+msgid ""
+"S'applique aux fiches envoyées après l'activation. Les fiches d'un dossier "
+"de départ, signées depuis le dossier, ne sont pas concernées."
+msgstr ""
+"Aplica-se às fichas enviadas após a ativação. As fichas de um processo de "
+"desligamento, assinadas pelo processo, não são afetadas."
 
 msgid "Télécharger (signé, technicien compris)"
 msgstr "Baixar (assinado, técnico incluído)"
@@ -8978,8 +9249,11 @@ msgstr "Função"
 msgid "Empreinte du document signé (SHA-256)"
 msgstr "Impressão digital do documento assinado (SHA-256)"
 
-msgid "Ce document : empreinte enregistrée dans GLPI avec la preuve de signature"
-msgstr "Este documento: impressão digital registrada no GLPI com a prova de assinatura"
+msgid ""
+"Ce document : empreinte enregistrée dans GLPI avec la preuve de signature"
+msgstr ""
+"Este documento: impressão digital registrada no GLPI com a prova de "
+"assinatura"
 
 msgid "Fiche signée par le technicien."
 msgstr "Ficha assinada pelo técnico."
@@ -8987,8 +9261,12 @@ msgstr "Ficha assinada pelo técnico."
 msgid "Signé par le bénéficiaire, en attente du technicien"
 msgstr "Assinado pelo beneficiário, aguardando o técnico"
 
-msgid "Seul le technicien de la fiche peut la signer, une fois les autres signatures recueillies."
-msgstr "Somente o técnico da ficha pode assiná-la, depois que as demais assinaturas forem coletadas."
+msgid ""
+"Seul le technicien de la fiche peut la signer, une fois les autres "
+"signatures recueillies."
+msgstr ""
+"Somente o técnico da ficha pode assiná-la, depois que as demais assinaturas "
+"forem coletadas."
 
 msgid "Vous ne pouvez pas modifier cette fiche."
 msgstr "Você não pode modificar esta ficha."
@@ -8996,7 +9274,8 @@ msgstr "Você não pode modificar esta ficha."
 msgid "Choisissez un compte actif."
 msgstr "Escolha uma conta ativa."
 
-msgid "Choisissez un autre technicien que le technicien actuel et le bénéficiaire."
+msgid ""
+"Choisissez un autre technicien que le technicien actuel et le bénéficiaire."
 msgstr "Escolha um técnico diferente do técnico atual e do beneficiário."
 
 msgid "Ce compte n'a pas accès à l'entité de la fiche."
@@ -9024,8 +9303,11 @@ msgstr "Reatribuir a"
 msgid "Réattribuer"
 msgstr "Reatribuir"
 
-msgid "Annuler cette fiche ? Les signatures déjà recueillies restent dans l'historique."
-msgstr "Cancelar esta ficha? As assinaturas já coletadas permanecem no histórico."
+msgid ""
+"Annuler cette fiche ? Les signatures déjà recueillies restent dans "
+"l'historique."
+msgstr ""
+"Cancelar esta ficha? As assinaturas já coletadas permanecem no histórico."
 
 msgid "Annuler la fiche"
 msgstr "Cancelar a ficha"
