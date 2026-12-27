@@ -50,6 +50,8 @@ if (isset($_POST['action'])) {
     Html::back();
 }
 
+// Assistant déjà vu dans cette session : la page de configuration ne le rouvre plus seule.
+$_SESSION[SetupWizard::SESSION_OPENED] = true;
 $steps = $wizard->steps();
 Html::header(Config::getTypeName(), $_SERVER['PHP_SELF'], 'config', \Plugin::class);
 TemplateRenderer::getInstance()->display('@assetsign/setup.html.twig', [
