@@ -164,6 +164,9 @@ class Config extends Compat\Base\ConfigBase
         'departure_on_deactivation'           => 0,
         'departure_on_end_date'               => 0,
         'departure_end_date_days'             => 7,
+        // Issue #507 : Materiel a recuperer, delai d'alerte avant la date de fin du compte (jours,
+        // 1 a 365) : valeur par defaut de la page front/recovery.php et des cartes du tableau de bord.
+        'recovery_end_date_days'              => 30,
         // Issue #195 : ticket « Recuperation du materiel » pour l'equipe a la preparation d'un
         // depart. Aucun statut ni affectation n'est change automatiquement.
         'departure_ticket'                    => 1,
@@ -1026,6 +1029,8 @@ class Config extends Compat\Base\ConfigBase
            'departure_on_deactivation' => (int) ($input['departure_on_deactivation'] ?? 0),
            'departure_on_end_date' => (int) ($input['departure_on_end_date'] ?? 0),
            'departure_end_date_days' => max(0, min(90, (int) ($input['departure_end_date_days'] ?? 7))),
+           // Issue #507 : borne cote serveur, quel que soit le formulaire (1 a 365 jours).
+           'recovery_end_date_days' => RecoveryLogic::clampSettingDays((int) ($input['recovery_end_date_days'] ?? RecoveryLogic::DEFAULT_DAYS)),
            'departure_ticket' => (int) ($input['departure_ticket'] ?? 0),
            'loan_reminder_days' => max(0, min(60, (int) ($input['loan_reminder_days'] ?? 3))),
            'loan_overdue_ticket' => (int) ($input['loan_overdue_ticket'] ?? 0),
@@ -1405,6 +1410,7 @@ class Config extends Compat\Base\ConfigBase
                 `departure_on_deactivation` tinyint NOT NULL DEFAULT 0,
                 `departure_on_end_date` tinyint NOT NULL DEFAULT 0,
                 `departure_end_date_days` int unsigned NOT NULL DEFAULT 7,
+                `recovery_end_date_days` int unsigned NOT NULL DEFAULT 30,
                 `departure_ticket` tinyint NOT NULL DEFAULT 1,
                 `loan_reminder_days` int unsigned NOT NULL DEFAULT 3,
                 `loan_overdue_ticket` tinyint NOT NULL DEFAULT 1,
@@ -1774,6 +1780,10 @@ class Config extends Compat\Base\ConfigBase
              $migration->addField($table, 'departure_end_date_days', 'integer', ['value' => 7, 'after' => 'departure_on_end_date']);
              $migration->migrationOneTable($table);
          }
+         // Issue #507 : delai d'alerte du Materiel a recuperer, 30 jours par defaut (addField() ne fait
+         // rien si la colonne existe deja).
+         $migration->addField($table, 'recovery_end_date_days', 'integer', ['value' => 30, 'after' => 'departure_end_date_days']);
+         $migration->migrationOneTable($table);
          if (!$DB->fieldExists($table, 'show_qr_code')) {
              $migration->addField($table, 'show_qr_code', 'bool', ['value' => 0, 'after' => 'enable_maintenance_signature']);
              $migration->addField($table, 'currency_symbol', 'string', ['value' => '€', 'after' => 'show_qr_code']);
@@ -1881,7 +1891,8 @@ class Config extends Compat\Base\ConfigBase
        'health_score_warning_threshold', 'charter_renewal_months', 'charter_deadline_days',
        'expiry_warning_days', 'draft_reminder_days', 'preview_watermark_opacity', 'return_returned_state',
        'return_damaged_state', 'residual_value_duration_months', 'residual_value_low_threshold_percent',
-       'departure_end_date_days', 'loan_reminder_days', 'arrival_begin_date_days', 'renewal_default_years',
+       'departure_end_date_days', 'recovery_end_date_days', 'loan_reminder_days', 'arrival_begin_date_days',
+       'renewal_default_years',
        'reference_seq_digits', 'qr_label_width', 'qr_label_height', 'qr_label_qr_size', 'qr_label_font_size',
        'qr_label_spacing', 'qr_label_margin',
    ];

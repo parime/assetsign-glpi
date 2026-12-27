@@ -8855,3 +8855,72 @@ msgstr "Rótulo da entrada na interface simplificada"
 #, php-format
 msgid "Entrée du bandeau principal de l'interface simplifiée (à côté de Tickets, Réservations et FAQ) qui mène à « Mon matériel et mes documents ». Laissez vide pour l'intitulé par défaut, « %1$s », traduit dans la langue de chaque personne. Un intitulé saisi s'affiche tel quel pour tout le monde, dans toutes les entités (%2$d caractères au plus)."
 msgstr "Entrada da barra de navegação principal da interface simplificada (ao lado de Chamados, Reservas e FAQ) que leva a “Meus equipamentos e documentos”. Deixe vazio para o rótulo padrão, “%1$s”, traduzido para o idioma de cada pessoa. Um rótulo digitado é exibido como está para todos, em todas as entidades (no máximo %2$d caracteres)."
+
+msgid "Matériel à récupérer"
+msgstr "Material a recuperar"
+
+msgid "Fin de compte proche : délai"
+msgstr "Fim de conta próximo: prazo"
+
+#, php-format
+msgid "%d jours"
+msgstr "%d dias"
+
+msgid "Matériel géré par AssetSign encore attribué à un compte désactivé, supprimé, dont la date de fin est passée ou arrive dans le délai choisi. Rien n'est fait automatiquement : préparez le départ de chaque personne pour obtenir la restitution signée."
+msgstr "Equipamentos gerenciados pelo AssetSign ainda atribuídos a uma conta desativada, excluída, ou cuja data de término já passou ou cai no prazo escolhido. Nada é feito automaticamente: prepare a saída de cada pessoa para obter a devolução assinada."
+
+#, php-format
+msgid "%1$d personne(s), %2$d matériel(s)"
+msgstr "%1$d pessoa(s), %2$d equipamento(s)"
+
+msgid "Aucun matériel à récupérer"
+msgstr "Nenhum equipamento a recuperar"
+
+msgid "État du compte"
+msgstr "Situação da conta"
+
+msgid "Date de fin"
+msgstr "Data de término"
+
+msgid "Dernière attribution signée"
+msgstr "Última atribuição assinada"
+
+msgid "Départ en cours"
+msgstr "Saída em andamento"
+
+msgid "Personnes dont le matériel est à récupérer"
+msgstr "Pessoas cujos equipamentos devem ser recuperados"
+
+msgid "Matériels à récupérer"
+msgstr "Equipamentos a recuperar"
+
+msgid "Le matériel encore attribué à un compte désactivé, supprimé, ou dont la date de fin est passée ou proche : la question posée en audit sur la restitution des actifs."
+msgstr "Os equipamentos ainda atribuídos a uma conta desativada, excluída, ou cuja data de término já passou ou está próxima: a pergunta feita em auditoria sobre a devolução de ativos."
+
+msgid "Pour chaque personne, préparez le départ : une restitution groupée lui est envoyée à signer. Rien n'est fait sans votre action."
+msgstr "Para cada pessoa, prepare a saída: uma devolução agrupada é enviada para ela assinar. Nada é feito sem a sua ação."
+
+msgid "Supprimé"
+msgstr "Excluído"
+
+msgid "Fin dépassée"
+msgstr "Término ultrapassado"
+
+msgid "Fin proche"
+msgstr "Término próximo"
+
+msgid "Compte introuvable."
+msgstr "Conta não encontrada."
+
+#, php-format
+msgid "Délai d'alerte réglé pour vos entités : %d jours. Les autres choix ci-dessus servent à consulter, sans rien enregistrer."
+msgstr "Prazo de alerta configurado para suas entidades: %d dias. As outras opções acima servem para consultar, sem salvar nada."
+
+msgid "Modifier dans la configuration"
+msgstr "Alterar na configuração"
+
+msgid "Délai d'alerte avant la date de fin (jours)"
+msgstr "Prazo de alerta antes da data de término (dias)"
+
+msgid "Matériel à récupérer et ses cartes du tableau de bord : un compte dont la date de fin arrive dans ce délai est signalé « Fin proche ». De 1 à 365 jours."
+msgstr "Material a recuperar e seus cartões do painel: uma conta cuja data de término cai neste prazo é sinalizada como «Término próximo». De 1 a 365 dias."

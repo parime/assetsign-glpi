@@ -248,5 +248,25 @@ expect "front/bulktransfer.php : PC d'un autre detenteur"       302   "$(post bu
 expect "front/arrival.form.php : arrivee d'une personne de A (entite par defaut racine)" 302 "$(post arrival.form.php "prepare=1&users_id=$(id racine_A)")"
 expect "front/departure.form.php : depart d'une personne de A (entite par defaut racine)" 302 "$(post departure.form.php "prepare=1&users_id=$(id racine_A)")"
 
+# Issue #507 : matériel à récupérer (personne au compte désactivé qui détient encore un PC). Ajouté à
+# la fin pour ne pas décaler les lignes citées dans .glpi-security-exceptions.
+recovery=$(page "$P/recovery.php")
+expect "front/recovery.php : la liste s'affiche"               200   "$(code "$P/recovery.php")"
+shows  "front/recovery.php : PC de A à récupérer"              "PC a recuperer securite A" oui "$recovery"
+shows  "front/recovery.php : PC de B à récupérer"              "PC a recuperer securite B" "$SEE_B" "$recovery"
+shows  "front/recovery.php : encadré d'aide"                   "assetsign-page-help" oui "$recovery"
+shows  "front/recovery.php : bouton Préparer le départ (A)"     "name=\"users_id\" value=\"$(id inactif_A)\"" oui "$recovery"
+shows  "front/recovery.php : bouton Préparer le départ (B)"     "name=\"users_id\" value=\"$(id inactif_B)\"" "$SEE_B" "$recovery"
+expect "front/recovery.php : paramètres forgés"                200   "$(code "$P/recovery.php?days=-1%27&start=-5")"
+# Le bouton envoie au déclencheur manuel : sans jeton CSRF, refusé par GLPI pour tous les profils ;
+# personne de B : refusé au technicien de A (aucun dossier créé, vérifié en base par la CI).
+expect "front/departure.form.php : préparer le départ sans jeton CSRF" 403 "$(code -d "prepare=1&users_id=$(id inactif_A)" "$P/departure.form.php")"
+expect "front/departure.form.php : départ d'une personne de B à récupérer" $DENY_POST "$(post departure.form.php "prepare=1&users_id=$(id inactif_B)")"
+
+# Issue #507 : délai d'alerte du Matériel à récupérer (réglage par entité). Celui de B, modifié par le
+# technicien de A : refusé (instantané config_B vérifié par la CI) ; sans jeton CSRF : 403 pour tous.
+expect "front/config.php : délai d'alerte de B"                $DENY_W "$(post config.php "update=1&entities_id=$(id b)&recovery_end_date_days=5")"
+expect "front/config.php : délai d'alerte sans jeton CSRF"     403   "$(code -d "update=1&entities_id=$(id a)&recovery_end_date_days=5" "$P/config.php")"
+
 rm -f "$JAR"
 exit $FAIL

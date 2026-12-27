@@ -7,15 +7,66 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Matériel à récupérer : délai d'alerte réglable par entité** (#507). Configuration, onglet
+  Restitution : « Délai d'alerte avant la date de fin (jours) », de 1 à 365, 30 par défaut, hérité
+  des entités parentes comme les autres réglages. La page l'utilise par défaut ; les choix 7, 15,
+  30, 60 et 90 jours restent proposés pour consulter, sans rien enregistrer. Les cartes du tableau
+  de bord suivent le réglage de l'entité active, ou le plus grand délai des entités actives quand
+  plusieurs le sont, pour ne cacher aucune personne. Seul un profil qui peut modifier la
+  configuration du plugin change le réglage.
+
+- **Matériel à récupérer** (#507, ISO 27001 A.5.11, restitution des actifs) : nouvelle page
+  Parc > AssetSign > Attributions > Matériel à récupérer. Elle liste le matériel géré par AssetSign,
+  dans vos entités, encore attribué à un compte GLPI désactivé, supprimé, dont la date de fin est
+  passée ou arrive dans le délai choisi (7 à 90 jours, 30 par défaut) : personne, état du compte,
+  date de fin, matériel, date de la dernière attribution signée, départ en cours ou non. Elle
+  couvre ce que les déclencheurs de départ ne voient pas : compte désactivé avant l'installation du
+  plugin ou l'activation du déclencheur, compte supprimé, date de fin passée sans désactivation.
+  Le bouton « Préparer le départ » de chaque personne lance le départ manuel existant ; rien n'est
+  fait automatiquement et rien n'est stocké (calcul à la volée sur les champs du compte). Page
+  réservée aux profils qui lisent les attributions et les utilisateurs. Deux cartes pour le tableau
+  de bord de GLPI (« Personnes dont le matériel est à récupérer », « Matériels à récupérer »)
+  mènent à la page.
+
+### Changed
+
+- **CI : une PR de documentation seule ne lance plus les jobs lourds** (glpi-plugin-security
+  v1.15.6). README et autres `.md` de la racine, `.md` et captures de `docs/`, fragments de
+  CHANGELOG, formulaires d'issue et fiche du catalogue : installations dans un vrai GLPI, PHPUnit,
+  parcours des pages, mise à jour et tests d'intégration sont sautés (« skipped », accepté pour un
+  contrôle exigé). Tout autre fichier, même inconnu, lance tout ; push, nuit et lancement manuel
+  aussi. Les contrôles légers (charte, fiche du catalogue par xmllint, archive, secrets, Semgrep,
+  CodeQL) et l'analyse SonarQube Cloud tournent toujours. « Quality Gate » échoue désormais si un
+  job attendu échoue ou est annulé : avant, il était sauté, ce que GitHub compte comme réussi.
+
 ### Documentation
 
+- **Fiche du catalogue : section « Avec nos autres plugins »** (`assetsign.xml`). Une liste dit ce
+  qu'AssetSign fait avec Configuration GLPI Auto (déclencheurs, nom de l'entreprise et lien de la
+  charte renseignés, catégories et gabarits d'arrivée et de départ repris) et avec GRC Manager
+  (preuves ISO 27001, version approuvée de la charte, départs dans les revues des accès, chaîne de
+  possession sur les incidents), et présente Inventaire Docker et FinOps en complément. Les
+  phrases « Logiciel libre (GPL), auto-hébergé. Interface et e-mails en 8 langues. » et « ni
+  abonnement » sont retirées : elles n'apprenaient rien.
+- **Badge de traduction retiré des README** : le badge Weblate s'affichait cassé en tête de
+  `README.md` et `README.en.md`. Il quitte la ligne des badges et la section des traductions, qui
+  garde son lien texte vers Hosted Weblate.
 - **Captures d'écran du catalogue refaites** : sept nouvelles captures pour la fiche du plugin sur
   la marketplace GLPI (`assetsign.xml`), sur des données entièrement fictives (« Démo SA ») :
   page de signature, fiche de remise PDF signée, « Mes équipements et documents » en interface
   simplifiée avec son entrée dans le bandeau, signature d'une charte informatique, inventaire
   physique avec son rapport de rapprochement, renouvellement du parc et passeport du matériel.
   Les captures du README (fiche de remise, page de signature) et le PDF du guide sont mis à jour.
+  Les nouvelles captures sont déclarées dans `assetsign.xml` par une seconde PR, une fois les
+  fichiers présents sur main (la CI vérifie que chaque URL du XML répond).
   Les sept captures sont déclarées dans `assetsign.xml` à la place des anciennes.
+
+### Security
+
+- **Contrôles de sécurité communs v1.15.5** (parime/glpi-plugin-security#80) : le badge Weblate
+  sort du jeu commun de badges du README et donne un avertissement s'il revient.
 
 ## [2.41.0] - 2026-12-24
 

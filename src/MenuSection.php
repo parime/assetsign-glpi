@@ -38,7 +38,8 @@ final class MenuSection
            'attributions' => [
                'label' => Assetsign::getTypeName(2),
                'icon'  => Assetsign::getIcon(),
-               'pages' => [Assetsign::class, Movement::class, Departure::class, Campaign::class],
+               // Issue #507 : matériel à récupérer, à côté des départs.
+               'pages' => [Assetsign::class, Movement::class, Departure::class, Recovery::class, Campaign::class],
            ],
            // Issue #326 : sortie du parc (effacement) et saisie d'un materiel (chaine de possession).
            'wipe' => [
@@ -82,6 +83,11 @@ final class MenuSection
                'page'     => 'departures',
                'purpose'  => __('Les dossiers de départ des salariés : tout le matériel à restituer par une même personne, signé en une seule fois.', 'assetsign'),
                'expected' => __('Suivez l\'avancement des signatures et relancez si besoin. Un départ se prépare depuis l\'onglet AssetSign du compte de la personne.', 'assetsign'),
+           ],
+           Recovery::class => [
+               'page'     => 'recovery',
+               'purpose'  => __('Le matériel encore attribué à un compte désactivé, supprimé, ou dont la date de fin est passée ou proche : la question posée en audit sur la restitution des actifs.', 'assetsign'),
+               'expected' => __('Pour chaque personne, préparez le départ : une restitution groupée lui est envoyée à signer. Rien n\'est fait sans votre action.', 'assetsign'),
            ],
            Campaign::class => [
                'page'     => 'campaigns',

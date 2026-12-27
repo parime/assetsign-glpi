@@ -182,6 +182,8 @@ final class ConfigTransfer
       'departure_on_deactivation'            => ['bool'],
       'departure_on_end_date'                => ['bool'],
       'departure_end_date_days'              => ['int', 0, 90],
+      // Issue #507 : délai d'alerte du Matériel à récupérer.
+      'recovery_end_date_days'               => ['int', 1, 365],
       'departure_ticket'                     => ['bool'],
       'loan_reminder_days'                   => ['int', 0, 60],
       'loan_overdue_ticket'                  => ['bool'],

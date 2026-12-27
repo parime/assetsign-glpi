@@ -271,6 +271,21 @@ function plugin_assetsign_dashboard_cards(?array $cards = null): array {
             'provider'   => CsrIndicators::class . '::secondLifeCard',
             'filters'    => [],
         ],
+        // Issue #507 (ISO 27001 A.5.11) : matériel à récupérer (détail sur front/recovery.php).
+        'assetsign_recovery_people' => [
+            'widgettype' => ['bigNumber'],
+            'group'      => $group,
+            'label'      => __('Personnes dont le matériel est à récupérer', 'assetsign'),
+            'provider'   => CardProvider::class . '::recoveryPeople',
+            'filters'    => [],
+        ],
+        'assetsign_recovery_items' => [
+            'widgettype' => ['bigNumber'],
+            'group'      => $group,
+            'label'      => __('Matériels à récupérer', 'assetsign'),
+            'provider'   => CardProvider::class . '::recoveryItems',
+            'filters'    => [],
+        ],
     ];
 }
 
