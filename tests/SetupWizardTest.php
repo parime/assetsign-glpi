@@ -20,7 +20,6 @@ namespace GlpiPlugin\Assetsign\Tests;
 use GlpiPlugin\Assetsign\Compat\Http;
 use GlpiPlugin\Assetsign\Config;
 use GlpiPlugin\Assetsign\SetupWizard;
-use InvalidArgumentException;
 
 /**
  * Issue #512 : assistant de première configuration (composant commun parime/glpi-plugin-template#37).
@@ -46,9 +45,9 @@ final class SetupWizardTest extends AssetsignTestCase
        return new SetupWizard(
            'plugin:test',
            fn (string $context): array => $this->store[$context] ?? [],
-           function (string $context, array $values): void {
+            function (string $context, array $values): void {
                $this->store[$context] = array_merge($this->store[$context] ?? [], $values);
-           },
+            },
        );
    }
 
@@ -103,28 +102,28 @@ final class SetupWizardTest extends AssetsignTestCase
       try {
           $wizard->handle('skip', 'missing');
           $this->fail('Une étape inconnue doit être refusée.');
-      } catch (InvalidArgumentException) {
+      } catch (\InvalidArgumentException) {
           $this->addToAssertionCount(1);
       }
-       $this->expectException(InvalidArgumentException::class);
+       $this->expectException(\InvalidArgumentException::class);
        $wizard->handle('delete');
    }
 
    public function testStepMustLinkToAGlpiPage(): void {
        $wizard = $this->memoryWizard();
-       $this->expectException(InvalidArgumentException::class);
+       $this->expectException(\InvalidArgumentException::class);
        $wizard->addStep('outside', 'Titre', 'Explication', static fn (): string => SetupWizard::STATE_DONE, '//exemple.invalid/page', 'Chemin');
    }
 
    public function testDuplicateOrInvalidKeyIsRefused(): void {
        $wizard = $this->wizardWithStates(SetupWizard::STATE_DONE);
-       $this->expectException(InvalidArgumentException::class);
+       $this->expectException(\InvalidArgumentException::class);
        $wizard->addStep('step_0', 'Titre', 'Explication', static fn (): string => SetupWizard::STATE_DONE, '/front/central.php', 'Chemin');
    }
 
    public function testInvalidStateIsRefused(): void {
        $wizard = $this->wizardWithStates('maybe');
-       $this->expectException(InvalidArgumentException::class);
+       $this->expectException(\InvalidArgumentException::class);
        $wizard->steps();
    }
 
@@ -156,9 +155,9 @@ final class SetupWizardTest extends AssetsignTestCase
        $entityId = $this->createTestEntity(0, 'PHPUnit assistant');
        $steps = SetupWizard::forPlugin($entityId)->steps();
        $keys = array_column($steps, 'key');
-       foreach (['itemtypes', 'triggers', 'templates', 'identity', 'signature', 'charters', 'notifications', 'rights'] as $key) {
-           $this->assertContains($key, $keys);
-       }
+      foreach (['itemtypes', 'triggers', 'templates', 'identity', 'signature', 'charters', 'notifications', 'rights'] as $key) {
+          $this->assertContains($key, $keys);
+      }
       foreach ($steps as $step) {
           $this->assertContains($step['state'], [SetupWizard::STATE_DONE, SetupWizard::STATE_TODO, SetupWizard::STATE_OPTIONAL]);
           $this->assertStringStartsWith('/', $step['url']);

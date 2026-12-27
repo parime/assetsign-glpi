@@ -145,8 +145,7 @@ if (!Session::haveAccessToEntity($entities_id)) {
 // Issue #512 : à la première visite d'un administrateur, l'assistant de configuration s'ouvre à la
 // place de la page tant qu'une étape reste à faire (une fois par session, jamais après « Passer
 // l'assistant » ou « Terminer »). wizard=1 : page ouverte depuis l'assistant, jamais redirigée.
-if (
-    !isset($_GET['wizard'])
+if (!isset($_GET['wizard'])
     && Session::haveRight(Config::$rightname, UPDATE)
     && SetupWizard::forPlugin($entities_id)->shouldOpenAutomatically($_SESSION)
 ) {

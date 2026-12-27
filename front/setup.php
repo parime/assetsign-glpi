@@ -36,17 +36,17 @@ if (isset($_POST['action'])) {
     Session::checkRight(Config::$rightname, UPDATE);
     // Jeton CSRF vérifié par GLPI (csrf_compliant) ; action et étape validées par handle().
     $action = (string) $_POST['action'];
-    try {
-        $wizard->handle($action, (string) ($_POST['step'] ?? ''));
-    } catch (InvalidArgumentException) {
-        Session::addMessageAfterRedirect(__s('Action inconnue.', 'assetsign'), false, ERROR);
-        Html::back();
-    }
-    if ($action === 'finish') {
-        // « Passer l'assistant » et « Terminer » : retour à la page de configuration, qui garde un
-        // bouton pour rouvrir l'assistant.
-        Html::redirect($configUrl);
-    }
+   try {
+       $wizard->handle($action, (string) ($_POST['step'] ?? ''));
+   } catch (\InvalidArgumentException) {
+       Session::addMessageAfterRedirect(__s('Action inconnue.', 'assetsign'), false, ERROR);
+       Html::back();
+   }
+   if ($action === 'finish') {
+       // « Passer l'assistant » et « Terminer » : retour à la page de configuration, qui garde un
+       // bouton pour rouvrir l'assistant.
+       Html::redirect($configUrl);
+   }
     Html::back();
 }
 

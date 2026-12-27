@@ -127,9 +127,9 @@ class Profile extends \CommonGLPI
            'rights' => ['>', 0],
        ];
        $adminIds = self::getAdministratorProfileIds();
-      if ($adminIds !== []) {
+       if ($adminIds !== []) {
           $criteria['NOT'] = ['profiles_id' => $adminIds];
-      }
+       }
 
        return countElementsInTable(\ProfileRight::getTable(), $criteria) > 0;
    }

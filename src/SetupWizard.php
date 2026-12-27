@@ -19,7 +19,6 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Assetsign;
 
-use InvalidArgumentException;
 use Session;
 
 /**
@@ -190,10 +189,10 @@ final class SetupWizard
        ?array $right = null,
    ): self {
       if (preg_match('/^[a-z0-9_]+$/', $key) !== 1 || isset($this->steps[$key])) {
-          throw new InvalidArgumentException(sprintf('Invalid or duplicate step key "%s".', $key));
+          throw new \InvalidArgumentException(sprintf('Invalid or duplicate step key "%s".', $key));
       }
       if (!str_starts_with($url, '/') || str_starts_with($url, '//')) {
-          throw new InvalidArgumentException(sprintf('Step "%s" must link to a GLPI page.', $key));
+          throw new \InvalidArgumentException(sprintf('Step "%s" must link to a GLPI page.', $key));
       }
        $this->steps[$key] = [
            'title'       => $title,
@@ -224,7 +223,7 @@ final class SetupWizard
          }
           $state = ($step['state'])();
          if (!in_array($state, [self::STATE_DONE, self::STATE_TODO, self::STATE_OPTIONAL], true)) {
-             throw new InvalidArgumentException(sprintf('Invalid state "%s" for step "%s".', $state, $key));
+             throw new \InvalidArgumentException(sprintf('Invalid state "%s" for step "%s".', $state, $key));
          }
           $steps[] = [
               'key'         => $key,
@@ -253,7 +252,7 @@ final class SetupWizard
       foreach ($steps as $step) {
          if ($step['state'] === self::STATE_DONE) {
              $done++;
-         } elseif ($step['state'] === self::STATE_TODO && !$step['skipped']) {
+         } else if ($step['state'] === self::STATE_TODO && !$step['skipped']) {
              $remaining++;
          }
       }
@@ -290,16 +289,16 @@ final class SetupWizard
      */
    public function handle(string $action, string $step = ''): void {
       if (in_array($action, ['skip', 'unskip'], true) && !isset($this->steps[$step])) {
-          throw new InvalidArgumentException(sprintf('Unknown step "%s".', $step));
+          throw new \InvalidArgumentException(sprintf('Unknown step "%s".', $step));
       }
        $skipped = $this->skipped();
-       match ($action) {
-           'skip'   => $this->writeSkipped([...$skipped, $step]),
-           'unskip' => $this->writeSkipped(array_diff($skipped, [$step])),
-           'finish' => $this->write(self::KEY_FINISHED, '1'),
-           'reopen' => $this->write(self::KEY_FINISHED, '0'),
-           default  => throw new InvalidArgumentException(sprintf('Unknown action "%s".', $action)),
-       };
+      match ($action) {
+          'skip'   => $this->writeSkipped([...$skipped, $step]),
+          'unskip' => $this->writeSkipped(array_diff($skipped, [$step])),
+          'finish' => $this->write(self::KEY_FINISHED, '1'),
+          'reopen' => $this->write(self::KEY_FINISHED, '0'),
+          default  => throw new \InvalidArgumentException(sprintf('Unknown action "%s".', $action)),
+      };
    }
 
     /** État de l'assistant retiré à la désinstallation. */

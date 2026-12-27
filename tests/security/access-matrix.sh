@@ -286,5 +286,10 @@ expect "front/assetsign.form.php : annulation (technicien indisponible) sans jet
 expect "front/assetsign.form.php : réattribution du technicien de la fiche de B" $NF_POST "$(post assetsign.form.php "technician_reassign=1&id=$(id techsign_B)&users_id_tech=0")"
 expect "front/assetsign.form.php : annulation de la fiche de B (technicien indisponible)" $NF_POST "$(post assetsign.form.php "technician_cancel=1&id=$(id techsign_B)")"
 
+# Issue #512 : assistant de configuration. Mêmes droits que la page de configuration : l'entité de B
+# est refusée au technicien de A ; « Terminer » sans jeton CSRF est refusé par GLPI pour tous.
+expect "front/setup.php : assistant sur l'entité de B"         $DENY "$(code "$P/setup.php?entities_id=$(id b)")"
+expect "front/setup.php : « Terminer » sans jeton CSRF"        403   "$(code -d "action=finish&entities_id=$(id a)" "$P/setup.php")"
+
 rm -f "$JAR"
 exit $FAIL
