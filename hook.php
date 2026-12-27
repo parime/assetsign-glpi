@@ -712,6 +712,8 @@ function plugin_assetsign_uninstall(): bool {
         // Issue #523 : intitule de l'entree du bandeau de l'interface simplifiee.
         \GlpiPlugin\Assetsign\HelpdeskMenu::CONFIG_KEY,
     ]);
+    // Issue #512 : état de l'assistant de configuration (étapes passées, assistant terminé).
+    \GlpiPlugin\Assetsign\SetupWizard::uninstall();
     \GlpiPlugin\Assetsign\PluginVersion::uninstall('assetsign');
     Profile::uninstall();
     NotificationTargetAssetsign::uninstall();

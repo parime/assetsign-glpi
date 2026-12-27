@@ -118,6 +118,23 @@ class Profile extends \CommonGLPI
    }
 
     /**
+     * Issue #512 (assistant de configuration) : un profil autre qu'un profil administrateur
+     * peut-il au moins consulter les fiches signées ?
+     */
+   public static function otherProfilesHaveRights(): bool {
+       $criteria = [
+           'name'   => self::RIGHT_ASSETSIGN,
+           'rights' => ['>', 0],
+       ];
+       $adminIds = self::getAdministratorProfileIds();
+      if ($adminIds !== []) {
+          $criteria['NOT'] = ['profiles_id' => $adminIds];
+      }
+
+       return countElementsInTable(\ProfileRight::getTable(), $criteria) > 0;
+   }
+
+    /**
      * Profils administrateurs, reconnus a leurs droits et non a leur libelle (issue #457 : avec des
      * profils renommes, `name = 'Super-Admin'` ne trouvait aucun profil et personne ne recevait les
      * droits du plugin) : ceux qui ont le droit `config` du coeur en modification, plus le profil
