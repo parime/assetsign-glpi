@@ -8735,35 +8735,6 @@ msgstr ""
 "administrator to authorize them in your entity, or to give you access to "
 "theirs."
 
-#~ msgid "Configuration assetsign & signature"
-#~ msgstr "Handover & signature configuration"
-
-#~ msgid "+ Nouveau gabarit"
-#~ msgstr "+ New template"
-
-#~ msgid "Gérer les gabarits de ce type"
-#~ msgstr "Manage templates for this type"
-
-#~ msgid "Accessoires d'attribution"
-#~ msgstr "Attribution accessories"
-
-#~ msgid ""
-#~ "Ce matériel n'a pas d'utilisateur assigné : créez manuellement une fiche "
-#~ "de %s depuis l'onglet \"Assetsigns\" ci-dessous (bénéficiaire interne ou "
-#~ "externe)."
-#~ msgstr ""
-#~ "This asset has no user assigned: manually create a %s record from the "
-#~ "\"Handovers\" tab below (internal or external beneficiary)."
-
-#~ msgid "Fiches de maintenance"
-#~ msgstr "Maintenance records"
-
-#~ msgid "Gabarits d'attribution"
-#~ msgstr "Attribution templates"
-
-#~ msgid "Points de contrôle de maintenance"
-#~ msgstr "Maintenance checklist items"
-
 msgid "Mes équipements et documents"
 msgstr "My equipment and documents"
 
@@ -8771,8 +8742,18 @@ msgid "Intitulé de l'entrée dans l'interface simplifiée"
 msgstr "Label of the entry in the simplified interface"
 
 #, php-format
-msgid "Entrée du bandeau principal de l'interface simplifiée (à côté de Tickets, Réservations et FAQ) qui mène à « Mon matériel et mes documents ». Laissez vide pour l'intitulé par défaut, « %1$s », traduit dans la langue de chaque personne. Un intitulé saisi s'affiche tel quel pour tout le monde, dans toutes les entités (%2$d caractères au plus)."
-msgstr "Entry of the main navigation bar of the simplified interface (next to Tickets, Reservations and FAQ) that leads to \"My equipment and documents\". Leave empty for the default label, \"%1$s\", translated into each person's language. A label you enter is shown as is to everyone, in every entity (%2$d characters at most)."
+msgid ""
+"Entrée du bandeau principal de l'interface simplifiée (à côté de Tickets, "
+"Réservations et FAQ) qui mène à « Mon matériel et mes documents ». Laissez "
+"vide pour l'intitulé par défaut, « %1$s », traduit dans la langue de chaque "
+"personne. Un intitulé saisi s'affiche tel quel pour tout le monde, dans "
+"toutes les entités (%2$d caractères au plus)."
+msgstr ""
+"Entry of the main navigation bar of the simplified interface (next to "
+"Tickets, Reservations and FAQ) that leads to \"My equipment and documents\". "
+"Leave empty for the default label, \"%1$s\", translated into each person's "
+"language. A label you enter is shown as is to everyone, in every entity "
+"(%2$d characters at most)."
 
 msgid "Matériel à récupérer"
 msgstr "Equipment to recover"
@@ -8784,8 +8765,16 @@ msgstr "Upcoming account end: time frame"
 msgid "%d jours"
 msgstr "%d days"
 
-msgid "Matériel géré par AssetSign encore attribué à un compte désactivé, supprimé, dont la date de fin est passée ou arrive dans le délai choisi. Rien n'est fait automatiquement : préparez le départ de chaque personne pour obtenir la restitution signée."
-msgstr "Equipment managed by AssetSign still assigned to an account that is disabled, deleted, or whose end date has passed or falls within the chosen time frame. Nothing is done automatically: prepare each person's departure to obtain the signed return."
+msgid ""
+"Matériel géré par AssetSign encore attribué à un compte désactivé, supprimé, "
+"dont la date de fin est passée ou arrive dans le délai choisi. Rien n'est "
+"fait automatiquement : préparez le départ de chaque personne pour obtenir la "
+"restitution signée."
+msgstr ""
+"Equipment managed by AssetSign still assigned to an account that is "
+"disabled, deleted, or whose end date has passed or falls within the chosen "
+"time frame. Nothing is done automatically: prepare each person's departure "
+"to obtain the signed return."
 
 #, php-format
 msgid "%1$d personne(s), %2$d matériel(s)"
@@ -8812,11 +8801,21 @@ msgstr "People whose equipment must be recovered"
 msgid "Matériels à récupérer"
 msgstr "Items to recover"
 
-msgid "Le matériel encore attribué à un compte désactivé, supprimé, ou dont la date de fin est passée ou proche : la question posée en audit sur la restitution des actifs."
-msgstr "Equipment still assigned to an account that is disabled, deleted, or whose end date has passed or is near: the question asked in audits about the return of assets."
+msgid ""
+"Le matériel encore attribué à un compte désactivé, supprimé, ou dont la date "
+"de fin est passée ou proche : la question posée en audit sur la restitution "
+"des actifs."
+msgstr ""
+"Equipment still assigned to an account that is disabled, deleted, or whose "
+"end date has passed or is near: the question asked in audits about the "
+"return of assets."
 
-msgid "Pour chaque personne, préparez le départ : une restitution groupée lui est envoyée à signer. Rien n'est fait sans votre action."
-msgstr "For each person, prepare the departure: a grouped return is sent to them to sign. Nothing happens without your action."
+msgid ""
+"Pour chaque personne, préparez le départ : une restitution groupée lui est "
+"envoyée à signer. Rien n'est fait sans votre action."
+msgstr ""
+"For each person, prepare the departure: a grouped return is sent to them to "
+"sign. Nothing happens without your action."
 
 msgid "Supprimé"
 msgstr "Deleted"
@@ -8831,8 +8830,12 @@ msgid "Compte introuvable."
 msgstr "Account not found."
 
 #, php-format
-msgid "Délai d'alerte réglé pour vos entités : %d jours. Les autres choix ci-dessus servent à consulter, sans rien enregistrer."
-msgstr "Alert time frame set for your entities: %d days. The other choices above are for viewing only and save nothing."
+msgid ""
+"Délai d'alerte réglé pour vos entités : %d jours. Les autres choix ci-dessus "
+"servent à consulter, sans rien enregistrer."
+msgstr ""
+"Alert time frame set for your entities: %d days. The other choices above are "
+"for viewing only and save nothing."
 
 msgid "Modifier dans la configuration"
 msgstr "Change in the configuration"
@@ -8840,8 +8843,14 @@ msgstr "Change in the configuration"
 msgid "Délai d'alerte avant la date de fin (jours)"
 msgstr "Alert time frame before the end date (days)"
 
-msgid "Matériel à récupérer et ses cartes du tableau de bord : un compte dont la date de fin arrive dans ce délai est signalé « Fin proche ». De 1 à 365 jours."
-msgstr "Equipment to recover and its dashboard cards: an account whose end date falls within this time frame is flagged \"End date near\". From 1 to 365 days."
+msgid ""
+"Matériel à récupérer et ses cartes du tableau de bord : un compte dont la "
+"date de fin arrive dans ce délai est signalé « Fin proche ». De 1 à 365 "
+"jours."
+msgstr ""
+"Equipment to recover and its dashboard cards: an account whose end date "
+"falls within this time frame is flagged \"End date near\". From 1 to 365 "
+"days."
 
 msgid "Compte rendu d'intervention"
 msgid_plural "Comptes rendus d'intervention"
@@ -8859,8 +8868,12 @@ msgstr "%d min"
 msgid "Aucun compte rendu d'intervention pour ce ticket."
 msgstr "No intervention report for this ticket yet."
 
-msgid "Aucun demandeur de ce ticket n'a de compte GLPI : ajoutez un demandeur (onglet Ticket, acteurs) pour pouvoir faire signer le compte rendu."
-msgstr "None of this ticket's requesters has a GLPI account: add a requester (Ticket tab, actors) to have the report signed."
+msgid ""
+"Aucun demandeur de ce ticket n'a de compte GLPI : ajoutez un demandeur "
+"(onglet Ticket, acteurs) pour pouvoir faire signer le compte rendu."
+msgstr ""
+"None of this ticket's requesters has a GLPI account: add a requester (Ticket "
+"tab, actors) to have the report signed."
 
 msgid "Aucun matériel lié au ticket."
 msgstr "No item linked to the ticket."
@@ -8875,12 +8888,17 @@ msgid "Commander un rouleau de rechange."
 msgstr "Order a spare roller."
 
 #, php-format
-msgid "Compte rendu d'intervention #%d : Document généré par GLPI (plugin assetsign)"
+msgid ""
+"Compte rendu d'intervention #%d : Document généré par GLPI (plugin assetsign)"
 msgstr "Intervention report #%d: document generated by GLPI (assetsign plugin)"
 
 #, php-format
-msgid "Compte rendu d'intervention envoyé pour signature à %s. Le PDF signé sera joint au ticket."
-msgstr "Intervention report sent to %s for signature. The signed PDF will be attached to the ticket."
+msgid ""
+"Compte rendu d'intervention envoyé pour signature à %s. Le PDF signé sera "
+"joint au ticket."
+msgstr ""
+"Intervention report sent to %s for signature. The signed PDF will be "
+"attached to the ticket."
 
 #, php-format
 msgid "Compte rendu d'intervention n° %1$s envoyé pour signature à %2$s."
@@ -8920,18 +8938,46 @@ msgid "Intervention"
 msgstr "Intervention"
 
 #, php-format
-msgid "Le compte rendu d'intervention n° %1$s a été signé par %2$s. Le document signé est joint au ticket."
-msgstr "Intervention report no. %1$s was signed by %2$s. The signed document is attached to the ticket."
+msgid ""
+"Le compte rendu d'intervention n° %1$s a été signé par %2$s. Le document "
+"signé est joint au ticket."
+msgstr ""
+"Intervention report no. %1$s was signed by %2$s. The signed document is "
+"attached to the ticket."
 
 #, php-format
-msgid "Le compte rendu d'intervention n° %1$s a été signé sur papier par %2$s. Le scan du document signé est joint au ticket."
-msgstr "Intervention report no. %1$s was signed on paper by %2$s. The scan of the signed document is attached to the ticket."
+msgid ""
+"Le compte rendu d'intervention n° %1$s a été signé sur papier par %2$s. Le "
+"scan du document signé est joint au ticket."
+msgstr ""
+"Intervention report no. %1$s was signed on paper by %2$s. The scan of the "
+"signed document is attached to the ticket."
 
-msgid "Le compte rendu d'intervention se rédige depuis l'onglet « Compte rendu d'intervention » d'un ticket, pour les profils qui ont le droit « Comptes rendus d'intervention » (Administration > Profils, onglet AssetSign). Il reprend les tâches, les durées et la solution du ticket ; le texte ci-dessous figure dans la rubrique « Attestation » du PDF, au-dessus de la signature du demandeur."
-msgstr "The intervention report is written from the \"Intervention report\" tab of a ticket, by profiles that have the \"Intervention reports\" right (Administration > Profiles, AssetSign tab). It takes the tasks, durations and solution from the ticket; the text below appears in the \"Statement\" section of the PDF, above the requester's signature."
+msgid ""
+"Le compte rendu d'intervention se rédige depuis l'onglet « Compte rendu "
+"d'intervention » d'un ticket, pour les profils qui ont le droit « Comptes "
+"rendus d'intervention » (Administration > Profils, onglet AssetSign). Il "
+"reprend les tâches, les durées et la solution du ticket ; le texte ci-"
+"dessous figure dans la rubrique « Attestation » du PDF, au-dessus de la "
+"signature du demandeur."
+msgstr ""
+"The intervention report is written from the \"Intervention report\" tab of a "
+"ticket, by profiles that have the \"Intervention reports\" right "
+"(Administration > Profiles, AssetSign tab). It takes the tasks, durations "
+"and solution from the ticket; the text below appears in the \"Statement\" "
+"section of the PDF, above the requester's signature."
 
-msgid "Le compte rendu reprend le ticket tel qu'il est maintenant : demandeurs, matériels liés, tâches et leur durée, solution. Complétez le reste à faire et vos remarques, puis envoyez-le : le demandeur reçoit un lien pour le signer, ou le signe sur place. Le PDF signé est joint au ticket et aux matériels."
-msgstr "The report takes the ticket as it is now: requesters, linked items, tasks and their duration, solution. Fill in the remaining work and your remarks, then send it: the requester gets a link to sign it, or signs it on the spot. The signed PDF is attached to the ticket and to the items."
+msgid ""
+"Le compte rendu reprend le ticket tel qu'il est maintenant : demandeurs, "
+"matériels liés, tâches et leur durée, solution. Complétez le reste à faire "
+"et vos remarques, puis envoyez-le : le demandeur reçoit un lien pour le "
+"signer, ou le signe sur place. Le PDF signé est joint au ticket et aux "
+"matériels."
+msgstr ""
+"The report takes the ticket as it is now: requesters, linked items, tasks "
+"and their duration, solution. Fill in the remaining work and your remarks, "
+"then send it: the requester gets a link to sign it, or signs it on the spot. "
+"The signed PDF is attached to the ticket and to the items."
 
 msgid "Le demandeur signe sur cet écran, en votre présence."
 msgstr "The requester signs on this screen, in your presence."
@@ -9006,11 +9052,17 @@ msgstr "Work done"
 msgid "Un demandeur du ticket qui a un compte GLPI."
 msgstr "A requester of the ticket who has a GLPI account."
 
-msgid "Vous n'avez pas le droit de rédiger un compte rendu d'intervention pour ce ticket."
+msgid ""
+"Vous n'avez pas le droit de rédiger un compte rendu d'intervention pour ce "
+"ticket."
 msgstr "You are not allowed to write an intervention report for this ticket."
 
-msgid "Vérifiez les informations, puis faites signer chaque cadre. Le scan du document signé est ensuite joint au ticket dans GLPI."
-msgstr "Check the information, then have each box signed. The scan of the signed document is then attached to the ticket in GLPI."
+msgid ""
+"Vérifiez les informations, puis faites signer chaque cadre. Le scan du "
+"document signé est ensuite joint au ticket dans GLPI."
+msgstr ""
+"Check the information, then have each box signed. The scan of the signed "
+"document is then attached to the ticket in GLPI."
 
 msgid "Échec de la création du compte rendu d'intervention."
 msgstr "The intervention report could not be created."
@@ -9018,3 +9070,157 @@ msgstr "The intervention report could not be created."
 #, php-format
 msgid "+ %s de tâches privées, si vous les incluez"
 msgstr "+ %s of private tasks, if you include them"
+
+msgid "Signatures supplémentaires"
+msgstr "Additional signatures"
+
+msgid ""
+"Le technicien de la fiche signe à son tour, depuis la fiche, une fois les "
+"autres signatures recueillies (sans lien ni e-mail). La fiche n'est signée "
+"qu'après sa signature ; le PDF porte alors chaque signature avec sa preuve."
+msgstr ""
+"The sheet's technician signs in turn, from the sheet, once the other "
+"signatures have been collected (no link or email). The sheet is only signed "
+"after their signature; the PDF then carries each signature with its proof."
+
+msgid "Faire signer le technicien sur les fiches d'attribution"
+msgstr "Have the technician sign handover sheets"
+
+msgid "Faire signer le technicien sur les fiches de restitution"
+msgstr "Have the technician sign return sheets"
+
+msgid ""
+"S'applique aux fiches envoyées après l'activation. Les fiches d'un dossier "
+"de départ, signées depuis le dossier, ne sont pas concernées."
+msgstr ""
+"Applies to sheets sent after activation. Sheets of a departure file, signed "
+"from the file, are not affected."
+
+msgid "Télécharger (signé, technicien compris)"
+msgstr "Download (signed, including technician)"
+
+msgid "Signé par le technicien"
+msgstr "Signed by the technician"
+
+msgid "En attente de la signature du technicien"
+msgstr "Awaiting the signature of technician"
+
+msgid "Le technicien signera la fiche après le bénéficiaire :"
+msgstr "The technician will sign the sheet after the beneficiary:"
+
+msgid "Vérifiez le PDF signé par le bénéficiaire, puis signez ci-dessous."
+msgstr "Check the PDF signed by the beneficiary, then sign below."
+
+msgid "Merci de signer avant de valider."
+msgstr "Please sign before confirming."
+
+msgid "Signer la fiche"
+msgstr "Sign the sheet"
+
+#, php-format
+msgid "Signé électroniquement par le technicien le %1$s à %2$s"
+msgstr "Electronically signed by the technician on %1$s at %2$s"
+
+#, php-format
+msgid "Technicien : %s"
+msgstr "Technician: %s"
+
+msgid "Preuves de signature"
+msgstr "Signature proofs"
+
+msgid "Rôle"
+msgstr "Role"
+
+msgid "Empreinte du document signé (SHA-256)"
+msgstr "Fingerprint of the signed document (SHA-256)"
+
+msgid ""
+"Ce document : empreinte enregistrée dans GLPI avec la preuve de signature"
+msgstr "This document: fingerprint recorded in GLPI with the signature proof"
+
+msgid "Fiche signée par le technicien."
+msgstr "Sheet signed by the technician."
+
+msgid "Signé par le bénéficiaire, en attente du technicien"
+msgstr "Signed by the beneficiary, awaiting the technician"
+
+msgid ""
+"Seul le technicien de la fiche peut la signer, une fois les autres "
+"signatures recueillies."
+msgstr ""
+"Only the sheet's technician can sign it, once the other signatures have been "
+"collected."
+
+msgid "Vous ne pouvez pas modifier cette fiche."
+msgstr "You cannot modify this sheet."
+
+msgid "Choisissez un compte actif."
+msgstr "Choose an active account."
+
+msgid ""
+"Choisissez un autre technicien que le technicien actuel et le bénéficiaire."
+msgstr ""
+"Choose a technician other than the current technician and the beneficiary."
+
+msgid "Ce compte n'a pas accès à l'entité de la fiche."
+msgstr "This account has no access to the sheet's entity."
+
+#, php-format
+msgid "Signature du technicien réattribuée : %1$s remplace %2$s"
+msgstr "Technician signature reassigned: %1$s replaces %2$s"
+
+msgid "Fiche annulée alors qu'elle attendait la signature du technicien"
+msgstr "Sheet cancelled while it was awaiting the signature of technician"
+
+msgid "Technicien de la fiche réattribué."
+msgstr "Sheet's technician reassigned."
+
+msgid "Fiche annulée."
+msgstr "Sheet cancelled."
+
+msgid "Technicien indisponible"
+msgstr "Technician unavailable"
+
+msgid "Réattribuer à"
+msgstr "Reassign to"
+
+msgid "Réattribuer"
+msgstr "Reassign"
+
+msgid ""
+"Annuler cette fiche ? Les signatures déjà recueillies restent dans "
+"l'historique."
+msgstr ""
+"Cancel this sheet? The signatures already collected remain in the history."
+
+msgid "Annuler la fiche"
+msgstr "Cancel the sheet"
+
+#~ msgid "Configuration assetsign & signature"
+#~ msgstr "Handover & signature configuration"
+
+#~ msgid "+ Nouveau gabarit"
+#~ msgstr "+ New template"
+
+#~ msgid "Gérer les gabarits de ce type"
+#~ msgstr "Manage templates for this type"
+
+#~ msgid "Accessoires d'attribution"
+#~ msgstr "Attribution accessories"
+
+#~ msgid ""
+#~ "Ce matériel n'a pas d'utilisateur assigné : créez manuellement une fiche "
+#~ "de %s depuis l'onglet \"Assetsigns\" ci-dessous (bénéficiaire interne ou "
+#~ "externe)."
+#~ msgstr ""
+#~ "This asset has no user assigned: manually create a %s record from the "
+#~ "\"Handovers\" tab below (internal or external beneficiary)."
+
+#~ msgid "Fiches de maintenance"
+#~ msgstr "Maintenance records"
+
+#~ msgid "Gabarits d'attribution"
+#~ msgstr "Attribution templates"
+
+#~ msgid "Points de contrôle de maintenance"
+#~ msgstr "Maintenance checklist items"
