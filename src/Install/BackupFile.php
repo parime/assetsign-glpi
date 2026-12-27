@@ -111,7 +111,9 @@ final class BackupFile
        ], self::JSON_FLAGS) . "\n";
        $written = @gzwrite($this->handle, $end) === strlen($end);
       if (!@gzclose($this->handle) || !$written || !@rename($this->tmp, $this->path)) {
-          @unlink($this->tmp);
+          // Seul fichier jamais supprimé : le fichier temporaire inachevé de cette sauvegarde, chemin
+          // construit par create() (nom vérifié et suffixe aléatoire), sans entrée de l'utilisateur.
+          @unlink($this->tmp); // nosemgrep: php.lang.security.unlink-use.unlink-use
           throw new \GlpiPlugin\Assetsign\Install\BackupException('Unable to finish the backup file (disk full?).');
       }
 
@@ -120,7 +122,7 @@ final class BackupFile
 
    public function abort(): void {
        @gzclose($this->handle);
-       @unlink($this->tmp);
+       @unlink($this->tmp); // nosemgrep: php.lang.security.unlink-use.unlink-use
    }
 
     /**
