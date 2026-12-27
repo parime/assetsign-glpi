@@ -32,7 +32,7 @@ final class ProfileTest extends AssetsignTestCase
    private const MIGRATION_VERSION = '1.0.0';
 
    private function allRights(): array {
-       return [Profile::RIGHT_ASSETSIGN, Profile::RIGHT_CONFIG, Profile::RIGHT_TEMPLATE, Profile::RIGHT_MAINTENANCE, Profile::RIGHT_CUSTODY];
+       return [Profile::RIGHT_ASSETSIGN, Profile::RIGHT_CONFIG, Profile::RIGHT_TEMPLATE, Profile::RIGHT_MAINTENANCE, Profile::RIGHT_CUSTODY, Profile::RIGHT_INTERVENTION];
    }
 
    private function rightsRow(int $profilesId, string $right): ?array {
@@ -55,14 +55,14 @@ final class ProfileTest extends AssetsignTestCase
        Profile::install(new Migration(self::MIGRATION_VERSION));
 
        $adminId = $this->profileId('Admin');
-      foreach ([Profile::RIGHT_ASSETSIGN, Profile::RIGHT_MAINTENANCE] as $right) {
+      foreach ([Profile::RIGHT_ASSETSIGN, Profile::RIGHT_MAINTENANCE, Profile::RIGHT_INTERVENTION] as $right) {
           $row = $this->rightsRow($adminId, $right);
           $this->assertNotNull($row);
           $this->assertSame(READ | CREATE | UPDATE, (int) $row['rights']);
       }
 
        $technicianId = $this->profileId('Technician');
-      foreach ([Profile::RIGHT_ASSETSIGN, Profile::RIGHT_MAINTENANCE] as $right) {
+      foreach ([Profile::RIGHT_ASSETSIGN, Profile::RIGHT_MAINTENANCE, Profile::RIGHT_INTERVENTION] as $right) {
           $row = $this->rightsRow($technicianId, $right);
           $this->assertNotNull($row);
           $this->assertSame(READ | CREATE | UPDATE, (int) $row['rights']);
