@@ -42,6 +42,8 @@
   <li class="nav-item" role="presentation"><button class="nav-link text-body" data-bs-toggle="tab" data-bs-target="#tab-complements" type="button" role="tab" data-assetsign-preview-type="0">{{ __('Compléments', 'assetsign') }}</button></li>
   <li class="nav-item" role="presentation"><button class="nav-link text-body" data-bs-toggle="tab" data-bs-target="#tab-delegation" type="button" role="tab" data-assetsign-preview-type="0">{{ __('Délégation de signature', 'assetsign') }}</button></li>
   <li class="nav-item" role="presentation"><button class="nav-link text-body" data-bs-toggle="tab" data-bs-target="#tab-cosignature" type="button" role="tab" data-assetsign-preview-type="0">{{ __('Signatures supplémentaires', 'assetsign') }}</button></li>
+  {# Issue #510 #}
+  <li class="nav-item" role="presentation"><button class="nav-link text-body" data-bs-toggle="tab" data-bs-target="#tab-retention" type="button" role="tab" data-assetsign-preview-type="0">{{ __('Durée de conservation', 'assetsign') }}</button></li>
 </template>
 <template data-assetsign-config-pages="exit">
   <li class="nav-item" role="presentation"><button class="nav-link text-body" data-bs-toggle="tab" data-bs-target="#tab-don" type="button" role="tab" data-assetsign-preview-type="3">{{ __('Don', 'assetsign') }}</button></li>
@@ -1174,6 +1176,9 @@
           </div>
 
         </div>
+
+        {# Issue #510 : durée de conservation des fiches terminées. #}
+        {% include '@assetsign/_retention_settings.html.twig' %}
 
       </div>
 

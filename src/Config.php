@@ -245,6 +245,11 @@ class Config extends Compat\Base\ConfigBase
         // renouvellement du parc, et place du symbole monétaire (après le montant par défaut).
         'retired_states'                      => '[]',
         'currency_before'                     => 0,
+        // Issue #510 : duree de conservation des fiches terminees (Retention). Desactivee par
+        // defaut ; la simulation compte sans rien modifier ; les PDF signes sont gardes par defaut.
+        'sheet_retention_mode'                => 0,
+        'sheet_retention_years'               => 5,
+        'sheet_retention_delete_pdf'          => 0,
     ];
 
    public static function getTypeName($nb = 0): string {
@@ -452,6 +457,10 @@ class Config extends Compat\Base\ConfigBase
            'wipe_mode_labels'    => WipeRequirement::getModeLabels(),
            'wipe_type_labels'    => WipeRequirement::getTypeLabels(),
            'wipe_required_types' => WipeRequirement::normalizeTypes($config->fields['wipe_required_types'] ?? '[]'),
+           // Issue #510 : duree de conservation des fiches terminees et apercu des fiches concernees.
+           'retention_modes'   => Retention::getModeLabels(),
+           'retention_preview' => Retention::preview($entities_id),
+           'retention_limits'  => ['min' => Retention::MIN_YEARS, 'max' => Retention::MAX_YEARS],
        ]);
    }
 
@@ -819,6 +828,7 @@ class Config extends Compat\Base\ConfigBase
 
    public static function upsertForEntity(int $entities_id, array $input): void {
        $data = self::checkReportTicketEntity($entities_id, self::buildRow($input));
+       $data = self::checkRetentionPdfDeletion($entities_id, $data, $input);
 
        // Issue #231 : adresse du webhook chiffree ; un champ vide conserve l'adresse enregistree.
        $chatUrl = trim((string) ($input['chat_webhook_url'] ?? ''));
@@ -898,6 +908,32 @@ class Config extends Compat\Base\ConfigBase
        $data['report_ticket_entity'] = $current;
        \Session::addMessageAfterRedirect(
            __('Entité des tickets du plugin refusée : choisissez une entité existante à laquelle vous avez accès. Le réglage précédent est conservé.', 'assetsign'),
+           false,
+           ERROR
+       );
+       return $data;
+   }
+
+   /**
+    * Issue #510 : supprimer les PDF signes des fiches anonymisees detruit une preuve. Le choix
+    * n'est retenu que si l'administrateur a coche la confirmation qui l'accompagne ; sinon le
+    * reglage precedent est conserve.
+    *
+    * @param array<string, mixed> $data ligne produite par buildRow()
+    * @param array<string, mixed> $input
+    * @return array<string, mixed>
+    */
+   private static function checkRetentionPdfDeletion(int $entities_id, array $data, array $input): array {
+      if ((int) ($data['sheet_retention_delete_pdf'] ?? 0) !== 1) {
+          return $data;
+      }
+       $current = (int) (self::getForEntity($entities_id)->fields['sheet_retention_delete_pdf'] ?? 0);
+      if ($current === 1 || !empty($input['sheet_retention_delete_pdf_confirm'])) {
+          return $data;
+      }
+       $data['sheet_retention_delete_pdf'] = 0;
+       \Session::addMessageAfterRedirect(
+           __('Suppression des PDF non retenue : cochez la confirmation qui l\'accompagne. Les PDF signés restent conservés.', 'assetsign'),
            false,
            ERROR
        );
@@ -1085,6 +1121,16 @@ class Config extends Compat\Base\ConfigBase
        }
        if (array_key_exists('currency_before', $input)) {
           $data['currency_before'] = (int) $input['currency_before'] === 1 ? 1 : 0;
+       }
+       // Issue #510 : absents de l'appel, les reglages de conservation ne changent pas.
+       if (array_key_exists('sheet_retention_mode', $input)) {
+          $data['sheet_retention_mode'] = Retention::normalizeMode((int) $input['sheet_retention_mode']);
+       }
+       if (array_key_exists('sheet_retention_years', $input)) {
+          $data['sheet_retention_years'] = Retention::clampYears((int) $input['sheet_retention_years']);
+       }
+       if (array_key_exists('sheet_retention_delete_pdf', $input)) {
+          $data['sheet_retention_delete_pdf'] = (int) $input['sheet_retention_delete_pdf'] === 1 ? 1 : 0;
        }
        foreach (ReportRouting::FORM_FIELDS as $formField) {
           if (array_key_exists($formField, $input)) {
@@ -1463,6 +1509,9 @@ class Config extends Compat\Base\ConfigBase
                 `report_form_theft` int unsigned NOT NULL DEFAULT 0,
                 `retired_states` text,
                 `currency_before` tinyint NOT NULL DEFAULT 0,
+                `sheet_retention_mode` tinyint NOT NULL DEFAULT 0,
+                `sheet_retention_years` int unsigned NOT NULL DEFAULT 5,
+                `sheet_retention_delete_pdf` tinyint NOT NULL DEFAULT 0,
                 `date_creation` timestamp NULL DEFAULT NULL,
                 `date_mod` timestamp NULL DEFAULT NULL,
                 PRIMARY KEY (`id`),
@@ -1891,6 +1940,13 @@ class Config extends Compat\Base\ConfigBase
              $migration->addField($table, 'currency_before', 'bool', ['value' => 0]);
              $migration->migrationOneTable($table);
          }
+         // Issue #510 : duree de conservation des fiches terminees, desactivee (rien ne change).
+         if (!$DB->fieldExists($table, 'sheet_retention_mode')) {
+             $migration->addField($table, 'sheet_retention_mode', 'bool', ['value' => 0]);
+             $migration->addField($table, 'sheet_retention_years', 'integer', ['value' => 5]);
+             $migration->addField($table, 'sheet_retention_delete_pdf', 'bool', ['value' => 0]);
+             $migration->migrationOneTable($table);
+         }
          // Issue #449 : types des colonnes ajoutees par les migrations alignes sur l'installation neuve.
          self::alignMigratedColumnTypes($migration, $table);
       }
@@ -1907,7 +1963,7 @@ class Config extends Compat\Base\ConfigBase
        'expiry_warning_days', 'draft_reminder_days', 'preview_watermark_opacity', 'return_returned_state',
        'return_damaged_state', 'residual_value_duration_months', 'residual_value_low_threshold_percent',
        'departure_end_date_days', 'recovery_end_date_days', 'loan_reminder_days', 'arrival_begin_date_days',
-       'renewal_default_years',
+       'renewal_default_years', 'sheet_retention_years',
        'reference_seq_digits', 'qr_label_width', 'qr_label_height', 'qr_label_qr_size', 'qr_label_font_size',
        'qr_label_spacing', 'qr_label_margin',
    ];
