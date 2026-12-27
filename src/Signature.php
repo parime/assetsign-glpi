@@ -49,6 +49,9 @@ class Signature extends Compat\Base\SignatureBase
    public const METHOD_TYPED = 'typed';
    public const METHOD_PAPER = 'paper';
 
+    /** Issue #506 : preuve de la signature du technicien de la fiche (cf. TechnicianSignature). */
+   public const ROLE_TECHNICIAN = 'technician';
+
    public static function recordProofForAssetsign(Assetsign $assetsign, array $proof): int {
        return self::insertProof(['plugin_assetsign_assetsigns_id' => $assetsign->getID()], $proof);
    }
@@ -77,6 +80,9 @@ class Signature extends Compat\Base\SignatureBase
            'signature_method' => in_array($proof['signature_method'] ?? '', [self::METHOD_TYPED, self::METHOD_PAPER], true)
                ? $proof['signature_method']
                : self::METHOD_DRAWN,
+           // Issue #506 : role du signataire ('technician' pour le technicien de la fiche ; vide pour
+           // le beneficiaire et le responsable, distingues par leur ordre comme avant).
+           'signer_role'   => ($proof['signer_role'] ?? '') === self::ROLE_TECHNICIAN ? self::ROLE_TECHNICIAN : '',
            'date_creation' => date('Y-m-d H:i:s'),
        ]) ? $DB->insertId() : 0;
    }
@@ -101,7 +107,8 @@ class Signature extends Compat\Base\SignatureBase
        return iterator_to_array($DB->request([
            'FROM'  => self::getTable(),
            'WHERE' => ['plugin_assetsign_assetsigns_id' => $assetsigns_id],
-           'ORDER' => 'date_creation ASC',
+           // id en second : deux signatures dans la meme seconde gardent leur ordre reel.
+           'ORDER' => ['date_creation ASC', 'id ASC'],
        ]));
    }
 
@@ -149,6 +156,7 @@ class Signature extends Compat\Base\SignatureBase
                 `signed_at` timestamp NULL DEFAULT NULL,
                 `witness_name` varchar(255) DEFAULT NULL,
                 `signature_method` varchar(20) NOT NULL DEFAULT 'drawn',
+                `signer_role` varchar(20) NOT NULL DEFAULT '',
                 `date_creation` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
                 PRIMARY KEY (`id`),
                 KEY `plugin_assetsign_assetsigns_id` (`plugin_assetsign_assetsigns_id`),
@@ -189,6 +197,10 @@ class Signature extends Compat\Base\SignatureBase
          // Issue #275 : methode de signature (trace ou nom tape), ajoutee immediatement.
          if (!$DB->fieldExists($table, 'signature_method')) {
              $DB->doQuery("ALTER TABLE `$table` ADD `signature_method` varchar(20) NOT NULL DEFAULT 'drawn' AFTER `witness_name`");
+         }
+         // Issue #506 : role du signataire (vide pour toutes les preuves existantes).
+         if (!$DB->fieldExists($table, 'signer_role')) {
+             $DB->doQuery("ALTER TABLE `$table` ADD `signer_role` varchar(20) NOT NULL DEFAULT '' AFTER `signature_method`");
          }
          if (!$DB->fieldExists($table, 'plugin_assetsign_maintenances_id')) {
              $migration->displayMessage("Mise à jour de $table pour les preuves de signature de Maintenance");

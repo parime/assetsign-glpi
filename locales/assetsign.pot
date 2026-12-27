@@ -9515,3 +9515,152 @@ msgid ""
 "date de fin arrive dans ce délai est signalé « Fin proche ». De 1 à 365 "
 "jours."
 msgstr ""
+#: templates/config_form.html.twig
+msgid "Signatures supplémentaires"
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"Le technicien de la fiche signe à son tour, depuis la fiche, une fois les "
+"autres signatures recueillies (sans lien ni e-mail). La fiche n'est signée "
+"qu'après sa signature ; le PDF porte alors chaque signature avec sa preuve."
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid "Faire signer le technicien sur les fiches d'attribution"
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid "Faire signer le technicien sur les fiches de restitution"
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"S'applique aux fiches envoyées après l'activation. Les fiches d'un dossier "
+"de départ, signées depuis le dossier, ne sont pas concernées."
+msgstr ""
+
+#: templates/assetsign_form.html.twig
+msgid "Télécharger (signé, technicien compris)"
+msgstr ""
+
+#: templates/assetsign_form.html.twig
+msgid "Signé par le technicien"
+msgstr ""
+
+#: templates/assetsign_form.html.twig
+msgid "En attente de la signature du technicien"
+msgstr ""
+
+#: templates/assetsign_form.html.twig
+msgid "Le technicien signera la fiche après le bénéficiaire :"
+msgstr ""
+
+#: templates/assetsign_form.html.twig
+msgid "Vérifiez le PDF signé par le bénéficiaire, puis signez ci-dessous."
+msgstr ""
+
+#: templates/assetsign_form.html.twig
+msgid "Merci de signer avant de valider."
+msgstr ""
+
+#: templates/assetsign_form.html.twig
+msgid "Signer la fiche"
+msgstr ""
+
+#: templates/assetsign_form.html.twig
+msgid "Technicien indisponible"
+msgstr ""
+
+#: templates/assetsign_form.html.twig
+msgid "Réattribuer à"
+msgstr ""
+
+#: templates/assetsign_form.html.twig
+msgid "Réattribuer"
+msgstr ""
+
+#: templates/assetsign_form.html.twig
+msgid ""
+"Annuler cette fiche ? Les signatures déjà recueillies restent dans "
+"l'historique."
+msgstr ""
+
+#: templates/assetsign_form.html.twig
+msgid "Annuler la fiche"
+msgstr ""
+
+#: templates/pdf/handover.html.twig
+#, php-format
+msgid "Signé électroniquement par le technicien le %1$s à %2$s"
+msgstr ""
+
+#: templates/pdf/handover.html.twig
+#, php-format
+msgid "Technicien : %s"
+msgstr ""
+
+#: templates/pdf/handover.html.twig
+msgid "Preuves de signature"
+msgstr ""
+
+#: templates/pdf/handover.html.twig
+msgid "Rôle"
+msgstr ""
+
+#: templates/pdf/handover.html.twig
+msgid "Empreinte du document signé (SHA-256)"
+msgstr ""
+
+#: templates/pdf/handover.html.twig
+msgid ""
+"Ce document : empreinte enregistrée dans GLPI avec la preuve de signature"
+msgstr ""
+
+#: src/Api/AssetsignFormController.php:178
+msgid "Fiche signée par le technicien."
+msgstr ""
+
+#: src/Api/AssetsignFormController.php:185
+msgid "Technicien de la fiche réattribué."
+msgstr ""
+
+#: src/Api/AssetsignFormController.php:192
+msgid "Fiche annulée."
+msgstr ""
+
+#: src/Assetsign.php:1478
+msgid "Signé par le bénéficiaire, en attente du technicien"
+msgstr ""
+
+#: src/TechnicianSignature.php:127
+msgid ""
+"Seul le technicien de la fiche peut la signer, une fois les autres "
+"signatures recueillies."
+msgstr ""
+
+#: src/TechnicianSignature.php:234 src/TechnicianSignature.php:266
+msgid "Vous ne pouvez pas modifier cette fiche."
+msgstr ""
+
+#: src/TechnicianSignature.php:241
+msgid "Choisissez un compte actif."
+msgstr ""
+
+#: src/TechnicianSignature.php:244
+msgid ""
+"Choisissez un autre technicien que le technicien actuel et le bénéficiaire."
+msgstr ""
+
+#: src/TechnicianSignature.php:247
+msgid "Ce compte n'a pas accès à l'entité de la fiche."
+msgstr ""
+
+#: src/TechnicianSignature.php:252
+#, php-format
+msgid "Signature du technicien réattribuée : %1$s remplace %2$s"
+msgstr ""
+
+#: src/TechnicianSignature.php:273
+msgid "Fiche annulée alors qu'elle attendait la signature du technicien"
+msgstr ""

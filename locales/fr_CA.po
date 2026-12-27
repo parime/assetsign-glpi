@@ -8971,3 +8971,108 @@ msgstr "Délai d'alerte avant la date de fin (jours)"
 
 msgid "Matériel à récupérer et ses cartes du tableau de bord : un compte dont la date de fin arrive dans ce délai est signalé « Fin proche ». De 1 à 365 jours."
 msgstr "Matériel à récupérer et ses cartes du tableau de bord : un compte dont la date de fin arrive dans ce délai est signalé « Fin proche ». De 1 à 365 jours."
+
+msgid "Signatures supplémentaires"
+msgstr "Signatures supplémentaires"
+
+msgid "Le technicien de la fiche signe à son tour, depuis la fiche, une fois les autres signatures recueillies (sans lien ni e-mail). La fiche n'est signée qu'après sa signature ; le PDF porte alors chaque signature avec sa preuve."
+msgstr "Le technicien de la fiche signe à son tour, depuis la fiche, une fois les autres signatures recueillies (sans lien ni e-mail). La fiche n'est signée qu'après sa signature ; le PDF porte alors chaque signature avec sa preuve."
+
+msgid "Faire signer le technicien sur les fiches d'attribution"
+msgstr "Faire signer le technicien sur les fiches d'attribution"
+
+msgid "Faire signer le technicien sur les fiches de restitution"
+msgstr "Faire signer le technicien sur les fiches de restitution"
+
+msgid "S'applique aux fiches envoyées après l'activation. Les fiches d'un dossier de départ, signées depuis le dossier, ne sont pas concernées."
+msgstr "S'applique aux fiches envoyées après l'activation. Les fiches d'un dossier de départ, signées depuis le dossier, ne sont pas concernées."
+
+msgid "Télécharger (signé, technicien compris)"
+msgstr "Télécharger (signé, technicien compris)"
+
+msgid "Signé par le technicien"
+msgstr "Signé par le technicien"
+
+msgid "En attente de la signature du technicien"
+msgstr "En attente de la signature du technicien"
+
+msgid "Le technicien signera la fiche après le bénéficiaire :"
+msgstr "Le technicien signera la fiche après le bénéficiaire :"
+
+msgid "Vérifiez le PDF signé par le bénéficiaire, puis signez ci-dessous."
+msgstr "Vérifiez le PDF signé par le bénéficiaire, puis signez ci-dessous."
+
+msgid "Merci de signer avant de valider."
+msgstr "Merci de signer avant de valider."
+
+msgid "Signer la fiche"
+msgstr "Signer la fiche"
+
+#, php-format
+msgid "Signé électroniquement par le technicien le %1$s à %2$s"
+msgstr "Signé électroniquement par le technicien le %1$s à %2$s"
+
+#, php-format
+msgid "Technicien : %s"
+msgstr "Technicien : %s"
+
+msgid "Preuves de signature"
+msgstr "Preuves de signature"
+
+msgid "Rôle"
+msgstr "Rôle"
+
+msgid "Empreinte du document signé (SHA-256)"
+msgstr "Empreinte du document signé (SHA-256)"
+
+msgid "Ce document : empreinte enregistrée dans GLPI avec la preuve de signature"
+msgstr "Ce document : empreinte enregistrée dans GLPI avec la preuve de signature"
+
+msgid "Fiche signée par le technicien."
+msgstr "Fiche signée par le technicien."
+
+msgid "Signé par le bénéficiaire, en attente du technicien"
+msgstr "Signé par le bénéficiaire, en attente du technicien"
+
+msgid "Seul le technicien de la fiche peut la signer, une fois les autres signatures recueillies."
+msgstr "Seul le technicien de la fiche peut la signer, une fois les autres signatures recueillies."
+
+msgid "Vous ne pouvez pas modifier cette fiche."
+msgstr "Vous ne pouvez pas modifier cette fiche."
+
+msgid "Choisissez un compte actif."
+msgstr "Choisissez un compte actif."
+
+msgid "Choisissez un autre technicien que le technicien actuel et le bénéficiaire."
+msgstr "Choisissez un autre technicien que le technicien actuel et le bénéficiaire."
+
+msgid "Ce compte n'a pas accès à l'entité de la fiche."
+msgstr "Ce compte n'a pas accès à l'entité de la fiche."
+
+#, php-format
+msgid "Signature du technicien réattribuée : %1$s remplace %2$s"
+msgstr "Signature du technicien réattribuée : %1$s remplace %2$s"
+
+msgid "Fiche annulée alors qu'elle attendait la signature du technicien"
+msgstr "Fiche annulée alors qu'elle attendait la signature du technicien"
+
+msgid "Technicien de la fiche réattribué."
+msgstr "Technicien de la fiche réattribué."
+
+msgid "Fiche annulée."
+msgstr "Fiche annulée."
+
+msgid "Technicien indisponible"
+msgstr "Technicien indisponible"
+
+msgid "Réattribuer à"
+msgstr "Réattribuer à"
+
+msgid "Réattribuer"
+msgstr "Réattribuer"
+
+msgid "Annuler cette fiche ? Les signatures déjà recueillies restent dans l'historique."
+msgstr "Annuler cette fiche ? Les signatures déjà recueillies restent dans l'historique."
+
+msgid "Annuler la fiche"
+msgstr "Annuler la fiche"

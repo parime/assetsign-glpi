@@ -100,4 +100,44 @@ final class SignatureStamper
 
        return ['path' => $path, 'hash' => $hash, 'signed_at' => $cosignerSigner['signed_at']];
    }
+
+    /**
+     * Issue #506 : PDF final signe par le technicien de la fiche, toujours en dernier. Comme
+     * applyCosignature(), tout le gabarit est re-rendu : les signatures deja recueillies
+     * (beneficiaire, responsable eventuel) sont reinjectees depuis leurs images conservees et leurs
+     * preuves enregistrees, puis la signature du technicien et le tableau des preuves s'ajoutent.
+     *
+     * @param array<string, mixed> $beneficiarySigner variables de la signature du beneficiaire (cf. apply())
+     * @param array<string, mixed>|null $cosignerSigner signature du responsable, si la fiche en avait une
+     * @param array{signature_image:string,signed_at:string,signer_name:string,signer_email:string,signer_title:string} $technicianSigner
+     * @param list<array{role:string,signer_name:string,ip_address:string,signed_at:string,document_hash:string}> $proofs
+     * @return array{path:string,hash:string,signed_at:string}
+     */
+   public function applyTechnicianSignature(
+       \GlpiPlugin\Assetsign\Assetsign $assetsign,
+       array $beneficiarySigner,
+       ?array $cosignerSigner,
+       array $technicianSigner,
+       array $proofs
+   ): array {
+       $html = $this->builder->renderHtml($assetsign, $beneficiarySigner + [
+           'cosigner'         => $cosignerSigner,
+           'technician'       => $technicianSigner,
+           'signature_proofs' => $proofs,
+       ]);
+
+       $protect = (bool) Config::getForEntity((int) $assetsign->fields['entities_id'])->fields['protect_pdf'];
+       $signers = implode(', ', array_filter([
+           (string) ($beneficiarySigner['signer_name'] ?? ''),
+           (string) ($cosignerSigner['signer_name'] ?? ''),
+           $technicianSigner['signer_name'],
+       ]));
+       $binary = $this->builder->renderPdf($html, $protect, $this->builder->metadataFor($assetsign, $signers));
+       $hash = hash('sha256', $binary);
+
+       $path = GLPI_TMP_DIR . '/assetsign_techsigned_' . bin2hex(random_bytes(16)) . '.pdf';
+       file_put_contents($path, $binary);
+
+       return ['path' => $path, 'hash' => $hash, 'signed_at' => $technicianSigner['signed_at']];
+   }
 }
