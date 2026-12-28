@@ -515,6 +515,8 @@ function plugin_assetsign_install(): bool {
     \GlpiPlugin\Assetsign\CustodyCase::install($migration);
     \GlpiPlugin\Assetsign\CustodyEvent::install($migration);
     Reminder::install($migration);
+    // Issue #555 : archives de documents signes preparees en arriere-plan.
+    \GlpiPlugin\Assetsign\ProofExport::install($migration);
     Profile::install($migration);
 
     $migration->executeMigration();
@@ -656,6 +658,16 @@ function plugin_assetsign_register_crontasks(): void {
             'mode'    => CronTask::MODE_EXTERNAL,
         ]
     );
+    // Issue #555 : archives de documents signes demandees (gros volumes) et archives expirees.
+    CronTask::register(
+        \GlpiPlugin\Assetsign\ProofExport::class,
+        'assetsignProofExport',
+        5 * MINUTE_TIMESTAMP,
+        [
+            'comment' => 'Prepare les archives de documents signes demandees et supprime les archives expirees',
+            'mode'    => CronTask::MODE_EXTERNAL,
+        ]
+    );
     CronTask::register(
         PassportEvent::class,
         'passportAnonymize',
@@ -710,6 +722,9 @@ function plugin_assetsign_uninstall(): bool {
 
     $migration = new Migration(str_replace('.', '', PLUGIN_ASSETSIGN_VERSION));
 
+    // Issue #555 : archives en attente de telechargement.
+    \GlpiPlugin\Assetsign\ProofExport::removeFiles();
+
     // Lignes des tables du cœur rattachées aux objets du plugin, qui disparaissent avec lui
     // (contrôle commun parime/glpi-plugin-security) : liens de documents (les documents eux-mêmes,
     // attestations signées comprises, restent liés au matériel et aux utilisateurs), préférences
@@ -733,6 +748,7 @@ function plugin_assetsign_uninstall(): bool {
         \GlpiPlugin\Assetsign\Compat\Http::CONFIG_ALLOW_PRIVATE,
         // Issue #396 : reglage du composant « Version du plugin », et son etat dans le cache de GLPI.
         \GlpiPlugin\Assetsign\Config::VERSION_CHECK_KEY,
+        \GlpiPlugin\Assetsign\ProofExport::DAYS_KEY,
         // Issue #523 : intitule de l'entree du bandeau de l'interface simplifiee.
         \GlpiPlugin\Assetsign\HelpdeskMenu::CONFIG_KEY,
     ]);

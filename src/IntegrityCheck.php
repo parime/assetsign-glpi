@@ -131,7 +131,7 @@ class IntegrityCheck extends CommonGLPI
      * @param array<string, mixed> $row ligne de glpi_plugin_assetsign_assetsigns
      * @return list<array{0: int, 1: string}> anomalies : [documents_id, code]
      */
-   private static function checkSheet(array $row): array {
+   public static function checkSheet(array $row): array {
        global $DB;
 
        $hashes = [];
