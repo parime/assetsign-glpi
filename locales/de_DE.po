@@ -9662,40 +9662,14 @@ msgstr "Der Einsatzbericht konnte nicht erstellt werden."
 msgid "+ %s de tâches privées, si vous les incluez"
 msgstr "+ %s private Aufgaben, wenn Sie sie einbeziehen"
 
-#~ msgid "Configuration assetsign & signature"
-#~ msgstr "Konfiguration Übergabe & Unterschrift"
-
-#~ msgid "+ Nouveau gabarit"
-#~ msgstr "+ Neue Vorlage"
-
-#~ msgid "Gérer les gabarits de ce type"
-#~ msgstr "Vorlagen dieses Typs verwalten"
-
-#~ msgid "Accessoires d'attribution"
-#~ msgstr "Zuweisungszubehör"
-
-#~ msgid ""
-#~ "Ce matériel n'a pas d'utilisateur assigné : créez manuellement une fiche "
-#~ "de %s depuis l'onglet \"Assetsigns\" ci-dessous (bénéficiaire interne ou "
-#~ "externe)."
-#~ msgstr ""
-#~ "Diesem Gerät ist kein Benutzer zugewiesen: Erstellen Sie manuell ein %s-"
-#~ "Blatt über den unten stehenden Reiter \"Übergaben\" (interner oder "
-#~ "externer Empfänger)."
-
-#~ msgid "Fiches de maintenance"
-#~ msgstr "Wartungsblätter"
-
-#~ msgid "Gabarits d'attribution"
-#~ msgstr "Zuweisungsvorlagen"
-
-#~ msgid "Points de contrôle de maintenance"
-#~ msgstr "Wartungsprüfpunkte"
-
 #: hook.php:410
 #, php-format
-msgid "La sauvegarde avant la mise à jour a échoué, la mise à jour n'a donc pas été lancée : %s"
-msgstr "Die Sicherung vor der Aktualisierung ist fehlgeschlagen, daher wurde die Aktualisierung nicht ausgeführt: %s"
+msgid ""
+"La sauvegarde avant la mise à jour a échoué, la mise à jour n'a donc pas été "
+"lancée : %s"
+msgstr ""
+"Die Sicherung vor der Aktualisierung ist fehlgeschlagen, daher wurde die "
+"Aktualisierung nicht ausgeführt: %s"
 
 #: hook.php:677
 #, php-format
@@ -9704,16 +9678,26 @@ msgstr "Die Datensicherung ist fehlgeschlagen, daher wurde nichts gelöscht: %s"
 
 #: hook.php:691
 #, php-format
-msgid "Données du plugin sauvegardées dans %s avant la désinstallation. Les documents (PDF signés, pièces jointes, photos) ne sont pas dans ce fichier : ils restent dans GLPI."
-msgstr "Plugin-Daten vor der Deinstallation in %s gesichert. Die Dokumente (signierte PDFs, Anhänge, Fotos) sind nicht in dieser Datei: Sie bleiben in GLPI."
+msgid ""
+"Données du plugin sauvegardées dans %s avant la désinstallation. Les "
+"documents (PDF signés, pièces jointes, photos) ne sont pas dans ce fichier : "
+"ils restent dans GLPI."
+msgstr ""
+"Plugin-Daten vor der Deinstallation in %s gesichert. Die Dokumente "
+"(signierte PDFs, Anhänge, Fotos) sind nicht in dieser Datei: Sie bleiben in "
+"GLPI."
 
 #: src/Console/AbstractBackupCommand.php:46
 msgid "Écrire la restauration (sans cette option : simulation seulement)"
 msgstr "Wiederherstellung schreiben (ohne diese Option: nur Simulation)"
 
 #: src/Console/AbstractBackupCommand.php:61
-msgid "Simulation seulement, rien n'a été écrit. Relancez avec --apply pour restaurer."
-msgstr "Nur Simulation, nichts wurde geschrieben. Mit --apply erneut ausführen, um wiederherzustellen."
+msgid ""
+"Simulation seulement, rien n'a été écrit. Relancez avec --apply pour "
+"restaurer."
+msgstr ""
+"Nur Simulation, nichts wurde geschrieben. Mit --apply erneut ausführen, um "
+"wiederherzustellen."
 
 #: src/Console/AbstractBackupCommand.php:69
 #, php-format
@@ -9723,15 +9707,24 @@ msgstr "Wiederherstellung abgelehnt: %s"
 #: src/Console/AbstractBackupCommand.php:75
 #, php-format
 msgid "Données remplacées par la restauration sauvegardées d'abord dans %s."
-msgstr "Die durch die Wiederherstellung ersetzten Daten wurden zuvor in %s gesichert."
+msgstr ""
+"Die durch die Wiederherstellung ersetzten Daten wurden zuvor in %s gesichert."
 
 #: src/Console/AbstractBackupCommand.php:79
 msgid "Restauration terminée."
 msgstr "Wiederherstellung abgeschlossen."
 
 #: src/Console/AbstractBackupCommand.php:98
-msgid "Ce fichier ne contient pas les documents eux-mêmes (PDF signés, pièces jointes, photos) : ils restent dans GLPI et se sauvegardent avec GLPI (base de données et dossier files/). Il contient les tables, les réglages et les droits du plugin, et les liens vers ces documents."
-msgstr "Diese Datei enthält nicht die Dokumente selbst (signierte PDFs, Anhänge, Fotos): Sie bleiben in GLPI und werden mit GLPI gesichert (Datenbank und Ordner files/). Sie enthält die Tabellen, Einstellungen und Rechte des Plugins sowie die Verknüpfungen zu diesen Dokumenten."
+msgid ""
+"Ce fichier ne contient pas les documents eux-mêmes (PDF signés, pièces "
+"jointes, photos) : ils restent dans GLPI et se sauvegardent avec GLPI (base "
+"de données et dossier files/). Il contient les tables, les réglages et les "
+"droits du plugin, et les liens vers ces documents."
+msgstr ""
+"Diese Datei enthält nicht die Dokumente selbst (signierte PDFs, Anhänge, "
+"Fotos): Sie bleiben in GLPI und werden mit GLPI gesichert (Datenbank und "
+"Ordner files/). Sie enthält die Tabellen, Einstellungen und Rechte des "
+"Plugins sowie die Verknüpfungen zu diesen Dokumenten."
 
 #: src/Console/AbstractBackupCommand.php:115
 #, php-format
@@ -9740,8 +9733,12 @@ msgstr "Sicherung %1$s: Version %2$s, erstellt am %3$s (%4$s)."
 
 #: src/Console/AbstractBackupCommand.php:124
 #, php-format
-msgid "Table %1$s : %2$d ligne(s) de la sauvegarde remplacent les %3$d ligne(s) actuelle(s)."
-msgstr "Tabelle %1$s: %2$d Zeile(n) der Sicherung ersetzen die %3$d aktuelle(n) Zeile(n)."
+msgid ""
+"Table %1$s : %2$d ligne(s) de la sauvegarde remplacent les %3$d ligne(s) "
+"actuelle(s)."
+msgstr ""
+"Tabelle %1$s: %2$d Zeile(n) der Sicherung ersetzen die %3$d aktuelle(n) "
+"Zeile(n)."
 
 #: src/Console/AbstractBackupCommand.php:133
 #, php-format
@@ -9750,16 +9747,30 @@ msgstr "Einstellungen: %1$d Wert(e). Rechte: %2$d Profilrecht(e)."
 
 #: src/Console/AbstractBackupCommand.php:139
 #, php-format
-msgid "Documents : %1$d lien(s) de document à remettre ; %2$d document(s) cité(s), dont %3$d introuvable(s) dans GLPI."
-msgstr "Dokumente: %1$d wiederherzustellende Dokumentverknüpfung(en); %2$d referenzierte(s) Dokument(e), davon %3$d in GLPI nicht auffindbar."
+msgid ""
+"Documents : %1$d lien(s) de document à remettre ; %2$d document(s) cité(s), "
+"dont %3$d introuvable(s) dans GLPI."
+msgstr ""
+"Dokumente: %1$d wiederherzustellende Dokumentverknüpfung(en); %2$d "
+"referenzierte(s) Dokument(e), davon %3$d in GLPI nicht auffindbar."
 
 #: src/Console/AbstractBackupCommand.php:150
-msgid "Des documents cités n'existent plus dans GLPI : les fiches concernées seront restaurées sans leur fichier. Restaurez d'abord ces documents depuis la sauvegarde de GLPI."
-msgstr "Einige referenzierte Dokumente existieren in GLPI nicht mehr: Die betroffenen Formulare werden ohne ihre Datei wiederhergestellt. Stellen Sie diese Dokumente zuerst aus der GLPI-Sicherung wieder her."
+msgid ""
+"Des documents cités n'existent plus dans GLPI : les fiches concernées seront "
+"restaurées sans leur fichier. Restaurez d'abord ces documents depuis la "
+"sauvegarde de GLPI."
+msgstr ""
+"Einige referenzierte Dokumente existieren in GLPI nicht mehr: Die "
+"betroffenen Formulare werden ohne ihre Datei wiederhergestellt. Stellen Sie "
+"diese Dokumente zuerst aus der GLPI-Sicherung wieder her."
 
 #: src/Console/AbstractBackupCommand.php:157
-msgid "Données plus anciennes : le plugin passe « à mettre à jour », sa mise à jour rejoue la migration."
-msgstr "Ältere Daten: Das Plugin wird als zu aktualisieren markiert, starten Sie seine Aktualisierung, um die Migration erneut auszuführen."
+msgid ""
+"Données plus anciennes : le plugin passe « à mettre à jour », sa mise à jour "
+"rejoue la migration."
+msgstr ""
+"Ältere Daten: Das Plugin wird als zu aktualisieren markiert, starten Sie "
+"seine Aktualisierung, um die Migration erneut auszuführen."
 
 #: src/Console/BackupCreateCommand.php:33
 msgid "Sauvegarder les données du plugin"
@@ -9790,24 +9801,443 @@ msgstr "Noch keine Sicherung."
 
 #: src/Console/BackupListCommand.php:56
 msgid "Tables, réglages, droits et liens de documents (sans les fichiers)"
-msgstr "Tabellen, Einstellungen, Rechte und Dokumentverknüpfungen (ohne die Dateien)"
+msgstr ""
+"Tabellen, Einstellungen, Rechte und Dokumentverknüpfungen (ohne die Dateien)"
 
 #: src/Console/BackupListCommand.php:57
 msgid "Tables, réglages et droits (sans les documents)"
 msgstr "Tabellen, Einstellungen und Rechte (ohne die Dokumente)"
 
 #: src/Console/BackupRestoreCommand.php:36
-msgid "Restaurer une sauvegarde des données du plugin (simulation sans --apply)"
-msgstr "Eine Sicherung der Plugin-Daten wiederherstellen (Simulation ohne --apply)"
+msgid ""
+"Restaurer une sauvegarde des données du plugin (simulation sans --apply)"
+msgstr ""
+"Eine Sicherung der Plugin-Daten wiederherstellen (Simulation ohne --apply)"
 
 #: src/Console/BackupRestoreCommand.php:38
 msgid "Nom du fichier de sauvegarde, tel qu'affiché par la commande de liste"
 msgstr "Name der Sicherungsdatei, wie vom Listenbefehl angezeigt"
 
 #: src/Console/BackupRollbackCommand.php:36
-msgid "Restaurer la copie prise avant la dernière mise à jour (simulation sans --apply)"
-msgstr "Die vor der letzten Aktualisierung erstellte Kopie wiederherstellen (Simulation ohne --apply)"
+msgid ""
+"Restaurer la copie prise avant la dernière mise à jour (simulation sans --"
+"apply)"
+msgstr ""
+"Die vor der letzten Aktualisierung erstellte Kopie wiederherstellen "
+"(Simulation ohne --apply)"
 
 #: src/Console/BackupRollbackCommand.php:45
 msgid "Aucune copie prise avant une mise à jour."
 msgstr "Keine vor einer Aktualisierung erstellte Kopie."
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Le RGPD demande une durée de conservation définie pour les données "
+"personnelles. Passé le délai choisi, une fiche terminée perd l'identité de "
+"son bénéficiaire et les traces de sa signature, mais garde ce qui sert au "
+"suivi du parc. Fixez ce délai avec votre délégué à la protection des données."
+msgstr ""
+"Die DSGVO verlangt eine festgelegte Aufbewahrungsdauer für personenbezogene "
+"Daten. Nach Ablauf der gewählten Frist verliert ein abgeschlossenes Formular "
+"die Identität des Empfängers und die Spuren seiner Unterschrift, behält aber "
+"alles, was für die Verfolgung des Bestands nötig ist. Legen Sie diese Frist "
+"mit Ihrem Datenschutzbeauftragten fest."
+
+#: templates/_retention_settings.html.twig
+msgid "Anonymisation des fiches terminées"
+msgstr "Anonymisierung abgeschlossener Formulare"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Commencez par la simulation : la tâche automatique compte chaque jour les "
+"fiches qui seraient anonymisées, sans rien modifier. Passez en mode actif "
+"une fois le résultat vérifié."
+msgstr ""
+"Beginnen Sie mit der Simulation: Die automatische Aktion zählt täglich die "
+"Formulare, die anonymisiert würden, ohne etwas zu ändern. Wechseln Sie in "
+"den aktiven Modus, sobald das Ergebnis geprüft ist."
+
+#: templates/_retention_settings.html.twig
+msgid "Anonymiser les fiches terminées depuis plus de (années)"
+msgstr "Formulare anonymisieren, die abgeschlossen sind seit mehr als (Jahre)"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Le délai court à partir de la fin de la détention : la restitution ou la "
+"sortie du parc du matériel, la fiche suivante du matériel, ou la date de la "
+"fiche si elle a été annulée ou a expiré."
+msgstr ""
+"Die Frist beginnt mit dem Ende des Besitzes: Rückgabe oder Ausscheiden des "
+"Geräts aus dem Bestand, nächstes Formular des Geräts oder Datum des "
+"Formulars, wenn es storniert wurde oder abgelaufen ist."
+
+#: templates/_retention_settings.html.twig
+msgid "Aperçu, avant d'enregistrer"
+msgstr "Vorschau, vor dem Speichern"
+
+#: templates/_retention_settings.html.twig
+msgid "Fiches qui seraient anonymisées aujourd'hui avec ce délai :"
+msgstr "Formulare, die heute mit dieser Frist anonymisiert würden:"
+
+#: templates/_retention_settings.html.twig
+msgid "PDF rattachés à ces fiches :"
+msgstr "Mit diesen Formularen verknüpfte PDFs:"
+
+#: templates/_retention_settings.html.twig
+#, php-format
+msgid ""
+"Fiches déjà anonymisées : %d. Entités concernées : %d (celle-ci et ses sous-"
+"entités sans réglages propres)."
+msgstr ""
+"Bereits anonymisierte Formulare: %d. Betroffene Einheiten: %d (diese und "
+"ihre Untereinheiten ohne eigene Einstellungen)."
+
+#: templates/_retention_settings.html.twig
+msgid "Effacé de la fiche"
+msgstr "Aus dem Formular gelöscht"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Le bénéficiaire : son compte, ou le nom et le contact d'un bénéficiaire "
+"extérieur"
+msgstr ""
+"Der Empfänger: sein Konto oder Name und Kontakt eines externen Empfängers"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"La personne déléguée, le motif de la délégation et le responsable qui "
+"contresigne"
+msgstr ""
+"Die bevollmächtigte Person, der Grund der Delegation und der gegenzeichnende "
+"Vorgesetzte"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Les traces de signature : nom et e-mail du signataire, adresse IP, "
+"navigateur, témoin"
+msgstr ""
+"Unterschriftsspuren: Name und E-Mail des Unterzeichners, IP-Adresse, "
+"Browser, Zeuge"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Les commentaires libres : observations, remarques du bénéficiaire, "
+"description des dommages"
+msgstr ""
+"Freie Kommentare: Bemerkungen, Anmerkungen des Empfängers, "
+"Schadensbeschreibungen"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Les liens de signature et l'historique propre de la fiche, remplacé par une "
+"ligne « Fiche anonymisée »"
+msgstr ""
+"Unterschriftslinks und der eigene Verlauf des Formulars, ersetzt durch eine "
+"Zeile „Formular anonymisiert“"
+
+#: templates/_retention_settings.html.twig
+msgid "Gardé"
+msgstr "Behalten"
+
+#: templates/_retention_settings.html.twig
+msgid "Le matériel, la référence, le type de fiche et son statut"
+msgstr "Das Gerät, die Referenz, der Formulartyp und sein Status"
+
+#: templates/_retention_settings.html.twig
+msgid "Les dates : création, envoi, signature"
+msgstr "Die Daten: Erstellung, Versand, Unterschrift"
+
+#: templates/_retention_settings.html.twig
+msgid "Le technicien de la fiche"
+msgstr "Der Techniker des Formulars"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"L'état des lieux : points de contrôle, emplacement et gravité des dommages, "
+"photos"
+msgstr "Der Zustandsbericht: Prüfpunkte, Lage und Schwere der Schäden, Fotos"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"L'empreinte du PDF signé, et le PDF lui-même sauf si vous choisissez de le "
+"supprimer ci-dessous"
+msgstr ""
+"Der Fingerabdruck des unterschriebenen PDF und das PDF selbst, sofern Sie es "
+"unten nicht löschen lassen"
+
+#: templates/_retention_settings.html.twig
+msgid "Pourquoi"
+msgstr "Warum"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Le suivi du parc a besoin de savoir quel matériel a été remis, rendu ou "
+"sorti, et quand ; il n'a plus besoin, des années après, de savoir à qui."
+msgstr ""
+"Die Bestandsverfolgung muss wissen, welches Gerät übergeben, zurückgegeben "
+"oder ausgesondert wurde und wann; Jahre später muss sie nicht mehr wissen, "
+"an wen."
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Jamais concernées : les fiches en cours, et la dernière fiche d'un matériel "
+"encore attribué. Hors du plugin, l'historique du matériel et les tickets "
+"tenus par GLPI ne changent pas."
+msgstr ""
+"Nie betroffen: laufende Formulare und das letzte Formular eines noch "
+"zugewiesenen Geräts. Außerhalb des Plugins ändern sich der Geräteverlauf und "
+"die von GLPI geführten Tickets nicht."
+
+#: templates/_retention_settings.html.twig
+msgid "Supprimer aussi les PDF des fiches anonymisées"
+msgstr "Auch die PDFs der anonymisierten Formulare löschen"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Décoché (par défaut) : les PDF signés restent joints au matériel et à "
+"l'utilisateur ; ils font preuve, mais contiennent toujours le nom et la "
+"signature du bénéficiaire. Coché : la fiche, le PDF signé et le scan d'une "
+"fiche signée à la main sont supprimés définitivement de GLPI."
+msgstr ""
+"Nicht angehakt (Standard): Die unterschriebenen PDFs bleiben am Gerät und am "
+"Benutzer; sie dienen als Nachweis, enthalten aber weiterhin Namen und "
+"Unterschrift des Empfängers. Angehakt: Formular, unterschriebenes PDF und "
+"Scan eines handschriftlich unterschriebenen Formulars werden endgültig aus "
+"GLPI gelöscht."
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Les PDF supprimés ne peuvent pas être récupérés et ne pourront plus servir "
+"de preuve."
+msgstr ""
+"Gelöschte PDFs können nicht wiederhergestellt werden und dienen nicht mehr "
+"als Nachweis."
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Je confirme la suppression définitive des PDF signés des fiches anonymisées."
+msgstr ""
+"Ich bestätige das endgültige Löschen der unterschriebenen PDFs "
+"anonymisierter Formulare."
+
+#: templates/_retention_settings.html.twig
+#, php-format
+msgid ""
+"La tâche automatique « %s » passe chaque jour. Son résultat, simulation "
+"comprise, figure dans son journal (Configuration > Actions automatiques) et "
+"dans les journaux de GLPI (Administration > Journaux)."
+msgstr ""
+"Die automatische Aktion „%s“ läuft täglich. Ihr Ergebnis, einschließlich "
+"Simulation, steht in ihrem Protokoll (Einrichtung > Automatische Aktionen) "
+"und in den GLPI-Protokollen (Verwaltung > Protokolle)."
+
+#: templates/assetsign_form.html.twig
+#, php-format
+msgid ""
+"Fiche anonymisée le %s, au terme de la durée de conservation : le "
+"bénéficiaire, les traces de signature et les commentaires ont été effacés."
+msgstr ""
+"Formular am %s nach Ablauf der Aufbewahrungsdauer anonymisiert: Empfänger, "
+"Unterschriftsspuren und Kommentare wurden gelöscht."
+
+#: templates/config_form.html.twig
+msgid "Durée de conservation"
+msgstr "Aufbewahrungsdauer"
+
+#: src/Config.php:936
+msgid ""
+"Suppression des PDF non retenue : cochez la confirmation qui l'accompagne. "
+"Les PDF signés restent conservés."
+msgstr ""
+"Löschen der PDFs nicht übernommen: Haken Sie die zugehörige Bestätigung an. "
+"Die unterschriebenen PDFs bleiben erhalten."
+
+#: src/Retention.php:109
+msgid "Désactivée : rien n'est anonymisé"
+msgstr "Deaktiviert: nichts wird anonymisiert"
+
+#: src/Retention.php:110
+msgid "Simulation : la tâche compte les fiches concernées sans rien modifier"
+msgstr ""
+"Simulation: Die Aktion zählt die betroffenen Formulare, ohne etwas zu ändern"
+
+#: src/Retention.php:111
+msgid "Active : la tâche anonymise les fiches concernées"
+msgstr "Aktiv: Die Aktion anonymisiert die betroffenen Formulare"
+
+#: src/Retention.php:440
+#, php-format
+msgid "Fiche anonymisée : durée de conservation de %d an dépassée"
+msgid_plural "Fiche anonymisée : durée de conservation de %d ans dépassée"
+msgstr[0] "Formular anonymisiert: Aufbewahrungsdauer von %d Jahr überschritten"
+msgstr[1] ""
+"Formular anonymisiert: Aufbewahrungsdauer von %d Jahren überschritten"
+
+#: src/Retention.php:545
+#, php-format
+msgid "%d fiche anonymisée"
+msgid_plural "%d fiches anonymisées"
+msgstr[0] "%d Formular anonymisiert"
+msgstr[1] "%d Formulare anonymisiert"
+
+#: src/Retention.php:546
+#, php-format
+msgid "%d PDF supprimé"
+msgid_plural "%d PDF supprimés"
+msgstr[0] "%d PDF gelöscht"
+msgstr[1] "%d PDFs gelöscht"
+
+#: src/Retention.php:549
+#, php-format
+msgid "simulation : %d fiche serait anonymisée"
+msgid_plural "simulation : %d fiches seraient anonymisées"
+msgstr[0] "Simulation: %d Formular würde anonymisiert"
+msgstr[1] "Simulation: %d Formulare würden anonymisiert"
+
+#: src/Retention.php:551
+msgid "Durée de conservation des fiches"
+msgstr "Aufbewahrungsdauer der Formulare"
+
+#: src/Retention.php:557
+msgid ""
+"Anonymise les fiches terminées au-delà de la durée de conservation (si "
+"activée)"
+msgstr ""
+"Anonymisiert abgeschlossene Formulare nach Ablauf der Aufbewahrungsdauer "
+"(falls aktiviert)"
+
+msgid "%1$d réponse(s) attendue(s) sur %2$d"
+msgstr "%1$d Antwort(en) von %2$d ausstehend"
+
+msgid "%d matériel(s) à récupérer, aucun départ préparé"
+msgstr "%d Gerät(e) zurückzuholen, kein Austritt vorbereitet"
+
+msgid ""
+"Apparaissent ici : les retours de prêt prévus, les liens de signature qui "
+"expirent, les dates limites des campagnes d'attestation ouvertes, les "
+"départs, les fins de compte d'une personne qui détient encore du matériel et "
+"les fins de garantie renseignées dans la gestion financière du matériel."
+msgstr ""
+"Hier erscheinen: geplante Rückgaben von Leihgeräten, ablaufende "
+"Unterschriftslinks, Fristen offener Bestätigungskampagnen, Austritte, "
+"Kontoenddaten von Personen, die noch Geräte besitzen, und die in den "
+"Finanzinformationen der Geräte erfassten Garantieenden."
+
+msgid "Aucune échéance ce mois-ci"
+msgstr "Keine Fälligkeit in diesem Monat"
+
+msgid "Aucune échéance ne correspond aux filtres"
+msgstr "Keine Fälligkeit entspricht den Filtern"
+
+msgid "Aujourd'hui"
+msgstr "Heute"
+
+msgid "Changer de mois"
+msgstr "Monat wechseln"
+
+msgid "Dossier de départ n° %d, restitution à signer"
+msgstr "Austrittsvorgang Nr. %d, Rückgabe zu unterschreiben"
+
+msgid "Détail des échéances du mois"
+msgstr "Einzelheiten der Fälligkeiten des Monats"
+
+msgid "Feuille n° %d en attente de signature"
+msgstr "Formular Nr. %d wartet auf Unterschrift"
+
+msgid "Filtrer"
+msgstr "Filtern"
+
+msgid "Fin de campagne d'attestation"
+msgstr "Ende der Bestätigungskampagne"
+
+msgid "Fin de compte, matériel à récupérer"
+msgstr "Kontoende, Geräte zurückzuholen"
+
+msgid ""
+"Le mois compte d'autres échéances : élargissez les filtres pour les voir."
+msgstr ""
+"Der Monat hat weitere Fälligkeiten: Erweitern Sie die Filter, um sie zu "
+"sehen."
+
+msgid ""
+"Les échéances du mois au même endroit : retours de prêt, liens de signature "
+"qui expirent, fins de campagne d'attestation, départs, fins de compte avec "
+"du matériel à récupérer et fins de garantie."
+msgstr ""
+"Die Fälligkeiten des Monats an einem Ort: Rückgaben von Leihgeräten, "
+"ablaufende Unterschriftslinks, Enden von Bestätigungskampagnen, Austritte, "
+"Kontoenden mit zurückzuholenden Geräten und Garantieenden."
+
+msgid "Lien de signature qui expire"
+msgstr "Ablaufender Unterschriftslink"
+
+msgid "Mois en cours"
+msgstr "Aktueller Monat"
+
+msgid "Mois précédent"
+msgstr "Vorheriger Monat"
+
+msgid "Mois suivant"
+msgstr "Nächster Monat"
+
+msgid ""
+"Parcourez les mois, filtrez par entité, par technicien ou par type, puis "
+"ouvrez chaque fiche pour agir. Rien n'est modifié depuis cette page."
+msgstr ""
+"Blättern Sie durch die Monate, filtern Sie nach Entität, Techniker oder Typ "
+"und öffnen Sie dann jeden Datensatz, um zu handeln. Auf dieser Seite wird "
+"nichts geändert."
+
+msgid "Retour de prêt"
+msgstr "Rückgabe eines Leihgeräts"
+
+msgid "Réinitialiser"
+msgstr "Zurücksetzen"
+
+msgid "Tous les techniciens"
+msgstr "Alle Techniker"
+
+msgid "Toutes mes entités"
+msgstr "Alle meine Entitäten"
+
+msgid "Types d'échéance (aucun coché : tous)"
+msgstr "Fälligkeitsarten (keine angekreuzt: alle)"
+
+msgid "et %d autre(s), voir la liste"
+msgstr "und %d weitere, siehe Liste"
+
+msgid "Échéance"
+msgstr "Fälligkeit"
+
+msgid "Échéances"
+msgstr "Fälligkeiten"
+
+#~ msgid "Configuration assetsign & signature"
+#~ msgstr "Konfiguration Übergabe & Unterschrift"
+
+#~ msgid "+ Nouveau gabarit"
+#~ msgstr "+ Neue Vorlage"
+
+#~ msgid "Gérer les gabarits de ce type"
+#~ msgstr "Vorlagen dieses Typs verwalten"
+
+#~ msgid "Accessoires d'attribution"
+#~ msgstr "Zuweisungszubehör"
+
+#~ msgid ""
+#~ "Ce matériel n'a pas d'utilisateur assigné : créez manuellement une fiche "
+#~ "de %s depuis l'onglet \"Assetsigns\" ci-dessous (bénéficiaire interne ou "
+#~ "externe)."
+#~ msgstr ""
+#~ "Diesem Gerät ist kein Benutzer zugewiesen: Erstellen Sie manuell ein %s-"
+#~ "Blatt über den unten stehenden Reiter \"Übergaben\" (interner oder "
+#~ "externer Empfänger)."
+
+#~ msgid "Fiches de maintenance"
+#~ msgstr "Wartungsblätter"
+
+#~ msgid "Gabarits d'attribution"
+#~ msgstr "Zuweisungsvorlagen"
+
+#~ msgid "Points de contrôle de maintenance"
+#~ msgstr "Wartungsprüfpunkte"

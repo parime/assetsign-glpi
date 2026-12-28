@@ -23,7 +23,7 @@ AssetSign n'ajoute **qu'une entrée** aux menus de GLPI : **Parc > AssetSign**. 
 | **Attributions** | Attributions (liste et nouvelle attribution), Mouvements, Départs, Matériel à récupérer, Campagnes d'attestation |
 | **Sortie et saisie** | Attestations d'effacement des données (et matériels sortis sans attestation), Chaînes de possession des matériels saisis |
 | **Fiches de maintenance** | Fiches de maintenance et de préparation de poste |
-| **Pilotage du parc** | Tableau de bord RSE, Renouvellement du parc, Contrôle d'intégrité des preuves, Inventaires physiques |
+| **Pilotage du parc** | Tableau de bord RSE, Renouvellement du parc, Contrôle d'intégrité des preuves, Inventaires physiques, Échéances |
 
 Chaque onglet n'apparaît que si votre profil a le droit correspondant (par exemple, un profil qui n'a que le droit Maintenance ne voit que les fiches de maintenance). Les anciennes adresses (favoris) continuent de fonctionner.
 
@@ -259,6 +259,41 @@ jamais le parc : corrigez les écarts depuis la fiche du matériel. Il faut le d
 AssetSign pour consulter, et le droit de modification pour créer une campagne et scanner ; seul le
 matériel de vos entités est pris en compte.
 
+### Calendrier des échéances
+
+Parc > AssetSign > Pilotage du parc > **Échéances**. Une vue du mois qui regroupe ce que le plugin
+sait déjà dater, pour vos entités :
+
+- les **retours de prêt** prévus (prêts pas encore rendus) ;
+- les **liens de signature qui expirent** (fiches encore en attente de signature) ;
+- les **dates limites des campagnes d'attestation** encore ouvertes, avec le nombre de réponses
+  attendues ;
+- les **départs** ouverts, à leur date de départ ;
+- les **fins de compte** d'une personne qui détient encore du matériel géré sans départ préparé
+  (les mêmes personnes que la page Matériel à récupérer) ;
+- les **fins de garantie** renseignées dans la gestion financière du matériel géré (début de
+  garantie plus sa durée), hors matériel retiré du parc.
+
+La grille montre chaque échéance sous forme de pastille de couleur avec son icône ; la liste en
+dessous donne la date, le type, la personne, le technicien et le détail, et chaque intitulé ouvre la
+fiche concernée (feuille, campagne, départ, compte de la personne, onglet Gestion du matériel). Une
+échéance passée d'une chose encore à faire (prêt non rendu, campagne ou départ toujours ouverts)
+est marquée **En retard**. Les boutons **Mois précédent**, **Mois en cours** et **Mois suivant**
+changent de mois ; les filtres **Entité** (quand plusieurs entités sont actives), **Technicien**
+(technicien de la feuille, du départ ou du matériel, lanceur de la campagne) et **Types d'échéance**
+restent appliqués d'un mois à l'autre. Une journée chargée montre ses quatre premières échéances et
+renvoie à la liste pour les autres. Rien n'est modifié depuis cette page.
+
+Les mêmes échéances apparaissent aussi dans le **planning de GLPI** (Assistance > Planning), filtre
+**Échéances** : chaque technicien y retrouve, en journées entières, celles dont il est le technicien
+(les fins de compte, sans technicien, restent dans la page du plugin). Un clic ouvre la fiche ; elles
+ne se déplacent pas dans le planning et n'occupent pas la journée dans la recherche de
+disponibilités. Elles suivent aussi l'export iCal du planning.
+
+Droits : lecture AssetSign. Les fins de compte demandent en plus la lecture des utilisateurs, les
+fins de garantie la lecture de la gestion financière et du type de matériel. Un technicien ne voit
+que les échéances des entités auxquelles il a accès.
+
 ### Chaîne de possession d'un matériel saisi
 
 Quand un ordinateur, un téléphone ou un disque est retiré à son utilisateur pour un incident de
@@ -282,6 +317,18 @@ Profils > onglet AssetSign), accordé aux seuls profils administrateurs (droit �
 l'installation : le droit des remises ne
 suffit pas. Exemple fictif : « Portable PC-0042 saisi le 3 mars, scellé n° 17, remis par le
 technicien à l'équipe d'investigation, stocké dans l'armoire forte du site de Lyon ».
+
+### Durée de conservation des fiches terminées
+
+Configuration > AssetSign, rubrique **Fiches signées**, page **Durée de conservation** (par entité).
+Désactivée par défaut. Commencez par le mode **Simulation** : la tâche automatique
+`assetsignRetention` compte chaque jour les fiches qui seraient anonymisées, sans rien modifier
+(résultat dans son journal et dans Administration > Journaux). En mode **Active**, une fiche
+terminée depuis plus du délai choisi perd le bénéficiaire, les traces de signature et les
+commentaires libres ; le matériel, les dates, le type, le statut et l'état des lieux restent. Les
+PDF signés sont gardés, sauf si vous cochez leur suppression et sa confirmation. La page montre ce
+qui est effacé et gardé, et combien de fiches seraient concernées avec le délai saisi. Fixez le
+délai avec votre délégué à la protection des données.
 
 ### Compte rendu d'intervention signé
 
@@ -630,6 +677,17 @@ The list of all seized items is in Assets > AssetSign > Exit and seizure > **Cha
 These screens require the **dedicated "Chains of custody" right** (Administration > Profiles >
 AssetSign tab), granted only to administrator profiles ("Setup" update right) on installation: the handover
 right is not enough.
+
+### Retention period of finished sheets
+
+Setup > AssetSign, **Signed sheets** section, **Retention period** page (per entity). Disabled by
+default. Start with **Simulation** mode: the `assetsignRetention` automatic action counts every
+day the sheets that would be anonymised, without changing anything (result in its log and in
+Administration > Logs). In **Active** mode, a sheet finished for longer than the chosen period
+loses the beneficiary, the signature traces and the free comments; the asset, dates, type, status
+and condition report stay. Signed PDFs are kept unless you tick their deletion and its
+confirmation. The page shows what is erased and kept, and how many sheets the entered period
+would affect. Set the period with your data protection officer.
 
 ### Signed intervention report
 

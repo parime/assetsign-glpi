@@ -9,19 +9,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- **Sauvegarde des données du plugin avant la désinstallation et avant chaque mise à jour, avec
-  restauration** (#511). Composant commun du modèle de plugin (parime/glpi-plugin-template#41),
-  comme l'inventaire Docker : export complet sous `files/_plugins/assetsign/backups/` avant la
-  désinstallation (arrêtée avant toute suppression si l'export ou l'archive des références de
-  document échoue, actions automatiques réenregistrées), copie `pre-update-<version>` avant chaque
-  migration (jamais écrasée après un échec ; mise à jour non lancée si la copie échoue), commandes
-  console `plugins:assetsign:backup:list`, `create`, `restore` et `rollback`, simulées sans
-  `--apply`. Fichiers signés avec la clé de GLPI, hors de la racine web, jamais servis par une page ;
-  adresse du webhook copiée chiffrée. Propre à AssetSign : le fichier contient les liens entre les
-  fiches et les documents GLPI, jamais les documents eux-mêmes (PDF signés, pièces jointes, photos),
-  ce que l'en-tête, la liste et chaque restauration affichent ; la simulation compte les documents
-  cités devenus introuvables ; tables liées par clé étrangère restaurées dans l'ordre. Procédure SQL
-  documentée pour lancer le retour arrière quand le plugin ne s'active plus.
+- **Durée de conservation des fiches terminées** (#510, RGPD). Configuration, rubrique Fiches
+  signées, page « Durée de conservation », par entité : désactivée par défaut, mode simulation (la
+  tâche automatique `assetsignRetention` compte chaque jour les fiches concernées sans rien modifier)
+  ou mode actif, délai de 1 à 100 ans (5 par défaut). Passé le délai, une fiche terminée perd
+  l'identité du bénéficiaire (compte, bénéficiaire extérieur, délégué, responsable qui
+  contresigne), les traces de signature (nom, e-mail, adresse IP, navigateur, témoin), les
+  commentaires libres, ses liens de signature et son historique propre ; le matériel, la
+  référence, le type, le statut, les dates, le technicien, l'état des lieux et l'empreinte du PDF
+  restent. Jamais une fiche en cours ni la dernière fiche d'un matériel encore attribué. La page
+  affiche avant activation ce qui est effacé, ce qui est gardé et pourquoi, et un aperçu du
+  nombre de fiches et de PDF concernés qui suit le délai saisi. Les PDF signés sont gardés par
+  défaut ; leur suppression définitive est une option à part, enregistrée seulement avec une case
+  de confirmation. Chaque passage est consigné dans les journaux de GLPI ; une fiche anonymisée
+  porte un bandeau et une ligne d'historique ; le contrôle d'intégrité ignore les fiches dont les
+  PDF ont été supprimés à dessein.
 
 - **Remplacement d'un matériel par un autre : une seule fiche signée** (#538). Sur la page
   Nouvelle attribution, carte « Remplacement », ou bouton « Remplacer » de chaque ligne du
@@ -87,6 +89,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   fiche) ou l'annuler, les deux actions étant tracées dans l'historique GLPI. Les fiches qui
   attendent un technicien apparaissent dans son bandeau et sa page « Mes documents à signer ». Une fiche sans
   technicien renseigné reste à une seule signature. Réglages désactivés : rien ne change.
+- **Calendrier des échéances** (#374). Nouvel onglet « Échéances » de Parc > AssetSign > Pilotage
+  du parc : une vue du mois qui regroupe les retours de prêt prévus, les liens de signature qui
+  expirent, les dates limites des campagnes d'attestation ouvertes, les départs, les fins de compte
+  d'une personne qui détient encore du matériel sans départ préparé et les fins de garantie du
+  matériel géré. Pastilles de couleur par type dans la grille, liste détaillée avec un lien vers
+  chaque fiche, mention « En retard » pour ce qui reste à faire, filtres par entité, technicien et
+  type conservés d'un mois à l'autre. Les échéances d'un technicien apparaissent aussi dans le
+  planning de GLPI (Assistance > Planning, filtre « Échéances », journées entières non modifiables,
+  export iCal compris), sans occuper sa journée dans la recherche de disponibilités. Lecture seule,
+  sans réglage ; chaque technicien ne voit que ses entités. Les calculs existants sont réutilisés (prêts en cours, matériel à récupérer) et la
+  fin de garantie n'est plus calculée qu'à un seul endroit, partagé avec le passeport du matériel.
+- **Sauvegarde des données du plugin avant la désinstallation et avant chaque mise à jour, avec
+  restauration** (#511). Composant commun du modèle de plugin (parime/glpi-plugin-template#41),
+  comme l'inventaire Docker : export complet sous `files/_plugins/assetsign/backups/` avant la
+  désinstallation (arrêtée avant toute suppression si l'export ou l'archive des références de
+  document échoue, actions automatiques réenregistrées), copie `pre-update-<version>` avant chaque
+  migration (jamais écrasée après un échec ; mise à jour non lancée si la copie échoue), commandes
+  console `plugins:assetsign:backup:list`, `create`, `restore` et `rollback`, simulées sans
+  `--apply`. Fichiers signés avec la clé de GLPI, hors de la racine web, jamais servis par une page ;
+  adresse du webhook copiée chiffrée. Propre à AssetSign : le fichier contient les liens entre les
+  fiches et les documents GLPI, jamais les documents eux-mêmes (PDF signés, pièces jointes, photos),
+  ce que l'en-tête, la liste et chaque restauration affichent ; la simulation compte les documents
+  cités devenus introuvables ; tables liées par clé étrangère restaurées dans l'ordre. Procédure SQL
+  documentée pour lancer le retour arrière quand le plugin ne s'active plus.
 
 ### Changed
 
@@ -121,8 +147,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   fichiers présents sur main (la CI vérifie que chaque URL du XML répond).
   Les sept captures sont déclarées dans `assetsign.xml` à la place des anciennes.
 
+### Fixed
+
+- **Commentaires CSRF** : le hook `csrf_compliant`, ignoré par GLPI depuis la version 11.0, est
+  retiré de `setup.php` ; les commentaires de `front/config.php`, `front/configtransfer.php` et
+  `TROUBLESHOOTING.md` décrivent le contrôle central des deux versions (jeton sous GLPI 11, en-têtes
+  `Origin` et `Sec-Fetch-Site` sous GLPI 12). Aucun changement de comportement.
+
 ### Security
 
+- **Contrôles de sécurité communs v1.17.0** (depuis v1.16.1, parime/glpi-plugin-security#62) :
+  cliquet de couverture des tests (la couverture globale, tests unitaires et d'intégration, ne peut
+  plus passer de plus de 0,5 point sous le seuil `.github/coverage-baseline.txt`, qui ne fait que
+  monter), OpenSSF Scorecard (`.github/workflows/scorecard.yml`), rapport qualité joint à chaque
+  version publiée (couverture, notes SonarQube Cloud, PHPStan, tests, Scorecard, contrôles du
+  commit), badges OpenSSF Scorecard et niveau PHPStan dans les README.
+- **Contrôles de sécurité communs v1.16.1** (depuis v1.15.6) : règle Semgrep bloquante contre un
+  secret déchiffré par `GLPIKey::decrypt()` écrit dans un fichier ou un journal, essai CSRF de la
+  matrice d'accès commune valable sous GLPI 12 (en-têtes `Origin` et `Sec-Fetch-Site`
+  d'un autre site), téléchargement d'axe-core fiable pour le parcours des pages (registre npm,
+  jsDelivr puis unpkg, empreinte vérifiée).
 - **Contrôles de sécurité communs v1.15.5** (parime/glpi-plugin-security#80) : le badge Weblate
   sort du jeu commun de badges du README et donne un avertissement s'il revient.
 
