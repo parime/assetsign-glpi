@@ -1,0 +1,149 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #510 : durée de conservation des fiches terminées (page « Durée de conservation » de la
+   rubrique Fiches signées). Champs du formulaire principal de la page du plugin. #}
+{% set years = config.sheet_retention_years|default(5) %}
+<div class="tab-pane fade" id="tab-retention" role="tabpanel">
+  <p class="text-muted">{{ __('Le RGPD demande une durée de conservation définie pour les données personnelles. Passé le délai choisi, une fiche terminée perd l\'identité de son bénéficiaire et les traces de sa signature, mais garde ce qui sert au suivi du parc. Fixez ce délai avec votre délégué à la protection des données.', 'assetsign') }}</p>
+
+  <div class="mb-3">
+    <label class="form-label" for="sheet_retention_mode">{{ __('Anonymisation des fiches terminées', 'assetsign') }}</label>
+    <select name="sheet_retention_mode" id="sheet_retention_mode" class="form-select" style="max-width: 40rem;">
+      {% for value, label in retention_modes %}
+        <option value="{{ value }}" {{ config.sheet_retention_mode|default(0) == value ? 'selected' : '' }}>{{ label }}</option>
+      {% endfor %}
+    </select>
+    <div class="form-text">{{ __('Commencez par la simulation : la tâche automatique compte chaque jour les fiches qui seraient anonymisées, sans rien modifier. Passez en mode actif une fois le résultat vérifié.', 'assetsign') }}</div>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label" for="sheet_retention_years">{{ __('Anonymiser les fiches terminées depuis plus de (années)', 'assetsign') }}</label>
+    <input type="number" name="sheet_retention_years" id="sheet_retention_years" class="form-control" style="width: 140px;" value="{{ years }}" min="{{ retention_limits.min }}" max="{{ retention_limits.max }}" required>
+    <div class="form-text">{{ __('Le délai court à partir de la fin de la détention : la restitution ou la sortie du parc du matériel, la fiche suivante du matériel, ou la date de la fiche si elle a été annulée ou a expiré.', 'assetsign') }}</div>
+  </div>
+
+  {# Aperçu : nombre de fiches concernées aujourd'hui, mis à jour à la saisie du délai. #}
+  <div class="alert alert-info d-flex align-items-start" role="status" id="assetsign-retention-preview"
+       data-counts="{{ retention_preview.counts|json_encode|e('html_attr') }}"
+       data-documents="{{ retention_preview.documents|json_encode|e('html_attr') }}">
+    <i class="ti ti-calculator me-2 fs-2" aria-hidden="true"></i>
+    <div>
+      <div class="fw-bold">{{ __('Aperçu, avant d\'enregistrer', 'assetsign') }}</div>
+      <div>
+        {{ __('Fiches qui seraient anonymisées aujourd\'hui avec ce délai :', 'assetsign') }}
+        <span class="badge bg-blue-lt fs-4" data-retention-count>{{ retention_preview.counts[years]|default(0) }}</span>
+      </div>
+      <div class="small">
+        {{ __('PDF rattachés à ces fiches :', 'assetsign') }}
+        <span data-retention-documents>{{ retention_preview.documents[years]|default(0) }}</span>
+      </div>
+      <div class="small text-muted mt-1">
+        {{ __('Fiches déjà anonymisées : %d. Entités concernées : %d (celle-ci et ses sous-entités sans réglages propres).', 'assetsign')|format(retention_preview.anonymized, retention_preview.entities) }}
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3 mb-3">
+    <div class="col-12 col-xl-4">
+      <div class="card h-100 border-danger">
+        <div class="card-header"><h4 class="card-title mb-0"><i class="ti ti-eraser text-danger me-2" aria-hidden="true"></i>{{ __('Effacé de la fiche', 'assetsign') }}</h4></div>
+        <div class="card-body">
+          <ul class="mb-0 ps-3">
+            <li>{{ __('Le bénéficiaire : son compte, ou le nom et le contact d\'un bénéficiaire extérieur', 'assetsign') }}</li>
+            <li>{{ __('La personne déléguée, le motif de la délégation et le responsable qui contresigne', 'assetsign') }}</li>
+            <li>{{ __('Les traces de signature : nom et e-mail du signataire, adresse IP, navigateur, témoin', 'assetsign') }}</li>
+            <li>{{ __('Les commentaires libres : observations, remarques du bénéficiaire, description des dommages', 'assetsign') }}</li>
+            <li>{{ __('Les liens de signature et l\'historique propre de la fiche, remplacé par une ligne « Fiche anonymisée »', 'assetsign') }}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-xl-4">
+      <div class="card h-100 border-success">
+        <div class="card-header"><h4 class="card-title mb-0"><i class="ti ti-shield-check text-success me-2" aria-hidden="true"></i>{{ __('Gardé', 'assetsign') }}</h4></div>
+        <div class="card-body">
+          <ul class="mb-0 ps-3">
+            <li>{{ __('Le matériel, la référence, le type de fiche et son statut', 'assetsign') }}</li>
+            <li>{{ __('Les dates : création, envoi, signature', 'assetsign') }}</li>
+            <li>{{ __('Le technicien de la fiche', 'assetsign') }}</li>
+            <li>{{ __('L\'état des lieux : points de contrôle, emplacement et gravité des dommages, photos', 'assetsign') }}</li>
+            <li>{{ __('L\'empreinte du PDF signé, et le PDF lui-même sauf si vous choisissez de le supprimer ci-dessous', 'assetsign') }}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-xl-4">
+      <div class="card h-100">
+        <div class="card-header"><h4 class="card-title mb-0"><i class="ti ti-help-circle text-primary me-2" aria-hidden="true"></i>{{ __('Pourquoi', 'assetsign') }}</h4></div>
+        <div class="card-body">
+          <p>{{ __('Le suivi du parc a besoin de savoir quel matériel a été remis, rendu ou sorti, et quand ; il n\'a plus besoin, des années après, de savoir à qui.', 'assetsign') }}</p>
+          <p class="mb-0">{{ __('Jamais concernées : les fiches en cours, et la dernière fiche d\'un matériel encore attribué. Hors du plugin, l\'historique du matériel et les tickets tenus par GLPI ne changent pas.', 'assetsign') }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {# PDF signés : la preuve n'est supprimée que sur un choix explicite, confirmé. #}
+  <div class="card mb-3">
+    <div class="card-body">
+      <div class="form-check">
+        <input type="hidden" name="sheet_retention_delete_pdf" value="0">
+        <input type="checkbox" name="sheet_retention_delete_pdf" value="1" class="form-check-input" id="sheet_retention_delete_pdf" {{ config.sheet_retention_delete_pdf|default(0) ? 'checked' : '' }}>
+        <label class="form-check-label fw-bold" for="sheet_retention_delete_pdf">{{ __('Supprimer aussi les PDF des fiches anonymisées', 'assetsign') }}</label>
+        <div class="form-text">{{ __('Décoché (par défaut) : les PDF signés restent joints au matériel et à l\'utilisateur ; ils font preuve, mais contiennent toujours le nom et la signature du bénéficiaire. Coché : la fiche, le PDF signé et le scan d\'une fiche signée à la main sont supprimés définitivement de GLPI.', 'assetsign') }}</div>
+      </div>
+      <div class="alert alert-danger mt-3 mb-0 {{ config.sheet_retention_delete_pdf|default(0) ? '' : 'd-none' }}" id="assetsign-retention-pdf-warning" role="alert">
+        <div class="d-flex">
+          <i class="ti ti-alert-triangle me-2 fs-2" aria-hidden="true"></i>
+          <div>
+            <div class="fw-bold">{{ __('Les PDF supprimés ne peuvent pas être récupérés et ne pourront plus servir de preuve.', 'assetsign') }}</div>
+            {% if not config.sheet_retention_delete_pdf|default(0) %}
+              <div class="form-check mt-2">
+                <input type="checkbox" name="sheet_retention_delete_pdf_confirm" value="1" class="form-check-input" id="sheet_retention_delete_pdf_confirm">
+                <label class="form-check-label" for="sheet_retention_delete_pdf_confirm">{{ __('Je confirme la suppression définitive des PDF signés des fiches anonymisées.', 'assetsign') }}</label>
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="form-text"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('La tâche automatique « %s » passe chaque jour. Son résultat, simulation comprise, figure dans son journal (Configuration > Actions automatiques) et dans les journaux de GLPI (Administration > Journaux).', 'assetsign')|format('assetsignRetention') }}</p>
+</div>
+<script>
+(function () {
+  var preview = document.getElementById('assetsign-retention-preview');
+  var input = document.getElementById('sheet_retention_years');
+  if (preview && input) {
+    var counts = JSON.parse(preview.dataset.counts || '{}');
+    var documents = JSON.parse(preview.dataset.documents || '{}');
+    var refresh = function () {
+      var years = parseInt(input.value, 10);
+      var known = Object.prototype.hasOwnProperty.call(counts, years);
+      preview.querySelector('[data-retention-count]').textContent = known ? counts[years] : '-';
+      preview.querySelector('[data-retention-documents]').textContent = known ? documents[years] : '-';
+    };
+    input.addEventListener('input', refresh);
+  }
+  var deletePdf = document.getElementById('sheet_retention_delete_pdf');
+  var warning = document.getElementById('assetsign-retention-pdf-warning');
+  if (deletePdf && warning) {
+    deletePdf.addEventListener('change', function () {
+      warning.classList.toggle('d-none', !deletePdf.checked);
+    });
+  }
+})();
+</script>

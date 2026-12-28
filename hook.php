@@ -456,6 +456,8 @@ function plugin_assetsign_install(): bool {
     // structuree") : Don et Destruction ont chacun leur propre table dediee.
     DonDetails::install($migration);
     DestructionDetails::install($migration);
+    // Issue #536 : comptes rendus d'intervention (cle etrangere vers les fiches).
+    \GlpiPlugin\Assetsign\InterventionReport::install($migration);
     MaintenanceChecklistItem::install($migration);
     Maintenance::install($migration);
     // Apres Maintenance : la contrainte de cle etrangere ajoutee par
@@ -468,6 +470,8 @@ function plugin_assetsign_install(): bool {
     // Issue #369 : photos de l'etat des lieux (cle etrangere vers glpi_plugin_assetsign_assetsigns).
     \GlpiPlugin\Assetsign\ConditionPhoto::install($migration);
     PassportEvent::install($migration);
+    // Issue #538 : remplacement d'un materiel par un autre (apres Assetsign::install(), cle etrangere).
+    \GlpiPlugin\Assetsign\Replacement::install($migration);
     // Aucune contrainte de cle etrangere (reference itemtype/items_id arbitraire,
     // comme Movement/PassportEvent - jamais un type natif GLPI precis) : aucun
     // ordre requis par rapport aux tables ci-dessus, placee ici pour rester
@@ -485,6 +489,8 @@ function plugin_assetsign_install(): bool {
     Movement::install($migration);
     Signature::install($migration);
     \GlpiPlugin\Assetsign\IntegrityCheck::install($migration);
+    // Issue #510 : registre des fiches anonymisees (cle etrangere vers glpi_plugin_assetsign_assetsigns).
+    \GlpiPlugin\Assetsign\Retention::install($migration);
     // Issue #368 : campagnes d'inventaire physique et leurs scans.
     \GlpiPlugin\Assetsign\PhysicalInventory::install($migration);
     // Issue #322 : attestations d'effacement des donnees (apres Config::install(), dont elle
@@ -605,6 +611,16 @@ function plugin_assetsign_install(): bool {
             'mode'    => CronTask::MODE_EXTERNAL,
         ]
     );
+    // Issue #510 : duree de conservation des fiches terminees (sans effet tant qu'elle est desactivee).
+    CronTask::register(
+        \GlpiPlugin\Assetsign\Retention::class,
+        'assetsignRetention',
+        DAY_TIMESTAMP,
+        [
+            'comment' => 'Anonymise les fiches terminees au-dela de la duree de conservation (Config::sheet_retention_years, si activee)',
+            'mode'    => CronTask::MODE_EXTERNAL,
+        ]
+    );
     CronTask::register(
         PassportEvent::class,
         'passportAnonymize',
@@ -674,9 +690,14 @@ function plugin_assetsign_uninstall(): bool {
         'glpi_plugin_assetsign_ventedetails',
         'glpi_plugin_assetsign_dondetails',
         'glpi_plugin_assetsign_destructiondetails',
+        'glpi_plugin_assetsign_interventionreports',
         'glpi_plugin_assetsign_damagemarkers',
+        // Issue #538 : avant glpi_plugin_assetsign_assetsigns (cle etrangere).
+        \GlpiPlugin\Assetsign\Replacement::TABLE,
         // Issue #369 : avant glpi_plugin_assetsign_assetsigns (cle etrangere).
         'glpi_plugin_assetsign_conditionphotos',
+        // Issue #510 : avant glpi_plugin_assetsign_assetsigns (cle etrangere).
+        \GlpiPlugin\Assetsign\Retention::TABLE,
         'glpi_plugin_assetsign_checklistvalues',
         'glpi_plugin_assetsign_assetsigns',
         'glpi_plugin_assetsign_departures',

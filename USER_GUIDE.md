@@ -183,6 +183,7 @@ Vue symétrique du Passeport matériel : une frise chronologique de tout ce qu'u
 - **Départ d'un salarié : restitution groupée** : depuis l'onglet Assetsign d'un compte utilisateur, « Préparer le départ » crée une seule fiche groupée qui liste tout le matériel affecté à la personne (ordinateurs, écrans, téléphones…). Elle reçoit **une seule** invitation et signe **une seule fois** - elle-même depuis GLPI (lien e-mail ou page « Mes documents à signer »), ou sur place sur l'écran du technicien si la signature sur place est activée. Chaque matériel garde sa propre fiche de restitution signée (preuve, PDF, passeport), plus un PDF récapitulatif du départ ; le gestionnaire du parc est prévenu à la signature. Pas de doublon : un seul départ ouvert par personne, une restitution déjà en attente est rattachée plutôt que recréée, et le matériel déjà rendu n'est pas redemandé. Deux déclencheurs automatiques facultatifs (onglet Restitution de la configuration) : désactivation du compte GLPI, et date de fin du compte à J-X (action automatique « assetsignDepartures », qui relance aussi les départs non signés). Suivi dans Parc > AssetSign > Attributions > Départs.
 - **Matériel à récupérer** (Parc > AssetSign > Attributions > Matériel à récupérer) : le matériel encore attribué à un compte GLPI désactivé, supprimé, dont la date de fin est passée ou arrive dans le délai choisi, dans vos entités. Le délai par défaut est le réglage « Délai d'alerte avant la date de fin (jours) » de l'entité (Configuration, onglet Restitution, 30 jours par défaut, de 1 à 365) ; les choix 7, 15, 30, 60 et 90 jours de la page servent à consulter, sans rien enregistrer. Pour chaque personne : l'état du compte, sa date de fin, chaque matériel avec la date de sa dernière attribution signée, et si un départ est déjà en cours. « Préparer le départ » lance la restitution groupée décrite ci-dessus ; rien n'est fait automatiquement. Il faut pouvoir lire les attributions et les utilisateurs (droit GLPI « Utilisateurs : Lire »). Deux cartes du tableau de bord de GLPI (Assetsign & signature) donnent le nombre de personnes et de matériels à récupérer.
 - **Passation directe d'un détenteur à un autre** (remplacement, changement de poste) : sur la page **Nouvelle attribution** (Parc > AssetSign > Attributions), choisissez le matériel puis la carte **Passation** et le nouveau détenteur. Deux fiches liées partent pour signature : la restitution, signée par le détenteur actuel, et la remise, signée par le nouveau (lien e-mail, page « Mes documents à signer », signature sur place ou version papier, comme toute fiche). **Le matériel reste attribué au détenteur actuel dans GLPI jusqu'à ce que les deux fiches soient signées**, dans n'importe quel ordre ; il passe ensuite automatiquement au nouveau détenteur, avec le matériel remis avec (écran, station d'accueil…), sans créer de nouvelle fiche. Si l'une des deux fiches est annulée ou expire, l'autre est annulée aussi et rien ne change dans GLPI. Sur chaque fiche, l'encadré « Passation » montre les deux personnes, l'état de chaque fiche et un lien vers l'autre. La carte est indisponible (avec la raison affichée) si le matériel n'a pas d'utilisateur, si vous ne pouvez pas modifier le matériel, si la signature à la réaffectation est désactivée pour l'entité ou si le matériel est dans un dossier de départ en cours.
+- **Remplacement d'un matériel par un autre** (panne, garantie, renouvellement) : sur la page **Nouvelle attribution**, choisissez le matériel à remplacer puis la carte **Remplacement** (ou cliquez sur **Remplacer** dans la liste du Renouvellement du parc). Choisissez le nouveau matériel parmi le matériel libre de vos entités, le motif, le statut à donner à l'ancien matériel (en stock, en réparation, à réformer…) et son état constaté. Cochez ensuite ce qui doit suivre sur le nouveau matériel (groupe, lieu, contact, contrats, documents) : l'aperçu montre la valeur de l'ancien et celle du nouveau, et rien n'est reporté sans être coché. La personne reçoit **une seule fiche** : la remise du nouveau matériel, avec une section « Matériel restitué » pour l'ancien. **Rien ne change dans GLPI avant la signature** ; à la signature, le nouveau matériel lui est attribué avec les reports cochés et l'ancien lui est retiré avec le statut choisi. Les contrats et documents sont ajoutés au nouveau matériel sans être retirés de l'ancien. Le passeport de chaque matériel garde le lien (« Remplace », « Remplacé par »).
 - **Attestation annuelle de détention (campagne)** : menu Parc > AssetSign > Attributions > Campagnes d'attestation, « Nouvelle campagne » : périmètre (entité, sous-entités, groupe et profil facultatifs) et date limite. Chaque personne du périmètre qui détient du matériel géré reçoit sa liste, figée au lancement, et peut **confirmer en signant** (PDF d'attestation signé) ou **signaler un écart** (matériel manquant, en trop ou inconnu, avec un commentaire) : un ticket est alors ouvert à son nom, rattaché au matériel listé, et l'auteur de la campagne est prévenu. Relances automatiques jusqu'à la date limite (action automatique « assetsignCampaigns »), relance manuelle des non-répondants, clôture. Suivi : taux de réponse, écarts, personnes sans réponse ; export CSV et PDF comme preuve d'audit (ISO 27001 A.5.9). Les personnes sans e-mail retrouvent leur attestation dans « Mes documents à signer ».
 - **Entité des tickets du plugin** (Configuration, onglet Général) : par défaut (« Entité d'origine (déclarant ou dossier) »), chaque ticket ouvert par AssetSign reste dans son entité d'origine : l'entité sélectionnée par l'utilisateur pour un signalement depuis « Mon matériel » (panne, casse, perte, vol), l'entité du dossier pour les autres (arrivée, départ, matériel non rendu au contrôle du retour, prêt en retard, écart signalé sur une attestation, charte non signée à l'échéance). Choisissez une entité, par exemple celle du service informatique, pour y centraliser **tous** ces tickets. Seule une personne qui peut modifier la configuration du plugin règle ce choix, parmi ses propres entités ; le déclarant ne choisit rien, et le matériel comme les dossiers gardent leur entité. GLPI n'ajoute une personne à un ticket (demandeur, observateur, technicien) que si elle a un profil sur l'entité du ticket : sans profil sur l'entité choisie, elle ne voit pas le ticket et n'en reçoit pas les notifications ; son nom figure alors dans la description pour que l'équipe la recontacte. Pour remettre du matériel depuis un ticket d'arrivée (onglet « Remise de matériel »), la personne arrivante doit avoir un profil sur cette entité.
 - **Tableau de bord RSE** (Parc > AssetSign > Pilotage du parc, et trois cartes pour le tableau de bord natif de GLPI) : empreinte de fabrication du parc (avec le taux de matériels renseignés), impact évité par le réemploi (matériels utilisés au-delà de leur durée d'amortissement, même calcul que le passeport matériel), âge moyen du parc et durée de vie réelle des matériels réformés, filières de fin de vie des 12 derniers mois (dons, ventes, destructions) et taux de seconde vie. Uniquement des données réellement saisies : aucune moyenne ni estimation ajoutée.
@@ -281,6 +282,43 @@ Profils > onglet AssetSign), accordé aux seuls profils administrateurs (droit �
 l'installation : le droit des remises ne
 suffit pas. Exemple fictif : « Portable PC-0042 saisi le 3 mars, scellé n° 17, remis par le
 technicien à l'équipe d'investigation, stocké dans l'armoire forte du site de Lyon ».
+
+### Durée de conservation des fiches terminées
+
+Configuration > AssetSign, rubrique **Fiches signées**, page **Durée de conservation** (par entité).
+Désactivée par défaut. Commencez par le mode **Simulation** : la tâche automatique
+`assetsignRetention` compte chaque jour les fiches qui seraient anonymisées, sans rien modifier
+(résultat dans son journal et dans Administration > Journaux). En mode **Active**, une fiche
+terminée depuis plus du délai choisi perd le bénéficiaire, les traces de signature et les
+commentaires libres ; le matériel, les dates, le type, le statut et l'état des lieux restent. Les
+PDF signés sont gardés, sauf si vous cochez leur suppression et sa confirmation. La page montre ce
+qui est effacé et gardé, et combien de fiches seraient concernées avec le délai saisi. Fixez le
+délai avec votre délégué à la protection des données.
+
+### Compte rendu d'intervention signé
+
+Après une intervention (sur site ou à distance), ouvrez l'onglet **Compte rendu d'intervention** du
+ticket. L'écran montre ce que contiendra le compte rendu, repris du ticket tel qu'il est : demandeurs,
+techniciens, matériels liés, tâches avec leur date et leur durée (les tâches **publiques** seulement,
+sauf si vous cochez « Inclure aussi les tâches privées »), solution et temps passé. Choisissez qui
+signe (un demandeur du ticket qui a un compte GLPI), complétez le **reste à faire** et vos
+**remarques**, puis cliquez sur **Générer le PDF et l'envoyer pour signature**.
+
+Le demandeur reçoit le lien de signature habituel (e-mail, bandeau « Mes documents à signer ») ; il
+peut aussi signer **sur place**, sur votre écran, avec le bouton « Faire signer sur place » de l'onglet
+(si la signature sur place est activée pour l'entité). Le compte rendu suit le circuit des fiches
+signées : PDF figé avec empreinte, relances, expiration, version papier. Le contenu est figé à
+l'envoi : une tâche ajoutée ensuite au ticket n'y apparaît pas. À la signature, le **PDF signé est
+joint au ticket** (onglet Documents, visible du demandeur) **et aux matériels** du compte rendu, et un
+suivi l'annonce dans le ticket ; le ticket n'est **jamais résolu automatiquement**. Rien n'est créé
+sans action du technicien.
+
+Le texte d'attestation affiché au-dessus de la signature se règle par entité dans Configuration >
+Plugins > AssetSign > Fiches signées > **Compte rendu d'intervention**. L'onglet exige le **droit
+« Comptes rendus d'intervention »** (Administration > Profils > onglet AssetSign : lire, créer, faire
+signer sur place), accordé à l'installation aux profils Admin et Technician. Exemple fictif :
+« Ticket 1234, imprimante du 2e étage : rouleau remplacé en 1 h 15, reste à faire : commander un
+rouleau de rechange ».
 
 ### Alternative au cron GLPI
 
@@ -604,6 +642,40 @@ The list of all seized items is in Assets > AssetSign > Exit and seizure > **Cha
 These screens require the **dedicated "Chains of custody" right** (Administration > Profiles >
 AssetSign tab), granted only to administrator profiles ("Setup" update right) on installation: the handover
 right is not enough.
+
+### Retention period of finished sheets
+
+Setup > AssetSign, **Signed sheets** section, **Retention period** page (per entity). Disabled by
+default. Start with **Simulation** mode: the `assetsignRetention` automatic action counts every
+day the sheets that would be anonymised, without changing anything (result in its log and in
+Administration > Logs). In **Active** mode, a sheet finished for longer than the chosen period
+loses the beneficiary, the signature traces and the free comments; the asset, dates, type, status
+and condition report stay. Signed PDFs are kept unless you tick their deletion and its
+confirmation. The page shows what is erased and kept, and how many sheets the entered period
+would affect. Set the period with your data protection officer.
+
+### Signed intervention report
+
+After an intervention (on site or remote), open the **Intervention report** tab of the ticket. The
+screen shows what the report will contain, taken from the ticket as it is: requesters, technicians,
+linked items, tasks with their date and duration (**public** tasks only, unless you tick "Also include
+private tasks"), solution and time spent. Choose who signs (a requester of the ticket who has a GLPI
+account), fill in the **remaining work** and your **remarks**, then click **Generate the PDF and send
+it for signature**.
+
+The requester gets the usual signature link (e-mail, "My documents to sign" banner); they can also
+sign **on the spot**, on your screen, with the "Have it signed on site" button of the tab (when in-person
+signature is enabled for the entity). The report follows the signed sheet workflow: frozen PDF with
+its hash, reminders, expiry, paper version. Its content is frozen when it is sent: a task added to
+the ticket afterwards does not appear in it. Once signed, the **signed PDF is attached to the ticket**
+(Documents tab, visible to the requester) **and to the items** of the report, and a follow-up
+announces it in the ticket; the ticket is **never solved automatically**. Nothing is created without
+an action from the technician.
+
+The statement text shown above the signature is set per entity in Setup > Plugins > AssetSign >
+Signed forms > **Intervention report**. The tab requires the **"Intervention reports" right**
+(Administration > Profiles > AssetSign tab: read, create, sign in person), granted on installation to
+the Admin and Technician profiles.
 
 ### Alternative to the GLPI cron
 

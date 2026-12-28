@@ -168,7 +168,10 @@ foreach (PendingSignatures::forUser($usersId) as $pending) {
     $rows[] = [
         'id'          => (int) $assetsign->getID(),
         'type'        => $types[(int) $assetsign->fields['type']] ?? '',
-        'item'        => (string) ($item['name'] ?? ''),
+        // Issue #536 : un compte rendu d'intervention porte sur un ticket, pas sur un matériel.
+        'item'        => (int) $assetsign->fields['type'] === Assetsign::TYPE_INTERVENTION
+            ? sprintf('%s %d - %s', __('Ticket', 'assetsign'), (int) ($item['id'] ?? 0), (string) ($item['name'] ?? ''))
+            : (string) ($item['name'] ?? ''),
         'serial'      => (string) ($item['serial'] ?? ''),
         'date_sent'   => $assetsign->fields['date_sent'],
         'technician'  => getUserName((int) $assetsign->fields['users_id_tech']),

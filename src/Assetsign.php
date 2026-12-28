@@ -118,6 +118,12 @@ class Assetsign extends Compat\Base\AssetsignBase
      * type stockes dans DestructionDetails (meme motif 1-vers-1 que VenteDetails).
      */
    public const TYPE_DESTRUCTION = 5;
+    /**
+     * Issue #536 : compte rendu d'intervention, rattache a un ticket (itemtype Ticket, items_id =
+     * le ticket). Cree seulement depuis l'onglet du ticket (InterventionReport::createForTicket()),
+     * jamais par l'affectation d'un materiel ni par createManual().
+     */
+   public const TYPE_INTERVENTION = 6;
 
     /**
      * Types autorises pour une creation MANUELLE (cf. createManual()) : la
@@ -405,6 +411,15 @@ class Assetsign extends Compat\Base\AssetsignBase
              \Toolbox::logInFile('assetsign', sprintf("Desaffectation apres la restitution #%d : %s\n", $this->getID(), $e->getMessage()), true);
          }
       }
+      // Issue #538 : remplacement d'un materiel par un autre (une seule fiche) : a la signature,
+      // le nouveau est attribue avec les reports coches et l'ancien restitue (cf. Replacement).
+      if (in_array('status', $this->updates, true) && in_array((int) $this->fields['status'], self::STATUSES_SIGNED, true)) {
+         try {
+             Replacement::onSigned($this);
+         } catch (\Throwable $e) {
+             \Toolbox::logInFile('assetsign', sprintf("Remplacement de la fiche #%d : %s\n", $this->getID(), $e->getMessage()), true);
+         }
+      }
    }
 
     /**
@@ -639,8 +654,15 @@ class Assetsign extends Compat\Base\AssetsignBase
            // Issue #181 : lignes « type d'element GLPI » du kit et objets reels choisis.
            'kit_item_lines'   => $this->isNewID($ID) ? [] : $this->getKitItemLines(),
            'transfer'         => $this->isNewID($ID) ? null : Transfer::getDisplayData($this),
+           'replacement'      => $this->isNewID($ID) ? null : Replacement::getSummary($this),
            // Issue #369 : photos de l'etat des lieux (avant/apres pour une restitution).
            'condition_photos' => $this->isNewID($ID) ? null : ConditionPhoto::getDisplayData($this),
+           // Issue #536 : compte rendu d'intervention : pas de materiel remis, donc ni accessoires,
+           // ni etat des lieux, ni kit ; a la place, le contenu du compte rendu.
+           'is_intervention'  => (int) ($this->fields['type'] ?? -1) === self::TYPE_INTERVENTION,
+           'intervention'     => !$this->isNewID($ID) && (int) $this->fields['type'] === self::TYPE_INTERVENTION
+               ? InterventionReport::getDisplayDataForSheet($this)
+               : null,
            'csrf_token'   => \Session::getNewCSRFToken(),
        ]);
 
@@ -779,7 +801,8 @@ class Assetsign extends Compat\Base\AssetsignBase
           return self::createTabEntry(__('Attributions', 'assetsign'), $count);
       }
       if ($item->getType() === 'Ticket') {
-          $count = countElementsInTable(self::getTable(), ['tickets_id' => $item->getID(), 'is_deleted' => 0]);
+          // Issue #536 : les comptes rendus d'intervention ont leur propre onglet (InterventionReport).
+          $count = countElementsInTable(self::getTable(), ['tickets_id' => $item->getID(), 'is_deleted' => 0, 'NOT' => ['type' => self::TYPE_INTERVENTION]]);
           return self::createTabEntry(__('Remise de matériel', 'assetsign'), $count);
       }
       if (!in_array($item->getType(), Config::getAllManageableItemtypes(), true)) {
@@ -958,6 +981,7 @@ class Assetsign extends Compat\Base\AssetsignBase
            self::TYPE_DON         => 'ti ti-heart-handshake',
            self::TYPE_VENTE       => 'ti ti-coin',
            self::TYPE_DESTRUCTION => 'ti ti-recycle',
+           self::TYPE_INTERVENTION => 'ti ti-clipboard-check',
        ];
    }
 
@@ -1251,6 +1275,10 @@ class Assetsign extends Compat\Base\AssetsignBase
        $cards[] = ['action' => 'transfer', 'type' => 'transfer', 'reason' => Transfer::unavailableReason($item, $config),
            'label' => __('Passation', 'assetsign'), 'icon' => Transfer::getIcon(),
            'help' => __('Passer le matériel de son utilisateur actuel à un autre : chacun signe, l\'attribution GLPI suit après les deux signatures.', 'assetsign')];
+       // Issue #538 : remplacement par un autre materiel (une seule fiche, une seule signature).
+       $cards[] = ['action' => 'replacement', 'type' => 'replacement', 'reason' => Replacement::unavailableReason($item),
+           'label' => __('Remplacement', 'assetsign'), 'icon' => Replacement::getIcon(),
+           'help' => __('Remplacer ce matériel par un autre pour la même personne : une seule fiche signée, rattachements reportés au choix.', 'assetsign')];
        foreach ([
           self::TYPE_DON         => __('Céder le matériel à une personne ou un organisme.', 'assetsign'),
           self::TYPE_VENTE       => __('Vendre le matériel, avec son prix et sa date de vente.', 'assetsign'),
@@ -3600,7 +3628,7 @@ class Assetsign extends Compat\Base\AssetsignBase
        $sheets = [];
       foreach ($DB->request([
           'FROM'  => self::getTable(),
-          'WHERE' => ['tickets_id' => $ticket->getID(), 'is_deleted' => 0],
+          'WHERE' => ['tickets_id' => $ticket->getID(), 'is_deleted' => 0, 'NOT' => ['type' => self::TYPE_INTERVENTION]],
           'ORDER' => 'id DESC',
       ]) as $row) {
           $sheet = new self();
@@ -3746,8 +3774,16 @@ class Assetsign extends Compat\Base\AssetsignBase
       if (!$ticket->getFromDB($tickets_id)) {
           return;
       }
-      if ($documents_id > 0) {
+      if ($documents_id > 0 && countElementsInTable(Document_Item::getTable(), ['documents_id' => $documents_id, 'itemtype' => 'Ticket', 'items_id' => $tickets_id]) === 0) {
           (new Document_Item())->add(['documents_id' => $documents_id, 'itemtype' => 'Ticket', 'items_id' => $tickets_id]);
+      }
+       // Issue #536 : compte rendu d'intervention : suivi dedie, PDF aussi sur les materiels du
+       // ticket, et jamais de resolution automatique du ticket (le technicien la decide).
+      if ((int) $this->fields['type'] === self::TYPE_INTERVENTION) {
+          $messagesBefore = $_SESSION['MESSAGE_AFTER_REDIRECT'] ?? [];
+          InterventionReport::onSigned($this, $documents_id, $onPaper);
+          $_SESSION['MESSAGE_AFTER_REDIRECT'] = $messagesBefore;
+          return;
       }
        $target = $this->getTargetItem();
        $text = sprintf(
