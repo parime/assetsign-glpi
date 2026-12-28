@@ -19,7 +19,8 @@
  * Issue #279 : export et import de la configuration d'une entité (réglages, gabarits par défaut,
  * logo). Export : droit de lecture de la configuration ; simulation et application de l'import :
  * droit de modification. L'entité doit toujours être accessible à l'utilisateur. Toutes les
- * actions passent en POST : le jeton CSRF est validé par le pare-feu de GLPI (CheckCsrfListener).
+ * actions passent en POST : le CSRF est contrôlé par GLPI de manière centrale (jeton sous GLPI 11,
+ * en-têtes Origin et Sec-Fetch-Site sous GLPI 12).
  */
 
 use Glpi\Application\View\TemplateRenderer;
