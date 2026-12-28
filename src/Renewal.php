@@ -124,6 +124,8 @@ class Renewal extends CommonGLPI
                  'type'        => $itemtype::getTypeName(1),
                  'name'        => (string) ($row['name'] ?: '#' . $row['id']),
                  'user'        => (int) ($row['users_id'] ?? 0) > 0 ? getUserName((int) $row['users_id']) : '',
+                 // Issue #538 : remplacement propose ligne par ligne quand le materiel a un utilisateur.
+                 'replace_url' => (int) ($row['users_id'] ?? 0) > 0 ? Replacement::getPageUrl($itemtype, (int) $row['id']) : '',
                  'entities_id' => (int) $row['entities_id'],
                  'start'       => $row['use_date'] ?: $row['buy_date'],
                  'end_of_life' => (string) $end,

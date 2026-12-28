@@ -28,6 +28,7 @@ use GlpiPlugin\Assetsign\DestructionDetails;
 use GlpiPlugin\Assetsign\DonDetails;
 use GlpiPlugin\Assetsign\FieldsPluginLogic;
 use GlpiPlugin\Assetsign\FieldsPluginValues;
+use GlpiPlugin\Assetsign\InterventionReport;
 use GlpiPlugin\Assetsign\PaperSignature;
 use GlpiPlugin\Assetsign\QrCode;
 use GlpiPlugin\Assetsign\Template;
@@ -50,7 +51,8 @@ final class HandoverPdfBuilder
        $protect = (bool) Config::getForEntity((int) $assetsign->fields['entities_id'])->fields['protect_pdf'];
        $binary = $this->renderPdf($html, $protect, $this->metadataFor($assetsign));
 
-       return $this->storeAsDocument($assetsign, $binary, 'fiche-attribution-' . $assetsign->getID() . '.pdf');
+       $prefix = (int) $assetsign->fields['type'] === Assetsign::TYPE_INTERVENTION ? 'compte-rendu-intervention-' : 'fiche-attribution-';
+       return $this->storeAsDocument($assetsign, $binary, $prefix . $assetsign->getID() . '.pdf');
    }
 
     /**
@@ -237,6 +239,8 @@ final class HandoverPdfBuilder
            'destruction_provider_name'    => $destructionDetails?->fields['provider_name'] ?: null,
            // Issue #322 : effacement des donnees avant la sortie du materiel (don, vente, destruction).
            'wipe'                => $this->getWipeSection($assetsign, $config),
+           // Issue #538 : fiche de remplacement, section du materiel restitue (null sinon).
+           'replacement'         => $assetsign->isNewItem() ? null : \GlpiPlugin\Assetsign\Replacement::getSummary($assetsign),
            'currency_symbol'     => $config->fields['currency_symbol'] ?: '€',
            'currency_before'     => (int) ($config->fields['currency_before'] ?? 0) === 1,
            'damage_views'        => (bool) $config->fields['enable_damage_annotation']
@@ -267,6 +271,10 @@ final class HandoverPdfBuilder
            'delegated_by_name'  => $this->resolveDelegatedByName((int) ($assetsign->fields['delegated_by_users_id'] ?? 0)),
            // Issue #274 : en-tete de maitrise documentaire (null si desactive pour l'entite).
            'doc_header'         => DocumentControlHeader::forEntity((int) $assetsign->fields['entities_id'], $template),
+           // Issue #536 : compte rendu d'intervention (instantane du ticket), a la place du materiel.
+           'intervention'       => (int) $assetsign->fields['type'] === Assetsign::TYPE_INTERVENTION
+               ? InterventionReport::getDisplayDataForSheet($assetsign)
+               : null,
        ], $extra));
    }
 
@@ -448,6 +456,7 @@ final class HandoverPdfBuilder
            'watermark_text'      => $watermarkText,
            'watermark_opacity'   => $watermarkOpacity,
            'doc_header'          => $docHeader,
+           'intervention'        => $type === Assetsign::TYPE_INTERVENTION ? InterventionReport::getSampleDisplayData() : null,
        ]);
    }
 

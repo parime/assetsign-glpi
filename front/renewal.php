@@ -65,6 +65,8 @@ TemplateRenderer::getInstance()->display('@assetsign/renewal.html.twig', [
    'self_url'      => $selfUrl,
    'today'         => date('Y-m-d'),
    'can_change'    => Session::haveRight(Change::$rightname, CREATE),
+   // Issue #538 : remplacement d'un materiel depuis sa ligne.
+   'can_replace'   => (bool) Session::haveRight(\GlpiPlugin\Assetsign\Assetsign::$rightname, UPDATE),
    'config_url'    => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/config.php',
 ]);
 

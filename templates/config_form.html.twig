@@ -42,6 +42,10 @@
   <li class="nav-item" role="presentation"><button class="nav-link text-body" data-bs-toggle="tab" data-bs-target="#tab-complements" type="button" role="tab" data-assetsign-preview-type="0">{{ __('Compléments', 'assetsign') }}</button></li>
   <li class="nav-item" role="presentation"><button class="nav-link text-body" data-bs-toggle="tab" data-bs-target="#tab-delegation" type="button" role="tab" data-assetsign-preview-type="0">{{ __('Délégation de signature', 'assetsign') }}</button></li>
   <li class="nav-item" role="presentation"><button class="nav-link text-body" data-bs-toggle="tab" data-bs-target="#tab-cosignature" type="button" role="tab" data-assetsign-preview-type="0">{{ __('Signatures supplémentaires', 'assetsign') }}</button></li>
+  {# Issue #510 #}
+  <li class="nav-item" role="presentation"><button class="nav-link text-body" data-bs-toggle="tab" data-bs-target="#tab-retention" type="button" role="tab" data-assetsign-preview-type="0">{{ __('Durée de conservation', 'assetsign') }}</button></li>
+  {# Issue #536 : gabarit du compte rendu d'intervention (onglet des tickets). #}
+  <li class="nav-item" role="presentation"><button class="nav-link text-body" data-bs-toggle="tab" data-bs-target="#tab-intervention" type="button" role="tab" data-assetsign-preview-type="6">{{ __('Compte rendu d\'intervention', 'assetsign') }}</button></li>
 </template>
 <template data-assetsign-config-pages="exit">
   <li class="nav-item" role="presentation"><button class="nav-link text-body" data-bs-toggle="tab" data-bs-target="#tab-don" type="button" role="tab" data-assetsign-preview-type="3">{{ __('Don', 'assetsign') }}</button></li>
@@ -1051,6 +1055,14 @@
           </div>
         </div>
 
+        {# ---------------------------------------------------------------- Compte rendu d'intervention (issue #536) #}
+        <div class="tab-pane fade" id="tab-intervention" role="tabpanel">
+          <div class="alert alert-info" role="status">
+            <i class="ti ti-clipboard-check me-1"></i>{{ __('Le compte rendu d\'intervention se rédige depuis l\'onglet « Compte rendu d\'intervention » d\'un ticket, pour les profils qui ont le droit « Comptes rendus d\'intervention » (Administration > Profils, onglet AssetSign). Il reprend les tâches, les durées et la solution du ticket ; le texte ci-dessous figure dans la rubrique « Attestation » du PDF, au-dessus de la signature du demandeur.', 'assetsign') }}
+          </div>
+          {{ _self.template_editor(6, templates[6], entity_id) }}
+        </div>
+
         {# ---------------------------------------------------------------- Contre-signature (signatures multiples) #}
         <div class="tab-pane fade" id="tab-cosignature" role="tabpanel">
           <h4>{{ __('Contre-signature', 'assetsign') }}</h4>
@@ -1199,6 +1211,9 @@
           </div>
 
         </div>
+
+        {# Issue #510 : durée de conservation des fiches terminées. #}
+        {% include '@assetsign/_retention_settings.html.twig' %}
 
       </div>
 

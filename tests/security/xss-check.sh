@@ -69,10 +69,11 @@ for url in \
   "checklistitem.form.php?id=$(id checklistitems_A)" "maintenancechecklistitem.form.php?id=$(id maintenancechecklistitems_A)" \
   "setup.php?entities_id=$(id a)" "config.php?entities_id=$(id a)" "charter.form.php?id=$(id charter_A)" "charterversions.php?charters_id=$(id charter_A)" "qrlabel.php?itemtype=Computer&items_id=$(id computer_A)" \
   assetsign.php maintenance.php movement.php departure.php campaign.php template.php kit.php accessory.php \
-  checklistitem.php maintenancechecklistitem.php csr.php integrity.php physicalinventory.php recovery.php \
+  checklistitem.php maintenancechecklistitem.php csr.php integrity.php physicalinventory.php recovery.php deadline.php \
   "physicalinventory.form.php?id=$(id physicalinventory_A)" \
   "assetsign.form.php?itemtype=Computer&items_id=$(id computer_A)" "assetsign.form.php?q=onload" \
-  "bulktransfer.php?from=$(id partant_A)&to=$(id technician)"; do
+  "bulktransfer.php?from=$(id partant_A)&to=$(id technician)" \
+  "replacement.php?itemtype=Computer&items_id=$(id computer_A)"; do
   check "front/$url" "$P/$url"
 done
 for t in 'GlpiPlugin\Assetsign\Assetsign' 'GlpiPlugin\Assetsign\PassportEvent' 'GlpiPlugin\Assetsign\Maintenance' 'GlpiPlugin\Assetsign\Movement' 'GlpiPlugin\Assetsign\WipeAttestation' 'GlpiPlugin\Assetsign\CustodyCase'; do

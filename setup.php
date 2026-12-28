@@ -58,12 +58,6 @@ const PLUGIN_ASSETSIGN_HEALTH_MOVEMENTS_FULL_DEGRADATION_COUNT = 5; // 5 "vies" 
 function plugin_init_assetsign(): void {
     global $PLUGIN_HOOKS, $CFG_GLPI;
 
-    // Clé littérale plutôt que la constante Hooks::CSRF_COMPLIANT : GLPI 12.0.0-rc2 a supprimé
-    // cette constante. La clé de tableau elle-même ('csrf_compliant') reste identique dans GLPI 12,
-    // seule la constante qui la nommait a disparu : même convention déjà utilisée sans souci par
-    // les plugins jumeaux Configuration-glpi-auto et glpi-iso27001-management.
-    $PLUGIN_HOOKS['csrf_compliant']['assetsign'] = true;
-
     // Tout ce qui suit référence de vraies classes du plugin (WorkflowTypeRegistry ci-dessous,
     // Menu::class dans le hook MENU_TOADD plus bas...) -
     // sans ce garde-fou, cette fonction plante en erreur fatale PHP sur une version de GLPI
@@ -93,6 +87,8 @@ function plugin_init_assetsign(): void {
     \GlpiPlugin\Assetsign\Workflow\WorkflowTypeRegistry::register(new \GlpiPlugin\Assetsign\Workflow\DonType());
     \GlpiPlugin\Assetsign\Workflow\WorkflowTypeRegistry::register(new \GlpiPlugin\Assetsign\Workflow\VenteType());
     \GlpiPlugin\Assetsign\Workflow\WorkflowTypeRegistry::register(new \GlpiPlugin\Assetsign\Workflow\DestructionType());
+    // Issue #536 : compte rendu d'intervention signe, rattache a un ticket.
+    \GlpiPlugin\Assetsign\Workflow\WorkflowTypeRegistry::register(new \GlpiPlugin\Assetsign\Workflow\InterventionType());
 
     // --- Declenchement du workflow : affectation / restitution / echange -------------
     // Types geres en dur (Computer, Monitor, Peripheral, Phone) + tous les actifs
@@ -173,6 +169,8 @@ function plugin_init_assetsign(): void {
     Plugin::registerClass(\GlpiPlugin\Assetsign\Arrival::class);
     // Issue #158 : campagnes d'attestation et attestations (porteuses de leurs notifications).
     Plugin::registerClass(\GlpiPlugin\Assetsign\Campaign::class);
+    // Issue #374 : échéances publiées dans le planning de GLPI (filtre « Échéances »).
+    Plugin::registerClass(\GlpiPlugin\Assetsign\Deadline::class, ['planning_types' => true]);
     Plugin::registerClass(\GlpiPlugin\Assetsign\Attestation::class);
     // Accessory/MaintenanceChecklistItem sont des CommonDropdown standards :
     // aucun attribut de registerClass requis, leur comportement de liste
@@ -228,6 +226,8 @@ function plugin_init_assetsign(): void {
    }
     Plugin::registerClass(\GlpiPlugin\Assetsign\CustodyCase::class, ['addtabon' => $custodyTabs]);
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Assetsign\CustodyCase::class;
+    // Issue #536 : onglet « Compte rendu d'intervention » des tickets.
+    Plugin::registerClass(\GlpiPlugin\Assetsign\InterventionReport::class, ['addtabon' => ['Ticket']]);
 
     // --- Notifications ------------------------------------------------------------
     // Rien a enregistrer explicitement : pour un itemtype namespace (GlpiPlugin\Assetsign\Assetsign),

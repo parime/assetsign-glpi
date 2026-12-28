@@ -25,6 +25,7 @@ use GlpiPlugin\Assetsign\ChecklistItem;
 use GlpiPlugin\Assetsign\Config;
 use GlpiPlugin\Assetsign\CsrDashboard;
 use GlpiPlugin\Assetsign\CustodyCase;
+use GlpiPlugin\Assetsign\Deadline;
 use GlpiPlugin\Assetsign\Departure;
 use GlpiPlugin\Assetsign\IntegrityCheck;
 use GlpiPlugin\Assetsign\Kit;
@@ -98,6 +99,7 @@ final class MenuSectionTest extends AssetsignTestCase
            [
                Assetsign::class, Movement::class, Departure::class, Recovery::class, Campaign::class,
                WipeAttestation::class, CustodyCase::class, Maintenance::class, CsrDashboard::class, Renewal::class, IntegrityCheck::class, PhysicalInventory::class,
+               Deadline::class,
            ],
            array_keys($menu['options'])
        );

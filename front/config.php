@@ -24,9 +24,10 @@ Session::checkRight(Config::$rightname, READ);
 
 if (isset($_POST['update'])) {
     Session::checkRight(Config::$rightname, UPDATE);
-    // Pas de Session::checkCSRF() ici : le pare-feu GLPI (CheckCsrfListener) valide
-    // deja le jeton de maniere centrale pour toute requete POST, et consomme le
-    // jeton a usage unique : le revalider ici echouerait a tort.
+    // Pas de Session::checkCSRF() ici : GLPI contrôle le CSRF de manière centrale pour
+    // toute requête POST, avant cette page. GLPI 11 valide et consomme le jeton à usage
+    // unique (le revalider ici échouerait à tort) ; GLPI 12 n'a plus de jeton et refuse
+    // l'envoi venu d'un autre site (en-têtes Origin et Sec-Fetch-Site, CsrfChecker).
     $entities_id = (int) ($_POST['entities_id'] ?? 0);
    if (!Session::haveAccessToEntity($entities_id)) {
        // Config::$rightname est un droit global : sans ce controle, un

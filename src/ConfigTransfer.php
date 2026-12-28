@@ -186,6 +186,10 @@ final class ConfigTransfer
       'departure_end_date_days'              => ['int', 0, 90],
       // Issue #507 : délai d'alerte du Matériel à récupérer.
       'recovery_end_date_days'               => ['int', 1, 365],
+      // Issue #510 : durée de conservation des fiches terminées.
+      'sheet_retention_mode'                 => ['int', 0, 2],
+      'sheet_retention_years'                => ['int', 1, 100],
+      'sheet_retention_delete_pdf'           => ['bool'],
       'departure_ticket'                     => ['bool'],
       'loan_reminder_days'                   => ['int', 0, 60],
       'loan_overdue_ticket'                  => ['bool'],

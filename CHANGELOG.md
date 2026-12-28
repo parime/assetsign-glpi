@@ -9,18 +9,47 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- **Assistant de première configuration** (#512), composant commun de la charte
-  (parime/glpi-plugin-template#37). Configuration > Plugins > AssetSign : à la première visite d'un
-  administrateur, tant qu'une étape reste à faire, l'assistant s'ouvre à la place de la page (une
-  fois par session). Huit étapes pour l'entité réglée : types de matériel, déclencheurs, modèles de
-  fiche, nom et logo, signatures supplémentaires, charte informatique, notifications et envoi
-  d'e-mails de GLPI, droits des profils. L'état de chacune (Fait, À faire, Facultatif) est calculé à
-  chaque affichage à partir de la configuration réelle, avec un badge de couleur et une icône, le
-  chemin du menu et un bouton vers l'onglet concerné ; la page de configuration propose alors le
-  retour à l'assistant. « Passer » écarte une étape ; « Passer l'assistant » et « Terminer »
-  l'empêchent de se rouvrir seul ; un encadré sous « Version du plugin » y ramène. L'assistant ne
-  modifie aucun réglage ; son propre état est retiré à la désinstallation. Un lien vers une page
-  d'une rubrique de la configuration (#tab-delegation...) ouvre désormais la bonne page.
+- **Durée de conservation des fiches terminées** (#510, RGPD). Configuration, rubrique Fiches
+  signées, page « Durée de conservation », par entité : désactivée par défaut, mode simulation (la
+  tâche automatique `assetsignRetention` compte chaque jour les fiches concernées sans rien modifier)
+  ou mode actif, délai de 1 à 100 ans (5 par défaut). Passé le délai, une fiche terminée perd
+  l'identité du bénéficiaire (compte, bénéficiaire extérieur, délégué, responsable qui
+  contresigne), les traces de signature (nom, e-mail, adresse IP, navigateur, témoin), les
+  commentaires libres, ses liens de signature et son historique propre ; le matériel, la
+  référence, le type, le statut, les dates, le technicien, l'état des lieux et l'empreinte du PDF
+  restent. Jamais une fiche en cours ni la dernière fiche d'un matériel encore attribué. La page
+  affiche avant activation ce qui est effacé, ce qui est gardé et pourquoi, et un aperçu du
+  nombre de fiches et de PDF concernés qui suit le délai saisi. Les PDF signés sont gardés par
+  défaut ; leur suppression définitive est une option à part, enregistrée seulement avec une case
+  de confirmation. Chaque passage est consigné dans les journaux de GLPI ; une fiche anonymisée
+  porte un bandeau et une ligne d'historique ; le contrôle d'intégrité ignore les fiches dont les
+  PDF ont été supprimés à dessein.
+
+- **Remplacement d'un matériel par un autre : une seule fiche signée** (#538). Sur la page
+  Nouvelle attribution, carte « Remplacement », ou bouton « Remplacer » de chaque ligne du
+  Renouvellement du parc : choix du nouveau matériel libre (même type ou autre type géré), motif
+  (panne, garantie, renouvellement, autre), statut à donner à l'ancien matériel, état constaté, puis
+  report case par case vers le nouveau matériel, avec un aperçu des valeurs de l'ancien et du
+  nouveau : groupe, lieu, contact, contrats, documents (rien n'est reporté sans être coché). La
+  fiche est une remise ordinaire du nouveau matériel (même PDF, lien, signature sur place ou
+  papier, délégation, droits) qui porte une section « Matériel restitué » : la personne signe une
+  seule fois. Rien ne change dans GLPI avant la signature ; à la signature, le nouveau matériel lui
+  est attribué avec les reports cochés, l'ancien lui est retiré avec le statut choisi, sans fiche
+  supplémentaire, et chaque passeport garde le lien (« Remplace », « Remplacé par »). Une fiche
+  annulée ou expirée ne change rien. Réservé au droit de modification des attributions et des deux
+  matériels.
+
+- **Compte rendu d'intervention signé, rattaché au ticket** (#536). Nouvel onglet « Compte rendu
+  d'intervention » sur les tickets : le technicien voit ce que contiendra le compte rendu (demandeurs,
+  techniciens, matériels liés, tâches publiques avec date et durée, solution, temps passé ; tâches
+  privées seulement sur demande), choisit le demandeur qui signe, complète le reste à faire et ses
+  remarques, puis l'envoie. C'est une variante du circuit des fiches signées, pas un nouveau moteur :
+  gabarit par entité (Configuration, Fiches signées, onglet « Compte rendu d'intervention »), PDF figé
+  avec empreinte, lien de signature et notification, signature sur place depuis l'onglet, relances,
+  expiration et version papier. Le contenu est figé à l'envoi. À la signature, le PDF signé est joint
+  au ticket et aux matériels du compte rendu, un suivi public l'annonce ; le ticket n'est jamais résolu
+  automatiquement. Droit dédié « Comptes rendus d'intervention » (lire, créer, faire signer sur place),
+  accordé à l'installation aux profils Admin et Technician. Référence de document : code « CRI ».
 
 - **Matériel à récupérer : délai d'alerte réglable par entité** (#507). Configuration, onglet
   Restitution : « Délai d'alerte avant la date de fin (jours) », de 1 à 365, 30 par défaut, hérité
@@ -60,6 +89,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   fiche) ou l'annuler, les deux actions étant tracées dans l'historique GLPI. Les fiches qui
   attendent un technicien apparaissent dans son bandeau et sa page « Mes documents à signer ». Une fiche sans
   technicien renseigné reste à une seule signature. Réglages désactivés : rien ne change.
+- **Calendrier des échéances** (#374). Nouvel onglet « Échéances » de Parc > AssetSign > Pilotage
+  du parc : une vue du mois qui regroupe les retours de prêt prévus, les liens de signature qui
+  expirent, les dates limites des campagnes d'attestation ouvertes, les départs, les fins de compte
+  d'une personne qui détient encore du matériel sans départ préparé et les fins de garantie du
+  matériel géré. Pastilles de couleur par type dans la grille, liste détaillée avec un lien vers
+  chaque fiche, mention « En retard » pour ce qui reste à faire, filtres par entité, technicien et
+  type conservés d'un mois à l'autre. Les échéances d'un technicien apparaissent aussi dans le
+  planning de GLPI (Assistance > Planning, filtre « Échéances », journées entières non modifiables,
+  export iCal compris), sans occuper sa journée dans la recherche de disponibilités. Lecture seule,
+  sans réglage ; chaque technicien ne voit que ses entités. Les calculs existants sont réutilisés (prêts en cours, matériel à récupérer) et la
+  fin de garantie n'est plus calculée qu'à un seul endroit, partagé avec le passeport du matériel.
+- **Assistant de première configuration** (#512), composant commun de la charte
+  (parime/glpi-plugin-template#37). Configuration > Plugins > AssetSign : à la première visite d'un
+  administrateur, tant qu'une étape reste à faire, l'assistant s'ouvre à la place de la page (une
+  fois par session). Huit étapes pour l'entité réglée : types de matériel, déclencheurs, modèles de
+  fiche, nom et logo, signatures supplémentaires, charte informatique, notifications et envoi
+  d'e-mails de GLPI, droits des profils. L'état de chacune (Fait, À faire, Facultatif) est calculé à
+  chaque affichage à partir de la configuration réelle, avec un badge de couleur et une icône, le
+  chemin du menu et un bouton vers l'onglet concerné ; la page de configuration propose alors le
+  retour à l'assistant. « Passer » écarte une étape ; « Passer l'assistant » et « Terminer »
+  l'empêchent de se rouvrir seul ; un encadré sous « Version du plugin » y ramène. L'assistant ne
+  modifie aucun réglage ; son propre état est retiré à la désinstallation. Un lien vers une page
+  d'une rubrique de la configuration (#tab-delegation...) ouvre désormais la bonne page.
 
 ### Changed
 
@@ -94,8 +146,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   fichiers présents sur main (la CI vérifie que chaque URL du XML répond).
   Les sept captures sont déclarées dans `assetsign.xml` à la place des anciennes.
 
+### Fixed
+
+- **Commentaires CSRF** : le hook `csrf_compliant`, ignoré par GLPI depuis la version 11.0, est
+  retiré de `setup.php` ; les commentaires de `front/config.php`, `front/configtransfer.php` et
+  `TROUBLESHOOTING.md` décrivent le contrôle central des deux versions (jeton sous GLPI 11, en-têtes
+  `Origin` et `Sec-Fetch-Site` sous GLPI 12). Aucun changement de comportement.
+
 ### Security
 
+- **Contrôles de sécurité communs v1.17.0** (depuis v1.16.1, parime/glpi-plugin-security#62) :
+  cliquet de couverture des tests (la couverture globale, tests unitaires et d'intégration, ne peut
+  plus passer de plus de 0,5 point sous le seuil `.github/coverage-baseline.txt`, qui ne fait que
+  monter), OpenSSF Scorecard (`.github/workflows/scorecard.yml`), rapport qualité joint à chaque
+  version publiée (couverture, notes SonarQube Cloud, PHPStan, tests, Scorecard, contrôles du
+  commit), badges OpenSSF Scorecard et niveau PHPStan dans les README.
+- **Contrôles de sécurité communs v1.16.1** (depuis v1.15.6) : règle Semgrep bloquante contre un
+  secret déchiffré par `GLPIKey::decrypt()` écrit dans un fichier ou un journal, essai CSRF de la
+  matrice d'accès commune valable sous GLPI 12 (en-têtes `Origin` et `Sec-Fetch-Site`
+  d'un autre site), téléchargement d'axe-core fiable pour le parcours des pages (registre npm,
+  jsDelivr puis unpkg, empreinte vérifiée).
 - **Contrôles de sécurité communs v1.15.5** (parime/glpi-plugin-security#80) : le badge Weblate
   sort du jeu commun de badges du README et donne un avertissement s'il revient.
 

@@ -173,6 +173,30 @@ class PassportEvent extends Compat\Base\PassportEventBase
    }
 
     /**
+     * Issue #538 : remplacement signe : evenement « Restitution » dans le passeport de l'ancien
+     * materiel (« Remplace par ... »), rattache a la fiche du remplacement.
+     */
+   public static function recordReplacedItem(Assetsign $assetsign, CommonDBTM $old, string $comment): bool {
+       return self::upsertHandedItemEvent($assetsign, ['itemtype' => $old->getType(), 'items_id' => $old->getID()], self::TYPE_RETURN, $comment);
+   }
+
+    /**
+     * Issue #538 : l'evenement « Attribution » du nouveau materiel porte le lien vers celui qu'il
+     * remplace (« Remplace ... »), visible dans sa frise.
+     */
+   public static function annotateReplacement(Assetsign $assetsign, CommonDBTM $new, string $comment): void {
+       global $DB;
+
+       $DB->update(self::getTable(), ['comment' => $comment], [
+           'itemtype'        => $new->getType(),
+           'items_id'        => $new->getID(),
+           'event_type'      => self::TYPE_ATTRIBUTION,
+           'source_itemtype' => Assetsign::class,
+           'source_items_id' => $assetsign->getID(),
+       ]);
+   }
+
+    /**
      * Issue #182 : rattrape, pour un element, les evenements des feuilles deja envoyees ou signees
      * qui le listent (feuilles anterieures a cette fonctionnalite).
      */
@@ -573,10 +597,8 @@ class PassportEvent extends Compat\Base\PassportEventBase
        $infocom = new \Infocom();
       if (\Infocom::canApplyOn($item->getType()) && $infocom->getFromDBforDevice($item->getType(), $item->getID())) {
           $buyDate = $infocom->fields['buy_date'] ?: null;
-          $warrantyMonths = (int) ($infocom->fields['warranty_duration'] ?? 0);
-         if (!empty($infocom->fields['warranty_date']) && $warrantyMonths > 0) {
-             $warrantyEnd = date('Y-m-d', strtotime($infocom->fields['warranty_date'] . " +{$warrantyMonths} months"));
-         }
+          // Issue #374 : même calcul que le calendrier des échéances.
+          $warrantyEnd = DeadlineLogic::warrantyEnd($infocom->fields['warranty_date'] ?? null, (int) ($infocom->fields['warranty_duration'] ?? 0));
       }
 
        $ageStart = $buyDate ?: ($item->fields['date_creation'] ?? null);
@@ -1018,12 +1040,12 @@ class PassportEvent extends Compat\Base\PassportEventBase
           ];
        }
 
-       $warrantyMonths = (int) ($infocom->fields['warranty_duration'] ?? 0);
-       if (!empty($infocom->fields['warranty_date']) && $warrantyMonths > 0) {
+       $warrantyEnd = DeadlineLogic::warrantyEnd($infocom->fields['warranty_date'] ?? null, (int) ($infocom->fields['warranty_duration'] ?? 0));
+       if ($warrantyEnd !== null) {
           $events[] = [
               'key'           => 'warranty_end',
               'type_label'    => __('Fin de garantie', 'assetsign'),
-              'date'          => date('Y-m-d', strtotime($infocom->fields['warranty_date'] . " +{$warrantyMonths} months")) . ' 00:00:00',
+              'date'          => $warrantyEnd . ' 00:00:00',
               'source_url'    => null,
               'snapshot_name' => '',
               'is_anonymized' => 0,

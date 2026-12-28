@@ -98,6 +98,12 @@ class IntegrityCheck extends CommonGLPI
        $where = [
            'is_deleted' => 0,
            'status'     => [...Assetsign::STATUSES_SIGNED, Assetsign::STATUS_AWAITING_COSIGNATURE, Assetsign::STATUS_AWAITING_TECHNICIAN],
+           // Issue #510 : fiches anonymisees dont les PDF ont ete supprimes a dessein (duree de conservation).
+           'NOT'        => ['id' => new \Glpi\DBAL\QuerySubQuery([
+               'SELECT' => 'plugin_assetsign_assetsigns_id',
+               'FROM'   => Retention::TABLE,
+               'WHERE'  => ['documents_deleted' => ['>', 0]],
+           ])],
        ];
        if ($entityIds !== null) {
           $where['entities_id'] = $entityIds === [] ? [-1] : $entityIds;
