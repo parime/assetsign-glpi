@@ -9091,6 +9091,279 @@ msgstr ""
 msgid "Annuler la fiche"
 msgstr "Cancelar la ficha"
 
+#: templates/_retention_settings.html.twig
+msgid ""
+"Le RGPD demande une durée de conservation définie pour les données "
+"personnelles. Passé le délai choisi, une fiche terminée perd l'identité de "
+"son bénéficiaire et les traces de sa signature, mais garde ce qui sert au "
+"suivi du parc. Fixez ce délai avec votre délégué à la protection des données."
+msgstr ""
+"El RGPD exige un plazo de conservación definido para los datos personales. "
+"Pasado el plazo elegido, una ficha terminada pierde la identidad de su "
+"beneficiario y los rastros de su firma, pero conserva lo necesario para el "
+"seguimiento del parque. Fije este plazo con su delegado de protección de "
+"datos."
+
+#: templates/_retention_settings.html.twig
+msgid "Anonymisation des fiches terminées"
+msgstr "Anonimización de las fichas terminadas"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Commencez par la simulation : la tâche automatique compte chaque jour les "
+"fiches qui seraient anonymisées, sans rien modifier. Passez en mode actif "
+"une fois le résultat vérifié."
+msgstr ""
+"Empiece por la simulación: la acción automática cuenta cada día las fichas "
+"que se anonimizarían, sin modificar nada. Pase al modo activo una vez "
+"comprobado el resultado."
+
+#: templates/_retention_settings.html.twig
+msgid "Anonymiser les fiches terminées depuis plus de (années)"
+msgstr "Anonimizar las fichas terminadas hace más de (años)"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Le délai court à partir de la fin de la détention : la restitution ou la "
+"sortie du parc du matériel, la fiche suivante du matériel, ou la date de la "
+"fiche si elle a été annulée ou a expiré."
+msgstr ""
+"El plazo corre desde el fin de la tenencia: la devolución o la salida del "
+"parque del equipo, la ficha siguiente del equipo, o la fecha de la ficha si "
+"fue cancelada o caducó."
+
+#: templates/_retention_settings.html.twig
+msgid "Aperçu, avant d'enregistrer"
+msgstr "Vista previa, antes de guardar"
+
+#: templates/_retention_settings.html.twig
+msgid "Fiches qui seraient anonymisées aujourd'hui avec ce délai :"
+msgstr "Fichas que se anonimizarían hoy con este plazo:"
+
+#: templates/_retention_settings.html.twig
+msgid "PDF rattachés à ces fiches :"
+msgstr "PDF vinculados a estas fichas:"
+
+#: templates/_retention_settings.html.twig
+#, php-format
+msgid ""
+"Fiches déjà anonymisées : %d. Entités concernées : %d (celle-ci et ses sous-"
+"entités sans réglages propres)."
+msgstr ""
+"Fichas ya anonimizadas: %d. Entidades afectadas: %d (esta y sus subentidades "
+"sin ajustes propios)."
+
+#: templates/_retention_settings.html.twig
+msgid "Effacé de la fiche"
+msgstr "Borrado de la ficha"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Le bénéficiaire : son compte, ou le nom et le contact d'un bénéficiaire "
+"extérieur"
+msgstr ""
+"El beneficiario: su cuenta, o el nombre y el contacto de un beneficiario "
+"externo"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"La personne déléguée, le motif de la délégation et le responsable qui "
+"contresigne"
+msgstr ""
+"La persona delegada, el motivo de la delegación y el responsable que refrenda"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Les traces de signature : nom et e-mail du signataire, adresse IP, "
+"navigateur, témoin"
+msgstr ""
+"Los rastros de firma: nombre y correo del firmante, dirección IP, navegador, "
+"testigo"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Les commentaires libres : observations, remarques du bénéficiaire, "
+"description des dommages"
+msgstr ""
+"Los comentarios libres: observaciones, comentarios del beneficiario, "
+"descripción de los daños"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Les liens de signature et l'historique propre de la fiche, remplacé par une "
+"ligne « Fiche anonymisée »"
+msgstr ""
+"Los enlaces de firma y el historial propio de la ficha, sustituido por una "
+"línea «Ficha anonimizada»"
+
+#: templates/_retention_settings.html.twig
+msgid "Gardé"
+msgstr "Conservado"
+
+#: templates/_retention_settings.html.twig
+msgid "Le matériel, la référence, le type de fiche et son statut"
+msgstr "El equipo, la referencia, el tipo de ficha y su estado"
+
+#: templates/_retention_settings.html.twig
+msgid "Les dates : création, envoi, signature"
+msgstr "Las fechas: creación, envío, firma"
+
+#: templates/_retention_settings.html.twig
+msgid "Le technicien de la fiche"
+msgstr "El técnico de la ficha"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"L'état des lieux : points de contrôle, emplacement et gravité des dommages, "
+"photos"
+msgstr ""
+"El estado del equipo: puntos de control, ubicación y gravedad de los daños, "
+"fotos"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"L'empreinte du PDF signé, et le PDF lui-même sauf si vous choisissez de le "
+"supprimer ci-dessous"
+msgstr ""
+"La huella del PDF firmado, y el propio PDF salvo que elija eliminarlo más "
+"abajo"
+
+#: templates/_retention_settings.html.twig
+msgid "Pourquoi"
+msgstr "Por qué"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Le suivi du parc a besoin de savoir quel matériel a été remis, rendu ou "
+"sorti, et quand ; il n'a plus besoin, des années après, de savoir à qui."
+msgstr ""
+"El seguimiento del parque necesita saber qué equipo se entregó, devolvió o "
+"dio de baja, y cuándo; años después, ya no necesita saber a quién."
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Jamais concernées : les fiches en cours, et la dernière fiche d'un matériel "
+"encore attribué. Hors du plugin, l'historique du matériel et les tickets "
+"tenus par GLPI ne changent pas."
+msgstr ""
+"Nunca afectadas: las fichas en curso y la última ficha de un equipo todavía "
+"asignado. Fuera del plugin, el historial del equipo y los tickets que lleva "
+"GLPI no cambian."
+
+#: templates/_retention_settings.html.twig
+msgid "Supprimer aussi les PDF des fiches anonymisées"
+msgstr "Eliminar también los PDF de las fichas anonimizadas"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Décoché (par défaut) : les PDF signés restent joints au matériel et à "
+"l'utilisateur ; ils font preuve, mais contiennent toujours le nom et la "
+"signature du bénéficiaire. Coché : la fiche, le PDF signé et le scan d'une "
+"fiche signée à la main sont supprimés définitivement de GLPI."
+msgstr ""
+"Sin marcar (por defecto): los PDF firmados siguen vinculados al equipo y al "
+"usuario; sirven de prueba, pero siguen conteniendo el nombre y la firma del "
+"beneficiario. Marcado: la ficha, el PDF firmado y el escaneo de una ficha "
+"firmada a mano se eliminan definitivamente de GLPI."
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Les PDF supprimés ne peuvent pas être récupérés et ne pourront plus servir "
+"de preuve."
+msgstr ""
+"Los PDF eliminados no se pueden recuperar y ya no podrán servir de prueba."
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Je confirme la suppression définitive des PDF signés des fiches anonymisées."
+msgstr ""
+"Confirmo la eliminación definitiva de los PDF firmados de las fichas "
+"anonimizadas."
+
+#: templates/_retention_settings.html.twig
+#, php-format
+msgid ""
+"La tâche automatique « %s » passe chaque jour. Son résultat, simulation "
+"comprise, figure dans son journal (Configuration > Actions automatiques) et "
+"dans les journaux de GLPI (Administration > Journaux)."
+msgstr ""
+"La acción automática «%s» se ejecuta cada día. Su resultado, simulación "
+"incluida, figura en su registro (Configuración > Acciones automáticas) y en "
+"los registros de GLPI (Administración > Registros)."
+
+#: templates/assetsign_form.html.twig
+#, php-format
+msgid ""
+"Fiche anonymisée le %s, au terme de la durée de conservation : le "
+"bénéficiaire, les traces de signature et les commentaires ont été effacés."
+msgstr ""
+"Ficha anonimizada el %s, al término del plazo de conservación: se han "
+"borrado el beneficiario, los rastros de firma y los comentarios."
+
+#: templates/config_form.html.twig
+msgid "Durée de conservation"
+msgstr "Plazo de conservación"
+
+#: src/Config.php:936
+msgid ""
+"Suppression des PDF non retenue : cochez la confirmation qui l'accompagne. "
+"Les PDF signés restent conservés."
+msgstr ""
+"Eliminación de los PDF no aplicada: marque la confirmación que la acompaña. "
+"Los PDF firmados se siguen conservando."
+
+#: src/Retention.php:109
+msgid "Désactivée : rien n'est anonymisé"
+msgstr "Desactivada: no se anonimiza nada"
+
+#: src/Retention.php:110
+msgid "Simulation : la tâche compte les fiches concernées sans rien modifier"
+msgstr "Simulación: la acción cuenta las fichas afectadas sin modificar nada"
+
+#: src/Retention.php:111
+msgid "Active : la tâche anonymise les fiches concernées"
+msgstr "Activa: la acción anonimiza las fichas afectadas"
+
+#: src/Retention.php:440
+#, php-format
+msgid "Fiche anonymisée : durée de conservation de %d an dépassée"
+msgid_plural "Fiche anonymisée : durée de conservation de %d ans dépassée"
+msgstr[0] "Ficha anonimizada: plazo de conservación de %d año superado"
+msgstr[1] "Ficha anonimizada: plazo de conservación de %d años superado"
+
+#: src/Retention.php:545
+#, php-format
+msgid "%d fiche anonymisée"
+msgid_plural "%d fiches anonymisées"
+msgstr[0] "%d ficha anonimizada"
+msgstr[1] "%d fichas anonimizadas"
+
+#: src/Retention.php:546
+#, php-format
+msgid "%d PDF supprimé"
+msgid_plural "%d PDF supprimés"
+msgstr[0] "%d PDF eliminado"
+msgstr[1] "%d PDF eliminados"
+
+#: src/Retention.php:549
+#, php-format
+msgid "simulation : %d fiche serait anonymisée"
+msgid_plural "simulation : %d fiches seraient anonymisées"
+msgstr[0] "simulación: se anonimizaría %d ficha"
+msgstr[1] "simulación: se anonimizarían %d fichas"
+
+#: src/Retention.php:551
+msgid "Durée de conservation des fiches"
+msgstr "Plazo de conservación de las fichas"
+
+#: src/Retention.php:557
+msgid ""
+"Anonymise les fiches terminées au-delà de la durée de conservation (si "
+"activée)"
+msgstr ""
+"Anonimiza las fichas terminadas más allá del plazo de conservación (si está "
+"activada)"
+
 msgid "Garantie"
 msgstr "Garantía"
 
