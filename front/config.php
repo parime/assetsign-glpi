@@ -18,6 +18,7 @@
 use GlpiPlugin\Assetsign\Config;
 use GlpiPlugin\Assetsign\Notification\ChatWebhook;
 use GlpiPlugin\Assetsign\SampleNames;
+use GlpiPlugin\Assetsign\SetupWizard;
 
 Session::checkRight(Config::$rightname, READ);
 
@@ -140,6 +141,16 @@ if (isset($_POST['rename_samples'])) {
 $entities_id = (int) ($_GET['entities_id'] ?? Session::getActiveEntity());
 if (!Session::haveAccessToEntity($entities_id)) {
     throw new \Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException();
+}
+
+// Issue #512 : à la première visite d'un administrateur, l'assistant de configuration s'ouvre à la
+// place de la page tant qu'une étape reste à faire (une fois par session, jamais après « Passer
+// l'assistant » ou « Terminer »). wizard=1 : page ouverte depuis l'assistant, jamais redirigée.
+if (!isset($_GET['wizard'])
+    && Session::haveRight(Config::$rightname, UPDATE)
+    && SetupWizard::forPlugin($entities_id)->shouldOpenAutomatically($_SESSION)
+) {
+    Html::redirect(SetupWizard::rootDoc() . SetupWizard::PAGE . '?entities_id=' . $entities_id);
 }
 
 Html::header(Config::getTypeName(), $_SERVER['PHP_SELF'], 'config', \Plugin::class);

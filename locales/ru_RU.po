@@ -11486,3 +11486,200 @@ msgstr "Срок"
 
 msgid "Échéances"
 msgstr "Сроки"
+
+#, php-format
+msgid "%1$d étape(s) faite(s) sur %2$d"
+msgstr "Выполнено шагов: %1$d из %2$d"
+
+msgid "Activer les notifications et l'envoi d'e-mails de GLPI"
+msgstr "Включить уведомления и отправку писем GLPI"
+
+msgid "Administration > Profils > (profil) > AssetSign"
+msgstr "Администрирование > Профили > (профиль) > AssetSign"
+
+msgid "Ajouter la charte informatique"
+msgstr "Добавить ИТ-регламент"
+
+#, php-format
+msgid "Assistant de configuration : %1$d étape(s) à faire"
+msgstr "Мастер настройки: осталось шагов: %1$d"
+
+msgid "Assistant de configuration : rien d'indispensable à faire"
+msgstr "Мастер настройки: ничего обязательного не осталось"
+
+msgid "Assistant de configuration terminé"
+msgstr "Мастер настройки завершён"
+
+msgid "Assistant de configuration"
+msgstr "Мастер настройки"
+
+msgid "Assistant terminé"
+msgstr "Мастер завершён"
+
+msgid "Aucune étape à afficher avec votre profil."
+msgstr "Для вашего профиля нет шагов."
+
+msgid "Choisir ce qui déclenche une fiche"
+msgstr "Выбрать, что запускает форму"
+
+msgid "Choisir les types de matériel suivis"
+msgstr "Выбрать отслеживаемые типы оборудования"
+
+msgid "Choisir qui signe en plus de l'utilisateur"
+msgstr "Выбрать, кто подписывает помимо пользователя"
+
+msgid "Configuration > Notifications"
+msgstr "Настройки > Уведомления"
+
+msgid "Configuration > Plugins > AssetSign"
+msgstr "Настройки > Плагины > AssetSign"
+
+msgid "Donner les droits aux profils"
+msgstr "Выдать права профилям"
+
+msgid ""
+"Délégation de signature, contre-signature d'un responsable et signature du "
+"technicien. Facultatif : sans ces options, seul l'utilisateur qui reçoit ou "
+"rend le matériel signe."
+msgstr ""
+"Делегирование подписи, контрподпись руководителя и подпись техника. "
+"Необязательно: без этих параметров подписывает только пользователь, который "
+"получает или возвращает оборудование."
+
+msgid "Facultatif"
+msgstr "Необязательно"
+
+msgid "Fait"
+msgstr "Выполнено"
+
+msgid ""
+"Guide les premiers réglages d'AssetSign, une étape à la fois, pour qu'une "
+"première fiche puisse partir."
+msgstr ""
+"Пошагово проводит через первые настройки AssetSign, чтобы можно было "
+"отправить первую форму."
+
+msgid ""
+"L'assistant ne s'ouvrira plus seul ; un bouton de la page de configuration y "
+"ramène."
+msgstr ""
+"Мастер больше не будет открываться сам; кнопка на странице настроек вернёт к "
+"нему."
+
+msgid ""
+"La charte informatique peut être signée avec la fiche ou par campagne. "
+"Facultatif tant que la campagne de signature est désactivée ; à faire si "
+"elle est activée sans charte active."
+msgstr ""
+"ИТ-регламент можно подписать вместе с формой или в рамках кампании. "
+"Необязательно, пока кампания подписания выключена; нужно сделать, если она "
+"включена без активного регламента."
+
+msgid ""
+"Le lien de signature et les relances partent par les notifications de GLPI. "
+"Activez les notifications et le suivi par e-mail, réglez le serveur d'envoi "
+"(SMTP), puis envoyez un e-mail de test."
+msgstr ""
+"Ссылка на подпись и напоминания отправляются через уведомления GLPI. "
+"Включите уведомления и отслеживание по электронной почте, настройте сервер "
+"отправки (SMTP), затем отправьте тестовое письмо."
+
+msgid ""
+"Le modèle donne le texte de la fiche d'attribution et de la fiche de "
+"restitution. Des modèles sont livrés : relisez-les et adaptez-les à votre "
+"organisation avant le premier envoi."
+msgstr ""
+"Шаблон задаёт текст формы выдачи и формы возврата. Шаблоны поставляются: "
+"проверьте их и адаптируйте к вашей организации перед первой отправкой."
+
+msgid ""
+"Le nom de la société et le logo s'impriment en tête des fiches signées. "
+"Facultatif : sans eux, la fiche reste valable."
+msgstr ""
+"Название компании и логотип печатаются в шапке подписанных форм. "
+"Необязательно: без них форма остаётся действительной."
+
+msgid "Mettre le nom et le logo de l'organisation"
+msgstr "Указать название и логотип организации"
+
+msgid "Ne plus passer"
+msgstr "Не пропускать"
+
+msgid ""
+"Ouvrez chaque étape « À faire », faites le réglage, puis revenez ici. Passez "
+"ce qui ne vous concerne pas, puis terminez. L'assistant ne modifie aucun "
+"réglage lui-même."
+msgstr ""
+"Откройте каждый шаг «Нужно сделать», выполните настройку и вернитесь сюда. "
+"Пропустите то, что вас не касается, затем завершите. Мастер сам не меняет "
+"никаких настроек."
+
+msgid "Ouvrir l'assistant de configuration"
+msgstr "Открыть мастер настройки"
+
+msgid "Ouvrir le réglage"
+msgstr "Открыть настройку"
+
+msgid "Passer l'assistant"
+msgstr "Пропустить мастер"
+
+msgid "Passer"
+msgstr "Пропустить"
+
+msgid "Passée"
+msgstr "Пропущено"
+
+msgid ""
+"Plus rien d'indispensable à régler : une première fiche peut partir. Vous "
+"pouvez terminer l'assistant."
+msgstr ""
+"Обязательных настроек не осталось: можно отправить первую форму. Можно "
+"завершить мастер."
+
+msgid "Relire les modèles de fiche"
+msgstr "Проверить шаблоны форм"
+
+msgid "Retour aux réglages"
+msgstr "Назад к настройкам"
+
+msgid "Retour à l'assistant de configuration"
+msgstr "Назад к мастеру настройки"
+
+msgid "Rouvrir l'assistant"
+msgstr "Снова открыть мастер"
+
+msgid ""
+"Seuls les types de matériel cochés déclenchent une fiche à signer "
+"(ordinateurs, écrans, téléphones...). Sans choix enregistré, les "
+"ordinateurs, écrans, périphériques et téléphones sont suivis."
+msgstr ""
+"Форму на подпись запускают только отмеченные типы оборудования (компьютеры, "
+"мониторы, телефоны...). Без сохранённого выбора отслеживаются компьютеры, "
+"мониторы, периферия и телефоны."
+
+msgid "Terminer"
+msgstr "Завершить"
+
+msgid ""
+"Une fiche part quand un matériel est affecté à un utilisateur, quand il est "
+"rendu, ou quand son état change. Sans aucun déclencheur, aucune fiche ne "
+"part seule : il faut alors la créer à la main."
+msgstr ""
+"Форма отправляется, когда оборудование выдаётся пользователю, возвращается "
+"или меняет статус. Без триггеров ни одна форма не отправляется сама: её "
+"нужно создать вручную."
+
+msgid "À faire"
+msgstr "Нужно сделать"
+
+msgid ""
+"À l'installation, seuls les profils Admin et Technician reçoivent le droit "
+"de créer des fiches. Ouvrez l'onglet AssetSign de chaque profil qui remet du "
+"matériel."
+msgstr ""
+"При установке право создавать формы получают только профили Admin и "
+"Technician. Откройте вкладку AssetSign каждого профиля, который выдаёт "
+"оборудование."
+
+msgid "Action inconnue."
+msgstr "Неизвестное действие."

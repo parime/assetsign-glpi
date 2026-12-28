@@ -430,6 +430,9 @@ class Config extends Compat\Base\ConfigBase
            'logo_is_forced'  => $logoIsForced,
            // Issue #396 : encadre commun « Version du plugin » et son reglage global.
            'plugin_version'        => self::getPluginVersionStatus(),
+           // Issue #512 : avancement de l'assistant de configuration, et retour vers lui quand la page
+           // a été ouverte depuis une de ses étapes (wizard=1).
+           'setup_wizard'          => self::setupWizardSummary($entities_id),
            'version_check_enabled' => self::isVersionCheckEnabled(),
            // Issue #523 : intitulé de l'entrée du bandeau de l'interface simplifiée (réglage global).
            'helpdesk_menu'         => [
@@ -463,6 +466,21 @@ class Config extends Compat\Base\ConfigBase
            'retention_preview' => Retention::preview($entities_id),
            'retention_limits'  => ['min' => Retention::MIN_YEARS, 'max' => Retention::MAX_YEARS],
        ]);
+   }
+
+    /**
+     * Issue #512 : encadré de l'assistant de configuration, juste après l'encadré « Version du plugin ».
+     *
+     * @return array{progress: array{done: int, total: int, remaining: int}, finished: bool, from_wizard: bool, url: string}
+     */
+   public static function setupWizardSummary(int $entities_id): array {
+       $wizard = SetupWizard::forPlugin($entities_id);
+       return [
+           'progress'    => $wizard->progress(),
+           'finished'    => $wizard->isFinished(),
+           'from_wizard' => isset($_GET['wizard']),
+           'url'         => SetupWizard::rootDoc() . SetupWizard::PAGE . '?entities_id=' . $entities_id,
+       ];
    }
 
     /**

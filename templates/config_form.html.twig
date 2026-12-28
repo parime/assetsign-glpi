@@ -112,6 +112,31 @@
         <div class="tab-pane fade show active" id="tab-general" role="tabpanel">
           {# Issue #396 : encadré commun « Version du plugin » (parime/glpi-plugin-template#12). #}
           {% include '@assetsign/_plugin_version.html.twig' with {plugin_version: plugin_version} %}
+          {# Issue #512 : assistant de première configuration (composant commun), juste après l'encadré de
+             version, toujours accessible ; retour vers l'assistant quand la page a été ouverte depuis
+             une de ses étapes. #}
+          {% if setup_wizard is defined %}
+            <div class="d-flex align-items-center flex-wrap gap-2 border rounded p-2 mb-3" style="max-width: 900px;" id="assetsign-setup-wizard-summary">
+              <i class="ti ti-list-check text-primary fs-2"></i>
+              <span>
+                {% if setup_wizard.finished %}
+                  {% include '@assetsign/_badge.html.twig' with {kind: 'ok', label: __('Assistant de configuration terminé', 'assetsign')} %}
+                {% elseif setup_wizard.progress.remaining > 0 %}
+                  {% include '@assetsign/_badge.html.twig' with {kind: 'warning', label: __('Assistant de configuration : %1$d étape(s) à faire', 'assetsign')|format(setup_wizard.progress.remaining)} %}
+                {% else %}
+                  {% include '@assetsign/_badge.html.twig' with {kind: 'ok', label: __('Assistant de configuration : rien d\'indispensable à faire', 'assetsign')} %}
+                {% endif %}
+                <span class="text-muted ms-1">{{ __('%1$d étape(s) faite(s) sur %2$d', 'assetsign')|format(setup_wizard.progress.done, setup_wizard.progress.total) }}</span>
+              </span>
+              <a href="{{ setup_wizard.url }}" class="btn btn-sm {{ setup_wizard.from_wizard ? 'btn-primary' : 'btn-outline-primary' }} ms-auto">
+                {% if setup_wizard.from_wizard %}
+                  <i class="ti ti-arrow-left me-1"></i>{{ __('Retour à l\'assistant de configuration', 'assetsign') }}
+                {% else %}
+                  <i class="ti ti-arrow-right me-1"></i>{{ __('Ouvrir l\'assistant de configuration', 'assetsign') }}
+                {% endif %}
+              </a>
+            </div>
+          {% endif %}
           {# Réglage global (toutes les entités), comme les adresses internes : administrateurs de GLPI. #}
           <div class="mb-3">
             {% if http_can_edit_private %}
@@ -1390,10 +1415,25 @@
   });
 
   // Issue #517 : lien direct vers une rubrique (#tab-charters depuis la fiche d'une charte).
+  // Issue #512 : ou vers une page d'une rubrique (#tab-delegation depuis l'assistant de configuration).
   if (window.location.hash) {
-    var target = document.querySelector('[data-assetsign-config-group][data-assetsign-first-tab="' + window.location.hash.replace(/[^#\w-]/g, '') + '"]');
+    var wantedTab = window.location.hash.replace(/[^#\w-]/g, '');
+    var target = document.querySelector('[data-assetsign-config-group][data-assetsign-first-tab="' + wantedTab + '"]');
+    var wantedPage = null;
+    if (!target) {
+      document.querySelectorAll('template[data-assetsign-config-pages]').forEach(function (source) {
+        if (!target && source.content.querySelector('[data-bs-target="' + wantedTab + '"]')) {
+          target = document.querySelector('[data-assetsign-config-group="' + source.dataset.assetsignConfigPages + '"]');
+          wantedPage = wantedTab;
+        }
+      });
+    }
     if (target) {
       target.click();
+      var pageButton = wantedPage ? pagesBar.querySelector('[data-bs-target="' + wantedPage + '"]') : null;
+      if (pageButton) {
+        pageButton.click();
+      }
     }
   }
 

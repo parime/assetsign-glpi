@@ -10212,6 +10212,205 @@ msgstr "Fälligkeit"
 msgid "Échéances"
 msgstr "Fälligkeiten"
 
+#, php-format
+msgid "%1$d étape(s) faite(s) sur %2$d"
+msgstr "%1$d von %2$d Schritt(en) erledigt"
+
+msgid "Activer les notifications et l'envoi d'e-mails de GLPI"
+msgstr "GLPI-Benachrichtigungen und E-Mail-Versand aktivieren"
+
+msgid "Administration > Profils > (profil) > AssetSign"
+msgstr "Verwaltung > Profile > (Profil) > AssetSign"
+
+msgid "Ajouter la charte informatique"
+msgstr "IT-Richtlinie hinzufügen"
+
+#, php-format
+msgid "Assistant de configuration : %1$d étape(s) à faire"
+msgstr "Einrichtungsassistent: %1$d Schritt(e) offen"
+
+msgid "Assistant de configuration : rien d'indispensable à faire"
+msgstr "Einrichtungsassistent: nichts Wesentliches mehr zu tun"
+
+msgid "Assistant de configuration terminé"
+msgstr "Einrichtungsassistent abgeschlossen"
+
+msgid "Assistant de configuration"
+msgstr "Einrichtungsassistent"
+
+msgid "Assistant terminé"
+msgstr "Assistent abgeschlossen"
+
+msgid "Aucune étape à afficher avec votre profil."
+msgstr "Mit Ihrem Profil gibt es keinen Schritt anzuzeigen."
+
+msgid "Choisir ce qui déclenche une fiche"
+msgstr "Festlegen, was ein Formular auslöst"
+
+msgid "Choisir les types de matériel suivis"
+msgstr "Zu verfolgende Gerätetypen wählen"
+
+msgid "Choisir qui signe en plus de l'utilisateur"
+msgstr "Festlegen, wer außer dem Benutzer unterschreibt"
+
+msgid "Configuration > Notifications"
+msgstr "Einstellungen > Benachrichtigungen"
+
+msgid "Configuration > Plugins > AssetSign"
+msgstr "Einstellungen > Plugins > AssetSign"
+
+msgid "Donner les droits aux profils"
+msgstr "Profilen Rechte geben"
+
+msgid ""
+"Délégation de signature, contre-signature d'un responsable et signature du "
+"technicien. Facultatif : sans ces options, seul l'utilisateur qui reçoit ou "
+"rend le matériel signe."
+msgstr ""
+"Unterschriftsdelegation, Gegenzeichnung durch eine verantwortliche Person "
+"und Unterschrift des Technikers. Optional: Ohne diese Optionen unterschreibt "
+"nur der Benutzer, der die Ausstattung erhält oder zurückgibt."
+
+msgid "Facultatif"
+msgstr "Optional"
+
+msgid "Fait"
+msgstr "Erledigt"
+
+msgid ""
+"Guide les premiers réglages d'AssetSign, une étape à la fois, pour qu'une "
+"première fiche puisse partir."
+msgstr ""
+"Führt Schritt für Schritt durch die ersten Einstellungen von AssetSign, "
+"damit ein erstes Formular versendet werden kann."
+
+msgid ""
+"L'assistant ne s'ouvrira plus seul ; un bouton de la page de configuration y "
+"ramène."
+msgstr ""
+"Der Assistent öffnet sich nicht mehr von selbst; eine Schaltfläche auf der "
+"Konfigurationsseite führt zurück."
+
+msgid ""
+"La charte informatique peut être signée avec la fiche ou par campagne. "
+"Facultatif tant que la campagne de signature est désactivée ; à faire si "
+"elle est activée sans charte active."
+msgstr ""
+"Die IT-Richtlinie kann mit dem Formular oder per Kampagne unterschrieben "
+"werden. Optional, solange die Unterschriftskampagne deaktiviert ist; zu "
+"erledigen, wenn sie ohne aktive Richtlinie aktiviert ist."
+
+msgid ""
+"Le lien de signature et les relances partent par les notifications de GLPI. "
+"Activez les notifications et le suivi par e-mail, réglez le serveur d'envoi "
+"(SMTP), puis envoyez un e-mail de test."
+msgstr ""
+"Signaturlink und Erinnerungen werden über die GLPI-Benachrichtigungen "
+"versendet. Aktivieren Sie die Benachrichtigungen und die E-Mail-Verfolgung, "
+"richten Sie den Versandserver (SMTP) ein und senden Sie dann eine Test-E-"
+"Mail."
+
+msgid ""
+"Le modèle donne le texte de la fiche d'attribution et de la fiche de "
+"restitution. Des modèles sont livrés : relisez-les et adaptez-les à votre "
+"organisation avant le premier envoi."
+msgstr ""
+"Die Vorlage liefert den Text des Übergabe- und des Rückgabeformulars. "
+"Vorlagen werden mitgeliefert: Prüfen Sie sie und passen Sie sie vor dem "
+"ersten Versand an Ihre Organisation an."
+
+msgid ""
+"Le nom de la société et le logo s'impriment en tête des fiches signées. "
+"Facultatif : sans eux, la fiche reste valable."
+msgstr ""
+"Firmenname und Logo werden oben auf den unterschriebenen Formularen "
+"gedruckt. Optional: Ohne sie bleibt das Formular gültig."
+
+msgid "Mettre le nom et le logo de l'organisation"
+msgstr "Namen und Logo der Organisation hinterlegen"
+
+msgid "Ne plus passer"
+msgstr "Nicht mehr überspringen"
+
+msgid ""
+"Ouvrez chaque étape « À faire », faites le réglage, puis revenez ici. Passez "
+"ce qui ne vous concerne pas, puis terminez. L'assistant ne modifie aucun "
+"réglage lui-même."
+msgstr ""
+"Öffnen Sie jeden Schritt „Zu erledigen“, nehmen Sie die Einstellung vor und "
+"kehren Sie hierher zurück. Überspringen Sie, was Sie nicht betrifft, und "
+"schließen Sie dann ab. Der Assistent ändert selbst keine Einstellung."
+
+msgid "Ouvrir l'assistant de configuration"
+msgstr "Einrichtungsassistent öffnen"
+
+msgid "Ouvrir le réglage"
+msgstr "Einstellung öffnen"
+
+msgid "Passer l'assistant"
+msgstr "Assistenten überspringen"
+
+msgid "Passer"
+msgstr "Überspringen"
+
+msgid "Passée"
+msgstr "Übersprungen"
+
+msgid ""
+"Plus rien d'indispensable à régler : une première fiche peut partir. Vous "
+"pouvez terminer l'assistant."
+msgstr ""
+"Nichts Wesentliches mehr einzustellen: Ein erstes Formular kann versendet "
+"werden. Sie können den Assistenten abschließen."
+
+msgid "Relire les modèles de fiche"
+msgstr "Formularvorlagen prüfen"
+
+msgid "Retour aux réglages"
+msgstr "Zurück zu den Einstellungen"
+
+msgid "Retour à l'assistant de configuration"
+msgstr "Zurück zum Einrichtungsassistenten"
+
+msgid "Rouvrir l'assistant"
+msgstr "Assistenten erneut öffnen"
+
+msgid ""
+"Seuls les types de matériel cochés déclenchent une fiche à signer "
+"(ordinateurs, écrans, téléphones...). Sans choix enregistré, les "
+"ordinateurs, écrans, périphériques et téléphones sont suivis."
+msgstr ""
+"Nur die angekreuzten Gerätetypen lösen ein zu unterschreibendes Formular aus "
+"(Computer, Monitore, Telefone...). Ohne gespeicherte Auswahl werden "
+"Computer, Monitore, Peripheriegeräte und Telefone verfolgt."
+
+msgid "Terminer"
+msgstr "Abschließen"
+
+msgid ""
+"Une fiche part quand un matériel est affecté à un utilisateur, quand il est "
+"rendu, ou quand son état change. Sans aucun déclencheur, aucune fiche ne "
+"part seule : il faut alors la créer à la main."
+msgstr ""
+"Ein Formular wird versendet, wenn ein Gerät einem Benutzer zugewiesen, "
+"zurückgegeben wird oder sich sein Status ändert. Ohne Auslöser wird kein "
+"Formular von selbst versendet: Es muss dann von Hand erstellt werden."
+
+msgid "À faire"
+msgstr "Zu erledigen"
+
+msgid ""
+"À l'installation, seuls les profils Admin et Technician reçoivent le droit "
+"de créer des fiches. Ouvrez l'onglet AssetSign de chaque profil qui remet du "
+"matériel."
+msgstr ""
+"Bei der Installation erhalten nur die Profile Admin und Technician das "
+"Recht, Formulare zu erstellen. Öffnen Sie den Reiter AssetSign jedes "
+"Profils, das Ausstattung übergibt."
+
+msgid "Action inconnue."
+msgstr "Unbekannte Aktion."
+
 #~ msgid "Configuration assetsign & signature"
 #~ msgstr "Konfiguration Übergabe & Unterschrift"
 

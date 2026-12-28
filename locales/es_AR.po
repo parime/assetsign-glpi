@@ -10088,6 +10088,204 @@ msgstr "Vencimiento"
 msgid "Échéances"
 msgstr "Vencimientos"
 
+#, php-format
+msgid "%1$d étape(s) faite(s) sur %2$d"
+msgstr "%1$d de %2$d paso(s) realizado(s)"
+
+msgid "Activer les notifications et l'envoi d'e-mails de GLPI"
+msgstr "Activar las notificaciones y el envío de correos de GLPI"
+
+msgid "Administration > Profils > (profil) > AssetSign"
+msgstr "Administración > Perfiles > (perfil) > AssetSign"
+
+msgid "Ajouter la charte informatique"
+msgstr "Añadir la carta informática"
+
+#, php-format
+msgid "Assistant de configuration : %1$d étape(s) à faire"
+msgstr "Asistente de configuración: %1$d paso(s) pendiente(s)"
+
+msgid "Assistant de configuration : rien d'indispensable à faire"
+msgstr "Asistente de configuración: nada imprescindible pendiente"
+
+msgid "Assistant de configuration terminé"
+msgstr "Asistente de configuración terminado"
+
+msgid "Assistant de configuration"
+msgstr "Asistente de configuración"
+
+msgid "Assistant terminé"
+msgstr "Asistente terminado"
+
+msgid "Aucune étape à afficher avec votre profil."
+msgstr "No hay ningún paso que mostrar con su perfil."
+
+msgid "Choisir ce qui déclenche une fiche"
+msgstr "Elegir qué genera una ficha"
+
+msgid "Choisir les types de matériel suivis"
+msgstr "Elegir los tipos de equipo seguidos"
+
+msgid "Choisir qui signe en plus de l'utilisateur"
+msgstr "Elegir quién firma además del usuario"
+
+msgid "Configuration > Notifications"
+msgstr "Configuración > Notificaciones"
+
+msgid "Configuration > Plugins > AssetSign"
+msgstr "Configuración > Plugins > AssetSign"
+
+msgid "Donner les droits aux profils"
+msgstr "Dar los derechos a los perfiles"
+
+msgid ""
+"Délégation de signature, contre-signature d'un responsable et signature du "
+"technicien. Facultatif : sans ces options, seul l'utilisateur qui reçoit ou "
+"rend le matériel signe."
+msgstr ""
+"Delegación de firma, contrafirma de un responsable y firma del técnico. "
+"Opcional: sin estas opciones, solo firma el usuario que recibe o devuelve el "
+"equipo."
+
+msgid "Facultatif"
+msgstr "Opcional"
+
+msgid "Fait"
+msgstr "Hecho"
+
+msgid ""
+"Guide les premiers réglages d'AssetSign, une étape à la fois, pour qu'une "
+"première fiche puisse partir."
+msgstr ""
+"Guía los primeros ajustes de AssetSign, paso a paso, para que pueda enviarse "
+"una primera ficha."
+
+msgid ""
+"L'assistant ne s'ouvrira plus seul ; un bouton de la page de configuration y "
+"ramène."
+msgstr ""
+"El asistente ya no se abrirá solo; un botón de la página de configuración "
+"permite volver a él."
+
+msgid ""
+"La charte informatique peut être signée avec la fiche ou par campagne. "
+"Facultatif tant que la campagne de signature est désactivée ; à faire si "
+"elle est activée sans charte active."
+msgstr ""
+"La carta informática puede firmarse con la ficha o por campaña. Opcional "
+"mientras la campaña de firma esté desactivada; pendiente si está activada "
+"sin carta activa."
+
+msgid ""
+"Le lien de signature et les relances partent par les notifications de GLPI. "
+"Activez les notifications et le suivi par e-mail, réglez le serveur d'envoi "
+"(SMTP), puis envoyez un e-mail de test."
+msgstr ""
+"El enlace de firma y los recordatorios se envían mediante las notificaciones "
+"de GLPI. Active las notificaciones y el seguimiento por correo, configure el "
+"servidor de envío (SMTP) y luego envíe un correo de prueba."
+
+msgid ""
+"Le modèle donne le texte de la fiche d'attribution et de la fiche de "
+"restitution. Des modèles sont livrés : relisez-les et adaptez-les à votre "
+"organisation avant le premier envoi."
+msgstr ""
+"La plantilla da el texto de la ficha de asignación y de la ficha de "
+"devolución. Se incluyen plantillas: revíselas y adáptelas a su organización "
+"antes del primer envío."
+
+msgid ""
+"Le nom de la société et le logo s'impriment en tête des fiches signées. "
+"Facultatif : sans eux, la fiche reste valable."
+msgstr ""
+"El nombre de la empresa y el logotipo se imprimen en la cabecera de las "
+"fichas firmadas. Opcional: sin ellos, la ficha sigue siendo válida."
+
+msgid "Mettre le nom et le logo de l'organisation"
+msgstr "Poner el nombre y el logotipo de la organización"
+
+msgid "Ne plus passer"
+msgstr "No omitir"
+
+msgid ""
+"Ouvrez chaque étape « À faire », faites le réglage, puis revenez ici. Passez "
+"ce qui ne vous concerne pas, puis terminez. L'assistant ne modifie aucun "
+"réglage lui-même."
+msgstr ""
+"Abra cada paso «Pendiente», haga el ajuste y vuelva aquí. Omita lo que no le "
+"concierne y luego termine. El asistente no modifica ningún ajuste por sí "
+"mismo."
+
+msgid "Ouvrir l'assistant de configuration"
+msgstr "Abrir el asistente de configuración"
+
+msgid "Ouvrir le réglage"
+msgstr "Abrir el ajuste"
+
+msgid "Passer l'assistant"
+msgstr "Omitir el asistente"
+
+msgid "Passer"
+msgstr "Omitir"
+
+msgid "Passée"
+msgstr "Omitido"
+
+msgid ""
+"Plus rien d'indispensable à régler : une première fiche peut partir. Vous "
+"pouvez terminer l'assistant."
+msgstr ""
+"No queda nada imprescindible por ajustar: puede enviarse una primera ficha. "
+"Puede terminar el asistente."
+
+msgid "Relire les modèles de fiche"
+msgstr "Revisar las plantillas de ficha"
+
+msgid "Retour aux réglages"
+msgstr "Volver a los ajustes"
+
+msgid "Retour à l'assistant de configuration"
+msgstr "Volver al asistente de configuración"
+
+msgid "Rouvrir l'assistant"
+msgstr "Volver a abrir el asistente"
+
+msgid ""
+"Seuls les types de matériel cochés déclenchent une fiche à signer "
+"(ordinateurs, écrans, téléphones...). Sans choix enregistré, les "
+"ordinateurs, écrans, périphériques et téléphones sont suivis."
+msgstr ""
+"Solo los tipos de equipo marcados generan una ficha que firmar (ordenadores, "
+"monitores, teléfonos...). Sin elección guardada, se siguen los ordenadores, "
+"monitores, periféricos y teléfonos."
+
+msgid "Terminer"
+msgstr "Terminar"
+
+msgid ""
+"Une fiche part quand un matériel est affecté à un utilisateur, quand il est "
+"rendu, ou quand son état change. Sans aucun déclencheur, aucune fiche ne "
+"part seule : il faut alors la créer à la main."
+msgstr ""
+"Se envía una ficha cuando un equipo se asigna a un usuario, cuando se "
+"devuelve o cuando cambia su estado. Sin ningún desencadenante, ninguna ficha "
+"se envía sola: hay que crearla a mano."
+
+msgid "À faire"
+msgstr "Pendiente"
+
+msgid ""
+"À l'installation, seuls les profils Admin et Technician reçoivent le droit "
+"de créer des fiches. Ouvrez l'onglet AssetSign de chaque profil qui remet du "
+"matériel."
+msgstr ""
+"En la instalación, solo los perfiles Admin y Technician reciben el derecho "
+"de crear fichas. Abra la pestaña AssetSign de cada perfil que entrega "
+"equipos."
+
+msgid "Action inconnue."
+msgstr "Acción desconocida."
+
 #~ msgid "Configuration assetsign & signature"
 #~ msgstr "Configuración de entrega y firma"
 
