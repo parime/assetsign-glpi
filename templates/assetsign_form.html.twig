@@ -27,6 +27,15 @@
       <p class="text-muted mb-2"><i class="ti ti-hash me-1"></i>{{ __('Référence : %s', 'assetsign')|format(item.fields.reference) }}</p>
     {% endif %}
 
+    {# Issue #510 : fiche anonymisée au terme de la durée de conservation. #}
+    {% set anonymized_on = item.fields.id|default(0) > 0 ? call('GlpiPlugin\\Assetsign\\Retention::getAnonymizationDate', [item.fields.id]) : null %}
+    {% if anonymized_on %}
+      <div class="alert alert-secondary d-flex align-items-center" role="status">
+        <i class="ti ti-user-off me-2 fs-2" aria-hidden="true"></i>
+        <div>{{ __('Fiche anonymisée le %s, au terme de la durée de conservation : le bénéficiaire, les traces de signature et les commentaires ont été effacés.', 'assetsign')|format(anonymized_on|formatted_date) }}</div>
+      </div>
+    {% endif %}
+
     {# Issue #282 : bandeau récapitulatif du matériel (seulement s'il est lisible par l'utilisateur). #}
     {% if item_summary|default(null) %}
       <div class="card mb-3" style="border-left: 4px solid var(--tblr-primary);">
