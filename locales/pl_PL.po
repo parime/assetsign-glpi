@@ -9821,3 +9821,87 @@ msgstr "Zastąp ten sprzęt innym (jedna podpisana karta)"
 
 msgid "Remplacer"
 msgstr "Wymień"
+
+msgid "%1$d réponse(s) attendue(s) sur %2$d"
+msgstr "Oczekiwane odpowiedzi: %1$d z %2$d"
+
+msgid "%d matériel(s) à récupérer, aucun départ préparé"
+msgstr "Sprzęt do odzyskania: %d, nie przygotowano odejścia"
+
+msgid "Apparaissent ici : les retours de prêt prévus, les liens de signature qui expirent, les dates limites des campagnes d'attestation ouvertes, les départs, les fins de compte d'une personne qui détient encore du matériel et les fins de garantie renseignées dans la gestion financière du matériel."
+msgstr "Pojawiają się tutaj: planowane zwroty wypożyczeń, wygasające linki do podpisu, terminy otwartych kampanii potwierdzeń, odejścia, daty końca kont osób, które nadal mają sprzęt, oraz daty końca gwarancji wpisane w informacjach finansowych sprzętu."
+
+msgid "Aucune échéance ce mois-ci"
+msgstr "Brak terminów w tym miesiącu"
+
+msgid "Aucune échéance ne correspond aux filtres"
+msgstr "Żaden termin nie pasuje do filtrów"
+
+msgid "Aujourd'hui"
+msgstr "Dzisiaj"
+
+msgid "Changer de mois"
+msgstr "Zmień miesiąc"
+
+msgid "Dossier de départ n° %d, restitution à signer"
+msgstr "Teczka odejścia nr %d, zwrot do podpisania"
+
+msgid "Détail des échéances du mois"
+msgstr "Szczegóły terminów miesiąca"
+
+msgid "Feuille n° %d en attente de signature"
+msgstr "Karta nr %d oczekuje na podpis"
+
+msgid "Filtrer"
+msgstr "Filtruj"
+
+msgid "Fin de campagne d'attestation"
+msgstr "Koniec kampanii potwierdzeń"
+
+msgid "Fin de compte, matériel à récupérer"
+msgstr "Koniec konta, sprzęt do odzyskania"
+
+msgid "Le mois compte d'autres échéances : élargissez les filtres pour les voir."
+msgstr "Miesiąc ma inne terminy: poszerz filtry, aby je zobaczyć."
+
+msgid "Les échéances du mois au même endroit : retours de prêt, liens de signature qui expirent, fins de campagne d'attestation, départs, fins de compte avec du matériel à récupérer et fins de garantie."
+msgstr "Terminy miesiąca w jednym miejscu: zwroty wypożyczeń, wygasające linki do podpisu, końce kampanii potwierdzeń, odejścia, końce kont ze sprzętem do odzyskania i końce gwarancji."
+
+msgid "Lien de signature qui expire"
+msgstr "Wygasający link do podpisu"
+
+msgid "Mois en cours"
+msgstr "Bieżący miesiąc"
+
+msgid "Mois précédent"
+msgstr "Poprzedni miesiąc"
+
+msgid "Mois suivant"
+msgstr "Następny miesiąc"
+
+msgid "Parcourez les mois, filtrez par entité, par technicien ou par type, puis ouvrez chaque fiche pour agir. Rien n'est modifié depuis cette page."
+msgstr "Przeglądaj miesiące, filtruj według jednostki, technika lub typu, a następnie otwórz każdą kartę, aby działać. Na tej stronie nic nie jest zmieniane."
+
+msgid "Retour de prêt"
+msgstr "Zwrot wypożyczenia"
+
+msgid "Réinitialiser"
+msgstr "Resetuj"
+
+msgid "Tous les techniciens"
+msgstr "Wszyscy technicy"
+
+msgid "Toutes mes entités"
+msgstr "Wszystkie moje jednostki"
+
+msgid "Types d'échéance (aucun coché : tous)"
+msgstr "Typy terminów (nic nie zaznaczono: wszystkie)"
+
+msgid "et %d autre(s), voir la liste"
+msgstr "i %d więcej, zobacz listę"
+
+msgid "Échéance"
+msgstr "Termin"
+
+msgid "Échéances"
+msgstr "Terminy"

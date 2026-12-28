@@ -9722,3 +9722,87 @@ msgstr "+ %s of private tasks, if you include them"
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Maintenance checklist items"
+
+msgid "%1$d réponse(s) attendue(s) sur %2$d"
+msgstr "%1$d response(s) awaited out of %2$d"
+
+msgid "%d matériel(s) à récupérer, aucun départ préparé"
+msgstr "%d item(s) to recover, no departure prepared"
+
+msgid "Apparaissent ici : les retours de prêt prévus, les liens de signature qui expirent, les dates limites des campagnes d'attestation ouvertes, les départs, les fins de compte d'une personne qui détient encore du matériel et les fins de garantie renseignées dans la gestion financière du matériel."
+msgstr "Shown here: planned loan returns, expiring signature links, deadlines of open attestation campaigns, departures, account end dates of people who still hold equipment, and warranty end dates entered in the equipment's financial information."
+
+msgid "Aucune échéance ce mois-ci"
+msgstr "No deadline this month"
+
+msgid "Aucune échéance ne correspond aux filtres"
+msgstr "No deadline matches the filters"
+
+msgid "Aujourd'hui"
+msgstr "Today"
+
+msgid "Changer de mois"
+msgstr "Change month"
+
+msgid "Dossier de départ n° %d, restitution à signer"
+msgstr "Departure file no. %d, return to be signed"
+
+msgid "Détail des échéances du mois"
+msgstr "Details of the month's deadlines"
+
+msgid "Feuille n° %d en attente de signature"
+msgstr "Form no. %d awaiting signature"
+
+msgid "Filtrer"
+msgstr "Filter"
+
+msgid "Fin de campagne d'attestation"
+msgstr "Attestation campaign end"
+
+msgid "Fin de compte, matériel à récupérer"
+msgstr "Account end, equipment to recover"
+
+msgid "Le mois compte d'autres échéances : élargissez les filtres pour les voir."
+msgstr "The month has other deadlines: widen the filters to see them."
+
+msgid "Les échéances du mois au même endroit : retours de prêt, liens de signature qui expirent, fins de campagne d'attestation, départs, fins de compte avec du matériel à récupérer et fins de garantie."
+msgstr "The month's deadlines in one place: loan returns, expiring signature links, attestation campaign ends, departures, account ends with equipment to recover, and warranty ends."
+
+msgid "Lien de signature qui expire"
+msgstr "Expiring signature link"
+
+msgid "Mois en cours"
+msgstr "Current month"
+
+msgid "Mois précédent"
+msgstr "Previous month"
+
+msgid "Mois suivant"
+msgstr "Next month"
+
+msgid "Parcourez les mois, filtrez par entité, par technicien ou par type, puis ouvrez chaque fiche pour agir. Rien n'est modifié depuis cette page."
+msgstr "Browse the months, filter by entity, technician or type, then open each record to act. Nothing is changed from this page."
+
+msgid "Retour de prêt"
+msgstr "Loan return"
+
+msgid "Réinitialiser"
+msgstr "Reset"
+
+msgid "Tous les techniciens"
+msgstr "All technicians"
+
+msgid "Toutes mes entités"
+msgstr "All my entities"
+
+msgid "Types d'échéance (aucun coché : tous)"
+msgstr "Deadline types (none ticked: all)"
+
+msgid "et %d autre(s), voir la liste"
+msgstr "and %d more, see the list"
+
+msgid "Échéance"
+msgstr "Deadline"
+
+msgid "Échéances"
+msgstr "Deadlines"

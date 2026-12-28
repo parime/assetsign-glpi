@@ -24,7 +24,8 @@ use Glpi\Application\View\TemplateRenderer;
  *
  * Quatre rubriques, chacune avec ses pages : Attributions (attributions, mouvements, départs,
  * campagnes d'attestation), Attestations d'effacement, Fiches de maintenance (droit propre,
- * Profile::RIGHT_MAINTENANCE) et Pilotage du parc (tableau de bord RSE, renouvellement). Chaque
+ * Profile::RIGHT_MAINTENANCE) et Pilotage du parc (tableau de bord RSE, renouvellement, contrôle
+ * d'intégrité, inventaire physique, échéances). Chaque
  * page déclare elle-même son entrée et son droit (getMenuContent()) : une page, et une rubrique
  * sans page visible, n'apparaissent pas pour qui n'a pas le droit.
  */
@@ -55,7 +56,8 @@ final class MenuSection
            'fleet' => [
                'label' => __('Pilotage du parc', 'assetsign'),
                'icon'  => 'ti ti-chart-pie',
-               'pages' => [CsrDashboard::class, Renewal::class, IntegrityCheck::class, PhysicalInventory::class],
+               // Issue #374 : calendrier des échéances, lu avec le pilotage du parc.
+               'pages' => [CsrDashboard::class, Renewal::class, IntegrityCheck::class, PhysicalInventory::class, Deadline::class],
            ],
        ];
    }
@@ -128,6 +130,11 @@ final class MenuSection
                'page'     => 'physicalinventory',
                'purpose'  => __('L\'inventaire physique, salle par salle : on scanne les étiquettes QR du matériel présent (ou on saisit son numéro de série) et le plugin le compare à ce que GLPI attend dans ce lieu.', 'assetsign'),
                'expected' => __('Créez une campagne pour un lieu, scannez chaque matériel avec la caméra du téléphone ou de la tablette, puis lisez le rapport : trouvé, absent, à un autre emplacement, en trop. Rien n\'est modifié dans le parc : corrigez vous-même les écarts. L\'export CSV sert de preuve d\'inventaire.', 'assetsign'),
+           ],
+           Deadline::class => [
+               'page'     => 'deadlines',
+               'purpose'  => __('Les échéances du mois au même endroit : retours de prêt, liens de signature qui expirent, fins de campagne d\'attestation, départs, fins de compte avec du matériel à récupérer et fins de garantie.', 'assetsign'),
+               'expected' => __('Parcourez les mois, filtrez par entité, par technicien ou par type, puis ouvrez chaque fiche pour agir. Rien n\'est modifié depuis cette page.', 'assetsign'),
            ],
        ];
    }

@@ -9967,3 +9967,87 @@ msgstr "+ %s private Aufgaben, wenn Sie sie einbeziehen"
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Wartungsprüfpunkte"
+
+msgid "%1$d réponse(s) attendue(s) sur %2$d"
+msgstr "%1$d Antwort(en) von %2$d ausstehend"
+
+msgid "%d matériel(s) à récupérer, aucun départ préparé"
+msgstr "%d Gerät(e) zurückzuholen, kein Austritt vorbereitet"
+
+msgid "Apparaissent ici : les retours de prêt prévus, les liens de signature qui expirent, les dates limites des campagnes d'attestation ouvertes, les départs, les fins de compte d'une personne qui détient encore du matériel et les fins de garantie renseignées dans la gestion financière du matériel."
+msgstr "Hier erscheinen: geplante Rückgaben von Leihgeräten, ablaufende Unterschriftslinks, Fristen offener Bestätigungskampagnen, Austritte, Kontoenddaten von Personen, die noch Geräte besitzen, und die in den Finanzinformationen der Geräte erfassten Garantieenden."
+
+msgid "Aucune échéance ce mois-ci"
+msgstr "Keine Fälligkeit in diesem Monat"
+
+msgid "Aucune échéance ne correspond aux filtres"
+msgstr "Keine Fälligkeit entspricht den Filtern"
+
+msgid "Aujourd'hui"
+msgstr "Heute"
+
+msgid "Changer de mois"
+msgstr "Monat wechseln"
+
+msgid "Dossier de départ n° %d, restitution à signer"
+msgstr "Austrittsvorgang Nr. %d, Rückgabe zu unterschreiben"
+
+msgid "Détail des échéances du mois"
+msgstr "Einzelheiten der Fälligkeiten des Monats"
+
+msgid "Feuille n° %d en attente de signature"
+msgstr "Formular Nr. %d wartet auf Unterschrift"
+
+msgid "Filtrer"
+msgstr "Filtern"
+
+msgid "Fin de campagne d'attestation"
+msgstr "Ende der Bestätigungskampagne"
+
+msgid "Fin de compte, matériel à récupérer"
+msgstr "Kontoende, Geräte zurückzuholen"
+
+msgid "Le mois compte d'autres échéances : élargissez les filtres pour les voir."
+msgstr "Der Monat hat weitere Fälligkeiten: Erweitern Sie die Filter, um sie zu sehen."
+
+msgid "Les échéances du mois au même endroit : retours de prêt, liens de signature qui expirent, fins de campagne d'attestation, départs, fins de compte avec du matériel à récupérer et fins de garantie."
+msgstr "Die Fälligkeiten des Monats an einem Ort: Rückgaben von Leihgeräten, ablaufende Unterschriftslinks, Enden von Bestätigungskampagnen, Austritte, Kontoenden mit zurückzuholenden Geräten und Garantieenden."
+
+msgid "Lien de signature qui expire"
+msgstr "Ablaufender Unterschriftslink"
+
+msgid "Mois en cours"
+msgstr "Aktueller Monat"
+
+msgid "Mois précédent"
+msgstr "Vorheriger Monat"
+
+msgid "Mois suivant"
+msgstr "Nächster Monat"
+
+msgid "Parcourez les mois, filtrez par entité, par technicien ou par type, puis ouvrez chaque fiche pour agir. Rien n'est modifié depuis cette page."
+msgstr "Blättern Sie durch die Monate, filtern Sie nach Entität, Techniker oder Typ und öffnen Sie dann jeden Datensatz, um zu handeln. Auf dieser Seite wird nichts geändert."
+
+msgid "Retour de prêt"
+msgstr "Rückgabe eines Leihgeräts"
+
+msgid "Réinitialiser"
+msgstr "Zurücksetzen"
+
+msgid "Tous les techniciens"
+msgstr "Alle Techniker"
+
+msgid "Toutes mes entités"
+msgstr "Alle meine Entitäten"
+
+msgid "Types d'échéance (aucun coché : tous)"
+msgstr "Fälligkeitsarten (keine angekreuzt: alle)"
+
+msgid "et %d autre(s), voir la liste"
+msgstr "und %d weitere, siehe Liste"
+
+msgid "Échéance"
+msgstr "Fälligkeit"
+
+msgid "Échéances"
+msgstr "Fälligkeiten"

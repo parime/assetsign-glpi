@@ -89,6 +89,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   fiche) ou l'annuler, les deux actions étant tracées dans l'historique GLPI. Les fiches qui
   attendent un technicien apparaissent dans son bandeau et sa page « Mes documents à signer ». Une fiche sans
   technicien renseigné reste à une seule signature. Réglages désactivés : rien ne change.
+- **Calendrier des échéances** (#374). Nouvel onglet « Échéances » de Parc > AssetSign > Pilotage
+  du parc : une vue du mois qui regroupe les retours de prêt prévus, les liens de signature qui
+  expirent, les dates limites des campagnes d'attestation ouvertes, les départs, les fins de compte
+  d'une personne qui détient encore du matériel sans départ préparé et les fins de garantie du
+  matériel géré. Pastilles de couleur par type dans la grille, liste détaillée avec un lien vers
+  chaque fiche, mention « En retard » pour ce qui reste à faire, filtres par entité, technicien et
+  type conservés d'un mois à l'autre. Les échéances d'un technicien apparaissent aussi dans le
+  planning de GLPI (Assistance > Planning, filtre « Échéances », journées entières non modifiables,
+  export iCal compris), sans occuper sa journée dans la recherche de disponibilités. Lecture seule,
+  sans réglage ; chaque technicien ne voit que ses entités. Les calculs existants sont réutilisés (prêts en cours, matériel à récupérer) et la
+  fin de garantie n'est plus calculée qu'à un seul endroit, partagé avec le passeport du matériel.
 
 ### Changed
 
