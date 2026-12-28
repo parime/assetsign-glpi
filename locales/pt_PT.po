@@ -8962,6 +8962,406 @@ msgstr ""
 "Material a recuperar e seus cartões do painel: uma conta cuja data de "
 "término cai neste prazo é sinalizada como «Término próximo». De 1 a 365 dias."
 
+msgid "Signatures supplémentaires"
+msgstr "Assinaturas adicionais"
+
+msgid ""
+"Le technicien de la fiche signe à son tour, depuis la fiche, une fois les "
+"autres signatures recueillies (sans lien ni e-mail). La fiche n'est signée "
+"qu'après sa signature ; le PDF porte alors chaque signature avec sa preuve."
+msgstr ""
+"O técnico da ficha assina em seguida, pela própria ficha, depois que as "
+"demais assinaturas forem coletadas (sem link nem e-mail). A ficha só fica "
+"assinada após a assinatura dele; o PDF passa a conter cada assinatura com a "
+"respectiva prova."
+
+msgid "Faire signer le technicien sur les fiches d'attribution"
+msgstr "Fazer o técnico assinar as fichas de entrega"
+
+msgid "Faire signer le technicien sur les fiches de restitution"
+msgstr "Fazer o técnico assinar as fichas de devolução"
+
+msgid ""
+"S'applique aux fiches envoyées après l'activation. Les fiches d'un dossier "
+"de départ, signées depuis le dossier, ne sont pas concernées."
+msgstr ""
+"Aplica-se às fichas enviadas após a ativação. As fichas de um processo de "
+"desligamento, assinadas pelo processo, não são afetadas."
+
+msgid "Télécharger (signé, technicien compris)"
+msgstr "Baixar (assinado, técnico incluído)"
+
+msgid "Signé par le technicien"
+msgstr "Assinado pelo técnico"
+
+msgid "En attente de la signature du technicien"
+msgstr "Aguardando a assinatura do técnico"
+
+msgid "Le technicien signera la fiche après le bénéficiaire :"
+msgstr "O técnico assinará a ficha depois do beneficiário:"
+
+msgid "Vérifiez le PDF signé par le bénéficiaire, puis signez ci-dessous."
+msgstr "Confira o PDF assinado pelo beneficiário e assine abaixo."
+
+msgid "Merci de signer avant de valider."
+msgstr "Assine antes de confirmar."
+
+msgid "Signer la fiche"
+msgstr "Assinar a ficha"
+
+#, php-format
+msgid "Signé électroniquement par le technicien le %1$s à %2$s"
+msgstr "Assinado eletronicamente pelo técnico em %1$s às %2$s"
+
+#, php-format
+msgid "Technicien : %s"
+msgstr "Técnico: %s"
+
+msgid "Preuves de signature"
+msgstr "Provas de assinatura"
+
+msgid "Rôle"
+msgstr "Função"
+
+msgid "Empreinte du document signé (SHA-256)"
+msgstr "Impressão digital do documento assinado (SHA-256)"
+
+msgid ""
+"Ce document : empreinte enregistrée dans GLPI avec la preuve de signature"
+msgstr ""
+"Este documento: impressão digital registrada no GLPI com a prova de "
+"assinatura"
+
+msgid "Fiche signée par le technicien."
+msgstr "Ficha assinada pelo técnico."
+
+msgid "Signé par le bénéficiaire, en attente du technicien"
+msgstr "Assinado pelo beneficiário, aguardando o técnico"
+
+msgid ""
+"Seul le technicien de la fiche peut la signer, une fois les autres "
+"signatures recueillies."
+msgstr ""
+"Somente o técnico da ficha pode assiná-la, depois que as demais assinaturas "
+"forem coletadas."
+
+msgid "Vous ne pouvez pas modifier cette fiche."
+msgstr "Você não pode modificar esta ficha."
+
+msgid "Choisissez un compte actif."
+msgstr "Escolha uma conta ativa."
+
+msgid ""
+"Choisissez un autre technicien que le technicien actuel et le bénéficiaire."
+msgstr "Escolha um técnico diferente do técnico atual e do beneficiário."
+
+msgid "Ce compte n'a pas accès à l'entité de la fiche."
+msgstr "Esta conta não tem acesso à entidade da ficha."
+
+#, php-format
+msgid "Signature du technicien réattribuée : %1$s remplace %2$s"
+msgstr "Assinatura do técnico reatribuída: %1$s substitui %2$s"
+
+msgid "Fiche annulée alors qu'elle attendait la signature du technicien"
+msgstr "Ficha cancelada enquanto aguardava a assinatura do técnico"
+
+msgid "Technicien de la fiche réattribué."
+msgstr "Técnico da ficha reatribuído."
+
+msgid "Fiche annulée."
+msgstr "Ficha cancelada."
+
+msgid "Technicien indisponible"
+msgstr "Técnico indisponível"
+
+msgid "Réattribuer à"
+msgstr "Reatribuir a"
+
+msgid "Réattribuer"
+msgstr "Reatribuir"
+
+msgid ""
+"Annuler cette fiche ? Les signatures déjà recueillies restent dans "
+"l'historique."
+msgstr ""
+"Cancelar esta ficha? As assinaturas já coletadas permanecem no histórico."
+
+msgid "Annuler la fiche"
+msgstr "Cancelar a ficha"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Le RGPD demande une durée de conservation définie pour les données "
+"personnelles. Passé le délai choisi, une fiche terminée perd l'identité de "
+"son bénéficiaire et les traces de sa signature, mais garde ce qui sert au "
+"suivi du parc. Fixez ce délai avec votre délégué à la protection des données."
+msgstr ""
+"O RGPD exige um prazo de conservação definido para os dados pessoais. "
+"Passado o prazo escolhido, uma ficha concluída perde a identidade do "
+"beneficiário e os vestígios da assinatura, mas mantém o que serve ao "
+"acompanhamento do parque. Defina este prazo com o seu encarregado da "
+"proteção de dados."
+
+#: templates/_retention_settings.html.twig
+msgid "Anonymisation des fiches terminées"
+msgstr "Anonimização das fichas concluídas"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Commencez par la simulation : la tâche automatique compte chaque jour les "
+"fiches qui seraient anonymisées, sans rien modifier. Passez en mode actif "
+"une fois le résultat vérifié."
+msgstr ""
+"Comece pela simulação: a ação automática conta todos os dias as fichas que "
+"seriam anonimizadas, sem modificar nada. Passe ao modo ativo depois de "
+"verificar o resultado."
+
+#: templates/_retention_settings.html.twig
+msgid "Anonymiser les fiches terminées depuis plus de (années)"
+msgstr "Anonimizar as fichas concluídas há mais de (anos)"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Le délai court à partir de la fin de la détention : la restitution ou la "
+"sortie du parc du matériel, la fiche suivante du matériel, ou la date de la "
+"fiche si elle a été annulée ou a expiré."
+msgstr ""
+"O prazo conta a partir do fim da detenção: a devolução ou a saída do parque "
+"do equipamento, a ficha seguinte do equipamento, ou a data da ficha se foi "
+"cancelada ou expirou."
+
+#: templates/_retention_settings.html.twig
+msgid "Aperçu, avant d'enregistrer"
+msgstr "Pré-visualização, antes de guardar"
+
+#: templates/_retention_settings.html.twig
+msgid "Fiches qui seraient anonymisées aujourd'hui avec ce délai :"
+msgstr "Fichas que seriam anonimizadas hoje com este prazo:"
+
+#: templates/_retention_settings.html.twig
+msgid "PDF rattachés à ces fiches :"
+msgstr "PDF associados a estas fichas:"
+
+#: templates/_retention_settings.html.twig
+#, php-format
+msgid ""
+"Fiches déjà anonymisées : %d. Entités concernées : %d (celle-ci et ses sous-"
+"entités sans réglages propres)."
+msgstr ""
+"Fichas já anonimizadas: %d. Entidades abrangidas: %d (esta e as suas "
+"subentidades sem definições próprias)."
+
+#: templates/_retention_settings.html.twig
+msgid "Effacé de la fiche"
+msgstr "Apagado da ficha"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Le bénéficiaire : son compte, ou le nom et le contact d'un bénéficiaire "
+"extérieur"
+msgstr ""
+"O beneficiário: a sua conta, ou o nome e o contacto de um beneficiário "
+"externo"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"La personne déléguée, le motif de la délégation et le responsable qui "
+"contresigne"
+msgstr ""
+"A pessoa delegada, o motivo da delegação e o responsável que contra-assina"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Les traces de signature : nom et e-mail du signataire, adresse IP, "
+"navigateur, témoin"
+msgstr ""
+"Os vestígios da assinatura: nome e e-mail do signatário, endereço IP, "
+"navegador, testemunha"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Les commentaires libres : observations, remarques du bénéficiaire, "
+"description des dommages"
+msgstr ""
+"Os comentários livres: observações, notas do beneficiário, descrição dos "
+"danos"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Les liens de signature et l'historique propre de la fiche, remplacé par une "
+"ligne « Fiche anonymisée »"
+msgstr ""
+"As ligações de assinatura e o histórico próprio da ficha, substituído por "
+"uma linha «Ficha anonimizada»"
+
+#: templates/_retention_settings.html.twig
+msgid "Gardé"
+msgstr "Mantido"
+
+#: templates/_retention_settings.html.twig
+msgid "Le matériel, la référence, le type de fiche et son statut"
+msgstr "O equipamento, a referência, o tipo de ficha e o seu estado"
+
+#: templates/_retention_settings.html.twig
+msgid "Les dates : création, envoi, signature"
+msgstr "As datas: criação, envio, assinatura"
+
+#: templates/_retention_settings.html.twig
+msgid "Le technicien de la fiche"
+msgstr "O técnico da ficha"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"L'état des lieux : points de contrôle, emplacement et gravité des dommages, "
+"photos"
+msgstr ""
+"O estado do equipamento: pontos de controlo, localização e gravidade dos "
+"danos, fotografias"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"L'empreinte du PDF signé, et le PDF lui-même sauf si vous choisissez de le "
+"supprimer ci-dessous"
+msgstr ""
+"A impressão digital do PDF assinado, e o próprio PDF salvo se optar por "
+"eliminá-lo abaixo"
+
+#: templates/_retention_settings.html.twig
+msgid "Pourquoi"
+msgstr "Porquê"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Le suivi du parc a besoin de savoir quel matériel a été remis, rendu ou "
+"sorti, et quand ; il n'a plus besoin, des années après, de savoir à qui."
+msgstr ""
+"O acompanhamento do parque precisa de saber que equipamento foi entregue, "
+"devolvido ou retirado, e quando; anos depois, já não precisa de saber a quem."
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Jamais concernées : les fiches en cours, et la dernière fiche d'un matériel "
+"encore attribué. Hors du plugin, l'historique du matériel et les tickets "
+"tenus par GLPI ne changent pas."
+msgstr ""
+"Nunca abrangidas: as fichas em curso e a última ficha de um equipamento "
+"ainda atribuído. Fora do plugin, o histórico do equipamento e os tickets "
+"mantidos pelo GLPI não mudam."
+
+#: templates/_retention_settings.html.twig
+msgid "Supprimer aussi les PDF des fiches anonymisées"
+msgstr "Eliminar também os PDF das fichas anonimizadas"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Décoché (par défaut) : les PDF signés restent joints au matériel et à "
+"l'utilisateur ; ils font preuve, mais contiennent toujours le nom et la "
+"signature du bénéficiaire. Coché : la fiche, le PDF signé et le scan d'une "
+"fiche signée à la main sont supprimés définitivement de GLPI."
+msgstr ""
+"Desmarcado (predefinição): os PDF assinados continuam associados ao "
+"equipamento e ao utilizador; fazem prova, mas continuam a conter o nome e a "
+"assinatura do beneficiário. Marcado: a ficha, o PDF assinado e a "
+"digitalização de uma ficha assinada à mão são eliminados definitivamente do "
+"GLPI."
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Les PDF supprimés ne peuvent pas être récupérés et ne pourront plus servir "
+"de preuve."
+msgstr ""
+"Os PDF eliminados não podem ser recuperados e deixarão de poder servir de "
+"prova."
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Je confirme la suppression définitive des PDF signés des fiches anonymisées."
+msgstr ""
+"Confirmo a eliminação definitiva dos PDF assinados das fichas anonimizadas."
+
+#: templates/_retention_settings.html.twig
+#, php-format
+msgid ""
+"La tâche automatique « %s » passe chaque jour. Son résultat, simulation "
+"comprise, figure dans son journal (Configuration > Actions automatiques) et "
+"dans les journaux de GLPI (Administration > Journaux)."
+msgstr ""
+"A ação automática «%s» é executada todos os dias. O seu resultado, simulação "
+"incluída, figura no seu registo (Configuração > Ações automáticas) e nos "
+"registos do GLPI (Administração > Registos)."
+
+#: templates/assetsign_form.html.twig
+#, php-format
+msgid ""
+"Fiche anonymisée le %s, au terme de la durée de conservation : le "
+"bénéficiaire, les traces de signature et les commentaires ont été effacés."
+msgstr ""
+"Ficha anonimizada em %s, no fim do prazo de conservação: o beneficiário, os "
+"vestígios da assinatura e os comentários foram apagados."
+
+#: templates/config_form.html.twig
+msgid "Durée de conservation"
+msgstr "Prazo de conservação"
+
+#: src/Config.php:936
+msgid ""
+"Suppression des PDF non retenue : cochez la confirmation qui l'accompagne. "
+"Les PDF signés restent conservés."
+msgstr ""
+"Eliminação dos PDF não aplicada: marque a confirmação que a acompanha. Os "
+"PDF assinados continuam a ser conservados."
+
+#: src/Retention.php:109
+msgid "Désactivée : rien n'est anonymisé"
+msgstr "Desativada: nada é anonimizado"
+
+#: src/Retention.php:110
+msgid "Simulation : la tâche compte les fiches concernées sans rien modifier"
+msgstr "Simulação: a ação conta as fichas abrangidas sem modificar nada"
+
+#: src/Retention.php:111
+msgid "Active : la tâche anonymise les fiches concernées"
+msgstr "Ativa: a ação anonimiza as fichas abrangidas"
+
+#: src/Retention.php:440
+#, php-format
+msgid "Fiche anonymisée : durée de conservation de %d an dépassée"
+msgid_plural "Fiche anonymisée : durée de conservation de %d ans dépassée"
+msgstr[0] "Ficha anonimizada: prazo de conservação de %d ano ultrapassado"
+msgstr[1] "Ficha anonimizada: prazo de conservação de %d anos ultrapassado"
+
+#: src/Retention.php:545
+#, php-format
+msgid "%d fiche anonymisée"
+msgid_plural "%d fiches anonymisées"
+msgstr[0] "%d ficha anonimizada"
+msgstr[1] "%d fichas anonimizadas"
+
+#: src/Retention.php:546
+#, php-format
+msgid "%d PDF supprimé"
+msgid_plural "%d PDF supprimés"
+msgstr[0] "%d PDF eliminado"
+msgstr[1] "%d PDF eliminados"
+
+#: src/Retention.php:549
+#, php-format
+msgid "simulation : %d fiche serait anonymisée"
+msgid_plural "simulation : %d fiches seraient anonymisées"
+msgstr[0] "simulação: %d ficha seria anonimizada"
+msgstr[1] "simulação: %d fichas seriam anonimizadas"
+
+#: src/Retention.php:551
+msgid "Durée de conservation des fiches"
+msgstr "Prazo de conservação das fichas"
+
+#: src/Retention.php:557
+msgid ""
+"Anonymise les fiches terminées au-delà de la durée de conservation (si "
+"activée)"
+msgstr ""
+"Anonimiza as fichas concluídas para além do prazo de conservação (se ativada)"
+
 msgid "Compte rendu d'intervention"
 msgid_plural "Comptes rendus d'intervention"
 msgstr[0] "Relatório de intervenção"
@@ -9185,133 +9585,6 @@ msgstr "Não foi possível criar o relatório de intervenção."
 msgid "+ %s de tâches privées, si vous les incluez"
 msgstr "+ %s de tarefas privadas, se você as incluir"
 
-msgid "Signatures supplémentaires"
-msgstr "Assinaturas adicionais"
-
-msgid ""
-"Le technicien de la fiche signe à son tour, depuis la fiche, une fois les "
-"autres signatures recueillies (sans lien ni e-mail). La fiche n'est signée "
-"qu'après sa signature ; le PDF porte alors chaque signature avec sa preuve."
-msgstr ""
-"O técnico da ficha assina em seguida, pela própria ficha, depois que as "
-"demais assinaturas forem coletadas (sem link nem e-mail). A ficha só fica "
-"assinada após a assinatura dele; o PDF passa a conter cada assinatura com a "
-"respectiva prova."
-
-msgid "Faire signer le technicien sur les fiches d'attribution"
-msgstr "Fazer o técnico assinar as fichas de entrega"
-
-msgid "Faire signer le technicien sur les fiches de restitution"
-msgstr "Fazer o técnico assinar as fichas de devolução"
-
-msgid ""
-"S'applique aux fiches envoyées après l'activation. Les fiches d'un dossier "
-"de départ, signées depuis le dossier, ne sont pas concernées."
-msgstr ""
-"Aplica-se às fichas enviadas após a ativação. As fichas de um processo de "
-"desligamento, assinadas pelo processo, não são afetadas."
-
-msgid "Télécharger (signé, technicien compris)"
-msgstr "Baixar (assinado, técnico incluído)"
-
-msgid "Signé par le technicien"
-msgstr "Assinado pelo técnico"
-
-msgid "En attente de la signature du technicien"
-msgstr "Aguardando a assinatura do técnico"
-
-msgid "Le technicien signera la fiche après le bénéficiaire :"
-msgstr "O técnico assinará a ficha depois do beneficiário:"
-
-msgid "Vérifiez le PDF signé par le bénéficiaire, puis signez ci-dessous."
-msgstr "Confira o PDF assinado pelo beneficiário e assine abaixo."
-
-msgid "Merci de signer avant de valider."
-msgstr "Assine antes de confirmar."
-
-msgid "Signer la fiche"
-msgstr "Assinar a ficha"
-
-#, php-format
-msgid "Signé électroniquement par le technicien le %1$s à %2$s"
-msgstr "Assinado eletronicamente pelo técnico em %1$s às %2$s"
-
-#, php-format
-msgid "Technicien : %s"
-msgstr "Técnico: %s"
-
-msgid "Preuves de signature"
-msgstr "Provas de assinatura"
-
-msgid "Rôle"
-msgstr "Função"
-
-msgid "Empreinte du document signé (SHA-256)"
-msgstr "Impressão digital do documento assinado (SHA-256)"
-
-msgid ""
-"Ce document : empreinte enregistrée dans GLPI avec la preuve de signature"
-msgstr ""
-"Este documento: impressão digital registrada no GLPI com a prova de "
-"assinatura"
-
-msgid "Fiche signée par le technicien."
-msgstr "Ficha assinada pelo técnico."
-
-msgid "Signé par le bénéficiaire, en attente du technicien"
-msgstr "Assinado pelo beneficiário, aguardando o técnico"
-
-msgid ""
-"Seul le technicien de la fiche peut la signer, une fois les autres "
-"signatures recueillies."
-msgstr ""
-"Somente o técnico da ficha pode assiná-la, depois que as demais assinaturas "
-"forem coletadas."
-
-msgid "Vous ne pouvez pas modifier cette fiche."
-msgstr "Você não pode modificar esta ficha."
-
-msgid "Choisissez un compte actif."
-msgstr "Escolha uma conta ativa."
-
-msgid ""
-"Choisissez un autre technicien que le technicien actuel et le bénéficiaire."
-msgstr "Escolha um técnico diferente do técnico atual e do beneficiário."
-
-msgid "Ce compte n'a pas accès à l'entité de la fiche."
-msgstr "Esta conta não tem acesso à entidade da ficha."
-
-#, php-format
-msgid "Signature du technicien réattribuée : %1$s remplace %2$s"
-msgstr "Assinatura do técnico reatribuída: %1$s substitui %2$s"
-
-msgid "Fiche annulée alors qu'elle attendait la signature du technicien"
-msgstr "Ficha cancelada enquanto aguardava a assinatura do técnico"
-
-msgid "Technicien de la fiche réattribué."
-msgstr "Técnico da ficha reatribuído."
-
-msgid "Fiche annulée."
-msgstr "Ficha cancelada."
-
-msgid "Technicien indisponible"
-msgstr "Técnico indisponível"
-
-msgid "Réattribuer à"
-msgstr "Reatribuir a"
-
-msgid "Réattribuer"
-msgstr "Reatribuir"
-
-msgid ""
-"Annuler cette fiche ? Les signatures déjà recueillies restent dans "
-"l'historique."
-msgstr ""
-"Cancelar esta ficha? As assinaturas já coletadas permanecem no histórico."
-
-msgid "Annuler la fiche"
-msgstr "Cancelar a ficha"
-
 msgid "Garantie"
 msgstr "Garantia"
 
@@ -9333,8 +9606,12 @@ msgstr "Contratos"
 msgid "Documents"
 msgstr "Documentos"
 
-msgid "Une fiche de ce matériel attend déjà une signature : terminez-la ou annulez-la d'abord."
-msgstr "Uma ficha deste equipamento já aguarda assinatura: conclua-a ou cancele-a primeiro."
+msgid ""
+"Une fiche de ce matériel attend déjà une signature : terminez-la ou annulez-"
+"la d'abord."
+msgstr ""
+"Uma ficha deste equipamento já aguarda assinatura: conclua-a ou cancele-a "
+"primeiro."
 
 msgid "Choisissez un autre matériel que celui à remplacer."
 msgstr "Escolha um equipamento diferente do que será substituído."
@@ -9350,35 +9627,59 @@ msgid "Remplace %1$s « %2$s »"
 msgstr "Substitui %1$s \"%2$s\""
 
 #, php-format
-msgid "Remplacement demandé : %1$s « %2$s » remplacé par %3$s « %4$s », fiche n° %5$s à signer"
-msgstr "Substituição solicitada: %1$s \"%2$s\" substituído por %3$s \"%4$s\", ficha n.º %5$s a assinar"
+msgid ""
+"Remplacement demandé : %1$s « %2$s » remplacé par %3$s « %4$s », fiche n° "
+"%5$s à signer"
+msgstr ""
+"Substituição solicitada: %1$s \"%2$s\" substituído por %3$s \"%4$s\", ficha "
+"n.º %5$s a assinar"
 
 #, php-format
 msgid "Remplacé par %1$s « %2$s » (%3$s)"
 msgstr "Substituído por %1$s \"%2$s\" (%3$s)"
 
 #, php-format
-msgid "Remplacement n° %1$s signé : %2$s « %3$s » attribué, %4$s « %5$s » restitué"
-msgstr "Substituição n.º %1$s assinada: %2$s \"%3$s\" atribuído, %4$s \"%5$s\" devolvido"
+msgid ""
+"Remplacement n° %1$s signé : %2$s « %3$s » attribué, %4$s « %5$s » restitué"
+msgstr ""
+"Substituição n.º %1$s assinada: %2$s \"%3$s\" atribuído, %4$s \"%5$s\" "
+"devolvido"
 
 msgid "Remplacement"
 msgstr "Substituição"
 
-msgid "Remplacer ce matériel par un autre pour la même personne : une seule fiche signée, rattachements reportés au choix."
-msgstr "Substituir este equipamento por outro para a mesma pessoa: uma única ficha assinada, vínculos transferidos à escolha."
+msgid ""
+"Remplacer ce matériel par un autre pour la même personne : une seule fiche "
+"signée, rattachements reportés au choix."
+msgstr ""
+"Substituir este equipamento por outro para a mesma pessoa: uma única ficha "
+"assinada, vínculos transferidos à escolha."
 
 #, php-format
-msgid "Fiche de remplacement n° %s envoyée pour signature. Le nouveau matériel sera attribué et l'ancien restitué à la signature."
-msgstr "Ficha de substituição n.º %s enviada para assinatura. O novo equipamento será atribuído e o antigo devolvido na assinatura."
+msgid ""
+"Fiche de remplacement n° %s envoyée pour signature. Le nouveau matériel sera "
+"attribué et l'ancien restitué à la signature."
+msgstr ""
+"Ficha de substituição n.º %s enviada para assinatura. O novo equipamento "
+"será atribuído e o antigo devolvido na assinatura."
 
 msgid "Retour"
 msgstr "Voltar"
 
-msgid "Remplacer le matériel d'une personne (panne, garantie, renouvellement) en une seule fiche : elle restitue l'ancien et reçoit le nouveau avec une seule signature."
-msgstr "Substituir o equipamento de uma pessoa (falha, garantia, renovação) em uma única ficha: ela devolve o antigo e recebe o novo com uma única assinatura."
+msgid ""
+"Remplacer le matériel d'une personne (panne, garantie, renouvellement) en "
+"une seule fiche : elle restitue l'ancien et reçoit le nouveau avec une seule "
+"signature."
+msgstr ""
+"Substituir o equipamento de uma pessoa (falha, garantia, renovação) em uma "
+"única ficha: ela devolve o antigo e recebe o novo com uma única assinatura."
 
-msgid "Choisissez le nouveau matériel, le motif et ce qui doit suivre sur le nouveau matériel. Rien ne change dans GLPI avant la signature."
-msgstr "Escolha o novo equipamento, o motivo e o que deve passar para o novo equipamento. Nada muda no GLPI antes da assinatura."
+msgid ""
+"Choisissez le nouveau matériel, le motif et ce qui doit suivre sur le "
+"nouveau matériel. Rien ne change dans GLPI avant la signature."
+msgstr ""
+"Escolha o novo equipamento, o motivo e o que deve passar para o novo "
+"equipamento. Nada muda no GLPI antes da assinatura."
 
 msgid "Matériel à remplacer"
 msgstr "Equipamento a substituir"
@@ -9387,13 +9688,15 @@ msgid "1. Choisir le nouveau matériel"
 msgstr "1. Escolher o novo equipamento"
 
 msgid "Seul le matériel libre (sans utilisateur) de vos entités est proposé."
-msgstr "Apenas os equipamentos livres (sem usuário) das suas entidades são propostos."
+msgstr ""
+"Apenas os equipamentos livres (sem usuário) das suas entidades são propostos."
 
 msgid "Aucun matériel libre trouvé."
 msgstr "Nenhum equipamento livre encontrado."
 
 msgid "Changez le type ou la recherche, ou libérez d'abord le matériel voulu."
-msgstr "Altere o tipo ou a pesquisa, ou libere primeiro o equipamento desejado."
+msgstr ""
+"Altere o tipo ou a pesquisa, ou libere primeiro o equipamento desejado."
 
 msgid "Nouveau matériel"
 msgstr "Novo equipamento"
@@ -9404,8 +9707,12 @@ msgstr "2. Preparar a ficha de substituição"
 msgid "Statut de l'ancien matériel à la signature"
 msgstr "Status do equipamento antigo na assinatura"
 
-msgid "Par exemple en stock, en réparation ou à réformer. Laissé vide, le statut ne change pas."
-msgstr "Por exemplo em estoque, em reparo ou a descartar. Deixado vazio, o status não muda."
+msgid ""
+"Par exemple en stock, en réparation ou à réformer. Laissé vide, le statut ne "
+"change pas."
+msgstr ""
+"Por exemplo em estoque, em reparo ou a descartar. Deixado vazio, o status "
+"não muda."
 
 msgid "État constaté de l'ancien matériel"
 msgstr "Estado constatado do equipamento antigo"
@@ -9416,8 +9723,12 @@ msgstr "Por exemplo: tela trincada, carregador devolvido"
 msgid "Reporter sur le nouveau matériel"
 msgstr "Transferir para o novo equipamento"
 
-msgid "Cochez ce qui doit suivre sur le nouveau matériel : rien n'est reporté sans être coché. Le report est fait à la signature."
-msgstr "Marque o que deve passar para o novo equipamento: nada é transferido sem ser marcado. A transferência é feita na assinatura."
+msgid ""
+"Cochez ce qui doit suivre sur le nouveau matériel : rien n'est reporté sans "
+"être coché. Le report est fait à la signature."
+msgstr ""
+"Marque o que deve passar para o novo equipamento: nada é transferido sem ser "
+"marcado. A transferência é feita na assinatura."
 
 msgid "Rattachement"
 msgstr "Vínculo"
@@ -9432,12 +9743,22 @@ msgstr "Novo equipamento hoje"
 msgid "Toujours : le nouveau matériel est remis à %s"
 msgstr "Sempre: o novo equipamento é entregue a %s"
 
-msgid "Les contrats et documents sont ajoutés au nouveau matériel sans être retirés de l'ancien ; les fiches AssetSign de l'ancien matériel ne sont pas reportées."
-msgstr "Contratos e documentos são adicionados ao novo equipamento sem serem retirados do antigo; as fichas AssetSign do equipamento antigo não são transferidas."
+msgid ""
+"Les contrats et documents sont ajoutés au nouveau matériel sans être retirés "
+"de l'ancien ; les fiches AssetSign de l'ancien matériel ne sont pas "
+"reportées."
+msgstr ""
+"Contratos e documentos são adicionados ao novo equipamento sem serem "
+"retirados do antigo; as fichas AssetSign do equipamento antigo não são "
+"transferidas."
 
 #, php-format
-msgid "%s recevra une seule fiche à signer : la restitution de l'ancien matériel et la remise du nouveau."
-msgstr "%s receberá uma única ficha para assinar: a devolução do equipamento antigo e a entrega do novo."
+msgid ""
+"%s recevra une seule fiche à signer : la restitution de l'ancien matériel et "
+"la remise du nouveau."
+msgstr ""
+"%s receberá uma única ficha para assinar: a devolução do equipamento antigo "
+"e a entrega do novo."
 
 msgid "Préparer la fiche de remplacement"
 msgstr "Preparar a ficha de substituição"
@@ -9448,8 +9769,12 @@ msgstr "Feito: novo equipamento atribuído, antigo devolvido"
 msgid "Appliqué à la signature"
 msgstr "Aplicado na assinatura"
 
-msgid "Cette fiche remet le nouveau matériel et reprend l'ancien en une seule signature. Rien ne change dans GLPI avant la signature."
-msgstr "Esta ficha entrega o novo equipamento e recolhe o antigo com uma única assinatura. Nada muda no GLPI antes da assinatura."
+msgid ""
+"Cette fiche remet le nouveau matériel et reprend l'ancien en une seule "
+"signature. Rien ne change dans GLPI avant la signature."
+msgstr ""
+"Esta ficha entrega o novo equipamento e recolhe o antigo com uma única "
+"assinatura. Nada muda no GLPI antes da assinatura."
 
 msgid "Matériel remplacé"
 msgstr "Equipamento substituído"
@@ -9472,12 +9797,20 @@ msgstr "Equipamento devolvido (substituição)"
 msgid "Reporté sur le nouveau matériel"
 msgstr "Transferido para o novo equipamento"
 
-msgid "En signant, le bénéficiaire reçoit le matériel décrit ci-dessus et restitue le matériel remplacé."
-msgstr "Ao assinar, o beneficiário recebe o equipamento descrito acima e devolve o equipamento substituído."
+msgid ""
+"En signant, le bénéficiaire reçoit le matériel décrit ci-dessus et restitue "
+"le matériel remplacé."
+msgstr ""
+"Ao assinar, o beneficiário recebe o equipamento descrito acima e devolve o "
+"equipamento substituído."
 
 #, php-format
-msgid "%s signera une seule fiche : la restitution de ce matériel et la remise du nouveau."
-msgstr "%s assinará uma única ficha: a devolução deste equipamento e a entrega do novo."
+msgid ""
+"%s signera une seule fiche : la restitution de ce matériel et la remise du "
+"nouveau."
+msgstr ""
+"%s assinará uma única ficha: a devolução deste equipamento e a entrega do "
+"novo."
 
 msgid "Choisir le nouveau matériel"
 msgstr "Escolher o novo equipamento"

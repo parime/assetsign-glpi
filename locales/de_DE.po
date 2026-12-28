@@ -9199,6 +9199,282 @@ msgstr ""
 msgid "Annuler la fiche"
 msgstr "Blatt stornieren"
 
+#: templates/_retention_settings.html.twig
+msgid ""
+"Le RGPD demande une durée de conservation définie pour les données "
+"personnelles. Passé le délai choisi, une fiche terminée perd l'identité de "
+"son bénéficiaire et les traces de sa signature, mais garde ce qui sert au "
+"suivi du parc. Fixez ce délai avec votre délégué à la protection des données."
+msgstr ""
+"Die DSGVO verlangt eine festgelegte Aufbewahrungsdauer für personenbezogene "
+"Daten. Nach Ablauf der gewählten Frist verliert ein abgeschlossenes Formular "
+"die Identität des Empfängers und die Spuren seiner Unterschrift, behält aber "
+"alles, was für die Verfolgung des Bestands nötig ist. Legen Sie diese Frist "
+"mit Ihrem Datenschutzbeauftragten fest."
+
+#: templates/_retention_settings.html.twig
+msgid "Anonymisation des fiches terminées"
+msgstr "Anonymisierung abgeschlossener Formulare"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Commencez par la simulation : la tâche automatique compte chaque jour les "
+"fiches qui seraient anonymisées, sans rien modifier. Passez en mode actif "
+"une fois le résultat vérifié."
+msgstr ""
+"Beginnen Sie mit der Simulation: Die automatische Aktion zählt täglich die "
+"Formulare, die anonymisiert würden, ohne etwas zu ändern. Wechseln Sie in "
+"den aktiven Modus, sobald das Ergebnis geprüft ist."
+
+#: templates/_retention_settings.html.twig
+msgid "Anonymiser les fiches terminées depuis plus de (années)"
+msgstr "Formulare anonymisieren, die abgeschlossen sind seit mehr als (Jahre)"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Le délai court à partir de la fin de la détention : la restitution ou la "
+"sortie du parc du matériel, la fiche suivante du matériel, ou la date de la "
+"fiche si elle a été annulée ou a expiré."
+msgstr ""
+"Die Frist beginnt mit dem Ende des Besitzes: Rückgabe oder Ausscheiden des "
+"Geräts aus dem Bestand, nächstes Formular des Geräts oder Datum des "
+"Formulars, wenn es storniert wurde oder abgelaufen ist."
+
+#: templates/_retention_settings.html.twig
+msgid "Aperçu, avant d'enregistrer"
+msgstr "Vorschau, vor dem Speichern"
+
+#: templates/_retention_settings.html.twig
+msgid "Fiches qui seraient anonymisées aujourd'hui avec ce délai :"
+msgstr "Formulare, die heute mit dieser Frist anonymisiert würden:"
+
+#: templates/_retention_settings.html.twig
+msgid "PDF rattachés à ces fiches :"
+msgstr "Mit diesen Formularen verknüpfte PDFs:"
+
+#: templates/_retention_settings.html.twig
+#, php-format
+msgid ""
+"Fiches déjà anonymisées : %d. Entités concernées : %d (celle-ci et ses sous-"
+"entités sans réglages propres)."
+msgstr ""
+"Bereits anonymisierte Formulare: %d. Betroffene Einheiten: %d (diese und "
+"ihre Untereinheiten ohne eigene Einstellungen)."
+
+#: templates/_retention_settings.html.twig
+msgid "Effacé de la fiche"
+msgstr "Aus dem Formular gelöscht"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Le bénéficiaire : son compte, ou le nom et le contact d'un bénéficiaire "
+"extérieur"
+msgstr ""
+"Der Empfänger: sein Konto oder Name und Kontakt eines externen Empfängers"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"La personne déléguée, le motif de la délégation et le responsable qui "
+"contresigne"
+msgstr ""
+"Die bevollmächtigte Person, der Grund der Delegation und der gegenzeichnende "
+"Vorgesetzte"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Les traces de signature : nom et e-mail du signataire, adresse IP, "
+"navigateur, témoin"
+msgstr ""
+"Unterschriftsspuren: Name und E-Mail des Unterzeichners, IP-Adresse, "
+"Browser, Zeuge"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Les commentaires libres : observations, remarques du bénéficiaire, "
+"description des dommages"
+msgstr ""
+"Freie Kommentare: Bemerkungen, Anmerkungen des Empfängers, "
+"Schadensbeschreibungen"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Les liens de signature et l'historique propre de la fiche, remplacé par une "
+"ligne « Fiche anonymisée »"
+msgstr ""
+"Unterschriftslinks und der eigene Verlauf des Formulars, ersetzt durch eine "
+"Zeile „Formular anonymisiert“"
+
+#: templates/_retention_settings.html.twig
+msgid "Gardé"
+msgstr "Behalten"
+
+#: templates/_retention_settings.html.twig
+msgid "Le matériel, la référence, le type de fiche et son statut"
+msgstr "Das Gerät, die Referenz, der Formulartyp und sein Status"
+
+#: templates/_retention_settings.html.twig
+msgid "Les dates : création, envoi, signature"
+msgstr "Die Daten: Erstellung, Versand, Unterschrift"
+
+#: templates/_retention_settings.html.twig
+msgid "Le technicien de la fiche"
+msgstr "Der Techniker des Formulars"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"L'état des lieux : points de contrôle, emplacement et gravité des dommages, "
+"photos"
+msgstr "Der Zustandsbericht: Prüfpunkte, Lage und Schwere der Schäden, Fotos"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"L'empreinte du PDF signé, et le PDF lui-même sauf si vous choisissez de le "
+"supprimer ci-dessous"
+msgstr ""
+"Der Fingerabdruck des unterschriebenen PDF und das PDF selbst, sofern Sie es "
+"unten nicht löschen lassen"
+
+#: templates/_retention_settings.html.twig
+msgid "Pourquoi"
+msgstr "Warum"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Le suivi du parc a besoin de savoir quel matériel a été remis, rendu ou "
+"sorti, et quand ; il n'a plus besoin, des années après, de savoir à qui."
+msgstr ""
+"Die Bestandsverfolgung muss wissen, welches Gerät übergeben, zurückgegeben "
+"oder ausgesondert wurde und wann; Jahre später muss sie nicht mehr wissen, "
+"an wen."
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Jamais concernées : les fiches en cours, et la dernière fiche d'un matériel "
+"encore attribué. Hors du plugin, l'historique du matériel et les tickets "
+"tenus par GLPI ne changent pas."
+msgstr ""
+"Nie betroffen: laufende Formulare und das letzte Formular eines noch "
+"zugewiesenen Geräts. Außerhalb des Plugins ändern sich der Geräteverlauf und "
+"die von GLPI geführten Tickets nicht."
+
+#: templates/_retention_settings.html.twig
+msgid "Supprimer aussi les PDF des fiches anonymisées"
+msgstr "Auch die PDFs der anonymisierten Formulare löschen"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Décoché (par défaut) : les PDF signés restent joints au matériel et à "
+"l'utilisateur ; ils font preuve, mais contiennent toujours le nom et la "
+"signature du bénéficiaire. Coché : la fiche, le PDF signé et le scan d'une "
+"fiche signée à la main sont supprimés définitivement de GLPI."
+msgstr ""
+"Nicht angehakt (Standard): Die unterschriebenen PDFs bleiben am Gerät und am "
+"Benutzer; sie dienen als Nachweis, enthalten aber weiterhin Namen und "
+"Unterschrift des Empfängers. Angehakt: Formular, unterschriebenes PDF und "
+"Scan eines handschriftlich unterschriebenen Formulars werden endgültig aus "
+"GLPI gelöscht."
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Les PDF supprimés ne peuvent pas être récupérés et ne pourront plus servir "
+"de preuve."
+msgstr ""
+"Gelöschte PDFs können nicht wiederhergestellt werden und dienen nicht mehr "
+"als Nachweis."
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Je confirme la suppression définitive des PDF signés des fiches anonymisées."
+msgstr ""
+"Ich bestätige das endgültige Löschen der unterschriebenen PDFs "
+"anonymisierter Formulare."
+
+#: templates/_retention_settings.html.twig
+#, php-format
+msgid ""
+"La tâche automatique « %s » passe chaque jour. Son résultat, simulation "
+"comprise, figure dans son journal (Configuration > Actions automatiques) et "
+"dans les journaux de GLPI (Administration > Journaux)."
+msgstr ""
+"Die automatische Aktion „%s“ läuft täglich. Ihr Ergebnis, einschließlich "
+"Simulation, steht in ihrem Protokoll (Einrichtung > Automatische Aktionen) "
+"und in den GLPI-Protokollen (Verwaltung > Protokolle)."
+
+#: templates/assetsign_form.html.twig
+#, php-format
+msgid ""
+"Fiche anonymisée le %s, au terme de la durée de conservation : le "
+"bénéficiaire, les traces de signature et les commentaires ont été effacés."
+msgstr ""
+"Formular am %s nach Ablauf der Aufbewahrungsdauer anonymisiert: Empfänger, "
+"Unterschriftsspuren und Kommentare wurden gelöscht."
+
+#: templates/config_form.html.twig
+msgid "Durée de conservation"
+msgstr "Aufbewahrungsdauer"
+
+#: src/Config.php:936
+msgid ""
+"Suppression des PDF non retenue : cochez la confirmation qui l'accompagne. "
+"Les PDF signés restent conservés."
+msgstr ""
+"Löschen der PDFs nicht übernommen: Haken Sie die zugehörige Bestätigung an. "
+"Die unterschriebenen PDFs bleiben erhalten."
+
+#: src/Retention.php:109
+msgid "Désactivée : rien n'est anonymisé"
+msgstr "Deaktiviert: nichts wird anonymisiert"
+
+#: src/Retention.php:110
+msgid "Simulation : la tâche compte les fiches concernées sans rien modifier"
+msgstr ""
+"Simulation: Die Aktion zählt die betroffenen Formulare, ohne etwas zu ändern"
+
+#: src/Retention.php:111
+msgid "Active : la tâche anonymise les fiches concernées"
+msgstr "Aktiv: Die Aktion anonymisiert die betroffenen Formulare"
+
+#: src/Retention.php:440
+#, php-format
+msgid "Fiche anonymisée : durée de conservation de %d an dépassée"
+msgid_plural "Fiche anonymisée : durée de conservation de %d ans dépassée"
+msgstr[0] "Formular anonymisiert: Aufbewahrungsdauer von %d Jahr überschritten"
+msgstr[1] ""
+"Formular anonymisiert: Aufbewahrungsdauer von %d Jahren überschritten"
+
+#: src/Retention.php:545
+#, php-format
+msgid "%d fiche anonymisée"
+msgid_plural "%d fiches anonymisées"
+msgstr[0] "%d Formular anonymisiert"
+msgstr[1] "%d Formulare anonymisiert"
+
+#: src/Retention.php:546
+#, php-format
+msgid "%d PDF supprimé"
+msgid_plural "%d PDF supprimés"
+msgstr[0] "%d PDF gelöscht"
+msgstr[1] "%d PDFs gelöscht"
+
+#: src/Retention.php:549
+#, php-format
+msgid "simulation : %d fiche serait anonymisée"
+msgid_plural "simulation : %d fiches seraient anonymisées"
+msgstr[0] "Simulation: %d Formular würde anonymisiert"
+msgstr[1] "Simulation: %d Formulare würden anonymisiert"
+
+#: src/Retention.php:551
+msgid "Durée de conservation des fiches"
+msgstr "Aufbewahrungsdauer der Formulare"
+
+#: src/Retention.php:557
+msgid ""
+"Anonymise les fiches terminées au-delà de la durée de conservation (si "
+"activée)"
+msgstr ""
+"Anonymisiert abgeschlossene Formulare nach Ablauf der Aufbewahrungsdauer "
+"(falls aktiviert)"
+
 msgid "Garantie"
 msgstr "Garantie"
 

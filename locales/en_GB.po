@@ -8977,6 +8977,272 @@ msgstr ""
 msgid "Annuler la fiche"
 msgstr "Cancel the sheet"
 
+#: templates/_retention_settings.html.twig
+msgid ""
+"Le RGPD demande une durée de conservation définie pour les données "
+"personnelles. Passé le délai choisi, une fiche terminée perd l'identité de "
+"son bénéficiaire et les traces de sa signature, mais garde ce qui sert au "
+"suivi du parc. Fixez ce délai avec votre délégué à la protection des données."
+msgstr ""
+"The GDPR requires a defined retention period for personal data. Once the "
+"chosen period has passed, a finished sheet loses its beneficiary's identity "
+"and the traces of its signature, but keeps what is needed to track the "
+"fleet. Set this period with your data protection officer."
+
+#: templates/_retention_settings.html.twig
+msgid "Anonymisation des fiches terminées"
+msgstr "Anonymisation of finished sheets"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Commencez par la simulation : la tâche automatique compte chaque jour les "
+"fiches qui seraient anonymisées, sans rien modifier. Passez en mode actif "
+"une fois le résultat vérifié."
+msgstr ""
+"Start with the simulation: the automatic action counts every day the sheets "
+"that would be anonymised, without changing anything. Switch to active mode "
+"once you have checked the result."
+
+#: templates/_retention_settings.html.twig
+msgid "Anonymiser les fiches terminées depuis plus de (années)"
+msgstr "Anonymise sheets finished more than (years) ago"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Le délai court à partir de la fin de la détention : la restitution ou la "
+"sortie du parc du matériel, la fiche suivante du matériel, ou la date de la "
+"fiche si elle a été annulée ou a expiré."
+msgstr ""
+"The period runs from the end of custody: the return of the asset or its "
+"removal from the fleet, the asset's next sheet, or the date of the sheet if "
+"it was cancelled or expired."
+
+#: templates/_retention_settings.html.twig
+msgid "Aperçu, avant d'enregistrer"
+msgstr "Preview, before saving"
+
+#: templates/_retention_settings.html.twig
+msgid "Fiches qui seraient anonymisées aujourd'hui avec ce délai :"
+msgstr "Sheets that would be anonymised today with this period:"
+
+#: templates/_retention_settings.html.twig
+msgid "PDF rattachés à ces fiches :"
+msgstr "PDFs attached to these sheets:"
+
+#: templates/_retention_settings.html.twig
+#, php-format
+msgid ""
+"Fiches déjà anonymisées : %d. Entités concernées : %d (celle-ci et ses sous-"
+"entités sans réglages propres)."
+msgstr ""
+"Sheets already anonymised: %d. Entities concerned: %d (this one and its sub-"
+"entities without their own settings)."
+
+#: templates/_retention_settings.html.twig
+msgid "Effacé de la fiche"
+msgstr "Erased from the sheet"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Le bénéficiaire : son compte, ou le nom et le contact d'un bénéficiaire "
+"extérieur"
+msgstr ""
+"The beneficiary: their account, or the name and contact of an external "
+"beneficiary"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"La personne déléguée, le motif de la délégation et le responsable qui "
+"contresigne"
+msgstr ""
+"The delegate, the reason for the delegation and the manager who countersigns"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Les traces de signature : nom et e-mail du signataire, adresse IP, "
+"navigateur, témoin"
+msgstr ""
+"Signature traces: signer's name and email, IP address, browser, witness"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Les commentaires libres : observations, remarques du bénéficiaire, "
+"description des dommages"
+msgstr ""
+"Free comments: observations, beneficiary's remarks, damage descriptions"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Les liens de signature et l'historique propre de la fiche, remplacé par une "
+"ligne « Fiche anonymisée »"
+msgstr ""
+"Signature links and the sheet's own history, replaced by a \"Sheet "
+"anonymised\" line"
+
+#: templates/_retention_settings.html.twig
+msgid "Gardé"
+msgstr "Kept"
+
+#: templates/_retention_settings.html.twig
+msgid "Le matériel, la référence, le type de fiche et son statut"
+msgstr "The asset, the reference, the sheet type and its status"
+
+#: templates/_retention_settings.html.twig
+msgid "Les dates : création, envoi, signature"
+msgstr "The dates: creation, sending, signature"
+
+#: templates/_retention_settings.html.twig
+msgid "Le technicien de la fiche"
+msgstr "The sheet's technician"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"L'état des lieux : points de contrôle, emplacement et gravité des dommages, "
+"photos"
+msgstr ""
+"The condition report: checkpoints, location and severity of damage, photos"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"L'empreinte du PDF signé, et le PDF lui-même sauf si vous choisissez de le "
+"supprimer ci-dessous"
+msgstr ""
+"The fingerprint of the signed PDF, and the PDF itself unless you choose to "
+"delete it below"
+
+#: templates/_retention_settings.html.twig
+msgid "Pourquoi"
+msgstr "Why"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Le suivi du parc a besoin de savoir quel matériel a été remis, rendu ou "
+"sorti, et quand ; il n'a plus besoin, des années après, de savoir à qui."
+msgstr ""
+"Fleet tracking needs to know which asset was handed over, returned or "
+"removed, and when; years later, it no longer needs to know to whom."
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Jamais concernées : les fiches en cours, et la dernière fiche d'un matériel "
+"encore attribué. Hors du plugin, l'historique du matériel et les tickets "
+"tenus par GLPI ne changent pas."
+msgstr ""
+"Never affected: sheets in progress, and the last sheet of an asset that is "
+"still assigned. Outside the plugin, the asset history and the tickets kept "
+"by GLPI do not change."
+
+#: templates/_retention_settings.html.twig
+msgid "Supprimer aussi les PDF des fiches anonymisées"
+msgstr "Also delete the PDFs of anonymised sheets"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Décoché (par défaut) : les PDF signés restent joints au matériel et à "
+"l'utilisateur ; ils font preuve, mais contiennent toujours le nom et la "
+"signature du bénéficiaire. Coché : la fiche, le PDF signé et le scan d'une "
+"fiche signée à la main sont supprimés définitivement de GLPI."
+msgstr ""
+"Unticked (default): signed PDFs stay attached to the asset and to the user; "
+"they serve as proof, but still contain the beneficiary's name and signature. "
+"Ticked: the sheet, the signed PDF and the scan of a sheet signed by hand are "
+"permanently deleted from GLPI."
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Les PDF supprimés ne peuvent pas être récupérés et ne pourront plus servir "
+"de preuve."
+msgstr "Deleted PDFs cannot be recovered and can no longer serve as proof."
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Je confirme la suppression définitive des PDF signés des fiches anonymisées."
+msgstr ""
+"I confirm the permanent deletion of the signed PDFs of anonymised sheets."
+
+#: templates/_retention_settings.html.twig
+#, php-format
+msgid ""
+"La tâche automatique « %s » passe chaque jour. Son résultat, simulation "
+"comprise, figure dans son journal (Configuration > Actions automatiques) et "
+"dans les journaux de GLPI (Administration > Journaux)."
+msgstr ""
+"The automatic action \"%s\" runs every day. Its result, simulation included, "
+"appears in its log (Setup > Automatic actions) and in the GLPI logs "
+"(Administration > Logs)."
+
+#: templates/assetsign_form.html.twig
+#, php-format
+msgid ""
+"Fiche anonymisée le %s, au terme de la durée de conservation : le "
+"bénéficiaire, les traces de signature et les commentaires ont été effacés."
+msgstr ""
+"Sheet anonymised on %s, at the end of the retention period: the beneficiary, "
+"the signature traces and the comments have been erased."
+
+#: templates/config_form.html.twig
+msgid "Durée de conservation"
+msgstr "Retention period"
+
+#: src/Config.php:936
+msgid ""
+"Suppression des PDF non retenue : cochez la confirmation qui l'accompagne. "
+"Les PDF signés restent conservés."
+msgstr ""
+"PDF deletion not saved: tick the confirmation that goes with it. Signed PDFs "
+"are still kept."
+
+#: src/Retention.php:109
+msgid "Désactivée : rien n'est anonymisé"
+msgstr "Disabled: nothing is anonymised"
+
+#: src/Retention.php:110
+msgid "Simulation : la tâche compte les fiches concernées sans rien modifier"
+msgstr ""
+"Simulation: the action counts the sheets concerned without changing anything"
+
+#: src/Retention.php:111
+msgid "Active : la tâche anonymise les fiches concernées"
+msgstr "Active: the action anonymises the sheets concerned"
+
+#: src/Retention.php:440
+#, php-format
+msgid "Fiche anonymisée : durée de conservation de %d an dépassée"
+msgid_plural "Fiche anonymisée : durée de conservation de %d ans dépassée"
+msgstr[0] "Sheet anonymised: retention period of %d year exceeded"
+msgstr[1] "Sheet anonymised: retention period of %d years exceeded"
+
+#: src/Retention.php:545
+#, php-format
+msgid "%d fiche anonymisée"
+msgid_plural "%d fiches anonymisées"
+msgstr[0] "%d sheet anonymised"
+msgstr[1] "%d sheets anonymised"
+
+#: src/Retention.php:546
+#, php-format
+msgid "%d PDF supprimé"
+msgid_plural "%d PDF supprimés"
+msgstr[0] "%d PDF deleted"
+msgstr[1] "%d PDFs deleted"
+
+#: src/Retention.php:549
+#, php-format
+msgid "simulation : %d fiche serait anonymisée"
+msgid_plural "simulation : %d fiches seraient anonymisées"
+msgstr[0] "simulation: %d sheet would be anonymised"
+msgstr[1] "simulation: %d sheets would be anonymised"
+
+#: src/Retention.php:551
+msgid "Durée de conservation des fiches"
+msgstr "Sheet retention period"
+
+#: src/Retention.php:557
+msgid ""
+"Anonymise les fiches terminées au-delà de la durée de conservation (si "
+"activée)"
+msgstr "Anonymises finished sheets beyond the retention period (if enabled)"
+
 msgid "Garantie"
 msgstr "Warranty"
 

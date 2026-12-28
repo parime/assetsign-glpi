@@ -318,6 +318,18 @@ l'installation : le droit des remises ne
 suffit pas. Exemple fictif : « Portable PC-0042 saisi le 3 mars, scellé n° 17, remis par le
 technicien à l'équipe d'investigation, stocké dans l'armoire forte du site de Lyon ».
 
+### Durée de conservation des fiches terminées
+
+Configuration > AssetSign, rubrique **Fiches signées**, page **Durée de conservation** (par entité).
+Désactivée par défaut. Commencez par le mode **Simulation** : la tâche automatique
+`assetsignRetention` compte chaque jour les fiches qui seraient anonymisées, sans rien modifier
+(résultat dans son journal et dans Administration > Journaux). En mode **Active**, une fiche
+terminée depuis plus du délai choisi perd le bénéficiaire, les traces de signature et les
+commentaires libres ; le matériel, les dates, le type, le statut et l'état des lieux restent. Les
+PDF signés sont gardés, sauf si vous cochez leur suppression et sa confirmation. La page montre ce
+qui est effacé et gardé, et combien de fiches seraient concernées avec le délai saisi. Fixez le
+délai avec votre délégué à la protection des données.
+
 ### Compte rendu d'intervention signé
 
 Après une intervention (sur site ou à distance), ouvrez l'onglet **Compte rendu d'intervention** du
@@ -665,6 +677,17 @@ The list of all seized items is in Assets > AssetSign > Exit and seizure > **Cha
 These screens require the **dedicated "Chains of custody" right** (Administration > Profiles >
 AssetSign tab), granted only to administrator profiles ("Setup" update right) on installation: the handover
 right is not enough.
+
+### Retention period of finished sheets
+
+Setup > AssetSign, **Signed sheets** section, **Retention period** page (per entity). Disabled by
+default. Start with **Simulation** mode: the `assetsignRetention` automatic action counts every
+day the sheets that would be anonymised, without changing anything (result in its log and in
+Administration > Logs). In **Active** mode, a sheet finished for longer than the chosen period
+loses the beneficiary, the signature traces and the free comments; the asset, dates, type, status
+and condition report stay. Signed PDFs are kept unless you tick their deletion and its
+confirmation. The page shows what is erased and kept, and how many sheets the entered period
+would affect. Set the period with your data protection officer.
 
 ### Signed intervention report
 
