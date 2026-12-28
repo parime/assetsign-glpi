@@ -117,3 +117,94 @@ Le détail de ce que fait `update.sh`, et pourquoi chaque étape est nécessaire
 - **Migration de la base** (`php bin/console plugin:install assetsign --force`) : nécessaire si le changement ajoute une table ou un champ. GLPI ne le fait jamais tout seul après un simple remplacement de fichiers, même si le numéro de version dans `setup.php` (`PLUGIN_ASSETSIGN_VERSION`) a été incrémenté (il l'est systématiquement à chaque changement de structure) : sans cette étape, GLPI affiche bien le plugin comme "à mettre à jour" sur **Configuration > Plugins**, mais les nouvelles tables/colonnes n'existent pas tant que le bouton (ou cette commande) n'a pas été actionné.
 - **Vidage du cache** (`php bin/console cache:clear`) : indispensable dès qu'un fichier `.twig` a changé (gabarit de PDF, de page de configuration, d'e-mail...). En environnement de production réel (pas un `git clone` sur poste de dev), GLPI désactive volontairement l'auto-rechargement de Twig (`Glpi\Application\Environment::shouldExpectResourcesToChange()` renvoie `false`) : sans ce vidage, l'ancienne version compilée du gabarit continue d'être servie indéfiniment, **sans aucune erreur ni avertissement** - le nouveau fichier est bien sur le disque, mais jamais rendu. Piège rencontré en conditions réelles (constaté après une mise à jour où la page de configuration affichait encore l'ancien texte d'aperçu, sans aucun onglet, malgré un `git pull` réussi et le bon numéro de version sur disque) et documenté dans [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 - **OPcache**, si activé sur le serveur (fréquent en production, indépendant du cache GLPI ci-dessus) : `update.sh` tente désormais de le vider automatiquement lui-même (3 essais avec courte pause) en appelant `front/opcache_reset.php` juste après la réactivation du plugin : ce endpoint s'exécute dans le pool web (Apache/PHP-FPM), où OPcache est une mémoire réellement partagée entre tous les workers, contrairement au processus CLI de `update.sh` lui-même. Si cet appel échoue (serveur web injoignable en `localhost`, `curl`/`wget` absents...), `update.sh` l'indique clairement et affiche alors le rappel habituel : un redémarrage manuel de PHP-FPM/Apache peut rester nécessaire pour que le nouveau **code PHP** soit réellement rechargé (droits root généralement requis, `update.sh` ne peut pas le faire lui-même dans ce cas).
+
+## Sauvegarde des données du plugin
+
+Le plugin sauvegarde ses données avant de les modifier ou de les supprimer : une désinstallation
+faite par erreur ou une mise à jour qui échoue à mi-chemin (MariaDB n'annule pas une modification
+de structure) ne coûte pas l'historique des remises et des preuves de signature. Composant commun à
+tous nos plugins (modèle `glpi-plugin-template`).
+
+**Ce qui est dans le fichier** : toutes les tables du plugin (structure et lignes : fiches,
+signatures et leurs empreintes, campagnes, attestations, arrivées, départs, passeport, chaînes de
+possession, gabarits, configuration par entité...), ses réglages globaux, ses droits dans chaque
+profil, et les **liens** entre ses fiches et les documents GLPI (pièces jointes, photos de l'état
+des lieux, justificatifs).
+
+**Ce qui n'est PAS dans le fichier : les documents eux-mêmes.** Les PDF signés, les pièces jointes
+et les photos sont des documents GLPI (**Gestion > Documents**, fichiers sous `files/`). La
+désinstallation ne les supprime pas : ils restent rattachés au matériel et aux utilisateurs. Ils se
+sauvegardent avec GLPI (base de données et dossier `files/`), comme tous les documents de GLPI.
+Chaque sauvegarde et chaque restauration le rappellent en console, et la liste des sauvegardes
+indique le contenu de chaque fichier. La sauvegarde ne supprime jamais rien : ni document, ni
+fiche, ni ancienne sauvegarde.
+
+Ne sont pas non plus dans le fichier : l'historique GLPI des fiches, leurs notes et les recherches
+enregistrées, que la désinstallation retire ; les réglages des actions automatiques (recréés avec
+leurs valeurs par défaut à la réinstallation) ; les modèles de notification.
+
+**Quand** :
+
+- **avant la désinstallation** : export complet. S'il échoue (disque plein, dossier non
+  inscriptible), la désinstallation s'arrête avec un message, **rien n'est supprimé** et le plugin
+  reste installé ;
+- **avant chaque mise à jour** : copie `pre-update-<version>.jsonl.gz`. Elle n'est **jamais
+  écrasée** : si la mise à jour échoue puis est relancée, la copie garde l'état d'avant la première
+  tentative. Si la copie échoue, la mise à jour n'est pas lancée ;
+- **à la demande** : `php bin/console plugins:assetsign:backup:create`.
+
+**Où** : `files/_plugins/assetsign/backups/` (sous le dossier des fichiers de GLPI, hors de la
+racine web), lisible par le seul compte du serveur web. Aucune page de GLPI ne liste ni ne
+télécharge ces fichiers : tout passe par la console du serveur.
+
+**Restaurer** (console, dans le dossier de GLPI, avec le compte du serveur web, par exemple
+`sudo -u www-data`) :
+
+```sh
+php bin/console plugins:assetsign:backup:list                        # sauvegardes présentes et leur contenu
+php bin/console plugins:assetsign:backup:restore <fichier>           # simulation : rien n'est écrit
+php bin/console plugins:assetsign:backup:restore <fichier> --apply   # restauration
+php bin/console plugins:assetsign:backup:rollback [--apply]          # copie d'avant la dernière mise à jour
+```
+
+- Après une désinstallation, **réinstallez et activez d'abord le plugin** (les commandes n'existent
+  que pour un plugin activé), puis restaurez le fichier `uninstall-<date>-<heure>.jsonl.gz`.
+- La simulation affiche, table par table, le nombre de lignes de la sauvegarde et le nombre de
+  lignes actuelles qu'elles remplaceraient, puis le nombre de documents cités par les fiches et
+  **combien sont introuvables dans GLPI** (supprimés depuis la sauvegarde). Restaurez d'abord ces
+  documents depuis la sauvegarde de GLPI : sinon les fiches concernées reviennent sans leur fichier.
+- Avec `--apply`, l'état remplacé est d'abord sauvegardé (`pre-restore-<date>-<heure>.jsonl.gz`).
+  Les liens vers les documents sont remis seulement vers un document encore présent, sans doublon ;
+  aucun document n'est créé, modifié ni supprimé.
+- Des données plus anciennes que le plugin installé (ou une copie d'avant mise à jour) repassent
+  le plugin **à mettre à jour** : lancez sa mise à jour (**Configuration > Plugins**, ou
+  `sh update.sh`) pour rejouer la migration. Des données d'une version plus récente sont refusées.
+- Les fichiers sont signés avec la clé de chiffrement de GLPI (`config/glpicrypt.key`) : un fichier
+  modifié, tronqué ou venu d'une autre instance de GLPI est refusé avant toute écriture. Pour
+  restaurer sur un autre serveur, il faut la même clé.
+
+**Si le plugin ne s'active plus après une mise à jour ratée** : GLPI ne charge les commandes que
+d'un plugin activé. Pour lancer le retour arrière, sur une base sauvegardée, remettez le plugin à
+l'état « activé » pour la version de ses fichiers (affichée dans **Configuration > Plugins**) :
+
+```sql
+UPDATE glpi_plugins SET state = 1, version = '<version des fichiers>' WHERE directory = 'assetsign';
+```
+
+puis `php bin/console plugins:assetsign:backup:rollback` (simulation) et
+`php bin/console plugins:assetsign:backup:rollback --apply`. Le plugin repasse « à mettre à
+jour » ; corrigez la cause de l'échec, puis relancez la mise à jour.
+
+**Secrets** : l'adresse du webhook de messagerie (Teams, Slack, Mattermost), chiffrée par la clé de
+GLPI, reste chiffrée dans la sauvegarde. Une valeur dont le nom évoque un secret sans être chiffrée
+n'est pas copiée. L'empreinte SHA-256 des liens de signature en attente est gardée (le lien lui-même
+n'est jamais enregistré et l'empreinte ne permet pas de le retrouver), ainsi que les réglages du
+passeport matériel.
+
+**Données personnelles, conservation** : une sauvegarde contient des données personnelles (noms
+des bénéficiaires, signatures, adresses IP de signature, départs et arrivées). Traitez ces fichiers
+comme la base de GLPI : accès limité, mention dans le registre des traitements, durée de
+conservation de votre politique. Le plugin ne supprime jamais une sauvegarde : retirez à la main
+celles qui ne servent plus. Une restauration rend aussi les données que l'anonymisation du
+passeport avait effacées depuis : relancez-la (action automatique `passportAnonymize`) après une
+restauration ancienne.

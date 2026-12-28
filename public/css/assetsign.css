@@ -230,3 +230,11 @@
     background: #fff !important;
     color-scheme: light;
 }
+
+/* Issue #374 : calendrier des échéances, cases de la grille du mois assez larges pour lire les
+   intitulés (tronqués au-delà, intitulé complet dans l'infobulle et la liste détaillée). */
+.assetsign-deadline-grid td {
+    min-width: 8rem;
+    max-width: 12rem;
+    height: 6rem;
+}

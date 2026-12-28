@@ -106,20 +106,11 @@ final class Loan
     * @return list<array{id: int, item: string, beneficiary: string, loan_until: string, overdue: bool, tickets_id: int}>
     */
    public static function getActiveLoans(int $limit = 10): array {
-      global $DB;
-
       if (!Session::haveRight(Assetsign::$rightname, UPDATE)) {
          return [];
       }
       $loans = [];
-      foreach ($DB->request([
-         'FROM'  => Assetsign::getTable(),
-         'WHERE' => self::activeCriteria() + getEntitiesRestrictCriteria(Assetsign::getTable(), '', '', true),
-         'ORDER' => 'loan_until ASC',
-      ]) as $row) {
-         if (self::isReturned($row)) {
-            continue;
-         }
+      foreach (self::findActive([], $limit) as $row) {
          $sheet = new Assetsign();
          $sheet->fields = $row;
          $item = $sheet->getTargetItem();
@@ -132,12 +123,38 @@ final class Loan
             'overdue'     => (string) $row['loan_until'] < date('Y-m-d'),
             'tickets_id'  => (int) $row['loan_tickets_id'],
          ];
-         if (count($loans) >= $limit) {
+      }
+
+      return $loans;
+   }
+
+   /**
+    * Feuilles de prêt en cours, non rendues, dans les entités de la session, échéance la plus
+    * proche en premier ; $where restreint encore (ex. échéances d'un mois, issue #374), $limit
+    * borne le nombre de prêts (0 : tous). Lignes brutes de glpi_plugin_assetsign_assetsigns.
+    *
+    * @param array<int|string, mixed> $where
+    * @return list<array<string, mixed>>
+    */
+   public static function findActive(array $where = [], int $limit = 0): array {
+      global $DB;
+
+      $rows = [];
+      foreach ($DB->request([
+         'FROM'  => Assetsign::getTable(),
+         'WHERE' => array_merge(self::activeCriteria(), getEntitiesRestrictCriteria(Assetsign::getTable(), '', '', true), $where),
+         'ORDER' => 'loan_until ASC',
+      ]) as $row) {
+         if (self::isReturned($row)) {
+            continue;
+         }
+         $rows[] = $row;
+         if ($limit > 0 && count($rows) >= $limit) {
             break;
          }
       }
 
-      return $loans;
+      return $rows;
    }
 
    public static function cronInfo(string $name): array {

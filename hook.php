@@ -42,6 +42,7 @@ use GlpiPlugin\Assetsign\DestructionDetails;
 use GlpiPlugin\Assetsign\DocumentReference;
 use GlpiPlugin\Assetsign\DonDetails;
 use GlpiPlugin\Assetsign\EnvironmentalData;
+use GlpiPlugin\Assetsign\Install\Backup;
 use GlpiPlugin\Assetsign\Kit;
 use GlpiPlugin\Assetsign\Loan;
 use GlpiPlugin\Assetsign\Maintenance;
@@ -399,6 +400,20 @@ function plugin_assetsign_getDropdown(): array {
 // ----------------------------------------------------------------------------------
 
 function plugin_assetsign_install(): bool {
+    // Issue #511 : copie des données avant migration (mise à jour seulement : rien à copier à la
+    // première installation). Une copie déjà prise pour cette version, avant une migration en échec,
+    // est gardée. Si elle échoue, rien n'est modifié.
+   try {
+       Backup::forPlugin()->beforeMigration();
+   } catch (\GlpiPlugin\Assetsign\Install\BackupException $e) {
+       Session::addMessageAfterRedirect(htmlescape(sprintf(
+           __('La sauvegarde avant la mise à jour a échoué, la mise à jour n\'a donc pas été lancée : %s', 'assetsign'),
+           $e->getMessage(),
+       )), false, ERROR);
+
+       return false;
+   }
+
     // Jeton partage pour front/opcache_reset.php (revue de securite marketplace GLPI, low,
     // #98) : la restriction par REMOTE_ADDR==127.0.0.1/::1 seule est contournable derriere un
     // reverse-proxy en mode loopback (REMOTE_ADDR vaut alors 127.0.0.1 pour tout le trafic
@@ -508,6 +523,26 @@ function plugin_assetsign_install(): bool {
     NotificationTargetDeparture::install();
     NotificationTargetAttestation::install();
 
+    plugin_assetsign_register_crontasks();
+
+    // Vide le cache des gabarits Twig compiles (files/_cache/.../templates/) a
+    // chaque installation/mise a jour du plugin : sans ca, un fichier .twig
+    // modifie continue silencieusement de servir son ancienne version compilee
+    // en production (Glpi\Application\Environment::shouldExpectResourcesToChange()
+    // renvoie false), meme apres un `git pull` reussi et malgre le bon numero de
+    // version sur disque. Bug reel constate : plugin:install --force + cache:clear
+    // manuel avaient tous les deux ete faits mais dans un contexte ou "manuel"
+    // signifiait "oublie/mal cible" - l'automatiser ici retire ce risque humain.
+    (new CacheManager())->resetAllCaches();
+
+    return true;
+}
+
+/**
+ * Tâches automatiques du plugin, enregistrées à l'installation et réenregistrées quand la
+ * désinstallation s'arrête (le cœur les retire avant d'appeler plugin_assetsign_uninstall()).
+ */
+function plugin_assetsign_register_crontasks(): void {
     CronTask::register(
         Assetsign::class,
         'assetsignReminders',
@@ -630,33 +665,48 @@ function plugin_assetsign_install(): bool {
             'mode'    => CronTask::MODE_EXTERNAL,
         ]
     );
+}
 
-    // Vide le cache des gabarits Twig compiles (files/_cache/.../templates/) a
-    // chaque installation/mise a jour du plugin : sans ca, un fichier .twig
-    // modifie continue silencieusement de servir son ancienne version compilee
-    // en production (Glpi\Application\Environment::shouldExpectResourcesToChange()
-    // renvoie false), meme apres un `git pull` reussi et malgre le bon numero de
-    // version sur disque. Bug reel constate : plugin:install --force + cache:clear
-    // manuel avaient tous les deux ete faits mais dans un contexte ou "manuel"
-    // signifiait "oublie/mal cible" - l'automatiser ici retire ce risque humain.
-    (new CacheManager())->resetAllCaches();
+/**
+ * Arrêt de la désinstallation avant toute suppression : le cœur ignore la valeur renvoyée par
+ * plugin_assetsign_uninstall(), seule une exception l'interrompt (le plugin reste installé).
+ * Les tâches automatiques, déjà retirées par le cœur, sont réenregistrées.
+ */
+function plugin_assetsign_abort_uninstall(string $message, ?\Throwable $previous = null): never {
+    Session::addMessageAfterRedirect(htmlescape($message), false, ERROR);
+    plugin_assetsign_register_crontasks();
 
-    return true;
+    throw new \GlpiPlugin\Assetsign\Install\BackupException($message, 0, $previous);
 }
 
 function plugin_assetsign_uninstall(): bool {
     global $DB;
 
+    // Issue #511 : export complet des données du plugin avant toute suppression, restaurable par
+    // plugins:assetsign:backup:restore. Le fichier ne contient pas les documents eux-mêmes (PDF
+    // signés, pièces jointes), qui restent dans GLPI, mais les liens vers eux.
+    $backup = Backup::forPlugin();
+   try {
+       $name = $backup->create(Backup::REASON_UNINSTALL);
+   } catch (\GlpiPlugin\Assetsign\Install\BackupException $e) {
+       plugin_assetsign_abort_uninstall(sprintf(
+           __('La sauvegarde des données a échoué, rien n\'a donc été supprimé : %s', 'assetsign'),
+           $e->getMessage(),
+       ), $e);
+   }
+
     // Issue #273 : compteurs et registre des references de document archives avant toute
     // suppression (restaures a la reinstallation) ; sans archive, la desinstallation est refusee.
    if (!DocumentReference::archive()) {
-       Session::addMessageAfterRedirect(
-           sprintf(__('Désinstallation interrompue : impossible d\'archiver les références de document dans %s.', 'assetsign'), DocumentReference::getArchivePath()),
-           false,
-           ERROR
-       );
-       return false;
+       plugin_assetsign_abort_uninstall(sprintf(
+           __('Désinstallation interrompue : impossible d\'archiver les références de document dans %s.', 'assetsign'),
+           DocumentReference::getArchivePath(),
+       ));
    }
+    Session::addMessageAfterRedirect(htmlescape(sprintf(
+        __('Données du plugin sauvegardées dans %s avant la désinstallation. Les documents (PDF signés, pièces jointes, photos) ne sont pas dans ce fichier : ils restent dans GLPI.', 'assetsign'),
+        $backup->directory . '/' . $name,
+    )), false, INFO);
 
     $migration = new Migration(str_replace('.', '', PLUGIN_ASSETSIGN_VERSION));
 
@@ -672,56 +722,9 @@ function plugin_assetsign_uninstall(): bool {
    }
     $DB->delete('glpi_logs', ['OR' => [['itemtype' => $pluginItemtype], ['itemtype_link' => $pluginItemtype]]]);
 
-   foreach ([
-        'glpi_plugin_assetsign_events',
-        'glpi_plugin_assetsign_reminders',
-        'glpi_plugin_assetsign_signatures',
-        // Apres 'glpi_plugin_assetsign_signatures' (qui la reference par cle
-        // etrangere, cf. Signature::install()) : meme ordre enfant-avant-parent
-        // que le reste de cette liste.
-        'glpi_plugin_assetsign_movements',
-        'glpi_plugin_assetsign_wipeattestations',
-        // Issue #326 : etapes avant les chaines de possession.
-        \GlpiPlugin\Assetsign\CustodyEvent::TABLE,
-        'glpi_plugin_assetsign_custodycases',
-        'glpi_plugin_assetsign_tokens',
-        'glpi_plugin_assetsign_assetsignaccessories',
-        'glpi_plugin_assetsign_assetsignitems',
-        'glpi_plugin_assetsign_ventedetails',
-        'glpi_plugin_assetsign_dondetails',
-        'glpi_plugin_assetsign_destructiondetails',
-        'glpi_plugin_assetsign_interventionreports',
-        'glpi_plugin_assetsign_damagemarkers',
-        // Issue #538 : avant glpi_plugin_assetsign_assetsigns (cle etrangere).
-        \GlpiPlugin\Assetsign\Replacement::TABLE,
-        // Issue #369 : avant glpi_plugin_assetsign_assetsigns (cle etrangere).
-        'glpi_plugin_assetsign_conditionphotos',
-        // Issue #510 : avant glpi_plugin_assetsign_assetsigns (cle etrangere).
-        \GlpiPlugin\Assetsign\Retention::TABLE,
-        'glpi_plugin_assetsign_checklistvalues',
-        'glpi_plugin_assetsign_assetsigns',
-        'glpi_plugin_assetsign_departures',
-        'glpi_plugin_assetsign_arrivals',
-        'glpi_plugin_assetsign_attestations',
-        'glpi_plugin_assetsign_campaigns',
-        'glpi_plugin_assetsign_charters',
-        'glpi_plugin_assetsign_checklistitems',
-        'glpi_plugin_assetsign_maintenancechecklistvalues',
-        'glpi_plugin_assetsign_maintenances',
-        'glpi_plugin_assetsign_maintenancechecklistitems',
-        'glpi_plugin_assetsign_accessories',
-        'glpi_plugin_assetsign_kits',
-        'glpi_plugin_assetsign_residualvalues',
-        'glpi_plugin_assetsign_environmentaldatas',
-        'glpi_plugin_assetsign_templates',
-        'glpi_plugin_assetsign_configs',
-        'glpi_plugin_assetsign_creationfailures',
-        \GlpiPlugin\Assetsign\IntegrityCheck::RUNS_TABLE,
-        \GlpiPlugin\Assetsign\PhysicalInventory::SCANS_TABLE,
-        'glpi_plugin_assetsign_physicalinventories',
-        DocumentReference::COUNTERS_TABLE,
-        DocumentReference::REGISTRY_TABLE,
-    ] as $table) {
+    // Tables retirées enfants d'abord (clés étrangères) : ordre inverse de la liste de la
+    // sauvegarde (Backup::TABLES, parents d'abord), qui est la seule liste des tables du plugin.
+   foreach (array_reverse(Backup::TABLES) as $table) {
        $migration->dropTable($table);
    }
 
@@ -733,6 +736,8 @@ function plugin_assetsign_uninstall(): bool {
         // Issue #523 : intitule de l'entree du bandeau de l'interface simplifiee.
         \GlpiPlugin\Assetsign\HelpdeskMenu::CONFIG_KEY,
     ]);
+    // Issue #512 : état de l'assistant de configuration (étapes passées, assistant terminé).
+    \GlpiPlugin\Assetsign\SetupWizard::uninstall();
     \GlpiPlugin\Assetsign\PluginVersion::uninstall('assetsign');
     Profile::uninstall();
     NotificationTargetAssetsign::uninstall();

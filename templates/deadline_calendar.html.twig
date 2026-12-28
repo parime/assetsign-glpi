@@ -1,0 +1,170 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #374 : calendrier des échéances (front/deadline.php). Grille du mois puis liste détaillée,
+   chaque échéance renvoie à sa fiche. Lecture seule : le formulaire de filtre est en GET. #}
+<div class="container-fluid my-3 assetsign-deadlines">
+  <div class="card">
+    <div class="card-header d-flex flex-wrap align-items-center gap-2">
+      <h3 class="card-title mb-0"><i class="ti ti-calendar-due me-2"></i>{{ __('Échéances', 'assetsign') }} : <span class="text-capitalize" data-deadline-month="{{ month }}">{{ month_label }}</span></h3>
+      <div class="btn-group ms-auto" role="group" aria-label="{{ __('Changer de mois', 'assetsign') }}">
+        <a class="btn btn-sm btn-outline-secondary" href="{{ prev_url }}" data-deadline-nav="prev"><i class="ti ti-chevron-left me-1"></i>{{ __('Mois précédent', 'assetsign') }}</a>
+        <a class="btn btn-sm {{ is_current_month ? 'btn-primary' : 'btn-outline-secondary' }}" href="{{ today_url }}" data-deadline-nav="today"><i class="ti ti-calendar-event me-1"></i>{{ __('Mois en cours', 'assetsign') }}</a>
+        <a class="btn btn-sm btn-outline-secondary" href="{{ next_url }}" data-deadline-nav="next">{{ __('Mois suivant', 'assetsign') }}<i class="ti ti-chevron-right ms-1"></i></a>
+      </div>
+    </div>
+
+    <div class="card-body pb-2">
+      <form method="get" action="{{ self_url }}" class="row g-2 align-items-end" data-deadline-filters>
+        <input type="hidden" name="month" value="{{ month }}">
+        {% if entity_choices is not empty %}
+          <div class="col-12 col-md-4 col-xl-3">
+            <label class="form-label mb-1" for="deadline-entity"><i class="ti ti-stack me-1"></i>{{ __('Entité', 'assetsign') }}</label>
+            <select class="form-select form-select-sm" id="deadline-entity" name="entities_id">
+              <option value="-1">{{ __('Toutes mes entités', 'assetsign') }}</option>
+              {% for id, name in entity_choices %}
+                <option value="{{ id }}"{% if id == entities_id %} selected{% endif %}>{{ name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+        {% endif %}
+        <div class="col-12 col-md-4 col-xl-3">
+          <label class="form-label mb-1" for="deadline-technician"><i class="ti ti-user-cog me-1"></i>{{ __('Technicien', 'assetsign') }}</label>
+          <select class="form-select form-select-sm" id="deadline-technician" name="users_id_tech"{% if technician_choices is empty %} disabled{% endif %}>
+            <option value="0">{{ __('Tous les techniciens', 'assetsign') }}</option>
+            {% for id, name in technician_choices %}
+              <option value="{{ id }}"{% if id == users_id_tech %} selected{% endif %}>{{ name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-12 col-xl">
+          <span class="form-label d-block mb-1"><i class="ti ti-filter me-1"></i>{{ __('Types d\'échéance (aucun coché : tous)', 'assetsign') }}</span>
+          <div class="d-flex flex-wrap gap-2">
+            {% for kind, label in kind_labels %}
+              {% set style = styles[kind] %}
+              <label class="form-check form-check-inline mb-0 badge bg-{{ style.color }}-subtle text-{{ style.color }}-emphasis fw-normal py-2 px-2" data-deadline-kind="{{ kind }}">
+                <input class="form-check-input me-1" type="checkbox" name="kinds[]" value="{{ kind }}"{% if kind in kinds %} checked{% endif %}>
+                <i class="{{ style.icon }} me-1" aria-hidden="true"></i>{{ label }}
+                <span class="badge bg-{{ style.color }} text-white ms-1" data-deadline-count="{{ kind }}">{{ counts[kind] }}</span>
+              </label>
+            {% endfor %}
+          </div>
+        </div>
+        <div class="col-12 col-md-auto d-flex gap-2">
+          <button type="submit" class="btn btn-sm btn-primary"><i class="ti ti-filter me-1"></i>{{ __('Filtrer', 'assetsign') }}</button>
+          <a class="btn btn-sm btn-outline-secondary" href="{{ self_url }}?month={{ month|url_encode }}"><i class="ti ti-filter-off me-1"></i>{{ __('Réinitialiser', 'assetsign') }}</a>
+        </div>
+      </form>
+    </div>
+
+    {% if total == 0 %}
+      <div class="card-body" data-deadline-empty="month">
+        <div class="empty">
+          <div class="empty-icon"><i class="ti ti-calendar-check fs-1 text-success"></i></div>
+          <p class="empty-title">{{ __('Aucune échéance ce mois-ci', 'assetsign') }}</p>
+          <p class="empty-subtitle text-muted">{{ __('Apparaissent ici : les retours de prêt prévus, les liens de signature qui expirent, les dates limites des campagnes d\'attestation ouvertes, les départs, les fins de compte d\'une personne qui détient encore du matériel et les fins de garantie renseignées dans la gestion financière du matériel.', 'assetsign') }}</p>
+          <div class="empty-action d-flex flex-wrap justify-content-center gap-2">
+            <a class="btn btn-outline-secondary" href="{{ prev_url }}"><i class="ti ti-chevron-left me-1"></i>{{ __('Mois précédent', 'assetsign') }}</a>
+            <a class="btn btn-outline-secondary" href="{{ next_url }}">{{ __('Mois suivant', 'assetsign') }}<i class="ti ti-chevron-right ms-1"></i></a>
+          </div>
+        </div>
+      </div>
+    {% else %}
+      <div class="table-responsive">
+        <table class="table table-bordered mb-0 assetsign-deadline-grid" aria-label="{{ month_label }}">
+          <thead>
+            <tr>
+              {% for weekday in weekdays %}
+                <th scope="col" class="text-center text-capitalize w-auto">{{ weekday }}</th>
+              {% endfor %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for week in weeks %}
+              <tr>
+                {% for day in week %}
+                  <td class="align-top p-1{{ day.in_month ? '' : ' bg-light text-muted' }}" data-deadline-day="{{ day.date }}">
+                    <div class="small mb-1">
+                      {% if day.is_today %}
+                        <span class="badge bg-primary text-white" title="{{ __('Aujourd\'hui', 'assetsign') }}">{{ day.day }}</span>
+                      {% else %}
+                        <span class="{{ day.in_month ? 'fw-bold' : '' }}">{{ day.day }}</span>
+                      {% endif %}
+                    </div>
+                    {% set day_events = by_day[day.date]|default([]) %}
+                    {% for event in day_events|slice(0, 4) %}
+                      <a class="badge bg-{{ event.color }}-subtle text-{{ event.color }}-emphasis d-block text-start text-truncate fw-normal mb-1{{ event.overdue ? ' border border-danger' : '' }}" href="{{ event.url }}" title="{{ event.kind_label }} : {{ event.title }}{{ event.person ? ' (' ~ event.person ~ ')' : '' }}" data-deadline-event="{{ event.kind }}">
+                        <i class="{{ event.icon }} me-1" aria-hidden="true"></i><span class="visually-hidden">{{ event.kind_label }} : </span>{{ event.title }}
+                      </a>
+                    {% endfor %}
+                    {% if day_events|length > 4 %}
+                      <a class="small text-decoration-underline" href="#assetsign-deadline-list" data-deadline-more="{{ day_events|length - 4 }}">{{ __('et %d autre(s), voir la liste', 'assetsign')|format(day_events|length - 4) }}</a>
+                    {% endif %}
+                  </td>
+                {% endfor %}
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card-body pb-0">
+        <h4 class="mb-2" id="assetsign-deadline-list"><i class="ti ti-list-details me-1"></i>{{ __('Détail des échéances du mois', 'assetsign') }}
+          <span class="badge bg-secondary-subtle text-secondary-emphasis ms-1" data-deadline-total="{{ events|length }}">{{ events|length }}</span></h4>
+      </div>
+      {% if events is empty %}
+        <div class="card-body" data-deadline-empty="filters">
+          <div class="empty">
+            <p class="empty-title">{{ __('Aucune échéance ne correspond aux filtres', 'assetsign') }}</p>
+            <p class="empty-subtitle text-muted">{{ __('Le mois compte d\'autres échéances : élargissez les filtres pour les voir.', 'assetsign') }}</p>
+            <div class="empty-action">
+              <a class="btn btn-outline-secondary" href="{{ self_url }}?month={{ month|url_encode }}"><i class="ti ti-filter-off me-1"></i>{{ __('Réinitialiser', 'assetsign') }}</a>
+            </div>
+          </div>
+        </div>
+      {% else %}
+        <div class="table-responsive">
+          <table class="table table-vcenter card-table">
+            <thead>
+              <tr>
+                <th>{{ __('Date', 'assetsign') }}</th>
+                <th>{{ __('Type', 'assetsign') }}</th>
+                <th>{{ __('Échéance', 'assetsign') }}</th>
+                <th>{{ __('Personne', 'assetsign') }}</th>
+                <th>{{ __('Détail', 'assetsign') }}</th>
+                <th>{{ __('Technicien', 'assetsign') }}</th>
+                {% if show_entity %}<th>{{ __('Entité', 'assetsign') }}</th>{% endif %}
+              </tr>
+            </thead>
+            <tbody>
+              {% for event in events %}
+                <tr data-deadline-row="{{ event.kind }}">
+                  <td class="text-nowrap">{{ event.date|formatted_date }}
+                    {% if event.overdue %}<span class="badge bg-danger-subtle text-danger-emphasis ms-1" data-deadline-overdue="1"><i class="ti ti-alert-triangle me-1"></i>{{ __('En retard', 'assetsign') }}</span>{% endif %}
+                  </td>
+                  <td><span class="badge bg-{{ event.color }}-subtle text-{{ event.color }}-emphasis"><i class="{{ event.icon }} me-1" aria-hidden="true"></i>{{ event.kind_label }}</span></td>
+                  <td><a href="{{ event.url }}">{{ event.title }}</a></td>
+                  <td>{{ event.person ?: '-' }}</td>
+                  <td class="text-muted small">{{ event.detail }}</td>
+                  <td>{{ event.technician ?: '-' }}</td>
+                  {% if show_entity %}<td class="small">{{ event.entity_name }}</td>{% endif %}
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% endif %}
+    {% endif %}
+  </div>
+</div>

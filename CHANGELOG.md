@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.42.0] - 2026-12-28
+
+- Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).
+
 ### Added
 
 - **Durée de conservation des fiches terminées** (#510, RGPD). Configuration, rubrique Fiches
@@ -89,6 +93,42 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   fiche) ou l'annuler, les deux actions étant tracées dans l'historique GLPI. Les fiches qui
   attendent un technicien apparaissent dans son bandeau et sa page « Mes documents à signer ». Une fiche sans
   technicien renseigné reste à une seule signature. Réglages désactivés : rien ne change.
+- **Calendrier des échéances** (#374). Nouvel onglet « Échéances » de Parc > AssetSign > Pilotage
+  du parc : une vue du mois qui regroupe les retours de prêt prévus, les liens de signature qui
+  expirent, les dates limites des campagnes d'attestation ouvertes, les départs, les fins de compte
+  d'une personne qui détient encore du matériel sans départ préparé et les fins de garantie du
+  matériel géré. Pastilles de couleur par type dans la grille, liste détaillée avec un lien vers
+  chaque fiche, mention « En retard » pour ce qui reste à faire, filtres par entité, technicien et
+  type conservés d'un mois à l'autre. Les échéances d'un technicien apparaissent aussi dans le
+  planning de GLPI (Assistance > Planning, filtre « Échéances », journées entières non modifiables,
+  export iCal compris), sans occuper sa journée dans la recherche de disponibilités. Lecture seule,
+  sans réglage ; chaque technicien ne voit que ses entités. Les calculs existants sont réutilisés (prêts en cours, matériel à récupérer) et la
+  fin de garantie n'est plus calculée qu'à un seul endroit, partagé avec le passeport du matériel.
+- **Assistant de première configuration** (#512), composant commun de la charte
+  (parime/glpi-plugin-template#37). Configuration > Plugins > AssetSign : à la première visite d'un
+  administrateur, tant qu'une étape reste à faire, l'assistant s'ouvre à la place de la page (une
+  fois par session). Huit étapes pour l'entité réglée : types de matériel, déclencheurs, modèles de
+  fiche, nom et logo, signatures supplémentaires, charte informatique, notifications et envoi
+  d'e-mails de GLPI, droits des profils. L'état de chacune (Fait, À faire, Facultatif) est calculé à
+  chaque affichage à partir de la configuration réelle, avec un badge de couleur et une icône, le
+  chemin du menu et un bouton vers l'onglet concerné ; la page de configuration propose alors le
+  retour à l'assistant. « Passer » écarte une étape ; « Passer l'assistant » et « Terminer »
+  l'empêchent de se rouvrir seul ; un encadré sous « Version du plugin » y ramène. L'assistant ne
+  modifie aucun réglage ; son propre état est retiré à la désinstallation. Un lien vers une page
+  d'une rubrique de la configuration (#tab-delegation...) ouvre désormais la bonne page.
+- **Sauvegarde des données du plugin avant la désinstallation et avant chaque mise à jour, avec
+  restauration** (#511). Composant commun du modèle de plugin (parime/glpi-plugin-template#41),
+  comme l'inventaire Docker : export complet sous `files/_plugins/assetsign/backups/` avant la
+  désinstallation (arrêtée avant toute suppression si l'export ou l'archive des références de
+  document échoue, actions automatiques réenregistrées), copie `pre-update-<version>` avant chaque
+  migration (jamais écrasée après un échec ; mise à jour non lancée si la copie échoue), commandes
+  console `plugins:assetsign:backup:list`, `create`, `restore` et `rollback`, simulées sans
+  `--apply`. Fichiers signés avec la clé de GLPI, hors de la racine web, jamais servis par une page ;
+  adresse du webhook copiée chiffrée. Propre à AssetSign : le fichier contient les liens entre les
+  fiches et les documents GLPI, jamais les documents eux-mêmes (PDF signés, pièces jointes, photos),
+  ce que l'en-tête, la liste et chaque restauration affichent ; la simulation compte les documents
+  cités devenus introuvables ; tables liées par clé étrangère restaurées dans l'ordre. Procédure SQL
+  documentée pour lancer le retour arrière quand le plugin ne s'active plus.
 
 ### Changed
 

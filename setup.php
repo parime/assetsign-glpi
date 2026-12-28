@@ -31,7 +31,7 @@ if (is_readable(__DIR__ . '/vendor/autoload.php')) {
     require_once __DIR__ . '/vendor/autoload.php';
 }
 
-define('PLUGIN_ASSETSIGN_VERSION', '2.41.0');
+define('PLUGIN_ASSETSIGN_VERSION', '2.42.0');
 define('PLUGIN_ASSETSIGN_MIN_GLPI', '11.0.0');
 // GLPI 11 ET 12 depuis un seul code source (cf. src/Compat/).
 define('PLUGIN_ASSETSIGN_MAX_GLPI', '12.99.99');
@@ -169,6 +169,8 @@ function plugin_init_assetsign(): void {
     Plugin::registerClass(\GlpiPlugin\Assetsign\Arrival::class);
     // Issue #158 : campagnes d'attestation et attestations (porteuses de leurs notifications).
     Plugin::registerClass(\GlpiPlugin\Assetsign\Campaign::class);
+    // Issue #374 : échéances publiées dans le planning de GLPI (filtre « Échéances »).
+    Plugin::registerClass(\GlpiPlugin\Assetsign\Deadline::class, ['planning_types' => true]);
     Plugin::registerClass(\GlpiPlugin\Assetsign\Attestation::class);
     // Accessory/MaintenanceChecklistItem sont des CommonDropdown standards :
     // aucun attribut de registerClass requis, leur comportement de liste

@@ -10371,6 +10371,227 @@ msgstr ""
 "окончания которой наступает в этот срок, отмечается как «Скоро окончание». "
 "От 1 до 365 дней."
 
+msgid "Compte rendu d'intervention"
+msgid_plural "Comptes rendus d'intervention"
+msgstr[0] "Отчёт о выполненных работах"
+msgstr[1] "Отчёта о выполненных работах"
+msgstr[2] "Отчётов о выполненных работах"
+
+#, php-format
+msgid "%1$d h %2$02d min"
+msgstr "%1$d h %2$02d min"
+
+#, php-format
+msgid "%d min"
+msgstr "%d мин"
+
+msgid "Aucun compte rendu d'intervention pour ce ticket."
+msgstr "Для этой заявки ещё нет отчёта о выполненных работах."
+
+msgid ""
+"Aucun demandeur de ce ticket n'a de compte GLPI : ajoutez un demandeur "
+"(onglet Ticket, acteurs) pour pouvoir faire signer le compte rendu."
+msgstr ""
+"Ни у одного инициатора этой заявки нет учётной записи GLPI: добавьте "
+"инициатора (вкладка «Заявка», участники), чтобы отчёт можно было подписать."
+
+msgid "Aucun matériel lié au ticket."
+msgstr "К заявке не привязано оборудование."
+
+msgid "Aucune tâche enregistrée dans le ticket."
+msgstr "В заявке нет задач."
+
+msgid "Ce qui figurera dans le compte rendu"
+msgstr "Что войдёт в отчёт"
+
+msgid "Commander un rouleau de rechange."
+msgstr "Заказать запасной ролик."
+
+#, php-format
+msgid ""
+"Compte rendu d'intervention #%d : Document généré par GLPI (plugin assetsign)"
+msgstr ""
+"Отчёт о выполненных работах № %d: документ создан GLPI (плагин assetsign)"
+
+#, php-format
+msgid ""
+"Compte rendu d'intervention envoyé pour signature à %s. Le PDF signé sera "
+"joint au ticket."
+msgstr ""
+"Отчёт о выполненных работах отправлен на подпись: %s. Подписанный PDF будет "
+"приложен к заявке."
+
+#, php-format
+msgid "Compte rendu d'intervention n° %1$s envoyé pour signature à %2$s."
+msgstr "Отчёт о выполненных работах № %1$s отправлен на подпись: %2$s."
+
+msgid "Comptes rendus de ce ticket"
+msgstr "Отчёты по этой заявке"
+
+msgid "Contenu du compte rendu"
+msgstr "Содержание отчёта"
+
+msgid "Demandeur(s)"
+msgstr "Инициатор(ы)"
+
+msgid "Diagnostic : rouleau d'entraînement usé."
+msgstr "Диагностика: изношен ролик подачи."
+
+msgid "Durée"
+msgstr "Длительность"
+
+msgid "Exemple : commander une pièce, repasser vendredi."
+msgstr "Например: заказать деталь, прийти в пятницу."
+
+msgid "Générer le PDF et l'envoyer pour signature"
+msgstr "Создать PDF и отправить на подпись"
+
+msgid "Imprimante du 2e étage hors service"
+msgstr "Принтер на 2-м этаже не работает"
+
+msgid "Imprimante remise en service."
+msgstr "Принтер снова работает."
+
+msgid "Inclure aussi les tâches privées"
+msgstr "Включить также частные задачи"
+
+msgid "Intervention"
+msgstr "Работы"
+
+#, php-format
+msgid ""
+"Le compte rendu d'intervention n° %1$s a été signé par %2$s. Le document "
+"signé est joint au ticket."
+msgstr ""
+"Отчёт о выполненных работах № %1$s подписан: %2$s. Подписанный документ "
+"приложен к заявке."
+
+#, php-format
+msgid ""
+"Le compte rendu d'intervention n° %1$s a été signé sur papier par %2$s. Le "
+"scan du document signé est joint au ticket."
+msgstr ""
+"Отчёт о выполненных работах № %1$s подписан на бумаге: %2$s. Скан "
+"подписанного документа приложен к заявке."
+
+msgid ""
+"Le compte rendu d'intervention se rédige depuis l'onglet « Compte rendu "
+"d'intervention » d'un ticket, pour les profils qui ont le droit « Comptes "
+"rendus d'intervention » (Administration > Profils, onglet AssetSign). Il "
+"reprend les tâches, les durées et la solution du ticket ; le texte ci-"
+"dessous figure dans la rubrique « Attestation » du PDF, au-dessus de la "
+"signature du demandeur."
+msgstr ""
+"Отчёт о выполненных работах составляется на вкладке «Отчёт о выполненных "
+"работах» заявки, в профилях с правом «Отчёты о выполненных работах» "
+"(Администрирование > Профили, вкладка AssetSign). В него входят задачи, их "
+"длительность и решение заявки; текст ниже выводится в разделе "
+"«Подтверждение» PDF над подписью инициатора."
+
+msgid ""
+"Le compte rendu reprend le ticket tel qu'il est maintenant : demandeurs, "
+"matériels liés, tâches et leur durée, solution. Complétez le reste à faire "
+"et vos remarques, puis envoyez-le : le demandeur reçoit un lien pour le "
+"signer, ou le signe sur place. Le PDF signé est joint au ticket et aux "
+"matériels."
+msgstr ""
+"Отчёт отражает заявку в текущем виде: инициаторы, привязанное оборудование, "
+"задачи и их длительность, решение. Заполните оставшиеся работы и свои "
+"замечания и отправьте его: инициатор получит ссылку для подписи или подпишет "
+"на месте. Подписанный PDF прикрепляется к заявке и к оборудованию."
+
+msgid "Le demandeur signe sur cet écran, en votre présence."
+msgstr "Инициатор подписывает на этом экране в вашем присутствии."
+
+msgid "Le signataire doit être un demandeur du ticket qui a un compte GLPI."
+msgstr "Подписант должен быть инициатором заявки с учётной записью GLPI."
+
+msgid "Matériels concernés"
+msgstr "Затронутое оборудование"
+
+msgid "Numéro"
+msgstr "Номер"
+
+msgid "Ouvert le"
+msgstr "Открыта"
+
+msgid "Ouvrir la fiche"
+msgstr "Открыть карточку"
+
+msgid "PDF à signer"
+msgstr "PDF для подписи"
+
+msgid "Par défaut, seules les tâches publiques figurent dans le compte rendu."
+msgstr "По умолчанию в отчёт входят только публичные задачи."
+
+msgid "Privée"
+msgstr "Частная"
+
+msgid "Qui signe ?"
+msgstr "Кто подписывает?"
+
+msgid "Remarques"
+msgstr "Замечания"
+
+msgid "Remplacement du rouleau et impression de test."
+msgstr "Замена ролика и пробная печать."
+
+msgid "Reste à faire"
+msgstr "Осталось сделать"
+
+msgid "Rédiger un compte rendu d'intervention"
+msgstr "Составить отчёт о выполненных работах"
+
+msgid "Signataire (demandeur)"
+msgstr "Подписант (инициатор)"
+
+msgid "Signature du compte rendu d'intervention"
+msgstr "Подпись отчёта о выполненных работах"
+
+msgid "Solution"
+msgstr "Решение"
+
+msgid "Technicien(s)"
+msgstr "Специалист(ы)"
+
+msgid "Temps passé (tâches ci-dessus)"
+msgstr "Затраченное время (задачи выше)"
+
+msgid "Temps passé total sur le ticket"
+msgstr "Всего затрачено времени на заявку"
+
+#, php-format
+msgid "Texte trop long : %d caractères au plus."
+msgstr "Слишком длинный текст: не более %d символов."
+
+msgid "Titre"
+msgstr "Заголовок"
+
+msgid "Travaux réalisés"
+msgstr "Выполненные работы"
+
+msgid "Un demandeur du ticket qui a un compte GLPI."
+msgstr "Инициатор заявки с учётной записью GLPI."
+
+msgid ""
+"Vous n'avez pas le droit de rédiger un compte rendu d'intervention pour ce "
+"ticket."
+msgstr "У вас нет права составлять отчёт о выполненных работах по этой заявке."
+
+msgid ""
+"Vérifiez les informations, puis faites signer chaque cadre. Le scan du "
+"document signé est ensuite joint au ticket dans GLPI."
+msgstr ""
+"Проверьте сведения, затем попросите подписать каждое поле. Скан подписанного "
+"документа затем прикрепляется к заявке в GLPI."
+
+msgid "Échec de la création du compte rendu d'intervention."
+msgstr "Не удалось создать отчёт о выполненных работах."
+
+#, php-format
+msgid "+ %s de tâches privées, si vous les incluez"
+msgstr "+ %s частных задач, если вы их включите"
+
 msgid "Signatures supplémentaires"
 msgstr "Дополнительные подписи"
 
@@ -10494,6 +10715,402 @@ msgstr "Отменить эту карточку? Уже собранные по
 
 msgid "Annuler la fiche"
 msgstr "Отменить карточку"
+
+msgid "Garantie"
+msgstr "Гарантия"
+
+msgid "Renouvellement"
+msgstr "Обновление"
+
+msgid "Autre"
+msgstr "Другое"
+
+msgid "Groupe"
+msgstr "Группа"
+
+msgid "Contact (usager et numéro)"
+msgstr "Контакт (пользователь и номер)"
+
+msgid "Contrats"
+msgstr "Договоры"
+
+msgid "Documents"
+msgstr "Документы"
+
+msgid ""
+"Une fiche de ce matériel attend déjà une signature : terminez-la ou annulez-"
+"la d'abord."
+msgstr ""
+"Лист по этому оборудованию уже ожидает подписи: сначала завершите или "
+"отмените его."
+
+msgid "Choisissez un autre matériel que celui à remplacer."
+msgstr "Выберите оборудование, отличное от заменяемого."
+
+msgid "Ce type de matériel ne peut pas être attribué à une personne."
+msgstr "Этот тип оборудования нельзя назначить человеку."
+
+msgid "Ce matériel est déjà attribué à quelqu'un."
+msgstr "Это оборудование уже кому-то назначено."
+
+#, php-format
+msgid "Remplace %1$s « %2$s »"
+msgstr "Заменяет %1$s «%2$s»"
+
+#, php-format
+msgid ""
+"Remplacement demandé : %1$s « %2$s » remplacé par %3$s « %4$s », fiche n° "
+"%5$s à signer"
+msgstr ""
+"Запрошена замена: %1$s «%2$s» заменяется на %3$s «%4$s», лист № %5$s на "
+"подпись"
+
+#, php-format
+msgid "Remplacé par %1$s « %2$s » (%3$s)"
+msgstr "Заменено на %1$s «%2$s» (%3$s)"
+
+#, php-format
+msgid ""
+"Remplacement n° %1$s signé : %2$s « %3$s » attribué, %4$s « %5$s » restitué"
+msgstr "Замена № %1$s подписана: %2$s «%3$s» назначено, %4$s «%5$s» возвращено"
+
+msgid "Remplacement"
+msgstr "Замена"
+
+msgid ""
+"Remplacer ce matériel par un autre pour la même personne : une seule fiche "
+"signée, rattachements reportés au choix."
+msgstr ""
+"Заменить это оборудование другим для того же человека: один подписанный "
+"лист, связи переносятся по выбору."
+
+#, php-format
+msgid ""
+"Fiche de remplacement n° %s envoyée pour signature. Le nouveau matériel sera "
+"attribué et l'ancien restitué à la signature."
+msgstr ""
+"Лист замены № %s отправлен на подпись. Новое оборудование будет назначено, а "
+"старое возвращено при подписании."
+
+msgid "Retour"
+msgstr "Назад"
+
+msgid ""
+"Remplacer le matériel d'une personne (panne, garantie, renouvellement) en "
+"une seule fiche : elle restitue l'ancien et reçoit le nouveau avec une seule "
+"signature."
+msgstr ""
+"Заменить оборудование человека (поломка, гарантия, обновление) одним листом: "
+"он возвращает старое и получает новое одной подписью."
+
+msgid ""
+"Choisissez le nouveau matériel, le motif et ce qui doit suivre sur le "
+"nouveau matériel. Rien ne change dans GLPI avant la signature."
+msgstr ""
+"Выберите новое оборудование, причину и то, что нужно перенести на новое "
+"оборудование. До подписания в GLPI ничего не меняется."
+
+msgid "Matériel à remplacer"
+msgstr "Заменяемое оборудование"
+
+msgid "1. Choisir le nouveau matériel"
+msgstr "1. Выберите новое оборудование"
+
+msgid "Seul le matériel libre (sans utilisateur) de vos entités est proposé."
+msgstr ""
+"Предлагается только свободное оборудование (без пользователя) ваших "
+"организаций."
+
+msgid "Aucun matériel libre trouvé."
+msgstr "Свободное оборудование не найдено."
+
+msgid "Changez le type ou la recherche, ou libérez d'abord le matériel voulu."
+msgstr "Измените тип или поиск либо сначала освободите нужное оборудование."
+
+msgid "Nouveau matériel"
+msgstr "Новое оборудование"
+
+msgid "2. Préparer la fiche de remplacement"
+msgstr "2. Подготовьте лист замены"
+
+msgid "Statut de l'ancien matériel à la signature"
+msgstr "Статус старого оборудования при подписании"
+
+msgid ""
+"Par exemple en stock, en réparation ou à réformer. Laissé vide, le statut ne "
+"change pas."
+msgstr ""
+"Например, на складе, в ремонте или к списанию. Если оставить пустым, статус "
+"не меняется."
+
+msgid "État constaté de l'ancien matériel"
+msgstr "Состояние старого оборудования"
+
+msgid "Par exemple : écran fissuré, chargeur rendu"
+msgstr "Например: треснувший экран, зарядное устройство возвращено"
+
+msgid "Reporter sur le nouveau matériel"
+msgstr "Перенести на новое оборудование"
+
+msgid ""
+"Cochez ce qui doit suivre sur le nouveau matériel : rien n'est reporté sans "
+"être coché. Le report est fait à la signature."
+msgstr ""
+"Отметьте, что нужно перенести на новое оборудование: без отметки ничего не "
+"переносится. Перенос выполняется при подписании."
+
+msgid "Rattachement"
+msgstr "Связь"
+
+msgid "Ancien matériel"
+msgstr "Старое оборудование"
+
+msgid "Nouveau matériel aujourd'hui"
+msgstr "Новое оборудование сейчас"
+
+#, php-format
+msgid "Toujours : le nouveau matériel est remis à %s"
+msgstr "Всегда: новое оборудование передаётся %s"
+
+msgid ""
+"Les contrats et documents sont ajoutés au nouveau matériel sans être retirés "
+"de l'ancien ; les fiches AssetSign de l'ancien matériel ne sont pas "
+"reportées."
+msgstr ""
+"Договоры и документы добавляются к новому оборудованию без удаления со "
+"старого; листы AssetSign старого оборудования не переносятся."
+
+#, php-format
+msgid ""
+"%s recevra une seule fiche à signer : la restitution de l'ancien matériel et "
+"la remise du nouveau."
+msgstr ""
+"%s получит один лист на подпись: возврат старого оборудования и выдачу "
+"нового."
+
+msgid "Préparer la fiche de remplacement"
+msgstr "Подготовить лист замены"
+
+msgid "Fait : nouveau matériel attribué, ancien restitué"
+msgstr "Выполнено: новое оборудование назначено, старое возвращено"
+
+msgid "Appliqué à la signature"
+msgstr "Применяется при подписании"
+
+msgid ""
+"Cette fiche remet le nouveau matériel et reprend l'ancien en une seule "
+"signature. Rien ne change dans GLPI avant la signature."
+msgstr ""
+"Этот лист выдаёт новое оборудование и принимает старое одной подписью. До "
+"подписания в GLPI ничего не меняется."
+
+msgid "Matériel remplacé"
+msgstr "Заменённое оборудование"
+
+msgid "Statut de l'ancien matériel"
+msgstr "Статус старого оборудования"
+
+msgid "Inchangé"
+msgstr "Без изменений"
+
+msgid "Reports vers le nouveau matériel"
+msgstr "Переносы на новое оборудование"
+
+msgid "Aucun"
+msgstr "Нет"
+
+msgid "Matériel restitué (remplacement)"
+msgstr "Возвращённое оборудование (замена)"
+
+msgid "Reporté sur le nouveau matériel"
+msgstr "Перенесено на новое оборудование"
+
+msgid ""
+"En signant, le bénéficiaire reçoit le matériel décrit ci-dessus et restitue "
+"le matériel remplacé."
+msgstr ""
+"Подписывая, получатель получает описанное выше оборудование и возвращает "
+"заменённое."
+
+#, php-format
+msgid ""
+"%s signera une seule fiche : la restitution de ce matériel et la remise du "
+"nouveau."
+msgstr "%s подпишет один лист: возврат этого оборудования и выдачу нового."
+
+msgid "Choisir le nouveau matériel"
+msgstr "Выбрать новое оборудование"
+
+msgid "Remplacer ce matériel par un autre (une seule fiche signée)"
+msgstr "Заменить это оборудование другим (один подписанный лист)"
+
+msgid "Remplacer"
+msgstr "Заменить"
+
+#: hook.php:410
+#, php-format
+msgid ""
+"La sauvegarde avant la mise à jour a échoué, la mise à jour n'a donc pas été "
+"lancée : %s"
+msgstr ""
+"Резервное копирование перед обновлением не удалось, поэтому обновление не "
+"было запущено: %s"
+
+#: hook.php:677
+#, php-format
+msgid "La sauvegarde des données a échoué, rien n'a donc été supprimé : %s"
+msgstr ""
+"Резервное копирование данных не удалось, поэтому ничего не было удалено: %s"
+
+#: hook.php:691
+#, php-format
+msgid ""
+"Données du plugin sauvegardées dans %s avant la désinstallation. Les "
+"documents (PDF signés, pièces jointes, photos) ne sont pas dans ce fichier : "
+"ils restent dans GLPI."
+msgstr ""
+"Данные плагина сохранены в %s перед удалением. Документы (подписанные PDF, "
+"вложения, фотографии) не входят в этот файл: они остаются в GLPI."
+
+#: src/Console/AbstractBackupCommand.php:46
+msgid "Écrire la restauration (sans cette option : simulation seulement)"
+msgstr "Выполнить восстановление (без этого параметра: только симуляция)"
+
+#: src/Console/AbstractBackupCommand.php:61
+msgid ""
+"Simulation seulement, rien n'a été écrit. Relancez avec --apply pour "
+"restaurer."
+msgstr ""
+"Только симуляция, ничего не записано. Запустите снова с --apply, чтобы "
+"восстановить."
+
+#: src/Console/AbstractBackupCommand.php:69
+#, php-format
+msgid "Restauration refusée : %s"
+msgstr "Восстановление отклонено: %s"
+
+#: src/Console/AbstractBackupCommand.php:75
+#, php-format
+msgid "Données remplacées par la restauration sauvegardées d'abord dans %s."
+msgstr "Данные, заменённые восстановлением, предварительно сохранены в %s."
+
+#: src/Console/AbstractBackupCommand.php:79
+msgid "Restauration terminée."
+msgstr "Восстановление завершено."
+
+#: src/Console/AbstractBackupCommand.php:98
+msgid ""
+"Ce fichier ne contient pas les documents eux-mêmes (PDF signés, pièces "
+"jointes, photos) : ils restent dans GLPI et se sauvegardent avec GLPI (base "
+"de données et dossier files/). Il contient les tables, les réglages et les "
+"droits du plugin, et les liens vers ces documents."
+msgstr ""
+"Этот файл не содержит сами документы (подписанные PDF, вложения, "
+"фотографии): они остаются в GLPI и сохраняются вместе с GLPI (база данных и "
+"папка files/). Он содержит таблицы, настройки и права плагина, а также "
+"ссылки на эти документы."
+
+#: src/Console/AbstractBackupCommand.php:115
+#, php-format
+msgid "Sauvegarde %1$s : version %2$s, faite le %3$s (%4$s)."
+msgstr "Резервная копия %1$s: версия %2$s, создана %3$s (%4$s)."
+
+#: src/Console/AbstractBackupCommand.php:124
+#, php-format
+msgid ""
+"Table %1$s : %2$d ligne(s) de la sauvegarde remplacent les %3$d ligne(s) "
+"actuelle(s)."
+msgstr ""
+"Таблица %1$s: строк в резервной копии: %2$d, они заменят текущие строки: "
+"%3$d."
+
+#: src/Console/AbstractBackupCommand.php:133
+#, php-format
+msgid "Réglages : %1$d valeur(s). Droits : %2$d droit(s) de profil."
+msgstr "Настройки: значений: %1$d. Права: прав профилей: %2$d."
+
+#: src/Console/AbstractBackupCommand.php:139
+#, php-format
+msgid ""
+"Documents : %1$d lien(s) de document à remettre ; %2$d document(s) cité(s), "
+"dont %3$d introuvable(s) dans GLPI."
+msgstr ""
+"Документы: ссылок на документы для восстановления: %1$d; упомянутых "
+"документов: %2$d, из них не найдено в GLPI: %3$d."
+
+#: src/Console/AbstractBackupCommand.php:150
+msgid ""
+"Des documents cités n'existent plus dans GLPI : les fiches concernées seront "
+"restaurées sans leur fichier. Restaurez d'abord ces documents depuis la "
+"sauvegarde de GLPI."
+msgstr ""
+"Некоторые упомянутые документы больше не существуют в GLPI: соответствующие "
+"карточки будут восстановлены без файла. Сначала восстановите эти документы "
+"из резервной копии GLPI."
+
+#: src/Console/AbstractBackupCommand.php:157
+msgid ""
+"Données plus anciennes : le plugin passe « à mettre à jour », sa mise à jour "
+"rejoue la migration."
+msgstr ""
+"Более старые данные: плагин помечается как «требует обновления», его "
+"обновление повторит миграцию."
+
+#: src/Console/BackupCreateCommand.php:33
+msgid "Sauvegarder les données du plugin"
+msgstr "Создать резервную копию данных плагина"
+
+#: src/Console/BackupCreateCommand.php:40
+#, php-format
+msgid "Échec de la sauvegarde : %s"
+msgstr "Ошибка резервного копирования: %s"
+
+#: src/Console/BackupCreateCommand.php:45
+#, php-format
+msgid "Sauvegarde écrite : %s"
+msgstr "Резервная копия записана: %s"
+
+#: src/Console/BackupListCommand.php:33
+msgid "Lister les sauvegardes des données du plugin"
+msgstr "Показать резервные копии данных плагина"
+
+#: src/Console/BackupListCommand.php:39
+#, php-format
+msgid "Dossier des sauvegardes : %s"
+msgstr "Папка резервных копий: %s"
+
+#: src/Console/BackupListCommand.php:43
+msgid "Aucune sauvegarde pour l'instant."
+msgstr "Резервных копий пока нет."
+
+#: src/Console/BackupListCommand.php:56
+msgid "Tables, réglages, droits et liens de documents (sans les fichiers)"
+msgstr "Таблицы, настройки, права и ссылки на документы (без файлов)"
+
+#: src/Console/BackupListCommand.php:57
+msgid "Tables, réglages et droits (sans les documents)"
+msgstr "Таблицы, настройки и права (без документов)"
+
+#: src/Console/BackupRestoreCommand.php:36
+msgid ""
+"Restaurer une sauvegarde des données du plugin (simulation sans --apply)"
+msgstr "Восстановить резервную копию данных плагина (симуляция без --apply)"
+
+#: src/Console/BackupRestoreCommand.php:38
+msgid "Nom du fichier de sauvegarde, tel qu'affiché par la commande de liste"
+msgstr "Имя файла резервной копии, как его показывает команда списка"
+
+#: src/Console/BackupRollbackCommand.php:36
+msgid ""
+"Restaurer la copie prise avant la dernière mise à jour (simulation sans --"
+"apply)"
+msgstr ""
+"Восстановить копию, сделанную перед последним обновлением (симуляция без --"
+"apply)"
+
+#: src/Console/BackupRollbackCommand.php:45
+msgid "Aucune copie prise avant une mise à jour."
+msgstr "Копии, сделанной перед обновлением, нет."
 
 #: templates/_retention_settings.html.twig
 msgid ""
@@ -10765,454 +11382,304 @@ msgid ""
 msgstr ""
 "Анонимизирует завершённые листы по истечении срока хранения (если включено)"
 
-msgid "Compte rendu d'intervention"
-msgid_plural "Comptes rendus d'intervention"
-msgstr[0] "Отчёт о выполненных работах"
-msgstr[1] "Отчёта о выполненных работах"
-msgstr[2] "Отчётов о выполненных работах"
+msgid "%1$d réponse(s) attendue(s) sur %2$d"
+msgstr "Ожидается ответов: %1$d из %2$d"
+
+msgid "%d matériel(s) à récupérer, aucun départ préparé"
+msgstr "Оборудования к возврату: %d, увольнение не подготовлено"
+
+msgid ""
+"Apparaissent ici : les retours de prêt prévus, les liens de signature qui "
+"expirent, les dates limites des campagnes d'attestation ouvertes, les "
+"départs, les fins de compte d'une personne qui détient encore du matériel et "
+"les fins de garantie renseignées dans la gestion financière du matériel."
+msgstr ""
+"Здесь отображаются: плановые возвраты выданного во временное пользование "
+"оборудования, истекающие ссылки на подпись, крайние сроки открытых кампаний "
+"подтверждения, увольнения, даты окончания учетных записей сотрудников, у "
+"которых еще есть оборудование, и даты окончания гарантии из финансовых "
+"сведений об оборудовании."
+
+msgid "Aucune échéance ce mois-ci"
+msgstr "В этом месяце сроков нет"
+
+msgid "Aucune échéance ne correspond aux filtres"
+msgstr "Нет сроков, соответствующих фильтрам"
+
+msgid "Aujourd'hui"
+msgstr "Сегодня"
+
+msgid "Changer de mois"
+msgstr "Сменить месяц"
+
+msgid "Dossier de départ n° %d, restitution à signer"
+msgstr "Дело об увольнении № %d, возврат на подпись"
+
+msgid "Détail des échéances du mois"
+msgstr "Подробности сроков месяца"
+
+msgid "Feuille n° %d en attente de signature"
+msgstr "Лист № %d ожидает подписи"
+
+msgid "Filtrer"
+msgstr "Фильтровать"
+
+msgid "Fin de campagne d'attestation"
+msgstr "Окончание кампании подтверждения"
+
+msgid "Fin de compte, matériel à récupérer"
+msgstr "Окончание учетной записи, оборудование к возврату"
+
+msgid ""
+"Le mois compte d'autres échéances : élargissez les filtres pour les voir."
+msgstr "В этом месяце есть другие сроки: расширьте фильтры, чтобы их увидеть."
+
+msgid ""
+"Les échéances du mois au même endroit : retours de prêt, liens de signature "
+"qui expirent, fins de campagne d'attestation, départs, fins de compte avec "
+"du matériel à récupérer et fins de garantie."
+msgstr ""
+"Сроки месяца в одном месте: возвраты выданного оборудования, истекающие "
+"ссылки на подпись, окончания кампаний подтверждения, увольнения, окончания "
+"учетных записей с оборудованием к возврату и окончания гарантии."
+
+msgid "Lien de signature qui expire"
+msgstr "Истекающая ссылка на подпись"
+
+msgid "Mois en cours"
+msgstr "Текущий месяц"
+
+msgid "Mois précédent"
+msgstr "Предыдущий месяц"
+
+msgid "Mois suivant"
+msgstr "Следующий месяц"
+
+msgid ""
+"Parcourez les mois, filtrez par entité, par technicien ou par type, puis "
+"ouvrez chaque fiche pour agir. Rien n'est modifié depuis cette page."
+msgstr ""
+"Листайте месяцы, фильтруйте по организации, специалисту или типу, затем "
+"откройте каждую карточку, чтобы действовать. На этой странице ничего не "
+"изменяется."
+
+msgid "Retour de prêt"
+msgstr "Возврат выданного оборудования"
+
+msgid "Réinitialiser"
+msgstr "Сбросить"
+
+msgid "Tous les techniciens"
+msgstr "Все специалисты"
+
+msgid "Toutes mes entités"
+msgstr "Все мои организации"
+
+msgid "Types d'échéance (aucun coché : tous)"
+msgstr "Типы сроков (ничего не отмечено: все)"
+
+msgid "et %d autre(s), voir la liste"
+msgstr "и еще %d, см. список"
+
+msgid "Échéance"
+msgstr "Срок"
+
+msgid "Échéances"
+msgstr "Сроки"
 
 #, php-format
-msgid "%1$d h %2$02d min"
-msgstr "%1$d h %2$02d min"
+msgid "%1$d étape(s) faite(s) sur %2$d"
+msgstr "Выполнено шагов: %1$d из %2$d"
+
+msgid "Activer les notifications et l'envoi d'e-mails de GLPI"
+msgstr "Включить уведомления и отправку писем GLPI"
+
+msgid "Administration > Profils > (profil) > AssetSign"
+msgstr "Администрирование > Профили > (профиль) > AssetSign"
+
+msgid "Ajouter la charte informatique"
+msgstr "Добавить ИТ-регламент"
 
 #, php-format
-msgid "%d min"
-msgstr "%d мин"
+msgid "Assistant de configuration : %1$d étape(s) à faire"
+msgstr "Мастер настройки: осталось шагов: %1$d"
 
-msgid "Aucun compte rendu d'intervention pour ce ticket."
-msgstr "Для этой заявки ещё нет отчёта о выполненных работах."
+msgid "Assistant de configuration : rien d'indispensable à faire"
+msgstr "Мастер настройки: ничего обязательного не осталось"
+
+msgid "Assistant de configuration terminé"
+msgstr "Мастер настройки завершён"
+
+msgid "Assistant de configuration"
+msgstr "Мастер настройки"
+
+msgid "Assistant terminé"
+msgstr "Мастер завершён"
+
+msgid "Aucune étape à afficher avec votre profil."
+msgstr "Для вашего профиля нет шагов."
+
+msgid "Choisir ce qui déclenche une fiche"
+msgstr "Выбрать, что запускает форму"
+
+msgid "Choisir les types de matériel suivis"
+msgstr "Выбрать отслеживаемые типы оборудования"
+
+msgid "Choisir qui signe en plus de l'utilisateur"
+msgstr "Выбрать, кто подписывает помимо пользователя"
+
+msgid "Configuration > Notifications"
+msgstr "Настройки > Уведомления"
+
+msgid "Configuration > Plugins > AssetSign"
+msgstr "Настройки > Плагины > AssetSign"
+
+msgid "Donner les droits aux profils"
+msgstr "Выдать права профилям"
 
 msgid ""
-"Aucun demandeur de ce ticket n'a de compte GLPI : ajoutez un demandeur "
-"(onglet Ticket, acteurs) pour pouvoir faire signer le compte rendu."
+"Délégation de signature, contre-signature d'un responsable et signature du "
+"technicien. Facultatif : sans ces options, seul l'utilisateur qui reçoit ou "
+"rend le matériel signe."
 msgstr ""
-"Ни у одного инициатора этой заявки нет учётной записи GLPI: добавьте "
-"инициатора (вкладка «Заявка», участники), чтобы отчёт можно было подписать."
+"Делегирование подписи, контрподпись руководителя и подпись техника. "
+"Необязательно: без этих параметров подписывает только пользователь, который "
+"получает или возвращает оборудование."
 
-msgid "Aucun matériel lié au ticket."
-msgstr "К заявке не привязано оборудование."
+msgid "Facultatif"
+msgstr "Необязательно"
 
-msgid "Aucune tâche enregistrée dans le ticket."
-msgstr "В заявке нет задач."
+msgid "Fait"
+msgstr "Выполнено"
 
-msgid "Ce qui figurera dans le compte rendu"
-msgstr "Что войдёт в отчёт"
-
-msgid "Commander un rouleau de rechange."
-msgstr "Заказать запасной ролик."
-
-#, php-format
 msgid ""
-"Compte rendu d'intervention #%d : Document généré par GLPI (plugin assetsign)"
+"Guide les premiers réglages d'AssetSign, une étape à la fois, pour qu'une "
+"première fiche puisse partir."
 msgstr ""
-"Отчёт о выполненных работах № %d: документ создан GLPI (плагин assetsign)"
+"Пошагово проводит через первые настройки AssetSign, чтобы можно было "
+"отправить первую форму."
 
-#, php-format
 msgid ""
-"Compte rendu d'intervention envoyé pour signature à %s. Le PDF signé sera "
-"joint au ticket."
+"L'assistant ne s'ouvrira plus seul ; un bouton de la page de configuration y "
+"ramène."
 msgstr ""
-"Отчёт о выполненных работах отправлен на подпись: %s. Подписанный PDF будет "
-"приложен к заявке."
+"Мастер больше не будет открываться сам; кнопка на странице настроек вернёт к "
+"нему."
 
-#, php-format
-msgid "Compte rendu d'intervention n° %1$s envoyé pour signature à %2$s."
-msgstr "Отчёт о выполненных работах № %1$s отправлен на подпись: %2$s."
-
-msgid "Comptes rendus de ce ticket"
-msgstr "Отчёты по этой заявке"
-
-msgid "Contenu du compte rendu"
-msgstr "Содержание отчёта"
-
-msgid "Demandeur(s)"
-msgstr "Инициатор(ы)"
-
-msgid "Diagnostic : rouleau d'entraînement usé."
-msgstr "Диагностика: изношен ролик подачи."
-
-msgid "Durée"
-msgstr "Длительность"
-
-msgid "Exemple : commander une pièce, repasser vendredi."
-msgstr "Например: заказать деталь, прийти в пятницу."
-
-msgid "Générer le PDF et l'envoyer pour signature"
-msgstr "Создать PDF и отправить на подпись"
-
-msgid "Imprimante du 2e étage hors service"
-msgstr "Принтер на 2-м этаже не работает"
-
-msgid "Imprimante remise en service."
-msgstr "Принтер снова работает."
-
-msgid "Inclure aussi les tâches privées"
-msgstr "Включить также частные задачи"
-
-msgid "Intervention"
-msgstr "Работы"
-
-#, php-format
 msgid ""
-"Le compte rendu d'intervention n° %1$s a été signé par %2$s. Le document "
-"signé est joint au ticket."
+"La charte informatique peut être signée avec la fiche ou par campagne. "
+"Facultatif tant que la campagne de signature est désactivée ; à faire si "
+"elle est activée sans charte active."
 msgstr ""
-"Отчёт о выполненных работах № %1$s подписан: %2$s. Подписанный документ "
-"приложен к заявке."
+"ИТ-регламент можно подписать вместе с формой или в рамках кампании. "
+"Необязательно, пока кампания подписания выключена; нужно сделать, если она "
+"включена без активного регламента."
 
-#, php-format
 msgid ""
-"Le compte rendu d'intervention n° %1$s a été signé sur papier par %2$s. Le "
-"scan du document signé est joint au ticket."
+"Le lien de signature et les relances partent par les notifications de GLPI. "
+"Activez les notifications et le suivi par e-mail, réglez le serveur d'envoi "
+"(SMTP), puis envoyez un e-mail de test."
 msgstr ""
-"Отчёт о выполненных работах № %1$s подписан на бумаге: %2$s. Скан "
-"подписанного документа приложен к заявке."
+"Ссылка на подпись и напоминания отправляются через уведомления GLPI. "
+"Включите уведомления и отслеживание по электронной почте, настройте сервер "
+"отправки (SMTP), затем отправьте тестовое письмо."
 
 msgid ""
-"Le compte rendu d'intervention se rédige depuis l'onglet « Compte rendu "
-"d'intervention » d'un ticket, pour les profils qui ont le droit « Comptes "
-"rendus d'intervention » (Administration > Profils, onglet AssetSign). Il "
-"reprend les tâches, les durées et la solution du ticket ; le texte ci-"
-"dessous figure dans la rubrique « Attestation » du PDF, au-dessus de la "
-"signature du demandeur."
+"Le modèle donne le texte de la fiche d'attribution et de la fiche de "
+"restitution. Des modèles sont livrés : relisez-les et adaptez-les à votre "
+"organisation avant le premier envoi."
 msgstr ""
-"Отчёт о выполненных работах составляется на вкладке «Отчёт о выполненных "
-"работах» заявки, в профилях с правом «Отчёты о выполненных работах» "
-"(Администрирование > Профили, вкладка AssetSign). В него входят задачи, их "
-"длительность и решение заявки; текст ниже выводится в разделе "
-"«Подтверждение» PDF над подписью инициатора."
+"Шаблон задаёт текст формы выдачи и формы возврата. Шаблоны поставляются: "
+"проверьте их и адаптируйте к вашей организации перед первой отправкой."
 
 msgid ""
-"Le compte rendu reprend le ticket tel qu'il est maintenant : demandeurs, "
-"matériels liés, tâches et leur durée, solution. Complétez le reste à faire "
-"et vos remarques, puis envoyez-le : le demandeur reçoit un lien pour le "
-"signer, ou le signe sur place. Le PDF signé est joint au ticket et aux "
-"matériels."
+"Le nom de la société et le logo s'impriment en tête des fiches signées. "
+"Facultatif : sans eux, la fiche reste valable."
 msgstr ""
-"Отчёт отражает заявку в текущем виде: инициаторы, привязанное оборудование, "
-"задачи и их длительность, решение. Заполните оставшиеся работы и свои "
-"замечания и отправьте его: инициатор получит ссылку для подписи или подпишет "
-"на месте. Подписанный PDF прикрепляется к заявке и к оборудованию."
+"Название компании и логотип печатаются в шапке подписанных форм. "
+"Необязательно: без них форма остаётся действительной."
 
-msgid "Le demandeur signe sur cet écran, en votre présence."
-msgstr "Инициатор подписывает на этом экране в вашем присутствии."
+msgid "Mettre le nom et le logo de l'organisation"
+msgstr "Указать название и логотип организации"
 
-msgid "Le signataire doit être un demandeur du ticket qui a un compte GLPI."
-msgstr "Подписант должен быть инициатором заявки с учётной записью GLPI."
-
-msgid "Matériels concernés"
-msgstr "Затронутое оборудование"
-
-msgid "Numéro"
-msgstr "Номер"
-
-msgid "Ouvert le"
-msgstr "Открыта"
-
-msgid "Ouvrir la fiche"
-msgstr "Открыть карточку"
-
-msgid "PDF à signer"
-msgstr "PDF для подписи"
-
-msgid "Par défaut, seules les tâches publiques figurent dans le compte rendu."
-msgstr "По умолчанию в отчёт входят только публичные задачи."
-
-msgid "Privée"
-msgstr "Частная"
-
-msgid "Qui signe ?"
-msgstr "Кто подписывает?"
-
-msgid "Remarques"
-msgstr "Замечания"
-
-msgid "Remplacement du rouleau et impression de test."
-msgstr "Замена ролика и пробная печать."
-
-msgid "Reste à faire"
-msgstr "Осталось сделать"
-
-msgid "Rédiger un compte rendu d'intervention"
-msgstr "Составить отчёт о выполненных работах"
-
-msgid "Signataire (demandeur)"
-msgstr "Подписант (инициатор)"
-
-msgid "Signature du compte rendu d'intervention"
-msgstr "Подпись отчёта о выполненных работах"
-
-msgid "Solution"
-msgstr "Решение"
-
-msgid "Technicien(s)"
-msgstr "Специалист(ы)"
-
-msgid "Temps passé (tâches ci-dessus)"
-msgstr "Затраченное время (задачи выше)"
-
-msgid "Temps passé total sur le ticket"
-msgstr "Всего затрачено времени на заявку"
-
-#, php-format
-msgid "Texte trop long : %d caractères au plus."
-msgstr "Слишком длинный текст: не более %d символов."
-
-msgid "Titre"
-msgstr "Заголовок"
-
-msgid "Travaux réalisés"
-msgstr "Выполненные работы"
-
-msgid "Un demandeur du ticket qui a un compte GLPI."
-msgstr "Инициатор заявки с учётной записью GLPI."
+msgid "Ne plus passer"
+msgstr "Не пропускать"
 
 msgid ""
-"Vous n'avez pas le droit de rédiger un compte rendu d'intervention pour ce "
-"ticket."
-msgstr "У вас нет права составлять отчёт о выполненных работах по этой заявке."
-
-msgid ""
-"Vérifiez les informations, puis faites signer chaque cadre. Le scan du "
-"document signé est ensuite joint au ticket dans GLPI."
+"Ouvrez chaque étape « À faire », faites le réglage, puis revenez ici. Passez "
+"ce qui ne vous concerne pas, puis terminez. L'assistant ne modifie aucun "
+"réglage lui-même."
 msgstr ""
-"Проверьте сведения, затем попросите подписать каждое поле. Скан подписанного "
-"документа затем прикрепляется к заявке в GLPI."
+"Откройте каждый шаг «Нужно сделать», выполните настройку и вернитесь сюда. "
+"Пропустите то, что вас не касается, затем завершите. Мастер сам не меняет "
+"никаких настроек."
 
-msgid "Échec de la création du compte rendu d'intervention."
-msgstr "Не удалось создать отчёт о выполненных работах."
+msgid "Ouvrir l'assistant de configuration"
+msgstr "Открыть мастер настройки"
 
-#, php-format
-msgid "+ %s de tâches privées, si vous les incluez"
-msgstr "+ %s частных задач, если вы их включите"
+msgid "Ouvrir le réglage"
+msgstr "Открыть настройку"
 
-msgid "Garantie"
-msgstr "Гарантия"
+msgid "Passer l'assistant"
+msgstr "Пропустить мастер"
 
-msgid "Renouvellement"
-msgstr "Обновление"
+msgid "Passer"
+msgstr "Пропустить"
 
-msgid "Autre"
-msgstr "Другое"
-
-msgid "Groupe"
-msgstr "Группа"
-
-msgid "Contact (usager et numéro)"
-msgstr "Контакт (пользователь и номер)"
-
-msgid "Contrats"
-msgstr "Договоры"
-
-msgid "Documents"
-msgstr "Документы"
+msgid "Passée"
+msgstr "Пропущено"
 
 msgid ""
-"Une fiche de ce matériel attend déjà une signature : terminez-la ou annulez-"
-"la d'abord."
+"Plus rien d'indispensable à régler : une première fiche peut partir. Vous "
+"pouvez terminer l'assistant."
 msgstr ""
-"Лист по этому оборудованию уже ожидает подписи: сначала завершите или "
-"отмените его."
+"Обязательных настроек не осталось: можно отправить первую форму. Можно "
+"завершить мастер."
 
-msgid "Choisissez un autre matériel que celui à remplacer."
-msgstr "Выберите оборудование, отличное от заменяемого."
+msgid "Relire les modèles de fiche"
+msgstr "Проверить шаблоны форм"
 
-msgid "Ce type de matériel ne peut pas être attribué à une personne."
-msgstr "Этот тип оборудования нельзя назначить человеку."
+msgid "Retour aux réglages"
+msgstr "Назад к настройкам"
 
-msgid "Ce matériel est déjà attribué à quelqu'un."
-msgstr "Это оборудование уже кому-то назначено."
+msgid "Retour à l'assistant de configuration"
+msgstr "Назад к мастеру настройки"
 
-#, php-format
-msgid "Remplace %1$s « %2$s »"
-msgstr "Заменяет %1$s «%2$s»"
+msgid "Rouvrir l'assistant"
+msgstr "Снова открыть мастер"
 
-#, php-format
 msgid ""
-"Remplacement demandé : %1$s « %2$s » remplacé par %3$s « %4$s », fiche n° "
-"%5$s à signer"
+"Seuls les types de matériel cochés déclenchent une fiche à signer "
+"(ordinateurs, écrans, téléphones...). Sans choix enregistré, les "
+"ordinateurs, écrans, périphériques et téléphones sont suivis."
 msgstr ""
-"Запрошена замена: %1$s «%2$s» заменяется на %3$s «%4$s», лист № %5$s на "
-"подпись"
+"Форму на подпись запускают только отмеченные типы оборудования (компьютеры, "
+"мониторы, телефоны...). Без сохранённого выбора отслеживаются компьютеры, "
+"мониторы, периферия и телефоны."
 
-#, php-format
-msgid "Remplacé par %1$s « %2$s » (%3$s)"
-msgstr "Заменено на %1$s «%2$s» (%3$s)"
-
-#, php-format
-msgid ""
-"Remplacement n° %1$s signé : %2$s « %3$s » attribué, %4$s « %5$s » restitué"
-msgstr "Замена № %1$s подписана: %2$s «%3$s» назначено, %4$s «%5$s» возвращено"
-
-msgid "Remplacement"
-msgstr "Замена"
+msgid "Terminer"
+msgstr "Завершить"
 
 msgid ""
-"Remplacer ce matériel par un autre pour la même personne : une seule fiche "
-"signée, rattachements reportés au choix."
+"Une fiche part quand un matériel est affecté à un utilisateur, quand il est "
+"rendu, ou quand son état change. Sans aucun déclencheur, aucune fiche ne "
+"part seule : il faut alors la créer à la main."
 msgstr ""
-"Заменить это оборудование другим для того же человека: один подписанный "
-"лист, связи переносятся по выбору."
+"Форма отправляется, когда оборудование выдаётся пользователю, возвращается "
+"или меняет статус. Без триггеров ни одна форма не отправляется сама: её "
+"нужно создать вручную."
 
-#, php-format
-msgid ""
-"Fiche de remplacement n° %s envoyée pour signature. Le nouveau matériel sera "
-"attribué et l'ancien restitué à la signature."
-msgstr ""
-"Лист замены № %s отправлен на подпись. Новое оборудование будет назначено, а "
-"старое возвращено при подписании."
-
-msgid "Retour"
-msgstr "Назад"
+msgid "À faire"
+msgstr "Нужно сделать"
 
 msgid ""
-"Remplacer le matériel d'une personne (panne, garantie, renouvellement) en "
-"une seule fiche : elle restitue l'ancien et reçoit le nouveau avec une seule "
-"signature."
+"À l'installation, seuls les profils Admin et Technician reçoivent le droit "
+"de créer des fiches. Ouvrez l'onglet AssetSign de chaque profil qui remet du "
+"matériel."
 msgstr ""
-"Заменить оборудование человека (поломка, гарантия, обновление) одним листом: "
-"он возвращает старое и получает новое одной подписью."
+"При установке право создавать формы получают только профили Admin и "
+"Technician. Откройте вкладку AssetSign каждого профиля, который выдаёт "
+"оборудование."
 
-msgid ""
-"Choisissez le nouveau matériel, le motif et ce qui doit suivre sur le "
-"nouveau matériel. Rien ne change dans GLPI avant la signature."
-msgstr ""
-"Выберите новое оборудование, причину и то, что нужно перенести на новое "
-"оборудование. До подписания в GLPI ничего не меняется."
-
-msgid "Matériel à remplacer"
-msgstr "Заменяемое оборудование"
-
-msgid "1. Choisir le nouveau matériel"
-msgstr "1. Выберите новое оборудование"
-
-msgid "Seul le matériel libre (sans utilisateur) de vos entités est proposé."
-msgstr ""
-"Предлагается только свободное оборудование (без пользователя) ваших "
-"организаций."
-
-msgid "Aucun matériel libre trouvé."
-msgstr "Свободное оборудование не найдено."
-
-msgid "Changez le type ou la recherche, ou libérez d'abord le matériel voulu."
-msgstr "Измените тип или поиск либо сначала освободите нужное оборудование."
-
-msgid "Nouveau matériel"
-msgstr "Новое оборудование"
-
-msgid "2. Préparer la fiche de remplacement"
-msgstr "2. Подготовьте лист замены"
-
-msgid "Statut de l'ancien matériel à la signature"
-msgstr "Статус старого оборудования при подписании"
-
-msgid ""
-"Par exemple en stock, en réparation ou à réformer. Laissé vide, le statut ne "
-"change pas."
-msgstr ""
-"Например, на складе, в ремонте или к списанию. Если оставить пустым, статус "
-"не меняется."
-
-msgid "État constaté de l'ancien matériel"
-msgstr "Состояние старого оборудования"
-
-msgid "Par exemple : écran fissuré, chargeur rendu"
-msgstr "Например: треснувший экран, зарядное устройство возвращено"
-
-msgid "Reporter sur le nouveau matériel"
-msgstr "Перенести на новое оборудование"
-
-msgid ""
-"Cochez ce qui doit suivre sur le nouveau matériel : rien n'est reporté sans "
-"être coché. Le report est fait à la signature."
-msgstr ""
-"Отметьте, что нужно перенести на новое оборудование: без отметки ничего не "
-"переносится. Перенос выполняется при подписании."
-
-msgid "Rattachement"
-msgstr "Связь"
-
-msgid "Ancien matériel"
-msgstr "Старое оборудование"
-
-msgid "Nouveau matériel aujourd'hui"
-msgstr "Новое оборудование сейчас"
-
-#, php-format
-msgid "Toujours : le nouveau matériel est remis à %s"
-msgstr "Всегда: новое оборудование передаётся %s"
-
-msgid ""
-"Les contrats et documents sont ajoutés au nouveau matériel sans être retirés "
-"de l'ancien ; les fiches AssetSign de l'ancien matériel ne sont pas "
-"reportées."
-msgstr ""
-"Договоры и документы добавляются к новому оборудованию без удаления со "
-"старого; листы AssetSign старого оборудования не переносятся."
-
-#, php-format
-msgid ""
-"%s recevra une seule fiche à signer : la restitution de l'ancien matériel et "
-"la remise du nouveau."
-msgstr ""
-"%s получит один лист на подпись: возврат старого оборудования и выдачу "
-"нового."
-
-msgid "Préparer la fiche de remplacement"
-msgstr "Подготовить лист замены"
-
-msgid "Fait : nouveau matériel attribué, ancien restitué"
-msgstr "Выполнено: новое оборудование назначено, старое возвращено"
-
-msgid "Appliqué à la signature"
-msgstr "Применяется при подписании"
-
-msgid ""
-"Cette fiche remet le nouveau matériel et reprend l'ancien en une seule "
-"signature. Rien ne change dans GLPI avant la signature."
-msgstr ""
-"Этот лист выдаёт новое оборудование и принимает старое одной подписью. До "
-"подписания в GLPI ничего не меняется."
-
-msgid "Matériel remplacé"
-msgstr "Заменённое оборудование"
-
-msgid "Statut de l'ancien matériel"
-msgstr "Статус старого оборудования"
-
-msgid "Inchangé"
-msgstr "Без изменений"
-
-msgid "Reports vers le nouveau matériel"
-msgstr "Переносы на новое оборудование"
-
-msgid "Aucun"
-msgstr "Нет"
-
-msgid "Matériel restitué (remplacement)"
-msgstr "Возвращённое оборудование (замена)"
-
-msgid "Reporté sur le nouveau matériel"
-msgstr "Перенесено на новое оборудование"
-
-msgid ""
-"En signant, le bénéficiaire reçoit le matériel décrit ci-dessus et restitue "
-"le matériel remplacé."
-msgstr ""
-"Подписывая, получатель получает описанное выше оборудование и возвращает "
-"заменённое."
-
-#, php-format
-msgid ""
-"%s signera une seule fiche : la restitution de ce matériel et la remise du "
-"nouveau."
-msgstr "%s подпишет один лист: возврат этого оборудования и выдачу нового."
-
-msgid "Choisir le nouveau matériel"
-msgstr "Выбрать новое оборудование"
-
-msgid "Remplacer ce matériel par un autre (une seule fiche signée)"
-msgstr "Заменить это оборудование другим (один подписанный лист)"
-
-msgid "Remplacer"
-msgstr "Заменить"
+msgid "Action inconnue."
+msgstr "Неизвестное действие."

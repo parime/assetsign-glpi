@@ -23,13 +23,15 @@ AssetSign n'ajoute **qu'une entrée** aux menus de GLPI : **Parc > AssetSign**. 
 | **Attributions** | Attributions (liste et nouvelle attribution), Mouvements, Départs, Matériel à récupérer, Campagnes d'attestation |
 | **Sortie et saisie** | Attestations d'effacement des données (et matériels sortis sans attestation), Chaînes de possession des matériels saisis |
 | **Fiches de maintenance** | Fiches de maintenance et de préparation de poste |
-| **Pilotage du parc** | Tableau de bord RSE, Renouvellement du parc, Contrôle d'intégrité des preuves, Inventaires physiques |
+| **Pilotage du parc** | Tableau de bord RSE, Renouvellement du parc, Contrôle d'intégrité des preuves, Inventaires physiques, Échéances |
 
 Chaque onglet n'apparaît que si votre profil a le droit correspondant (par exemple, un profil qui n'a que le droit Maintenance ne voit que les fiches de maintenance). Les anciennes adresses (favoris) continuent de fonctionner.
 
 En tête de chaque page, un encadré **« À quoi sert cette page ? »** rappelle son but et ce qui est attendu de vous ; la page « Mon matériel et mes documents » a le sien. Un clic sur son titre le replie, et le navigateur s'en souvient pour cette page.
 
 **Tous les réglages** se font depuis la page du plugin : **Configuration > Plugins**, clic sur **AssetSign**. Un sélecteur en haut de la page choisit l'entité réglée ; l'onglet AssetSign de la fiche d'une entité mène à cette même page. Les listes (gabarits, accessoires, kits, points de contrôle) sont des intitulés de GLPI : **Configuration > Intitulés**.
+
+**Assistant de configuration** : à la première visite de la page du plugin par un administrateur, tant qu'un réglage indispensable manque, un assistant s'ouvre à la place de la page. Il liste les étapes (types de matériel, déclencheurs, modèles de fiche, nom et logo, signatures supplémentaires, charte informatique, notifications et envoi d'e-mails de GLPI, droits des profils) avec leur état, calculé à chaque affichage : **Fait** (vert), **À faire** (orange), **Facultatif** (gris). Chaque étape explique le réglage, donne le chemin du menu et un bouton **Ouvrir le réglage** ; la page de configuration affiche alors **Retour à l'assistant de configuration**. L'assistant ne modifie aucun réglage lui-même. **Passer** écarte une étape, **Passer l'assistant** et **Terminer** l'empêchent de se rouvrir seul ; l'encadré sous « Version du plugin » y ramène à tout moment.
 
 ### Aperçu
 
@@ -259,6 +261,41 @@ jamais le parc : corrigez les écarts depuis la fiche du matériel. Il faut le d
 AssetSign pour consulter, et le droit de modification pour créer une campagne et scanner ; seul le
 matériel de vos entités est pris en compte.
 
+### Calendrier des échéances
+
+Parc > AssetSign > Pilotage du parc > **Échéances**. Une vue du mois qui regroupe ce que le plugin
+sait déjà dater, pour vos entités :
+
+- les **retours de prêt** prévus (prêts pas encore rendus) ;
+- les **liens de signature qui expirent** (fiches encore en attente de signature) ;
+- les **dates limites des campagnes d'attestation** encore ouvertes, avec le nombre de réponses
+  attendues ;
+- les **départs** ouverts, à leur date de départ ;
+- les **fins de compte** d'une personne qui détient encore du matériel géré sans départ préparé
+  (les mêmes personnes que la page Matériel à récupérer) ;
+- les **fins de garantie** renseignées dans la gestion financière du matériel géré (début de
+  garantie plus sa durée), hors matériel retiré du parc.
+
+La grille montre chaque échéance sous forme de pastille de couleur avec son icône ; la liste en
+dessous donne la date, le type, la personne, le technicien et le détail, et chaque intitulé ouvre la
+fiche concernée (feuille, campagne, départ, compte de la personne, onglet Gestion du matériel). Une
+échéance passée d'une chose encore à faire (prêt non rendu, campagne ou départ toujours ouverts)
+est marquée **En retard**. Les boutons **Mois précédent**, **Mois en cours** et **Mois suivant**
+changent de mois ; les filtres **Entité** (quand plusieurs entités sont actives), **Technicien**
+(technicien de la feuille, du départ ou du matériel, lanceur de la campagne) et **Types d'échéance**
+restent appliqués d'un mois à l'autre. Une journée chargée montre ses quatre premières échéances et
+renvoie à la liste pour les autres. Rien n'est modifié depuis cette page.
+
+Les mêmes échéances apparaissent aussi dans le **planning de GLPI** (Assistance > Planning), filtre
+**Échéances** : chaque technicien y retrouve, en journées entières, celles dont il est le technicien
+(les fins de compte, sans technicien, restent dans la page du plugin). Un clic ouvre la fiche ; elles
+ne se déplacent pas dans le planning et n'occupent pas la journée dans la recherche de
+disponibilités. Elles suivent aussi l'export iCal du planning.
+
+Droits : lecture AssetSign. Les fins de compte demandent en plus la lecture des utilisateurs, les
+fins de garantie la lecture de la gestion financière et du type de matériel. Un technicien ne voit
+que les échéances des entités auxquelles il a accès.
+
 ### Chaîne de possession d'un matériel saisi
 
 Quand un ordinateur, un téléphone ou un disque est retiré à son utilisateur pour un incident de
@@ -414,6 +451,8 @@ Each tab only appears if your profile has the matching right (for instance, a pr
 At the top of each page, a **"What is this page for?"** box recalls its purpose and what is expected from you; the "My equipment and documents" page has its own. Clicking its title folds it, and the browser remembers it for that page.
 
 **All settings** are made from the plugin's page: **Setup > Plugins**, click **AssetSign**. A selector at the top of the page picks the entity being configured; the AssetSign tab of an entity record leads to this same page. Lists (templates, accessories, kits, checklist items) are GLPI dropdowns: **Setup > Dropdowns**.
+
+**Setup assistant**: the first time an administrator opens the plugin's page, while an essential setting is missing, an assistant opens instead of the page. It lists the steps (item types, triggers, form templates, name and logo, additional signatures, IT charter, GLPI notifications and email sending, profile rights) with their status, computed at each display: **Done** (green), **To do** (orange), **Optional** (grey). Each step explains the setting, gives the menu path and an **Open the setting** button; the settings page then shows **Back to the setup assistant**. The assistant never changes a setting itself. **Skip** sets a step aside, **Skip the assistant** and **Finish** stop it from opening on its own; the box under "Plugin version" brings it back at any time.
 
 ### Screenshots
 

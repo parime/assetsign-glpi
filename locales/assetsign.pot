@@ -3216,13 +3216,6 @@ msgid ""
 msgstr ""
 
 #: templates/config_form.html.twig
-msgid ""
-"Les champs renseignés des blocs cochés s'ajoutent au tableau du matériel sur "
-"la fiche. Dans le texte du gabarit, un champ s'insère avec {champ:"
-"nom_du_champ} (nom système du champ dans Fields)."
-msgstr ""
-
-#: templates/config_form.html.twig
 msgid "Envoi des feuilles déclenchées automatiquement"
 msgstr ""
 
@@ -6342,14 +6335,6 @@ msgid ""
 "Cette adresse vise le serveur lui-même ou un réseau interne. Un "
 "administrateur peut autoriser les adresses internes dans la configuration du "
 "plugin."
-msgstr ""
-
-#: src/Compat/Http.php:241
-#, php-format
-msgid ""
-"GLPI refuse les adresses internes pour ce plugin : ajoutez %s à la constante "
-"GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/local_define."
-"php)."
 msgstr ""
 
 #: src/Compat/Http.php:244
@@ -10392,4 +10377,403 @@ msgid "Remplacer ce matériel par un autre (une seule fiche signée)"
 msgstr ""
 
 msgid "Remplacer"
+msgstr ""
+
+
+#: templates/deadline_calendar.html.twig src/Deadline.php:46
+msgid "Échéances"
+msgstr ""
+
+#: templates/deadline_calendar.html.twig
+msgid "Changer de mois"
+msgstr ""
+
+#: templates/deadline_calendar.html.twig
+msgid "Mois précédent"
+msgstr ""
+
+#: templates/deadline_calendar.html.twig
+msgid "Mois en cours"
+msgstr ""
+
+#: templates/deadline_calendar.html.twig
+msgid "Mois suivant"
+msgstr ""
+
+#: templates/deadline_calendar.html.twig
+msgid "Toutes mes entités"
+msgstr ""
+
+#: templates/deadline_calendar.html.twig
+msgid "Tous les techniciens"
+msgstr ""
+
+#: templates/deadline_calendar.html.twig
+msgid "Types d'échéance (aucun coché : tous)"
+msgstr ""
+
+#: templates/deadline_calendar.html.twig
+msgid "Filtrer"
+msgstr ""
+
+#: templates/deadline_calendar.html.twig
+msgid "Réinitialiser"
+msgstr ""
+
+#: templates/deadline_calendar.html.twig
+msgid "Aucune échéance ce mois-ci"
+msgstr ""
+
+#: templates/deadline_calendar.html.twig
+msgid ""
+"Apparaissent ici : les retours de prêt prévus, les liens de signature qui "
+"expirent, les dates limites des campagnes d'attestation ouvertes, les "
+"départs, les fins de compte d'une personne qui détient encore du matériel et "
+"les fins de garantie renseignées dans la gestion financière du matériel."
+msgstr ""
+
+#: templates/deadline_calendar.html.twig
+msgid "Aujourd'hui"
+msgstr ""
+
+#: templates/deadline_calendar.html.twig
+#, php-format
+msgid "et %d autre(s), voir la liste"
+msgstr ""
+
+#: templates/deadline_calendar.html.twig
+msgid "Détail des échéances du mois"
+msgstr ""
+
+#: templates/deadline_calendar.html.twig
+msgid "Aucune échéance ne correspond aux filtres"
+msgstr ""
+
+#: templates/deadline_calendar.html.twig
+msgid ""
+"Le mois compte d'autres échéances : élargissez les filtres pour les voir."
+msgstr ""
+
+#: templates/deadline_calendar.html.twig
+msgid "Échéance"
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"Les champs renseignés des blocs cochés s'ajoutent au tableau du matériel sur "
+"la fiche. Dans le texte du gabarit, un champ s'insère avec "
+"{champ:nom_du_champ} (nom système du champ dans Fields)."
+msgstr ""
+
+#: src/Compat/Http.php:293
+#, php-format
+msgid ""
+"GLPI refuse les adresses internes pour ce plugin : ajoutez %s à la constante "
+"GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/"
+"local_define.php)."
+msgstr ""
+
+#: src/Deadline.php:74
+msgid "Retour de prêt"
+msgstr ""
+
+#: src/Deadline.php:75
+msgid "Lien de signature qui expire"
+msgstr ""
+
+#: src/Deadline.php:76
+msgid "Fin de campagne d'attestation"
+msgstr ""
+
+#: src/Deadline.php:78
+msgid "Fin de compte, matériel à récupérer"
+msgstr ""
+
+#: src/Deadline.php:316
+#, php-format
+msgid "Feuille n° %d en attente de signature"
+msgstr ""
+
+#: src/Deadline.php:350
+#, php-format
+msgid "%1$d réponse(s) attendue(s) sur %2$d"
+msgstr ""
+
+#: src/Deadline.php:384
+#, php-format
+msgid "Dossier de départ n° %d, restitution à signer"
+msgstr ""
+
+#: src/Deadline.php:421
+#, php-format
+msgid "%d matériel(s) à récupérer, aucun départ préparé"
+msgstr ""
+
+#: src/MenuSection.php:136
+msgid ""
+"Les échéances du mois au même endroit : retours de prêt, liens de signature "
+"qui expirent, fins de campagne d'attestation, départs, fins de compte avec "
+"du matériel à récupérer et fins de garantie."
+msgstr ""
+
+#: src/MenuSection.php:137
+msgid ""
+"Parcourez les mois, filtrez par entité, par technicien ou par type, puis "
+"ouvrez chaque fiche pour agir. Rien n'est modifié depuis cette page."
+msgstr ""
+
+
+#, php-format
+msgid "%1$d étape(s) faite(s) sur %2$d"
+msgstr ""
+
+msgid "Activer les notifications et l'envoi d'e-mails de GLPI"
+msgstr ""
+
+msgid "Administration > Profils > (profil) > AssetSign"
+msgstr ""
+
+msgid "Ajouter la charte informatique"
+msgstr ""
+
+#, php-format
+msgid "Assistant de configuration : %1$d étape(s) à faire"
+msgstr ""
+
+msgid "Assistant de configuration : rien d'indispensable à faire"
+msgstr ""
+
+msgid "Assistant de configuration terminé"
+msgstr ""
+
+msgid "Assistant de configuration"
+msgstr ""
+
+msgid "Assistant terminé"
+msgstr ""
+
+msgid "Aucune étape à afficher avec votre profil."
+msgstr ""
+
+msgid "Choisir ce qui déclenche une fiche"
+msgstr ""
+
+msgid "Choisir les types de matériel suivis"
+msgstr ""
+
+msgid "Choisir qui signe en plus de l'utilisateur"
+msgstr ""
+
+msgid "Configuration > Notifications"
+msgstr ""
+
+msgid "Configuration > Plugins > AssetSign"
+msgstr ""
+
+msgid "Donner les droits aux profils"
+msgstr ""
+
+msgid "Délégation de signature, contre-signature d'un responsable et signature du technicien. Facultatif : sans ces options, seul l'utilisateur qui reçoit ou rend le matériel signe."
+msgstr ""
+
+msgid "Facultatif"
+msgstr ""
+
+msgid "Fait"
+msgstr ""
+
+msgid "Guide les premiers réglages d'AssetSign, une étape à la fois, pour qu'une première fiche puisse partir."
+msgstr ""
+
+msgid "L'assistant ne s'ouvrira plus seul ; un bouton de la page de configuration y ramène."
+msgstr ""
+
+msgid "La charte informatique peut être signée avec la fiche ou par campagne. Facultatif tant que la campagne de signature est désactivée ; à faire si elle est activée sans charte active."
+msgstr ""
+
+msgid "Le lien de signature et les relances partent par les notifications de GLPI. Activez les notifications et le suivi par e-mail, réglez le serveur d'envoi (SMTP), puis envoyez un e-mail de test."
+msgstr ""
+
+msgid "Le modèle donne le texte de la fiche d'attribution et de la fiche de restitution. Des modèles sont livrés : relisez-les et adaptez-les à votre organisation avant le premier envoi."
+msgstr ""
+
+msgid "Le nom de la société et le logo s'impriment en tête des fiches signées. Facultatif : sans eux, la fiche reste valable."
+msgstr ""
+
+msgid "Mettre le nom et le logo de l'organisation"
+msgstr ""
+
+msgid "Ne plus passer"
+msgstr ""
+
+msgid "Ouvrez chaque étape « À faire », faites le réglage, puis revenez ici. Passez ce qui ne vous concerne pas, puis terminez. L'assistant ne modifie aucun réglage lui-même."
+msgstr ""
+
+msgid "Ouvrir l'assistant de configuration"
+msgstr ""
+
+msgid "Ouvrir le réglage"
+msgstr ""
+
+msgid "Passer l'assistant"
+msgstr ""
+
+msgid "Passer"
+msgstr ""
+
+msgid "Passée"
+msgstr ""
+
+msgid "Plus rien d'indispensable à régler : une première fiche peut partir. Vous pouvez terminer l'assistant."
+msgstr ""
+
+msgid "Relire les modèles de fiche"
+msgstr ""
+
+msgid "Retour aux réglages"
+msgstr ""
+
+msgid "Retour à l'assistant de configuration"
+msgstr ""
+
+msgid "Rouvrir l'assistant"
+msgstr ""
+
+msgid "Seuls les types de matériel cochés déclenchent une fiche à signer (ordinateurs, écrans, téléphones...). Sans choix enregistré, les ordinateurs, écrans, périphériques et téléphones sont suivis."
+msgstr ""
+
+msgid "Terminer"
+msgstr ""
+
+msgid "Une fiche part quand un matériel est affecté à un utilisateur, quand il est rendu, ou quand son état change. Sans aucun déclencheur, aucune fiche ne part seule : il faut alors la créer à la main."
+msgstr ""
+
+msgid "À faire"
+msgstr ""
+
+msgid "À l'installation, seuls les profils Admin et Technician reçoivent le droit de créer des fiches. Ouvrez l'onglet AssetSign de chaque profil qui remet du matériel."
+msgstr ""
+
+msgid "Action inconnue."
+msgstr ""
+
+
+#: hook.php:410
+#, php-format
+msgid "La sauvegarde avant la mise à jour a échoué, la mise à jour n'a donc pas été lancée : %s"
+msgstr ""
+
+#: hook.php:677
+#, php-format
+msgid "La sauvegarde des données a échoué, rien n'a donc été supprimé : %s"
+msgstr ""
+
+#: hook.php:691
+#, php-format
+msgid "Données du plugin sauvegardées dans %s avant la désinstallation. Les documents (PDF signés, pièces jointes, photos) ne sont pas dans ce fichier : ils restent dans GLPI."
+msgstr ""
+
+#: src/Console/AbstractBackupCommand.php:46
+msgid "Écrire la restauration (sans cette option : simulation seulement)"
+msgstr ""
+
+#: src/Console/AbstractBackupCommand.php:61
+msgid "Simulation seulement, rien n'a été écrit. Relancez avec --apply pour restaurer."
+msgstr ""
+
+#: src/Console/AbstractBackupCommand.php:69
+#, php-format
+msgid "Restauration refusée : %s"
+msgstr ""
+
+#: src/Console/AbstractBackupCommand.php:75
+#, php-format
+msgid "Données remplacées par la restauration sauvegardées d'abord dans %s."
+msgstr ""
+
+#: src/Console/AbstractBackupCommand.php:79
+msgid "Restauration terminée."
+msgstr ""
+
+#: src/Console/AbstractBackupCommand.php:98
+msgid "Ce fichier ne contient pas les documents eux-mêmes (PDF signés, pièces jointes, photos) : ils restent dans GLPI et se sauvegardent avec GLPI (base de données et dossier files/). Il contient les tables, les réglages et les droits du plugin, et les liens vers ces documents."
+msgstr ""
+
+#: src/Console/AbstractBackupCommand.php:115
+#, php-format
+msgid "Sauvegarde %1$s : version %2$s, faite le %3$s (%4$s)."
+msgstr ""
+
+#: src/Console/AbstractBackupCommand.php:124
+#, php-format
+msgid "Table %1$s : %2$d ligne(s) de la sauvegarde remplacent les %3$d ligne(s) actuelle(s)."
+msgstr ""
+
+#: src/Console/AbstractBackupCommand.php:133
+#, php-format
+msgid "Réglages : %1$d valeur(s). Droits : %2$d droit(s) de profil."
+msgstr ""
+
+#: src/Console/AbstractBackupCommand.php:139
+#, php-format
+msgid "Documents : %1$d lien(s) de document à remettre ; %2$d document(s) cité(s), dont %3$d introuvable(s) dans GLPI."
+msgstr ""
+
+#: src/Console/AbstractBackupCommand.php:150
+msgid "Des documents cités n'existent plus dans GLPI : les fiches concernées seront restaurées sans leur fichier. Restaurez d'abord ces documents depuis la sauvegarde de GLPI."
+msgstr ""
+
+#: src/Console/AbstractBackupCommand.php:157
+msgid "Données plus anciennes : le plugin passe « à mettre à jour », sa mise à jour rejoue la migration."
+msgstr ""
+
+#: src/Console/BackupCreateCommand.php:33
+msgid "Sauvegarder les données du plugin"
+msgstr ""
+
+#: src/Console/BackupCreateCommand.php:40
+#, php-format
+msgid "Échec de la sauvegarde : %s"
+msgstr ""
+
+#: src/Console/BackupCreateCommand.php:45
+#, php-format
+msgid "Sauvegarde écrite : %s"
+msgstr ""
+
+#: src/Console/BackupListCommand.php:33
+msgid "Lister les sauvegardes des données du plugin"
+msgstr ""
+
+#: src/Console/BackupListCommand.php:39
+#, php-format
+msgid "Dossier des sauvegardes : %s"
+msgstr ""
+
+#: src/Console/BackupListCommand.php:43
+msgid "Aucune sauvegarde pour l'instant."
+msgstr ""
+
+#: src/Console/BackupListCommand.php:56
+msgid "Tables, réglages, droits et liens de documents (sans les fichiers)"
+msgstr ""
+
+#: src/Console/BackupListCommand.php:57
+msgid "Tables, réglages et droits (sans les documents)"
+msgstr ""
+
+#: src/Console/BackupRestoreCommand.php:36
+msgid "Restaurer une sauvegarde des données du plugin (simulation sans --apply)"
+msgstr ""
+
+#: src/Console/BackupRestoreCommand.php:38
+msgid "Nom du fichier de sauvegarde, tel qu'affiché par la commande de liste"
+msgstr ""
+
+#: src/Console/BackupRollbackCommand.php:36
+msgid "Restaurer la copie prise avant la dernière mise à jour (simulation sans --apply)"
+msgstr ""
+
+#: src/Console/BackupRollbackCommand.php:45
+msgid "Aucune copie prise avant une mise à jour."
 msgstr ""
