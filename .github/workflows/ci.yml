@@ -43,7 +43,7 @@ jobs:
   # lourds ne tournent pas ; un job à matrice exigé sous son nom développé passe en vert sans rien
   # lancer. Push, nuit, lancement manuel, publication, tout autre fichier : tout tourne.
   changes:
-    uses: parime/glpi-plugin-security/.github/workflows/changes.yml@v1.16.1
+    uses: parime/glpi-plugin-security/.github/workflows/changes.yml@v1.17.0
 
   # CI officielle GLPI (glpi-project/plugin-ci-workflows, meme mecanisme que le plugin jumeau
   # Configuration-glpi-auto) : installation et suite de tests du plugin sur la derniere GLPI 11.0.x,
@@ -730,7 +730,7 @@ jobs:
     needs: test
     if: ${{ !cancelled() }}
     # Meme version que security.yml.
-    uses: parime/glpi-plugin-security/.github/workflows/sonar.yml@v1.16.1
+    uses: parime/glpi-plugin-security/.github/workflows/sonar.yml@v1.17.0
     secrets:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
     with:
