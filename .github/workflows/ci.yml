@@ -43,7 +43,7 @@ jobs:
   # lourds ne tournent pas ; un job à matrice exigé sous son nom développé passe en vert sans rien
   # lancer. Push, nuit, lancement manuel, publication, tout autre fichier : tout tourne.
   changes:
-    uses: parime/glpi-plugin-security/.github/workflows/changes.yml@v1.17.0
+    uses: parime/glpi-plugin-security/.github/workflows/changes.yml@v1.18.1
 
   # CI officielle GLPI (glpi-project/plugin-ci-workflows, meme mecanisme que le plugin jumeau
   # Configuration-glpi-auto) : installation et suite de tests du plugin sur la derniere GLPI 11.0.x,
@@ -77,6 +77,11 @@ jobs:
     if: ${{ !cancelled() && needs.changes.outputs.heavy != 'false' }}
     runs-on: ubuntu-latest
     steps:
+      # Images tirées avant usage, avec miroir et relances (glpi-plugin-security v1.18.1).
+      - uses: parime/glpi-plugin-security/.github/actions/docker-pull@430103e960a730fc9789a14b657152947f2ce027 # v1.18.1
+        with:
+          images: mariadb:11 ${{ env.GLPI_IMAGE }}
+
       - name: Récupère le code du plugin
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7 (SHA pinned, cf. Semgrep gha-mutable-action-tag)
 
@@ -429,6 +434,11 @@ jobs:
     env:
       GLPI12_IMAGE: glpi/glpi:12.0.1
     steps:
+      # Images tirées avant usage, avec miroir et relances (glpi-plugin-security v1.18.1).
+      - uses: parime/glpi-plugin-security/.github/actions/docker-pull@430103e960a730fc9789a14b657152947f2ce027 # v1.18.1
+        with:
+          images: mariadb:11 ${{ env.GLPI12_IMAGE }}
+
       - name: Récupère le code du plugin
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7 (SHA pinned, cf. Semgrep gha-mutable-action-tag)
         with:
@@ -554,6 +564,11 @@ jobs:
     # chaque propriete redeclaree a sa propre valeur sans toucher au coeur.
     runs-on: ubuntu-latest
     steps:
+      # Images tirées avant usage, avec miroir et relances (glpi-plugin-security v1.18.1).
+      - uses: parime/glpi-plugin-security/.github/actions/docker-pull@430103e960a730fc9789a14b657152947f2ce027 # v1.18.1
+        with:
+          images: glpi/glpi:11.0.12 glpi/glpi:12.0.1 php:8.2-cli php:8.3-cli php:8.4-cli php:8.5-cli
+
       - name: Récupère le code du plugin
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7 (SHA pinned, cf. Semgrep gha-mutable-action-tag)
 
@@ -730,7 +745,7 @@ jobs:
     needs: test
     if: ${{ !cancelled() }}
     # Meme version que security.yml.
-    uses: parime/glpi-plugin-security/.github/workflows/sonar.yml@v1.17.0
+    uses: parime/glpi-plugin-security/.github/workflows/sonar.yml@v1.18.1
     secrets:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
     with:
