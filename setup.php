@@ -58,12 +58,6 @@ const PLUGIN_ASSETSIGN_HEALTH_MOVEMENTS_FULL_DEGRADATION_COUNT = 5; // 5 "vies" 
 function plugin_init_assetsign(): void {
     global $PLUGIN_HOOKS, $CFG_GLPI;
 
-    // Clé littérale plutôt que la constante Hooks::CSRF_COMPLIANT : GLPI 12.0.0-rc2 a supprimé
-    // cette constante. La clé de tableau elle-même ('csrf_compliant') reste identique dans GLPI 12,
-    // seule la constante qui la nommait a disparu : même convention déjà utilisée sans souci par
-    // les plugins jumeaux Configuration-glpi-auto et glpi-iso27001-management.
-    $PLUGIN_HOOKS['csrf_compliant']['assetsign'] = true;
-
     // Tout ce qui suit référence de vraies classes du plugin (WorkflowTypeRegistry ci-dessous,
     // Menu::class dans le hook MENU_TOADD plus bas...) -
     // sans ce garde-fou, cette fonction plante en erreur fatale PHP sur une version de GLPI
