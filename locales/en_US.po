@@ -8977,6 +8977,204 @@ msgstr ""
 msgid "Annuler la fiche"
 msgstr "Cancel the sheet"
 
+#, php-format
+msgid "%1$d étape(s) faite(s) sur %2$d"
+msgstr "%1$d of %2$d step(s) done"
+
+msgid "Activer les notifications et l'envoi d'e-mails de GLPI"
+msgstr "Turn on GLPI notifications and email sending"
+
+msgid "Administration > Profils > (profil) > AssetSign"
+msgstr "Administration > Profiles > (profile) > AssetSign"
+
+msgid "Ajouter la charte informatique"
+msgstr "Add the IT charter"
+
+#, php-format
+msgid "Assistant de configuration : %1$d étape(s) à faire"
+msgstr "Setup assistant: %1$d step(s) to do"
+
+msgid "Assistant de configuration : rien d'indispensable à faire"
+msgstr "Setup assistant: nothing essential left to do"
+
+msgid "Assistant de configuration terminé"
+msgstr "Setup assistant finished"
+
+msgid "Assistant de configuration"
+msgstr "Setup assistant"
+
+msgid "Assistant terminé"
+msgstr "Assistant finished"
+
+msgid "Aucune étape à afficher avec votre profil."
+msgstr "No step to show with your profile."
+
+msgid "Choisir ce qui déclenche une fiche"
+msgstr "Choose what triggers a form"
+
+msgid "Choisir les types de matériel suivis"
+msgstr "Choose the item types to follow"
+
+msgid "Choisir qui signe en plus de l'utilisateur"
+msgstr "Choose who signs besides the user"
+
+msgid "Configuration > Notifications"
+msgstr "Setup > Notifications"
+
+msgid "Configuration > Plugins > AssetSign"
+msgstr "Setup > Plugins > AssetSign"
+
+msgid "Donner les droits aux profils"
+msgstr "Give rights to the profiles"
+
+msgid ""
+"Délégation de signature, contre-signature d'un responsable et signature du "
+"technicien. Facultatif : sans ces options, seul l'utilisateur qui reçoit ou "
+"rend le matériel signe."
+msgstr ""
+"Signature delegation, countersignature by a manager and technician "
+"signature. Optional: without these options, only the user who receives or "
+"returns the equipment signs."
+
+msgid "Facultatif"
+msgstr "Optional"
+
+msgid "Fait"
+msgstr "Done"
+
+msgid ""
+"Guide les premiers réglages d'AssetSign, une étape à la fois, pour qu'une "
+"première fiche puisse partir."
+msgstr ""
+"Guides you through the first AssetSign settings, one step at a time, so that "
+"a first form can be sent."
+
+msgid ""
+"L'assistant ne s'ouvrira plus seul ; un bouton de la page de configuration y "
+"ramène."
+msgstr ""
+"The assistant will no longer open on its own; a button on the settings page "
+"brings it back."
+
+msgid ""
+"La charte informatique peut être signée avec la fiche ou par campagne. "
+"Facultatif tant que la campagne de signature est désactivée ; à faire si "
+"elle est activée sans charte active."
+msgstr ""
+"The IT charter can be signed with the form or through a campaign. Optional "
+"while the signature campaign is turned off; to do if it is turned on without "
+"an active charter."
+
+msgid ""
+"Le lien de signature et les relances partent par les notifications de GLPI. "
+"Activez les notifications et le suivi par e-mail, réglez le serveur d'envoi "
+"(SMTP), puis envoyez un e-mail de test."
+msgstr ""
+"The signature link and reminders are sent through GLPI notifications. Turn "
+"on notifications and email followups, set the sending server (SMTP), then "
+"send a test email."
+
+msgid ""
+"Le modèle donne le texte de la fiche d'attribution et de la fiche de "
+"restitution. Des modèles sont livrés : relisez-les et adaptez-les à votre "
+"organisation avant le premier envoi."
+msgstr ""
+"The template provides the text of the assignment form and the return form. "
+"Templates are supplied: review them and adapt them to your organisation "
+"before the first sending."
+
+msgid ""
+"Le nom de la société et le logo s'impriment en tête des fiches signées. "
+"Facultatif : sans eux, la fiche reste valable."
+msgstr ""
+"The company name and logo are printed at the top of signed forms. Optional: "
+"without them, the form remains valid."
+
+msgid "Mettre le nom et le logo de l'organisation"
+msgstr "Add the organisation's name and logo"
+
+msgid "Ne plus passer"
+msgstr "Do not skip"
+
+msgid ""
+"Ouvrez chaque étape « À faire », faites le réglage, puis revenez ici. Passez "
+"ce qui ne vous concerne pas, puis terminez. L'assistant ne modifie aucun "
+"réglage lui-même."
+msgstr ""
+"Open each \"To do\" step, make the setting, then come back here. Skip what "
+"does not concern you, then finish. The assistant never changes a setting "
+"itself."
+
+msgid "Ouvrir l'assistant de configuration"
+msgstr "Open the setup assistant"
+
+msgid "Ouvrir le réglage"
+msgstr "Open the setting"
+
+msgid "Passer l'assistant"
+msgstr "Skip the assistant"
+
+msgid "Passer"
+msgstr "Skip"
+
+msgid "Passée"
+msgstr "Skipped"
+
+msgid ""
+"Plus rien d'indispensable à régler : une première fiche peut partir. Vous "
+"pouvez terminer l'assistant."
+msgstr ""
+"Nothing essential left to set: a first form can be sent. You can finish the "
+"assistant."
+
+msgid "Relire les modèles de fiche"
+msgstr "Review the form templates"
+
+msgid "Retour aux réglages"
+msgstr "Back to the settings"
+
+msgid "Retour à l'assistant de configuration"
+msgstr "Back to the setup assistant"
+
+msgid "Rouvrir l'assistant"
+msgstr "Reopen the assistant"
+
+msgid ""
+"Seuls les types de matériel cochés déclenchent une fiche à signer "
+"(ordinateurs, écrans, téléphones...). Sans choix enregistré, les "
+"ordinateurs, écrans, périphériques et téléphones sont suivis."
+msgstr ""
+"Only the ticked item types trigger a form to sign (computers, monitors, "
+"phones...). With no saved choice, computers, monitors, peripherals and "
+"phones are followed."
+
+msgid "Terminer"
+msgstr "Finish"
+
+msgid ""
+"Une fiche part quand un matériel est affecté à un utilisateur, quand il est "
+"rendu, ou quand son état change. Sans aucun déclencheur, aucune fiche ne "
+"part seule : il faut alors la créer à la main."
+msgstr ""
+"A form is sent when an item is assigned to a user, when it is returned, or "
+"when its status changes. With no trigger, no form is sent on its own: it "
+"must then be created by hand."
+
+msgid "À faire"
+msgstr "To do"
+
+msgid ""
+"À l'installation, seuls les profils Admin et Technician reçoivent le droit "
+"de créer des fiches. Ouvrez l'onglet AssetSign de chaque profil qui remet du "
+"matériel."
+msgstr ""
+"On installation, only the Admin and Technician profiles get the right to "
+"create forms. Open the AssetSign tab of each profile that hands over "
+"equipment."
+
+msgid "Action inconnue."
+msgstr "Unknown action."
+
 #: templates/_retention_settings.html.twig
 msgid ""
 "Le RGPD demande une durée de conservation définie pour les données "
@@ -9694,43 +9892,22 @@ msgstr "The intervention report could not be created."
 msgid "+ %s de tâches privées, si vous les incluez"
 msgstr "+ %s of private tasks, if you include them"
 
-#~ msgid "Configuration assetsign & signature"
-#~ msgstr "Handover & signature configuration"
-
-#~ msgid "+ Nouveau gabarit"
-#~ msgstr "+ New template"
-
-#~ msgid "Gérer les gabarits de ce type"
-#~ msgstr "Manage templates for this type"
-
-#~ msgid "Accessoires d'attribution"
-#~ msgstr "Attribution accessories"
-
-#~ msgid ""
-#~ "Ce matériel n'a pas d'utilisateur assigné : créez manuellement une fiche "
-#~ "de %s depuis l'onglet \"Assetsigns\" ci-dessous (bénéficiaire interne ou "
-#~ "externe)."
-#~ msgstr ""
-#~ "This asset has no user assigned: manually create a %s record from the "
-#~ "\"Handovers\" tab below (internal or external beneficiary)."
-
-#~ msgid "Fiches de maintenance"
-#~ msgstr "Maintenance records"
-
-#~ msgid "Gabarits d'attribution"
-#~ msgstr "Attribution templates"
-
-#~ msgid "Points de contrôle de maintenance"
-#~ msgstr "Maintenance checklist items"
-
 msgid "%1$d réponse(s) attendue(s) sur %2$d"
 msgstr "%1$d response(s) awaited out of %2$d"
 
 msgid "%d matériel(s) à récupérer, aucun départ préparé"
 msgstr "%d item(s) to recover, no departure prepared"
 
-msgid "Apparaissent ici : les retours de prêt prévus, les liens de signature qui expirent, les dates limites des campagnes d'attestation ouvertes, les départs, les fins de compte d'une personne qui détient encore du matériel et les fins de garantie renseignées dans la gestion financière du matériel."
-msgstr "Shown here: planned loan returns, expiring signature links, deadlines of open attestation campaigns, departures, account end dates of people who still hold equipment, and warranty end dates entered in the equipment's financial information."
+msgid ""
+"Apparaissent ici : les retours de prêt prévus, les liens de signature qui "
+"expirent, les dates limites des campagnes d'attestation ouvertes, les "
+"départs, les fins de compte d'une personne qui détient encore du matériel et "
+"les fins de garantie renseignées dans la gestion financière du matériel."
+msgstr ""
+"Shown here: planned loan returns, expiring signature links, deadlines of "
+"open attestation campaigns, departures, account end dates of people who "
+"still hold equipment, and warranty end dates entered in the equipment's "
+"financial information."
 
 msgid "Aucune échéance ce mois-ci"
 msgstr "No deadline this month"
@@ -9762,11 +9939,18 @@ msgstr "Attestation campaign end"
 msgid "Fin de compte, matériel à récupérer"
 msgstr "Account end, equipment to recover"
 
-msgid "Le mois compte d'autres échéances : élargissez les filtres pour les voir."
+msgid ""
+"Le mois compte d'autres échéances : élargissez les filtres pour les voir."
 msgstr "The month has other deadlines: widen the filters to see them."
 
-msgid "Les échéances du mois au même endroit : retours de prêt, liens de signature qui expirent, fins de campagne d'attestation, départs, fins de compte avec du matériel à récupérer et fins de garantie."
-msgstr "The month's deadlines in one place: loan returns, expiring signature links, attestation campaign ends, departures, account ends with equipment to recover, and warranty ends."
+msgid ""
+"Les échéances du mois au même endroit : retours de prêt, liens de signature "
+"qui expirent, fins de campagne d'attestation, départs, fins de compte avec "
+"du matériel à récupérer et fins de garantie."
+msgstr ""
+"The month's deadlines in one place: loan returns, expiring signature links, "
+"attestation campaign ends, departures, account ends with equipment to "
+"recover, and warranty ends."
 
 msgid "Lien de signature qui expire"
 msgstr "Expiring signature link"
@@ -9780,8 +9964,12 @@ msgstr "Previous month"
 msgid "Mois suivant"
 msgstr "Next month"
 
-msgid "Parcourez les mois, filtrez par entité, par technicien ou par type, puis ouvrez chaque fiche pour agir. Rien n'est modifié depuis cette page."
-msgstr "Browse the months, filter by entity, technician or type, then open each record to act. Nothing is changed from this page."
+msgid ""
+"Parcourez les mois, filtrez par entité, par technicien ou par type, puis "
+"ouvrez chaque fiche pour agir. Rien n'est modifié depuis cette page."
+msgstr ""
+"Browse the months, filter by entity, technician or type, then open each "
+"record to act. Nothing is changed from this page."
 
 msgid "Retour de prêt"
 msgstr "Loan return"
@@ -9806,3 +9994,32 @@ msgstr "Deadline"
 
 msgid "Échéances"
 msgstr "Deadlines"
+
+#~ msgid "Configuration assetsign & signature"
+#~ msgstr "Handover & signature configuration"
+
+#~ msgid "+ Nouveau gabarit"
+#~ msgstr "+ New template"
+
+#~ msgid "Gérer les gabarits de ce type"
+#~ msgstr "Manage templates for this type"
+
+#~ msgid "Accessoires d'attribution"
+#~ msgstr "Attribution accessories"
+
+#~ msgid ""
+#~ "Ce matériel n'a pas d'utilisateur assigné : créez manuellement une fiche "
+#~ "de %s depuis l'onglet \"Assetsigns\" ci-dessous (bénéficiaire interne ou "
+#~ "externe)."
+#~ msgstr ""
+#~ "This asset has no user assigned: manually create a %s record from the "
+#~ "\"Handovers\" tab below (internal or external beneficiary)."
+
+#~ msgid "Fiches de maintenance"
+#~ msgstr "Maintenance records"
+
+#~ msgid "Gabarits d'attribution"
+#~ msgstr "Attribution templates"
+
+#~ msgid "Points de contrôle de maintenance"
+#~ msgstr "Maintenance checklist items"

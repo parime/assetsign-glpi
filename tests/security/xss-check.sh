@@ -58,6 +58,8 @@ tab() { # itemtype, onglet (classe), id
 
 P=$BASE/plugins/assetsign/front
 login glpi glpi
+# Issue #512 : setup.php (assistant de configuration) est vérifié avant config.php, qui ouvrirait
+# sinon l'assistant à sa place (302) à la première visite de la session.
 for url in \
   "assetsign.form.php?id=$(id assetsign_A)" "campaign.form.php?id=$(id campaign_A)" \
   "attestation.form.php?id=$(id attestation_A)" "departure.form.php?id=$(id departure_A)" \
@@ -65,7 +67,7 @@ for url in \
   "custodycase.form.php?id=$(id custody_A)" custodycase.php \
   "template.form.php?id=$(id templates_A)" "kit.form.php?id=$(id kits_A)" "accessory.form.php?id=$(id accessories_A)" \
   "checklistitem.form.php?id=$(id checklistitems_A)" "maintenancechecklistitem.form.php?id=$(id maintenancechecklistitems_A)" \
-  "config.php?entities_id=$(id a)" "charter.form.php?id=$(id charter_A)" "charterversions.php?charters_id=$(id charter_A)" "qrlabel.php?itemtype=Computer&items_id=$(id computer_A)" \
+  "setup.php?entities_id=$(id a)" "config.php?entities_id=$(id a)" "charter.form.php?id=$(id charter_A)" "charterversions.php?charters_id=$(id charter_A)" "qrlabel.php?itemtype=Computer&items_id=$(id computer_A)" \
   assetsign.php maintenance.php movement.php departure.php campaign.php template.php kit.php accessory.php \
   checklistitem.php maintenancechecklistitem.php csr.php integrity.php physicalinventory.php recovery.php deadline.php \
   "physicalinventory.form.php?id=$(id physicalinventory_A)" \

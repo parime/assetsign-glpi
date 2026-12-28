@@ -9107,6 +9107,204 @@ msgstr ""
 msgid "Annuler la fiche"
 msgstr "Annuler la fiche"
 
+#, php-format
+msgid "%1$d étape(s) faite(s) sur %2$d"
+msgstr "%1$d étape(s) faite(s) sur %2$d"
+
+msgid "Activer les notifications et l'envoi d'e-mails de GLPI"
+msgstr "Activer les notifications et l'envoi d'e-mails de GLPI"
+
+msgid "Administration > Profils > (profil) > AssetSign"
+msgstr "Administration > Profils > (profil) > AssetSign"
+
+msgid "Ajouter la charte informatique"
+msgstr "Ajouter la charte informatique"
+
+#, php-format
+msgid "Assistant de configuration : %1$d étape(s) à faire"
+msgstr "Assistant de configuration : %1$d étape(s) à faire"
+
+msgid "Assistant de configuration : rien d'indispensable à faire"
+msgstr "Assistant de configuration : rien d'indispensable à faire"
+
+msgid "Assistant de configuration terminé"
+msgstr "Assistant de configuration terminé"
+
+msgid "Assistant de configuration"
+msgstr "Assistant de configuration"
+
+msgid "Assistant terminé"
+msgstr "Assistant terminé"
+
+msgid "Aucune étape à afficher avec votre profil."
+msgstr "Aucune étape à afficher avec votre profil."
+
+msgid "Choisir ce qui déclenche une fiche"
+msgstr "Choisir ce qui déclenche une fiche"
+
+msgid "Choisir les types de matériel suivis"
+msgstr "Choisir les types de matériel suivis"
+
+msgid "Choisir qui signe en plus de l'utilisateur"
+msgstr "Choisir qui signe en plus de l'utilisateur"
+
+msgid "Configuration > Notifications"
+msgstr "Configuration > Notifications"
+
+msgid "Configuration > Plugins > AssetSign"
+msgstr "Configuration > Plugins > AssetSign"
+
+msgid "Donner les droits aux profils"
+msgstr "Donner les droits aux profils"
+
+msgid ""
+"Délégation de signature, contre-signature d'un responsable et signature du "
+"technicien. Facultatif : sans ces options, seul l'utilisateur qui reçoit ou "
+"rend le matériel signe."
+msgstr ""
+"Délégation de signature, contre-signature d'un responsable et signature du "
+"technicien. Facultatif : sans ces options, seul l'utilisateur qui reçoit ou "
+"rend le matériel signe."
+
+msgid "Facultatif"
+msgstr "Facultatif"
+
+msgid "Fait"
+msgstr "Fait"
+
+msgid ""
+"Guide les premiers réglages d'AssetSign, une étape à la fois, pour qu'une "
+"première fiche puisse partir."
+msgstr ""
+"Guide les premiers réglages d'AssetSign, une étape à la fois, pour qu'une "
+"première fiche puisse partir."
+
+msgid ""
+"L'assistant ne s'ouvrira plus seul ; un bouton de la page de configuration y "
+"ramène."
+msgstr ""
+"L'assistant ne s'ouvrira plus seul ; un bouton de la page de configuration y "
+"ramène."
+
+msgid ""
+"La charte informatique peut être signée avec la fiche ou par campagne. "
+"Facultatif tant que la campagne de signature est désactivée ; à faire si "
+"elle est activée sans charte active."
+msgstr ""
+"La charte informatique peut être signée avec la fiche ou par campagne. "
+"Facultatif tant que la campagne de signature est désactivée ; à faire si "
+"elle est activée sans charte active."
+
+msgid ""
+"Le lien de signature et les relances partent par les notifications de GLPI. "
+"Activez les notifications et le suivi par e-mail, réglez le serveur d'envoi "
+"(SMTP), puis envoyez un e-mail de test."
+msgstr ""
+"Le lien de signature et les relances partent par les notifications de GLPI. "
+"Activez les notifications et le suivi par e-mail, réglez le serveur d'envoi "
+"(SMTP), puis envoyez un e-mail de test."
+
+msgid ""
+"Le modèle donne le texte de la fiche d'attribution et de la fiche de "
+"restitution. Des modèles sont livrés : relisez-les et adaptez-les à votre "
+"organisation avant le premier envoi."
+msgstr ""
+"Le modèle donne le texte de la fiche d'attribution et de la fiche de "
+"restitution. Des modèles sont livrés : relisez-les et adaptez-les à votre "
+"organisation avant le premier envoi."
+
+msgid ""
+"Le nom de la société et le logo s'impriment en tête des fiches signées. "
+"Facultatif : sans eux, la fiche reste valable."
+msgstr ""
+"Le nom de la société et le logo s'impriment en tête des fiches signées. "
+"Facultatif : sans eux, la fiche reste valable."
+
+msgid "Mettre le nom et le logo de l'organisation"
+msgstr "Mettre le nom et le logo de l'organisation"
+
+msgid "Ne plus passer"
+msgstr "Ne plus passer"
+
+msgid ""
+"Ouvrez chaque étape « À faire », faites le réglage, puis revenez ici. Passez "
+"ce qui ne vous concerne pas, puis terminez. L'assistant ne modifie aucun "
+"réglage lui-même."
+msgstr ""
+"Ouvrez chaque étape « À faire », faites le réglage, puis revenez ici. Passez "
+"ce qui ne vous concerne pas, puis terminez. L'assistant ne modifie aucun "
+"réglage lui-même."
+
+msgid "Ouvrir l'assistant de configuration"
+msgstr "Ouvrir l'assistant de configuration"
+
+msgid "Ouvrir le réglage"
+msgstr "Ouvrir le réglage"
+
+msgid "Passer l'assistant"
+msgstr "Passer l'assistant"
+
+msgid "Passer"
+msgstr "Passer"
+
+msgid "Passée"
+msgstr "Passée"
+
+msgid ""
+"Plus rien d'indispensable à régler : une première fiche peut partir. Vous "
+"pouvez terminer l'assistant."
+msgstr ""
+"Plus rien d'indispensable à régler : une première fiche peut partir. Vous "
+"pouvez terminer l'assistant."
+
+msgid "Relire les modèles de fiche"
+msgstr "Relire les modèles de fiche"
+
+msgid "Retour aux réglages"
+msgstr "Retour aux réglages"
+
+msgid "Retour à l'assistant de configuration"
+msgstr "Retour à l'assistant de configuration"
+
+msgid "Rouvrir l'assistant"
+msgstr "Rouvrir l'assistant"
+
+msgid ""
+"Seuls les types de matériel cochés déclenchent une fiche à signer "
+"(ordinateurs, écrans, téléphones...). Sans choix enregistré, les "
+"ordinateurs, écrans, périphériques et téléphones sont suivis."
+msgstr ""
+"Seuls les types de matériel cochés déclenchent une fiche à signer "
+"(ordinateurs, écrans, téléphones...). Sans choix enregistré, les "
+"ordinateurs, écrans, périphériques et téléphones sont suivis."
+
+msgid "Terminer"
+msgstr "Terminer"
+
+msgid ""
+"Une fiche part quand un matériel est affecté à un utilisateur, quand il est "
+"rendu, ou quand son état change. Sans aucun déclencheur, aucune fiche ne "
+"part seule : il faut alors la créer à la main."
+msgstr ""
+"Une fiche part quand un matériel est affecté à un utilisateur, quand il est "
+"rendu, ou quand son état change. Sans aucun déclencheur, aucune fiche ne "
+"part seule : il faut alors la créer à la main."
+
+msgid "À faire"
+msgstr "À faire"
+
+msgid ""
+"À l'installation, seuls les profils Admin et Technician reçoivent le droit "
+"de créer des fiches. Ouvrez l'onglet AssetSign de chaque profil qui remet du "
+"matériel."
+msgstr ""
+"À l'installation, seuls les profils Admin et Technician reçoivent le droit "
+"de créer des fiches. Ouvrez l'onglet AssetSign de chaque profil qui remet du "
+"matériel."
+
+msgid "Action inconnue."
+msgstr "Action inconnue."
+
 #: templates/_retention_settings.html.twig
 msgid ""
 "Le RGPD demande une durée de conservation définie pour les données "
@@ -9838,44 +10036,22 @@ msgstr "Échec de la création du compte rendu d'intervention."
 msgid "+ %s de tâches privées, si vous les incluez"
 msgstr "+ %s de tâches privées, si vous les incluez"
 
-#~ msgid "Configuration assetsign & signature"
-#~ msgstr "Configuration assetsign & signature"
-
-#~ msgid "+ Nouveau gabarit"
-#~ msgstr "+ Nouveau gabarit"
-
-#~ msgid "Gérer les gabarits de ce type"
-#~ msgstr "Gérer les gabarits de ce type"
-
-#~ msgid "Accessoires d'attribution"
-#~ msgstr "Accessoires d'attribution"
-
-#~ msgid ""
-#~ "Ce matériel n'a pas d'utilisateur assigné : créez manuellement une fiche "
-#~ "de %s depuis l'onglet \"Assetsigns\" ci-dessous (bénéficiaire interne ou "
-#~ "externe)."
-#~ msgstr ""
-#~ "Ce matériel n'a pas d'utilisateur assigné : créez manuellement une fiche "
-#~ "de %s depuis l'onglet \"Assetsigns\" ci-dessous (bénéficiaire interne ou "
-#~ "externe)."
-
-#~ msgid "Fiches de maintenance"
-#~ msgstr "Fiches de maintenance"
-
-#~ msgid "Gabarits d'attribution"
-#~ msgstr "Gabarits d'attribution"
-
-#~ msgid "Points de contrôle de maintenance"
-#~ msgstr "Points de contrôle de maintenance"
-
 msgid "%1$d réponse(s) attendue(s) sur %2$d"
 msgstr "%1$d réponse(s) attendue(s) sur %2$d"
 
 msgid "%d matériel(s) à récupérer, aucun départ préparé"
 msgstr "%d matériel(s) à récupérer, aucun départ préparé"
 
-msgid "Apparaissent ici : les retours de prêt prévus, les liens de signature qui expirent, les dates limites des campagnes d'attestation ouvertes, les départs, les fins de compte d'une personne qui détient encore du matériel et les fins de garantie renseignées dans la gestion financière du matériel."
-msgstr "Apparaissent ici : les retours de prêt prévus, les liens de signature qui expirent, les dates limites des campagnes d'attestation ouvertes, les départs, les fins de compte d'une personne qui détient encore du matériel et les fins de garantie renseignées dans la gestion financière du matériel."
+msgid ""
+"Apparaissent ici : les retours de prêt prévus, les liens de signature qui "
+"expirent, les dates limites des campagnes d'attestation ouvertes, les "
+"départs, les fins de compte d'une personne qui détient encore du matériel et "
+"les fins de garantie renseignées dans la gestion financière du matériel."
+msgstr ""
+"Apparaissent ici : les retours de prêt prévus, les liens de signature qui "
+"expirent, les dates limites des campagnes d'attestation ouvertes, les "
+"départs, les fins de compte d'une personne qui détient encore du matériel et "
+"les fins de garantie renseignées dans la gestion financière du matériel."
 
 msgid "Aucune échéance ce mois-ci"
 msgstr "Aucune échéance ce mois-ci"
@@ -9907,11 +10083,19 @@ msgstr "Fin de campagne d'attestation"
 msgid "Fin de compte, matériel à récupérer"
 msgstr "Fin de compte, matériel à récupérer"
 
-msgid "Le mois compte d'autres échéances : élargissez les filtres pour les voir."
-msgstr "Le mois compte d'autres échéances : élargissez les filtres pour les voir."
+msgid ""
+"Le mois compte d'autres échéances : élargissez les filtres pour les voir."
+msgstr ""
+"Le mois compte d'autres échéances : élargissez les filtres pour les voir."
 
-msgid "Les échéances du mois au même endroit : retours de prêt, liens de signature qui expirent, fins de campagne d'attestation, départs, fins de compte avec du matériel à récupérer et fins de garantie."
-msgstr "Les échéances du mois au même endroit : retours de prêt, liens de signature qui expirent, fins de campagne d'attestation, départs, fins de compte avec du matériel à récupérer et fins de garantie."
+msgid ""
+"Les échéances du mois au même endroit : retours de prêt, liens de signature "
+"qui expirent, fins de campagne d'attestation, départs, fins de compte avec "
+"du matériel à récupérer et fins de garantie."
+msgstr ""
+"Les échéances du mois au même endroit : retours de prêt, liens de signature "
+"qui expirent, fins de campagne d'attestation, départs, fins de compte avec "
+"du matériel à récupérer et fins de garantie."
 
 msgid "Lien de signature qui expire"
 msgstr "Lien de signature qui expire"
@@ -9925,8 +10109,12 @@ msgstr "Mois précédent"
 msgid "Mois suivant"
 msgstr "Mois suivant"
 
-msgid "Parcourez les mois, filtrez par entité, par technicien ou par type, puis ouvrez chaque fiche pour agir. Rien n'est modifié depuis cette page."
-msgstr "Parcourez les mois, filtrez par entité, par technicien ou par type, puis ouvrez chaque fiche pour agir. Rien n'est modifié depuis cette page."
+msgid ""
+"Parcourez les mois, filtrez par entité, par technicien ou par type, puis "
+"ouvrez chaque fiche pour agir. Rien n'est modifié depuis cette page."
+msgstr ""
+"Parcourez les mois, filtrez par entité, par technicien ou par type, puis "
+"ouvrez chaque fiche pour agir. Rien n'est modifié depuis cette page."
 
 msgid "Retour de prêt"
 msgstr "Retour de prêt"
@@ -9951,3 +10139,33 @@ msgstr "Échéance"
 
 msgid "Échéances"
 msgstr "Échéances"
+
+#~ msgid "Configuration assetsign & signature"
+#~ msgstr "Configuration assetsign & signature"
+
+#~ msgid "+ Nouveau gabarit"
+#~ msgstr "+ Nouveau gabarit"
+
+#~ msgid "Gérer les gabarits de ce type"
+#~ msgstr "Gérer les gabarits de ce type"
+
+#~ msgid "Accessoires d'attribution"
+#~ msgstr "Accessoires d'attribution"
+
+#~ msgid ""
+#~ "Ce matériel n'a pas d'utilisateur assigné : créez manuellement une fiche "
+#~ "de %s depuis l'onglet \"Assetsigns\" ci-dessous (bénéficiaire interne ou "
+#~ "externe)."
+#~ msgstr ""
+#~ "Ce matériel n'a pas d'utilisateur assigné : créez manuellement une fiche "
+#~ "de %s depuis l'onglet \"Assetsigns\" ci-dessous (bénéficiaire interne ou "
+#~ "externe)."
+
+#~ msgid "Fiches de maintenance"
+#~ msgstr "Fiches de maintenance"
+
+#~ msgid "Gabarits d'attribution"
+#~ msgstr "Gabarits d'attribution"
+
+#~ msgid "Points de contrôle de maintenance"
+#~ msgstr "Points de contrôle de maintenance"

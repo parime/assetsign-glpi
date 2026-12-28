@@ -100,6 +100,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   export iCal compris), sans occuper sa journée dans la recherche de disponibilités. Lecture seule,
   sans réglage ; chaque technicien ne voit que ses entités. Les calculs existants sont réutilisés (prêts en cours, matériel à récupérer) et la
   fin de garantie n'est plus calculée qu'à un seul endroit, partagé avec le passeport du matériel.
+- **Assistant de première configuration** (#512), composant commun de la charte
+  (parime/glpi-plugin-template#37). Configuration > Plugins > AssetSign : à la première visite d'un
+  administrateur, tant qu'une étape reste à faire, l'assistant s'ouvre à la place de la page (une
+  fois par session). Huit étapes pour l'entité réglée : types de matériel, déclencheurs, modèles de
+  fiche, nom et logo, signatures supplémentaires, charte informatique, notifications et envoi
+  d'e-mails de GLPI, droits des profils. L'état de chacune (Fait, À faire, Facultatif) est calculé à
+  chaque affichage à partir de la configuration réelle, avec un badge de couleur et une icône, le
+  chemin du menu et un bouton vers l'onglet concerné ; la page de configuration propose alors le
+  retour à l'assistant. « Passer » écarte une étape ; « Passer l'assistant » et « Terminer »
+  l'empêchent de se rouvrir seul ; un encadré sous « Version du plugin » y ramène. L'assistant ne
+  modifie aucun réglage ; son propre état est retiré à la désinstallation. Un lien vers une page
+  d'une rubrique de la configuration (#tab-delegation...) ouvre désormais la bonne page.
 
 ### Changed
 

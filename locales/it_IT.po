@@ -9132,6 +9132,204 @@ msgstr ""
 msgid "Annuler la fiche"
 msgstr "Annulla la scheda"
 
+#, php-format
+msgid "%1$d étape(s) faite(s) sur %2$d"
+msgstr "%1$d di %2$d passaggio/i completato/i"
+
+msgid "Activer les notifications et l'envoi d'e-mails de GLPI"
+msgstr "Attivare le notifiche e l'invio di e-mail di GLPI"
+
+msgid "Administration > Profils > (profil) > AssetSign"
+msgstr "Amministrazione > Profili > (profilo) > AssetSign"
+
+msgid "Ajouter la charte informatique"
+msgstr "Aggiungere la carta informatica"
+
+#, php-format
+msgid "Assistant de configuration : %1$d étape(s) à faire"
+msgstr "Assistente di configurazione: %1$d passaggio/i da fare"
+
+msgid "Assistant de configuration : rien d'indispensable à faire"
+msgstr "Assistente di configurazione: nulla di indispensabile da fare"
+
+msgid "Assistant de configuration terminé"
+msgstr "Assistente di configurazione terminato"
+
+msgid "Assistant de configuration"
+msgstr "Assistente di configurazione"
+
+msgid "Assistant terminé"
+msgstr "Assistente terminato"
+
+msgid "Aucune étape à afficher avec votre profil."
+msgstr "Nessun passaggio da mostrare con il suo profilo."
+
+msgid "Choisir ce qui déclenche une fiche"
+msgstr "Scegliere cosa genera una scheda"
+
+msgid "Choisir les types de matériel suivis"
+msgstr "Scegliere i tipi di dispositivo seguiti"
+
+msgid "Choisir qui signe en plus de l'utilisateur"
+msgstr "Scegliere chi firma oltre all'utente"
+
+msgid "Configuration > Notifications"
+msgstr "Configurazione > Notifiche"
+
+msgid "Configuration > Plugins > AssetSign"
+msgstr "Configurazione > Plugin > AssetSign"
+
+msgid "Donner les droits aux profils"
+msgstr "Assegnare i diritti ai profili"
+
+msgid ""
+"Délégation de signature, contre-signature d'un responsable et signature du "
+"technicien. Facultatif : sans ces options, seul l'utilisateur qui reçoit ou "
+"rend le matériel signe."
+msgstr ""
+"Delega di firma, controfirma di un responsabile e firma del tecnico. "
+"Facoltativo: senza queste opzioni firma solo l'utente che riceve o "
+"restituisce il dispositivo."
+
+msgid "Facultatif"
+msgstr "Facoltativo"
+
+msgid "Fait"
+msgstr "Fatto"
+
+msgid ""
+"Guide les premiers réglages d'AssetSign, une étape à la fois, pour qu'une "
+"première fiche puisse partir."
+msgstr ""
+"Guida le prime impostazioni di AssetSign, un passaggio alla volta, perché "
+"possa partire una prima scheda."
+
+msgid ""
+"L'assistant ne s'ouvrira plus seul ; un bouton de la page de configuration y "
+"ramène."
+msgstr ""
+"L'assistente non si aprirà più da solo; un pulsante della pagina di "
+"configurazione permette di tornarci."
+
+msgid ""
+"La charte informatique peut être signée avec la fiche ou par campagne. "
+"Facultatif tant que la campagne de signature est désactivée ; à faire si "
+"elle est activée sans charte active."
+msgstr ""
+"La carta informatica può essere firmata con la scheda o tramite campagna. "
+"Facoltativo finché la campagna di firma è disattivata; da fare se è attivata "
+"senza una carta attiva."
+
+msgid ""
+"Le lien de signature et les relances partent par les notifications de GLPI. "
+"Activez les notifications et le suivi par e-mail, réglez le serveur d'envoi "
+"(SMTP), puis envoyez un e-mail de test."
+msgstr ""
+"Il link di firma e i promemoria partono tramite le notifiche di GLPI. Attivi "
+"le notifiche e il seguito via e-mail, configuri il server di invio (SMTP), "
+"poi invii un'e-mail di prova."
+
+msgid ""
+"Le modèle donne le texte de la fiche d'attribution et de la fiche de "
+"restitution. Des modèles sont livrés : relisez-les et adaptez-les à votre "
+"organisation avant le premier envoi."
+msgstr ""
+"Il modello fornisce il testo della scheda di assegnazione e della scheda di "
+"restituzione. Sono forniti dei modelli: li rilegga e li adatti alla sua "
+"organizzazione prima del primo invio."
+
+msgid ""
+"Le nom de la société et le logo s'impriment en tête des fiches signées. "
+"Facultatif : sans eux, la fiche reste valable."
+msgstr ""
+"Il nome dell'azienda e il logo sono stampati in testa alle schede firmate. "
+"Facoltativo: senza di essi la scheda resta valida."
+
+msgid "Mettre le nom et le logo de l'organisation"
+msgstr "Inserire il nome e il logo dell'organizzazione"
+
+msgid "Ne plus passer"
+msgstr "Non saltare più"
+
+msgid ""
+"Ouvrez chaque étape « À faire », faites le réglage, puis revenez ici. Passez "
+"ce qui ne vous concerne pas, puis terminez. L'assistant ne modifie aucun "
+"réglage lui-même."
+msgstr ""
+"Apra ogni passaggio «Da fare», effettui l'impostazione, poi torni qui. Salti "
+"ciò che non la riguarda, poi termini. L'assistente non modifica da solo "
+"alcuna impostazione."
+
+msgid "Ouvrir l'assistant de configuration"
+msgstr "Aprire l'assistente di configurazione"
+
+msgid "Ouvrir le réglage"
+msgstr "Aprire l'impostazione"
+
+msgid "Passer l'assistant"
+msgstr "Saltare l'assistente"
+
+msgid "Passer"
+msgstr "Saltare"
+
+msgid "Passée"
+msgstr "Saltato"
+
+msgid ""
+"Plus rien d'indispensable à régler : une première fiche peut partir. Vous "
+"pouvez terminer l'assistant."
+msgstr ""
+"Non resta nulla di indispensabile da impostare: può partire una prima "
+"scheda. Può terminare l'assistente."
+
+msgid "Relire les modèles de fiche"
+msgstr "Rileggere i modelli di scheda"
+
+msgid "Retour aux réglages"
+msgstr "Torna alle impostazioni"
+
+msgid "Retour à l'assistant de configuration"
+msgstr "Torna all'assistente di configurazione"
+
+msgid "Rouvrir l'assistant"
+msgstr "Riaprire l'assistente"
+
+msgid ""
+"Seuls les types de matériel cochés déclenchent une fiche à signer "
+"(ordinateurs, écrans, téléphones...). Sans choix enregistré, les "
+"ordinateurs, écrans, périphériques et téléphones sont suivis."
+msgstr ""
+"Solo i tipi di dispositivo selezionati generano una scheda da firmare "
+"(computer, monitor, telefoni...). Senza una scelta salvata vengono seguiti "
+"computer, monitor, periferiche e telefoni."
+
+msgid "Terminer"
+msgstr "Terminare"
+
+msgid ""
+"Une fiche part quand un matériel est affecté à un utilisateur, quand il est "
+"rendu, ou quand son état change. Sans aucun déclencheur, aucune fiche ne "
+"part seule : il faut alors la créer à la main."
+msgstr ""
+"Una scheda parte quando un dispositivo viene assegnato a un utente, quando "
+"viene restituito o quando cambia il suo stato. Senza alcun attivatore "
+"nessuna scheda parte da sola: va allora creata a mano."
+
+msgid "À faire"
+msgstr "Da fare"
+
+msgid ""
+"À l'installation, seuls les profils Admin et Technician reçoivent le droit "
+"de créer des fiches. Ouvrez l'onglet AssetSign de chaque profil qui remet du "
+"matériel."
+msgstr ""
+"All'installazione solo i profili Admin e Technician ricevono il diritto di "
+"creare schede. Apra la scheda AssetSign di ogni profilo che consegna "
+"dispositivi."
+
+msgid "Action inconnue."
+msgstr "Azione sconosciuta."
+
 #: templates/_retention_settings.html.twig
 msgid ""
 "Le RGPD demande une durée de conservation définie pour les données "
@@ -9865,44 +10063,22 @@ msgstr "Impossibile creare il rapporto di intervento."
 msgid "+ %s de tâches privées, si vous les incluez"
 msgstr "+ %s di attività private, se le includete"
 
-#~ msgid "Configuration assetsign & signature"
-#~ msgstr "Configurazione consegna e firma"
-
-#~ msgid "+ Nouveau gabarit"
-#~ msgstr "+ Nuovo modello"
-
-#~ msgid "Gérer les gabarits de ce type"
-#~ msgstr "Gestisci i modelli di questo tipo"
-
-#~ msgid "Accessoires d'attribution"
-#~ msgstr "Accessori di attribuzione"
-
-#~ msgid ""
-#~ "Ce matériel n'a pas d'utilisateur assigné : créez manuellement une fiche "
-#~ "de %s depuis l'onglet \"Assetsigns\" ci-dessous (bénéficiaire interne ou "
-#~ "externe)."
-#~ msgstr ""
-#~ "Questo dispositivo non ha un utente assegnato: creare manualmente una "
-#~ "scheda di %s dalla scheda \"Consegne\" qui sotto (beneficiario interno o "
-#~ "esterno)."
-
-#~ msgid "Fiches de maintenance"
-#~ msgstr "Schede di manutenzione"
-
-#~ msgid "Gabarits d'attribution"
-#~ msgstr "Modelli di attribuzione"
-
-#~ msgid "Points de contrôle de maintenance"
-#~ msgstr "Punti di controllo di manutenzione"
-
 msgid "%1$d réponse(s) attendue(s) sur %2$d"
 msgstr "%1$d risposta/e attesa/e su %2$d"
 
 msgid "%d matériel(s) à récupérer, aucun départ préparé"
 msgstr "%d apparecchiatura/e da recuperare, nessuna uscita preparata"
 
-msgid "Apparaissent ici : les retours de prêt prévus, les liens de signature qui expirent, les dates limites des campagnes d'attestation ouvertes, les départs, les fins de compte d'une personne qui détient encore du matériel et les fins de garantie renseignées dans la gestion financière du matériel."
-msgstr "Compaiono qui: le restituzioni dei prestiti previste, i link di firma in scadenza, le scadenze delle campagne di attestazione aperte, le uscite, le date di fine account di una persona che detiene ancora apparecchiature e le fine garanzia indicate nelle informazioni finanziarie dell'apparecchiatura."
+msgid ""
+"Apparaissent ici : les retours de prêt prévus, les liens de signature qui "
+"expirent, les dates limites des campagnes d'attestation ouvertes, les "
+"départs, les fins de compte d'une personne qui détient encore du matériel et "
+"les fins de garantie renseignées dans la gestion financière du matériel."
+msgstr ""
+"Compaiono qui: le restituzioni dei prestiti previste, i link di firma in "
+"scadenza, le scadenze delle campagne di attestazione aperte, le uscite, le "
+"date di fine account di una persona che detiene ancora apparecchiature e le "
+"fine garanzia indicate nelle informazioni finanziarie dell'apparecchiatura."
 
 msgid "Aucune échéance ce mois-ci"
 msgstr "Nessuna scadenza questo mese"
@@ -9934,11 +10110,18 @@ msgstr "Fine della campagna di attestazione"
 msgid "Fin de compte, matériel à récupérer"
 msgstr "Fine account, apparecchiatura da recuperare"
 
-msgid "Le mois compte d'autres échéances : élargissez les filtres pour les voir."
+msgid ""
+"Le mois compte d'autres échéances : élargissez les filtres pour les voir."
 msgstr "Il mese ha altre scadenze: allarga i filtri per vederle."
 
-msgid "Les échéances du mois au même endroit : retours de prêt, liens de signature qui expirent, fins de campagne d'attestation, départs, fins de compte avec du matériel à récupérer et fins de garantie."
-msgstr "Le scadenze del mese in un unico posto: restituzioni dei prestiti, link di firma in scadenza, fine delle campagne di attestazione, uscite, fine account con apparecchiature da recuperare e fine garanzia."
+msgid ""
+"Les échéances du mois au même endroit : retours de prêt, liens de signature "
+"qui expirent, fins de campagne d'attestation, départs, fins de compte avec "
+"du matériel à récupérer et fins de garantie."
+msgstr ""
+"Le scadenze del mese in un unico posto: restituzioni dei prestiti, link di "
+"firma in scadenza, fine delle campagne di attestazione, uscite, fine account "
+"con apparecchiature da recuperare e fine garanzia."
 
 msgid "Lien de signature qui expire"
 msgstr "Link di firma in scadenza"
@@ -9952,8 +10135,12 @@ msgstr "Mese precedente"
 msgid "Mois suivant"
 msgstr "Mese successivo"
 
-msgid "Parcourez les mois, filtrez par entité, par technicien ou par type, puis ouvrez chaque fiche pour agir. Rien n'est modifié depuis cette page."
-msgstr "Scorri i mesi, filtra per entità, tecnico o tipo, poi apri ogni scheda per agire. Da questa pagina non viene modificato nulla."
+msgid ""
+"Parcourez les mois, filtrez par entité, par technicien ou par type, puis "
+"ouvrez chaque fiche pour agir. Rien n'est modifié depuis cette page."
+msgstr ""
+"Scorri i mesi, filtra per entità, tecnico o tipo, poi apri ogni scheda per "
+"agire. Da questa pagina non viene modificato nulla."
 
 msgid "Retour de prêt"
 msgstr "Restituzione del prestito"
@@ -9978,3 +10165,33 @@ msgstr "Scadenza"
 
 msgid "Échéances"
 msgstr "Scadenze"
+
+#~ msgid "Configuration assetsign & signature"
+#~ msgstr "Configurazione consegna e firma"
+
+#~ msgid "+ Nouveau gabarit"
+#~ msgstr "+ Nuovo modello"
+
+#~ msgid "Gérer les gabarits de ce type"
+#~ msgstr "Gestisci i modelli di questo tipo"
+
+#~ msgid "Accessoires d'attribution"
+#~ msgstr "Accessori di attribuzione"
+
+#~ msgid ""
+#~ "Ce matériel n'a pas d'utilisateur assigné : créez manuellement une fiche "
+#~ "de %s depuis l'onglet \"Assetsigns\" ci-dessous (bénéficiaire interne ou "
+#~ "externe)."
+#~ msgstr ""
+#~ "Questo dispositivo non ha un utente assegnato: creare manualmente una "
+#~ "scheda di %s dalla scheda \"Consegne\" qui sotto (beneficiario interno o "
+#~ "esterno)."
+
+#~ msgid "Fiches de maintenance"
+#~ msgstr "Schede di manutenzione"
+
+#~ msgid "Gabarits d'attribution"
+#~ msgstr "Modelli di attribuzione"
+
+#~ msgid "Points de contrôle de maintenance"
+#~ msgstr "Punti di controllo di manutenzione"

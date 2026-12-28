@@ -56,7 +56,7 @@ for try in 1 2 3 4 5; do
   sleep 3
 done
 
-P=$BASE/plugins/assetsign/front
+P=$BASE/plugins/assetsign/front; code "$P/setup.php" >/dev/null # #512 : assistant vu d'abord, sinon config.php l'ouvre à sa place (302)
 if [ "$ROLE" = limited ]; then
   SEE_B=non; NF=404; DENY=403; DENY_POST=403; NF_POST=404; DENY_W=403
 else
@@ -329,6 +329,11 @@ shows  "front/deadline.php : filtre forcé sur B, prêt de A"     "PC pret echea
 expect "front/deadline.php : paramètres forgés"                 200   "$(code "$P/deadline.php?month=2026-13%27&entities_id=abc&users_id_tech=-1&kinds%5B%5D=x%27&kinds=y")"
 # Page en lecture seule : un envoi POST sans jeton CSRF est refusé par GLPI pour tous les profils.
 expect "front/deadline.php : envoi sans jeton CSRF"             403   "$(code -d "month=2026-01" "$P/deadline.php")"
+
+# Issue #512 : assistant de configuration. Mêmes droits que la page de configuration : l'entité de B
+# est refusée au technicien de A ; « Terminer » sans jeton CSRF est refusé par GLPI pour tous.
+expect "front/setup.php : assistant sur l'entité de B"         $DENY "$(code "$P/setup.php?entities_id=$(id b)")"
+expect "front/setup.php : « Terminer » sans jeton CSRF"        403   "$(code -d "action=finish&entities_id=$(id a)" "$P/setup.php")"
 
 rm -f "$JAR"
 exit $FAIL

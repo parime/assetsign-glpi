@@ -1,0 +1,126 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+
+{# Issue #512 : assistant de première configuration (composant commun parime/glpi-plugin-template#37) :
+   une ligne par étape déclarée par le plugin, avec son état, un bouton direct vers le réglage et le
+   chemin complet du menu (charte, section 9). « Passer » et « Terminer » ne changent que l'état de
+   l'assistant, jamais un réglage. #}
+{% set badges = {
+   'done':     ['ok', __('Fait', 'assetsign')],
+   'todo':     ['warning', __('À faire', 'assetsign')],
+   'optional': ['neutral', __('Facultatif', 'assetsign')],
+} %}
+
+<div class="container-fluid mt-2">
+   {% include '@assetsign/_page_help.html.twig' with {
+      page: 'setup',
+      purpose: __('Guide les premiers réglages d\'AssetSign, une étape à la fois, pour qu\'une première fiche puisse partir.', 'assetsign'),
+      expected: __('Ouvrez chaque étape « À faire », faites le réglage, puis revenez ici. Passez ce qui ne vous concerne pas, puis terminez. L\'assistant ne modifie aucun réglage lui-même.', 'assetsign'),
+   } %}
+
+   <div class="card" style="max-width: 1100px;">
+      <div class="card-header d-flex align-items-center flex-wrap gap-2">
+         <h3 class="card-title mb-0"><i class="ti ti-list-check me-2 text-primary"></i>{{ __('Assistant de configuration', 'assetsign') }}</h3>
+         <span class="text-muted"><i class="ti ti-building me-1"></i>{{ __('Entité', 'assetsign') }} : {{ entity_name }}</span>
+         <span class="ms-auto">
+            {% include '@assetsign/_badge.html.twig' with {
+               kind: progress.remaining == 0 ? 'ok' : 'info',
+               label: __('%1$d étape(s) faite(s) sur %2$d', 'assetsign')|format(progress.done, progress.total),
+            } %}
+         </span>
+      </div>
+
+      {% if finished %}
+         <div class="card-body border-bottom d-flex align-items-center">
+            {% include '@assetsign/_badge.html.twig' with {kind: 'ok', label: __('Assistant terminé', 'assetsign')} %}
+            {% if can_update %}
+               <form method="post" action="" class="ms-auto">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+                  <input type="hidden" name="entities_id" value="{{ entity_id }}" />
+                  <button type="submit" name="action" value="reopen" class="btn btn-sm btn-outline-secondary">
+                     <i class="ti ti-refresh me-1"></i>{{ __('Rouvrir l\'assistant', 'assetsign') }}
+                  </button>
+               </form>
+            {% endif %}
+         </div>
+      {% elseif progress.remaining == 0 %}
+         <div class="card-body border-bottom text-success">
+            <i class="ti ti-circle-check me-1"></i>{{ __('Plus rien d\'indispensable à régler : une première fiche peut partir. Vous pouvez terminer l\'assistant.', 'assetsign') }}
+         </div>
+      {% endif %}
+
+      {% if steps is empty %}
+         <div class="card-body text-muted">{{ __('Aucune étape à afficher avec votre profil.', 'assetsign') }}</div>
+      {% else %}
+         <ol class="list-group list-group-flush list-unstyled mb-0">
+            {% for step in steps %}
+               <li class="list-group-item">
+                  <div class="d-flex align-items-start gap-3">
+                     <div class="pt-1" style="min-width: 7.5rem;">
+                        {% if step.skipped %}
+                           {% include '@assetsign/_badge.html.twig' with {kind: 'neutral', label: __('Passée', 'assetsign')} %}
+                        {% else %}
+                           {% include '@assetsign/_badge.html.twig' with {kind: badges[step.state][0], label: badges[step.state][1]} %}
+                        {% endif %}
+                     </div>
+                     <div style="flex: 1 1 0; min-width: 0;">
+                        <div class="fw-bold">{{ loop.index }}. {{ step.title }}</div>
+                        <div class="text-muted">{{ step.description }}</div>
+                        <div class="small text-muted mt-1"><i class="ti ti-route me-1"></i>{{ step.path }}</div>
+                     </div>
+                     <div class="d-flex gap-2 flex-shrink-0">
+                        <a href="{{ step.url }}" class="btn btn-sm btn-primary">
+                           <i class="ti ti-arrow-right me-1"></i>{{ __('Ouvrir le réglage', 'assetsign') }}
+                        </a>
+                        {% if can_update and (step.skipped or step.state == 'todo') %}
+                           <form method="post" action="">
+                              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+                              <input type="hidden" name="entities_id" value="{{ entity_id }}" />
+                              <input type="hidden" name="step" value="{{ step.key }}" />
+                              {% if step.skipped %}
+                                 <button type="submit" name="action" value="unskip" class="btn btn-sm btn-outline-secondary"><i class="ti ti-arrow-back-up me-1"></i>{{ __('Ne plus passer', 'assetsign') }}</button>
+                              {% else %}
+                                 <button type="submit" name="action" value="skip" class="btn btn-sm btn-outline-secondary"><i class="ti ti-player-skip-forward me-1"></i>{{ __('Passer', 'assetsign') }}</button>
+                              {% endif %}
+                           </form>
+                        {% endif %}
+                     </div>
+                  </div>
+               </li>
+            {% endfor %}
+         </ol>
+      {% endif %}
+
+      <div class="card-footer d-flex align-items-center flex-wrap gap-2">
+         <a href="{{ config_url }}" class="btn btn-outline-secondary">
+            <i class="ti ti-settings me-1"></i>{{ __('Retour aux réglages', 'assetsign') }}
+         </a>
+         {% if can_update and not finished %}
+            <form method="post" action="" class="ms-auto d-flex gap-2">
+               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}" />
+               <input type="hidden" name="entities_id" value="{{ entity_id }}" />
+               {% if progress.remaining > 0 %}
+                  <button type="submit" name="action" value="finish" class="btn btn-outline-secondary" title="{{ __('L\'assistant ne s\'ouvrira plus seul ; un bouton de la page de configuration y ramène.', 'assetsign') }}">
+                     <i class="ti ti-player-track-next me-1"></i>{{ __('Passer l\'assistant', 'assetsign') }}
+                  </button>
+               {% endif %}
+               <button type="submit" name="action" value="finish" class="btn btn-success">
+                  <i class="ti ti-check me-1"></i>{{ __('Terminer', 'assetsign') }}
+               </button>
+            </form>
+         {% endif %}
+      </div>
+   </div>
+</div>
