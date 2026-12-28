@@ -8977,470 +8977,6 @@ msgstr ""
 msgid "Annuler la fiche"
 msgstr "Cancel the sheet"
 
-#, php-format
-msgid "%1$d étape(s) faite(s) sur %2$d"
-msgstr "%1$d of %2$d step(s) done"
-
-msgid "Activer les notifications et l'envoi d'e-mails de GLPI"
-msgstr "Turn on GLPI notifications and email sending"
-
-msgid "Administration > Profils > (profil) > AssetSign"
-msgstr "Administration > Profiles > (profile) > AssetSign"
-
-msgid "Ajouter la charte informatique"
-msgstr "Add the IT charter"
-
-#, php-format
-msgid "Assistant de configuration : %1$d étape(s) à faire"
-msgstr "Setup assistant: %1$d step(s) to do"
-
-msgid "Assistant de configuration : rien d'indispensable à faire"
-msgstr "Setup assistant: nothing essential left to do"
-
-msgid "Assistant de configuration terminé"
-msgstr "Setup assistant finished"
-
-msgid "Assistant de configuration"
-msgstr "Setup assistant"
-
-msgid "Assistant terminé"
-msgstr "Assistant finished"
-
-msgid "Aucune étape à afficher avec votre profil."
-msgstr "No step to show with your profile."
-
-msgid "Choisir ce qui déclenche une fiche"
-msgstr "Choose what triggers a form"
-
-msgid "Choisir les types de matériel suivis"
-msgstr "Choose the item types to follow"
-
-msgid "Choisir qui signe en plus de l'utilisateur"
-msgstr "Choose who signs besides the user"
-
-msgid "Configuration > Notifications"
-msgstr "Setup > Notifications"
-
-msgid "Configuration > Plugins > AssetSign"
-msgstr "Setup > Plugins > AssetSign"
-
-msgid "Donner les droits aux profils"
-msgstr "Give rights to the profiles"
-
-msgid ""
-"Délégation de signature, contre-signature d'un responsable et signature du "
-"technicien. Facultatif : sans ces options, seul l'utilisateur qui reçoit ou "
-"rend le matériel signe."
-msgstr ""
-"Signature delegation, countersignature by a manager and technician "
-"signature. Optional: without these options, only the user who receives or "
-"returns the equipment signs."
-
-msgid "Facultatif"
-msgstr "Optional"
-
-msgid "Fait"
-msgstr "Done"
-
-msgid ""
-"Guide les premiers réglages d'AssetSign, une étape à la fois, pour qu'une "
-"première fiche puisse partir."
-msgstr ""
-"Guides you through the first AssetSign settings, one step at a time, so that "
-"a first form can be sent."
-
-msgid ""
-"L'assistant ne s'ouvrira plus seul ; un bouton de la page de configuration y "
-"ramène."
-msgstr ""
-"The assistant will no longer open on its own; a button on the settings page "
-"brings it back."
-
-msgid ""
-"La charte informatique peut être signée avec la fiche ou par campagne. "
-"Facultatif tant que la campagne de signature est désactivée ; à faire si "
-"elle est activée sans charte active."
-msgstr ""
-"The IT charter can be signed with the form or through a campaign. Optional "
-"while the signature campaign is turned off; to do if it is turned on without "
-"an active charter."
-
-msgid ""
-"Le lien de signature et les relances partent par les notifications de GLPI. "
-"Activez les notifications et le suivi par e-mail, réglez le serveur d'envoi "
-"(SMTP), puis envoyez un e-mail de test."
-msgstr ""
-"The signature link and reminders are sent through GLPI notifications. Turn "
-"on notifications and email followups, set the sending server (SMTP), then "
-"send a test email."
-
-msgid ""
-"Le modèle donne le texte de la fiche d'attribution et de la fiche de "
-"restitution. Des modèles sont livrés : relisez-les et adaptez-les à votre "
-"organisation avant le premier envoi."
-msgstr ""
-"The template provides the text of the assignment form and the return form. "
-"Templates are supplied: review them and adapt them to your organisation "
-"before the first sending."
-
-msgid ""
-"Le nom de la société et le logo s'impriment en tête des fiches signées. "
-"Facultatif : sans eux, la fiche reste valable."
-msgstr ""
-"The company name and logo are printed at the top of signed forms. Optional: "
-"without them, the form remains valid."
-
-msgid "Mettre le nom et le logo de l'organisation"
-msgstr "Add the organisation's name and logo"
-
-msgid "Ne plus passer"
-msgstr "Do not skip"
-
-msgid ""
-"Ouvrez chaque étape « À faire », faites le réglage, puis revenez ici. Passez "
-"ce qui ne vous concerne pas, puis terminez. L'assistant ne modifie aucun "
-"réglage lui-même."
-msgstr ""
-"Open each \"To do\" step, make the setting, then come back here. Skip what "
-"does not concern you, then finish. The assistant never changes a setting "
-"itself."
-
-msgid "Ouvrir l'assistant de configuration"
-msgstr "Open the setup assistant"
-
-msgid "Ouvrir le réglage"
-msgstr "Open the setting"
-
-msgid "Passer l'assistant"
-msgstr "Skip the assistant"
-
-msgid "Passer"
-msgstr "Skip"
-
-msgid "Passée"
-msgstr "Skipped"
-
-msgid ""
-"Plus rien d'indispensable à régler : une première fiche peut partir. Vous "
-"pouvez terminer l'assistant."
-msgstr ""
-"Nothing essential left to set: a first form can be sent. You can finish the "
-"assistant."
-
-msgid "Relire les modèles de fiche"
-msgstr "Review the form templates"
-
-msgid "Retour aux réglages"
-msgstr "Back to the settings"
-
-msgid "Retour à l'assistant de configuration"
-msgstr "Back to the setup assistant"
-
-msgid "Rouvrir l'assistant"
-msgstr "Reopen the assistant"
-
-msgid ""
-"Seuls les types de matériel cochés déclenchent une fiche à signer "
-"(ordinateurs, écrans, téléphones...). Sans choix enregistré, les "
-"ordinateurs, écrans, périphériques et téléphones sont suivis."
-msgstr ""
-"Only the ticked item types trigger a form to sign (computers, monitors, "
-"phones...). With no saved choice, computers, monitors, peripherals and "
-"phones are followed."
-
-msgid "Terminer"
-msgstr "Finish"
-
-msgid ""
-"Une fiche part quand un matériel est affecté à un utilisateur, quand il est "
-"rendu, ou quand son état change. Sans aucun déclencheur, aucune fiche ne "
-"part seule : il faut alors la créer à la main."
-msgstr ""
-"A form is sent when an item is assigned to a user, when it is returned, or "
-"when its status changes. With no trigger, no form is sent on its own: it "
-"must then be created by hand."
-
-msgid "À faire"
-msgstr "To do"
-
-msgid ""
-"À l'installation, seuls les profils Admin et Technician reçoivent le droit "
-"de créer des fiches. Ouvrez l'onglet AssetSign de chaque profil qui remet du "
-"matériel."
-msgstr ""
-"On installation, only the Admin and Technician profiles get the right to "
-"create forms. Open the AssetSign tab of each profile that hands over "
-"equipment."
-
-msgid "Action inconnue."
-msgstr "Unknown action."
-
-#: templates/_retention_settings.html.twig
-msgid ""
-"Le RGPD demande une durée de conservation définie pour les données "
-"personnelles. Passé le délai choisi, une fiche terminée perd l'identité de "
-"son bénéficiaire et les traces de sa signature, mais garde ce qui sert au "
-"suivi du parc. Fixez ce délai avec votre délégué à la protection des données."
-msgstr ""
-"The GDPR requires a defined retention period for personal data. Once the "
-"chosen period has passed, a finished sheet loses its beneficiary's identity "
-"and the traces of its signature, but keeps what is needed to track the "
-"fleet. Set this period with your data protection officer."
-
-#: templates/_retention_settings.html.twig
-msgid "Anonymisation des fiches terminées"
-msgstr "Anonymisation of finished sheets"
-
-#: templates/_retention_settings.html.twig
-msgid ""
-"Commencez par la simulation : la tâche automatique compte chaque jour les "
-"fiches qui seraient anonymisées, sans rien modifier. Passez en mode actif "
-"une fois le résultat vérifié."
-msgstr ""
-"Start with the simulation: the automatic action counts every day the sheets "
-"that would be anonymised, without changing anything. Switch to active mode "
-"once you have checked the result."
-
-#: templates/_retention_settings.html.twig
-msgid "Anonymiser les fiches terminées depuis plus de (années)"
-msgstr "Anonymise sheets finished more than (years) ago"
-
-#: templates/_retention_settings.html.twig
-msgid ""
-"Le délai court à partir de la fin de la détention : la restitution ou la "
-"sortie du parc du matériel, la fiche suivante du matériel, ou la date de la "
-"fiche si elle a été annulée ou a expiré."
-msgstr ""
-"The period runs from the end of custody: the return of the asset or its "
-"removal from the fleet, the asset's next sheet, or the date of the sheet if "
-"it was cancelled or expired."
-
-#: templates/_retention_settings.html.twig
-msgid "Aperçu, avant d'enregistrer"
-msgstr "Preview, before saving"
-
-#: templates/_retention_settings.html.twig
-msgid "Fiches qui seraient anonymisées aujourd'hui avec ce délai :"
-msgstr "Sheets that would be anonymised today with this period:"
-
-#: templates/_retention_settings.html.twig
-msgid "PDF rattachés à ces fiches :"
-msgstr "PDFs attached to these sheets:"
-
-#: templates/_retention_settings.html.twig
-#, php-format
-msgid ""
-"Fiches déjà anonymisées : %d. Entités concernées : %d (celle-ci et ses sous-"
-"entités sans réglages propres)."
-msgstr ""
-"Sheets already anonymised: %d. Entities concerned: %d (this one and its sub-"
-"entities without their own settings)."
-
-#: templates/_retention_settings.html.twig
-msgid "Effacé de la fiche"
-msgstr "Erased from the sheet"
-
-#: templates/_retention_settings.html.twig
-msgid ""
-"Le bénéficiaire : son compte, ou le nom et le contact d'un bénéficiaire "
-"extérieur"
-msgstr ""
-"The beneficiary: their account, or the name and contact of an external "
-"beneficiary"
-
-#: templates/_retention_settings.html.twig
-msgid ""
-"La personne déléguée, le motif de la délégation et le responsable qui "
-"contresigne"
-msgstr ""
-"The delegate, the reason for the delegation and the manager who countersigns"
-
-#: templates/_retention_settings.html.twig
-msgid ""
-"Les traces de signature : nom et e-mail du signataire, adresse IP, "
-"navigateur, témoin"
-msgstr ""
-"Signature traces: signer's name and email, IP address, browser, witness"
-
-#: templates/_retention_settings.html.twig
-msgid ""
-"Les commentaires libres : observations, remarques du bénéficiaire, "
-"description des dommages"
-msgstr ""
-"Free comments: observations, beneficiary's remarks, damage descriptions"
-
-#: templates/_retention_settings.html.twig
-msgid ""
-"Les liens de signature et l'historique propre de la fiche, remplacé par une "
-"ligne « Fiche anonymisée »"
-msgstr ""
-"Signature links and the sheet's own history, replaced by a \"Sheet "
-"anonymised\" line"
-
-#: templates/_retention_settings.html.twig
-msgid "Gardé"
-msgstr "Kept"
-
-#: templates/_retention_settings.html.twig
-msgid "Le matériel, la référence, le type de fiche et son statut"
-msgstr "The asset, the reference, the sheet type and its status"
-
-#: templates/_retention_settings.html.twig
-msgid "Les dates : création, envoi, signature"
-msgstr "The dates: creation, sending, signature"
-
-#: templates/_retention_settings.html.twig
-msgid "Le technicien de la fiche"
-msgstr "The sheet's technician"
-
-#: templates/_retention_settings.html.twig
-msgid ""
-"L'état des lieux : points de contrôle, emplacement et gravité des dommages, "
-"photos"
-msgstr ""
-"The condition report: checkpoints, location and severity of damage, photos"
-
-#: templates/_retention_settings.html.twig
-msgid ""
-"L'empreinte du PDF signé, et le PDF lui-même sauf si vous choisissez de le "
-"supprimer ci-dessous"
-msgstr ""
-"The fingerprint of the signed PDF, and the PDF itself unless you choose to "
-"delete it below"
-
-#: templates/_retention_settings.html.twig
-msgid "Pourquoi"
-msgstr "Why"
-
-#: templates/_retention_settings.html.twig
-msgid ""
-"Le suivi du parc a besoin de savoir quel matériel a été remis, rendu ou "
-"sorti, et quand ; il n'a plus besoin, des années après, de savoir à qui."
-msgstr ""
-"Fleet tracking needs to know which asset was handed over, returned or "
-"removed, and when; years later, it no longer needs to know to whom."
-
-#: templates/_retention_settings.html.twig
-msgid ""
-"Jamais concernées : les fiches en cours, et la dernière fiche d'un matériel "
-"encore attribué. Hors du plugin, l'historique du matériel et les tickets "
-"tenus par GLPI ne changent pas."
-msgstr ""
-"Never affected: sheets in progress, and the last sheet of an asset that is "
-"still assigned. Outside the plugin, the asset history and the tickets kept "
-"by GLPI do not change."
-
-#: templates/_retention_settings.html.twig
-msgid "Supprimer aussi les PDF des fiches anonymisées"
-msgstr "Also delete the PDFs of anonymised sheets"
-
-#: templates/_retention_settings.html.twig
-msgid ""
-"Décoché (par défaut) : les PDF signés restent joints au matériel et à "
-"l'utilisateur ; ils font preuve, mais contiennent toujours le nom et la "
-"signature du bénéficiaire. Coché : la fiche, le PDF signé et le scan d'une "
-"fiche signée à la main sont supprimés définitivement de GLPI."
-msgstr ""
-"Unticked (default): signed PDFs stay attached to the asset and to the user; "
-"they serve as proof, but still contain the beneficiary's name and signature. "
-"Ticked: the sheet, the signed PDF and the scan of a sheet signed by hand are "
-"permanently deleted from GLPI."
-
-#: templates/_retention_settings.html.twig
-msgid ""
-"Les PDF supprimés ne peuvent pas être récupérés et ne pourront plus servir "
-"de preuve."
-msgstr "Deleted PDFs cannot be recovered and can no longer serve as proof."
-
-#: templates/_retention_settings.html.twig
-msgid ""
-"Je confirme la suppression définitive des PDF signés des fiches anonymisées."
-msgstr ""
-"I confirm the permanent deletion of the signed PDFs of anonymised sheets."
-
-#: templates/_retention_settings.html.twig
-#, php-format
-msgid ""
-"La tâche automatique « %s » passe chaque jour. Son résultat, simulation "
-"comprise, figure dans son journal (Configuration > Actions automatiques) et "
-"dans les journaux de GLPI (Administration > Journaux)."
-msgstr ""
-"The automatic action \"%s\" runs every day. Its result, simulation included, "
-"appears in its log (Setup > Automatic actions) and in the GLPI logs "
-"(Administration > Logs)."
-
-#: templates/assetsign_form.html.twig
-#, php-format
-msgid ""
-"Fiche anonymisée le %s, au terme de la durée de conservation : le "
-"bénéficiaire, les traces de signature et les commentaires ont été effacés."
-msgstr ""
-"Sheet anonymised on %s, at the end of the retention period: the beneficiary, "
-"the signature traces and the comments have been erased."
-
-#: templates/config_form.html.twig
-msgid "Durée de conservation"
-msgstr "Retention period"
-
-#: src/Config.php:936
-msgid ""
-"Suppression des PDF non retenue : cochez la confirmation qui l'accompagne. "
-"Les PDF signés restent conservés."
-msgstr ""
-"PDF deletion not saved: tick the confirmation that goes with it. Signed PDFs "
-"are still kept."
-
-#: src/Retention.php:109
-msgid "Désactivée : rien n'est anonymisé"
-msgstr "Disabled: nothing is anonymised"
-
-#: src/Retention.php:110
-msgid "Simulation : la tâche compte les fiches concernées sans rien modifier"
-msgstr ""
-"Simulation: the action counts the sheets concerned without changing anything"
-
-#: src/Retention.php:111
-msgid "Active : la tâche anonymise les fiches concernées"
-msgstr "Active: the action anonymises the sheets concerned"
-
-#: src/Retention.php:440
-#, php-format
-msgid "Fiche anonymisée : durée de conservation de %d an dépassée"
-msgid_plural "Fiche anonymisée : durée de conservation de %d ans dépassée"
-msgstr[0] "Sheet anonymised: retention period of %d year exceeded"
-msgstr[1] "Sheet anonymised: retention period of %d years exceeded"
-
-#: src/Retention.php:545
-#, php-format
-msgid "%d fiche anonymisée"
-msgid_plural "%d fiches anonymisées"
-msgstr[0] "%d sheet anonymised"
-msgstr[1] "%d sheets anonymised"
-
-#: src/Retention.php:546
-#, php-format
-msgid "%d PDF supprimé"
-msgid_plural "%d PDF supprimés"
-msgstr[0] "%d PDF deleted"
-msgstr[1] "%d PDFs deleted"
-
-#: src/Retention.php:549
-#, php-format
-msgid "simulation : %d fiche serait anonymisée"
-msgid_plural "simulation : %d fiches seraient anonymisées"
-msgstr[0] "simulation: %d sheet would be anonymised"
-msgstr[1] "simulation: %d sheets would be anonymised"
-
-#: src/Retention.php:551
-msgid "Durée de conservation des fiches"
-msgstr "Sheet retention period"
-
-#: src/Retention.php:557
-msgid ""
-"Anonymise les fiches terminées au-delà de la durée de conservation (si "
-"activée)"
-msgstr "Anonymises finished sheets beyond the retention period (if enabled)"
-
 msgid "Garantie"
 msgstr "Warranty"
 
@@ -9892,6 +9428,430 @@ msgstr "The intervention report could not be created."
 msgid "+ %s de tâches privées, si vous les incluez"
 msgstr "+ %s of private tasks, if you include them"
 
+#: hook.php:410
+#, php-format
+msgid ""
+"La sauvegarde avant la mise à jour a échoué, la mise à jour n'a donc pas été "
+"lancée : %s"
+msgstr "The backup before the update failed, so the update was not run: %s"
+
+#: hook.php:677
+#, php-format
+msgid "La sauvegarde des données a échoué, rien n'a donc été supprimé : %s"
+msgstr "The data backup failed, so nothing was deleted: %s"
+
+#: hook.php:691
+#, php-format
+msgid ""
+"Données du plugin sauvegardées dans %s avant la désinstallation. Les "
+"documents (PDF signés, pièces jointes, photos) ne sont pas dans ce fichier : "
+"ils restent dans GLPI."
+msgstr ""
+"Plugin data saved in %s before uninstallation. The documents (signed PDFs, "
+"attachments, photos) are not in this file: they remain in GLPI."
+
+#: src/Console/AbstractBackupCommand.php:46
+msgid "Écrire la restauration (sans cette option : simulation seulement)"
+msgstr "Write the restore (without it: simulation only)"
+
+#: src/Console/AbstractBackupCommand.php:61
+msgid ""
+"Simulation seulement, rien n'a été écrit. Relancez avec --apply pour "
+"restaurer."
+msgstr ""
+"Simulation only, nothing was written. Run again with --apply to restore."
+
+#: src/Console/AbstractBackupCommand.php:69
+#, php-format
+msgid "Restauration refusée : %s"
+msgstr "Restore refused: %s"
+
+#: src/Console/AbstractBackupCommand.php:75
+#, php-format
+msgid "Données remplacées par la restauration sauvegardées d'abord dans %s."
+msgstr "Data replaced by the restore saved first in %s."
+
+#: src/Console/AbstractBackupCommand.php:79
+msgid "Restauration terminée."
+msgstr "Restore done."
+
+#: src/Console/AbstractBackupCommand.php:98
+msgid ""
+"Ce fichier ne contient pas les documents eux-mêmes (PDF signés, pièces "
+"jointes, photos) : ils restent dans GLPI et se sauvegardent avec GLPI (base "
+"de données et dossier files/). Il contient les tables, les réglages et les "
+"droits du plugin, et les liens vers ces documents."
+msgstr ""
+"This file does not contain the documents themselves (signed PDFs, "
+"attachments, photos): they remain in GLPI and are backed up with GLPI "
+"(database and files/ folder). It contains the plugin tables, settings and "
+"rights, and the links to these documents."
+
+#: src/Console/AbstractBackupCommand.php:115
+#, php-format
+msgid "Sauvegarde %1$s : version %2$s, faite le %3$s (%4$s)."
+msgstr "Backup %1$s: version %2$s, made on %3$s (%4$s)."
+
+#: src/Console/AbstractBackupCommand.php:124
+#, php-format
+msgid ""
+"Table %1$s : %2$d ligne(s) de la sauvegarde remplacent les %3$d ligne(s) "
+"actuelle(s)."
+msgstr "Table %1$s: %2$d row(s) in the backup replace the %3$d current row(s)."
+
+#: src/Console/AbstractBackupCommand.php:133
+#, php-format
+msgid "Réglages : %1$d valeur(s). Droits : %2$d droit(s) de profil."
+msgstr "Settings: %1$d value(s). Rights: %2$d profile right(s)."
+
+#: src/Console/AbstractBackupCommand.php:139
+#, php-format
+msgid ""
+"Documents : %1$d lien(s) de document à remettre ; %2$d document(s) cité(s), "
+"dont %3$d introuvable(s) dans GLPI."
+msgstr ""
+"Documents: %1$d document link(s) to restore; %2$d document(s) referenced, "
+"%3$d of them missing from GLPI."
+
+#: src/Console/AbstractBackupCommand.php:150
+msgid ""
+"Des documents cités n'existent plus dans GLPI : les fiches concernées seront "
+"restaurées sans leur fichier. Restaurez d'abord ces documents depuis la "
+"sauvegarde de GLPI."
+msgstr ""
+"Some referenced documents no longer exist in GLPI: the related forms will be "
+"restored without their file. Restore these documents from the GLPI backup "
+"first."
+
+#: src/Console/AbstractBackupCommand.php:157
+msgid ""
+"Données plus anciennes : le plugin passe « à mettre à jour », sa mise à jour "
+"rejoue la migration."
+msgstr ""
+"Older data: the plugin is marked as to be updated, run its update to replay "
+"the migration."
+
+#: src/Console/BackupCreateCommand.php:33
+msgid "Sauvegarder les données du plugin"
+msgstr "Back up the plugin data"
+
+#: src/Console/BackupCreateCommand.php:40
+#, php-format
+msgid "Échec de la sauvegarde : %s"
+msgstr "Backup failed: %s"
+
+#: src/Console/BackupCreateCommand.php:45
+#, php-format
+msgid "Sauvegarde écrite : %s"
+msgstr "Backup written: %s"
+
+#: src/Console/BackupListCommand.php:33
+msgid "Lister les sauvegardes des données du plugin"
+msgstr "List the plugin data backups"
+
+#: src/Console/BackupListCommand.php:39
+#, php-format
+msgid "Dossier des sauvegardes : %s"
+msgstr "Backup directory: %s"
+
+#: src/Console/BackupListCommand.php:43
+msgid "Aucune sauvegarde pour l'instant."
+msgstr "No backup yet."
+
+#: src/Console/BackupListCommand.php:56
+msgid "Tables, réglages, droits et liens de documents (sans les fichiers)"
+msgstr "Tables, settings, rights and document links (without the files)"
+
+#: src/Console/BackupListCommand.php:57
+msgid "Tables, réglages et droits (sans les documents)"
+msgstr "Tables, settings and rights (without the documents)"
+
+#: src/Console/BackupRestoreCommand.php:36
+msgid ""
+"Restaurer une sauvegarde des données du plugin (simulation sans --apply)"
+msgstr "Restore a plugin data backup (simulation without --apply)"
+
+#: src/Console/BackupRestoreCommand.php:38
+msgid "Nom du fichier de sauvegarde, tel qu'affiché par la commande de liste"
+msgstr "Backup file name, as shown by the list command"
+
+#: src/Console/BackupRollbackCommand.php:36
+msgid ""
+"Restaurer la copie prise avant la dernière mise à jour (simulation sans --"
+"apply)"
+msgstr ""
+"Restore the copy taken before the last update (simulation without --apply)"
+
+#: src/Console/BackupRollbackCommand.php:45
+msgid "Aucune copie prise avant une mise à jour."
+msgstr "No copy taken before an update."
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Le RGPD demande une durée de conservation définie pour les données "
+"personnelles. Passé le délai choisi, une fiche terminée perd l'identité de "
+"son bénéficiaire et les traces de sa signature, mais garde ce qui sert au "
+"suivi du parc. Fixez ce délai avec votre délégué à la protection des données."
+msgstr ""
+"The GDPR requires a defined retention period for personal data. Once the "
+"chosen period has passed, a finished sheet loses its beneficiary's identity "
+"and the traces of its signature, but keeps what is needed to track the "
+"fleet. Set this period with your data protection officer."
+
+#: templates/_retention_settings.html.twig
+msgid "Anonymisation des fiches terminées"
+msgstr "Anonymisation of finished sheets"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Commencez par la simulation : la tâche automatique compte chaque jour les "
+"fiches qui seraient anonymisées, sans rien modifier. Passez en mode actif "
+"une fois le résultat vérifié."
+msgstr ""
+"Start with the simulation: the automatic action counts every day the sheets "
+"that would be anonymised, without changing anything. Switch to active mode "
+"once you have checked the result."
+
+#: templates/_retention_settings.html.twig
+msgid "Anonymiser les fiches terminées depuis plus de (années)"
+msgstr "Anonymise sheets finished more than (years) ago"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Le délai court à partir de la fin de la détention : la restitution ou la "
+"sortie du parc du matériel, la fiche suivante du matériel, ou la date de la "
+"fiche si elle a été annulée ou a expiré."
+msgstr ""
+"The period runs from the end of custody: the return of the asset or its "
+"removal from the fleet, the asset's next sheet, or the date of the sheet if "
+"it was cancelled or expired."
+
+#: templates/_retention_settings.html.twig
+msgid "Aperçu, avant d'enregistrer"
+msgstr "Preview, before saving"
+
+#: templates/_retention_settings.html.twig
+msgid "Fiches qui seraient anonymisées aujourd'hui avec ce délai :"
+msgstr "Sheets that would be anonymised today with this period:"
+
+#: templates/_retention_settings.html.twig
+msgid "PDF rattachés à ces fiches :"
+msgstr "PDFs attached to these sheets:"
+
+#: templates/_retention_settings.html.twig
+#, php-format
+msgid ""
+"Fiches déjà anonymisées : %d. Entités concernées : %d (celle-ci et ses sous-"
+"entités sans réglages propres)."
+msgstr ""
+"Sheets already anonymised: %d. Entities concerned: %d (this one and its sub-"
+"entities without their own settings)."
+
+#: templates/_retention_settings.html.twig
+msgid "Effacé de la fiche"
+msgstr "Erased from the sheet"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Le bénéficiaire : son compte, ou le nom et le contact d'un bénéficiaire "
+"extérieur"
+msgstr ""
+"The beneficiary: their account, or the name and contact of an external "
+"beneficiary"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"La personne déléguée, le motif de la délégation et le responsable qui "
+"contresigne"
+msgstr ""
+"The delegate, the reason for the delegation and the manager who countersigns"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Les traces de signature : nom et e-mail du signataire, adresse IP, "
+"navigateur, témoin"
+msgstr ""
+"Signature traces: signer's name and email, IP address, browser, witness"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Les commentaires libres : observations, remarques du bénéficiaire, "
+"description des dommages"
+msgstr ""
+"Free comments: observations, beneficiary's remarks, damage descriptions"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Les liens de signature et l'historique propre de la fiche, remplacé par une "
+"ligne « Fiche anonymisée »"
+msgstr ""
+"Signature links and the sheet's own history, replaced by a \"Sheet "
+"anonymised\" line"
+
+#: templates/_retention_settings.html.twig
+msgid "Gardé"
+msgstr "Kept"
+
+#: templates/_retention_settings.html.twig
+msgid "Le matériel, la référence, le type de fiche et son statut"
+msgstr "The asset, the reference, the sheet type and its status"
+
+#: templates/_retention_settings.html.twig
+msgid "Les dates : création, envoi, signature"
+msgstr "The dates: creation, sending, signature"
+
+#: templates/_retention_settings.html.twig
+msgid "Le technicien de la fiche"
+msgstr "The sheet's technician"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"L'état des lieux : points de contrôle, emplacement et gravité des dommages, "
+"photos"
+msgstr ""
+"The condition report: checkpoints, location and severity of damage, photos"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"L'empreinte du PDF signé, et le PDF lui-même sauf si vous choisissez de le "
+"supprimer ci-dessous"
+msgstr ""
+"The fingerprint of the signed PDF, and the PDF itself unless you choose to "
+"delete it below"
+
+#: templates/_retention_settings.html.twig
+msgid "Pourquoi"
+msgstr "Why"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Le suivi du parc a besoin de savoir quel matériel a été remis, rendu ou "
+"sorti, et quand ; il n'a plus besoin, des années après, de savoir à qui."
+msgstr ""
+"Fleet tracking needs to know which asset was handed over, returned or "
+"removed, and when; years later, it no longer needs to know to whom."
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Jamais concernées : les fiches en cours, et la dernière fiche d'un matériel "
+"encore attribué. Hors du plugin, l'historique du matériel et les tickets "
+"tenus par GLPI ne changent pas."
+msgstr ""
+"Never affected: sheets in progress, and the last sheet of an asset that is "
+"still assigned. Outside the plugin, the asset history and the tickets kept "
+"by GLPI do not change."
+
+#: templates/_retention_settings.html.twig
+msgid "Supprimer aussi les PDF des fiches anonymisées"
+msgstr "Also delete the PDFs of anonymised sheets"
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Décoché (par défaut) : les PDF signés restent joints au matériel et à "
+"l'utilisateur ; ils font preuve, mais contiennent toujours le nom et la "
+"signature du bénéficiaire. Coché : la fiche, le PDF signé et le scan d'une "
+"fiche signée à la main sont supprimés définitivement de GLPI."
+msgstr ""
+"Unticked (default): signed PDFs stay attached to the asset and to the user; "
+"they serve as proof, but still contain the beneficiary's name and signature. "
+"Ticked: the sheet, the signed PDF and the scan of a sheet signed by hand are "
+"permanently deleted from GLPI."
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Les PDF supprimés ne peuvent pas être récupérés et ne pourront plus servir "
+"de preuve."
+msgstr "Deleted PDFs cannot be recovered and can no longer serve as proof."
+
+#: templates/_retention_settings.html.twig
+msgid ""
+"Je confirme la suppression définitive des PDF signés des fiches anonymisées."
+msgstr ""
+"I confirm the permanent deletion of the signed PDFs of anonymised sheets."
+
+#: templates/_retention_settings.html.twig
+#, php-format
+msgid ""
+"La tâche automatique « %s » passe chaque jour. Son résultat, simulation "
+"comprise, figure dans son journal (Configuration > Actions automatiques) et "
+"dans les journaux de GLPI (Administration > Journaux)."
+msgstr ""
+"The automatic action \"%s\" runs every day. Its result, simulation included, "
+"appears in its log (Setup > Automatic actions) and in the GLPI logs "
+"(Administration > Logs)."
+
+#: templates/assetsign_form.html.twig
+#, php-format
+msgid ""
+"Fiche anonymisée le %s, au terme de la durée de conservation : le "
+"bénéficiaire, les traces de signature et les commentaires ont été effacés."
+msgstr ""
+"Sheet anonymised on %s, at the end of the retention period: the beneficiary, "
+"the signature traces and the comments have been erased."
+
+#: templates/config_form.html.twig
+msgid "Durée de conservation"
+msgstr "Retention period"
+
+#: src/Config.php:936
+msgid ""
+"Suppression des PDF non retenue : cochez la confirmation qui l'accompagne. "
+"Les PDF signés restent conservés."
+msgstr ""
+"PDF deletion not saved: tick the confirmation that goes with it. Signed PDFs "
+"are still kept."
+
+#: src/Retention.php:109
+msgid "Désactivée : rien n'est anonymisé"
+msgstr "Disabled: nothing is anonymised"
+
+#: src/Retention.php:110
+msgid "Simulation : la tâche compte les fiches concernées sans rien modifier"
+msgstr ""
+"Simulation: the action counts the sheets concerned without changing anything"
+
+#: src/Retention.php:111
+msgid "Active : la tâche anonymise les fiches concernées"
+msgstr "Active: the action anonymises the sheets concerned"
+
+#: src/Retention.php:440
+#, php-format
+msgid "Fiche anonymisée : durée de conservation de %d an dépassée"
+msgid_plural "Fiche anonymisée : durée de conservation de %d ans dépassée"
+msgstr[0] "Sheet anonymised: retention period of %d year exceeded"
+msgstr[1] "Sheet anonymised: retention period of %d years exceeded"
+
+#: src/Retention.php:545
+#, php-format
+msgid "%d fiche anonymisée"
+msgid_plural "%d fiches anonymisées"
+msgstr[0] "%d sheet anonymised"
+msgstr[1] "%d sheets anonymised"
+
+#: src/Retention.php:546
+#, php-format
+msgid "%d PDF supprimé"
+msgid_plural "%d PDF supprimés"
+msgstr[0] "%d PDF deleted"
+msgstr[1] "%d PDFs deleted"
+
+#: src/Retention.php:549
+#, php-format
+msgid "simulation : %d fiche serait anonymisée"
+msgid_plural "simulation : %d fiches seraient anonymisées"
+msgstr[0] "simulation: %d sheet would be anonymised"
+msgstr[1] "simulation: %d sheets would be anonymised"
+
+#: src/Retention.php:551
+msgid "Durée de conservation des fiches"
+msgstr "Sheet retention period"
+
+#: src/Retention.php:557
+msgid ""
+"Anonymise les fiches terminées au-delà de la durée de conservation (si "
+"activée)"
+msgstr "Anonymises finished sheets beyond the retention period (if enabled)"
+
 msgid "%1$d réponse(s) attendue(s) sur %2$d"
 msgstr "%1$d response(s) awaited out of %2$d"
 
@@ -9994,6 +9954,204 @@ msgstr "Deadline"
 
 msgid "Échéances"
 msgstr "Deadlines"
+
+#, php-format
+msgid "%1$d étape(s) faite(s) sur %2$d"
+msgstr "%1$d of %2$d step(s) done"
+
+msgid "Activer les notifications et l'envoi d'e-mails de GLPI"
+msgstr "Turn on GLPI notifications and email sending"
+
+msgid "Administration > Profils > (profil) > AssetSign"
+msgstr "Administration > Profiles > (profile) > AssetSign"
+
+msgid "Ajouter la charte informatique"
+msgstr "Add the IT charter"
+
+#, php-format
+msgid "Assistant de configuration : %1$d étape(s) à faire"
+msgstr "Setup assistant: %1$d step(s) to do"
+
+msgid "Assistant de configuration : rien d'indispensable à faire"
+msgstr "Setup assistant: nothing essential left to do"
+
+msgid "Assistant de configuration terminé"
+msgstr "Setup assistant finished"
+
+msgid "Assistant de configuration"
+msgstr "Setup assistant"
+
+msgid "Assistant terminé"
+msgstr "Assistant finished"
+
+msgid "Aucune étape à afficher avec votre profil."
+msgstr "No step to show with your profile."
+
+msgid "Choisir ce qui déclenche une fiche"
+msgstr "Choose what triggers a form"
+
+msgid "Choisir les types de matériel suivis"
+msgstr "Choose the item types to follow"
+
+msgid "Choisir qui signe en plus de l'utilisateur"
+msgstr "Choose who signs besides the user"
+
+msgid "Configuration > Notifications"
+msgstr "Setup > Notifications"
+
+msgid "Configuration > Plugins > AssetSign"
+msgstr "Setup > Plugins > AssetSign"
+
+msgid "Donner les droits aux profils"
+msgstr "Give rights to the profiles"
+
+msgid ""
+"Délégation de signature, contre-signature d'un responsable et signature du "
+"technicien. Facultatif : sans ces options, seul l'utilisateur qui reçoit ou "
+"rend le matériel signe."
+msgstr ""
+"Signature delegation, countersignature by a manager and technician "
+"signature. Optional: without these options, only the user who receives or "
+"returns the equipment signs."
+
+msgid "Facultatif"
+msgstr "Optional"
+
+msgid "Fait"
+msgstr "Done"
+
+msgid ""
+"Guide les premiers réglages d'AssetSign, une étape à la fois, pour qu'une "
+"première fiche puisse partir."
+msgstr ""
+"Guides you through the first AssetSign settings, one step at a time, so that "
+"a first form can be sent."
+
+msgid ""
+"L'assistant ne s'ouvrira plus seul ; un bouton de la page de configuration y "
+"ramène."
+msgstr ""
+"The assistant will no longer open on its own; a button on the settings page "
+"brings it back."
+
+msgid ""
+"La charte informatique peut être signée avec la fiche ou par campagne. "
+"Facultatif tant que la campagne de signature est désactivée ; à faire si "
+"elle est activée sans charte active."
+msgstr ""
+"The IT charter can be signed with the form or through a campaign. Optional "
+"while the signature campaign is turned off; to do if it is turned on without "
+"an active charter."
+
+msgid ""
+"Le lien de signature et les relances partent par les notifications de GLPI. "
+"Activez les notifications et le suivi par e-mail, réglez le serveur d'envoi "
+"(SMTP), puis envoyez un e-mail de test."
+msgstr ""
+"The signature link and reminders are sent through GLPI notifications. Turn "
+"on notifications and email followups, set the sending server (SMTP), then "
+"send a test email."
+
+msgid ""
+"Le modèle donne le texte de la fiche d'attribution et de la fiche de "
+"restitution. Des modèles sont livrés : relisez-les et adaptez-les à votre "
+"organisation avant le premier envoi."
+msgstr ""
+"The template provides the text of the assignment form and the return form. "
+"Templates are supplied: review them and adapt them to your organisation "
+"before the first sending."
+
+msgid ""
+"Le nom de la société et le logo s'impriment en tête des fiches signées. "
+"Facultatif : sans eux, la fiche reste valable."
+msgstr ""
+"The company name and logo are printed at the top of signed forms. Optional: "
+"without them, the form remains valid."
+
+msgid "Mettre le nom et le logo de l'organisation"
+msgstr "Add the organisation's name and logo"
+
+msgid "Ne plus passer"
+msgstr "Do not skip"
+
+msgid ""
+"Ouvrez chaque étape « À faire », faites le réglage, puis revenez ici. Passez "
+"ce qui ne vous concerne pas, puis terminez. L'assistant ne modifie aucun "
+"réglage lui-même."
+msgstr ""
+"Open each \"To do\" step, make the setting, then come back here. Skip what "
+"does not concern you, then finish. The assistant never changes a setting "
+"itself."
+
+msgid "Ouvrir l'assistant de configuration"
+msgstr "Open the setup assistant"
+
+msgid "Ouvrir le réglage"
+msgstr "Open the setting"
+
+msgid "Passer l'assistant"
+msgstr "Skip the assistant"
+
+msgid "Passer"
+msgstr "Skip"
+
+msgid "Passée"
+msgstr "Skipped"
+
+msgid ""
+"Plus rien d'indispensable à régler : une première fiche peut partir. Vous "
+"pouvez terminer l'assistant."
+msgstr ""
+"Nothing essential left to set: a first form can be sent. You can finish the "
+"assistant."
+
+msgid "Relire les modèles de fiche"
+msgstr "Review the form templates"
+
+msgid "Retour aux réglages"
+msgstr "Back to the settings"
+
+msgid "Retour à l'assistant de configuration"
+msgstr "Back to the setup assistant"
+
+msgid "Rouvrir l'assistant"
+msgstr "Reopen the assistant"
+
+msgid ""
+"Seuls les types de matériel cochés déclenchent une fiche à signer "
+"(ordinateurs, écrans, téléphones...). Sans choix enregistré, les "
+"ordinateurs, écrans, périphériques et téléphones sont suivis."
+msgstr ""
+"Only the ticked item types trigger a form to sign (computers, monitors, "
+"phones...). With no saved choice, computers, monitors, peripherals and "
+"phones are followed."
+
+msgid "Terminer"
+msgstr "Finish"
+
+msgid ""
+"Une fiche part quand un matériel est affecté à un utilisateur, quand il est "
+"rendu, ou quand son état change. Sans aucun déclencheur, aucune fiche ne "
+"part seule : il faut alors la créer à la main."
+msgstr ""
+"A form is sent when an item is assigned to a user, when it is returned, or "
+"when its status changes. With no trigger, no form is sent on its own: it "
+"must then be created by hand."
+
+msgid "À faire"
+msgstr "To do"
+
+msgid ""
+"À l'installation, seuls les profils Admin et Technician reçoivent le droit "
+"de créer des fiches. Ouvrez l'onglet AssetSign de chaque profil qui remet du "
+"matériel."
+msgstr ""
+"On installation, only the Admin and Technician profiles get the right to "
+"create forms. Open the AssetSign tab of each profile that hands over "
+"equipment."
+
+msgid "Action inconnue."
+msgstr "Unknown action."
 
 #~ msgid "Configuration assetsign & signature"
 #~ msgstr "Handover & signature configuration"

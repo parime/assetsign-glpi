@@ -112,6 +112,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   l'empêchent de se rouvrir seul ; un encadré sous « Version du plugin » y ramène. L'assistant ne
   modifie aucun réglage ; son propre état est retiré à la désinstallation. Un lien vers une page
   d'une rubrique de la configuration (#tab-delegation...) ouvre désormais la bonne page.
+- **Sauvegarde des données du plugin avant la désinstallation et avant chaque mise à jour, avec
+  restauration** (#511). Composant commun du modèle de plugin (parime/glpi-plugin-template#41),
+  comme l'inventaire Docker : export complet sous `files/_plugins/assetsign/backups/` avant la
+  désinstallation (arrêtée avant toute suppression si l'export ou l'archive des références de
+  document échoue, actions automatiques réenregistrées), copie `pre-update-<version>` avant chaque
+  migration (jamais écrasée après un échec ; mise à jour non lancée si la copie échoue), commandes
+  console `plugins:assetsign:backup:list`, `create`, `restore` et `rollback`, simulées sans
+  `--apply`. Fichiers signés avec la clé de GLPI, hors de la racine web, jamais servis par une page ;
+  adresse du webhook copiée chiffrée. Propre à AssetSign : le fichier contient les liens entre les
+  fiches et les documents GLPI, jamais les documents eux-mêmes (PDF signés, pièces jointes, photos),
+  ce que l'en-tête, la liste et chaque restauration affichent ; la simulation compte les documents
+  cités devenus introuvables ; tables liées par clé étrangère restaurées dans l'ordre. Procédure SQL
+  documentée pour lancer le retour arrière quand le plugin ne s'active plus.
 
 ### Changed
 
