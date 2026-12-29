@@ -74,6 +74,9 @@ class ProofExport extends CommonGLPI
 
    public const INDEX_NAME = 'index-des-preuves.csv';
 
+    /** Debut du nom des archives temporaires (envoi immediat), dans GLPI_TMP_DIR. */
+   public const TEMPORARY_PREFIX = 'assetsign_export_';
+
    public static function getTypeName($nb = 0): string {
        return __('Export des documents signés', 'assetsign');
    }
@@ -752,9 +755,7 @@ class ProofExport extends CommonGLPI
 
           return true;
       } catch (\Throwable $e) {
-         if ($path !== '' && is_file($path)) {
-             unlink($path);
-         }
+          self::removeArchive($path);
           $DB->update(self::TABLE, ['status' => self::STATUS_FAILED], ['id' => $id]);
           \Toolbox::logInFile('assetsign', sprintf("Export des documents signes #%d : %s\n", $id, $e->getMessage()), true);
 
@@ -806,6 +807,23 @@ class ProofExport extends CommonGLPI
        return ['path' => $path, 'row' => $row];
    }
 
+    /**
+     * Supprime le fichier d'une archive. Seuls un ZIP du dossier des exports et une archive
+     * temporaire de cette classe sont acceptes : tout autre chemin est ignore.
+     */
+   public static function removeArchive(string $path): void {
+       $real = $path !== '' ? realpath($path) : false;
+      if ($real === false || !is_file($real) || !str_ends_with($real, '.zip')) {
+          return;
+      }
+       $isPrepared = dirname($real) === realpath(self::getDirectory());
+       $isTemporary = dirname($real) === realpath(GLPI_TMP_DIR) && str_starts_with(basename($real), self::TEMPORARY_PREFIX);
+      if ($isPrepared || $isTemporary) {
+          // Chemin construit par le serveur et controle ci-dessus, jamais issu d'une saisie.
+          unlink($real); // nosemgrep: php.lang.security.unlink-use.unlink-use
+      }
+   }
+
     /** Supprime une archive et son fichier ; $usersId limite au demandeur. */
    public static function delete(int $id, ?int $usersId = null): void {
        global $DB;
@@ -813,9 +831,7 @@ class ProofExport extends CommonGLPI
        $where = ['id' => $id] + ($usersId !== null ? ['users_id' => $usersId] : []);
       foreach ($DB->request(['FROM' => self::TABLE, 'WHERE' => $where]) as $row) {
           $path = self::getDirectory() . '/' . basename((string) $row['file_name']);
-         if ((string) $row['file_name'] !== '' && is_file($path)) {
-             unlink($path);
-         }
+          self::removeArchive($path);
           $DB->delete(self::TABLE, ['id' => (int) $row['id']]);
       }
    }
@@ -838,7 +854,7 @@ class ProofExport extends CommonGLPI
        // Fichiers sans ligne (ligne disparue avec une restauration, arret brutal).
       foreach (glob(self::getDirectory() . '/*.zip') ?: [] as $path) {
          if ((int) filemtime($path) < $now - DAY_TIMESTAMP && countElementsInTable(self::TABLE, ['file_name' => basename($path)]) === 0) {
-             unlink($path);
+             self::removeArchive($path);
          }
       }
 
@@ -920,7 +936,7 @@ class ProofExport extends CommonGLPI
     /** Archives en attente supprimees a la desinstallation (la table l'est avec les autres). */
    public static function removeFiles(): void {
       foreach (glob(self::getDirectory() . '/*.zip') ?: [] as $path) {
-          unlink($path);
+          self::removeArchive($path);
       }
       if (is_dir(self::getDirectory())) {
           @rmdir(self::getDirectory());

@@ -65,12 +65,10 @@ if (isset($_POST['export'])) {
          $queued = count($items);
          ProofExport::log($queued, $filters);
       } else {
-         $temporary = GLPI_TMP_DIR . '/assetsign_export_' . bin2hex(random_bytes(24)) . '.zip';
+         $temporary = GLPI_TMP_DIR . '/' . ProofExport::TEMPORARY_PREFIX . bin2hex(random_bytes(24)) . '.zip';
          // Aussi a l'arret du script (navigateur ferme pendant l'envoi), que « finally » ne couvre pas.
          register_shutdown_function(static function () use ($temporary): void {
-            if (is_file($temporary)) {
-               unlink($temporary);
-            }
+            ProofExport::removeArchive($temporary);
          });
          ProofExport::build($items, $temporary, $usersId);
          ProofExport::log(count($items), $filters);
@@ -80,9 +78,7 @@ if (isset($_POST['export'])) {
       Session::addMessageAfterRedirect(htmlescape($e->getMessage()), false, ERROR);
       Html::redirect($selfUrl);
    } finally {
-      if ($temporary !== '' && is_file($temporary)) {
-         unlink($temporary);
-      }
+      ProofExport::removeArchive($temporary);
    }
    // Redirection hors du « try » : le cœur la lance comme une exception, qui y serait attrapee.
    if ($queued > 0) {

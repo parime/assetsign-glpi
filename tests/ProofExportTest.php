@@ -231,6 +231,22 @@ final class ProofExportTest extends AssetsignTestCase
        $this->assertGreaterThan(0, $sheet->getID());
    }
 
+   public function testOnlyExportArchivesCanBeRemoved(): void {
+       $temporary = GLPI_TMP_DIR . '/' . ProofExport::TEMPORARY_PREFIX . 'phpunit.zip';
+       $foreign = GLPI_TMP_DIR . '/phpunit-autre.zip';
+       $notZip = GLPI_TMP_DIR . '/' . ProofExport::TEMPORARY_PREFIX . 'phpunit.pdf';
+      foreach ([$temporary, $foreign, $notZip] as $file) {
+          $this->files[] = $file;
+          file_put_contents($file, 'phpunit');
+          ProofExport::removeArchive($file);
+      }
+       ProofExport::removeArchive('');
+
+       $this->assertFileDoesNotExist($temporary);
+       $this->assertFileExists($foreign);
+       $this->assertFileExists($notZip);
+   }
+
    public function testLimitOfArchivesPerUserAndCronTask(): void {
        for ($i = 0; $i < ProofExport::MAX_ARCHIVES_PER_USER; $i++) {
            ProofExport::queue([], 999999);
