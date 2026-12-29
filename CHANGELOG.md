@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.43.0] - 2026-12-29
+
 ### Added
 
 - **Export en lot des documents signés** (#555). Parc > AssetSign > Attributions, page « Export des
