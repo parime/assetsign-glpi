@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Export en lot des documents signés** (#555). Parc > AssetSign > Attributions, page « Export des
+  documents signés » : archive ZIP des fiches signées, attestations de détention, chartes,
+  récapitulatifs de départ et attestations d'effacement, filtrée par période, entité, type de fiche,
+  signature (en ligne ou sur papier), personne et matériel ; action de masse « Exporter les fiches
+  signées (ZIP) » sur la liste des fiches. Les fichiers signés sont copiés tels quels. L'archive
+  contient un index CSV des preuves : référence, type, bénéficiaire, matériel, date, méthode,
+  empreinte SHA-256 enregistrée, empreinte du fichier réellement placé dans l'archive et résultat du
+  contrôle d'intégrité ; un fichier absent ou illisible y est signalé. Chaque document est vérifié
+  un par un (droit de lecture et entité). Jusqu'à 50 documents et 50 Mo, l'archive est envoyée
+  aussitôt puis supprimée ; au-delà (2 000 documents et 1 Go au plus), la tâche automatique
+  `assetsignProofExport` la prépare hors de la racine web, pour son demandeur seulement, qui doit
+  toujours avoir accès à chaque document au téléchargement. Elle est supprimée après un délai
+  réglable (7 jours par défaut, Configuration, onglet Compléments) et à la désinstallation. Chaque
+  export est inscrit dans les journaux de GLPI.
+
 ## [2.42.0] - 2026-12-28
 
 - Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).

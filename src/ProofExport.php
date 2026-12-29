@@ -374,7 +374,7 @@ class ProofExport extends CommonGLPI
      * @return array{reference: string, type: string, person: string, object: string, entities_id: int,
      *               date: string, method: string, documents_id: int, hashes: list<string>, anomalies: list<array{0: int, 1: string}>}|null
      */
-   private static function describe(string $kind, int $id): ?array {
+   private static function describe(string $kind, int $id, bool $check = true): ?array {
        $record = self::newRecord($kind);
       if ($record === null || !$record->getFromDB($id)) {
           return null;
@@ -427,7 +427,7 @@ class ProofExport extends CommonGLPI
               'date'         => (string) $fields['date_signed'],
               'method'       => $onPaper ? __('Signature sur papier (scan)', 'assetsign') : ($methods === [] ? $onScreen : implode(', ', $methods)),
               'documents_id' => $documentsId,
-              'anomalies'    => IntegrityCheck::checkSheet($fields),
+              'anomalies'    => $check ? IntegrityCheck::checkSheet($fields) : [],
           ] + $entry;
       }
 
@@ -504,7 +504,7 @@ class ProofExport extends CommonGLPI
       }
        $bytes = 0;
       foreach ($items as $item) {
-          $entry = self::describe($item['k'], $item['i']);
+          $entry = self::describe($item['k'], $item['i'], false);
           $file = $entry !== null ? self::documentFile($entry['documents_id']) : null;
           $bytes += $file !== null ? (int) filesize($file['path']) : 0;
          if ($bytes > self::MAX_BYTES) {

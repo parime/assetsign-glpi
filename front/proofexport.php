@@ -51,6 +51,7 @@ $send = static function (string $path): void {
 if (isset($_POST['export'])) {
    $filters = ProofExport::normalizeFilters($_POST);
    $temporary = '';
+   $queued = 0;
    try {
       if ($filters['kinds'] === []) {
          throw new RuntimeException(__('Cochez au moins un type de document.', 'assetsign'));
@@ -59,27 +60,22 @@ if (isset($_POST['export'])) {
       if ($items === []) {
          throw new RuntimeException(__('Aucun document signé ne correspond à ces filtres.', 'assetsign'));
       }
-      $bytes = ProofExport::measure($items);
-      if (!ProofExport::isImmediate(count($items), $bytes)) {
+      if (!ProofExport::isImmediate(count($items), ProofExport::measure($items))) {
          ProofExport::queue($items, $usersId);
+         $queued = count($items);
+         ProofExport::log($queued, $filters);
+      } else {
+         $temporary = GLPI_TMP_DIR . '/assetsign_export_' . bin2hex(random_bytes(24)) . '.zip';
+         // Aussi a l'arret du script (navigateur ferme pendant l'envoi), que « finally » ne couvre pas.
+         register_shutdown_function(static function () use ($temporary): void {
+            if (is_file($temporary)) {
+               unlink($temporary);
+            }
+         });
+         ProofExport::build($items, $temporary, $usersId);
          ProofExport::log(count($items), $filters);
-         Session::addMessageAfterRedirect(htmlescape(sprintf(
-             __('%d documents : l\'archive est préparée en arrière-plan. Elle apparaîtra ci-dessous, prête à télécharger.', 'assetsign'),
-             count($items)
-         )), false, INFO);
-         Html::redirect($selfUrl);
+         $send($temporary);
       }
-      $temporary = GLPI_TMP_DIR . '/assetsign_export_' . bin2hex(random_bytes(24)) . '.zip';
-      // Aussi a l'arret du script (navigateur ferme pendant l'envoi), que « finally » ne couvre pas.
-      register_shutdown_function(static function () use ($temporary): void {
-         if (is_file($temporary)) {
-            unlink($temporary);
-         }
-      });
-      ProofExport::build($items, $temporary, $usersId);
-      ProofExport::log(count($items), $filters);
-      $send($temporary);
-      return;
    } catch (RuntimeException $e) {
       Session::addMessageAfterRedirect(htmlescape($e->getMessage()), false, ERROR);
       Html::redirect($selfUrl);
@@ -88,6 +84,15 @@ if (isset($_POST['export'])) {
          unlink($temporary);
       }
    }
+   // Redirection hors du « try » : le cœur la lance comme une exception, qui y serait attrapee.
+   if ($queued > 0) {
+      Session::addMessageAfterRedirect(htmlescape(sprintf(
+          __('%d documents : l\'archive est préparée en arrière-plan. Elle apparaîtra ci-dessous, prête à télécharger.', 'assetsign'),
+          $queued
+      )), false, INFO);
+      Html::redirect($selfUrl);
+   }
+   return;
 }
 
 if (isset($_POST['download'])) {
