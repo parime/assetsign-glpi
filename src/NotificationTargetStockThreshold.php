@@ -18,9 +18,9 @@
 namespace GlpiPlugin\Assetsign;
 
 use Entity;
-use Group_User;
 use GlpiPlugin\Assetsign\Notification\NotificationTexts;
 use GlpiPlugin\Assetsign\Notification\PluginNotifications;
+use Group_User;
 use Notification;
 use Notification_NotificationTemplate;
 use NotificationTarget;

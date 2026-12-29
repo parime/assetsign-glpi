@@ -22,6 +22,7 @@ use CronTask;
 use Entity;
 use Group;
 use Migration;
+use Notification_NotificationTemplate;
 use NotificationEvent;
 use Profile_User;
 use Session;
@@ -389,7 +390,7 @@ class StockThreshold extends Compat\Base\StockThresholdBase
     * @return int nombre de types signalés
     */
    public static function sendAlerts(): int {
-      global $DB;
+      global $CFG_GLPI, $DB;
 
       $newlyLow = [];
       $recovered = [];
@@ -404,15 +405,18 @@ class StockThreshold extends Compat\Base\StockThresholdBase
          $DB->update(self::getTable(), ['date_alert' => null], ['id' => $recovered]);
       }
 
+      // Notifications désactivées dans GLPI : rien ne partirait, les alertes restent à envoyer.
+      if (empty($CFG_GLPI['use_notifications']) || !Notification_NotificationTemplate::hasActiveMode()) {
+         return 0;
+      }
+
       $count = 0;
       foreach ($newlyLow as $rows) {
          $threshold = new self();
-         // Notifications désactivées dans GLPI : rien n'est parti, l'alerte reste à envoyer.
-         if (!$threshold->getFromDB($rows[0]['id'])
-            || !NotificationEvent::raiseEvent(NotificationTargetStockThreshold::EVENT_LOW, $threshold, ['stock_rows' => $rows])
-         ) {
+         if (!$threshold->getFromDB($rows[0]['id'])) {
             continue;
          }
+         NotificationEvent::raiseEvent(NotificationTargetStockThreshold::EVENT_LOW, $threshold, ['stock_rows' => $rows]);
          $DB->update(self::getTable(), ['date_alert' => date('Y-m-d H:i:s')], ['id' => array_column($rows, 'id')]);
          $count += count($rows);
       }

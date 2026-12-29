@@ -161,6 +161,10 @@ if (($argv[1] ?? '') === 'xss') {
         'ip_address' => '192.0.2.1', 'user_agent' => $canary, 'document_hash' => str_repeat('0', 64),
         'signed_at' => date('Y-m-d H:i:s'), 'witness_name' => $canary,
     ]);
+    // Issue #554 : type, lieu et PC de la page « Quantites et stock ».
+    $DB->update('glpi_computertypes', ['name' => $canary], ['id' => $ids['stock_type_A']]);
+    $DB->update('glpi_locations', ['name' => $canary, 'completename' => $canary], ['name' => 'Lieu quantites stock A']);
+    $DB->update('glpi_computers', ['name' => $canary, 'serial' => $canary], ['computertypes_id' => $ids['stock_type_A']]);
     // Issue #507 : personne au compte desactive et PC a recuperer (vue « Materiel a recuperer »).
     $DB->update('glpi_users', ['realname' => $canary, 'firstname' => $canary], ['id' => $ids['inactif_A']]);
     $DB->update('glpi_computers', ['name' => $canary], ['id' => $ids['recovery_pc_A']]);
@@ -222,6 +226,8 @@ if (($argv[1] ?? '') === 'snapshot') {
     $snapshot['charters_B'] = hash('sha256', (string) json_encode(iterator_to_array($DB->request(['FROM' => 'glpi_plugin_assetsign_charters', 'WHERE' => ['entities_id' => $b]]))));
     $snapshot['attestations_B'] = countElementsInTable('glpi_plugin_assetsign_attestations', ['entities_id' => $b]);
     $snapshot['config_B'] = hash('sha256', (string) json_encode(iterator_to_array($DB->request(['FROM' => 'glpi_plugin_assetsign_configs', 'WHERE' => ['entities_id' => $b]]))));
+    // Issue #554 : seuils de stock bas de l'entite B.
+    $snapshot['stockthresholds_B'] = hash('sha256', (string) json_encode(iterator_to_array($DB->request(['FROM' => 'glpi_plugin_assetsign_stockthresholds', 'WHERE' => ['entities_id' => $b]]))));
     // Issue #456 : entite des tickets de signalement de A, que le technicien de A tente de regler
     // sur B (refuse : B n'est pas dans ses entites).
     $snapshot['config_A.report_ticket_entity'] = (int) ($DB->request(['SELECT' => ['report_ticket_entity'], 'FROM' => 'glpi_plugin_assetsign_configs', 'WHERE' => ['entities_id' => $a]])->current()['report_ticket_entity'] ?? -1);
@@ -455,6 +461,30 @@ foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
     } else {
         $DB->insert('glpi_infocoms', $warranty + ['itemtype' => 'Computer', 'items_id' => $warrantyPc, 'entities_id' => $entity]);
     }
+}
+
+// Issue #554 : dans chaque entite, un PC d'un type et d'un lieu propres, et un seuil de stock bas atteint
+// (page front/stock.php, bouton « Preparer un ticket »). Le script est lance plusieurs fois : tout
+// est repris s'il existe.
+foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
+    $stockType = new ComputerType();
+    if (!$stockType->getFromDB((int) ($DB->request([
+        'SELECT' => ['types_id'], 'FROM' => 'glpi_plugin_assetsign_stockthresholds', 'WHERE' => ['entities_id' => $entity, 'itemtype' => 'Computer'],
+    ])->current()['types_id'] ?? 0))) {
+        $stockType->getFromDB((int) $stockType->add(['name' => 'Type quantites stock ' . $suffix]));
+        $insert('glpi_plugin_assetsign_stockthresholds', [
+            'entities_id' => $entity, 'itemtype' => 'Computer', 'types_id' => $stockType->getID(), 'threshold' => 50,
+        ]);
+        $stockLocation = (int) (new Location())->add(['name' => 'Lieu quantites stock ' . $suffix, 'entities_id' => $entity]);
+        (new Computer())->add([
+            'name' => 'PC quantites stock ' . $suffix, 'entities_id' => $entity,
+            'computertypes_id' => $stockType->getID(), 'locations_id' => $stockLocation,
+        ]);
+    }
+    $ids['stock_type_' . $suffix] = (int) $stockType->getID();
+    $ids['stockthreshold_' . $suffix] = (int) $DB->request([
+        'SELECT' => ['id'], 'FROM' => 'glpi_plugin_assetsign_stockthresholds', 'WHERE' => ['entities_id' => $entity, 'types_id' => $stockType->getID()],
+    ])->current()['id'];
 }
 
 // Issue #371 : un controle d'integrite enregistre, pour la page front/integrity.php.

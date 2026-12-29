@@ -122,13 +122,13 @@ expect "front/assetsign.form.php : nouvelle attribution, PC de A" 200 "$(code "$
 expect "front/assetsign.form.php : nouvelle attribution, PC de B" $NF "$(code "$P/assetsign.form.php?itemtype=Computer&items_id=$(id computer_B)")"
 
 # --- Listes et tableaux : objets de A seulement (et la page ne plante pas) ---
-for list in front/assetsign.php front/maintenance.php front/movement.php front/wipeattestation.php front/custodycase.php front/departure.php front/campaign.php front/template.php front/kit.php front/accessory.php front/checklistitem.php front/maintenancechecklistitem.php front/csr.php front/charterversions.php front/renewal.php front/integrity.php front/physicalinventory.php front/proofexport.php; do
+for list in front/assetsign.php front/maintenance.php front/movement.php front/wipeattestation.php front/custodycase.php front/departure.php front/campaign.php front/template.php front/kit.php front/accessory.php front/checklistitem.php front/maintenancechecklistitem.php front/csr.php front/charterversions.php front/renewal.php front/integrity.php front/physicalinventory.php front/proofexport.php front/stock.php; do
   body=$(page "$BASE/plugins/assetsign/$list?all=1")
   expect "$list : la liste s'affiche" 200 "$(code "$BASE/plugins/assetsign/$list?all=1")"
   # Ces listes nomment les objets : le super-admin y voit B, le technicien jamais. Les autres ne
   # nomment pas les objets : elles doivent seulement s'afficher sans erreur et sans B.
   case "$list" in
-    front/assetsign.php|front/maintenance.php|front/wipeattestation.php|front/custodycase.php|front/campaign.php|front/charterversions.php|front/template.php|front/kit.php|front/accessory.php|front/checklistitem.php|front/maintenancechecklistitem.php|front/integrity.php|front/physicalinventory.php)
+    front/assetsign.php|front/maintenance.php|front/wipeattestation.php|front/custodycase.php|front/campaign.php|front/charterversions.php|front/template.php|front/kit.php|front/accessory.php|front/checklistitem.php|front/maintenancechecklistitem.php|front/integrity.php|front/physicalinventory.php|front/stock.php)
       shows "$list : objets de B" "securite B" "$SEE_B" "$body" ;;
     *)
       shows "$list : aucun objet de B" "securite B" non "$body" ;;
@@ -136,7 +136,7 @@ for list in front/assetsign.php front/maintenance.php front/movement.php front/w
   # Issue #336 : encadré « À quoi sert cette page ? » sur les pages d'usage (les pages d'intitulés
   # n'en ont pas). Pour un profil sans le droit, la page répond 403 avant tout affichage.
   case "$list" in
-    front/assetsign.php|front/maintenance.php|front/movement.php|front/wipeattestation.php|front/custodycase.php|front/departure.php|front/campaign.php|front/csr.php|front/renewal.php|front/integrity.php|front/physicalinventory.php|front/proofexport.php)
+    front/assetsign.php|front/maintenance.php|front/movement.php|front/wipeattestation.php|front/custodycase.php|front/departure.php|front/campaign.php|front/csr.php|front/renewal.php|front/integrity.php|front/physicalinventory.php|front/proofexport.php|front/stock.php)
       shows "$list : encadré d'aide" "assetsign-page-help" oui "$body" ;;
   esac
 done
@@ -336,6 +336,28 @@ expect "front/deadline.php : envoi sans jeton CSRF"             403   "$(code -d
 # est refusée au technicien de A ; « Terminer » sans jeton CSRF est refusé par GLPI pour tous.
 expect "front/setup.php : assistant sur l'entité de B"         $DENY "$(code "$P/setup.php?entities_id=$(id b)")"
 expect "front/setup.php : « Terminer » sans jeton CSRF"        403   "$(code -d "action=finish&entities_id=$(id a)" "$P/setup.php")"
+
+# Issue #554 : quantités par type de matériel (page, liste d'un nombre, CSV, stock bas) : le technicien
+# de A ne voit ni type, ni matériel, ni seuil de B, même en forçant l'entité ou le type dans l'adresse.
+# Ajouté à la fin pour ne pas décaler les lignes citées dans .glpi-security-exceptions.
+stock=$(page "$P/stock.php?itemtype=Computer")
+shows  "front/stock.php : type de A"                            "Type quantites stock A" oui "$stock"
+shows  "front/stock.php : type de B"                            "Type quantites stock B" "$SEE_B" "$stock"
+shows  "front/stock.php : stock bas de A"                       "name=\"stockthresholds_id\" value=\"$(id stockthreshold_A)\"" oui "$stock"
+shows  "front/stock.php : stock bas de B"                       "name=\"stockthresholds_id\" value=\"$(id stockthreshold_B)\"" "$SEE_B" "$stock"
+shows  "front/stock.php : export CSV, type de B"                "Type quantites stock B" "$SEE_B" "$(page "$P/stock.php?itemtype=Computer&export=csv")"
+expect "front/stock.php : export CSV des accessoires"           200   "$(code "$P/stock.php?export=accessories")"
+shows  "front/stock.php : liste du type de A"                   "PC quantites stock A" oui "$(page "$P/stock.php?list=stock&itemtype=Computer&types_id=$(id stock_type_A)")"
+shows  "front/stock.php : liste du type de B"                   "PC quantites stock B" "$SEE_B" "$(page "$P/stock.php?list=stock&itemtype=Computer&types_id=$(id stock_type_B)")"
+shows  "front/stock.php : liste forcée sur l'entité B"          "PC quantites stock B" "$SEE_B" "$(page "$P/stock.php?list=stock&itemtype=Computer&by=entity&group_id=$(id b)&types_id=$(id stock_type_B)")"
+expect "front/stock.php : type de matériel forgé"               404   "$(code "$P/stock.php?list=stock&itemtype=User")"
+expect "front/stock.php : colonne forgée"                       404   "$(code "$P/stock.php?list=x%27&itemtype=Computer")"
+# Le bouton « Préparer un ticket » ouvre le formulaire de GLPI prérempli : aucun ticket n'est créé
+# (tickets de B : instantané vérifié par la CI).
+expect "front/stockrestock.form.php : stock bas de A"           302   "$(post stockrestock.form.php "stockthresholds_id=$(id stockthreshold_A)")"
+expect "front/stockrestock.form.php : stock bas de B"           $NF_POST "$(post stockrestock.form.php "stockthresholds_id=$(id stockthreshold_B)")"
+expect "front/stockrestock.form.php : sans jeton CSRF"          403   "$(code -d "stockthresholds_id=$(id stockthreshold_A)" "$P/stockrestock.form.php")"
+expect "front/config.php : seuils de stock bas de B"            $DENY_W "$(post config.php "update=1&entities_id=$(id b)&recovery_end_date_days=30&stock_thresholds_sent=1")"
 
 rm -f "$JAR"
 exit $FAIL
