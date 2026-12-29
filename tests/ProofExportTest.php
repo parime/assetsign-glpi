@@ -29,7 +29,17 @@ final class ProofExportTest extends AssetsignTestCase
     /** @var list<string> fichiers a supprimer (hors transaction) */
    private array $files = [];
 
+    /** @var array<string, mixed> session avant le test, restaurée ensuite */
+   private array $session = [];
+
+   protected function setUp(): void {
+       parent::setUp();
+       $this->session = array_intersect_key($_SESSION, array_flip(['glpiID', 'glpiactiveentities', 'glpiactiveentities_string']));
+   }
+
    protected function tearDown(): void {
+       unset($_SESSION['glpiID']);
+       $_SESSION = $this->session + $_SESSION;
       foreach ($this->files as $file) {
          if (is_file($file)) {
              unlink($file);

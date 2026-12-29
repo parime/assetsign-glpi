@@ -24,7 +24,6 @@ use Document;
 use GlpiPlugin\Assetsign\Pdf\PdfLanguage;
 use GlpiPlugin\Assetsign\Security\CsvCell;
 use Migration;
-use RuntimeException;
 use Session;
 use User;
 use ZipArchive;
@@ -151,7 +150,7 @@ class ProofExport extends CommonGLPI
      *
      * @param array<string, mixed> $filters voir normalizeFilters()
      * @return list<array{k: string, i: int}>
-     * @throws RuntimeException au-dela de MAX_FILES enregistrements
+     * @throws \RuntimeException au-dela de MAX_FILES enregistrements
      */
    public static function select(array $filters): array {
        global $DB;
@@ -180,7 +179,7 @@ class ProofExport extends CommonGLPI
              $found[] = ['k' => $kind, 'i' => (int) $row['id']];
          }
          if (count($found) > self::MAX_FILES) {
-             throw new RuntimeException(self::tooManyMessage());
+             throw new \RuntimeException(self::tooManyMessage());
          }
       }
 
@@ -360,7 +359,7 @@ class ProofExport extends CommonGLPI
               'url'   => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/proofexport.php',
               'label' => __('Archive demandée : la télécharger depuis « Export des documents signés »', 'assetsign'),
           ]), false, INFO);
-      } catch (RuntimeException $e) {
+      } catch (\RuntimeException $e) {
           $ma->itemDone($item->getType(), $kept, \MassiveAction::ACTION_KO);
           $ma->addMessage($e->getMessage());
       }
@@ -394,9 +393,9 @@ class ProofExport extends CommonGLPI
        };
        $itemName = static function () use ($fields): string {
            $itemtype = (string) $fields['itemtype'];
-           if ($itemtype === '' || !class_exists($itemtype)) {
-               return '';
-           }
+         if ($itemtype === '' || !class_exists($itemtype)) {
+             return '';
+         }
            return Assetsign::getItemtypeLabel($itemtype) . ' : ' . Assetsign::resolveItemDisplayName($itemtype, (int) $fields['items_id']);
        };
 
@@ -500,7 +499,7 @@ class ProofExport extends CommonGLPI
      */
    public static function measure(array $items): int {
       if (count($items) > self::MAX_FILES) {
-          throw new RuntimeException(self::tooManyMessage());
+          throw new \RuntimeException(self::tooManyMessage());
       }
        $bytes = 0;
       foreach ($items as $item) {
@@ -508,7 +507,7 @@ class ProofExport extends CommonGLPI
           $file = $entry !== null ? self::documentFile($entry['documents_id']) : null;
           $bytes += $file !== null ? (int) filesize($file['path']) : 0;
          if ($bytes > self::MAX_BYTES) {
-             throw new RuntimeException(self::tooManyMessage());
+             throw new \RuntimeException(self::tooManyMessage());
          }
       }
 
@@ -560,11 +559,11 @@ class ProofExport extends CommonGLPI
      */
    private static function doBuild(array $items, string $zipPath): array {
       if (!class_exists(ZipArchive::class)) {
-          throw new RuntimeException(__('L\'extension PHP zip est absente du serveur.', 'assetsign'));
+          throw new \RuntimeException(__('L\'extension PHP zip est absente du serveur.', 'assetsign'));
       }
        $zip = new ZipArchive();
       if ($zip->open($zipPath, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) {
-          throw new RuntimeException(__('Impossible de créer l\'archive.', 'assetsign'));
+          throw new \RuntimeException(__('Impossible de créer l\'archive.', 'assetsign'));
       }
 
        $used = [mb_strtolower(self::INDEX_NAME) => true];
@@ -592,17 +591,17 @@ class ProofExport extends CommonGLPI
       }
        // Une archive sans fichier ne serait pas ecrite : l'index y est ajoute d'abord.
        $zip->addFromString(self::INDEX_NAME, '');
-      if (!$zip->close()) {
-          throw new RuntimeException(__('Impossible de créer l\'archive.', 'assetsign'));
+      if (!self::closeArchive($zip)) {
+          throw new \RuntimeException(__('Impossible de créer l\'archive.', 'assetsign'));
       }
 
        // Empreintes calculees sur les fichiers relus dans l'archive, puis index.
       if ($zip->open($zipPath) !== true) {
-          throw new RuntimeException(__('Impossible de créer l\'archive.', 'assetsign'));
+          throw new \RuntimeException(__('Impossible de créer l\'archive.', 'assetsign'));
       }
        $csv = tmpfile();
       if ($csv === false) {
-          throw new RuntimeException(__('Impossible de créer l\'archive.', 'assetsign'));
+          throw new \RuntimeException(__('Impossible de créer l\'archive.', 'assetsign'));
       }
        fwrite($csv, "\xEF\xBB\xBF");
        fputcsv($csv, CsvCell::neutralizeRow([
@@ -635,13 +634,18 @@ class ProofExport extends CommonGLPI
       }
        fflush($csv);
        $zip->addFile((string) stream_get_meta_data($csv)['uri'], self::INDEX_NAME);
-       $closed = $zip->close();
+       $closed = self::closeArchive($zip);
        fclose($csv);
       if (!$closed) {
-          throw new RuntimeException(__('Impossible de créer l\'archive.', 'assetsign'));
+          throw new \RuntimeException(__('Impossible de créer l\'archive.', 'assetsign'));
       }
 
        return ['files' => $files, 'missing' => $missing];
+   }
+
+    /** @phpstan-impure ecriture de l'archive sur le disque : deux appels peuvent differer. */
+   private static function closeArchive(ZipArchive $zip): bool {
+       return $zip->close();
    }
 
     /**
@@ -694,7 +698,7 @@ class ProofExport extends CommonGLPI
      * Enregistre une archive a preparer pour $usersId, avec la liste figee de ce qu'il peut lire.
      *
      * @param list<array{k: string, i: int}> $items
-     * @throws RuntimeException trop d'archives en cours
+     * @throws \RuntimeException trop d'archives en cours
      */
    public static function queue(array $items, int $usersId, bool $deleteAfterDownload = false): int {
        global $DB;
@@ -702,7 +706,7 @@ class ProofExport extends CommonGLPI
       if (countElementsInTable(self::TABLE, ['users_id' => $usersId, 'status' => [self::STATUS_PENDING, self::STATUS_RUNNING, self::STATUS_READY]])
            >= self::MAX_ARCHIVES_PER_USER
        ) {
-          throw new RuntimeException(sprintf(
+          throw new \RuntimeException(sprintf(
               __('Vous avez déjà %d archives en attente ou prêtes : téléchargez-en ou supprimez-en une avant d\'en demander une autre.', 'assetsign'),
               self::MAX_ARCHIVES_PER_USER
           ));
@@ -732,7 +736,7 @@ class ProofExport extends CommonGLPI
       try {
           $directory = self::getDirectory();
          if (!is_dir($directory) && !mkdir($directory, 0o700, true) && !is_dir($directory)) {
-             throw new RuntimeException('Dossier des exports impossible à créer : ' . $directory);
+             throw new \RuntimeException('Dossier des exports impossible à créer : ' . $directory);
          }
           $name = bin2hex(random_bytes(24)) . '.zip';
           $path = $directory . '/' . $name;
@@ -781,7 +785,7 @@ class ProofExport extends CommonGLPI
      * introuvable.
      *
      * @return array{path: string, row: array<string, mixed>}|null
-     * @throws RuntimeException droits perdus sur une partie du contenu
+     * @throws \RuntimeException droits perdus sur une partie du contenu
      */
    public static function downloadable(int $id): ?array {
        global $DB;
@@ -796,7 +800,7 @@ class ProofExport extends CommonGLPI
       }
        $items = (array) json_decode((string) $row['items'], true);
       if (count(self::readable($items)) !== count($items)) {
-          throw new RuntimeException(__('Vous n\'avez plus accès à tous les documents de cette archive. Revenez sur les mêmes entités, ou refaites un export.', 'assetsign'));
+          throw new \RuntimeException(__('Vous n\'avez plus accès à tous les documents de cette archive. Revenez sur les mêmes entités, ou refaites un export.', 'assetsign'));
       }
 
        return ['path' => $path, 'row' => $row];

@@ -54,11 +54,11 @@ if (isset($_POST['export'])) {
    $queued = 0;
    try {
       if ($filters['kinds'] === []) {
-         throw new RuntimeException(__('Cochez au moins un type de document.', 'assetsign'));
+         throw new \RuntimeException(__('Cochez au moins un type de document.', 'assetsign'));
       }
       $items = ProofExport::select($filters);
       if ($items === []) {
-         throw new RuntimeException(__('Aucun document signé ne correspond à ces filtres.', 'assetsign'));
+         throw new \RuntimeException(__('Aucun document signé ne correspond à ces filtres.', 'assetsign'));
       }
       if (!ProofExport::isImmediate(count($items), ProofExport::measure($items))) {
          ProofExport::queue($items, $usersId);
@@ -76,7 +76,7 @@ if (isset($_POST['export'])) {
          ProofExport::log(count($items), $filters);
          $send($temporary);
       }
-   } catch (RuntimeException $e) {
+   } catch (\RuntimeException $e) {
       Session::addMessageAfterRedirect(htmlescape($e->getMessage()), false, ERROR);
       Html::redirect($selfUrl);
    } finally {
@@ -99,7 +99,7 @@ if (isset($_POST['download'])) {
    $id = (int) $_POST['download'];
    try {
       $archive = ProofExport::downloadable($id);
-   } catch (RuntimeException $e) {
+   } catch (\RuntimeException $e) {
       Session::addMessageAfterRedirect(htmlescape($e->getMessage()), false, ERROR);
       Html::redirect($selfUrl);
    }
