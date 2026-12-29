@@ -468,17 +468,23 @@ foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
 // est repris s'il existe.
 foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
     $stockType = new ComputerType();
-    if (!$stockType->getFromDB((int) ($DB->request([
+    $threshold = $DB->request([
         'SELECT' => ['types_id'], 'FROM' => 'glpi_plugin_assetsign_stockthresholds', 'WHERE' => ['entities_id' => $entity, 'itemtype' => 'Computer'],
-    ])->current()['types_id'] ?? 0))) {
+    ])->current();
+    if (!$stockType->getFromDB((int) ($threshold['types_id'] ?? 0))
+        && !$stockType->getFromDBByCrit(['name' => 'Type quantites stock ' . $suffix])
+    ) {
         $stockType->getFromDB((int) $stockType->add(['name' => 'Type quantites stock ' . $suffix]));
-        $insert('glpi_plugin_assetsign_stockthresholds', [
-            'entities_id' => $entity, 'itemtype' => 'Computer', 'types_id' => $stockType->getID(), 'threshold' => 50,
-        ]);
         $stockLocation = (int) (new Location())->add(['name' => 'Lieu quantites stock ' . $suffix, 'entities_id' => $entity]);
         (new Computer())->add([
             'name' => 'PC quantites stock ' . $suffix, 'entities_id' => $entity,
             'computertypes_id' => $stockType->getID(), 'locations_id' => $stockLocation,
+        ]);
+    }
+    // Le super-admin de la matrice d'acces vide les seuils de B : seul le seuil est alors recree.
+    if ($threshold === null) {
+        $insert('glpi_plugin_assetsign_stockthresholds', [
+            'entities_id' => $entity, 'itemtype' => 'Computer', 'types_id' => $stockType->getID(), 'threshold' => 50,
         ]);
     }
     $ids['stock_type_' . $suffix] = (int) $stockType->getID();
