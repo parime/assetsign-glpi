@@ -259,7 +259,7 @@ class StockThreshold extends Compat\Base\StockThresholdBase
          'max'            => self::MAX_THRESHOLD,
          'repair_states'  => $config->getRepairStates(),
          'users_dropdown' => (string) User::dropdown([
-            'name'     => 'stock_alert_users',
+            'name'     => 'stock_alert_users[]',
             'value'    => self::decodeIds($config->fields['stock_alert_users'] ?? ''),
             'right'    => 'all',
             'entity'   => $entities_id,
@@ -269,7 +269,7 @@ class StockThreshold extends Compat\Base\StockThresholdBase
             'display'  => false,
          ]),
          'groups_dropdown' => (string) Group::dropdown([
-            'name'     => 'stock_alert_groups',
+            'name'     => 'stock_alert_groups[]',
             'value'    => self::decodeIds($config->fields['stock_alert_groups'] ?? ''),
             'entity'   => $entities_id,
             'multiple' => true,

@@ -498,8 +498,9 @@ final class StockTest extends AssetsignTestCase
 
       $this->assertSame([['choice' => 'Peripheral:' . $this->typesId, 'threshold' => 7]], $data['thresholds']);
       $this->assertSame([$this->repairState], $data['repair_states']);
-      $this->assertStringContainsString('stock_alert_users', $data['users_dropdown']);
-      $this->assertStringContainsString('stock_alert_groups', $data['groups_dropdown']);
+      // Crochets indispensables : sans eux, PHP ne garde que la dernière valeur d'un choix multiple.
+      $this->assertMatchesRegularExpression('/<select name=["\']stock_alert_users\[\]/', $data['users_dropdown']);
+      $this->assertMatchesRegularExpression('/<select name=["\']stock_alert_groups\[\]/', $data['groups_dropdown']);
       $choices = array_column($data['choices'], 'choices', 'itemtype')['Peripheral'];
       $this->assertStringContainsString('PHPUnit Souris', $choices['Peripheral:' . $this->typesId]);
       $this->assertArrayHasKey('Peripheral:0', $choices);
