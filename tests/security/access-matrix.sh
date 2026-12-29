@@ -140,8 +140,6 @@ for list in front/assetsign.php front/maintenance.php front/movement.php front/w
       shows "$list : encadré d'aide" "assetsign-page-help" oui "$body" ;;
   esac
 done
-# Issue #555 : une archive n'est servie qu'à son demandeur (ici inexistante).
-expect "front/proofexport.php : archive inconnue"             404   "$(post proofexport.php "download=999999")"
 shows "front/mysignatures.php : encadré d'aide" "assetsign-help-my-equipment" oui "$(page "$P/mysignatures.php")"
 # Onglet « Passeport utilisateur » (requete restreinte par entite) : sur la fiche du technicien
 # lui-meme, visible des deux profils. Un profil hors racine faisait planter la requete SQL.
@@ -184,6 +182,8 @@ expect "front/configtransfer.php : simuler un import dans B"    $DENY_W "$(post 
 # Jeton de simulation inconnu : rien n'est applique, retour au formulaire.
 expect "front/configtransfer.php : appliquer avec un jeton forge" 302  "$(post configtransfer.php "apply=1&import_token=0123456789abcdef0123456789abcdef")"
 expect "front/campaign.form.php : lancer une campagne en B"  $DENY_POST "$(post campaign.form.php "launch=1&name=securite&entities_id=$(id b)&date_deadline=2099-01-01")"
+# Issue #555 : une archive n'est servie qu'à son demandeur (ici inexistante).
+expect "front/proofexport.php : archive inconnue"             404   "$(post proofexport.php "download=999999")"
 # Issue #517 : modifier une charte de B, en créer une dans B, la signer sans être concerné.
 expect "front/charter.form.php : modifier la charte de B"    $DENY_POST "$(post charter.form.php "update=1&id=$(id charter_B)&name=securite")"
 expect "front/charter.form.php : créer une charte dans B"    $DENY_POST "$(post charter.form.php "add=1&entities_id=$(id b)&name=securite&content_source=0&content=securite")"
