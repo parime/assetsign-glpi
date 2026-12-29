@@ -11683,3 +11683,192 @@ msgstr ""
 
 msgid "Action inconnue."
 msgstr "Неизвестное действие."
+
+msgid "Export des documents signés"
+msgstr "Экспорт подписанных документов"
+
+msgid "Fiches signées (remises, restitutions, dons, ventes, destructions...)"
+msgstr "Подписанные акты (выдача, возврат, дарение, продажа, уничтожение...)"
+
+msgid "Attestations de détention"
+msgstr "Подтверждения владения"
+
+msgid "Récapitulatifs de départ"
+msgstr "Сводки по увольнению"
+
+msgid "Attestations d'effacement"
+msgstr "Акты удаления данных"
+
+msgid "Aucune fiche signée dans la sélection."
+msgstr "В выбранном нет подписанных актов."
+
+msgid "Archive demandée : la télécharger depuis « Export des documents signés »"
+msgstr "Архив запрошен: скачайте его на странице «Экспорт подписанных документов»"
+
+msgid "Signature à l'écran"
+msgstr "Подпись на экране"
+
+msgid "Nom saisi au clavier"
+msgstr "Имя, набранное на клавиатуре"
+
+msgid "Signature sur place"
+msgstr "Подпись на месте"
+
+msgid "Signature sur papier (scan)"
+msgstr "Подпись на бумаге (скан)"
+
+msgid "Attestation d'effacement"
+msgstr "Акт удаления данных"
+
+#, php-format
+msgid "Export trop volumineux : %1$d documents et %2$d Mo au plus. Resserrez la période ou les filtres, et faites plusieurs exports."
+msgstr "Слишком большой экспорт: не более %1$d документов и %2$d МБ. Сузьте период или фильтры и выполните несколько экспортов."
+
+msgid "L'extension PHP zip est absente du serveur."
+msgstr "На сервере отсутствует расширение PHP zip."
+
+msgid "Impossible de créer l'archive."
+msgstr "Не удалось создать архив."
+
+msgid "Fichier dans l'archive"
+msgstr "Файл в архиве"
+
+msgid "Matériel ou campagne"
+msgstr "Оборудование или кампания"
+
+msgid "Empreinte SHA-256 enregistrée"
+msgstr "Сохранённый хеш SHA-256"
+
+msgid "Empreinte SHA-256 du fichier exporté"
+msgstr "Хеш SHA-256 экспортированного файла"
+
+msgid "Contrôle d'intégrité"
+msgstr "Проверка целостности"
+
+msgid "Fichier absent ou illisible : non joint à l'archive"
+msgstr "Файл отсутствует или не читается: не включён в архив"
+
+msgid "Aucune empreinte enregistrée"
+msgstr "Сохранённого хеша нет"
+
+msgid "Conforme"
+msgstr "Соответствует"
+
+#, php-format
+msgid "Vous avez déjà %d archives en attente ou prêtes : téléchargez-en ou supprimez-en une avant d'en demander une autre."
+msgstr "У вас уже есть %d архивов в ожидании или готовых: скачайте или удалите один из них, прежде чем запрашивать новый."
+
+msgid "Vous n'avez plus accès à tous les documents de cette archive. Revenez sur les mêmes entités, ou refaites un export."
+msgstr "У вас больше нет доступа ко всем документам этого архива. Вернитесь к тем же организациям или выполните новый экспорт."
+
+msgid "Prépare les archives de documents signés demandées et supprime les archives expirées"
+msgstr "Готовит запрошенные архивы подписанных документов и удаляет просроченные архивы"
+
+msgid "Cochez au moins un type de document."
+msgstr "Отметьте хотя бы один тип документа."
+
+msgid "Aucun document signé ne correspond à ces filtres."
+msgstr "Этим фильтрам не соответствует ни один подписанный документ."
+
+#, php-format
+msgid "%d documents : l'archive est préparée en arrière-plan. Elle apparaîtra ci-dessous, prête à télécharger."
+msgstr "Документов: %d. Архив готовится в фоновом режиме. Он появится ниже, когда будет готов к скачиванию."
+
+msgid "Types de document"
+msgstr "Типы документов"
+
+msgid "Signés à partir du"
+msgstr "Подписаны с"
+
+msgid "Jusqu'au"
+msgstr "По"
+
+msgid "Toutes les entités actives"
+msgstr "Все активные организации"
+
+msgid "Avec les sous-entités"
+msgstr "С дочерними организациями"
+
+msgid "Bénéficiaire ou technicien"
+msgstr "Получатель или техник"
+
+msgid "Pour les effacements : le technicien qui a signé."
+msgstr "Для удаления данных: техник, поставивший подпись."
+
+msgid "Type de fiche"
+msgstr "Тип акта"
+
+msgid "Tous les types"
+msgstr "Все типы"
+
+msgid "Signés à l'écran ou sur papier"
+msgstr "Подписанные на экране или на бумаге"
+
+msgid "Signés à l'écran"
+msgstr "Подписанные на экране"
+
+msgid "Signés sur papier"
+msgstr "Подписанные на бумаге"
+
+msgid "Tous les matériels"
+msgstr "Всё оборудование"
+
+msgid "Matériel (nom, numéro de série ou d'inventaire)"
+msgstr "Оборудование (имя, серийный или инвентарный номер)"
+
+msgid "Le type de fiche et la signature sur papier ne concernent que les fiches signées ; le matériel, les fiches signées et les effacements. Les autres documents sont alors écartés."
+msgstr "Тип акта и подпись на бумаге относятся только к подписанным актам; оборудование - к подписанным актам и удалениям данных. Остальные документы в этом случае не включаются."
+
+#, php-format
+msgid "Jusqu'à %1$d documents et %2$d Mo, l'archive est téléchargée aussitôt. Au-delà, elle est préparée en arrière-plan. Un export contient au plus %3$d documents et %4$d Mo."
+msgstr "До %1$d документов и %2$d МБ архив скачивается сразу. Если больше, он готовится в фоновом режиме. Один экспорт содержит не более %3$d документов и %4$d МБ."
+
+msgid "Exporter"
+msgstr "Экспортировать"
+
+msgid "Mes archives préparées"
+msgstr "Мои подготовленные архивы"
+
+#, php-format
+msgid "Aucune archive en attente. Elles sont gardées %d jour(s)."
+msgstr "Ожидающих архивов нет. Они хранятся %d дн."
+
+msgid "Demandée le"
+msgstr "Запрошен"
+
+msgid "Supprimée le"
+msgstr "Будет удалён"
+
+#, php-format
+msgid "%d fichier(s) absent(s), signalé(s) dans l'index"
+msgstr "Отсутствующих файлов: %d, отмечены в индексе"
+
+msgid "Prête"
+msgstr "Готов"
+
+msgid "Échec : supprimez-la et recommencez"
+msgstr "Ошибка: удалите и начните заново"
+
+msgid "En préparation"
+msgstr "Готовится"
+
+msgid "Préparation : Configuration > Actions automatiques (assetsignProofExport)"
+msgstr "Подготовка: Настройки > Автоматические действия (assetsignProofExport)"
+
+msgid "Supprimer les archives préparées après (jours)"
+msgstr "Удалять подготовленные архивы через (дней)"
+
+msgid "Délai compté depuis la demande. Ce réglage vaut pour toutes les entités."
+msgstr "Срок считается с момента запроса. Настройка действует для всех организаций."
+
+msgid "Remettre d'un coup les documents signés d'une période (fiches, attestations, chartes, départs, effacements) dans une archive ZIP, avec un index des preuves de chacun."
+msgstr "Передать сразу все подписанные документы за период (акты, подтверждения, регламенты, увольнения, удаления данных) в архиве ZIP с индексом доказательств по каждому."
+
+msgid "Choisissez la période et les types de document, puis exportez. Les PDF signés sont copiés tels quels et l'index indique pour chacun son empreinte et le résultat du contrôle d'intégrité. Conservez l'archive comme un document confidentiel : elle contient des données personnelles."
+msgstr "Выберите период и типы документов и выполните экспорт. Подписанные PDF копируются без изменений, а индекс содержит для каждого хеш и результат проверки целостности. Храните архив как конфиденциальный документ: он содержит персональные данные."
+
+msgid "Exporter les fiches signées (ZIP)"
+msgstr "Экспортировать подписанные акты (ZIP)"
+
+msgid "Préparer une archive ZIP des fiches signées sélectionnées, avec l'index des preuves ? Les fiches non signées sont ignorées."
+msgstr "Подготовить архив ZIP выбранных подписанных актов с индексом доказательств? Неподписанные акты пропускаются."

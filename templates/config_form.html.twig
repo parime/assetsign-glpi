@@ -779,6 +779,15 @@
         {# ---------------------------------------------------------------- Compléments #}
         <div class="tab-pane fade" id="tab-complements" role="tabpanel">
           <p class="text-muted">{{ __('Réglages transverses, applicables à tous les types de fiche signée.', 'assetsign') }}</p>
+          {# Issue #555 : réglage global (toutes les entités) : administrateurs de GLPI. #}
+          {% if http_can_edit_private %}
+            <h4><i class="ti ti-file-zip me-1"></i>{{ __('Export des documents signés', 'assetsign') }}</h4>
+            <div class="mb-3" style="max-width: 900px;">
+              <label class="form-label" for="assetsign-proof-export-days">{{ __('Supprimer les archives préparées après (jours)', 'assetsign') }}</label>
+              <input type="number" name="proof_export_days" id="assetsign-proof-export-days" class="form-control" style="width: 140px;" min="1" max="{{ proof_export_days.max }}" value="{{ proof_export_days.value }}">
+              <div class="form-text">{{ __('Délai compté depuis la demande. Ce réglage vaut pour toutes les entités.', 'assetsign') }}</div>
+            </div>
+          {% endif %}
           {# Issue #273 : reference de document (numerotation sequentielle) #}
           <h4><i class="ti ti-hash me-1"></i>{{ __('Référence de document', 'assetsign') }}</h4>
           <div class="row g-3 mb-2" style="max-width: 900px;">

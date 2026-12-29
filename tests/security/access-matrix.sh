@@ -122,7 +122,7 @@ expect "front/assetsign.form.php : nouvelle attribution, PC de A" 200 "$(code "$
 expect "front/assetsign.form.php : nouvelle attribution, PC de B" $NF "$(code "$P/assetsign.form.php?itemtype=Computer&items_id=$(id computer_B)")"
 
 # --- Listes et tableaux : objets de A seulement (et la page ne plante pas) ---
-for list in front/assetsign.php front/maintenance.php front/movement.php front/wipeattestation.php front/custodycase.php front/departure.php front/campaign.php front/template.php front/kit.php front/accessory.php front/checklistitem.php front/maintenancechecklistitem.php front/csr.php front/charterversions.php front/renewal.php front/integrity.php front/physicalinventory.php; do
+for list in front/assetsign.php front/maintenance.php front/movement.php front/wipeattestation.php front/custodycase.php front/departure.php front/campaign.php front/template.php front/kit.php front/accessory.php front/checklistitem.php front/maintenancechecklistitem.php front/csr.php front/charterversions.php front/renewal.php front/integrity.php front/physicalinventory.php front/proofexport.php; do
   body=$(page "$BASE/plugins/assetsign/$list?all=1")
   expect "$list : la liste s'affiche" 200 "$(code "$BASE/plugins/assetsign/$list?all=1")"
   # Ces listes nomment les objets : le super-admin y voit B, le technicien jamais. Les autres ne
@@ -136,7 +136,7 @@ for list in front/assetsign.php front/maintenance.php front/movement.php front/w
   # Issue #336 : encadré « À quoi sert cette page ? » sur les pages d'usage (les pages d'intitulés
   # n'en ont pas). Pour un profil sans le droit, la page répond 403 avant tout affichage.
   case "$list" in
-    front/assetsign.php|front/maintenance.php|front/movement.php|front/wipeattestation.php|front/custodycase.php|front/departure.php|front/campaign.php|front/csr.php|front/renewal.php|front/integrity.php|front/physicalinventory.php)
+    front/assetsign.php|front/maintenance.php|front/movement.php|front/wipeattestation.php|front/custodycase.php|front/departure.php|front/campaign.php|front/csr.php|front/renewal.php|front/integrity.php|front/physicalinventory.php|front/proofexport.php)
       shows "$list : encadré d'aide" "assetsign-page-help" oui "$body" ;;
   esac
 done
@@ -182,6 +182,8 @@ expect "front/configtransfer.php : simuler un import dans B"    $DENY_W "$(post 
 # Jeton de simulation inconnu : rien n'est applique, retour au formulaire.
 expect "front/configtransfer.php : appliquer avec un jeton forge" 302  "$(post configtransfer.php "apply=1&import_token=0123456789abcdef0123456789abcdef")"
 expect "front/campaign.form.php : lancer une campagne en B"  $DENY_POST "$(post campaign.form.php "launch=1&name=securite&entities_id=$(id b)&date_deadline=2099-01-01")"
+# Issue #555 : une archive n'est servie qu'à son demandeur (ici inexistante).
+expect "front/proofexport.php : archive inconnue"             404   "$(post proofexport.php "download=999999")"
 # Issue #517 : modifier une charte de B, en créer une dans B, la signer sans être concerné.
 expect "front/charter.form.php : modifier la charte de B"    $DENY_POST "$(post charter.form.php "update=1&id=$(id charter_B)&name=securite")"
 expect "front/charter.form.php : créer une charte dans B"    $DENY_POST "$(post charter.form.php "add=1&entities_id=$(id b)&name=securite&content_source=0&content=securite")"

@@ -434,6 +434,8 @@ class Config extends Compat\Base\ConfigBase
            // a été ouverte depuis une de ses étapes (wizard=1).
            'setup_wizard'          => self::setupWizardSummary($entities_id),
            'version_check_enabled' => self::isVersionCheckEnabled(),
+           // Issue #555 : durée de garde des archives préparées (réglage global).
+           'proof_export_days'     => ['value' => ProofExport::getRetentionDays(), 'max' => ProofExport::MAX_DAYS],
            // Issue #523 : intitulé de l'entrée du bandeau de l'interface simplifiée (réglage global).
            'helpdesk_menu'         => [
                'custom'     => HelpdeskMenu::getCustomLabel(),

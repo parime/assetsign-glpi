@@ -40,7 +40,7 @@ final class MenuSection
                'label' => Assetsign::getTypeName(2),
                'icon'  => Assetsign::getIcon(),
                // Issue #507 : matériel à récupérer, à côté des départs.
-               'pages' => [Assetsign::class, Movement::class, Departure::class, Recovery::class, Campaign::class],
+               'pages' => [Assetsign::class, Movement::class, Departure::class, Recovery::class, Campaign::class, ProofExport::class],
            ],
            // Issue #326 : sortie du parc (effacement) et saisie d'un materiel (chaine de possession).
            'wipe' => [
@@ -95,6 +95,11 @@ final class MenuSection
                'page'     => 'campaigns',
                'purpose'  => __('Les campagnes d\'attestation de détention : chaque personne confirme le matériel qu\'elle détient, ou signale un écart.', 'assetsign'),
                'expected' => __('Lancez une campagne avec « Nouvelle campagne », puis suivez le taux de réponse et les écarts, et relancez les personnes sans réponse avant la date limite.', 'assetsign'),
+           ],
+           ProofExport::class => [
+               'page'     => 'proofexport',
+               'purpose'  => __('Remettre d\'un coup les documents signés d\'une période (fiches, attestations, chartes, départs, effacements) dans une archive ZIP, avec un index des preuves de chacun.', 'assetsign'),
+               'expected' => __('Choisissez la période et les types de document, puis exportez. Les PDF signés sont copiés tels quels et l\'index indique pour chacun son empreinte et le résultat du contrôle d\'intégrité. Conservez l\'archive comme un document confidentiel : elle contient des données personnelles.', 'assetsign'),
            ],
            WipeAttestation::class => [
                'page'     => 'wipe',

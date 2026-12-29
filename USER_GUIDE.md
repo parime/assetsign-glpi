@@ -244,6 +244,24 @@ anomalies sert de preuve de contrôle lors d'un audit. Rien n'est corrigé autom
 fiche en cause pour comprendre ce qui a changé. Les 60 derniers contrôles sont conservés, chaque
 utilisateur n'en voit que la part de ses entités.
 
+### Export en lot des documents signés
+
+Pour remettre d'un coup les preuves d'une période (contrôle interne, litige, archivage annuel) :
+**Parc > AssetSign > Attributions > Export des documents signés**. Choisissez la période, les types
+de document et au besoin l'entité, la personne, le type de fiche, la signature (en ligne ou sur
+papier) ou le matériel, puis **Exporter**. Vous pouvez aussi cocher des fiches dans la liste des
+fiches et choisir l'action **Exporter les fiches signées (ZIP)**.
+
+L'archive contient les fichiers signés, tels qu'ils sont enregistrés, et `index-des-preuves.csv` :
+pour chaque document, sa référence, la personne, le matériel, la date et la méthode de signature,
+l'empreinte SHA-256 enregistrée, celle du fichier placé dans l'archive et le résultat du contrôle
+d'intégrité. Un fichier absent est signalé dans l'index.
+
+Au-delà de 50 documents ou 50 Mo, l'archive est préparée en arrière-plan (tâche
+`assetsignProofExport`) puis proposée sur la même page, à vous seul. Elle est supprimée après
+7 jours (réglable : Configuration du plugin, onglet Compléments). L'archive contient des données
+personnelles : conservez-la comme un document confidentiel.
+
 ### Inventaire physique par scan des étiquettes QR
 
 Parc > AssetSign > Pilotage du parc > **Inventaires physiques**. Créez une campagne pour un lieu
@@ -643,6 +661,23 @@ sheet marked as signed without any PDF or proof is reported too. The **Run the c
 it immediately (AssetSign update right); the CSV export of the anomalies is evidence of the check
 for an audit. Nothing is fixed automatically: open the sheet concerned to see what changed. The last
 60 checks are kept, and each user only sees the part covering their entities.
+
+### Bulk export of signed documents
+
+To hand over all the proofs of a period at once (internal review, dispute, yearly archiving):
+**Assets > AssetSign > Attributions > Export of signed documents**. Choose the period, the document
+types and, if needed, the entity, person, form type, signature (online or on paper) or item, then
+**Export**. You can also tick forms in the list of forms and use the mass action
+**Export signed forms (ZIP)**.
+
+The archive holds the signed files, exactly as stored, and `index-des-preuves.csv`: for each
+document, its reference, person, item, signature date and method, the recorded SHA-256, the SHA-256
+of the file placed in the archive and the result of the integrity check. A missing file is reported
+in the index.
+
+Above 50 documents or 50 MB, the archive is built in the background (`assetsignProofExport` task)
+and then offered on the same page, to you only. It is deleted after 7 days (configurable: plugin
+configuration, Extras tab). The archive holds personal data: keep it as a confidential document.
 
 ### Physical inventory by scanning QR labels
 

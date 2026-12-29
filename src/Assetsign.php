@@ -710,6 +710,12 @@ class Assetsign extends Compat\Base\AssetsignBase
    public function getSpecificMassiveActions($checkitem = null) {
        $actions = parent::getSpecificMassiveActions($checkitem);
 
+      // Issue #555 : export des fiches signees cochees (lecture de chacune verifiee ensuite).
+      if (Session::haveRight(self::$rightname, READ)) {
+          $actions[self::class . MassiveAction::CLASS_ACTION_SEPARATOR . 'export_proofs']
+              = __('Exporter les fiches signées (ZIP)', 'assetsign');
+      }
+
       if (Session::haveRight(self::$rightname, UPDATE)) {
           $actions[self::class . MassiveAction::CLASS_ACTION_SEPARATOR . 'send_reminder']
               = __('Relancer maintenant', 'assetsign');
@@ -722,6 +728,11 @@ class Assetsign extends Compat\Base\AssetsignBase
 
    public static function showMassiveActionsSubForm(MassiveAction $ma) {
       switch ($ma->getAction()) {
+         case 'export_proofs':
+             echo TwigBlocks::fragment('components/massive_action_confirm.html.twig', [
+                 'message' => __('Préparer une archive ZIP des fiches signées sélectionnées, avec l\'index des preuves ? Les fiches non signées sont ignorées.', 'assetsign'),
+             ]);
+              return true;
          case 'send_reminder':
             echo TwigBlocks::fragment('components/massive_action_confirm.html.twig', [
                 'message' => __('Envoyer une relance de signature aux attributions sélectionnées ?', 'assetsign'),
@@ -738,6 +749,9 @@ class Assetsign extends Compat\Base\AssetsignBase
 
    public static function processMassiveActionsForOneItemtype(MassiveAction $ma, CommonDBTM $item, array $ids) {
       switch ($ma->getAction()) {
+         case 'export_proofs':
+             ProofExport::fromMassiveAction($ma, $item, array_map('intval', array_values($ids)));
+              return;
          case 'send_reminder':
             foreach ($ids as $id) {
                if (!$item->getFromDB($id)) {

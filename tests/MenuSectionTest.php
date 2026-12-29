@@ -28,6 +28,7 @@ use GlpiPlugin\Assetsign\CustodyCase;
 use GlpiPlugin\Assetsign\Deadline;
 use GlpiPlugin\Assetsign\Departure;
 use GlpiPlugin\Assetsign\IntegrityCheck;
+use GlpiPlugin\Assetsign\ProofExport;
 use GlpiPlugin\Assetsign\Kit;
 use GlpiPlugin\Assetsign\Maintenance;
 use GlpiPlugin\Assetsign\MaintenanceChecklistItem;
@@ -97,7 +98,7 @@ final class MenuSectionTest extends AssetsignTestCase
        $this->assertSame('/plugins/assetsign/front/assetsign.php', $menu['page']);
        $this->assertSame(
            [
-               Assetsign::class, Movement::class, Departure::class, Recovery::class, Campaign::class,
+               Assetsign::class, Movement::class, Departure::class, Recovery::class, Campaign::class, ProofExport::class,
                WipeAttestation::class, CustodyCase::class, Maintenance::class, CsrDashboard::class, Renewal::class, IntegrityCheck::class, PhysicalInventory::class,
                Deadline::class,
            ],
@@ -133,10 +134,10 @@ final class MenuSectionTest extends AssetsignTestCase
        MenuSection::show(Campaign::class);
        $html = (string) ob_get_clean();
 
-       // Quatre rubriques, puis les cinq pages de la rubrique Attributions (issue #507 : Matériel à récupérer).
+       // Quatre rubriques, puis les six pages de la rubrique Attributions (issue #555 : export).
        $this->assertSame(4, substr_count($html, 'data-assetsign-section='));
        $this->assertSame(4, substr_count($html, 'class="nav-link'));
-       $this->assertSame(5, substr_count($html, 'class="btn btn-sm'));
+       $this->assertSame(6, substr_count($html, 'class="btn btn-sm'));
        $this->assertSame(1, substr_count($html, 'aria-current="page"'));
        $this->assertMatchesRegularExpression('#btn-primary"[^>]*href="[^"]*front/campaign\.php"#', $html);
        $this->assertStringContainsString(Movement::getTypeName(2), $html);

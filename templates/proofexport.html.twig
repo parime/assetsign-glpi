@@ -1,0 +1,172 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #555 : export en lot des documents signés. #}
+<div class="container-lg my-3">
+  <div class="card mb-3">
+    <div class="card-header"><h3 class="card-title mb-0"><i class="ti ti-file-zip me-2"></i>{{ __('Export des documents signés', 'assetsign') }}</h3></div>
+    <form method="post" action="{{ self_url }}" id="assetsign-proof-export-form" data-assetsign-download>
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+      <div class="card-body">
+        <fieldset class="mb-3">
+          <legend class="form-label">{{ __('Types de document', 'assetsign') }}</legend>
+          {% for key, label in kinds %}
+            <label class="form-check">
+              <input type="checkbox" class="form-check-input" name="kinds[]" value="{{ key }}" checked>
+              <span class="form-check-label">{{ label }}</span>
+            </label>
+          {% endfor %}
+        </fieldset>
+
+        <div class="row g-3">
+          <div class="col-md-3">
+            <label class="form-label" for="assetsign-export-from">{{ __('Signés à partir du', 'assetsign') }}</label>
+            <input type="date" class="form-control" id="assetsign-export-from" name="date_from" value="{{ default_from }}">
+          </div>
+          <div class="col-md-3">
+            <label class="form-label" for="assetsign-export-to">{{ __('Jusqu\'au', 'assetsign') }}</label>
+            <input type="date" class="form-control" id="assetsign-export-to" name="date_to" value="{{ default_to }}">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label" for="assetsign-export-entity">{{ __('Entité', 'assetsign') }}</label>
+            <select class="form-select" id="assetsign-export-entity" name="entities_id">
+              <option value="">{{ __('Toutes les entités actives', 'assetsign') }}</option>
+              {% for id, name in entities %}
+                <option value="{{ id }}">{{ name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col-md-2 d-flex align-items-end">
+            <label class="form-check mb-2">
+              <input type="checkbox" class="form-check-input" name="sons" value="1" checked>
+              <span class="form-check-label">{{ __('Avec les sous-entités', 'assetsign') }}</span>
+            </label>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">{{ __('Bénéficiaire ou technicien', 'assetsign') }}</label>
+            {% do call('User::dropdown', [{'name': 'users_id', 'right': 'all', 'width': '100%'}]) %}
+            <div class="form-text">{{ __('Pour les effacements : le technicien qui a signé.', 'assetsign') }}</div>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label" for="assetsign-export-type">{{ __('Type de fiche', 'assetsign') }}</label>
+            <select class="form-select" id="assetsign-export-type" name="sheet_type">
+              <option value="">{{ __('Tous les types', 'assetsign') }}</option>
+              {% for id, name in sheet_types %}
+                <option value="{{ id }}">{{ name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label" for="assetsign-export-mode">{{ __('Signature', 'assetsign') }}</label>
+            <select class="form-select" id="assetsign-export-mode" name="mode">
+              <option value="all">{{ __('Signés à l\'écran ou sur papier', 'assetsign') }}</option>
+              <option value="signed">{{ __('Signés à l\'écran', 'assetsign') }}</option>
+              <option value="paper">{{ __('Signés sur papier', 'assetsign') }}</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label" for="assetsign-export-itemtype">{{ __('Type de matériel', 'assetsign') }}</label>
+            <select class="form-select" id="assetsign-export-itemtype" name="itemtype">
+              <option value="">{{ __('Tous les matériels', 'assetsign') }}</option>
+              {% for key, name in itemtypes %}
+                <option value="{{ key }}">{{ name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col-md-8">
+            <label class="form-label" for="assetsign-export-item">{{ __('Matériel (nom, numéro de série ou d\'inventaire)', 'assetsign') }}</label>
+            <input type="text" class="form-control" id="assetsign-export-item" name="item" maxlength="100">
+          </div>
+        </div>
+
+        <p class="form-text mt-3 mb-0">{{ __('Le type de fiche et la signature sur papier ne concernent que les fiches signées ; le matériel, les fiches signées et les effacements. Les autres documents sont alors écartés.', 'assetsign') }}</p>
+        <p class="form-text mb-0">{{ __('Jusqu\'à %1$d documents et %2$d Mo, l\'archive est téléchargée aussitôt. Au-delà, elle est préparée en arrière-plan. Un export contient au plus %3$d documents et %4$d Mo.', 'assetsign')|format(immediate.files, immediate.mb, maximum.files, maximum.mb) }}</p>
+      </div>
+      <div class="card-footer">
+        <button type="submit" name="export" value="1" class="btn btn-primary"><i class="ti ti-download me-1"></i>{{ __('Exporter', 'assetsign') }}</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><h4 class="card-title mb-0"><i class="ti ti-clock me-2"></i>{{ __('Mes archives préparées', 'assetsign') }}</h4></div>
+    {% if archives is empty %}
+      <div class="card-body"><p class="text-muted mb-0">{{ __('Aucune archive en attente. Elles sont gardées %d jour(s).', 'assetsign')|format(days) }}</p></div>
+    {% else %}
+      <div class="table-responsive">
+        <table class="table table-vcenter card-table">
+          <thead><tr><th>{{ __('Demandée le', 'assetsign') }}</th><th>{{ __('Documents', 'assetsign') }}</th><th>{{ __('État', 'assetsign') }}</th><th>{{ __('Supprimée le', 'assetsign') }}</th><th><span class="visually-hidden">{{ __('Actions', 'assetsign') }}</span></th></tr></thead>
+          <tbody>
+            {% for a in archives %}
+              <tr>
+                <td>{{ a.date_creation|formatted_datetime }}</td>
+                <td>
+                  {{ a.nb_items }}
+                  {% if a.nb_missing > 0 %}
+                    <span class="badge bg-warning-subtle text-warning-emphasis ms-1"><i class="ti ti-alert-triangle me-1"></i>{{ __('%d fichier(s) absent(s), signalé(s) dans l\'index', 'assetsign')|format(a.nb_missing) }}</span>
+                  {% endif %}
+                </td>
+                <td>
+                  {% if a.status == 1 %}
+                    <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-circle-check me-1"></i>{{ __('Prête', 'assetsign') }}</span>
+                    <span class="text-muted small">{{ (a.file_size / 1048576)|number_format(1) }} {{ __('Mo', 'assetsign') }}</span>
+                  {% elseif a.status == 2 %}
+                    <span class="badge bg-danger-subtle text-danger-emphasis"><i class="ti ti-alert-circle me-1"></i>{{ __('Échec : supprimez-la et recommencez', 'assetsign') }}</span>
+                  {% else %}
+                    <span class="badge bg-info-subtle text-info-emphasis"><i class="ti ti-hourglass me-1"></i>{{ __('En préparation', 'assetsign') }}</span>
+                  {% endif %}
+                </td>
+                <td>{{ a.date_expiry|formatted_datetime }}</td>
+                <td class="text-end">
+                  <form method="post" action="{{ self_url }}" class="d-inline" data-assetsign-download>
+                    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                    {% if a.status == 1 %}
+                      <button type="submit" name="download" value="{{ a.id }}" class="btn btn-sm btn-primary"><i class="ti ti-download me-1"></i>{{ __('Télécharger', 'assetsign') }}</button>
+                    {% endif %}
+                  </form>
+                  <form method="post" action="{{ self_url }}" class="d-inline">
+                    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" name="delete" value="{{ a.id }}" class="btn btn-sm btn-outline-danger"><i class="ti ti-trash me-1"></i>{{ __('Supprimer', 'assetsign') }}</button>
+                  </form>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endif %}
+    {% if cron_url %}
+      <div class="card-footer"><a class="text-decoration-underline" href="{{ cron_url }}">{{ __('Préparation : Configuration > Actions automatiques (assetsignProofExport)', 'assetsign') }}</a></div>
+    {% endif %}
+  </div>
+</div>
+<script>
+  {# Un téléchargement ne recharge pas la page et GLPI n'accepte un jeton CSRF qu'une fois : sans
+     jeton neuf, le second envoi du même formulaire serait refusé. #}
+  document.querySelectorAll('form[data-assetsign-download]').forEach(function (form) {
+    form.addEventListener('submit', function () {
+      setTimeout(function () {
+        fetch('{{ self_url|e('js') }}', {credentials: 'same-origin'}).then(function (response) {
+          return response.text();
+        }).then(function (html) {
+          var token = new DOMParser().parseFromString(html, 'text/html')
+            .querySelector('#assetsign-proof-export-form input[name="_glpi_csrf_token"]');
+          if (token) {
+            form.querySelector('input[name="_glpi_csrf_token"]').value = token.value;
+          }
+        });
+      }, 500);
+    });
+  });
+</script>

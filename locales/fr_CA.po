@@ -10335,3 +10335,192 @@ msgstr "Action inconnue."
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Points de contrôle de maintenance"
+
+msgid "Export des documents signés"
+msgstr "Export des documents signés"
+
+msgid "Fiches signées (remises, restitutions, dons, ventes, destructions...)"
+msgstr "Fiches signées (remises, restitutions, dons, ventes, destructions...)"
+
+msgid "Attestations de détention"
+msgstr "Attestations de détention"
+
+msgid "Récapitulatifs de départ"
+msgstr "Récapitulatifs de départ"
+
+msgid "Attestations d'effacement"
+msgstr "Attestations d'effacement"
+
+msgid "Aucune fiche signée dans la sélection."
+msgstr "Aucune fiche signée dans la sélection."
+
+msgid "Archive demandée : la télécharger depuis « Export des documents signés »"
+msgstr "Archive demandée : la télécharger depuis « Export des documents signés »"
+
+msgid "Signature à l'écran"
+msgstr "Signature à l'écran"
+
+msgid "Nom saisi au clavier"
+msgstr "Nom saisi au clavier"
+
+msgid "Signature sur place"
+msgstr "Signature sur place"
+
+msgid "Signature sur papier (scan)"
+msgstr "Signature sur papier (scan)"
+
+msgid "Attestation d'effacement"
+msgstr "Attestation d'effacement"
+
+#, php-format
+msgid "Export trop volumineux : %1$d documents et %2$d Mo au plus. Resserrez la période ou les filtres, et faites plusieurs exports."
+msgstr "Export trop volumineux : %1$d documents et %2$d Mo au plus. Resserrez la période ou les filtres, et faites plusieurs exports."
+
+msgid "L'extension PHP zip est absente du serveur."
+msgstr "L'extension PHP zip est absente du serveur."
+
+msgid "Impossible de créer l'archive."
+msgstr "Impossible de créer l'archive."
+
+msgid "Fichier dans l'archive"
+msgstr "Fichier dans l'archive"
+
+msgid "Matériel ou campagne"
+msgstr "Matériel ou campagne"
+
+msgid "Empreinte SHA-256 enregistrée"
+msgstr "Empreinte SHA-256 enregistrée"
+
+msgid "Empreinte SHA-256 du fichier exporté"
+msgstr "Empreinte SHA-256 du fichier exporté"
+
+msgid "Contrôle d'intégrité"
+msgstr "Contrôle d'intégrité"
+
+msgid "Fichier absent ou illisible : non joint à l'archive"
+msgstr "Fichier absent ou illisible : non joint à l'archive"
+
+msgid "Aucune empreinte enregistrée"
+msgstr "Aucune empreinte enregistrée"
+
+msgid "Conforme"
+msgstr "Conforme"
+
+#, php-format
+msgid "Vous avez déjà %d archives en attente ou prêtes : téléchargez-en ou supprimez-en une avant d'en demander une autre."
+msgstr "Vous avez déjà %d archives en attente ou prêtes : téléchargez-en ou supprimez-en une avant d'en demander une autre."
+
+msgid "Vous n'avez plus accès à tous les documents de cette archive. Revenez sur les mêmes entités, ou refaites un export."
+msgstr "Vous n'avez plus accès à tous les documents de cette archive. Revenez sur les mêmes entités, ou refaites un export."
+
+msgid "Prépare les archives de documents signés demandées et supprime les archives expirées"
+msgstr "Prépare les archives de documents signés demandées et supprime les archives expirées"
+
+msgid "Cochez au moins un type de document."
+msgstr "Cochez au moins un type de document."
+
+msgid "Aucun document signé ne correspond à ces filtres."
+msgstr "Aucun document signé ne correspond à ces filtres."
+
+#, php-format
+msgid "%d documents : l'archive est préparée en arrière-plan. Elle apparaîtra ci-dessous, prête à télécharger."
+msgstr "%d documents : l'archive est préparée en arrière-plan. Elle apparaîtra ci-dessous, prête à télécharger."
+
+msgid "Types de document"
+msgstr "Types de document"
+
+msgid "Signés à partir du"
+msgstr "Signés à partir du"
+
+msgid "Jusqu'au"
+msgstr "Jusqu'au"
+
+msgid "Toutes les entités actives"
+msgstr "Toutes les entités actives"
+
+msgid "Avec les sous-entités"
+msgstr "Avec les sous-entités"
+
+msgid "Bénéficiaire ou technicien"
+msgstr "Bénéficiaire ou technicien"
+
+msgid "Pour les effacements : le technicien qui a signé."
+msgstr "Pour les effacements : le technicien qui a signé."
+
+msgid "Type de fiche"
+msgstr "Type de fiche"
+
+msgid "Tous les types"
+msgstr "Tous les types"
+
+msgid "Signés à l'écran ou sur papier"
+msgstr "Signés à l'écran ou sur papier"
+
+msgid "Signés à l'écran"
+msgstr "Signés à l'écran"
+
+msgid "Signés sur papier"
+msgstr "Signés sur papier"
+
+msgid "Tous les matériels"
+msgstr "Tous les matériels"
+
+msgid "Matériel (nom, numéro de série ou d'inventaire)"
+msgstr "Matériel (nom, numéro de série ou d'inventaire)"
+
+msgid "Le type de fiche et la signature sur papier ne concernent que les fiches signées ; le matériel, les fiches signées et les effacements. Les autres documents sont alors écartés."
+msgstr "Le type de fiche et la signature sur papier ne concernent que les fiches signées ; le matériel, les fiches signées et les effacements. Les autres documents sont alors écartés."
+
+#, php-format
+msgid "Jusqu'à %1$d documents et %2$d Mo, l'archive est téléchargée aussitôt. Au-delà, elle est préparée en arrière-plan. Un export contient au plus %3$d documents et %4$d Mo."
+msgstr "Jusqu'à %1$d documents et %2$d Mo, l'archive est téléchargée aussitôt. Au-delà, elle est préparée en arrière-plan. Un export contient au plus %3$d documents et %4$d Mo."
+
+msgid "Exporter"
+msgstr "Exporter"
+
+msgid "Mes archives préparées"
+msgstr "Mes archives préparées"
+
+#, php-format
+msgid "Aucune archive en attente. Elles sont gardées %d jour(s)."
+msgstr "Aucune archive en attente. Elles sont gardées %d jour(s)."
+
+msgid "Demandée le"
+msgstr "Demandée le"
+
+msgid "Supprimée le"
+msgstr "Supprimée le"
+
+#, php-format
+msgid "%d fichier(s) absent(s), signalé(s) dans l'index"
+msgstr "%d fichier(s) absent(s), signalé(s) dans l'index"
+
+msgid "Prête"
+msgstr "Prête"
+
+msgid "Échec : supprimez-la et recommencez"
+msgstr "Échec : supprimez-la et recommencez"
+
+msgid "En préparation"
+msgstr "En préparation"
+
+msgid "Préparation : Configuration > Actions automatiques (assetsignProofExport)"
+msgstr "Préparation : Configuration > Actions automatiques (assetsignProofExport)"
+
+msgid "Supprimer les archives préparées après (jours)"
+msgstr "Supprimer les archives préparées après (jours)"
+
+msgid "Délai compté depuis la demande. Ce réglage vaut pour toutes les entités."
+msgstr "Délai compté depuis la demande. Ce réglage vaut pour toutes les entités."
+
+msgid "Remettre d'un coup les documents signés d'une période (fiches, attestations, chartes, départs, effacements) dans une archive ZIP, avec un index des preuves de chacun."
+msgstr "Remettre d'un coup les documents signés d'une période (fiches, attestations, chartes, départs, effacements) dans une archive ZIP, avec un index des preuves de chacun."
+
+msgid "Choisissez la période et les types de document, puis exportez. Les PDF signés sont copiés tels quels et l'index indique pour chacun son empreinte et le résultat du contrôle d'intégrité. Conservez l'archive comme un document confidentiel : elle contient des données personnelles."
+msgstr "Choisissez la période et les types de document, puis exportez. Les PDF signés sont copiés tels quels et l'index indique pour chacun son empreinte et le résultat du contrôle d'intégrité. Conservez l'archive comme un document confidentiel : elle contient des données personnelles."
+
+msgid "Exporter les fiches signées (ZIP)"
+msgstr "Exporter les fiches signées (ZIP)"
+
+msgid "Préparer une archive ZIP des fiches signées sélectionnées, avec l'index des preuves ? Les fiches non signées sont ignorées."
+msgstr "Préparer une archive ZIP des fiches signées sélectionnées, avec l'index des preuves ? Les fiches non signées sont ignorées."

@@ -10288,3 +10288,192 @@ msgstr ""
 
 msgid "Action inconnue."
 msgstr "Nieznana akcja."
+
+msgid "Export des documents signés"
+msgstr "Eksport podpisanych dokumentów"
+
+msgid "Fiches signées (remises, restitutions, dons, ventes, destructions...)"
+msgstr "Podpisane protokoły (przekazania, zwroty, darowizny, sprzedaże, zniszczenia...)"
+
+msgid "Attestations de détention"
+msgstr "Potwierdzenia posiadania"
+
+msgid "Récapitulatifs de départ"
+msgstr "Zestawienia odejść"
+
+msgid "Attestations d'effacement"
+msgstr "Poświadczenia usunięcia danych"
+
+msgid "Aucune fiche signée dans la sélection."
+msgstr "W zaznaczeniu nie ma podpisanego protokołu."
+
+msgid "Archive demandée : la télécharger depuis « Export des documents signés »"
+msgstr "Zamówiono archiwum: pobierz je w „Eksport podpisanych dokumentów”"
+
+msgid "Signature à l'écran"
+msgstr "Podpis na ekranie"
+
+msgid "Nom saisi au clavier"
+msgstr "Imię i nazwisko wpisane z klawiatury"
+
+msgid "Signature sur place"
+msgstr "Podpis na miejscu"
+
+msgid "Signature sur papier (scan)"
+msgstr "Podpis na papierze (skan)"
+
+msgid "Attestation d'effacement"
+msgstr "Poświadczenie usunięcia danych"
+
+#, php-format
+msgid "Export trop volumineux : %1$d documents et %2$d Mo au plus. Resserrez la période ou les filtres, et faites plusieurs exports."
+msgstr "Zbyt duży eksport: maksymalnie %1$d dokumentów i %2$d MB. Zawęź okres lub filtry i wykonaj kilka eksportów."
+
+msgid "L'extension PHP zip est absente du serveur."
+msgstr "Na serwerze brakuje rozszerzenia PHP zip."
+
+msgid "Impossible de créer l'archive."
+msgstr "Nie można utworzyć archiwum."
+
+msgid "Fichier dans l'archive"
+msgstr "Plik w archiwum"
+
+msgid "Matériel ou campagne"
+msgstr "Sprzęt lub kampania"
+
+msgid "Empreinte SHA-256 enregistrée"
+msgstr "Zapisany skrót SHA-256"
+
+msgid "Empreinte SHA-256 du fichier exporté"
+msgstr "Skrót SHA-256 wyeksportowanego pliku"
+
+msgid "Contrôle d'intégrité"
+msgstr "Kontrola integralności"
+
+msgid "Fichier absent ou illisible : non joint à l'archive"
+msgstr "Brak pliku lub plik nieczytelny: niedołączony do archiwum"
+
+msgid "Aucune empreinte enregistrée"
+msgstr "Brak zapisanego skrótu"
+
+msgid "Conforme"
+msgstr "Zgodny"
+
+#, php-format
+msgid "Vous avez déjà %d archives en attente ou prêtes : téléchargez-en ou supprimez-en une avant d'en demander une autre."
+msgstr "Masz już %d archiwów oczekujących lub gotowych: pobierz lub usuń jedno, zanim zamówisz kolejne."
+
+msgid "Vous n'avez plus accès à tous les documents de cette archive. Revenez sur les mêmes entités, ou refaites un export."
+msgstr "Nie masz już dostępu do wszystkich dokumentów w tym archiwum. Wróć do tych samych jednostek lub wykonaj nowy eksport."
+
+msgid "Prépare les archives de documents signés demandées et supprime les archives expirées"
+msgstr "Przygotowuje zamówione archiwa podpisanych dokumentów i usuwa wygasłe archiwa"
+
+msgid "Cochez au moins un type de document."
+msgstr "Zaznacz co najmniej jeden typ dokumentu."
+
+msgid "Aucun document signé ne correspond à ces filtres."
+msgstr "Żaden podpisany dokument nie pasuje do tych filtrów."
+
+#, php-format
+msgid "%d documents : l'archive est préparée en arrière-plan. Elle apparaîtra ci-dessous, prête à télécharger."
+msgstr "Dokumentów: %d. Archiwum jest przygotowywane w tle. Pojawi się poniżej, gotowe do pobrania."
+
+msgid "Types de document"
+msgstr "Typy dokumentów"
+
+msgid "Signés à partir du"
+msgstr "Podpisane od"
+
+msgid "Jusqu'au"
+msgstr "Do"
+
+msgid "Toutes les entités actives"
+msgstr "Wszystkie aktywne jednostki"
+
+msgid "Avec les sous-entités"
+msgstr "Z jednostkami podrzędnymi"
+
+msgid "Bénéficiaire ou technicien"
+msgstr "Odbiorca lub technik"
+
+msgid "Pour les effacements : le technicien qui a signé."
+msgstr "Dla usunięć danych: technik, który podpisał."
+
+msgid "Type de fiche"
+msgstr "Typ protokołu"
+
+msgid "Tous les types"
+msgstr "Wszystkie typy"
+
+msgid "Signés à l'écran ou sur papier"
+msgstr "Podpisane na ekranie lub na papierze"
+
+msgid "Signés à l'écran"
+msgstr "Podpisane na ekranie"
+
+msgid "Signés sur papier"
+msgstr "Podpisane na papierze"
+
+msgid "Tous les matériels"
+msgstr "Cały sprzęt"
+
+msgid "Matériel (nom, numéro de série ou d'inventaire)"
+msgstr "Sprzęt (nazwa, numer seryjny lub inwentarzowy)"
+
+msgid "Le type de fiche et la signature sur papier ne concernent que les fiches signées ; le matériel, les fiches signées et les effacements. Les autres documents sont alors écartés."
+msgstr "Typ protokołu i podpis na papierze dotyczą tylko podpisanych protokołów; sprzęt - podpisanych protokołów i usunięć danych. Pozostałe dokumenty są wtedy pomijane."
+
+#, php-format
+msgid "Jusqu'à %1$d documents et %2$d Mo, l'archive est téléchargée aussitôt. Au-delà, elle est préparée en arrière-plan. Un export contient au plus %3$d documents et %4$d Mo."
+msgstr "Do %1$d dokumentów i %2$d MB archiwum jest pobierane od razu. Powyżej jest przygotowywane w tle. Jeden eksport zawiera najwyżej %3$d dokumentów i %4$d MB."
+
+msgid "Exporter"
+msgstr "Eksportuj"
+
+msgid "Mes archives préparées"
+msgstr "Moje przygotowane archiwa"
+
+#, php-format
+msgid "Aucune archive en attente. Elles sont gardées %d jour(s)."
+msgstr "Brak oczekujących archiwów. Są przechowywane przez %d dni."
+
+msgid "Demandée le"
+msgstr "Zamówione"
+
+msgid "Supprimée le"
+msgstr "Usunięcie"
+
+#, php-format
+msgid "%d fichier(s) absent(s), signalé(s) dans l'index"
+msgstr "Brakujące pliki: %d, odnotowane w indeksie"
+
+msgid "Prête"
+msgstr "Gotowe"
+
+msgid "Échec : supprimez-la et recommencez"
+msgstr "Niepowodzenie: usuń i zacznij od nowa"
+
+msgid "En préparation"
+msgstr "W przygotowaniu"
+
+msgid "Préparation : Configuration > Actions automatiques (assetsignProofExport)"
+msgstr "Przygotowanie: Konfiguracja > Automatyczne akcje (assetsignProofExport)"
+
+msgid "Supprimer les archives préparées après (jours)"
+msgstr "Usuwaj przygotowane archiwa po (dniach)"
+
+msgid "Délai compté depuis la demande. Ce réglage vaut pour toutes les entités."
+msgstr "Liczone od zamówienia. Ustawienie obowiązuje dla wszystkich jednostek."
+
+msgid "Remettre d'un coup les documents signés d'une période (fiches, attestations, chartes, départs, effacements) dans une archive ZIP, avec un index des preuves de chacun."
+msgstr "Przekaż naraz podpisane dokumenty z wybranego okresu (protokoły, potwierdzenia, regulaminy, odejścia, usunięcia danych) w archiwum ZIP z indeksem dowodów każdego z nich."
+
+msgid "Choisissez la période et les types de document, puis exportez. Les PDF signés sont copiés tels quels et l'index indique pour chacun son empreinte et le résultat du contrôle d'intégrité. Conservez l'archive comme un document confidentiel : elle contient des données personnelles."
+msgstr "Wybierz okres i typy dokumentów, a następnie wyeksportuj. Podpisane pliki PDF są kopiowane bez zmian, a indeks podaje dla każdego skrót i wynik kontroli integralności. Przechowuj archiwum jako dokument poufny: zawiera dane osobowe."
+
+msgid "Exporter les fiches signées (ZIP)"
+msgstr "Eksportuj podpisane protokoły (ZIP)"
+
+msgid "Préparer une archive ZIP des fiches signées sélectionnées, avec l'index des preuves ? Les fiches non signées sont ignorées."
+msgstr "Przygotować archiwum ZIP zaznaczonych podpisanych protokołów wraz z indeksem dowodów? Niepodpisane protokoły są pomijane."
