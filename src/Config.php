@@ -118,6 +118,10 @@ class Config extends Compat\Base\ConfigBase
         'managed_itemtypes'                   => '["Computer","Monitor","Peripheral","Phone"]',
         'handover_states'                     => '[]',
         'stock_states'                        => '[]',
+        // Issue #554 : quantites du parc : États « en réparation », destinataires de l'alerte de stock bas.
+        'stock_repair_states'                 => '[]',
+        'stock_alert_users'                   => '[]',
+        'stock_alert_groups'                  => '[]',
         'return_returned_state'               => 0,
         'return_damaged_state'                => 0,
         'return_missing_ticket'               => 1,
@@ -415,6 +419,8 @@ class Config extends Compat\Base\ConfigBase
            'all_states'      => self::getAllStates(),
            'handover_states' => $config->getHandoverStates(),
            'stock_states'    => $config->getStockStates(),
+           // Issue #554 : quantités et alerte de stock bas.
+           'stock_settings'  => StockThreshold::formData($entities_id, $config),
            'return_states'   => $config->getReturnStates(),
            'donation_states' => $config->getDonationStates(),
            'vente_states'    => $config->getVenteStates(),
@@ -850,6 +856,7 @@ class Config extends Compat\Base\ConfigBase
    public static function upsertForEntity(int $entities_id, array $input): void {
        $data = self::checkReportTicketEntity($entities_id, self::buildRow($input));
        $data = self::checkRetentionPdfDeletion($entities_id, $data, $input);
+       $data = StockThreshold::checkRecipients($entities_id, $data);
 
        // Issue #231 : adresse du webhook chiffree ; un champ vide conserve l'adresse enregistree.
        $chatUrl = trim((string) ($input['chat_webhook_url'] ?? ''));
@@ -1140,6 +1147,14 @@ class Config extends Compat\Base\ConfigBase
               static fn (int $id): bool => $id > 0
           ))));
        }
+       // Issue #554 : quantités et stock bas. Absents de l'appel, les réglages ne changent pas (le
+       // formulaire envoie toujours la liste, au moins vide). Destinataires contrôlés par
+       // upsertForEntity().
+       foreach (['stock_repair_states', 'stock_alert_users', 'stock_alert_groups'] as $listField) {
+          if (array_key_exists($listField, $input)) {
+             $data[$listField] = StockThreshold::encodeIds($input[$listField]);
+          }
+       }
        if (array_key_exists('currency_before', $input)) {
           $data['currency_before'] = (int) $input['currency_before'] === 1 ? 1 : 0;
        }
@@ -1281,6 +1296,11 @@ class Config extends Compat\Base\ConfigBase
    public function getStockStates(): array {
        $decoded = json_decode($this->fields['stock_states'] ?? '', true);
        return is_array($decoded) ? array_map('intval', $decoded) : [];
+   }
+
+    /** Issue #554 : États GLPI d'un matériel en réparation, compté à part dans les quantités. */
+   public function getRepairStates(): array {
+       return StockThreshold::decodeIds($this->fields['stock_repair_states'] ?? '');
    }
 
    public function getHandoverStates(): array {
@@ -1461,6 +1481,9 @@ class Config extends Compat\Base\ConfigBase
                 `managed_itemtypes` text,
                 `handover_states` text,
                 `stock_states` text,
+                `stock_repair_states` text,
+                `stock_alert_users` text,
+                `stock_alert_groups` text,
                 `return_returned_state` int unsigned NOT NULL DEFAULT 0,
                 `return_damaged_state` int unsigned NOT NULL DEFAULT 0,
                 `return_missing_ticket` tinyint NOT NULL DEFAULT 1,
@@ -1966,6 +1989,13 @@ class Config extends Compat\Base\ConfigBase
              $migration->addField($table, 'sheet_retention_mode', 'bool', ['value' => 0]);
              $migration->addField($table, 'sheet_retention_years', 'integer', ['value' => 5]);
              $migration->addField($table, 'sheet_retention_delete_pdf', 'bool', ['value' => 0]);
+             $migration->migrationOneTable($table);
+         }
+         // Issue #554 : quantites du parc et alerte de stock bas.
+         if (!$DB->fieldExists($table, 'stock_repair_states')) {
+             $migration->addField($table, 'stock_repair_states', 'text', []);
+             $migration->addField($table, 'stock_alert_users', 'text', []);
+             $migration->addField($table, 'stock_alert_groups', 'text', []);
              $migration->migrationOneTable($table);
          }
          // Issue #449 : types des colonnes ajoutees par les migrations alignes sur l'installation neuve.

@@ -51,12 +51,14 @@ use GlpiPlugin\Assetsign\Movement;
 use GlpiPlugin\Assetsign\NotificationTargetAssetsign;
 use GlpiPlugin\Assetsign\NotificationTargetAttestation;
 use GlpiPlugin\Assetsign\NotificationTargetDeparture;
+use GlpiPlugin\Assetsign\NotificationTargetStockThreshold;
 use GlpiPlugin\Assetsign\PassportEvent;
 use GlpiPlugin\Assetsign\PendingSignatures;
 use GlpiPlugin\Assetsign\Profile;
 use GlpiPlugin\Assetsign\Reminder;
 use GlpiPlugin\Assetsign\ResidualValue;
 use GlpiPlugin\Assetsign\Signature;
+use GlpiPlugin\Assetsign\StockThreshold;
 use GlpiPlugin\Assetsign\Template;
 use GlpiPlugin\Assetsign\Token;
 use GlpiPlugin\Assetsign\VenteDetails;
@@ -285,6 +287,42 @@ function plugin_assetsign_dashboard_cards(?array $cards = null): array {
             'group'      => $group,
             'label'      => __('Matériels à récupérer', 'assetsign'),
             'provider'   => CardProvider::class . '::recoveryItems',
+            'filters'    => [],
+        ],
+        // Issue #554 : quantités du parc (détail sur front/stock.php).
+        'assetsign_stock_available' => [
+            'widgettype' => ['bigNumber'],
+            'group'      => $group,
+            'label'      => __('Matériels en stock', 'assetsign'),
+            'provider'   => CardProvider::class . '::stockAvailable',
+            'filters'    => [],
+        ],
+        'assetsign_stock_assigned' => [
+            'widgettype' => ['bigNumber'],
+            'group'      => $group,
+            'label'      => __('Matériels attribués', 'assetsign'),
+            'provider'   => CardProvider::class . '::stockAssigned',
+            'filters'    => [],
+        ],
+        'assetsign_stock_loaned' => [
+            'widgettype' => ['bigNumber'],
+            'group'      => $group,
+            'label'      => __('Matériels en prêt', 'assetsign'),
+            'provider'   => CardProvider::class . '::stockLoaned',
+            'filters'    => [],
+        ],
+        'assetsign_stock_overdue' => [
+            'widgettype' => ['bigNumber'],
+            'group'      => $group,
+            'label'      => __('Matériels en prêt, retour en retard', 'assetsign'),
+            'provider'   => CardProvider::class . '::stockOverdue',
+            'filters'    => [],
+        ],
+        'assetsign_stock_low' => [
+            'widgettype' => ['bigNumber'],
+            'group'      => $group,
+            'label'      => __('Types de matériel en stock bas', 'assetsign'),
+            'provider'   => CardProvider::class . '::stockLow',
             'filters'    => [],
         ],
     ];
@@ -517,6 +555,8 @@ function plugin_assetsign_install(): bool {
     Reminder::install($migration);
     // Issue #555 : archives de documents signes preparees en arriere-plan.
     \GlpiPlugin\Assetsign\ProofExport::install($migration);
+    // Issue #554 : seuils de stock bas par type de materiel.
+    StockThreshold::install($migration);
     Profile::install($migration);
 
     $migration->executeMigration();
@@ -524,6 +564,7 @@ function plugin_assetsign_install(): bool {
     NotificationTargetAssetsign::install();
     NotificationTargetDeparture::install();
     NotificationTargetAttestation::install();
+    NotificationTargetStockThreshold::install();
 
     plugin_assetsign_register_crontasks();
 
@@ -668,6 +709,16 @@ function plugin_assetsign_register_crontasks(): void {
             'mode'    => CronTask::MODE_EXTERNAL,
         ]
     );
+    // Issue #554 : alerte de stock bas (sans effet tant qu'aucun seuil n'est regle).
+    CronTask::register(
+        StockThreshold::class,
+        'assetsignStockAlerts',
+        DAY_TIMESTAMP,
+        [
+            'comment' => 'Previent quand le stock d\'un type de materiel atteint son seuil bas (une seule fois par baisse)',
+            'mode'    => CronTask::MODE_EXTERNAL,
+        ]
+    );
     CronTask::register(
         PassportEvent::class,
         'passportAnonymize',
@@ -759,6 +810,7 @@ function plugin_assetsign_uninstall(): bool {
     NotificationTargetAssetsign::uninstall();
     NotificationTargetDeparture::uninstall();
     NotificationTargetAttestation::uninstall();
+    NotificationTargetStockThreshold::uninstall();
 
     // Retire toutes les taches planifiees enregistrees par ce plugin
     CronTask::Unregister('assetsign');

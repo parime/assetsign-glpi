@@ -1,0 +1,68 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #554 : matériels comptés dans un nombre de la page « Quantités et stock ». #}
+<div class="container-xl my-3" id="assetsign-stock-items">
+  <div class="card">
+    <div class="card-header d-flex flex-wrap align-items-center gap-2">
+      <h3 class="card-title mb-0"><i class="ti ti-list me-2"></i>{{ items.title }} ({{ items.count }})</h3>
+      <a class="btn btn-sm btn-outline-secondary ms-auto" href="{{ back_url }}"><i class="ti ti-arrow-left me-1"></i>{{ __('Retour aux quantités', 'assetsign') }}</a>
+    </div>
+    {% if items.rows is empty %}
+      <div class="card-body"><div class="empty"><p class="empty-title">{{ __('Aucun matériel.', 'assetsign') }}</p></div></div>
+    {% else %}
+      <div class="table-responsive">
+        <table class="table table-vcenter card-table">
+          <thead>
+            <tr>
+              <th>{{ __('Matériel', 'assetsign') }}</th>
+              <th>{{ __('N° de série', 'assetsign') }}</th>
+              <th>{{ __('Statut', 'assetsign') }}</th>
+              <th>{{ __('Utilisateur', 'assetsign') }}</th>
+              <th>{{ __('Lieu', 'assetsign') }}</th>
+              <th>{{ __('Entité', 'assetsign') }}</th>
+              <th>{{ __('Retour de prêt prévu', 'assetsign') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in items.rows %}
+              <tr>
+                <td>{% if item.url %}<a href="{{ item.url }}">{{ item.name }}</a>{% else %}{{ item.name }}{% endif %}</td>
+                <td>{{ item.serial }}</td>
+                <td>{{ item.state }}</td>
+                <td>{{ item.user }}</td>
+                <td>{{ item.location }}</td>
+                <td>{{ item.entity }}</td>
+                <td>
+                  {% if item.until %}
+                    <span class="badge {{ item.overdue ? 'bg-danger-subtle text-danger-emphasis' : 'bg-warning-subtle text-warning-emphasis' }}">{{ item.until|formatted_date }}</span>
+                    {% if item.loan_url %}<a class="ms-1" href="{{ item.loan_url }}">{{ __('Fiche', 'assetsign') }}</a>{% endif %}
+                  {% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% if items.count > limit %}
+        <div class="card-footer">
+          {% include 'components/pager.html.twig' with {
+            'start': start, 'count': items.count, 'limit': limit, 'href': self_url,
+            'additional_params': items.params|url_encode, 'no_limit_display': true
+          } %}
+        </div>
+      {% endif %}
+    {% endif %}
+  </div>
+</div>
