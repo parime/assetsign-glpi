@@ -43,7 +43,7 @@ jobs:
   # lourds ne tournent pas ; un job à matrice exigé sous son nom développé passe en vert sans rien
   # lancer. Push, nuit, lancement manuel, publication, tout autre fichier : tout tourne.
   changes:
-    uses: parime/glpi-plugin-security/.github/workflows/changes.yml@v1.18.1
+    uses: parime/glpi-plugin-security/.github/workflows/changes.yml@v1.19.0
 
   # CI officielle GLPI (glpi-project/plugin-ci-workflows, meme mecanisme que le plugin jumeau
   # Configuration-glpi-auto) : installation et suite de tests du plugin sur la derniere GLPI 11.0.x,
@@ -77,8 +77,8 @@ jobs:
     if: ${{ !cancelled() && needs.changes.outputs.heavy != 'false' }}
     runs-on: ubuntu-latest
     steps:
-      # Images tirées avant usage, avec miroir et relances (glpi-plugin-security v1.18.1).
-      - uses: parime/glpi-plugin-security/.github/actions/docker-pull@430103e960a730fc9789a14b657152947f2ce027 # v1.18.1
+      # Images tirées avant usage, avec miroir et relances (glpi-plugin-security v1.19.0).
+      - uses: parime/glpi-plugin-security/.github/actions/docker-pull@04824344f1f02ea3a7b3dad25d94a617818acad6 # v1.19.0
         with:
           images: mariadb:11 ${{ env.GLPI_IMAGE }}
 
@@ -434,8 +434,8 @@ jobs:
     env:
       GLPI12_IMAGE: glpi/glpi:12.0.1
     steps:
-      # Images tirées avant usage, avec miroir et relances (glpi-plugin-security v1.18.1).
-      - uses: parime/glpi-plugin-security/.github/actions/docker-pull@430103e960a730fc9789a14b657152947f2ce027 # v1.18.1
+      # Images tirées avant usage, avec miroir et relances (glpi-plugin-security v1.19.0).
+      - uses: parime/glpi-plugin-security/.github/actions/docker-pull@04824344f1f02ea3a7b3dad25d94a617818acad6 # v1.19.0
         with:
           images: mariadb:11 ${{ env.GLPI12_IMAGE }}
 
@@ -564,8 +564,8 @@ jobs:
     # chaque propriete redeclaree a sa propre valeur sans toucher au coeur.
     runs-on: ubuntu-latest
     steps:
-      # Images tirées avant usage, avec miroir et relances (glpi-plugin-security v1.18.1).
-      - uses: parime/glpi-plugin-security/.github/actions/docker-pull@430103e960a730fc9789a14b657152947f2ce027 # v1.18.1
+      # Images tirées avant usage, avec miroir et relances (glpi-plugin-security v1.19.0).
+      - uses: parime/glpi-plugin-security/.github/actions/docker-pull@04824344f1f02ea3a7b3dad25d94a617818acad6 # v1.19.0
         with:
           images: glpi/glpi:11.0.12 glpi/glpi:12.0.1 php:8.2-cli php:8.3-cli php:8.4-cli php:8.5-cli
 
@@ -745,7 +745,7 @@ jobs:
     needs: test
     if: ${{ !cancelled() }}
     # Meme version que security.yml.
-    uses: parime/glpi-plugin-security/.github/workflows/sonar.yml@v1.18.1
+    uses: parime/glpi-plugin-security/.github/workflows/sonar.yml@v1.19.0
     secrets:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
     with:
