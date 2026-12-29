@@ -24,6 +24,7 @@ use GlpiPlugin\Assetsign\AssetsignItem;
 use GlpiPlugin\Assetsign\Config;
 use GlpiPlugin\Assetsign\Dashboard\CardProvider;
 use GlpiPlugin\Assetsign\Loan;
+use GlpiPlugin\Assetsign\NotificationTargetStockThreshold;
 use GlpiPlugin\Assetsign\Profile;
 use GlpiPlugin\Assetsign\StockCount;
 use GlpiPlugin\Assetsign\StockOverview;
@@ -399,6 +400,7 @@ final class StockTest extends AssetsignTestCase
       $DB->insert('glpi_profiles_users', ['users_id' => $this->usersId, 'profiles_id' => 4, 'entities_id' => $this->entityId, 'is_recursive' => 1]);
       $DB->update(Config::getTable(), ['stock_alert_users' => json_encode([$this->usersId])], ['entities_id' => $this->entityId]);
       $mouse = $this->mouse(['states_id' => $this->stockState]);
+      StockThreshold::sendAlerts(); // seuils déjà présents dans la base de test
       StockThreshold::saveForEntity($this->entityId, $this->form([[$this->typesId, '1']]));
       // La tâche planifiée n'a pas de session : rien ne doit dépendre des entités actives.
       $session = $_SESSION;
@@ -464,5 +466,154 @@ final class StockTest extends AssetsignTestCase
       $this->assertStringContainsString('PHPUnit Souris', $ticket['name']);
       $this->assertSame($this->entityId, $ticket['entities_id']);
       $this->assertSame($before, countElementsInTable('glpi_tickets'));
+   }
+
+   // ------------------------------------------------------------- Réglages, notification, tâche
+
+   public function testNewRecipientsRearmTheAlertOfTheEntityAndOfItsInheritingChildren(): void {
+      global $DB;
+      $child = $this->createTestEntity($this->entityId, 'PHPUnit Stock heritiere');
+      $group = (int) (new \Group())->add(['name' => 'PHPUnit Stock groupe', 'entities_id' => $this->entityId, 'is_recursive' => 1]);
+      foreach ([$this->entityId, $child] as $entity) {
+         $DB->insert(StockThreshold::getTable(), [
+            'entities_id' => $entity, 'itemtype' => 'Peripheral', 'types_id' => $this->typesId, 'threshold' => 1, 'date_alert' => date('Y-m-d H:i:s'),
+         ]);
+      }
+      $alerts = fn (): int => countElementsInTable(StockThreshold::getTable(), [
+         'entities_id' => [$this->entityId, $child], ['NOT' => ['date_alert' => null]],
+      ]);
+
+      $same = StockThreshold::checkRecipients($this->entityId, ['stock_alert_groups' => '[]']);
+      $this->assertSame(['[]', 2], [$same['stock_alert_groups'], $alerts()], 'rien de changé : rien à renvoyer');
+
+      $data = StockThreshold::checkRecipients($this->entityId, ['stock_alert_groups' => json_encode([$group, 999999999])]);
+      $this->assertSame([json_encode([$group]), 0], [$data['stock_alert_groups'], $alerts()]);
+      unset($_SESSION['MESSAGE_AFTER_REDIRECT']);
+   }
+
+   public function testTheSettingsTabListsTheSavedThresholdsAndTheKnownTypes(): void {
+      StockThreshold::saveForEntity($this->entityId, $this->form([[$this->typesId, '7']]));
+
+      $data = StockThreshold::formData($this->entityId, Config::getForEntity($this->entityId));
+
+      $this->assertSame([['choice' => 'Peripheral:' . $this->typesId, 'threshold' => 7]], $data['thresholds']);
+      $this->assertSame([$this->repairState], $data['repair_states']);
+      $this->assertStringContainsString('stock_alert_users', $data['users_dropdown']);
+      $this->assertStringContainsString('stock_alert_groups', $data['groups_dropdown']);
+      $choices = array_column($data['choices'], 'choices', 'itemtype')['Peripheral'];
+      $this->assertStringContainsString('PHPUnit Souris', $choices['Peripheral:' . $this->typesId]);
+      $this->assertArrayHasKey('Peripheral:0', $choices);
+   }
+
+   public function testLabelsOfAThreshold(): void {
+      $this->assertSame(Peripheral::getTypeName(2), StockThreshold::label('Peripheral', 0));
+      $this->assertStringContainsString(Peripheral::getTypeName(1), StockThreshold::label('Peripheral', $this->typesId));
+      $this->assertSame('Inconnu', StockThreshold::label('Inconnu', 3));
+      $this->assertNotSame('', StockThreshold::getTypeName(1));
+      $this->assertNotSame('', StockThreshold::getIcon());
+   }
+
+   public function testAThresholdOnADeletedTypeOrAnUnmanagedItemtypeIsIgnored(): void {
+      global $DB;
+      foreach ([['Peripheral', 999999999], ['User', 0]] as [$itemtype, $type]) {
+         $DB->insert(StockThreshold::getTable(), [
+            'entities_id' => $this->entityId, 'itemtype' => $itemtype, 'types_id' => $type, 'threshold' => 5,
+         ]);
+      }
+      $this->assertSame([], StockThreshold::situation(true));
+      $this->activate([]);
+      $this->assertSame([], StockThreshold::situation(true));
+   }
+
+   public function testTheScheduledTaskReportsTheNumberOfTypes(): void {
+      global $CFG_GLPI;
+      $CFG_GLPI['use_notifications'] = 1;
+      $CFG_GLPI['notifications_mailing'] = 1;
+      StockThreshold::sendAlerts();
+      StockThreshold::saveForEntity($this->entityId, $this->form([[$this->typesId, '1'], [0, '0']]));
+
+      $task = new \CronTask();
+      $this->assertTrue($task->getFromDBbyName(StockThreshold::class, 'assetsignStockAlerts'), 'tâche planifiée enregistrée');
+      $this->assertSame(1, StockThreshold::cronAssetsignStockAlerts($task));
+      $this->assertSame(0, StockThreshold::cronAssetsignStockAlerts($task));
+      $this->assertArrayHasKey('description', StockThreshold::cronInfo('assetsignStockAlerts'));
+      $this->assertSame([], StockThreshold::cronInfo('autre'));
+   }
+
+   public function testGroupMembersReceiveTheAlertOnlyWithAccessToTheEntity(): void {
+      global $DB;
+      $group = (int) (new \Group())->add(['name' => 'PHPUnit Stock alertes', 'entities_id' => $this->entityId, 'is_recursive' => 1]);
+      $emails = [];
+      foreach (['Membre' => true, 'Exterieur' => false] as $name => $access) {
+         $user = $this->createTestUser('Stock', $name);
+         $DB->delete('glpi_profiles_users', ['users_id' => $user]);
+         if ($access) {
+            $DB->insert('glpi_profiles_users', ['users_id' => $user, 'profiles_id' => 4, 'entities_id' => $this->entityId, 'is_recursive' => 0]);
+         }
+         $emails[$name] = 'stock' . random_int(1, mt_getrandmax()) . '@example.com';
+         $DB->insert('glpi_useremails', ['users_id' => $user, 'email' => $emails[$name], 'is_default' => 1, 'is_dynamic' => 0]);
+         $DB->insert('glpi_groups_users', ['users_id' => $user, 'groups_id' => $group]);
+      }
+      $DB->update(Config::getTable(), ['stock_alert_groups' => json_encode([$group])], ['entities_id' => $this->entityId]);
+      StockThreshold::saveForEntity($this->entityId, $this->form([[$this->typesId, '1']]));
+
+      $target = $this->target();
+      $target->addSpecificTargets(['type' => 1, 'items_id' => 1], []);
+      $this->assertSame([], $target->getTargets(), 'autre destinataire de GLPI : non traité ici');
+      $target->addSpecificTargets(['type' => 1, 'items_id' => NotificationTargetStockThreshold::TARGET_RECIPIENTS], []);
+      $this->assertSame([$emails['Membre']], array_values(array_column($target->getTargets(), 'email')));
+   }
+
+   private function target(): NotificationTargetStockThreshold {
+      $threshold = new StockThreshold();
+      $threshold->getFromDB((int) $this->thresholds()[$this->typesId]['id']);
+
+      $target = new NotificationTargetStockThreshold($this->entityId, NotificationTargetStockThreshold::EVENT_LOW, $threshold);
+      $target->setMode(\Notification_NotificationTemplate::MODE_MAIL);
+      $target->setEvent(\NotificationEventMailing::class);
+
+      return $target;
+   }
+
+   public function testTheNotificationOffersItsRecipientsAndTags(): void {
+      StockThreshold::saveForEntity($this->entityId, $this->form([[$this->typesId, '1']]));
+      $target = $this->target();
+      $this->assertArrayHasKey(NotificationTargetStockThreshold::EVENT_LOW, $target->getEvents());
+      $target->addAdditionalTargets();
+      $this->assertStringContainsString('_' . NotificationTargetStockThreshold::TARGET_RECIPIENTS, implode(' ', array_keys($target->notification_targets)));
+
+      $target->addDataForTemplate(NotificationTargetStockThreshold::EVENT_LOW, ['stock_rows' => StockThreshold::situation(true)]);
+
+      $this->assertSame('1', $target->data['##stock.count##']);
+      $this->assertSame(['0', '1'], [$target->data['lows'][0]['##low.quantity##'], $target->data['lows'][0]['##low.threshold##']]);
+   }
+
+   public function testUninstallRemovesTheNotificationAndInstallCreatesItOnce(): void {
+      $count = static fn (): array => array_map(
+         static fn (string $table): int => countElementsInTable($table, ['itemtype' => StockThreshold::class]),
+         ['glpi_notifications', 'glpi_notificationtemplates']
+      );
+      $this->assertSame([1, 1], $count());
+      NotificationTargetStockThreshold::uninstall();
+      $this->assertSame([0, 0], $count());
+      NotificationTargetStockThreshold::uninstall();
+      NotificationTargetStockThreshold::install();
+      NotificationTargetStockThreshold::install();
+      $this->assertSame([1, 1], $count());
+   }
+
+   public function testTheMenuEntryAndTheFiltersOnlyAcceptKnownValues(): void {
+      $this->assertSame(StockOverview::PAGE, StockOverview::getMenuContent()['page']);
+      $this->assertSame(
+         ['by' => 'location', 'models' => false, 'itemtype' => ''],
+         StockOverview::filters(['by' => 'x', 'itemtype' => ['Peripheral']])
+      );
+      $this->assertSame('', StockOverview::filters(['itemtype' => 'User'])['itemtype']);
+      $this->assertNull(StockOverview::items(['list' => 'inconnu', 'itemtype' => Peripheral::class], 0, 10));
+      foreach (['stockAvailable', 'stockAssigned', 'stockLoaned', 'stockOverdue', 'stockLow'] as $card) {
+         $data = CardProvider::$card();
+         $this->assertStringEndsWith(StockOverview::PAGE, $data['url']);
+         $this->assertNotSame('', $data['label'] . $data['icon']);
+      }
    }
 }

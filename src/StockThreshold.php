@@ -122,10 +122,18 @@ class StockThreshold extends Compat\Base\StockThresholdBase
       return countElementsInTable(Group::getTable(), ['id' => $groupsId] + getEntitiesRestrictCriteria(Group::getTable(), '', $entities_id, true)) > 0;
    }
 
+   /** Aussi pour les sous-entités sans réglages propres, qui reprennent ces destinataires. */
    private static function rearm(int $entities_id): void {
       global $DB;
 
-      $DB->update(self::getTable(), ['date_alert' => null], ['entities_id' => $entities_id]);
+      $owner = Config::getForEntity($entities_id)->getID();
+      $entities = [$entities_id];
+      foreach (self::forEntities(array_map('intval', array_values(getSonsOf(Entity::getTable(), $entities_id)))) as $row) {
+         if (Config::getForEntity((int) $row['entities_id'])->getID() === $owner) {
+            $entities[] = (int) $row['entities_id'];
+         }
+      }
+      $DB->update(self::getTable(), ['date_alert' => null], ['entities_id' => array_values(array_unique($entities))]);
    }
 
    /**
