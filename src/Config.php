@@ -330,6 +330,7 @@ class Config extends Compat\Base\ConfigBase
 
        $previewHtml = (new Pdf\HandoverPdfBuilder())->renderPreview($entities_id);
 
+       $stockSettings = StockThreshold::formData($entities_id, $config);
        \Glpi\Application\View\TemplateRenderer::getInstance()->display('@assetsign/config_form.html.twig', [
            'config'          => $config->fields,
            // Issue #517 : chartes informatiques de l'entité réglée (onglet Chartes informatiques).
@@ -420,7 +421,9 @@ class Config extends Compat\Base\ConfigBase
            'handover_states' => $config->getHandoverStates(),
            'stock_states'    => $config->getStockStates(),
            // Issue #554 : quantités et alerte de stock bas.
-           'stock_settings'  => StockThreshold::formData($entities_id, $config),
+           'stock_settings'  => $stockSettings,
+           'stock_users_dropdown'  => $stockSettings['users_dropdown'],
+           'stock_groups_dropdown' => $stockSettings['groups_dropdown'],
            'return_states'   => $config->getReturnStates(),
            'donation_states' => $config->getDonationStates(),
            'vente_states'    => $config->getVenteStates(),

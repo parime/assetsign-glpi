@@ -13,7 +13,8 @@
  # -------------------------------------------------------------------------
  #}
 {# Issue #554 : réglages des quantités et du stock bas (onglet Compléments de la configuration).
-   Variables : stock_settings (StockThreshold::formData()), all_states. #}
+   Variables : stock_settings, stock_users_dropdown, stock_groups_dropdown (StockThreshold::formData()),
+   all_states. #}
 <h4 id="assetsign-stock-settings"><i class="ti ti-packages me-1"></i>{{ __('Quantités et stock bas', 'assetsign') }}</h4>
 <div class="mb-3" style="max-width: 900px;">
   <input type="hidden" name="stock_repair_states" value="">
@@ -61,12 +62,12 @@
   <div class="col-md-6">
     <input type="hidden" name="stock_alert_users" value="">
     <div class="form-label"><i class="ti ti-user me-1"></i>{{ __('Personnes à prévenir', 'assetsign') }}</div>
-    {{ stock_settings.users_dropdown|raw }}
+    {{ stock_users_dropdown|raw }}
   </div>
   <div class="col-md-6">
     <input type="hidden" name="stock_alert_groups" value="">
     <div class="form-label"><i class="ti ti-users me-1"></i>{{ __('Groupes à prévenir', 'assetsign') }}</div>
-    {{ stock_settings.groups_dropdown|raw }}
+    {{ stock_groups_dropdown|raw }}
   </div>
   <div class="col-12 form-text mt-1">{{ __('Un e-mail part une seule fois quand un type atteint son seuil, puis de nouveau seulement si son stock est remonté entre-temps. La personne doit avoir une adresse e-mail et un accès à cette entité. Le texte se modifie dans Configuration > Notifications.', 'assetsign') }}</div>
 </div>
