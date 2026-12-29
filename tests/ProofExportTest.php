@@ -18,8 +18,16 @@
 namespace GlpiPlugin\Assetsign\Tests;
 
 use GlpiPlugin\Assetsign\Assetsign;
+use GlpiPlugin\Assetsign\Attestation;
+use GlpiPlugin\Assetsign\Campaign;
+use GlpiPlugin\Assetsign\CampaignLogic;
+use GlpiPlugin\Assetsign\Departure;
+use GlpiPlugin\Assetsign\DepartureLogic;
 use GlpiPlugin\Assetsign\IntegrityCheck;
 use GlpiPlugin\Assetsign\ProofExport;
+use GlpiPlugin\Assetsign\Signature;
+use GlpiPlugin\Assetsign\WipeAttestation;
+use MassiveAction;
 
 /**
  * Issue #555 : export en lot des documents signes.
@@ -165,6 +173,162 @@ final class ProofExportTest extends AssetsignTestCase
        $this->assertSame([], ProofExport::select($this->filters($entityId, ['mode' => 'paper'])));
        $this->assertSame($expected, ProofExport::select($this->filters($entityId, ['itemtype' => 'Computer', 'item' => 'PC-EXPORT'])));
        $this->assertSame([], ProofExport::select($this->filters($entityId, ['item' => 'inexistant'])));
+   }
+
+    /** @return array<string, int> identifiant par type de document, tous lies au fichier de $sheet */
+   private function otherDocuments(int $entityId, Assetsign $sheet): array {
+       global $DB;
+
+       $common = ['entities_id' => $entityId, 'documents_id' => (int) $sheet->fields['document_id_signed']];
+       $hash = (string) hash_file('sha256', $this->documentPath($sheet));
+       $now = date('Y-m-d H:i:s');
+       $ids = [];
+      foreach ([ProofExport::KIND_ATTESTATION => CampaignLogic::TYPE_HOLDING, ProofExport::KIND_CHARTER => CampaignLogic::TYPE_CHARTER] as $kind => $type) {
+          $DB->insert(Campaign::getTable(), ['name' => 'PHPUnit ' . $kind, 'type' => $type, 'entities_id' => $entityId]);
+          $DB->insert(Attestation::getTable(), $common + [
+              'plugin_assetsign_campaigns_id' => (int) $DB->insertId(), 'users_id' => 2, 'signature_hash' => strtoupper($hash),
+              'status' => CampaignLogic::ATTESTATION_CONFIRMED, 'date_answered' => $now,
+          ]);
+          $ids[$kind] = (int) $DB->insertId();
+      }
+       $DB->insert(Departure::getTable(), [
+           'entities_id' => $entityId, 'users_id' => 2, 'status' => DepartureLogic::STATUS_SIGNED, 'date_signed' => $now,
+           'document_id_summary' => $common['documents_id'],
+       ]);
+       $ids[ProofExport::KIND_DEPARTURE] = (int) $DB->insertId();
+       $DB->insert(WipeAttestation::getTable(), $common + [
+           'itemtype' => 'Computer', 'items_id' => (int) $sheet->fields['items_id'], 'users_id_tech' => 2,
+           'signer_name' => '=PHPUnit technicien', 'signed_at' => $now, 'pdf_hash' => $hash,
+       ]);
+       $ids[ProofExport::KIND_WIPE] = (int) $DB->insertId();
+
+       return $ids;
+   }
+
+   public function testEveryKindOfDocumentIsExportedWithItsProof(): void {
+       $entityId = $this->createTestEntity(0, 'PHPUnit Export types');
+       $sheet = $this->signedSheet($entityId);
+       $ids = [ProofExport::KIND_SHEET => $sheet->getID()] + $this->otherDocuments($entityId, $sheet);
+       $hash = hash_file('sha256', $this->documentPath($sheet));
+       $kinds = fn (array $input): array => array_column(ProofExport::select($this->filters($entityId, $input)), 'k');
+
+       $items = ProofExport::select($this->filters($entityId));
+       $this->assertSame($ids, array_column($items, 'i', 'k'));
+       // Un filtre propre aux fiches ou au materiel ecarte les documents qu'il ne concerne pas.
+       $this->assertSame([ProofExport::KIND_SHEET], $kinds(['sheet_type' => Assetsign::TYPE_HANDOVER]));
+       $this->assertSame([ProofExport::KIND_SHEET, ProofExport::KIND_WIPE], $kinds(['itemtype' => 'Computer']));
+       $this->assertSame([ProofExport::KIND_CHARTER], $kinds(['kinds' => [ProofExport::KIND_CHARTER], 'users_id' => 2]));
+       $this->assertSame([], $kinds(['users_id' => 999999]));
+
+       $path = $this->zipPath();
+       $this->assertSame(['files' => 5, 'missing' => 0], ProofExport::build($items, $path, 2));
+       $rows = array_column(array_slice($this->open($path)['rows'], 1), null, 1);
+       $recorded = [
+           Assetsign::displayReference($sheet->fields)      => $hash,
+           'ATT-' . $ids[ProofExport::KIND_ATTESTATION]     => $hash,
+           'ATT-' . $ids[ProofExport::KIND_CHARTER]         => $hash,
+           'DEP-' . $ids[ProofExport::KIND_DEPARTURE]       => '',
+           'EFF-' . $ids[ProofExport::KIND_WIPE]            => $hash,
+       ];
+       $this->assertSame($recorded, array_map(static fn (array $row): string => $row[8], $rows));
+      foreach ($rows as $reference => $row) {
+          $this->assertSame($hash, $row[9], (string) $reference);
+          $this->assertNotSame('', $row[2], (string) $reference);
+      }
+       $this->assertCount(5, array_unique(array_column($rows, 0)), 'un nom de fichier par document');
+       $this->assertStringStartsWith("'=PHPUnit", $rows['EFF-' . $ids[ProofExport::KIND_WIPE]][3], 'cellule neutralisee');
+   }
+
+   public function testPaperScanAndTypedNameAreDescribed(): void {
+       global $DB;
+
+       $entityId = $this->createTestEntity(0, 'PHPUnit Export methodes');
+       $paper = $this->signedSheet($entityId);
+       $typed = $this->signedSheet($entityId);
+       $DB->update(Assetsign::getTable(), [
+           'status' => Assetsign::STATUS_SIGNED_ON_PAPER, 'document_id_paper_scan' => (int) $paper->fields['document_id_signed'], 'document_id_signed' => 0,
+       ], ['id' => $paper->getID()]);
+       $DB->update(Signature::getTable(), ['signature_method' => Signature::METHOD_TYPED], ['plugin_assetsign_assetsigns_id' => $typed->getID()]);
+
+       $items = ProofExport::select($this->filters($entityId, ['mode' => 'paper']));
+       $this->assertSame([['k' => ProofExport::KIND_SHEET, 'i' => $paper->getID()]], $items);
+       $items = ProofExport::select($this->filters($entityId));
+       $path = $this->zipPath();
+       $this->assertSame(['files' => 2, 'missing' => 0], ProofExport::build($items, $path, 2));
+       $rows = $this->open($path)['rows'];
+       $this->assertNotSame('', $rows[1][7]);
+       $this->assertNotSame($rows[1][7], $rows[2][7], 'methodes de signature distinctes');
+   }
+
+    /** @param list<int> $ids */
+   private function exportSheets(array $ids): array {
+       $ma = new MassiveAction([
+           'items'       => [Assetsign::class => array_combine($ids, $ids)],
+           'action'      => 'export_proofs',
+           'processor'   => Assetsign::class,
+           'action_name' => 'export_proofs',
+       ], [], 'process');
+
+       return $ma->process();
+   }
+
+   public function testMassiveActionPreparesAnArchiveOfTheSignedSheetsOnly(): void {
+       global $DB;
+
+       $_SESSION['glpiID'] = 2;
+       $DB->delete(ProofExport::TABLE, ['users_id' => 2]);
+       $entityId = $this->createTestEntity(0, 'PHPUnit Export action');
+       $signed = $this->signedSheet($entityId)->getID();
+       $pending = $this->createBareAssetsign($entityId, Assetsign::TYPE_HANDOVER, Assetsign::STATUS_SENT)->getID();
+
+       $this->assertContains('export_proofs', array_map(
+           static fn (string $key): string => substr($key, (int) strrpos($key, MassiveAction::CLASS_ACTION_SEPARATOR) + strlen(MassiveAction::CLASS_ACTION_SEPARATOR)),
+           array_keys((new Assetsign())->getSpecificMassiveActions())
+       ));
+       $this->assertSame(0, $this->exportSheets([$pending])['ok']);
+       $this->assertSame([], ProofExport::listFor(2));
+
+       $results = $this->exportSheets([$signed, $pending]);
+       $this->assertSame([1, 1], [$results['ok'], $results['ko']]);
+       $archives = ProofExport::listFor(2);
+       $this->assertCount(1, $archives);
+       $this->assertSame([ProofExport::STATUS_READY, 1, 1], [
+           (int) $archives[0]['status'], (int) $archives[0]['nb_files'], (int) $archives[0]['delete_after_download'],
+       ]);
+       $path = ProofExport::getDirectory() . '/' . $archives[0]['file_name'];
+       $this->files[] = $path;
+       $this->assertFileExists($path);
+
+       ProofExport::delete((int) $archives[0]['id'], 3);
+       $this->assertFileExists($path, 'supprimee par son demandeur seulement');
+       ProofExport::delete((int) $archives[0]['id'], 2);
+       $this->assertFileDoesNotExist($path);
+   }
+
+   public function testScheduledTaskPreparesPendingArchives(): void {
+       global $DB;
+
+       $DB->delete(ProofExport::TABLE, ['status' => ProofExport::STATUS_PENDING]);
+       $entityId = $this->createTestEntity(0, 'PHPUnit Export tache');
+       $sheet = $this->signedSheet($entityId);
+       $id = ProofExport::queue([['k' => ProofExport::KIND_SHEET, 'i' => $sheet->getID()]], 2);
+
+       $this->assertSame(1, ProofExport::cronAssetsignProofExport(new \CronTask()));
+       $row = $DB->request(['FROM' => ProofExport::TABLE, 'WHERE' => ['id' => $id]])->current();
+       $this->files[] = ProofExport::getDirectory() . '/' . $row['file_name'];
+       $this->assertSame(ProofExport::STATUS_READY, (int) $row['status']);
+       $this->assertArrayHasKey('description', ProofExport::cronInfo('assetsignProofExport'));
+       $this->assertSame([], ProofExport::cronInfo('autre'));
+   }
+
+   public function testLogNeverHoldsTheSearchedText(): void {
+       global $DB;
+
+       ProofExport::log(3, $this->filters(7, ['item' => 'PC-de-Martin', 'users_id' => 12]));
+       $row = $DB->request(['FROM' => 'glpi_events', 'ORDER' => 'id DESC', 'LIMIT' => 1])->current();
+       $this->assertStringContainsString('users_id=12', $row['message']);
+       $this->assertStringContainsString('entities_id=7', $row['message']);
+       $this->assertStringNotContainsString('Martin', $row['message']);
    }
 
    public function testSafeNamesHaveNoPathAndNoCollision(): void {
