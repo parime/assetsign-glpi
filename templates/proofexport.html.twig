@@ -16,7 +16,7 @@
 <div class="container-lg my-3">
   <div class="card mb-3">
     <div class="card-header"><h3 class="card-title mb-0"><i class="ti ti-file-zip me-2"></i>{{ __('Export des documents signés', 'assetsign') }}</h3></div>
-    <form method="post" action="{{ self_url }}" id="assetsign-proof-export-form">
+    <form method="post" action="{{ self_url }}" id="assetsign-proof-export-form" data-assetsign-download>
       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
       <div class="card-body">
         <fieldset class="mb-3">
@@ -129,7 +129,7 @@
                 </td>
                 <td>{{ a.date_expiry|formatted_datetime }}</td>
                 <td class="text-end">
-                  <form method="post" action="{{ self_url }}" class="d-inline">
+                  <form method="post" action="{{ self_url }}" class="d-inline" data-assetsign-download>
                     <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
                     {% if a.status == 1 %}
                       <button type="submit" name="download" value="{{ a.id }}" class="btn btn-sm btn-primary"><i class="ti ti-download me-1"></i>{{ __('Télécharger', 'assetsign') }}</button>
@@ -151,3 +151,22 @@
     {% endif %}
   </div>
 </div>
+<script>
+  {# Un téléchargement ne recharge pas la page et GLPI n'accepte un jeton CSRF qu'une fois : sans
+     jeton neuf, le second envoi du même formulaire serait refusé. #}
+  document.querySelectorAll('form[data-assetsign-download]').forEach(function (form) {
+    form.addEventListener('submit', function () {
+      setTimeout(function () {
+        fetch('{{ self_url|e('js') }}', {credentials: 'same-origin'}).then(function (response) {
+          return response.text();
+        }).then(function (html) {
+          var token = new DOMParser().parseFromString(html, 'text/html')
+            .querySelector('#assetsign-proof-export-form input[name="_glpi_csrf_token"]');
+          if (token) {
+            form.querySelector('input[name="_glpi_csrf_token"]').value = token.value;
+          }
+        });
+      }, 500);
+    });
+  });
+</script>
