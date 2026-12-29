@@ -10477,3 +10477,216 @@ msgstr "Eksportuj podpisane protokoły (ZIP)"
 
 msgid "Préparer une archive ZIP des fiches signées sélectionnées, avec l'index des preuves ? Les fiches non signées sont ignorées."
 msgstr "Przygotować archiwum ZIP zaznaczonych podpisanych protokołów wraz z indeksem dowodów? Niepodpisane protokoły są pomijane."
+
+msgid "Matériels en stock"
+msgstr "Zasoby w magazynie"
+
+msgid "Matériels attribués"
+msgstr "Zasoby przydzielone"
+
+msgid "Matériels en prêt"
+msgstr "Zasoby wypożyczone"
+
+msgid "Matériels en prêt, retour en retard"
+msgstr "Zasoby wypożyczone, zwrot po terminie"
+
+msgid "Types de matériel en stock bas"
+msgstr "Typy zasobów o niskim stanie"
+
+msgid "Combien de matériels sont en stock, attribués, en prêt ou en réparation, par type et par lieu ou entité, et ceux qui vont manquer."
+msgstr "Ile zasobów jest w magazynie, przydzielonych, wypożyczonych lub w naprawie, według typu oraz lokalizacji lub jednostki, i których wkrótce zabraknie."
+
+msgid "Cliquez sur un nombre pour voir les matériels concernés. Réglez les seuils de stock bas et les personnes à prévenir dans la configuration du plugin, onglet Compléments. Un ticket de réapprovisionnement peut être préparé depuis cette page : il n'est créé que si vous l'enregistrez."
+msgstr "Kliknij liczbę, aby zobaczyć odpowiednie zasoby. Progi niskiego stanu i osoby do powiadomienia ustawia się w konfiguracji wtyczki, na karcie Dodatki. Na tej stronie można przygotować zgłoszenie uzupełnienia zapasów: zostanie utworzone dopiero po jego zapisaniu."
+
+msgid "Stock bas de matériel"
+msgstr "Niski stan zasobów"
+
+msgid "Destinataires de l'alerte de stock bas (réglages d'AssetSign)"
+msgstr "Odbiorcy alertu o niskim stanie (ustawienia AssetSign)"
+
+msgid "Nombre de types en stock bas"
+msgstr "Liczba typów o niskim stanie"
+
+msgid "Lien vers les quantités du parc"
+msgstr "Link do ilości zasobów"
+
+msgid "Quantité en stock"
+msgstr "Ilość w magazynie"
+
+msgid "Seuil d'alerte"
+msgstr "Próg alertu"
+
+msgid "Quantités et stock"
+msgstr "Ilości i stan magazynu"
+
+msgid "En stock"
+msgstr "W magazynie"
+
+msgid "Attribué"
+msgstr "Przydzielone"
+
+msgid "En prêt"
+msgstr "Wypożyczone"
+
+msgid "Prêt en retard"
+msgstr "Wypożyczenie po terminie"
+
+msgid "En réparation"
+msgstr "W naprawie"
+
+msgid "Sans type"
+msgstr "Bez typu"
+
+msgid "Sans modèle"
+msgstr "Bez modelu"
+
+msgid "Sans lieu"
+msgstr "Bez lokalizacji"
+
+msgid "Total"
+msgstr "Razem"
+
+msgid "Non rendus"
+msgstr "Niezwrócone"
+
+msgid "Remis"
+msgstr "Wydane"
+
+msgid "Rendus"
+msgstr "Zwrócone"
+
+msgid "Seuil de stock bas"
+msgid_plural "Seuils de stock bas"
+msgstr[0] "Próg niskiego stanu"
+msgstr[1] "Progi niskiego stanu"
+msgstr[2] "Progów niskiego stanu"
+
+msgid "Alerte de stock bas : une personne ou un groupe sans accès à cette entité n'a pas été ajouté aux destinataires."
+msgstr "Alert o niskim stanie: osoba lub grupa bez dostępu do tej jednostki nie została dodana do odbiorców."
+
+#, php-format
+msgid "%s : tous les types"
+msgstr "%s: wszystkie typy"
+
+msgid "Prévient quand le stock d'un type de matériel atteint son seuil bas (une seule fois par baisse)"
+msgstr "Powiadamia, gdy stan typu zasobu osiągnie dolny próg (tylko raz na każdy spadek)"
+
+#, php-format
+msgid "Réapprovisionnement : %s"
+msgstr "Uzupełnienie zapasów: %s"
+
+#, php-format
+msgid "Stock bas pour « %1$s » dans l'entité %2$s : il en reste %3$d, le seuil d'alerte est de %4$d."
+msgstr "Niski stan dla „%1$s” w jednostce %2$s: pozostało %3$d, próg alertu wynosi %4$d."
+
+msgid "Quantité à commander :"
+msgstr "Ilość do zamówienia:"
+
+msgid "Ajouter un seuil"
+msgstr "Dodaj próg"
+
+msgid "Choisir un type de matériel"
+msgstr "Wybierz typ zasobu"
+
+msgid "Groupes à prévenir"
+msgstr "Grupy do powiadomienia"
+
+msgid "Le matériel dans l'un de ces statuts est compté à part dans la page « Quantités et stock ». Les statuts « en stock » se choisissent plus bas, sur cette page."
+msgstr "Zasoby w jednym z tych statusów są liczone osobno na stronie „Ilości i stan magazynu”. Statusy „w magazynie” wybiera się niżej na tej stronie."
+
+msgid "Le stock compté est celui de cette entité et de toutes ses sous-entités. Ces seuils ne valent que pour l'entité réglée ici. Videz la quantité ou retirez la ligne pour supprimer un seuil."
+msgstr "Liczony jest stan tej jednostki i wszystkich jej jednostek podrzędnych. Progi dotyczą tylko jednostki ustawianej tutaj. Aby usunąć próg, wyczyść ilość lub usuń wiersz."
+
+msgid "Personnes à prévenir"
+msgstr "Osoby do powiadomienia"
+
+msgid "Quantités et stock bas"
+msgstr "Ilości i niski stan"
+
+msgid "Retirer ce seuil"
+msgstr "Usuń ten próg"
+
+msgid "Seuils de stock bas"
+msgstr "Progi niskiego stanu"
+
+msgid "Statuts considérés comme « en réparation »"
+msgstr "Statusy uznawane za „w naprawie”"
+
+msgid "Un e-mail part une seule fois quand un type atteint son seuil, puis de nouveau seulement si son stock est remonté entre-temps. La personne doit avoir une adresse e-mail et un accès à cette entité. Le texte se modifie dans Configuration > Notifications."
+msgstr "E-mail jest wysyłany tylko raz, gdy typ osiągnie próg, a ponownie dopiero wtedy, gdy jego stan w międzyczasie wzrośnie. Osoba musi mieć adres e-mail i dostęp do tej jednostki. Treść zmienia się w Konfiguracja > Powiadomienia."
+
+msgid "ou moins"
+msgstr "lub mniej"
+
+msgid "prévenir quand il en reste"
+msgstr "powiadom, gdy zostanie"
+
+msgid "Aucun matériel."
+msgstr "Brak zasobów."
+
+msgid "Retour aux quantités"
+msgstr "Powrót do ilości"
+
+msgid "Retour de prêt prévu"
+msgstr "Przewidywany zwrot wypożyczenia"
+
+msgid "Accessoires remis et non rendus"
+msgstr "Akcesoria wydane i niezwrócone"
+
+msgid "Afficher"
+msgstr "Pokaż"
+
+msgid "Aucun accessoire remis sur les fiches de vos entités actives."
+msgstr "Brak akcesoriów wydanych na formularzach aktywnych jednostek."
+
+msgid "Aucun matériel à compter dans vos entités actives."
+msgstr "Brak zasobów do policzenia w aktywnych jednostkach."
+
+msgid "Chaque matériel est compté dans une seule colonne, sauf « Prêt en retard », déjà compris dans « En prêt ». « Autre » : matériel sans utilisateur dont le statut n'est ni « en stock » ni « en réparation ». La corbeille, les gabarits et les matériels retirés du parc ne sont pas comptés."
+msgstr "Każdy zasób jest liczony w jednej kolumnie, z wyjątkiem „Wypożyczenie po terminie”, zawartej już w „Wypożyczone”. „Inne”: zasób bez użytkownika, którego status nie jest ani „w magazynie”, ani „w naprawie”. Kosz, szablony i zasoby wycofane nie są liczone."
+
+msgid "D'après les fiches d'attribution et de restitution. Ces accessoires n'ont pas de fiche dans GLPI : leur stock n'est pas connu."
+msgstr "Na podstawie formularzy przekazania i zwrotu. Te akcesoria nie mają wpisu w GLPI: ich stan magazynowy nie jest znany."
+
+msgid "Détailler par modèle"
+msgstr "Podziel według modelu"
+
+msgid "Entité et ses sous-entités"
+msgstr "Jednostka i jej jednostki podrzędne"
+
+msgid "Ouvre un nouveau ticket prérempli, à relire avant de l'enregistrer"
+msgstr "Otwiera nowe, wstępnie wypełnione zgłoszenie do sprawdzenia przed zapisaniem"
+
+msgid "Par entité"
+msgstr "Według jednostki"
+
+msgid "Par lieu"
+msgstr "Według lokalizacji"
+
+msgid "Préparer un ticket"
+msgstr "Przygotuj zgłoszenie"
+
+msgid "Quantités par type de matériel"
+msgstr "Ilości według typu zasobu"
+
+msgid "Regrouper"
+msgstr "Grupuj"
+
+msgid "Seuls les types de matériel gérés par AssetSign, et que vous avez le droit de voir, sont comptés."
+msgstr "Liczone są tylko typy zasobów obsługiwane przez AssetSign, które masz prawo zobaczyć."
+
+msgid "Statuts, seuils de stock bas et personnes à prévenir : Configuration"
+msgstr "Statusy, progi niskiego stanu i osoby do powiadomienia: Konfiguracja"
+
+msgid "Stock bas"
+msgstr "Niski stan"
+
+msgid "Total de toutes les lignes"
+msgstr "Suma wszystkich wierszy"
+
+msgid "Tout le matériel"
+msgstr "Wszystkie zasoby"
+
+msgid "Voir ces matériels"
+msgstr "Zobacz te zasoby"
