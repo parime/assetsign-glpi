@@ -299,6 +299,18 @@ Au-delà de 50 documents ou 50 Mo, l'archive est préparée en arrière-plan (t�
 7 jours (réglable : Configuration du plugin, onglet Compléments). L'archive contient des données
 personnelles : conservez-la comme un document confidentiel.
 
+### Licences logicielles et consommables
+
+Une fiche de remise peut aussi citer des **licences logicielles** et des **consommables** déjà enregistrés dans GLPI. Activez-les dans Configuration > AssetSign > onglet **Compléments** (deux cases par entité, désactivées par défaut).
+
+- **Remise** : dans la section « Licences logicielles et consommables » de la fiche (ou dans la fenêtre de confirmation), choisissez l'élément, la quantité pour un consommable, puis **Ajouter**. À l'envoi, GLPI affecte la licence à la personne et sort les consommables du stock. Une licence que la personne avait déjà n'est pas affectée une seconde fois.
+- **Droits et stock** : il faut dans GLPI le droit de voir les licences ou les consommables pour les ajouter, et celui de les modifier pour que l'affectation se fasse. Sans ce droit, ou s'il n'y a plus assez de stock, l'élément reste sur la fiche et un badge dit « Non affecté ». Tant que la fiche n'est pas signée, une personne autorisée peut cliquer sur **Réessayer l'affectation dans GLPI** ; ensuite, faites-le depuis la licence ou le consommable.
+- **Erreur** : retirer la ligne ou annuler la fiche avant la signature défait ce que cette fiche avait affecté. Une fiche expirée, ou remplacée parce que le matériel change de main, ne défait rien.
+- **Restitution** : les licences de la dernière remise que la personne a toujours sont reprises ; vous pouvez en ajouter d'autres parmi les siennes. Cochez « Rendue » puis **Enregistrer les licences rendues** : elles sont libérées à la signature, pas avant. Si vous perdez entre-temps le droit de modifier les licences, elles ne sont pas libérées. Les consommables ne se restituent pas.
+- **Départ d'une personne** : le dossier et son PDF citent les licences des fiches. Avec la case « Signaler un départ incomplet… » (onglet **Restitution**), le dossier et la liste des départs indiquent « Incomplet » tant qu'une licence reste affectée ; la signature du matériel n'est pas bloquée.
+
+La **clé de licence** n'apparaît jamais, ni sur les documents, ni dans les e-mails, ni dans l'historique. Une passation directe d'une personne à une autre ne prend pas de licence ni de consommable.
+
 ### Quantités et stock
 
 Parc > AssetSign > Pilotage du parc > **Quantités et stock**. Le tableau compte vos matériels par
@@ -777,6 +789,18 @@ in the index.
 Above 50 documents or 50 MB, the archive is built in the background (`assetsignProofExport` task)
 and then offered on the same page, to you only. It is deleted after 7 days (configurable: plugin
 configuration, Extras tab). The archive holds personal data: keep it as a confidential document.
+
+### Software licences and consumables
+
+A handover form can also list **software licences** and **consumables** already recorded in GLPI. Turn them on in Configuration > AssetSign > **Extras** tab (two checkboxes per entity, off by default).
+
+- **Handover**: in the "Software licences and consumables" section of the form (or in the confirmation window), choose the item, the quantity for a consumable, then **Add**. When the form is sent, GLPI assigns the licence to the person and takes the consumables out of stock. A licence the person already had is not assigned a second time.
+- **Rights and stock**: in GLPI you need the right to view licences or consumables to add them, and the right to update them for the assignment to be made. Without it, or when stock is too low, the item stays on the form and a badge says "Not assigned". Until the form is signed, someone with the right can click **Retry the assignment in GLPI**; after that, do it from the licence or the consumable.
+- **Mistake**: removing the line or cancelling the form before it is signed undoes what this form had assigned. A form that expires, or is replaced because the equipment changes hands, undoes nothing.
+- **Return**: the licences of the last handover that the person still has are carried over; you can add others among theirs. Tick "Returned" then **Save returned licences**: they are released on signature, not before. If you lose the right to update licences in the meantime, they are not released. Consumables are not returned.
+- **Departure**: the departure file and its PDF list the licences of its forms. With the "Report a departure as incomplete…" checkbox (**Return** tab), the file and the list of departures show "Incomplete" while a licence is still assigned; signing for the equipment is not blocked.
+
+The **licence key** never appears, neither on documents, nor in e-mails, nor in the history. A direct transfer from one person to another takes no licence or consumable.
 
 ### Quantities and stock
 
