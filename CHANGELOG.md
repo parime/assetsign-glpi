@@ -29,6 +29,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   s'ajoute à l'onglet AssetSign des profils : à la mise à niveau, seuls les profils qui pouvaient
   modifier la configuration du plugin le reçoivent.
 
+## [2.47.0] - 2026-12-30
+
 ### Changed
 
 - **Conditions générales figées à l'envoi** (#589). Le texte du gabarit (conditions générales, charte
