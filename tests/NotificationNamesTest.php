@@ -25,6 +25,7 @@ use GlpiPlugin\Assetsign\Notification\DefaultNotificationContent;
 use GlpiPlugin\Assetsign\Notification\PluginNotifications;
 use GlpiPlugin\Assetsign\NotificationTargetAssetsign;
 use GlpiPlugin\Assetsign\NotificationTargetDeparture;
+use GlpiPlugin\Assetsign\ExternalSignature;
 use GlpiPlugin\Assetsign\ReturnShipment;
 use GlpiPlugin\Assetsign\StockThreshold;
 use Notification;
@@ -40,7 +41,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  */
 final class NotificationNamesTest extends AssetsignTestCase
 {
-   private const ITEMTYPES = [Assetsign::class, Attestation::class, Charter::class, Departure::class, ReturnShipment::class, StockThreshold::class];
+   private const ITEMTYPES = [Assetsign::class, Attestation::class, Charter::class, Departure::class, ExternalSignature::class, ReturnShipment::class, StockThreshold::class];
 
    private function notification(string $itemtype, string $event): Notification {
        $notification = new Notification();

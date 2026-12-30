@@ -30,7 +30,7 @@ final class ExternalSignatureLogic
    public const CODE_LENGTH = 8;
 
    /** Durée de vie d'un jeton de formulaire (secondes) ; la page en reçoit un neuf à chaque réponse. */
-   public const FORM_TOKEN_TTL = 3600;
+   public const FORM_TOKEN_TTL = 12 * 3600;
 
    public static function randomToken(): string {
       return rtrim(strtr(base64_encode(random_bytes(32)), '+/', '-_'), '=');

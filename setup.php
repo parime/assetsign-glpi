@@ -55,6 +55,16 @@ const PLUGIN_ASSETSIGN_HEALTH_INCIDENTS_FULL_DEGRADATION_COUNT = 5; // 5 tickets
 const PLUGIN_ASSETSIGN_HEALTH_DAMAGE_FULL_DEGRADATION_POINTS = 6; // 6 points (1=mineur, 2=majeur)
 const PLUGIN_ASSETSIGN_HEALTH_MOVEMENTS_FULL_DEGRADATION_COUNT = 5; // 5 "vies" (changements de detenteur)
 
+/**
+ * Appelée par GLPI avant l'ouverture de la session, donc avant plugin_init_assetsign().
+ *
+ * Issue #553 : page « stateless », le cookie de session n'est ni lu ni envoyé. Une session GLPI ouverte
+ * dans le même navigateur est donc ignorée. Déclarée plus tard, elle n'aurait aucun effet.
+ */
+function plugin_assetsign_boot(): void {
+    \Glpi\Http\SessionManager::registerPluginStatelessPath('assetsign', '#^/front/externalsign\.php$#');
+}
+
 function plugin_init_assetsign(): void {
     global $PLUGIN_HOOKS, $CFG_GLPI;
 
@@ -142,8 +152,7 @@ function plugin_init_assetsign(): void {
 
     // --- Signature à distance sans compte GLPI (issue #553) ------------------------------
     // Seule page du plugin ouverte sans connexion. Déclaration officielle de GLPI 11 et 12 :
-    // Firewall (aucun contrôle de connexion) et SessionManager (« stateless » : le cookie de session
-    // n'est ni lu ni envoyé, une session GLPI ouverte dans le même navigateur est donc ignorée).
+    // Firewall (aucun contrôle de connexion) ici, SessionManager dans plugin_assetsign_boot().
     // Une page sans session n'a pas le contrôle CSRF du cœur : front/externalsign.php a le sien.
     // Contrôles : option de l'entité, jeton du lien, code (GlpiPlugin\Assetsign\Api\ExternalSignController).
     \Glpi\Http\Firewall::addPluginStrategyForLegacyScripts(
@@ -151,7 +160,6 @@ function plugin_init_assetsign(): void {
         '#^/front/externalsign\.php$#',
         \Glpi\Http\Firewall::STRATEGY_NO_CHECK
     );
-    \Glpi\Http\SessionManager::registerPluginStatelessPath('assetsign', '#^/front/externalsign\.php$#');
 
     // --- Vidage automatique d'OPcache apres mise a jour --------------------------------
     // front/opcache_reset.php (appele automatiquement par plugin_assetsign_install(),

@@ -4805,11 +4805,14 @@ class Assetsign extends Compat\Base\AssetsignBase
            'itemtype'     => $this->fields['itemtype'],
            'items_id'     => $this->fields['items_id'],
        ]);
-       (new Document_Item())->add([
-           'documents_id' => $documents_id,
-           'itemtype'     => 'User',
-           'items_id'     => $this->fields['users_id'],
-       ]);
+       // Issue #553 : une personne externe peut signer, sans compte auquel joindre le document.
+      if ((int) $this->fields['users_id'] > 0) {
+          (new Document_Item())->add([
+              'documents_id' => $documents_id,
+              'itemtype'     => 'User',
+              'items_id'     => $this->fields['users_id'],
+          ]);
+      }
 
        $_SESSION['MESSAGE_AFTER_REDIRECT'] = $messagesBefore;
        return $document;

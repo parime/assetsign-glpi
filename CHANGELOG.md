@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Signature à distance sans compte GLPI** (#553). Option par entité et par type de fiche, désactivée par
+  défaut (Configuration > AssetSign > Signatures supplémentaires). La personne reçoit un lien à usage unique
+  par e-mail, saisit un code à 8 chiffres donné par le technicien (ou envoyé par e-mail si l'entité
+  l'accepte), relit le PDF et signe. Le lien expire, se bloque après 5 codes erronés et peut être révoqué ;
+  la fiche en garde le journal, et le PDF signé dit comment l'identité a été vérifiée.
 - **Gabarits : colonnes « Entité » et « Sous-entités », duplication** (#606, #607). La liste des gabarits
   (Configuration > Intitulés) montre l'entité de chaque gabarit et s'il sert aux sous-entités. À la
   création, l'entité se choisit dans le formulaire ; « Dupliquer » ouvre un nouveau gabarit prérempli.
