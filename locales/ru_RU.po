@@ -14,6 +14,134 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Responsable de la campagne"
+msgstr "Ответственный за кампанию"
+
+msgid "Responsable de la campagne enregistré."
+msgstr "Ответственный за кампанию сохранён."
+
+msgid "Campagne supprimée."
+msgstr "Кампания удалена."
+
+msgid "Cette campagne contient des réponses : cochez la case de confirmation pour la supprimer."
+msgstr "В этой кампании есть ответы: установите флажок подтверждения, чтобы удалить её."
+
+#, php-format
+msgid "Campagne « %1$s » supprimée le %2$s. Empreinte SHA-256 du PDF signé : %3$s"
+msgstr "Кампания «%1$s» удалена %2$s. Хеш SHA-256 подписанного PDF: %3$s"
+
+msgid "Ouvertes"
+msgstr "Открытые"
+
+msgid "Ouvertes, date limite dépassée"
+msgstr "Открытые, срок истёк"
+
+msgid "Clôturées"
+msgstr "Закрытые"
+
+msgid "Type de campagne"
+msgstr "Тип кампании"
+
+msgid "Incluses"
+msgstr "Включены"
+
+msgid "Non incluses"
+msgstr "Не включены"
+
+msgid "Sous-entités"
+msgstr "Дочерние организации"
+
+msgid "Tous les groupes"
+msgstr "Все группы"
+
+msgid "Profil"
+msgstr "Профиль"
+
+msgid "Tous les profils"
+msgstr "Все профили"
+
+msgid "Aucune"
+msgstr "Нет"
+
+msgid "Lancée par"
+msgstr "Кем запущена"
+
+msgid "Tâche automatique"
+msgstr "Автоматическое действие"
+
+msgid "Cette personne ne peut pas être responsable : son compte doit être actif et habilité dans l'entité de la campagne."
+msgstr "Этот человек не может быть ответственным: его учётная запись должна быть активна и иметь права в организации кампании."
+
+msgid "Le responsable de cette campagne ne peut plus être modifié."
+msgstr "Ответственного за эту кампанию больше нельзя изменить."
+
+msgid "Vous pourrez clôturer cette campagne quand tout le monde aura répondu ou quand la date limite sera passée."
+msgstr "Вы сможете закрыть эту кампанию, когда ответят все или когда истечёт срок."
+
+msgid "Suppression des campagnes d'attestation"
+msgstr "Удаление кампаний подтверждения"
+
+msgid "Campagnes dont vous êtes responsable"
+msgstr "Кампании, за которые вы отвечаете"
+
+msgid "Suivez les réponses des personnes invitées. Vous pouvez clôturer une campagne quand tout le monde a répondu ou quand sa date limite est passée."
+msgstr "Следите за ответами приглашённых. Кампанию можно закрыть, когда ответят все или когда истечёт её срок."
+
+msgid "Voir l'état"
+msgstr "Посмотреть состояние"
+
+#, php-format
+msgid "Cette campagne contient des preuves : %1$d réponse(s) signée(s) et %2$d écart(s) signalé(s)."
+msgstr "Эта кампания содержит доказательства: подписанных ответов: %1$d, сообщённых расхождений: %2$d."
+
+msgid "Cette personne suit l'avancement de la campagne depuis « Mon matériel et mes documents », même sans droit sur AssetSign."
+msgstr "Этот человек следит за ходом кампании на странице «Моё оборудование и документы», даже без прав в AssetSign."
+
+msgid "Configuration de la campagne"
+msgstr "Параметры кампании"
+
+msgid "Enregistrer le responsable"
+msgstr "Сохранить ответственного"
+
+msgid "J'ai compris : supprimer la campagne et ses réponses."
+msgstr "Мне понятно: удалить кампанию и её ответы."
+
+msgid "Le suivi, les réponses et les exports de la campagne disparaissent définitivement. Exportez-la d'abord en PDF si vous en avez besoin."
+msgstr "Отслеживание, ответы и выгрузки кампании исчезают безвозвратно. При необходимости сначала выгрузите её в PDF."
+
+msgid "Les PDF signés ne sont pas détruits : ils restent dans l'onglet Documents de la fiche de chaque personne, avec leur empreinte en commentaire. Ils n'apparaissent plus dans AssetSign ni dans « Mes documents signés »."
+msgstr "Подписанные PDF не уничтожаются: они остаются на вкладке «Документы» карточки каждого человека, их хеш указан в комментарии. В AssetSign и в разделе «Мои подписанные документы» они больше не отображаются."
+
+msgid "Les personnes qui ont signé la charte dans cette campagne seront considérées comme ne l'ayant pas signée."
+msgstr "Люди, подписавшие регламент в этой кампании, будут считаться не подписавшими его."
+
+msgid "Les tickets déjà ouverts sont conservés."
+msgstr "Уже открытые заявки сохраняются."
+
+msgid "Personne n'a encore répondu : la campagne et ses invitations sont supprimées définitivement, aucune preuve n'est perdue."
+msgstr "Пока никто не ответил: кампания и её приглашения удаляются безвозвратно, доказательства не теряются."
+
+msgid "Responsable de la campagne (facultatif)"
+msgstr "Ответственный за кампанию (необязательно)"
+
+msgid "Supprimer cette campagne"
+msgstr "Удалить эту кампанию"
+
+msgid "Supprimer définitivement"
+msgstr "Удалить безвозвратно"
+
+msgid "Supprimer définitivement cette campagne ?"
+msgstr "Удалить эту кампанию безвозвратно?"
+
+msgid "Aucune campagne ne correspond à ces filtres"
+msgstr "Нет кампаний, соответствующих этим фильтрам"
+
+msgid "Tous les responsables"
+msgstr "Все ответственные"
+
+msgid "Aucune personne n'a été invitée."
+msgstr "Никто не был приглашён."
+
 #: templates/_my_equipment.html.twig
 msgid "Mon matériel"
 msgstr "Моё оборудование"

@@ -113,7 +113,7 @@ if (($argv[1] ?? '') === 'xss') {
         'snapshot_name' => $canary, 'snapshot_email' => $canary, 'snapshot_entity_name' => $canary,
         'comment' => $canary,
     ]);
-    $set('campaigns', ['name' => $canary], ['id' => $ids['campaign_A']]);
+    $set('campaigns', ['name' => $canary, 'users_id_manager' => $ids['partant_A']], ['id' => $ids['campaign_A']]);
     // Issue #517 : nom, revision et texte d'une charte.
     $set('charters', ['name' => $canary, 'revision' => $canary, 'content' => $canary], ['id' => $ids['charter_A']]);
     // Issue #368 : campagne d'inventaire physique (nom, commentaire, code scanne inconnu).
@@ -235,6 +235,10 @@ if (($argv[1] ?? '') === 'snapshot') {
     $snapshot['charters_B'] = hash('sha256', (string) json_encode(iterator_to_array($DB->request(['FROM' => 'glpi_plugin_assetsign_charters', 'WHERE' => ['entities_id' => $b]]))));
     $snapshot['attestations_B'] = countElementsInTable('glpi_plugin_assetsign_attestations', ['entities_id' => $b]);
     $snapshot['config_B'] = hash('sha256', (string) json_encode(iterator_to_array($DB->request(['FROM' => 'glpi_plugin_assetsign_configs', 'WHERE' => ['entities_id' => $b]]))));
+    // Issue #573 : campagnes de B intactes (ni supprimees, ni cloturees, ni changees de responsable) ;
+    // celle de A reste ouverte : son responsable ne peut pas la cloturer avant l'echeance.
+    $snapshot['campaigns_B'] = array_values(iterator_to_array($DB->request(['SELECT' => ['id', 'status', 'users_id_manager'], 'FROM' => 'glpi_plugin_assetsign_campaigns', 'WHERE' => ['entities_id' => $b], 'ORDER' => 'id'])));
+    $snapshot['campaigns_A.status'] = array_column(iterator_to_array($DB->request(['SELECT' => ['status'], 'FROM' => 'glpi_plugin_assetsign_campaigns', 'WHERE' => ['entities_id' => $a], 'ORDER' => 'id']), false), 'status');
     // Issue #554 : seuils de stock bas de l'entite B.
     $snapshot['stockthresholds_B'] = hash('sha256', (string) json_encode(iterator_to_array($DB->request(['FROM' => 'glpi_plugin_assetsign_stockthresholds', 'WHERE' => ['entities_id' => $b]]))));
     // Issue #456 : entite des tickets de signalement de A, que le technicien de A tente de regler
@@ -366,6 +370,8 @@ foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
     ]);
     $ids['campaign_' . $suffix] = $insert('glpi_plugin_assetsign_campaigns', [
         'entities_id' => $entity, 'name' => 'Campagne securite ' . $suffix,
+        // Issue #573 : le technicien (habilite sur A seulement) est nomme responsable des deux.
+        'users_id_manager' => $technician,
     ]);
     // Issue #517 : charte informatique propre a l'entite (sans les sous-entites).
     $ids['charter_' . $suffix] = $insert('glpi_plugin_assetsign_charters', [

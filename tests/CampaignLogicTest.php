@@ -70,4 +70,16 @@ final class CampaignLogicTest extends TestCase
        $this->assertSame([3, 7], CampaignLogic::outdatedSigners([7 => 'old', 5 => 'new', 3 => 'older', 9 => ''], 'new'));
        $this->assertSame([], CampaignLogic::outdatedSigners([7 => 'old'], ''), 'Plus de charte : personne.');
    }
+
+   /** Issue #573 : clôture par le responsable. */
+   public function testManagerClosesOnlyAfterTheDeadlineOrWhenEveryoneAnswered(): void {
+       $now = (int) strtotime('2030-05-10 12:00:00');
+       $this->assertFalse(CampaignLogic::managerCanClose(true, '2030-05-11', 3, 1, $now));
+       $this->assertFalse(CampaignLogic::managerCanClose(true, '2030-05-10', 3, 1, $now), 'On peut encore répondre le jour de la date limite.');
+       $this->assertTrue(CampaignLogic::managerCanClose(true, '2030-05-09', 3, 1, $now));
+       $this->assertTrue(CampaignLogic::managerCanClose(true, '2030-05-11', 3, 0, $now));
+       $this->assertFalse(CampaignLogic::managerCanClose(true, null, 3, 1, $now));
+       $this->assertFalse(CampaignLogic::managerCanClose(true, null, 0, 0, $now), 'Personne d\'invité : rien à conclure.');
+       $this->assertFalse(CampaignLogic::managerCanClose(false, '2030-05-09', 3, 0, $now), 'Déjà clôturée.');
+   }
 }

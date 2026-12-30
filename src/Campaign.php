@@ -49,6 +49,11 @@ class Campaign extends Compat\Base\CampaignBase
 
    public const RIGHTNAME = Profile::RIGHT_ASSETSIGN;
 
+   /** Issue #573 : filtre de la liste par statut. */
+   public const FILTER_OPEN   = 'open';
+   public const FILTER_LATE   = 'late';
+   public const FILTER_CLOSED = 'closed';
+
    /**
     * Rapport PDF de la campagne (preuve d'audit A.5.9) : synthèse et détail par personne.
     */
@@ -83,6 +88,266 @@ class Campaign extends Compat\Base\CampaignBase
    }
 
    /**
+    * Issue #573 : la suppression a son propre droit (le droit des fiches permet de lancer et de
+    * suivre une campagne, pas d'en détruire les réponses). L'entité est vérifiée par can().
+    */
+   public static function canPurge(): bool {
+       return (bool) Session::haveRight(Profile::RIGHT_CAMPAIGN, PURGE);
+   }
+
+   public static function canDelete(): bool {
+       return self::canPurge();
+   }
+
+   /**
+    * Issue #573 : ce qu'une suppression emporterait.
+    *
+    * @return array{signed: int, discrepancy: int, answers: int}
+    */
+   public function getDeletionImpact(): array {
+       $stats = $this->getStats();
+       return ['signed' => $stats['confirmed'], 'discrepancy' => $stats['discrepancy'], 'answers' => $stats['responded']];
+   }
+
+   /**
+    * Issue #573 : une campagne qui a des réponses n'est supprimée qu'avec une confirmation explicite
+    * (`_confirm_answers`), quel que soit le chemin (écran, API, action de masse).
+    */
+   public function pre_deleteItem(): bool {
+      if ($this->getDeletionImpact()['answers'] > 0 && empty($this->input['_confirm_answers'])) {
+          Session::addMessageAfterRedirect(htmlescape(__('Cette campagne contient des réponses : cochez la case de confirmation pour la supprimer.', 'assetsign')), false, ERROR);
+          return false;
+      }
+       return true;
+   }
+
+   /**
+    * Issue #573 : supprime les attestations de la campagne. Les PDF signés ne sont jamais détruits :
+    * ils restent dans les documents de GLPI, liés à la fiche de la personne, et leur empreinte, qui
+    * n'existait que dans l'attestation, est notée dans leur commentaire.
+    */
+   public function cleanDBonPurge(): void {
+       $impact = $this->getDeletionImpact();
+      foreach ($this->getAttestations() as $row) {
+          $document = new \Document();
+         if ((int) $row['documents_id'] > 0 && $document->getFromDB((int) $row['documents_id'])) {
+             $note = sprintf(
+                 __('Campagne « %1$s » supprimée le %2$s. Empreinte SHA-256 du PDF signé : %3$s', 'assetsign'),
+                 $this->fields['name'],
+                 Html::convDate(date('Y-m-d')),
+                 $row['signature_hash']
+             );
+             $document->update([
+                 'id'      => $document->getID(),
+                 'comment' => trim((string) ($document->fields['comment'] ?? '') . "\n" . $note),
+             ]);
+         }
+          (new \Document_Item())->deleteByCriteria(['itemtype' => Attestation::class, 'items_id' => (int) $row['id']], true);
+          (new Attestation())->delete(['id' => (int) $row['id'], '_no_message' => true], true);
+      }
+       $this->logAction(sprintf('supprimée (%d réponse(s) signée(s), %d écart(s))', $impact['signed'], $impact['discrepancy']));
+   }
+
+   /** Trace dans les journaux de GLPI : qui a supprimé ou clôturé quelle campagne. */
+   private function logAction(string $action): void {
+       \Glpi\Event::log((int) $this->fields['entities_id'], 'entity', 4, 'setup', sprintf(
+           'AssetSign, campagne n° %d « %s » %s par %s',
+           $this->getID(),
+           (string) $this->fields['name'],
+           $action,
+           (string) ($_SESSION['glpiname'] ?? '')
+       ));
+   }
+
+   /** @return array<string, string> filtre par statut de la liste (issue #573) */
+   public static function getStatusFilters(): array {
+       return [
+           self::FILTER_OPEN   => __('Ouvertes', 'assetsign'),
+           self::FILTER_LATE   => __('Ouvertes, date limite dépassée', 'assetsign'),
+           self::FILTER_CLOSED => __('Clôturées', 'assetsign'),
+       ];
+   }
+
+   /**
+    * Issue #573 : campagnes visibles de la session, filtrées par statut, texte du nom et responsable.
+    * Une valeur de filtre inconnue est ignorée.
+    *
+    * @param array{status?: string, name?: string, users_id_manager?: int} $filters
+    * @return list<self>
+    */
+   public static function findVisible(array $filters = []): array {
+       global $DB;
+
+       $table = self::getTable();
+       $where = getEntitiesRestrictCriteria($table, '', '', true);
+       $status = $filters['status'] ?? '';
+      if ($status === self::FILTER_CLOSED) {
+          $where['status'] = CampaignLogic::CAMPAIGN_CLOSED;
+      } else if ($status === self::FILTER_OPEN || $status === self::FILTER_LATE) {
+          $where['status'] = CampaignLogic::CAMPAIGN_OPEN;
+      }
+      if ($status === self::FILTER_LATE) {
+          $where[] = ['date_deadline' => ['<', date('Y-m-d')]];
+      }
+       $name = trim($filters['name'] ?? '');
+      if ($name !== '') {
+          $where[] = ['name' => ['LIKE', '%' . addcslashes($name, '%_\\') . '%']];
+      }
+      if (($filters['users_id_manager'] ?? 0) > 0) {
+          $where['users_id_manager'] = $filters['users_id_manager'];
+      }
+
+       $campaigns = [];
+      foreach ($DB->request(['FROM' => $table, 'WHERE' => $where, 'ORDER' => 'date_creation DESC']) as $row) {
+          $campaign = new self();
+          $campaign->fields = $row;
+          $campaigns[] = $campaign;
+      }
+       return $campaigns;
+   }
+
+   /** @return array<int, string> responsables des campagnes visibles, pour le filtre de la liste */
+   public static function getVisibleManagers(): array {
+       $managers = [];
+      foreach (self::findVisible() as $campaign) {
+          $id = (int) $campaign->fields['users_id_manager'];
+         if ($id > 0) {
+             $managers[$id] ??= getUserName($id);
+         }
+      }
+       asort($managers);
+       return $managers;
+   }
+
+   /**
+    * Issue #573 : réglages choisis au lancement, montrés en lecture seule sur la page de la campagne.
+    *
+    * @return list<array{label: string, value: string}>
+    */
+   public function getConfigurationSummary(): array {
+       $fields = $this->fields;
+       $groupsId = (int) $fields['groups_id'];
+       $profilesId = (int) $fields['profiles_id'];
+       $launchedBy = (int) $fields['users_id'];
+       return [
+           ['label' => __('Type de campagne', 'assetsign'), 'value' => $this->isCharter() ? __('Signature de la charte informatique', 'assetsign') : __('Attestation de détention du matériel', 'assetsign')],
+           ['label' => __('Entité', 'assetsign'), 'value' => (string) \Dropdown::getDropdownName('glpi_entities', (int) $fields['entities_id'])],
+           ['label' => __('Sous-entités', 'assetsign'), 'value' => !empty($fields['is_recursive']) ? __('Incluses', 'assetsign') : __('Non incluses', 'assetsign')],
+           ['label' => __('Groupe', 'assetsign'), 'value' => $groupsId > 0 ? (string) \Dropdown::getDropdownName('glpi_groups', $groupsId) : __('Tous les groupes', 'assetsign')],
+           ['label' => __('Profil', 'assetsign'), 'value' => $profilesId > 0 ? (string) \Dropdown::getDropdownName('glpi_profiles', $profilesId) : __('Tous les profils', 'assetsign')],
+           ['label' => __('Date limite', 'assetsign'), 'value' => (string) ($fields['date_deadline'] ? Html::convDate($fields['date_deadline']) : __('Aucune', 'assetsign'))],
+           ['label' => __('Lancée le', 'assetsign'), 'value' => (string) Html::convDateTime($fields['date_creation'])],
+           ['label' => __('Lancée par', 'assetsign'), 'value' => $launchedBy > 0 ? getUserName($launchedBy) : __('Tâche automatique', 'assetsign')],
+       ];
+   }
+
+   /**
+    * Issue #573 : une personne peut être responsable d'une campagne si son compte est actif et a une
+    * habilitation dans le périmètre (entité, sous-entités si la campagne les inclut, ou entité
+    * parente avec une habilitation récursive).
+    */
+   public static function isEligibleManager(int $usersId, int $entitiesId, bool $isRecursive): bool {
+       global $DB;
+
+      if ($usersId <= 0) {
+          return false;
+      }
+       $scope = $isRecursive ? array_values(getSonsOf('glpi_entities', $entitiesId)) : [$entitiesId];
+       $or = [['glpi_profiles_users.entities_id' => $scope]];
+       $ancestors = array_values(getAncestorsOf('glpi_entities', $entitiesId));
+      if ($ancestors !== []) {
+          $or[] = ['glpi_profiles_users.entities_id' => $ancestors, 'glpi_profiles_users.is_recursive' => 1];
+      }
+       return $DB->request([
+           'SELECT'     => ['glpi_users.id'],
+           'FROM'       => 'glpi_users',
+           'INNER JOIN' => [
+               'glpi_profiles_users' => ['FKEY' => ['glpi_profiles_users' => 'users_id', 'glpi_users' => 'id']],
+           ],
+           'WHERE'      => [
+               'glpi_users.id'         => $usersId,
+               'glpi_users.is_active'  => 1,
+               'glpi_users.is_deleted' => 0,
+               ['OR' => $or],
+           ],
+           'LIMIT'      => 1,
+       ])->count() > 0;
+   }
+
+   /** @throws \RuntimeException personne hors du périmètre de la campagne */
+   private static function assertEligibleManager(int $usersId, int $entitiesId, bool $isRecursive): void {
+      if ($usersId > 0 && !self::isEligibleManager($usersId, $entitiesId, $isRecursive)) {
+          throw new \RuntimeException(__('Cette personne ne peut pas être responsable : son compte doit être actif et habilité dans l\'entité de la campagne.', 'assetsign'));
+      }
+   }
+
+   /**
+    * Issue #573 : nomme, change ou retire (0) le responsable d'une campagne ouverte.
+    *
+    * @throws \RuntimeException campagne clôturée ou permanente, personne hors du périmètre
+    */
+   public function setManager(int $usersId): void {
+      if (!$this->isOpen() || $this->isOnDemand()) {
+          throw new \RuntimeException(__('Le responsable de cette campagne ne peut plus être modifié.', 'assetsign'));
+      }
+       self::assertEligibleManager($usersId, (int) $this->fields['entities_id'], !empty($this->fields['is_recursive']));
+       $this->update(['id' => $this->getID(), 'users_id_manager' => max(0, $usersId)]);
+   }
+
+   /**
+    * Issue #573 : la personne suit cette campagne en libre-service : elle en est la responsable et
+    * reste habilitée dans son périmètre (vérifié à chaque accès, pas seulement à la nomination).
+    */
+   public function canBeFollowedBy(int $usersId): bool {
+       return $usersId > 0
+           && (int) ($this->fields['users_id_manager'] ?? 0) === $usersId
+           && self::isEligibleManager($usersId, (int) $this->fields['entities_id'], !empty($this->fields['is_recursive']));
+   }
+
+   /**
+    * @return list<self> campagnes dont la personne est responsable, les ouvertes d'abord
+    */
+   public static function managedBy(int $usersId): array {
+       global $DB;
+
+       $campaigns = [];
+      if ($usersId <= 0) {
+          return $campaigns;
+      }
+      foreach ($DB->request([
+              'FROM'  => self::getTable(),
+              'WHERE' => ['users_id_manager' => $usersId],
+              'ORDER' => ['status ASC', 'date_creation DESC'],
+          ]) as $row
+      ) {
+          $campaign = new self();
+          $campaign->fields = $row;
+         if ($campaign->canBeFollowedBy($usersId)) {
+             $campaigns[] = $campaign;
+         }
+      }
+       return $campaigns;
+   }
+
+   public function canBeClosedByManager(): bool {
+       $stats = $this->getStats();
+       return !$this->isOnDemand()
+           && CampaignLogic::managerCanClose($this->isOpen(), $this->fields['date_deadline'], $stats['total'], $stats['pending'], time());
+   }
+
+   /**
+    * Issue #573 : clôture par le responsable, depuis le libre-service.
+    *
+    * @throws \RuntimeException date limite non atteinte et réponses manquantes
+    */
+   public function closeAsManager(int $usersId): void {
+      if (!$this->canBeFollowedBy($usersId) || !$this->canBeClosedByManager()) {
+          throw new \RuntimeException(__('Vous pourrez clôturer cette campagne quand tout le monde aura répondu ou quand la date limite sera passée.', 'assetsign'));
+      }
+       $this->close();
+   }
+
+   /**
     * Lance une campagne : une attestation par personne du périmètre détenant du matériel, ou, pour
     * une campagne de charte (issue #204), par personne du périmètre, la charte en vigueur étant
     * figée dans la campagne au lancement.
@@ -91,13 +356,16 @@ class Campaign extends Compat\Base\CampaignBase
     * elle, la charte historique de l'entité, comme avant. La révision et l'empreinte du contenu
     * sont figées avec le texte.
     *
-    * @param array{name: string, entities_id: int, is_recursive: bool, groups_id: int, profiles_id: int, date_deadline: string, type?: int, only_outdated?: bool, charters_id?: int} $input
-    * @throws \RuntimeException campagne de charte sans charte configurée pour l'entité
+    * @param array{name: string, entities_id: int, is_recursive: bool, groups_id: int, profiles_id: int, date_deadline: string, type?: int, only_outdated?: bool, charters_id?: int, users_id_manager?: int} $input
+    * @throws \RuntimeException campagne de charte sans charte configurée pour l'entité, ou responsable
+    *   hors du périmètre (issue #573)
     */
    public static function launch(array $input): ?self {
        $type = (int) ($input['type'] ?? CampaignLogic::TYPE_HOLDING) === CampaignLogic::TYPE_CHARTER
            ? CampaignLogic::TYPE_CHARTER
            : CampaignLogic::TYPE_HOLDING;
+       $managerId = max(0, (int) ($input['users_id_manager'] ?? 0));
+       self::assertEligibleManager($managerId, (int) $input['entities_id'], (bool) $input['is_recursive']);
        $charter = '';
        $charterItem = null;
       if ($type === CampaignLogic::TYPE_CHARTER) {
@@ -154,6 +422,7 @@ class Campaign extends Compat\Base\CampaignBase
            'date_deadline'   => $input['date_deadline'] !== '' ? $input['date_deadline'] : null,
            'status'          => CampaignLogic::CAMPAIGN_OPEN,
            'users_id'        => Session::getLoginUserID() ?: 0,
+           'users_id_manager' => $managerId,
        ]);
       if (!$id) {
           return null;
@@ -378,6 +647,7 @@ class Campaign extends Compat\Base\CampaignBase
 
    public function close(): void {
        $this->update(['id' => $this->getID(), 'status' => CampaignLogic::CAMPAIGN_CLOSED]);
+       $this->logAction('clôturée');
    }
 
    /**
@@ -900,6 +1170,7 @@ class Campaign extends Compat\Base\CampaignBase
                 `date_deadline` date DEFAULT NULL,
                 `status` tinyint NOT NULL DEFAULT 0,
                 `users_id` int unsigned NOT NULL DEFAULT 0,
+                `users_id_manager` int unsigned NOT NULL DEFAULT 0,
                 `tickets_id` int unsigned NOT NULL DEFAULT 0,
                 `date_creation` timestamp NULL DEFAULT NULL,
                 `date_mod` timestamp NULL DEFAULT NULL,
@@ -907,6 +1178,7 @@ class Campaign extends Compat\Base\CampaignBase
                 KEY `entities_id` (`entities_id`),
                 KEY `status` (`status`),
                 KEY `type` (`type`),
+                KEY `users_id_manager` (`users_id_manager`),
                 KEY `plugin_assetsign_charters_id` (`plugin_assetsign_charters_id`)
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;");
       } else if (!$DB->fieldExists($table, 'type')) {
@@ -933,6 +1205,12 @@ class Campaign extends Compat\Base\CampaignBase
           $migration->addField($table, 'charter_revision_date', 'date', ['after' => 'charter_revision']);
           $migration->addField($table, 'is_on_demand', 'bool', ['value' => 0, 'after' => 'charter_revision_date']);
           $migration->addKey($table, 'plugin_assetsign_charters_id');
+          $migration->migrationOneTable($table);
+      }
+       // Issue #573 : responsable de la campagne.
+      if (!$DB->fieldExists($table, 'users_id_manager')) {
+          $migration->addField($table, 'users_id_manager', 'fkey', ['after' => 'users_id']);
+          $migration->addKey($table, 'users_id_manager');
           $migration->migrationOneTable($table);
       }
    }

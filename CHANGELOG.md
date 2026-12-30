@@ -9,6 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Campagnes d'attestation : filtres, responsable, configuration visible et suppression** (#573).
+  La liste se filtre par statut (ouvertes, ouvertes avec date limite dépassée, clôturées), par nom et
+  par responsable. La page d'une campagne montre sa configuration en lecture seule. Un responsable,
+  choisi au lancement ou plus tard, suit l'état de sa campagne depuis « Mon matériel et mes
+  documents », sans droit sur AssetSign ; il ne peut la clôturer que si la date limite est passée ou
+  si tout le monde a répondu. Nouveau droit par profil « Suppression des campagnes d'attestation »,
+  refusé par défaut hors profils administrateurs : si des personnes ont répondu, un avertissement et
+  une case à cocher sont exigés ; les PDF signés restent dans les documents de GLPI, avec leur
+  empreinte SHA-256 en commentaire. Suppressions et clôtures sont inscrites dans les journaux de GLPI.
 - **Quantités et stock par type de matériel** (#554). Parc > AssetSign > Pilotage du parc, page
   « Quantités et stock » : pour chaque type (et modèle, en option), par lieu ou par entité, nombre de
   matériels en stock, attribués, en prêt (dont en retard), en réparation ou autre ; un clic sur un
