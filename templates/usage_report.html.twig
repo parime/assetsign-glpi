@@ -135,7 +135,7 @@
             {% for r in rows %}
               <tr>
                 <td>{{ r.service }}</td>
-                <td><span class="text-secondary small">{{ r.type }}</span><br><a href="{{ r.url }}" title="{{ __('Ouvrir la fiche de remise', 'assetsign') }}">{{ r.name }}</a></td>
+                <td><span class="text-secondary small">{{ r.type }}</span><br><a class="text-decoration-underline" href="{{ r.url }}" title="{{ __('Ouvrir la fiche de remise', 'assetsign') }}">{{ r.name }}</a></td>
                 {% if entity_choices is not empty %}<td class="small">{{ r.entity }}</td>{% endif %}
                 {% if with_person %}<td>{{ r.person }}</td>{% endif %}
                 <td>{{ r.start|formatted_date }}</td>
