@@ -49,7 +49,7 @@
       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
       <input type="hidden" name="reservations_id" value="{{ reservations_id }}">
       <button type="submit" name="prepare_and_send" value="1" class="btn btn-primary"><i class="ti ti-send me-1" aria-hidden="true"></i>{{ __('Envoyer pour signature', 'assetsign') }}</button>
-      <button type="submit" name="prepare" value="1" class="btn btn-outline-primary"><i class="ti ti-pencil me-1" aria-hidden="true"></i>{{ __('Compléter d\'abord (brouillon)', 'assetsign') }}</button>
+      <button type="submit" name="prepare" value="1" class="btn btn-outline-secondary"><i class="ti ti-pencil me-1" aria-hidden="true"></i>{{ __('Compléter d\'abord (brouillon)', 'assetsign') }}</button>
     </form>
   {% endif %}
 </div>

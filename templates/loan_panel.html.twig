@@ -25,6 +25,6 @@
     {% if overdue > 0 %}
       <span class="badge bg-danger-subtle text-danger-emphasis" data-loan-overdue="{{ overdue }}"><i class="ti ti-alert-triangle" aria-hidden="true"></i> {{ _n('%d en retard', '%d en retard', overdue, 'assetsign')|format(overdue) }}</span>
     {% endif %}
-    <a href="{{ url }}" class="btn btn-sm btn-outline-primary ms-auto"><i class="ti ti-list me-1" aria-hidden="true"></i>{{ __('Voir les prêts', 'assetsign') }}</a>
+    <a href="{{ url }}" class="btn btn-sm btn-outline-secondary ms-auto"><i class="ti ti-list me-1" aria-hidden="true"></i>{{ __('Voir les prêts', 'assetsign') }}</a>
   </div>
 </div>
