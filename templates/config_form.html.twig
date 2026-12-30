@@ -914,6 +914,19 @@
             <label class="form-check-label" for="resolve_ticket_on_signature"><i class="ti ti-ticket me-1"></i>{{ __('Résoudre le ticket lié quand la feuille est signée', 'assetsign') }}</label>
             <div class="form-text">{{ __('Une feuille préparée depuis un ticket (onglet « Remise de matériel ») ajoute toujours un suivi au ticket avec le document signé ; si cette case est cochée, le ticket est aussi résolu.', 'assetsign') }}</div>
           </div>
+          {# Issue #508 : dates natives de l'onglet Gestion, désactivées par défaut #}
+          <div class="mb-3 form-check">
+            <input type="hidden" name="fill_use_date" value="0">
+            <input type="checkbox" name="fill_use_date" value="1" class="form-check-input" id="fill_use_date" {{ config.fill_use_date|default(0) ? 'checked' : '' }}>
+            <label class="form-check-label" for="fill_use_date"><i class="ti ti-calendar-check me-1"></i>{{ __('Renseigner la date de mise en service à la première attribution signée', 'assetsign') }}</label>
+            <div class="form-text">{{ __('Champ « Date de mise en service » de l\'onglet Gestion du matériel. Une date déjà saisie n\'est jamais remplacée.', 'assetsign') }}</div>
+          </div>
+          <div class="mb-3 form-check">
+            <input type="hidden" name="fill_inventory_date" value="0">
+            <input type="checkbox" name="fill_inventory_date" value="1" class="form-check-input" id="fill_inventory_date" {{ config.fill_inventory_date|default(0) ? 'checked' : '' }}>
+            <label class="form-check-label" for="fill_inventory_date"><i class="ti ti-scan me-1"></i>{{ __('Renseigner la date du dernier inventaire physique à l\'attribution signée, à la restitution signée et au scan', 'assetsign') }}</label>
+            <div class="form-text">{{ __('La date ne fait qu\'avancer ; rien n\'est écrit pour un élément déclaré manquant au retour. Pour ces deux dates, le technicien de la fiche (ou la personne qui scanne) doit avoir le droit de modifier le matériel et ses informations financières : sinon, rien n\'est écrit.', 'assetsign') }}</div>
+          </div>
           {# Issue #174 : le materiel remis avec est aussi attribue dans GLPI #}
           <div class="mb-3 form-check">
             <input type="hidden" name="assign_handed_items" value="0">

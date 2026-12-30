@@ -12076,3 +12076,15 @@ msgstr ""
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Points de contrôle de maintenance"
+
+msgid "Renseigner la date de mise en service à la première attribution signée"
+msgstr "Renseigner la date de mise en service à la première attribution signée"
+
+msgid "Champ « Date de mise en service » de l'onglet Gestion du matériel. Une date déjà saisie n'est jamais remplacée."
+msgstr "Champ « Date de mise en service » de l'onglet Gestion du matériel. Une date déjà saisie n'est jamais remplacée."
+
+msgid "Renseigner la date du dernier inventaire physique à l'attribution signée, à la restitution signée et au scan"
+msgstr "Renseigner la date du dernier inventaire physique à l'attribution signée, à la restitution signée et au scan"
+
+msgid "La date ne fait qu'avancer ; rien n'est écrit pour un élément déclaré manquant au retour. Pour ces deux dates, le technicien de la fiche (ou la personne qui scanne) doit avoir le droit de modifier le matériel et ses informations financières : sinon, rien n'est écrit."
+msgstr "La date ne fait qu'avancer ; rien n'est écrit pour un élément déclaré manquant au retour. Pour ces deux dates, le technicien de la fiche (ou la personne qui scanne) doit avoir le droit de modifier le matériel et ses informations financières : sinon, rien n'est écrit."

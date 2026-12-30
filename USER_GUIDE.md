@@ -105,6 +105,13 @@ La frise complète aussi automatiquement les dates connues depuis l'onglet **Inf
 
 La date de réforme peut d'ailleurs être **renseignée automatiquement** plutôt que saisie à la main : dans Configuration > AssetSign > onglet **Réforme**, choisissez les États du matériel qui doivent déclencher l'écriture de cette date (même mécanisme que les déclenchements Attribution/Restitution/Don/Vente). Aucune fiche n'est créée pour autant : seul le champ natif GLPI « Réforme » (onglet Finances/Infocom) est écrit à la date du jour, exactement ce que la frise ci-dessus affiche déjà en lecture seule. Une date déjà renseignée (saisie manuelle ou déclenchement précédent) n'est jamais écrasée.
 
+Deux autres dates de l'onglet Gestion peuvent se renseigner seules (Configuration > AssetSign > onglet **Compléments**, deux cases par entité, désactivées par défaut) :
+
+- **Date de mise en service** : posée à la première attribution signée du matériel, seulement si le champ est vide.
+- **Date du dernier inventaire physique** : posée à l'attribution signée, à la restitution signée et au scan d'un inventaire physique. La date ne fait qu'avancer ; rien n'est posé pour un élément déclaré manquant au contrôle du retour, ni retiré si vous supprimez ensuite une ligne du rapport d'inventaire.
+
+Le matériel remis avec le poste est traité comme le matériel principal ; pour une fiche signée sur papier, c'est la date de la signature papier qui compte. Rien n'est écrit sans une personne autorisée à modifier à la fois le matériel et ses informations financières : la personne qui scanne ou, à la signature, le **technicien de la fiche** (le bénéficiaire, souvent en libre-service, n'a pas ces droits et n'en reçoit aucun). Si les dates restent vides, vérifiez dans Administration > Profils que ce technicien a le droit de créer et de modifier les informations financières. Chaque date écrite apparaît dans l'onglet Historique du matériel.
+
 Les **tickets liés** au matériel apparaissent également dans la frise, en lecture seule (rien n'est recopié ni modifiable depuis cet onglet) : chaque technicien ne voit que les tickets auxquels il a réellement accès, exactement comme sur l'onglet Tickets natif du matériel. Désactivable par entité, dans le même onglet de configuration.
 
 La carte de synthèse affiche aussi des **indicateurs temporels** : l'âge du matériel (depuis son achat si la date est connue dans Infocom, sinon depuis son entrée dans GLPI : le libellé précise toujours laquelle des deux), le temps réellement utilisé (cumul des périodes où le matériel a été attribué à quelqu'un, en pourcentage de son âge) et le temps passé en stock. La durée de chaque « vie » (période d'attribution à une même personne) est également affichée directement dans la liste.
@@ -327,8 +334,9 @@ Si vous gardez le lieu de la campagne, tout son périmètre convient.
 Le **rapport de rapprochement** classe chaque matériel : *Trouvé* (scanné, rangé dans ce lieu dans
 GLPI), *À un autre emplacement* (scanné ici, mais GLPI le place ailleurs), *Absent* (attendu dans
 ce lieu, pas scanné), *En trop* (code qui ne correspond à aucun matériel de vos entités). L'export
-CSV sert de preuve d'inventaire ; **Clôturer la campagne** fige le rapport. Le plugin ne modifie
-jamais le parc : corrigez les écarts depuis la fiche du matériel. Il faut le droit de lecture
+CSV sert de preuve d'inventaire ; **Clôturer la campagne** fige le rapport. Le plugin ne corrige
+jamais le parc : corrigez les écarts depuis la fiche du matériel. Seule la date du dernier inventaire
+physique du matériel scanné peut être posée, si l'entité l'a choisi (désactivé par défaut). Il faut le droit de lecture
 AssetSign pour consulter, et le droit de modification pour créer une campagne et scanner ; seul le
 matériel de vos entités est pris en compte.
 

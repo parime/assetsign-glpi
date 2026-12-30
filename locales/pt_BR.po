@@ -12008,3 +12008,15 @@ msgid ""
 msgstr ""
 "Os e-mails são configurados em Configurar > Notificações do GLPI: eventos, "
 "modelos e notificações começam ali com \"AssetSign - \"."
+
+msgid "Renseigner la date de mise en service à la première attribution signée"
+msgstr "Preencher a data de entrada em serviço na primeira atribuição assinada"
+
+msgid "Champ « Date de mise en service » de l'onglet Gestion du matériel. Une date déjà saisie n'est jamais remplacée."
+msgstr "Campo \"Data inicial\" da aba Gerência do equipamento. Uma data já informada nunca é substituída."
+
+msgid "Renseigner la date du dernier inventaire physique à l'attribution signée, à la restitution signée et au scan"
+msgstr "Preencher a data do último inventário físico na atribuição assinada, na devolução assinada e na leitura do código"
+
+msgid "La date ne fait qu'avancer ; rien n'est écrit pour un élément déclaré manquant au retour. Pour ces deux dates, le technicien de la fiche (ou la personne qui scanne) doit avoir le droit de modifier le matériel et ses informations financières : sinon, rien n'est écrit."
+msgstr "A data só avança; nada é gravado para um item declarado ausente na devolução. Para as duas datas, o técnico da ficha (ou a pessoa que faz a leitura) deve ter o direito de modificar o equipamento e suas informações financeiras: caso contrário, nada é gravado."

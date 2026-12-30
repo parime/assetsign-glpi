@@ -12105,3 +12105,15 @@ msgstr ""
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Punti di controllo di manutenzione"
+
+msgid "Renseigner la date de mise en service à la première attribution signée"
+msgstr "Compilare la data di messa in servizio alla prima assegnazione firmata"
+
+msgid "Champ « Date de mise en service » de l'onglet Gestion du matériel. Une date déjà saisie n'est jamais remplacée."
+msgstr "Campo «Data di collaudo» della scheda Gestione del materiale. Una data già inserita non viene mai sostituita."
+
+msgid "Renseigner la date du dernier inventaire physique à l'attribution signée, à la restitution signée et au scan"
+msgstr "Compilare la data dell'ultimo inventario fisico all'assegnazione firmata, alla restituzione firmata e alla scansione"
+
+msgid "La date ne fait qu'avancer ; rien n'est écrit pour un élément déclaré manquant au retour. Pour ces deux dates, le technicien de la fiche (ou la personne qui scanne) doit avoir le droit de modifier le matériel et ses informations financières : sinon, rien n'est écrit."
+msgstr "La data può solo avanzare; non viene scritto nulla per un elemento dichiarato mancante alla restituzione. Per entrambe le date, il tecnico della scheda (o la persona che scansiona) deve avere il diritto di modificare il materiale e le sue informazioni finanziarie: altrimenti non viene scritto nulla."

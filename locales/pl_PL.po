@@ -12010,3 +12010,15 @@ msgid ""
 msgstr ""
 "Wiadomości e-mail ustawia się w GLPI w Konfiguracja > Powiadomienia: "
 "zdarzenia, szablony i powiadomienia zaczynają się tam od „AssetSign - ”."
+
+msgid "Renseigner la date de mise en service à la première attribution signée"
+msgstr "Uzupełniaj datę uruchomienia przy pierwszym podpisanym przydziale"
+
+msgid "Champ « Date de mise en service » de l'onglet Gestion du matériel. Une date déjà saisie n'est jamais remplacée."
+msgstr "Pole „Data rozpoczęcia” na karcie Zarządzanie sprzętu. Wprowadzona już data nigdy nie jest zastępowana."
+
+msgid "Renseigner la date du dernier inventaire physique à l'attribution signée, à la restitution signée et au scan"
+msgstr "Uzupełniaj datę ostatniej inwentaryzacji fizycznej przy podpisanym przydziale, podpisanym zwrocie i skanowaniu"
+
+msgid "La date ne fait qu'avancer ; rien n'est écrit pour un élément déclaré manquant au retour. Pour ces deux dates, le technicien de la fiche (ou la personne qui scanne) doit avoir le droit de modifier le matériel et ses informations financières : sinon, rien n'est écrit."
+msgstr "Data może się tylko przesuwać do przodu; nic nie jest zapisywane dla elementu zgłoszonego jako brakujący przy zwrocie. W przypadku obu dat technik arkusza (lub osoba skanująca) musi mieć prawo do modyfikacji sprzętu i jego informacji finansowych: w przeciwnym razie nic nie jest zapisywane."

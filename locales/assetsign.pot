@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 11:49+0000\n"
+"POT-Creation-Date: 2026-12-30 12:21+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -88,14 +88,14 @@ msgid ""
 msgstr ""
 
 #: front/attestation.form.php:95 front/charter.form.php:70
-#: front/mysignatures.php:273 src/ProofExport.php:443
+#: front/mysignatures.php:286 src/ProofExport.php:443
 #: templates/campaign_list.html.twig
 #: templates/config_transfer_preview.html.twig
 #: templates/pdf/attestation.html.twig templates/sign_page.html.twig
 msgid "Conditions particulières"
 msgstr ""
 
-#: front/attestation.form.php:96 front/mysignatures.php:274 src/Charter.php:70
+#: front/attestation.form.php:96 front/mysignatures.php:287 src/Charter.php:70
 #: src/Charter.php:826 src/ProofExport.php:444 src/SignedDocuments.php:235
 #: templates/_my_charters.html.twig templates/campaign_form.html.twig
 #: templates/campaign_list.html.twig templates/charter_list.html.twig
@@ -104,10 +104,14 @@ msgstr ""
 msgid "Charte informatique"
 msgstr ""
 
-#: front/attestation.form.php:119 src/Campaign.php:411
+#: front/attestation.form.php:119 src/Campaign.php:412
 #: templates/campaign_form.html.twig templates/pdf/attestation.html.twig
 #, php-format
 msgid "%1$s, révision %2$s"
+msgstr ""
+
+#: front/attestation.form.php:128
+msgid "Non demandée"
 msgstr ""
 
 #: front/bulktransfer.php:47
@@ -118,68 +122,69 @@ msgid ""
 "les deux signatures."
 msgstr ""
 
-#: front/bulktransfer.php:58 src/Assetsign.php:1540
+#: front/bulktransfer.php:58 src/Assetsign.php:1542
 #: templates/bulk_transfer.html.twig
 msgid "Passation groupée"
 msgstr ""
 
-#: front/campaign.form.php:64 front/campaign.form.php:101
+#: front/campaign.form.php:65 front/campaign.form.php:102
 msgid "La campagne n'a pas pu être créée."
 msgstr ""
 
-#: front/campaign.form.php:69
+#: front/campaign.form.php:70
 #, php-format
 msgid ""
 "Campagne lancée : %d personne(s) invitée(s) à signer les nouvelles "
 "conditions particulières."
 msgstr ""
 
-#: front/campaign.form.php:70 front/campaign.form.php:106
+#: front/campaign.form.php:71 front/campaign.form.php:107
 #, php-format
 msgid ""
 "Campagne lancée : %d personne(s) invitée(s) à signer la charte informatique."
 msgstr ""
 
-#: front/campaign.form.php:107
+#: front/campaign.form.php:108
 #, php-format
 msgid "Campagne lancée : %d personne(s) invitée(s) à attester leur matériel."
 msgstr ""
 
-#: front/campaign.form.php:129
+#: front/campaign.form.php:130
 #, php-format
 msgid "%d relance(s) envoyée(s)."
 msgstr ""
 
-#: front/campaign.form.php:132 front/mysignatures.php:150
+#: front/campaign.form.php:133 front/mysignatures.php:151
 msgid "Campagne clôturée : les attestations ne peuvent plus être modifiées."
 msgstr ""
 
-#: front/campaign.form.php:144
+#: front/campaign.form.php:145
 msgid "Responsable de la campagne enregistré."
 msgstr ""
 
-#: front/campaign.form.php:158
+#: front/campaign.form.php:173
 msgid "Campagne supprimée."
 msgstr ""
 
-#: front/campaign.form.php:174 templates/campaign_form.html.twig
+#: front/campaign.form.php:189 templates/campaign_form.html.twig
 #: templates/my_campaign.html.twig
 msgid "Date de réponse"
 msgstr ""
 
-#: front/campaign.form.php:174 templates/campaign_form.html.twig
+#: front/campaign.form.php:189 templates/campaign_form.html.twig
 #: templates/my_campaign.html.twig templates/pdf/campaign_report.html.twig
 #: templates/renewal_change.html.twig
 msgid "Matériels"
 msgstr ""
 
-#: front/campaign.form.php:174 templates/campaign_form.html.twig
+#: front/campaign.form.php:189 templates/_campaign_ignored.html.twig
+#: templates/_campaign_people.html.twig templates/campaign_form.html.twig
 #: templates/deadline_calendar.html.twig templates/my_campaign.html.twig
 #: templates/pdf/campaign_report.html.twig templates/recovery_list.html.twig
 msgid "Personne"
 msgstr ""
 
-#: front/campaign.form.php:175 src/Movement.php:198
+#: front/campaign.form.php:190 src/Movement.php:198
 #: src/NotificationTargetAttestation.php:128 templates/assetsign_form.html.twig
 #: templates/custodycase_form.html.twig templates/custodycase_tab.html.twig
 #: templates/maintenance_create.html.twig templates/maintenance_form.html.twig
@@ -193,12 +198,12 @@ msgstr ""
 msgid "Commentaire"
 msgstr ""
 
-#: front/campaign.form.php:175 templates/campaign_form.html.twig
+#: front/campaign.form.php:190 templates/campaign_form.html.twig
 #: templates/departure_list.html.twig templates/my_campaign.html.twig
 msgid "Relances"
 msgstr ""
 
-#: front/campaign.form.php:175 front/mysignatures.php:219
+#: front/campaign.form.php:190 front/mysignatures.php:232
 #: src/NotificationTargetAttestation.php:129 src/PassportEvent.php:1096
 #: templates/_intervention_summary.html.twig
 #: templates/maintenance_tab.html.twig templates/pdf/_intervention.html.twig
@@ -206,9 +211,26 @@ msgstr ""
 msgid "Ticket"
 msgstr ""
 
-#: front/campaign.form.php:175 templates/campaign_form.html.twig
+#: front/campaign.form.php:190 templates/campaign_form.html.twig
 #: templates/pdf/campaign_report.html.twig
 msgid "Écart"
+msgstr ""
+
+#: front/campaign.form.php:192 templates/_campaign_ignored.html.twig
+#: templates/pdf/campaign_report.html.twig
+msgid "Justificatif"
+msgstr ""
+
+#: front/campaign.form.php:192
+msgid "Modification de la liste"
+msgstr ""
+
+#: front/campaign.form.php:192
+msgid "Modifié le"
+msgstr ""
+
+#: front/campaign.form.php:192
+msgid "Modifié par"
 msgstr ""
 
 #: front/charterversions.php:60 templates/campaign_list.html.twig
@@ -365,49 +387,49 @@ msgstr ""
 msgid "Un mouvement se crée depuis l'onglet Mouvements du matériel concerné."
 msgstr ""
 
-#: front/mysignatures.php:72
+#: front/mysignatures.php:73
 msgid ""
 "Le signalement depuis « Mon matériel » est désactivé : contactez le service "
 "informatique."
 msgstr ""
 
-#: front/mysignatures.php:88
+#: front/mysignatures.php:89
 #, php-format
 msgid ""
 "Votre signalement est enregistré (ticket n° %d). Le service informatique va "
 "vous recontacter."
 msgstr ""
 
-#: front/mysignatures.php:158 templates/my_campaign.html.twig
+#: front/mysignatures.php:170 templates/my_campaign.html.twig
 #: templates/my_team.html.twig
 msgid "Mon matériel et mes documents"
 msgstr ""
 
-#: front/mysignatures.php:237 templates/_my_equipment.html.twig
+#: front/mysignatures.php:250 templates/_my_equipment.html.twig
 #: templates/my_signatures.html.twig
 #, php-format
 msgid "N° de série : %s"
 msgstr ""
 
-#: front/mysignatures.php:253
+#: front/mysignatures.php:266
 msgid "Restitution de départ"
 msgstr ""
 
-#: front/mysignatures.php:254 front/mysignatures.php:277
+#: front/mysignatures.php:267 front/mysignatures.php:290
 #, php-format
 msgid "%d matériel"
 msgid_plural "%d matériels"
 msgstr[0] ""
 msgstr[1] ""
 
-#: front/mysignatures.php:275 src/Attestation.php:54 src/ProofExport.php:445
+#: front/mysignatures.php:288 src/Attestation.php:54 src/ProofExport.php:445
 #: src/SignedDocuments.php:236
 msgid "Attestation de détention"
 msgid_plural "Attestations de détention"
 msgstr[0] ""
 msgstr[1] ""
 
-#: front/mysignatures.php:289
+#: front/mysignatures.php:302
 msgid "Mes documents à signer"
 msgstr ""
 
@@ -472,8 +494,8 @@ msgstr ""
 
 #: front/replacement.php:51 src/Api/EnvironmentalDataFormController.php:40
 #: src/Api/PassportBackfillController.php:39 src/Api/QrLabelController.php:64
-#: src/Api/ResidualValueFormController.php:39 src/Assetsign.php:2391
-#: src/Assetsign.php:2645
+#: src/Api/ResidualValueFormController.php:39 src/Assetsign.php:2393
+#: src/Assetsign.php:2647
 msgid "Matériel introuvable."
 msgstr ""
 
@@ -484,12 +506,12 @@ msgid ""
 "attribué et l'ancien restitué à la signature."
 msgstr ""
 
-#: front/replacement.php:73 src/Assetsign.php:1442
+#: front/replacement.php:73 src/Assetsign.php:1444
 #: templates/_replacement_card.html.twig templates/replacement.html.twig
 msgid "Remplacement"
 msgstr ""
 
-#: front/setup.php:42
+#: front/setup.php:42 src/CampaignPeople.php:86
 msgid "Action inconnue."
 msgstr ""
 
@@ -533,19 +555,19 @@ msgstr ""
 msgid "Attestation annulée : elle ne compte plus pour la sortie du matériel."
 msgstr ""
 
-#: hook.php:225 src/Config.php:273
+#: hook.php:225 src/Config.php:276
 msgid "Assetsign & signature"
 msgstr ""
 
-#: hook.php:231 src/Assetsign.php:1216
+#: hook.php:231 src/Assetsign.php:1218
 msgid "Attributions en attente de signature"
 msgstr ""
 
-#: hook.php:238 src/Assetsign.php:1217
+#: hook.php:238 src/Assetsign.php:1219
 msgid "Attributions signées"
 msgstr ""
 
-#: hook.php:245 src/Assetsign.php:1218
+#: hook.php:245 src/Assetsign.php:1220
 msgid "Attributions expirées"
 msgstr ""
 
@@ -666,8 +688,8 @@ msgstr ""
 msgid "Le scan dépasse la taille maximale (%d Mo)."
 msgstr ""
 
-#: src/Api/AssetsignFormController.php:139 src/Assetsign.php:4185
-#: src/Assetsign.php:4197 src/Assetsign.php:4209 src/Movement.php:418
+#: src/Api/AssetsignFormController.php:139 src/Assetsign.php:4187
+#: src/Assetsign.php:4199 src/Assetsign.php:4211 src/Movement.php:418
 #: src/Movement.php:430 src/Movement.php:442 src/PaperSignature.php:121
 #: src/PaperSignature.php:185 src/PaperSignature.php:262
 #: src/PaperSignature.php:280 src/PaperSignature.php:285
@@ -876,7 +898,7 @@ msgstr ""
 msgid "Ce document ne correspond pas à votre compte utilisateur."
 msgstr ""
 
-#: src/Api/SignController.php:425 src/Assetsign.php:3276
+#: src/Api/SignController.php:425 src/Assetsign.php:3278
 #: src/InterventionReport.php:272
 msgid "La signature sur place n'est pas possible pour cette fiche."
 msgstr ""
@@ -998,7 +1020,7 @@ msgstr ""
 #: src/Maintenance.php:99 src/Movement.php:136
 #: src/NotificationTargetAssetsign.php:266
 #: src/NotificationTargetAttestation.php:131
-#: src/NotificationTargetDeparture.php:125 src/PhysicalInventory.php:640
+#: src/NotificationTargetDeparture.php:125 src/PhysicalInventory.php:645
 #: src/Renewal.php:212 src/StockOverview.php:196 src/WipeAttestation.php:153
 #: templates/assetsign_form.html.twig templates/assetsign_tab.html.twig
 #: templates/attestation_form.html.twig templates/custodycase_form.html.twig
@@ -1088,542 +1110,542 @@ msgstr ""
 msgid "Scan signé sur papier"
 msgstr ""
 
-#: src/Assetsign.php:490
+#: src/Assetsign.php:492
 #, php-format
 msgid "Restitution n° %s signée : utilisateur retiré du matériel"
 msgstr ""
 
-#: src/Assetsign.php:546 templates/assetsign_form.html.twig
+#: src/Assetsign.php:548 templates/assetsign_form.html.twig
 #: templates/assetsign_tab.html.twig
 msgid "Télécharger (signé)"
 msgstr ""
 
-#: src/Assetsign.php:547 templates/assetsign_form.html.twig
+#: src/Assetsign.php:549 templates/assetsign_form.html.twig
 #: templates/assetsign_tab.html.twig
 msgid "Télécharger (scan signé sur papier)"
 msgstr ""
 
-#: src/Assetsign.php:548 templates/assetsign_form.html.twig
+#: src/Assetsign.php:550 templates/assetsign_form.html.twig
 #: templates/assetsign_tab.html.twig
 msgid "Télécharger (non signé)"
 msgstr ""
 
-#: src/Assetsign.php:809
+#: src/Assetsign.php:811
 msgid "Exporter les fiches signées (ZIP)"
 msgstr ""
 
-#: src/Assetsign.php:814 templates/assetsign_form.html.twig
+#: src/Assetsign.php:816 templates/assetsign_form.html.twig
 #: templates/departure_form.html.twig
 msgid "Relancer maintenant"
 msgstr ""
 
-#: src/Assetsign.php:816 templates/assetsign_form.html.twig
+#: src/Assetsign.php:818 templates/assetsign_form.html.twig
 msgid "Annuler la demande"
 msgstr ""
 
-#: src/Assetsign.php:826
+#: src/Assetsign.php:828
 msgid ""
 "Préparer une archive ZIP des fiches signées sélectionnées, avec l'index des "
 "preuves ? Les fiches non signées sont ignorées."
 msgstr ""
 
-#: src/Assetsign.php:831
+#: src/Assetsign.php:833
 msgid "Envoyer une relance de signature aux attributions sélectionnées ?"
 msgstr ""
 
-#: src/Assetsign.php:836
+#: src/Assetsign.php:838
 msgid ""
 "Annuler les demandes de signature sélectionnées ? Le lien envoyé au "
 "bénéficiaire deviendra invalide."
 msgstr ""
 
-#: src/Assetsign.php:908 src/Assetsign.php:922
+#: src/Assetsign.php:910 src/Assetsign.php:924
 msgid "Attributions"
 msgstr ""
 
-#: src/Assetsign.php:913
+#: src/Assetsign.php:915
 msgid "Remise de matériel"
 msgstr ""
 
-#: src/Assetsign.php:1014
+#: src/Assetsign.php:1016
 msgid ""
 "Aucune attestation d'effacement des données valable pour ce matériel : "
 "l'entité l'exige avant un don, une vente ou une destruction."
 msgstr ""
 
-#: src/Assetsign.php:1015
+#: src/Assetsign.php:1017
 msgid ""
 "Aucune attestation d'effacement des données valable pour ce matériel : "
 "pensez à l'enregistrer avant un don, une vente ou une destruction."
 msgstr ""
 
-#: src/Assetsign.php:1215
+#: src/Assetsign.php:1217
 msgid "Brouillons à envoyer"
 msgstr ""
 
-#: src/Assetsign.php:1219 templates/attributions_home.html.twig
+#: src/Assetsign.php:1221 templates/attributions_home.html.twig
 msgid "Toutes les attributions"
 msgstr ""
 
-#: src/Assetsign.php:1410 src/BulkTransfer.php:63 src/Replacement.php:97
+#: src/Assetsign.php:1412 src/BulkTransfer.php:63 src/Replacement.php:97
 #: src/Replacement.php:120 src/Transfer.php:89
 msgid "Vous n'avez pas le droit de modifier ce matériel."
 msgstr ""
 
-#: src/Assetsign.php:1411 src/Transfer.php:92
+#: src/Assetsign.php:1413 src/Transfer.php:92
 msgid "Désactivé dans la configuration de l'entité."
 msgstr ""
 
-#: src/Assetsign.php:1423 src/Replacement.php:94 src/Transfer.php:86
+#: src/Assetsign.php:1425 src/Replacement.php:94 src/Transfer.php:86
 msgid "Aucun utilisateur n'a ce matériel."
 msgstr ""
 
-#: src/Assetsign.php:1432
+#: src/Assetsign.php:1434
 msgid "Remettre le matériel à un utilisateur : il le signe à réception."
 msgstr ""
 
-#: src/Assetsign.php:1434
+#: src/Assetsign.php:1436
 msgid ""
 "Reprendre le matériel à son utilisateur actuel : il signe la restitution."
 msgstr ""
 
-#: src/Assetsign.php:1438 templates/assetsign_form.html.twig
+#: src/Assetsign.php:1440 templates/assetsign_form.html.twig
 msgid "Passation"
 msgstr ""
 
-#: src/Assetsign.php:1439
+#: src/Assetsign.php:1441
 msgid ""
 "Passer le matériel de son utilisateur actuel à un autre : chacun signe, "
 "l'attribution GLPI suit après les deux signatures."
 msgstr ""
 
-#: src/Assetsign.php:1443
+#: src/Assetsign.php:1445
 msgid ""
 "Remplacer ce matériel par un autre pour la même personne : une seule fiche "
 "signée, rattachements reportés au choix."
 msgstr ""
 
-#: src/Assetsign.php:1445
+#: src/Assetsign.php:1447
 msgid "Céder le matériel à une personne ou un organisme."
 msgstr ""
 
-#: src/Assetsign.php:1446
+#: src/Assetsign.php:1448
 msgid "Vendre le matériel, avec son prix et sa date de vente."
 msgstr ""
 
-#: src/Assetsign.php:1447
+#: src/Assetsign.php:1449
 msgid "Faire détruire le matériel par un prestataire."
 msgstr ""
 
-#: src/Assetsign.php:1457
+#: src/Assetsign.php:1459
 msgid "Remise"
 msgstr ""
 
-#: src/Assetsign.php:1542
+#: src/Assetsign.php:1544
 msgid ""
 "Transférer tout son matériel à une autre personne : une restitution et une "
 "remise à signer, l'attribution change après les deux signatures."
 msgstr ""
 
-#: src/Assetsign.php:1544
+#: src/Assetsign.php:1546
 msgid "Préparer une passation groupée"
 msgstr ""
 
-#: src/Assetsign.php:1565 templates/my_team_member.html.twig
+#: src/Assetsign.php:1567 templates/my_team_member.html.twig
 msgid "Documents signés"
 msgstr ""
 
-#: src/Assetsign.php:1566
+#: src/Assetsign.php:1568
 msgid ""
 "Documents signés par cette personne : feuilles, attestations, chartes et "
 "récapitulatifs de départ."
 msgstr ""
 
-#: src/Assetsign.php:1567
+#: src/Assetsign.php:1569
 msgid "Cette personne n'a encore signé aucun document."
 msgstr ""
 
-#: src/Assetsign.php:1575
+#: src/Assetsign.php:1577
 msgid ""
 "Chartes informatiques qui concernent cette personne et révision qu'elle a "
 "signée."
 msgstr ""
 
-#: src/Assetsign.php:1576
+#: src/Assetsign.php:1578
 msgid "Aucune charte informatique ne concerne cette personne."
 msgstr ""
 
-#: src/Assetsign.php:1593 templates/my_team_member.html.twig
+#: src/Assetsign.php:1595 templates/my_team_member.html.twig
 msgid "Départ de la personne"
 msgstr ""
 
-#: src/Assetsign.php:1594
+#: src/Assetsign.php:1596
 msgid ""
 "Une seule fiche de restitution groupée pour tout le matériel affecté, signée "
 "en une fois."
 msgstr ""
 
-#: src/Assetsign.php:1596 templates/recovery_list.html.twig
+#: src/Assetsign.php:1598 templates/recovery_list.html.twig
 msgid "Préparer le départ"
 msgstr ""
 
-#: src/Assetsign.php:1599
+#: src/Assetsign.php:1601
 #, php-format
 msgid "Départ en cours : %d matériel(s) à restituer."
 msgstr ""
 
-#: src/Assetsign.php:1602
+#: src/Assetsign.php:1604
 msgid "Voir le départ"
 msgstr ""
 
-#: src/Assetsign.php:1617
+#: src/Assetsign.php:1619
 msgid "Arrivée de la personne"
 msgstr ""
 
-#: src/Assetsign.php:1618
+#: src/Assetsign.php:1620
 msgid ""
 "Un ticket pour l'équipe avec les étapes à suivre (poste, licences, accès) ; "
 "le matériel se remet ensuite depuis ce ticket."
 msgstr ""
 
-#: src/Assetsign.php:1620
+#: src/Assetsign.php:1622
 msgid "Préparer l'arrivée"
 msgstr ""
 
-#: src/Assetsign.php:1622
+#: src/Assetsign.php:1624
 #, php-format
 msgid "Arrivée en cours : ticket n°%d."
 msgstr ""
 
-#: src/Assetsign.php:1624
+#: src/Assetsign.php:1626
 msgid "Voir le ticket d'arrivée"
 msgstr ""
 
-#: src/Assetsign.php:1658
+#: src/Assetsign.php:1660
 msgid "Brouillon"
 msgstr ""
 
-#: src/Assetsign.php:1659 src/Attestation.php:62
+#: src/Assetsign.php:1661 src/Attestation.php:62
 msgid "En attente"
 msgstr ""
 
-#: src/Assetsign.php:1660
+#: src/Assetsign.php:1662
 msgid "Envoyé"
 msgstr ""
 
-#: src/Assetsign.php:1661
+#: src/Assetsign.php:1663
 msgid "Consulté"
 msgstr ""
 
-#: src/Assetsign.php:1662 src/Departure.php:84 src/Movement.php:191
+#: src/Assetsign.php:1664 src/Departure.php:84 src/Movement.php:191
 #: templates/movement_tab.html.twig
 msgid "Signé"
 msgstr ""
 
-#: src/Assetsign.php:1663
+#: src/Assetsign.php:1665
 msgid "Expiré"
 msgstr ""
 
-#: src/Assetsign.php:1664 src/Departure.php:85 src/Movement.php:89
+#: src/Assetsign.php:1666 src/Departure.php:85 src/Movement.php:89
 msgid "Annulé"
 msgstr ""
 
-#: src/Assetsign.php:1665
+#: src/Assetsign.php:1667
 msgid "Remis (bénéficiaire externe, sans signature)"
 msgstr ""
 
-#: src/Assetsign.php:1666
+#: src/Assetsign.php:1668
 msgid "Signé par le bénéficiaire, en attente du responsable"
 msgstr ""
 
-#: src/Assetsign.php:1667 templates/_signed_documents.html.twig
+#: src/Assetsign.php:1669 templates/_signed_documents.html.twig
 msgid "Signé sur papier"
 msgstr ""
 
-#: src/Assetsign.php:1668
+#: src/Assetsign.php:1670
 msgid "Signé par le bénéficiaire, en attente du technicien"
 msgstr ""
 
-#: src/Assetsign.php:1861
+#: src/Assetsign.php:1863
 msgid "destruction"
 msgstr ""
 
-#: src/Assetsign.php:1861
+#: src/Assetsign.php:1863
 msgid "don"
 msgstr ""
 
-#: src/Assetsign.php:1861
+#: src/Assetsign.php:1863
 msgid "vente"
 msgstr ""
 
-#: src/Assetsign.php:1888
+#: src/Assetsign.php:1890
 msgid ""
 "Ce matériel n'a pas d'utilisateur assigné : ce changement d'État ne peut "
 "donc pas générer de fiche d'attribution ou de restitution. Assignez un "
 "utilisateur sur la fiche du matériel si une signature est attendue."
 msgstr ""
 
-#: src/Assetsign.php:2072
+#: src/Assetsign.php:2074
 msgid ""
 "Feuille préparée en brouillon : rien n'a été envoyé. Envoyez-la depuis "
 "l'onglet Attributions du matériel quand vous le souhaitez."
 msgstr ""
 
-#: src/Assetsign.php:2134 src/Assetsign.php:2212
+#: src/Assetsign.php:2136 src/Assetsign.php:2214
 msgid "Cette feuille a déjà été envoyée."
 msgstr ""
 
-#: src/Assetsign.php:2176
+#: src/Assetsign.php:2178
 msgid "Seule une attribution peut être un prêt."
 msgstr ""
 
-#: src/Assetsign.php:2179
+#: src/Assetsign.php:2181
 msgid "Cette feuille est annulée ou expirée."
 msgstr ""
 
-#: src/Assetsign.php:2185
+#: src/Assetsign.php:2187
 msgid "Date de retour invalide."
 msgstr ""
 
-#: src/Assetsign.php:2188
+#: src/Assetsign.php:2190
 msgid "La date de retour prévue ne peut pas être dans le passé."
 msgstr ""
 
-#: src/Assetsign.php:2220
+#: src/Assetsign.php:2222
 msgid "Bénéficiaire introuvable ou inactif."
 msgstr ""
 
-#: src/Assetsign.php:2230
+#: src/Assetsign.php:2232
 msgid "Ce modèle de document ne correspond pas à ce type de fiche."
 msgstr ""
 
-#: src/Assetsign.php:2386
+#: src/Assetsign.php:2388
 #, php-format
 msgid "Type de matériel invalide : %s"
 msgstr ""
 
-#: src/Assetsign.php:2402 src/Assetsign.php:2628 src/BulkTransfer.php:210
+#: src/Assetsign.php:2404 src/Assetsign.php:2630 src/BulkTransfer.php:210
 msgid "Le bénéficiaire (utilisateur GLPI) est obligatoire."
 msgstr ""
 
-#: src/Assetsign.php:2405 src/BulkTransfer.php:213
+#: src/Assetsign.php:2407 src/BulkTransfer.php:213
 #: templates/bulk_transfer.html.twig
 msgid "Choisissez une autre personne que le détenteur actuel."
 msgstr ""
 
-#: src/Assetsign.php:2441 src/Assetsign.php:2674 src/Replacement.php:344
+#: src/Assetsign.php:2443 src/Assetsign.php:2676 src/Replacement.php:344
 msgid "Échec de la création de la fiche."
 msgstr ""
 
-#: src/Assetsign.php:2467
+#: src/Assetsign.php:2469
 #, php-format
 msgid ""
 "Passation demandée de %1$s à %2$s : restitution n° %3$s et remise n° %4$s à "
 "signer"
 msgstr ""
 
-#: src/Assetsign.php:2488
+#: src/Assetsign.php:2490
 msgid ""
 "Le matériel remis avec n'est pas attribué automatiquement dans cette "
 "entité : passation groupée impossible."
 msgstr ""
 
-#: src/Assetsign.php:2501 src/Assetsign.php:2519 src/BulkTransfer.php:229
+#: src/Assetsign.php:2503 src/Assetsign.php:2521 src/BulkTransfer.php:229
 msgid ""
 "Un matériel choisi ne peut plus être transféré (il a changé entre-temps). "
 "Vérifiez de nouveau l'aperçu."
 msgstr ""
 
-#: src/Assetsign.php:2615
+#: src/Assetsign.php:2617
 msgid "Ce type de fiche ne peut pas être créé manuellement."
 msgstr ""
 
-#: src/Assetsign.php:2624
+#: src/Assetsign.php:2626
 msgid "Le nom du bénéficiaire externe est obligatoire."
 msgstr ""
 
-#: src/Assetsign.php:2766
+#: src/Assetsign.php:2768
 #, php-format
 msgid ""
 "État mis à jour automatiquement (%s) suite à la création d'une fiche par le "
 "plugin Assetsign & signature."
 msgstr ""
 
-#: src/Assetsign.php:2805
+#: src/Assetsign.php:2807
 msgid "Annulée automatiquement (matériel réaffecté avant signature)"
 msgstr ""
 
-#: src/Assetsign.php:2825
+#: src/Assetsign.php:2827
 msgid ""
 "Cette demande ne peut plus être annulée (déjà signée, expirée ou déjà "
 "annulée)."
 msgstr ""
 
-#: src/Assetsign.php:2869
+#: src/Assetsign.php:2871
 msgid ""
 "Cette demande ne peut plus être déléguée (déjà signée, expirée ou annulée)."
 msgstr ""
 
-#: src/Assetsign.php:2874
+#: src/Assetsign.php:2876
 msgid ""
 "La délégation n'est possible que pour un bénéficiaire interne (compte GLPI)."
 msgstr ""
 
-#: src/Assetsign.php:2877
+#: src/Assetsign.php:2879
 msgid "Le compte délégué doit être différent du bénéficiaire d'origine."
 msgstr ""
 
-#: src/Assetsign.php:2886
+#: src/Assetsign.php:2888
 msgid "La délégation de signature est désactivée pour cette entité."
 msgstr ""
 
-#: src/Assetsign.php:2891
+#: src/Assetsign.php:2893
 msgid "Compte utilisateur délégué introuvable."
 msgstr ""
 
-#: src/Assetsign.php:2894
+#: src/Assetsign.php:2896
 msgid "Le compte délégué est désactivé ou supprimé."
 msgstr ""
 
-#: src/Assetsign.php:2903
+#: src/Assetsign.php:2905
 msgid "Le compte délégué n'a pas accès à l'entité de ce dossier."
 msgstr ""
 
-#: src/Assetsign.php:2918
+#: src/Assetsign.php:2920
 #, php-format
 msgid "Signature déléguée à %s (motif : %s)"
 msgstr ""
 
-#: src/Assetsign.php:2955
+#: src/Assetsign.php:2957
 msgid "Cette demande n'est pas déléguée."
 msgstr ""
 
-#: src/Assetsign.php:2958
+#: src/Assetsign.php:2960
 msgid ""
 "Cette délégation ne peut plus être révoquée (déjà signée, expirée ou "
 "annulée)."
 msgstr ""
 
-#: src/Assetsign.php:2972
+#: src/Assetsign.php:2974
 msgid "Délégation de signature révoquée"
 msgstr ""
 
-#: src/Assetsign.php:3273 src/InterventionReport.php:262
+#: src/Assetsign.php:3275 src/InterventionReport.php:262
 #: src/InterventionReport.php:269
 msgid "Vous n'avez pas le droit de faire signer cette fiche."
 msgstr ""
 
-#: src/Assetsign.php:3421
+#: src/Assetsign.php:3423
 msgid "Ordinateur"
 msgstr ""
 
-#: src/Assetsign.php:3422
+#: src/Assetsign.php:3424
 msgid "Écran"
 msgstr ""
 
-#: src/Assetsign.php:3423
+#: src/Assetsign.php:3425
 msgid "Périphérique"
 msgstr ""
 
-#: src/Assetsign.php:3424
+#: src/Assetsign.php:3426
 msgid "Téléphone"
 msgstr ""
 
-#: src/Assetsign.php:3511
+#: src/Assetsign.php:3513
 msgid ""
 "Cette fiche est déjà signée : sa liste de matériel ne peut plus changer."
 msgstr ""
 
-#: src/Assetsign.php:3516 src/Assetsign.php:3534 src/Assetsign.php:3868
+#: src/Assetsign.php:3518 src/Assetsign.php:3536 src/Assetsign.php:3870
 msgid "Élément introuvable ou non visible avec vos droits."
 msgstr ""
 
-#: src/Assetsign.php:3531
+#: src/Assetsign.php:3533
 msgid "C'est déjà le matériel principal de cette fiche."
 msgstr ""
 
-#: src/Assetsign.php:3532
+#: src/Assetsign.php:3534
 msgid "Cet élément figure déjà sur cette fiche."
 msgstr ""
 
-#: src/Assetsign.php:3533
+#: src/Assetsign.php:3535
 msgid "Cet élément figure déjà sur une autre fiche en attente de signature."
 msgstr ""
 
-#: src/Assetsign.php:3659 src/Assetsign.php:4074
+#: src/Assetsign.php:3661 src/Assetsign.php:4076
 msgid "Le contrôle du retour n'est plus modifiable sur cette feuille."
 msgstr ""
 
-#: src/Assetsign.php:3721
+#: src/Assetsign.php:3723
 #, php-format
 msgid ""
 "%1$s « %2$s » n'a pas été rendu avec %3$s par %4$s (feuille de restitution "
 "n° %5$d)."
 msgstr ""
 
-#: src/Assetsign.php:3740
+#: src/Assetsign.php:3742
 #, php-format
 msgid "Matériel non rendu : %s"
 msgstr ""
 
-#: src/Assetsign.php:3860
+#: src/Assetsign.php:3862
 msgid ""
 "Ce type de matériel ne déclenche pas de feuille d'attribution (Configuration "
 "> Général)."
 msgstr ""
 
-#: src/Assetsign.php:3864 src/Assetsign.php:3905
+#: src/Assetsign.php:3866 src/Assetsign.php:3907
 msgid "Le bénéficiaire doit être un demandeur du ticket."
 msgstr ""
 
-#: src/Assetsign.php:3871
+#: src/Assetsign.php:3873
 msgid "Ce matériel est déjà attribué à cette personne."
 msgstr ""
 
-#: src/Assetsign.php:3878
+#: src/Assetsign.php:3880
 msgid ""
 "La feuille n'a pas pu être créée : vérifiez que l'attribution déclenche une "
 "feuille pour cette entité (Configuration > Général)."
 msgstr ""
 
-#: src/Assetsign.php:3964
+#: src/Assetsign.php:3966
 #, php-format
 msgid ""
 "La feuille n° %1$d (%2$s) pour %3$s « %4$s » a été signée sur papier. Le "
 "scan du document signé est joint au ticket."
 msgstr ""
 
-#: src/Assetsign.php:3965
+#: src/Assetsign.php:3967
 #, php-format
 msgid ""
 "La feuille n° %1$d (%2$s) pour %3$s « %4$s » a été signée. Le document signé "
 "est joint au ticket."
 msgstr ""
 
-#: src/Assetsign.php:3981
+#: src/Assetsign.php:3983
 msgid ""
 "Le ticket n'a pas pu être résolu automatiquement après la signature (un "
 "champ obligatoire du ticket n'est sans doute pas renseigné, comme la "
 "catégorie) : résolvez-le manuellement."
 msgstr ""
 
-#: src/Assetsign.php:4647
+#: src/Assetsign.php:4649
 msgid "Envoie les relances de signature dues"
 msgstr ""
 
-#: src/Assetsign.php:4648
+#: src/Assetsign.php:4650
 msgid "Marque comme expirées les attributions hors délai"
 msgstr ""
 
-#: src/Assetsign.php:4649
+#: src/Assetsign.php:4651
 msgid "Alerte le technicien des attributions sur le point d'expirer"
 msgstr ""
 
-#: src/Assetsign.php:4650
+#: src/Assetsign.php:4652
 msgid "Rappelle au technicien les feuilles restées en brouillon"
 msgstr ""
 
-#: src/Assetsign.php:4664 src/Assetsign.php:4704
+#: src/Assetsign.php:4666 src/Assetsign.php:4706
 msgid "Cette attribution ne peut plus être relancée (déjà signée ou expirée)."
 msgstr ""
 
@@ -1652,55 +1674,59 @@ msgstr ""
 msgid "Écart signalé"
 msgstr ""
 
-#: src/Attestation.php:73
-msgid "Je n'ai plus un matériel de la liste"
+#: src/Attestation.php:65 src/CampaignPeople.php:264
+msgid "Ignorée"
 msgstr ""
 
 #: src/Attestation.php:74
-msgid "Je détiens un matériel absent de la liste"
+msgid "Je n'ai plus un matériel de la liste"
 msgstr ""
 
 #: src/Attestation.php:75
+msgid "Je détiens un matériel absent de la liste"
+msgstr ""
+
+#: src/Attestation.php:76
 msgid "Je ne reconnais pas un matériel de la liste"
 msgstr ""
 
-#: src/Attestation.php:122 src/Attestation.php:184
+#: src/Attestation.php:123 src/Attestation.php:185
 msgid "Cette attestation n'attend plus de réponse."
 msgstr ""
 
-#: src/Attestation.php:188
+#: src/Attestation.php:189
 msgid "Une charte informatique ne permet pas de signaler un écart."
 msgstr ""
 
-#: src/Attestation.php:193
+#: src/Attestation.php:194
 msgid "Décrivez l'écart constaté : quel matériel, et ce qui ne correspond pas."
 msgstr ""
 
-#: src/Attestation.php:203
+#: src/Attestation.php:204
 #, php-format
 msgid "Écart d'inventaire signalé lors de la campagne « %s »."
 msgstr ""
 
-#: src/Attestation.php:208
+#: src/Attestation.php:209
 msgid "Matériel listé :"
 msgstr ""
 
-#: src/Attestation.php:218
+#: src/Attestation.php:219
 #, php-format
 msgid "Écart d'inventaire : %s"
 msgstr ""
 
-#: src/Attestation.php:265
+#: src/Attestation.php:266
 #, php-format
 msgid "Conditions particulières signées - %s"
 msgstr ""
 
-#: src/Attestation.php:266
+#: src/Attestation.php:267
 #, php-format
 msgid "Charte informatique signée - %s"
 msgstr ""
 
-#: src/Attestation.php:267 templates/pdf/attestation.html.twig
+#: src/Attestation.php:268 templates/pdf/attestation.html.twig
 #, php-format
 msgid "Attestation de détention - %s"
 msgstr ""
@@ -1749,35 +1775,35 @@ msgid ""
 "Campagne « %1$s » supprimée le %2$s. Empreinte SHA-256 du PDF signé : %3$s"
 msgstr ""
 
-#: src/Campaign.php:165
+#: src/Campaign.php:166
 msgid "Ouvertes"
 msgstr ""
 
-#: src/Campaign.php:166
+#: src/Campaign.php:167
 msgid "Ouvertes, date limite dépassée"
 msgstr ""
 
-#: src/Campaign.php:167
+#: src/Campaign.php:168
 msgid "Clôturées"
 msgstr ""
 
-#: src/Campaign.php:233
+#: src/Campaign.php:234
 msgid "Type de campagne"
 msgstr ""
 
-#: src/Campaign.php:234
+#: src/Campaign.php:235
 msgid "Signature de conditions particulières"
 msgstr ""
 
-#: src/Campaign.php:235 templates/campaign_form.html.twig
+#: src/Campaign.php:236 templates/campaign_form.html.twig
 msgid "Signature de la charte informatique"
 msgstr ""
 
-#: src/Campaign.php:236 templates/campaign_form.html.twig
+#: src/Campaign.php:237 templates/campaign_form.html.twig
 msgid "Attestation de détention du matériel"
 msgstr ""
 
-#: src/Campaign.php:238 src/ProofExport.php:616
+#: src/Campaign.php:239 src/ProofExport.php:616
 #: templates/campaign_form.html.twig templates/charter_form.html.twig
 #: templates/config_entity_tab.html.twig templates/deadline_calendar.html.twig
 #: templates/passport_tab.html.twig templates/proofexport.html.twig
@@ -1786,166 +1812,275 @@ msgstr ""
 msgid "Entité"
 msgstr ""
 
-#: src/Campaign.php:239
+#: src/Campaign.php:240
 msgid "Incluses"
 msgstr ""
 
-#: src/Campaign.php:239
+#: src/Campaign.php:240
 msgid "Non incluses"
 msgstr ""
 
-#: src/Campaign.php:239
+#: src/Campaign.php:240
 msgid "Sous-entités"
 msgstr ""
 
-#: src/Campaign.php:240 src/Replacement.php:76
+#: src/Campaign.php:241 src/Replacement.php:76
 msgid "Groupe"
 msgstr ""
 
-#: src/Campaign.php:240
+#: src/Campaign.php:241
 msgid "Tous les groupes"
 msgstr ""
 
-#: src/Campaign.php:241
+#: src/Campaign.php:242
 msgid "Profil"
 msgstr ""
 
-#: src/Campaign.php:241
+#: src/Campaign.php:242
 msgid "Tous les profils"
 msgstr ""
 
-#: src/Campaign.php:242 templates/charter_list.html.twig
+#: src/Campaign.php:243 templates/charter_list.html.twig
 msgid "Aucune"
 msgstr ""
 
-#: src/Campaign.php:242 src/NotificationTargetAttestation.php:125
+#: src/Campaign.php:243 src/NotificationTargetAttestation.php:125
 #: templates/_my_campaigns.html.twig templates/campaign_form.html.twig
 #: templates/campaign_list.html.twig templates/my_campaign.html.twig
 #: templates/pdf/campaign_report.html.twig
 msgid "Date limite"
 msgstr ""
 
-#: src/Campaign.php:243 templates/pdf/campaign_report.html.twig
+#: src/Campaign.php:244 templates/pdf/campaign_report.html.twig
 msgid "Lancée le"
 msgstr ""
 
-#: src/Campaign.php:244
+#: src/Campaign.php:245
 msgid "Lancée par"
 msgstr ""
 
-#: src/Campaign.php:244
+#: src/Campaign.php:245
 msgid "Tâche automatique"
 msgstr ""
 
-#: src/Campaign.php:284
+#: src/Campaign.php:285
 msgid ""
 "Cette personne ne peut pas être responsable : son compte doit être actif et "
 "habilité dans l'entité de la campagne."
 msgstr ""
 
-#: src/Campaign.php:295
+#: src/Campaign.php:296
 msgid "Le responsable de cette campagne ne peut plus être modifié."
 msgstr ""
 
-#: src/Campaign.php:349 templates/my_campaign.html.twig
+#: src/Campaign.php:350 templates/my_campaign.html.twig
 msgid ""
 "Vous pourrez clôturer cette campagne quand tout le monde aura répondu ou "
 "quand la date limite sera passée."
 msgstr ""
 
-#: src/Campaign.php:385
+#: src/Campaign.php:386
 #, php-format
 msgid ""
 "La charte « %s » n'a pas de contenu : complétez-la dans la Configuration, "
 "onglet Chartes informatiques."
 msgstr ""
 
-#: src/Campaign.php:386 templates/campaign_form.html.twig
+#: src/Campaign.php:387 templates/campaign_form.html.twig
 msgid ""
 "Aucune charte informatique n'est configurée pour cette entité : renseignez "
 "la charte du gabarit d'attribution par défaut ou le lien vers la charte dans "
 "la Configuration."
 msgstr ""
 
-#: src/Campaign.php:393
+#: src/Campaign.php:394
 #, php-format
 msgid ""
 "La campagne de charte « %s » est encore en cours pour cette entité : "
 "attendez sa date limite ou clôturez-la avant d'en lancer une nouvelle."
 msgstr ""
 
-#: src/Campaign.php:406
+#: src/Campaign.php:407
 msgid ""
 "Aucun détenteur actuel n'a signé une ancienne version de ces conditions : "
 "aucune nouvelle signature à demander."
 msgstr ""
 
-#: src/Campaign.php:407
+#: src/Campaign.php:408
 msgid ""
 "Personne n'a signé une ancienne version de la charte : aucune re-signature à "
 "lancer."
 msgstr ""
 
-#: src/Campaign.php:415
+#: src/Campaign.php:416
 #, php-format
 msgid "Charte informatique, nouvelle version du %s"
 msgstr ""
 
-#: src/Campaign.php:416
+#: src/Campaign.php:417
 #, php-format
 msgid "Charte informatique %s"
 msgstr ""
 
-#: src/Campaign.php:417 templates/campaign_form.html.twig
+#: src/Campaign.php:418 templates/campaign_form.html.twig
 #, php-format
 msgid "Attestation de détention %s"
 msgstr ""
 
-#: src/Campaign.php:541
+#: src/Campaign.php:555
 msgid "Cette charte n'est pas active ou ne concerne pas cette entité."
 msgstr ""
 
-#: src/Campaign.php:706
+#: src/Campaign.php:721
 msgid ""
 "Campagnes d'attestation et de charte : relances jusqu'à la date limite, "
 "ticket des chartes non signées, renouvellement annuel de la charte"
 msgstr ""
 
-#: src/Campaign.php:750
+#: src/Campaign.php:765
 #, php-format
 msgid ""
 "Les conditions particulières de la campagne « %1$s » n'ont pas été signées "
 "avant le %2$s par :"
 msgstr ""
 
-#: src/Campaign.php:751
+#: src/Campaign.php:766
 #, php-format
 msgid ""
 "La charte informatique de la campagne « %1$s » n'a pas été signée avant le "
 "%2$s par :"
 msgstr ""
 
-#: src/Campaign.php:764
+#: src/Campaign.php:779
 #, php-format
 msgid "Conditions particulières non signées : %1$d personne(s) (%2$s)"
 msgstr ""
 
-#: src/Campaign.php:765
+#: src/Campaign.php:780
 #, php-format
 msgid "Charte informatique non signée : %1$d personne(s) (%2$s)"
 msgstr ""
 
-#: src/Campaign.php:1031
+#: src/Campaign.php:1046
 #, php-format
 msgid "%1$s, révision %2$s (signature à la demande)"
 msgstr ""
 
-#: src/Campaign.php:1048 src/Charter.php:544 src/Charter.php:570
+#: src/Campaign.php:1063 src/Charter.php:544 src/Charter.php:570
 msgid "Cette charte n'est pas disponible à la signature."
 msgstr ""
 
-#: src/Campaign.php:1100
+#: src/Campaign.php:1115
 msgid "Fiches de remise"
+msgstr ""
+
+#: src/CampaignPeople.php:70
+msgid "Personne ajoutée : elle reçoit la même demande que les autres."
+msgstr ""
+
+#: src/CampaignPeople.php:73
+msgid "Personne ignorée : elle n'est plus relancée et ne peut plus signer."
+msgstr ""
+
+#: src/CampaignPeople.php:76
+msgid "Personne réintégrée : elle peut de nouveau répondre."
+msgstr ""
+
+#: src/CampaignPeople.php:80
+#, php-format
+msgid ""
+"Liste synchronisée : %1$d ajout(s), %2$d réintégration(s), %3$d retrait(s)."
+msgstr ""
+
+#: src/CampaignPeople.php:95
+msgid ""
+"Choisissez une personne dont le compte est actif et habilité dans l'entité "
+"de la campagne."
+msgstr ""
+
+#: src/CampaignPeople.php:100
+msgid ""
+"Cette personne a été ignorée : utilisez « Réintégrer » dans la liste des "
+"personnes ignorées."
+msgstr ""
+
+#: src/CampaignPeople.php:101
+msgid "Cette personne fait déjà partie de la campagne."
+msgstr ""
+
+#: src/CampaignPeople.php:105
+msgid ""
+"Cette personne ne détient aucun matériel géré : elle n'a rien à attester."
+msgstr ""
+
+#: src/CampaignPeople.php:116
+msgid ""
+"Cette personne a déjà répondu ou est déjà ignorée : sa réponse est conservée."
+msgstr ""
+
+#: src/CampaignPeople.php:126
+msgid "Cette personne n'est pas ignorée."
+msgstr ""
+
+#: src/CampaignPeople.php:162
+msgid ""
+"La liste a changé depuis l'aperçu : vérifiez le nouvel aperçu avant "
+"d'appliquer."
+msgstr ""
+
+#: src/CampaignPeople.php:266
+msgid "Réintégrée"
+msgstr ""
+
+#: src/CampaignPeople.php:267
+msgid "Ajoutée"
+msgstr ""
+
+#: src/CampaignPeople.php:269 src/CampaignPeople.php:360
+msgid "Synchronisation"
+msgstr ""
+
+#: src/CampaignPeople.php:282
+msgid "La liste des personnes ne se modifie que sur une campagne ouverte."
+msgstr ""
+
+#: src/CampaignPeople.php:290
+msgid "Indiquez un justificatif."
+msgstr ""
+
+#: src/CampaignPeople.php:293
+#, php-format
+msgid "Le justificatif est limité à %d caractères."
+msgstr ""
+
+#: src/CampaignPeople.php:318
+msgid "Cette personne ne fait pas partie de la campagne."
+msgstr ""
+
+#: src/CampaignPeople.php:330
+#, php-format
+msgid "Personne ajoutée : %1$s. Justificatif : %2$s"
+msgstr ""
+
+#: src/CampaignPeople.php:344
+#, php-format
+msgid "Personne ignorée : %1$s. Justificatif : %2$s"
+msgstr ""
+
+#: src/CampaignPeople.php:352
+#, php-format
+msgid "Personne réintégrée : %1$s. Justificatif : %2$s"
+msgstr ""
+
+#: src/CampaignPeople.php:354
+#, php-format
+msgid "Personne réintégrée : %s"
+msgstr ""
+
+#: src/CampaignPeople.php:379
+msgid ""
+"Le périmètre d'origine n'existe plus (groupe, profil ou texte supprimé) : "
+"ajoutez ou ignorez les personnes une par une."
 msgstr ""
 
 #: src/Charter.php:70 src/ProofExport.php:111 src/SetupWizard.php:147
@@ -2143,163 +2278,163 @@ msgstr ""
 msgid "Photo introuvable."
 msgstr ""
 
-#: src/Config.php:268
+#: src/Config.php:271
 msgid "AssetSign : Signature électronique"
 msgstr ""
 
-#: src/Config.php:387
+#: src/Config.php:390
 msgid "Entité d'origine (déclarant ou dossier)"
 msgstr ""
 
-#: src/Config.php:426
+#: src/Config.php:429
 msgid "Signature intégrée (canvas)"
 msgstr ""
 
-#: src/Config.php:538 src/Config.php:571
+#: src/Config.php:541 src/Config.php:574
 msgid "Échec de l'envoi du logo."
 msgstr ""
 
-#: src/Config.php:544
+#: src/Config.php:547
 msgid "Le logo doit être une image (PNG, JPG, GIF ou WEBP)."
 msgstr ""
 
-#: src/Config.php:549
+#: src/Config.php:552
 #, php-format
 msgid "Le logo dépasse %1$d × %2$d pixels : choisissez une image plus petite."
 msgstr ""
 
-#: src/Config.php:607
+#: src/Config.php:610
 msgid "Votre compte GLPI n'a pas d'adresse e-mail enregistrée."
 msgstr ""
 
-#: src/Config.php:621
+#: src/Config.php:624
 msgid "E-mail de test: Assetsign & signature"
 msgstr ""
 
-#: src/Config.php:623
+#: src/Config.php:626
 msgid ""
 "Cet e-mail confirme que la configuration d'envoi du plugin Assetsign & "
 "signature fonctionne."
 msgstr ""
 
-#: src/Config.php:627
+#: src/Config.php:630
 msgid "Le serveur de messagerie a refusé l'envoi."
 msgstr ""
 
-#: src/Config.php:883
+#: src/Config.php:886
 msgid ""
 "Adresse du webhook refusée : elle doit commencer par https:// et ne pas "
 "viser le serveur lui-même."
 msgstr ""
 
-#: src/Config.php:902
+#: src/Config.php:905
 msgid "Les réglages de référence précédents sont conservés."
 msgstr ""
 
-#: src/Config.php:950
+#: src/Config.php:953
 msgid ""
 "Entité des tickets du plugin refusée : choisissez une entité existante à "
 "laquelle vous avez accès. Le réglage précédent est conservé."
 msgstr ""
 
-#: src/Config.php:976
+#: src/Config.php:979
 msgid ""
 "Suppression des PDF non retenue : cochez la confirmation qui l'accompagne. "
 "Les PDF signés restent conservés."
 msgstr ""
 
-#: src/Config.php:1254
+#: src/Config.php:1259
 #, php-format
 msgid ""
 "Préfixe refusé : %d caractères au plus, lettres sans accent, chiffres, tiret "
 "ou souligné, en commençant par une lettre ou un chiffre."
 msgstr ""
 
-#: src/Config.php:1258
+#: src/Config.php:1263
 #, php-format
 msgid "Format de référence refusé : %d caractères au plus."
 msgstr ""
 
-#: src/Config.php:1262
+#: src/Config.php:1267
 #, php-format
 msgid "Format de référence refusé : marqueur inconnu. Marqueurs admis : %s."
 msgstr ""
 
-#: src/Config.php:1265
+#: src/Config.php:1270
 msgid "Format de référence refusé : il doit contenir {seq} ou {aleatoire}."
 msgstr ""
 
-#: src/Config.php:1266
+#: src/Config.php:1271
 msgid ""
 "Format de référence refusé : pour recommencer à 1 chaque année, le format "
 "doit contenir {annee}."
 msgstr ""
 
-#: src/Config.php:1267
+#: src/Config.php:1272
 msgid ""
 "Format de référence refusé : en dehors des marqueurs, seuls les lettres sans "
 "accent, les chiffres, le tiret et le souligné sont admis."
 msgstr ""
 
-#: src/ConfigTransfer.php:377
+#: src/ConfigTransfer.php:379
 msgid "Choisissez un fichier de configuration (.json)."
 msgstr ""
 
-#: src/ConfigTransfer.php:386
+#: src/ConfigTransfer.php:388
 #, php-format
 msgid "Le fichier dépasse la taille maximale (%d Mo)."
 msgstr ""
 
-#: src/ConfigTransfer.php:402
+#: src/ConfigTransfer.php:404
 msgid "Ce fichier n'est pas un JSON valide."
 msgstr ""
 
-#: src/ConfigTransfer.php:405
+#: src/ConfigTransfer.php:407
 msgid "Ce fichier n'est pas une configuration AssetSign."
 msgstr ""
 
-#: src/ConfigTransfer.php:408
+#: src/ConfigTransfer.php:410
 msgid ""
 "Ce fichier n'est pas une configuration AssetSign dans un format reconnu."
 msgstr ""
 
-#: src/ConfigTransfer.php:470
+#: src/ConfigTransfer.php:472
 #, php-format
 msgid "Fichier refusé : la valeur « %s » est inconnue ou invalide."
 msgstr ""
 
-#: src/ConfigTransfer.php:628
+#: src/ConfigTransfer.php:630
 #, php-format
 msgid ""
 "Logo refusé : image PNG, JPG, GIF ou WEBP attendue, de %1$d Ko et %2$d × "
 "%3$d pixels au plus."
 msgstr ""
 
-#: src/ConfigTransfer.php:673
+#: src/ConfigTransfer.php:675
 #, php-format
 msgid ""
 "« %s » n'est jamais importé (secret ou propre à l'instance d'origine) : à "
 "ressaisir si besoin."
 msgstr ""
 
-#: src/ConfigTransfer.php:703
+#: src/ConfigTransfer.php:705
 #, php-format
 msgid "%1$s : « %2$s » n'existe pas sur cette instance, ignoré."
 msgstr ""
 
-#: src/ConfigTransfer.php:793
+#: src/ConfigTransfer.php:795
 #, php-format
 msgid "Gabarit « %s » ignoré : vous n'avez pas le droit de le modifier."
 msgstr ""
 
-#: src/ConfigTransfer.php:802
+#: src/ConfigTransfer.php:804
 #, php-format
 msgid ""
 "Gabarit « %s » ignoré : vous n'avez pas le droit d'en créer dans cette "
 "entité."
 msgstr ""
 
-#: src/ConfigTransfer.php:945
+#: src/ConfigTransfer.php:947
 #, php-format
 msgid "%1$s : « %2$s » est introuvable dans l'entité cible, ignoré."
 msgstr ""
@@ -4016,74 +4151,74 @@ msgstr ""
 msgid "Ce document n'attend pas votre signature."
 msgstr ""
 
-#: src/PhysicalInventory.php:49
+#: src/PhysicalInventory.php:50
 msgid "Inventaire physique"
 msgid_plural "Inventaires physiques"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/PhysicalInventory.php:77
+#: src/PhysicalInventory.php:78
 msgid "Trouvé"
 msgstr ""
 
-#: src/PhysicalInventory.php:78
+#: src/PhysicalInventory.php:79
 msgid "À un autre emplacement"
 msgstr ""
 
-#: src/PhysicalInventory.php:79
+#: src/PhysicalInventory.php:80
 msgid "Absent"
 msgstr ""
 
-#: src/PhysicalInventory.php:80
+#: src/PhysicalInventory.php:81
 msgid "En trop"
 msgstr ""
 
-#: src/PhysicalInventory.php:81
+#: src/PhysicalInventory.php:82
 msgid "En trop (doublon)"
 msgstr ""
 
-#: src/PhysicalInventory.php:350
+#: src/PhysicalInventory.php:352
 msgid "Saisissez ou scannez un code."
 msgstr ""
 
-#: src/PhysicalInventory.php:353
+#: src/PhysicalInventory.php:355
 msgid "Cette campagne est clôturée : elle ne reçoit plus de scan."
 msgstr ""
 
-#: src/PhysicalInventory.php:358
+#: src/PhysicalInventory.php:360
 msgid ""
 "Ce lieu ne fait pas partie de la campagne : choisissez-en un dans la liste."
 msgstr ""
 
-#: src/PhysicalInventory.php:370 src/PhysicalInventory.php:410
-#: src/PhysicalInventory.php:428
+#: src/PhysicalInventory.php:372 src/PhysicalInventory.php:412
+#: src/PhysicalInventory.php:430
 #, php-format
 msgid "« %s » est déjà scanné dans cette campagne."
 msgstr ""
 
-#: src/PhysicalInventory.php:377
+#: src/PhysicalInventory.php:379
 #, php-format
 msgid "« %s » : aucun matériel GLPI ne correspond (en trop)."
 msgstr ""
 
-#: src/PhysicalInventory.php:381 src/PhysicalInventory.php:431
+#: src/PhysicalInventory.php:383 src/PhysicalInventory.php:433
 #, php-format
 msgid "« %s » : trouvé, mais enregistré dans GLPI à un autre emplacement."
 msgstr ""
 
-#: src/PhysicalInventory.php:381
+#: src/PhysicalInventory.php:383
 #, php-format
 msgid "« %s » : trouvé."
 msgstr ""
 
-#: src/PhysicalInventory.php:416
+#: src/PhysicalInventory.php:418
 #, php-format
 msgid ""
 "« %1$s » : %2$d matériels portent ce code, aucun n'est attendu dans ce lieu "
 "(en trop, doublon)."
 msgstr ""
 
-#: src/PhysicalInventory.php:437
+#: src/PhysicalInventory.php:439
 #, php-format
 msgid ""
 "« %1$s » : %2$d matériel attendu dans ce lieu porte ce code (doublon), "
@@ -4094,15 +4229,15 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/PhysicalInventory.php:640 templates/physicalinventory_report.html.twig
+#: src/PhysicalInventory.php:645 templates/physicalinventory_report.html.twig
 msgid "Numéro de série"
 msgstr ""
 
-#: src/PhysicalInventory.php:640 templates/physicalinventory_report.html.twig
+#: src/PhysicalInventory.php:645 templates/physicalinventory_report.html.twig
 msgid "Résultat"
 msgstr ""
 
-#: src/PhysicalInventory.php:640 src/ProofExport.php:615 src/Renewal.php:212
+#: src/PhysicalInventory.php:645 src/ProofExport.php:615 src/Renewal.php:212
 #: src/StockOverview.php:197 templates/assetsign_form.html.twig
 #: templates/assetsign_tab.html.twig templates/deadline_calendar.html.twig
 #: templates/drafts_to_send.html.twig templates/pdf/_intervention.html.twig
@@ -4115,27 +4250,27 @@ msgstr ""
 msgid "Type"
 msgstr ""
 
-#: src/PhysicalInventory.php:641 templates/physicalinventory_report.html.twig
+#: src/PhysicalInventory.php:646 templates/physicalinventory_report.html.twig
 msgid "Code scanné"
 msgstr ""
 
-#: src/PhysicalInventory.php:641 templates/physicalinventory_report.html.twig
+#: src/PhysicalInventory.php:646 templates/physicalinventory_report.html.twig
 msgid "Emplacement dans GLPI"
 msgstr ""
 
-#: src/PhysicalInventory.php:641
+#: src/PhysicalInventory.php:646
 msgid "Numéro d'inventaire"
 msgstr ""
 
-#: src/PhysicalInventory.php:642
+#: src/PhysicalInventory.php:647
 msgid "Date du scan"
 msgstr ""
 
-#: src/PhysicalInventory.php:642 templates/physicalinventory_report.html.twig
+#: src/PhysicalInventory.php:647 templates/physicalinventory_report.html.twig
 msgid "Lieu du scan"
 msgstr ""
 
-#: src/PhysicalInventory.php:642
+#: src/PhysicalInventory.php:647
 msgid "Scanné par"
 msgstr ""
 
@@ -5211,8 +5346,151 @@ msgstr ""
 msgid "Matériel disponible"
 msgstr ""
 
+#: templates/_campaign_ignore.html.twig
+msgid "Confirmer"
+msgstr ""
+
+#: templates/_campaign_ignore.html.twig
+msgid "Ignorer"
+msgstr ""
+
+#: templates/_campaign_ignore.html.twig
+#, php-format
+msgid "Ignorer %s"
+msgstr ""
+
+#: templates/_campaign_ignore.html.twig templates/_campaign_people.html.twig
+msgid "Justificatif (obligatoire)"
+msgstr ""
+
+#: templates/_campaign_ignored.html.twig
+msgid ""
+"Ces personnes ne sont plus relancées, ne peuvent plus signer et ne comptent "
+"pas dans le taux de réponse."
+msgstr ""
+
+#: templates/_campaign_ignored.html.twig
+#: templates/_intervention_summary.html.twig templates/campaign_form.html.twig
+#: templates/custodycase_form.html.twig templates/deadline_calendar.html.twig
+#: templates/integrity.html.twig templates/intervention_tab.html.twig
+#: templates/maintenance_form.html.twig templates/maintenance_tab.html.twig
+#: templates/pdf/_intervention.html.twig
+#: templates/pdf/campaign_report.html.twig
+#: templates/ticket_preparation_tab.html.twig
+msgid "Date"
+msgstr ""
+
+#: templates/_campaign_ignored.html.twig templates/campaign_form.html.twig
+#: templates/pdf/campaign_report.html.twig
+msgid "Par"
+msgstr ""
+
+#: templates/_campaign_ignored.html.twig
+msgid "Personnes ignorées"
+msgstr ""
+
+#: templates/_campaign_ignored.html.twig
+msgid "Réintégrer"
+msgstr ""
+
+#: templates/_campaign_ignored.html.twig
+#, php-format
+msgid "Réintégrer %s"
+msgstr ""
+
+#: templates/_campaign_people.html.twig
+msgid "Ajouter une personne"
+msgstr ""
+
+#: templates/_campaign_people.html.twig
+msgid "Ajouter à la campagne"
+msgstr ""
+
+#: templates/_campaign_people.html.twig
+#: templates/components/sheet_row_actions.html.twig
+msgid "Annuler"
+msgstr ""
+
+#: templates/_campaign_people.html.twig
+msgid "Aperçu de la synchronisation"
+msgstr ""
+
+#: templates/_campaign_people.html.twig
+msgid "Appliquer les changements"
+msgstr ""
+
+#: templates/_campaign_people.html.twig
+msgid ""
+"Cette campagne a été lancée avec une version précédente d'AssetSign : si "
+"elle ne visait que les signataires d'une ancienne version de la charte, "
+"vérifiez les ajouts proposés."
+msgstr ""
+
+#: templates/_campaign_people.html.twig
+msgid ""
+"Compare la liste au périmètre choisi au lancement : arrivées, départs, "
+"changements de groupe ou de profil. Vous voyez les changements avant de les "
+"appliquer."
+msgstr ""
+
+#: templates/_campaign_people.html.twig
+msgid "Conservées : ajoutées à la main"
+msgstr ""
+
+#: templates/_campaign_people.html.twig
+msgid ""
+"Elle reçoit la même demande que les autres. Son compte doit être actif et "
+"habilité dans l'entité de la campagne."
+msgstr ""
+
+#: templates/_campaign_people.html.twig
+msgid "Fermer"
+msgstr ""
+
+#: templates/_campaign_people.html.twig
+msgid "La liste est à jour : rien à changer."
+msgstr ""
+
+#: templates/_campaign_people.html.twig
+msgid "Modifier la liste des personnes"
+msgstr ""
+
+#: templates/_campaign_people.html.twig
+msgid ""
+"Rien n'est encore modifié. Les personnes qui ont déjà répondu gardent leur "
+"réponse."
+msgstr ""
+
+#: templates/_campaign_people.html.twig
+msgid "Synchroniser la liste"
+msgstr ""
+
+#: templates/_campaign_people.html.twig
+msgid "Toujours ignorées : décision prise à la main"
+msgstr ""
+
+#: templates/_campaign_people.html.twig
+msgid "Voir les changements"
+msgstr ""
+
+#: templates/_campaign_people.html.twig
+msgid "À ajouter (elles recevront la demande)"
+msgstr ""
+
+#: templates/_campaign_people.html.twig
+msgid "À retirer (elles passent dans les personnes ignorées)"
+msgstr ""
+
+#: templates/_campaign_people.html.twig
+msgid "À réintégrer (de retour dans le périmètre)"
+msgstr ""
+
 #: templates/_campaign_stats.html.twig
 msgid "Confirmées"
+msgstr ""
+
+#: templates/_campaign_stats.html.twig templates/pdf/campaign_report.html.twig
+msgid "Ignorées (hors taux)"
 msgstr ""
 
 #: templates/_campaign_stats.html.twig templates/pdf/campaign_report.html.twig
@@ -5433,15 +5711,6 @@ msgstr ""
 
 #: templates/_intervention_summary.html.twig
 msgid "Contenu du compte rendu"
-msgstr ""
-
-#: templates/_intervention_summary.html.twig
-#: templates/custodycase_form.html.twig templates/deadline_calendar.html.twig
-#: templates/integrity.html.twig templates/intervention_tab.html.twig
-#: templates/maintenance_form.html.twig templates/maintenance_tab.html.twig
-#: templates/pdf/_intervention.html.twig
-#: templates/ticket_preparation_tab.html.twig
-msgid "Date"
 msgstr ""
 
 #: templates/_intervention_summary.html.twig
@@ -7120,6 +7389,10 @@ msgid ""
 msgstr ""
 
 #: templates/attestation_form.html.twig
+msgid "Cette demande ne vous concerne plus : aucune signature n'est attendue."
+msgstr ""
+
+#: templates/attestation_form.html.twig
 #, php-format
 msgid "Charte informatique de %s"
 msgstr ""
@@ -7356,6 +7629,10 @@ msgid "Groupe (facultatif)"
 msgstr ""
 
 #: templates/campaign_form.html.twig
+msgid "Historique de la liste"
+msgstr ""
+
+#: templates/campaign_form.html.twig
 msgid "Inclure les sous-entités"
 msgstr ""
 
@@ -7388,6 +7665,10 @@ msgstr ""
 
 #: templates/campaign_form.html.twig
 msgid "Les tickets déjà ouverts sont conservés."
+msgstr ""
+
+#: templates/campaign_form.html.twig templates/pdf/campaign_report.html.twig
+msgid "Modification"
 msgstr ""
 
 #: templates/campaign_form.html.twig templates/campaign_list.html.twig
@@ -7789,10 +8070,6 @@ msgid "Choisissez d'abord un type de matériel ci-dessus."
 msgstr ""
 
 #: templates/components/sheet_row_actions.html.twig
-msgid "Annuler"
-msgstr ""
-
-#: templates/components/sheet_row_actions.html.twig
 msgid "Cette fiche se relance et s'annule depuis le dossier de départ."
 msgstr ""
 
@@ -8166,6 +8443,12 @@ msgstr ""
 msgid ""
 "Ces quatre réglages s'appliquent aux prochains documents ; un PDF déjà signé "
 "n'est jamais modifié."
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"Champ « Date de mise en service » de l'onglet Gestion du matériel. Une date "
+"déjà saisie n'est jamais remplacée."
 msgstr ""
 
 #: templates/config_form.html.twig
@@ -8558,6 +8841,14 @@ msgstr ""
 
 #: templates/config_form.html.twig
 msgid "Intitulé de l'entrée dans l'interface simplifiée"
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"La date ne fait qu'avancer ; rien n'est écrit pour un élément déclaré "
+"manquant au retour. Pour ces deux dates, le technicien de la fiche (ou la "
+"personne qui scanne) doit avoir le droit de modifier le matériel et ses "
+"informations financières : sinon, rien n'est écrit."
 msgstr ""
 
 #: templates/config_form.html.twig
@@ -9023,6 +9314,16 @@ msgstr ""
 
 #: templates/config_form.html.twig
 msgid "Renommer dans la langue par défaut"
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid "Renseigner la date de mise en service à la première attribution signée"
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"Renseigner la date du dernier inventaire physique à l'attribution signée, à "
+"la restitution signée et au scan"
 msgstr ""
 
 #: templates/config_form.html.twig
@@ -11009,6 +11310,10 @@ msgid "Campagne d'attestation de détention"
 msgstr ""
 
 #: templates/pdf/campaign_report.html.twig
+msgid "Modifications de la liste"
+msgstr ""
+
+#: templates/pdf/campaign_report.html.twig
 msgid "Personnes concernées"
 msgstr ""
 
@@ -12713,280 +13018,11 @@ msgid ""
 "matériel."
 msgstr ""
 
-
-#: front/attestation.form.php:128
-msgid "Non demandée"
+msgid "Champ « Date de mise en service » de l'onglet Gestion du matériel. Une date déjà saisie n'est jamais remplacée."
 msgstr ""
 
-#: front/campaign.form.php:190 templates/_campaign_ignored.html.twig
-#: templates/pdf/campaign_report.html.twig
-msgid "Justificatif"
+msgid "Renseigner la date du dernier inventaire physique à l'attribution signée, à la restitution signée et au scan"
 msgstr ""
 
-#: front/campaign.form.php:190
-msgid "Modification de la liste"
-msgstr ""
-
-#: front/campaign.form.php:190
-msgid "Modifié le"
-msgstr ""
-
-#: front/campaign.form.php:190
-msgid "Modifié par"
-msgstr ""
-
-#: src/Attestation.php:64 src/CampaignPeople.php:265
-msgid "Ignorée"
-msgstr ""
-
-#: src/CampaignPeople.php:71
-msgid "Personne ajoutée : elle reçoit la même demande que les autres."
-msgstr ""
-
-#: src/CampaignPeople.php:74
-msgid "Personne ignorée : elle n'est plus relancée et ne peut plus signer."
-msgstr ""
-
-#: src/CampaignPeople.php:77
-msgid "Personne réintégrée : elle peut de nouveau répondre."
-msgstr ""
-
-#: src/CampaignPeople.php:81
-#, php-format
-msgid ""
-"Liste synchronisée : %1$d ajout(s), %2$d réintégration(s), %3$d retrait(s)."
-msgstr ""
-
-#: src/CampaignPeople.php:96
-msgid ""
-"Choisissez une personne dont le compte est actif et habilité dans l'entité "
-"de la campagne."
-msgstr ""
-
-#: src/CampaignPeople.php:101
-msgid ""
-"Cette personne a été ignorée : utilisez « Réintégrer » dans la liste des "
-"personnes ignorées."
-msgstr ""
-
-#: src/CampaignPeople.php:102
-msgid "Cette personne fait déjà partie de la campagne."
-msgstr ""
-
-#: src/CampaignPeople.php:106
-msgid ""
-"Cette personne ne détient aucun matériel géré : elle n'a rien à attester."
-msgstr ""
-
-#: src/CampaignPeople.php:117
-msgid ""
-"Cette personne a déjà répondu ou est déjà ignorée : sa réponse est conservée."
-msgstr ""
-
-#: src/CampaignPeople.php:127
-msgid "Cette personne n'est pas ignorée."
-msgstr ""
-
-#: src/CampaignPeople.php:163
-msgid ""
-"La liste a changé depuis l'aperçu : vérifiez le nouvel aperçu avant "
-"d'appliquer."
-msgstr ""
-
-#: src/CampaignPeople.php:267
-msgid "Réintégrée"
-msgstr ""
-
-#: src/CampaignPeople.php:268
-msgid "Ajoutée"
-msgstr ""
-
-#: src/CampaignPeople.php:270 src/CampaignPeople.php:361
-msgid "Synchronisation"
-msgstr ""
-
-#: src/CampaignPeople.php:283
-msgid "La liste des personnes ne se modifie que sur une campagne ouverte."
-msgstr ""
-
-#: src/CampaignPeople.php:291
-msgid "Indiquez un justificatif."
-msgstr ""
-
-#: src/CampaignPeople.php:294
-#, php-format
-msgid "Le justificatif est limité à %d caractères."
-msgstr ""
-
-#: src/CampaignPeople.php:319
-msgid "Cette personne ne fait pas partie de la campagne."
-msgstr ""
-
-#: src/CampaignPeople.php:331
-#, php-format
-msgid "Personne ajoutée : %1$s. Justificatif : %2$s"
-msgstr ""
-
-#: src/CampaignPeople.php:345
-#, php-format
-msgid "Personne ignorée : %1$s. Justificatif : %2$s"
-msgstr ""
-
-#: src/CampaignPeople.php:353
-#, php-format
-msgid "Personne réintégrée : %1$s. Justificatif : %2$s"
-msgstr ""
-
-#: src/CampaignPeople.php:355
-#, php-format
-msgid "Personne réintégrée : %s"
-msgstr ""
-
-#: src/CampaignPeople.php:380
-msgid ""
-"Le périmètre d'origine n'existe plus (groupe, profil ou texte supprimé) : "
-"ajoutez ou ignorez les personnes une par une."
-msgstr ""
-
-#: templates/_campaign_ignore.html.twig
-msgid "Confirmer"
-msgstr ""
-
-#: templates/_campaign_ignore.html.twig
-msgid "Ignorer"
-msgstr ""
-
-#: templates/_campaign_ignore.html.twig
-#, php-format
-msgid "Ignorer %s"
-msgstr ""
-
-#: templates/_campaign_ignore.html.twig templates/_campaign_people.html.twig
-msgid "Justificatif (obligatoire)"
-msgstr ""
-
-#: templates/_campaign_ignored.html.twig
-msgid ""
-"Ces personnes ne sont plus relancées, ne peuvent plus signer et ne comptent "
-"pas dans le taux de réponse."
-msgstr ""
-
-#: templates/_campaign_ignored.html.twig templates/campaign_form.html.twig
-#: templates/pdf/campaign_report.html.twig
-msgid "Par"
-msgstr ""
-
-#: templates/_campaign_ignored.html.twig
-msgid "Personnes ignorées"
-msgstr ""
-
-#: templates/_campaign_ignored.html.twig
-msgid "Réintégrer"
-msgstr ""
-
-#: templates/_campaign_ignored.html.twig
-#, php-format
-msgid "Réintégrer %s"
-msgstr ""
-
-#: templates/_campaign_people.html.twig
-msgid "Ajouter une personne"
-msgstr ""
-
-#: templates/_campaign_people.html.twig
-msgid "Ajouter à la campagne"
-msgstr ""
-
-#: templates/_campaign_people.html.twig
-msgid "Aperçu de la synchronisation"
-msgstr ""
-
-#: templates/_campaign_people.html.twig
-msgid "Appliquer les changements"
-msgstr ""
-
-#: templates/_campaign_people.html.twig
-msgid ""
-"Cette campagne a été lancée avec une version précédente d'AssetSign : si "
-"elle ne visait que les signataires d'une ancienne version de la charte, "
-"vérifiez les ajouts proposés."
-msgstr ""
-
-#: templates/_campaign_people.html.twig
-msgid ""
-"Compare la liste au périmètre choisi au lancement : arrivées, départs, "
-"changements de groupe ou de profil. Vous voyez les changements avant de les "
-"appliquer."
-msgstr ""
-
-#: templates/_campaign_people.html.twig
-msgid "Conservées : ajoutées à la main"
-msgstr ""
-
-#: templates/_campaign_people.html.twig
-msgid ""
-"Elle reçoit la même demande que les autres. Son compte doit être actif et "
-"habilité dans l'entité de la campagne."
-msgstr ""
-
-#: templates/_campaign_people.html.twig
-msgid "Fermer"
-msgstr ""
-
-#: templates/_campaign_people.html.twig
-msgid "La liste est à jour : rien à changer."
-msgstr ""
-
-#: templates/_campaign_people.html.twig
-msgid "Modifier la liste des personnes"
-msgstr ""
-
-#: templates/_campaign_people.html.twig
-msgid ""
-"Rien n'est encore modifié. Les personnes qui ont déjà répondu gardent leur "
-"réponse."
-msgstr ""
-
-#: templates/_campaign_people.html.twig
-msgid "Synchroniser la liste"
-msgstr ""
-
-#: templates/_campaign_people.html.twig
-msgid "Toujours ignorées : décision prise à la main"
-msgstr ""
-
-#: templates/_campaign_people.html.twig
-msgid "Voir les changements"
-msgstr ""
-
-#: templates/_campaign_people.html.twig
-msgid "À ajouter (elles recevront la demande)"
-msgstr ""
-
-#: templates/_campaign_people.html.twig
-msgid "À retirer (elles passent dans les personnes ignorées)"
-msgstr ""
-
-#: templates/_campaign_people.html.twig
-msgid "À réintégrer (de retour dans le périmètre)"
-msgstr ""
-
-#: templates/_campaign_stats.html.twig templates/pdf/campaign_report.html.twig
-msgid "Ignorées (hors taux)"
-msgstr ""
-
-#: templates/attestation_form.html.twig
-msgid "Cette demande ne vous concerne plus : aucune signature n'est attendue."
-msgstr ""
-
-#: templates/campaign_form.html.twig
-msgid "Historique de la liste"
-msgstr ""
-
-#: templates/campaign_form.html.twig templates/pdf/campaign_report.html.twig
-msgid "Modification"
-msgstr ""
-
-#: templates/pdf/campaign_report.html.twig
-msgid "Modifications de la liste"
+msgid "La date ne fait qu'avancer ; rien n'est écrit pour un élément déclaré manquant au retour. Pour ces deux dates, le technicien de la fiche (ou la personne qui scanne) doit avoir le droit de modifier le matériel et ses informations financières : sinon, rien n'est écrit."
 msgstr ""

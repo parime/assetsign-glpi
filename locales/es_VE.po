@@ -12052,3 +12052,15 @@ msgstr ""
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Puntos de control de mantenimiento"
+
+msgid "Renseigner la date de mise en service à la première attribution signée"
+msgstr "Rellenar la fecha de puesta en servicio con la primera asignación firmada"
+
+msgid "Champ « Date de mise en service » de l'onglet Gestion du matériel. Une date déjà saisie n'est jamais remplacée."
+msgstr "Campo «Fecha de comienzo» de la pestaña Gestión del equipo. Una fecha ya introducida nunca se sustituye."
+
+msgid "Renseigner la date du dernier inventaire physique à l'attribution signée, à la restitution signée et au scan"
+msgstr "Rellenar la fecha del último inventario físico con la asignación firmada, la devolución firmada y el escaneo"
+
+msgid "La date ne fait qu'avancer ; rien n'est écrit pour un élément déclaré manquant au retour. Pour ces deux dates, le technicien de la fiche (ou la personne qui scanne) doit avoir le droit de modifier le matériel et ses informations financières : sinon, rien n'est écrit."
+msgstr "La fecha solo avanza; no se escribe nada para un elemento declarado como faltante en la devolución. Para ambas fechas, el técnico de la hoja (o la persona que escanea) debe tener permiso para modificar el equipo y su información financiera: si no, no se escribe nada."

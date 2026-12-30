@@ -443,6 +443,8 @@ class Assetsign extends Compat\Base\AssetsignBase
          } catch (\Throwable $e) {
              \Toolbox::logInFile('assetsign', sprintf("Remplacement de la fiche #%d : %s\n", $this->getID(), $e->getMessage()), true);
          }
+          // Issue #508 : mise en service et dernier inventaire physique (onglet Gestion).
+          AssetDates::onSigned($this);
       }
    }
 

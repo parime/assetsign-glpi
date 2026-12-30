@@ -13393,3 +13393,15 @@ msgid ""
 msgstr ""
 "Электронные письма настраиваются в GLPI в разделе Настройки > Уведомления: "
 "события, шаблоны и уведомления там начинаются с «AssetSign - »."
+
+msgid "Renseigner la date de mise en service à la première attribution signée"
+msgstr "Заполнять дату ввода в эксплуатацию при первой подписанной выдаче"
+
+msgid "Champ « Date de mise en service » de l'onglet Gestion du matériel. Une date déjà saisie n'est jamais remplacée."
+msgstr "Поле «Дата ввода в эксплуатацию» на вкладке «Управление» оборудования. Уже указанная дата никогда не заменяется."
+
+msgid "Renseigner la date du dernier inventaire physique à l'attribution signée, à la restitution signée et au scan"
+msgstr "Заполнять дату последней физической инвентаризации при подписанной выдаче, подписанном возврате и сканировании"
+
+msgid "La date ne fait qu'avancer ; rien n'est écrit pour un élément déclaré manquant au retour. Pour ces deux dates, le technicien de la fiche (ou la personne qui scanne) doit avoir le droit de modifier le matériel et ses informations financières : sinon, rien n'est écrit."
+msgstr "Дата только сдвигается вперёд; для элемента, отмеченного при возврате как отсутствующий, ничего не записывается. Для обеих дат техник листа (или сканирующий сотрудник) должен иметь право изменять оборудование и его финансовую информацию: иначе ничего не записывается."

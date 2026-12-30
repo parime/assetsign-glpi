@@ -12203,3 +12203,15 @@ msgstr ""
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Wartungsprüfpunkte"
+
+msgid "Renseigner la date de mise en service à la première attribution signée"
+msgstr "Inbetriebnahmedatum bei der ersten unterschriebenen Zuweisung eintragen"
+
+msgid "Champ « Date de mise en service » de l'onglet Gestion du matériel. Une date déjà saisie n'est jamais remplacée."
+msgstr "Feld „Inbetriebnahmedatum“ im Reiter Verwaltung des Geräts. Ein bereits eingetragenes Datum wird nie ersetzt."
+
+msgid "Renseigner la date du dernier inventaire physique à l'attribution signée, à la restitution signée et au scan"
+msgstr "Datum der letzten physischen Inventarisierung bei unterschriebener Zuweisung, unterschriebener Rückgabe und beim Scan eintragen"
+
+msgid "La date ne fait qu'avancer ; rien n'est écrit pour un élément déclaré manquant au retour. Pour ces deux dates, le technicien de la fiche (ou la personne qui scanne) doit avoir le droit de modifier le matériel et ses informations financières : sinon, rien n'est écrit."
+msgstr "Das Datum rückt nur vor; für ein bei der Rückgabe als fehlend gemeldetes Element wird nichts geschrieben. Für beide Daten muss der Techniker des Blatts (oder die scannende Person) das Recht haben, das Gerät und seine Finanzinformationen zu ändern: andernfalls wird nichts geschrieben."

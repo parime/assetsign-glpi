@@ -476,5 +476,9 @@ else
   expect "front/config.php : réglages généraux sans ce droit"   200   "$(code "$P/config.php?entities_id=$(id a)")"
 fi
 
+# Issue #508 : réglages des dates de l'onglet Gestion (mise en service, dernier inventaire physique).
+expect "front/config.php : dates de l'onglet Gestion de B"      $DENY_W "$(post config.php "update=1&entities_id=$(id b)&recovery_end_date_days=30&fill_use_date=1&fill_inventory_date=1")"
+expect "front/config.php : dates sans jeton CSRF"               403   "$(code -d "update=1&entities_id=$(id a)&fill_use_date=1" "$P/config.php")"
+
 rm -f "$JAR"
 exit $FAIL

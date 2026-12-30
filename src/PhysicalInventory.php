@@ -26,8 +26,9 @@ use Session;
  * Issue #368 : campagne d'inventaire physique, salle par salle. Le technicien scanne les
  * etiquettes QR du plugin (camera du navigateur) ou saisit le numero de serie / d'inventaire ;
  * le rapport rapproche les scans du materiel GLPI du lieu : trouve, absent, a un autre
- * emplacement, en trop (code inconnu). Lecture seule sur les actifs : seules la campagne et ses
- * scans sont ecrits, aucun ecart n'est corrige automatiquement.
+ * emplacement, en trop (code inconnu). Seules la campagne et ses scans sont ecrits, aucun ecart
+ * n'est corrige automatiquement ; si l'entite l'a choisi (issue #508), la date du dernier inventaire
+ * physique du materiel scanne est posee (AssetDates).
  */
 class PhysicalInventory extends Compat\Base\PhysicalInventoryBase
 {
@@ -337,7 +338,8 @@ class PhysicalInventory extends Compat\Base\PhysicalInventoryBase
    }
 
     /**
-     * Enregistre un scan (camera ou saisie). Rien n'est ecrit sur le materiel.
+     * Enregistre un scan (camera ou saisie). Rien n'est ecrit sur le materiel, hors la date du dernier
+     * inventaire physique si l'entite l'a choisi (issue #508).
      *
      * @param list<int> $activeEntities
      * @param int $locationsId lieu ou se trouve le technicien (issue #570) ; 0 : celui de la campagne
@@ -462,6 +464,9 @@ class PhysicalInventory extends Compat\Base\PhysicalInventoryBase
            'users_id'               => $usersId,
            'date_scan'              => $_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s'),
        ]);
+      if ($itemsId > 0) {
+          AssetDates::onScan($itemtype, $itemsId);
+      }
    }
 
     /**

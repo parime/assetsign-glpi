@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Dates de mise en service et du dernier inventaire physique renseignées seules** (#508). Deux cases
+  par entité, désactivées par défaut (Configuration > AssetSign > Compléments). La mise en service est
+  posée à la première attribution signée, seulement si le champ est vide ; le dernier inventaire
+  physique à l'attribution signée, à la restitution signée et au scan d'un inventaire physique, et ne
+  fait qu'avancer. Rien n'est posé pour un élément déclaré manquant au retour. L'écriture demande le
+  droit de modifier le matériel et ses informations financières : celui de la personne qui scanne ou,
+  à la signature, du technicien de la fiche. Elle est tracée dans l'historique du matériel.
 - **Chartes informatiques : responsable, prochaine révision et réglages propres** (#590). Chaque charte
   peut avoir un responsable et une date de prochaine révision : il reçoit un e-mail 30 jours avant,
   puis un autre si la date est dépassée, une seule fois à chaque étape. Le texte n'est jamais modifié

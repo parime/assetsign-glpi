@@ -11890,3 +11890,15 @@ msgstr ""
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Maintenance checklist items"
+
+msgid "Renseigner la date de mise en service à la première attribution signée"
+msgstr "Fill in the startup date when the first handover is signed"
+
+msgid "Champ « Date de mise en service » de l'onglet Gestion du matériel. Une date déjà saisie n'est jamais remplacée."
+msgstr "\"Startup date\" field of the asset's Management tab. A date already entered is never replaced."
+
+msgid "Renseigner la date du dernier inventaire physique à l'attribution signée, à la restitution signée et au scan"
+msgstr "Fill in the date of last physical inventory on signed handover, signed return and scan"
+
+msgid "La date ne fait qu'avancer ; rien n'est écrit pour un élément déclaré manquant au retour. Pour ces deux dates, le technicien de la fiche (ou la personne qui scanne) doit avoir le droit de modifier le matériel et ses informations financières : sinon, rien n'est écrit."
+msgstr "The date only moves forward; nothing is written for an item reported missing on return. For both dates, the technician of the sheet (or the person scanning) must have the right to update the asset and its financial information: otherwise, nothing is written."
