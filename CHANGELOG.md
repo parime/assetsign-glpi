@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [2.48.0] - 2026-12-30
 
+- Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).
+
 ### Added
 
 - **Chartes informatiques : responsable, prochaine révision et réglages propres** (#590). Chaque charte
