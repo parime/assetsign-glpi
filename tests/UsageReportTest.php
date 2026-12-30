@@ -176,7 +176,7 @@ final class UsageReportTest extends AssetsignTestCase
       $this->assertSame(39, array_sum(array_column($totals, 'days')));
 
       $DB->delete('glpi_groups', ['id' => $second]);
-      $this->assertStringContainsString((string) $second, $this->may()[2]['service'], 'Service supprimé : nommé par son numéro.');
+      $this->assertStringContainsString((string) $second, array_column($this->may(), 'service', 'group')[$second], 'Service supprimé : nommé par son numéro.');
    }
 
    /** Le service lu dans l'historique est bien celui que GLPI y écrit (numéro d'option, colonnes). */
