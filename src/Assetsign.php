@@ -506,7 +506,7 @@ class Assetsign extends Compat\Base\AssetsignBase
      * meme pour le préparateur et l'affectation précédente (issue #572).
      */
    public function prepareInputForUpdate($input) {
-       unset($input['reference'], $input['users_id_prepared'], $input['users_id_previous'], $input['previous_groups'], $input['parties_recorded']);
+       unset($input['reference'], $input['users_id_prepared'], $input['users_id_previous'], $input['previous_groups'], $input['parties_recorded'], $input[GeneralTerms::COLUMN]);
        return parent::prepareInputForUpdate($input);
    }
 
@@ -2996,6 +2996,8 @@ class Assetsign extends Compat\Base\AssetsignBase
        // Issue #558 : texte des conditions particulières figé avant le premier PDF ; tous les PDF
        // suivants de la fiche, signés compris, reprennent cette copie.
        SpecificTerms::freeze($this);
+       // Issue #589 : de même pour le texte du gabarit (conditions générales, charte).
+       GeneralTerms::freeze($this);
        $builder = new Pdf\HandoverPdfBuilder();
        $document = $builder->build($this);
 
