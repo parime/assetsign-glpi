@@ -28,6 +28,7 @@ use GlpiPlugin\Assetsign\DestructionDetails;
 use GlpiPlugin\Assetsign\DonDetails;
 use GlpiPlugin\Assetsign\FieldsPluginLogic;
 use GlpiPlugin\Assetsign\FieldsPluginValues;
+use GlpiPlugin\Assetsign\GeneralTerms;
 use GlpiPlugin\Assetsign\HandoverParties;
 use GlpiPlugin\Assetsign\InterventionReport;
 use GlpiPlugin\Assetsign\PaperSignature;
@@ -184,7 +185,8 @@ final class HandoverPdfBuilder
    }
 
    private function renderLocalizedHtml(Assetsign $assetsign, array $extra, string $twigTemplate = '@assetsign/pdf/handover.html.twig'): string {
-       $template = $assetsign->getTemplate();
+       // Issue #589 : texte du gabarit figé à l'envoi.
+       $terms = GeneralTerms::forSheet($assetsign);
        $headings = Assetsign::getPdfHeadings((int) $assetsign->fields['type']);
        $config = Config::getForEntity((int) $assetsign->fields['entities_id']);
 
@@ -244,13 +246,13 @@ final class HandoverPdfBuilder
            // d'un droit d'administration GLPI plus large) pouvait stocker du
            // JS qui s'executerait a chaque generation de PDF (rendu HTML avant
            // impression) et sur la page d'apercu (front/preview.php).
-           'contract_safe_html'  => RichText::getSafeHtml($this->resolvePlaceholders($template?->fields['content'] ?? '', $placeholders)),
-           'include_content'     => (bool) ($template?->fields['include_content'] ?? true),
+           'contract_safe_html'  => RichText::getSafeHtml($this->resolvePlaceholders($terms['content'], $placeholders)),
+           'include_content'     => $terms['include_content'],
            // Issue #558 : conditions particulières des matériels de la fiche, texte figé à l'envoi.
            'specific_terms'      => SpecificTerms::forSheet($assetsign),
-           'charter_safe_html'   => RichText::getSafeHtml($this->resolvePlaceholders($template?->fields['charter_content'] ?? '', $placeholders)),
-           'include_charter'     => (bool) ($template?->fields['include_charter'] ?? true),
-           'charter_url'         => $config->fields['charter_url'] ?: null,
+           'charter_safe_html'   => RichText::getSafeHtml($this->resolvePlaceholders($terms['charter_content'], $placeholders)),
+           'include_charter'     => $terms['include_charter'],
+           'charter_url'         => $terms['charter_url'] ?: null,
            'enable_observations' => (bool) $config->fields['enable_observations'],
            'observations'        => $assetsign->fields['observations'] ?? '',
            // Issue #193 : pret temporaire, date de retour prevue (format du document, comme 'date').
@@ -295,7 +297,11 @@ final class HandoverPdfBuilder
            // affirmait a tort que le beneficiaire avait toujours delegue lui-meme.
            'delegated_by_name'  => $this->resolveDelegatedByName((int) ($assetsign->fields['delegated_by_users_id'] ?? 0)),
            // Issue #274 : en-tete de maitrise documentaire (null si desactive pour l'entite).
-           'doc_header'         => DocumentControlHeader::forEntity((int) $assetsign->fields['entities_id'], $template),
+           'doc_header'         => DocumentControlHeader::build(
+               $config->fields,
+               DocumentControlHeader::entityName((int) $assetsign->fields['entities_id']),
+               $terms
+           ),
            // Issue #536 : compte rendu d'intervention (instantane du ticket), a la place du materiel.
            'intervention'       => (int) $assetsign->fields['type'] === Assetsign::TYPE_INTERVENTION
                ? InterventionReport::getDisplayDataForSheet($assetsign)
