@@ -17,7 +17,6 @@
 
 namespace GlpiPlugin\Assetsign;
 
-
 /**
  * Issue #605 : personnes qui doivent signer une charte informatique (tous les utilisateurs actifs, des
  * groupes ou des profils). Sert seulement au suivi global (CharterCompliance) : sans périmètre, rien ne
