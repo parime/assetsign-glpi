@@ -487,5 +487,15 @@ for action in "add_supply=1&supply=SoftwareLicense:0" "remove_supply=1&supply_id
 done
 expect "front/config.php : licences et consommables de B"       $DENY_W "$(post config.php "update=1&entities_id=$(id b)&recovery_end_date_days=30&enable_license_lines=1&enable_consumable_lines=1")"
 
+# Issue #323 : retour à distance. Fiche de B et suivi inexistant : rien n'est écrit.
+expect "front/returnshipment.php : la liste s'affiche"          200   "$(code "$P/returnshipment.php")"
+expect "front/returnshipment.php : paramètre forgé"             200   "$(code "$P/returnshipment.php?start=-1%27")"
+expect "front/returnshipment.form.php : retour de la feuille de B" $NF_POST "$(post returnshipment.form.php "request=1&parent_type=sheet&parent_id=$(id assetsign_B)&return_mode=1")"
+for action in ship receive complete stop; do
+  expect "front/returnshipment.form.php : $action sur un suivi inexistant" 404 "$(post returnshipment.form.php "$action=1&id=0&tracking_number=FICTIF")"
+done
+expect "front/returnshipment.form.php : sans jeton CSRF"        403   "$(code -d "request=1&parent_type=sheet&parent_id=$(id assetsign_A)&return_mode=1" "$P/returnshipment.form.php")"
+expect "front/config.php : retour à distance de B"              $DENY_W "$(post config.php "update=1&entities_id=$(id b)&recovery_end_date_days=30&enable_return_tracking=1&return_tracking_url=https%3A%2F%2Fsuivi.example%2F%7Btracking%7D")"
+
 rm -f "$JAR"
 exit $FAIL

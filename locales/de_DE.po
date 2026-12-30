@@ -12559,3 +12559,274 @@ msgstr ""
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Wartungsprüfpunkte"
+
+msgid "Transporteur"
+msgstr "Versanddienst"
+
+msgid "Numéro de suivi"
+msgstr "Sendungsnummer"
+
+msgid "Le colis est parti"
+msgstr "Das Paket ist unterwegs"
+
+msgid "Corriger l'envoi"
+msgstr "Versand korrigieren"
+
+msgid "Matériel à renvoyer"
+msgstr "Zurückzusendende Geräte"
+
+msgid "Envoi attendu le"
+msgstr "Versand erwartet am"
+
+msgid "Retour attendu le"
+msgstr "Rückgabe erwartet am"
+
+msgid "Retour du matériel"
+msgstr "Rücksendung der Geräte"
+
+msgid "Ce matériel revient avec tout le dossier de départ."
+msgstr "Dieses Gerät kommt mit dem gesamten Austrittsvorgang zurück."
+
+msgid "Ouvrir le dossier de départ"
+msgstr "Austrittsvorgang öffnen"
+
+msgid "Demandé le"
+msgstr "Angefordert am"
+
+msgid "Reçu le"
+msgstr "Erhalten am"
+
+msgid "Contrôlé le"
+msgstr "Geprüft am"
+
+msgid "Choisissez comment le matériel revient. Par colis, la personne reçoit les consignes et l'adresse, indique le numéro de suivi, et la fiche se termine avec la signature du technicien après le contrôle."
+msgstr "Wählen Sie, wie die Geräte zurückkommen. Per Paket erhält die Person die Hinweise und die Adresse, gibt die Sendungsnummer an, und das Blatt endet nach der Prüfung mit der Unterschrift des Technikers."
+
+msgid "Mode de retour"
+msgstr "Rückgabeart"
+
+msgid "Date attendue"
+msgstr "Erwartetes Datum"
+
+msgid "Modifier la demande"
+msgstr "Anforderung ändern"
+
+msgid "Demander le retour"
+msgstr "Rücksendung anfordern"
+
+#, php-format
+msgid "%d élément reste à contrôler sur sa fiche de restitution."
+msgid_plural "%d éléments restent à contrôler sur leur fiche de restitution."
+msgstr[0] "%d Element ist noch auf seinem Rückgabeblatt zu prüfen."
+msgstr[1] "%d Elemente sind noch auf ihrem Rückgabeblatt zu prüfen."
+
+msgid "Tous les éléments inventoriés sont contrôlés."
+msgstr "Alle erfassten Elemente sind geprüft."
+
+msgid "Matériel reçu"
+msgstr "Geräte erhalten"
+
+msgid "Terminer le contrôle"
+msgstr "Prüfung abschließen"
+
+msgid "Ne plus suivre ce retour"
+msgstr "Rücksendung nicht mehr verfolgen"
+
+msgid "Retour à distance"
+msgstr "Rückgabe aus der Ferne"
+
+msgid "Suivi du matériel depuis la demande de retour jusqu'à son contrôle : en main propre, par colis ou déposé sur site. Le plugin n'appelle aucun transporteur : il affiche seulement un lien vers sa page de suivi."
+msgstr "Verfolgung der Geräte von der Rückgabeanforderung bis zur Prüfung: persönlich, per Paket oder vor Ort abgegeben. Das Plugin ruft keinen Versanddienst auf: Es zeigt nur einen Link zu dessen Verfolgungsseite an."
+
+msgid "Suivre le retour du matériel"
+msgstr "Rücksendung der Geräte verfolgen"
+
+msgid "Ajoute le bloc « Retour du matériel » sur les fiches de restitution et les dossiers de départ, et la page « Retours en attente »."
+msgstr "Fügt den Block „Rücksendung der Geräte“ auf Rückgabeblättern und Austrittsvorgängen sowie die Seite „Ausstehende Rücksendungen“ hinzu."
+
+msgid "Adresse de retour"
+msgstr "Rücksendeadresse"
+
+msgid "Consignes d'emballage"
+msgstr "Verpackungshinweise"
+
+msgid "Modèle d'adresse de suivi"
+msgstr "Vorlage der Verfolgungsadresse"
+
+msgid "Adresse https:// de la page de suivi de votre transporteur ; le numéro du colis remplace {tracking}. Vide : le numéro est affiché sans lien."
+msgstr "https://-Adresse der Verfolgungsseite Ihres Versanddienstes; die Sendungsnummer ersetzt {tracking}. Leer: Die Nummer wird ohne Link angezeigt."
+
+msgid "Délai pour renvoyer le matériel (jours)"
+msgstr "Frist für die Rücksendung (Tage)"
+
+msgid "Date attendue proposée à la demande, modifiable sur chaque retour."
+msgstr "Bei der Anforderung vorgeschlagenes Datum, bei jeder Rücksendung änderbar."
+
+msgid "Relances (jours après la date attendue)"
+msgstr "Erinnerungen (Tage nach dem erwarteten Datum)"
+
+msgid "Nombres séparés par des virgules, par exemple 2,7. Colis seulement, tant qu'aucun numéro de suivi n'est indiqué. Vide : aucune relance."
+msgstr "Durch Kommas getrennte Zahlen, zum Beispiel 2,7. Nur Pakete, solange keine Sendungsnummer angegeben ist. Leer: keine Erinnerung."
+
+msgid "Alerte au responsable du parc (jours)"
+msgstr "Hinweis an den Geräteverantwortlichen (Tage)"
+
+msgid "Colis pas encore reçu : jours après la date attendue, ou après l'envoi s'il est parti. 0 : aucune alerte."
+msgstr "Paket noch nicht eingegangen: Tage nach dem erwarteten Datum oder nach dem Versand, falls es unterwegs ist. 0: kein Hinweis."
+
+msgid "Responsable du parc"
+msgstr "Geräteverantwortlicher"
+
+msgid "Prévenu, avec le technicien de la fiche, quand un colis n'arrive pas. Les messages se modifient dans Configuration > Notifications ; ils partent avec l'action automatique « assetsignReminders »."
+msgstr "Wird zusammen mit dem Techniker des Blatts benachrichtigt, wenn ein Paket nicht ankommt. Die Nachrichten werden unter Konfiguration > Benachrichtigungen geändert; sie werden von der automatischen Aktion „assetsignReminders“ versandt."
+
+msgid "Colis envoyé le"
+msgstr "Paket versandt am"
+
+msgid "Retours en attente"
+msgstr "Ausstehende Rücksendungen"
+
+msgid "Aucun retour en attente"
+msgstr "Keine ausstehende Rücksendung"
+
+msgid "Un retour se demande depuis une fiche de restitution ou un dossier de départ."
+msgstr "Eine Rücksendung wird über ein Rückgabeblatt oder einen Austrittsvorgang angefordert."
+
+#, php-format
+msgid "Depuis %d jour"
+msgid_plural "Depuis %d jours"
+msgstr[0] "Seit %d Tag"
+msgstr[1] "Seit %d Tagen"
+
+msgid "Mode de retour enregistré."
+msgstr "Rückgabeart gespeichert."
+
+msgid "Envoi du colis enregistré."
+msgstr "Paketversand gespeichert."
+
+msgid "Réception enregistrée. Contrôlez maintenant chaque élément."
+msgstr "Eingang gespeichert. Prüfen Sie jetzt jedes Element."
+
+msgid "Contrôle du retour terminé"
+msgstr "Rückgabeprüfung abgeschlossen"
+
+msgid "Le retour n'est plus suivi."
+msgstr "Die Rücksendung wird nicht mehr verfolgt."
+
+msgid "Modèle d'adresse de suivi refusé : il doit commencer par https:// et contenir {tracking} après le nom du site. Le réglage précédent est conservé."
+msgstr "Vorlage der Verfolgungsadresse abgelehnt: Sie muss mit https:// beginnen und {tracking} nach dem Namen der Website enthalten. Die vorherige Einstellung bleibt erhalten."
+
+msgid "Responsable du parc refusé : choisissez une personne active qui a accès à cette entité. Le réglage précédent est conservé."
+msgstr "Geräteverantwortlicher abgelehnt: Wählen Sie eine aktive Person mit Zugriff auf diese Entität. Die vorherige Einstellung bleibt erhalten."
+
+msgid "Le matériel dont le retour est demandé et pas encore contrôlé, du plus ancien au plus récent : en main propre, par colis ou déposé sur site."
+msgstr "Geräte, deren Rückgabe angefordert und noch nicht geprüft wurde, die ältesten zuerst: persönlich, per Paket oder vor Ort abgegeben."
+
+msgid "Ouvrez un retour pour enregistrer sa réception, contrôler chaque élément et terminer le contrôle. Un retour se demande depuis une fiche de restitution ou un dossier de départ."
+msgstr "Öffnen Sie eine Rücksendung, um den Eingang zu erfassen, jedes Element zu prüfen und die Prüfung abzuschließen. Eine Rücksendung wird über ein Rückgabeblatt oder einen Austrittsvorgang angefordert."
+
+msgid "Retour par colis : matériel à envoyer"
+msgstr "Rücksendung per Paket: Geräte zu versenden"
+
+msgid "Retour par colis : relance"
+msgstr "Rücksendung per Paket: Erinnerung"
+
+msgid "Retour par colis : matériel non reçu"
+msgstr "Rücksendung per Paket: Geräte nicht erhalten"
+
+msgid "Personne qui restitue"
+msgstr "Zurückgebende Person"
+
+msgid "Responsable du parc (réglage de l'entité)"
+msgstr "Geräteverantwortlicher (Einstellung der Entität)"
+
+msgid "Lien de suivi du colis"
+msgstr "Link zur Sendungsverfolgung"
+
+msgid "Page où indiquer le numéro de suivi"
+msgstr "Seite zur Eingabe der Sendungsnummer"
+
+msgid "Retour de matériel"
+msgid_plural "Retours de matériel"
+msgstr[0] "Geräterücksendung"
+msgstr[1] "Geräterücksendungen"
+
+msgid "En main propre"
+msgstr "Persönlich"
+
+msgid "Par colis"
+msgstr "Per Paket"
+
+msgid "Dépôt sur site"
+msgstr "Abgabe vor Ort"
+
+msgid "Demandé"
+msgstr "Angefordert"
+
+msgid "Expédié"
+msgstr "Versandt"
+
+msgid "Reçu"
+msgstr "Erhalten"
+
+msgid "Contrôlé"
+msgstr "Geprüft"
+
+msgid "Le retour de cette restitution ne peut pas être suivi."
+msgstr "Diese Rückgabe kann nicht verfolgt werden."
+
+msgid "Choisissez un mode de retour."
+msgstr "Wählen Sie eine Rückgabeart."
+
+msgid "La date attendue n'est pas valable."
+msgstr "Das erwartete Datum ist ungültig."
+
+msgid "Le mode de retour ne peut plus être modifié : le matériel est déjà expédié ou reçu."
+msgstr "Die Rückgabeart kann nicht mehr geändert werden: Die Geräte wurden bereits versandt oder erhalten."
+
+msgid "Le retour n'a pas pu être enregistré."
+msgstr "Die Rücksendung konnte nicht gespeichert werden."
+
+#, php-format
+msgid "Mode de retour : %s"
+msgstr "Rückgabeart: %s"
+
+msgid "Cette restitution n'est pas la vôtre."
+msgstr "Diese Rückgabe gehört nicht Ihnen."
+
+msgid "L'envoi de ce retour ne peut plus être modifié."
+msgstr "Der Versand dieser Rücksendung kann nicht mehr geändert werden."
+
+msgid "Indiquez le numéro de suivi du colis."
+msgstr "Geben Sie die Sendungsnummer des Pakets an."
+
+msgid "La date d'envoi n'est pas valable : elle ne peut pas être dans le futur."
+msgstr "Das Versanddatum ist ungültig: Es darf nicht in der Zukunft liegen."
+
+#, php-format
+msgid "Colis expédié, numéro de suivi %s"
+msgstr "Paket versandt, Sendungsnummer %s"
+
+msgid "Ce retour est déjà reçu."
+msgstr "Diese Rücksendung ist bereits eingegangen."
+
+msgid "Enregistrez d'abord la réception du matériel."
+msgstr "Erfassen Sie zuerst den Eingang der Geräte."
+
+#, php-format
+msgid "Il reste %d élément à contrôler sur la fiche de restitution."
+msgid_plural "Il reste %d éléments à contrôler sur les fiches de restitution."
+msgstr[0] "%d Element muss noch auf dem Rückgabeblatt geprüft werden."
+msgstr[1] "%d Elemente müssen noch auf den Rückgabeblättern geprüft werden."
+
+msgid "Le suivi ne peut plus être retiré : le matériel est déjà expédié ou reçu."
+msgstr "Die Verfolgung kann nicht mehr entfernt werden: Die Geräte wurden bereits versandt oder erhalten."
+
+msgid "Suivi du retour retiré"
+msgstr "Rückgabeverfolgung entfernt"
+
+msgid "Cette restitution est annulée ou introuvable."
+msgstr "Diese Rückgabe wurde storniert oder nicht gefunden."
+
+msgid "Enregistrez d'abord la réception du colis et terminez le contrôle du retour."
+msgstr "Erfassen Sie zuerst den Eingang des Pakets und schließen Sie die Rückgabeprüfung ab."

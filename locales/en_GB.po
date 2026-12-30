@@ -12232,3 +12232,274 @@ msgstr ""
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Maintenance checklist items"
+
+msgid "Transporteur"
+msgstr "Carrier"
+
+msgid "Numéro de suivi"
+msgstr "Tracking number"
+
+msgid "Le colis est parti"
+msgstr "The parcel has left"
+
+msgid "Corriger l'envoi"
+msgstr "Correct the shipment"
+
+msgid "Matériel à renvoyer"
+msgstr "Equipment to send back"
+
+msgid "Envoi attendu le"
+msgstr "Expected sending date"
+
+msgid "Retour attendu le"
+msgstr "Return expected on"
+
+msgid "Retour du matériel"
+msgstr "Return of equipment"
+
+msgid "Ce matériel revient avec tout le dossier de départ."
+msgstr "This equipment comes back with the whole departure file."
+
+msgid "Ouvrir le dossier de départ"
+msgstr "Open the departure file"
+
+msgid "Demandé le"
+msgstr "Requested on"
+
+msgid "Reçu le"
+msgstr "Received on"
+
+msgid "Contrôlé le"
+msgstr "Checked on"
+
+msgid "Choisissez comment le matériel revient. Par colis, la personne reçoit les consignes et l'adresse, indique le numéro de suivi, et la fiche se termine avec la signature du technicien après le contrôle."
+msgstr "Choose how the equipment comes back. By parcel, the person receives the instructions and the address, enters the tracking number, and the sheet ends with the technician's signature after the check."
+
+msgid "Mode de retour"
+msgstr "Return mode"
+
+msgid "Date attendue"
+msgstr "Expected date"
+
+msgid "Modifier la demande"
+msgstr "Change the request"
+
+msgid "Demander le retour"
+msgstr "Request the return"
+
+#, php-format
+msgid "%d élément reste à contrôler sur sa fiche de restitution."
+msgid_plural "%d éléments restent à contrôler sur leur fiche de restitution."
+msgstr[0] "%d item still has to be checked on its return sheet."
+msgstr[1] "%d items still have to be checked on their return sheet."
+
+msgid "Tous les éléments inventoriés sont contrôlés."
+msgstr "All inventoried items are checked."
+
+msgid "Matériel reçu"
+msgstr "Equipment received"
+
+msgid "Terminer le contrôle"
+msgstr "Finish the check"
+
+msgid "Ne plus suivre ce retour"
+msgstr "Stop tracking this return"
+
+msgid "Retour à distance"
+msgstr "Remote return"
+
+msgid "Suivi du matériel depuis la demande de retour jusqu'à son contrôle : en main propre, par colis ou déposé sur site. Le plugin n'appelle aucun transporteur : il affiche seulement un lien vers sa page de suivi."
+msgstr "Tracks equipment from the return request to its check: in person, by parcel or dropped off on site. The plugin never calls a carrier: it only shows a link to its tracking page."
+
+msgid "Suivre le retour du matériel"
+msgstr "Track the return of equipment"
+
+msgid "Ajoute le bloc « Retour du matériel » sur les fiches de restitution et les dossiers de départ, et la page « Retours en attente »."
+msgstr "Adds the \"Return of equipment\" block to return sheets and departure files, and the \"Pending returns\" page."
+
+msgid "Adresse de retour"
+msgstr "Return address"
+
+msgid "Consignes d'emballage"
+msgstr "Packing instructions"
+
+msgid "Modèle d'adresse de suivi"
+msgstr "Tracking address template"
+
+msgid "Adresse https:// de la page de suivi de votre transporteur ; le numéro du colis remplace {tracking}. Vide : le numéro est affiché sans lien."
+msgstr "https:// address of your carrier's tracking page; the parcel number replaces {tracking}. Empty: the number is shown without a link."
+
+msgid "Délai pour renvoyer le matériel (jours)"
+msgstr "Time to send the equipment back (days)"
+
+msgid "Date attendue proposée à la demande, modifiable sur chaque retour."
+msgstr "Expected date suggested with the request; it can be changed on each return."
+
+msgid "Relances (jours après la date attendue)"
+msgstr "Reminders (days after the expected date)"
+
+msgid "Nombres séparés par des virgules, par exemple 2,7. Colis seulement, tant qu'aucun numéro de suivi n'est indiqué. Vide : aucune relance."
+msgstr "Numbers separated by commas, for example 2,7. Parcels only, until a tracking number is entered. Empty: no reminder."
+
+msgid "Alerte au responsable du parc (jours)"
+msgstr "Alert to the fleet manager (days)"
+
+msgid "Colis pas encore reçu : jours après la date attendue, ou après l'envoi s'il est parti. 0 : aucune alerte."
+msgstr "Parcel not received yet: days after the expected date, or after it was sent if it has left. 0: no alert."
+
+msgid "Responsable du parc"
+msgstr "Fleet manager"
+
+msgid "Prévenu, avec le technicien de la fiche, quand un colis n'arrive pas. Les messages se modifient dans Configuration > Notifications ; ils partent avec l'action automatique « assetsignReminders »."
+msgstr "Notified, with the sheet's technician, when a parcel does not arrive. The messages can be changed in Setup > Notifications; they are sent by the \"assetsignReminders\" automatic action."
+
+msgid "Colis envoyé le"
+msgstr "Parcel sent on"
+
+msgid "Retours en attente"
+msgstr "Pending returns"
+
+msgid "Aucun retour en attente"
+msgstr "No pending return"
+
+msgid "Un retour se demande depuis une fiche de restitution ou un dossier de départ."
+msgstr "A return is requested from a return sheet or a departure file."
+
+#, php-format
+msgid "Depuis %d jour"
+msgid_plural "Depuis %d jours"
+msgstr[0] "For %d day"
+msgstr[1] "For %d days"
+
+msgid "Mode de retour enregistré."
+msgstr "Return mode saved."
+
+msgid "Envoi du colis enregistré."
+msgstr "Parcel shipment saved."
+
+msgid "Réception enregistrée. Contrôlez maintenant chaque élément."
+msgstr "Receipt saved. Now check each item."
+
+msgid "Contrôle du retour terminé"
+msgstr "Return check finished"
+
+msgid "Le retour n'est plus suivi."
+msgstr "The return is no longer tracked."
+
+msgid "Modèle d'adresse de suivi refusé : il doit commencer par https:// et contenir {tracking} après le nom du site. Le réglage précédent est conservé."
+msgstr "Tracking address template refused: it must start with https:// and contain {tracking} after the site name. The previous setting is kept."
+
+msgid "Responsable du parc refusé : choisissez une personne active qui a accès à cette entité. Le réglage précédent est conservé."
+msgstr "Fleet manager refused: choose an active person who has access to this entity. The previous setting is kept."
+
+msgid "Le matériel dont le retour est demandé et pas encore contrôlé, du plus ancien au plus récent : en main propre, par colis ou déposé sur site."
+msgstr "Equipment whose return has been requested and not yet checked, oldest first: in person, by parcel or dropped off on site."
+
+msgid "Ouvrez un retour pour enregistrer sa réception, contrôler chaque élément et terminer le contrôle. Un retour se demande depuis une fiche de restitution ou un dossier de départ."
+msgstr "Open a return to record its receipt, check each item and finish the check. A return is requested from a return sheet or a departure file."
+
+msgid "Retour par colis : matériel à envoyer"
+msgstr "Return by parcel: equipment to send"
+
+msgid "Retour par colis : relance"
+msgstr "Return by parcel: reminder"
+
+msgid "Retour par colis : matériel non reçu"
+msgstr "Return by parcel: equipment not received"
+
+msgid "Personne qui restitue"
+msgstr "Person returning the equipment"
+
+msgid "Responsable du parc (réglage de l'entité)"
+msgstr "Fleet manager (entity setting)"
+
+msgid "Lien de suivi du colis"
+msgstr "Parcel tracking link"
+
+msgid "Page où indiquer le numéro de suivi"
+msgstr "Page where the tracking number is entered"
+
+msgid "Retour de matériel"
+msgid_plural "Retours de matériel"
+msgstr[0] "Equipment return"
+msgstr[1] "Equipment returns"
+
+msgid "En main propre"
+msgstr "In person"
+
+msgid "Par colis"
+msgstr "By parcel"
+
+msgid "Dépôt sur site"
+msgstr "On-site drop-off"
+
+msgid "Demandé"
+msgstr "Requested"
+
+msgid "Expédié"
+msgstr "Shipped"
+
+msgid "Reçu"
+msgstr "Received"
+
+msgid "Contrôlé"
+msgstr "Checked"
+
+msgid "Le retour de cette restitution ne peut pas être suivi."
+msgstr "The return of this sheet cannot be tracked."
+
+msgid "Choisissez un mode de retour."
+msgstr "Choose a return mode."
+
+msgid "La date attendue n'est pas valable."
+msgstr "The expected date is not valid."
+
+msgid "Le mode de retour ne peut plus être modifié : le matériel est déjà expédié ou reçu."
+msgstr "The return mode can no longer be changed: the equipment has already been shipped or received."
+
+msgid "Le retour n'a pas pu être enregistré."
+msgstr "The return could not be saved."
+
+#, php-format
+msgid "Mode de retour : %s"
+msgstr "Return mode: %s"
+
+msgid "Cette restitution n'est pas la vôtre."
+msgstr "This return is not yours."
+
+msgid "L'envoi de ce retour ne peut plus être modifié."
+msgstr "The shipment of this return can no longer be changed."
+
+msgid "Indiquez le numéro de suivi du colis."
+msgstr "Enter the parcel tracking number."
+
+msgid "La date d'envoi n'est pas valable : elle ne peut pas être dans le futur."
+msgstr "The sending date is not valid: it cannot be in the future."
+
+#, php-format
+msgid "Colis expédié, numéro de suivi %s"
+msgstr "Parcel shipped, tracking number %s"
+
+msgid "Ce retour est déjà reçu."
+msgstr "This return has already been received."
+
+msgid "Enregistrez d'abord la réception du matériel."
+msgstr "Record the receipt of the equipment first."
+
+#, php-format
+msgid "Il reste %d élément à contrôler sur la fiche de restitution."
+msgid_plural "Il reste %d éléments à contrôler sur les fiches de restitution."
+msgstr[0] "%d item still has to be checked on the return sheet."
+msgstr[1] "%d items still have to be checked on the return sheets."
+
+msgid "Le suivi ne peut plus être retiré : le matériel est déjà expédié ou reçu."
+msgstr "Tracking can no longer be removed: the equipment has already been shipped or received."
+
+msgid "Suivi du retour retiré"
+msgstr "Return tracking removed"
+
+msgid "Cette restitution est annulée ou introuvable."
+msgstr "This return is cancelled or cannot be found."
+
+msgid "Enregistrez d'abord la réception du colis et terminez le contrôle du retour."
+msgstr "First record the receipt of the parcel and finish the return check."

@@ -12422,3 +12422,274 @@ msgstr ""
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Points de contrôle de maintenance"
+
+msgid "Transporteur"
+msgstr "Transporteur"
+
+msgid "Numéro de suivi"
+msgstr "Numéro de suivi"
+
+msgid "Le colis est parti"
+msgstr "Le colis est parti"
+
+msgid "Corriger l'envoi"
+msgstr "Corriger l'envoi"
+
+msgid "Matériel à renvoyer"
+msgstr "Matériel à renvoyer"
+
+msgid "Envoi attendu le"
+msgstr "Envoi attendu le"
+
+msgid "Retour attendu le"
+msgstr "Retour attendu le"
+
+msgid "Retour du matériel"
+msgstr "Retour du matériel"
+
+msgid "Ce matériel revient avec tout le dossier de départ."
+msgstr "Ce matériel revient avec tout le dossier de départ."
+
+msgid "Ouvrir le dossier de départ"
+msgstr "Ouvrir le dossier de départ"
+
+msgid "Demandé le"
+msgstr "Demandé le"
+
+msgid "Reçu le"
+msgstr "Reçu le"
+
+msgid "Contrôlé le"
+msgstr "Contrôlé le"
+
+msgid "Choisissez comment le matériel revient. Par colis, la personne reçoit les consignes et l'adresse, indique le numéro de suivi, et la fiche se termine avec la signature du technicien après le contrôle."
+msgstr "Choisissez comment le matériel revient. Par colis, la personne reçoit les consignes et l'adresse, indique le numéro de suivi, et la fiche se termine avec la signature du technicien après le contrôle."
+
+msgid "Mode de retour"
+msgstr "Mode de retour"
+
+msgid "Date attendue"
+msgstr "Date attendue"
+
+msgid "Modifier la demande"
+msgstr "Modifier la demande"
+
+msgid "Demander le retour"
+msgstr "Demander le retour"
+
+#, php-format
+msgid "%d élément reste à contrôler sur sa fiche de restitution."
+msgid_plural "%d éléments restent à contrôler sur leur fiche de restitution."
+msgstr[0] "%d élément reste à contrôler sur sa fiche de restitution."
+msgstr[1] "%d éléments restent à contrôler sur leur fiche de restitution."
+
+msgid "Tous les éléments inventoriés sont contrôlés."
+msgstr "Tous les éléments inventoriés sont contrôlés."
+
+msgid "Matériel reçu"
+msgstr "Matériel reçu"
+
+msgid "Terminer le contrôle"
+msgstr "Terminer le contrôle"
+
+msgid "Ne plus suivre ce retour"
+msgstr "Ne plus suivre ce retour"
+
+msgid "Retour à distance"
+msgstr "Retour à distance"
+
+msgid "Suivi du matériel depuis la demande de retour jusqu'à son contrôle : en main propre, par colis ou déposé sur site. Le plugin n'appelle aucun transporteur : il affiche seulement un lien vers sa page de suivi."
+msgstr "Suivi du matériel depuis la demande de retour jusqu'à son contrôle : en main propre, par colis ou déposé sur site. Le plugin n'appelle aucun transporteur : il affiche seulement un lien vers sa page de suivi."
+
+msgid "Suivre le retour du matériel"
+msgstr "Suivre le retour du matériel"
+
+msgid "Ajoute le bloc « Retour du matériel » sur les fiches de restitution et les dossiers de départ, et la page « Retours en attente »."
+msgstr "Ajoute le bloc « Retour du matériel » sur les fiches de restitution et les dossiers de départ, et la page « Retours en attente »."
+
+msgid "Adresse de retour"
+msgstr "Adresse de retour"
+
+msgid "Consignes d'emballage"
+msgstr "Consignes d'emballage"
+
+msgid "Modèle d'adresse de suivi"
+msgstr "Modèle d'adresse de suivi"
+
+msgid "Adresse https:// de la page de suivi de votre transporteur ; le numéro du colis remplace {tracking}. Vide : le numéro est affiché sans lien."
+msgstr "Adresse https:// de la page de suivi de votre transporteur ; le numéro du colis remplace {tracking}. Vide : le numéro est affiché sans lien."
+
+msgid "Délai pour renvoyer le matériel (jours)"
+msgstr "Délai pour renvoyer le matériel (jours)"
+
+msgid "Date attendue proposée à la demande, modifiable sur chaque retour."
+msgstr "Date attendue proposée à la demande, modifiable sur chaque retour."
+
+msgid "Relances (jours après la date attendue)"
+msgstr "Relances (jours après la date attendue)"
+
+msgid "Nombres séparés par des virgules, par exemple 2,7. Colis seulement, tant qu'aucun numéro de suivi n'est indiqué. Vide : aucune relance."
+msgstr "Nombres séparés par des virgules, par exemple 2,7. Colis seulement, tant qu'aucun numéro de suivi n'est indiqué. Vide : aucune relance."
+
+msgid "Alerte au responsable du parc (jours)"
+msgstr "Alerte au responsable du parc (jours)"
+
+msgid "Colis pas encore reçu : jours après la date attendue, ou après l'envoi s'il est parti. 0 : aucune alerte."
+msgstr "Colis pas encore reçu : jours après la date attendue, ou après l'envoi s'il est parti. 0 : aucune alerte."
+
+msgid "Responsable du parc"
+msgstr "Responsable du parc"
+
+msgid "Prévenu, avec le technicien de la fiche, quand un colis n'arrive pas. Les messages se modifient dans Configuration > Notifications ; ils partent avec l'action automatique « assetsignReminders »."
+msgstr "Prévenu, avec le technicien de la fiche, quand un colis n'arrive pas. Les messages se modifient dans Configuration > Notifications ; ils partent avec l'action automatique « assetsignReminders »."
+
+msgid "Colis envoyé le"
+msgstr "Colis envoyé le"
+
+msgid "Retours en attente"
+msgstr "Retours en attente"
+
+msgid "Aucun retour en attente"
+msgstr "Aucun retour en attente"
+
+msgid "Un retour se demande depuis une fiche de restitution ou un dossier de départ."
+msgstr "Un retour se demande depuis une fiche de restitution ou un dossier de départ."
+
+#, php-format
+msgid "Depuis %d jour"
+msgid_plural "Depuis %d jours"
+msgstr[0] "Depuis %d jour"
+msgstr[1] "Depuis %d jours"
+
+msgid "Mode de retour enregistré."
+msgstr "Mode de retour enregistré."
+
+msgid "Envoi du colis enregistré."
+msgstr "Envoi du colis enregistré."
+
+msgid "Réception enregistrée. Contrôlez maintenant chaque élément."
+msgstr "Réception enregistrée. Contrôlez maintenant chaque élément."
+
+msgid "Contrôle du retour terminé"
+msgstr "Contrôle du retour terminé"
+
+msgid "Le retour n'est plus suivi."
+msgstr "Le retour n'est plus suivi."
+
+msgid "Modèle d'adresse de suivi refusé : il doit commencer par https:// et contenir {tracking} après le nom du site. Le réglage précédent est conservé."
+msgstr "Modèle d'adresse de suivi refusé : il doit commencer par https:// et contenir {tracking} après le nom du site. Le réglage précédent est conservé."
+
+msgid "Responsable du parc refusé : choisissez une personne active qui a accès à cette entité. Le réglage précédent est conservé."
+msgstr "Responsable du parc refusé : choisissez une personne active qui a accès à cette entité. Le réglage précédent est conservé."
+
+msgid "Le matériel dont le retour est demandé et pas encore contrôlé, du plus ancien au plus récent : en main propre, par colis ou déposé sur site."
+msgstr "Le matériel dont le retour est demandé et pas encore contrôlé, du plus ancien au plus récent : en main propre, par colis ou déposé sur site."
+
+msgid "Ouvrez un retour pour enregistrer sa réception, contrôler chaque élément et terminer le contrôle. Un retour se demande depuis une fiche de restitution ou un dossier de départ."
+msgstr "Ouvrez un retour pour enregistrer sa réception, contrôler chaque élément et terminer le contrôle. Un retour se demande depuis une fiche de restitution ou un dossier de départ."
+
+msgid "Retour par colis : matériel à envoyer"
+msgstr "Retour par colis : matériel à envoyer"
+
+msgid "Retour par colis : relance"
+msgstr "Retour par colis : relance"
+
+msgid "Retour par colis : matériel non reçu"
+msgstr "Retour par colis : matériel non reçu"
+
+msgid "Personne qui restitue"
+msgstr "Personne qui restitue"
+
+msgid "Responsable du parc (réglage de l'entité)"
+msgstr "Responsable du parc (réglage de l'entité)"
+
+msgid "Lien de suivi du colis"
+msgstr "Lien de suivi du colis"
+
+msgid "Page où indiquer le numéro de suivi"
+msgstr "Page où indiquer le numéro de suivi"
+
+msgid "Retour de matériel"
+msgid_plural "Retours de matériel"
+msgstr[0] "Retour de matériel"
+msgstr[1] "Retours de matériel"
+
+msgid "En main propre"
+msgstr "En main propre"
+
+msgid "Par colis"
+msgstr "Par colis"
+
+msgid "Dépôt sur site"
+msgstr "Dépôt sur site"
+
+msgid "Demandé"
+msgstr "Demandé"
+
+msgid "Expédié"
+msgstr "Expédié"
+
+msgid "Reçu"
+msgstr "Reçu"
+
+msgid "Contrôlé"
+msgstr "Contrôlé"
+
+msgid "Le retour de cette restitution ne peut pas être suivi."
+msgstr "Le retour de cette restitution ne peut pas être suivi."
+
+msgid "Choisissez un mode de retour."
+msgstr "Choisissez un mode de retour."
+
+msgid "La date attendue n'est pas valable."
+msgstr "La date attendue n'est pas valable."
+
+msgid "Le mode de retour ne peut plus être modifié : le matériel est déjà expédié ou reçu."
+msgstr "Le mode de retour ne peut plus être modifié : le matériel est déjà expédié ou reçu."
+
+msgid "Le retour n'a pas pu être enregistré."
+msgstr "Le retour n'a pas pu être enregistré."
+
+#, php-format
+msgid "Mode de retour : %s"
+msgstr "Mode de retour : %s"
+
+msgid "Cette restitution n'est pas la vôtre."
+msgstr "Cette restitution n'est pas la vôtre."
+
+msgid "L'envoi de ce retour ne peut plus être modifié."
+msgstr "L'envoi de ce retour ne peut plus être modifié."
+
+msgid "Indiquez le numéro de suivi du colis."
+msgstr "Indiquez le numéro de suivi du colis."
+
+msgid "La date d'envoi n'est pas valable : elle ne peut pas être dans le futur."
+msgstr "La date d'envoi n'est pas valable : elle ne peut pas être dans le futur."
+
+#, php-format
+msgid "Colis expédié, numéro de suivi %s"
+msgstr "Colis expédié, numéro de suivi %s"
+
+msgid "Ce retour est déjà reçu."
+msgstr "Ce retour est déjà reçu."
+
+msgid "Enregistrez d'abord la réception du matériel."
+msgstr "Enregistrez d'abord la réception du matériel."
+
+#, php-format
+msgid "Il reste %d élément à contrôler sur la fiche de restitution."
+msgid_plural "Il reste %d éléments à contrôler sur les fiches de restitution."
+msgstr[0] "Il reste %d élément à contrôler sur la fiche de restitution."
+msgstr[1] "Il reste %d éléments à contrôler sur les fiches de restitution."
+
+msgid "Le suivi ne peut plus être retiré : le matériel est déjà expédié ou reçu."
+msgstr "Le suivi ne peut plus être retiré : le matériel est déjà expédié ou reçu."
+
+msgid "Suivi du retour retiré"
+msgstr "Suivi du retour retiré"
+
+msgid "Cette restitution est annulée ou introuvable."
+msgstr "Cette restitution est annulée ou introuvable."
+
+msgid "Enregistrez d'abord la réception du colis et terminez le contrôle du retour."
+msgstr "Enregistrez d'abord la réception du colis et terminez le contrôle du retour."

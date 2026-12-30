@@ -13300,3 +13300,403 @@ msgid ""
 "Une attestation en échec est conservée mais ne permet pas la sortie du "
 "matériel."
 msgstr ""
+
+#: templates/_return_shipment_ship.html.twig
+#: src/NotificationTargetReturnShipment.php:136
+msgid "Transporteur"
+msgstr ""
+
+#: templates/_return_shipment_ship.html.twig
+#: templates/_return_shipment_details.html.twig
+#: templates/returnshipment_list.html.twig
+#: src/NotificationTargetReturnShipment.php:137
+msgid "Numéro de suivi"
+msgstr ""
+
+#: templates/_return_shipment_ship.html.twig
+msgid "Le colis est parti"
+msgstr ""
+
+#: templates/_return_shipment_ship.html.twig
+msgid "Corriger l'envoi"
+msgstr ""
+
+#: templates/_my_returns.html.twig
+msgid "Matériel à renvoyer"
+msgstr ""
+
+#: templates/_my_returns.html.twig templates/_return_shipment.html.twig
+#: src/NotificationTargetReturnShipment.php:134
+msgid "Envoi attendu le"
+msgstr ""
+
+#: templates/_my_returns.html.twig templates/_return_shipment.html.twig
+msgid "Retour attendu le"
+msgstr ""
+
+#: templates/_return_shipment.html.twig
+msgid "Retour du matériel"
+msgstr ""
+
+#: templates/_return_shipment.html.twig
+msgid "Ce matériel revient avec tout le dossier de départ."
+msgstr ""
+
+#: templates/_return_shipment.html.twig
+msgid "Ouvrir le dossier de départ"
+msgstr ""
+
+#: templates/_return_shipment.html.twig templates/returnshipment_list.html.twig
+msgid "Demandé le"
+msgstr ""
+
+#: templates/_return_shipment.html.twig
+msgid "Reçu le"
+msgstr ""
+
+#: templates/_return_shipment.html.twig
+msgid "Contrôlé le"
+msgstr ""
+
+#: templates/_return_shipment.html.twig
+msgid ""
+"Choisissez comment le matériel revient. Par colis, la personne reçoit les "
+"consignes et l'adresse, indique le numéro de suivi, et la fiche se termine "
+"avec la signature du technicien après le contrôle."
+msgstr ""
+
+#: templates/_return_shipment.html.twig templates/returnshipment_list.html.twig
+msgid "Mode de retour"
+msgstr ""
+
+#: templates/_return_shipment.html.twig templates/returnshipment_list.html.twig
+msgid "Date attendue"
+msgstr ""
+
+#: templates/_return_shipment.html.twig
+msgid "Modifier la demande"
+msgstr ""
+
+#: templates/_return_shipment.html.twig
+msgid "Demander le retour"
+msgstr ""
+
+#: templates/_return_shipment.html.twig
+#, php-format
+msgid "%d élément reste à contrôler sur sa fiche de restitution."
+msgid_plural "%d éléments restent à contrôler sur leur fiche de restitution."
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/_return_shipment.html.twig
+msgid "Tous les éléments inventoriés sont contrôlés."
+msgstr ""
+
+#: templates/_return_shipment.html.twig src/ReturnShipment.php:404
+msgid "Matériel reçu"
+msgstr ""
+
+#: templates/_return_shipment.html.twig
+msgid "Terminer le contrôle"
+msgstr ""
+
+#: templates/_return_shipment.html.twig
+msgid "Ne plus suivre ce retour"
+msgstr ""
+
+#: templates/_return_tracking_settings.html.twig
+msgid "Retour à distance"
+msgstr ""
+
+#: templates/_return_tracking_settings.html.twig
+msgid ""
+"Suivi du matériel depuis la demande de retour jusqu'à son contrôle : en main "
+"propre, par colis ou déposé sur site. Le plugin n'appelle aucun "
+"transporteur : il affiche seulement un lien vers sa page de suivi."
+msgstr ""
+
+#: templates/_return_tracking_settings.html.twig
+msgid "Suivre le retour du matériel"
+msgstr ""
+
+#: templates/_return_tracking_settings.html.twig
+msgid ""
+"Ajoute le bloc « Retour du matériel » sur les fiches de restitution et les "
+"dossiers de départ, et la page « Retours en attente »."
+msgstr ""
+
+#: templates/_return_tracking_settings.html.twig
+#: templates/_return_shipment_details.html.twig
+#: src/NotificationTargetReturnShipment.php:140
+msgid "Adresse de retour"
+msgstr ""
+
+#: templates/_return_tracking_settings.html.twig
+#: templates/_return_shipment_details.html.twig
+#: src/NotificationTargetReturnShipment.php:139
+msgid "Consignes d'emballage"
+msgstr ""
+
+#: templates/_return_tracking_settings.html.twig
+msgid "Modèle d'adresse de suivi"
+msgstr ""
+
+#: templates/_return_tracking_settings.html.twig
+msgid ""
+"Adresse https:// de la page de suivi de votre transporteur ; le numéro du "
+"colis remplace {tracking}. Vide : le numéro est affiché sans lien."
+msgstr ""
+
+#: templates/_return_tracking_settings.html.twig
+msgid "Délai pour renvoyer le matériel (jours)"
+msgstr ""
+
+#: templates/_return_tracking_settings.html.twig
+msgid "Date attendue proposée à la demande, modifiable sur chaque retour."
+msgstr ""
+
+#: templates/_return_tracking_settings.html.twig
+msgid "Relances (jours après la date attendue)"
+msgstr ""
+
+#: templates/_return_tracking_settings.html.twig
+msgid ""
+"Nombres séparés par des virgules, par exemple 2,7. Colis seulement, tant "
+"qu'aucun numéro de suivi n'est indiqué. Vide : aucune relance."
+msgstr ""
+
+#: templates/_return_tracking_settings.html.twig
+msgid "Alerte au responsable du parc (jours)"
+msgstr ""
+
+#: templates/_return_tracking_settings.html.twig
+msgid ""
+"Colis pas encore reçu : jours après la date attendue, ou après l'envoi s'il "
+"est parti. 0 : aucune alerte."
+msgstr ""
+
+#: templates/_return_tracking_settings.html.twig
+msgid "Responsable du parc"
+msgstr ""
+
+#: templates/_return_tracking_settings.html.twig
+msgid ""
+"Prévenu, avec le technicien de la fiche, quand un colis n'arrive pas. Les "
+"messages se modifient dans Configuration > Notifications ; ils partent avec "
+"l'action automatique « assetsignReminders »."
+msgstr ""
+
+#: templates/_return_shipment_details.html.twig
+msgid "Colis envoyé le"
+msgstr ""
+
+#: templates/returnshipment_list.html.twig front/returnshipment.php:42
+#: src/ReturnShipment.php:101
+msgid "Retours en attente"
+msgstr ""
+
+#: templates/returnshipment_list.html.twig
+msgid "Aucun retour en attente"
+msgstr ""
+
+#: templates/returnshipment_list.html.twig front/returnshipment.form.php:35
+msgid ""
+"Un retour se demande depuis une fiche de restitution ou un dossier de départ."
+msgstr ""
+
+#: templates/returnshipment_list.html.twig
+#, php-format
+msgid "Depuis %d jour"
+msgid_plural "Depuis %d jours"
+msgstr[0] ""
+msgstr[1] ""
+
+#: front/returnshipment.form.php:67
+msgid "Mode de retour enregistré."
+msgstr ""
+
+#: front/returnshipment.form.php:70
+msgid "Envoi du colis enregistré."
+msgstr ""
+
+#: front/returnshipment.form.php:73
+msgid "Réception enregistrée. Contrôlez maintenant chaque élément."
+msgstr ""
+
+#: front/returnshipment.form.php:76 src/ReturnShipment.php:435
+msgid "Contrôle du retour terminé"
+msgstr ""
+
+#: front/returnshipment.form.php:79
+msgid "Le retour n'est plus suivi."
+msgstr ""
+
+#: src/Config.php:1015
+msgid ""
+"Modèle d'adresse de suivi refusé : il doit commencer par https:// et "
+"contenir {tracking} après le nom du site. Le réglage précédent est conservé."
+msgstr ""
+
+#: src/Config.php:1024
+msgid ""
+"Responsable du parc refusé : choisissez une personne active qui a accès à "
+"cette entité. Le réglage précédent est conservé."
+msgstr ""
+
+#: src/MenuSection.php:96
+msgid ""
+"Le matériel dont le retour est demandé et pas encore contrôlé, du plus "
+"ancien au plus récent : en main propre, par colis ou déposé sur site."
+msgstr ""
+
+#: src/MenuSection.php:97
+msgid ""
+"Ouvrez un retour pour enregistrer sa réception, contrôler chaque élément et "
+"terminer le contrôle. Un retour se demande depuis une fiche de restitution "
+"ou un dossier de départ."
+msgstr ""
+
+#: src/NotificationTargetReturnShipment.php:43
+msgid "Retour par colis : matériel à envoyer"
+msgstr ""
+
+#: src/NotificationTargetReturnShipment.php:44
+msgid "Retour par colis : relance"
+msgstr ""
+
+#: src/NotificationTargetReturnShipment.php:45
+msgid "Retour par colis : matériel non reçu"
+msgstr ""
+
+#: src/NotificationTargetReturnShipment.php:50
+#: src/NotificationTargetReturnShipment.php:131
+msgid "Personne qui restitue"
+msgstr ""
+
+#: src/NotificationTargetReturnShipment.php:52
+msgid "Responsable du parc (réglage de l'entité)"
+msgstr ""
+
+#: src/NotificationTargetReturnShipment.php:138
+msgid "Lien de suivi du colis"
+msgstr ""
+
+#: src/NotificationTargetReturnShipment.php:141
+msgid "Page où indiquer le numéro de suivi"
+msgstr ""
+
+#: src/ReturnShipment.php:64
+msgid "Retour de matériel"
+msgid_plural "Retours de matériel"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/ReturnShipment.php:74
+msgid "En main propre"
+msgstr ""
+
+#: src/ReturnShipment.php:75
+msgid "Par colis"
+msgstr ""
+
+#: src/ReturnShipment.php:76
+msgid "Dépôt sur site"
+msgstr ""
+
+#: src/ReturnShipment.php:83
+msgid "Demandé"
+msgstr ""
+
+#: src/ReturnShipment.php:84
+msgid "Expédié"
+msgstr ""
+
+#: src/ReturnShipment.php:85
+msgid "Reçu"
+msgstr ""
+
+#: src/ReturnShipment.php:86
+msgid "Contrôlé"
+msgstr ""
+
+#: src/ReturnShipment.php:264
+msgid "Le retour de cette restitution ne peut pas être suivi."
+msgstr ""
+
+#: src/ReturnShipment.php:267
+msgid "Choisissez un mode de retour."
+msgstr ""
+
+#: src/ReturnShipment.php:271
+msgid "La date attendue n'est pas valable."
+msgstr ""
+
+#: src/ReturnShipment.php:277
+msgid ""
+"Le mode de retour ne peut plus être modifié : le matériel est déjà expédié "
+"ou reçu."
+msgstr ""
+
+#: src/ReturnShipment.php:290
+msgid "Le retour n'a pas pu être enregistré."
+msgstr ""
+
+#: src/ReturnShipment.php:304
+#, php-format
+msgid "Mode de retour : %s"
+msgstr ""
+
+#: src/ReturnShipment.php:350
+msgid "Cette restitution n'est pas la vôtre."
+msgstr ""
+
+#: src/ReturnShipment.php:354
+msgid "L'envoi de ce retour ne peut plus être modifié."
+msgstr ""
+
+#: src/ReturnShipment.php:358
+msgid "Indiquez le numéro de suivi du colis."
+msgstr ""
+
+#: src/ReturnShipment.php:362
+msgid ""
+"La date d'envoi n'est pas valable : elle ne peut pas être dans le futur."
+msgstr ""
+
+#: src/ReturnShipment.php:378
+#, php-format
+msgid "Colis expédié, numéro de suivi %s"
+msgstr ""
+
+#: src/ReturnShipment.php:390
+msgid "Ce retour est déjà reçu."
+msgstr ""
+
+#: src/ReturnShipment.php:415
+msgid "Enregistrez d'abord la réception du matériel."
+msgstr ""
+
+#: src/ReturnShipment.php:421
+#, php-format
+msgid "Il reste %d élément à contrôler sur la fiche de restitution."
+msgid_plural "Il reste %d éléments à contrôler sur les fiches de restitution."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/ReturnShipment.php:446
+msgid ""
+"Le suivi ne peut plus être retiré : le matériel est déjà expédié ou reçu."
+msgstr ""
+
+#: src/ReturnShipment.php:452
+msgid "Suivi du retour retiré"
+msgstr ""
+
+#: src/ReturnShipment.php:463
+msgid "Cette restitution est annulée ou introuvable."
+msgstr ""
+
+#: src/TechnicianSignature.php:131
+msgid ""
+"Enregistrez d'abord la réception du colis et terminez le contrôle du retour."
+msgstr ""

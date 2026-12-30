@@ -13741,3 +13741,278 @@ msgid ""
 msgstr ""
 "Возврат № %1$s подписан: лицензия «%2$s» освобождена (возврат подтвердил(а) "
 "%3$s)"
+
+msgid "Transporteur"
+msgstr "Перевозчик"
+
+msgid "Numéro de suivi"
+msgstr "Номер отслеживания"
+
+msgid "Le colis est parti"
+msgstr "Посылка отправлена"
+
+msgid "Corriger l'envoi"
+msgstr "Исправить отправку"
+
+msgid "Matériel à renvoyer"
+msgstr "Оборудование к возврату"
+
+msgid "Envoi attendu le"
+msgstr "Ожидаемая дата отправки"
+
+msgid "Retour attendu le"
+msgstr "Ожидаемая дата возврата"
+
+msgid "Retour du matériel"
+msgstr "Возврат оборудования"
+
+msgid "Ce matériel revient avec tout le dossier de départ."
+msgstr "Это оборудование возвращается вместе со всем делом об увольнении."
+
+msgid "Ouvrir le dossier de départ"
+msgstr "Открыть дело об увольнении"
+
+msgid "Demandé le"
+msgstr "Дата запроса"
+
+msgid "Reçu le"
+msgstr "Дата получения"
+
+msgid "Contrôlé le"
+msgstr "Дата проверки"
+
+msgid "Choisissez comment le matériel revient. Par colis, la personne reçoit les consignes et l'adresse, indique le numéro de suivi, et la fiche se termine avec la signature du technicien après le contrôle."
+msgstr "Выберите, как возвращается оборудование. При отправке посылкой сотрудник получает инструкции и адрес, указывает номер отслеживания, а лист завершается подписью техника после проверки."
+
+msgid "Mode de retour"
+msgstr "Способ возврата"
+
+msgid "Date attendue"
+msgstr "Ожидаемая дата"
+
+msgid "Modifier la demande"
+msgstr "Изменить запрос"
+
+msgid "Demander le retour"
+msgstr "Запросить возврат"
+
+#, php-format
+msgid "%d élément reste à contrôler sur sa fiche de restitution."
+msgid_plural "%d éléments restent à contrôler sur leur fiche de restitution."
+msgstr[0] "%d элемент ещё нужно проверить в листе возврата."
+msgstr[1] "%d элемента ещё нужно проверить в листе возврата."
+msgstr[2] "%d элементов ещё нужно проверить в листе возврата."
+
+msgid "Tous les éléments inventoriés sont contrôlés."
+msgstr "Все учтённые элементы проверены."
+
+msgid "Matériel reçu"
+msgstr "Оборудование получено"
+
+msgid "Terminer le contrôle"
+msgstr "Завершить проверку"
+
+msgid "Ne plus suivre ce retour"
+msgstr "Больше не отслеживать этот возврат"
+
+msgid "Retour à distance"
+msgstr "Удалённый возврат"
+
+msgid "Suivi du matériel depuis la demande de retour jusqu'à son contrôle : en main propre, par colis ou déposé sur site. Le plugin n'appelle aucun transporteur : il affiche seulement un lien vers sa page de suivi."
+msgstr "Отслеживание оборудования от запроса возврата до проверки: лично, посылкой или со сдачей на месте. Плагин не обращается к перевозчику: он только показывает ссылку на его страницу отслеживания."
+
+msgid "Suivre le retour du matériel"
+msgstr "Отслеживать возврат оборудования"
+
+msgid "Ajoute le bloc « Retour du matériel » sur les fiches de restitution et les dossiers de départ, et la page « Retours en attente »."
+msgstr "Добавляет блок «Возврат оборудования» в листы возврата и дела об увольнении, а также страницу «Ожидаемые возвраты»."
+
+msgid "Adresse de retour"
+msgstr "Адрес возврата"
+
+msgid "Consignes d'emballage"
+msgstr "Инструкции по упаковке"
+
+msgid "Modèle d'adresse de suivi"
+msgstr "Шаблон адреса отслеживания"
+
+msgid "Adresse https:// de la page de suivi de votre transporteur ; le numéro du colis remplace {tracking}. Vide : le numéro est affiché sans lien."
+msgstr "Адрес https:// страницы отслеживания вашего перевозчика; номер посылки заменяет {tracking}. Пусто: номер показывается без ссылки."
+
+msgid "Délai pour renvoyer le matériel (jours)"
+msgstr "Срок возврата оборудования (дни)"
+
+msgid "Date attendue proposée à la demande, modifiable sur chaque retour."
+msgstr "Дата, предлагаемая при запросе; её можно изменить для каждого возврата."
+
+msgid "Relances (jours après la date attendue)"
+msgstr "Напоминания (дней после ожидаемой даты)"
+
+msgid "Nombres séparés par des virgules, par exemple 2,7. Colis seulement, tant qu'aucun numéro de suivi n'est indiqué. Vide : aucune relance."
+msgstr "Числа через запятую, например 2,7. Только для посылок, пока не указан номер отслеживания. Пусто: без напоминаний."
+
+msgid "Alerte au responsable du parc (jours)"
+msgstr "Оповещение ответственного за парк (дни)"
+
+msgid "Colis pas encore reçu : jours après la date attendue, ou après l'envoi s'il est parti. 0 : aucune alerte."
+msgstr "Посылка ещё не получена: дней после ожидаемой даты или после отправки, если она отправлена. 0: без оповещения."
+
+msgid "Responsable du parc"
+msgstr "Ответственный за парк"
+
+msgid "Prévenu, avec le technicien de la fiche, quand un colis n'arrive pas. Les messages se modifient dans Configuration > Notifications ; ils partent avec l'action automatique « assetsignReminders »."
+msgstr "Получает оповещение вместе с техником листа, если посылка не приходит. Сообщения изменяются в разделе Настройки > Уведомления; их отправляет автоматическое действие «assetsignReminders»."
+
+msgid "Colis envoyé le"
+msgstr "Посылка отправлена"
+
+msgid "Retours en attente"
+msgstr "Ожидаемые возвраты"
+
+msgid "Aucun retour en attente"
+msgstr "Нет ожидаемых возвратов"
+
+msgid "Un retour se demande depuis une fiche de restitution ou un dossier de départ."
+msgstr "Возврат запрашивается из листа возврата или дела об увольнении."
+
+#, php-format
+msgid "Depuis %d jour"
+msgid_plural "Depuis %d jours"
+msgstr[0] "%d день"
+msgstr[1] "%d дня"
+msgstr[2] "%d дней"
+
+msgid "Mode de retour enregistré."
+msgstr "Способ возврата сохранён."
+
+msgid "Envoi du colis enregistré."
+msgstr "Отправка посылки сохранена."
+
+msgid "Réception enregistrée. Contrôlez maintenant chaque élément."
+msgstr "Получение сохранено. Теперь проверьте каждый элемент."
+
+msgid "Contrôle du retour terminé"
+msgstr "Проверка возврата завершена"
+
+msgid "Le retour n'est plus suivi."
+msgstr "Возврат больше не отслеживается."
+
+msgid "Modèle d'adresse de suivi refusé : il doit commencer par https:// et contenir {tracking} après le nom du site. Le réglage précédent est conservé."
+msgstr "Шаблон адреса отслеживания отклонён: он должен начинаться с https:// и содержать {tracking} после имени сайта. Прежняя настройка сохранена."
+
+msgid "Responsable du parc refusé : choisissez une personne active qui a accès à cette entité. Le réglage précédent est conservé."
+msgstr "Ответственный за парк отклонён: выберите активного сотрудника с доступом к этой организации. Прежняя настройка сохранена."
+
+msgid "Le matériel dont le retour est demandé et pas encore contrôlé, du plus ancien au plus récent : en main propre, par colis ou déposé sur site."
+msgstr "Оборудование, возврат которого запрошен и ещё не проверен, начиная с самого старого: лично, посылкой или сданное на месте."
+
+msgid "Ouvrez un retour pour enregistrer sa réception, contrôler chaque élément et terminer le contrôle. Un retour se demande depuis une fiche de restitution ou un dossier de départ."
+msgstr "Откройте возврат, чтобы отметить получение, проверить каждый элемент и завершить проверку. Возврат запрашивается из листа возврата или дела об увольнении."
+
+msgid "Retour par colis : matériel à envoyer"
+msgstr "Возврат посылкой: оборудование к отправке"
+
+msgid "Retour par colis : relance"
+msgstr "Возврат посылкой: напоминание"
+
+msgid "Retour par colis : matériel non reçu"
+msgstr "Возврат посылкой: оборудование не получено"
+
+msgid "Personne qui restitue"
+msgstr "Сотрудник, возвращающий оборудование"
+
+msgid "Responsable du parc (réglage de l'entité)"
+msgstr "Ответственный за парк (настройка организации)"
+
+msgid "Lien de suivi du colis"
+msgstr "Ссылка для отслеживания посылки"
+
+msgid "Page où indiquer le numéro de suivi"
+msgstr "Страница для ввода номера отслеживания"
+
+msgid "Retour de matériel"
+msgid_plural "Retours de matériel"
+msgstr[0] "Возврат оборудования"
+msgstr[1] "Возврата оборудования"
+msgstr[2] "Возвратов оборудования"
+
+msgid "En main propre"
+msgstr "Лично"
+
+msgid "Par colis"
+msgstr "Посылкой"
+
+msgid "Dépôt sur site"
+msgstr "Сдача на месте"
+
+msgid "Demandé"
+msgstr "Запрошен"
+
+msgid "Expédié"
+msgstr "Отправлен"
+
+msgid "Reçu"
+msgstr "Получен"
+
+msgid "Contrôlé"
+msgstr "Проверен"
+
+msgid "Le retour de cette restitution ne peut pas être suivi."
+msgstr "Этот возврат нельзя отслеживать."
+
+msgid "Choisissez un mode de retour."
+msgstr "Выберите способ возврата."
+
+msgid "La date attendue n'est pas valable."
+msgstr "Ожидаемая дата недействительна."
+
+msgid "Le mode de retour ne peut plus être modifié : le matériel est déjà expédié ou reçu."
+msgstr "Способ возврата больше нельзя изменить: оборудование уже отправлено или получено."
+
+msgid "Le retour n'a pas pu être enregistré."
+msgstr "Не удалось сохранить возврат."
+
+#, php-format
+msgid "Mode de retour : %s"
+msgstr "Способ возврата: %s"
+
+msgid "Cette restitution n'est pas la vôtre."
+msgstr "Это не ваш возврат."
+
+msgid "L'envoi de ce retour ne peut plus être modifié."
+msgstr "Отправку этого возврата больше нельзя изменить."
+
+msgid "Indiquez le numéro de suivi du colis."
+msgstr "Укажите номер отслеживания посылки."
+
+msgid "La date d'envoi n'est pas valable : elle ne peut pas être dans le futur."
+msgstr "Дата отправки недействительна: она не может быть в будущем."
+
+#, php-format
+msgid "Colis expédié, numéro de suivi %s"
+msgstr "Посылка отправлена, номер отслеживания %s"
+
+msgid "Ce retour est déjà reçu."
+msgstr "Этот возврат уже получен."
+
+msgid "Enregistrez d'abord la réception du matériel."
+msgstr "Сначала отметьте получение оборудования."
+
+#, php-format
+msgid "Il reste %d élément à contrôler sur la fiche de restitution."
+msgid_plural "Il reste %d éléments à contrôler sur les fiches de restitution."
+msgstr[0] "Осталось проверить %d элемент в листе возврата."
+msgstr[1] "Осталось проверить %d элемента в листах возврата."
+msgstr[2] "Осталось проверить %d элементов в листах возврата."
+
+msgid "Le suivi ne peut plus être retiré : le matériel est déjà expédié ou reçu."
+msgstr "Отслеживание больше нельзя убрать: оборудование уже отправлено или получено."
+
+msgid "Suivi du retour retiré"
+msgstr "Отслеживание возврата убрано"
+
+msgid "Cette restitution est annulée ou introuvable."
+msgstr "Этот возврат отменён или не найден."
+
+msgid "Enregistrez d'abord la réception du colis et terminez le contrôle du retour."
+msgstr "Сначала отметьте получение посылки и завершите проверку возврата."

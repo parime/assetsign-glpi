@@ -73,7 +73,7 @@ try {
       $message = __('Réception enregistrée. Contrôlez maintenant chaque élément.', 'assetsign');
    } else if (isset($_POST['complete'])) {
       $shipment->completeCheck();
-      $message = __('Contrôle du retour terminé.', 'assetsign');
+      $message = __('Contrôle du retour terminé', 'assetsign');
    } else if (isset($_POST['stop'])) {
       $shipment->stop();
       $message = __('Le retour n\'est plus suivi.', 'assetsign');

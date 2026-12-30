@@ -20,10 +20,10 @@ AssetSign n'ajoute **qu'une entrée** aux menus de GLPI : **Parc > AssetSign**. 
 
 | Rubrique | Pages |
 |---|---|
-| **Attributions** | Attributions (liste et nouvelle attribution), Mouvements, Départs, Matériel à récupérer, Campagnes d'attestation |
+| **Attributions** | Attributions (liste et nouvelle attribution), Mouvements, Départs, Retours en attente (si le suivi des retours est activé), Matériel à récupérer, Campagnes d'attestation |
 | **Sortie et saisie** | Attestations d'effacement des données (et matériels sortis sans attestation), Chaînes de possession des matériels saisis |
 | **Fiches de maintenance** | Fiches de maintenance et de préparation de poste |
-| **Pilotage du parc** | Tableau de bord RSE, Renouvellement du parc, Contrôle d'intégrité des preuves, Inventaires physiques, Échéances |
+| **Pilotage du parc** | Tableau de bord RSE, Renouvellement du parc, Contrôle d'intégrité des preuves, Export des documents signés, Inventaires physiques, Échéances |
 
 Chaque onglet n'apparaît que si votre profil a le droit correspondant (par exemple, un profil qui n'a que le droit Maintenance ne voit que les fiches de maintenance). Les anciennes adresses (favoris) continuent de fonctionner.
 
@@ -284,7 +284,7 @@ utilisateur n'en voit que la part de ses entités.
 ### Export en lot des documents signés
 
 Pour remettre d'un coup les preuves d'une période (contrôle interne, litige, archivage annuel) :
-**Parc > AssetSign > Attributions > Export des documents signés**. Choisissez la période, les types
+**Parc > AssetSign > Pilotage du parc > Export des documents signés**. Choisissez la période, les types
 de document et au besoin l'entité, la personne, le type de fiche, la signature (en ligne ou sur
 papier) ou le matériel, puis **Exporter**. Vous pouvez aussi cocher des fiches dans la liste des
 fiches et choisir l'action **Exporter les fiches signées (ZIP)**.
@@ -310,6 +310,19 @@ Une fiche de remise peut aussi citer des **licences logicielles** et des **conso
 - **Départ d'une personne** : le dossier et son PDF citent les licences des fiches. Avec la case « Signaler un départ incomplet… » (onglet **Restitution**), le dossier et la liste des départs indiquent « Incomplet » tant qu'une licence reste affectée ; la signature du matériel n'est pas bloquée.
 
 La **clé de licence** n'apparaît jamais, ni sur les documents, ni dans les e-mails, ni dans l'historique. Une passation directe d'une personne à une autre ne prend pas de licence ni de consommable.
+
+### Restitution à distance : colis et suivi
+
+Pour le matériel d'une personne en télétravail ou sur un autre site. Activez **Suivre le retour du matériel** dans Configuration > AssetSign > onglet **Restitution** (réglage par entité, désactivé par défaut), puis renseignez l'adresse de retour, les consignes d'emballage, les délais et le responsable du parc.
+
+1. **Demander** : sur une fiche de restitution envoyée ou un dossier de départ, bloc « Retour du matériel », choisissez le mode (en main propre, par colis, dépôt sur site) et la date attendue. Pour un départ, un seul suivi vaut pour tout le dossier. Par colis, la personne reçoit un e-mail avec les consignes et l'adresse.
+2. **Envoyer** : la personne ouvre « Mon matériel et mes documents », partie « Matériel à renvoyer », et indique le transporteur, le numéro de suivi et la date. Elle peut les corriger jusqu'à la réception. Un technicien peut aussi le faire pour elle.
+3. **Recevoir et contrôler** : cliquez sur **Matériel reçu**, contrôlez chaque élément sur la fiche de restitution, puis cliquez sur **Terminer le contrôle**. C'est possible même si la personne a déjà signé ; le PDF signé ne change pas.
+4. **Signer** : pour une fiche renvoyée par colis, le technicien qui a reçu le matériel signe en dernier, après le contrôle. Un dossier de départ n'a pas de signature du technicien : la réception et le contrôle y sont enregistrés avec leur date.
+
+- **Relances** : la personne est relancée tant que le colis n'est pas envoyé, par défaut 2 et 7 jours après la date attendue. S'il n'est toujours pas reçu 14 jours après la date attendue (ou après l'envoi), le responsable du parc et le technicien sont prévenus une fois. Les messages partent avec l'action automatique `assetsignReminders` et se modifient dans Configuration > Notifications. Il n'y a pas de relance pour une remise en main propre ou un dépôt.
+- **Lien de suivi** : indiquez l'adresse https de la page de suivi du transporteur, avec `{tracking}` à la place du numéro. Le plugin n'appelle aucun transporteur : il affiche seulement ce lien.
+- **Retours en attente** (Parc > AssetSign > Attributions) : tous les retours pas encore contrôlés, le plus ancien d'abord.
 
 ### Quantités et stock
 
@@ -541,10 +554,10 @@ AssetSign adds **a single entry** to GLPI's menus: **Assets > AssetSign**. At th
 
 | Section | Pages |
 |---|---|
-| **Assignments** | Assignments (list and new assignment), Movements, Departures, Attestation campaigns |
+| **Assignments** | Assignments (list and new assignment), Movements, Departures, Pending returns (if return tracking is enabled), Attestation campaigns |
 | **Exit and seizure** | Data wiping attestations (and equipment that left without one), Chains of custody of seized items |
 | **Maintenance records** | Maintenance and workstation preparation records |
-| **Fleet management** | CSR dashboard, Fleet renewal, Integrity check of signed proofs, Physical inventories |
+| **Fleet management** | CSR dashboard, Fleet renewal, Integrity check of signed proofs, Export of signed documents, Physical inventories |
 
 Each tab only appears if your profile has the matching right (for instance, a profile with only the Maintenance right only sees maintenance records). Old addresses (bookmarks) keep working.
 
@@ -776,7 +789,7 @@ for an audit. Nothing is fixed automatically: open the sheet concerned to see wh
 ### Bulk export of signed documents
 
 To hand over all the proofs of a period at once (internal review, dispute, yearly archiving):
-**Assets > AssetSign > Attributions > Export of signed documents**. Choose the period, the document
+**Assets > AssetSign > Fleet management > Export of signed documents**. Choose the period, the document
 types and, if needed, the entity, person, form type, signature (online or on paper) or item, then
 **Export**. You can also tick forms in the list of forms and use the mass action
 **Export signed forms (ZIP)**.
@@ -801,6 +814,19 @@ A handover form can also list **software licences** and **consumables** already 
 - **Departure**: the departure file and its PDF list the licences of its forms. With the "Report a departure as incomplete…" checkbox (**Return** tab), the file and the list of departures show "Incomplete" while a licence is still assigned; signing for the equipment is not blocked.
 
 The **licence key** never appears, neither on documents, nor in e-mails, nor in the history. A direct transfer from one person to another takes no licence or consumable.
+
+### Remote return: parcel and tracking
+
+For the equipment of a person working from home or on another site. Enable **Track the return of equipment** in Setup > AssetSign > **Return** tab (per entity, disabled by default), then fill in the return address, the packing instructions, the delays and the fleet manager.
+
+1. **Request**: on a return form that has been sent, or on a departure file, "Return of equipment" block, choose the mode (in person, by parcel, on-site drop-off) and the expected date. For a departure, a single tracking covers the whole file. By parcel, the person receives an email with the instructions and the address.
+2. **Send**: the person opens "My equipment and documents", "Equipment to send back" section, and enters the carrier, the tracking number and the date. They can correct them until reception. A technician can also do it for them.
+3. **Receive and check**: click **Equipment received**, check each item on the return form, then click **Finish the check**. This is possible even if the person has already signed; the signed PDF does not change.
+4. **Sign**: for a form returned by parcel, the technician who received the equipment signs last, after the check. A departure file has no technician signature: reception and check are recorded there with their date.
+
+- **Reminders**: the person is reminded until the parcel is sent, by default 2 and 7 days after the expected date. If it has still not been received 14 days after the expected date (or after it was sent), the fleet manager and the technician are notified once. Messages are sent by the `assetsignReminders` automatic action and can be changed in Setup > Notifications. There is no reminder for a return in person or a drop-off.
+- **Tracking link**: enter the https address of the carrier's tracking page, with `{tracking}` in place of the number. The plugin never calls a carrier: it only shows this link.
+- **Pending returns** (Assets > AssetSign > Assignments): every return not yet checked, oldest first.
 
 ### Quantities and stock
 

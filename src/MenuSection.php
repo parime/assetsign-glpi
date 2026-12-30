@@ -111,11 +111,6 @@ final class MenuSection
                'purpose'  => __('Les chartes informatiques que les personnes signent (responsabilité du matériel, usage de l\'IA, confidentialité...), avec leur responsable et leur prochaine révision.', 'assetsign'),
                'expected' => __('Ajoutez une charte, choisissez son responsable et la date de sa prochaine révision : il est prévenu à l\'approche de cette date, puis quand elle est dépassée. Le texte n\'est jamais modifié automatiquement.', 'assetsign'),
            ],
-           ProofExport::class => [
-               'page'     => 'proofexport',
-               'purpose'  => __('Remettre d\'un coup les documents signés d\'une période (fiches, attestations, chartes, départs, effacements) dans une archive ZIP, avec un index des preuves de chacun.', 'assetsign'),
-               'expected' => __('Choisissez la période et les types de document, puis exportez. Les PDF signés sont copiés tels quels et l\'index indique pour chacun son empreinte et le résultat du contrôle d\'intégrité. Conservez l\'archive comme un document confidentiel : elle contient des données personnelles.', 'assetsign'),
-           ],
            WipeAttestation::class => [
                'page'     => 'wipe',
                'purpose'  => __('Les preuves d\'effacement des données d\'un matériel avant un don, une vente ou une destruction.', 'assetsign'),
@@ -150,6 +145,11 @@ final class MenuSection
                'page'     => 'integrity',
                'purpose'  => __('Vérifie que chaque fiche signée garde sa preuve : le PDF signé (ou le scan papier) existe toujours, son empreinte SHA-256 n\'a pas changé et il reste rattaché au matériel.', 'assetsign'),
                'expected' => __('Le contrôle tourne chaque semaine ; « Lancer le contrôle » le relance aussitôt. Ouvrez chaque fiche en anomalie pour comprendre ce qui a changé : rien n\'est corrigé automatiquement. L\'export CSV sert de preuve de contrôle.', 'assetsign'),
+           ],
+           ProofExport::class => [
+               'page'     => 'proofexport',
+               'purpose'  => __('Remettre d\'un coup les documents signés d\'une période (fiches, attestations, chartes, départs, effacements) dans une archive ZIP, avec un index des preuves de chacun.', 'assetsign'),
+               'expected' => __('Choisissez la période et les types de document, puis exportez. Les PDF signés sont copiés tels quels et l\'index indique pour chacun son empreinte et le résultat du contrôle d\'intégrité. Conservez l\'archive comme un document confidentiel : elle contient des données personnelles.', 'assetsign'),
            ],
            PhysicalInventory::class => [
                'page'     => 'physicalinventory',

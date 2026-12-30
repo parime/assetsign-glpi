@@ -32,9 +32,9 @@ use NotificationTarget;
  */
 class NotificationTargetReturnShipment extends NotificationTarget
 {
-   public const TARGET_BENEFICIARY   = 900201;
-   public const TARGET_TECHNICIAN    = 900202;
-   public const TARGET_FLEET_MANAGER = 900203;
+   public const TARGET_BENEFICIARY   = 900701;
+   public const TARGET_TECHNICIAN    = 900702;
+   public const TARGET_FLEET_MANAGER = 900703;
 
    private const LANGUAGES = ['en_GB', 'es_ES', 'de_DE', 'it_IT', 'ru_RU'];
 

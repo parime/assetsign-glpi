@@ -9,6 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Restitution à distance : colis, numéro de suivi et relances** (#323). Option par entité, désactivée par
+  défaut (Configuration > AssetSign > Restitution). Sur une fiche de restitution ou un dossier de départ,
+  le technicien choisit le mode de retour : en main propre, par colis ou dépôt sur site. Par colis, la
+  personne reçoit les consignes d'emballage et l'adresse de retour, puis indique le transporteur et le
+  numéro de suivi depuis « Mon matériel et mes documents ». Sans envoi, GLPI la relance aux délais choisis,
+  une seule fois par étape ; si le colis n'arrive pas, le responsable du parc et le technicien sont
+  prévenus. La personne peut signer avant l'envoi : le contrôle élément par élément reste possible à la
+  réception, et la fiche se termine avec la signature du technicien qui a reçu le matériel. La page
+  « Retours en attente » (Parc > AssetSign > Attributions) les classe du plus ancien au plus récent.
+  Aucun transporteur n'est appelé : le lien de suivi vient d'un modèle d'adresse https.
 - **Licences logicielles et consommables sur les fiches de remise et de restitution** (#557). Deux cases
   par entité, désactivées par défaut (Configuration > AssetSign > Compléments). À l'envoi de la remise,
   la licence est affectée à la personne et les consommables sortent du stock avec les affectations de
@@ -48,6 +58,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- La page « Export des documents signés » est maintenant dans Parc > AssetSign > Pilotage du parc, à côté
+  du contrôle d'intégrité (#323).
 - **Notifications du plugin faciles à trouver** (#591). Dans Configuration > Notifications, les types
   d'éléments, les évènements, les modèles et les notifications du plugin commencent par
   « AssetSign - », par exemple « AssetSign - Relance de signature », et ces types sont proposés dans
