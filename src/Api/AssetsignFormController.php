@@ -19,6 +19,7 @@ namespace GlpiPlugin\Assetsign\Api;
 
 use GlpiPlugin\Assetsign\Assetsign;
 use GlpiPlugin\Assetsign\ConditionPhoto;
+use GlpiPlugin\Assetsign\HandoverParties;
 use GlpiPlugin\Assetsign\PaperSignature;
 use GlpiPlugin\Assetsign\TechnicianSignature;
 
@@ -253,6 +254,10 @@ final class AssetsignFormController
       if (isset($post['loan_until'])) {
           $assetsign->setLoanUntil((string) $post['loan_until']);
       }
+       // Issue #572 : personne qui remet le matériel, choisie dans la même fenêtre.
+      if (isset($post['users_id_handedover'])) {
+          HandoverParties::setHandedOverBy($assetsign, (int) $post['users_id_handedover']);
+      }
        $assetsign->sendDraft($kept);
 
        return __('Feuille d\'attribution envoyée pour signature.', 'assetsign');
@@ -266,6 +271,13 @@ final class AssetsignFormController
        return $date === ''
            ? __('Attribution définitive : aucune date de retour.', 'assetsign')
            : sprintf(__('Prêt : retour prévu le %s.', 'assetsign'), \Html::convDate($date));
+   }
+
+    /** Issue #572 : change la personne qui remet (ou reprend) le matériel en main propre. */
+   public function updateHandedOver(Assetsign $assetsign, array $post): string {
+       HandoverParties::setHandedOverBy($assetsign, (int) ($post['users_id_handedover'] ?? 0));
+
+       return __('Personne qui remet le matériel enregistrée.', 'assetsign');
    }
 
    public function updateDraft(Assetsign $assetsign, array $post): string {

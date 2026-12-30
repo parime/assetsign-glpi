@@ -161,6 +161,50 @@ class PhysicalInventory extends Compat\Base\PhysicalInventoryBase
    }
 
     /**
+     * Issue #570 : lieux ou le technicien peut declarer se trouver, parmi ceux de la campagne et
+     * ceux que la session peut voir. Le lieu de la campagne est toujours propose, en premier.
+     *
+     * @return array<int, string> id => nom complet
+     */
+   public function getScanLocations(): array {
+       $campaignLocation = (int) $this->fields['locations_id'];
+       $visible = array_intersect_key(self::getVisibleLocations(), array_flip($this->getLocationIds()));
+       return [$campaignLocation => $visible[$campaignLocation] ?? self::locationName($campaignLocation)] + $visible;
+   }
+
+    /**
+     * Lieux ou un materiel scanne depuis $scanLocation est considere a sa place : ce lieu et ses
+     * sous-lieux, dans les limites de la campagne. Sans lieu precis (ou lieu sorti de la campagne
+     * depuis), tous les lieux de la campagne.
+     *
+     * @return list<int>
+     */
+   private function getExpectedLocationIds(int $scanLocation): array {
+       $all = $this->getLocationIds();
+      if ($scanLocation <= 0 || $scanLocation === (int) $this->fields['locations_id']) {
+          return $all;
+      }
+       $expected = array_intersect(array_map('intval', getSonsOf('glpi_locations', $scanLocation)), $all);
+       return $expected === [] ? $all : array_values($expected);
+   }
+
+    /**
+     * Issue #570 : dernier lieu choisi dans la campagne, garde en session pour qu'un rechargement de
+     * la page ne remette pas le technicien au lieu de la campagne sans qu'il le voie.
+     */
+   public static function rememberScanLocation(int $campaignId, int $locationsId): void {
+       $_SESSION['plugin_assetsign_scan_locations'][$campaignId] = $locationsId;
+   }
+
+   public static function getRememberedScanLocation(int $campaignId): int {
+       return (int) ($_SESSION['plugin_assetsign_scan_locations'][$campaignId] ?? 0);
+   }
+
+   private static function locationName(int $id): string {
+       return $id > 0 ? (string) \Dropdown::getDropdownName('glpi_locations', $id) : '';
+   }
+
+    /**
      * Entites dont le materiel est attendu : celle de la campagne (et ses sous-entites si la
      * campagne est recursive), reduites aux entites donnees (celles de la session).
      *
@@ -296,12 +340,11 @@ class PhysicalInventory extends Compat\Base\PhysicalInventoryBase
      * Enregistre un scan (camera ou saisie). Rien n'est ecrit sur le materiel.
      *
      * @param list<int> $activeEntities
+     * @param int $locationsId lieu ou se trouve le technicien (issue #570) ; 0 : celui de la campagne
      * @return array{result: string, status: string, message: string}
-     *   result : recorded, duplicate, empty ou closed
+     *   result : recorded, duplicate, empty, closed ou location (lieu hors de la campagne)
      */
-   public function recordScan(string $code, int $usersId, array $activeEntities): array {
-       global $DB;
-
+   public function recordScan(string $code, int $usersId, array $activeEntities, int $locationsId = 0): array {
        $code = mb_substr(trim($code), 0, self::CODE_MAX_LENGTH);
       if ($code === '') {
           return ['result' => 'empty', 'status' => '', 'message' => __('Saisissez ou scannez un code.', 'assetsign')];
@@ -310,9 +353,14 @@ class PhysicalInventory extends Compat\Base\PhysicalInventoryBase
           return ['result' => 'closed', 'status' => '', 'message' => __('Cette campagne est clôturée : elle ne reçoit plus de scan.', 'assetsign')];
       }
 
+       $locationsId = $locationsId > 0 ? $locationsId : (int) $this->fields['locations_id'];
+      if (!isset($this->getScanLocations()[$locationsId])) {
+          return ['result' => 'location', 'status' => '', 'message' => __('Ce lieu ne fait pas partie de la campagne : choisissez-en un dans la liste.', 'assetsign')];
+      }
+
        $matches = self::resolveCode($code, $this->getItemtypes(), $this->getScopeEntities($activeEntities));
       if (count($matches) > 1) {
-          return $this->recordDuplicateCode($code, $matches, $usersId);
+          return $this->recordDuplicateCode($code, $matches, $usersId, $locationsId);
       }
 
        $itemtype = $matches[0]['itemtype'] ?? '';
@@ -322,13 +370,13 @@ class PhysicalInventory extends Compat\Base\PhysicalInventoryBase
           return ['result' => 'duplicate', 'status' => '', 'message' => sprintf(__('« %s » est déjà scanné dans cette campagne.', 'assetsign'), $name)];
       }
 
-       $this->insertScan($code, $itemtype, $itemsId, $usersId, false);
+       $this->insertScan($code, $itemtype, $itemsId, $usersId, $locationsId);
 
       if ($itemsId === 0) {
           $status = self::STATUS_EXTRA;
           $message = sprintf(__('« %s » : aucun matériel GLPI ne correspond (en trop).', 'assetsign'), $code);
       } else {
-          $status = in_array(self::itemLocation($itemtype, $itemsId), $this->getLocationIds(), true) ? self::STATUS_FOUND : self::STATUS_MOVED;
+          $status = in_array(self::itemLocation($itemtype, $itemsId), $this->getExpectedLocationIds($locationsId), true) ? self::STATUS_FOUND : self::STATUS_MOVED;
           $message = sprintf(
               $status === self::STATUS_FOUND ? __('« %s » : trouvé.', 'assetsign') : __('« %s » : trouvé, mais enregistré dans GLPI à un autre emplacement.', 'assetsign'),
               $name
@@ -341,22 +389,27 @@ class PhysicalInventory extends Compat\Base\PhysicalInventoryBase
      * Issue #519 : code porte par plusieurs materiels (numero d'inventaire en doublon). Ceux qui
      * sont attendus dans le lieu de la campagne sont marques trouves ; si aucun ne l'est, le code
      * est enregistre une fois, en trop (doublon), pour apparaitre dans le rapport.
+     * Issue #570 : ceux du lieu ou se trouve le technicien passent avant ceux du reste de la campagne.
      *
      * @param list<array{itemtype: class-string<CommonDBTM>, items_id: int}> $matches
      * @return array{result: string, status: string, message: string}
      */
-   private function recordDuplicateCode(string $code, array $matches, int $usersId): array {
-       $locations = $this->getLocationIds();
-       $expected = array_values(array_filter(
+   private function recordDuplicateCode(string $code, array $matches, int $usersId, int $locationsId): array {
+       $within = static fn (array $locations): array => array_values(array_filter(
            $matches,
            static fn (array $match): bool => in_array(self::itemLocation($match['itemtype'], $match['items_id']), $locations, true)
        ));
+       $expected = $within($this->getExpectedLocationIds($locationsId));
+       $isHere = $expected !== [];
+      if (!$isHere) {
+          $expected = $within($this->getLocationIds());
+      }
 
       if ($expected === []) {
          if ($this->isAlreadyScanned($code, '', 0)) {
              return ['result' => 'duplicate', 'status' => '', 'message' => sprintf(__('« %s » est déjà scanné dans cette campagne.', 'assetsign'), $code)];
          }
-          $this->insertScan($code, '', 0, $usersId, true);
+          $this->insertScan($code, '', 0, $usersId, $locationsId, true);
           return [
               'result'  => 'recorded',
               'status'  => self::STATUS_EXTRA_DUPLICATE,
@@ -367,12 +420,15 @@ class PhysicalInventory extends Compat\Base\PhysicalInventoryBase
        $added = 0;
       foreach ($expected as $match) {
          if (!$this->isAlreadyScanned($code, $match['itemtype'], $match['items_id'])) {
-             $this->insertScan($code, $match['itemtype'], $match['items_id'], $usersId, false);
+             $this->insertScan($code, $match['itemtype'], $match['items_id'], $usersId, $locationsId);
              $added++;
          }
       }
       if ($added === 0) {
           return ['result' => 'duplicate', 'status' => '', 'message' => sprintf(__('« %s » est déjà scanné dans cette campagne.', 'assetsign'), $code)];
+      }
+      if (!$isHere) {
+          return ['result' => 'recorded', 'status' => self::STATUS_MOVED, 'message' => sprintf(__('« %s » : trouvé, mais enregistré dans GLPI à un autre emplacement.', 'assetsign'), $code)];
       }
        return [
            'result'  => 'recorded',
@@ -388,12 +444,12 @@ class PhysicalInventory extends Compat\Base\PhysicalInventoryBase
    private function isAlreadyScanned(string $code, string $itemtype, int $itemsId): bool {
        global $DB;
 
-       $where = ['physicalinventories_id' => $this->getID()]
+       $where = ['physicalinventories_id' => $this->getID(), 'is_deleted' => 0]
            + ($itemsId > 0 ? ['itemtype' => $itemtype, 'items_id' => $itemsId] : ['items_id' => 0, 'code' => $code]);
        return $DB->request(['SELECT' => ['id'], 'FROM' => self::SCANS_TABLE, 'WHERE' => $where])->count() > 0;
    }
 
-   private function insertScan(string $code, string $itemtype, int $itemsId, int $usersId, bool $isDuplicate): void {
+   private function insertScan(string $code, string $itemtype, int $itemsId, int $usersId, int $locationsId, bool $isDuplicate = false): void {
        global $DB;
 
        $DB->insert(self::SCANS_TABLE, [
@@ -402,9 +458,59 @@ class PhysicalInventory extends Compat\Base\PhysicalInventoryBase
            'itemtype'               => $itemtype,
            'items_id'               => $itemsId,
            'is_duplicate'           => $isDuplicate ? 1 : 0,
+           'locations_id'           => $locationsId,
            'users_id'               => $usersId,
            'date_scan'              => $_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s'),
        ]);
+   }
+
+    /**
+     * Issue #570 : retire une ligne du rapport (erreur de saisie). Le scan n'est pas efface : il est
+     * marque supprime, avec l'auteur et la date, et reste liste sous le rapport. Le code peut etre
+     * scanne de nouveau. Le controle du droit de modifier la campagne revient a l'appelant.
+     *
+     * @param list<int> $activeEntities
+     * @return string|null nom ou code de la ligne retiree ; null si la suppression est refusee
+     *   (campagne cloturee, ligne d'une autre campagne, deja retiree, materiel non visible)
+     */
+   public function deleteScan(int $scanId, int $usersId, array $activeEntities): ?string {
+       global $DB;
+
+       $scan = $DB->request([
+           'FROM'  => self::SCANS_TABLE,
+           'WHERE' => ['id' => $scanId, 'physicalinventories_id' => $this->getID(), 'is_deleted' => 0],
+       ])->current();
+      if (!is_array($scan) || !$this->isOpen()) {
+          return null;
+      }
+       $item = $this->getScanItem($scan, $this->getItemtypes(), $this->getScopeEntities($activeEntities));
+      if ((int) $scan['items_id'] > 0 && $item === null) {
+          return null;
+      }
+       $DB->update(self::SCANS_TABLE, [
+           'is_deleted'       => 1,
+           'users_id_deleted' => $usersId,
+           'date_deleted'     => $_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s'),
+       ], ['id' => $scanId, 'is_deleted' => 0]);
+       return $item !== null ? (string) $item->getName() : (string) $scan['code'];
+   }
+
+    /**
+     * Materiel d'un scan ; null pour un code inconnu, un materiel supprime depuis ou hors des
+     * entites et des droits de l'utilisateur.
+     *
+     * @param array<string, mixed> $scan
+     * @param list<class-string<CommonDBTM>> $itemtypes
+     * @param list<int> $entities
+     */
+   private function getScanItem(array $scan, array $itemtypes, array $entities): ?CommonDBTM {
+       $itemtype = (string) $scan['itemtype'];
+       $itemsId = (int) $scan['items_id'];
+      if ($itemsId <= 0 || !in_array($itemtype, $itemtypes, true)) {
+          return null;
+      }
+       $item = new $itemtype();
+       return $item->getFromDBByCrit(['id' => $itemsId] + self::itemCriteria($itemtype, $entities)) ? $item : null;
    }
 
     /** @param class-string<CommonDBTM>|string $itemtype */
@@ -426,14 +532,15 @@ class PhysicalInventory extends Compat\Base\PhysicalInventoryBase
    public function countScans(): int {
        global $DB;
 
-       return $DB->request(['SELECT' => ['id'], 'FROM' => self::SCANS_TABLE, 'WHERE' => ['physicalinventories_id' => $this->getID()]])->count();
+       return $DB->request(['SELECT' => ['id'], 'FROM' => self::SCANS_TABLE, 'WHERE' => ['physicalinventories_id' => $this->getID(), 'is_deleted' => 0]])->count();
    }
 
     /**
      * Rapprochement des scans avec le materiel GLPI des entites donnees.
      *
      * @param list<int> $activeEntities
-     * @return array{counts: array<string, int>, rows: list<array<string, mixed>>}
+     * @return array{counts: array<string, int>, rows: list<array<string, mixed>>, deleted: list<array<string, mixed>>}
+     *   deleted : lignes retirees du rapport, avec leur auteur (issue #570)
      */
    public function getReport(array $activeEntities): array {
        global $DB;
@@ -444,32 +551,36 @@ class PhysicalInventory extends Compat\Base\PhysicalInventoryBase
        $labels = self::getStatusLabels();
        $colors = self::getStatusColors();
        $rows = [];
+       $deleted = [];
        $scanned = [];
 
       foreach ($DB->request(['FROM' => self::SCANS_TABLE, 'WHERE' => ['physicalinventories_id' => $this->getID()], 'ORDER' => 'id']) as $scan) {
-          $itemtype = (string) $scan['itemtype'];
-          $itemsId = (int) $scan['items_id'];
-          $item = null;
-         if ($itemsId > 0 && in_array($itemtype, $itemtypes, true)) {
-             $candidate = new $itemtype();
-            if ($candidate->getFromDBByCrit(['id' => $itemsId] + self::itemCriteria($itemtype, $entities))) {
-                $item = $candidate;
-            }
-         }
-         if ($itemsId > 0 && $item === null) {
+          $item = $this->getScanItem($scan, $itemtypes, $entities);
+         if ((int) $scan['items_id'] > 0 && $item === null) {
              // Materiel supprime depuis, ou hors des entites de l'utilisateur : rien n'en est montre.
              continue;
          }
-          $status = !empty($scan['is_duplicate']) ? self::STATUS_EXTRA_DUPLICATE : self::STATUS_EXTRA;
-         if ($item !== null) {
-             $scanned[$itemtype . ':' . $itemsId] = true;
-             $status = in_array((int) ($item->fields['locations_id'] ?? 0), $locations, true) ? self::STATUS_FOUND : self::STATUS_MOVED;
-         }
-          $rows[] = self::row($status, $item, $labels, $colors) + [
-              'code'      => (string) $scan['code'],
-              'date_scan' => (string) $scan['date_scan'],
-              'scanned_by' => (int) $scan['users_id'] > 0 ? getUserName((int) $scan['users_id']) : '',
+          $scanLocation = (int) $scan['locations_id'];
+          $scanData = [
+              'code'          => (string) $scan['code'],
+              'date_scan'     => (string) $scan['date_scan'],
+              'scanned_by'    => (int) $scan['users_id'] > 0 ? getUserName((int) $scan['users_id']) : '',
+              'scan_location' => self::locationName($scanLocation),
           ];
+          if (!empty($scan['is_deleted'])) {
+             $deleted[] = $scanData + [
+                 'name'         => $item !== null ? (string) $item->getName() : '',
+                 'date_deleted' => (string) $scan['date_deleted'],
+                 'deleted_by'   => (int) $scan['users_id_deleted'] > 0 ? getUserName((int) $scan['users_id_deleted']) : '',
+             ];
+             continue;
+          }
+          $status = !empty($scan['is_duplicate']) ? self::STATUS_EXTRA_DUPLICATE : self::STATUS_EXTRA;
+          if ($item !== null) {
+             $scanned[$scan['itemtype'] . ':' . $scan['items_id']] = true;
+             $status = in_array((int) ($item->fields['locations_id'] ?? 0), $this->getExpectedLocationIds($scanLocation), true) ? self::STATUS_FOUND : self::STATUS_MOVED;
+          }
+          $rows[] = self::row($status, $item, $labels, $colors) + $scanData + ['scan_id' => (int) $scan['id']];
       }
 
       foreach ($itemtypes as $itemtype) {
@@ -487,7 +598,7 @@ class PhysicalInventory extends Compat\Base\PhysicalInventoryBase
             }
              $item = new $itemtype();
              $item->fields = $data;
-             $rows[] = self::row(self::STATUS_MISSING, $item, $labels, $colors) + ['code' => '', 'date_scan' => '', 'scanned_by' => ''];
+             $rows[] = self::row(self::STATUS_MISSING, $item, $labels, $colors) + ['code' => '', 'date_scan' => '', 'scanned_by' => '', 'scan_location' => '', 'scan_id' => 0];
          }
       }
 
@@ -498,7 +609,7 @@ class PhysicalInventory extends Compat\Base\PhysicalInventoryBase
        $order = array_flip([self::STATUS_MISSING, self::STATUS_MOVED, self::STATUS_EXTRA_DUPLICATE, self::STATUS_EXTRA, self::STATUS_FOUND]);
        usort($rows, static fn (array $a, array $b): int => $order[$a['status']] <=> $order[$b['status']]);
 
-       return ['counts' => $counts, 'rows' => $rows];
+       return ['counts' => $counts, 'rows' => $rows, 'deleted' => $deleted];
    }
 
     /**
@@ -517,7 +628,7 @@ class PhysicalInventory extends Compat\Base\PhysicalInventoryBase
            'url'         => $item !== null ? (string) $item::getFormURLWithID($item->getID()) : '',
            'serial'      => $item !== null ? (string) ($item->fields['serial'] ?? '') : '',
            'otherserial' => $item !== null ? (string) ($item->fields['otherserial'] ?? '') : '',
-           'location'    => $locationsId > 0 ? (string) \Dropdown::getDropdownName('glpi_locations', $locationsId) : '',
+           'location'    => self::locationName($locationsId),
        ];
    }
 
@@ -528,10 +639,10 @@ class PhysicalInventory extends Compat\Base\PhysicalInventoryBase
        fputcsv($out, CsvCell::neutralizeRow([
            __('Résultat', 'assetsign'), __('Type', 'assetsign'), __('Matériel', 'assetsign'), __('Numéro de série', 'assetsign'),
            __('Numéro d\'inventaire', 'assetsign'), __('Emplacement dans GLPI', 'assetsign'), __('Code scanné', 'assetsign'),
-           __('Date du scan', 'assetsign'), __('Scanné par', 'assetsign'),
+           __('Date du scan', 'assetsign'), __('Scanné par', 'assetsign'), __('Lieu du scan', 'assetsign'),
        ]), ';', '"', '\\');
       foreach ($rows as $row) {
-          fputcsv($out, CsvCell::neutralizeRow([$row['label'], $row['type'], $row['name'], $row['serial'], $row['otherserial'], $row['location'], $row['code'], $row['date_scan'], $row['scanned_by']]), ';', '"', '\\');
+          fputcsv($out, CsvCell::neutralizeRow([$row['label'], $row['type'], $row['name'], $row['serial'], $row['otherserial'], $row['location'], $row['code'], $row['date_scan'], $row['scanned_by'], $row['scan_location']]), ';', '"', '\\');
       }
        rewind($out);
        $csv = (string) stream_get_contents($out);
@@ -578,8 +689,12 @@ class PhysicalInventory extends Compat\Base\PhysicalInventoryBase
                 `itemtype` varchar(255) NOT NULL DEFAULT \'\',
                 `items_id` int unsigned NOT NULL DEFAULT 0,
                 `is_duplicate` tinyint NOT NULL DEFAULT 0,
+                `locations_id` int unsigned NOT NULL DEFAULT 0,
                 `users_id` int unsigned NOT NULL DEFAULT 0,
                 `date_scan` timestamp NULL DEFAULT NULL,
+                `is_deleted` tinyint NOT NULL DEFAULT 0,
+                `users_id_deleted` int unsigned NOT NULL DEFAULT 0,
+                `date_deleted` timestamp NULL DEFAULT NULL,
                 PRIMARY KEY (`id`),
                 KEY `physicalinventories_id` (`physicalinventories_id`),
                 KEY `item` (`itemtype`, `items_id`)
@@ -588,6 +703,14 @@ class PhysicalInventory extends Compat\Base\PhysicalInventoryBase
       if (!$DB->fieldExists(self::SCANS_TABLE, 'is_duplicate')) {
           // Issue #519 : code porte par plusieurs materiels dont aucun n'est attendu (en trop, doublon).
           $migration->addField(self::SCANS_TABLE, 'is_duplicate', 'bool', ['value' => 0, 'after' => 'items_id']);
+          $migration->migrationOneTable(self::SCANS_TABLE);
+      }
+      if (!$DB->fieldExists(self::SCANS_TABLE, 'is_deleted')) {
+          // Issue #570 : lieu ou se trouvait le technicien ; ligne retiree du rapport (auteur et date gardes).
+          $migration->addField(self::SCANS_TABLE, 'locations_id', 'fkey', ['after' => 'is_duplicate']);
+          $migration->addField(self::SCANS_TABLE, 'is_deleted', 'bool', ['value' => 0, 'after' => 'date_scan']);
+          $migration->addField(self::SCANS_TABLE, 'users_id_deleted', 'fkey', ['after' => 'is_deleted']);
+          $migration->addField(self::SCANS_TABLE, 'date_deleted', 'timestamp', ['after' => 'users_id_deleted']);
           $migration->migrationOneTable(self::SCANS_TABLE);
       }
    }

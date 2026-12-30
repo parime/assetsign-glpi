@@ -133,7 +133,10 @@ class DashboardIndicatorsTest extends AssetsignTestCase
         $this->assertSame(2, CardProvider::pending()['number']);
         $this->assertSame(1, CardProvider::signed()['number']);
         $this->assertSame(1, CardProvider::expired()['number'], 'Une fiche à la corbeille ne compte pas.');
-        $this->assertStringEndsWith('/plugins/assetsign/front/assetsign.php', CardProvider::pending()['url']);
+        // Issue #571 : chaque carte ouvre la liste filtrée sur les fiches qu'elle compte.
+        $this->assertStringContainsString('/plugins/assetsign/front/assetsign.php?', CardProvider::pending()['url']);
+        parse_str((string) parse_url(CardProvider::expired()['url'], PHP_URL_QUERY), $query);
+        $this->assertSame([(string) Assetsign::STATUS_EXPIRED], array_column($query['criteria'], 'value'));
         $this->assertSame(Assetsign::getIcon(), CardProvider::signed()['icon']);
     }
 

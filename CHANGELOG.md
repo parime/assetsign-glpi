@@ -9,6 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Campagnes d'attestation : filtres, responsable, configuration visible et suppression** (#573).
+  La liste se filtre par statut (ouvertes, ouvertes avec date limite dépassée, clôturées), par nom et
+  par responsable. La page d'une campagne montre sa configuration en lecture seule. Un responsable,
+  choisi au lancement ou plus tard, suit l'état de sa campagne depuis « Mon matériel et mes
+  documents », sans droit sur AssetSign ; il ne peut la clôturer que si la date limite est passée ou
+  si tout le monde a répondu. Nouveau droit par profil « Suppression des campagnes d'attestation »,
+  refusé par défaut hors profils administrateurs : si des personnes ont répondu, un avertissement et
+  une case à cocher sont exigés ; les PDF signés restent dans les documents de GLPI, avec leur
+  empreinte SHA-256 en commentaire. Suppressions et clôtures sont inscrites dans les journaux de GLPI.
 - **Quantités et stock par type de matériel** (#554). Parc > AssetSign > Pilotage du parc, page
   « Quantités et stock » : pour chaque type (et modèle, en option), par lieu ou par entité, nombre de
   matériels en stock, attribués, en prêt (dont en retard), en réparation ou autre ; un clic sur un
@@ -20,10 +29,41 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   ouvre un ticket de réapprovisionnement prérempli, jamais créé d'office. Cinq cartes pour le tableau
   de bord de GLPI. Tout est limité aux entités actives et aux types de matériel que l'utilisateur
   peut lire.
+- **Inventaire physique : lieu du technicien, correction et filtres** (#570). En saisie manuelle comme
+  à la caméra, le technicien choisit le lieu où il se trouve, parmi le lieu de la campagne et ses
+  sous-lieux si elle les inclut ; il est enregistré avec chaque scan, affiché dans le rapport et ajouté
+  à l'export CSV. Un matériel que GLPI range hors de ce lieu est classé « À un autre emplacement ».
+  Une ligne saisie par erreur se supprime du rapport, avec confirmation, tant que la campagne est
+  ouverte (droit de modification AssetSign) ; elle reste listée sous le rapport avec son auteur et la
+  date. Un filtre par colonne aide à retrouver un matériel dans un grand rapport.
+- **Qui a préparé, à qui le matériel était affecté, qui l'a remis** (#572). Chaque fiche enregistre
+  trois informations distinctes : la personne qui l'a préparée, l'utilisateur et les groupes auxquels
+  le matériel était affecté avant la remise (relevés à la création, jamais recalculés ensuite) et la
+  personne qui le remet en main propre (par défaut celle qui prépare, modifiable jusqu'à la
+  signature). Elles figurent sur la fiche, dans quatre colonnes à ajouter à la liste des attributions
+  et sur le PDF : la partie qui remet à gauche, le bénéficiaire à droite, avec un emplacement de
+  signature pour chacun sur le document à signer à la main. Quatre réglages par entité (onglet
+  Compléments) masquent chaque information ou les adresses e-mail. Les fiches antérieures indiquent
+  « Non enregistré » et les PDF déjà signés ne changent pas.
 
 ### Changed
 
 - Affichage des éléments liés (matériels, personnes, tickets) aligné sur les droits de GLPI.
+- « Relancer », « Copier un nouveau lien » et « Annuler » suivent les droits de GLPI sur la fiche.
+- **Liste des attributions allégée** (#571). Le tableau « Attributions en attente de signature »,
+  qui répétait la liste, est retiré : « Copier un nouveau lien », « Relancer » et « Annuler » sont
+  maintenant sur les lignes de la liste, colonne « Actions » (ajoutée une fois aux colonnes déjà
+  choisies, avec le matériel). La page s'ouvre sur les attributions en attente ; sans aucune fiche en
+  attente, elle affiche la liste complète et le dit. Nouveau compteur « Toutes les attributions », et
+  le compteur du filtre affiché est mis en évidence. Les liens avec un filtre, la dernière recherche
+  de la session et la recherche enregistrée par défaut restent prioritaires.
+- La colonne « Matériel » de la liste affiche le nom du matériel (lien si l'utilisateur peut le lire)
+  au lieu de son numéro interne ; une colonne PDF sans document est vide au lieu d'afficher « 0 ».
+- Les cartes du tableau de bord ouvrent la liste filtrée sur les fiches qu'elles comptent.
+
+### Fixed
+
+- Inventaire physique : la clôture d'une campagne demande de nouveau confirmation (#570).
 
 ## [2.43.0] - 2026-12-29
 

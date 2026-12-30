@@ -52,11 +52,21 @@
 {% endif %}
 
 {% set intervention = intervention|default(null) %}
+{# Issue #572 : adresses e-mail masquées si l'entité le demande (un contact externe sans @ reste). #}
+{% set show_emails = show_emails is not defined or show_emails %}
+{% set shown_contact = show_emails or '@' not in user.email|default('') ? user.email|default('') : '' %}
+{% set parties = parties|default(null) %}
+{% if parties %}
+{% include '@assetsign/pdf/_parties.html.twig' %}
+{% else %}
 <h2>{{ intervention ? __('Signataire (demandeur)', 'assetsign') : (beneficiary_is_external|default(false) ? __('Bénéficiaire (externe, sans compte GLPI)', 'assetsign') : __('Bénéficiaire', 'assetsign')) }}</h2>
 <table class="info-table">
     <tr><th>{{ __('Nom', 'assetsign') }}</th><td>{{ beneficiary_name }}</td></tr>
-    <tr><th>{{ beneficiary_is_external|default(false) ? __('Contact', 'assetsign') : __('E-mail', 'assetsign') }}</th><td>{{ user.email|default('') }}</td></tr>
+    {% if shown_contact %}
+    <tr><th>{{ beneficiary_is_external|default(false) ? __('Contact', 'assetsign') : __('E-mail', 'assetsign') }}</th><td>{{ shown_contact }}</td></tr>
+    {% endif %}
 </table>
+{% endif %}
 
 {% if intervention %}
 {# Issue #536 : compte rendu d'intervention, à la place du matériel remis. #}
@@ -222,7 +232,7 @@
             {# E-mail entre parentheses seulement s'il existe : sinon "()" vide pour tout signataire
                sans adresse e-mail - cas courant depuis les issues #150/#152. #}
             {% set signer_mail = signer_email|default(user.email|default('')) %}
-            {{ __('Signataire : %s', 'assetsign')|format(signer_name|default(beneficiary_name)) }}{% if signer_mail is not empty %} ({{ signer_mail }}){% endif %}
+            {{ __('Signataire : %s', 'assetsign')|format(signer_name|default(beneficiary_name)) }}{% if show_emails and signer_mail is not empty %} ({{ signer_mail }}){% endif %}
         </p>
         {% if signature_method|default('drawn') == 'typed' %}
         {# Issue #275 : signature saisie en tapant son nom (signature electronique simple). #}
@@ -252,7 +262,15 @@
         <p>{{ __('Fait le %s', 'assetsign')|format(_now) }}</p>
     {% else %}
         <p>{{ __('Fait le %s', 'assetsign')|format(_now) }}</p>
+        {% if parties and parties.show.handed_over and parties.handed_over_by %}
+        {# Issue #572 : la partie qui remet à gauche, le bénéficiaire à droite. #}
+        <table class="parties-table"><tr>
+            <td>{{ parties.is_return ? __('Repris en main propre par', 'assetsign') : __('Remis en main propre par', 'assetsign') }}<br><strong>{{ parties.handed_over_by }}</strong><br><br>______________________________</td>
+            <td>{{ __('Bénéficiaire', 'assetsign') }}<br><strong>{{ beneficiary_name }}</strong><br><br>______________________________</td>
+        </tr></table>
+        {% else %}
         <p>{{ __('Signature de l\'utilisateur :', 'assetsign') }} ______________________________</p>
+        {% endif %}
     {% endif %}
 </div>
 {% endif %}
@@ -268,7 +286,7 @@
     <img src="{{ cosigner.signature_image }}" class="signature-img">
     <p class="signer-title">{{ cosigner.signer_title|default('') ?: __('Utilisateur', 'assetsign') }}</p>
     <p class="proof">
-        {{ __('Responsable hiérarchique : %s', 'assetsign')|format(cosigner.signer_name) }}{% if cosigner.signer_email is not empty %} ({{ cosigner.signer_email }}){% endif %}
+        {{ __('Responsable hiérarchique : %s', 'assetsign')|format(cosigner.signer_name) }}{% if show_emails and cosigner.signer_email is not empty %} ({{ cosigner.signer_email }}){% endif %}
     </p>
 </div>
 {% endif %}
@@ -282,7 +300,7 @@
     <img src="{{ technician.signature_image }}" class="signature-img">
     <p class="signer-title">{{ technician.signer_title|default('') ?: __('Technicien', 'assetsign') }}</p>
     <p class="proof">
-        {{ __('Technicien : %s', 'assetsign')|format(technician.signer_name) }}{% if technician.signer_email|default('') is not empty %} ({{ technician.signer_email }}){% endif %}
+        {{ __('Technicien : %s', 'assetsign')|format(technician.signer_name) }}{% if show_emails and technician.signer_email|default('') is not empty %} ({{ technician.signer_email }}){% endif %}
     </p>
 </div>
 <h2>{{ __('Preuves de signature', 'assetsign') }}</h2>

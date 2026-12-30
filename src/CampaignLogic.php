@@ -89,6 +89,15 @@ final class CampaignLogic
    }
 
    /**
+    * Issue #573 : le responsable d'une campagne ne peut la clôturer, depuis le libre-service, que si
+    * la date limite est passée (elle est incluse : on peut encore répondre ce jour-là) ou si tout le
+    * monde a répondu.
+    */
+   public static function managerCanClose(bool $isOpen, ?string $deadline, int $total, int $pending, int $now): bool {
+       return $isOpen && (self::isPastDeadline($deadline, $now) || ($total > 0 && $pending === 0));
+   }
+
+   /**
     * Issue #204 : une nouvelle campagne de charte est due quand aucune n'a encore été lancée pour
     * l'entité, ou que la dernière date d'au moins $months mois.
     */

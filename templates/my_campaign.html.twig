@@ -1,0 +1,72 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #573 : état d'une campagne pour son responsable, en libre-service (front/mysignatures.php).
+   Ni commentaire des personnes, ni ticket, ni PDF : seulement qui a répondu et quand. #}
+<div class="container-lg my-3">
+  <p><a href="{{ back_url }}"><i class="ti ti-arrow-left me-1"></i>{{ __('Mon matériel et mes documents', 'assetsign') }}</a></p>
+  <div class="card mb-3">
+    <div class="card-header d-flex flex-wrap align-items-center gap-2">
+      <h3 class="card-title mb-0"><i class="ti ti-clipboard-check me-2"></i>{{ campaign.name }}</h3>
+      <span class="badge {{ is_open ? 'bg-primary-subtle text-primary-emphasis' : 'bg-secondary-subtle text-secondary-emphasis' }}">{{ is_open ? __('Ouverte', 'assetsign') : __('Clôturée', 'assetsign') }}</span>
+      {% if is_open and is_past_deadline %}<span class="badge bg-danger-subtle text-danger-emphasis">{{ __('Date limite dépassée', 'assetsign') }}</span>{% endif %}
+    </div>
+    <div class="card-body">
+      {{ include('@assetsign/_campaign_stats.html.twig', {stats: stats, is_charter: is_charter}, with_context = false) }}
+      <div class="text-muted small mt-2">{{ __('Date limite', 'assetsign') }} : {{ campaign.date_deadline ? campaign.date_deadline|formatted_date : '-' }}</div>
+    </div>
+    {% if is_open %}
+      <div class="card-footer">
+        {% if can_close %}
+          <form method="post" action="{{ action }}">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+            <button type="submit" name="close_campaign" value="{{ campaign.id }}" class="btn btn-outline-danger" onclick="return confirm({{ __('Clôturer la campagne ? Les personnes sans réponse ne pourront plus attester.', 'assetsign')|json_encode }});"><i class="ti ti-lock me-1"></i>{{ __('Clôturer', 'assetsign') }}</button>
+          </form>
+        {% else %}
+          <span class="text-muted"><i class="ti ti-info-circle me-1"></i>{{ __('Vous pourrez clôturer cette campagne quand tout le monde aura répondu ou quand la date limite sera passée.', 'assetsign') }}</span>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <div class="table-responsive">
+      <table class="table table-vcenter card-table">
+        <thead>
+          <tr>
+            <th>{{ __('Personne', 'assetsign') }}</th>
+            {% if not is_charter %}<th>{{ __('Matériels', 'assetsign') }}</th>{% endif %}
+            <th>{{ __('Statut') }}</th>
+            <th>{{ __('Date de réponse', 'assetsign') }}</th>
+            <th>{{ __('Relances', 'assetsign') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for line in lines %}
+            {% set status_class = {0: 'bg-secondary-subtle text-secondary-emphasis', 1: 'bg-success-subtle text-success-emphasis', 2: 'bg-warning-subtle text-warning-emphasis'}[line.status]|default('bg-secondary-subtle text-secondary-emphasis') %}
+            <tr>
+              <td>{{ line.user }}</td>
+              {% if not is_charter %}<td>{{ line.items }}</td>{% endif %}
+              <td><span class="badge {{ status_class }}">{{ status_labels[line.status] }}</span></td>
+              <td>{{ line.date_answered ? line.date_answered|formatted_datetime : '-' }}</td>
+              <td>{{ line.reminders }}</td>
+            </tr>
+          {% else %}
+            <tr><td colspan="5" class="text-muted">{{ __('Aucune personne n\'a été invitée.', 'assetsign') }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

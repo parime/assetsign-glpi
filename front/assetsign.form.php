@@ -85,6 +85,13 @@ if (!$assetsign->getFromDB($id) || !$assetsign->can($id, READ)) {
     throw new \Glpi\Exception\Http\NotFoundHttpException();
 }
 
+// Issue #571 : actions aussi proposées sur chaque ligne de la liste. Une fiche d'une entité parente
+// peut être lisible sans être modifiable : le droit est vérifié sur CETTE fiche, pas seulement sur
+// le plugin.
+if (array_intersect_key($_POST, ['relance' => 1, 'copy_link' => 1, 'cancel_request' => 1, 'update_handed_over' => 1]) !== [] && !$assetsign->can($id, UPDATE)) {
+    throw new \Glpi\Exception\Http\AccessDeniedHttpException();
+}
+
 // Issue #369 : photo de l'etat des lieux de CETTE fiche (droit de lecture et entite verifies
 // ci-dessus ; une photo d'une autre fiche est introuvable).
 if (isset($_GET['photo'])) {
@@ -149,6 +156,17 @@ if (isset($_POST['attach_paper_scan'])) {
     Session::checkRight(Assetsign::$rightname, UPDATE);
    try {
        Session::addMessageAfterRedirect($controller->attachPaperScan($assetsign, $_POST, $_FILES));
+   } catch (\RuntimeException $e) {
+       Session::addMessageAfterRedirect($e->getMessage(), false, ERROR);
+   }
+    Html::back();
+}
+
+// Issue #572 : personne qui remet le matériel en main propre (droit vérifié sur la fiche ci-dessus).
+if (isset($_POST['update_handed_over'])) {
+    Session::checkRight(Assetsign::$rightname, UPDATE);
+   try {
+       Session::addMessageAfterRedirect($controller->updateHandedOver($assetsign, $_POST));
    } catch (\RuntimeException $e) {
        Session::addMessageAfterRedirect($e->getMessage(), false, ERROR);
    }

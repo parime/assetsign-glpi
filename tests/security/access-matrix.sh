@@ -192,6 +192,11 @@ expect "front/campaign.form.php : re-signature de la charte de B" $DENY_POST "$(
 # Issue #368 : scan (saisie manuelle) et cloture d'un inventaire de B.
 expect "front/physicalinventory.form.php : scan dans l'inventaire de B" $DENY_POST "$(post physicalinventory.form.php "scan=1&id=$(id physicalinventory_B)&code=securite")"
 expect "front/physicalinventory.form.php : cloturer l'inventaire de B" $DENY_POST "$(post physicalinventory.form.php "close=1&id=$(id physicalinventory_B)")"
+# Issue #570 : supprimer une ligne du rapport de B, directement puis en passant par la campagne de A ;
+# declarer un scan de A dans un lieu de B (etat en base verifie par la CI : rien ne change).
+expect "front/physicalinventory.form.php : supprimer une ligne de l'inventaire de B" $DENY_POST "$(post physicalinventory.form.php "delete_scan=$(id physicalinventoryscan_B)&id=$(id physicalinventory_B)")"
+expect "front/physicalinventory.form.php : supprimer une ligne de B depuis l'inventaire de A" 302 "$(post physicalinventory.form.php "delete_scan=$(id physicalinventoryscan_B)&id=$(id physicalinventory_A)")"
+expect "front/physicalinventory.form.php : scan de A dans un lieu de B" 302 "$(post physicalinventory.form.php "scan=1&id=$(id physicalinventory_A)&code=securite-lieu-b&locations_id=$(id location_B)")"
 expect "front/departure.form.php : depart d'une personne de B" $DENY_POST "$(post departure.form.php "prepare=1&users_id=$(id partant_B)")"
 # Issue #221 : preparer l'arrivee d'une personne de B (ticket cree dans son entite).
 expect "front/arrival.form.php : arrivee d'une personne de B" $DENY_POST "$(post arrival.form.php "prepare=1&users_id=$(id partant_B)")"
@@ -358,6 +363,24 @@ expect "front/stockrestock.form.php : stock bas de A"           302   "$(post st
 expect "front/stockrestock.form.php : stock bas de B"           $NF_POST "$(post stockrestock.form.php "stockthresholds_id=$(id stockthreshold_B)")"
 expect "front/stockrestock.form.php : sans jeton CSRF"          403   "$(code -d "stockthresholds_id=$(id stockthreshold_A)" "$P/stockrestock.form.php")"
 expect "front/config.php : seuils de stock bas de B"            $DENY_W "$(post config.php "update=1&entities_id=$(id b)&recovery_end_date_days=30&stock_thresholds_sent=1")"
+
+# Issue #573 : campagnes d'attestation : responsable et suppression (droit dedie, refuse au technicien
+# meme dans son entite). Le technicien est nomme responsable des campagnes de A et de B, mais n'est
+# habilite que sur A : celle de B reste introuvable en libre-service.
+expect "front/campaign.form.php : responsable d'une campagne de B" $DENY_POST "$(post campaign.form.php "set_manager=1&id=$(id campaign_B)&users_id_manager=$(id technician)")"
+if [ "$ROLE" = limited ]; then
+  expect "front/campaign.form.php : supprimer une campagne de B"  403 "$(post campaign.form.php "purge=1&confirm_answers=1&id=$(id campaign_B)")"
+  expect "front/campaign.form.php : supprimer une campagne de A sans le droit" 403 "$(post campaign.form.php "purge=1&confirm_answers=1&id=$(id campaign_A)")"
+  shows  "front/campaign.form.php : suppression non proposee"      "assetsign-campaign-delete" non "$(page "$P/campaign.form.php?id=$(id campaign_A)")"
+  expect "front/mysignatures.php : campagne de A dont on est responsable" 200 "$(code "$P/mysignatures.php?campaign=$(id campaign_A)")"
+  # Date limite non passee et reponse en attente : cloture refusee (statut verifie en base par la CI).
+  expect "front/mysignatures.php : cloture anticipee par le responsable" 302 "$(post mysignatures.php "close_campaign=$(id campaign_A)")"
+else
+  shows  "front/campaign.form.php : suppression proposee"          "assetsign-campaign-delete" oui "$(page "$P/campaign.form.php?id=$(id campaign_A)")"
+  expect "front/mysignatures.php : campagne dont on n'est pas responsable" 404 "$(code "$P/mysignatures.php?campaign=$(id campaign_A)")"
+fi
+expect "front/mysignatures.php : campagne de B"                  404 "$(code "$P/mysignatures.php?campaign=$(id campaign_B)")"
+expect "front/mysignatures.php : cloturer la campagne de B"       404 "$(post mysignatures.php "close_campaign=$(id campaign_B)")"
 
 rm -f "$JAR"
 exit $FAIL

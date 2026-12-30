@@ -86,6 +86,7 @@ if (isset($_POST['launch'])) {
          'is_recursive'  => !empty($_POST['is_recursive']),
          'groups_id'     => (int) ($_POST['groups_id'] ?? 0),
          'profiles_id'   => (int) ($_POST['profiles_id'] ?? 0),
+         'users_id_manager' => (int) ($_POST['users_id_manager'] ?? 0),
          'date_deadline' => (string) ($_POST['date_deadline'] ?? ''),
       ]);
    } catch (\RuntimeException $e) {
@@ -125,6 +126,33 @@ if ($id > 0 && (isset($_POST['remind']) || isset($_POST['close']))) {
    } else {
       $campaign->close();
       Session::addMessageAfterRedirect(__('Campagne clôturée : les attestations ne peuvent plus être modifiées.', 'assetsign'));
+   }
+   Html::redirect($selfUrl . '?id=' . $id);
+}
+
+// Issue #573 : responsable de la campagne, nommé ou changé après le lancement.
+if ($id > 0 && isset($_POST['set_manager'])) {
+   if (!$campaign->can($id, UPDATE)) {
+      throw new \Glpi\Exception\Http\AccessDeniedHttpException();
+   }
+   try {
+      $campaign->setManager((int) ($_POST['users_id_manager'] ?? 0));
+      Session::addMessageAfterRedirect(htmlescape(__('Responsable de la campagne enregistré.', 'assetsign')));
+   } catch (\RuntimeException $e) {
+      Session::addMessageAfterRedirect(htmlescape($e->getMessage()), false, ERROR);
+   }
+   Html::redirect($selfUrl . '?id=' . $id);
+}
+
+// Issue #573 : suppression, réservée au droit dédié (can() vérifie aussi l'entité) ; une campagne qui
+// a des réponses exige la case de confirmation (Campaign::pre_deleteItem()).
+if ($id > 0 && isset($_POST['purge'])) {
+   if (!$campaign->can($id, PURGE)) {
+      throw new \Glpi\Exception\Http\AccessDeniedHttpException();
+   }
+   if ($campaign->delete(['id' => $id, '_confirm_answers' => !empty($_POST['confirm_answers']), '_no_message' => true], true)) {
+      Session::addMessageAfterRedirect(htmlescape(__('Campagne supprimée.', 'assetsign')));
+      Html::redirect($CFG_GLPI['root_doc'] . '/plugins/assetsign/front/campaign.php');
    }
    Html::redirect($selfUrl . '?id=' . $id);
 }
@@ -182,6 +210,17 @@ if ($id === 0) {
    $profileDropdown = \Profile::dropdown(['name' => 'profiles_id', 'display' => false]);
 }
 
+// Issue #573 : responsable, choisi au lancement puis modifiable tant que la campagne est ouverte.
+$canSetManager = $id === 0 || ($campaign->isOpen() && !$campaign->isOnDemand() && (bool) $campaign->can($id, UPDATE));
+$managerDropdown = $canSetManager ? (string) User::dropdown([
+   'name'        => 'users_id_manager',
+   'value'       => $id > 0 ? (int) $campaign->fields['users_id_manager'] : 0,
+   'right'       => 'all',
+   'entity'      => $id > 0 ? (int) $campaign->fields['entities_id'] : Session::getActiveEntity(),
+   'entity_sons' => $id === 0 || !empty($campaign->fields['is_recursive']),
+   'display'     => false,
+]) : '';
+
 $launchCharters = [];
 if ($id === 0) {
    foreach (\GlpiPlugin\Assetsign\Charter::forEntity(Session::getActiveEntity()) as $charter) {
@@ -206,6 +245,11 @@ TemplateRenderer::getInstance()->display('@assetsign/campaign_form.html.twig', [
    'status_labels'    => $statusLabels,
    'gap_labels'       => $gapLabels,
    'can_manage'       => Session::haveRight(Profile::RIGHT_ASSETSIGN, UPDATE),
+   'configuration'    => $id > 0 ? $campaign->getConfigurationSummary() : [],
+   'manager_name'     => $id > 0 && (int) $campaign->fields['users_id_manager'] > 0 ? getUserName((int) $campaign->fields['users_id_manager']) : '',
+   'manager_dropdown' => $managerDropdown,
+   'can_purge'        => $id > 0 && (bool) $campaign->can($id, PURGE),
+   'deletion_impact'  => $id > 0 ? $campaign->getDeletionImpact() : null,
    'entity_id'        => Session::getActiveEntity(),
    'entity_name'      => Dropdown::getDropdownName('glpi_entities', Session::getActiveEntity()),
    'group_dropdown'   => $groupDropdown,

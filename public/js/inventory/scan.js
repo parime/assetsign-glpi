@@ -21,13 +21,6 @@
     'use strict';
 
     var root = document.getElementById('assetsign-inventory-scanner');
-    document.querySelectorAll('form[data-assetsign-confirm]').forEach(function (form) {
-        form.addEventListener('submit', function (event) {
-            if (!window.confirm(form.dataset.assetsignConfirm)) {
-                event.preventDefault();
-            }
-        });
-    });
     if (!root) {
         return;
     }
@@ -40,6 +33,7 @@
     var log = root.querySelector('[data-scan-log]');
     var manualForm = root.querySelector('[data-manual-form]');
     var manualInput = root.querySelector('[data-manual-code]');
+    var locationSelect = root.querySelector('[data-scan-location]');
     var feedback = root.querySelector('[data-manual-feedback]');
     var token = root.dataset.token || '';
     var stream = null;
@@ -114,6 +108,8 @@
                 var target = report.querySelector('[data-report-content]');
                 if (target) {
                     target.innerHTML = html;
+                    // js/inventory/report.js remet les filtres de colonnes en place.
+                    report.dispatchEvent(new CustomEvent('assetsign:report-loaded'));
                 }
             }).catch(function () {
                 // Le rapport reste celui affiche : le bouton Actualiser le recharge.
@@ -149,6 +145,7 @@
         var body = new URLSearchParams();
         body.set('id', root.dataset.campaign);
         body.set('code', entry.code);
+        body.set('locations_id', entry.location);
         body.set('_glpi_csrf_token', token);
         fetch(root.dataset.scanUrl, {
             method: 'POST',
@@ -189,7 +186,8 @@
     }
 
     function enqueue(code, manual) {
-        queue.push({ code: code, manual: manual });
+        // Lieu lu a la mise en file : le technicien peut changer de salle avant la reponse (issue #570).
+        queue.push({ code: code, manual: manual, location: locationSelect ? locationSelect.value : '0' });
         pump();
     }
 

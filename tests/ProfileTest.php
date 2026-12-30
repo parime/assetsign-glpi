@@ -32,7 +32,7 @@ final class ProfileTest extends AssetsignTestCase
    private const MIGRATION_VERSION = '1.0.0';
 
    private function allRights(): array {
-       return [Profile::RIGHT_ASSETSIGN, Profile::RIGHT_CONFIG, Profile::RIGHT_TEMPLATE, Profile::RIGHT_MAINTENANCE, Profile::RIGHT_CUSTODY, Profile::RIGHT_INTERVENTION];
+       return [Profile::RIGHT_ASSETSIGN, Profile::RIGHT_CONFIG, Profile::RIGHT_TEMPLATE, Profile::RIGHT_MAINTENANCE, Profile::RIGHT_CUSTODY, Profile::RIGHT_INTERVENTION, Profile::RIGHT_CAMPAIGN];
    }
 
    private function rightsRow(int $profilesId, string $right): ?array {
@@ -73,7 +73,8 @@ final class ProfileTest extends AssetsignTestCase
        Profile::install(new Migration(self::MIGRATION_VERSION));
 
        $adminId = $this->profileId('Admin');
-      foreach ([Profile::RIGHT_CONFIG, Profile::RIGHT_TEMPLATE] as $right) {
+      // Issue #573 : la suppression d'une campagne est refusée par défaut hors administrateurs.
+      foreach ([Profile::RIGHT_CONFIG, Profile::RIGHT_TEMPLATE, Profile::RIGHT_CAMPAIGN] as $right) {
           $row = $this->rightsRow($adminId, $right);
           $this->assertNotNull($row);
           $this->assertSame(0, (int) $row['rights'], "'$right' is plugin configuration, not day-to-day operation: Admin gets it at 0 by default.");

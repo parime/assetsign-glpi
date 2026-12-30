@@ -961,6 +961,30 @@
             <label class="form-check-label" for="photos_in_pdf"><i class="ti ti-camera me-1"></i>{{ __('Reproduire les photos de l\'état des lieux dans le PDF signé', 'assetsign') }}</label>
             <div class="form-text">{{ __('Désactivé : le PDF ne cite que l\'empreinte SHA-256 de chaque photo, les photos restent consultables sur la fiche dans GLPI. Activé : les photos (et, pour une restitution, celles de la remise) sont imprimées dans le PDF, qui devient plus lourd.', 'assetsign') }}</div>
           </div>
+          {# Issue #572 : informations de remise et adresses e-mail sur le PDF. #}
+          <div class="mb-3 form-check">
+            <input type="hidden" name="pdf_show_prepared_by" value="0">
+            <input type="checkbox" name="pdf_show_prepared_by" value="1" class="form-check-input" id="pdf_show_prepared_by" {{ config.pdf_show_prepared_by|default(1) ? 'checked' : '' }}>
+            <label class="form-check-label" for="pdf_show_prepared_by">{{ __('PDF : afficher qui a préparé le document', 'assetsign') }}</label>
+          </div>
+          <div class="mb-3 form-check">
+            <input type="hidden" name="pdf_show_previous_assignee" value="0">
+            <input type="checkbox" name="pdf_show_previous_assignee" value="1" class="form-check-input" id="pdf_show_previous_assignee" {{ config.pdf_show_previous_assignee|default(1) ? 'checked' : '' }}>
+            <label class="form-check-label" for="pdf_show_previous_assignee">{{ __('PDF : afficher à qui le matériel était affecté avant la remise', 'assetsign') }}</label>
+            <div class="form-text">{{ __('Utilisateur et groupe. Le bénéficiaire lit ce document : décochez si le nom du détenteur précédent ne doit pas lui être communiqué.', 'assetsign') }}</div>
+          </div>
+          <div class="mb-3 form-check">
+            <input type="hidden" name="pdf_show_handed_over_by" value="0">
+            <input type="checkbox" name="pdf_show_handed_over_by" value="1" class="form-check-input" id="pdf_show_handed_over_by" {{ config.pdf_show_handed_over_by|default(1) ? 'checked' : '' }}>
+            <label class="form-check-label" for="pdf_show_handed_over_by">{{ __('PDF : afficher qui remet le matériel en main propre', 'assetsign') }}</label>
+            <div class="form-text">{{ __('Avec un emplacement de signature sur le document à signer à la main.', 'assetsign') }}</div>
+          </div>
+          <div class="mb-3 form-check">
+            <input type="hidden" name="pdf_show_emails" value="0">
+            <input type="checkbox" name="pdf_show_emails" value="1" class="form-check-input" id="pdf_show_emails" {{ config.pdf_show_emails|default(1) ? 'checked' : '' }}>
+            <label class="form-check-label" for="pdf_show_emails">{{ __('PDF : afficher les adresses e-mail', 'assetsign') }}</label>
+            <div class="form-text">{{ __('Ces quatre réglages s\'appliquent aux prochains documents ; un PDF déjà signé n\'est jamais modifié.', 'assetsign') }}</div>
+          </div>
           <div class="mb-3 form-check">
             <input type="hidden" name="show_qr_code" value="0">
             <input type="checkbox" name="show_qr_code" value="1" class="form-check-input" id="show_qr_code" {{ config.show_qr_code|default(0) ? 'checked' : '' }}>
