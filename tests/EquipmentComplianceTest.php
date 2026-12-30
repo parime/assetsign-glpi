@@ -403,7 +403,7 @@ final class EquipmentComplianceTest extends AssetsignTestCase
 
    public function testNothingAppearsBeforeTheFirstProfile(): void {
       global $DB;
-      $DB->update(EquipmentProfile::getTable(), ['is_active' => 0], [1]);
+      $DB->update(EquipmentProfile::getTable(), ['is_active' => 0], ['id' => ['>', 0]]);
       $person = $this->person('Rien');
 
       $this->assertFalse(EquipmentAllocation::getMenuContent());

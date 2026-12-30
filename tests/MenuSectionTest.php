@@ -59,7 +59,7 @@ final class MenuSectionTest extends AssetsignTestCase
        global $DB;
        parent::setUp();
        // Issue #611 : la rubrique Dotations n'existe qu'avec un profil ; annulé avec la transaction du test.
-       $DB->delete(EquipmentProfile::getTable(), [1]);
+       $DB->delete(EquipmentProfile::getTable(), ['id' => ['>', 0]]);
       foreach ([Profile::RIGHT_ASSETSIGN, Profile::RIGHT_MAINTENANCE, Profile::RIGHT_CUSTODY, Profile::RIGHT_CHARTER] as $right) {
           $this->savedRights[$right] = $_SESSION['glpiactiveprofile'][$right] ?? 0;
       }
