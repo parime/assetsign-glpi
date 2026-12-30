@@ -253,7 +253,7 @@ class TemplateManagementTest extends AssetsignTestCase
         $this->assertStringContainsString('name="add"', $html);
         $this->assertStringContainsString('Texte 606 à copier', $html);
         $this->assertStringContainsString('value="FOR-606"', $html);
-        $this->assertStringContainsString(htmlescape(sprintf(__('%s (copy)'), $source->fields['name'])), $html);
+        $this->assertMatchesRegularExpression('/name="name"[^>]*value="[^"]*PHPUnit gabarit 607[^"]+"/', $html, 'nom suffixé');
         $this->assertMatchesRegularExpression('/<option value="' . Assetsign::TYPE_DON . '"\s+selected/', $html);
     }
 
