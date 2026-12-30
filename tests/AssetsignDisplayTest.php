@@ -38,7 +38,7 @@ class AssetsignDisplayTest extends AssetsignTestCase
     {
         $links = [];
         foreach (['document_id_unsigned' => 11, 'document_id_signed' => 12, 'document_id_paper_scan' => 13] as $field => $documentId) {
-            $this->assertSame('', Assetsign::getSpecificValueToDisplay($field, 0), $field . ' vide : aucun lien.');
+            $this->assertSame('<span></span>', Assetsign::getSpecificValueToDisplay($field, 0), $field . ' vide : aucun lien.');
             $link = Assetsign::getSpecificValueToDisplay($field, [$field => $documentId]);
             $this->assertStringContainsString('/front/document.send.php?docid=' . $documentId, $link);
             $links[] = str_replace((string) $documentId, '', $link);
@@ -99,14 +99,14 @@ class AssetsignDisplayTest extends AssetsignTestCase
 
         $DB->delete('glpi_displaypreferences', ['itemtype' => Assetsign::class]);
         $this->reinstall();
-        $this->assertSame([15, 4, 5, 6, 7, 10, 11, 12], $this->columns());
+        $this->assertSame([15, 3, 4, 5, 6, 7, 10, 11, 12, 17], $this->columns());
 
         $this->reinstall();
-        $this->assertSame([15, 4, 5, 6, 7, 10, 11, 12], $this->columns(), 'Relancer l\'installation ne duplique rien.');
+        $this->assertSame([15, 3, 4, 5, 6, 7, 10, 11, 12, 17], $this->columns(), 'Relancer l\'installation ne duplique rien.');
 
-        $DB->delete('glpi_displaypreferences', ['itemtype' => Assetsign::class, 'num' => [10, 11, 12]]);
+        $DB->delete('glpi_displaypreferences', ['itemtype' => Assetsign::class, 'num' => [10, 11, 12, 17]]);
         $this->reinstall();
-        $this->assertSame([15, 4, 5, 6, 7], $this->columns(), 'Colonnes retirées par l\'administrateur : pas remises.');
+        $this->assertSame([15, 3, 4, 5, 6, 7], $this->columns(), 'Colonnes retirées par l\'administrateur : pas remises.');
     }
 
     private function reinstall(): void

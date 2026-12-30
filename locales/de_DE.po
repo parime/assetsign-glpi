@@ -5443,9 +5443,6 @@ msgstr ""
 msgid "Vendre le matériel, avec son prix et sa date de vente."
 msgstr "Das Gerät verkaufen, mit Preis und Verkaufsdatum."
 
-msgid "Voir toute la liste"
-msgstr "Ganze Liste anzeigen"
-
 msgid "Vous n'avez pas le droit de modifier ce matériel."
 msgstr "Sie sind nicht berechtigt, dieses Gerät zu ändern."
 
@@ -10725,3 +10722,24 @@ msgstr "Alle Geräte"
 
 msgid "Voir ces matériels"
 msgstr "Diese Geräte anzeigen"
+
+msgid "Toutes les attributions"
+msgstr "Alle Zuweisungen"
+
+msgid "Aucune attribution en attente de signature."
+msgstr "Keine Zuweisung wartet auf eine Unterschrift."
+
+msgid ""
+"Aucune attribution en attente de signature. Toutes les attributions sont "
+"affichées ci-dessous."
+msgstr ""
+"Keine Zuweisung wartet auf eine Unterschrift. Alle Zuweisungen werden unten "
+"angezeigt."
+
+msgid "Cette fiche se relance et s'annule depuis le dossier de départ."
+msgstr ""
+"Erinnerungen und Stornierung dieses Dokuments erfolgen über den "
+"Austrittsvorgang."
+
+msgid "Dossier de départ"
+msgstr "Austrittsvorgang"

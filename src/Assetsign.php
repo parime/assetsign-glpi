@@ -152,7 +152,14 @@ class Assetsign extends Compat\Base\AssetsignBase
    public const STATUSES_AWAITING_SIGNATURE = [self::STATUS_SENT, self::STATUS_VIEWED, self::STATUS_AWAITING_COSIGNATURE];
 
     /** Issue #282 : fiches en attente affichees en tete de la liste (les autres : liste filtree). */
-   public const HOME_PENDING_LIMIT = 20;
+   /** Issue #571 : colonne « Actions » de la liste (copier un nouveau lien, relancer, annuler). */
+   public const SEARCH_OPTION_ACTIONS = 17;
+
+   /** Issue #571 : réglage interne, colonne « Actions » déjà ajoutée aux listes existantes. */
+   public const ACTIONS_COLUMN_KEY = 'attributions_actions_column';
+
+   /** Issue #571 : fiches comptées et filtrées sous « Attributions en attente de signature ». */
+   public const STATUSES_LISTED_AS_PENDING = [self::STATUS_PENDING, ...self::STATUSES_AWAITING_SIGNATURE];
 
     /**
      * Statuts pour lesquels le PDF non signe peut encore etre modifie (accessoires,
@@ -242,8 +249,10 @@ class Assetsign extends Compat\Base\AssetsignBase
            'table'    => self::getTable(),
            'field'    => 'items_id',
            'name'     => __('Matériel', 'assetsign'),
-           'datatype' => 'itemlink',
-           'itemlink_type' => '',
+           // Issue #571 : nom du matériel (et lien vers sa fiche) au lieu de son numéro interne.
+           'datatype' => 'specific',
+           'additionalfields' => ['itemtype'],
+           'massiveaction' => false,
        ];
        $tab[] = [
            'id'       => 4,
@@ -366,6 +375,19 @@ class Assetsign extends Compat\Base\AssetsignBase
            'datatype'      => 'specific',
            'nosearch'      => true,
            'massiveaction' => false,
+       ];
+
+       // Issue #571 : actions de la ligne, reprises de l'ancien tableau « en attente de signature ».
+       $tab[] = [
+           'id'               => self::SEARCH_OPTION_ACTIONS,
+           'table'            => self::getTable(),
+           'field'            => 'id',
+           'name'             => _n('Action', 'Actions', 2),
+           'datatype'         => 'specific',
+           'additionalfields' => ['status', 'entities_id', 'is_recursive', 'plugin_assetsign_departures_id'],
+           'nosearch'         => true,
+           'nosort'           => true,
+           'massiveaction'    => false,
        ];
 
        return $tab;
@@ -494,10 +516,16 @@ class Assetsign extends Compat\Base\AssetsignBase
       if ($field === 'type') {
           return self::getTypes()[$values['type']] ?? $values['type'];
       }
+      if ($field === 'items_id' && isset($values['itemtype'])) {
+          return self::itemCell((string) $values['itemtype'], (int) $values['items_id']);
+      }
+      if ($field === 'id' && (int) ($options['searchopt']['id'] ?? 0) === self::SEARCH_OPTION_ACTIONS) {
+          return self::rowActions($values);
+      }
       if (in_array($field, ['document_id_unsigned', 'document_id_signed', 'document_id_paper_scan'], true)) {
           $documents_id = (int) ($values[$field] ?? 0);
          if ($documents_id <= 0) {
-             return '';
+             return self::emptyCell();
          }
           global $CFG_GLPI;
           $label = match ($field) {
@@ -511,6 +539,55 @@ class Assetsign extends Compat\Base\AssetsignBase
           ]);
       }
        return parent::getSpecificValueToDisplay($field, $values, $options);
+   }
+
+    /** Cellule vide : sur une chaîne vide, le moteur de recherche affiche la valeur brute (« 0 », numéro). */
+   private static function emptyCell(): string {
+       return TwigBlocks::fragment('components/empty_cell.html.twig');
+   }
+
+    /** Issue #571 : matériel d'une ligne de la liste ; lien seulement si l'utilisateur peut le lire. */
+   private static function itemCell(string $itemtype, int $itemsId): string {
+       $item = is_subclass_of($itemtype, CommonDBTM::class) ? new $itemtype() : null;
+       $readable = $item !== null && $itemsId > 0 && $item->can($itemsId, READ);
+       return TwigBlocks::fragment('components/sheet_item_cell.html.twig', [
+           'name' => self::resolveItemDisplayName($itemtype, $itemsId),
+           'url'  => $readable ? $item->getLinkURL() : '',
+       ]);
+   }
+
+    /**
+     * Issue #571 : boutons d'une ligne de la liste. Seulement à l'écran (jamais dans un export), et
+     * pour qui peut modifier CETTE fiche (droit et entité) ; front/assetsign.form.php revérifie tout.
+     * Une fiche de dossier de départ se relance et s'annule depuis le dossier (cf. runReminders()).
+     *
+     * @param array<string, mixed> $values
+     */
+   private static function rowActions(array $values): string {
+       $status = (int) ($values['status'] ?? -1);
+      if ((int) \Search::$output_type !== \Search::HTML_OUTPUT
+           || !in_array($status, self::STATUSES_LISTED_AS_PENDING, true)
+           || !Session::haveRight(self::$rightname, UPDATE)
+       ) {
+          return self::emptyCell();
+      }
+       $sheet = new self();
+       $sheet->fields = [
+           'id'           => (int) $values['id'],
+           'status'       => $status,
+           'entities_id'  => (int) ($values['entities_id'] ?? 0),
+           'is_recursive' => (int) ($values['is_recursive'] ?? 0),
+       ];
+       if (!$sheet->canUpdateItem()) {
+          return self::emptyCell();
+       }
+       $departuresId = (int) ($values['plugin_assetsign_departures_id'] ?? 0);
+       return TwigBlocks::fragment('components/sheet_row_actions.html.twig', [
+           'url'           => self::getFormURLWithID((int) $values['id']),
+           'can_remind'    => in_array($status, self::STATUSES_AWAITING_SIGNATURE, true),
+           'can_cancel'    => $sheet->isStillEditable(),
+           'departure_url' => $departuresId > 0 ? Departure::getFormURLWithID($departuresId) : '',
+       ]);
    }
 
     /**
@@ -1031,93 +1108,148 @@ class Assetsign extends Compat\Base\AssetsignBase
        return [$itemtypeHtml, (string) ob_get_clean()];
    }
 
+    /** @return list<array<string, mixed>> critères de recherche « statut parmi » de la liste */
+   public static function statusCriteria(array $statuses): array {
+       $criteria = [];
+      foreach (array_values($statuses) as $k => $status) {
+          $criteria[] = ['link' => $k === 0 ? 'AND' : 'OR', 'field' => 5, 'searchtype' => 'equals', 'value' => $status];
+      }
+       return $criteria;
+   }
+
+    /** Issue #571 : adresse de la liste filtrée sur ces statuts ; sans statut, toutes les fiches. */
+   public static function getListURL(array $statuses = []): string {
+       $query = $statuses === [] ? [] : ['criteria' => self::statusCriteria($statuses)];
+       return self::getSearchURL() . '?' . http_build_query($query + ['reset' => 'reset']);
+   }
+
+    /** Nombre de fiches visibles (entités actives), de ces statuts ou de tous. */
+   private static function countSheets(array $statuses = []): int {
+       return countElementsInTable(
+           self::getTable(),
+           ['is_deleted' => 0] + ($statuses === [] ? [] : ['status' => $statuses])
+               + getEntitiesRestrictCriteria(self::getTable(), '', '', true)
+       );
+   }
+
     /**
-     * Issue #282 : en-tête de la liste des attributions : compteurs cliquables (brouillons, en
-     * attente, signées, expirées) et création d'une attribution sans passer par la fiche du
-     * matériel (affecter le matériel déclenche la feuille, comme depuis sa fiche).
+     * Issue #571 : la liste s'ouvre sur les attributions en attente de signature. Ne s'applique qu'à
+     * une arrivée sans filtre : un lien qui porte un filtre, « Toutes les attributions », la dernière
+     * recherche de la session et la recherche par défaut enregistrée par l'utilisateur gardent la
+     * priorité. Sans aucune fiche en attente, la liste complète s'affiche plutôt qu'une page vide ;
+     * ce repli n'est pas un choix de l'utilisateur : il est réévalué à l'ouverture suivante.
+     *
+     * @param array<string, mixed> $params paramètres reçus ($_GET)
+     * @return array<string, mixed> paramètres à utiliser
      */
-   public static function showHome(): void {
-       $base = ['is_deleted' => 0] + getEntitiesRestrictCriteria(self::getTable(), '', '', true);
+   public static function withDefaultFilter(array $params): array {
+      foreach (['criteria', 'metacriteria', 'reset', 'savedsearches_id'] as $explicit) {
+         if (isset($params[$explicit])) {
+             unset($_SESSION['assetsign_list_fallback']);
+             return $params;
+         }
+      }
+      if (isset($_SESSION['glpisearch'][self::class]) && empty($_SESSION['assetsign_list_fallback'])) {
+          return $params;
+      }
+      if (\SavedSearch_User::getDefault((int) Session::getLoginUserID(), self::class)) {
+          return $params;
+      }
+      if (self::countSheets(self::STATUSES_LISTED_AS_PENDING) === 0) {
+          $_SESSION['assetsign_list_fallback'] = true;
+          return $params;
+      }
+       unset($_SESSION['assetsign_list_fallback']);
+       return ['criteria' => self::statusCriteria(self::STATUSES_LISTED_AS_PENDING)] + $params;
+   }
+
+    /**
+     * Statuts du filtre affiché : liste vide pour « toutes », null pour une autre recherche.
+     *
+     * @return list<int>|null
+     */
+   private static function listedStatuses(array $params): ?array {
+       $criteria = $params['criteria']
+           ?? (isset($params['reset']) ? [] : ($_SESSION['glpisearch'][self::class]['criteria'] ?? []));
+       $statuses = [];
+      foreach (is_array($criteria) ? $criteria : [] as $criterion) {
+          $value = is_array($criterion) ? ($criterion['value'] ?? '') : null;
+         if ($value === '') {
+             continue; // critère vide du moteur de recherche : ne filtre rien
+         }
+         if (!is_scalar($value) || (string) ($criterion['field'] ?? '') !== '5' || ($criterion['searchtype'] ?? '') !== 'equals') {
+             return null;
+         }
+          $statuses[] = (int) $value;
+      }
+       sort($statuses);
+       return $statuses;
+   }
+
+    /**
+     * Issue #282 : en-tête de la liste des attributions : compteurs cliquables et création d'une
+     * attribution sans passer par la fiche du matériel (affecter le matériel déclenche la feuille,
+     * comme depuis sa fiche). Issue #571 : le compteur du filtre affiché est mis en évidence, et les
+     * actions des fiches en attente sont sur les lignes de la liste (cf. rowActions()).
+     *
+     * @param array<string, mixed> $params paramètres de la liste (cf. withDefaultFilter())
+     */
+   public static function showHome(array $params = []): void {
        $groups = [
            ['statuses' => [self::STATUS_DRAFT], 'label' => __('Brouillons à envoyer', 'assetsign'), 'icon' => 'ti ti-pencil', 'color' => 'bg-secondary-subtle text-secondary-emphasis'],
-           ['statuses' => [self::STATUS_PENDING, self::STATUS_SENT, self::STATUS_VIEWED, self::STATUS_AWAITING_COSIGNATURE], 'label' => __('Attributions en attente de signature', 'assetsign'), 'icon' => 'ti ti-clock', 'color' => 'bg-info-subtle text-info-emphasis'],
+           ['statuses' => self::STATUSES_LISTED_AS_PENDING, 'label' => __('Attributions en attente de signature', 'assetsign'), 'icon' => 'ti ti-clock', 'color' => 'bg-info-subtle text-info-emphasis'],
            ['statuses' => [...self::STATUSES_SIGNED, self::STATUS_COMPLETED_NO_SIGNATURE], 'label' => __('Attributions signées', 'assetsign'), 'icon' => 'ti ti-circle-check', 'color' => 'bg-success-subtle text-success-emphasis'],
            ['statuses' => [self::STATUS_EXPIRED], 'label' => __('Attributions expirées', 'assetsign'), 'icon' => 'ti ti-alert-triangle', 'color' => 'bg-danger-subtle text-danger-emphasis'],
+           ['statuses' => [], 'label' => __('Toutes les attributions', 'assetsign'), 'icon' => 'ti ti-list', 'color' => 'bg-primary-subtle text-primary-emphasis'],
        ];
+       $listed = self::listedStatuses($params);
        $counters = [];
        foreach ($groups as $group) {
-          $criteria = [];
-          foreach ($group['statuses'] as $k => $status) {
-             $criteria[] = ['link' => $k === 0 ? 'AND' : 'OR', 'field' => 5, 'searchtype' => 'equals', 'value' => $status];
-          }
+          $statuses = $group['statuses'];
+          sort($statuses);
           $counters[] = [
-              'label' => $group['label'],
-              'icon'  => $group['icon'],
-              'color' => $group['color'],
-              'count' => countElementsInTable(self::getTable(), $base + ['status' => $group['statuses']]),
-              'url'   => self::getSearchURL() . '?' . http_build_query(['criteria' => $criteria, 'reset' => 'reset']),
-          ];
-       }
-
-       $canUpdate = Session::haveRight(self::$rightname, UPDATE);
-       $pending = [];
-       foreach (self::getPendingSheets() as $sheet) {
-          $id = (int) $sheet->getID();
-          $pending[] = [
-              'id'          => $id,
-              'type'        => (int) $sheet->fields['type'],
-              'status'      => (int) $sheet->fields['status'],
-              'item'        => self::resolveItemDisplayName((string) $sheet->fields['itemtype'], (int) $sheet->fields['items_id']),
-              'beneficiary' => $sheet->getBeneficiaryDisplayName(),
-              'date_sent'   => (string) ($sheet->fields['date_sent'] ?? ''),
-              'can_cancel'  => $canUpdate && $sheet->isStillEditable(),
-              // Issue #277 : lien créé depuis cette liste, affiché une seule fois sur sa ligne.
-              'shared_link' => $canUpdate ? self::pullSharedLink($id) : '',
+              'label'  => $group['label'],
+              'icon'   => $group['icon'],
+              'color'  => $group['color'],
+              'count'  => self::countSheets($statuses),
+              'url'    => self::getListURL($group['statuses']),
+              'active' => $listed === $statuses,
           ];
        }
 
        \Glpi\Application\View\TemplateRenderer::getInstance()->display('@assetsign/attributions_home.html.twig', [
-           'counters'      => $counters,
-           'can_create'    => $canUpdate,
-           'new_url'       => self::getFormURL(),
-           'pending'       => $pending,
-           'pending_limit' => self::HOME_PENDING_LIMIT,
-           'pending_url'   => $counters[1]['url'],
-           'can_update'    => $canUpdate,
-           'statuses'      => self::getStatuses(),
-           'types'         => self::getTypes(),
-           'type_icons'    => self::getTypeIcons(),
-           'status_badges' => self::getStatusBadgeClasses(),
-           'csrf_token'    => Session::getNewCSRFToken(),
+           'counters'     => $counters,
+           'can_create'   => Session::haveRight(self::$rightname, UPDATE),
+           'new_url'      => self::getFormURL(),
+           // Rien en attente : dit pourquoi la liste complète (ou une liste vide) est affichée.
+           'none_pending' => $counters[1]['count'] === 0 && $counters[4]['count'] > 0
+               && ($counters[1]['active'] || !empty($_SESSION['assetsign_list_fallback'])),
+           'shows_all'    => $counters[4]['active'],
+           'all_url'      => $counters[4]['url'],
+           'shared_links' => self::pullSharedLinks(),
+           'csrf_token'   => Session::getNewCSRFToken(),
        ]);
    }
 
     /**
-     * Issue #282 : fiches en attente de signature de tout le parc visible (entites actives de
-     * l'utilisateur), de la plus ancienne a la plus recente. Les fiches d'un dossier de depart sont
-     * exclues : elles se relancent et se signent depuis le dossier (cf. runReminders()).
+     * Issue #277 : liens créés depuis la liste, affichés une seule fois en haut de la page.
      *
-     * @return list<self>
+     * @return list<array{item: string, beneficiary: string, link: string}>
      */
-   public static function getPendingSheets(int $limit = self::HOME_PENDING_LIMIT): array {
-       global $DB;
-
-       $sheets = [];
-      foreach ($DB->request([
-          'FROM'  => self::getTable(),
-          'WHERE' => [
-              'is_deleted'                     => 0,
-              'status'                         => self::STATUSES_AWAITING_SIGNATURE,
-              'plugin_assetsign_departures_id' => 0,
-          ] + getEntitiesRestrictCriteria(self::getTable(), '', '', true),
-          'ORDER' => ['date_sent ASC', 'id ASC'],
-          'LIMIT' => $limit,
-      ]) as $row) {
+   private static function pullSharedLinks(): array {
+       $links = [];
+      foreach (array_keys($_SESSION['assetsign_shared_link'] ?? []) as $id) {
+          $link = self::pullSharedLink((int) $id);
           $sheet = new self();
-          $sheet->fields = $row;
-          $sheets[] = $sheet;
+         if ($link !== '' && $sheet->can((int) $id, UPDATE)) {
+             $links[] = [
+                 'item'        => self::resolveItemDisplayName((string) $sheet->fields['itemtype'], (int) $sheet->fields['items_id']),
+                 'beneficiary' => $sheet->getBeneficiaryDisplayName(),
+                 'link'        => $link,
+             ];
+         }
       }
-       return $sheets;
+       return $links;
    }
 
     /**
@@ -5160,6 +5292,7 @@ class Assetsign extends Compat\Base\AssetsignBase
       }
 
        self::seedDefaultDisplayPreferences();
+       self::addActionsColumnToDisplayPreferences();
    }
 
     /**
@@ -5188,7 +5321,7 @@ class Assetsign extends Compat\Base\AssetsignBase
       }
 
        $rank = 1;
-      foreach ([15, 4, 5, 6, 7, 10, 11, 12] as $searchOptionId) {
+      foreach ([15, 3, 4, 5, 6, 7, 10, 11, 12, self::SEARCH_OPTION_ACTIONS] as $searchOptionId) {
           $DB->insert('glpi_displaypreferences', [
               'itemtype'  => self::class,
               'num'       => $searchOptionId,
@@ -5196,6 +5329,41 @@ class Assetsign extends Compat\Base\AssetsignBase
               'users_id'  => 0,
               'interface' => 'central',
           ]);
+      }
+   }
+
+    /**
+     * Issue #571 : les actions des fiches en attente ne sont plus dans un tableau à part mais dans la
+     * liste. La colonne « Actions » (et le matériel, que ce tableau affichait) est donc ajoutée une
+     * fois aux colonnes déjà choisies, par défaut et par chaque utilisateur, sans rien retirer. Le
+     * passage est retenu : une colonne retirée ensuite n'est jamais remise.
+     */
+   private static function addActionsColumnToDisplayPreferences(): void {
+       global $DB;
+
+       $done = \Config::getConfigurationValues(Compat\Http::CONFIG_CONTEXT, [self::ACTIONS_COLUMN_KEY]);
+      if (!empty($done[self::ACTIONS_COLUMN_KEY])) {
+          return;
+      }
+       \Config::setConfigurationValues(Compat\Http::CONFIG_CONTEXT, [self::ACTIONS_COLUMN_KEY => '1']);
+
+       $views = [];
+      foreach ($DB->request(['FROM' => 'glpi_displaypreferences', 'WHERE' => ['itemtype' => self::class]]) as $row) {
+          $key = $row['users_id'] . '|' . $row['interface'];
+          $views[$key]['nums'][] = (int) $row['num'];
+          $views[$key]['rank'] = max($views[$key]['rank'] ?? 0, (int) $row['rank']);
+          $views[$key]['row'] = $row;
+      }
+      foreach ($views as $view) {
+         foreach (array_diff([3, self::SEARCH_OPTION_ACTIONS], $view['nums']) as $num) {
+             $DB->insert('glpi_displaypreferences', [
+                 'itemtype'  => self::class,
+                 'num'       => $num,
+                 'rank'      => ++$view['rank'],
+                 'users_id'  => $view['row']['users_id'],
+                 'interface' => $view['row']['interface'],
+             ]);
+         }
       }
    }
 }

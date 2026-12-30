@@ -23,7 +23,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Liste des attributions allégée** (#571). Le tableau « Attributions en attente de signature »,
+  qui répétait la liste, est retiré : « Copier un nouveau lien », « Relancer » et « Annuler » sont
+  maintenant sur les lignes de la liste, colonne « Actions » (ajoutée une fois aux colonnes déjà
+  choisies, avec le matériel). La page s'ouvre sur les attributions en attente ; sans aucune fiche en
+  attente, elle affiche la liste complète et le dit. Nouveau compteur « Toutes les attributions », et
+  le compteur du filtre affiché est mis en évidence. Les liens avec un filtre, la dernière recherche
+  de la session et la recherche enregistrée par défaut restent prioritaires.
+- La colonne « Matériel » de la liste affiche le nom du matériel (lien si l'utilisateur peut le lire)
+  au lieu de son numéro interne ; une colonne PDF sans document est vide au lieu d'afficher « 0 ».
+- Les cartes du tableau de bord ouvrent la liste filtrée sur les fiches qu'elles comptent.
 - Affichage des éléments liés (matériels, personnes, tickets) aligné sur les droits de GLPI.
+
+### Security
+
+- Relancer, copier un nouveau lien et annuler vérifient le droit de modification sur la fiche
+  elle-même (entité comprise), et plus seulement le droit général du plugin.
 
 ## [2.43.0] - 2026-12-29
 
