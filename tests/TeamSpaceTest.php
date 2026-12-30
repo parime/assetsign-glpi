@@ -129,6 +129,11 @@ final class TeamSpaceTest extends AssetsignTestCase
        $this->assertSame(0, (int) Config::getForEntity($fresh)->fields['enable_team_space']);
        Config::upsertForEntity($fresh, ['enable_team_space' => 1]);
        $this->assertSame(1, (int) Config::getForEntity($fresh)->fields['enable_team_space']);
+       // Un appel qui ne porte pas sur ce réglage ne l'éteint pas ; décocher la case, si.
+       Config::upsertForEntity($fresh, ['enable_qr_label' => 1]);
+       $this->assertSame(1, (int) Config::getForEntity($fresh)->fields['enable_team_space']);
+       Config::upsertForEntity($fresh, ['enable_team_space' => 0]);
+       $this->assertSame(0, (int) Config::getForEntity($fresh)->fields['enable_team_space']);
        $this->assertSame([$this->memberId], $this->teamIds());
 
        $DB->update(Config::getTable(), ['enable_team_space' => 0], ['entities_id' => $this->entityId]);

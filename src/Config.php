@@ -1102,7 +1102,6 @@ class Config extends Compat\Base\ConfigBase
            'enable_pending_signatures_banner' => (int) ($input['enable_pending_signatures_banner'] ?? 0),
            'enable_in_person_signature' => (int) ($input['enable_in_person_signature'] ?? 0),
            'allow_typed_signature' => (int) ($input['allow_typed_signature'] ?? 0),
-           'enable_team_space' => (int) !empty($input['enable_team_space']),
            'departure_on_deactivation' => (int) ($input['departure_on_deactivation'] ?? 0),
            'departure_on_end_date' => (int) ($input['departure_on_end_date'] ?? 0),
            'departure_end_date_days' => max(0, min(90, (int) ($input['departure_end_date_days'] ?? 7))),
@@ -1161,6 +1160,10 @@ class Config extends Compat\Base\ConfigBase
           if (array_key_exists($listField, $input)) {
              $data[$listField] = StockThreshold::encodeIds($input[$listField]);
           }
+       }
+       // Issue #569 : absent de l'appel, le réglage enregistré ne change pas (le formulaire l'envoie toujours).
+       if (array_key_exists('enable_team_space', $input)) {
+          $data['enable_team_space'] = (int) !empty($input['enable_team_space']);
        }
        if (array_key_exists('currency_before', $input)) {
           $data['currency_before'] = (int) $input['currency_before'] === 1 ? 1 : 0;
