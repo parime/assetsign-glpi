@@ -413,6 +413,9 @@ class ProofExport extends CommonGLPI
             if ($hash !== '') {
                 $entry['hashes'][] = $hash;
             }
+            if (($proof['identity_check'] ?? '') !== '') { // issue #553
+                $methods['external'] = __('Lien externe avec code', 'assetsign');
+            }
             if (($proof['signature_method'] ?? '') === Signature::METHOD_TYPED) {
                 $methods['typed'] = __('Nom saisi au clavier', 'assetsign');
             } else if ((int) ($proof['witness_users_id'] ?? 0) > 0) {

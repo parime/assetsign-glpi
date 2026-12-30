@@ -1,0 +1,98 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #553 : signature à distance sans compte GLPI, sur la fiche. Variables : external
+   (ExternalSignature::getDisplayData()), sheet_id, csrf_token. #}
+<div class="card mt-4" id="assetsign-external-signature">
+  <div class="card-header">
+    <h3 class="card-title"><i class="ti ti-mail-share me-1"></i>{{ __('Signature à distance sans compte GLPI', 'assetsign') }}</h3>
+    {% if external.last %}
+      <span class="badge {{ external.last.view.badge }} ms-2">{{ external.last.view.label }}</span>
+    {% endif %}
+  </div>
+  <div class="card-body">
+    {% if external.code is not empty %}
+      <div class="alert alert-info" role="status"><div class="w-100">
+        <div class="fw-bold">{{ __('Code à donner de vive voix', 'assetsign') }}</div>
+        <div class="fs-1 font-monospace" id="assetsign-external-code">{{ external.code }}</div>
+        <div class="small">
+          {{ __('Appelez la personne à un numéro que vous connaissez et vérifiez à qui vous parlez. Ce code est valable %d minutes, ne sert qu\'une fois et ne sera plus affiché.', 'assetsign')|format(external.code_minutes) }}
+        </div>
+      </div></div>
+    {% endif %}
+    {% if external.last %}
+      <p class="mb-2">
+        {{ __('Dernier lien envoyé à %1$s (%2$s), valable jusqu\'au %3$s.', 'assetsign')|format(external.last.signer_name, external.last.signer_email, external.last.date_expiration|formatted_datetime) }}
+      </p>
+    {% elseif external.can_manage %}
+      <p class="text-muted">
+        {{ __('Pour une personne qui ne peut pas se connecter à GLPI : elle reçoit un lien par e-mail, saisit le code que vous lui donnez, relit le document et signe.', 'assetsign') }}
+      </p>
+    {% endif %}
+    {% if external.can_manage %}
+      {% if external.refusal %}
+        <div class="alert alert-warning mb-2" role="alert"><i class="ti ti-alert-triangle me-2"></i>{{ external.refusal }}</div>
+      {% endif %}
+      <form method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/assetsign.form.php"
+            class="d-flex flex-wrap gap-2 align-items-end">
+        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="id" value="{{ sheet_id }}">
+        {% if external.gives_code %}
+          <button type="submit" name="external_code" value="1" class="btn btn-primary">
+            <i class="ti ti-phone me-1"></i>{{ __('Afficher un code à donner', 'assetsign') }}
+          </button>
+        {% endif %}
+        {% if not external.refusal %}
+          {% if external.signer.emails|length > 1 %}
+            <div>
+              <label class="form-label" for="assetsign-external-email">{{ __('Adresse e-mail', 'assetsign') }}</label>
+              <select name="external_email" id="assetsign-external-email" class="form-select">
+                {% for email in external.signer.emails %}<option value="{{ email }}">{{ email }}</option>{% endfor %}
+              </select>
+            </div>
+          {% endif %}
+          <button type="submit" name="external_send" value="1" class="btn {{ external.is_open ? 'btn-outline-secondary' : 'btn-primary' }}">
+            <i class="ti ti-send me-1"></i>{{ external.is_open ? __('Envoyer un nouveau lien', 'assetsign') : __('Envoyer le lien à %s', 'assetsign')|format(external.signer.name) }}
+          </button>
+        {% endif %}
+        {% if external.is_open %}
+          <button type="submit" name="external_revoke" value="1" class="btn btn-outline-danger">
+            <i class="ti ti-link-off me-1"></i>{{ __('Révoquer le lien', 'assetsign') }}
+          </button>
+        {% endif %}
+      </form>
+    {% endif %}
+    {% if external.journal is not empty %}
+      <details class="mt-3">
+        <summary>{{ __('Journal du lien', 'assetsign') }}</summary>
+        <div class="table-responsive">
+          <table class="table table-sm mt-2">
+            <thead><tr>
+              <th>{{ __('Date') }}</th><th>{{ __('Action', 'assetsign') }}</th>
+              <th>{{ __('Adresse IP', 'assetsign') }}</th><th>{{ __('Par', 'assetsign') }}</th>
+            </tr></thead>
+            <tbody>
+              {% for line in external.journal %}
+                <tr>
+                  <td>{{ line.date|formatted_datetime }}</td><td>{{ line.label }}</td><td>{{ line.ip }}</td>
+                  <td>{{ line.user ?: __('Signataire', 'assetsign') }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </details>
+    {% endif %}
+  </div>
+</div>

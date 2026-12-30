@@ -140,6 +140,19 @@ function plugin_init_assetsign(): void {
         \Glpi\Http\Firewall::STRATEGY_AUTHENTICATED
     );
 
+    // --- Signature à distance sans compte GLPI (issue #553) ------------------------------
+    // Seule page du plugin ouverte sans connexion. Déclaration officielle de GLPI 11 et 12 :
+    // Firewall (aucun contrôle de connexion) et SessionManager (« stateless » : le cookie de session
+    // n'est ni lu ni envoyé, une session GLPI ouverte dans le même navigateur est donc ignorée).
+    // Une page sans session n'a pas le contrôle CSRF du cœur : front/externalsign.php a le sien.
+    // Contrôles : option de l'entité, jeton du lien, code (GlpiPlugin\Assetsign\Api\ExternalSignController).
+    \Glpi\Http\Firewall::addPluginStrategyForLegacyScripts(
+        'assetsign',
+        '#^/front/externalsign\.php$#',
+        \Glpi\Http\Firewall::STRATEGY_NO_CHECK
+    );
+    \Glpi\Http\SessionManager::registerPluginStatelessPath('assetsign', '#^/front/externalsign\.php$#');
+
     // --- Vidage automatique d'OPcache apres mise a jour --------------------------------
     // front/opcache_reset.php (appele automatiquement par plugin_assetsign_install(),
     // cf. hook.php) restreint lui-meme l'acces a 127.0.0.1/::1 : aucune session
@@ -173,6 +186,8 @@ function plugin_init_assetsign(): void {
     Plugin::registerClass(\GlpiPlugin\Assetsign\Arrival::class);
     // Issue #323 : retours a distance, porteurs de leurs propres notifications.
     Plugin::registerClass(\GlpiPlugin\Assetsign\ReturnShipment::class);
+    // Issue #553 : signature sans compte GLPI, porteuse de ses propres notifications.
+    Plugin::registerClass(\GlpiPlugin\Assetsign\ExternalSignature::class);
     // Issue #158 : campagnes d'attestation et attestations (porteuses de leurs notifications).
     Plugin::registerClass(\GlpiPlugin\Assetsign\Campaign::class);
     // Issue #374 : échéances publiées dans le planning de GLPI (filtre « Échéances »).
@@ -247,6 +262,7 @@ function plugin_init_assetsign(): void {
        \GlpiPlugin\Assetsign\Attestation::class,
        \GlpiPlugin\Assetsign\Charter::class,
        \GlpiPlugin\Assetsign\Departure::class,
+       \GlpiPlugin\Assetsign\ExternalSignature::class,
        \GlpiPlugin\Assetsign\ReturnShipment::class,
        \GlpiPlugin\Assetsign\StockThreshold::class,
    ] as $notifiedItemtype) {

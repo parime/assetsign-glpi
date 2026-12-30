@@ -1141,6 +1141,8 @@
             <label class="form-check-label" for="technician_signature_return">{{ __('Faire signer le technicien sur les fiches de restitution', 'assetsign') }}</label>
             <div class="form-text">{{ __('S\'applique aux fiches envoyées après l\'activation. Les fiches d\'un dossier de départ, signées depuis le dossier, ne sont pas concernées.', 'assetsign') }}</div>
           </div>
+
+          {% include '@assetsign/_external_signature_settings.html.twig' %}
         </div>
 
         {# ---------------------------------------------------------------- Score de santé #}

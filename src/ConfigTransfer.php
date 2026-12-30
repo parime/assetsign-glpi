@@ -87,6 +87,8 @@ final class ConfigTransfer
       'return_manager_id',
       // Issue #372 : approbation des sorties, inséparable de son approbateur propre à cette instance.
       'disposal_approval_types', 'disposal_approver_id', 'disposal_approver_group_id',
+      // Issue #553 : ouvre une page sans connexion : décidé sur chaque instance, jamais par un import.
+      'external_sign_types', 'external_sign_code_email', 'external_sign_validity_days',
    ];
 
    /** Secrets : jamais exportés, ignorés (et signalés) s'ils figurent dans un fichier importé. */

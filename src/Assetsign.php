@@ -422,6 +422,10 @@ class Assetsign extends Compat\Base\AssetsignBase
      */
    public function post_updateItem($history = true) {
        parent::post_updateItem($history);
+      // Issue #553 : un lien de signature sans compte ne survit pas a la signature, l'annulation, l'expiration ou la delegation.
+      if (array_intersect(['status', 'delegated_users_id', 'is_deleted'], $this->updates) !== []) {
+          ExternalSignature::onSheetUpdated($this);
+      }
       if (in_array('status', $this->updates, true) && (int) ($this->fields['transfer_peer_id'] ?? 0) > 0) {
          try {
              Transfer::onStatusChange($this);
@@ -504,6 +508,11 @@ class Assetsign extends Compat\Base\AssetsignBase
           \Log::history((int) $id, $type, ['0', '', $message], 0, \Log::HISTORY_LOG_SIMPLE_MESSAGE);
       }
        return true;
+   }
+
+    /** Message dans l'historique de la fiche. */
+   public function logMessage(string $message): void {
+       \Log::history($this->getID(), self::class, ['0', '', $message], 0, \Log::HISTORY_LOG_SIMPLE_MESSAGE);
    }
 
     /** Issue #572 : préparateur, affectation précédente et personne qui remet, figés dès la création. */
@@ -784,6 +793,8 @@ class Assetsign extends Compat\Base\AssetsignBase
                : null,
            // Issue #572 : préparateur, affectation précédente, remise en main propre.
            'parties'      => $this->isNewID($ID) ? null : HandoverParties::getDisplayData($this),
+           // Issue #553 : signature à distance sans compte GLPI.
+           'external_signature' => $this->isNewID($ID) ? null : ExternalSignature::getDisplayData($this),
            'csrf_token'   => \Session::getNewCSRFToken(),
        ]);
 

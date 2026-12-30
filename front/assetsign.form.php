@@ -88,7 +88,7 @@ if (!$assetsign->getFromDB($id) || !$assetsign->can($id, READ)) {
 // Issue #571 : actions aussi proposées sur chaque ligne de la liste. Une fiche d'une entité parente
 // peut être lisible sans être modifiable : le droit est vérifié sur CETTE fiche, pas seulement sur
 // le plugin.
-if (array_intersect_key($_POST, ['relance' => 1, 'copy_link' => 1, 'cancel_request' => 1, 'update_handed_over' => 1, 'save_return_check' => 1, 'save_accessory_return' => 1]) !== [] && !$assetsign->can($id, UPDATE)) {
+if (array_intersect_key($_POST, ['relance' => 1, 'copy_link' => 1, 'cancel_request' => 1, 'update_handed_over' => 1, 'save_return_check' => 1, 'save_accessory_return' => 1, 'external_send' => 1, 'external_code' => 1, 'external_revoke' => 1]) !== [] && !$assetsign->can($id, UPDATE)) {
     throw new \Glpi\Exception\Http\AccessDeniedHttpException();
 }
 
@@ -263,6 +263,20 @@ if (isset($_POST['cancel_request'])) {
        Session::addMessageAfterRedirect($e->getMessage(), false, ERROR);
    }
     Html::back();
+}
+
+// Issue #553 : signature à distance sans compte GLPI (droit de modification vérifié sur la fiche).
+if (array_intersect_key($_POST, ['external_send' => 1, 'external_code' => 1, 'external_revoke' => 1]) !== []) {
+    Session::checkRight(Assetsign::$rightname, UPDATE);
+   try {
+       $message = $controller->externalSignature($assetsign, $_POST);
+      if ($message !== '') {
+          Session::addMessageAfterRedirect(htmlescape($message));
+      }
+   } catch (\RuntimeException $e) {
+       Session::addMessageAfterRedirect(htmlescape($e->getMessage()), false, ERROR);
+   }
+    Html::redirect($assetsign->getLinkURL() . '#assetsign-external-signature');
 }
 
 if (isset($_POST['delegate_signature'])) {

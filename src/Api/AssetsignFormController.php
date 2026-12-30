@@ -18,6 +18,7 @@
 namespace GlpiPlugin\Assetsign\Api;
 
 use GlpiPlugin\Assetsign\Assetsign;
+use GlpiPlugin\Assetsign\ExternalSignature;
 use GlpiPlugin\Assetsign\ConditionPhoto;
 use GlpiPlugin\Assetsign\HandoverParties;
 use GlpiPlugin\Assetsign\PaperSignature;
@@ -203,6 +204,20 @@ final class AssetsignFormController
        );
 
        return __('Signature déléguée.', 'assetsign');
+   }
+
+   /** Issue #553 : lien envoyé, code à dicter ou lien révoqué. Message vide : le code s'affiche sur la fiche. */
+   public function externalSignature(Assetsign $assetsign, array $post): string {
+      if (isset($post['external_send'])) {
+          $link = ExternalSignature::send($assetsign, (string) ($post['external_email'] ?? ''));
+          return sprintf(__('Lien de signature envoyé à %s.', 'assetsign'), $link->fields['signer_email']);
+      }
+      if (isset($post['external_code'])) {
+          ExternalSignature::giveCode($assetsign);
+          return '';
+      }
+       ExternalSignature::revoke($assetsign);
+       return __('Le lien de signature ne fonctionne plus.', 'assetsign');
    }
 
    public function revokeDelegation(Assetsign $assetsign): string {
