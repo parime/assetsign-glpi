@@ -193,6 +193,7 @@ class AttributionListTest extends AssetsignTestCase
           $DB->insert('glpi_displaypreferences', $where + ['num' => $num, 'rank' => $rank, 'users_id' => $user, 'interface' => 'central']);
       }
        $add = new \ReflectionMethod(Assetsign::class, 'addActionsColumnToDisplayPreferences');
+       \Config::deleteConfigurationValues('plugin:assetsign', ['attributions_actions_column']);
        $add->invoke(null);
        $add->invoke(null);
 

@@ -155,6 +155,9 @@ class Assetsign extends Compat\Base\AssetsignBase
    /** Issue #571 : colonne « Actions » de la liste (copier un nouveau lien, relancer, annuler). */
    public const SEARCH_OPTION_ACTIONS = 17;
 
+   /** Issue #571 : réglage interne, colonne « Actions » déjà ajoutée aux listes existantes. */
+   public const ACTIONS_COLUMN_KEY = 'attributions_actions_column';
+
    /** Issue #571 : fiches comptées et filtrées sous « Attributions en attente de signature ». */
    public const STATUSES_LISTED_AS_PENDING = [self::STATUS_PENDING, ...self::STATUSES_AWAITING_SIGNATURE];
 
@@ -575,9 +578,9 @@ class Assetsign extends Compat\Base\AssetsignBase
            'entities_id'  => (int) ($values['entities_id'] ?? 0),
            'is_recursive' => (int) ($values['is_recursive'] ?? 0),
        ];
-      if (!$sheet->canUpdateItem()) {
+       if (!$sheet->canUpdateItem()) {
           return self::emptyCell();
-      }
+       }
        $departuresId = (int) ($values['plugin_assetsign_departures_id'] ?? 0);
        return TwigBlocks::fragment('components/sheet_row_actions.html.twig', [
            'url'           => self::getFormURLWithID((int) $values['id']),
@@ -5332,16 +5335,20 @@ class Assetsign extends Compat\Base\AssetsignBase
     /**
      * Issue #571 : les actions des fiches en attente ne sont plus dans un tableau à part mais dans la
      * liste. La colonne « Actions » (et le matériel, que ce tableau affichait) est donc ajoutée une
-     * fois aux colonnes déjà choisies, par défaut et par chaque utilisateur, sans rien retirer.
+     * fois aux colonnes déjà choisies, par défaut et par chaque utilisateur, sans rien retirer. Le
+     * passage est retenu : une colonne retirée ensuite n'est jamais remise.
      */
    private static function addActionsColumnToDisplayPreferences(): void {
        global $DB;
 
+       $done = \Config::getConfigurationValues(Compat\Http::CONFIG_CONTEXT, [self::ACTIONS_COLUMN_KEY]);
+      if (!empty($done[self::ACTIONS_COLUMN_KEY])) {
+          return;
+      }
+       \Config::setConfigurationValues(Compat\Http::CONFIG_CONTEXT, [self::ACTIONS_COLUMN_KEY => '1']);
+
        $views = [];
       foreach ($DB->request(['FROM' => 'glpi_displaypreferences', 'WHERE' => ['itemtype' => self::class]]) as $row) {
-         if ((int) $row['num'] === self::SEARCH_OPTION_ACTIONS) {
-             return;
-         }
           $key = $row['users_id'] . '|' . $row['interface'];
           $views[$key]['nums'][] = (int) $row['num'];
           $views[$key]['rank'] = max($views[$key]['rank'] ?? 0, (int) $row['rank']);
