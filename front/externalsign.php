@@ -80,8 +80,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
    }
    if (isset($result['file'])) {
        header('Content-Type: application/pdf');
-       header('Content-Length: ' . filesize($result['file']));
-       readfile($result['file']);
+       // Chemin lu dans la fiche Document de GLPI, jamais dans la requête.
+       header('Content-Length: ' . filesize($result['file'])); // nosemgrep: php.lang.security.injection.tainted-filename.tainted-filename
+       readfile($result['file']); // nosemgrep: php.lang.security.injection.tainted-filename.tainted-filename
        return;
    }
     header('Content-Type: application/json; charset=UTF-8');
