@@ -37,7 +37,8 @@ final class SealFixtures
       $config = tempnam(sys_get_temp_dir(), 'seal');
       file_put_contents($config, "[req]\ndistinguished_name = dn\n[dn]\n[ext]\nbasicConstraints = CA:FALSE\n" . ($options['extensions'] ?? '') . "\n");
       $arguments = ['config' => $config, 'digest_alg' => 'sha256', 'x509_extensions' => 'ext'];
-      $key = openssl_pkey_new(($options['key'] ?? ['private_key_type' => OPENSSL_KEYTYPE_RSA, 'private_key_bits' => 2048]) + ['config' => $config]);
+      // PHP 8.2 et 8.3 demandent une taille de clé même pour une courbe elliptique, puis l'ignorent.
+      $key = openssl_pkey_new(($options['key'] ?? ['private_key_type' => OPENSSL_KEYTYPE_RSA, 'private_key_bits' => 2048]) + ['config' => $config, 'private_key_bits' => 2048]);
       $request = openssl_csr_new(['commonName' => $options['cn'] ?? 'Organisation Exemple'], $key, $arguments);
       $x509 = openssl_csr_sign($request, null, $key, $options['days'] ?? 365, $arguments, random_int(1, 1000000));
       $pem = '';
