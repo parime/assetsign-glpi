@@ -1,0 +1,22 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #605 : taux de conformité globale d'une charte, avec le lien vers la liste des personnes quand le
+   profil peut la lire. Paramètres : compliance (CharterCompliance::summary()), with_label. #}
+{% set rate_class = compliance.total == 0 ? 'bg-secondary-subtle text-secondary-emphasis' : (compliance.signed == compliance.total ? 'bg-success-subtle text-success-emphasis' : 'bg-warning-subtle text-warning-emphasis') %}
+{% set rate_text = compliance.total == 0 ? __('Personne dans le périmètre', 'assetsign') : __('%1$d sur %2$d en règle', 'assetsign')|format(compliance.signed, compliance.total) %}
+{% if with_label|default(false) %}<strong>{{ __('Conformité globale', 'assetsign') }} :</strong>{% endif %}
+{% if compliance.url %}<a href="{{ compliance.url }}" class="text-decoration-underline" title="{{ __('Voir les personnes', 'assetsign') }}">{{ rate_text }}</a>{% else %}{{ rate_text }}{% endif %}
+{% if compliance.total > 0 %}<span class="badge {{ rate_class }}">{{ compliance.rate }} %</span>{% endif %}
+{% if compliance.is_partial %}<div class="text-muted small"><i class="ti ti-eye me-1"></i>{{ __('Dans les entités que vous voyez', 'assetsign') }}</div>{% endif %}

@@ -22,6 +22,8 @@
       {% if can_create %}<a href="{{ form_url }}?entities_id={{ entity_id }}" class="btn btn-primary"><i class="ti ti-plus me-1"></i>{{ __('Ajouter une charte', 'assetsign') }}</a>{% endif %}
     </div>
   </div>
+  {# Issue #605 : colonne présente dès qu'une charte a un périmètre. #}
+  {% set has_compliance = charters|filter(c => c.compliance|default(null))|length > 0 %}
   {% if charters is empty %}
     <div class="empty py-4"><p class="empty-title">{{ __('Aucune charte pour cette entité', 'assetsign') }}</p></div>
   {% else %}
@@ -35,6 +37,7 @@
             <th>{{ __('Responsable de la charte', 'assetsign') }}</th>
             <th>{{ __('Prochaine révision', 'assetsign') }}</th>
             <th>{{ __('Signataires de la révision', 'assetsign') }}</th>
+            {% if has_compliance %}<th>{{ __('Conformité globale', 'assetsign') }}</th>{% endif %}
             <th>{{ __('Statut') }}</th>
           </tr>
         </thead>
@@ -47,6 +50,7 @@
               <td>{% if c.review.manager %}{{ c.review.manager }}{% if c.review.manager_state == 'no_access' %}<div><span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-user-off me-1"></i>{{ __('À remplacer', 'assetsign') }}</span></div>{% endif %}{% else %}<span class="text-muted">{{ __('Aucun', 'assetsign') }}</span>{% endif %}</td>
               <td>{% if c.review.date %}{{ c.review.date|formatted_date }}{% if c.is_active %}<div>{{ include('@assetsign/_charter_review_badge.html.twig', {'review': c.review}, with_context = false) }}</div>{% endif %}{% else %}<span class="text-muted">{{ __('Aucune', 'assetsign') }}</span>{% endif %}</td>
               <td>{{ c.signers }}</td>
+              {% if has_compliance %}<td>{% if c.compliance %}{{ include('@assetsign/_charter_compliance_rate.html.twig', {compliance: c.compliance}, with_context = false) }}{% else %}<span class="text-muted">{{ __('Périmètre non défini', 'assetsign') }}</span>{% endif %}</td>{% endif %}
               <td>{% if c.is_active %}<span class="badge bg-success-subtle text-success-emphasis">{{ __('Active', 'assetsign') }}</span>{% else %}<span class="badge bg-secondary-subtle text-secondary-emphasis">{{ __('Inactive', 'assetsign') }}</span>{% endif %}</td>
             </tr>
           {% endfor %}
