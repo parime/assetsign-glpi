@@ -237,20 +237,28 @@ final class PhysicalInventoryTest extends AssetsignTestCase
        $this->assertSame(6, substr_count($html, 'data-filter="'));
    }
 
+    /**
+     * Lieu cree par GLPI (arborescence reelle). Ne pas melanger avec createTestLocation() dans un
+     * meme test : ses identifiants fixes entreraient en collision avec l'auto-increment.
+     */
+   private function treeLocation(string $name, int $parentId = 0): int {
+       return (int) (new \Location())->add(['name' => $name, 'locations_id' => $parentId, 'entities_id' => 0, 'is_recursive' => 1]);
+   }
+
     /** @return array{int, int, int, int} entite, etage, salle 1, salle 2 (sous-lieux de l'etage) */
    private function floor(string $name): array {
        $entityId = $this->createTestEntity(0, 'PHPUnit ' . $name);
-       $floor = $this->createTestLocation('PHPUnit etage ' . $name);
+       $floor = $this->treeLocation('PHPUnit etage ' . $name);
        $rooms = [];
       foreach (['1', '2'] as $number) {
-          $rooms[] = (int) (new \Location())->add(['name' => 'PHPUnit salle ' . $number, 'locations_id' => $floor, 'entities_id' => 0, 'is_recursive' => 1]);
+          $rooms[] = $this->treeLocation('PHPUnit salle ' . $number, $floor);
       }
        return [$entityId, $floor, $rooms[0], $rooms[1]];
    }
 
    public function testScanLocationIsLimitedToTheCampaign(): void {
        [$entityId, $floor, $room1, $room2] = $this->floor('lieux');
-       $outside = $this->createTestLocation('PHPUnit hors campagne');
+       $outside = $this->treeLocation('PHPUnit hors campagne');
        $campaign = $this->campaign($entityId, $floor);
 
        // Sans les sous-lieux : seul le lieu de la campagne est propose et accepte.
