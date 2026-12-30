@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Chartes informatiques : responsable, prochaine révision et réglages propres** (#590). Chaque charte
+  peut avoir un responsable et une date de prochaine révision : il reçoit un e-mail 30 jours avant,
+  puis un autre si la date est dépassée, une seule fois à chaque étape. Le texte n'est jamais modifié
+  automatiquement. Chaque charte peut aussi avoir sa période de signature, son délai pour signer et sa
+  nouvelle signature automatique ; sans choix, elle suit le réglage général, comme avant. Les chartes
+  se gèrent maintenant dans Parc > AssetSign > Attributions > Chartes, et la configuration garde le
+  réglage général et un lien. Un nouveau droit « Chartes informatiques et conditions particulières »
+  s'ajoute à l'onglet AssetSign des profils : à la mise à niveau, seuls les profils qui pouvaient
+  modifier la configuration du plugin le reçoivent.
+
 ## [2.46.0] - 2026-12-30
 
 ### Added

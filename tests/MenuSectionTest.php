@@ -21,6 +21,7 @@ use Glpi\Plugin\Hooks;
 use GlpiPlugin\Assetsign\Accessory;
 use GlpiPlugin\Assetsign\Assetsign;
 use GlpiPlugin\Assetsign\Campaign;
+use GlpiPlugin\Assetsign\Charter;
 use GlpiPlugin\Assetsign\ChecklistItem;
 use GlpiPlugin\Assetsign\Config;
 use GlpiPlugin\Assetsign\CsrDashboard;
@@ -54,7 +55,7 @@ final class MenuSectionTest extends AssetsignTestCase
 
    protected function setUp(): void {
        parent::setUp();
-      foreach ([Profile::RIGHT_ASSETSIGN, Profile::RIGHT_MAINTENANCE, Profile::RIGHT_CUSTODY] as $right) {
+      foreach ([Profile::RIGHT_ASSETSIGN, Profile::RIGHT_MAINTENANCE, Profile::RIGHT_CUSTODY, Profile::RIGHT_CHARTER] as $right) {
           $this->savedRights[$right] = $_SESSION['glpiactiveprofile'][$right] ?? 0;
       }
    }
@@ -66,11 +67,13 @@ final class MenuSectionTest extends AssetsignTestCase
        parent::tearDown();
    }
 
-   private function setRights(int $assetsign, int $maintenance, int $custody = 0): void {
+   private function setRights(int $assetsign, int $maintenance, int $custody = 0, int $charter = 0): void {
        $_SESSION['glpiactiveprofile'][Profile::RIGHT_ASSETSIGN]   = $assetsign;
        $_SESSION['glpiactiveprofile'][Profile::RIGHT_MAINTENANCE] = $maintenance;
        // Issue #326 : chaîne de possession, droit dédié.
        $_SESSION['glpiactiveprofile'][Profile::RIGHT_CUSTODY]     = $custody;
+       // Issue #590 : chartes, droit dédié.
+       $_SESSION['glpiactiveprofile'][Profile::RIGHT_CHARTER]     = $charter;
    }
 
    public function testTheAssetsMenuHasASingleEntry(): void {
@@ -91,7 +94,7 @@ final class MenuSectionTest extends AssetsignTestCase
    }
 
    public function testAllSubPagesAreOptionsOfTheEntry(): void {
-       $this->setRights(ALLSTANDARDRIGHT, ALLSTANDARDRIGHT, ALLSTANDARDRIGHT);
+       $this->setRights(ALLSTANDARDRIGHT, ALLSTANDARDRIGHT, ALLSTANDARDRIGHT, ALLSTANDARDRIGHT);
 
        $menu = Menu::getMenuContent();
        $this->assertIsArray($menu);
@@ -99,7 +102,7 @@ final class MenuSectionTest extends AssetsignTestCase
        $this->assertSame('/plugins/assetsign/front/assetsign.php', $menu['page']);
        $this->assertSame(
            [
-               Assetsign::class, Movement::class, Departure::class, Recovery::class, Campaign::class, ProofExport::class,
+               Assetsign::class, Movement::class, Departure::class, Recovery::class, Campaign::class, Charter::class, ProofExport::class,
                WipeAttestation::class, CustodyCase::class, Maintenance::class, CsrDashboard::class, StockOverview::class, Renewal::class, IntegrityCheck::class, PhysicalInventory::class,
                Deadline::class,
            ],
@@ -117,6 +120,16 @@ final class MenuSectionTest extends AssetsignTestCase
        $this->assertSame([Maintenance::class], array_keys($menu['options']));
        // L'entrée mène à la seule page autorisée.
        $this->assertSame('/plugins/assetsign/front/maintenance.php', $menu['page']);
+   }
+
+   /** Issue #590 : un responsable de chartes n'a besoin d'aucun autre droit du plugin. */
+   public function testCharterOnlyProfileSeesOnlyTheCharters(): void {
+       $this->setRights(0, 0, 0, READ);
+
+       $menu = Menu::getMenuContent();
+       $this->assertIsArray($menu);
+       $this->assertSame([Charter::class], array_keys($menu['options']));
+       $this->assertSame('/plugins/assetsign/front/charter.php', $menu['page']);
    }
 
    public function testNoEntryWithoutAnyRight(): void {

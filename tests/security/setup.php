@@ -118,7 +118,7 @@ if (($argv[1] ?? '') === 'xss') {
     $DB->update('glpi_computers', ['name' => $canary, 'serial' => $canary, 'otherserial' => $canary], ['users_id' => $ids['equipier_A']]);
     $set('campaigns', ['name' => $canary, 'users_id_manager' => $ids['partant_A']], ['id' => $ids['campaign_A']]);
     // Issue #517 : nom, revision et texte d'une charte.
-    $set('charters', ['name' => $canary, 'revision' => $canary, 'content' => $canary], ['id' => $ids['charter_A']]);
+    $set('charters', ['name' => $canary, 'revision' => $canary, 'content' => $canary, 'users_id_manager' => $ids['equipier_A'], 'next_review_date' => date('Y-m-d')], ['id' => $ids['charter_A']]);
     // Issue #558 : conditions particulieres, et leur texte fige sur la fiche de A.
     $set('charters', ['name' => $canary, 'revision' => $canary, 'content' => $canary], ['id' => $ids['terms_A']]);
     $DB->delete('glpi_plugin_assetsign_sheetterms', ['plugin_assetsign_assetsigns_id' => $ids['assetsign_A']]);
@@ -301,6 +301,7 @@ ProfileRight::updateProfileRights($profileId, [
     'plugin_assetsign_intervention' => ALLSTANDARDRIGHT,
     'plugin_assetsign_template'    => ALLSTANDARDRIGHT,
     'plugin_assetsign_config'      => ALLSTANDARDRIGHT,
+    'plugin_assetsign_charter'     => ALLSTANDARDRIGHT,
     'dropdown'                     => ALLSTANDARDRIGHT,
     'computer'                     => ALLSTANDARDRIGHT,
     'ticket'                       => ALLSTANDARDRIGHT,
@@ -318,6 +319,24 @@ $DB->insert('glpi_profiles_users', [
     'is_recursive' => 0, 'is_dynamic' => 0, 'is_default_profile' => 1,
 ]);
 $DB->update('glpi_users', ['profiles_id' => $profileId, 'entities_id' => $a], ['id' => $technician]);
+
+// Issue #590 : compte qui a tous les droits du plugin sauf celui des chartes (access-matrix.sh).
+$noCharter = new Profile();
+if (!$noCharter->getFromDBByCrit(['name' => 'Securite - sans chartes'])) {
+    $noCharter->add(['name' => 'Securite - sans chartes', 'interface' => 'central']);
+}
+ProfileRight::updateProfileRights((int) $noCharter->getID(), [
+    'plugin_assetsign_assetsign' => ALLSTANDARDRIGHT,
+    'plugin_assetsign_config'    => ALLSTANDARDRIGHT,
+    'plugin_assetsign_charter'   => 0,
+]);
+$withoutCharter = $userId('securite-sans-charte', $a);
+$DB->delete('glpi_profiles_users', ['users_id' => $withoutCharter]);
+$DB->insert('glpi_profiles_users', [
+    'users_id' => $withoutCharter, 'profiles_id' => (int) $noCharter->getID(), 'entities_id' => $a,
+    'is_recursive' => 0, 'is_dynamic' => 0, 'is_default_profile' => 1,
+]);
+$DB->update('glpi_users', ['profiles_id' => (int) $noCharter->getID(), 'entities_id' => $a], ['id' => $withoutCharter]);
 
 $ids = ['a' => $a, 'b' => $b, 'technician' => $technician];
 foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {

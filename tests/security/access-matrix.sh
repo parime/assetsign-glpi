@@ -434,5 +434,35 @@ if [ "$ROLE" = limited ]; then
   expect "front/departure.php : liste des départs"              403   "$(code "$P/departure.php")"
 fi
 
+# Issue #590 : page « Chartes » et droit propre aux chartes. Le technicien (droit complet, entité A) ne
+# voit et ne modifie que ses chartes ; un compte qui règle le plugin sans ce droit n'ouvre et ne
+# modifie aucune charte, même par une requête directe.
+if [ "$ROLE" = admin ]; then
+  charters=$(page "$P/charter.php")
+  expect "front/charter.php : la liste s'affiche"               200   "$(code "$P/charter.php")"
+  shows  "front/charter.php : charte de B"                      "charter.form.php?id=$(id charter_B)\"" oui "$charters"
+else
+  for login in "$LOGIN" securite-sans-charte; do
+    rm -f "$JAR"
+    token=$(curl -s -c "$JAR" -b "$JAR" "$BASE/" | grep -o 'name="_glpi_csrf_token" value="[^"]*"' | sed 's/.*value="//;s/"//')
+    curl -s -o /dev/null -c "$JAR" -b "$JAR" --data-urlencode "login_name=$login" --data-urlencode "login_password=$PASSWORD" \
+      --data-urlencode "_glpi_csrf_token=$token" -d noAUTO=1 "$BASE/front/login.php"
+    csrf() { curl -s -c "$JAR" -b "$JAR" "$BASE/front/preference.php" | grep -o 'glpi:csrf_token" content="[^"]*"' | sed 's/.*content="//;s/"//'; }
+    if [ "$login" = securite-sans-charte ]; then ALLOWED=403; else ALLOWED=200; fi
+    charters=$(page "$P/charter.php")
+    expect "front/charter.php ($login) : la liste"              $ALLOWED "$(code "$P/charter.php")"
+    shows  "front/charter.php ($login) : charte de B"           "charter.form.php?id=$(id charter_B)\"" non "$charters"
+    if [ "$login" = "$LOGIN" ]; then shows "front/charter.php ($login) : charte de A" "charter.form.php?id=$(id charter_A)\"" oui "$charters"; fi
+    expect "front/charter.form.php ($login) : charte de A"      $ALLOWED "$(code "$P/charter.form.php?id=$(id charter_A)")"
+    expect "front/charter.form.php ($login) : responsable et date de la charte de B" 403 "$(post charter.form.php "update=1&id=$(id charter_B)&users_id_manager=$(id technician)&next_review_date=2030-01-01")"
+  done
+  shows  "front/charter.php : sans le droit, aucune charte de A" "charter.form.php?id=$(id charter_A)\"" non "$charters"
+  expect "front/charter.form.php : ajouter sans le droit"       403   "$(post charter.form.php "add=1&entities_id=$(id a)&name=securite&content_source=0&content=securite")"
+  expect "front/charter.form.php : modifier sans le droit"      403   "$(post charter.form.php "update=1&id=$(id charter_A)&name=securite")"
+  expect "front/charter.form.php : supprimer sans le droit"     403   "$(post charter.form.php "purge=1&id=$(id charter_A)")"
+  expect "front/charter.form.php : conditions sans le droit"    403   "$(code "$P/charter.form.php?id=$(id terms_A)")"
+  expect "front/config.php : réglages généraux sans ce droit"   200   "$(code "$P/config.php?entities_id=$(id a)")"
+fi
+
 rm -f "$JAR"
 exit $FAIL

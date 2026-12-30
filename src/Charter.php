@@ -771,9 +771,9 @@ class Charter extends Compat\Base\CharterBase
              PRIMARY KEY (`id`),
              KEY `entities_id` (`entities_id`),
              KEY `is_active` (`is_active`),
-             KEY `target_itemtype` (`target_itemtype`),
              KEY `knowbaseitems_id` (`knowbaseitems_id`),
              KEY `documents_id` (`documents_id`),
+             KEY `target_itemtype` (`target_itemtype`),
              KEY `users_id_manager` (`users_id_manager`)
          ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;");
 
