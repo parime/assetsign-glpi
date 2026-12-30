@@ -31,6 +31,10 @@ final class CampaignLogic
    public const TYPE_HOLDING = 0;
    /** Signature de la charte informatique (issue #204). */
    public const TYPE_CHARTER = 1;
+   /** Nouvelle version de conditions particulières (issue #558) : même parcours qu'une charte. */
+   public const TYPE_TERMS = 2;
+   /** Campagnes où l'on signe un texte figé. */
+   public const TEXT_TYPES = [self::TYPE_CHARTER, self::TYPE_TERMS];
 
    public const ATTESTATION_PENDING     = 0;
    public const ATTESTATION_CONFIRMED   = 1;

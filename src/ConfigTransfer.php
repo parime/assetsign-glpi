@@ -58,6 +58,8 @@ final class ConfigTransfer
    private const TOP_KEYS = [
       'format_version', 'plugin', 'plugin_version', 'exported_at', 'entity_name',
       'config', 'templates', 'logo', 'excluded',
+      // Issue #558 : présente seulement si l'entité a des conditions particulières.
+      'specific_terms',
    ];
 
    private const TEMPLATE_KEYS = [
@@ -265,6 +267,8 @@ final class ConfigTransfer
          $config[$key] = self::exportValue($spec[0], $fields[$key] ?? null, $states, $containers);
       }
 
+      $specificTerms = $withTemplates ? SpecificTermsTransfer::export($entities_id) : [];
+
       return [
          'format_version' => self::FORMAT_VERSION,
          'plugin'         => 'assetsign',
@@ -275,7 +279,7 @@ final class ConfigTransfer
          'templates'      => $withTemplates ? self::exportTemplates($entities_id) : [],
          'logo'           => $withLogo ? self::exportLogo((int) ($fields['logo_documents_id'] ?? 0)) : null,
          'excluded'       => self::SECRET_FIELDS,
-      ];
+      ] + ($specificTerms !== [] ? ['specific_terms' => $specificTerms] : []);
    }
 
    /**
@@ -386,7 +390,7 @@ final class ConfigTransfer
     * Valide un fichier d'échange et le ramène à une forme normalisée (références par nom). Ne lit
     * pas la base : la résolution des noms, propre à l'entité cible, est faite par plan().
     *
-    * @return array{config: array<string, mixed>, templates: list<array<string, mixed>>, logo: ?array{mime_type: string, data: string}, ignored: list<string>, plugin_version: string, entity_name: string}
+    * @return array{config: array<string, mixed>, templates: list<array<string, mixed>>, logo: ?array{mime_type: string, data: string}, specific_terms: list<array<string, mixed>>, ignored: list<string>, plugin_version: string, entity_name: string}
     */
    public static function parse(string $json): array {
       if (strlen($json) > self::MAX_FILE_BYTES) {
@@ -444,10 +448,16 @@ final class ConfigTransfer
          throw self::invalid('reference_format');
       }
 
+      $specificTerms = SpecificTermsTransfer::validate($data['specific_terms'] ?? []);
+      if ($specificTerms === null) {
+         throw self::invalid('specific_terms');
+      }
+
       return [
          'config'         => $normalized,
          'templates'      => self::validateTemplates($data['templates'] ?? []),
          'logo'           => self::validateLogo($data['logo'] ?? null),
+         'specific_terms' => $specificTerms,
          'ignored'        => $ignored,
          'plugin_version' => (string) ($data['plugin_version'] ?? ''),
          'entity_name'    => (string) ($data['entity_name'] ?? ''),
@@ -655,7 +665,7 @@ final class ConfigTransfer
     *
     * @param array<string, mixed> $payload résultat de parse()
     * @param array{logo: bool, templates: bool} $options
-    * @return array{changes: list<array{key: string, current: string, new: string}>, input: array<string, mixed>, templates: list<array<string, mixed>>, logo: string, report: list<string>, own_row: bool}
+    * @return array{changes: list<array{key: string, current: string, new: string}>, input: array<string, mixed>, templates: list<array<string, mixed>>, specific_terms: list<array{label: string, action: string, id: int, changed: list<string>, input: array<string, mixed>}>, logo: string, report: list<string>, own_row: bool}
     */
    public static function plan(array $payload, int $entities_id, array $options): array {
       $report = [];
@@ -732,10 +742,15 @@ final class ConfigTransfer
          }
       }
 
+      $specificTerms = $options['templates']
+         ? SpecificTermsTransfer::plan($payload['specific_terms'] ?? [], $entities_id, $report)
+         : [];
+
       return [
          'changes'   => $changes,
          'input'     => $input,
          'templates' => $templates,
+         'specific_terms' => $specificTerms,
          'logo'      => $logo,
          'report'    => $report,
          'own_row'   => $ownRow,
@@ -858,6 +873,8 @@ final class ConfigTransfer
             }
          }
       }
+
+      array_push($log, ...SpecificTermsTransfer::apply($plan['specific_terms']));
 
       if ($log !== []) {
          $summary = sprintf(

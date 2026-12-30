@@ -594,6 +594,9 @@
 
         <div class="tab-pane fade" id="tab-handover" role="tabpanel">
           {{ _self.template_editor(0, templates[0], entity_id) }}
+          {{ include('@assetsign/_specific_terms_settings.html.twig', {
+            'terms': specific_terms, 'can_edit': can_edit_charters, 'form_url': charter_form_url, 'entity_id': entity_id,
+          }, with_context = false) }}
           <h4>{{ __('Déclenchement par affectation d\'utilisateur', 'assetsign') }}</h4>
           <p class="text-muted">{{ __('Basé sur le champ "Utilisateur" du matériel : fonctionne dans la plupart des GLPI.', 'assetsign') }}</p>
           <div class="mb-3 form-check">

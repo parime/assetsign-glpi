@@ -45,6 +45,7 @@ foreach (Campaign::findVisible($filters) as $campaign) {
         'name'          => (string) $row['name'],
         'is_open'       => $campaign->isOpen(),
         'is_charter'    => $campaign->isCharter(),
+        'is_terms'      => $campaign->isTerms(),
         'is_on_demand'  => $campaign->isOnDemand(),
         'date_deadline' => $row['date_deadline'],
         'date_creation' => $row['date_creation'],
@@ -61,7 +62,8 @@ $followed = array_values(array_filter(
     Charter::forEntity($activeEntity),
     static fn (Charter $charter): bool => $charter->isConfigured($activeEntity)
 ));
-foreach ($followed !== [] ? $followed : [null] as $charter) {
+// Issue #558 : nouvelle version de conditions particulières, proposée mais jamais envoyée d'office.
+foreach ([...($followed !== [] ? $followed : [null]), ...Charter::termsForEntity($activeEntity)] as $charter) {
     $outdated = Campaign::isCurrentCharterUndistributed($activeEntity, $charter) ? count(Campaign::outdatedSignerIds($activeEntity, $charter)) : 0;
    if ($outdated > 0) {
        $outdatedCharters[] = [
@@ -69,6 +71,7 @@ foreach ($followed !== [] ? $followed : [null] as $charter) {
            'name'     => $charter !== null ? (string) $charter->fields['name'] : Charter::getTypeName(1),
            'revision' => (string) ($charter?->fields['revision'] ?? ''),
            'signers'  => $outdated,
+           'is_terms' => $charter?->isSpecificTerms() ?? false,
        ];
    }
 }
@@ -81,6 +84,7 @@ TemplateRenderer::getInstance()->display('@assetsign/campaign_list.html.twig', [
     'list_url'       => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/campaign.php',
     'outdated_charters' => $outdatedCharters,
     'versions_url'     => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/charterversions.php',
+    'terms_versions_id' => Charter::listForConfig($activeEntity, true)[0]['id'] ?? 0,
     'active_entity'    => $activeEntity,
     'form_url'   => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/campaign.form.php',
     'can_create' => Session::haveRight(Profile::RIGHT_ASSETSIGN, UPDATE),

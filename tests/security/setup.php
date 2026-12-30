@@ -119,6 +119,13 @@ if (($argv[1] ?? '') === 'xss') {
     $set('campaigns', ['name' => $canary, 'users_id_manager' => $ids['partant_A']], ['id' => $ids['campaign_A']]);
     // Issue #517 : nom, revision et texte d'une charte.
     $set('charters', ['name' => $canary, 'revision' => $canary, 'content' => $canary], ['id' => $ids['charter_A']]);
+    // Issue #558 : conditions particulieres, et leur texte fige sur la fiche de A.
+    $set('charters', ['name' => $canary, 'revision' => $canary, 'content' => $canary], ['id' => $ids['terms_A']]);
+    $DB->delete('glpi_plugin_assetsign_sheetterms', ['plugin_assetsign_assetsigns_id' => $ids['assetsign_A']]);
+    $DB->insert('glpi_plugin_assetsign_sheetterms', [
+        'plugin_assetsign_assetsigns_id' => $ids['assetsign_A'], 'plugin_assetsign_charters_id' => $ids['terms_A'],
+        'name' => $canary, 'revision' => $canary, 'revision_date' => date('Y-m-d'), 'content' => '<p>Conditions figees</p>' . $canary,
+    ]);
     // Issue #368 : campagne d'inventaire physique (nom, commentaire, code scanne inconnu).
     $set('physicalinventories', ['name' => $canary, 'comment' => $canary], ['id' => $ids['physicalinventory_A']]);
     $DB->insert('glpi_plugin_assetsign_physicalinventoryscans', [
@@ -380,6 +387,12 @@ foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
     $ids['charter_' . $suffix] = $insert('glpi_plugin_assetsign_charters', [
         'entities_id' => $entity, 'is_recursive' => 0, 'is_active' => 1, 'name' => 'Charte securite ' . $suffix,
         'content' => '<p>Charte securite ' . $suffix . '</p>', 'revision' => '1', 'revision_date' => date('Y-m-d'),
+    ]);
+    // Issue #558 : conditions particulieres des ordinateurs, propres a l'entite.
+    $ids['terms_' . $suffix] = $insert('glpi_plugin_assetsign_charters', [
+        'entities_id' => $entity, 'is_recursive' => 0, 'is_active' => 1, 'name' => 'Conditions securite ' . $suffix,
+        'target_itemtype' => 'Computer', 'target_types_id' => 0,
+        'content' => '<p>Conditions securite ' . $suffix . '</p>', 'revision' => '1', 'revision_date' => date('Y-m-d'),
     ]);
     // Issue #368 : campagne d'inventaire physique (lieu de l'entite), PC de l'entite scanne.
     $location = new Location();

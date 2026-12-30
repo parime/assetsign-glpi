@@ -49,6 +49,9 @@ class NotificationTargetAttestation extends NotificationTarget
            // Issue #204
            'charter_invitation'      => __('Charte informatique à signer', 'assetsign'),
            'charter_reminder'        => __('Charte informatique : relance', 'assetsign'),
+           // Issue #558
+           'terms_invitation'        => __('Conditions particulières à signer', 'assetsign'),
+           'terms_reminder'          => __('Conditions particulières : relance', 'assetsign'),
        ];
    }
 
@@ -166,6 +169,17 @@ class NotificationTargetAttestation extends NotificationTarget
                'name'    => 'Charte informatique : relance',
                'targets' => [self::TARGET_HOLDER],
                'texts'   => NotificationTexts::load('attestation', 'charter_reminder'),
+           ],
+           // Issue #558 : nouvelle version des conditions particulières d'un matériel.
+           'terms_invitation' => [
+               'name'    => 'Conditions particulières à signer',
+               'targets' => [self::TARGET_HOLDER],
+               'texts'   => NotificationTexts::load('attestation', 'terms_invitation'),
+           ],
+           'terms_reminder' => [
+               'name'    => 'Conditions particulières : relance',
+               'targets' => [self::TARGET_HOLDER],
+               'texts'   => NotificationTexts::load('attestation', 'terms_reminder'),
            ],
        ];
    }

@@ -502,6 +502,8 @@ function plugin_assetsign_install(): bool {
     Charter::install($migration);
     Attestation::install($migration);
     AssetsignAccessory::install($migration);
+    // Issue #558 : conditions particulières figées sur les fiches (clé étrangère vers les fiches).
+    \GlpiPlugin\Assetsign\SpecificTerms::install($migration);
     // Issue #166 : objets du parc GLPI remis avec le materiel (n° de serie, modele...).
     AssetsignItem::install($migration);
     VenteDetails::install($migration);

@@ -164,6 +164,8 @@ try {
         'user'       => $data['user'],
         'item'       => $data['item'],
         'is_intervention' => $isIntervention,
+        // Issue #558 : même texte figé que le PDF affiché sur la page.
+        'specific_terms' => \GlpiPlugin\Assetsign\SpecificTerms::forSheet($assetsign),
         'expiry'     => $data['expiry'],
         'can_edit_damage_markers' => $assetsign->isStillEditable(),
         'damage_annotation_enabled' => $damageEnabled,

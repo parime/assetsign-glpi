@@ -1,0 +1,46 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #558 : exemples de conditions particulières rédigés pour le plugin, à adapter et à faire
+   valider par l'organisation. Paramètre : example (cf. SpecificTerms::getExamples()). #}
+{% set lines = {
+  'vehicle': [
+    __('Le véhicule est conduit uniquement par la personne désignée sur cette fiche, titulaire d\'un permis valide. Toute suspension du permis est signalée sans délai.', 'assetsign'),
+    __('La carte carburant sert uniquement à ce véhicule. Son code n\'est ni communiqué ni conservé avec elle.', 'assetsign'),
+    __('Tout accident, vol ou dommage est déclaré au service responsable le jour même, avec les documents utiles.', 'assetsign'),
+  ],
+  'phone': [
+    __('L\'usage personnel reste occasionnel et ne dépasse pas le forfait prévu.', 'assetsign'),
+    __('Le téléphone est verrouillé par un code et ses mises à jour sont installées.', 'assetsign'),
+    __('La perte ou le vol est signalé sans délai au service informatique, pour bloquer la ligne et l\'appareil.', 'assetsign'),
+  ],
+  'remote': [
+    __('L\'ordinateur est transporté dans un sac adapté et n\'est jamais laissé visible dans un véhicule.', 'assetsign'),
+    __('À domicile, il est utilisé par la seule personne désignée et verrouillé en son absence.', 'assetsign'),
+    __('La personne vérifie que son logement est assuré et signale tout dommage au service informatique.', 'assetsign'),
+  ],
+  'badge': [
+    __('Le badge est personnel : il n\'est ni prêté ni copié.', 'assetsign'),
+    __('La perte ou le vol est signalé sans délai, pour désactiver le badge.', 'assetsign'),
+    __('Le badge est rendu au plus tard le dernier jour de présence.', 'assetsign'),
+  ],
+  'expensive': [
+    __('Le matériel est rangé dans un lieu fermé à clé quand il n\'est pas utilisé.', 'assetsign'),
+    __('Il n\'est ni prêté ni sorti des locaux sans accord écrit du service responsable.', 'assetsign'),
+    __('Une caution éventuelle, son montant et ses conditions de restitution sont à préciser ici : [à compléter].', 'assetsign'),
+  ],
+}[example]|default([]) %}
+<ul>
+  {% for line in lines %}<li>{{ line }}</li>{% endfor %}
+</ul>

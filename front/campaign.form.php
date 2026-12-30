@@ -63,7 +63,9 @@ if (isset($_POST['launch_resign'])) {
       Html::back();
    }
    Session::addMessageAfterRedirect(sprintf(
-      __('Campagne lancée : %d personne(s) invitée(s) à signer la charte informatique.', 'assetsign'),
+      $campaign->isTerms()
+         ? __('Campagne lancée : %d personne(s) invitée(s) à signer les nouvelles conditions particulières.', 'assetsign')
+         : __('Campagne lancée : %d personne(s) invitée(s) à signer la charte informatique.', 'assetsign'),
       $campaign->getStats()['total']
    ));
    Html::redirect($selfUrl . '?id=' . $campaign->getID());

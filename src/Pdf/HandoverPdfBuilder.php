@@ -32,6 +32,7 @@ use GlpiPlugin\Assetsign\HandoverParties;
 use GlpiPlugin\Assetsign\InterventionReport;
 use GlpiPlugin\Assetsign\PaperSignature;
 use GlpiPlugin\Assetsign\QrCode;
+use GlpiPlugin\Assetsign\SpecificTerms;
 use GlpiPlugin\Assetsign\TechnicianSignature;
 use GlpiPlugin\Assetsign\Template;
 use GlpiPlugin\Assetsign\VenteDetails;
@@ -245,6 +246,8 @@ final class HandoverPdfBuilder
            // impression) et sur la page d'apercu (front/preview.php).
            'contract_safe_html'  => RichText::getSafeHtml($this->resolvePlaceholders($template?->fields['content'] ?? '', $placeholders)),
            'include_content'     => (bool) ($template?->fields['include_content'] ?? true),
+           // Issue #558 : conditions particulières des matériels de la fiche, texte figé à l'envoi.
+           'specific_terms'      => SpecificTerms::forSheet($assetsign),
            'charter_safe_html'   => RichText::getSafeHtml($this->resolvePlaceholders($template?->fields['charter_content'] ?? '', $placeholders)),
            'include_charter'     => (bool) ($template?->fields['include_charter'] ?? true),
            'charter_url'         => $config->fields['charter_url'] ?: null,

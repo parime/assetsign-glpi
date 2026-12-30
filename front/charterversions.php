@@ -54,7 +54,10 @@ if ($charter !== null && $charter->isHandoverTemplateSource()
 // Un article ou un document que la personne ne peut pas lire dans GLPI n'est pas montré ici.
 $canViewContent = $charter === null || $charter->canViewContent();
 
-Html::header(__('Historique des versions de la charte', 'assetsign'), $_SERVER['PHP_SELF'], 'assets', \GlpiPlugin\Assetsign\Menu::class, \GlpiPlugin\Assetsign\Campaign::class);
+// Issue #558 : même page pour les conditions particulières, versions des fiches signées comprises.
+$isTerms = $charter?->isSpecificTerms() ?? false;
+
+Html::header($isTerms ? __('Historique des conditions particulières', 'assetsign') : __('Historique des versions de la charte', 'assetsign'), $_SERVER['PHP_SELF'], 'assets', \GlpiPlugin\Assetsign\Menu::class, \GlpiPlugin\Assetsign\Campaign::class);
 
 TemplateRenderer::getInstance()->display('@assetsign/charter_versions.html.twig', [
     // Texte assaini a l'affichage, comme sur la page de signature d'une attestation.
@@ -67,10 +70,11 @@ TemplateRenderer::getInstance()->display('@assetsign/charter_versions.html.twig'
     'charters'      => array_map(
         // Mêmes chartes que la rubrique Chartes informatiques de la configuration.
         static fn (array $c): array => ['id' => $c['id'], 'name' => $c['name']],
-        Charter::listForConfig($entitiesId)
+        Charter::listForConfig($entitiesId, $isTerms)
     ),
     'current_id'    => $charter?->getID() ?? 0,
-    'undistributed' => Campaign::isCurrentCharterUndistributed($versionsEntity, $charter),
+    'is_terms'      => $isTerms,
+    'undistributed' => !$isTerms && Campaign::isCurrentCharterUndistributed($versionsEntity, $charter),
     'campaigns_url' => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/campaign.php',
     'self_url'      => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/charterversions.php',
 ]);

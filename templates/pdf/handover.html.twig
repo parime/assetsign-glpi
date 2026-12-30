@@ -183,6 +183,14 @@
 <h2>{{ intervention ? __('Attestation', 'assetsign') : __('Conditions générales', 'assetsign') }}</h2>
 <div class="legal-text">{{ contract_safe_html|raw }}</div>
 {% endif %}
+{# Issue #558 : conditions particulières, une fois par type de matériel ; rien sans réglage. #}
+{%- for terms in specific_terms|default([]) %}
+
+<h2>{{ __('Conditions particulières : %s', 'assetsign')|format(terms.name) }}</h2>
+<p class="proof">{{ __('Révision %s', 'assetsign')|format(terms.revision) }}{% if terms.revision_date %} ({{ terms.revision_date|date('d/m/Y') }}){% endif %}</p>
+<div class="legal-text specific-terms">{{ terms.safe_html|raw }}</div>
+{%- endfor %}
+
 
 {% if include_charter and (charter_safe_html or charter_url) %}
 <h2>{{ __('Charte informatique', 'assetsign') }}</h2>
