@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [2.51.0] - 2026-12-30
 
+- Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).
+
 ### Added
 
 - **Fiche d'un arrivant sans compte GLPI, puis rattachement confirmé** (#513). Une case par entité,
