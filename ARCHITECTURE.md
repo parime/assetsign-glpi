@@ -68,6 +68,11 @@ assetsign/
   chaque scellement avant de le garder, et sert au contrôle d'intégrité et à celui des jetons RFC 3161 (`Timestamp`). `SealSettings` n'est
   volontairement pas un `CommonDBTM` : ni l'API, ni la recherche, ni l'export n'atteignent la clé privée. Références : ETSI EN 319 142-1 V1.2.1
   (6.3), ETSI EN 319 122-1 V1.3.1, ISO 32000-1 (7.5.6 et 12.8), RFC 5652, 5035, 3161 et 5816.
+- **Budget du service (issue #509)** : `BeneficiaryService` est la seule définition du service d'une personne (groupe ou champ du compte), partagée
+  avec la refacturation (`UsageReport`) ; `freeze()` la garde sur la fiche. `BudgetSettings` porte les réglages par entité et les correspondances.
+  `BudgetAllocation::authorize()` vérifie à l'envoi, matériel par matériel, les droits de la personne qui envoie et garde la réponse dans
+  `budgetlines` ; `onSigned()` et `onReturnChecked()` n'écrivent ensuite que ce qui a été autorisé, car la personne qui signe n'a en général aucun
+  droit sur le parc. Un échec ne bloque jamais la signature : chaque ligne garde son résultat, affiché sur la fiche.
 - **`CreationFailure`** journalise les échecs de création automatique d'une fiche (`Assetsign::createAssetsign()`/`launchWorkflow()`) : ces échecs sont déjà isolés pour ne jamais faire planter la sauvegarde du matériel (cf. le `try`/`catch` de `plugin_assetsign_item_assignment()` dans `hook.php`), mais restaient jusqu'ici invisibles sans consulter `files/_log/assetsign.log` à la main. Simple table satellite (même catégorie que `Token`/`Signature`/`Reminder` : pas d'écran CRUD dédié), comptée par `Dashboard\CardProvider::failures()` sur une fenêtre glissante de 30 jours.
 
 ## Sécurité et qualité du dépôt

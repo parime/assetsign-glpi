@@ -442,10 +442,30 @@ Comment les jours sont comptés :
 
 - **Remise et retour** : le jour de remise compte, le jour de retour ne compte pas. Remis le 5 et rendu le 8 : 3 jours.
 - **Attribution en cours** : elle compte jusqu'à la fin de la période, ou jusqu'à aujourd'hui compris si la période n'est pas terminée.
-- **Service** : le groupe par défaut de la personne, sinon son groupe quand il est unique. Sinon, les jours vont dans **Sans service**, sans être répartis.
+- **Service** : le groupe par défaut de la personne, sinon son groupe quand il est unique. Sinon, les jours vont dans **Sans service**, sans être répartis. Si l'entité lit le service dans un champ du compte (voir « Imputer le matériel au budget du service »), c'est le service noté sur la fiche à la signature qui compte.
 - **Changement de service** : les jours sont partagés d'après l'historique de la fiche utilisateur ; le jour du changement compte pour le nouveau service. Si cet historique a été purgé, tout est compté au service actuel.
 
 Le nom des bénéficiaires n'apparaît que si vous cochez **Ajouter le nom du bénéficiaire**. Chaque export est noté dans les journaux de GLPI (Administration > Journaux).
+
+### Imputer le matériel au budget du service
+
+À l'attribution signée, le budget de l'onglet **Gestion** du matériel devient celui du service de la personne. À la restitution signée, il revient au budget de stock. Option par entité, désactivée par défaut : Configuration > Plugins > AssetSign > Général > **Régler les budgets**.
+
+1. Cochez **Mettre à jour le budget du matériel à la signature** et choisissez **où lire le service** : le groupe GLPI de la personne, ou un champ de son compte (catégorie, titre, matricule). Ce champ est en général rempli par l'annuaire. Évitez un champ qui contient un numéro propre à chaque personne.
+2. Choisissez le **budget de stock**. Sans budget de stock, le budget du matériel rendu ne change pas.
+3. Ajoutez une ligne par service avec son budget. Plusieurs services peuvent mener au même budget.
+
+Vous ne voyez que les budgets et les services que votre profil permet de lire. Une entité sans réglages propres reprend ceux de son entité parente. Ces réglages ne font pas partie de l'export de configuration.
+
+- **Ce que montre la fiche** : le bloc **Budget du service** donne le service, puis, pour chaque matériel, le budget et le résultat. Le service est gardé sur la fiche à la signature : un changement de service ensuite n'y touche pas.
+- **Qui doit avoir le droit** : la personne qui envoie la fiche doit pouvoir modifier le matériel et sa gestion financière. Le droit est vérifié à l'envoi, matériel par matériel. La personne qui signe n'en a pas besoin. Pour une fiche signée sur papier sans envoi, c'est la personne qui joint le document signé.
+- **Fiche envoyée automatiquement** (tâche planifiée, inventaire) : personne n'a envoyé la fiche, donc aucun budget n'est modifié. La fiche le dit.
+- **Service inconnu ou sans budget** : rien n'est modifié ni bloqué, la fiche se signe normalement.
+- **Élément déclaré manquant** : son budget ne change pas.
+- **Retour par colis ou dépôt** : le budget change après le contrôle du retour.
+- **Passation** : le matériel passe au budget du nouveau détenteur après les deux signatures, sans passer par le stock.
+- **Fiche annulée ou refusée** : aucun budget ne change.
+- **Historique** : l'historique du matériel indique l'ancien et le nouveau budget, le numéro de la fiche et la personne qui l'a envoyée.
 
 ### Faire approuver une sortie du parc
 
@@ -1081,10 +1101,30 @@ How days are counted:
 
 - **Handover and return**: the handover day counts, the return day does not. Handed over on the 5th and returned on the 8th: 3 days.
 - **Current handover**: it counts until the end of the period, or up to and including today if the period is not over.
-- **Department**: the person's default group, or their only group if they have a single one. Otherwise the days go to **No department** and are not shared out.
+- **Department**: the person's default group, or their only group if they have a single one. Otherwise the days go to **No department** and are not shared out. If the entity reads the department from an account field (see "Charging equipment to the department's budget"), the department recorded on the form when it was signed is used.
 - **Change of department**: days are split using the history of the user record; the day of the change counts for the new department. If that history has been purged, everything is counted for the current department.
 
 Beneficiary names only appear if you tick **Add the beneficiary's name**. Each export is recorded in the GLPI logs (Administration > Logs).
+
+### Charging equipment to the department's budget
+
+When a handover is signed, the budget in the item's **Management** tab becomes that of the person's department. When a return is signed, it goes back to the stock budget. Per-entity option, disabled by default: Setup > Plugins > AssetSign > General > **Set up budgets**.
+
+1. Tick **Update the asset's budget on signature** and choose **where to read the department**: the person's GLPI group, or a field of their account (category, title, administrative number). That field is usually filled in by the directory. Avoid a field holding a number specific to each person.
+2. Choose the **stock budget**. Without one, the budget of returned items does not change.
+3. Add one line per department with its budget. Several departments can lead to the same budget.
+
+You only see the budgets and departments your profile allows you to read. An entity without its own settings uses those of its parent entity. These settings are not part of the configuration export.
+
+- **What the form shows**: the **Department budget** block gives the department, then the budget and the result for each item. The department is kept on the form when it is signed: a later change of department does not alter it.
+- **Who needs the right**: the person who sends the form must be able to edit the item and its financial information. The right is checked on sending, item by item. The person who signs does not need it. For a form signed on paper without being sent, it is the person who attaches the signed document.
+- **Form sent automatically** (scheduled task, inventory): nobody sent the form, so no budget is changed. The form says so.
+- **Unknown department, or department without a budget**: nothing is changed or blocked, the form is signed as usual.
+- **Item declared missing**: its budget does not change.
+- **Return by parcel or drop-off**: the budget changes once the return has been checked.
+- **Direct transfer between two people**: the item moves to the new holder's budget after both signatures, without going through stock.
+- **Form cancelled or refused**: no budget changes.
+- **History**: the item's history gives the old and the new budget, the form number and the person who sent it.
 
 ### Having a disposal approved
 
