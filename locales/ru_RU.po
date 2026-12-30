@@ -14349,6 +14349,292 @@ msgstr "Бронирование не найдено."
 msgid "La date de la réservation ne peut pas être reprise sur cette fiche."
 msgstr "Дату бронирования нельзя использовать в этом акте."
 
+#, php-format
+msgid "Réponse de %1$s le %2$s"
+msgstr "Ответ: %1$s, %2$s"
+
+msgid ""
+"Le technicien propose la sortie depuis le matériel, avec son motif. GLPI "
+"crée un ticket et demande sa validation à l'approbateur. La fiche de sortie "
+"ne peut être créée qu'après son accord. La personne qui demande ne peut pas "
+"approuver sa propre demande."
+msgstr ""
+"Техник предлагает выбытие в карточке оборудования и указывает причину. GLPI "
+"создаёт заявку и запрашивает её согласование у утверждающего. Запись о "
+"выбытии можно создать только после согласования. Автор запроса не может "
+"согласовать его сам."
+
+msgid "Sorties à faire approuver"
+msgstr "Выбытия, требующие согласования"
+
+msgid ""
+"Aucune case cochée : les fiches se créent sans approbation. Pour la réforme, "
+"il n'y a pas de fiche : la date de réforme de l'onglet Gestion n'est posée "
+"qu'après l'accord."
+msgstr ""
+"Ничего не отмечено: записи создаются без согласования. Для списания записи "
+"нет: дата списания на вкладке «Управление» ставится только после "
+"согласования."
+
+msgid "Personne qui approuve"
+msgstr "Кто согласовывает"
+
+msgid "Ou groupe qui approuve"
+msgstr "Или группа, которая согласовывает"
+
+msgid ""
+"Le groupe n'est utilisé que si aucune personne n'est choisie ; la réponse "
+"d'un seul de ses membres suffit. L'approbateur a besoin du droit de valider "
+"les demandes dans son profil GLPI. Les messages sont ceux de la validation "
+"des tickets (Configuration > Notifications)."
+msgstr ""
+"Группа используется, только если не выбран сотрудник; достаточно ответа "
+"одного из её участников. Утверждающему нужно право согласовывать запросы в "
+"его профиле GLPI. Сообщения берутся из согласования заявок (Настройки > "
+"Уведомления)."
+
+msgid "Approbation"
+msgstr "Согласование"
+
+msgid "Toutes"
+msgstr "Все"
+
+msgid "Aucune demande de sortie"
+msgstr "Нет запросов на выбытие"
+
+msgid "Aucune demande de sortie en cours"
+msgstr "Нет текущих запросов на выбытие"
+
+msgid "Une sortie se propose depuis l'onglet Attributions du matériel."
+msgstr "Выбытие предлагается на вкладке «Выдачи» оборудования."
+
+msgid "Demande"
+msgstr "Запрос"
+
+#, php-format
+msgid "Par %1$s le %2$s"
+msgstr "%1$s, %2$s"
+
+msgid "Répondre dans le ticket"
+msgstr "Ответить в заявке"
+
+msgid "Fiche de sortie"
+msgstr "Запись о выбытии"
+
+msgid "Enregistrer la date de réforme"
+msgstr "Сохранить дату списания"
+
+msgid "Sortie du parc à faire approuver"
+msgstr "Выбытие на согласование"
+
+msgid ""
+"Cette entité fait approuver la sortie d'un matériel avant de créer sa fiche."
+msgstr ""
+"Эта организация требует согласовать выбытие оборудования до создания записи."
+
+#, php-format
+msgid "La demande sera envoyée à : %s."
+msgstr "Запрос будет отправлен: %s."
+
+msgid "Sortie proposée"
+msgstr "Предлагаемое выбытие"
+
+msgid "Choisir"
+msgstr "Выбрать"
+
+msgid "Exemple : écran cassé, réparation plus chère que le remplacement"
+msgstr "Пример: разбит экран, ремонт дороже замены"
+
+msgid "Proposer la sortie"
+msgstr "Предложить выбытие"
+
+msgid "Ouvrir l'onglet Attributions du matériel"
+msgstr "Открыть вкладку «Выдачи» оборудования"
+
+msgid ""
+"Sortie proposée. La fiche pourra être créée après l'accord de l'approbateur."
+msgstr "Выбытие предложено. Запись можно будет создать после согласования."
+
+msgid "Demande de sortie annulée."
+msgstr "Запрос на выбытие отменён."
+
+msgid "Réforme enregistrée."
+msgstr "Списание сохранено."
+
+msgid "Demande de sortie"
+msgid_plural "Demandes de sortie"
+msgstr[0] "Запрос на выбытие"
+msgstr[1] "Запросы на выбытие"
+msgstr[2] "Запросов на выбытие"
+
+msgid "En attente d'approbation"
+msgstr "Ожидает согласования"
+
+msgid "Approuvée, sortie à faire"
+msgstr "Согласовано, выбытие предстоит"
+
+msgid "Refusée"
+msgstr "Отклонено"
+
+msgid "Sortie enregistrée"
+msgstr "Выбытие оформлено"
+
+msgid ""
+"Approbateur refusé : cette personne n'a pas le droit d'approuver une demande "
+"dans cette entité (droit « Validation » des tickets de son profil). Le "
+"réglage précédent est conservé."
+msgstr ""
+"Утверждающий отклонён: у этого сотрудника нет права согласовывать запросы в "
+"этой организации (право «Согласование» заявок в его профиле). Прежняя "
+"настройка сохранена."
+
+msgid ""
+"Groupe d'approbateurs refusé : aucun de ses membres n'a le droit d'approuver "
+"une demande dans cette entité. Le réglage précédent est conservé."
+msgstr ""
+"Группа утверждающих отклонена: ни у одного участника нет права согласовывать "
+"запросы в этой организации. Прежняя настройка сохранена."
+
+msgid ""
+"Approbation des sorties non enregistrée : choisissez d'abord la personne ou "
+"le groupe qui approuve. Le réglage précédent est conservé."
+msgstr ""
+"Согласование выбытий не сохранено: сначала выберите сотрудника или группу. "
+"Прежняя настройка сохранена."
+
+msgid "Cette sortie attend encore son approbation : rien n'a été créé."
+msgstr "Это выбытие ещё ожидает согласования: ничего не создано."
+
+msgid ""
+"Cette sortie doit d'abord être approuvée : proposez-la depuis l'onglet "
+"Attributions du matériel."
+msgstr ""
+"Это выбытие сначала нужно согласовать: предложите его на вкладке «Выдачи» "
+"оборудования."
+
+#, php-format
+msgid "Sortie approuvée enregistrée : %s"
+msgstr "Согласованное выбытие оформлено: %s"
+
+msgid "Cette sortie ne peut pas être proposée pour ce matériel."
+msgstr "Это выбытие нельзя предложить для этого оборудования."
+
+msgid ""
+"Indiquez le motif de la sortie : l'approbateur en a besoin pour décider."
+msgstr "Укажите причину выбытия: она нужна утверждающему для решения."
+
+msgid "Une demande de sortie est déjà en cours pour ce matériel."
+msgstr "Для этого оборудования уже есть запрос на выбытие."
+
+#, php-format
+msgid "Sortie du parc à approuver : %1$s (%2$s)"
+msgstr "Выбытие на согласование: %1$s (%2$s)"
+
+msgid ""
+"Le ticket de la demande n'a pas pu être créé : un champ obligatoire du "
+"gabarit de ticket n'est sans doute pas renseigné."
+msgstr ""
+"Не удалось создать заявку: вероятно, не заполнено обязательное поле шаблона "
+"заявки."
+
+msgid "La demande de sortie n'a pas pu être enregistrée."
+msgstr "Не удалось сохранить запрос на выбытие."
+
+#, php-format
+msgid "Sortie proposée (%1$s), approbation demandée à %2$s, ticket n° %3$d"
+msgstr ""
+"Предложено выбытие (%1$s), согласование запрошено у: %2$s, заявка № %3$d"
+
+msgid ""
+"Votre profil GLPI ne permet pas de créer un ticket et de demander son "
+"approbation."
+msgstr ""
+"Ваш профиль GLPI не позволяет создать заявку и запросить её согласование."
+
+msgid ""
+"Aucun approbateur valable pour cette entité : demandez à un administrateur "
+"de vérifier l'onglet Approbation de la configuration du plugin."
+msgstr ""
+"Для этой организации нет действующего утверждающего: попросите "
+"администратора проверить вкладку «Согласование» в настройках плагина."
+
+msgid ""
+"Vous êtes l'approbateur de cette entité : une autre personne doit proposer "
+"cette sortie."
+msgstr ""
+"Вы утверждающий этой организации: выбытие должен предложить другой сотрудник."
+
+#, php-format
+msgid "Sortie proposée : %s"
+msgstr "Предлагаемое выбытие: %s"
+
+#, php-format
+msgid "Matériel : %1$s « %2$s »"
+msgstr "Оборудование: %1$s «%2$s»"
+
+#, php-format
+msgid "Modèle : %s"
+msgstr "Модель: %s"
+
+#, php-format
+msgid "Utilisateur actuel : %s"
+msgstr "Текущий пользователь: %s"
+
+msgid "Motif :"
+msgstr "Причина:"
+
+msgid "Cette demande ne peut plus être annulée."
+msgstr "Этот запрос больше нельзя отменить."
+
+#, php-format
+msgid "Demande de sortie annulée : %s"
+msgstr "Запрос на выбытие отменён: %s"
+
+msgid "Cette réforme n'est pas approuvée ou est déjà enregistrée."
+msgstr "Это списание не согласовано или уже сохранено."
+
+msgid ""
+"Votre profil GLPI ne permet pas de modifier les informations de gestion de "
+"ce matériel."
+msgstr ""
+"Ваш профиль GLPI не позволяет изменять управленческие данные этого "
+"оборудования."
+
+msgid ""
+"Vous avez proposé cette sortie du parc : une autre personne doit l'approuver "
+"ou la refuser."
+msgstr ""
+"Вы предложили это выбытие: согласовать или отклонить его должен другой "
+"сотрудник."
+
+#, php-format
+msgid "Sortie approuvée (%1$s) par %2$s"
+msgstr "Выбытие согласовано (%1$s): %2$s"
+
+#, php-format
+msgid "Sortie refusée (%1$s) par %2$s : %3$s"
+msgstr "Выбытие отклонено (%1$s): %2$s. %3$s"
+
+#, php-format
+msgid "Sortie de nouveau en attente d'approbation : %s"
+msgstr "Выбытие снова ожидает согласования: %s"
+
+msgid ""
+"Les sorties du parc proposées (don, vente, destruction, réforme) : qui les a "
+"demandées, qui les a approuvées ou refusées, quand et pourquoi."
+msgstr ""
+"Предложенные выбытия (дарение, продажа, уничтожение, списание): кто "
+"запросил, кто согласовал или отклонил, когда и почему."
+
+msgid ""
+"L'approbateur répond dans le ticket de la demande. Après son accord, ouvrez "
+"le matériel et créez la fiche de sortie. Une sortie se propose depuis "
+"l'onglet Attributions du matériel."
+msgstr ""
+"Утверждающий отвечает в заявке запроса. После согласования откройте "
+"оборудование и создайте запись о выбытии. Выбытие предлагается на вкладке "
+"«Выдачи» оборудования."
+
 #: src/SetupWizard.php:121 templates/_template_link.html.twig
 msgid "Configuration > Intitulés"
 msgstr "Настройки > Выпадающие списки"

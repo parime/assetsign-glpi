@@ -524,6 +524,8 @@ function plugin_assetsign_install(): bool {
     \GlpiPlugin\Assetsign\ReturnShipment::install($migration);
     // Issue #373 : fiches de prêt des réservations de GLPI.
     \GlpiPlugin\Assetsign\ReservedLoan::install($migration);
+    // Issue #372 : demandes de sortie du parc, approuvees par la validation des tickets.
+    \GlpiPlugin\Assetsign\DisposalRequest::install($migration);
     VenteDetails::install($migration);
     // Meme motif 1-vers-1 que VenteDetails ci-dessus (issue #78, "fin de vie
     // structuree") : Don et Destruction ont chacun leur propre table dediee.

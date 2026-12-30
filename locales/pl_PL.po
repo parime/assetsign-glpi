@@ -12968,6 +12968,300 @@ msgstr "Nie znaleziono rezerwacji."
 msgid "La date de la réservation ne peut pas être reprise sur cette fiche."
 msgstr "Nie można użyć daty rezerwacji w tym formularzu."
 
+#, php-format
+msgid "Réponse de %1$s le %2$s"
+msgstr "Odpowiedź: %1$s, %2$s"
+
+msgid ""
+"Le technicien propose la sortie depuis le matériel, avec son motif. GLPI "
+"crée un ticket et demande sa validation à l'approbateur. La fiche de sortie "
+"ne peut être créée qu'après son accord. La personne qui demande ne peut pas "
+"approuver sa propre demande."
+msgstr ""
+"Technik proponuje wycofanie z karty sprzętu, podając powód. GLPI tworzy "
+"zgłoszenie i prosi osobę zatwierdzającą o akceptację. Formularz wycofania "
+"można utworzyć dopiero po jej zgodzie. Osoba składająca prośbę nie może jej "
+"sama zatwierdzić."
+
+msgid "Sorties à faire approuver"
+msgstr "Wycofania wymagające zatwierdzenia"
+
+msgid ""
+"Aucune case cochée : les fiches se créent sans approbation. Pour la réforme, "
+"il n'y a pas de fiche : la date de réforme de l'onglet Gestion n'est posée "
+"qu'après l'accord."
+msgstr ""
+"Żadne pole nie jest zaznaczone: formularze tworzy się bez zatwierdzenia. "
+"Wycofanie z użytku nie ma formularza: data wycofania w zakładce Zarządzanie "
+"jest ustawiana dopiero po zgodzie."
+
+msgid "Personne qui approuve"
+msgstr "Osoba zatwierdzająca"
+
+msgid "Ou groupe qui approuve"
+msgstr "Lub grupa zatwierdzająca"
+
+msgid ""
+"Le groupe n'est utilisé que si aucune personne n'est choisie ; la réponse "
+"d'un seul de ses membres suffit. L'approbateur a besoin du droit de valider "
+"les demandes dans son profil GLPI. Les messages sont ceux de la validation "
+"des tickets (Configuration > Notifications)."
+msgstr ""
+"Grupa jest używana tylko wtedy, gdy nie wybrano osoby; wystarczy odpowiedź "
+"jednego członka. Osoba zatwierdzająca potrzebuje w swoim profilu GLPI prawa "
+"do zatwierdzania próśb. Wiadomości pochodzą z zatwierdzania zgłoszeń "
+"(Konfiguracja > Powiadomienia)."
+
+msgid "Approbation"
+msgstr "Zatwierdzanie"
+
+msgid "Toutes"
+msgstr "Wszystkie"
+
+msgid "Aucune demande de sortie"
+msgstr "Brak próśb o wycofanie"
+
+msgid "Aucune demande de sortie en cours"
+msgstr "Brak próśb o wycofanie w toku"
+
+msgid "Une sortie se propose depuis l'onglet Attributions du matériel."
+msgstr "Wycofanie proponuje się w zakładce Przekazania sprzętu."
+
+msgid "Demande"
+msgstr "Prośba"
+
+#, php-format
+msgid "Par %1$s le %2$s"
+msgstr "%1$s, %2$s"
+
+msgid "Répondre dans le ticket"
+msgstr "Odpowiedz w zgłoszeniu"
+
+msgid "Fiche de sortie"
+msgstr "Formularz wycofania"
+
+msgid "Enregistrer la date de réforme"
+msgstr "Zapisz datę wycofania z użytku"
+
+msgid "Sortie du parc à faire approuver"
+msgstr "Wycofanie do zatwierdzenia"
+
+msgid ""
+"Cette entité fait approuver la sortie d'un matériel avant de créer sa fiche."
+msgstr ""
+"Ta jednostka wymaga zatwierdzenia wycofania sprzętu przed utworzeniem "
+"formularza."
+
+#, php-format
+msgid "La demande sera envoyée à : %s."
+msgstr "Prośba zostanie wysłana do: %s."
+
+msgid "Sortie proposée"
+msgstr "Proponowane wycofanie"
+
+msgid "Choisir"
+msgstr "Wybierz"
+
+msgid "Exemple : écran cassé, réparation plus chère que le remplacement"
+msgstr "Przykład: pęknięty ekran, naprawa droższa niż wymiana"
+
+msgid "Proposer la sortie"
+msgstr "Zaproponuj wycofanie"
+
+msgid "Ouvrir l'onglet Attributions du matériel"
+msgstr "Otwórz zakładkę Przekazania sprzętu"
+
+msgid ""
+"Sortie proposée. La fiche pourra être créée après l'accord de l'approbateur."
+msgstr ""
+"Zaproponowano wycofanie. Formularz będzie można utworzyć po zgodzie osoby "
+"zatwierdzającej."
+
+msgid "Demande de sortie annulée."
+msgstr "Anulowano prośbę o wycofanie."
+
+msgid "Réforme enregistrée."
+msgstr "Zapisano wycofanie z użytku."
+
+msgid "Demande de sortie"
+msgid_plural "Demandes de sortie"
+msgstr[0] "Prośba o wycofanie"
+msgstr[1] "Prośby o wycofanie"
+msgstr[2] "Próśb o wycofanie"
+
+msgid "En attente d'approbation"
+msgstr "Oczekuje na zatwierdzenie"
+
+msgid "Approuvée, sortie à faire"
+msgstr "Zatwierdzona, wycofanie do wykonania"
+
+msgid "Refusée"
+msgstr "Odrzucona"
+
+msgid "Sortie enregistrée"
+msgstr "Wycofanie zapisane"
+
+msgid ""
+"Approbateur refusé : cette personne n'a pas le droit d'approuver une demande "
+"dans cette entité (droit « Validation » des tickets de son profil). Le "
+"réglage précédent est conservé."
+msgstr ""
+"Odrzucono osobę zatwierdzającą: nie ma prawa zatwierdzać próśb w tej "
+"jednostce (prawo „Zatwierdzanie” zgłoszeń w jej profilu). Zachowano "
+"poprzednie ustawienie."
+
+msgid ""
+"Groupe d'approbateurs refusé : aucun de ses membres n'a le droit d'approuver "
+"une demande dans cette entité. Le réglage précédent est conservé."
+msgstr ""
+"Odrzucono grupę zatwierdzającą: żaden z jej członków nie ma prawa "
+"zatwierdzać próśb w tej jednostce. Zachowano poprzednie ustawienie."
+
+msgid ""
+"Approbation des sorties non enregistrée : choisissez d'abord la personne ou "
+"le groupe qui approuve. Le réglage précédent est conservé."
+msgstr ""
+"Nie zapisano zatwierdzania wycofań: najpierw wybierz osobę lub grupę "
+"zatwierdzającą. Zachowano poprzednie ustawienie."
+
+msgid "Cette sortie attend encore son approbation : rien n'a été créé."
+msgstr "To wycofanie nadal oczekuje na zatwierdzenie: nic nie utworzono."
+
+msgid ""
+"Cette sortie doit d'abord être approuvée : proposez-la depuis l'onglet "
+"Attributions du matériel."
+msgstr ""
+"To wycofanie musi najpierw zostać zatwierdzone: zaproponuj je w zakładce "
+"Przekazania sprzętu."
+
+#, php-format
+msgid "Sortie approuvée enregistrée : %s"
+msgstr "Zapisano zatwierdzone wycofanie: %s"
+
+msgid "Cette sortie ne peut pas être proposée pour ce matériel."
+msgstr "Tego wycofania nie można zaproponować dla tego sprzętu."
+
+msgid ""
+"Indiquez le motif de la sortie : l'approbateur en a besoin pour décider."
+msgstr ""
+"Podaj powód wycofania: osoba zatwierdzająca potrzebuje go do podjęcia "
+"decyzji."
+
+msgid "Une demande de sortie est déjà en cours pour ce matériel."
+msgstr "Prośba o wycofanie tego sprzętu jest już w toku."
+
+#, php-format
+msgid "Sortie du parc à approuver : %1$s (%2$s)"
+msgstr "Wycofanie do zatwierdzenia: %1$s (%2$s)"
+
+msgid ""
+"Le ticket de la demande n'a pas pu être créé : un champ obligatoire du "
+"gabarit de ticket n'est sans doute pas renseigné."
+msgstr ""
+"Nie udało się utworzyć zgłoszenia: prawdopodobnie brakuje obowiązkowego pola "
+"szablonu zgłoszenia."
+
+msgid "La demande de sortie n'a pas pu être enregistrée."
+msgstr "Nie udało się zapisać prośby o wycofanie."
+
+#, php-format
+msgid "Sortie proposée (%1$s), approbation demandée à %2$s, ticket n° %3$d"
+msgstr ""
+"Zaproponowano wycofanie (%1$s), prośba o zatwierdzenie do: %2$s, zgłoszenie "
+"nr %3$d"
+
+msgid ""
+"Votre profil GLPI ne permet pas de créer un ticket et de demander son "
+"approbation."
+msgstr ""
+"Twój profil GLPI nie pozwala utworzyć zgłoszenia i poprosić o jego "
+"zatwierdzenie."
+
+msgid ""
+"Aucun approbateur valable pour cette entité : demandez à un administrateur "
+"de vérifier l'onglet Approbation de la configuration du plugin."
+msgstr ""
+"Brak ważnej osoby zatwierdzającej dla tej jednostki: poproś administratora o "
+"sprawdzenie zakładki Zatwierdzanie w konfiguracji wtyczki."
+
+msgid ""
+"Vous êtes l'approbateur de cette entité : une autre personne doit proposer "
+"cette sortie."
+msgstr ""
+"Jesteś osobą zatwierdzającą w tej jednostce: to wycofanie musi zaproponować "
+"ktoś inny."
+
+#, php-format
+msgid "Sortie proposée : %s"
+msgstr "Proponowane wycofanie: %s"
+
+#, php-format
+msgid "Matériel : %1$s « %2$s »"
+msgstr "Sprzęt: %1$s „%2$s”"
+
+#, php-format
+msgid "Modèle : %s"
+msgstr "Model: %s"
+
+#, php-format
+msgid "Utilisateur actuel : %s"
+msgstr "Obecny użytkownik: %s"
+
+msgid "Motif :"
+msgstr "Powód:"
+
+msgid "Cette demande ne peut plus être annulée."
+msgstr "Tej prośby nie można już anulować."
+
+#, php-format
+msgid "Demande de sortie annulée : %s"
+msgstr "Anulowano prośbę o wycofanie: %s"
+
+msgid "Cette réforme n'est pas approuvée ou est déjà enregistrée."
+msgstr "To wycofanie z użytku nie jest zatwierdzone lub zostało już zapisane."
+
+msgid ""
+"Votre profil GLPI ne permet pas de modifier les informations de gestion de "
+"ce matériel."
+msgstr ""
+"Twój profil GLPI nie pozwala zmieniać informacji zarządczych tego sprzętu."
+
+msgid ""
+"Vous avez proposé cette sortie du parc : une autre personne doit l'approuver "
+"ou la refuser."
+msgstr ""
+"To Ty zaproponowałeś to wycofanie: zatwierdzić lub odrzucić musi je ktoś "
+"inny."
+
+#, php-format
+msgid "Sortie approuvée (%1$s) par %2$s"
+msgstr "Wycofanie zatwierdzone (%1$s) przez: %2$s"
+
+#, php-format
+msgid "Sortie refusée (%1$s) par %2$s : %3$s"
+msgstr "Wycofanie odrzucone (%1$s) przez: %2$s: %3$s"
+
+#, php-format
+msgid "Sortie de nouveau en attente d'approbation : %s"
+msgstr "Wycofanie ponownie oczekuje na zatwierdzenie: %s"
+
+msgid ""
+"Les sorties du parc proposées (don, vente, destruction, réforme) : qui les a "
+"demandées, qui les a approuvées ou refusées, quand et pourquoi."
+msgstr ""
+"Proponowane wycofania (darowizna, sprzedaż, zniszczenie, wycofanie z "
+"użytku): kto o nie poprosił, kto je zatwierdził lub odrzucił, kiedy i "
+"dlaczego."
+
+msgid ""
+"L'approbateur répond dans le ticket de la demande. Après son accord, ouvrez "
+"le matériel et créez la fiche de sortie. Une sortie se propose depuis "
+"l'onglet Attributions du matériel."
+msgstr ""
+"Osoba zatwierdzająca odpowiada w zgłoszeniu. Po jej zgodzie otwórz sprzęt i "
+"utwórz formularz wycofania. Wycofanie proponuje się w zakładce Przekazania "
+"sprzętu."
+
 #: src/SetupWizard.php:121 templates/_template_link.html.twig
 msgid "Configuration > Intitulés"
 msgstr "Konfiguracja > Listy rozwijalne"

@@ -136,7 +136,7 @@ class DashboardIndicatorsTest extends AssetsignTestCase
         // Issue #571 : chaque carte ouvre la liste filtrée sur les fiches qu'elle compte.
         $this->assertStringContainsString('/plugins/assetsign/front/assetsign.php?', CardProvider::pending()['url']);
         parse_str((string) parse_url(CardProvider::expired()['url'], PHP_URL_QUERY), $query);
-        $this->assertSame([(string) Assetsign::STATUS_EXPIRED], array_column($query['criteria'], 'value'));
+        $this->assertSame([(string) Assetsign::STATUS_EXPIRED], array_column($query['criteria'][0]['criteria'], 'value'));
         $this->assertSame(Assetsign::getIcon(), CardProvider::signed()['icon']);
     }
 

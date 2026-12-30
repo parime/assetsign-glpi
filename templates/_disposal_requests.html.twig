@@ -1,0 +1,67 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #372 : sorties du parc à faire approuver, onglet Attributions du matériel.
+   Variables : DisposalRequest::getTabData(). #}
+<hr>
+<div id="assetsign-disposal">
+  <h4><i class="ti ti-recycle me-1"></i>{{ __('Sortie du parc à faire approuver', 'assetsign') }}</h4>
+  {% if requests is not empty %}
+    <div class="table-responsive mb-3">
+      <table class="table table-vcenter">
+        <thead>
+          <tr>
+            <th>{{ __('Demande', 'assetsign') }}</th>
+            <th>{{ __('Motif', 'assetsign') }}</th>
+            <th>{{ __('État', 'assetsign') }}</th>
+            <th><span class="visually-hidden">{{ __('Actions') }}</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for request in requests %}
+            <tr data-disposal-id="{{ request.id }}">
+              <td>{{ request.type_label }}<div class="small text-muted">{{ __('Par %1$s le %2$s', 'assetsign')|format(request.requester, request.date_requested|formatted_datetime) }}</div></td>
+              <td>{{ request.reason|nl2br }}</td>
+              <td>{{ include('@assetsign/_disposal_request_decision.html.twig', {request: request}, with_context = false) }}</td>
+              <td>{{ include('@assetsign/_disposal_request_actions.html.twig', {request: request, action: action}, with_context = false) }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% endif %}
+  {% if can_propose %}
+    <form method="post" action="{{ action }}" id="assetsign-disposal-form" style="max-width: 900px;">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="itemtype" value="{{ itemtype }}">
+      <input type="hidden" name="items_id" value="{{ items_id }}">
+      <p class="text-muted">{{ __('Cette entité fait approuver la sortie d\'un matériel avant de créer sa fiche.', 'assetsign') }}
+        {% if approver %}{{ __('La demande sera envoyée à : %s.', 'assetsign')|format(approver) }}{% endif %}</p>
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label" for="assetsign-disposal-type">{{ __('Sortie proposée', 'assetsign') }}</label>
+          <select name="exit_type" id="assetsign-disposal-type" class="form-select" required>
+            {% if types|length > 1 %}<option value="">{{ __('Choisir', 'assetsign') }}</option>{% endif %}
+            {% for value, label in types %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="col-md-8">
+          <label class="form-label" for="assetsign-disposal-reason">{{ __('Motif', 'assetsign') }}</label>
+          <textarea name="reason" id="assetsign-disposal-reason" class="form-control" rows="2" maxlength="{{ reason_max }}" required placeholder="{{ __('Exemple : écran cassé, réparation plus chère que le remplacement', 'assetsign') }}"></textarea>
+        </div>
+      </div>
+      <button type="submit" name="propose" value="1" class="btn btn-primary mt-3"><i class="ti ti-send me-1"></i>{{ __('Proposer la sortie', 'assetsign') }}</button>
+    </form>
+  {% endif %}
+</div>

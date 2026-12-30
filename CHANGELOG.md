@@ -17,6 +17,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Configuration accessible depuis Parc > AssetSign** (#606). Un bouton « Configuration » s'affiche à
   droite des onglets pour les profils qui ont le droit de la voir, et les chartes informatiques ont
   leur propre onglet, à un clic de chaque page.
+- **Sortie du parc approuvée avant la fiche** (#372). Option par entité, désactivée par défaut
+  (Configuration > AssetSign > Sortie du parc > Approbation) : choix des sorties concernées (don, vente,
+  destruction, réforme) et de la personne ou du groupe qui approuve. Le technicien propose la sortie depuis
+  le matériel, avec son motif ; GLPI crée un ticket et demande sa validation à l'approbateur, avec les
+  notifications habituelles des validations. La fiche de sortie (ou la date de réforme) n'est possible
+  qu'après l'accord, un refus demande un motif, et la personne qui propose n'approuve pas sa propre
+  demande. Rien n'est créé ni modifié automatiquement sur le matériel. Les demandes et leurs réponses
+  restent visibles sur le matériel et dans Parc > AssetSign > Sortie et saisie > Demandes de sortie.
 - **Restitution à distance : colis, numéro de suivi et relances** (#323). Option par entité, désactivée par
   défaut (Configuration > AssetSign > Restitution). Sur une fiche de restitution ou un dossier de départ,
   le technicien choisit le mode de retour : en main propre, par colis ou dépôt sur site. Par colis, la
@@ -53,6 +61,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   fait qu'avancer. Rien n'est posé pour un élément déclaré manquant au retour. L'écriture demande le
   droit de modifier le matériel et ses informations financières : celui de la personne qui scanne ou,
   à la signature, du technicien de la fiche. Elle est tracée dans l'historique du matériel.
+
+### Fixed
+
+- **Liste des attributions** : les filtres de statut (liste ouverte par défaut, compteurs, tableau de
+  bord) se combinent en bloc avec les autres filtres de la liste.
+
+## [2.48.0] - 2026-12-30
+
+- Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).
+
+### Added
+
 - **Chartes informatiques : responsable, prochaine révision et réglages propres** (#590). Chaque charte
   peut avoir un responsable et une date de prochaine révision : il reçoit un e-mail 30 jours avant,
   puis un autre si la date est dépassée, une seule fois à chaque étape. Le texte n'est jamais modifié

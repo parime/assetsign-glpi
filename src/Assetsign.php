@@ -412,6 +412,8 @@ class Assetsign extends Compat\Base\AssetsignBase
           $DB->update(self::getTable(), ['reference' => (string) $this->getID()], ['id' => $this->getID()]);
           $this->fields['reference'] = (string) $this->getID();
       }
+      // Issue #372 : fiche de sortie approuvee : la demande est suivie d'effet.
+       DisposalRequest::attachSheet($this);
    }
 
     /**
@@ -508,6 +510,11 @@ class Assetsign extends Compat\Base\AssetsignBase
    public function prepareInputForAdd($input) {
        // Textes figés : écrits seulement par SpecificTerms et GeneralTerms.
        unset($input[GeneralTerms::COLUMN], $input[SpecificTerms::MAP_COLUMN]);
+       // Issue #372 : sortie du parc sans l'accord exige par l'entite : aucune fiche, d'ou qu'elle vienne.
+       $input = DisposalRequest::checkSheetInput($input);
+      if ($input === false) {
+          return false;
+      }
        $input = parent::prepareInputForAdd($input);
        return is_array($input) ? HandoverParties::completeInput($input) : $input;
    }
@@ -517,6 +524,11 @@ class Assetsign extends Compat\Base\AssetsignBase
      * meme pour le préparateur et l'affectation précédente (issue #572).
      */
    public function prepareInputForUpdate($input) {
+       // Issue #372 : changer le type ou le materiel d'une fiche n'evite pas l'approbation.
+       $target = array_diff_assoc(array_intersect_key($input, ['type' => 1, 'itemtype' => 1, 'items_id' => 1]), $this->fields);
+      if ($target !== [] && DisposalRequest::checkSheetInput($target + $this->fields) === false) {
+          $input = array_diff_key($input, $target);
+      }
        unset($input['reference'], $input['users_id_prepared'], $input['users_id_previous'], $input['previous_groups'], $input['parties_recorded']);
        unset($input[GeneralTerms::COLUMN], $input[SpecificTerms::MAP_COLUMN]);
        return parent::prepareInputForUpdate($input);
@@ -1005,6 +1017,8 @@ class Assetsign extends Compat\Base\AssetsignBase
            'type_icons'    => self::getTypeIcons(),
            // Issue #322 : attestation d'effacement exigee pour une sortie et absente.
            'wipe_notice'   => self::wipeNoticeFor($item, array_keys($manualTypes)),
+           // Issue #372 : sorties du parc a faire approuver et leurs demandes.
+           'disposal'      => DisposalRequest::getTabData($item),
        ]);
    }
 
@@ -1061,17 +1075,27 @@ class Assetsign extends Compat\Base\AssetsignBase
      * Types de fiche a declenchement manuel (don, vente, destruction) proposes pour ce materiel,
      * chacun derriere son propre reglage d'entite. Cf. Assetsign::createManual().
      *
+     * @param bool $includeBlocked avec les sorties qui attendent encore une approbation (issue #372)
      * @return array<int, string> type => libelle
      */
-   public static function manualTypesFor(CommonDBTM $item): array {
+   public static function manualTypesFor(CommonDBTM $item, bool $includeBlocked = false): array {
        $config = Config::getForEntity((int) $item->fields['entities_id']);
+       $blocked = $includeBlocked ? [] : self::exitTypesToApprove($item);
        $manualTypes = [];
       foreach (['enable_don' => self::TYPE_DON, 'enable_vente' => self::TYPE_VENTE, 'enable_destruction' => self::TYPE_DESTRUCTION] as $field => $type) {
-         if (!empty($config->fields[$field])) {
+         if (!empty($config->fields[$field]) && !in_array($type, $blocked, true)) {
              $manualTypes[$type] = Workflow\WorkflowTypeRegistry::get($type)->getLabel();
          }
       }
        return $manualTypes;
+   }
+
+    /** @return list<int> issue #372 : types de fiche que l'entite fait approuver et qui ne le sont pas encore */
+   private static function exitTypesToApprove(CommonDBTM $item): array {
+       return array_values(array_filter(
+           self::MANUALLY_CREATABLE_TYPES,
+           static fn (int $type): bool => DisposalRequest::blocks($item, $type)
+       ));
    }
 
     /**
@@ -1140,13 +1164,18 @@ class Assetsign extends Compat\Base\AssetsignBase
        return [$itemtypeHtml, (string) ob_get_clean()];
    }
 
-    /** @return list<array<string, mixed>> critères de recherche « statut parmi » de la liste */
+    /**
+     * Critères de recherche « statut parmi » de la liste, réunis dans un groupe : ils se combinent
+     * ainsi en bloc avec les autres filtres de la liste.
+     *
+     * @return list<array<string, mixed>>
+     */
    public static function statusCriteria(array $statuses): array {
        $criteria = [];
       foreach (array_values($statuses) as $k => $status) {
           $criteria[] = ['link' => $k === 0 ? 'AND' : 'OR', 'field' => 5, 'searchtype' => 'equals', 'value' => $status];
       }
-       return $criteria;
+       return [['link' => 'AND', 'criteria' => $criteria]];
    }
 
     /** Issue #571 : adresse de la liste filtrée sur ces statuts ; sans statut, toutes les fiches. */
@@ -1203,6 +1232,9 @@ class Assetsign extends Compat\Base\AssetsignBase
    private static function listedStatuses(array $params): ?array {
        $criteria = $params['criteria']
            ?? (isset($params['reset']) ? [] : ($_SESSION['glpisearch'][self::class]['criteria'] ?? []));
+      if (is_array($criteria) && count($criteria) === 1 && is_array(reset($criteria)['criteria'] ?? null)) {
+          $criteria = reset($criteria)['criteria']; // groupe de statusCriteria()
+      }
        $statuses = [];
       foreach (is_array($criteria) ? $criteria : [] as $criterion) {
           $value = is_array($criterion) ? ($criterion['value'] ?? '') : null;
@@ -1422,7 +1454,8 @@ class Assetsign extends Compat\Base\AssetsignBase
        $config = Config::getForEntity((int) $item->fields['entities_id']);
        $hasUser = (int) ($item->fields['users_id'] ?? 0) > 0;
        $canUpdateItem = $item->can($item->getID(), UPDATE);
-       $manualTypes = self::manualTypesFor($item);
+       $manualTypes = self::manualTypesFor($item, true);
+       $toApprove = self::exitTypesToApprove($item);
        $noRight = __('Vous n\'avez pas le droit de modifier ce matériel.', 'assetsign');
        $disabled = __('Désactivé dans la configuration de l\'entité.', 'assetsign');
        $icons = self::getTypeIcons();
@@ -1463,7 +1496,11 @@ class Assetsign extends Compat\Base\AssetsignBase
           self::TYPE_DESTRUCTION => __('Faire détruire le matériel par un prestataire.', 'assetsign'),
        ] as $type => $help) {
           $cards[] = ['action' => 'manual', 'type' => $type, 'help' => $help,
-              'reason' => array_key_exists($type, $manualTypes) ? '' : $disabled];
+              'reason' => match (true) {
+                  !array_key_exists($type, $manualTypes) => $disabled,
+                  in_array($type, $toApprove, true)      => DisposalRequest::blockedMessage($item),
+                  default                                => '',
+              }];
        }
        foreach ($cards as &$card) {
           if (isset($card['label'])) {
@@ -1831,7 +1868,8 @@ class Assetsign extends Compat\Base\AssetsignBase
        // donc pas un meme changement d'Etat de declencher AUSSI un don/une vente
        // si l'administrateur a configure le meme Etat pour les deux (cas legitime,
        // ex: "Mis au rebut" a la fois vendeur de pieces detachees et reforme).
-      if (in_array($newState, $config->getReformeStates(), true)) {
+      // Issue #372 : si l'entite fait approuver la reforme, la date n'est posee qu'apres l'accord.
+      if (in_array($newState, $config->getReformeStates(), true) && DisposalRequest::allowsReform($item)) {
           self::writeDecommissionDateIfMissing($item);
       }
 
@@ -1874,6 +1912,10 @@ class Assetsign extends Compat\Base\AssetsignBase
           $isDon = in_array($newState, $config->getDonationStates(), true);
           $isVente = !$isDon && in_array($newState, $config->getVenteStates(), true);
            $targetType = $isDon ? self::TYPE_DON : ($isVente ? self::TYPE_VENTE : self::TYPE_DESTRUCTION);
+         if (DisposalRequest::blocks($item, $targetType)) {
+              DisposalRequest::warnBlocked($item); // issue #372
+              return;
+         }
            $targetLabel = $isDon ? __('don', 'assetsign') : ($isVente ? __('vente', 'assetsign') : __('destruction', 'assetsign'));
            $link = $item::getFormURLWithID($item->getID())
                . '&forcetab=' . urlencode(self::class . '$1')
@@ -1964,8 +2006,9 @@ class Assetsign extends Compat\Base\AssetsignBase
      * de re-declencher item_update -> handleStateBasedTrigger() sur CE MEME
      * materiel (contrairement a syncItemStateAfterManualCreation(), qui ecrit
      * sur le materiel lui-meme et doit donc court-circuiter ses propres hooks).
+     * Publique depuis l'issue #372 (DisposalRequest::recordReform()).
      */
-   private static function writeDecommissionDateIfMissing(CommonDBTM $item): void {
+   public static function writeDecommissionDateIfMissing(CommonDBTM $item): void {
       if (!\Infocom::canApplyOn($item->getType())) {
           return;
       }
@@ -2002,6 +2045,7 @@ class Assetsign extends Compat\Base\AssetsignBase
            'itemtype' => $item->getType(),
            'items_id' => $item->getID(),
        ]);
+       DisposalRequest::closeForPurgedItem($item); // issue #372
    }
 
    private static function createAssetsign(CommonDBTM $item, int $type, int $users_id): void {
@@ -2010,6 +2054,11 @@ class Assetsign extends Compat\Base\AssetsignBase
       // dossier de depart (cancelPendingAssetsignsFor() ci-dessous) ni envoyer une
       // restitution individuelle en plus : le dossier couvre deja ce materiel.
       if ($type === self::TYPE_RETURN && self::isInOpenDeparture($item)) {
+          return;
+      }
+      // Issue #372 : sortie a faire approuver : aucune fiche, et rien n'est annule plus bas.
+      if (DisposalRequest::blocks($item, $type)) {
+          DisposalRequest::warnBlocked($item);
           return;
       }
 
@@ -2704,6 +2753,11 @@ class Assetsign extends Compat\Base\AssetsignBase
 
        $config = Config::getForEntity((int) $item->fields['entities_id']);
        $template = Template::getDefaultFor($type, (int) $item->fields['entities_id']);
+
+       // Issue #372 : approbation exigee par l'entite avant cette sortie.
+      if (DisposalRequest::blocks($item, $type)) {
+          throw new \RuntimeException(DisposalRequest::blockedMessage($item));
+      }
 
        // Issue #322 : attestation d'effacement exigee par l'entite avant cette sortie : bloquee
        // avant toute ecriture, ou creee avec un avertissement.

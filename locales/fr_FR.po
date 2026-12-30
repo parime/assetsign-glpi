@@ -13002,6 +13002,294 @@ msgstr "Réservation introuvable."
 msgid "La date de la réservation ne peut pas être reprise sur cette fiche."
 msgstr "La date de la réservation ne peut pas être reprise sur cette fiche."
 
+#, php-format
+msgid "Réponse de %1$s le %2$s"
+msgstr "Réponse de %1$s le %2$s"
+
+msgid ""
+"Le technicien propose la sortie depuis le matériel, avec son motif. GLPI "
+"crée un ticket et demande sa validation à l'approbateur. La fiche de sortie "
+"ne peut être créée qu'après son accord. La personne qui demande ne peut pas "
+"approuver sa propre demande."
+msgstr ""
+"Le technicien propose la sortie depuis le matériel, avec son motif. GLPI "
+"crée un ticket et demande sa validation à l'approbateur. La fiche de sortie "
+"ne peut être créée qu'après son accord. La personne qui demande ne peut pas "
+"approuver sa propre demande."
+
+msgid "Sorties à faire approuver"
+msgstr "Sorties à faire approuver"
+
+msgid ""
+"Aucune case cochée : les fiches se créent sans approbation. Pour la réforme, "
+"il n'y a pas de fiche : la date de réforme de l'onglet Gestion n'est posée "
+"qu'après l'accord."
+msgstr ""
+"Aucune case cochée : les fiches se créent sans approbation. Pour la réforme, "
+"il n'y a pas de fiche : la date de réforme de l'onglet Gestion n'est posée "
+"qu'après l'accord."
+
+msgid "Personne qui approuve"
+msgstr "Personne qui approuve"
+
+msgid "Ou groupe qui approuve"
+msgstr "Ou groupe qui approuve"
+
+msgid ""
+"Le groupe n'est utilisé que si aucune personne n'est choisie ; la réponse "
+"d'un seul de ses membres suffit. L'approbateur a besoin du droit de valider "
+"les demandes dans son profil GLPI. Les messages sont ceux de la validation "
+"des tickets (Configuration > Notifications)."
+msgstr ""
+"Le groupe n'est utilisé que si aucune personne n'est choisie ; la réponse "
+"d'un seul de ses membres suffit. L'approbateur a besoin du droit de valider "
+"les demandes dans son profil GLPI. Les messages sont ceux de la validation "
+"des tickets (Configuration > Notifications)."
+
+msgid "Approbation"
+msgstr "Approbation"
+
+msgid "Toutes"
+msgstr "Toutes"
+
+msgid "Aucune demande de sortie"
+msgstr "Aucune demande de sortie"
+
+msgid "Aucune demande de sortie en cours"
+msgstr "Aucune demande de sortie en cours"
+
+msgid "Une sortie se propose depuis l'onglet Attributions du matériel."
+msgstr "Une sortie se propose depuis l'onglet Attributions du matériel."
+
+msgid "Demande"
+msgstr "Demande"
+
+#, php-format
+msgid "Par %1$s le %2$s"
+msgstr "Par %1$s le %2$s"
+
+msgid "Répondre dans le ticket"
+msgstr "Répondre dans le ticket"
+
+msgid "Fiche de sortie"
+msgstr "Fiche de sortie"
+
+msgid "Enregistrer la date de réforme"
+msgstr "Enregistrer la date de réforme"
+
+msgid "Sortie du parc à faire approuver"
+msgstr "Sortie du parc à faire approuver"
+
+msgid ""
+"Cette entité fait approuver la sortie d'un matériel avant de créer sa fiche."
+msgstr ""
+"Cette entité fait approuver la sortie d'un matériel avant de créer sa fiche."
+
+#, php-format
+msgid "La demande sera envoyée à : %s."
+msgstr "La demande sera envoyée à : %s."
+
+msgid "Sortie proposée"
+msgstr "Sortie proposée"
+
+msgid "Choisir"
+msgstr "Choisir"
+
+msgid "Exemple : écran cassé, réparation plus chère que le remplacement"
+msgstr "Exemple : écran cassé, réparation plus chère que le remplacement"
+
+msgid "Proposer la sortie"
+msgstr "Proposer la sortie"
+
+msgid "Ouvrir l'onglet Attributions du matériel"
+msgstr "Ouvrir l'onglet Attributions du matériel"
+
+msgid ""
+"Sortie proposée. La fiche pourra être créée après l'accord de l'approbateur."
+msgstr ""
+"Sortie proposée. La fiche pourra être créée après l'accord de l'approbateur."
+
+msgid "Demande de sortie annulée."
+msgstr "Demande de sortie annulée."
+
+msgid "Réforme enregistrée."
+msgstr "Réforme enregistrée."
+
+msgid "Demande de sortie"
+msgid_plural "Demandes de sortie"
+msgstr[0] "Demande de sortie"
+msgstr[1] "Demandes de sortie"
+
+msgid "En attente d'approbation"
+msgstr "En attente d'approbation"
+
+msgid "Approuvée, sortie à faire"
+msgstr "Approuvée, sortie à faire"
+
+msgid "Refusée"
+msgstr "Refusée"
+
+msgid "Sortie enregistrée"
+msgstr "Sortie enregistrée"
+
+msgid ""
+"Approbateur refusé : cette personne n'a pas le droit d'approuver une demande "
+"dans cette entité (droit « Validation » des tickets de son profil). Le "
+"réglage précédent est conservé."
+msgstr ""
+"Approbateur refusé : cette personne n'a pas le droit d'approuver une demande "
+"dans cette entité (droit « Validation » des tickets de son profil). Le "
+"réglage précédent est conservé."
+
+msgid ""
+"Groupe d'approbateurs refusé : aucun de ses membres n'a le droit d'approuver "
+"une demande dans cette entité. Le réglage précédent est conservé."
+msgstr ""
+"Groupe d'approbateurs refusé : aucun de ses membres n'a le droit d'approuver "
+"une demande dans cette entité. Le réglage précédent est conservé."
+
+msgid ""
+"Approbation des sorties non enregistrée : choisissez d'abord la personne ou "
+"le groupe qui approuve. Le réglage précédent est conservé."
+msgstr ""
+"Approbation des sorties non enregistrée : choisissez d'abord la personne ou "
+"le groupe qui approuve. Le réglage précédent est conservé."
+
+msgid "Cette sortie attend encore son approbation : rien n'a été créé."
+msgstr "Cette sortie attend encore son approbation : rien n'a été créé."
+
+msgid ""
+"Cette sortie doit d'abord être approuvée : proposez-la depuis l'onglet "
+"Attributions du matériel."
+msgstr ""
+"Cette sortie doit d'abord être approuvée : proposez-la depuis l'onglet "
+"Attributions du matériel."
+
+#, php-format
+msgid "Sortie approuvée enregistrée : %s"
+msgstr "Sortie approuvée enregistrée : %s"
+
+msgid "Cette sortie ne peut pas être proposée pour ce matériel."
+msgstr "Cette sortie ne peut pas être proposée pour ce matériel."
+
+msgid ""
+"Indiquez le motif de la sortie : l'approbateur en a besoin pour décider."
+msgstr ""
+"Indiquez le motif de la sortie : l'approbateur en a besoin pour décider."
+
+msgid "Une demande de sortie est déjà en cours pour ce matériel."
+msgstr "Une demande de sortie est déjà en cours pour ce matériel."
+
+#, php-format
+msgid "Sortie du parc à approuver : %1$s (%2$s)"
+msgstr "Sortie du parc à approuver : %1$s (%2$s)"
+
+msgid ""
+"Le ticket de la demande n'a pas pu être créé : un champ obligatoire du "
+"gabarit de ticket n'est sans doute pas renseigné."
+msgstr ""
+"Le ticket de la demande n'a pas pu être créé : un champ obligatoire du "
+"gabarit de ticket n'est sans doute pas renseigné."
+
+msgid "La demande de sortie n'a pas pu être enregistrée."
+msgstr "La demande de sortie n'a pas pu être enregistrée."
+
+#, php-format
+msgid "Sortie proposée (%1$s), approbation demandée à %2$s, ticket n° %3$d"
+msgstr "Sortie proposée (%1$s), approbation demandée à %2$s, ticket n° %3$d"
+
+msgid ""
+"Votre profil GLPI ne permet pas de créer un ticket et de demander son "
+"approbation."
+msgstr ""
+"Votre profil GLPI ne permet pas de créer un ticket et de demander son "
+"approbation."
+
+msgid ""
+"Aucun approbateur valable pour cette entité : demandez à un administrateur "
+"de vérifier l'onglet Approbation de la configuration du plugin."
+msgstr ""
+"Aucun approbateur valable pour cette entité : demandez à un administrateur "
+"de vérifier l'onglet Approbation de la configuration du plugin."
+
+msgid ""
+"Vous êtes l'approbateur de cette entité : une autre personne doit proposer "
+"cette sortie."
+msgstr ""
+"Vous êtes l'approbateur de cette entité : une autre personne doit proposer "
+"cette sortie."
+
+#, php-format
+msgid "Sortie proposée : %s"
+msgstr "Sortie proposée : %s"
+
+#, php-format
+msgid "Matériel : %1$s « %2$s »"
+msgstr "Matériel : %1$s « %2$s »"
+
+#, php-format
+msgid "Modèle : %s"
+msgstr "Modèle : %s"
+
+#, php-format
+msgid "Utilisateur actuel : %s"
+msgstr "Utilisateur actuel : %s"
+
+msgid "Motif :"
+msgstr "Motif :"
+
+msgid "Cette demande ne peut plus être annulée."
+msgstr "Cette demande ne peut plus être annulée."
+
+#, php-format
+msgid "Demande de sortie annulée : %s"
+msgstr "Demande de sortie annulée : %s"
+
+msgid "Cette réforme n'est pas approuvée ou est déjà enregistrée."
+msgstr "Cette réforme n'est pas approuvée ou est déjà enregistrée."
+
+msgid ""
+"Votre profil GLPI ne permet pas de modifier les informations de gestion de "
+"ce matériel."
+msgstr ""
+"Votre profil GLPI ne permet pas de modifier les informations de gestion de "
+"ce matériel."
+
+msgid ""
+"Vous avez proposé cette sortie du parc : une autre personne doit l'approuver "
+"ou la refuser."
+msgstr ""
+"Vous avez proposé cette sortie du parc : une autre personne doit l'approuver "
+"ou la refuser."
+
+#, php-format
+msgid "Sortie approuvée (%1$s) par %2$s"
+msgstr "Sortie approuvée (%1$s) par %2$s"
+
+#, php-format
+msgid "Sortie refusée (%1$s) par %2$s : %3$s"
+msgstr "Sortie refusée (%1$s) par %2$s : %3$s"
+
+#, php-format
+msgid "Sortie de nouveau en attente d'approbation : %s"
+msgstr "Sortie de nouveau en attente d'approbation : %s"
+
+msgid ""
+"Les sorties du parc proposées (don, vente, destruction, réforme) : qui les a "
+"demandées, qui les a approuvées ou refusées, quand et pourquoi."
+msgstr ""
+"Les sorties du parc proposées (don, vente, destruction, réforme) : qui les a "
+"demandées, qui les a approuvées ou refusées, quand et pourquoi."
+
+msgid ""
+"L'approbateur répond dans le ticket de la demande. Après son accord, ouvrez "
+"le matériel et créez la fiche de sortie. Une sortie se propose depuis "
+"l'onglet Attributions du matériel."
+msgstr ""
+"L'approbateur répond dans le ticket de la demande. Après son accord, ouvrez "
+"le matériel et créez la fiche de sortie. Une sortie se propose depuis "
+"l'onglet Attributions du matériel."
+
 #: src/SetupWizard.php:121 templates/_template_link.html.twig
 msgid "Configuration > Intitulés"
 msgstr "Configuration > Intitulés"
