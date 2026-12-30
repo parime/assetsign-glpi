@@ -1,0 +1,50 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #572 : partie qui remet le matériel (à gauche) et bénéficiaire (à droite). Une information
+   masquée par l'entité ou inconnue n'est pas affichée comme connue. #}
+<table class="parties-table">
+    <tr>
+        <th>{{ parties.is_return ? __('Partie qui reprend', 'assetsign') : __('Partie qui remet', 'assetsign') }}</th>
+        <th>{{ beneficiary_is_external|default(false) ? __('Bénéficiaire (externe, sans compte GLPI)', 'assetsign') : __('Bénéficiaire', 'assetsign') }}</th>
+    </tr>
+    <tr>
+        <td>
+            {% if parties.show.handed_over %}
+            <div class="party-label">{{ parties.is_return ? __('Repris en main propre par', 'assetsign') : __('Remis en main propre par', 'assetsign') }}</div>
+            <div class="party-value">{{ parties.handed_over_by ?: __('Non renseigné', 'assetsign') }}</div>
+            {% endif %}
+            {% if parties.show.previous and parties.recorded %}
+            <div class="party-label">{{ parties.is_return ? __('Affecté avant la reprise à', 'assetsign') : __('Affecté avant la remise à', 'assetsign') }}</div>
+            <div class="party-value">
+                {%- if parties.previous_user %}{{ parties.previous_user }}{% endif -%}
+                {%- if parties.previous_groups %}{% if parties.previous_user %}<br>{% endif %}{{ __('Groupe : %s', 'assetsign')|format(parties.previous_groups) }}{% endif -%}
+                {%- if not parties.previous_user and not parties.previous_groups %}{{ __('Personne (matériel non affecté)', 'assetsign') }}{% endif -%}
+            </div>
+            {% endif %}
+            {% if parties.show.prepared and parties.recorded %}
+            <div class="party-label">{{ __('Document préparé par', 'assetsign') }}</div>
+            <div class="party-value">{{ parties.prepared_by ?: __('Création automatique', 'assetsign') }}</div>
+            {% endif %}
+        </td>
+        <td>
+            <div class="party-label">{{ __('Nom', 'assetsign') }}</div>
+            <div class="party-value">{{ beneficiary_name }}</div>
+            {% if shown_contact %}
+            <div class="party-label">{{ beneficiary_is_external|default(false) ? __('Contact', 'assetsign') : __('E-mail', 'assetsign') }}</div>
+            <div class="party-value">{{ shown_contact }}</div>
+            {% endif %}
+        </td>
+    </tr>
+</table>

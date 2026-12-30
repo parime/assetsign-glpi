@@ -20,6 +20,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   ouvre un ticket de réapprovisionnement prérempli, jamais créé d'office. Cinq cartes pour le tableau
   de bord de GLPI. Tout est limité aux entités actives et aux types de matériel que l'utilisateur
   peut lire.
+- **Qui a préparé, à qui le matériel était affecté, qui l'a remis** (#572). Chaque fiche enregistre
+  trois informations distinctes : la personne qui l'a préparée, l'utilisateur et les groupes auxquels
+  le matériel était affecté avant la remise (relevés à la création, jamais recalculés ensuite) et la
+  personne qui le remet en main propre (par défaut celle qui prépare, modifiable jusqu'à la
+  signature). Elles figurent sur la fiche, dans quatre colonnes à ajouter à la liste des attributions
+  et sur le PDF : la partie qui remet à gauche, le bénéficiaire à droite, avec un emplacement de
+  signature pour chacun sur le document à signer à la main. Quatre réglages par entité (onglet
+  Compléments) masquent chaque information ou les adresses e-mail. Les fiches antérieures indiquent
+  « Non enregistré » et les PDF déjà signés ne changent pas.
 
 ### Changed
 

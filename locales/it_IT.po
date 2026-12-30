@@ -10779,3 +10779,102 @@ msgstr ""
 
 msgid "Dossier de départ"
 msgstr "Pratica di uscita"
+
+msgid "Personne qui remet le matériel enregistrée."
+msgstr "Persona che consegna il materiale salvata."
+
+msgid "Utilisateur précédent"
+msgstr "Utente precedente"
+
+msgid "Groupe précédent"
+msgstr "Gruppo precedente"
+
+msgid "Remis en main propre par"
+msgstr "Consegnato a mano da"
+
+msgid ""
+"Cette fiche ne peut plus être modifiée (déjà signée, expirée ou annulée)."
+msgstr ""
+"Questa scheda non può più essere modificata (già firmata, scaduta o "
+"annullata)."
+
+msgid "Personne introuvable, inactive ou sans accès à l'entité de cette fiche."
+msgstr ""
+"Persona non trovata, inattiva o senza accesso all'entità di questa scheda."
+
+#, php-format
+msgid "Remis en main propre par : %1$s (avant : %2$s)"
+msgstr "Consegnato a mano da: %1$s (prima: %2$s)"
+
+msgid "Non renseigné"
+msgstr "Non indicato"
+
+msgid "Affecté avant la remise à"
+msgstr "Assegnato prima della consegna a"
+
+msgid "Affecté avant la reprise à"
+msgstr "Assegnato prima del ritiro a"
+
+msgid "Création automatique"
+msgstr "Creazione automatica"
+
+#, php-format
+msgid "Groupe : %s"
+msgstr "Gruppo: %s"
+
+msgid "Non enregistré (fiche créée avant cette fonction)"
+msgstr "Non registrato (scheda creata prima di questa funzione)"
+
+msgid ""
+"Par défaut, la personne qui prépare la fiche. Modifiable jusqu'à la "
+"signature."
+msgstr ""
+"Per impostazione predefinita, la persona che prepara la scheda. Modificabile "
+"fino alla firma."
+
+msgid "Personne (matériel non affecté)"
+msgstr "Nessuno (materiale non assegnato)"
+
+msgid "Préparation et remise"
+msgstr "Preparazione e consegna"
+
+msgid "Repris en main propre par"
+msgstr "Ritirato a mano da"
+
+msgid "Avec un emplacement de signature sur le document à signer à la main."
+msgstr "Con uno spazio per la firma sul documento da firmare a mano."
+
+msgid ""
+"Ces quatre réglages s'appliquent aux prochains documents ; un PDF déjà signé "
+"n'est jamais modifié."
+msgstr ""
+"Queste quattro impostazioni si applicano ai prossimi documenti; un PDF già "
+"firmato non viene mai modificato."
+
+msgid "PDF : afficher les adresses e-mail"
+msgstr "PDF: mostrare gli indirizzi e-mail"
+
+msgid "PDF : afficher qui a préparé le document"
+msgstr "PDF: mostrare chi ha preparato il documento"
+
+msgid "PDF : afficher qui remet le matériel en main propre"
+msgstr "PDF: mostrare chi consegna il materiale a mano"
+
+msgid "PDF : afficher à qui le matériel était affecté avant la remise"
+msgstr "PDF: mostrare a chi era assegnato il materiale prima della consegna"
+
+msgid ""
+"Utilisateur et groupe. Le bénéficiaire lit ce document : décochez si le nom "
+"du détenteur précédent ne doit pas lui être communiqué."
+msgstr ""
+"Utente e gruppo. Il beneficiario legge questo documento: deselezionare se il "
+"nome del detentore precedente non deve essergli comunicato."
+
+msgid "Document préparé par"
+msgstr "Documento preparato da"
+
+msgid "Partie qui remet"
+msgstr "Parte che consegna"
+
+msgid "Partie qui reprend"
+msgstr "Parte che ritira"

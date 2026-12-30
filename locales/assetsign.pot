@@ -11359,3 +11359,125 @@ msgstr ""
 #: templates/components/sheet_row_actions.html.twig
 msgid "Dossier de départ"
 msgstr ""
+
+#: src/Api/AssetsignFormController.php:280
+msgid "Personne qui remet le matériel enregistrée."
+msgstr ""
+
+#: src/HandoverParties.php:48
+msgid "Utilisateur précédent"
+msgstr ""
+
+#: src/HandoverParties.php:50
+msgid "Groupe précédent"
+msgstr ""
+
+#: src/HandoverParties.php:53 templates/_handover_parties.html.twig
+#: templates/confirm_modal.html.twig templates/pdf/_paper_signatures.html.twig
+#: templates/pdf/_parties.html.twig templates/pdf/handover.html.twig
+msgid "Remis en main propre par"
+msgstr ""
+
+#: src/HandoverParties.php:137
+msgid ""
+"Cette fiche ne peut plus être modifiée (déjà signée, expirée ou annulée)."
+msgstr ""
+
+#: src/HandoverParties.php:143
+msgid "Personne introuvable, inactive ou sans accès à l'entité de cette fiche."
+msgstr ""
+
+#: src/HandoverParties.php:152
+#, php-format
+msgid "Remis en main propre par : %1$s (avant : %2$s)"
+msgstr ""
+
+#: src/HandoverParties.php:153 src/HandoverParties.php:154
+#: templates/_handover_parties.html.twig templates/pdf/_parties.html.twig
+msgid "Non renseigné"
+msgstr ""
+
+#: templates/_handover_parties.html.twig templates/pdf/_parties.html.twig
+msgid "Affecté avant la remise à"
+msgstr ""
+
+#: templates/_handover_parties.html.twig templates/pdf/_parties.html.twig
+msgid "Affecté avant la reprise à"
+msgstr ""
+
+#: templates/_handover_parties.html.twig templates/pdf/_parties.html.twig
+msgid "Création automatique"
+msgstr ""
+
+#: templates/_handover_parties.html.twig templates/pdf/_parties.html.twig
+#, php-format
+msgid "Groupe : %s"
+msgstr ""
+
+#: templates/_handover_parties.html.twig
+msgid "Non enregistré (fiche créée avant cette fonction)"
+msgstr ""
+
+#: templates/_handover_parties.html.twig
+msgid ""
+"Par défaut, la personne qui prépare la fiche. Modifiable jusqu'à la "
+"signature."
+msgstr ""
+
+#: templates/_handover_parties.html.twig templates/pdf/_parties.html.twig
+msgid "Personne (matériel non affecté)"
+msgstr ""
+
+#: templates/_handover_parties.html.twig
+msgid "Préparation et remise"
+msgstr ""
+
+#: templates/_handover_parties.html.twig
+#: templates/pdf/_paper_signatures.html.twig templates/pdf/_parties.html.twig
+#: templates/pdf/handover.html.twig
+msgid "Repris en main propre par"
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid "Avec un emplacement de signature sur le document à signer à la main."
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"Ces quatre réglages s'appliquent aux prochains documents ; un PDF déjà signé "
+"n'est jamais modifié."
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid "PDF : afficher les adresses e-mail"
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid "PDF : afficher qui a préparé le document"
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid "PDF : afficher qui remet le matériel en main propre"
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid "PDF : afficher à qui le matériel était affecté avant la remise"
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"Utilisateur et groupe. Le bénéficiaire lit ce document : décochez si le nom "
+"du détenteur précédent ne doit pas lui être communiqué."
+msgstr ""
+
+#: templates/pdf/_parties.html.twig
+msgid "Document préparé par"
+msgstr ""
+
+#: templates/pdf/_parties.html.twig
+msgid "Partie qui remet"
+msgstr ""
+
+#: templates/pdf/_parties.html.twig
+msgid "Partie qui reprend"
+msgstr ""

@@ -10598,3 +10598,101 @@ msgstr ""
 
 msgid "Dossier de départ"
 msgstr "Departure file"
+
+msgid "Personne qui remet le matériel enregistrée."
+msgstr "Person handing over the equipment saved."
+
+msgid "Utilisateur précédent"
+msgstr "Previous user"
+
+msgid "Groupe précédent"
+msgstr "Previous group"
+
+msgid "Remis en main propre par"
+msgstr "Handed over in person by"
+
+msgid ""
+"Cette fiche ne peut plus être modifiée (déjà signée, expirée ou annulée)."
+msgstr ""
+"This record can no longer be changed (already signed, expired or cancelled)."
+
+msgid "Personne introuvable, inactive ou sans accès à l'entité de cette fiche."
+msgstr ""
+"Person not found, inactive or without access to the entity of this record."
+
+#, php-format
+msgid "Remis en main propre par : %1$s (avant : %2$s)"
+msgstr "Handed over in person by: %1$s (before: %2$s)"
+
+msgid "Non renseigné"
+msgstr "Not specified"
+
+msgid "Affecté avant la remise à"
+msgstr "Assigned before the handover to"
+
+msgid "Affecté avant la reprise à"
+msgstr "Assigned before the return to"
+
+msgid "Création automatique"
+msgstr "Created automatically"
+
+#, php-format
+msgid "Groupe : %s"
+msgstr "Group: %s"
+
+msgid "Non enregistré (fiche créée avant cette fonction)"
+msgstr "Not recorded (record created before this feature)"
+
+msgid ""
+"Par défaut, la personne qui prépare la fiche. Modifiable jusqu'à la "
+"signature."
+msgstr ""
+"By default, the person who prepares the record. Can be changed until it is "
+"signed."
+
+msgid "Personne (matériel non affecté)"
+msgstr "Nobody (unassigned equipment)"
+
+msgid "Préparation et remise"
+msgstr "Preparation and handover"
+
+msgid "Repris en main propre par"
+msgstr "Taken back in person by"
+
+msgid "Avec un emplacement de signature sur le document à signer à la main."
+msgstr "With a signature space on the document to be signed by hand."
+
+msgid ""
+"Ces quatre réglages s'appliquent aux prochains documents ; un PDF déjà signé "
+"n'est jamais modifié."
+msgstr ""
+"These four settings apply to future documents; a PDF that is already signed "
+"is never changed."
+
+msgid "PDF : afficher les adresses e-mail"
+msgstr "PDF: show email addresses"
+
+msgid "PDF : afficher qui a préparé le document"
+msgstr "PDF: show who prepared the document"
+
+msgid "PDF : afficher qui remet le matériel en main propre"
+msgstr "PDF: show who hands over the equipment in person"
+
+msgid "PDF : afficher à qui le matériel était affecté avant la remise"
+msgstr "PDF: show who the equipment was assigned to before the handover"
+
+msgid ""
+"Utilisateur et groupe. Le bénéficiaire lit ce document : décochez si le nom "
+"du détenteur précédent ne doit pas lui être communiqué."
+msgstr ""
+"User and group. The recipient reads this document: untick if the name of the "
+"previous holder must not be disclosed to them."
+
+msgid "Document préparé par"
+msgstr "Document prepared by"
+
+msgid "Partie qui remet"
+msgstr "Handing-over party"
+
+msgid "Partie qui reprend"
+msgstr "Party taking back"

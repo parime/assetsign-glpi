@@ -10733,3 +10733,100 @@ msgstr ""
 
 msgid "Dossier de départ"
 msgstr "Expediente de salida"
+
+msgid "Personne qui remet le matériel enregistrée."
+msgstr "Persona que entrega el equipo guardada."
+
+msgid "Utilisateur précédent"
+msgstr "Usuario anterior"
+
+msgid "Groupe précédent"
+msgstr "Grupo anterior"
+
+msgid "Remis en main propre par"
+msgstr "Entregado en mano por"
+
+msgid ""
+"Cette fiche ne peut plus être modifiée (déjà signée, expirée ou annulée)."
+msgstr "Esta ficha ya no se puede modificar (ya firmada, caducada o anulada)."
+
+msgid "Personne introuvable, inactive ou sans accès à l'entité de cette fiche."
+msgstr ""
+"Persona no encontrada, inactiva o sin acceso a la entidad de esta ficha."
+
+#, php-format
+msgid "Remis en main propre par : %1$s (avant : %2$s)"
+msgstr "Entregado en mano por: %1$s (antes: %2$s)"
+
+msgid "Non renseigné"
+msgstr "No indicado"
+
+msgid "Affecté avant la remise à"
+msgstr "Asignado antes de la entrega a"
+
+msgid "Affecté avant la reprise à"
+msgstr "Asignado antes de la recogida a"
+
+msgid "Création automatique"
+msgstr "Creación automática"
+
+#, php-format
+msgid "Groupe : %s"
+msgstr "Grupo: %s"
+
+msgid "Non enregistré (fiche créée avant cette fonction)"
+msgstr "No registrado (ficha creada antes de esta función)"
+
+msgid ""
+"Par défaut, la personne qui prépare la fiche. Modifiable jusqu'à la "
+"signature."
+msgstr ""
+"Por defecto, la persona que prepara la ficha. Se puede cambiar hasta la "
+"firma."
+
+msgid "Personne (matériel non affecté)"
+msgstr "Nadie (equipo sin asignar)"
+
+msgid "Préparation et remise"
+msgstr "Preparación y entrega"
+
+msgid "Repris en main propre par"
+msgstr "Recogido en mano por"
+
+msgid "Avec un emplacement de signature sur le document à signer à la main."
+msgstr "Con un espacio de firma en el documento que se firma a mano."
+
+msgid ""
+"Ces quatre réglages s'appliquent aux prochains documents ; un PDF déjà signé "
+"n'est jamais modifié."
+msgstr ""
+"Estos cuatro ajustes se aplican a los próximos documentos; un PDF ya firmado "
+"nunca se modifica."
+
+msgid "PDF : afficher les adresses e-mail"
+msgstr "PDF: mostrar las direcciones de correo"
+
+msgid "PDF : afficher qui a préparé le document"
+msgstr "PDF: mostrar quién preparó el documento"
+
+msgid "PDF : afficher qui remet le matériel en main propre"
+msgstr "PDF: mostrar quién entrega el equipo en mano"
+
+msgid "PDF : afficher à qui le matériel était affecté avant la remise"
+msgstr "PDF: mostrar a quién estaba asignado el equipo antes de la entrega"
+
+msgid ""
+"Utilisateur et groupe. Le bénéficiaire lit ce document : décochez si le nom "
+"du détenteur précédent ne doit pas lui être communiqué."
+msgstr ""
+"Usuario y grupo. El beneficiario lee este documento: desmarque si no debe "
+"conocer el nombre del titular anterior."
+
+msgid "Document préparé par"
+msgstr "Documento preparado por"
+
+msgid "Partie qui remet"
+msgstr "Parte que entrega"
+
+msgid "Partie qui reprend"
+msgstr "Parte que recoge"
