@@ -1,0 +1,30 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #611 : ce qui compte comme matériel, écrit là où le résultat est lu. Variables : is_user,
+   count_assigned (onglet d'un lieu seulement). #}
+<ul class="mb-0 ps-3 text-secondary">
+  {% if is_user %}
+    <li>{{ __('Matériel de la personne : celui dont elle est l\'utilisateur dans GLPI (champ « Utilisateur »), prêts compris.', 'assetsign') }}</li>
+  {% elseif count_assigned is not defined %}
+    <li>{{ __('Matériel du lieu : celui qui est placé exactement dans ce lieu (pas dans un sous-lieu) et qui n\'a pas d\'utilisateur, sauf si le profil demande de le compter aussi.', 'assetsign') }}</li>
+  {% elseif count_assigned %}
+    <li>{{ __('Matériel du lieu : celui qui est placé exactement dans ce lieu (pas dans un sous-lieu), avec ou sans utilisateur, comme le demande ce profil.', 'assetsign') }}</li>
+  {% else %}
+    <li>{{ __('Matériel du lieu : celui qui est placé exactement dans ce lieu (pas dans un sous-lieu) et qui n\'a pas d\'utilisateur.', 'assetsign') }}</li>
+  {% endif %}
+  <li>{{ __('Ne comptent pas : la corbeille, les gabarits et les statuts réglés comme sortis du parc. Un matériel en réparation compte.', 'assetsign') }}</li>
+  <li>{{ __('Un matériel n\'est compté qu\'une fois : il répond d\'abord à la ligne de son type précis, puis à celle de tous les types.', 'assetsign') }}</li>
+  <li>{{ __('Le reste est en trop, pour les types attendus par le profil et ceux qu\'AssetSign gère dans l\'entité du matériel.', 'assetsign') }}</li>
+</ul>

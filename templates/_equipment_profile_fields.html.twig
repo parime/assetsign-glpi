@@ -1,0 +1,71 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #611 : champs particuliers d'un profil de dotation (EquipmentProfile::displaySpecificTypeField()) :
+   ce qu'il décrit, et les lignes de matériel attendu. #}
+{% if field == 'target' %}
+  <select class="form-select" name="target_itemtype" id="assetsign-equipment-target" aria-label="{{ __('Ce profil décrit', 'assetsign') }}" {{ uses > 0 ? 'disabled' : '' }}>
+    {% for value, label in targets %}<option value="{{ value }}" {{ value == target ? 'selected' : '' }}>{{ label }}</option>{% endfor %}
+  </select>
+  {% if uses > 0 %}<div class="form-text">{{ __('Ce profil est déjà attribué (%d fois) : ce choix ne change plus.', 'assetsign')|format(uses) }}</div>{% endif %}
+  <div id="assetsign-equipment-location" class="mt-2" {{ target == 'Location' ? '' : 'hidden' }}>
+    <input type="hidden" name="count_assigned" value="0">
+    <label class="form-check mb-0">
+      <input type="checkbox" class="form-check-input" name="count_assigned" value="1" {{ count_assigned ? 'checked' : '' }}>
+      <span class="form-check-label">{{ __('Compter aussi le matériel du lieu qui a un utilisateur', 'assetsign') }}</span>
+    </label>
+  </div>
+  <script>
+    document.getElementById('assetsign-equipment-target').addEventListener('change', function () {
+      document.getElementById('assetsign-equipment-location').hidden = this.value !== 'Location';
+    });
+  </script>
+{% else %}
+  {% macro line(row, choices, max_quantity) %}
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-2" data-assetsign-equipment-line>
+      <input type="number" name="_lines_quantity[]" class="form-control" style="width: 90px;" min="0" max="{{ max_quantity }}" value="{{ row.quantity|default(1) }}" aria-label="{{ __('Quantité', 'assetsign') }}">
+      <select name="_lines_type[]" class="form-select w-auto" style="min-width: 260px;" aria-label="{{ __('Type de matériel', 'assetsign') }}">
+        <option value="">{{ __('Choisir un type de matériel', 'assetsign') }}</option>
+        {% if row.missing|default('') %}<option value="{{ row.choice }}" selected>{{ row.missing }}</option>{% endif %}
+        {% for group in choices %}
+          <optgroup label="{{ group.label }}">
+            {% for value, label in group.choices %}<option value="{{ value }}" {{ value == row.choice|default('') ? 'selected' : '' }}>{{ label }}</option>{% endfor %}
+          </optgroup>
+        {% endfor %}
+      </select>
+      <button type="button" class="btn btn-sm btn-ghost-danger" data-assetsign-equipment-remove title="{{ __('Retirer cette ligne', 'assetsign') }}" aria-label="{{ __('Retirer cette ligne', 'assetsign') }}"><i class="ti ti-trash"></i></button>
+    </div>
+  {% endmacro %}
+  <input type="hidden" name="_lines_type[]" value="">
+  <input type="hidden" name="_lines_quantity[]" value="0">
+  <div id="assetsign-equipment-lines">
+    {% for row in lines %}{{ _self.line(row, choices, max_quantity) }}{% endfor %}
+    {% if lines is empty %}{{ _self.line({}, choices, max_quantity) }}{% endif %}
+  </div>
+  <template id="assetsign-equipment-line-template">{{ _self.line({}, choices, max_quantity) }}</template>
+  <button type="button" class="btn btn-sm btn-outline-secondary" id="assetsign-equipment-add"><i class="ti ti-plus me-1"></i>{{ __('Ajouter une ligne', 'assetsign') }}</button>
+  <div class="form-text">{{ __('Choisissez « tous les types », ou un type précis (Portable, Écran 24 pouces...). Chaque matériel ne répond qu\'à une ligne, celle de son type précis d\'abord. Sans aucune ligne, le profil signifie : aucun matériel attendu.', 'assetsign') }}</div>
+  <script>
+    (function () {
+      var list = document.getElementById('assetsign-equipment-lines');
+      document.getElementById('assetsign-equipment-add').addEventListener('click', function () {
+        list.appendChild(document.getElementById('assetsign-equipment-line-template').content.cloneNode(true));
+      });
+      list.addEventListener('click', function (event) {
+        var button = event.target.closest('[data-assetsign-equipment-remove]');
+        if (button) { button.closest('[data-assetsign-equipment-line]').remove(); }
+      });
+    })();
+  </script>
+{% endif %}

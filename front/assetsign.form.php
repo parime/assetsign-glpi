@@ -87,8 +87,16 @@ if ($id <= 0 && $_POST === [] && Session::haveRight(Assetsign::$rightname, UPDAT
           throw new \Glpi\Exception\Http\NotFoundHttpException();
       }
    }
+    // Issue #611 : destinataire proposé, depuis l'écran des dotations.
+    $forUser = null;
+   if (isset($_GET['for_user'])) {
+       $forUser = new User();
+      if (!is_scalar($_GET['for_user']) || !$forUser->can((int) $_GET['for_user'], READ)) {
+          throw new \Glpi\Exception\Http\NotFoundHttpException();
+      }
+   }
     Html::header(Assetsign::shortTypeName(1), $_SERVER['PHP_SELF'], 'assets', \GlpiPlugin\Assetsign\Menu::class, Assetsign::class);
-    Assetsign::showNewAttribution((string) ($_GET['q'] ?? ''), $newItem);
+    Assetsign::showNewAttribution((string) ($_GET['q'] ?? ''), $newItem, $forUser);
     Html::footer();
     return;
 }

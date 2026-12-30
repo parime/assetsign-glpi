@@ -1,0 +1,553 @@
+<?php
+
+/**
+ * -------------------------------------------------------------------------
+ * AssetSign for GLPI
+ * Copyright (C) 2026 Vincent GUILLOTTE
+ * https://github.com/parime/assetsign-glpi
+ * -------------------------------------------------------------------------
+ * LICENSE
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version. See LICENSE for the full text.
+ * -------------------------------------------------------------------------
+ */
+
+namespace GlpiPlugin\Assetsign;
+
+use CommonDBTM;
+use Glpi\DBAL\QuerySubQuery;
+use GlpiPlugin\Assetsign\Security\CsvCell;
+use Location;
+use Session;
+use User;
+
+/**
+ * Issue #611 : compare le matériel des personnes, ou des lieux, au profil de dotation choisi pour eux.
+ *
+ * Matériel d'une personne : ce dont elle est l'utilisateur dans GLPI (`users_id`). Matériel d'un lieu : ce
+ * qui est placé exactement dans ce lieu (`locations_id`), sans utilisateur, sauf si le profil le demande
+ * (`count_assigned`). Corbeille, gabarits et statuts sortis du parc (Config::getRetiredStates()) exclus.
+ * Un type absent du profil ne compte, en surplus, que s'il est géré par AssetSign dans l'entité du matériel.
+ *
+ * Tout le matériel est compté, même hors des droits de la personne connectée : sinon un ordinateur d'une
+ * autre entité serait déclaré manquant. Il n'est alors jamais nommé, et `hidden` le signale.
+ *
+ * Le nombre de requêtes ne dépend pas du nombre de personnes, de lieux ni de matériels.
+ *
+ * @phpstan-type Item array{itemtype: string, types_id: int, id: int, name: string, visible: bool}
+ * @phpstan-type Row array{id: int, name: string, login: string, sort: string, profile_id: int, profile: string,
+ *     note: string, status: string, lines: list<array<string, mixed>>, missing: list<array<string, mixed>>,
+ *     surplus: list<array<string, mixed>>, items: list<Item>, hidden: int}
+ */
+final class EquipmentCompliance
+{
+   public const OK      = 'ok';
+   public const MISSING = 'missing';
+   public const SURPLUS = 'surplus';
+   public const BOTH    = 'both';
+   /** Sans profil : compté à part, jamais « non conforme ». */
+   public const NONE    = 'none';
+
+   /** Filtre « non conforme », quelle qu'en soit la raison. */
+   public const NOT_OK = 'ko';
+
+   /** @var array<int, Row>|null */
+   private ?array $rows = null;
+
+   /** @var array<string, string> */
+   private array $labels = [];
+
+   /** @param class-string<CommonDBTM> $target User ou Location */
+   public function __construct(private readonly string $target, private readonly int $onlyId = 0) {
+   }
+
+   /** @return array<string, string> */
+   public static function statusLabels(): array {
+      return [
+         self::OK      => __('Conforme', 'assetsign'),
+         self::NOT_OK  => __('Non conforme', 'assetsign'),
+         self::MISSING => __('Il manque du matériel', 'assetsign'),
+         self::SURPLUS => __('Il y a du matériel en trop', 'assetsign'),
+         self::BOTH    => __('Il manque du matériel, et il y en a en trop', 'assetsign'),
+         self::NONE    => __('Sans profil', 'assetsign'),
+      ];
+   }
+
+   /**
+    * Personnes ou lieux visibles, par nom, avec leur résultat.
+    *
+    * @return array<int, Row>
+    */
+   public function rows(): array {
+      if ($this->rows !== null) {
+         return $this->rows;
+      }
+      $rows = $this->targets();
+      $profiles = $this->profiles();
+      $chosen = [];
+      foreach ($this->allocations() as $id => $profileId) {
+         if (!isset($rows[$id])) {
+            continue;
+         }
+         $profile = $profiles[$profileId] ?? null;
+         if ($profile === null || !$profile['visible']) {
+            $rows[$id]['note'] = __('Profil d\'une entité que vous ne voyez pas', 'assetsign');
+         } else if (!$profile['active']) {
+            $rows[$id]['note'] = sprintf(__('Profil désactivé : %s', 'assetsign'), $profile['name']);
+         } else {
+            $rows[$id]['profile_id'] = $profileId;
+            $rows[$id]['profile'] = $profile['name'];
+            $chosen[$id] = $profile;
+         }
+      }
+      $items = $chosen === [] ? [] : $this->items($chosen);
+      foreach ($chosen as $id => $profile) {
+         $rows[$id] = $this->compare($profile['lines'], $items[$id] ?? []) + $rows[$id];
+      }
+
+      return $this->rows = $rows;
+   }
+
+   /** @return Row|null résultat d'une seule personne ou d'un seul lieu, déjà vérifié lisible par l'appelant */
+   public static function forTarget(CommonDBTM $target): ?array {
+      return (new self($target::class, $target->getID()))->rows()[$target->getID()] ?? null;
+   }
+
+   /**
+    * @param list<array{itemtype: string, types_id: int, quantity: int}> $lines
+    * @param list<Item> $items
+    * @return array<string, mixed>
+    */
+   private function compare(array $lines, array $items): array {
+      $match = EquipmentMatch::compute($lines, $items);
+      $all = [];
+      $missing = [];
+      foreach ($match['lines'] as $line) {
+         $line['label'] = $this->label($line['itemtype'], $line['types_id']);
+         $all[] = $line;
+         if ($line['found'] < $line['quantity']) {
+            $missing[] = ['quantity' => $line['quantity'] - $line['found']] + $line;
+         }
+      }
+      $surplus = [];
+      foreach ($match['surplus'] as $group) {
+         $visible = array_values(array_filter($group['items'], static fn (array $item): bool => $item['visible']));
+         $hidden = count($group['items']) - count($visible);
+         $surplus[] = [
+            'quantity' => $group['quantity'],
+            // Rien de visible : même le type n'est pas dit.
+            'label'    => $visible === [] ? '' : $this->surplusLabel($group['itemtype'], $group['types_id']),
+            'items'    => $visible,
+            'hidden'   => $hidden,
+            'choice'   => $group['quantity'] < count($group['items']),
+         ];
+      }
+
+      return [
+         'status'  => match (true) {
+            $missing !== [] && $surplus !== [] => self::BOTH,
+            $missing !== []                    => self::MISSING,
+            $surplus !== []                    => self::SURPLUS,
+            default                            => self::OK,
+         },
+         'lines'   => $all,
+         'missing' => $missing,
+         'surplus' => $surplus,
+         'items'   => $items,
+         'hidden'  => count(array_filter($items, static fn (array $item): bool => !$item['visible'])),
+      ];
+   }
+
+   private function label(string $itemtype, int $typesId): string {
+      return $this->labels[$itemtype . ':' . $typesId] ??= EquipmentProfile::lineLabel($itemtype, $typesId);
+   }
+
+   private function surplusLabel(string $itemtype, int $typesId): string {
+      return $typesId > 0 ? $this->label($itemtype, $typesId) : (string) $itemtype::getTypeName(1);
+   }
+
+   // ----------------------------------------------------------------------------------- Lecture
+
+   /**
+    * Comptes actifs, ou lieux, des entités actives de la session.
+    *
+    * @return array<int, Row>
+    */
+   private function targets(): array {
+      global $DB;
+
+      $entities = array_map('intval', array_values((array) ($_SESSION['glpiactiveentities'] ?? [])));
+      if ($this->target === User::class) {
+         $criteria = ['FROM' => 'glpi_users', 'WHERE' => ['glpi_users.id' => $this->onlyId]];
+         if ($this->onlyId === 0) {
+            if ($entities === []) {
+               return [];
+            }
+            $criteria = Campaign::memberCriteria($entities);
+         }
+         $criteria['SELECT'] = ['glpi_users.id', 'glpi_users.name', 'glpi_users.realname', 'glpi_users.firstname'];
+      } else {
+         $criteria = [
+            'SELECT' => ['id', 'completename AS name'],
+            'FROM'   => Location::getTable(),
+            'WHERE'  => $this->onlyId > 0 ? ['id' => $this->onlyId] : getEntitiesRestrictCriteria(Location::getTable(), '', '', true),
+         ];
+      }
+      $rows = [];
+      foreach ($DB->request($criteria) as $row) {
+         $id = (int) $row['id'];
+         $name = $this->target === User::class
+            ? (string) formatUserName(0, $row['name'], $row['realname'], $row['firstname'])
+            : (string) $row['name'];
+         $rows[$id] = [
+            'id' => $id, 'name' => $name, 'login' => $this->target === User::class ? (string) $row['name'] : '',
+            'sort' => self::searchKey($name . ' ' . $row['name'] . ' ' . ($row['firstname'] ?? '') . ' ' . ($row['realname'] ?? '')),
+            'profile_id' => 0, 'profile' => '', 'note' => '', 'status' => self::NONE,
+            'lines' => [], 'missing' => [], 'surplus' => [], 'items' => [], 'hidden' => 0,
+         ];
+      }
+      uasort($rows, static fn (array $a, array $b): int => [$a['sort'], $a['id']] <=> [$b['sort'], $b['id']]);
+
+      return $rows;
+   }
+
+   /** Texte comparé sans accent ni majuscule. */
+   private static function searchKey(string $text): string {
+      return (string) transliterator_transliterate('Any-Latin; Latin-ASCII; Lower()', $text);
+   }
+
+   /** @return array<int, array{name: string, visible: bool, active: bool, count_assigned: bool, lines: list<array{itemtype: string, types_id: int, quantity: int}>}> */
+   private function profiles(): array {
+      global $DB;
+
+      $profiles = [];
+      foreach ($DB->request(['FROM' => EquipmentProfile::getTable(), 'WHERE' => ['target_itemtype' => $this->target]]) as $row) {
+         $profiles[(int) $row['id']] = [
+            'name'           => (string) $row['name'],
+            'visible'        => (bool) Session::haveAccessToEntity((int) $row['entities_id'], (bool) $row['is_recursive']),
+            'active'         => (bool) $row['is_active'],
+            'count_assigned' => (bool) $row['count_assigned'],
+            'lines'          => EquipmentProfile::decodeLines((string) $row['item_lines']),
+         ];
+      }
+
+      return $profiles;
+   }
+
+   /** @return array<int, int> personne ou lieu => profil */
+   private function allocations(): array {
+      global $DB;
+
+      $where = ['itemtype' => $this->target] + ($this->onlyId > 0 ? ['items_id' => $this->onlyId] : []);
+      $allocations = [];
+      foreach ($DB->request(['FROM' => EquipmentAllocation::TABLE, 'WHERE' => $where]) as $row) {
+         $allocations[(int) $row['items_id']] = (int) $row[EquipmentAllocation::PROFILE_FIELD];
+      }
+
+      return $allocations;
+   }
+
+   /**
+    * Matériel compté, par personne ou par lieu.
+    *
+    * @param array<int, array{count_assigned: bool, lines: list<array{itemtype: string, types_id: int, quantity: int}>}> $chosen
+    * @return array<int, list<Item>>
+    */
+   private function items(array $chosen): array {
+      global $DB;
+
+      $owner = $this->target === User::class ? 'users_id' : 'locations_id';
+      $found = [];
+      foreach (Config::getAllManageableItemtypes() as $itemtype) {
+         if (!is_a($itemtype, CommonDBTM::class, true) || !(new $itemtype())->isField($owner)) {
+            continue;
+         }
+         $item = new $itemtype();
+         $table = $itemtype::getTable();
+         $where = [
+            ["$table.$owner" => $this->onlyId > 0 ? $this->onlyId : new QuerySubQuery([
+               'SELECT' => ['items_id'],
+               'FROM'   => EquipmentAllocation::TABLE,
+               'WHERE'  => ['itemtype' => $this->target],
+            ])],
+         ];
+         foreach (['is_deleted', 'is_template'] as $flag) {
+            if ($item->isField($flag)) {
+               $where[] = ["$table.$flag" => 0];
+            }
+         }
+         // Actifs personnalisés : tous dans la même table, distingués par leur définition.
+         $system = $itemtype::getSystemSQLCriteria($table);
+         if ($system !== []) {
+            $where[] = $system;
+         }
+         $visible = self::visibleIds($item, $where);
+         $typeField = $item->getTypeForeignKeyField();
+         $fields = array_filter(['id', 'name', $owner, 'entities_id', $typeField, 'states_id', 'users_id'], static fn (?string $field): bool => $field !== null && $item->isField($field));
+         foreach ($DB->request([
+            'SELECT' => array_values(array_unique(array_map(static fn (string $field): string => "$table.$field", $fields))),
+            'FROM'   => $table,
+            'WHERE'  => $where,
+            'ORDER'  => ["$table.name", "$table.id"],
+         ]) as $row) {
+            $profile = $chosen[(int) $row[$owner]] ?? null;
+            if ($profile === null || ($this->target === Location::class && !$profile['count_assigned'] && (int) ($row['users_id'] ?? 0) > 0)) {
+               continue;
+            }
+            $id = (int) $row['id'];
+            $found[] = [
+               'owner'       => (int) $row[$owner],
+               'entities_id' => (int) $row['entities_id'],
+               'states_id'   => (int) ($row['states_id'] ?? 0),
+               'expected'    => in_array($itemtype, array_column($profile['lines'], 'itemtype'), true),
+               'item'        => [
+                  'itemtype' => $itemtype,
+                  'types_id' => $typeField === null ? 0 : (int) ($row[$typeField] ?? 0),
+                  'id'       => $id,
+                  'name'     => (string) $row['name'] !== '' ? (string) $row['name'] : '#' . $id,
+                  'visible'  => isset($visible[$id]),
+               ],
+            ];
+         }
+      }
+
+      return self::keepCounted($found);
+   }
+
+   /**
+    * Matériels que la personne connectée peut ouvrir, avec les critères de GLPI (droit du type, entités,
+    * matériel attribué ou possédé seulement).
+    *
+    * @param list<array<int|string, mixed>> $where
+    * @return array<int, true>
+    */
+   private static function visibleIds(CommonDBTM $item, array $where): array {
+      global $DB;
+
+      if (!(bool) $item::canView()) {
+         return [];
+      }
+      $table = $item::getTable();
+      $where[] = getEntitiesRestrictCriteria($table, '', '', $item->maybeRecursive());
+      if (method_exists($item, 'getAssignableVisiblityCriteria')) {
+         $where[] = $item::getAssignableVisiblityCriteria();
+      }
+      $ids = [];
+      foreach ($DB->request(['SELECT' => ["$table.id"], 'FROM' => $table, 'WHERE' => $where]) as $row) {
+         $ids[(int) $row['id']] = true;
+      }
+
+      return $ids;
+   }
+
+   /**
+    * Retire les statuts sortis du parc, et les types ni attendus ni gérés, selon les réglages de l'entité
+    * de chaque matériel.
+    *
+    * @param list<array{owner: int, entities_id: int, states_id: int, expected: bool, item: Item}> $found
+    * @return array<int, list<Item>>
+    */
+   private static function keepCounted(array $found): array {
+      $settings = [];
+      foreach (StockCount::groupByConfig(array_values(array_unique(array_column($found, 'entities_id')))) as $group) {
+         $setting = ['retired' => $group['config']->getRetiredStates(), 'managed' => $group['config']->getManagedItemtypes()];
+         $settings += array_fill_keys($group['entities'], $setting);
+      }
+      $kept = [];
+      foreach ($found as $row) {
+         $setting = $settings[$row['entities_id']];
+         if (!in_array($row['states_id'], $setting['retired'], true)
+            && ($row['expected'] || in_array($row['item']['itemtype'], $setting['managed'], true))
+         ) {
+            $kept[$row['owner']][] = $row['item'];
+         }
+      }
+
+      return $kept;
+   }
+
+   // ----------------------------------------------------------------------------------- Page
+
+   /**
+    * Filtres reçus de la page ; une valeur inconnue est ignorée.
+    *
+    * @param array<string, mixed> $input
+    * @return array{profile: int, status: string, name: string, groups_id: int}
+    */
+   public static function readFilters(array $input): array {
+      $status = is_string($input['status'] ?? null) ? $input['status'] : '';
+      $number = static fn (string $key): int => is_scalar($input[$key] ?? null) ? max(0, (int) $input[$key]) : 0;
+
+      return [
+         'profile'   => $number('profile'),
+         'status'    => isset(self::statusLabels()[$status]) && $status !== self::BOTH ? $status : '',
+         'name'      => is_string($input['name'] ?? null) ? mb_substr(trim($input['name']), 0, 255) : '',
+         'groups_id' => $number('groups_id'),
+      ];
+   }
+
+   /**
+    * Sans résultat choisi, les personnes ou lieux sans profil ne sont pas dans la liste : ils ont leur
+    * propre filtre.
+    *
+    * @param array{profile: int, status: string, name: string, groups_id: int} $filters
+    * @return list<Row>
+    */
+   public function filter(array $filters): array {
+      global $DB;
+
+      $rows = $this->rows();
+      if ($filters['groups_id'] > 0 && $this->target === User::class) {
+         $members = [];
+         foreach ($DB->request([
+            'SELECT' => ['users_id'],
+            'FROM'   => 'glpi_groups_users',
+            'WHERE'  => ['groups_id' => CharterScope::withDescendants([$filters['groups_id']])],
+         ]) as $row) {
+            $members[(int) $row['users_id']] = true;
+         }
+         $rows = array_intersect_key($rows, $members);
+      }
+      $accepted = match ($filters['status']) {
+         self::OK      => [self::OK],
+         self::NOT_OK  => [self::MISSING, self::SURPLUS, self::BOTH],
+         self::MISSING => [self::MISSING, self::BOTH],
+         self::SURPLUS => [self::SURPLUS, self::BOTH],
+         self::NONE    => [self::NONE],
+         default       => [self::OK, self::MISSING, self::SURPLUS, self::BOTH],
+      };
+      $words = array_filter(explode(' ', self::searchKey($filters['name'])));
+
+      return array_values(array_filter($rows, static function (array $row) use ($filters, $accepted, $words): bool {
+         foreach ($words as $word) {
+            if (!str_contains($row['sort'], $word)) {
+               return false;
+            }
+         }
+
+         return in_array($row['status'], $accepted, true)
+            && ($filters['profile'] === 0 || $row['profile_id'] === $filters['profile']);
+      }));
+   }
+
+   /**
+    * Résultat de chaque profil utilisé, et nombre de personnes ou de lieux sans profil.
+    *
+    * @return array{profiles: list<array{id: int, name: string, total: int, ok: int, missing: int, surplus: int, rate: int}>, none: int}
+    */
+   public function stats(): array {
+      $profiles = [];
+      $none = 0;
+      foreach ($this->rows() as $row) {
+         if ($row['status'] === self::NONE) {
+            $none++;
+            continue;
+         }
+         $profiles[$row['profile_id']] ??= ['id' => $row['profile_id'], 'name' => $row['profile'], 'total' => 0, 'ok' => 0, 'missing' => 0, 'surplus' => 0, 'rate' => 0];
+         $stats = &$profiles[$row['profile_id']];
+         $stats['total']++;
+         $stats['ok'] += (int) ($row['status'] === self::OK);
+         $stats['missing'] += (int) in_array($row['status'], [self::MISSING, self::BOTH], true);
+         $stats['surplus'] += (int) in_array($row['status'], [self::SURPLUS, self::BOTH], true);
+         unset($stats);
+      }
+      foreach ($profiles as &$stats) {
+         // Arrondi vers le bas : jamais 100 % tant qu'il reste un écart.
+         $stats['rate'] = intdiv(100 * $stats['ok'], $stats['total']);
+      }
+      unset($stats);
+      usort($profiles, static fn (array $a, array $b): int => strnatcasecmp($a['name'], $b['name']));
+
+      return ['profiles' => $profiles, 'none' => $none];
+   }
+
+   /**
+    * Export CSV, avec le même calcul et la même retenue qu'à l'écran.
+    *
+    * @param list<Row> $rows
+    */
+   public function toCsv(array $rows): string {
+      $labels = self::statusLabels();
+      $withLogin = $this->target === User::class;
+      $lines = [[
+         EquipmentProfile::targetLabels()[$this->target],
+         ...($withLogin ? [__('Identifiant', 'assetsign')] : []),
+         EquipmentProfile::getTypeName(1),
+         __('Résultat', 'assetsign'),
+         __('Il manque', 'assetsign'),
+         __('En trop', 'assetsign'),
+         __('Matériels comptés que vous ne pouvez pas voir', 'assetsign'),
+      ]];
+      foreach ($rows as $row) {
+         $lines[] = [
+            $row['name'],
+            ...($withLogin ? [$row['login']] : []),
+            $row['profile'] !== '' ? $row['profile'] : $row['note'],
+            $labels[$row['status']],
+            implode(', ', array_map(static fn (array $line): string => $line['quantity'] . ' × ' . $line['label'], $row['missing'])),
+            implode(', ', array_map(self::surplusText(...), $row['surplus'])),
+            $row['hidden'],
+         ];
+      }
+      $out = fopen('php://temp', 'r+');
+      foreach ($lines as $line) {
+         fputcsv($out, CsvCell::neutralizeRow($line), ';', '"', '');
+      }
+      rewind($out);
+
+      return "\xEF\xBB\xBF" . stream_get_contents($out);
+   }
+
+   /** @param array<string, mixed> $group */
+   private static function surplusText(array $group): string {
+      $names = array_column($group['items'], 'name');
+      if ($group['hidden'] > 0) {
+         $names[] = self::hiddenText($group['hidden']);
+      }
+
+      return $group['quantity'] . ' × ' . ($group['label'] !== '' ? $group['label'] . ' ' : '') . '(' . implode(', ', $names) . ')';
+   }
+
+   public static function hiddenText(int $count): string {
+      return sprintf(_n('%d matériel que vous ne pouvez pas voir', '%d matériels que vous ne pouvez pas voir', $count, 'assetsign'), $count);
+   }
+
+   // ----------------------------------------------------------------------- Préparer une attribution
+
+   /**
+    * Matériel en stock des types qui manquent, pour la page « Nouvelle attribution ».
+    *
+    * @param list<array<string, mixed>> $missing lignes manquantes d'un résultat
+    * @return list<array<string, string|int>> même forme qu'Assetsign::searchItems()
+    */
+   public static function availableFor(array $missing, int $limit = 20): array {
+      global $DB;
+
+      $counter = StockOverview::counter();
+      $itemtypes = $counter->getItemtypes();
+      $results = [];
+      foreach ($missing as $line) {
+         $itemtype = (string) $line['itemtype'];
+         $where = in_array($itemtype, $itemtypes, true) ? $counter->where($itemtype, StockCount::STOCK) : null;
+         if ($where === null) {
+            continue;
+         }
+         $table = $itemtype::getTable();
+         $typeField = (new $itemtype())->getTypeForeignKeyField();
+         if ($line['types_id'] > 0 && $typeField !== null) {
+            $where[] = ["$table.$typeField" => $line['types_id']];
+         }
+         foreach ($DB->request(['SELECT' => ["$table.id"], 'FROM' => $table, 'WHERE' => $where, 'ORDER' => ["$table.name", "$table.id"], 'LIMIT' => $limit]) as $row) {
+            $item = new $itemtype();
+            if ($item->can((int) $row['id'], READ)) {
+               $results[$itemtype . ':' . $row['id']] = ['itemtype' => $itemtype, 'id' => (int) $row['id']] + Assetsign::itemSummary($item);
+            }
+         }
+      }
+
+      return array_values($results);
+   }
+}
