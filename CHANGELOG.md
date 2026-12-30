@@ -7,8 +7,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [2.44.0] - 2026-12-30
-
 ### Added
 
 - **« Mon équipe » pour les responsables** (#569). Dans « Mon matériel et mes documents »,
@@ -19,6 +17,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   matériel n'est modifié. **Désactivé par défaut** car cette page montre des données de personnes :
   à activer par entité dans la configuration du plugin, onglet Général. Le lien hiérarchique,
   l'activité du compte et les entités sont vérifiés à chaque requête, téléchargements compris.
+
+## [2.44.0] - 2026-12-30
+
+### Added
 
 - **Campagnes d'attestation : filtres, responsable, configuration visible et suppression** (#573).
   La liste se filtre par statut (ouvertes, ouvertes avec date limite dépassée, clôturées), par nom et
