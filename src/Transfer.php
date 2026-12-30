@@ -85,7 +85,7 @@ final class Transfer {
       if ((int) ($item->fields['users_id'] ?? 0) <= 0) {
          return __('Aucun utilisateur n\'a ce matériel.', 'assetsign');
       }
-      if (!$item->canUpdateItem()) {
+      if (!$item->can($item->getID(), UPDATE)) {
          return __('Vous n\'avez pas le droit de modifier ce matériel.', 'assetsign');
       }
       if (empty($config->fields['sign_on_reassignment'])) {

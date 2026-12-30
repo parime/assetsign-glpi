@@ -1401,7 +1401,7 @@ class Assetsign extends Compat\Base\AssetsignBase
    public static function actionCards(CommonDBTM $item): array {
        $config = Config::getForEntity((int) $item->fields['entities_id']);
        $hasUser = (int) ($item->fields['users_id'] ?? 0) > 0;
-       $canUpdateItem = $item->canUpdateItem();
+       $canUpdateItem = $item->can($item->getID(), UPDATE);
        $manualTypes = self::manualTypesFor($item);
        $noRight = __('Vous n\'avez pas le droit de modifier ce matériel.', 'assetsign');
        $disabled = __('Désactivé dans la configuration de l\'entité.', 'assetsign');
@@ -2489,7 +2489,7 @@ class Assetsign extends Compat\Base\AssetsignBase
              || (int) ($extra->fields['users_id'] ?? 0) !== (int) $main->fields['users_id']
              || (int) $extra->fields['entities_id'] !== (int) $main->fields['entities_id']
              || !$extra->can($id, READ)
-             || !$extra->canUpdateItem()) {
+             || !$extra->can($id, UPDATE)) {
              throw new \RuntimeException(__('Un matériel choisi ne peut plus être transféré (il a changé entre-temps). Vérifiez de nouveau l\'aperçu.', 'assetsign'));
          }
       }
@@ -3828,7 +3828,7 @@ class Assetsign extends Compat\Base\AssetsignBase
            'sheets'      => $sheets,
            'requesters'  => $requesters,
            'available'   => $available,
-           'can_create'  => Session::haveRight(self::$rightname, UPDATE) && $ticket->canUpdateItem() && $requesters !== [],
+           'can_create'  => Session::haveRight(self::$rightname, UPDATE) && $ticket->can($ticket->getID(), UPDATE) && $requesters !== [],
            'form_url'    => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/ticket_handover.php',
            'sheet_url'   => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/assetsign.form.php',
            'csrf_token'  => Session::getNewCSRFToken(),
@@ -3851,7 +3851,7 @@ class Assetsign extends Compat\Base\AssetsignBase
           throw new \RuntimeException(__('Le bénéficiaire doit être un demandeur du ticket.', 'assetsign'));
       }
        $item = new $itemtype();
-      if (!$item->getFromDB($items_id) || !$item->canUpdateItem()) {
+      if (!$item->getFromDB($items_id) || !$item->can($items_id, UPDATE)) {
           throw new \RuntimeException(__('Élément introuvable ou non visible avec vos droits.', 'assetsign'));
       }
       if ((int) ($item->fields['users_id'] ?? 0) === $users_id) {

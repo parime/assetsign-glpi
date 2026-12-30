@@ -77,7 +77,7 @@ final class BulkTransfer {
       $itemtype = $item->getType();
       $entitiesId = (int) $item->fields['entities_id'];
       $config = Config::getForEntity($entitiesId);
-      if (!$item->canUpdateItem()) {
+      if (!$item->can($item->getID(), UPDATE)) {
          return self::REASON_NO_RIGHT;
       }
       if (!in_array($itemtype, $config->getManagedItemtypes(), true)) {

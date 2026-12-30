@@ -22,7 +22,7 @@ use GlpiPlugin\Assetsign\Assetsign;
 Session::checkRight(Assetsign::$rightname, UPDATE);
 
 $ticket = new Ticket();
-if (!isset($_POST['handover']) || !$ticket->getFromDB((int) ($_POST['tickets_id'] ?? 0)) || !$ticket->canUpdateItem()) {
+if (!isset($_POST['handover']) || !$ticket->getFromDB((int) ($_POST['tickets_id'] ?? 0)) || !$ticket->can($ticket->getID(), UPDATE)) {
     throw new \Glpi\Exception\Http\NotFoundHttpException();
 }
 

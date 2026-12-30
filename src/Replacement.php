@@ -93,7 +93,7 @@ final class Replacement {
       if ((int) ($old->fields['users_id'] ?? 0) <= 0) {
          return __('Aucun utilisateur n\'a ce matériel.', 'assetsign');
       }
-      if (!$old->canUpdateItem()) {
+      if (!$old->can($old->getID(), UPDATE)) {
          return __('Vous n\'avez pas le droit de modifier ce matériel.', 'assetsign');
       }
       if (Assetsign::isInOpenDeparture($old)) {
@@ -116,7 +116,7 @@ final class Replacement {
       if ((int) $new->fields['users_id'] > 0) {
          return __('Ce matériel est déjà attribué à quelqu\'un.', 'assetsign');
       }
-      if (!$new->canUpdateItem()) {
+      if (!$new->can($new->getID(), UPDATE)) {
          return __('Vous n\'avez pas le droit de modifier ce matériel.', 'assetsign');
       }
       if (self::hasOpenSheet($new)) {
