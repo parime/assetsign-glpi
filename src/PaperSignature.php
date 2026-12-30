@@ -83,6 +83,7 @@ final class PaperSignature
       if ($variant === self::VARIANT_FORM && (int) $assetsign->fields['status'] === Assetsign::STATUS_DRAFT) {
           // Issue #558 : le papier imprimé peut être signé tel quel, son texte est donc figé.
           SpecificTerms::freeze($assetsign);
+          GeneralTerms::freeze($assetsign);
       }
        $binary = (new Pdf\HandoverPdfBuilder())->renderPaperPdf($assetsign, $variant);
 
@@ -129,6 +130,7 @@ final class PaperSignature
           unset($_SESSION['plugin_assetsign_confirm'][$assetsign->getID()]);
           AssetsignItem::refreshSnapshots($assetsign->getID());
           SpecificTerms::freezeIfNeeded($assetsign);
+          GeneralTerms::freezeIfNeeded($assetsign);
           PassportEvent::recordForAssetsign($assetsign);
           $assetsign->assignHandedItemsInGlpi();
           PassportEvent::recordHandedItems($assetsign);
