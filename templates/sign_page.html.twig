@@ -193,7 +193,9 @@
         {% for terms in specific_terms %}
           <details open>
             <summary><strong>{{ terms.name }}</strong> ({{ __('Révision %s', 'assetsign')|format(terms.revision) }})</summary>
-            <div>{{ terms.safe_html|raw }}</div>
+            {# Assaini par SpecificTerms::forSheet() (RichText::getSafeHtml). #}
+            {% set terms_safe_html = terms.safe_html %}
+            <div>{{ terms_safe_html|raw }}</div>
           </details>
         {% endfor %}
       </div>
