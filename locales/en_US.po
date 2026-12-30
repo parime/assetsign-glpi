@@ -11378,9 +11378,6 @@ msgstr "Empty: general setting."
 msgid "Historique des versions"
 msgstr "Version history"
 
-msgid "Responsable"
-msgstr "Owner"
-
 msgid "Réglages généraux"
 msgstr "General settings"
 
@@ -11389,9 +11386,6 @@ msgstr "To be replaced"
 
 msgid "Les chartes, leur responsable et leur prochaine révision se gèrent dans Parc > AssetSign > Chartes, avec le droit « Chartes informatiques et conditions particulières » du profil."
 msgstr "Charters, their owner and their next review are managed in Assets > AssetSign > Charters, with the \"IT charters and specific terms\" right of the profile."
-
-msgid "Ouvrir les chartes"
-msgstr "Open the charters"
 
 msgid "Réglage général de l'entité : chaque charte le suit, sauf si elle a son propre réglage."
 msgstr "General setting of the entity: every charter follows it, unless it has its own setting."

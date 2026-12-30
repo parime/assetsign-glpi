@@ -11542,9 +11542,6 @@ msgstr "Vide : réglage général."
 msgid "Historique des versions"
 msgstr "Historique des versions"
 
-msgid "Responsable"
-msgstr "Responsable"
-
 msgid "Réglages généraux"
 msgstr "Réglages généraux"
 
@@ -11553,9 +11550,6 @@ msgstr "À remplacer"
 
 msgid "Les chartes, leur responsable et leur prochaine révision se gèrent dans Parc > AssetSign > Chartes, avec le droit « Chartes informatiques et conditions particulières » du profil."
 msgstr "Les chartes, leur responsable et leur prochaine révision se gèrent dans Parc > AssetSign > Chartes, avec le droit « Chartes informatiques et conditions particulières » du profil."
-
-msgid "Ouvrir les chartes"
-msgstr "Ouvrir les chartes"
 
 msgid "Réglage général de l'entité : chaque charte le suit, sauf si elle a son propre réglage."
 msgstr "Réglage général de l'entité : chaque charte le suit, sauf si elle a son propre réglage."

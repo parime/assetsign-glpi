@@ -11522,9 +11522,6 @@ msgstr "Vacío: ajuste general."
 msgid "Historique des versions"
 msgstr "Historial de versiones"
 
-msgid "Responsable"
-msgstr "Responsable"
-
 msgid "Réglages généraux"
 msgstr "Ajustes generales"
 
@@ -11533,9 +11530,6 @@ msgstr "Por reemplazar"
 
 msgid "Les chartes, leur responsable et leur prochaine révision se gèrent dans Parc > AssetSign > Chartes, avec le droit « Chartes informatiques et conditions particulières » du profil."
 msgstr "Las normativas, su responsable y su próxima revisión se gestionan en Activos > AssetSign > Normativas, con el permiso «Normativas informáticas y condiciones particulares» del perfil."
-
-msgid "Ouvrir les chartes"
-msgstr "Abrir las normativas"
 
 msgid "Réglage général de l'entité : chaque charte le suit, sauf si elle a son propre réglage."
 msgstr "Ajuste general de la entidad: cada normativa lo sigue, salvo si tiene su propio ajuste."

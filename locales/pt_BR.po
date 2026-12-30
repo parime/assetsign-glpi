@@ -11486,9 +11486,6 @@ msgstr "Vazio: configuração geral."
 msgid "Historique des versions"
 msgstr "Histórico de versões"
 
-msgid "Responsable"
-msgstr "Responsável"
-
 msgid "Réglages généraux"
 msgstr "Configurações gerais"
 
@@ -11497,9 +11494,6 @@ msgstr "A substituir"
 
 msgid "Les chartes, leur responsable et leur prochaine révision se gèrent dans Parc > AssetSign > Chartes, avec le droit « Chartes informatiques et conditions particulières » du profil."
 msgstr "As políticas, seu responsável e sua próxima revisão são gerenciados em Ativos > AssetSign > Políticas, com o direito \"Políticas de uso de TI e condições específicas\" do perfil."
-
-msgid "Ouvrir les chartes"
-msgstr "Abrir as políticas"
 
 msgid "Réglage général de l'entité : chaque charte le suit, sauf si elle a son propre réglage."
 msgstr "Configuração geral da entidade: cada política a segue, exceto se tiver sua própria configuração."

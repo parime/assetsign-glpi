@@ -11654,9 +11654,6 @@ msgstr "Leer: allgemeine Einstellung."
 msgid "Historique des versions"
 msgstr "Versionsverlauf"
 
-msgid "Responsable"
-msgstr "Verantwortliche Person"
-
 msgid "Réglages généraux"
 msgstr "Allgemeine Einstellungen"
 
@@ -11665,9 +11662,6 @@ msgstr "Zu ersetzen"
 
 msgid "Les chartes, leur responsable et leur prochaine révision se gèrent dans Parc > AssetSign > Chartes, avec le droit « Chartes informatiques et conditions particulières » du profil."
 msgstr "Richtlinien, ihre verantwortliche Person und ihre nächste Überprüfung werden unter Assets > AssetSign > Richtlinien verwaltet, mit dem Profilrecht „IT-Nutzungsrichtlinien und besondere Bedingungen“."
-
-msgid "Ouvrir les chartes"
-msgstr "Richtlinien öffnen"
 
 msgid "Réglage général de l'entité : chaque charte le suit, sauf si elle a son propre réglage."
 msgstr "Allgemeine Einstellung der Einheit: Jede Richtlinie folgt ihr, sofern sie keine eigene Einstellung hat."

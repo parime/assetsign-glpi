@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 09:55+0000\n"
+"POT-Creation-Date: 2026-12-30 10:59+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -118,7 +118,7 @@ msgid ""
 "les deux signatures."
 msgstr ""
 
-#: front/bulktransfer.php:58 src/Assetsign.php:1536
+#: front/bulktransfer.php:58 src/Assetsign.php:1539
 #: templates/bulk_transfer.html.twig
 msgid "Passation groupée"
 msgstr ""
@@ -472,8 +472,8 @@ msgstr ""
 
 #: front/replacement.php:51 src/Api/EnvironmentalDataFormController.php:40
 #: src/Api/PassportBackfillController.php:39 src/Api/QrLabelController.php:64
-#: src/Api/ResidualValueFormController.php:39 src/Assetsign.php:2383
-#: src/Assetsign.php:2637
+#: src/Api/ResidualValueFormController.php:39 src/Assetsign.php:2386
+#: src/Assetsign.php:2640
 msgid "Matériel introuvable."
 msgstr ""
 
@@ -484,7 +484,7 @@ msgid ""
 "attribué et l'ancien restitué à la signature."
 msgstr ""
 
-#: front/replacement.php:73 src/Assetsign.php:1438
+#: front/replacement.php:73 src/Assetsign.php:1441
 #: templates/_replacement_card.html.twig templates/replacement.html.twig
 msgid "Remplacement"
 msgstr ""
@@ -537,15 +537,15 @@ msgstr ""
 msgid "Assetsign & signature"
 msgstr ""
 
-#: hook.php:231 src/Assetsign.php:1212
+#: hook.php:231 src/Assetsign.php:1215
 msgid "Attributions en attente de signature"
 msgstr ""
 
-#: hook.php:238 src/Assetsign.php:1213
+#: hook.php:238 src/Assetsign.php:1216
 msgid "Attributions signées"
 msgstr ""
 
-#: hook.php:245 src/Assetsign.php:1214
+#: hook.php:245 src/Assetsign.php:1217
 msgid "Attributions expirées"
 msgstr ""
 
@@ -601,19 +601,19 @@ msgid ""
 "lancée : %s"
 msgstr ""
 
-#: hook.php:770
+#: hook.php:772
 #, php-format
 msgid "La sauvegarde des données a échoué, rien n'a donc été supprimé : %s"
 msgstr ""
 
-#: hook.php:779
+#: hook.php:781
 #, php-format
 msgid ""
 "Désinstallation interrompue : impossible d'archiver les références de "
 "document dans %s."
 msgstr ""
 
-#: hook.php:784
+#: hook.php:786
 #, php-format
 msgid ""
 "Données du plugin sauvegardées dans %s avant la désinstallation. Les "
@@ -661,16 +661,16 @@ msgstr ""
 msgid "Choisissez le fichier du scan signé."
 msgstr ""
 
-#: src/Api/AssetsignFormController.php:136 src/PaperSignature.php:190
+#: src/Api/AssetsignFormController.php:136 src/PaperSignature.php:192
 #, php-format
 msgid "Le scan dépasse la taille maximale (%d Mo)."
 msgstr ""
 
-#: src/Api/AssetsignFormController.php:139 src/Assetsign.php:4175
-#: src/Assetsign.php:4187 src/Assetsign.php:4199 src/Movement.php:418
-#: src/Movement.php:430 src/Movement.php:442 src/PaperSignature.php:120
-#: src/PaperSignature.php:183 src/PaperSignature.php:260
-#: src/PaperSignature.php:278 src/PaperSignature.php:283
+#: src/Api/AssetsignFormController.php:139 src/Assetsign.php:4180
+#: src/Assetsign.php:4192 src/Assetsign.php:4204 src/Movement.php:418
+#: src/Movement.php:430 src/Movement.php:442 src/PaperSignature.php:121
+#: src/PaperSignature.php:185 src/PaperSignature.php:262
+#: src/PaperSignature.php:280 src/PaperSignature.php:285
 #: src/WipeAttestation.php:421 src/WipeAttestation.php:518
 #: src/WipeAttestation.php:559 src/WipeAttestation.php:570
 msgid "Échec de l'envoi du document."
@@ -876,7 +876,7 @@ msgstr ""
 msgid "Ce document ne correspond pas à votre compte utilisateur."
 msgstr ""
 
-#: src/Api/SignController.php:425 src/Assetsign.php:3266
+#: src/Api/SignController.php:425 src/Assetsign.php:3271
 #: src/InterventionReport.php:272
 msgid "La signature sur place n'est pas possible pour cette fiche."
 msgstr ""
@@ -1093,537 +1093,537 @@ msgstr ""
 msgid "Restitution n° %s signée : utilisateur retiré du matériel"
 msgstr ""
 
-#: src/Assetsign.php:542 templates/assetsign_form.html.twig
+#: src/Assetsign.php:545 templates/assetsign_form.html.twig
 #: templates/assetsign_tab.html.twig
 msgid "Télécharger (signé)"
 msgstr ""
 
-#: src/Assetsign.php:543 templates/assetsign_form.html.twig
+#: src/Assetsign.php:546 templates/assetsign_form.html.twig
 #: templates/assetsign_tab.html.twig
 msgid "Télécharger (scan signé sur papier)"
 msgstr ""
 
-#: src/Assetsign.php:544 templates/assetsign_form.html.twig
+#: src/Assetsign.php:547 templates/assetsign_form.html.twig
 #: templates/assetsign_tab.html.twig
 msgid "Télécharger (non signé)"
 msgstr ""
 
-#: src/Assetsign.php:805
+#: src/Assetsign.php:808
 msgid "Exporter les fiches signées (ZIP)"
 msgstr ""
 
-#: src/Assetsign.php:810 templates/assetsign_form.html.twig
+#: src/Assetsign.php:813 templates/assetsign_form.html.twig
 #: templates/departure_form.html.twig
 msgid "Relancer maintenant"
 msgstr ""
 
-#: src/Assetsign.php:812 templates/assetsign_form.html.twig
+#: src/Assetsign.php:815 templates/assetsign_form.html.twig
 msgid "Annuler la demande"
 msgstr ""
 
-#: src/Assetsign.php:822
+#: src/Assetsign.php:825
 msgid ""
 "Préparer une archive ZIP des fiches signées sélectionnées, avec l'index des "
 "preuves ? Les fiches non signées sont ignorées."
 msgstr ""
 
-#: src/Assetsign.php:827
+#: src/Assetsign.php:830
 msgid "Envoyer une relance de signature aux attributions sélectionnées ?"
 msgstr ""
 
-#: src/Assetsign.php:832
+#: src/Assetsign.php:835
 msgid ""
 "Annuler les demandes de signature sélectionnées ? Le lien envoyé au "
 "bénéficiaire deviendra invalide."
 msgstr ""
 
-#: src/Assetsign.php:904 src/Assetsign.php:918
+#: src/Assetsign.php:907 src/Assetsign.php:921
 msgid "Attributions"
 msgstr ""
 
-#: src/Assetsign.php:909
+#: src/Assetsign.php:912
 msgid "Remise de matériel"
 msgstr ""
 
-#: src/Assetsign.php:1010
+#: src/Assetsign.php:1013
 msgid ""
 "Aucune attestation d'effacement des données valable pour ce matériel : "
 "l'entité l'exige avant un don, une vente ou une destruction."
 msgstr ""
 
-#: src/Assetsign.php:1011
+#: src/Assetsign.php:1014
 msgid ""
 "Aucune attestation d'effacement des données valable pour ce matériel : "
 "pensez à l'enregistrer avant un don, une vente ou une destruction."
 msgstr ""
 
-#: src/Assetsign.php:1211
+#: src/Assetsign.php:1214
 msgid "Brouillons à envoyer"
 msgstr ""
 
-#: src/Assetsign.php:1215 templates/attributions_home.html.twig
+#: src/Assetsign.php:1218 templates/attributions_home.html.twig
 msgid "Toutes les attributions"
 msgstr ""
 
-#: src/Assetsign.php:1406 src/BulkTransfer.php:63 src/Replacement.php:97
+#: src/Assetsign.php:1409 src/BulkTransfer.php:63 src/Replacement.php:97
 #: src/Replacement.php:120 src/Transfer.php:89
 msgid "Vous n'avez pas le droit de modifier ce matériel."
 msgstr ""
 
-#: src/Assetsign.php:1407 src/Transfer.php:92
+#: src/Assetsign.php:1410 src/Transfer.php:92
 msgid "Désactivé dans la configuration de l'entité."
 msgstr ""
 
-#: src/Assetsign.php:1419 src/Replacement.php:94 src/Transfer.php:86
+#: src/Assetsign.php:1422 src/Replacement.php:94 src/Transfer.php:86
 msgid "Aucun utilisateur n'a ce matériel."
 msgstr ""
 
-#: src/Assetsign.php:1428
+#: src/Assetsign.php:1431
 msgid "Remettre le matériel à un utilisateur : il le signe à réception."
 msgstr ""
 
-#: src/Assetsign.php:1430
+#: src/Assetsign.php:1433
 msgid ""
 "Reprendre le matériel à son utilisateur actuel : il signe la restitution."
 msgstr ""
 
-#: src/Assetsign.php:1434 templates/assetsign_form.html.twig
+#: src/Assetsign.php:1437 templates/assetsign_form.html.twig
 msgid "Passation"
 msgstr ""
 
-#: src/Assetsign.php:1435
+#: src/Assetsign.php:1438
 msgid ""
 "Passer le matériel de son utilisateur actuel à un autre : chacun signe, "
 "l'attribution GLPI suit après les deux signatures."
 msgstr ""
 
-#: src/Assetsign.php:1439
+#: src/Assetsign.php:1442
 msgid ""
 "Remplacer ce matériel par un autre pour la même personne : une seule fiche "
 "signée, rattachements reportés au choix."
 msgstr ""
 
-#: src/Assetsign.php:1441
+#: src/Assetsign.php:1444
 msgid "Céder le matériel à une personne ou un organisme."
 msgstr ""
 
-#: src/Assetsign.php:1442
+#: src/Assetsign.php:1445
 msgid "Vendre le matériel, avec son prix et sa date de vente."
 msgstr ""
 
-#: src/Assetsign.php:1443
+#: src/Assetsign.php:1446
 msgid "Faire détruire le matériel par un prestataire."
 msgstr ""
 
-#: src/Assetsign.php:1453
+#: src/Assetsign.php:1456
 msgid "Remise"
 msgstr ""
 
-#: src/Assetsign.php:1538
+#: src/Assetsign.php:1541
 msgid ""
 "Transférer tout son matériel à une autre personne : une restitution et une "
 "remise à signer, l'attribution change après les deux signatures."
 msgstr ""
 
-#: src/Assetsign.php:1540
+#: src/Assetsign.php:1543
 msgid "Préparer une passation groupée"
 msgstr ""
 
-#: src/Assetsign.php:1561 templates/my_team_member.html.twig
+#: src/Assetsign.php:1564 templates/my_team_member.html.twig
 msgid "Documents signés"
 msgstr ""
 
-#: src/Assetsign.php:1562
+#: src/Assetsign.php:1565
 msgid ""
 "Documents signés par cette personne : feuilles, attestations, chartes et "
 "récapitulatifs de départ."
 msgstr ""
 
-#: src/Assetsign.php:1563
+#: src/Assetsign.php:1566
 msgid "Cette personne n'a encore signé aucun document."
 msgstr ""
 
-#: src/Assetsign.php:1571
+#: src/Assetsign.php:1574
 msgid ""
 "Chartes informatiques qui concernent cette personne et révision qu'elle a "
 "signée."
 msgstr ""
 
-#: src/Assetsign.php:1572
+#: src/Assetsign.php:1575
 msgid "Aucune charte informatique ne concerne cette personne."
 msgstr ""
 
-#: src/Assetsign.php:1589 templates/my_team_member.html.twig
+#: src/Assetsign.php:1592 templates/my_team_member.html.twig
 msgid "Départ de la personne"
 msgstr ""
 
-#: src/Assetsign.php:1590
+#: src/Assetsign.php:1593
 msgid ""
 "Une seule fiche de restitution groupée pour tout le matériel affecté, signée "
 "en une fois."
 msgstr ""
 
-#: src/Assetsign.php:1592 templates/recovery_list.html.twig
+#: src/Assetsign.php:1595 templates/recovery_list.html.twig
 msgid "Préparer le départ"
 msgstr ""
 
-#: src/Assetsign.php:1595
+#: src/Assetsign.php:1598
 #, php-format
 msgid "Départ en cours : %d matériel(s) à restituer."
 msgstr ""
 
-#: src/Assetsign.php:1598
+#: src/Assetsign.php:1601
 msgid "Voir le départ"
 msgstr ""
 
-#: src/Assetsign.php:1613
+#: src/Assetsign.php:1616
 msgid "Arrivée de la personne"
 msgstr ""
 
-#: src/Assetsign.php:1614
+#: src/Assetsign.php:1617
 msgid ""
 "Un ticket pour l'équipe avec les étapes à suivre (poste, licences, accès) ; "
 "le matériel se remet ensuite depuis ce ticket."
 msgstr ""
 
-#: src/Assetsign.php:1616
+#: src/Assetsign.php:1619
 msgid "Préparer l'arrivée"
 msgstr ""
 
-#: src/Assetsign.php:1618
+#: src/Assetsign.php:1621
 #, php-format
 msgid "Arrivée en cours : ticket n°%d."
 msgstr ""
 
-#: src/Assetsign.php:1620
+#: src/Assetsign.php:1623
 msgid "Voir le ticket d'arrivée"
 msgstr ""
 
-#: src/Assetsign.php:1654
+#: src/Assetsign.php:1657
 msgid "Brouillon"
 msgstr ""
 
-#: src/Assetsign.php:1655 src/Attestation.php:61
+#: src/Assetsign.php:1658 src/Attestation.php:61
 msgid "En attente"
 msgstr ""
 
-#: src/Assetsign.php:1656
+#: src/Assetsign.php:1659
 msgid "Envoyé"
 msgstr ""
 
-#: src/Assetsign.php:1657
+#: src/Assetsign.php:1660
 msgid "Consulté"
 msgstr ""
 
-#: src/Assetsign.php:1658 src/Departure.php:83 src/Movement.php:191
+#: src/Assetsign.php:1661 src/Departure.php:83 src/Movement.php:191
 #: templates/movement_tab.html.twig
 msgid "Signé"
 msgstr ""
 
-#: src/Assetsign.php:1659
+#: src/Assetsign.php:1662
 msgid "Expiré"
 msgstr ""
 
-#: src/Assetsign.php:1660 src/Departure.php:84 src/Movement.php:89
+#: src/Assetsign.php:1663 src/Departure.php:84 src/Movement.php:89
 msgid "Annulé"
 msgstr ""
 
-#: src/Assetsign.php:1661
+#: src/Assetsign.php:1664
 msgid "Remis (bénéficiaire externe, sans signature)"
 msgstr ""
 
-#: src/Assetsign.php:1662
+#: src/Assetsign.php:1665
 msgid "Signé par le bénéficiaire, en attente du responsable"
 msgstr ""
 
-#: src/Assetsign.php:1663 templates/_signed_documents.html.twig
+#: src/Assetsign.php:1666 templates/_signed_documents.html.twig
 msgid "Signé sur papier"
 msgstr ""
 
-#: src/Assetsign.php:1664
+#: src/Assetsign.php:1667
 msgid "Signé par le bénéficiaire, en attente du technicien"
 msgstr ""
 
-#: src/Assetsign.php:1857
+#: src/Assetsign.php:1860
 msgid "destruction"
 msgstr ""
 
-#: src/Assetsign.php:1857
+#: src/Assetsign.php:1860
 msgid "don"
 msgstr ""
 
-#: src/Assetsign.php:1857
+#: src/Assetsign.php:1860
 msgid "vente"
 msgstr ""
 
-#: src/Assetsign.php:1884
+#: src/Assetsign.php:1887
 msgid ""
 "Ce matériel n'a pas d'utilisateur assigné : ce changement d'État ne peut "
 "donc pas générer de fiche d'attribution ou de restitution. Assignez un "
 "utilisateur sur la fiche du matériel si une signature est attendue."
 msgstr ""
 
-#: src/Assetsign.php:2068
+#: src/Assetsign.php:2071
 msgid ""
 "Feuille préparée en brouillon : rien n'a été envoyé. Envoyez-la depuis "
 "l'onglet Attributions du matériel quand vous le souhaitez."
 msgstr ""
 
-#: src/Assetsign.php:2130 src/Assetsign.php:2208
+#: src/Assetsign.php:2133 src/Assetsign.php:2211
 msgid "Cette feuille a déjà été envoyée."
 msgstr ""
 
-#: src/Assetsign.php:2172
+#: src/Assetsign.php:2175
 msgid "Seule une attribution peut être un prêt."
 msgstr ""
 
-#: src/Assetsign.php:2175
+#: src/Assetsign.php:2178
 msgid "Cette feuille est annulée ou expirée."
 msgstr ""
 
-#: src/Assetsign.php:2181
+#: src/Assetsign.php:2184
 msgid "Date de retour invalide."
 msgstr ""
 
-#: src/Assetsign.php:2184
+#: src/Assetsign.php:2187
 msgid "La date de retour prévue ne peut pas être dans le passé."
 msgstr ""
 
-#: src/Assetsign.php:2216
+#: src/Assetsign.php:2219
 msgid "Bénéficiaire introuvable ou inactif."
 msgstr ""
 
-#: src/Assetsign.php:2226
+#: src/Assetsign.php:2229
 msgid "Ce modèle de document ne correspond pas à ce type de fiche."
 msgstr ""
 
-#: src/Assetsign.php:2378
+#: src/Assetsign.php:2381
 #, php-format
 msgid "Type de matériel invalide : %s"
 msgstr ""
 
-#: src/Assetsign.php:2394 src/Assetsign.php:2620 src/BulkTransfer.php:210
+#: src/Assetsign.php:2397 src/Assetsign.php:2623 src/BulkTransfer.php:210
 msgid "Le bénéficiaire (utilisateur GLPI) est obligatoire."
 msgstr ""
 
-#: src/Assetsign.php:2397 src/BulkTransfer.php:213
+#: src/Assetsign.php:2400 src/BulkTransfer.php:213
 #: templates/bulk_transfer.html.twig
 msgid "Choisissez une autre personne que le détenteur actuel."
 msgstr ""
 
-#: src/Assetsign.php:2433 src/Assetsign.php:2666 src/Replacement.php:344
+#: src/Assetsign.php:2436 src/Assetsign.php:2669 src/Replacement.php:344
 msgid "Échec de la création de la fiche."
 msgstr ""
 
-#: src/Assetsign.php:2459
+#: src/Assetsign.php:2462
 #, php-format
 msgid ""
 "Passation demandée de %1$s à %2$s : restitution n° %3$s et remise n° %4$s à "
 "signer"
 msgstr ""
 
-#: src/Assetsign.php:2480
+#: src/Assetsign.php:2483
 msgid ""
 "Le matériel remis avec n'est pas attribué automatiquement dans cette "
 "entité : passation groupée impossible."
 msgstr ""
 
-#: src/Assetsign.php:2493 src/Assetsign.php:2511 src/BulkTransfer.php:229
+#: src/Assetsign.php:2496 src/Assetsign.php:2514 src/BulkTransfer.php:229
 msgid ""
 "Un matériel choisi ne peut plus être transféré (il a changé entre-temps). "
 "Vérifiez de nouveau l'aperçu."
 msgstr ""
 
-#: src/Assetsign.php:2607
+#: src/Assetsign.php:2610
 msgid "Ce type de fiche ne peut pas être créé manuellement."
 msgstr ""
 
-#: src/Assetsign.php:2616
+#: src/Assetsign.php:2619
 msgid "Le nom du bénéficiaire externe est obligatoire."
 msgstr ""
 
-#: src/Assetsign.php:2758
+#: src/Assetsign.php:2761
 #, php-format
 msgid ""
 "État mis à jour automatiquement (%s) suite à la création d'une fiche par le "
 "plugin Assetsign & signature."
 msgstr ""
 
-#: src/Assetsign.php:2797
+#: src/Assetsign.php:2800
 msgid "Annulée automatiquement (matériel réaffecté avant signature)"
 msgstr ""
 
-#: src/Assetsign.php:2817
+#: src/Assetsign.php:2820
 msgid ""
 "Cette demande ne peut plus être annulée (déjà signée, expirée ou déjà "
 "annulée)."
 msgstr ""
 
-#: src/Assetsign.php:2861
+#: src/Assetsign.php:2864
 msgid ""
 "Cette demande ne peut plus être déléguée (déjà signée, expirée ou annulée)."
 msgstr ""
 
-#: src/Assetsign.php:2866
+#: src/Assetsign.php:2869
 msgid ""
 "La délégation n'est possible que pour un bénéficiaire interne (compte GLPI)."
 msgstr ""
 
-#: src/Assetsign.php:2869
+#: src/Assetsign.php:2872
 msgid "Le compte délégué doit être différent du bénéficiaire d'origine."
 msgstr ""
 
-#: src/Assetsign.php:2878
+#: src/Assetsign.php:2881
 msgid "La délégation de signature est désactivée pour cette entité."
 msgstr ""
 
-#: src/Assetsign.php:2883
+#: src/Assetsign.php:2886
 msgid "Compte utilisateur délégué introuvable."
 msgstr ""
 
-#: src/Assetsign.php:2886
+#: src/Assetsign.php:2889
 msgid "Le compte délégué est désactivé ou supprimé."
 msgstr ""
 
-#: src/Assetsign.php:2895
+#: src/Assetsign.php:2898
 msgid "Le compte délégué n'a pas accès à l'entité de ce dossier."
 msgstr ""
 
-#: src/Assetsign.php:2910
+#: src/Assetsign.php:2913
 #, php-format
 msgid "Signature déléguée à %s (motif : %s)"
 msgstr ""
 
-#: src/Assetsign.php:2947
+#: src/Assetsign.php:2950
 msgid "Cette demande n'est pas déléguée."
 msgstr ""
 
-#: src/Assetsign.php:2950
+#: src/Assetsign.php:2953
 msgid ""
 "Cette délégation ne peut plus être révoquée (déjà signée, expirée ou "
 "annulée)."
 msgstr ""
 
-#: src/Assetsign.php:2964
+#: src/Assetsign.php:2967
 msgid "Délégation de signature révoquée"
 msgstr ""
 
-#: src/Assetsign.php:3263 src/InterventionReport.php:262
+#: src/Assetsign.php:3268 src/InterventionReport.php:262
 #: src/InterventionReport.php:269
 msgid "Vous n'avez pas le droit de faire signer cette fiche."
 msgstr ""
 
-#: src/Assetsign.php:3411
+#: src/Assetsign.php:3416
 msgid "Ordinateur"
 msgstr ""
 
-#: src/Assetsign.php:3412
+#: src/Assetsign.php:3417
 msgid "Écran"
 msgstr ""
 
-#: src/Assetsign.php:3413
+#: src/Assetsign.php:3418
 msgid "Périphérique"
 msgstr ""
 
-#: src/Assetsign.php:3414
+#: src/Assetsign.php:3419
 msgid "Téléphone"
 msgstr ""
 
-#: src/Assetsign.php:3501
+#: src/Assetsign.php:3506
 msgid ""
 "Cette fiche est déjà signée : sa liste de matériel ne peut plus changer."
 msgstr ""
 
-#: src/Assetsign.php:3506 src/Assetsign.php:3524 src/Assetsign.php:3858
+#: src/Assetsign.php:3511 src/Assetsign.php:3529 src/Assetsign.php:3863
 msgid "Élément introuvable ou non visible avec vos droits."
 msgstr ""
 
-#: src/Assetsign.php:3521
+#: src/Assetsign.php:3526
 msgid "C'est déjà le matériel principal de cette fiche."
 msgstr ""
 
-#: src/Assetsign.php:3522
+#: src/Assetsign.php:3527
 msgid "Cet élément figure déjà sur cette fiche."
 msgstr ""
 
-#: src/Assetsign.php:3523
+#: src/Assetsign.php:3528
 msgid "Cet élément figure déjà sur une autre fiche en attente de signature."
 msgstr ""
 
-#: src/Assetsign.php:3649 src/Assetsign.php:4064
+#: src/Assetsign.php:3654 src/Assetsign.php:4069
 msgid "Le contrôle du retour n'est plus modifiable sur cette feuille."
 msgstr ""
 
-#: src/Assetsign.php:3711
+#: src/Assetsign.php:3716
 #, php-format
 msgid ""
 "%1$s « %2$s » n'a pas été rendu avec %3$s par %4$s (feuille de restitution "
 "n° %5$d)."
 msgstr ""
 
-#: src/Assetsign.php:3730
+#: src/Assetsign.php:3735
 #, php-format
 msgid "Matériel non rendu : %s"
 msgstr ""
 
-#: src/Assetsign.php:3850
+#: src/Assetsign.php:3855
 msgid ""
 "Ce type de matériel ne déclenche pas de feuille d'attribution (Configuration "
 "> Général)."
 msgstr ""
 
-#: src/Assetsign.php:3854 src/Assetsign.php:3895
+#: src/Assetsign.php:3859 src/Assetsign.php:3900
 msgid "Le bénéficiaire doit être un demandeur du ticket."
 msgstr ""
 
-#: src/Assetsign.php:3861
+#: src/Assetsign.php:3866
 msgid "Ce matériel est déjà attribué à cette personne."
 msgstr ""
 
-#: src/Assetsign.php:3868
+#: src/Assetsign.php:3873
 msgid ""
 "La feuille n'a pas pu être créée : vérifiez que l'attribution déclenche une "
 "feuille pour cette entité (Configuration > Général)."
 msgstr ""
 
-#: src/Assetsign.php:3954
+#: src/Assetsign.php:3959
 #, php-format
 msgid ""
 "La feuille n° %1$d (%2$s) pour %3$s « %4$s » a été signée sur papier. Le "
 "scan du document signé est joint au ticket."
 msgstr ""
 
-#: src/Assetsign.php:3955
+#: src/Assetsign.php:3960
 #, php-format
 msgid ""
 "La feuille n° %1$d (%2$s) pour %3$s « %4$s » a été signée. Le document signé "
 "est joint au ticket."
 msgstr ""
 
-#: src/Assetsign.php:3971
+#: src/Assetsign.php:3976
 msgid ""
 "Le ticket n'a pas pu être résolu automatiquement après la signature (un "
 "champ obligatoire du ticket n'est sans doute pas renseigné, comme la "
 "catégorie) : résolvez-le manuellement."
 msgstr ""
 
-#: src/Assetsign.php:4637
+#: src/Assetsign.php:4642
 msgid "Envoie les relances de signature dues"
 msgstr ""
 
-#: src/Assetsign.php:4638
+#: src/Assetsign.php:4643
 msgid "Marque comme expirées les attributions hors délai"
 msgstr ""
 
-#: src/Assetsign.php:4639
+#: src/Assetsign.php:4644
 msgid "Alerte le technicien des attributions sur le point d'expirer"
 msgstr ""
 
-#: src/Assetsign.php:4640
+#: src/Assetsign.php:4645
 msgid "Rappelle au technicien les feuilles restées en brouillon"
 msgstr ""
 
-#: src/Assetsign.php:4654 src/Assetsign.php:4694
+#: src/Assetsign.php:4659 src/Assetsign.php:4699
 msgid "Cette attribution ne peut plus être relancée (déjà signée ou expirée)."
 msgstr ""
 
@@ -2120,7 +2120,7 @@ msgid "Les photos ne concernent que les fiches de remise et de restitution."
 msgstr ""
 
 #: src/ConditionPhoto.php:163 src/ConditionPhoto.php:224
-#: src/PaperSignature.php:220
+#: src/PaperSignature.php:222
 msgid "Vous n'avez pas le droit de modifier cette fiche."
 msgstr ""
 
@@ -2147,95 +2147,95 @@ msgstr ""
 msgid "AssetSign : Signature électronique"
 msgstr ""
 
-#: src/Config.php:389
+#: src/Config.php:387
 msgid "Entité d'origine (déclarant ou dossier)"
 msgstr ""
 
-#: src/Config.php:428
+#: src/Config.php:426
 msgid "Signature intégrée (canvas)"
 msgstr ""
 
-#: src/Config.php:540 src/Config.php:573
+#: src/Config.php:538 src/Config.php:571
 msgid "Échec de l'envoi du logo."
 msgstr ""
 
-#: src/Config.php:546
+#: src/Config.php:544
 msgid "Le logo doit être une image (PNG, JPG, GIF ou WEBP)."
 msgstr ""
 
-#: src/Config.php:551
+#: src/Config.php:549
 #, php-format
 msgid "Le logo dépasse %1$d × %2$d pixels : choisissez une image plus petite."
 msgstr ""
 
-#: src/Config.php:609
+#: src/Config.php:607
 msgid "Votre compte GLPI n'a pas d'adresse e-mail enregistrée."
 msgstr ""
 
-#: src/Config.php:623
+#: src/Config.php:621
 msgid "E-mail de test: Assetsign & signature"
 msgstr ""
 
-#: src/Config.php:625
+#: src/Config.php:623
 msgid ""
 "Cet e-mail confirme que la configuration d'envoi du plugin Assetsign & "
 "signature fonctionne."
 msgstr ""
 
-#: src/Config.php:629
+#: src/Config.php:627
 msgid "Le serveur de messagerie a refusé l'envoi."
 msgstr ""
 
-#: src/Config.php:885
+#: src/Config.php:883
 msgid ""
 "Adresse du webhook refusée : elle doit commencer par https:// et ne pas "
 "viser le serveur lui-même."
 msgstr ""
 
-#: src/Config.php:904
+#: src/Config.php:902
 msgid "Les réglages de référence précédents sont conservés."
 msgstr ""
 
-#: src/Config.php:952
+#: src/Config.php:950
 msgid ""
 "Entité des tickets du plugin refusée : choisissez une entité existante à "
 "laquelle vous avez accès. Le réglage précédent est conservé."
 msgstr ""
 
-#: src/Config.php:978
+#: src/Config.php:976
 msgid ""
 "Suppression des PDF non retenue : cochez la confirmation qui l'accompagne. "
 "Les PDF signés restent conservés."
 msgstr ""
 
-#: src/Config.php:1256
+#: src/Config.php:1254
 #, php-format
 msgid ""
 "Préfixe refusé : %d caractères au plus, lettres sans accent, chiffres, tiret "
 "ou souligné, en commençant par une lettre ou un chiffre."
 msgstr ""
 
-#: src/Config.php:1260
+#: src/Config.php:1258
 #, php-format
 msgid "Format de référence refusé : %d caractères au plus."
 msgstr ""
 
-#: src/Config.php:1264
+#: src/Config.php:1262
 #, php-format
 msgid "Format de référence refusé : marqueur inconnu. Marqueurs admis : %s."
 msgstr ""
 
-#: src/Config.php:1267
+#: src/Config.php:1265
 msgid "Format de référence refusé : il doit contenir {seq} ou {aleatoire}."
 msgstr ""
 
-#: src/Config.php:1268
+#: src/Config.php:1266
 msgid ""
 "Format de référence refusé : pour recommencer à 1 chaque année, le format "
 "doit contenir {annee}."
 msgstr ""
 
-#: src/Config.php:1269
+#: src/Config.php:1267
 msgid ""
 "Format de référence refusé : en dehors des marqueurs, seuls les lettres sans "
 "accent, les chiffres, le tiret et le souligné sont admis."
@@ -3686,7 +3686,7 @@ msgid "Révision de la charte en retard"
 msgstr ""
 
 #: src/NotificationTargetCharter.php:52 src/NotificationTargetCharter.php:106
-#: templates/charter_form.html.twig
+#: templates/charter_form.html.twig templates/charter_list.html.twig
 msgid "Responsable de la charte"
 msgstr ""
 
@@ -3771,55 +3771,55 @@ msgstr ""
 msgid "Version papier inconnue."
 msgstr ""
 
-#: src/PaperSignature.php:96
+#: src/PaperSignature.php:97
 #, php-format
 msgid "État des lieux imprimable de la fiche n° %1$s généré par %2$s"
 msgstr ""
 
-#: src/PaperSignature.php:97
+#: src/PaperSignature.php:98
 #, php-format
 msgid ""
 "Version papier de la fiche n° %1$s générée par %2$s, pour une signature à la "
 "main"
 msgstr ""
 
-#: src/PaperSignature.php:162
+#: src/PaperSignature.php:164
 #, php-format
 msgid ""
 "Fiche n° %1$s signée sur papier : scan joint par %2$s (signature datée du "
 "%3$s)"
 msgstr ""
 
-#: src/PaperSignature.php:187
+#: src/PaperSignature.php:189
 msgid "Le fichier du scan est vide."
 msgstr ""
 
-#: src/PaperSignature.php:195
+#: src/PaperSignature.php:197
 msgid "Type de fichier refusé : joignez un scan au format PDF, JPEG ou PNG."
 msgstr ""
 
-#: src/PaperSignature.php:200 src/PaperSignature.php:205
-#: src/PaperSignature.php:210
+#: src/PaperSignature.php:202 src/PaperSignature.php:207
+#: src/PaperSignature.php:212
 msgid ""
 "Le contenu du fichier ne correspond pas à son extension : joignez un vrai "
 "scan au format PDF, JPEG ou PNG."
 msgstr ""
 
-#: src/PaperSignature.php:223
+#: src/PaperSignature.php:225
 msgid ""
 "La version papier n'est pas possible pour cette fiche (déjà signée, en "
 "attente du responsable, expirée ou annulée)."
 msgstr ""
 
-#: src/PaperSignature.php:239
+#: src/PaperSignature.php:241
 msgid "Date de signature invalide."
 msgstr ""
 
-#: src/PaperSignature.php:242
+#: src/PaperSignature.php:244
 msgid "La date de signature ne peut pas être dans le futur."
 msgstr ""
 
-#: src/PaperSignature.php:246
+#: src/PaperSignature.php:248
 msgid "La date de signature ne peut pas précéder la création de la fiche."
 msgstr ""
 
@@ -3978,12 +3978,12 @@ msgid_plural "%d ans"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Pdf/HandoverPdfBuilder.php:175 templates/assetsign_form.html.twig
+#: src/Pdf/HandoverPdfBuilder.php:176 templates/assetsign_form.html.twig
 #: templates/stock_overview.html.twig
 msgid "Accessoire"
 msgstr ""
 
-#: src/Pdf/HandoverPdfBuilder.php:469 src/Pdf/PdfRenderingHelpers.php:184
+#: src/Pdf/HandoverPdfBuilder.php:475 src/Pdf/PdfRenderingHelpers.php:184
 msgid "Exemple : petite rayure sur le capot, sans gravité."
 msgstr ""
 
@@ -7702,10 +7702,6 @@ msgid "Historique des versions"
 msgstr ""
 
 #: templates/charter_list.html.twig
-msgid "Responsable"
-msgstr ""
-
-#: templates/charter_list.html.twig
 msgid "Réglages généraux"
 msgstr ""
 
@@ -8845,10 +8841,6 @@ msgstr ""
 
 #: templates/config_form.html.twig
 msgid "Ouvrir l'assistant de configuration"
-msgstr ""
-
-#: templates/config_form.html.twig
-msgid "Ouvrir les chartes"
 msgstr ""
 
 #: templates/config_form.html.twig

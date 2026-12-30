@@ -342,8 +342,6 @@ class Config extends Compat\Base\ConfigBase
        \Glpi\Application\View\TemplateRenderer::getInstance()->display('@assetsign/config_form.html.twig', [
            'config'          => $config->fields,
            // Issue #590 : les chartes ont leur page ; la configuration n'en garde que les réglages généraux.
-           'can_view_charters' => (bool) Charter::canView(),
-           'charters_url'      => Charter::getListUrl(false, $entities_id),
            // Issue #558 : conditions particulières par type de matériel (Fiches signées > Attribution).
            'specific_terms'    => Charter::canView() ? Charter::listForConfig($entities_id, true) : [],
            'can_edit_charters' => Charter::canCreate(),

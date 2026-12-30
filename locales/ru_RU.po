@@ -12883,9 +12883,6 @@ msgstr "Пусто: общая настройка."
 msgid "Historique des versions"
 msgstr "История версий"
 
-msgid "Responsable"
-msgstr "Ответственный"
-
 msgid "Réglages généraux"
 msgstr "Общие настройки"
 
@@ -12894,9 +12891,6 @@ msgstr "Нужна замена"
 
 msgid "Les chartes, leur responsable et leur prochaine révision se gèrent dans Parc > AssetSign > Chartes, avec le droit « Chartes informatiques et conditions particulières » du profil."
 msgstr "Регламенты, ответственные и следующий пересмотр управляются в разделе Активы > AssetSign > Регламенты, с правом профиля «ИТ-регламенты и особые условия»."
-
-msgid "Ouvrir les chartes"
-msgstr "Открыть регламенты"
 
 msgid "Réglage général de l'entité : chaque charte le suit, sauf si elle a son propre réglage."
 msgstr "Общая настройка организации: каждый регламент следует ей, если у него нет собственной настройки."

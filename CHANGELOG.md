@@ -15,7 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   automatiquement. Chaque charte peut aussi avoir sa période de signature, son délai pour signer et sa
   nouvelle signature automatique ; sans choix, elle suit le réglage général, comme avant. Les chartes
   se gèrent maintenant dans Parc > AssetSign > Attributions > Chartes, et la configuration garde le
-  réglage général et un lien. Un nouveau droit « Chartes informatiques et conditions particulières »
+  réglage général. Un nouveau droit « Chartes informatiques et conditions particulières »
   s'ajoute à l'onglet AssetSign des profils : à la mise à niveau, seuls les profils qui pouvaient
   modifier la configuration du plugin le reçoivent.
 

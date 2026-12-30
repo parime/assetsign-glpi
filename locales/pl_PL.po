@@ -11494,9 +11494,6 @@ msgstr "Puste: ustawienie ogólne."
 msgid "Historique des versions"
 msgstr "Historia wersji"
 
-msgid "Responsable"
-msgstr "Osoba odpowiedzialna"
-
 msgid "Réglages généraux"
 msgstr "Ustawienia ogólne"
 
@@ -11505,9 +11502,6 @@ msgstr "Do zastąpienia"
 
 msgid "Les chartes, leur responsable et leur prochaine révision se gèrent dans Parc > AssetSign > Chartes, avec le droit « Chartes informatiques et conditions particulières » du profil."
 msgstr "Regulaminami, osobami odpowiedzialnymi i następnym przeglądem zarządza się w Zasoby > AssetSign > Regulaminy, z uprawnieniem profilu „Regulaminy IT i warunki szczególne”."
-
-msgid "Ouvrir les chartes"
-msgstr "Otwórz regulaminy"
 
 msgid "Réglage général de l'entité : chaque charte le suit, sauf si elle a son propre réglage."
 msgstr "Ustawienie ogólne jednostki: każdy regulamin je stosuje, chyba że ma własne ustawienie."

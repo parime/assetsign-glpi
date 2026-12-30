@@ -84,7 +84,7 @@ class Charter extends Compat\Base\CharterBase
       }
        return [
            'title' => __('Chartes', 'assetsign'),
-           'page'  => '/plugins/assetsign/front/charter.php',
+           'page'  => self::getSearchURL(false),
            'icon'  => self::getIcon(),
        ];
    }
