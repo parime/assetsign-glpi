@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Campagnes ouvertes : ajouter, ignorer et synchroniser les personnes** (#587). La personne
+  responsable de la campagne, ou une personne qui a le droit de modification AssetSign, peut ajouter
+  une personne (compte actif et habilité dans l'entité de la campagne, sans doublon) ou en ignorer une
+  qui n'a pas répondu, avec un justificatif obligatoire. Une personne ignorée n'est plus relancée et
+  ne peut plus signer ; elle sort du taux de réponse, reste comptée à part avec le motif, l'auteur et
+  la date, et peut être réintégrée. « Synchroniser la liste » compare au périmètre d'origine et montre
+  les changements avant de les appliquer. Une réponse déjà donnée est toujours conservée. Chaque action
+  est inscrite dans l'historique, visible sur la page de la campagne. L'export CSV gagne quatre colonnes
+  à la fin (modification de la liste, justificatif, auteur, date) et le rapport PDF une section
+  « Modifications de la liste » s'il y en a. Une campagne clôturée ne se modifie pas.
+
 ## [2.46.0] - 2026-12-30
 
 ### Added

@@ -11451,3 +11451,194 @@ msgstr "Supprimer définitivement ces conditions ?"
 
 msgid "Texte des conditions"
 msgstr "Texte des conditions"
+
+msgid "Ajouter une personne"
+msgstr "Ajouter une personne"
+
+msgid "Ajouter à la campagne"
+msgstr "Ajouter à la campagne"
+
+msgid "Ajoutée"
+msgstr "Ajoutée"
+
+msgid "Aperçu de la synchronisation"
+msgstr "Aperçu de la synchronisation"
+
+msgid "Appliquer les changements"
+msgstr "Appliquer les changements"
+
+msgid "Ces personnes ne sont plus relancées, ne peuvent plus signer et ne comptent pas dans le taux de réponse."
+msgstr "Ces personnes ne sont plus relancées, ne peuvent plus signer et ne comptent pas dans le taux de réponse."
+
+msgid "Cette campagne a été lancée avec une version précédente d'AssetSign : si elle ne visait que les signataires d'une ancienne version de la charte, vérifiez les ajouts proposés."
+msgstr "Cette campagne a été lancée avec une version précédente d'AssetSign : si elle ne visait que les signataires d'une ancienne version de la charte, vérifiez les ajouts proposés."
+
+msgid "Cette demande ne vous concerne plus : aucune signature n'est attendue."
+msgstr "Cette demande ne vous concerne plus : aucune signature n'est attendue."
+
+msgid "Cette personne a déjà répondu ou est déjà ignorée : sa réponse est conservée."
+msgstr "Cette personne a déjà répondu ou est déjà ignorée : sa réponse est conservée."
+
+msgid "Cette personne a été ignorée : utilisez « Réintégrer » dans la liste des personnes ignorées."
+msgstr "Cette personne a été ignorée : utilisez « Réintégrer » dans la liste des personnes ignorées."
+
+msgid "Cette personne fait déjà partie de la campagne."
+msgstr "Cette personne fait déjà partie de la campagne."
+
+msgid "Cette personne n'est pas ignorée."
+msgstr "Cette personne n'est pas ignorée."
+
+msgid "Cette personne ne détient aucun matériel géré : elle n'a rien à attester."
+msgstr "Cette personne ne détient aucun matériel géré : elle n'a rien à attester."
+
+msgid "Cette personne ne fait pas partie de la campagne."
+msgstr "Cette personne ne fait pas partie de la campagne."
+
+msgid "Choisissez une personne dont le compte est actif et habilité dans l'entité de la campagne."
+msgstr "Choisissez une personne dont le compte est actif et habilité dans l'entité de la campagne."
+
+msgid "Compare la liste au périmètre choisi au lancement : arrivées, départs, changements de groupe ou de profil. Vous voyez les changements avant de les appliquer."
+msgstr "Compare la liste au périmètre choisi au lancement : arrivées, départs, changements de groupe ou de profil. Vous voyez les changements avant de les appliquer."
+
+msgid "Confirmer"
+msgstr "Confirmer"
+
+msgid "Conservées : ajoutées à la main"
+msgstr "Conservées : ajoutées à la main"
+
+msgid "Elle reçoit la même demande que les autres. Son compte doit être actif et habilité dans l'entité de la campagne."
+msgstr "Elle reçoit la même demande que les autres. Son compte doit être actif et habilité dans l'entité de la campagne."
+
+msgid "Fermer"
+msgstr "Fermer"
+
+msgid "Historique de la liste"
+msgstr "Historique de la liste"
+
+msgid "Ignorer"
+msgstr "Ignorer"
+
+#, php-format
+msgid "Ignorer %s"
+msgstr "Ignorer %s"
+
+msgid "Ignorée"
+msgstr "Ignorée"
+
+msgid "Ignorées (hors taux)"
+msgstr "Ignorées (hors taux)"
+
+msgid "Indiquez un justificatif."
+msgstr "Indiquez un justificatif."
+
+msgid "Justificatif"
+msgstr "Justificatif"
+
+msgid "Justificatif (obligatoire)"
+msgstr "Justificatif (obligatoire)"
+
+msgid "La liste a changé depuis l'aperçu : vérifiez le nouvel aperçu avant d'appliquer."
+msgstr "La liste a changé depuis l'aperçu : vérifiez le nouvel aperçu avant d'appliquer."
+
+msgid "La liste des personnes ne se modifie que sur une campagne ouverte."
+msgstr "La liste des personnes ne se modifie que sur une campagne ouverte."
+
+msgid "La liste est à jour : rien à changer."
+msgstr "La liste est à jour : rien à changer."
+
+#, php-format
+msgid "Le justificatif est limité à %d caractères."
+msgstr "Le justificatif est limité à %d caractères."
+
+msgid "Le périmètre d'origine n'existe plus (groupe, profil ou texte supprimé) : ajoutez ou ignorez les personnes une par une."
+msgstr "Le périmètre d'origine n'existe plus (groupe, profil ou texte supprimé) : ajoutez ou ignorez les personnes une par une."
+
+#, php-format
+msgid "Liste synchronisée : %1$d ajout(s), %2$d réintégration(s), %3$d retrait(s)."
+msgstr "Liste synchronisée : %1$d ajout(s), %2$d réintégration(s), %3$d retrait(s)."
+
+msgid "Modification"
+msgstr "Modification"
+
+msgid "Modification de la liste"
+msgstr "Modification de la liste"
+
+msgid "Modifications de la liste"
+msgstr "Modifications de la liste"
+
+msgid "Modifier la liste des personnes"
+msgstr "Modifier la liste des personnes"
+
+msgid "Modifié le"
+msgstr "Modifié le"
+
+msgid "Modifié par"
+msgstr "Modifié par"
+
+msgid "Non demandée"
+msgstr "Non demandée"
+
+msgid "Par"
+msgstr "Par"
+
+#, php-format
+msgid "Personne ajoutée : %1$s. Justificatif : %2$s"
+msgstr "Personne ajoutée : %1$s. Justificatif : %2$s"
+
+msgid "Personne ajoutée : elle reçoit la même demande que les autres."
+msgstr "Personne ajoutée : elle reçoit la même demande que les autres."
+
+#, php-format
+msgid "Personne ignorée : %1$s. Justificatif : %2$s"
+msgstr "Personne ignorée : %1$s. Justificatif : %2$s"
+
+msgid "Personne ignorée : elle n'est plus relancée et ne peut plus signer."
+msgstr "Personne ignorée : elle n'est plus relancée et ne peut plus signer."
+
+#, php-format
+msgid "Personne réintégrée : %1$s. Justificatif : %2$s"
+msgstr "Personne réintégrée : %1$s. Justificatif : %2$s"
+
+#, php-format
+msgid "Personne réintégrée : %s"
+msgstr "Personne réintégrée : %s"
+
+msgid "Personne réintégrée : elle peut de nouveau répondre."
+msgstr "Personne réintégrée : elle peut de nouveau répondre."
+
+msgid "Personnes ignorées"
+msgstr "Personnes ignorées"
+
+msgid "Rien n'est encore modifié. Les personnes qui ont déjà répondu gardent leur réponse."
+msgstr "Rien n'est encore modifié. Les personnes qui ont déjà répondu gardent leur réponse."
+
+msgid "Réintégrer"
+msgstr "Réintégrer"
+
+#, php-format
+msgid "Réintégrer %s"
+msgstr "Réintégrer %s"
+
+msgid "Réintégrée"
+msgstr "Réintégrée"
+
+msgid "Synchronisation"
+msgstr "Synchronisation"
+
+msgid "Synchroniser la liste"
+msgstr "Synchroniser la liste"
+
+msgid "Toujours ignorées : décision prise à la main"
+msgstr "Toujours ignorées : décision prise à la main"
+
+msgid "Voir les changements"
+msgstr "Voir les changements"
+
+msgid "À ajouter (elles recevront la demande)"
+msgstr "À ajouter (elles recevront la demande)"
+
+msgid "À retirer (elles passent dans les personnes ignorées)"
+msgstr "À retirer (elles passent dans les personnes ignorées)"
+
+msgid "À réintégrer (de retour dans le périmètre)"
+msgstr "À réintégrer (de retour dans le périmètre)"

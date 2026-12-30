@@ -53,7 +53,7 @@ final class CampaignPeopleTest extends AssetsignTestCase
    private function entity(string $name): int {
        global $DB;
        $entityId = $this->createTestEntity(0, 'PHPUnit 587 ' . $name);
-       $DB->insert('glpi_plugin_assetsign_configs', ['entities_id' => $entityId, 'manage_Computer' => 1]);
+       $DB->insert('glpi_plugin_assetsign_configs', ['entities_id' => $entityId]);
        return $entityId;
    }
 

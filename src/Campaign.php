@@ -1246,8 +1246,8 @@ class Campaign extends Compat\Base\CampaignBase
                 KEY `entities_id` (`entities_id`),
                 KEY `status` (`status`),
                 KEY `type` (`type`),
-                KEY `users_id_manager` (`users_id_manager`),
-                KEY `plugin_assetsign_charters_id` (`plugin_assetsign_charters_id`)
+                KEY `plugin_assetsign_charters_id` (`plugin_assetsign_charters_id`),
+                KEY `users_id_manager` (`users_id_manager`)
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;");
       } else if (!$DB->fieldExists($table, 'type')) {
           // Issue #204 : campagnes de charte informatique.

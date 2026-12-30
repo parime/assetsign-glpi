@@ -12792,3 +12792,194 @@ msgstr "Удалить эти условия окончательно?"
 
 msgid "Texte des conditions"
 msgstr "Текст условий"
+
+msgid "Ajouter une personne"
+msgstr "Добавить сотрудника"
+
+msgid "Ajouter à la campagne"
+msgstr "Добавить в кампанию"
+
+msgid "Ajoutée"
+msgstr "Добавлен"
+
+msgid "Aperçu de la synchronisation"
+msgstr "Предпросмотр синхронизации"
+
+msgid "Appliquer les changements"
+msgstr "Применить изменения"
+
+msgid "Ces personnes ne sont plus relancées, ne peuvent plus signer et ne comptent pas dans le taux de réponse."
+msgstr "Эти сотрудники больше не получают напоминаний, не могут подписать и не учитываются в доле ответов."
+
+msgid "Cette campagne a été lancée avec une version précédente d'AssetSign : si elle ne visait que les signataires d'une ancienne version de la charte, vérifiez les ajouts proposés."
+msgstr "Эта кампания запущена в предыдущей версии AssetSign: если она касалась только подписавших старую версию регламента, проверьте предлагаемые добавления."
+
+msgid "Cette demande ne vous concerne plus : aucune signature n'est attendue."
+msgstr "Этот запрос вас больше не касается: подпись не требуется."
+
+msgid "Cette personne a déjà répondu ou est déjà ignorée : sa réponse est conservée."
+msgstr "Этот сотрудник уже ответил или уже исключён: его ответ сохраняется."
+
+msgid "Cette personne a été ignorée : utilisez « Réintégrer » dans la liste des personnes ignorées."
+msgstr "Этот сотрудник исключён: нажмите «Вернуть» в списке исключённых сотрудников."
+
+msgid "Cette personne fait déjà partie de la campagne."
+msgstr "Этот сотрудник уже участвует в кампании."
+
+msgid "Cette personne n'est pas ignorée."
+msgstr "Этот сотрудник не исключён."
+
+msgid "Cette personne ne détient aucun matériel géré : elle n'a rien à attester."
+msgstr "У этого сотрудника нет учитываемого оборудования: подтверждать нечего."
+
+msgid "Cette personne ne fait pas partie de la campagne."
+msgstr "Этот сотрудник не участвует в кампании."
+
+msgid "Choisissez une personne dont le compte est actif et habilité dans l'entité de la campagne."
+msgstr "Выберите сотрудника с активной учётной записью и правами в организации кампании."
+
+msgid "Compare la liste au périmètre choisi au lancement : arrivées, départs, changements de groupe ou de profil. Vous voyez les changements avant de les appliquer."
+msgstr "Сравнивает список с охватом, выбранным при запуске: приём, увольнение, смена группы или профиля. Изменения видны до их применения."
+
+msgid "Confirmer"
+msgstr "Подтвердить"
+
+msgid "Conservées : ajoutées à la main"
+msgstr "Сохраняются: добавлены вручную"
+
+msgid "Elle reçoit la même demande que les autres. Son compte doit être actif et habilité dans l'entité de la campagne."
+msgstr "Он получает тот же запрос, что и остальные. Его учётная запись должна быть активна и иметь права в организации кампании."
+
+msgid "Fermer"
+msgstr "Закрыть"
+
+msgid "Historique de la liste"
+msgstr "История списка"
+
+msgid "Ignorer"
+msgstr "Исключить"
+
+#, php-format
+msgid "Ignorer %s"
+msgstr "Исключить: %s"
+
+msgid "Ignorée"
+msgstr "Исключён"
+
+msgid "Ignorées (hors taux)"
+msgstr "Исключены (вне доли)"
+
+msgid "Indiquez un justificatif."
+msgstr "Укажите обоснование."
+
+msgid "Justificatif"
+msgstr "Обоснование"
+
+msgid "Justificatif (obligatoire)"
+msgstr "Обоснование (обязательно)"
+
+msgid "La liste a changé depuis l'aperçu : vérifiez le nouvel aperçu avant d'appliquer."
+msgstr "Список изменился после предпросмотра: проверьте новый предпросмотр перед применением."
+
+msgid "La liste des personnes ne se modifie que sur une campagne ouverte."
+msgstr "Список сотрудников можно менять только в открытой кампании."
+
+msgid "La liste est à jour : rien à changer."
+msgstr "Список актуален: менять нечего."
+
+#, php-format
+msgid "Le justificatif est limité à %d caractères."
+msgstr "Длина обоснования ограничена: %d символов."
+
+msgid "Le périmètre d'origine n'existe plus (groupe, profil ou texte supprimé) : ajoutez ou ignorez les personnes une par une."
+msgstr "Исходный охват больше не существует (группа, профиль или текст удалены): добавляйте или исключайте сотрудников по одному."
+
+#, php-format
+msgid "Liste synchronisée : %1$d ajout(s), %2$d réintégration(s), %3$d retrait(s)."
+msgstr "Список синхронизирован: добавлено %1$d, возвращено %2$d, убрано %3$d."
+
+msgid "Modification"
+msgstr "Изменение"
+
+msgid "Modification de la liste"
+msgstr "Изменение списка"
+
+msgid "Modifications de la liste"
+msgstr "Изменения списка"
+
+msgid "Modifier la liste des personnes"
+msgstr "Изменить список сотрудников"
+
+msgid "Modifié le"
+msgstr "Дата изменения"
+
+msgid "Modifié par"
+msgstr "Кем изменено"
+
+msgid "Non demandée"
+msgstr "Не требуется"
+
+msgid "Par"
+msgstr "Кем"
+
+#, php-format
+msgid "Personne ajoutée : %1$s. Justificatif : %2$s"
+msgstr "Сотрудник добавлен: %1$s. Обоснование: %2$s"
+
+msgid "Personne ajoutée : elle reçoit la même demande que les autres."
+msgstr "Сотрудник добавлен: он получает тот же запрос, что и остальные."
+
+#, php-format
+msgid "Personne ignorée : %1$s. Justificatif : %2$s"
+msgstr "Сотрудник исключён: %1$s. Обоснование: %2$s"
+
+msgid "Personne ignorée : elle n'est plus relancée et ne peut plus signer."
+msgstr "Сотрудник исключён: он больше не получает напоминаний и не может подписать."
+
+#, php-format
+msgid "Personne réintégrée : %1$s. Justificatif : %2$s"
+msgstr "Сотрудник возвращён: %1$s. Обоснование: %2$s"
+
+#, php-format
+msgid "Personne réintégrée : %s"
+msgstr "Сотрудник возвращён: %s"
+
+msgid "Personne réintégrée : elle peut de nouveau répondre."
+msgstr "Сотрудник возвращён: он снова может ответить."
+
+msgid "Personnes ignorées"
+msgstr "Исключённые сотрудники"
+
+msgid "Rien n'est encore modifié. Les personnes qui ont déjà répondu gardent leur réponse."
+msgstr "Пока ничего не изменено. Ответы уже ответивших сотрудников сохраняются."
+
+msgid "Réintégrer"
+msgstr "Вернуть"
+
+#, php-format
+msgid "Réintégrer %s"
+msgstr "Вернуть: %s"
+
+msgid "Réintégrée"
+msgstr "Возвращён"
+
+msgid "Synchronisation"
+msgstr "Синхронизация"
+
+msgid "Synchroniser la liste"
+msgstr "Синхронизировать список"
+
+msgid "Toujours ignorées : décision prise à la main"
+msgstr "По-прежнему исключены: решение принято вручную"
+
+msgid "Voir les changements"
+msgstr "Посмотреть изменения"
+
+msgid "À ajouter (elles recevront la demande)"
+msgstr "Добавить (получат запрос)"
+
+msgid "À retirer (elles passent dans les personnes ignorées)"
+msgstr "Убрать (перейдут в исключённые)"
+
+msgid "À réintégrer (de retour dans le périmètre)"
+msgstr "Вернуть (снова в охвате)"

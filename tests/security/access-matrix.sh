@@ -392,6 +392,18 @@ else
 fi
 expect "front/mysignatures.php : campagne de B"                  404 "$(code "$P/mysignatures.php?campaign=$(id campaign_B)")"
 expect "front/mysignatures.php : cloturer la campagne de B"       404 "$(post mysignatures.php "close_campaign=$(id campaign_B)")"
+# Issue #587 : personnes d'une campagne ouverte. Rien ne change en B (instantane verifie par la CI) : le
+# technicien de A est refuse ; pour le super-admin, justificatif absent ou apercu perime.
+expect "front/campaign.form.php : ignorer une personne de B"      $DENY_POST "$(post campaign.form.php "people_action=ignore&reason=&id=$(id campaign_B)&attestations_id=$(id attestation_B)")"
+expect "front/campaign.form.php : ajouter une personne en B"      $DENY_POST "$(post campaign.form.php "people_action=add&reason=&id=$(id campaign_B)&users_id_person=$(id technician)")"
+expect "front/campaign.form.php : synchroniser une campagne de B" $DENY_POST "$(post campaign.form.php "people_action=sync&fingerprint=x&id=$(id campaign_B)")"
+expect "front/campaign.form.php : personne de B par la campagne de A" 302 "$(post campaign.form.php "people_action=ignore&reason=test&id=$(id campaign_A)&attestations_id=$(id attestation_B)")"
+expect "front/campaign.form.php : ignorer sans jeton CSRF"        403 "$(code -d "people_action=ignore&reason=test&id=$(id campaign_A)&attestations_id=$(id attestation_A)" "$P/campaign.form.php")"
+expect "front/mysignatures.php : ignorer une personne de B"       404 "$(post mysignatures.php "people_action=ignore&reason=test&campaign=$(id campaign_B)&attestations_id=$(id attestation_B)")"
+shows  "front/campaign.form.php : modifier la liste de A"         "assetsign-campaign-people" oui "$(page "$P/campaign.form.php?id=$(id campaign_A)")"
+if [ "$ROLE" = limited ]; then
+  shows "front/mysignatures.php : apercu de la synchronisation de A" "assetsign-campaign-sync" oui "$(page "$P/mysignatures.php?campaign=$(id campaign_A)&sync=1")"
+fi
 
 # Issue #569 : « Mon équipe ». Ni le technicien ni le super-admin ne sont responsables de l'équipier de A :
 # leurs droits sur le plugin n'ouvrent rien ici. Puis un responsable en libre-service : son équipe de A,

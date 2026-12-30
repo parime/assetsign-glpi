@@ -11287,3 +11287,194 @@ msgstr "Permanently delete these terms?"
 
 msgid "Texte des conditions"
 msgstr "Text of the terms"
+
+msgid "Ajouter une personne"
+msgstr "Add a person"
+
+msgid "Ajouter à la campagne"
+msgstr "Add to the campaign"
+
+msgid "Ajoutée"
+msgstr "Added"
+
+msgid "Aperçu de la synchronisation"
+msgstr "Synchronisation preview"
+
+msgid "Appliquer les changements"
+msgstr "Apply the changes"
+
+msgid "Ces personnes ne sont plus relancées, ne peuvent plus signer et ne comptent pas dans le taux de réponse."
+msgstr "These people are no longer reminded, can no longer sign and do not count in the response rate."
+
+msgid "Cette campagne a été lancée avec une version précédente d'AssetSign : si elle ne visait que les signataires d'une ancienne version de la charte, vérifiez les ajouts proposés."
+msgstr "This campaign was launched with an earlier version of AssetSign: if it only targeted people who had signed an older version of the charter, check the proposed additions."
+
+msgid "Cette demande ne vous concerne plus : aucune signature n'est attendue."
+msgstr "This request no longer concerns you: no signature is expected."
+
+msgid "Cette personne a déjà répondu ou est déjà ignorée : sa réponse est conservée."
+msgstr "This person has already answered or is already ignored: their answer is kept."
+
+msgid "Cette personne a été ignorée : utilisez « Réintégrer » dans la liste des personnes ignorées."
+msgstr "This person has been ignored: use \"Reinstate\" in the list of ignored people."
+
+msgid "Cette personne fait déjà partie de la campagne."
+msgstr "This person is already in the campaign."
+
+msgid "Cette personne n'est pas ignorée."
+msgstr "This person is not ignored."
+
+msgid "Cette personne ne détient aucun matériel géré : elle n'a rien à attester."
+msgstr "This person holds no managed equipment: they have nothing to attest."
+
+msgid "Cette personne ne fait pas partie de la campagne."
+msgstr "This person is not in the campaign."
+
+msgid "Choisissez une personne dont le compte est actif et habilité dans l'entité de la campagne."
+msgstr "Choose a person whose account is active and authorised in the campaign entity."
+
+msgid "Compare la liste au périmètre choisi au lancement : arrivées, départs, changements de groupe ou de profil. Vous voyez les changements avant de les appliquer."
+msgstr "Compares the list with the scope chosen at launch: arrivals, departures, changes of group or profile. You see the changes before applying them."
+
+msgid "Confirmer"
+msgstr "Confirm"
+
+msgid "Conservées : ajoutées à la main"
+msgstr "Kept: added by hand"
+
+msgid "Elle reçoit la même demande que les autres. Son compte doit être actif et habilité dans l'entité de la campagne."
+msgstr "They receive the same request as the others. Their account must be active and authorised in the campaign entity."
+
+msgid "Fermer"
+msgstr "Close"
+
+msgid "Historique de la liste"
+msgstr "List history"
+
+msgid "Ignorer"
+msgstr "Ignore"
+
+#, php-format
+msgid "Ignorer %s"
+msgstr "Ignore %s"
+
+msgid "Ignorée"
+msgstr "Ignored"
+
+msgid "Ignorées (hors taux)"
+msgstr "Ignored (not in the rate)"
+
+msgid "Indiquez un justificatif."
+msgstr "Enter a reason."
+
+msgid "Justificatif"
+msgstr "Reason"
+
+msgid "Justificatif (obligatoire)"
+msgstr "Reason (required)"
+
+msgid "La liste a changé depuis l'aperçu : vérifiez le nouvel aperçu avant d'appliquer."
+msgstr "The list has changed since the preview: check the new preview before applying."
+
+msgid "La liste des personnes ne se modifie que sur une campagne ouverte."
+msgstr "The list of people can only be changed on an open campaign."
+
+msgid "La liste est à jour : rien à changer."
+msgstr "The list is up to date: nothing to change."
+
+#, php-format
+msgid "Le justificatif est limité à %d caractères."
+msgstr "The reason is limited to %d characters."
+
+msgid "Le périmètre d'origine n'existe plus (groupe, profil ou texte supprimé) : ajoutez ou ignorez les personnes une par une."
+msgstr "The original scope no longer exists (group, profile or text deleted): add or ignore people one by one."
+
+#, php-format
+msgid "Liste synchronisée : %1$d ajout(s), %2$d réintégration(s), %3$d retrait(s)."
+msgstr "List synchronised: %1$d added, %2$d reinstated, %3$d removed."
+
+msgid "Modification"
+msgstr "Change"
+
+msgid "Modification de la liste"
+msgstr "List change"
+
+msgid "Modifications de la liste"
+msgstr "List changes"
+
+msgid "Modifier la liste des personnes"
+msgstr "Change the list of people"
+
+msgid "Modifié le"
+msgstr "Changed on"
+
+msgid "Modifié par"
+msgstr "Changed by"
+
+msgid "Non demandée"
+msgstr "Not requested"
+
+msgid "Par"
+msgstr "By"
+
+#, php-format
+msgid "Personne ajoutée : %1$s. Justificatif : %2$s"
+msgstr "Person added: %1$s. Reason: %2$s"
+
+msgid "Personne ajoutée : elle reçoit la même demande que les autres."
+msgstr "Person added: they receive the same request as the others."
+
+#, php-format
+msgid "Personne ignorée : %1$s. Justificatif : %2$s"
+msgstr "Person ignored: %1$s. Reason: %2$s"
+
+msgid "Personne ignorée : elle n'est plus relancée et ne peut plus signer."
+msgstr "Person ignored: they are no longer reminded and can no longer sign."
+
+#, php-format
+msgid "Personne réintégrée : %1$s. Justificatif : %2$s"
+msgstr "Person reinstated: %1$s. Reason: %2$s"
+
+#, php-format
+msgid "Personne réintégrée : %s"
+msgstr "Person reinstated: %s"
+
+msgid "Personne réintégrée : elle peut de nouveau répondre."
+msgstr "Person reinstated: they can answer again."
+
+msgid "Personnes ignorées"
+msgstr "Ignored people"
+
+msgid "Rien n'est encore modifié. Les personnes qui ont déjà répondu gardent leur réponse."
+msgstr "Nothing has been changed yet. People who have already answered keep their answer."
+
+msgid "Réintégrer"
+msgstr "Reinstate"
+
+#, php-format
+msgid "Réintégrer %s"
+msgstr "Reinstate %s"
+
+msgid "Réintégrée"
+msgstr "Reinstated"
+
+msgid "Synchronisation"
+msgstr "Synchronisation"
+
+msgid "Synchroniser la liste"
+msgstr "Synchronise the list"
+
+msgid "Toujours ignorées : décision prise à la main"
+msgstr "Still ignored: decided by hand"
+
+msgid "Voir les changements"
+msgstr "View the changes"
+
+msgid "À ajouter (elles recevront la demande)"
+msgstr "To add (they will receive the request)"
+
+msgid "À retirer (elles passent dans les personnes ignorées)"
+msgstr "To remove (they move to the ignored people)"
+
+msgid "À réintégrer (de retour dans le périmètre)"
+msgstr "To reinstate (back in scope)"

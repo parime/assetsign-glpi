@@ -11481,3 +11481,194 @@ msgstr "Eliminare definitivamente queste condizioni?"
 
 msgid "Texte des conditions"
 msgstr "Testo delle condizioni"
+
+msgid "Ajouter une personne"
+msgstr "Aggiungi una persona"
+
+msgid "Ajouter à la campagne"
+msgstr "Aggiungi alla campagna"
+
+msgid "Ajoutée"
+msgstr "Aggiunta"
+
+msgid "Aperçu de la synchronisation"
+msgstr "Anteprima della sincronizzazione"
+
+msgid "Appliquer les changements"
+msgstr "Applica le modifiche"
+
+msgid "Ces personnes ne sont plus relancées, ne peuvent plus signer et ne comptent pas dans le taux de réponse."
+msgstr "Queste persone non ricevono più promemoria, non possono più firmare e non contano nel tasso di risposta."
+
+msgid "Cette campagne a été lancée avec une version précédente d'AssetSign : si elle ne visait que les signataires d'une ancienne version de la charte, vérifiez les ajouts proposés."
+msgstr "Questa campagna è stata avviata con una versione precedente di AssetSign: se riguardava solo chi aveva firmato una vecchia versione del regolamento, verifica le aggiunte proposte."
+
+msgid "Cette demande ne vous concerne plus : aucune signature n'est attendue."
+msgstr "Questa richiesta non ti riguarda più: non è attesa alcuna firma."
+
+msgid "Cette personne a déjà répondu ou est déjà ignorée : sa réponse est conservée."
+msgstr "Questa persona ha già risposto o è già ignorata: la sua risposta è conservata."
+
+msgid "Cette personne a été ignorée : utilisez « Réintégrer » dans la liste des personnes ignorées."
+msgstr "Questa persona è stata ignorata: usa «Reintegra» nell'elenco delle persone ignorate."
+
+msgid "Cette personne fait déjà partie de la campagne."
+msgstr "Questa persona fa già parte della campagna."
+
+msgid "Cette personne n'est pas ignorée."
+msgstr "Questa persona non è ignorata."
+
+msgid "Cette personne ne détient aucun matériel géré : elle n'a rien à attester."
+msgstr "Questa persona non detiene alcun dispositivo gestito: non ha nulla da attestare."
+
+msgid "Cette personne ne fait pas partie de la campagne."
+msgstr "Questa persona non fa parte della campagna."
+
+msgid "Choisissez une personne dont le compte est actif et habilité dans l'entité de la campagne."
+msgstr "Scegli una persona il cui account sia attivo e abilitato nell'entità della campagna."
+
+msgid "Compare la liste au périmètre choisi au lancement : arrivées, départs, changements de groupe ou de profil. Vous voyez les changements avant de les appliquer."
+msgstr "Confronta l'elenco con il perimetro scelto all'avvio: arrivi, partenze, cambi di gruppo o di profilo. Vedi le modifiche prima di applicarle."
+
+msgid "Confirmer"
+msgstr "Conferma"
+
+msgid "Conservées : ajoutées à la main"
+msgstr "Mantenute: aggiunte a mano"
+
+msgid "Elle reçoit la même demande que les autres. Son compte doit être actif et habilité dans l'entité de la campagne."
+msgstr "Riceve la stessa richiesta delle altre. Il suo account deve essere attivo e abilitato nell'entità della campagna."
+
+msgid "Fermer"
+msgstr "Chiudi"
+
+msgid "Historique de la liste"
+msgstr "Cronologia dell'elenco"
+
+msgid "Ignorer"
+msgstr "Ignora"
+
+#, php-format
+msgid "Ignorer %s"
+msgstr "Ignora %s"
+
+msgid "Ignorée"
+msgstr "Ignorata"
+
+msgid "Ignorées (hors taux)"
+msgstr "Ignorate (escluse dal tasso)"
+
+msgid "Indiquez un justificatif."
+msgstr "Indica una giustificazione."
+
+msgid "Justificatif"
+msgstr "Giustificazione"
+
+msgid "Justificatif (obligatoire)"
+msgstr "Giustificazione (obbligatoria)"
+
+msgid "La liste a changé depuis l'aperçu : vérifiez le nouvel aperçu avant d'appliquer."
+msgstr "L'elenco è cambiato dopo l'anteprima: verifica la nuova anteprima prima di applicare."
+
+msgid "La liste des personnes ne se modifie que sur une campagne ouverte."
+msgstr "L'elenco delle persone si può modificare solo in una campagna aperta."
+
+msgid "La liste est à jour : rien à changer."
+msgstr "L'elenco è aggiornato: nulla da modificare."
+
+#, php-format
+msgid "Le justificatif est limité à %d caractères."
+msgstr "La giustificazione è limitata a %d caratteri."
+
+msgid "Le périmètre d'origine n'existe plus (groupe, profil ou texte supprimé) : ajoutez ou ignorez les personnes une par une."
+msgstr "Il perimetro originale non esiste più (gruppo, profilo o testo eliminato): aggiungi o ignora le persone una alla volta."
+
+#, php-format
+msgid "Liste synchronisée : %1$d ajout(s), %2$d réintégration(s), %3$d retrait(s)."
+msgstr "Elenco sincronizzato: %1$d aggiunta/e, %2$d reintegrata/e, %3$d rimossa/e."
+
+msgid "Modification"
+msgstr "Modifica"
+
+msgid "Modification de la liste"
+msgstr "Modifica dell'elenco"
+
+msgid "Modifications de la liste"
+msgstr "Modifiche dell'elenco"
+
+msgid "Modifier la liste des personnes"
+msgstr "Modifica l'elenco delle persone"
+
+msgid "Modifié le"
+msgstr "Modificato il"
+
+msgid "Modifié par"
+msgstr "Modificato da"
+
+msgid "Non demandée"
+msgstr "Non richiesta"
+
+msgid "Par"
+msgstr "Da"
+
+#, php-format
+msgid "Personne ajoutée : %1$s. Justificatif : %2$s"
+msgstr "Persona aggiunta: %1$s. Giustificazione: %2$s"
+
+msgid "Personne ajoutée : elle reçoit la même demande que les autres."
+msgstr "Persona aggiunta: riceve la stessa richiesta delle altre."
+
+#, php-format
+msgid "Personne ignorée : %1$s. Justificatif : %2$s"
+msgstr "Persona ignorata: %1$s. Giustificazione: %2$s"
+
+msgid "Personne ignorée : elle n'est plus relancée et ne peut plus signer."
+msgstr "Persona ignorata: non riceve più promemoria e non può più firmare."
+
+#, php-format
+msgid "Personne réintégrée : %1$s. Justificatif : %2$s"
+msgstr "Persona reintegrata: %1$s. Giustificazione: %2$s"
+
+#, php-format
+msgid "Personne réintégrée : %s"
+msgstr "Persona reintegrata: %s"
+
+msgid "Personne réintégrée : elle peut de nouveau répondre."
+msgstr "Persona reintegrata: può di nuovo rispondere."
+
+msgid "Personnes ignorées"
+msgstr "Persone ignorate"
+
+msgid "Rien n'est encore modifié. Les personnes qui ont déjà répondu gardent leur réponse."
+msgstr "Nulla è ancora stato modificato. Chi ha già risposto mantiene la propria risposta."
+
+msgid "Réintégrer"
+msgstr "Reintegra"
+
+#, php-format
+msgid "Réintégrer %s"
+msgstr "Reintegra %s"
+
+msgid "Réintégrée"
+msgstr "Reintegrata"
+
+msgid "Synchronisation"
+msgstr "Sincronizzazione"
+
+msgid "Synchroniser la liste"
+msgstr "Sincronizza l'elenco"
+
+msgid "Toujours ignorées : décision prise à la main"
+msgstr "Ancora ignorate: decisione presa a mano"
+
+msgid "Voir les changements"
+msgstr "Vedi le modifiche"
+
+msgid "À ajouter (elles recevront la demande)"
+msgstr "Da aggiungere (riceveranno la richiesta)"
+
+msgid "À retirer (elles passent dans les personnes ignorées)"
+msgstr "Da rimuovere (passano tra le persone ignorate)"
+
+msgid "À réintégrer (de retour dans le périmètre)"
+msgstr "Da reintegrare (di nuovo nel perimetro)"
