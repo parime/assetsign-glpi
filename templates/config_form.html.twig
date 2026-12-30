@@ -1054,7 +1054,7 @@
             <label class="form-check-label" for="enable_movement_signature">{{ __('Faire signer le mouvement (pavé de signature)', 'assetsign') }}</label>
             <div class="form-text">{{ __('Si activé, un pavé de signature (identique à celui de la fiche de maintenance) apparaît sur le formulaire de création : le mouvement ne peut pas être créé sans signature. La personne présente est déjà connectée, aucun e-mail ni page séparée n\'est utilisé.', 'assetsign') }}</div>
           </div>
-          <p class="form-text"><i class="ti ti-info-circle me-1"></i>{{ __('Au quotidien, cette liste se trouve dans %s.', 'assetsign')|format(__('Assets') ~ ' > AssetSign > ' ~ call('GlpiPlugin\\Assetsign\\Assetsign::getTypeName', [2]) ~ ' > ' ~ call('GlpiPlugin\\Assetsign\\Movement::getTypeName', [2])) }}</p>
+          <p class="form-text"><i class="ti ti-info-circle me-1"></i>{{ __('Au quotidien, cette liste se trouve dans %s.', 'assetsign')|format(__('Assets') ~ ' > AssetSign > ' ~ call('GlpiPlugin\\Assetsign\\Assetsign::shortTypeName', [2]) ~ ' > ' ~ call('GlpiPlugin\\Assetsign\\Movement::getTypeName', [2])) }}</p>
         </div>
 
         {# ---------------------------------------------------------------- Délégation de signature #}
