@@ -191,6 +191,18 @@ expect "front/configtransfer.php : exporter la configuration de B" $DENY "$(post
 expect "front/configtransfer.php : simuler un import dans B"    $DENY_W "$(post configtransfer.php "preview=1&entities_id=$(id b)")"
 # Jeton de simulation inconnu : rien n'est applique, retour au formulaire.
 expect "front/configtransfer.php : appliquer avec un jeton forge" 302  "$(post configtransfer.php "apply=1&import_token=$(printf 'a%.0s' $(seq 32))")"
+# Issue #375 : reglages du scellement de B. PDF d'essai : sans certificat dans B, le super-admin est
+# renvoye a la page avec un message (302).
+expect "front/sealsettings.php : reglages de B"               $DENY   "$(code "$P/sealsettings.php?entities_id=$(id b)")"
+expect "front/sealsettings.php : modifier les reglages de B"  $DENY_W "$(post sealsettings.php "update=1&entities_id=$(id b)&is_active=0")"
+expect "front/sealsettings.php : PDF d'essai de B"            $DENY_W "$(code "$P/sealsettings.php?test=1&entities_id=$(id b)")"
+expect "front/sealsettings.php : effacer les reglages de B"   $DENY_W "$(post sealsettings.php "reset=1&entities_id=$(id b)")"
+# Issue #509 : budgets par service de B.
+expect "front/budgetsettings.php : reglages de B"             $DENY   "$(code "$P/budgetsettings.php?entities_id=$(id b)")"
+expect "front/budgetsettings.php : modifier les reglages de B" $DENY_W "$(post budgetsettings.php "update=1&entities_id=$(id b)&is_active=1&service_source=group")"
+expect "front/budgetsettings.php : ajouter un service dans B" $DENY_W "$(post budgetsettings.php "add_mapping=1&entities_id=$(id b)&service_id=1&budgets_id=1")"
+expect "front/budgetsettings.php : retirer un service de B"   $DENY_W "$(post budgetsettings.php "delete_mapping=1&entities_id=$(id b)")"
+expect "front/budgetsettings.php : effacer les reglages de B" $DENY_W "$(post budgetsettings.php "reset=1&entities_id=$(id b)")"
 expect "front/campaign.form.php : lancer une campagne en B"  $DENY_POST "$(post campaign.form.php "launch=1&name=securite&entities_id=$(id b)&date_deadline=2099-01-01")"
 # Issue #555 : une archive n'est servie qu'à son demandeur (ici inexistante).
 expect "front/proofexport.php : archive inconnue"             404   "$(post proofexport.php "download=999999")"

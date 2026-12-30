@@ -1,0 +1,26 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #375 : état du scellement (SealSettings::display()). #}
+{% if not seal.is_active %}
+  {% include '@assetsign/_badge.html.twig' with {kind: 'neutral', label: __('Scellement désactivé', 'assetsign')} only %}
+{% elseif seal.state == 'valid' %}
+  {% include '@assetsign/_badge.html.twig' with {kind: 'ok', label: __('Scellement actif', 'assetsign')} only %}
+{% elseif seal.state == 'expiring' %}
+  {% include '@assetsign/_badge.html.twig' with {kind: 'warning', label: _n('Certificat périmé dans %d jour', 'Certificat périmé dans %d jours', seal.days_left, 'assetsign')|format(seal.days_left)} only %}
+{% elseif seal.state == 'expired' %}
+  {% include '@assetsign/_badge.html.twig' with {kind: 'danger', label: __('Certificat périmé : les PDF ne sont plus scellés', 'assetsign')} only %}
+{% else %}
+  {% include '@assetsign/_badge.html.twig' with {kind: 'danger', label: __('Certificat absent ou illisible', 'assetsign')} only %}
+{% endif %}

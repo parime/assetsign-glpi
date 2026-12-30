@@ -9,6 +9,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Budget du service sur le matériel, à la signature** (#509). Option par entité, désactivée par défaut
+  (Configuration > AssetSign > Général > Régler les budgets) : chaque service est relié à un budget de GLPI,
+  et un budget de stock reçoit le matériel rendu. Le service se lit dans le groupe GLPI de la personne ou
+  dans un champ de son compte rempli par l'annuaire. À l'attribution signée, le budget de l'onglet Gestion
+  suit ce service ; à la restitution signée, il revient au budget de stock, sauf pour un élément déclaré
+  manquant. La fiche garde le service et montre le résultat pour chaque matériel ; sans correspondance,
+  rien n'est modifié ni bloqué. Le changement est noté dans l'historique du matériel, et la refacturation
+  utilise la même définition du service.
+- **Scellement des PDF signés avec le certificat de l'organisation, sans prestataire** (#375). Option par
+  entité, désactivée par défaut (Configuration > AssetSign > Général > Régler le scellement). Chaque PDF
+  signé d'une fiche est scellé sur le serveur, au format PAdES de base (niveau B-B, ETSI EN 319 142-1) :
+  un lecteur PDF montre toute modification faite ensuite. Horodatage facultatif par un service RFC 3161
+  choisi par l'organisation (niveau B-T) : seule une empreinte lui est envoyée, et rien n'est appelé sans
+  adresse. La clé privée est chiffrée avec la clé de GLPI, jamais réaffichée ni exportée avec la
+  configuration ; le mot de passe du fichier n'est pas enregistré. Un échec ne perd jamais la signature :
+  la fiche l'affiche avec sa cause. Le contrôle d'intégrité vérifie aussi le scellement, et la page
+  d'accueil des administrateurs prévient avant l'expiration du certificat.
 - **Profils de dotation : matériel attendu d'une personne ou d'un lieu** (#611). Un profil (Configuration >
   Intitulés > Profils de dotation) liste les types de matériel attendus et leur quantité, actifs personnalisés
   compris. Il se choisit dans l'onglet « Dotation » d'un utilisateur ou d'un lieu, ou pour plusieurs à la fois

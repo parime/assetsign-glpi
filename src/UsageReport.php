@@ -30,8 +30,8 @@ use Session;
  * avec le materiel remis avec. Le calcul est dans UsageReportLogic ; collect() sert a l'ecran et a
  * l'export. Aucun montant : le plugin compte des jours, il ne connait pas les tarifs.
  *
- * Service : groupe par defaut de la personne dans GLPI. Ses changements viennent de l'historique de
- * la fiche utilisateur ; sans groupe par defaut, son groupe s'il est unique.
+ * Service : defini par BeneficiaryService. Le groupe de la personne, partage selon ses changements ; ou
+ * le service fige a la signature quand l'entite le lit dans un champ du compte (issue #509).
  *
  * Le nombre de requetes ne depend pas du nombre de fiches (une par source, une par type de materiel).
  */
@@ -39,9 +39,6 @@ class UsageReport extends CommonGLPI
 {
    /** Lignes de detail affichees au plus ; l'export les contient toutes. */
    public const MAX_DISPLAYED = 300;
-
-   /** Option de recherche « Groupe » de User : numero note dans l'historique du groupe par defaut. */
-   private const LOG_DEFAULT_GROUP = 13;
 
    private const EVENTS = [
       Assetsign::TYPE_HANDOVER    => UsageReportLogic::EVENT_START,
@@ -89,8 +86,9 @@ class UsageReport extends CommonGLPI
    public static function collect(string $from, string $to, array $entities, string $today): array {
       $end = UsageReportLogic::periodEnd($to, $today);
       $sheets = [];
+      $services = [];
       $holdings = [];
-      foreach (self::loadEvents($sheets) as $key => $events) {
+      foreach (self::loadEvents($sheets, $services) as $key => $events) {
          foreach (UsageReportLogic::holdings($events) as $holding) {
             $start = max($holding['start'], $from);
             $stop = min($holding['end'] ?? $end, $end);
@@ -115,7 +113,12 @@ class UsageReport extends CommonGLPI
          $user = $users[$holding['users_id']] ?? ['name' => '', 'group' => 0, 'changes' => []];
          $item = $items[$holding['itemtype']][$holding['items_id']] ?? null;
          $entitiesId = $sheets[$holding['sheet']];
-         foreach (UsageReportLogic::splitByGroup($holding['from'], $holding['to'], $user['changes'], $user['group']) as $segment) {
+         $frozen = $services[$holding['sheet']] ?? null;
+         // Service fige sur la fiche, lu dans un champ du compte : il vaut pour toute la detention.
+         $segments = $frozen === null
+            ? UsageReportLogic::splitByGroup($holding['from'], $holding['to'], $user['changes'], $user['group'])
+            : [['start' => $holding['from'], 'end' => $holding['to'], 'group' => $frozen === '' ? 0 : UsageReportLogic::FROM_ACCOUNT]];
+         foreach ($segments as $segment) {
             $groups[$segment['group']] = true;
             $rows[] = [
                'itemtype'    => $holding['itemtype'],
@@ -123,7 +126,7 @@ class UsageReport extends CommonGLPI
                'type'        => Assetsign::getItemtypeLabel($holding['itemtype']),
                'name'        => ($item['name'] ?? '') !== '' ? $item['name'] : '#' . $holding['items_id'],
                'group'       => $segment['group'],
-               'service'     => '',
+               'service'     => (string) $frozen,
                'entities_id' => $entitiesId,
                'entity'      => $entityNames[$entitiesId] ?? '',
                'start'       => $segment['start'],
@@ -138,8 +141,11 @@ class UsageReport extends CommonGLPI
             ];
          }
       }
-      $groupNames = self::names('glpi_groups', array_filter(array_keys($groups)));
+      $groupNames = self::names('glpi_groups', array_filter(array_keys($groups), static fn (int $id): bool => $id > 0));
       foreach ($rows as $index => $row) {
+         if ($row['group'] === UsageReportLogic::FROM_ACCOUNT) {
+            continue;
+         }
          $rows[$index]['service'] = $groupNames[$row['group']]
             ?? ($row['group'] > 0 ? sprintf(__('Service supprimé (n° %d)', 'assetsign'), $row['group']) : __('Sans service', 'assetsign'));
       }
@@ -153,9 +159,10 @@ class UsageReport extends CommonGLPI
     * Evenements de chaque materiel (« itemtype:id »), d'apres les fiches signees de toutes les entites.
     *
     * @param array<int, int> $sheets rempli : entite de chaque fiche
+    * @param array<int, string> $services rempli : service fige, quand il vient d'un champ du compte
     * @return array<string, list<array{sheet: int, day: string, event: string, users_id: int}>>
     */
-   private static function loadEvents(array &$sheets): array {
+   private static function loadEvents(array &$sheets, array &$services): array {
       global $DB;
 
       $table = Assetsign::getTable();
@@ -168,7 +175,8 @@ class UsageReport extends CommonGLPI
       $events = [];
       $bySheet = [];
       foreach ($DB->request([
-         'SELECT' => ['id', 'entities_id', 'itemtype', 'items_id', 'users_id', 'type', 'status', 'date_signed', 'paper_signature_date'],
+         'SELECT' => ['id', 'entities_id', 'itemtype', 'items_id', 'users_id', 'type', 'status', 'date_signed', 'paper_signature_date',
+            'service_source', 'service_label'],
          'FROM'   => $table,
          'WHERE'  => $signed,
       ]) as $row) {
@@ -177,6 +185,9 @@ class UsageReport extends CommonGLPI
          $date = (int) $row['status'] === Assetsign::STATUS_SIGNED_ON_PAPER && !empty($row['paper_signature_date'])
             ? $row['paper_signature_date'] : $row['date_signed'];
          $sheets[$id] = (int) $row['entities_id'];
+         if (!in_array($row['service_source'], ['', BeneficiaryService::SOURCE_GROUP], true)) {
+            $services[$id] = (string) $row['service_label'];
+         }
          $bySheet[$id] = ['sheet' => $id, 'day' => substr((string) $date, 0, 10), 'event' => self::EVENTS[(int) $row['type']], 'users_id' => (int) $row['users_id']];
          $events[$row['itemtype'] . ':' . $row['items_id']][] = $bySheet[$id];
       }
@@ -223,33 +234,10 @@ class UsageReport extends CommonGLPI
          return [];
       }
       $users = [];
-      foreach ($DB->request(['SELECT' => ['id', 'name', 'realname', 'firstname', 'groups_id'], 'FROM' => 'glpi_users', 'WHERE' => ['id' => $ids]]) as $row) {
-         $users[(int) $row['id']] = [
-            'name'    => (string) formatUserName(0, $row['name'], $row['realname'], $row['firstname']),
-            'group'   => (int) $row['groups_id'],
-            'changes' => [],
-         ];
-      }
-      foreach ($DB->request([
-         'SELECT' => ['items_id', 'date_mod', 'old_id', 'new_id'],
-         'FROM'   => 'glpi_logs',
-         'WHERE'  => ['itemtype' => 'User', 'items_id' => $ids, 'id_search_option' => self::LOG_DEFAULT_GROUP, 'linked_action' => 0],
-         'ORDER'  => 'id',
-      ]) as $row) {
-         if (isset($users[(int) $row['items_id']])) {
-            $users[(int) $row['items_id']]['changes'][] = [
-               'day' => substr((string) $row['date_mod'], 0, 10), 'old' => (int) $row['old_id'], 'new' => (int) $row['new_id'],
-            ];
-         }
-      }
-      $memberships = [];
-      foreach ($DB->request(['SELECT' => ['users_id', 'groups_id'], 'FROM' => 'glpi_groups_users', 'WHERE' => ['users_id' => $ids]]) as $row) {
-         $memberships[(int) $row['users_id']][(int) $row['groups_id']] = true;
-      }
-      foreach ($users as $id => $user) {
-         if ($user['group'] === 0 && $user['changes'] === [] && count($memberships[$id] ?? []) === 1) {
-            $users[$id]['group'] = (int) array_key_first($memberships[$id]);
-         }
+      $groups = BeneficiaryService::groupsOf($ids);
+      foreach ($DB->request(['SELECT' => ['id', 'name', 'realname', 'firstname'], 'FROM' => 'glpi_users', 'WHERE' => ['id' => $ids]]) as $row) {
+         $users[(int) $row['id']] = ['name' => (string) formatUserName(0, $row['name'], $row['realname'], $row['firstname'])]
+            + ($groups[(int) $row['id']] ?? ['group' => 0, 'changes' => []]);
       }
 
       return $users;

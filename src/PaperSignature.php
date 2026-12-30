@@ -135,6 +135,7 @@ final class PaperSignature
           GeneralTerms::freezeIfNeeded($assetsign);
           PassportEvent::recordForAssetsign($assetsign);
           $assetsign->assignHandedItemsInGlpi();
+          BudgetAllocation::authorize($assetsign); // issue #509 : la personne qui joint le scan emet la fiche
           PassportEvent::recordHandedItems($assetsign);
       }
 

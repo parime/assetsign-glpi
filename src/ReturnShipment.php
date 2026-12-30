@@ -432,6 +432,7 @@ class ReturnShipment extends Compat\Base\ReturnShipmentBase
          'users_id_checker' => (int) Session::getLoginUserID(),
       ]);
       self::log($parent, __('Contrôle du retour terminé', 'assetsign'));
+      BudgetAllocation::onReturnChecked(self::sheetsOf($parent));
    }
 
    /**
@@ -449,6 +450,7 @@ class ReturnShipment extends Compat\Base\ReturnShipmentBase
          self::requireTechnicianSignature($parent, false);
       }
       self::log($parent, __('Suivi du retour retiré', 'assetsign'));
+      BudgetAllocation::onReturnChecked(self::sheetsOf($parent));
    }
 
    private function liveParent(): Assetsign|Departure {

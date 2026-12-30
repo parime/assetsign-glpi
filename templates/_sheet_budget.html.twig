@@ -1,0 +1,50 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #509 : budget du service sur la fiche (BudgetAllocation::getDisplayData()). #}
+<div class="card mb-3" id="assetsign-sheet-budget">
+  <div class="card-header d-flex flex-wrap align-items-center gap-2">
+    <h3 class="card-title mb-0"><i class="ti ti-coins me-2"></i>{{ budget.is_handover ? __('Budget du service', 'assetsign') : __('Retour au budget de stock', 'assetsign') }}</h3>
+    {% if budget.is_handover %}
+      {% if budget.service %}
+        <span class="badge bg-primary-subtle text-primary-emphasis"><i class="ti ti-users-group me-1"></i>{{ __('Service : %s', 'assetsign')|format(budget.service) }}</span>
+      {% else %}
+        <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-help me-1"></i>{{ __('Service inconnu', 'assetsign') }}</span>
+      {% endif %}
+    {% endif %}
+  </div>
+  <div class="card-body">
+    <p class="text-muted small mb-2">
+      {% if budget.is_done %}
+        {{ __('Ce qui a été fait à la signature dans l\'onglet Gestion de chaque matériel. Un budget non modifié peut être corrigé à la main sur le matériel.', 'assetsign') }}
+      {% else %}
+        {{ __('Rien ne change avant la signature. Un budget non trouvé n\'empêche ni l\'envoi ni la signature.', 'assetsign') }}
+      {% endif %}
+    </p>
+    <div class="table-responsive">
+      <table class="table table-sm mb-0">
+        <thead><tr><th>{{ __('Matériel', 'assetsign') }}</th><th>{{ __('Budget', 'assetsign') }}</th><th>{{ __('Résultat', 'assetsign') }}</th></tr></thead>
+        <tbody>
+          {% for row in budget.rows %}
+            <tr>
+              <td>{{ row.name }} <span class="text-muted small">{{ row.type }}</span></td>
+              <td>{% if row.budget %}{{ row.budget }}{% else %}{% include '@assetsign/components/empty_cell.html.twig' %}{% endif %}</td>
+              <td><span class="badge text-wrap text-start {{ row.badge }}"><i class="{{ row.icon }} me-1"></i>{{ row.label }}</span></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,41 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #375 : ligne « Scellement » d'une preuve de signature. #}
+{% if seal %}
+  <tr>
+    <th>{{ __('Scellement du PDF', 'assetsign') }}</th>
+    <td>
+      {% include '@assetsign/_seal_badge.html.twig' with {seal: seal} only %}
+      {% if seal.failed %}
+        <div class="alert alert-danger mt-2 mb-0" role="alert">
+          <div>
+            <div class="fw-bold">{{ seal.message }}</div>
+            <div>{{ __('La signature de la personne est bien enregistrée et le PDF signé est conservé, sans scellement. Prévenez l\'administrateur du plugin.', 'assetsign') }}</div>
+          </div>
+        </div>
+      {% else %}
+        <div class="small mt-1">
+          {{ __('Certificat : %s', 'assetsign')|format(seal.signer) }}
+          {% if seal.date_timestamp %}
+            <br>{{ __('Horodaté le %1$s par %2$s', 'assetsign')|format(seal.date_timestamp|formatted_datetime, seal.timestamp_authority) }}
+          {% elseif seal.partial %}
+            <br><span class="text-warning-emphasis">{{ seal.message }}</span>
+          {% endif %}
+          <br><span class="text-muted">{{ seal.date_timestamp ? __('PAdES, niveau B-T', 'assetsign') : __('PAdES, niveau B-B', 'assetsign') }}</span>
+        </div>
+      {% endif %}
+    </td>
+  </tr>
+{% endif %}

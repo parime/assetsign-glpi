@@ -13780,6 +13780,368 @@ msgstr "Gruppen: %s (einschließlich Untergruppen)"
 msgid "Groupes : %s (sans les sous-groupes)"
 msgstr "Gruppen: %s (ohne Untergruppen)"
 
+msgid "Scellement désactivé"
+msgstr "Versiegelung deaktiviert"
+
+msgid "Scellement actif"
+msgstr "Versiegelung aktiv"
+
+#, php-format
+msgid "Certificat périmé dans %d jour"
+msgid_plural "Certificat périmé dans %d jours"
+msgstr[0] "Zertifikat läuft in %d Tag ab"
+msgstr[1] "Zertifikat läuft in %d Tagen ab"
+
+msgid "Certificat périmé : les PDF ne sont plus scellés"
+msgstr "Zertifikat abgelaufen: PDFs werden nicht mehr versiegelt"
+
+msgid "Certificat absent ou illisible"
+msgstr "Zertifikat fehlt oder ist unlesbar"
+
+msgid "Essai de scellement"
+msgstr "Versiegelungstest"
+
+msgid ""
+"Ce document sert seulement à vérifier le scellement avec un lecteur PDF. Il "
+"n'a aucune valeur."
+msgstr ""
+"Dieses Dokument dient nur dazu, die Versiegelung mit einem PDF-Leser zu "
+"prüfen. Es hat keinen Wert."
+
+msgid ""
+"Les réglages du scellement des PDF signés (certificat, clé privée, "
+"horodatage) ne sont pas dans le fichier non plus."
+msgstr ""
+"Die Einstellungen zur Versiegelung signierter PDFs (Zertifikat, privater "
+"Schlüssel, Zeitstempel) sind ebenfalls nicht in der Datei."
+
+msgid "Scellement des PDF signés"
+msgstr "Versiegelung signierter PDFs"
+
+#, php-format
+msgid "certificat périmé depuis le %s, les PDF ne sont plus scellés."
+msgstr "Zertifikat seit %s abgelaufen, PDFs werden nicht mehr versiegelt."
+
+#, php-format
+msgid "certificat valable jusqu'au %s, à renouveler."
+msgstr "Zertifikat gültig bis %s, bitte erneuern."
+
+#, php-format
+msgid "%1$d PDF signé n'a pas pu être scellé ces %2$d derniers jours."
+msgid_plural ""
+"%1$d PDF signés n'ont pas pu être scellés ces %2$d derniers jours."
+msgstr[0] ""
+"%1$d signiertes PDF konnte in den letzten %2$d Tagen nicht versiegelt werden."
+msgstr[1] ""
+"%1$d signierte PDFs konnten in den letzten %2$d Tagen nicht versiegelt "
+"werden."
+
+msgid "Voir le contrôle d'intégrité"
+msgstr "Integritätsprüfung ansehen"
+
+msgid "Scellement du PDF"
+msgstr "PDF-Siegel"
+
+msgid ""
+"La signature de la personne est bien enregistrée et le PDF signé est "
+"conservé, sans scellement. Prévenez l'administrateur du plugin."
+msgstr ""
+"Die Unterschrift der Person ist gespeichert und das signierte PDF bleibt "
+"erhalten, ohne Siegel. Informieren Sie den Administrator des Plugins."
+
+#, php-format
+msgid "Certificat : %s"
+msgstr "Zertifikat: %s"
+
+#, php-format
+msgid "Horodaté le %1$s par %2$s"
+msgstr "Zeitgestempelt am %1$s durch %2$s"
+
+msgid "PAdES, niveau B-T"
+msgstr "PAdES, Niveau B-T"
+
+msgid "PAdES, niveau B-B"
+msgstr "PAdES, Niveau B-B"
+
+msgid ""
+"Chaque PDF signé d'une fiche peut être scellé avec le certificat de votre "
+"organisation : un lecteur PDF montre alors si le fichier a été modifié "
+"depuis. Tout se fait sur ce serveur, sans prestataire."
+msgstr ""
+"Jedes signierte PDF eines Blatts kann mit dem Zertifikat Ihrer Organisation "
+"versiegelt werden: Ein PDF-Leser zeigt dann, ob die Datei seitdem geändert "
+"wurde. Alles geschieht auf diesem Server, ohne Dienstleister."
+
+msgid ""
+"Format : PAdES de base, niveau B-B (norme ETSI EN 319 142-1), ou B-T avec un "
+"horodatage."
+msgstr ""
+"Format: PAdES Baseline, Niveau B-B (Norm ETSI EN 319 142-1), oder B-T mit "
+"Zeitstempel."
+
+msgid ""
+"Le scellement engage l'organisation. Il ne remplace pas la signature de la "
+"personne et ne la rend pas « qualifiée »."
+msgstr ""
+"Das Siegel verpflichtet die Organisation. Es ersetzt nicht die Unterschrift "
+"der Person und macht sie nicht „qualifiziert“."
+
+msgid ""
+"Avec un certificat interne, un lecteur PDF peut afficher « identité "
+"inconnue » tant que votre autorité n'y est pas déclarée. La détection des "
+"modifications fonctionne quand même."
+msgstr ""
+"Mit einem internen Zertifikat zeigt ein PDF-Leser möglicherweise „unbekannte "
+"Identität“ an, solange Ihre Zertifizierungsstelle dort nicht eingetragen "
+"ist. Änderungen werden trotzdem erkannt."
+
+msgid ""
+"Sont scellés : les PDF signés à l'écran des fiches (attribution, "
+"restitution, don, vente, destruction, compte rendu d'intervention). Les "
+"papiers numérisés et les autres documents ne le sont pas."
+msgstr ""
+"Versiegelt werden: am Bildschirm signierte PDFs der Blätter (Zuweisung, "
+"Rückgabe, Spende, Verkauf, Vernichtung, Einsatzbericht). Gescannte Papiere "
+"und andere Dokumente nicht."
+
+#, php-format
+msgid "Entité : %s"
+msgstr "Entität: %s"
+
+#, php-format
+msgid ""
+"Cette entité n'a pas de réglages propres : ceux de « %s » s'appliquent. "
+"Enregistrez ce formulaire pour lui en donner."
+msgstr ""
+"Diese Entität hat keine eigenen Einstellungen: Es gelten die von „%s“. "
+"Speichern Sie dieses Formular, um eigene festzulegen."
+
+msgid "Certificat au nom de"
+msgstr "Zertifikat ausgestellt für"
+
+msgid "Délivré par"
+msgstr "Ausgestellt von"
+
+msgid "autosigné"
+msgstr "selbstsigniert"
+
+msgid "Valable jusqu'au"
+msgstr "Gültig bis"
+
+msgid "Aucun certificat enregistré."
+msgstr "Kein Zertifikat gespeichert."
+
+msgid "Télécharger un PDF d'essai scellé"
+msgstr "Versiegeltes Test-PDF herunterladen"
+
+msgid "L'essai appelle aussi le service d'horodatage."
+msgstr "Der Test ruft auch den Zeitstempeldienst auf."
+
+msgid "Sceller chaque PDF signé"
+msgstr "Jedes signierte PDF versiegeln"
+
+msgid "Certificat de l'organisation"
+msgstr "Zertifikat der Organisation"
+
+msgid "Remplacer le certificat (.p12 ou .pfx)"
+msgstr "Zertifikat ersetzen (.p12 oder .pfx)"
+
+msgid "Fichier du certificat et de sa clé (.p12 ou .pfx)"
+msgstr "Datei mit dem Zertifikat und seinem Schlüssel (.p12 oder .pfx)"
+
+msgid ""
+"Clé RSA de 2048 bits au moins, ou à courbe elliptique. La clé privée est "
+"chiffrée avec la clé de GLPI : elle n'est jamais réaffichée ni exportée."
+msgstr ""
+"RSA-Schlüssel mit mindestens 2048 Bit oder elliptische Kurve. Der private "
+"Schlüssel wird mit dem GLPI-Schlüssel verschlüsselt: Er wird nie wieder "
+"angezeigt oder exportiert."
+
+msgid "Mot de passe du fichier"
+msgstr "Passwort der Datei"
+
+msgid ""
+"Il sert seulement à ouvrir le fichier maintenant : il n'est pas enregistré."
+msgstr ""
+"Es dient nur dazu, die Datei jetzt zu öffnen: Es wird nicht gespeichert."
+
+msgid "Supprimer le certificat enregistré (décochez aussi le scellement)"
+msgstr "Gespeichertes Zertifikat löschen (auch die Versiegelung abwählen)"
+
+msgid "Prévenir avant l'expiration du certificat (jours)"
+msgstr "Vor Ablauf des Zertifikats warnen (Tage)"
+
+msgid ""
+"L'avertissement s'affiche sur la page d'accueil des personnes qui peuvent "
+"modifier ces réglages."
+msgstr ""
+"Die Warnung erscheint auf der Startseite der Personen, die diese "
+"Einstellungen ändern dürfen."
+
+msgid "Horodatage (facultatif)"
+msgstr "Zeitstempel (optional)"
+
+msgid "Adresse du service d'horodatage (RFC 3161)"
+msgstr "Adresse des Zeitstempeldienstes (RFC 3161)"
+
+msgid ""
+"Laissez vide pour ne rien appeler. Sinon, à chaque signature, GLPI envoie à "
+"ce service une empreinte (SHA-256), jamais le document ni un nom. Le service "
+"atteste la date, sans dépendre de l'horloge du serveur. S'il ne répond pas, "
+"le PDF est scellé sans horodatage et la fiche le dit."
+msgstr ""
+"Leer lassen, um nichts aufzurufen. Andernfalls sendet GLPI bei jeder "
+"Unterschrift einen Hashwert (SHA-256) an diesen Dienst, nie das Dokument "
+"oder einen Namen. Der Dienst bestätigt das Datum unabhängig von der "
+"Serveruhr. Antwortet er nicht, wird das PDF ohne Zeitstempel versiegelt und "
+"das Blatt zeigt es an."
+
+msgid "Revenir aux réglages de l'entité parente"
+msgstr "Zu den Einstellungen der übergeordneten Entität zurückkehren"
+
+msgid "PDF non scellé"
+msgstr "PDF nicht versiegelt"
+
+msgid "PDF scellé, sans horodatage"
+msgstr "PDF versiegelt, ohne Zeitstempel"
+
+msgid "PDF scellé et horodaté"
+msgstr "PDF versiegelt und zeitgestempelt"
+
+msgid "PDF scellé"
+msgstr "PDF versiegelt"
+
+msgid "Régler le scellement"
+msgstr "Versiegelung einrichten"
+
+msgid "Rien n'a été enregistré."
+msgstr "Es wurde nichts gespeichert."
+
+msgid "PDF signé non scellé : le scellement a échoué"
+msgstr "Signiertes PDF nicht versiegelt: Versiegelung fehlgeschlagen"
+
+msgid "Scellement du PDF invalide"
+msgstr "Ungültiges PDF-Siegel"
+
+msgid "Ce fichier n'est pas un certificat au format PKCS#12 (.p12 ou .pfx)."
+msgstr "Diese Datei ist kein Zertifikat im PKCS#12-Format (.p12 oder .pfx)."
+
+msgid "Mot de passe du certificat incorrect."
+msgstr "Falsches Zertifikatspasswort."
+
+msgid ""
+"Ce fichier utilise un chiffrement ancien, refusé par OpenSSL : exportez de "
+"nouveau le certificat en choisissant le chiffrement AES-256."
+msgstr ""
+"Diese Datei verwendet eine alte Verschlüsselung, die OpenSSL ablehnt: "
+"Exportieren Sie das Zertifikat erneut mit AES-256-Verschlüsselung."
+
+msgid "Le fichier ne contient pas à la fois le certificat et sa clé privée."
+msgstr ""
+"Die Datei enthält nicht sowohl das Zertifikat als auch seinen privaten "
+"Schlüssel."
+
+msgid "La clé privée ne correspond pas au certificat."
+msgstr "Der private Schlüssel passt nicht zum Zertifikat."
+
+msgid ""
+"Type de clé non pris en charge : utilisez une clé RSA ou à courbe elliptique "
+"(EC)."
+msgstr ""
+"Schlüsseltyp nicht unterstützt: Verwenden Sie einen RSA- oder Elliptische-"
+"Kurven-Schlüssel (EC)."
+
+msgid ""
+"Clé trop courte : au moins 2048 bits en RSA, 256 bits à courbe elliptique."
+msgstr ""
+"Schlüssel zu kurz: mindestens 2048 Bit bei RSA, 256 Bit bei elliptischer "
+"Kurve."
+
+msgid "Certificat illisible."
+msgstr "Unlesbares Zertifikat."
+
+msgid "Le certificat a expiré."
+msgstr "Das Zertifikat ist abgelaufen."
+
+msgid "Le certificat n'est pas encore valable."
+msgstr "Das Zertifikat ist noch nicht gültig."
+
+msgid "Ce certificat n'est pas prévu pour signer (usage de la clé)."
+msgstr ""
+"Dieses Zertifikat ist nicht zum Signieren vorgesehen (Schlüsselverwendung)."
+
+msgid ""
+"La clé privée enregistrée est illisible : importez de nouveau le certificat."
+msgstr ""
+"Der gespeicherte private Schlüssel ist unlesbar: Importieren Sie das "
+"Zertifikat erneut."
+
+msgid "La structure du PDF ne permet pas de le sceller."
+msgstr "Die Struktur des PDFs erlaubt keine Versiegelung."
+
+msgid "Le PDF ne contient pas de scellement."
+msgstr "Das PDF enthält kein Siegel."
+
+msgid "Le PDF a été modifié après son scellement."
+msgstr "Das PDF wurde nach der Versiegelung geändert."
+
+msgid "La signature du scellement est fausse."
+msgstr "Die Signatur des Siegels ist falsch."
+
+msgid "Le scellement n'a pas été fait avec le certificat attendu."
+msgstr "Das Siegel wurde nicht mit dem erwarteten Zertifikat erstellt."
+
+msgid "Le service d'horodatage a refusé la demande."
+msgstr "Der Zeitstempeldienst hat die Anfrage abgelehnt."
+
+msgid ""
+"Le service d'horodatage n'a pas répondu correctement (détail dans le journal "
+"assetsign)."
+msgstr ""
+"Der Zeitstempeldienst hat nicht korrekt geantwortet (Details im Protokoll "
+"assetsign)."
+
+msgid ""
+"Le service d'horodatage était trop lent ou en panne pour les fiches "
+"précédentes : il n'a pas été rappelé."
+msgstr ""
+"Der Zeitstempeldienst war bei den vorherigen Blättern zu langsam oder "
+"ausgefallen: Er wurde nicht erneut aufgerufen."
+
+msgid "La réponse du service d'horodatage est trop volumineuse."
+msgstr "Die Antwort des Zeitstempeldienstes ist zu groß."
+
+msgid "La réponse du service d'horodatage ne correspond pas à la demande."
+msgstr "Die Antwort des Zeitstempeldienstes passt nicht zur Anfrage."
+
+msgid ""
+"Le certificat du service d'horodatage n'est pas prévu pour horodater, ou "
+"n'est plus valable."
+msgstr ""
+"Das Zertifikat des Zeitstempeldienstes ist nicht für Zeitstempel vorgesehen "
+"oder nicht mehr gültig."
+
+msgid "La réponse du service d'horodatage est illisible."
+msgstr "Die Antwort des Zeitstempeldienstes ist unlesbar."
+
+msgid "Algorithme de signature non pris en charge."
+msgstr "Signaturalgorithmus nicht unterstützt."
+
+msgid ""
+"L'adresse du service d'horodatage ne doit contenir ni identifiant ni mot de "
+"passe."
+msgstr ""
+"Die Adresse des Zeitstempeldienstes darf weder Benutzernamen noch Passwort "
+"enthalten."
+
+msgid "Adresse trop longue (255 caractères au plus)."
+msgstr "Adresse zu lang (höchstens 255 Zeichen)."
+
+msgid ""
+"Erreur technique pendant le scellement (détail dans le journal assetsign)."
+msgstr ""
+"Technischer Fehler bei der Versiegelung (Details im Protokoll assetsign)."
+
 msgid ""
 "La fiche est préparée au nom saisi. Quand le compte GLPI existe, vous "
 "confirmez son rattachement : la personne peut alors signer. Le matériel "
@@ -15049,3 +15411,189 @@ msgstr "Gesamte Ausstattung"
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Wartungsprüfpunkte"
+
+msgid "Le budget de l'onglet Gestion d'un matériel suit le service de la personne qui l'utilise."
+msgstr "Das Budget im Reiter „Verwaltung“ eines Geräts folgt der Abteilung der Person, die es nutzt."
+
+msgid "Attribution signée : le matériel, et celui remis avec, passent sur le budget du service."
+msgstr "Unterzeichnete Übergabe: Das Gerät und das mit übergebene Material wechseln in das Budget der Abteilung."
+
+msgid "Restitution signée : ils reviennent au budget de stock, sauf un élément déclaré manquant."
+msgstr "Unterzeichnete Rückgabe: Sie kehren in das Lagerbudget zurück, außer als fehlend gemeldete Elemente."
+
+msgid "Service inconnu ou sans budget : rien n'est modifié ni bloqué, et la fiche le dit."
+msgstr "Abteilung unbekannt oder ohne Budget: Nichts wird geändert oder blockiert, und das Blatt weist darauf hin."
+
+msgid "La personne qui envoie la fiche doit avoir le droit de modifier le matériel et sa gestion financière. Ce droit est vérifié à l'envoi ; la personne qui signe n'en a pas besoin."
+msgstr "Wer das Blatt sendet, muss das Gerät und seine Finanzdaten bearbeiten dürfen. Dieses Recht wird beim Senden geprüft; die unterzeichnende Person braucht es nicht."
+
+msgid "Imputation active"
+msgstr "Zuordnung aktiv"
+
+msgid "Imputation désactivée"
+msgstr "Zuordnung deaktiviert"
+
+msgid "Votre profil ne permet pas de lire les budgets de GLPI : vous ne pouvez pas en choisir."
+msgstr "Ihr Profil erlaubt das Lesen der GLPI-Budgets nicht: Sie können keines auswählen."
+
+msgid "Mettre à jour le budget du matériel à la signature"
+msgstr "Budget des Geräts bei der Unterzeichnung aktualisieren"
+
+msgid "Où lire le service de la personne"
+msgstr "Wo die Abteilung der Person gelesen wird"
+
+msgid "Groupe : le groupe par défaut de la personne ou, à défaut, son groupe quand il est unique. Un champ du compte est en général rempli par l'annuaire ; ne choisissez pas un champ qui contient un numéro propre à chaque personne."
+msgstr "Gruppe: die Standardgruppe der Person oder, falls keine vorhanden ist, ihre einzige Gruppe. Ein Kontofeld wird in der Regel vom Verzeichnis gefüllt; wählen Sie kein Feld mit einer persönlichen Nummer."
+
+msgid "Budget de stock (matériel rendu)"
+msgstr "Lagerbudget (zurückgegebenes Material)"
+
+msgid "Vide : le budget du matériel rendu n'est pas modifié."
+msgstr "Leer: Das Budget des zurückgegebenen Materials wird nicht geändert."
+
+msgid "Supprimer les réglages et les correspondances de cette entité ?"
+msgstr "Einstellungen und Zuordnungen dieser Entität löschen?"
+
+msgid "Budget de chaque service"
+msgstr "Budget jeder Abteilung"
+
+msgid "Aucune correspondance pour le moment : aucun budget de service ne sera posé."
+msgstr "Noch keine Zuordnung: Es wird kein Abteilungsbudget gesetzt."
+
+msgid "Budget"
+msgstr "Budget"
+
+msgid "Budget supprimé"
+msgstr "Gelöschtes Budget"
+
+msgid "Retirer cette correspondance"
+msgstr "Diese Zuordnung entfernen"
+
+#, php-format
+msgid "%d correspondance d'une autre source est conservée : elle resservira si vous rechoisissez cette source."
+msgid_plural "%d correspondances d'autres sources sont conservées : elles resserviront si vous rechoisissez ces sources."
+msgstr[0] "%d Zuordnung aus einer anderen Quelle bleibt erhalten: Sie gilt wieder, wenn Sie diese Quelle erneut wählen."
+msgstr[1] "%d Zuordnungen aus anderen Quellen bleiben erhalten: Sie gelten wieder, wenn Sie diese Quellen erneut wählen."
+
+msgid "Code du service"
+msgstr "Code der Abteilung"
+
+msgid "Plusieurs services peuvent mener au même budget. Un service déjà dans la liste change de budget."
+msgstr "Mehrere Abteilungen können zum selben Budget führen. Eine bereits aufgeführte Abteilung wechselt das Budget."
+
+msgid "Enregistrez d'abord les réglages de cette entité pour ajouter des services."
+msgstr "Speichern Sie zuerst die Einstellungen dieser Entität, um Abteilungen hinzuzufügen."
+
+msgid "Budget du service"
+msgstr "Budget der Abteilung"
+
+msgid "Retour au budget de stock"
+msgstr "Zurück zum Lagerbudget"
+
+#, php-format
+msgid "Service : %s"
+msgstr "Abteilung: %s"
+
+msgid "Service inconnu"
+msgstr "Abteilung unbekannt"
+
+msgid "Ce qui a été fait à la signature dans l'onglet Gestion de chaque matériel. Un budget non modifié peut être corrigé à la main sur le matériel."
+msgstr "Was bei der Unterzeichnung im Reiter „Verwaltung“ jedes Geräts geschehen ist. Ein nicht geändertes Budget kann am Gerät von Hand korrigiert werden."
+
+msgid "Rien ne change avant la signature. Un budget non trouvé n'empêche ni l'envoi ni la signature."
+msgstr "Vor der Unterzeichnung ändert sich nichts. Ein nicht gefundenes Budget verhindert weder das Senden noch die Unterzeichnung."
+
+msgid "Si l'entité lit le service dans un champ du compte (réglage « Budget du service du bénéficiaire »), le service est celui noté sur la fiche à sa signature, pour toute la durée d'usage."
+msgstr "Liest die Entität die Abteilung aus einem Kontofeld (Einstellung „Budget der Abteilung des Empfängers“), gilt für die gesamte Nutzungsdauer die bei der Unterzeichnung im Blatt vermerkte Abteilung."
+
+msgid "Budget du service du bénéficiaire"
+msgstr "Budget der Abteilung des Empfängers"
+
+msgid "Régler les budgets"
+msgstr "Budgets einrichten"
+
+msgid "Groupe GLPI de la personne"
+msgstr "GLPI-Gruppe der Person"
+
+#, php-format
+msgid "Champ du compte : %s"
+msgstr "Feld des Kontos: %s"
+
+msgid "aucun budget"
+msgstr "kein Budget"
+
+#, php-format
+msgid "Budget « %1$s » remplacé par « %2$s » à la signature de la fiche n° %3$s, d'après les droits de %4$s, qui l'a envoyée"
+msgstr "Budget „%1$s“ bei der Unterzeichnung des Blatts Nr. %3$s durch „%2$s“ ersetzt, gemäß den Rechten von %4$s, der oder die es gesendet hat"
+
+msgid "Budget posé"
+msgstr "Budget gesetzt"
+
+msgid "Déjà sur ce budget"
+msgstr "Bereits diesem Budget zugeordnet"
+
+msgid "À la signature"
+msgstr "Bei der Unterzeichnung"
+
+msgid "Après le contrôle du retour"
+msgstr "Nach der Rückgabekontrolle"
+
+msgid "Après les deux signatures de la passation"
+msgstr "Nach beiden Unterschriften der Übergabe"
+
+msgid "Non modifié : élément déclaré manquant"
+msgstr "Nicht geändert: Element als fehlend gemeldet"
+
+msgid "Non modifié : service de la personne inconnu"
+msgstr "Nicht geändert: Abteilung der Person unbekannt"
+
+msgid "Non modifié : aucun budget pour ce service"
+msgstr "Nicht geändert: kein Budget für diese Abteilung"
+
+msgid "Non modifié : aucun budget de stock choisi"
+msgstr "Nicht geändert: kein Lagerbudget ausgewählt"
+
+msgid "Non modifié : la personne qui a envoyé la fiche n'a pas le droit de modifier ce matériel ou sa gestion financière"
+msgstr "Nicht geändert: Die Person, die das Blatt gesendet hat, darf dieses Gerät oder seine Finanzdaten nicht bearbeiten"
+
+msgid "Non modifié : aucun droit vérifié à l'envoi (envoi automatique, ou option activée depuis)"
+msgstr "Nicht geändert: beim Senden wurde kein Recht geprüft (automatischer Versand oder Option erst später aktiviert)"
+
+msgid "Non modifié : le matériel a changé d'entité depuis l'envoi"
+msgstr "Nicht geändert: Das Gerät hat seit dem Senden die Entität gewechselt"
+
+msgid "Non modifié : le matériel est attribué à une autre personne"
+msgstr "Nicht geändert: Das Gerät ist einer anderen Person zugewiesen"
+
+msgid "Non modifié : budget supprimé ou indisponible dans l'entité du matériel"
+msgstr "Nicht geändert: Budget gelöscht oder in der Entität des Geräts nicht verfügbar"
+
+msgid "Non modifié : matériel absent ou sans gestion financière"
+msgstr "Nicht geändert: Gerät nicht vorhanden oder ohne Finanzdaten"
+
+msgid "Non modifié : erreur, voir le journal du plugin"
+msgstr "Nicht geändert: Fehler, siehe Protokoll des Plugins"
+
+msgid "Choisissez où lire le service de la personne."
+msgstr "Wählen Sie, wo die Abteilung der Person gelesen wird."
+
+msgid "Enregistrez d'abord les réglages de cette entité."
+msgstr "Speichern Sie zuerst die Einstellungen dieser Entität."
+
+msgid "Choisissez un service."
+msgstr "Wählen Sie eine Abteilung."
+
+msgid "Choisissez un budget de cette entité que vous avez le droit de lire."
+msgstr "Wählen Sie ein Budget dieser Entität, das Sie lesen dürfen."
+
+#, php-format
+msgid "Budget supprimé (n° %d)"
+msgstr "Gelöschtes Budget (Nr. %d)"
+
+#, php-format
+msgid "Budget n° %d, non visible avec vos droits"
+msgstr "Budget Nr. %d, mit Ihren Rechten nicht sichtbar"
+
+#, php-format
+msgid "Service n° %d, non visible avec vos droits"
+msgstr "Abteilung Nr. %d, mit Ihren Rechten nicht sichtbar"

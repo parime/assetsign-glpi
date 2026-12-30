@@ -13656,6 +13656,357 @@ msgstr "Gruppi: %s (sottogruppi inclusi)"
 msgid "Groupes : %s (sans les sous-groupes)"
 msgstr "Gruppi: %s (sottogruppi esclusi)"
 
+msgid "Scellement désactivé"
+msgstr "Sigillo disattivato"
+
+msgid "Scellement actif"
+msgstr "Sigillo attivo"
+
+#, php-format
+msgid "Certificat périmé dans %d jour"
+msgid_plural "Certificat périmé dans %d jours"
+msgstr[0] "Il certificato scade tra %d giorno"
+msgstr[1] "Il certificato scade tra %d giorni"
+
+msgid "Certificat périmé : les PDF ne sont plus scellés"
+msgstr "Certificato scaduto: i PDF non vengono più sigillati"
+
+msgid "Certificat absent ou illisible"
+msgstr "Certificato assente o illeggibile"
+
+msgid "Essai de scellement"
+msgstr "Prova di sigillo"
+
+msgid ""
+"Ce document sert seulement à vérifier le scellement avec un lecteur PDF. Il "
+"n'a aucune valeur."
+msgstr ""
+"Questo documento serve solo a verificare il sigillo con un lettore PDF. Non "
+"ha alcun valore."
+
+msgid ""
+"Les réglages du scellement des PDF signés (certificat, clé privée, "
+"horodatage) ne sont pas dans le fichier non plus."
+msgstr ""
+"Nemmeno le impostazioni del sigillo dei PDF firmati (certificato, chiave "
+"privata, marca temporale) sono nel file."
+
+msgid "Scellement des PDF signés"
+msgstr "Sigillo dei PDF firmati"
+
+#, php-format
+msgid "certificat périmé depuis le %s, les PDF ne sont plus scellés."
+msgstr "certificato scaduto dal %s, i PDF non vengono più sigillati."
+
+#, php-format
+msgid "certificat valable jusqu'au %s, à renouveler."
+msgstr "certificato valido fino al %s, da rinnovare."
+
+#, php-format
+msgid "%1$d PDF signé n'a pas pu être scellé ces %2$d derniers jours."
+msgid_plural ""
+"%1$d PDF signés n'ont pas pu être scellés ces %2$d derniers jours."
+msgstr[0] "%1$d PDF firmato non è stato sigillato negli ultimi %2$d giorni."
+msgstr[1] "%1$d PDF firmati non sono stati sigillati negli ultimi %2$d giorni."
+
+msgid "Voir le contrôle d'intégrité"
+msgstr "Vedi il controllo di integrità"
+
+msgid "Scellement du PDF"
+msgstr "Sigillo del PDF"
+
+msgid ""
+"La signature de la personne est bien enregistrée et le PDF signé est "
+"conservé, sans scellement. Prévenez l'administrateur du plugin."
+msgstr ""
+"La firma della persona è registrata e il PDF firmato è conservato, senza "
+"sigillo. Avvisate l'amministratore del plugin."
+
+#, php-format
+msgid "Certificat : %s"
+msgstr "Certificato: %s"
+
+#, php-format
+msgid "Horodaté le %1$s par %2$s"
+msgstr "Marca temporale del %1$s da %2$s"
+
+msgid "PAdES, niveau B-T"
+msgstr "PAdES, livello B-T"
+
+msgid "PAdES, niveau B-B"
+msgstr "PAdES, livello B-B"
+
+msgid ""
+"Chaque PDF signé d'une fiche peut être scellé avec le certificat de votre "
+"organisation : un lecteur PDF montre alors si le fichier a été modifié "
+"depuis. Tout se fait sur ce serveur, sans prestataire."
+msgstr ""
+"Ogni PDF firmato di una scheda può essere sigillato con il certificato della "
+"vostra organizzazione: un lettore PDF mostra allora se il file è stato "
+"modificato in seguito. Tutto avviene su questo server, senza fornitori."
+
+msgid ""
+"Format : PAdES de base, niveau B-B (norme ETSI EN 319 142-1), ou B-T avec un "
+"horodatage."
+msgstr ""
+"Formato: PAdES di base, livello B-B (norma ETSI EN 319 142-1), o B-T con "
+"marca temporale."
+
+msgid ""
+"Le scellement engage l'organisation. Il ne remplace pas la signature de la "
+"personne et ne la rend pas « qualifiée »."
+msgstr ""
+"Il sigillo impegna l'organizzazione. Non sostituisce la firma della persona "
+"e non la rende «qualificata»."
+
+msgid ""
+"Avec un certificat interne, un lecteur PDF peut afficher « identité "
+"inconnue » tant que votre autorité n'y est pas déclarée. La détection des "
+"modifications fonctionne quand même."
+msgstr ""
+"Con un certificato interno, un lettore PDF può mostrare «identità "
+"sconosciuta» finché la vostra autorità non vi è dichiarata. Le modifiche "
+"vengono comunque rilevate."
+
+msgid ""
+"Sont scellés : les PDF signés à l'écran des fiches (attribution, "
+"restitution, don, vente, destruction, compte rendu d'intervention). Les "
+"papiers numérisés et les autres documents ne le sont pas."
+msgstr ""
+"Vengono sigillati i PDF delle schede firmati a schermo (assegnazione, "
+"restituzione, donazione, vendita, distruzione, rapporto di intervento). I "
+"documenti cartacei scansionati e gli altri documenti no."
+
+#, php-format
+msgid "Entité : %s"
+msgstr "Entità: %s"
+
+#, php-format
+msgid ""
+"Cette entité n'a pas de réglages propres : ceux de « %s » s'appliquent. "
+"Enregistrez ce formulaire pour lui en donner."
+msgstr ""
+"Questa entità non ha impostazioni proprie: si applicano quelle di «%s». "
+"Salvate questo modulo per assegnarle le sue."
+
+msgid "Certificat au nom de"
+msgstr "Certificato intestato a"
+
+msgid "Délivré par"
+msgstr "Rilasciato da"
+
+msgid "autosigné"
+msgstr "autofirmato"
+
+msgid "Valable jusqu'au"
+msgstr "Valido fino al"
+
+msgid "Aucun certificat enregistré."
+msgstr "Nessun certificato registrato."
+
+msgid "Télécharger un PDF d'essai scellé"
+msgstr "Scarica un PDF di prova sigillato"
+
+msgid "L'essai appelle aussi le service d'horodatage."
+msgstr "La prova chiama anche il servizio di marca temporale."
+
+msgid "Sceller chaque PDF signé"
+msgstr "Sigilla ogni PDF firmato"
+
+msgid "Certificat de l'organisation"
+msgstr "Certificato dell'organizzazione"
+
+msgid "Remplacer le certificat (.p12 ou .pfx)"
+msgstr "Sostituisci il certificato (.p12 o .pfx)"
+
+msgid "Fichier du certificat et de sa clé (.p12 ou .pfx)"
+msgstr "File del certificato e della sua chiave (.p12 o .pfx)"
+
+msgid ""
+"Clé RSA de 2048 bits au moins, ou à courbe elliptique. La clé privée est "
+"chiffrée avec la clé de GLPI : elle n'est jamais réaffichée ni exportée."
+msgstr ""
+"Chiave RSA di almeno 2048 bit, o a curva ellittica. La chiave privata è "
+"cifrata con la chiave di GLPI: non viene mai più mostrata né esportata."
+
+msgid "Mot de passe du fichier"
+msgstr "Password del file"
+
+msgid ""
+"Il sert seulement à ouvrir le fichier maintenant : il n'est pas enregistré."
+msgstr "Serve solo ad aprire il file adesso: non viene salvata."
+
+msgid "Supprimer le certificat enregistré (décochez aussi le scellement)"
+msgstr "Elimina il certificato registrato (deselezionate anche il sigillo)"
+
+msgid "Prévenir avant l'expiration du certificat (jours)"
+msgstr "Avvisa prima della scadenza del certificato (giorni)"
+
+msgid ""
+"L'avertissement s'affiche sur la page d'accueil des personnes qui peuvent "
+"modifier ces réglages."
+msgstr ""
+"L'avviso appare nella pagina iniziale delle persone che possono modificare "
+"queste impostazioni."
+
+msgid "Horodatage (facultatif)"
+msgstr "Marca temporale (facoltativa)"
+
+msgid "Adresse du service d'horodatage (RFC 3161)"
+msgstr "Indirizzo del servizio di marca temporale (RFC 3161)"
+
+msgid ""
+"Laissez vide pour ne rien appeler. Sinon, à chaque signature, GLPI envoie à "
+"ce service une empreinte (SHA-256), jamais le document ni un nom. Le service "
+"atteste la date, sans dépendre de l'horloge du serveur. S'il ne répond pas, "
+"le PDF est scellé sans horodatage et la fiche le dit."
+msgstr ""
+"Lasciate vuoto per non chiamare nulla. Altrimenti, a ogni firma, GLPI invia "
+"a questo servizio un'impronta (SHA-256), mai il documento né un nome. Il "
+"servizio attesta la data senza dipendere dall'orologio del server. Se non "
+"risponde, il PDF è sigillato senza marca temporale e la scheda lo indica."
+
+msgid "Revenir aux réglages de l'entité parente"
+msgstr "Torna alle impostazioni dell'entità padre"
+
+msgid "PDF non scellé"
+msgstr "PDF non sigillato"
+
+msgid "PDF scellé, sans horodatage"
+msgstr "PDF sigillato, senza marca temporale"
+
+msgid "PDF scellé et horodaté"
+msgstr "PDF sigillato con marca temporale"
+
+msgid "PDF scellé"
+msgstr "PDF sigillato"
+
+msgid "Régler le scellement"
+msgstr "Configura il sigillo"
+
+msgid "Rien n'a été enregistré."
+msgstr "Non è stato salvato nulla."
+
+msgid "PDF signé non scellé : le scellement a échoué"
+msgstr "PDF firmato non sigillato: il sigillo non è riuscito"
+
+msgid "Scellement du PDF invalide"
+msgstr "Sigillo del PDF non valido"
+
+msgid "Ce fichier n'est pas un certificat au format PKCS#12 (.p12 ou .pfx)."
+msgstr "Questo file non è un certificato in formato PKCS#12 (.p12 o .pfx)."
+
+msgid "Mot de passe du certificat incorrect."
+msgstr "Password del certificato errata."
+
+msgid ""
+"Ce fichier utilise un chiffrement ancien, refusé par OpenSSL : exportez de "
+"nouveau le certificat en choisissant le chiffrement AES-256."
+msgstr ""
+"Questo file usa una cifratura vecchia, rifiutata da OpenSSL: esportate di "
+"nuovo il certificato scegliendo la cifratura AES-256."
+
+msgid "Le fichier ne contient pas à la fois le certificat et sa clé privée."
+msgstr "Il file non contiene sia il certificato sia la sua chiave privata."
+
+msgid "La clé privée ne correspond pas au certificat."
+msgstr "La chiave privata non corrisponde al certificato."
+
+msgid ""
+"Type de clé non pris en charge : utilisez une clé RSA ou à courbe elliptique "
+"(EC)."
+msgstr ""
+"Tipo di chiave non supportato: usate una chiave RSA o a curva ellittica (EC)."
+
+msgid ""
+"Clé trop courte : au moins 2048 bits en RSA, 256 bits à courbe elliptique."
+msgstr ""
+"Chiave troppo corta: almeno 2048 bit per RSA, 256 bit per curva ellittica."
+
+msgid "Certificat illisible."
+msgstr "Certificato illeggibile."
+
+msgid "Le certificat a expiré."
+msgstr "Il certificato è scaduto."
+
+msgid "Le certificat n'est pas encore valable."
+msgstr "Il certificato non è ancora valido."
+
+msgid "Ce certificat n'est pas prévu pour signer (usage de la clé)."
+msgstr "Questo certificato non è previsto per firmare (uso della chiave)."
+
+msgid ""
+"La clé privée enregistrée est illisible : importez de nouveau le certificat."
+msgstr ""
+"La chiave privata registrata è illeggibile: importate di nuovo il "
+"certificato."
+
+msgid "La structure du PDF ne permet pas de le sceller."
+msgstr "La struttura del PDF non consente di sigillarlo."
+
+msgid "Le PDF ne contient pas de scellement."
+msgstr "Il PDF non contiene alcun sigillo."
+
+msgid "Le PDF a été modifié après son scellement."
+msgstr "Il PDF è stato modificato dopo il sigillo."
+
+msgid "La signature du scellement est fausse."
+msgstr "La firma del sigillo è falsa."
+
+msgid "Le scellement n'a pas été fait avec le certificat attendu."
+msgstr "Il sigillo non è stato fatto con il certificato previsto."
+
+msgid "Le service d'horodatage a refusé la demande."
+msgstr "Il servizio di marca temporale ha rifiutato la richiesta."
+
+msgid ""
+"Le service d'horodatage n'a pas répondu correctement (détail dans le journal "
+"assetsign)."
+msgstr ""
+"Il servizio di marca temporale non ha risposto correttamente (dettagli nel "
+"registro assetsign)."
+
+msgid ""
+"Le service d'horodatage était trop lent ou en panne pour les fiches "
+"précédentes : il n'a pas été rappelé."
+msgstr ""
+"Il servizio di marca temporale era troppo lento o fuori servizio per le "
+"schede precedenti: non è stato richiamato."
+
+msgid "La réponse du service d'horodatage est trop volumineuse."
+msgstr "La risposta del servizio di marca temporale è troppo grande."
+
+msgid "La réponse du service d'horodatage ne correspond pas à la demande."
+msgstr ""
+"La risposta del servizio di marca temporale non corrisponde alla richiesta."
+
+msgid ""
+"Le certificat du service d'horodatage n'est pas prévu pour horodater, ou "
+"n'est plus valable."
+msgstr ""
+"Il certificato del servizio di marca temporale non è previsto per questo uso "
+"o non è più valido."
+
+msgid "La réponse du service d'horodatage est illisible."
+msgstr "La risposta del servizio di marca temporale è illeggibile."
+
+msgid "Algorithme de signature non pris en charge."
+msgstr "Algoritmo di firma non supportato."
+
+msgid ""
+"L'adresse du service d'horodatage ne doit contenir ni identifiant ni mot de "
+"passe."
+msgstr ""
+"L'indirizzo del servizio di marca temporale non deve contenere né utente né "
+"password."
+
+msgid "Adresse trop longue (255 caractères au plus)."
+msgstr "Indirizzo troppo lungo (255 caratteri al massimo)."
+
+msgid ""
+"Erreur technique pendant le scellement (détail dans le journal assetsign)."
+msgstr "Errore tecnico durante il sigillo (dettagli nel registro assetsign)."
+
 msgid ""
 "La fiche est préparée au nom saisi. Quand le compte GLPI existe, vous "
 "confirmez son rattachement : la personne peut alors signer. Le matériel "
@@ -14917,3 +15268,189 @@ msgstr "Tutte le dotazioni"
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Punti di controllo di manutenzione"
+
+msgid "Le budget de l'onglet Gestion d'un matériel suit le service de la personne qui l'utilise."
+msgstr "Il budget della scheda Gestione di un materiale segue il reparto della persona che lo usa."
+
+msgid "Attribution signée : le matériel, et celui remis avec, passent sur le budget du service."
+msgstr "Assegnazione firmata: il materiale, e quello consegnato insieme, passano sul budget del reparto."
+
+msgid "Restitution signée : ils reviennent au budget de stock, sauf un élément déclaré manquant."
+msgstr "Restituzione firmata: tornano al budget di magazzino, tranne un elemento dichiarato mancante."
+
+msgid "Service inconnu ou sans budget : rien n'est modifié ni bloqué, et la fiche le dit."
+msgstr "Reparto sconosciuto o senza budget: nulla è modificato né bloccato, e la scheda lo indica."
+
+msgid "La personne qui envoie la fiche doit avoir le droit de modifier le matériel et sa gestion financière. Ce droit est vérifié à l'envoi ; la personne qui signe n'en a pas besoin."
+msgstr "Chi invia la scheda deve avere il diritto di modificare il materiale e la sua gestione finanziaria. Questo diritto è verificato all'invio; chi firma non ne ha bisogno."
+
+msgid "Imputation active"
+msgstr "Imputazione attiva"
+
+msgid "Imputation désactivée"
+msgstr "Imputazione disattivata"
+
+msgid "Votre profil ne permet pas de lire les budgets de GLPI : vous ne pouvez pas en choisir."
+msgstr "Il proprio profilo non consente di leggere i budget di GLPI: non è possibile sceglierne uno."
+
+msgid "Mettre à jour le budget du matériel à la signature"
+msgstr "Aggiornare il budget del materiale alla firma"
+
+msgid "Où lire le service de la personne"
+msgstr "Dove leggere il reparto della persona"
+
+msgid "Groupe : le groupe par défaut de la personne ou, à défaut, son groupe quand il est unique. Un champ du compte est en général rempli par l'annuaire ; ne choisissez pas un champ qui contient un numéro propre à chaque personne."
+msgstr "Gruppo: il gruppo predefinito della persona o, in mancanza, il suo gruppo quando è unico. Un campo dell'account è di solito compilato dalla directory; non scegliere un campo che contiene un numero proprio di ogni persona."
+
+msgid "Budget de stock (matériel rendu)"
+msgstr "Budget di magazzino (materiale restituito)"
+
+msgid "Vide : le budget du matériel rendu n'est pas modifié."
+msgstr "Vuoto: il budget del materiale restituito non è modificato."
+
+msgid "Supprimer les réglages et les correspondances de cette entité ?"
+msgstr "Eliminare le impostazioni e le corrispondenze di questa entità?"
+
+msgid "Budget de chaque service"
+msgstr "Budget di ogni reparto"
+
+msgid "Aucune correspondance pour le moment : aucun budget de service ne sera posé."
+msgstr "Nessuna corrispondenza per il momento: nessun budget di reparto sarà impostato."
+
+msgid "Budget"
+msgstr "Budget"
+
+msgid "Budget supprimé"
+msgstr "Budget eliminato"
+
+msgid "Retirer cette correspondance"
+msgstr "Rimuovi questa corrispondenza"
+
+#, php-format
+msgid "%d correspondance d'une autre source est conservée : elle resservira si vous rechoisissez cette source."
+msgid_plural "%d correspondances d'autres sources sont conservées : elles resserviront si vous rechoisissez ces sources."
+msgstr[0] "%d corrispondenza di un'altra fonte è conservata: servirà di nuovo se si sceglie ancora quella fonte."
+msgstr[1] "%d corrispondenze di altre fonti sono conservate: serviranno di nuovo se si scelgono ancora quelle fonti."
+
+msgid "Code du service"
+msgstr "Codice del reparto"
+
+msgid "Plusieurs services peuvent mener au même budget. Un service déjà dans la liste change de budget."
+msgstr "Più reparti possono portare allo stesso budget. Un reparto già in elenco cambia budget."
+
+msgid "Enregistrez d'abord les réglages de cette entité pour ajouter des services."
+msgstr "Salvare prima le impostazioni di questa entità per aggiungere reparti."
+
+msgid "Budget du service"
+msgstr "Budget del reparto"
+
+msgid "Retour au budget de stock"
+msgstr "Ritorno al budget di magazzino"
+
+#, php-format
+msgid "Service : %s"
+msgstr "Reparto: %s"
+
+msgid "Service inconnu"
+msgstr "Reparto sconosciuto"
+
+msgid "Ce qui a été fait à la signature dans l'onglet Gestion de chaque matériel. Un budget non modifié peut être corrigé à la main sur le matériel."
+msgstr "Ciò che è stato fatto alla firma nella scheda Gestione di ogni materiale. Un budget non modificato può essere corretto a mano sul materiale."
+
+msgid "Rien ne change avant la signature. Un budget non trouvé n'empêche ni l'envoi ni la signature."
+msgstr "Nulla cambia prima della firma. Un budget non trovato non impedisce né l'invio né la firma."
+
+msgid "Si l'entité lit le service dans un champ du compte (réglage « Budget du service du bénéficiaire »), le service est celui noté sur la fiche à sa signature, pour toute la durée d'usage."
+msgstr "Se l'entità legge il reparto in un campo dell'account (impostazione «Budget del reparto del beneficiario»), il reparto è quello annotato sulla scheda alla firma, per tutta la durata d'uso."
+
+msgid "Budget du service du bénéficiaire"
+msgstr "Budget del reparto del beneficiario"
+
+msgid "Régler les budgets"
+msgstr "Configura i budget"
+
+msgid "Groupe GLPI de la personne"
+msgstr "Gruppo GLPI della persona"
+
+#, php-format
+msgid "Champ du compte : %s"
+msgstr "Campo dell'account: %s"
+
+msgid "aucun budget"
+msgstr "nessun budget"
+
+#, php-format
+msgid "Budget « %1$s » remplacé par « %2$s » à la signature de la fiche n° %3$s, d'après les droits de %4$s, qui l'a envoyée"
+msgstr "Budget «%1$s» sostituito da «%2$s» alla firma della scheda n. %3$s, in base ai diritti di %4$s, che l'ha inviata"
+
+msgid "Budget posé"
+msgstr "Budget impostato"
+
+msgid "Déjà sur ce budget"
+msgstr "Già su questo budget"
+
+msgid "À la signature"
+msgstr "Alla firma"
+
+msgid "Après le contrôle du retour"
+msgstr "Dopo il controllo del reso"
+
+msgid "Après les deux signatures de la passation"
+msgstr "Dopo le due firme del passaggio"
+
+msgid "Non modifié : élément déclaré manquant"
+msgstr "Non modificato: elemento dichiarato mancante"
+
+msgid "Non modifié : service de la personne inconnu"
+msgstr "Non modificato: reparto della persona sconosciuto"
+
+msgid "Non modifié : aucun budget pour ce service"
+msgstr "Non modificato: nessun budget per questo reparto"
+
+msgid "Non modifié : aucun budget de stock choisi"
+msgstr "Non modificato: nessun budget di magazzino scelto"
+
+msgid "Non modifié : la personne qui a envoyé la fiche n'a pas le droit de modifier ce matériel ou sa gestion financière"
+msgstr "Non modificato: chi ha inviato la scheda non può modificare questo materiale o la sua gestione finanziaria"
+
+msgid "Non modifié : aucun droit vérifié à l'envoi (envoi automatique, ou option activée depuis)"
+msgstr "Non modificato: nessun diritto verificato all'invio (invio automatico o opzione attivata dopo)"
+
+msgid "Non modifié : le matériel a changé d'entité depuis l'envoi"
+msgstr "Non modificato: il materiale ha cambiato entità dopo l'invio"
+
+msgid "Non modifié : le matériel est attribué à une autre personne"
+msgstr "Non modificato: il materiale è assegnato a un'altra persona"
+
+msgid "Non modifié : budget supprimé ou indisponible dans l'entité du matériel"
+msgstr "Non modificato: budget eliminato o non disponibile nell'entità del materiale"
+
+msgid "Non modifié : matériel absent ou sans gestion financière"
+msgstr "Non modificato: materiale assente o senza gestione finanziaria"
+
+msgid "Non modifié : erreur, voir le journal du plugin"
+msgstr "Non modificato: errore, vedere il registro del plugin"
+
+msgid "Choisissez où lire le service de la personne."
+msgstr "Scegliere dove leggere il reparto della persona."
+
+msgid "Enregistrez d'abord les réglages de cette entité."
+msgstr "Salvare prima le impostazioni di questa entità."
+
+msgid "Choisissez un service."
+msgstr "Scegliere un reparto."
+
+msgid "Choisissez un budget de cette entité que vous avez le droit de lire."
+msgstr "Scegliere un budget di questa entità che si ha il diritto di leggere."
+
+#, php-format
+msgid "Budget supprimé (n° %d)"
+msgstr "Budget eliminato (n. %d)"
+
+#, php-format
+msgid "Budget n° %d, non visible avec vos droits"
+msgstr "Budget n. %d, non visibile con i propri diritti"
+
+#, php-format
+msgid "Service n° %d, non visible avec vos droits"
+msgstr "Reparto n. %d, non visibile con i propri diritti"

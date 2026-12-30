@@ -297,11 +297,54 @@ Parc > AssetSign > Pilotage du parc > **Contrôle d'intégrité des preuves**. C
 tâche planifiée `assetsignIntegrity` vérifie toutes les fiches signées (ou en attente de
 contre-signature) : le PDF signé ou le scan papier existe toujours dans GLPI et sur le disque, son
 empreinte SHA-256 est celle enregistrée dans la preuve de signature, et le document reste rattaché
-au matériel. Une fiche marquée signée sans PDF ni preuve est aussi signalée. Le bouton **Lancer le
+au matériel. Une fiche marquée signée sans PDF ni preuve est aussi signalée, comme un PDF dont le
+scellement a échoué ou n'est plus valide. Le bouton **Lancer le
 contrôle** le relance aussitôt (droit de modification AssetSign) ; l'export CSV de la liste des
 anomalies sert de preuve de contrôle lors d'un audit. Rien n'est corrigé automatiquement : ouvrez la
 fiche en cause pour comprendre ce qui a changé. Les 60 derniers contrôles sont conservés, chaque
 utilisateur n'en voit que la part de ses entités.
+
+### Scellement des PDF signés
+
+Désactivé par défaut. Configuration > Plugins > AssetSign > onglet **Général** > **Régler le
+scellement** (droit de modification de la configuration). Les réglages valent pour l'entité choisie et
+ses sous-entités qui n'ont pas les leurs.
+
+Chaque PDF signé à l'écran d'une fiche (attribution, restitution, don, vente, destruction, compte rendu
+d'intervention) est scellé avec le certificat de votre organisation, en toute dernière étape. Un lecteur
+PDF montre alors si le fichier a été modifié depuis. Tout se fait sur le serveur GLPI, sans prestataire.
+
+1. Préparez un fichier **.p12** ou **.pfx** qui contient le certificat et sa clé privée : clé RSA de
+   2048 bits au moins, ou à courbe elliptique. Il peut venir de votre autorité interne ou être acheté.
+   Si GLPI signale un chiffrement ancien, exportez-le de nouveau en choisissant AES-256.
+2. Importez-le avec son mot de passe. GLPI vérifie le fichier, la clé, les dates et l'usage du
+   certificat, puis affiche son nom, son émetteur et sa date de fin. La clé privée est chiffrée avec la
+   clé de GLPI : elle n'est jamais réaffichée, ni exportée avec la configuration. Le mot de passe n'est
+   pas enregistré. Les sauvegardes du plugin gardent la clé sous sa forme chiffrée.
+3. Cliquez sur **Télécharger un PDF d'essai scellé** et ouvrez-le dans votre lecteur PDF.
+4. Cochez **Sceller chaque PDF signé**.
+
+**Ce que vaut ce scellement.** Il suit le profil PAdES de base, niveau **B-B** (norme ETSI EN 319 142-1),
+ou **B-T** avec un horodatage. Il engage l'organisation : il ne remplace pas la signature de la personne
+et n'est pas un cachet « qualifié » au sens du règlement eIDAS. Avec un certificat interne, un lecteur
+PDF peut afficher « identité inconnue » tant que votre autorité n'y est pas déclarée ; les modifications
+sont détectées quand même. Les niveaux de conservation longue (B-LT, B-LTA) ne sont pas faits.
+
+**Horodatage (facultatif).** Indiquez l'adresse d'un service RFC 3161 : le vôtre ou celui d'un
+fournisseur. Aucune adresse n'est proposée, et rien n'est appelé si le champ est vide. À chaque
+signature, GLPI lui envoie une empreinte SHA-256, jamais le document ni un nom. GLPI contrôle la réponse
+(empreinte, certificat, signature), mais pas que l'autorité est reconnue : c'est à vous de la choisir.
+L'adresse suit les mêmes règles que les autres appels du plugin (adresses internes refusées sauf
+autorisation). Les services qui demandent un identifiant ne sont pas pris en charge.
+
+**En cas de problème.** La signature de la personne n'est jamais perdue. Si le scellement échoue, le PDF
+signé est gardé sans scellement, et la fiche l'affiche en rouge avec la cause ; si seul l'horodatage
+échoue, le PDF est scellé et la fiche dit « sans horodatage ». Ces PDF ne sont pas scellés après coup.
+La page d'accueil des administrateurs du plugin signale les échecs récents et l'expiration prochaine du
+certificat (30 jours avant, réglable). Un certificat périmé ne scelle plus.
+
+Ne sont pas scellés : les papiers numérisés, les fiches de maintenance, les mouvements, les attestations
+et les autres documents.
 
 ### Export en lot des documents signés
 
@@ -409,7 +452,7 @@ Comment les jours sont comptés :
 
 - **Remise et retour** : le jour de remise compte, le jour de retour ne compte pas. Remis le 5 et rendu le 8 : 3 jours.
 - **Attribution en cours** : elle compte jusqu'à la fin de la période, ou jusqu'à aujourd'hui compris si la période n'est pas terminée.
-- **Service** : le groupe par défaut de la personne, sinon son groupe quand il est unique. Sinon, les jours vont dans **Sans service**, sans être répartis.
+- **Service** : le groupe par défaut de la personne, sinon son groupe quand il est unique. Sinon, les jours vont dans **Sans service**, sans être répartis. Si l'entité lit le service dans un champ du compte (voir « Imputer le matériel au budget du service »), c'est le service noté sur la fiche à la signature qui compte.
 - **Changement de service** : les jours sont partagés d'après l'historique de la fiche utilisateur ; le jour du changement compte pour le nouveau service. Si cet historique a été purgé, tout est compté au service actuel.
 
 Le nom des bénéficiaires n'apparaît que si vous cochez **Ajouter le nom du bénéficiaire**. Chaque export est noté dans les journaux de GLPI (Administration > Journaux).
@@ -434,6 +477,26 @@ Ce qui compte :
 - **Sans profil** : compté à part, jamais « non conforme ».
 
 Droits : la page demande la lecture des attributions et des utilisateurs (ou des lieux) ; choisir un profil demande leur modification. Un matériel que vous ne pouvez pas voir dans GLPI est compté sans être nommé, et la ligne le signale. Le choix du profil est noté dans l'historique de la fiche ; il disparaît avec le compte ou le lieu et ne contient aucun nom.
+
+### Imputer le matériel au budget du service
+
+À l'attribution signée, le budget de l'onglet **Gestion** du matériel devient celui du service de la personne. À la restitution signée, il revient au budget de stock. Option par entité, désactivée par défaut : Configuration > Plugins > AssetSign > Général > **Régler les budgets**.
+
+1. Cochez **Mettre à jour le budget du matériel à la signature** et choisissez **où lire le service** : le groupe GLPI de la personne, ou un champ de son compte (catégorie, titre, matricule). Ce champ est en général rempli par l'annuaire. Évitez un champ qui contient un numéro propre à chaque personne.
+2. Choisissez le **budget de stock**. Sans budget de stock, le budget du matériel rendu ne change pas.
+3. Ajoutez une ligne par service avec son budget. Plusieurs services peuvent mener au même budget.
+
+Vous ne voyez que les budgets et les services que votre profil permet de lire. Une entité sans réglages propres reprend ceux de son entité parente. Ces réglages ne font pas partie de l'export de configuration.
+
+- **Ce que montre la fiche** : le bloc **Budget du service** donne le service, puis, pour chaque matériel, le budget et le résultat. Le service est gardé sur la fiche à la signature : un changement de service ensuite n'y touche pas.
+- **Qui doit avoir le droit** : la personne qui envoie la fiche doit pouvoir modifier le matériel et sa gestion financière. Le droit est vérifié à l'envoi, matériel par matériel. La personne qui signe n'en a pas besoin. Pour une fiche signée sur papier sans envoi, c'est la personne qui joint le document signé.
+- **Fiche envoyée automatiquement** (tâche planifiée, inventaire) : personne n'a envoyé la fiche, donc aucun budget n'est modifié. La fiche le dit.
+- **Service inconnu ou sans budget** : rien n'est modifié ni bloqué, la fiche se signe normalement.
+- **Élément déclaré manquant** : son budget ne change pas.
+- **Retour par colis ou dépôt** : le budget change après le contrôle du retour.
+- **Passation** : le matériel passe au budget du nouveau détenteur après les deux signatures, sans passer par le stock.
+- **Fiche annulée ou refusée** : aucun budget ne change.
+- **Historique** : l'historique du matériel indique l'ancien et le nouveau budget, le numéro de la fiche et la personne qui l'a envoyée.
 
 ### Faire approuver une sortie du parc
 
@@ -950,10 +1013,52 @@ Assets > AssetSign > Fleet management > **Integrity check of signed proofs**. Ev
 `assetsignIntegrity` automatic action checks every signed sheet (or sheet awaiting
 countersignature): the signed PDF or paper scan still exists in GLPI and on disk, its SHA-256 hash
 matches the one recorded in the signature proof, and the document is still attached to the asset. A
-sheet marked as signed without any PDF or proof is reported too. The **Run the check** button runs
+sheet marked as signed without any PDF or proof is reported too, as is a PDF whose seal failed or is no
+longer valid. The **Run the check** button runs
 it immediately (AssetSign update right); the CSV export of the anomalies is evidence of the check
 for an audit. Nothing is fixed automatically: open the sheet concerned to see what changed. The last
 60 checks are kept, and each user only sees the part covering their entities.
+
+### Sealing signed PDFs
+
+Disabled by default. Configuration > Plugins > AssetSign > **General** tab > **Set up sealing**
+(configuration update right). The settings apply to the chosen entity and to its sub-entities without
+their own.
+
+Each PDF signed on screen from a sheet (assignment, return, donation, sale, destruction, intervention
+report) is sealed with your organisation's certificate, as the very last step. A PDF reader then shows
+whether the file has been changed since. Everything happens on the GLPI server, with no provider.
+
+1. Prepare a **.p12** or **.pfx** file holding the certificate and its private key: RSA key of at least
+   2048 bits, or elliptic curve. It can come from your internal authority or be purchased. If GLPI
+   reports an old encryption, export it again and choose AES-256.
+2. Import it with its password. GLPI checks the file, the key, the dates and the certificate usage, then
+   shows its name, issuer and end date. The private key is encrypted with the GLPI key: it is never shown
+   again, nor exported with the configuration. The password is not stored. Plugin backups keep the key
+   in its encrypted form.
+3. Click **Download a sealed test PDF** and open it in your PDF reader.
+4. Tick **Seal every signed PDF**.
+
+**What this seal is worth.** It follows the PAdES baseline profile, level **B-B** (ETSI EN 319 142-1), or
+**B-T** with a timestamp. It commits the organisation: it does not replace the person's signature and is
+not a "qualified" seal under the eIDAS regulation. With an internal certificate, a PDF reader may show
+"unknown identity" until your authority is declared in it; changes are detected all the same. The
+long-term levels (B-LT, B-LTA) are not produced.
+
+**Timestamp (optional).** Enter the address of an RFC 3161 service: your own or a provider's. No address
+is suggested, and nothing is called when the field is empty. At each signature, GLPI sends it a SHA-256
+digest, never the document or a name. GLPI checks the reply (digest, certificate, signature) but not that
+the authority is a recognised one: choosing it is up to you. The address follows the same rules as the
+plugin's other calls (internal addresses refused unless allowed). Services that require credentials are
+not supported.
+
+**If something goes wrong.** The person's signature is never lost. If sealing fails, the signed PDF is
+kept unsealed and the sheet shows it in red with the cause; if only the timestamp fails, the PDF is sealed
+and the sheet says "no timestamp". These PDFs are not sealed afterwards. The home page of the plugin
+administrators reports recent failures and the upcoming expiry of the certificate (30 days before,
+adjustable). An expired certificate no longer seals.
+
+Not sealed: scanned papers, maintenance records, movements, attestations and other documents.
 
 ### Bulk export of signed documents
 
@@ -1060,7 +1165,7 @@ How days are counted:
 
 - **Handover and return**: the handover day counts, the return day does not. Handed over on the 5th and returned on the 8th: 3 days.
 - **Current handover**: it counts until the end of the period, or up to and including today if the period is not over.
-- **Department**: the person's default group, or their only group if they have a single one. Otherwise the days go to **No department** and are not shared out.
+- **Department**: the person's default group, or their only group if they have a single one. Otherwise the days go to **No department** and are not shared out. If the entity reads the department from an account field (see "Charging equipment to the department's budget"), the department recorded on the form when it was signed is used.
 - **Change of department**: days are split using the history of the user record; the day of the change counts for the new department. If that history has been purged, everything is counted for the current department.
 
 Beneficiary names only appear if you tick **Add the beneficiary's name**. Each export is recorded in the GLPI logs (Administration > Logs).
@@ -1085,6 +1190,26 @@ What counts:
 - **No profile**: counted separately, never "not compliant".
 
 Rights: the page requires reading assignments and users (or locations); choosing a profile requires updating them. An asset you cannot see in GLPI is counted without being named, and the line says so. The choice of the profile is recorded in the history of the user or location; it disappears with the account or the location and contains no name.
+
+### Charging equipment to the department's budget
+
+When a handover is signed, the budget in the item's **Management** tab becomes that of the person's department. When a return is signed, it goes back to the stock budget. Per-entity option, disabled by default: Setup > Plugins > AssetSign > General > **Set up budgets**.
+
+1. Tick **Update the asset's budget on signature** and choose **where to read the department**: the person's GLPI group, or a field of their account (category, title, administrative number). That field is usually filled in by the directory. Avoid a field holding a number specific to each person.
+2. Choose the **stock budget**. Without one, the budget of returned items does not change.
+3. Add one line per department with its budget. Several departments can lead to the same budget.
+
+You only see the budgets and departments your profile allows you to read. An entity without its own settings uses those of its parent entity. These settings are not part of the configuration export.
+
+- **What the form shows**: the **Department budget** block gives the department, then the budget and the result for each item. The department is kept on the form when it is signed: a later change of department does not alter it.
+- **Who needs the right**: the person who sends the form must be able to edit the item and its financial information. The right is checked on sending, item by item. The person who signs does not need it. For a form signed on paper without being sent, it is the person who attaches the signed document.
+- **Form sent automatically** (scheduled task, inventory): nobody sent the form, so no budget is changed. The form says so.
+- **Unknown department, or department without a budget**: nothing is changed or blocked, the form is signed as usual.
+- **Item declared missing**: its budget does not change.
+- **Return by parcel or drop-off**: the budget changes once the return has been checked.
+- **Direct transfer between two people**: the item moves to the new holder's budget after both signatures, without going through stock.
+- **Form cancelled or refused**: no budget changes.
+- **History**: the item's history gives the old and the new budget, the form number and the person who sent it.
 
 ### Having a disposal approved
 
