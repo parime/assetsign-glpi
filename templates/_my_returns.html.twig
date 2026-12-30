@@ -1,0 +1,36 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #323 : matériel que la personne connectée doit renvoyer (ReturnShipment::forBeneficiary()). #}
+<div class="card mt-3" id="assetsign-my-returns">
+  <div class="card-header"><h3 class="card-title mb-0"><i class="ti ti-truck-return me-2"></i>{{ __('Matériel à renvoyer', 'assetsign') }}</h3></div>
+  {% for shipment in returns %}
+    <div class="card-body {{ loop.first ? '' : 'border-top' }}" data-my-return="{{ shipment.id }}">
+      <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+        <strong>{{ shipment.mode_label }}</strong>
+        {{ include('@assetsign/_return_shipment_status.html.twig', {shipment: shipment}, with_context = false) }}
+        <span class="text-muted">{{ shipment.is_parcel ? __('Envoi attendu le', 'assetsign') : __('Retour attendu le', 'assetsign') }} {{ shipment.date_expected|formatted_date }}</span>
+      </div>
+      <ul>
+        {% for line in shipment.items %}
+          <li>{{ line.type_label }} - {{ line.name }}{% if line.serial %} <span class="text-muted small">({{ line.serial }})</span>{% endif %}</li>
+        {% endfor %}
+      </ul>
+      {{ include('@assetsign/_return_shipment_details.html.twig', {shipment: shipment}, with_context = false) }}
+      {% if shipment.is_parcel %}
+        {{ include('@assetsign/_return_shipment_ship.html.twig', {shipment: shipment, action: action}, with_context = false) }}
+      {% endif %}
+    </div>
+  {% endfor %}
+</div>

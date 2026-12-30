@@ -100,6 +100,11 @@ expect "front/config.php : configuration de B"                $DENY "$(code "$P/
 expect "front/charter.form.php : charte de A"                 200   "$(code "$P/charter.form.php?id=$(id charter_A)")"
 expect "front/charter.form.php : charte de B"                 $DENY "$(code "$P/charter.form.php?id=$(id charter_B)")"
 expect "front/charterversions.php : historique de la charte de B" $NF "$(code "$P/charterversions.php?charters_id=$(id charter_B)")"
+# Issue #605 : conformité globale d'une charte (comptes nommés et leurs signatures).
+expect "front/chartercompliance.php : charte de A"            200   "$(code "$P/chartercompliance.php?id=$(id charter_A)")"
+expect "front/chartercompliance.php : charte de B"            $DENY "$(code "$P/chartercompliance.php?id=$(id charter_B)")"
+expect "front/chartercompliance.php : conditions particulieres" 404 "$(code "$P/chartercompliance.php?id=$(id terms_A)")"
+expect "front/chartercompliance.php : charte inexistante"     404   "$(code "$P/chartercompliance.php?id=999999999")"
 # Issue #558 : conditions particulieres par type de materiel.
 expect "front/charter.form.php : conditions particulieres de A" 200   "$(code "$P/charter.form.php?id=$(id terms_A)")"
 expect "front/charter.form.php : conditions particulieres de B" $DENY "$(code "$P/charter.form.php?id=$(id terms_B)")"
@@ -185,7 +190,7 @@ expect "front/configtransfer.php : page pour l'entite B"        $DENY   "$(code 
 expect "front/configtransfer.php : exporter la configuration de B" $DENY "$(post configtransfer.php "export=1&entities_id=$(id b)&with_templates=1&with_logo=1")"
 expect "front/configtransfer.php : simuler un import dans B"    $DENY_W "$(post configtransfer.php "preview=1&entities_id=$(id b)")"
 # Jeton de simulation inconnu : rien n'est applique, retour au formulaire.
-expect "front/configtransfer.php : appliquer avec un jeton forge" 302  "$(post configtransfer.php "apply=1&import_token=0123456789abcdef0123456789abcdef")"
+expect "front/configtransfer.php : appliquer avec un jeton forge" 302  "$(post configtransfer.php "apply=1&import_token=$(printf 'a%.0s' $(seq 32))")"
 expect "front/campaign.form.php : lancer une campagne en B"  $DENY_POST "$(post campaign.form.php "launch=1&name=securite&entities_id=$(id b)&date_deadline=2099-01-01")"
 # Issue #555 : une archive n'est servie qu'à son demandeur (ici inexistante).
 expect "front/proofexport.php : archive inconnue"             404   "$(post proofexport.php "download=999999")"
@@ -193,6 +198,8 @@ expect "front/proofexport.php : archive inconnue"             404   "$(post proo
 expect "front/charter.form.php : modifier la charte de B"    $DENY_POST "$(post charter.form.php "update=1&id=$(id charter_B)&name=securite")"
 expect "front/charter.form.php : créer une charte dans B"    $DENY_POST "$(post charter.form.php "add=1&entities_id=$(id b)&name=securite&content_source=0&content=securite")"
 # Issue #558 : modifier, supprimer ou creer des conditions particulieres de B ; identifiant 0 refuse.
+expect "front/chartercompliance.php : preparer pour la charte de B" $DENY_POST "$(post chartercompliance.php "id=$(id charter_B)&prepare=all")"
+expect "front/chartercompliance.php : lancer pour la charte de B" $DENY_POST "$(post chartercompliance.php "id=$(id charter_B)&launch=1&users_ids=$(id technician)")"
 expect "front/charter.form.php : modifier les conditions de B"  $DENY_POST "$(post charter.form.php "update=1&id=$(id terms_B)&name=securite")"
 expect "front/charter.form.php : supprimer les conditions de B" $DENY_POST "$(post charter.form.php "purge=1&id=$(id terms_B)")"
 expect "front/charter.form.php : creer des conditions dans B"   $DENY_POST "$(post charter.form.php "add=1&entities_id=$(id b)&name=securite&target=Monitor%7C0&content=securite")"
@@ -468,6 +475,8 @@ else
     expect "front/charter.form.php ($login) : charte de A"      $ALLOWED "$(code "$P/charter.form.php?id=$(id charter_A)")"
     expect "front/charter.form.php ($login) : responsable et date de la charte de B" 403 "$(post charter.form.php "update=1&id=$(id charter_B)&users_id_manager=$(id technician)&next_review_date=2030-01-01")"
   done
+  expect "front/chartercompliance.php : sans le droit sur les chartes" 403 "$(code "$P/chartercompliance.php?id=$(id charter_A)")"
+  expect "front/chartercompliance.php : préparer sans ce droit" 403   "$(post chartercompliance.php "id=$(id charter_A)&prepare=all")"
   shows  "front/charter.php : sans le droit, aucune charte de A" "charter.form.php?id=$(id charter_A)\"" non "$charters"
   expect "front/charter.form.php : ajouter sans le droit"       403   "$(post charter.form.php "add=1&entities_id=$(id a)&name=securite&content_source=0&content=securite")"
   expect "front/charter.form.php : modifier sans le droit"      403   "$(post charter.form.php "update=1&id=$(id charter_A)&name=securite")"
@@ -486,6 +495,48 @@ for action in "add_supply=1&supply=SoftwareLicense:0" "remove_supply=1&supply_id
   expect "front/assetsign.form.php : ${action%%=*} sans jeton CSRF" 403 "$(code -d "$action&id=$(id assetsign_A)" "$P/assetsign.form.php")"
 done
 expect "front/config.php : licences et consommables de B"       $DENY_W "$(post config.php "update=1&entities_id=$(id b)&recovery_end_date_days=30&enable_license_lines=1&enable_consumable_lines=1")"
+
+# Issue #323 : retour à distance. Fiche de B et suivi inexistant : rien n'est écrit.
+expect "front/returnshipment.php : la liste s'affiche"          200   "$(code "$P/returnshipment.php")"
+expect "front/returnshipment.php : paramètre forgé"             200   "$(code "$P/returnshipment.php?start=-1%27")"
+expect "front/returnshipment.form.php : retour de la feuille de B" $NF_POST "$(post returnshipment.form.php "request=1&parent_type=sheet&parent_id=$(id assetsign_B)&return_mode=1")"
+for action in ship receive complete stop; do
+  expect "front/returnshipment.form.php : $action sur un suivi inexistant" 404 "$(post returnshipment.form.php "$action=1&id=0&tracking_number=FICTIF")"
+done
+expect "front/returnshipment.form.php : sans jeton CSRF"        403   "$(code -d "request=1&parent_type=sheet&parent_id=$(id assetsign_A)&return_mode=1" "$P/returnshipment.form.php")"
+expect "front/config.php : retour à distance de B"              $DENY_W "$(post config.php "update=1&entities_id=$(id b)&recovery_end_date_days=30&enable_return_tracking=1&return_tracking_url=https%3A%2F%2Fsuivi.example%2F%7Btracking%7D")"
+
+# Issue #373 : prêts de matériel réservé (liste, retrait, reprise de la date). Les contrôles précédents
+# ont changé de compte et réécrit les réglages des deux entités : compte de départ, puis réglage actif.
+rm -f "$JAR"
+token=$(curl -s -c "$JAR" -b "$JAR" "$BASE/" | grep -o 'name="_glpi_csrf_token" value="[^"]*"' | sed 's/.*value="//;s/"//')
+curl -s -o /dev/null -c "$JAR" -b "$JAR" --data-urlencode "login_name=$LOGIN" --data-urlencode "login_password=$PASSWORD" \
+  --data-urlencode "_glpi_csrf_token=$token" -d noAUTO=1 "$BASE/front/login.php"
+expect "front/config.php : prêts réservés de A"               302   "$(post config.php "update=1&entities_id=$(id a)&recovery_end_date_days=30&enable_passport=1&enable_reserved_loans=1")"
+expect "front/config.php : prêts réservés de B"               $DENY_W "$(post config.php "update=1&entities_id=$(id b)&recovery_end_date_days=30&enable_reserved_loans=1")"
+loans=$(page "$P/loan.php")
+expect "front/loan.php : liste"                               200   "$(code "$P/loan.php")"
+shows  "front/loan.php : retrait de A"                        "reservations_id=$(id reservation_A)\"" oui "$loans"
+shows  "front/loan.php : retrait de B"                        "reservations_id=$(id reservation_B)\"" $SEE_B "$loans"
+shows  "front/loan.php : prêt de A"                           "data-loan-sheet=\"$(id loan_sheet_A)\"" oui "$loans"
+shows  "front/loan.php : prêt de B"                           "data-loan-sheet=\"$(id loan_sheet_B)\"" $SEE_B "$loans"
+expect "front/loan.form.php : réservation de A"               200   "$(code "$P/loan.form.php?reservations_id=$(id reservation_A)")"
+expect "front/loan.form.php : réservation de B"               $NF   "$(code "$P/loan.form.php?reservations_id=$(id reservation_B)")"
+expect "front/loan.form.php : réservation inexistante"        404   "$(code "$P/loan.form.php?reservations_id=999999999")"
+expect "front/loan.form.php : préparer la fiche de B"         $NF_POST "$(post loan.form.php "prepare=1&reservations_id=$(id reservation_B)")"
+expect "front/loan.form.php : reprendre la date, fiche de B"  $NF_POST "$(post loan.form.php "align=1&id=$(id loan_sheet_B)")"
+expect "front/loan.form.php : préparer sans jeton CSRF"       403   "$(code -d "prepare=1&reservations_id=$(id reservation_A)" "$P/loan.form.php")"
+
+# Issue #372 : sortie du parc à faire approuver. Matériel de B et demande inexistante : rien n'est écrit.
+expect "front/disposalrequest.php : la liste s'affiche"         200   "$(code "$P/disposalrequest.php")"
+expect "front/disposalrequest.php : paramètre forgé"            200   "$(code "$P/disposalrequest.php?history=1&start=-1%27")"
+expect "front/disposalrequest.form.php : sortie du matériel de B" $NF_POST "$(post disposalrequest.form.php "propose=1&itemtype=Computer&items_id=$(id computer_B)&exit_type=5&reason=FICTIF")"
+expect "front/disposalrequest.form.php : type d'élément forgé"  404   "$(post disposalrequest.form.php "propose=1&itemtype=User&items_id=2&exit_type=5&reason=FICTIF")"
+for action in cancel reform; do
+  expect "front/disposalrequest.form.php : $action sur une demande inexistante" 404 "$(post disposalrequest.form.php "$action=1&id=0")"
+done
+expect "front/disposalrequest.form.php : sans jeton CSRF"       403   "$(code -d "propose=1&itemtype=Computer&items_id=$(id computer_A)&exit_type=5&reason=FICTIF" "$P/disposalrequest.form.php")"
+expect "front/config.php : approbation des sorties de B"        $DENY_W "$(post config.php "update=1&entities_id=$(id b)&recovery_end_date_days=30&disposal_approval_types%5B%5D=5&disposal_approver_id=$(id technician)")"
 
 rm -f "$JAR"
 exit $FAIL

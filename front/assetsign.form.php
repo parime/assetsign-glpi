@@ -88,7 +88,7 @@ if (!$assetsign->getFromDB($id) || !$assetsign->can($id, READ)) {
 // Issue #571 : actions aussi proposées sur chaque ligne de la liste. Une fiche d'une entité parente
 // peut être lisible sans être modifiable : le droit est vérifié sur CETTE fiche, pas seulement sur
 // le plugin.
-if (array_intersect_key($_POST, ['relance' => 1, 'copy_link' => 1, 'cancel_request' => 1, 'update_handed_over' => 1]) !== [] && !$assetsign->can($id, UPDATE)) {
+if (array_intersect_key($_POST, ['relance' => 1, 'copy_link' => 1, 'cancel_request' => 1, 'update_handed_over' => 1, 'save_return_check' => 1, 'save_accessory_return' => 1]) !== [] && !$assetsign->can($id, UPDATE)) {
     throw new \Glpi\Exception\Http\AccessDeniedHttpException();
 }
 

@@ -176,6 +176,15 @@ function plugin_assetsign_MassiveActions(string $itemtype): array {
  */
 function plugin_assetsign_post_item_form(array $params): void {
     $item = $params['item'] ?? null;
+   // Issue #373 : fiche de prêt depuis une réservation ; une erreur ne casse jamais le formulaire.
+   if ($item instanceof Reservation) {
+      try {
+          \GlpiPlugin\Assetsign\ReservedLoan::showOnReservation($item);
+      } catch (\Throwable $e) {
+          \Toolbox::logInFile('assetsign', sprintf("Fiche de pret de la reservation : %s\n", $e->getMessage()), true);
+      }
+       return;
+   }
    if (!$item instanceof CommonDBTM || $item->isNewItem() || !Session::haveRight(Assetsign::$rightname, UPDATE)) {
        return;
    }
@@ -511,6 +520,12 @@ function plugin_assetsign_install(): bool {
     AssetsignItem::install($migration);
     // Issue #557 : licences logicielles et consommables des fiches.
     \GlpiPlugin\Assetsign\SheetSupply::install($migration);
+    // Issue #323 : retours a distance (fiches de restitution et dossiers de depart).
+    \GlpiPlugin\Assetsign\ReturnShipment::install($migration);
+    // Issue #373 : fiches de prêt des réservations de GLPI.
+    \GlpiPlugin\Assetsign\ReservedLoan::install($migration);
+    // Issue #372 : demandes de sortie du parc, approuvees par la validation des tickets.
+    \GlpiPlugin\Assetsign\DisposalRequest::install($migration);
     VenteDetails::install($migration);
     // Meme motif 1-vers-1 que VenteDetails ci-dessus (issue #78, "fin de vie
     // structuree") : Don et Destruction ont chacun leur propre table dediee.
@@ -573,6 +588,7 @@ function plugin_assetsign_install(): bool {
     NotificationTargetAttestation::install();
     NotificationTargetStockThreshold::install();
     NotificationTargetCharter::install();
+    \GlpiPlugin\Assetsign\NotificationTargetReturnShipment::install();
 
     plugin_assetsign_register_crontasks();
 
@@ -815,6 +831,7 @@ function plugin_assetsign_uninstall(): bool {
     // Issue #347 : reglage global des appels sortants (table de configuration du cœur).
     \Config::deleteConfigurationValues(\GlpiPlugin\Assetsign\Compat\Http::CONFIG_CONTEXT, [
         \GlpiPlugin\Assetsign\Assetsign::ACTIONS_COLUMN_KEY,
+        Template::ENTITY_COLUMNS_KEY,
         \GlpiPlugin\Assetsign\Compat\Http::CONFIG_ALLOW_PRIVATE,
         // Issue #396 : reglage du composant « Version du plugin », et son etat dans le cache de GLPI.
         \GlpiPlugin\Assetsign\Config::VERSION_CHECK_KEY,
@@ -831,6 +848,7 @@ function plugin_assetsign_uninstall(): bool {
     NotificationTargetAttestation::uninstall();
     NotificationTargetStockThreshold::uninstall();
     NotificationTargetCharter::uninstall();
+    \GlpiPlugin\Assetsign\NotificationTargetReturnShipment::uninstall();
 
     // Retire toutes les taches planifiees enregistrees par ce plugin
     CronTask::Unregister('assetsign');

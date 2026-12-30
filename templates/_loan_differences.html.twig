@@ -1,0 +1,31 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #373 : écarts entre une fiche de prêt et sa réservation, avec ce que cela change. #}
+{% if origin.state == 'deleted' %}
+  <div class="small" data-loan-difference="deleted"><i class="ti ti-calendar-off me-1" aria-hidden="true"></i>{{ __('La réservation a été supprimée dans GLPI. Le prêt continue avec la date de cette fiche.', 'assetsign') }}</div>
+{% endif %}
+{% if 'date' in origin.differences %}
+  <div class="small" data-loan-difference="date"><i class="ti ti-calendar-event me-1" aria-hidden="true"></i>{{ __('La réservation se termine maintenant le %s. La fiche garde sa date tant que vous ne la changez pas.', 'assetsign')|format(origin.return_date|formatted_date) }}</div>
+{% endif %}
+{% if 'borrower' in origin.differences or 'item' in origin.differences %}
+  <div class="small" data-loan-difference="changed"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('Le bénéficiaire ou le matériel de la réservation a changé depuis. Fiche non signée : annulez-la, puis préparez-en une nouvelle. Fiche signée : faites la restitution.', 'assetsign') }}</div>
+{% endif %}
+{% if origin.can_align %}
+  <form method="post" action="{{ form_url }}" class="mt-1">
+    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+    <input type="hidden" name="id" value="{{ sheets_id }}">
+    <button type="submit" name="align" value="1" class="btn btn-sm btn-outline-primary"><i class="ti ti-calendar-event me-1" aria-hidden="true"></i>{{ __('Reprendre la date de la réservation (%s)', 'assetsign')|format(origin.return_date|formatted_date) }}</button>
+  </form>
+{% endif %}

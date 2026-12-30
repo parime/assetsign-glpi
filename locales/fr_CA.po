@@ -1439,22 +1439,6 @@ msgstr ""
 "L'aperçu se met à jour automatiquement dès que vous modifiez un réglage ou "
 "changez d'onglet, avant même d'enregistrer."
 
-#: templates/config_form.html.twig
-msgid ""
-"Ce gabarit est hérité d'une entité parente : l'enregistrer ici le modifie "
-"pour toutes les entités qui en héritent, pas seulement celle-ci."
-msgstr ""
-"Ce gabarit est hérité d'une entité parente : l'enregistrer ici le modifie "
-"pour toutes les entités qui en héritent, pas seulement celle-ci."
-
-#: templates/config_form.html.twig
-msgid "Enregistrer le gabarit"
-msgstr "Enregistrer le gabarit"
-
-#: templates/config_form.html.twig
-msgid "Gérer tous les gabarits de ce type"
-msgstr "Gérer tous les gabarits de ce type"
-
 #: templates/maintenance_tab.html.twig
 msgid "Aucune fiche de maintenance enregistrée pour ce matériel."
 msgstr "Aucune fiche de maintenance enregistrée pour ce matériel."
@@ -4970,12 +4954,12 @@ msgstr ""
 
 msgid ""
 "Les champs renseignés des blocs cochés s'ajoutent au tableau du matériel sur "
-"la fiche. Dans le texte du gabarit, un champ s'insère avec "
-"{champ:nom_du_champ} (nom système du champ dans Fields)."
+"la fiche. Dans le texte du gabarit, un champ s'insère avec {champ:"
+"nom_du_champ} (nom système du champ dans Fields)."
 msgstr ""
 "Les champs renseignés des blocs cochés s'ajoutent au tableau du matériel sur "
-"la fiche. Dans le texte du gabarit, un champ s'insère avec "
-"{champ:nom_du_champ} (nom système du champ dans Fields)."
+"la fiche. Dans le texte du gabarit, un champ s'insère avec {champ:"
+"nom_du_champ} (nom système du champ dans Fields)."
 
 msgid "(champ du plugin Fields, si son bloc est retenu dans la configuration)"
 msgstr "(champ du plugin Fields, si son bloc est retenu dans la configuration)"
@@ -6834,12 +6818,12 @@ msgstr ""
 #, php-format
 msgid ""
 "GLPI refuse les adresses internes pour ce plugin : ajoutez %s à la constante "
-"GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/"
-"local_define.php)."
+"GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/local_define."
+"php)."
 msgstr ""
 "GLPI refuse les adresses internes pour ce plugin : ajoutez %s à la constante "
-"GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/"
-"local_define.php)."
+"GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/local_define."
+"php)."
 
 msgid ""
 "Le serveur a répondu par une redirection, qui n'est jamais suivie : indiquez "
@@ -12393,14 +12377,979 @@ msgstr ""
 "Restitution n° %1$s signée : licence « %2$s » libérée (retour confirmé par "
 "%3$s)"
 
+msgid "Transporteur"
+msgstr "Transporteur"
+
+msgid "Numéro de suivi"
+msgstr "Numéro de suivi"
+
+msgid "Le colis est parti"
+msgstr "Le colis est parti"
+
+msgid "Corriger l'envoi"
+msgstr "Corriger l'envoi"
+
+msgid "Matériel à renvoyer"
+msgstr "Matériel à renvoyer"
+
+msgid "Envoi attendu le"
+msgstr "Envoi attendu le"
+
+msgid "Retour attendu le"
+msgstr "Retour attendu le"
+
+msgid "Retour du matériel"
+msgstr "Retour du matériel"
+
+msgid "Ce matériel revient avec tout le dossier de départ."
+msgstr "Ce matériel revient avec tout le dossier de départ."
+
+msgid "Ouvrir le dossier de départ"
+msgstr "Ouvrir le dossier de départ"
+
+msgid "Demandé le"
+msgstr "Demandé le"
+
+msgid "Reçu le"
+msgstr "Reçu le"
+
+msgid "Contrôlé le"
+msgstr "Contrôlé le"
+
+msgid ""
+"Choisissez comment le matériel revient. Par colis, la personne reçoit les "
+"consignes et l'adresse, indique le numéro de suivi, et la fiche se termine "
+"avec la signature du technicien après le contrôle."
+msgstr ""
+"Choisissez comment le matériel revient. Par colis, la personne reçoit les "
+"consignes et l'adresse, indique le numéro de suivi, et la fiche se termine "
+"avec la signature du technicien après le contrôle."
+
+msgid "Mode de retour"
+msgstr "Mode de retour"
+
+msgid "Date attendue"
+msgstr "Date attendue"
+
+msgid "Modifier la demande"
+msgstr "Modifier la demande"
+
+msgid "Demander le retour"
+msgstr "Demander le retour"
+
+#, php-format
+msgid "%d élément reste à contrôler sur sa fiche de restitution."
+msgid_plural "%d éléments restent à contrôler sur leur fiche de restitution."
+msgstr[0] "%d élément reste à contrôler sur sa fiche de restitution."
+msgstr[1] "%d éléments restent à contrôler sur leur fiche de restitution."
+
+msgid "Tous les éléments inventoriés sont contrôlés."
+msgstr "Tous les éléments inventoriés sont contrôlés."
+
+msgid "Matériel reçu"
+msgstr "Matériel reçu"
+
+msgid "Terminer le contrôle"
+msgstr "Terminer le contrôle"
+
+msgid "Ne plus suivre ce retour"
+msgstr "Ne plus suivre ce retour"
+
+msgid "Retour à distance"
+msgstr "Retour à distance"
+
+msgid ""
+"Suivi du matériel depuis la demande de retour jusqu'à son contrôle : en main "
+"propre, par colis ou déposé sur site. Le plugin n'appelle aucun "
+"transporteur : il affiche seulement un lien vers sa page de suivi."
+msgstr ""
+"Suivi du matériel depuis la demande de retour jusqu'à son contrôle : en main "
+"propre, par colis ou déposé sur site. Le plugin n'appelle aucun "
+"transporteur : il affiche seulement un lien vers sa page de suivi."
+
+msgid "Suivre le retour du matériel"
+msgstr "Suivre le retour du matériel"
+
+msgid ""
+"Ajoute le bloc « Retour du matériel » sur les fiches de restitution et les "
+"dossiers de départ, et la page « Retours en attente »."
+msgstr ""
+"Ajoute le bloc « Retour du matériel » sur les fiches de restitution et les "
+"dossiers de départ, et la page « Retours en attente »."
+
+msgid "Adresse de retour"
+msgstr "Adresse de retour"
+
+msgid "Consignes d'emballage"
+msgstr "Consignes d'emballage"
+
+msgid "Modèle d'adresse de suivi"
+msgstr "Modèle d'adresse de suivi"
+
+msgid ""
+"Adresse https:// de la page de suivi de votre transporteur ; le numéro du "
+"colis remplace {tracking}. Vide : le numéro est affiché sans lien."
+msgstr ""
+"Adresse https:// de la page de suivi de votre transporteur ; le numéro du "
+"colis remplace {tracking}. Vide : le numéro est affiché sans lien."
+
+msgid "Délai pour renvoyer le matériel (jours)"
+msgstr "Délai pour renvoyer le matériel (jours)"
+
+msgid "Date attendue proposée à la demande, modifiable sur chaque retour."
+msgstr "Date attendue proposée à la demande, modifiable sur chaque retour."
+
+msgid "Relances (jours après la date attendue)"
+msgstr "Relances (jours après la date attendue)"
+
+msgid ""
+"Nombres séparés par des virgules, par exemple 2,7. Colis seulement, tant "
+"qu'aucun numéro de suivi n'est indiqué. Vide : aucune relance."
+msgstr ""
+"Nombres séparés par des virgules, par exemple 2,7. Colis seulement, tant "
+"qu'aucun numéro de suivi n'est indiqué. Vide : aucune relance."
+
+msgid "Alerte au responsable du parc (jours)"
+msgstr "Alerte au responsable du parc (jours)"
+
+msgid ""
+"Colis pas encore reçu : jours après la date attendue, ou après l'envoi s'il "
+"est parti. 0 : aucune alerte."
+msgstr ""
+"Colis pas encore reçu : jours après la date attendue, ou après l'envoi s'il "
+"est parti. 0 : aucune alerte."
+
+msgid "Responsable du parc"
+msgstr "Responsable du parc"
+
+msgid ""
+"Prévenu, avec le technicien de la fiche, quand un colis n'arrive pas. Les "
+"messages se modifient dans Configuration > Notifications ; ils partent avec "
+"l'action automatique « assetsignReminders »."
+msgstr ""
+"Prévenu, avec le technicien de la fiche, quand un colis n'arrive pas. Les "
+"messages se modifient dans Configuration > Notifications ; ils partent avec "
+"l'action automatique « assetsignReminders »."
+
+msgid "Colis envoyé le"
+msgstr "Colis envoyé le"
+
+msgid "Retours en attente"
+msgstr "Retours en attente"
+
+msgid "Aucun retour en attente"
+msgstr "Aucun retour en attente"
+
+msgid ""
+"Un retour se demande depuis une fiche de restitution ou un dossier de départ."
+msgstr ""
+"Un retour se demande depuis une fiche de restitution ou un dossier de départ."
+
+#, php-format
+msgid "Depuis %d jour"
+msgid_plural "Depuis %d jours"
+msgstr[0] "Depuis %d jour"
+msgstr[1] "Depuis %d jours"
+
+msgid "Mode de retour enregistré."
+msgstr "Mode de retour enregistré."
+
+msgid "Envoi du colis enregistré."
+msgstr "Envoi du colis enregistré."
+
+msgid "Réception enregistrée. Contrôlez maintenant chaque élément."
+msgstr "Réception enregistrée. Contrôlez maintenant chaque élément."
+
+msgid "Contrôle du retour terminé"
+msgstr "Contrôle du retour terminé"
+
+msgid "Le retour n'est plus suivi."
+msgstr "Le retour n'est plus suivi."
+
+msgid ""
+"Modèle d'adresse de suivi refusé : il doit commencer par https:// et "
+"contenir {tracking} après le nom du site. Le réglage précédent est conservé."
+msgstr ""
+"Modèle d'adresse de suivi refusé : il doit commencer par https:// et "
+"contenir {tracking} après le nom du site. Le réglage précédent est conservé."
+
+msgid ""
+"Responsable du parc refusé : choisissez une personne active qui a accès à "
+"cette entité. Le réglage précédent est conservé."
+msgstr ""
+"Responsable du parc refusé : choisissez une personne active qui a accès à "
+"cette entité. Le réglage précédent est conservé."
+
+msgid ""
+"Le matériel dont le retour est demandé et pas encore contrôlé, du plus "
+"ancien au plus récent : en main propre, par colis ou déposé sur site."
+msgstr ""
+"Le matériel dont le retour est demandé et pas encore contrôlé, du plus "
+"ancien au plus récent : en main propre, par colis ou déposé sur site."
+
+msgid ""
+"Ouvrez un retour pour enregistrer sa réception, contrôler chaque élément et "
+"terminer le contrôle. Un retour se demande depuis une fiche de restitution "
+"ou un dossier de départ."
+msgstr ""
+"Ouvrez un retour pour enregistrer sa réception, contrôler chaque élément et "
+"terminer le contrôle. Un retour se demande depuis une fiche de restitution "
+"ou un dossier de départ."
+
+msgid "Retour par colis : matériel à envoyer"
+msgstr "Retour par colis : matériel à envoyer"
+
+msgid "Retour par colis : relance"
+msgstr "Retour par colis : relance"
+
+msgid "Retour par colis : matériel non reçu"
+msgstr "Retour par colis : matériel non reçu"
+
+msgid "Personne qui restitue"
+msgstr "Personne qui restitue"
+
+msgid "Responsable du parc (réglage de l'entité)"
+msgstr "Responsable du parc (réglage de l'entité)"
+
+msgid "Lien de suivi du colis"
+msgstr "Lien de suivi du colis"
+
+msgid "Page où indiquer le numéro de suivi"
+msgstr "Page où indiquer le numéro de suivi"
+
+msgid "Retour de matériel"
+msgid_plural "Retours de matériel"
+msgstr[0] "Retour de matériel"
+msgstr[1] "Retours de matériel"
+
+msgid "En main propre"
+msgstr "En main propre"
+
+msgid "Par colis"
+msgstr "Par colis"
+
+msgid "Dépôt sur site"
+msgstr "Dépôt sur site"
+
+msgid "Demandé"
+msgstr "Demandé"
+
+msgid "Expédié"
+msgstr "Expédié"
+
+msgid "Reçu"
+msgstr "Reçu"
+
+msgid "Contrôlé"
+msgstr "Contrôlé"
+
+msgid "Le retour de cette restitution ne peut pas être suivi."
+msgstr "Le retour de cette restitution ne peut pas être suivi."
+
+msgid "Choisissez un mode de retour."
+msgstr "Choisissez un mode de retour."
+
+msgid "La date attendue n'est pas valable."
+msgstr "La date attendue n'est pas valable."
+
+msgid ""
+"Le mode de retour ne peut plus être modifié : le matériel est déjà expédié "
+"ou reçu."
+msgstr ""
+"Le mode de retour ne peut plus être modifié : le matériel est déjà expédié "
+"ou reçu."
+
+msgid "Le retour n'a pas pu être enregistré."
+msgstr "Le retour n'a pas pu être enregistré."
+
+#, php-format
+msgid "Mode de retour : %s"
+msgstr "Mode de retour : %s"
+
+msgid "Cette restitution n'est pas la vôtre."
+msgstr "Cette restitution n'est pas la vôtre."
+
+msgid "L'envoi de ce retour ne peut plus être modifié."
+msgstr "L'envoi de ce retour ne peut plus être modifié."
+
+msgid "Indiquez le numéro de suivi du colis."
+msgstr "Indiquez le numéro de suivi du colis."
+
+msgid ""
+"La date d'envoi n'est pas valable : elle ne peut pas être dans le futur."
+msgstr ""
+"La date d'envoi n'est pas valable : elle ne peut pas être dans le futur."
+
+#, php-format
+msgid "Colis expédié, numéro de suivi %s"
+msgstr "Colis expédié, numéro de suivi %s"
+
+msgid "Ce retour est déjà reçu."
+msgstr "Ce retour est déjà reçu."
+
+msgid "Enregistrez d'abord la réception du matériel."
+msgstr "Enregistrez d'abord la réception du matériel."
+
+#, php-format
+msgid "Il reste %d élément à contrôler sur la fiche de restitution."
+msgid_plural "Il reste %d éléments à contrôler sur les fiches de restitution."
+msgstr[0] "Il reste %d élément à contrôler sur la fiche de restitution."
+msgstr[1] "Il reste %d éléments à contrôler sur les fiches de restitution."
+
+msgid ""
+"Le suivi ne peut plus être retiré : le matériel est déjà expédié ou reçu."
+msgstr ""
+"Le suivi ne peut plus être retiré : le matériel est déjà expédié ou reçu."
+
+msgid "Suivi du retour retiré"
+msgstr "Suivi du retour retiré"
+
+msgid "Cette restitution est annulée ou introuvable."
+msgstr "Cette restitution est annulée ou introuvable."
+
+msgid ""
+"Enregistrez d'abord la réception du colis et terminez le contrôle du retour."
+msgstr ""
+"Enregistrez d'abord la réception du colis et terminez le contrôle du retour."
+
+#: templates/loan_list.html.twig templates/loan_panel.html.twig
+#: front/loan.php:29
+msgid "Prêts de matériel"
+msgstr "Prêts de matériel"
+
+#: templates/loan_list.html.twig
+msgid "Retour aux attributions"
+msgstr "Retour aux attributions"
+
+#: templates/loan_list.html.twig
+msgid ""
+"Les réservations se font dans Outils > Réservations. Ici, préparez la fiche "
+"signée au retrait, suivez les prêts et faites la restitution au retour. Rien "
+"n'est créé ni clôturé automatiquement."
+msgstr ""
+"Les réservations se font dans Outils > Réservations. Ici, préparez la fiche "
+"signée au retrait, suivez les prêts et faites la restitution au retour. Rien "
+"n'est créé ni clôturé automatiquement."
+
+#: templates/loan_list.html.twig
+msgid ""
+"Les fiches de prêt depuis une réservation ne sont pas activées pour vos "
+"entités (configuration du plugin, onglet Attribution). Les prêts déjà en "
+"cours restent affichés."
+msgstr ""
+"Les fiches de prêt depuis une réservation ne sont pas activées pour vos "
+"entités (configuration du plugin, onglet Attribution). Les prêts déjà en "
+"cours restent affichés."
+
+#: templates/loan_list.html.twig
+msgid "Retraits à préparer"
+msgstr "Retraits à préparer"
+
+#: templates/loan_list.html.twig
+#, php-format
+msgid "Aucune réservation à remettre dans les %d prochains jours."
+msgstr "Aucune réservation à remettre dans les %d prochains jours."
+
+#: templates/loan_list.html.twig
+msgid "Retrait prévu"
+msgstr "Retrait prévu"
+
+#: templates/loan_list.html.twig
+msgid "Fin de la réservation"
+msgstr "Fin de la réservation"
+
+#: templates/loan_list.html.twig templates/loan_reservation.html.twig
+msgid "Préparer la fiche de prêt"
+msgstr "Préparer la fiche de prêt"
+
+#: templates/loan_list.html.twig
+msgid "Aucun prêt en cours."
+msgstr "Aucun prêt en cours."
+
+#: templates/loan_list.html.twig
+#, php-format
+msgid "Seuls les %d prêts dont le retour est le plus proche sont affichés."
+msgstr "Seuls les %d prêts dont le retour est le plus proche sont affichés."
+
+#: templates/_loan_differences.html.twig
+msgid ""
+"La réservation a été supprimée dans GLPI. Le prêt continue avec la date de "
+"cette fiche."
+msgstr ""
+"La réservation a été supprimée dans GLPI. Le prêt continue avec la date de "
+"cette fiche."
+
+#: templates/_loan_differences.html.twig
+#, php-format
+msgid ""
+"La réservation se termine maintenant le %s. La fiche garde sa date tant que "
+"vous ne la changez pas."
+msgstr ""
+"La réservation se termine maintenant le %s. La fiche garde sa date tant que "
+"vous ne la changez pas."
+
+#: templates/_loan_differences.html.twig
+msgid ""
+"Le bénéficiaire ou le matériel de la réservation a changé depuis. Fiche non "
+"signée : annulez-la, puis préparez-en une nouvelle. Fiche signée : faites la "
+"restitution."
+msgstr ""
+"Le bénéficiaire ou le matériel de la réservation a changé depuis. Fiche non "
+"signée : annulez-la, puis préparez-en une nouvelle. Fiche signée : faites la "
+"restitution."
+
+#: templates/_loan_differences.html.twig
+#, php-format
+msgid "Reprendre la date de la réservation (%s)"
+msgstr "Reprendre la date de la réservation (%s)"
+
+#: templates/_loan_origin.html.twig
+#, php-format
+msgid "Réservation n° %1$d : du %2$s au %3$s"
+msgstr "Réservation n° %1$d : du %2$s au %3$s"
+
+#: templates/_loan_origin.html.twig
+msgid "Ouvrir la réservation"
+msgstr "Ouvrir la réservation"
+
+#: templates/_loan_origin.html.twig
+#, php-format
+msgid "Fiche préparée depuis la réservation n° %d."
+msgstr "Fiche préparée depuis la réservation n° %d."
+
+#: templates/_loan_origin.html.twig
+msgid "Le retour est prévu : pensez à faire signer la restitution."
+msgstr "Le retour est prévu : pensez à faire signer la restitution."
+
+#: templates/config_form.html.twig
+msgid "Prêts de matériel réservé"
+msgstr "Prêts de matériel réservé"
+
+#: templates/config_form.html.twig
+msgid "Faire signer une fiche de prêt au retrait d'un matériel réservé"
+msgstr "Faire signer une fiche de prêt au retrait d'un matériel réservé"
+
+#: templates/config_form.html.twig
+msgid ""
+"Les réservations restent celles de GLPI (Outils > Réservations). Au retrait, "
+"le technicien prépare depuis la réservation, ou depuis Parc > AssetSign > "
+"Attributions, une fiche déjà remplie : bénéficiaire, matériel et date de "
+"retour prévue. Le matériel est alors affecté à la personne."
+msgstr ""
+"Les réservations restent celles de GLPI (Outils > Réservations). Au retrait, "
+"le technicien prépare depuis la réservation, ou depuis Parc > AssetSign > "
+"Attributions, une fiche déjà remplie : bénéficiaire, matériel et date de "
+"retour prévue. Le matériel est alors affecté à la personne."
+
+#: templates/config_form.html.twig
+msgid "Proposer la restitution (jours avant le retour prévu, 0 = le jour même)"
+msgstr ""
+"Proposer la restitution (jours avant le retour prévu, 0 = le jour même)"
+
+#: templates/config_form.html.twig
+msgid ""
+"Un bouton apparaît sur la fiche et dans la liste des prêts ; rien n'est créé "
+"ni clôturé sans votre clic. Pour une restitution signée, cochez aussi "
+"« Signature lors de la restitution » (onglet Restitution). Le rappel par e-"
+"mail et le ticket de retard se règlent dans l'onglet Général."
+msgstr ""
+"Un bouton apparaît sur la fiche et dans la liste des prêts ; rien n'est créé "
+"ni clôturé sans votre clic. Pour une restitution signée, cochez aussi "
+"« Signature lors de la restitution » (onglet Restitution). Le rappel par e-"
+"mail et le ticket de retard se règlent dans l'onglet Général."
+
+#: templates/loan_reservation.html.twig templates/loan_form.html.twig
+#: src/ReservedLoan.php:178
+msgid "Cette réservation a déjà une fiche de prêt."
+msgstr "Cette réservation a déjà une fiche de prêt."
+
+#: templates/loan_reservation.html.twig
+msgid "Au retrait du matériel, faites signer une fiche de prêt déjà remplie."
+msgstr "Au retrait du matériel, faites signer une fiche de prêt déjà remplie."
+
+#: templates/loan_panel.html.twig
+#, php-format
+msgid "%d retrait à préparer"
+msgid_plural "%d retraits à préparer"
+msgstr[0] "%d retrait à préparer"
+msgstr[1] "%d retraits à préparer"
+
+#: templates/loan_panel.html.twig
+#, php-format
+msgid "%d prêt en cours"
+msgid_plural "%d prêts en cours"
+msgstr[0] "%d prêt en cours"
+msgstr[1] "%d prêts en cours"
+
+#: templates/loan_panel.html.twig
+#, php-format
+msgid "%d restitution à faire"
+msgid_plural "%d restitutions à faire"
+msgstr[0] "%d restitution à faire"
+msgstr[1] "%d restitutions à faire"
+
+#: templates/loan_panel.html.twig templates/loan_form.html.twig
+msgid "Voir les prêts"
+msgstr "Voir les prêts"
+
+#: templates/_loan_return.html.twig
+#, php-format
+msgid "Restitution signée impossible : %s"
+msgstr "Restitution signée impossible : %s"
+
+#: templates/_loan_return.html.twig
+msgid ""
+"Le matériel sera retiré à cette personne dans GLPI et une fiche de "
+"restitution sera préparée pour sa signature. Continuer ?"
+msgstr ""
+"Le matériel sera retiré à cette personne dans GLPI et une fiche de "
+"restitution sera préparée pour sa signature. Continuer ?"
+
+#: templates/_loan_return.html.twig
+msgid "Préparer la restitution"
+msgstr "Préparer la restitution"
+
+#: templates/loan_form.html.twig front/loan.form.php:71
+msgid "Fiche de prêt"
+msgstr "Fiche de prêt"
+
+#: templates/loan_form.html.twig
+msgid "Réservation"
+msgstr "Réservation"
+
+#: templates/loan_form.html.twig
+#, php-format
+msgid "Du %1$s au %2$s"
+msgstr "Du %1$s au %2$s"
+
+#: templates/loan_form.html.twig
+msgid ""
+"La réservation n'a pas encore commencé : préparez la fiche au moment du "
+"retrait."
+msgstr ""
+"La réservation n'a pas encore commencé : préparez la fiche au moment du "
+"retrait."
+
+#: templates/loan_form.html.twig
+msgid ""
+"Le matériel sera affecté à cette personne dans GLPI dès la préparation de la "
+"fiche."
+msgstr ""
+"Le matériel sera affecté à cette personne dans GLPI dès la préparation de la "
+"fiche."
+
+#: templates/loan_form.html.twig
+msgid "Compléter d'abord (brouillon)"
+msgstr "Compléter d'abord (brouillon)"
+
+#: front/loan.form.php:58
+msgid "Fiche de prêt envoyée pour signature."
+msgstr "Fiche de prêt envoyée pour signature."
+
+#: front/loan.form.php:60
+msgid ""
+"Fiche de prêt préparée en brouillon : complétez-la puis envoyez-la pour "
+"signature."
+msgstr ""
+"Fiche de prêt préparée en brouillon : complétez-la puis envoyez-la pour "
+"signature."
+
+#: src/Assetsign.php:2390
+msgid ""
+"Le matériel n'a pas pu être affecté à cette personne dans GLPI : aucune "
+"fiche n'a été créée."
+msgstr ""
+"Le matériel n'a pas pu être affecté à cette personne dans GLPI : aucune "
+"fiche n'a été créée."
+
+#: src/ReservedLoan.php:125
+msgid ""
+"Les fiches de prêt depuis une réservation sont désactivées pour cette entité."
+msgstr ""
+"Les fiches de prêt depuis une réservation sont désactivées pour cette entité."
+
+#: src/ReservedLoan.php:131
+msgid "Cette réservation est terminée."
+msgstr "Cette réservation est terminée."
+
+#: src/ReservedLoan.php:141
+#, php-format
+msgid ""
+"Ce matériel est encore affecté à %s dans GLPI : faites d'abord sa "
+"restitution."
+msgstr ""
+"Ce matériel est encore affecté à %s dans GLPI : faites d'abord sa "
+"restitution."
+
+#: src/ReservedLoan.php:148
+#, php-format
+msgid ""
+"Ce matériel est déjà en prêt (fiche n° %s) : prolongez ce prêt ou faites la "
+"restitution."
+msgstr ""
+"Ce matériel est déjà en prêt (fiche n° %s) : prolongez ce prêt ou faites la "
+"restitution."
+
+#: src/ReservedLoan.php:169
+msgid "La fiche de cette réservation est déjà en cours de préparation."
+msgstr "La fiche de cette réservation est déjà en cours de préparation."
+
+#: src/ReservedLoan.php:175
+msgid "Réservation introuvable."
+msgstr "Réservation introuvable."
+
+#: src/ReservedLoan.php:261
+msgid "La date de la réservation ne peut pas être reprise sur cette fiche."
+msgstr "La date de la réservation ne peut pas être reprise sur cette fiche."
+
+#, php-format
+msgid "Réponse de %1$s le %2$s"
+msgstr "Réponse de %1$s le %2$s"
+
+msgid ""
+"Le technicien propose la sortie depuis le matériel, avec son motif. GLPI "
+"crée un ticket et demande sa validation à l'approbateur. La fiche de sortie "
+"ne peut être créée qu'après son accord. La personne qui demande ne peut pas "
+"approuver sa propre demande."
+msgstr ""
+"Le technicien propose la sortie depuis le matériel, avec son motif. GLPI "
+"crée un ticket et demande sa validation à l'approbateur. La fiche de sortie "
+"ne peut être créée qu'après son accord. La personne qui demande ne peut pas "
+"approuver sa propre demande."
+
+msgid "Sorties à faire approuver"
+msgstr "Sorties à faire approuver"
+
+msgid ""
+"Aucune case cochée : les fiches se créent sans approbation. Pour la réforme, "
+"il n'y a pas de fiche : la date de réforme de l'onglet Gestion n'est posée "
+"qu'après l'accord."
+msgstr ""
+"Aucune case cochée : les fiches se créent sans approbation. Pour la réforme, "
+"il n'y a pas de fiche : la date de réforme de l'onglet Gestion n'est posée "
+"qu'après l'accord."
+
+msgid "Personne qui approuve"
+msgstr "Personne qui approuve"
+
+msgid "Ou groupe qui approuve"
+msgstr "Ou groupe qui approuve"
+
+msgid ""
+"Le groupe n'est utilisé que si aucune personne n'est choisie ; la réponse "
+"d'un seul de ses membres suffit. L'approbateur a besoin du droit de valider "
+"les demandes dans son profil GLPI. Les messages sont ceux de la validation "
+"des tickets (Configuration > Notifications)."
+msgstr ""
+"Le groupe n'est utilisé que si aucune personne n'est choisie ; la réponse "
+"d'un seul de ses membres suffit. L'approbateur a besoin du droit de valider "
+"les demandes dans son profil GLPI. Les messages sont ceux de la validation "
+"des tickets (Configuration > Notifications)."
+
+msgid "Approbation"
+msgstr "Approbation"
+
+msgid "Toutes"
+msgstr "Toutes"
+
+msgid "Aucune demande de sortie"
+msgstr "Aucune demande de sortie"
+
+msgid "Aucune demande de sortie en cours"
+msgstr "Aucune demande de sortie en cours"
+
+msgid "Une sortie se propose depuis l'onglet Attributions du matériel."
+msgstr "Une sortie se propose depuis l'onglet Attributions du matériel."
+
+msgid "Demande"
+msgstr "Demande"
+
+#, php-format
+msgid "Par %1$s le %2$s"
+msgstr "Par %1$s le %2$s"
+
+msgid "Répondre dans le ticket"
+msgstr "Répondre dans le ticket"
+
+msgid "Fiche de sortie"
+msgstr "Fiche de sortie"
+
+msgid "Enregistrer la date de réforme"
+msgstr "Enregistrer la date de réforme"
+
+msgid "Sortie du parc à faire approuver"
+msgstr "Sortie du parc à faire approuver"
+
+msgid ""
+"Cette entité fait approuver la sortie d'un matériel avant de créer sa fiche."
+msgstr ""
+"Cette entité fait approuver la sortie d'un matériel avant de créer sa fiche."
+
+#, php-format
+msgid "La demande sera envoyée à : %s."
+msgstr "La demande sera envoyée à : %s."
+
+msgid "Sortie proposée"
+msgstr "Sortie proposée"
+
+msgid "Choisir"
+msgstr "Choisir"
+
+msgid "Exemple : écran cassé, réparation plus chère que le remplacement"
+msgstr "Exemple : écran cassé, réparation plus chère que le remplacement"
+
+msgid "Proposer la sortie"
+msgstr "Proposer la sortie"
+
+msgid "Ouvrir l'onglet Attributions du matériel"
+msgstr "Ouvrir l'onglet Attributions du matériel"
+
+msgid ""
+"Sortie proposée. La fiche pourra être créée après l'accord de l'approbateur."
+msgstr ""
+"Sortie proposée. La fiche pourra être créée après l'accord de l'approbateur."
+
+msgid "Demande de sortie annulée."
+msgstr "Demande de sortie annulée."
+
+msgid "Réforme enregistrée."
+msgstr "Réforme enregistrée."
+
+msgid "Demande de sortie"
+msgid_plural "Demandes de sortie"
+msgstr[0] "Demande de sortie"
+msgstr[1] "Demandes de sortie"
+
+msgid "En attente d'approbation"
+msgstr "En attente d'approbation"
+
+msgid "Approuvée, sortie à faire"
+msgstr "Approuvée, sortie à faire"
+
+msgid "Refusée"
+msgstr "Refusée"
+
+msgid "Sortie enregistrée"
+msgstr "Sortie enregistrée"
+
+msgid ""
+"Approbateur refusé : cette personne n'a pas le droit d'approuver une demande "
+"dans cette entité (droit « Validation » des tickets de son profil). Le "
+"réglage précédent est conservé."
+msgstr ""
+"Approbateur refusé : cette personne n'a pas le droit d'approuver une demande "
+"dans cette entité (droit « Validation » des tickets de son profil). Le "
+"réglage précédent est conservé."
+
+msgid ""
+"Groupe d'approbateurs refusé : aucun de ses membres n'a le droit d'approuver "
+"une demande dans cette entité. Le réglage précédent est conservé."
+msgstr ""
+"Groupe d'approbateurs refusé : aucun de ses membres n'a le droit d'approuver "
+"une demande dans cette entité. Le réglage précédent est conservé."
+
+msgid ""
+"Approbation des sorties non enregistrée : choisissez d'abord la personne ou "
+"le groupe qui approuve. Le réglage précédent est conservé."
+msgstr ""
+"Approbation des sorties non enregistrée : choisissez d'abord la personne ou "
+"le groupe qui approuve. Le réglage précédent est conservé."
+
+msgid "Cette sortie attend encore son approbation : rien n'a été créé."
+msgstr "Cette sortie attend encore son approbation : rien n'a été créé."
+
+msgid ""
+"Cette sortie doit d'abord être approuvée : proposez-la depuis l'onglet "
+"Attributions du matériel."
+msgstr ""
+"Cette sortie doit d'abord être approuvée : proposez-la depuis l'onglet "
+"Attributions du matériel."
+
+#, php-format
+msgid "Sortie approuvée enregistrée : %s"
+msgstr "Sortie approuvée enregistrée : %s"
+
+msgid "Cette sortie ne peut pas être proposée pour ce matériel."
+msgstr "Cette sortie ne peut pas être proposée pour ce matériel."
+
+msgid ""
+"Indiquez le motif de la sortie : l'approbateur en a besoin pour décider."
+msgstr ""
+"Indiquez le motif de la sortie : l'approbateur en a besoin pour décider."
+
+msgid "Une demande de sortie est déjà en cours pour ce matériel."
+msgstr "Une demande de sortie est déjà en cours pour ce matériel."
+
+#, php-format
+msgid "Sortie du parc à approuver : %1$s (%2$s)"
+msgstr "Sortie du parc à approuver : %1$s (%2$s)"
+
+msgid ""
+"Le ticket de la demande n'a pas pu être créé : un champ obligatoire du "
+"gabarit de ticket n'est sans doute pas renseigné."
+msgstr ""
+"Le ticket de la demande n'a pas pu être créé : un champ obligatoire du "
+"gabarit de ticket n'est sans doute pas renseigné."
+
+msgid "La demande de sortie n'a pas pu être enregistrée."
+msgstr "La demande de sortie n'a pas pu être enregistrée."
+
+#, php-format
+msgid "Sortie proposée (%1$s), approbation demandée à %2$s, ticket n° %3$d"
+msgstr "Sortie proposée (%1$s), approbation demandée à %2$s, ticket n° %3$d"
+
+msgid ""
+"Votre profil GLPI ne permet pas de créer un ticket et de demander son "
+"approbation."
+msgstr ""
+"Votre profil GLPI ne permet pas de créer un ticket et de demander son "
+"approbation."
+
+msgid ""
+"Aucun approbateur valable pour cette entité : demandez à un administrateur "
+"de vérifier l'onglet Approbation de la configuration du plugin."
+msgstr ""
+"Aucun approbateur valable pour cette entité : demandez à un administrateur "
+"de vérifier l'onglet Approbation de la configuration du plugin."
+
+msgid ""
+"Vous êtes l'approbateur de cette entité : une autre personne doit proposer "
+"cette sortie."
+msgstr ""
+"Vous êtes l'approbateur de cette entité : une autre personne doit proposer "
+"cette sortie."
+
+#, php-format
+msgid "Sortie proposée : %s"
+msgstr "Sortie proposée : %s"
+
+#, php-format
+msgid "Matériel : %1$s « %2$s »"
+msgstr "Matériel : %1$s « %2$s »"
+
+#, php-format
+msgid "Modèle : %s"
+msgstr "Modèle : %s"
+
+#, php-format
+msgid "Utilisateur actuel : %s"
+msgstr "Utilisateur actuel : %s"
+
+msgid "Motif :"
+msgstr "Motif :"
+
+msgid "Cette demande ne peut plus être annulée."
+msgstr "Cette demande ne peut plus être annulée."
+
+#, php-format
+msgid "Demande de sortie annulée : %s"
+msgstr "Demande de sortie annulée : %s"
+
+msgid "Cette réforme n'est pas approuvée ou est déjà enregistrée."
+msgstr "Cette réforme n'est pas approuvée ou est déjà enregistrée."
+
+msgid ""
+"Votre profil GLPI ne permet pas de modifier les informations de gestion de "
+"ce matériel."
+msgstr ""
+"Votre profil GLPI ne permet pas de modifier les informations de gestion de "
+"ce matériel."
+
+msgid ""
+"Vous avez proposé cette sortie du parc : une autre personne doit l'approuver "
+"ou la refuser."
+msgstr ""
+"Vous avez proposé cette sortie du parc : une autre personne doit l'approuver "
+"ou la refuser."
+
+#, php-format
+msgid "Sortie approuvée (%1$s) par %2$s"
+msgstr "Sortie approuvée (%1$s) par %2$s"
+
+#, php-format
+msgid "Sortie refusée (%1$s) par %2$s : %3$s"
+msgstr "Sortie refusée (%1$s) par %2$s : %3$s"
+
+#, php-format
+msgid "Sortie de nouveau en attente d'approbation : %s"
+msgstr "Sortie de nouveau en attente d'approbation : %s"
+
+msgid ""
+"Les sorties du parc proposées (don, vente, destruction, réforme) : qui les a "
+"demandées, qui les a approuvées ou refusées, quand et pourquoi."
+msgstr ""
+"Les sorties du parc proposées (don, vente, destruction, réforme) : qui les a "
+"demandées, qui les a approuvées ou refusées, quand et pourquoi."
+
+msgid ""
+"L'approbateur répond dans le ticket de la demande. Après son accord, ouvrez "
+"le matériel et créez la fiche de sortie. Une sortie se propose depuis "
+"l'onglet Attributions du matériel."
+msgstr ""
+"L'approbateur répond dans le ticket de la demande. Après son accord, ouvrez "
+"le matériel et créez la fiche de sortie. Une sortie se propose depuis "
+"l'onglet Attributions du matériel."
+
+#: src/SetupWizard.php:121 templates/_template_link.html.twig
+msgid "Configuration > Intitulés"
+msgstr "Configuration > Intitulés"
+
+#: src/Template.php:273
+#, php-format
+msgid "Le gabarit « %1$s » est le seul gabarit par défaut du type « %2$s » à l'entité racine : il ne peut pas être supprimé, désactivé, déplacé ni perdre son statut par défaut. Choisissez d'abord un autre gabarit par défaut pour ce type."
+msgstr "Le gabarit « %1$s » est le seul gabarit par défaut du type « %2$s » à l'entité racine : il ne peut pas être supprimé, désactivé, déplacé ni perdre son statut par défaut. Choisissez d'abord un autre gabarit par défaut pour ce type."
+
+#: src/Template.php:303
+#, php-format
+msgid "Le gabarit « %s » n'est plus le gabarit par défaut de ce type."
+msgstr "Le gabarit « %s » n'est plus le gabarit par défaut de ce type."
+
+#: templates/_template_link.html.twig
+msgid "Aucun gabarit par défaut : la fiche n'a pas de texte."
+msgstr "Aucun gabarit par défaut : la fiche n'a pas de texte."
+
+#: templates/_template_link.html.twig
+msgid "Gérer les gabarits de ce type"
+msgstr "Gérer les gabarits de ce type"
+
+#: templates/_template_link.html.twig
+#, php-format
+msgid "Texte de la fiche (conditions générales, charte) : gabarit « %s »."
+msgstr "Texte de la fiche (conditions générales, charte) : gabarit « %s »."
+
+#: templates/config_form.html.twig
+msgid "Gérer les chartes"
+msgstr "Gérer les chartes"
+
+#: templates/template_form.html.twig
+msgid "Copie d'un gabarit existant : modifiez-la, puis cliquez sur « Créer ». Le gabarit d'origine ne change pas."
+msgstr "Copie d'un gabarit existant : modifiez-la, puis cliquez sur « Créer ». Le gabarit d'origine ne change pas."
+
+#: templates/template_form.html.twig
+msgid "Dupliquer"
+msgstr "Dupliquer"
+
+#: templates/template_form.html.twig
+msgid "Il remplace le gabarit par défaut actuel de ce type dans la même entité."
+msgstr "Il remplace le gabarit par défaut actuel de ce type dans la même entité."
+
+#: templates/template_form.html.twig
+msgid "Lecture seule : votre profil ou votre entité ne permet pas de modifier ce gabarit."
+msgstr "Lecture seule : votre profil ou votre entité ne permet pas de modifier ce gabarit."
+
+#: templates/template_form.html.twig
+msgid "Seul gabarit par défaut de ce type à l'entité racine : il ne peut être ni supprimé, ni désactivé. Pour le remplacer, cochez cette case sur un autre gabarit du même type."
+msgstr "Seul gabarit par défaut de ce type à l'entité racine : il ne peut être ni supprimé, ni désactivé. Pour le remplacer, cochez cette case sur un autre gabarit du même type."
+
+#: templates/template_form.html.twig
+msgid "Une entité sans gabarit par défaut utilise celui de l'entité parente la plus proche qui a coché « Sous-entités », puis celui de l'entité racine, qui sert toujours à toutes les entités."
+msgstr "Une entité sans gabarit par défaut utilise celui de l'entité parente la plus proche qui a coché « Sous-entités », puis celui de l'entité racine, qui sert toujours à toutes les entités."
+
 #~ msgid "Configuration assetsign & signature"
 #~ msgstr "Configuration assetsign & signature"
 
 #~ msgid "+ Nouveau gabarit"
 #~ msgstr "+ Nouveau gabarit"
-
-#~ msgid "Gérer les gabarits de ce type"
-#~ msgstr "Gérer les gabarits de ce type"
 
 #~ msgid "Accessoires d'attribution"
 #~ msgstr "Accessoires d'attribution"
@@ -12422,3 +13371,186 @@ msgstr ""
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Points de contrôle de maintenance"
+
+msgid "Personne dans le périmètre"
+msgstr "Personne dans le périmètre"
+
+#, php-format
+msgid "%1$d sur %2$d en règle"
+msgstr "%1$d sur %2$d en règle"
+
+msgid "Conformité globale"
+msgstr "Conformité globale"
+
+msgid "Voir les personnes"
+msgstr "Voir les personnes"
+
+msgid "Dans les entités que vous voyez"
+msgstr "Dans les entités que vous voyez"
+
+#, php-format
+msgid "Nouvelle campagne : %1$s, révision %2$s"
+msgstr "Nouvelle campagne : %1$s, révision %2$s"
+
+msgid "Rien n'est encore envoyé. En lançant la campagne, chaque personne ci-dessous reçoit une demande de signature."
+msgstr "Rien n'est encore envoyé. En lançant la campagne, chaque personne ci-dessous reçoit une demande de signature."
+
+msgid "GRC Manager affiche le taux de la dernière campagne de l'entité : après le lancement, ce sera celui de cette campagne, et non la conformité globale."
+msgstr "GRC Manager affiche le taux de la dernière campagne de l'entité : après le lancement, ce sera celui de cette campagne, et non la conformité globale."
+
+#, php-format
+msgid "Personnes invitées : %d"
+msgstr "Personnes invitées : %d"
+
+msgid "Qui a signé la version en vigueur de cette charte, parmi toutes les personnes qui doivent la signer, quelle que soit la campagne."
+msgstr "Qui a signé la version en vigueur de cette charte, parmi toutes les personnes qui doivent la signer, quelle que soit la campagne."
+
+msgid "Cliquez sur un état pour filtrer la liste, cochez les personnes à qui demander une signature, puis préparez la campagne. Rien n'est envoyé avant que vous la lanciez."
+msgstr "Cliquez sur un état pour filtrer la liste, cochez les personnes à qui demander une signature, puis préparez la campagne. Rien n'est envoyé avant que vous la lanciez."
+
+#, php-format
+msgid "Conformité globale : %1$s, révision %2$s"
+msgstr "Conformité globale : %1$s, révision %2$s"
+
+msgid "Fiche de la charte"
+msgstr "Fiche de la charte"
+
+msgid "Les personnes qui doivent signer ne sont pas définies"
+msgstr "Les personnes qui doivent signer ne sont pas définies"
+
+msgid "Choisissez-les dans la fiche de la charte : tous les utilisateurs actifs, des groupes ou des profils."
+msgstr "Choisissez-les dans la fiche de la charte : tous les utilisateurs actifs, des groupes ou des profils."
+
+msgid "Personnes qui doivent signer"
+msgstr "Personnes qui doivent signer"
+
+#, php-format
+msgid "Ces chiffres portent seulement sur les entités que vous voyez : %1$d sur les %2$d de la charte."
+msgstr "Ces chiffres portent seulement sur les entités que vous voyez : %1$d sur les %2$d de la charte."
+
+msgid "Ces chiffres portent sur les entités que vous voyez, soit toutes celles de la charte."
+msgstr "Ces chiffres portent sur les entités que vous voyez, soit toutes celles de la charte."
+
+msgid "Une personne ignorée dans une campagne de cette version est comptée à part, hors du taux, comme dans la campagne."
+msgstr "Une personne ignorée dans une campagne de cette version est comptée à part, hors du taux, comme dans la campagne."
+
+msgid "Une fiche de remise signée compte aussi, si la charte qu'elle porte est celle en vigueur."
+msgstr "Une fiche de remise signée compte aussi, si la charte qu'elle porte est celle en vigueur."
+
+msgid "Tous les états"
+msgstr "Tous les états"
+
+msgid "Groupe (sous-groupes compris)"
+msgstr "Groupe (sous-groupes compris)"
+
+msgid "Aucune personne ne correspond"
+msgstr "Aucune personne ne correspond"
+
+msgid "Préparer une campagne avec les personnes cochées"
+msgstr "Préparer une campagne avec les personnes cochées"
+
+#, php-format
+msgid "Avec toutes les personnes non conformes de la liste, sans demande en cours (%d)"
+msgstr "Avec toutes les personnes non conformes de la liste, sans demande en cours (%d)"
+
+msgid "Rien n'est envoyé à cette étape."
+msgstr "Rien n'est envoyé à cette étape."
+
+msgid "Cocher les personnes non conformes de la page"
+msgstr "Cocher les personnes non conformes de la page"
+
+msgid "Campagne ou fiche"
+msgstr "Campagne ou fiche"
+
+#, php-format
+msgid "Choisir %s"
+msgstr "Choisir %s"
+
+#, php-format
+msgid "Fiche de remise %s"
+msgstr "Fiche de remise %s"
+
+msgid "Dans une autre entité"
+msgstr "Dans une autre entité"
+
+msgid "Périmètre"
+msgstr "Périmètre"
+
+msgid "Groupes"
+msgstr "Groupes"
+
+msgid "Compter aussi les membres des sous-groupes"
+msgstr "Compter aussi les membres des sous-groupes"
+
+msgid "Profils"
+msgstr "Profils"
+
+msgid "Sert à suivre la conformité globale : combien de ces personnes ont signé la version en vigueur, toutes campagnes confondues. Rien n'est envoyé et les campagnes ne changent pas. Seuls comptent les comptes actifs habilités dans l'entité de la charte (et ses sous-entités si elle les concerne)."
+msgstr "Sert à suivre la conformité globale : combien de ces personnes ont signé la version en vigueur, toutes campagnes confondues. Rien n'est envoyé et les campagnes ne changent pas. Seuls comptent les comptes actifs habilités dans l'entité de la charte (et ses sous-entités si elle les concerne)."
+
+msgid "Périmètre non défini"
+msgstr "Périmètre non défini"
+
+msgid "Cochez au moins une personne qui n'est pas en règle."
+msgstr "Cochez au moins une personne qui n'est pas en règle."
+
+msgid "Personnes"
+msgstr "Personnes"
+
+msgid "Choisies dans la conformité de la charte"
+msgstr "Choisies dans la conformité de la charte"
+
+msgid "Aucune personne à inviter : celles que vous avez choisies sont en règle, ont déjà une demande en cours ou ne sont plus dans le périmètre."
+msgstr "Aucune personne à inviter : celles que vous avez choisies sont en règle, ont déjà une demande en cours ou ne sont plus dans le périmètre."
+
+msgid "Choisissez au moins un groupe ou un profil parmi les personnes qui doivent signer."
+msgstr "Choisissez au moins un groupe ou un profil parmi les personnes qui doivent signer."
+
+msgid "En règle"
+msgstr "En règle"
+
+msgid "Jamais signée"
+msgstr "Jamais signée"
+
+msgid "Ancienne version signée"
+msgstr "Ancienne version signée"
+
+msgid "Demande en cours"
+msgstr "Demande en cours"
+
+msgid "Cette charte est inactive : activez-la pour la faire signer."
+msgstr "Cette charte est inactive : activez-la pour la faire signer."
+
+msgid "Choisissez l'entité de la charte ou une de ses sous-entités dans le sélecteur d'entité de GLPI pour préparer une campagne."
+msgstr "Choisissez l'entité de la charte ou une de ses sous-entités dans le sélecteur d'entité de GLPI pour préparer une campagne."
+
+msgid "Cette charte n'a pas de contenu : complétez-la pour la faire signer."
+msgstr "Cette charte n'a pas de contenu : complétez-la pour la faire signer."
+
+msgid "Non défini (pas de suivi global)"
+msgstr "Non défini (pas de suivi global)"
+
+msgid "Tous les utilisateurs actifs"
+msgstr "Tous les utilisateurs actifs"
+
+msgid "Les membres d'un ou plusieurs groupes"
+msgstr "Les membres d'un ou plusieurs groupes"
+
+msgid "Les personnes qui ont un ou plusieurs profils"
+msgstr "Les personnes qui ont un ou plusieurs profils"
+
+#, php-format
+msgid "Groupe supprimé ou d'une autre entité (n° %d)"
+msgstr "Groupe supprimé ou d'une autre entité (n° %d)"
+
+#, php-format
+msgid "Profils : %s"
+msgstr "Profils : %s"
+
+#, php-format
+msgid "Groupes : %s (sous-groupes compris)"
+msgstr "Groupes : %s (sous-groupes compris)"
+
+#, php-format
+msgid "Groupes : %s (sans les sous-groupes)"
+msgstr "Groupes : %s (sans les sous-groupes)"

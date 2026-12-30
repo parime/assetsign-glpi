@@ -412,6 +412,8 @@ class Assetsign extends Compat\Base\AssetsignBase
           $DB->update(self::getTable(), ['reference' => (string) $this->getID()], ['id' => $this->getID()]);
           $this->fields['reference'] = (string) $this->getID();
       }
+      // Issue #372 : fiche de sortie approuvee : la demande est suivie d'effet.
+       DisposalRequest::attachSheet($this);
    }
 
     /**
@@ -508,6 +510,11 @@ class Assetsign extends Compat\Base\AssetsignBase
    public function prepareInputForAdd($input) {
        // Textes figés : écrits seulement par SpecificTerms et GeneralTerms.
        unset($input[GeneralTerms::COLUMN], $input[SpecificTerms::MAP_COLUMN]);
+       // Issue #372 : sortie du parc sans l'accord exige par l'entite : aucune fiche, d'ou qu'elle vienne.
+       $input = DisposalRequest::checkSheetInput($input);
+      if ($input === false) {
+          return false;
+      }
        $input = parent::prepareInputForAdd($input);
        return is_array($input) ? HandoverParties::completeInput($input) : $input;
    }
@@ -517,6 +524,11 @@ class Assetsign extends Compat\Base\AssetsignBase
      * meme pour le préparateur et l'affectation précédente (issue #572).
      */
    public function prepareInputForUpdate($input) {
+       // Issue #372 : changer le type ou le materiel d'une fiche n'evite pas l'approbation.
+       $target = array_diff_assoc(array_intersect_key($input, ['type' => 1, 'itemtype' => 1, 'items_id' => 1]), $this->fields);
+      if ($target !== [] && DisposalRequest::checkSheetInput($target + $this->fields) === false) {
+          $input = array_diff_key($input, $target);
+      }
        unset($input['reference'], $input['users_id_prepared'], $input['users_id_previous'], $input['previous_groups'], $input['parties_recorded']);
        unset($input[GeneralTerms::COLUMN], $input[SpecificTerms::MAP_COLUMN]);
        return parent::prepareInputForUpdate($input);
@@ -651,6 +663,8 @@ class Assetsign extends Compat\Base\AssetsignBase
                && \Session::haveRight(self::$rightname, UPDATE),
            'loan_returned'        => !$this->isNewID($ID) && !empty($this->fields['loan_until']) && Loan::isReturned($this->fields),
            'today'                => date('Y-m-d'),
+           // Issue #373 : réservation d'origine du prêt et restitution proposée.
+           'reserved_loan'        => $this->isNewID($ID) ? null : ReservedLoan::getSheetData($this),
            // Issue #166 : objets du parc remis avec le materiel, et peripheriques connectes pas encore
            // ajoutes (proposes tant que la fiche est modifiable).
            'inventoried_items'    => $this->isNewID($ID) ? [] : $this->getInventoriedItems(),
@@ -661,6 +675,10 @@ class Assetsign extends Compat\Base\AssetsignBase
            // Issue #178 : controle du retour (feuilles de restitution).
            'is_return'            => (int) ($this->fields['type'] ?? -1) === self::TYPE_RETURN,
            'return_states'        => AssetsignItem::getReturnStates(),
+           // Issue #323 : retour a distance ; controle encore possible a la reception d'un colis.
+           'return_shipment'      => $this->isNewID($ID) || (int) $this->fields['type'] !== self::TYPE_RETURN ? null : ReturnShipment::getDisplayData($this),
+           'can_check_return'     => !$this->isNewID($ID) && $this->can($ID, UPDATE)
+               && ($this->isStillEditable() || ReturnShipment::allowsLateCheck($this)),
            // Issue #180 : materiel disponible propose en premier.
            'available_items'      => $this->isNewID($ID) || !$this->isStillEditable() ? [] : AssetsignItem::getAvailableItems($this),
            // Issue #163 : brouillon modifiable avant l'envoi (beneficiaire, modele, apercu).
@@ -999,6 +1017,8 @@ class Assetsign extends Compat\Base\AssetsignBase
            'type_icons'    => self::getTypeIcons(),
            // Issue #322 : attestation d'effacement exigee pour une sortie et absente.
            'wipe_notice'   => self::wipeNoticeFor($item, array_keys($manualTypes)),
+           // Issue #372 : sorties du parc a faire approuver et leurs demandes.
+           'disposal'      => DisposalRequest::getTabData($item),
        ]);
    }
 
@@ -1055,17 +1075,27 @@ class Assetsign extends Compat\Base\AssetsignBase
      * Types de fiche a declenchement manuel (don, vente, destruction) proposes pour ce materiel,
      * chacun derriere son propre reglage d'entite. Cf. Assetsign::createManual().
      *
+     * @param bool $includeBlocked avec les sorties qui attendent encore une approbation (issue #372)
      * @return array<int, string> type => libelle
      */
-   public static function manualTypesFor(CommonDBTM $item): array {
+   public static function manualTypesFor(CommonDBTM $item, bool $includeBlocked = false): array {
        $config = Config::getForEntity((int) $item->fields['entities_id']);
+       $blocked = $includeBlocked ? [] : self::exitTypesToApprove($item);
        $manualTypes = [];
       foreach (['enable_don' => self::TYPE_DON, 'enable_vente' => self::TYPE_VENTE, 'enable_destruction' => self::TYPE_DESTRUCTION] as $field => $type) {
-         if (!empty($config->fields[$field])) {
+         if (!empty($config->fields[$field]) && !in_array($type, $blocked, true)) {
              $manualTypes[$type] = Workflow\WorkflowTypeRegistry::get($type)->getLabel();
          }
       }
        return $manualTypes;
+   }
+
+    /** @return list<int> issue #372 : types de fiche que l'entite fait approuver et qui ne le sont pas encore */
+   private static function exitTypesToApprove(CommonDBTM $item): array {
+       return array_values(array_filter(
+           self::MANUALLY_CREATABLE_TYPES,
+           static fn (int $type): bool => DisposalRequest::blocks($item, $type)
+       ));
    }
 
     /**
@@ -1424,7 +1454,8 @@ class Assetsign extends Compat\Base\AssetsignBase
        $config = Config::getForEntity((int) $item->fields['entities_id']);
        $hasUser = (int) ($item->fields['users_id'] ?? 0) > 0;
        $canUpdateItem = $item->can($item->getID(), UPDATE);
-       $manualTypes = self::manualTypesFor($item);
+       $manualTypes = self::manualTypesFor($item, true);
+       $toApprove = self::exitTypesToApprove($item);
        $noRight = __('Vous n\'avez pas le droit de modifier ce matériel.', 'assetsign');
        $disabled = __('Désactivé dans la configuration de l\'entité.', 'assetsign');
        $icons = self::getTypeIcons();
@@ -1465,7 +1496,11 @@ class Assetsign extends Compat\Base\AssetsignBase
           self::TYPE_DESTRUCTION => __('Faire détruire le matériel par un prestataire.', 'assetsign'),
        ] as $type => $help) {
           $cards[] = ['action' => 'manual', 'type' => $type, 'help' => $help,
-              'reason' => array_key_exists($type, $manualTypes) ? '' : $disabled];
+              'reason' => match (true) {
+                  !array_key_exists($type, $manualTypes) => $disabled,
+                  in_array($type, $toApprove, true)      => DisposalRequest::blockedMessage($item),
+                  default                                => '',
+              }];
        }
        foreach ($cards as &$card) {
           if (isset($card['label'])) {
@@ -1833,7 +1868,8 @@ class Assetsign extends Compat\Base\AssetsignBase
        // donc pas un meme changement d'Etat de declencher AUSSI un don/une vente
        // si l'administrateur a configure le meme Etat pour les deux (cas legitime,
        // ex: "Mis au rebut" a la fois vendeur de pieces detachees et reforme).
-      if (in_array($newState, $config->getReformeStates(), true)) {
+      // Issue #372 : si l'entite fait approuver la reforme, la date n'est posee qu'apres l'accord.
+      if (in_array($newState, $config->getReformeStates(), true) && DisposalRequest::allowsReform($item)) {
           self::writeDecommissionDateIfMissing($item);
       }
 
@@ -1876,6 +1912,10 @@ class Assetsign extends Compat\Base\AssetsignBase
           $isDon = in_array($newState, $config->getDonationStates(), true);
           $isVente = !$isDon && in_array($newState, $config->getVenteStates(), true);
            $targetType = $isDon ? self::TYPE_DON : ($isVente ? self::TYPE_VENTE : self::TYPE_DESTRUCTION);
+         if (DisposalRequest::blocks($item, $targetType)) {
+              DisposalRequest::warnBlocked($item); // issue #372
+              return;
+         }
            $targetLabel = $isDon ? __('don', 'assetsign') : ($isVente ? __('vente', 'assetsign') : __('destruction', 'assetsign'));
            $link = $item::getFormURLWithID($item->getID())
                . '&forcetab=' . urlencode(self::class . '$1')
@@ -1966,8 +2006,9 @@ class Assetsign extends Compat\Base\AssetsignBase
      * de re-declencher item_update -> handleStateBasedTrigger() sur CE MEME
      * materiel (contrairement a syncItemStateAfterManualCreation(), qui ecrit
      * sur le materiel lui-meme et doit donc court-circuiter ses propres hooks).
+     * Publique depuis l'issue #372 (DisposalRequest::recordReform()).
      */
-   private static function writeDecommissionDateIfMissing(CommonDBTM $item): void {
+   public static function writeDecommissionDateIfMissing(CommonDBTM $item): void {
       if (!\Infocom::canApplyOn($item->getType())) {
           return;
       }
@@ -2004,6 +2045,7 @@ class Assetsign extends Compat\Base\AssetsignBase
            'itemtype' => $item->getType(),
            'items_id' => $item->getID(),
        ]);
+       DisposalRequest::closeForPurgedItem($item); // issue #372
    }
 
    private static function createAssetsign(CommonDBTM $item, int $type, int $users_id): void {
@@ -2012,6 +2054,11 @@ class Assetsign extends Compat\Base\AssetsignBase
       // dossier de depart (cancelPendingAssetsignsFor() ci-dessous) ni envoyer une
       // restitution individuelle en plus : le dossier couvre deja ce materiel.
       if ($type === self::TYPE_RETURN && self::isInOpenDeparture($item)) {
+          return;
+      }
+      // Issue #372 : sortie a faire approuver : aucune fiche, et rien n'est annule plus bas.
+      if (DisposalRequest::blocks($item, $type)) {
+          DisposalRequest::warnBlocked($item);
           return;
       }
 
@@ -2383,6 +2430,45 @@ class Assetsign extends Compat\Base\AssetsignBase
    }
 
     /**
+     * Issue #373 : fiche de pret d'un materiel reserve dans GLPI, en brouillon, avec sa date de
+     * retour prevue. Appelee par ReservedLoan::prepare(), qui controle les droits. Le materiel est
+     * affecte a l'emprunteur (sinon Loan le verrait comme rendu), sans que cette affectation cree
+     * une seconde fiche.
+     *
+     * @throws \RuntimeException si l'affectation ou la fiche echoue
+     */
+   public static function createForReservation(CommonDBTM $item, int $users_id, string $loanUntil): self {
+       $assign = $item->isField('users_id') && (int) $item->fields['users_id'] !== $users_id;
+      if ($assign && !$item->update(['id' => $item->getID(), 'users_id' => $users_id, '_assetsign_handed_item' => true])) {
+          throw new \RuntimeException(__('Le matériel n\'a pas pu être affecté à cette personne dans GLPI : aucune fiche n\'a été créée.', 'assetsign'));
+      }
+       self::cancelPendingAssetsignsFor($item);
+
+       $template = Template::getDefaultFor(self::TYPE_HANDOVER, (int) $item->fields['entities_id']);
+       $sheet = new self();
+       $id = $sheet->add([
+           'entities_id'                   => $item->fields['entities_id'],
+           'itemtype'                      => $item->getType(),
+           'items_id'                      => $item->getID(),
+           'users_id'                      => $users_id,
+           'users_id_tech'                 => self::resolveTechnicianId($item),
+           'plugin_assetsign_templates_id' => $template ? $template->getID() : 0,
+           'type'                          => self::TYPE_HANDOVER,
+           'status'                        => self::STATUS_DRAFT,
+           'loan_until'                    => $loanUntil,
+       ] + ($assign ? ['_previous_assignment' => HandoverParties::beforeChange($item)] : []));
+      if (!$id) {
+         if ($assign) {
+             $item->update(['id' => $item->getID(), 'users_id' => 0, '_assetsign_handed_item' => true]);
+         }
+          throw new \RuntimeException(__('Échec de la création de la fiche.', 'assetsign'));
+      }
+       $sheet->getFromDB($id);
+       $sheet->attachConnectedItems(true, false);
+       return $sheet;
+   }
+
+    /**
      * Issue #370 : passation directe du detenteur actuel ($item->users_id) a $toUsersId. Cree deux
      * fiches jumelees (transfer_peer_id) : la restitution du sortant, qui reprend le materiel remis
      * avec, et la remise a l'entrant ; les envoie toutes les deux pour signature (envoi immediat,
@@ -2667,6 +2753,11 @@ class Assetsign extends Compat\Base\AssetsignBase
 
        $config = Config::getForEntity((int) $item->fields['entities_id']);
        $template = Template::getDefaultFor($type, (int) $item->fields['entities_id']);
+
+       // Issue #372 : approbation exigee par l'entite avant cette sortie.
+      if (DisposalRequest::blocks($item, $type)) {
+          throw new \RuntimeException(DisposalRequest::blockedMessage($item));
+      }
 
        // Issue #322 : attestation d'effacement exigee par l'entite avant cette sortie : bloquee
        // avant toute ecriture, ou creee avec un avertissement.
@@ -3683,7 +3774,9 @@ class Assetsign extends Compat\Base\AssetsignBase
    public function saveReturnCheck(array $states, array $comments = []): array {
        global $DB;
 
-      if ((int) $this->fields['type'] !== self::TYPE_RETURN || !$this->isStillEditable()) {
+      // Issue #323 : colis reçu après la signature du bénéficiaire : le contrôle reste possible, le PDF
+      // déjà signé ne change pas.
+      if ((int) $this->fields['type'] !== self::TYPE_RETURN || (!$this->isStillEditable() && !ReturnShipment::allowsLateCheck($this))) {
           throw new \RuntimeException(__('Le contrôle du retour n\'est plus modifiable sur cette feuille.', 'assetsign'));
       }
        $config = Config::getForEntity((int) $this->fields['entities_id']);
@@ -3712,7 +3805,9 @@ class Assetsign extends Compat\Base\AssetsignBase
              $summary['tickets'] += (int) ($this->openMissingItemTicket($row, $comment) > 0);
          }
       }
-       $this->regenerateUnsignedPdf();
+      if ($this->isStillEditable()) {
+          $this->regenerateUnsignedPdf();
+      }
        return $summary;
    }
 
@@ -3724,6 +3819,13 @@ class Assetsign extends Compat\Base\AssetsignBase
       }
        $item = new $itemtype();
       if (!$item->getFromDB((int) $row['items_id'])) {
+          return false;
+      }
+      // Issue #323 : controle fait apres la signature : un element attribue depuis a une autre personne
+      // n'est pas touche.
+      if (!$this->isStillEditable() && $item->isField('users_id')
+         && !in_array((int) $item->fields['users_id'], [0, (int) $this->fields['users_id']], true)
+      ) {
           return false;
       }
        $input = [];
@@ -4098,11 +4200,15 @@ class Assetsign extends Compat\Base\AssetsignBase
      * @return int nombre d'accessoires non rendus
      */
    public function saveAccessoryReturn(array $returnedLineIds): int {
-      if ((int) $this->fields['type'] !== self::TYPE_RETURN || !$this->isStillEditable()) {
+      // Issue #323 : colis reçu après la signature du bénéficiaire : le contrôle reste possible, le PDF
+      // déjà signé ne change pas.
+      if ((int) $this->fields['type'] !== self::TYPE_RETURN || (!$this->isStillEditable() && !ReturnShipment::allowsLateCheck($this))) {
           throw new \RuntimeException(__('Le contrôle du retour n\'est plus modifiable sur cette feuille.', 'assetsign'));
       }
        $notReturned = AssetsignAccessory::setReturned($this->getID(), array_values(array_map('intval', $returnedLineIds)));
-       $this->regenerateUnsignedPdf();
+      if ($this->isStillEditable()) {
+          $this->regenerateUnsignedPdf();
+      }
        return $notReturned;
    }
 
@@ -4989,7 +5095,8 @@ class Assetsign extends Compat\Base\AssetsignBase
    }
 
    public static function cronAssetsignReminders(CronTask $task): int {
-       $count = self::runReminders();
+       // Issue #323 : et les colis de retour pas encore envoyes ou recus.
+       $count = self::runReminders() + ReturnShipment::runReminders();
        $task->addVolume($count);
        return $count > 0 ? 1 : 0;
    }

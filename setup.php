@@ -103,6 +103,10 @@ function plugin_init_assetsign(): void {
     $PLUGIN_HOOKS[Hooks::ITEM_ADD]['assetsign']    = $itemHooks + ['User' => 'plugin_assetsign_user_add'];
     // Issue #157 : la desactivation d'un compte peut preparer son depart (Departure::onUserUpdate()).
     $PLUGIN_HOOKS[Hooks::ITEM_UPDATE]['assetsign'] = $itemHooks + ['User' => 'plugin_assetsign_user_update'];
+    // Issue #372 : reponse a la validation GLPI d'une demande de sortie du parc.
+    $PLUGIN_HOOKS[Hooks::PRE_ITEM_UPDATE]['assetsign'][TicketValidation::class] = [\GlpiPlugin\Assetsign\DisposalRequest::class, 'onValidationPreUpdate'];
+    $PLUGIN_HOOKS[Hooks::ITEM_UPDATE]['assetsign'][TicketValidation::class] = [\GlpiPlugin\Assetsign\DisposalRequest::class, 'onValidationUpdate'];
+    $PLUGIN_HOOKS[Hooks::ITEM_PURGE]['assetsign'][TicketValidation::class] = [\GlpiPlugin\Assetsign\DisposalRequest::class, 'onValidationPurge'];
 
     $purgeHooks = array_fill_keys($manageableItemtypes, 'plugin_assetsign_item_pre_purge');
     $PLUGIN_HOOKS[Hooks::PRE_ITEM_PURGE]['assetsign'] = $purgeHooks;
@@ -167,6 +171,8 @@ function plugin_init_assetsign(): void {
     // Issue #157 : dossiers de depart, porteurs de leurs propres notifications.
     Plugin::registerClass(\GlpiPlugin\Assetsign\Departure::class);
     Plugin::registerClass(\GlpiPlugin\Assetsign\Arrival::class);
+    // Issue #323 : retours a distance, porteurs de leurs propres notifications.
+    Plugin::registerClass(\GlpiPlugin\Assetsign\ReturnShipment::class);
     // Issue #158 : campagnes d'attestation et attestations (porteuses de leurs notifications).
     Plugin::registerClass(\GlpiPlugin\Assetsign\Campaign::class);
     // Issue #374 : échéances publiées dans le planning de GLPI (filtre « Échéances »).
@@ -241,6 +247,7 @@ function plugin_init_assetsign(): void {
        \GlpiPlugin\Assetsign\Attestation::class,
        \GlpiPlugin\Assetsign\Charter::class,
        \GlpiPlugin\Assetsign\Departure::class,
+       \GlpiPlugin\Assetsign\ReturnShipment::class,
        \GlpiPlugin\Assetsign\StockThreshold::class,
    ] as $notifiedItemtype) {
        Plugin::registerClass($notifiedItemtype, ['notificationtemplates_types' => true]);

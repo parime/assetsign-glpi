@@ -1447,22 +1447,6 @@ msgstr ""
 "aggiorna automaticamente non appena si modifica un'impostazione o si cambia "
 "scheda, ancora prima di salvare."
 
-#: templates/config_form.html.twig
-msgid ""
-"Ce gabarit est hérité d'une entité parente : l'enregistrer ici le modifie "
-"pour toutes les entités qui en héritent, pas seulement celle-ci."
-msgstr ""
-"Questo modello è ereditato da un ente superiore: salvarlo qui lo modifica "
-"per tutti gli enti che ne ereditano, non solo per questo."
-
-#: templates/config_form.html.twig
-msgid "Enregistrer le gabarit"
-msgstr "Salvare il modello"
-
-#: templates/config_form.html.twig
-msgid "Gérer tous les gabarits de ce type"
-msgstr "Gestire tutti i modelli di questo tipo"
-
 #: templates/maintenance_tab.html.twig
 msgid "Aucune fiche de maintenance enregistrée pour ce matériel."
 msgstr "Nessuna scheda di manutenzione registrata per questo dispositivo."
@@ -4990,8 +4974,8 @@ msgstr ""
 
 msgid ""
 "Les champs renseignés des blocs cochés s'ajoutent au tableau du matériel sur "
-"la fiche. Dans le texte du gabarit, un champ s'insère avec "
-"{champ:nom_du_champ} (nom système du champ dans Fields)."
+"la fiche. Dans le texte du gabarit, un champ s'insère avec {champ:"
+"nom_du_champ} (nom système du champ dans Fields)."
 msgstr ""
 "I campi compilati dei blocchi selezionati si aggiungono alla tabella "
 "dell'attrezzatura sulla scheda. Nel testo del modello, un campo si inserisce "
@@ -6860,8 +6844,8 @@ msgstr ""
 #, php-format
 msgid ""
 "GLPI refuse les adresses internes pour ce plugin : ajoutez %s à la constante "
-"GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/"
-"local_define.php)."
+"GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/local_define."
+"php)."
 msgstr ""
 "GLPI rifiuta gli indirizzi interni per questo plugin: aggiungere %s alla "
 "costante GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/"
@@ -12423,14 +12407,987 @@ msgstr ""
 "Restituzione n. %1$s firmata: licenza «%2$s» liberata (restituzione "
 "confermata da %3$s)"
 
+msgid "Transporteur"
+msgstr "Corriere"
+
+msgid "Numéro de suivi"
+msgstr "Numero di tracciamento"
+
+msgid "Le colis est parti"
+msgstr "Il pacco è partito"
+
+msgid "Corriger l'envoi"
+msgstr "Correggere la spedizione"
+
+msgid "Matériel à renvoyer"
+msgstr "Attrezzatura da rispedire"
+
+msgid "Envoi attendu le"
+msgstr "Spedizione prevista il"
+
+msgid "Retour attendu le"
+msgstr "Reso previsto il"
+
+msgid "Retour du matériel"
+msgstr "Reso dell'attrezzatura"
+
+msgid "Ce matériel revient avec tout le dossier de départ."
+msgstr "Questa attrezzatura rientra con tutta la pratica di uscita."
+
+msgid "Ouvrir le dossier de départ"
+msgstr "Aprire la pratica di uscita"
+
+msgid "Demandé le"
+msgstr "Richiesto il"
+
+msgid "Reçu le"
+msgstr "Ricevuto il"
+
+msgid "Contrôlé le"
+msgstr "Controllato il"
+
+msgid ""
+"Choisissez comment le matériel revient. Par colis, la personne reçoit les "
+"consignes et l'adresse, indique le numéro de suivi, et la fiche se termine "
+"avec la signature du technicien après le contrôle."
+msgstr ""
+"Scelga come rientra l'attrezzatura. Con un pacco, la persona riceve le "
+"istruzioni e l'indirizzo, indica il numero di tracciamento e la scheda si "
+"conclude con la firma del tecnico dopo il controllo."
+
+msgid "Mode de retour"
+msgstr "Modalità di reso"
+
+msgid "Date attendue"
+msgstr "Data prevista"
+
+msgid "Modifier la demande"
+msgstr "Modificare la richiesta"
+
+msgid "Demander le retour"
+msgstr "Richiedere il reso"
+
+#, php-format
+msgid "%d élément reste à contrôler sur sa fiche de restitution."
+msgid_plural "%d éléments restent à contrôler sur leur fiche de restitution."
+msgstr[0] "%d elemento resta da controllare sulla sua scheda di restituzione."
+msgstr[1] ""
+"%d elementi restano da controllare sulla loro scheda di restituzione."
+
+msgid "Tous les éléments inventoriés sont contrôlés."
+msgstr "Tutti gli elementi inventariati sono controllati."
+
+msgid "Matériel reçu"
+msgstr "Attrezzatura ricevuta"
+
+msgid "Terminer le contrôle"
+msgstr "Terminare il controllo"
+
+msgid "Ne plus suivre ce retour"
+msgstr "Non seguire più questo reso"
+
+msgid "Retour à distance"
+msgstr "Reso a distanza"
+
+msgid ""
+"Suivi du matériel depuis la demande de retour jusqu'à son contrôle : en main "
+"propre, par colis ou déposé sur site. Le plugin n'appelle aucun "
+"transporteur : il affiche seulement un lien vers sa page de suivi."
+msgstr ""
+"Monitoraggio dell'attrezzatura dalla richiesta di reso al controllo: a mano, "
+"con un pacco o depositata in sede. Il plugin non chiama alcun corriere: "
+"mostra solo un link alla sua pagina di tracciamento."
+
+msgid "Suivre le retour du matériel"
+msgstr "Seguire il reso dell'attrezzatura"
+
+msgid ""
+"Ajoute le bloc « Retour du matériel » sur les fiches de restitution et les "
+"dossiers de départ, et la page « Retours en attente »."
+msgstr ""
+"Aggiunge il blocco «Reso dell'attrezzatura» alle schede di restituzione e "
+"alle pratiche di uscita, e la pagina «Resi in attesa»."
+
+msgid "Adresse de retour"
+msgstr "Indirizzo di restituzione"
+
+msgid "Consignes d'emballage"
+msgstr "Istruzioni di imballaggio"
+
+msgid "Modèle d'adresse de suivi"
+msgstr "Modello di indirizzo di tracciamento"
+
+msgid ""
+"Adresse https:// de la page de suivi de votre transporteur ; le numéro du "
+"colis remplace {tracking}. Vide : le numéro est affiché sans lien."
+msgstr ""
+"Indirizzo https:// della pagina di tracciamento del suo corriere; il numero "
+"del pacco sostituisce {tracking}. Vuoto: il numero è mostrato senza link."
+
+msgid "Délai pour renvoyer le matériel (jours)"
+msgstr "Termine per rispedire l'attrezzatura (giorni)"
+
+msgid "Date attendue proposée à la demande, modifiable sur chaque retour."
+msgstr "Data prevista proposta alla richiesta, modificabile su ogni reso."
+
+msgid "Relances (jours après la date attendue)"
+msgstr "Promemoria (giorni dopo la data prevista)"
+
+msgid ""
+"Nombres séparés par des virgules, par exemple 2,7. Colis seulement, tant "
+"qu'aucun numéro de suivi n'est indiqué. Vide : aucune relance."
+msgstr ""
+"Numeri separati da virgole, per esempio 2,7. Solo pacchi, finché non è "
+"indicato un numero di tracciamento. Vuoto: nessun promemoria."
+
+msgid "Alerte au responsable du parc (jours)"
+msgstr "Avviso al responsabile del parco (giorni)"
+
+msgid ""
+"Colis pas encore reçu : jours après la date attendue, ou après l'envoi s'il "
+"est parti. 0 : aucune alerte."
+msgstr ""
+"Pacco non ancora ricevuto: giorni dopo la data prevista, o dopo la "
+"spedizione se è partito. 0: nessun avviso."
+
+msgid "Responsable du parc"
+msgstr "Responsabile del parco"
+
+msgid ""
+"Prévenu, avec le technicien de la fiche, quand un colis n'arrive pas. Les "
+"messages se modifient dans Configuration > Notifications ; ils partent avec "
+"l'action automatique « assetsignReminders »."
+msgstr ""
+"Avvisato, con il tecnico della scheda, quando un pacco non arriva. I "
+"messaggi si modificano in Configurazione > Notifiche; partono con l'azione "
+"automatica «assetsignReminders»."
+
+msgid "Colis envoyé le"
+msgstr "Pacco spedito il"
+
+msgid "Retours en attente"
+msgstr "Resi in attesa"
+
+msgid "Aucun retour en attente"
+msgstr "Nessun reso in attesa"
+
+msgid ""
+"Un retour se demande depuis une fiche de restitution ou un dossier de départ."
+msgstr ""
+"Un reso si richiede da una scheda di restituzione o da una pratica di uscita."
+
+#, php-format
+msgid "Depuis %d jour"
+msgid_plural "Depuis %d jours"
+msgstr[0] "Da %d giorno"
+msgstr[1] "Da %d giorni"
+
+msgid "Mode de retour enregistré."
+msgstr "Modalità di reso salvata."
+
+msgid "Envoi du colis enregistré."
+msgstr "Spedizione del pacco salvata."
+
+msgid "Réception enregistrée. Contrôlez maintenant chaque élément."
+msgstr "Ricezione salvata. Ora controlli ogni elemento."
+
+msgid "Contrôle du retour terminé"
+msgstr "Controllo del reso terminato"
+
+msgid "Le retour n'est plus suivi."
+msgstr "Il reso non è più seguito."
+
+msgid ""
+"Modèle d'adresse de suivi refusé : il doit commencer par https:// et "
+"contenir {tracking} après le nom du site. Le réglage précédent est conservé."
+msgstr ""
+"Modello di indirizzo di tracciamento rifiutato: deve iniziare con https:// e "
+"contenere {tracking} dopo il nome del sito. L'impostazione precedente è "
+"mantenuta."
+
+msgid ""
+"Responsable du parc refusé : choisissez une personne active qui a accès à "
+"cette entité. Le réglage précédent est conservé."
+msgstr ""
+"Responsabile del parco rifiutato: scelga una persona attiva che abbia "
+"accesso a questa entità. L'impostazione precedente è mantenuta."
+
+msgid ""
+"Le matériel dont le retour est demandé et pas encore contrôlé, du plus "
+"ancien au plus récent : en main propre, par colis ou déposé sur site."
+msgstr ""
+"L'attrezzatura di cui è stato richiesto il reso e non ancora controllata, "
+"dalla più vecchia alla più recente: a mano, con un pacco o depositata in "
+"sede."
+
+msgid ""
+"Ouvrez un retour pour enregistrer sa réception, contrôler chaque élément et "
+"terminer le contrôle. Un retour se demande depuis une fiche de restitution "
+"ou un dossier de départ."
+msgstr ""
+"Apra un reso per registrarne la ricezione, controllare ogni elemento e "
+"terminare il controllo. Un reso si richiede da una scheda di restituzione o "
+"da una pratica di uscita."
+
+msgid "Retour par colis : matériel à envoyer"
+msgstr "Reso con pacco: attrezzatura da spedire"
+
+msgid "Retour par colis : relance"
+msgstr "Reso con pacco: promemoria"
+
+msgid "Retour par colis : matériel non reçu"
+msgstr "Reso con pacco: attrezzatura non ricevuta"
+
+msgid "Personne qui restitue"
+msgstr "Persona che restituisce"
+
+msgid "Responsable du parc (réglage de l'entité)"
+msgstr "Responsabile del parco (impostazione dell'entità)"
+
+msgid "Lien de suivi du colis"
+msgstr "Link di tracciamento del pacco"
+
+msgid "Page où indiquer le numéro de suivi"
+msgstr "Pagina in cui indicare il numero di tracciamento"
+
+msgid "Retour de matériel"
+msgid_plural "Retours de matériel"
+msgstr[0] "Reso di attrezzatura"
+msgstr[1] "Resi di attrezzatura"
+
+msgid "En main propre"
+msgstr "A mano"
+
+msgid "Par colis"
+msgstr "Con un pacco"
+
+msgid "Dépôt sur site"
+msgstr "Deposito in sede"
+
+msgid "Demandé"
+msgstr "Richiesto"
+
+msgid "Expédié"
+msgstr "Spedito"
+
+msgid "Reçu"
+msgstr "Ricevuto"
+
+msgid "Contrôlé"
+msgstr "Controllato"
+
+msgid "Le retour de cette restitution ne peut pas être suivi."
+msgstr "Il reso di questa restituzione non può essere seguito."
+
+msgid "Choisissez un mode de retour."
+msgstr "Scelga una modalità di reso."
+
+msgid "La date attendue n'est pas valable."
+msgstr "La data prevista non è valida."
+
+msgid ""
+"Le mode de retour ne peut plus être modifié : le matériel est déjà expédié "
+"ou reçu."
+msgstr ""
+"La modalità di reso non può più essere modificata: l'attrezzatura è già "
+"stata spedita o ricevuta."
+
+msgid "Le retour n'a pas pu être enregistré."
+msgstr "Non è stato possibile salvare il reso."
+
+#, php-format
+msgid "Mode de retour : %s"
+msgstr "Modalità di reso: %s"
+
+msgid "Cette restitution n'est pas la vôtre."
+msgstr "Questa restituzione non è la sua."
+
+msgid "L'envoi de ce retour ne peut plus être modifié."
+msgstr "La spedizione di questo reso non può più essere modificata."
+
+msgid "Indiquez le numéro de suivi du colis."
+msgstr "Indichi il numero di tracciamento del pacco."
+
+msgid ""
+"La date d'envoi n'est pas valable : elle ne peut pas être dans le futur."
+msgstr "La data di spedizione non è valida: non può essere futura."
+
+#, php-format
+msgid "Colis expédié, numéro de suivi %s"
+msgstr "Pacco spedito, numero di tracciamento %s"
+
+msgid "Ce retour est déjà reçu."
+msgstr "Questo reso è già stato ricevuto."
+
+msgid "Enregistrez d'abord la réception du matériel."
+msgstr "Registri prima la ricezione dell'attrezzatura."
+
+#, php-format
+msgid "Il reste %d élément à contrôler sur la fiche de restitution."
+msgid_plural "Il reste %d éléments à contrôler sur les fiches de restitution."
+msgstr[0] "Resta %d elemento da controllare sulla scheda di restituzione."
+msgstr[1] "Restano %d elementi da controllare sulle schede di restituzione."
+
+msgid ""
+"Le suivi ne peut plus être retiré : le matériel est déjà expédié ou reçu."
+msgstr ""
+"Il monitoraggio non può più essere rimosso: l'attrezzatura è già stata "
+"spedita o ricevuta."
+
+msgid "Suivi du retour retiré"
+msgstr "Monitoraggio del reso rimosso"
+
+msgid "Cette restitution est annulée ou introuvable."
+msgstr "Questa restituzione è annullata o introvabile."
+
+msgid ""
+"Enregistrez d'abord la réception du colis et terminez le contrôle du retour."
+msgstr "Registri prima la ricezione del pacco e termini il controllo del reso."
+
+#: templates/loan_list.html.twig templates/loan_panel.html.twig
+#: front/loan.php:29
+msgid "Prêts de matériel"
+msgstr "Prestiti di attrezzature"
+
+#: templates/loan_list.html.twig
+msgid "Retour aux attributions"
+msgstr "Torna alle attribuzioni"
+
+#: templates/loan_list.html.twig
+msgid ""
+"Les réservations se font dans Outils > Réservations. Ici, préparez la fiche "
+"signée au retrait, suivez les prêts et faites la restitution au retour. Rien "
+"n'est créé ni clôturé automatiquement."
+msgstr ""
+"Le prenotazioni si fanno in Strumenti > Prenotazioni. Qui si prepara la "
+"scheda firmata al ritiro, si seguono i prestiti e si effettua la "
+"restituzione al rientro. Nulla viene creato o chiuso automaticamente."
+
+#: templates/loan_list.html.twig
+msgid ""
+"Les fiches de prêt depuis une réservation ne sont pas activées pour vos "
+"entités (configuration du plugin, onglet Attribution). Les prêts déjà en "
+"cours restent affichés."
+msgstr ""
+"Le schede di prestito da una prenotazione non sono attive per le sue entità "
+"(configurazione del plugin, scheda Attribuzione). I prestiti già in corso "
+"restano visibili."
+
+#: templates/loan_list.html.twig
+msgid "Retraits à préparer"
+msgstr "Ritiri da preparare"
+
+#: templates/loan_list.html.twig
+#, php-format
+msgid "Aucune réservation à remettre dans les %d prochains jours."
+msgstr "Nessuna prenotazione da consegnare nei prossimi %d giorni."
+
+#: templates/loan_list.html.twig
+msgid "Retrait prévu"
+msgstr "Ritiro previsto"
+
+#: templates/loan_list.html.twig
+msgid "Fin de la réservation"
+msgstr "Fine della prenotazione"
+
+#: templates/loan_list.html.twig templates/loan_reservation.html.twig
+msgid "Préparer la fiche de prêt"
+msgstr "Prepara la scheda di prestito"
+
+#: templates/loan_list.html.twig
+msgid "Aucun prêt en cours."
+msgstr "Nessun prestito in corso."
+
+#: templates/loan_list.html.twig
+#, php-format
+msgid "Seuls les %d prêts dont le retour est le plus proche sont affichés."
+msgstr "Sono mostrati solo i %d prestiti con la restituzione più vicina."
+
+#: templates/_loan_differences.html.twig
+msgid ""
+"La réservation a été supprimée dans GLPI. Le prêt continue avec la date de "
+"cette fiche."
+msgstr ""
+"La prenotazione è stata eliminata in GLPI. Il prestito continua con la data "
+"di questa scheda."
+
+#: templates/_loan_differences.html.twig
+#, php-format
+msgid ""
+"La réservation se termine maintenant le %s. La fiche garde sa date tant que "
+"vous ne la changez pas."
+msgstr ""
+"La prenotazione termina ora il %s. La scheda mantiene la sua data finché non "
+"la modifica."
+
+#: templates/_loan_differences.html.twig
+msgid ""
+"Le bénéficiaire ou le matériel de la réservation a changé depuis. Fiche non "
+"signée : annulez-la, puis préparez-en une nouvelle. Fiche signée : faites la "
+"restitution."
+msgstr ""
+"Il beneficiario o l'attrezzatura della prenotazione è cambiato nel "
+"frattempo. Scheda non firmata: annullarla e prepararne una nuova. Scheda "
+"firmata: effettuare la restituzione."
+
+#: templates/_loan_differences.html.twig
+#, php-format
+msgid "Reprendre la date de la réservation (%s)"
+msgstr "Usa la data della prenotazione (%s)"
+
+#: templates/_loan_origin.html.twig
+#, php-format
+msgid "Réservation n° %1$d : du %2$s au %3$s"
+msgstr "Prenotazione n. %1$d: dal %2$s al %3$s"
+
+#: templates/_loan_origin.html.twig
+msgid "Ouvrir la réservation"
+msgstr "Apri la prenotazione"
+
+#: templates/_loan_origin.html.twig
+#, php-format
+msgid "Fiche préparée depuis la réservation n° %d."
+msgstr "Scheda preparata dalla prenotazione n. %d."
+
+#: templates/_loan_origin.html.twig
+msgid "Le retour est prévu : pensez à faire signer la restitution."
+msgstr "La restituzione è prevista: ricordi di farla firmare."
+
+#: templates/config_form.html.twig
+msgid "Prêts de matériel réservé"
+msgstr "Prestiti di attrezzature prenotate"
+
+#: templates/config_form.html.twig
+msgid "Faire signer une fiche de prêt au retrait d'un matériel réservé"
+msgstr ""
+"Far firmare una scheda di prestito al ritiro di un'attrezzatura prenotata"
+
+#: templates/config_form.html.twig
+msgid ""
+"Les réservations restent celles de GLPI (Outils > Réservations). Au retrait, "
+"le technicien prépare depuis la réservation, ou depuis Parc > AssetSign > "
+"Attributions, une fiche déjà remplie : bénéficiaire, matériel et date de "
+"retour prévue. Le matériel est alors affecté à la personne."
+msgstr ""
+"Le prenotazioni restano quelle di GLPI (Strumenti > Prenotazioni). Al "
+"ritiro, il tecnico prepara dalla prenotazione, o da Asset > AssetSign > "
+"Attribuzioni, una scheda già compilata: beneficiario, attrezzatura e data di "
+"restituzione prevista. L'attrezzatura viene quindi assegnata alla persona."
+
+#: templates/config_form.html.twig
+msgid "Proposer la restitution (jours avant le retour prévu, 0 = le jour même)"
+msgstr ""
+"Proporre la restituzione (giorni prima della restituzione prevista, 0 = il "
+"giorno stesso)"
+
+#: templates/config_form.html.twig
+msgid ""
+"Un bouton apparaît sur la fiche et dans la liste des prêts ; rien n'est créé "
+"ni clôturé sans votre clic. Pour une restitution signée, cochez aussi "
+"« Signature lors de la restitution » (onglet Restitution). Le rappel par e-"
+"mail et le ticket de retard se règlent dans l'onglet Général."
+msgstr ""
+"Un pulsante appare sulla scheda e nell'elenco dei prestiti; nulla viene "
+"creato o chiuso senza il suo clic. Per una restituzione firmata, selezionare "
+"anche «Firma alla restituzione» (scheda Restituzione). Il promemoria via e-"
+"mail e il ticket di ritardo si impostano nella scheda Generale."
+
+#: templates/loan_reservation.html.twig templates/loan_form.html.twig
+#: src/ReservedLoan.php:178
+msgid "Cette réservation a déjà une fiche de prêt."
+msgstr "Questa prenotazione ha già una scheda di prestito."
+
+#: templates/loan_reservation.html.twig
+msgid "Au retrait du matériel, faites signer une fiche de prêt déjà remplie."
+msgstr ""
+"Al ritiro dell'attrezzatura, faccia firmare una scheda di prestito già "
+"compilata."
+
+#: templates/loan_panel.html.twig
+#, php-format
+msgid "%d retrait à préparer"
+msgid_plural "%d retraits à préparer"
+msgstr[0] "%d ritiro da preparare"
+msgstr[1] "%d ritiri da preparare"
+
+#: templates/loan_panel.html.twig
+#, php-format
+msgid "%d prêt en cours"
+msgid_plural "%d prêts en cours"
+msgstr[0] "%d prestito in corso"
+msgstr[1] "%d prestiti in corso"
+
+#: templates/loan_panel.html.twig
+#, php-format
+msgid "%d restitution à faire"
+msgid_plural "%d restitutions à faire"
+msgstr[0] "%d restituzione da fare"
+msgstr[1] "%d restituzioni da fare"
+
+#: templates/loan_panel.html.twig templates/loan_form.html.twig
+msgid "Voir les prêts"
+msgstr "Vedi i prestiti"
+
+#: templates/_loan_return.html.twig
+#, php-format
+msgid "Restitution signée impossible : %s"
+msgstr "Restituzione firmata impossibile: %s"
+
+#: templates/_loan_return.html.twig
+msgid ""
+"Le matériel sera retiré à cette personne dans GLPI et une fiche de "
+"restitution sera préparée pour sa signature. Continuer ?"
+msgstr ""
+"L'attrezzatura sarà ritirata a questa persona in GLPI e sarà preparata una "
+"scheda di restituzione da firmare. Continuare?"
+
+#: templates/_loan_return.html.twig
+msgid "Préparer la restitution"
+msgstr "Prepara la restituzione"
+
+#: templates/loan_form.html.twig front/loan.form.php:71
+msgid "Fiche de prêt"
+msgstr "Scheda di prestito"
+
+#: templates/loan_form.html.twig
+msgid "Réservation"
+msgstr "Prenotazione"
+
+#: templates/loan_form.html.twig
+#, php-format
+msgid "Du %1$s au %2$s"
+msgstr "Dal %1$s al %2$s"
+
+#: templates/loan_form.html.twig
+msgid ""
+"La réservation n'a pas encore commencé : préparez la fiche au moment du "
+"retrait."
+msgstr ""
+"La prenotazione non è ancora iniziata: preparare la scheda al momento del "
+"ritiro."
+
+#: templates/loan_form.html.twig
+msgid ""
+"Le matériel sera affecté à cette personne dans GLPI dès la préparation de la "
+"fiche."
+msgstr ""
+"L'attrezzatura sarà assegnata a questa persona in GLPI appena preparata la "
+"scheda."
+
+#: templates/loan_form.html.twig
+msgid "Compléter d'abord (brouillon)"
+msgstr "Completare prima (bozza)"
+
+#: front/loan.form.php:58
+msgid "Fiche de prêt envoyée pour signature."
+msgstr "Scheda di prestito inviata per la firma."
+
+#: front/loan.form.php:60
+msgid ""
+"Fiche de prêt préparée en brouillon : complétez-la puis envoyez-la pour "
+"signature."
+msgstr ""
+"Scheda di prestito preparata come bozza: completarla e inviarla per la firma."
+
+#: src/Assetsign.php:2390
+msgid ""
+"Le matériel n'a pas pu être affecté à cette personne dans GLPI : aucune "
+"fiche n'a été créée."
+msgstr ""
+"Non è stato possibile assegnare l'attrezzatura a questa persona in GLPI: "
+"nessuna scheda creata."
+
+#: src/ReservedLoan.php:125
+msgid ""
+"Les fiches de prêt depuis une réservation sont désactivées pour cette entité."
+msgstr ""
+"Le schede di prestito da una prenotazione sono disattivate per questa entità."
+
+#: src/ReservedLoan.php:131
+msgid "Cette réservation est terminée."
+msgstr "Questa prenotazione è terminata."
+
+#: src/ReservedLoan.php:141
+#, php-format
+msgid ""
+"Ce matériel est encore affecté à %s dans GLPI : faites d'abord sa "
+"restitution."
+msgstr ""
+"Questa attrezzatura è ancora assegnata a %s in GLPI: effettuare prima la "
+"restituzione."
+
+#: src/ReservedLoan.php:148
+#, php-format
+msgid ""
+"Ce matériel est déjà en prêt (fiche n° %s) : prolongez ce prêt ou faites la "
+"restitution."
+msgstr ""
+"Questa attrezzatura è già in prestito (scheda n. %s): prolungare il prestito "
+"o effettuare la restituzione."
+
+#: src/ReservedLoan.php:169
+msgid "La fiche de cette réservation est déjà en cours de préparation."
+msgstr "La scheda di questa prenotazione è già in preparazione."
+
+#: src/ReservedLoan.php:175
+msgid "Réservation introuvable."
+msgstr "Prenotazione non trovata."
+
+#: src/ReservedLoan.php:261
+msgid "La date de la réservation ne peut pas être reprise sur cette fiche."
+msgstr "La data della prenotazione non può essere usata su questa scheda."
+
+#, php-format
+msgid "Réponse de %1$s le %2$s"
+msgstr "Risposta di %1$s il %2$s"
+
+msgid ""
+"Le technicien propose la sortie depuis le matériel, avec son motif. GLPI "
+"crée un ticket et demande sa validation à l'approbateur. La fiche de sortie "
+"ne peut être créée qu'après son accord. La personne qui demande ne peut pas "
+"approuver sa propre demande."
+msgstr ""
+"Il tecnico propone l'uscita dal dispositivo, con il motivo. GLPI crea un "
+"ticket e ne chiede l'approvazione all'approvatore. La scheda di uscita può "
+"essere creata solo dopo il suo consenso. Chi fa la richiesta non può "
+"approvarla."
+
+msgid "Sorties à faire approuver"
+msgstr "Uscite da far approvare"
+
+msgid ""
+"Aucune case cochée : les fiches se créent sans approbation. Pour la réforme, "
+"il n'y a pas de fiche : la date de réforme de l'onglet Gestion n'est posée "
+"qu'après l'accord."
+msgstr ""
+"Nessuna casella selezionata: le schede si creano senza approvazione. La "
+"dismissione non ha una scheda: la data di dismissione della scheda Gestione "
+"viene impostata solo dopo il consenso."
+
+msgid "Personne qui approuve"
+msgstr "Persona che approva"
+
+msgid "Ou groupe qui approuve"
+msgstr "O gruppo che approva"
+
+msgid ""
+"Le groupe n'est utilisé que si aucune personne n'est choisie ; la réponse "
+"d'un seul de ses membres suffit. L'approbateur a besoin du droit de valider "
+"les demandes dans son profil GLPI. Les messages sont ceux de la validation "
+"des tickets (Configuration > Notifications)."
+msgstr ""
+"Il gruppo è usato solo se non è scelta alcuna persona; basta la risposta di "
+"uno dei suoi membri. L'approvatore ha bisogno del diritto di approvare le "
+"richieste nel suo profilo GLPI. I messaggi sono quelli dell'approvazione dei "
+"ticket (Configurazione > Notifiche)."
+
+msgid "Approbation"
+msgstr "Approvazione"
+
+msgid "Toutes"
+msgstr "Tutte"
+
+msgid "Aucune demande de sortie"
+msgstr "Nessuna richiesta di uscita"
+
+msgid "Aucune demande de sortie en cours"
+msgstr "Nessuna richiesta di uscita in corso"
+
+msgid "Une sortie se propose depuis l'onglet Attributions du matériel."
+msgstr "Un'uscita si propone dalla scheda Attribuzioni del dispositivo."
+
+msgid "Demande"
+msgstr "Richiesta"
+
+#, php-format
+msgid "Par %1$s le %2$s"
+msgstr "Da %1$s il %2$s"
+
+msgid "Répondre dans le ticket"
+msgstr "Rispondere nel ticket"
+
+msgid "Fiche de sortie"
+msgstr "Scheda di uscita"
+
+msgid "Enregistrer la date de réforme"
+msgstr "Registra la data di dismissione"
+
+msgid "Sortie du parc à faire approuver"
+msgstr "Uscita dal parco da far approvare"
+
+msgid ""
+"Cette entité fait approuver la sortie d'un matériel avant de créer sa fiche."
+msgstr ""
+"Questa entità fa approvare l'uscita di un dispositivo prima di creare la "
+"scheda."
+
+#, php-format
+msgid "La demande sera envoyée à : %s."
+msgstr "La richiesta sarà inviata a: %s."
+
+msgid "Sortie proposée"
+msgstr "Uscita proposta"
+
+msgid "Choisir"
+msgstr "Scegliere"
+
+msgid "Exemple : écran cassé, réparation plus chère que le remplacement"
+msgstr "Esempio: schermo rotto, riparazione più cara della sostituzione"
+
+msgid "Proposer la sortie"
+msgstr "Proporre l'uscita"
+
+msgid "Ouvrir l'onglet Attributions du matériel"
+msgstr "Aprire la scheda Attribuzioni del dispositivo"
+
+msgid ""
+"Sortie proposée. La fiche pourra être créée après l'accord de l'approbateur."
+msgstr ""
+"Uscita proposta. La scheda potrà essere creata dopo il consenso "
+"dell'approvatore."
+
+msgid "Demande de sortie annulée."
+msgstr "Richiesta di uscita annullata."
+
+msgid "Réforme enregistrée."
+msgstr "Dismissione registrata."
+
+msgid "Demande de sortie"
+msgid_plural "Demandes de sortie"
+msgstr[0] "Richiesta di uscita"
+msgstr[1] "Richieste di uscita"
+
+msgid "En attente d'approbation"
+msgstr "In attesa di approvazione"
+
+msgid "Approuvée, sortie à faire"
+msgstr "Approvata, uscita da fare"
+
+msgid "Refusée"
+msgstr "Rifiutata"
+
+msgid "Sortie enregistrée"
+msgstr "Uscita registrata"
+
+msgid ""
+"Approbateur refusé : cette personne n'a pas le droit d'approuver une demande "
+"dans cette entité (droit « Validation » des tickets de son profil). Le "
+"réglage précédent est conservé."
+msgstr ""
+"Approvatore rifiutato: questa persona non ha il diritto di approvare una "
+"richiesta in questa entità (diritto «Approvazione» dei ticket del suo "
+"profilo). L'impostazione precedente è mantenuta."
+
+msgid ""
+"Groupe d'approbateurs refusé : aucun de ses membres n'a le droit d'approuver "
+"une demande dans cette entité. Le réglage précédent est conservé."
+msgstr ""
+"Gruppo di approvatori rifiutato: nessuno dei suoi membri ha il diritto di "
+"approvare una richiesta in questa entità. L'impostazione precedente è "
+"mantenuta."
+
+msgid ""
+"Approbation des sorties non enregistrée : choisissez d'abord la personne ou "
+"le groupe qui approuve. Le réglage précédent est conservé."
+msgstr ""
+"Approvazione delle uscite non salvata: scegliere prima la persona o il "
+"gruppo che approva. L'impostazione precedente è mantenuta."
+
+msgid "Cette sortie attend encore son approbation : rien n'a été créé."
+msgstr ""
+"Questa uscita è ancora in attesa di approvazione: non è stato creato nulla."
+
+msgid ""
+"Cette sortie doit d'abord être approuvée : proposez-la depuis l'onglet "
+"Attributions du matériel."
+msgstr ""
+"Questa uscita deve prima essere approvata: proporla dalla scheda "
+"Attribuzioni del dispositivo."
+
+#, php-format
+msgid "Sortie approuvée enregistrée : %s"
+msgstr "Uscita approvata registrata: %s"
+
+msgid "Cette sortie ne peut pas être proposée pour ce matériel."
+msgstr "Questa uscita non può essere proposta per questo dispositivo."
+
+msgid ""
+"Indiquez le motif de la sortie : l'approbateur en a besoin pour décider."
+msgstr ""
+"Indicare il motivo dell'uscita: l'approvatore ne ha bisogno per decidere."
+
+msgid "Une demande de sortie est déjà en cours pour ce matériel."
+msgstr "Una richiesta di uscita è già in corso per questo dispositivo."
+
+#, php-format
+msgid "Sortie du parc à approuver : %1$s (%2$s)"
+msgstr "Uscita dal parco da approvare: %1$s (%2$s)"
+
+msgid ""
+"Le ticket de la demande n'a pas pu être créé : un champ obligatoire du "
+"gabarit de ticket n'est sans doute pas renseigné."
+msgstr ""
+"Impossibile creare il ticket della richiesta: probabilmente un campo "
+"obbligatorio del modello di ticket non è compilato."
+
+msgid "La demande de sortie n'a pas pu être enregistrée."
+msgstr "Impossibile salvare la richiesta di uscita."
+
+#, php-format
+msgid "Sortie proposée (%1$s), approbation demandée à %2$s, ticket n° %3$d"
+msgstr "Uscita proposta (%1$s), approvazione richiesta a %2$s, ticket n. %3$d"
+
+msgid ""
+"Votre profil GLPI ne permet pas de créer un ticket et de demander son "
+"approbation."
+msgstr ""
+"Il suo profilo GLPI non permette di creare un ticket e chiederne "
+"l'approvazione."
+
+msgid ""
+"Aucun approbateur valable pour cette entité : demandez à un administrateur "
+"de vérifier l'onglet Approbation de la configuration du plugin."
+msgstr ""
+"Nessun approvatore valido per questa entità: chiedere a un amministratore di "
+"verificare la scheda Approvazione della configurazione del plugin."
+
+msgid ""
+"Vous êtes l'approbateur de cette entité : une autre personne doit proposer "
+"cette sortie."
+msgstr ""
+"Lei è l'approvatore di questa entità: un'altra persona deve proporre questa "
+"uscita."
+
+#, php-format
+msgid "Sortie proposée : %s"
+msgstr "Uscita proposta: %s"
+
+#, php-format
+msgid "Matériel : %1$s « %2$s »"
+msgstr "Dispositivo: %1$s «%2$s»"
+
+#, php-format
+msgid "Modèle : %s"
+msgstr "Modello: %s"
+
+#, php-format
+msgid "Utilisateur actuel : %s"
+msgstr "Utente attuale: %s"
+
+msgid "Motif :"
+msgstr "Motivo:"
+
+msgid "Cette demande ne peut plus être annulée."
+msgstr "Questa richiesta non può più essere annullata."
+
+#, php-format
+msgid "Demande de sortie annulée : %s"
+msgstr "Richiesta di uscita annullata: %s"
+
+msgid "Cette réforme n'est pas approuvée ou est déjà enregistrée."
+msgstr "Questa dismissione non è approvata o è già registrata."
+
+msgid ""
+"Votre profil GLPI ne permet pas de modifier les informations de gestion de "
+"ce matériel."
+msgstr ""
+"Il suo profilo GLPI non permette di modificare le informazioni di gestione "
+"di questo dispositivo."
+
+msgid ""
+"Vous avez proposé cette sortie du parc : une autre personne doit l'approuver "
+"ou la refuser."
+msgstr ""
+"Lei ha proposto questa uscita: un'altra persona deve approvarla o rifiutarla."
+
+#, php-format
+msgid "Sortie approuvée (%1$s) par %2$s"
+msgstr "Uscita approvata (%1$s) da %2$s"
+
+#, php-format
+msgid "Sortie refusée (%1$s) par %2$s : %3$s"
+msgstr "Uscita rifiutata (%1$s) da %2$s: %3$s"
+
+#, php-format
+msgid "Sortie de nouveau en attente d'approbation : %s"
+msgstr "Uscita di nuovo in attesa di approvazione: %s"
+
+msgid ""
+"Les sorties du parc proposées (don, vente, destruction, réforme) : qui les a "
+"demandées, qui les a approuvées ou refusées, quand et pourquoi."
+msgstr ""
+"Le uscite proposte (donazione, vendita, distruzione, dismissione): chi le ha "
+"richieste, chi le ha approvate o rifiutate, quando e perché."
+
+msgid ""
+"L'approbateur répond dans le ticket de la demande. Après son accord, ouvrez "
+"le matériel et créez la fiche de sortie. Une sortie se propose depuis "
+"l'onglet Attributions du matériel."
+msgstr ""
+"L'approvatore risponde nel ticket della richiesta. Dopo il suo consenso, "
+"aprire il dispositivo e creare la scheda di uscita. Un'uscita si propone "
+"dalla scheda Attribuzioni del dispositivo."
+
+#: src/SetupWizard.php:121 templates/_template_link.html.twig
+msgid "Configuration > Intitulés"
+msgstr "Configurazione > Menu a discesa"
+
+#: src/Template.php:273
+#, php-format
+msgid "Le gabarit « %1$s » est le seul gabarit par défaut du type « %2$s » à l'entité racine : il ne peut pas être supprimé, désactivé, déplacé ni perdre son statut par défaut. Choisissez d'abord un autre gabarit par défaut pour ce type."
+msgstr "Il modello «%1$s» è l'unico modello predefinito del tipo «%2$s» nell'entità radice: non può essere eliminato, disattivato, spostato né perdere lo stato predefinito. Scegliere prima un altro modello predefinito per questo tipo."
+
+#: src/Template.php:303
+#, php-format
+msgid "Le gabarit « %s » n'est plus le gabarit par défaut de ce type."
+msgstr "Il modello «%s» non è più il modello predefinito per questo tipo."
+
+#: templates/_template_link.html.twig
+msgid "Aucun gabarit par défaut : la fiche n'a pas de texte."
+msgstr "Nessun modello predefinito: la scheda non ha testo."
+
+#: templates/_template_link.html.twig
+msgid "Gérer les gabarits de ce type"
+msgstr "Gestire i modelli di questo tipo"
+
+#: templates/_template_link.html.twig
+#, php-format
+msgid "Texte de la fiche (conditions générales, charte) : gabarit « %s »."
+msgstr "Testo della scheda (condizioni generali, regolamento): modello «%s»."
+
+#: templates/config_form.html.twig
+msgid "Gérer les chartes"
+msgstr "Gestire i regolamenti"
+
+#: templates/template_form.html.twig
+msgid "Copie d'un gabarit existant : modifiez-la, puis cliquez sur « Créer ». Le gabarit d'origine ne change pas."
+msgstr "Copia di un modello esistente: modificarla, poi fare clic su «Crea». Il modello originale non cambia."
+
+#: templates/template_form.html.twig
+msgid "Dupliquer"
+msgstr "Duplica"
+
+#: templates/template_form.html.twig
+msgid "Il remplace le gabarit par défaut actuel de ce type dans la même entité."
+msgstr "Sostituisce l'attuale modello predefinito di questo tipo nella stessa entità."
+
+#: templates/template_form.html.twig
+msgid "Lecture seule : votre profil ou votre entité ne permet pas de modifier ce gabarit."
+msgstr "Sola lettura: il profilo o l'entità non consente di modificare questo modello."
+
+#: templates/template_form.html.twig
+msgid "Seul gabarit par défaut de ce type à l'entité racine : il ne peut être ni supprimé, ni désactivé. Pour le remplacer, cochez cette case sur un autre gabarit du même type."
+msgstr "Unico modello predefinito di questo tipo nell'entità radice: non può essere eliminato né disattivato. Per sostituirlo, selezionare questa casella su un altro modello dello stesso tipo."
+
+#: templates/template_form.html.twig
+msgid "Une entité sans gabarit par défaut utilise celui de l'entité parente la plus proche qui a coché « Sous-entités », puis celui de l'entité racine, qui sert toujours à toutes les entités."
+msgstr "Un'entità senza modello predefinito usa quello dell'entità padre più vicina che ha selezionato «Entità figlio», poi quello dell'entità radice, che vale sempre per tutte le entità."
+
 #~ msgid "Configuration assetsign & signature"
 #~ msgstr "Configurazione consegna e firma"
 
 #~ msgid "+ Nouveau gabarit"
 #~ msgstr "+ Nuovo modello"
-
-#~ msgid "Gérer les gabarits de ce type"
-#~ msgstr "Gestisci i modelli di questo tipo"
 
 #~ msgid "Accessoires d'attribution"
 #~ msgstr "Accessori di attribuzione"
@@ -12452,3 +13409,186 @@ msgstr ""
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Punti di controllo di manutenzione"
+
+msgid "Personne dans le périmètre"
+msgstr "Nessuno nel perimetro"
+
+#, php-format
+msgid "%1$d sur %2$d en règle"
+msgstr "%1$d su %2$d in regola"
+
+msgid "Conformité globale"
+msgstr "Conformità complessiva"
+
+msgid "Voir les personnes"
+msgstr "Vedere le persone"
+
+msgid "Dans les entités que vous voyez"
+msgstr "Nelle entità che vede"
+
+#, php-format
+msgid "Nouvelle campagne : %1$s, révision %2$s"
+msgstr "Nuova campagna: %1$s, revisione %2$s"
+
+msgid "Rien n'est encore envoyé. En lançant la campagne, chaque personne ci-dessous reçoit une demande de signature."
+msgstr "Non è ancora stato inviato nulla. Avviando la campagna, ogni persona qui sotto riceve una richiesta di firma."
+
+msgid "GRC Manager affiche le taux de la dernière campagne de l'entité : après le lancement, ce sera celui de cette campagne, et non la conformité globale."
+msgstr "GRC Manager mostra il tasso dell'ultima campagna dell'entità: dopo l'avvio sarà quello di questa campagna e non la conformità complessiva."
+
+#, php-format
+msgid "Personnes invitées : %d"
+msgstr "Persone invitate: %d"
+
+msgid "Qui a signé la version en vigueur de cette charte, parmi toutes les personnes qui doivent la signer, quelle que soit la campagne."
+msgstr "Chi ha firmato la versione in vigore di questo regolamento, tra tutte le persone che devono firmarlo, qualunque sia la campagna."
+
+msgid "Cliquez sur un état pour filtrer la liste, cochez les personnes à qui demander une signature, puis préparez la campagne. Rien n'est envoyé avant que vous la lanciez."
+msgstr "Faccia clic su uno stato per filtrare l'elenco, selezioni le persone a cui chiedere una firma, poi prepari la campagna. Non viene inviato nulla prima dell'avvio."
+
+#, php-format
+msgid "Conformité globale : %1$s, révision %2$s"
+msgstr "Conformità complessiva: %1$s, revisione %2$s"
+
+msgid "Fiche de la charte"
+msgstr "Scheda del regolamento"
+
+msgid "Les personnes qui doivent signer ne sont pas définies"
+msgstr "Le persone che devono firmare non sono definite"
+
+msgid "Choisissez-les dans la fiche de la charte : tous les utilisateurs actifs, des groupes ou des profils."
+msgstr "Le scelga nella scheda del regolamento: tutti gli utenti attivi, gruppi o profili."
+
+msgid "Personnes qui doivent signer"
+msgstr "Persone che devono firmare"
+
+#, php-format
+msgid "Ces chiffres portent seulement sur les entités que vous voyez : %1$d sur les %2$d de la charte."
+msgstr "Queste cifre riguardano solo le entità che vede: %1$d su %2$d del regolamento."
+
+msgid "Ces chiffres portent sur les entités que vous voyez, soit toutes celles de la charte."
+msgstr "Queste cifre riguardano le entità che vede, cioè tutte quelle del regolamento."
+
+msgid "Une personne ignorée dans une campagne de cette version est comptée à part, hors du taux, comme dans la campagne."
+msgstr "Una persona ignorata in una campagna di questa versione è contata a parte, fuori dal tasso, come nella campagna."
+
+msgid "Une fiche de remise signée compte aussi, si la charte qu'elle porte est celle en vigueur."
+msgstr "Conta anche un modulo di consegna firmato, se il regolamento che contiene è quello in vigore."
+
+msgid "Tous les états"
+msgstr "Tutti gli stati"
+
+msgid "Groupe (sous-groupes compris)"
+msgstr "Gruppo (sottogruppi inclusi)"
+
+msgid "Aucune personne ne correspond"
+msgstr "Nessuna persona corrisponde"
+
+msgid "Préparer une campagne avec les personnes cochées"
+msgstr "Preparare una campagna con le persone selezionate"
+
+#, php-format
+msgid "Avec toutes les personnes non conformes de la liste, sans demande en cours (%d)"
+msgstr "Con tutte le persone non in regola dell'elenco, senza richiesta in corso (%d)"
+
+msgid "Rien n'est envoyé à cette étape."
+msgstr "In questa fase non viene inviato nulla."
+
+msgid "Cocher les personnes non conformes de la page"
+msgstr "Selezionare le persone non in regola della pagina"
+
+msgid "Campagne ou fiche"
+msgstr "Campagna o modulo"
+
+#, php-format
+msgid "Choisir %s"
+msgstr "Scegliere %s"
+
+#, php-format
+msgid "Fiche de remise %s"
+msgstr "Modulo di consegna %s"
+
+msgid "Dans une autre entité"
+msgstr "In un'altra entità"
+
+msgid "Périmètre"
+msgstr "Perimetro"
+
+msgid "Groupes"
+msgstr "Gruppi"
+
+msgid "Compter aussi les membres des sous-groupes"
+msgstr "Contare anche i membri dei sottogruppi"
+
+msgid "Profils"
+msgstr "Profili"
+
+msgid "Sert à suivre la conformité globale : combien de ces personnes ont signé la version en vigueur, toutes campagnes confondues. Rien n'est envoyé et les campagnes ne changent pas. Seuls comptent les comptes actifs habilités dans l'entité de la charte (et ses sous-entités si elle les concerne)."
+msgstr "Serve a seguire la conformità complessiva: quante di queste persone hanno firmato la versione in vigore, considerando tutte le campagne. Non viene inviato nulla e le campagne non cambiano. Contano solo gli account attivi abilitati nell'entità del regolamento (e nelle sue sotto-entità se le riguarda)."
+
+msgid "Périmètre non défini"
+msgstr "Perimetro non definito"
+
+msgid "Cochez au moins une personne qui n'est pas en règle."
+msgstr "Selezioni almeno una persona non in regola."
+
+msgid "Personnes"
+msgstr "Persone"
+
+msgid "Choisies dans la conformité de la charte"
+msgstr "Scelte nella conformità del regolamento"
+
+msgid "Aucune personne à inviter : celles que vous avez choisies sont en règle, ont déjà une demande en cours ou ne sont plus dans le périmètre."
+msgstr "Nessuno da invitare: le persone scelte sono in regola, hanno già una richiesta in corso o non sono più nel perimetro."
+
+msgid "Choisissez au moins un groupe ou un profil parmi les personnes qui doivent signer."
+msgstr "Scelga almeno un gruppo o un profilo per le persone che devono firmare."
+
+msgid "En règle"
+msgstr "In regola"
+
+msgid "Jamais signée"
+msgstr "Mai firmato"
+
+msgid "Ancienne version signée"
+msgstr "Versione precedente firmata"
+
+msgid "Demande en cours"
+msgstr "Richiesta in corso"
+
+msgid "Cette charte est inactive : activez-la pour la faire signer."
+msgstr "Questo regolamento è inattivo: lo attivi per farlo firmare."
+
+msgid "Choisissez l'entité de la charte ou une de ses sous-entités dans le sélecteur d'entité de GLPI pour préparer une campagne."
+msgstr "Scelga l'entità del regolamento o una delle sue sotto-entità nel selettore di entità di GLPI per preparare una campagna."
+
+msgid "Cette charte n'a pas de contenu : complétez-la pour la faire signer."
+msgstr "Questo regolamento non ha contenuto: lo completi per farlo firmare."
+
+msgid "Non défini (pas de suivi global)"
+msgstr "Non definito (nessun monitoraggio complessivo)"
+
+msgid "Tous les utilisateurs actifs"
+msgstr "Tutti gli utenti attivi"
+
+msgid "Les membres d'un ou plusieurs groupes"
+msgstr "I membri di uno o più gruppi"
+
+msgid "Les personnes qui ont un ou plusieurs profils"
+msgstr "Le persone che hanno uno o più profili"
+
+#, php-format
+msgid "Groupe supprimé ou d'une autre entité (n° %d)"
+msgstr "Gruppo eliminato o di un'altra entità (n. %d)"
+
+#, php-format
+msgid "Profils : %s"
+msgstr "Profili: %s"
+
+#, php-format
+msgid "Groupes : %s (sous-groupes compris)"
+msgstr "Gruppi: %s (sottogruppi inclusi)"
+
+#, php-format
+msgid "Groupes : %s (sans les sous-groupes)"
+msgstr "Gruppi: %s (sottogruppi esclusi)"

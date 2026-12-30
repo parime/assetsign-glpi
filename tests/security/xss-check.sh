@@ -67,15 +67,20 @@ for url in \
   "custodycase.form.php?id=$(id custody_A)" custodycase.php \
   "template.form.php?id=$(id templates_A)" "kit.form.php?id=$(id kits_A)" "accessory.form.php?id=$(id accessories_A)" \
   "checklistitem.form.php?id=$(id checklistitems_A)" "maintenancechecklistitem.form.php?id=$(id maintenancechecklistitems_A)" \
-  "setup.php?entities_id=$(id a)" "config.php?entities_id=$(id a)" "charter.form.php?id=$(id charter_A)" "charterversions.php?charters_id=$(id charter_A)" "charter.form.php?id=$(id terms_A)" "charterversions.php?charters_id=$(id terms_A)" "charter.form.php?specific_terms=1&entities_id=$(id a)&example=phone" "charter.form.php?specific_terms=1&entities_id=$(id a)&example=%3Csvg%2Fonload%3Dalert(1)%3E" "qrlabel.php?itemtype=Computer&items_id=$(id computer_A)" \
+  "setup.php?entities_id=$(id a)" "config.php?entities_id=$(id a)" "charter.form.php?id=$(id charter_A)" "charterversions.php?charters_id=$(id charter_A)" "chartercompliance.php?id=$(id charter_A)" "chartercompliance.php?id=$(id charter_A)&name=%3Csvg%2Fonload%3Dalert(1)%3E" "charter.form.php?id=$(id terms_A)" "charterversions.php?charters_id=$(id terms_A)" "charter.form.php?specific_terms=1&entities_id=$(id a)&example=phone" "charter.form.php?specific_terms=1&entities_id=$(id a)&example=%3Csvg%2Fonload%3Dalert(1)%3E" "qrlabel.php?itemtype=Computer&items_id=$(id computer_A)" \
   assetsign.php maintenance.php movement.php departure.php campaign.php charter.php template.php kit.php accessory.php \
-  checklistitem.php maintenancechecklistitem.php csr.php integrity.php physicalinventory.php recovery.php deadline.php proofexport.php stock.php "stock.php?models=1&by=entity" "stock.php?list=stock&itemtype=Computer&types_id=$(id stock_type_A)" \
+  checklistitem.php maintenancechecklistitem.php csr.php integrity.php physicalinventory.php recovery.php returnshipment.php disposalrequest.php deadline.php proofexport.php stock.php "stock.php?models=1&by=entity" "stock.php?list=stock&itemtype=Computer&types_id=$(id stock_type_A)" \
   "physicalinventory.form.php?id=$(id physicalinventory_A)" \
   "assetsign.form.php?itemtype=Computer&items_id=$(id computer_A)" "assetsign.form.php?q=onload" \
   "bulktransfer.php?from=$(id partant_A)&to=$(id technician)" \
+  loan.php "loan.form.php?reservations_id=$(id reservation_A)" "assetsign.form.php?id=$(id loan_sheet_A)" \
   "replacement.php?itemtype=Computer&items_id=$(id computer_A)"; do
   check "front/$url" "$P/$url"
 done
+# Issue #605 : la page de préparation n'existe qu'une fois des personnes choisies.
+token=$(curl -s -c "$JAR" -b "$JAR" "$BASE/front/central.php" | grep -o 'glpi:csrf_token" content="[^"]*"' | sed 's/.*content="//;s/"//')
+curl -s -o /dev/null -c "$JAR" -b "$JAR" -d "id=$(id charter_A)&prepare=all&_glpi_csrf_token=$token" "$P/chartercompliance.php"
+check "front/chartercompliance.php : campagne préparée" "$P/chartercompliance.php?id=$(id charter_A)&prepare=1"
 for t in 'GlpiPlugin\Assetsign\Assetsign' 'GlpiPlugin\Assetsign\PassportEvent' 'GlpiPlugin\Assetsign\Maintenance' 'GlpiPlugin\Assetsign\Movement' 'GlpiPlugin\Assetsign\WipeAttestation' 'GlpiPlugin\Assetsign\CustodyCase'; do
   check "onglet $t (ordinateur)" "$(tab Computer "$t" "$(id computer_A)")"
 done

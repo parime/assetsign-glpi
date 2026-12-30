@@ -230,6 +230,12 @@ class Campaign extends Compat\Base\CampaignBase
        $groupsId = (int) $fields['groups_id'];
        $profilesId = (int) $fields['profiles_id'];
        $launchedBy = (int) $fields['users_id'];
+       $people = (int) $fields['resign_scope'] === CampaignLogic::SCOPE_SELECTION
+           ? [['label' => __('Personnes', 'assetsign'), 'value' => __('Choisies dans la conformité de la charte', 'assetsign')]]
+           : [
+               ['label' => __('Groupe', 'assetsign'), 'value' => $groupsId > 0 ? (string) \Dropdown::getDropdownName('glpi_groups', $groupsId) : __('Tous les groupes', 'assetsign')],
+               ['label' => __('Profil', 'assetsign'), 'value' => $profilesId > 0 ? (string) \Dropdown::getDropdownName('glpi_profiles', $profilesId) : __('Tous les profils', 'assetsign')],
+           ];
        return [
            ['label' => __('Type de campagne', 'assetsign'), 'value' => match (true) {
                $this->isTerms()   => __('Signature de conditions particulières', 'assetsign'),
@@ -238,8 +244,7 @@ class Campaign extends Compat\Base\CampaignBase
            }],
            ['label' => __('Entité', 'assetsign'), 'value' => (string) \Dropdown::getDropdownName('glpi_entities', (int) $fields['entities_id'])],
            ['label' => __('Sous-entités', 'assetsign'), 'value' => !empty($fields['is_recursive']) ? __('Incluses', 'assetsign') : __('Non incluses', 'assetsign')],
-           ['label' => __('Groupe', 'assetsign'), 'value' => $groupsId > 0 ? (string) \Dropdown::getDropdownName('glpi_groups', $groupsId) : __('Tous les groupes', 'assetsign')],
-           ['label' => __('Profil', 'assetsign'), 'value' => $profilesId > 0 ? (string) \Dropdown::getDropdownName('glpi_profiles', $profilesId) : __('Tous les profils', 'assetsign')],
+           ...$people,
            ['label' => __('Date limite', 'assetsign'), 'value' => (string) ($fields['date_deadline'] ? Html::convDate($fields['date_deadline']) : __('Aucune', 'assetsign'))],
            ['label' => __('Lancée le', 'assetsign'), 'value' => (string) Html::convDateTime($fields['date_creation'])],
            ['label' => __('Lancée par', 'assetsign'), 'value' => $launchedBy > 0 ? getUserName($launchedBy) : __('Tâche automatique', 'assetsign')],
@@ -252,31 +257,46 @@ class Campaign extends Compat\Base\CampaignBase
     * parente avec une habilitation récursive).
     */
    public static function isEligibleManager(int $usersId, int $entitiesId, bool $isRecursive): bool {
-       global $DB;
+       return $usersId > 0 && self::memberIds($entitiesId, $isRecursive, $usersId) !== [];
+   }
 
-      if ($usersId <= 0) {
-          return false;
-      }
-       $scope = $isRecursive ? array_values(getSonsOf('glpi_entities', $entitiesId)) : [$entitiesId];
-       $or = [['glpi_profiles_users.entities_id' => $scope]];
-       $ancestors = array_values(getAncestorsOf('glpi_entities', $entitiesId));
+   /**
+    * Issue #605 : comptes actifs habilités dans une de ces entités, ou dans une entité parente avec une
+    * habilitation récursive. Une ligne par personne.
+    *
+    * @param list<int> $entities
+    * @return array<string, mixed> critères de $DB->request()
+    */
+   public static function memberCriteria(array $entities): array {
+       $or = [['glpi_profiles_users.entities_id' => $entities]];
+       $ancestors = array_values(array_map('intval', getAncestorsOf('glpi_entities', array_combine($entities, $entities))));
       if ($ancestors !== []) {
           $or[] = ['glpi_profiles_users.entities_id' => $ancestors, 'glpi_profiles_users.is_recursive' => 1];
       }
-       return $DB->request([
+       return [
            'SELECT'     => ['glpi_users.id'],
+           'DISTINCT'   => true,
            'FROM'       => 'glpi_users',
            'INNER JOIN' => [
                'glpi_profiles_users' => ['FKEY' => ['glpi_profiles_users' => 'users_id', 'glpi_users' => 'id']],
            ],
            'WHERE'      => [
-               'glpi_users.id'         => $usersId,
                'glpi_users.is_active'  => 1,
                'glpi_users.is_deleted' => 0,
                ['OR' => $or],
            ],
-           'LIMIT'      => 1,
-       ])->count() > 0;
+       ];
+   }
+
+   /** @return list<int> personnes de memberCriteria() pour une entité, ou une seule d'entre elles */
+   public static function memberIds(int $entitiesId, bool $isRecursive, int $usersId = 0): array {
+       global $DB;
+
+       $criteria = self::memberCriteria($isRecursive ? array_values(array_map('intval', getSonsOf('glpi_entities', $entitiesId))) : [$entitiesId]);
+      if ($usersId > 0) {
+          $criteria['WHERE']['glpi_users.id'] = $usersId;
+      }
+       return array_map('intval', array_column(iterator_to_array($DB->request($criteria), false), 'id'));
    }
 
    /** @throws \RuntimeException personne hors du périmètre de la campagne */
@@ -364,7 +384,11 @@ class Campaign extends Compat\Base\CampaignBase
     * Issue #558 : si `charters_id` désigne des conditions particulières, la campagne se limite
     * toujours aux détenteurs actuels qui ont signé une version précédente.
     *
-    * @param array{name: string, entities_id: int, is_recursive: bool, groups_id: int, profiles_id: int, date_deadline: string, type?: int, only_outdated?: bool, charters_id?: int, users_id_manager?: int} $input
+    * Issue #605 : `users_ids` limite une campagne de charte à des personnes choisies. Elle peut alors
+    * partir pendant une autre campagne de la même charte : à l'appelant d'écarter les personnes qui ont
+    * déjà une demande en cours (CharterCompliance::selectableIds()).
+    *
+    * @param array{name: string, entities_id: int, is_recursive: bool, groups_id: int, profiles_id: int, date_deadline: string, type?: int, only_outdated?: bool, charters_id?: int, users_id_manager?: int, users_ids?: list<int>} $input
     * @throws \RuntimeException campagne de charte sans charte configurée pour l'entité, ou responsable
     *   hors du périmètre (issue #573)
     */
@@ -374,6 +398,16 @@ class Campaign extends Compat\Base\CampaignBase
            : CampaignLogic::TYPE_HOLDING;
        $managerId = max(0, (int) ($input['users_id_manager'] ?? 0));
        self::assertEligibleManager($managerId, (int) $input['entities_id'], (bool) $input['is_recursive']);
+       $selected = null;
+      if ($type === CampaignLogic::TYPE_CHARTER && isset($input['users_ids'])) {
+          $selected = array_values(array_intersect(
+              self::memberIds((int) $input['entities_id'], (bool) $input['is_recursive']),
+              $input['users_ids']
+          ));
+         if ($selected === []) {
+             throw new \RuntimeException(__('Aucune personne à inviter : celles que vous avez choisies sont en règle, ont déjà une demande en cours ou ne sont plus dans le périmètre.', 'assetsign'));
+         }
+      }
        $charter = '';
        $charterItem = null;
       if ($type === CampaignLogic::TYPE_CHARTER) {
@@ -388,7 +422,7 @@ class Campaign extends Compat\Base\CampaignBase
          }
           // Deux campagnes de charte en cours sur la même entité : chacun devrait signer deux fois,
           // et le taux de signature (repris par grcmanager) ne suivrait que la plus récente.
-          $running = self::findRunningCharter((int) $input['entities_id'], $charterItem);
+          $running = $selected === null ? self::findRunningCharter((int) $input['entities_id'], $charterItem) : null;
          if ($running !== null) {
              throw new \RuntimeException(sprintf(
                  __('La campagne de charte « %s » est encore en cours pour cette entité : attendez sa date limite ou clôturez-la avant d\'en lancer une nouvelle.', 'assetsign'),
@@ -435,14 +469,18 @@ class Campaign extends Compat\Base\CampaignBase
            'users_id'        => Session::getLoginUserID() ?: 0,
            'users_id_manager' => $managerId,
            // Issue #587 : périmètre d'origine, pour synchroniser la liste plus tard.
-           'resign_scope'    => $restrictTo !== null ? CampaignLogic::SCOPE_RESIGN : CampaignLogic::SCOPE_EVERYONE,
+           'resign_scope'    => match (true) {
+               $selected !== null   => CampaignLogic::SCOPE_SELECTION,
+               $restrictTo !== null => CampaignLogic::SCOPE_RESIGN,
+               default              => CampaignLogic::SCOPE_EVERYONE,
+           },
        ]);
       if (!$id) {
           return null;
       }
        $campaign->getFromDB($id);
 
-      foreach ($campaign->findUsersInScope() as $usersId) {
+      foreach ($selected ?? $campaign->findUsersInScope() as $usersId) {
          if ($restrictTo !== null && !isset($restrictTo[$usersId])) {
              continue;
          }
@@ -594,15 +632,27 @@ class Campaign extends Compat\Base\CampaignBase
     */
    public static function getCharterContent(int $entitiesId): string {
        $template = Template::getDefaultFor(Assetsign::TYPE_HANDOVER, $entitiesId);
-       $html = trim((string) ($template?->fields['charter_content'] ?? ''));
-       $url = (string) (Config::getForEntity($entitiesId)->fields['charter_url'] ?? '');
-      if ($url !== '') {
-          $html .= TwigBlocks::content([TwigBlocks::link($url, $url)]);
-      }
+       $html = self::charterWithLink(
+           (string) ($template?->fields['charter_content'] ?? ''),
+           (string) (Config::getForEntity($entitiesId)->fields['charter_url'] ?? '')
+       );
        $version = $html !== '' ? GrcmanagerCharter::approvedVersion() : null;
       if ($version !== null) {
           $html = GrcmanagerCharter::headerHtml($version) . $html;
       }
+       return $html === '' ? '' : RichText::getSafeHtml($html);
+   }
+
+   private static function charterWithLink(string $text, string $url): string {
+       return trim($text) . ($url !== '' ? TwigBlocks::content([TwigBlocks::link($url, $url)]) : '');
+   }
+
+   /**
+    * Issue #605 : même texte que getCharterContent(), à partir du texte et du lien figés sur une fiche. La
+    * version de GRC Manager n'y figure pas : la fiche ne la portait pas.
+    */
+   public static function composeCharter(string $text, string $url): string {
+       $html = self::charterWithLink($text, $url);
        return $html === '' ? '' : RichText::getSafeHtml($html);
    }
 
@@ -816,11 +866,17 @@ class Campaign extends Compat\Base\CampaignBase
           $last = $DB->request([
               'SELECT' => ['date_creation'],
               'FROM'   => self::getTable(),
-              'WHERE'  => self::charterCriteria($plan['entities_id'], $plan['charter']) + ['entities_id' => $plan['entities_id'], 'is_on_demand' => 0],
+              'WHERE'  => self::charterCriteria($plan['entities_id'], $plan['charter']) + [
+                  'entities_id' => $plan['entities_id'], 'is_on_demand' => 0,
+                  // Issue #605 : une campagne de quelques personnes ne remplace pas le renouvellement de toutes.
+                  'resign_scope' => ['<>', CampaignLogic::SCOPE_SELECTION],
+              ],
               'ORDER'  => 'date_creation DESC',
               'LIMIT'  => 1,
           ])->current();
-         if (CampaignLogic::charterRenewalDue($last['date_creation'] ?? null, $plan['months'], time())) {
+         if (CampaignLogic::charterRenewalDue($last['date_creation'] ?? null, $plan['months'], time())
+             && self::findRunningCharter($plan['entities_id'], $plan['charter']) === null
+         ) {
              $count += self::launchFollowUp($plan, false);
          }
       }
@@ -1150,6 +1206,8 @@ class Campaign extends Compat\Base\CampaignBase
                'charter_hash'     => $hash,
                'charter_revision' => (string) ($charter?->fields['revision'] ?? ''),
                'is_on_demand'     => 0,
+               // Issue #605 : envoyée à quelques personnes choisies, les autres restent à prévenir.
+               'resign_scope'     => ['<>', CampaignLogic::SCOPE_SELECTION],
            ],
        ])->count() === 0;
    }

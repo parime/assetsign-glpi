@@ -44,6 +44,8 @@ use Session;
  *
  * Issue #590 : chaque charte a un responsable et une date de prochaine révision (CharterReview), et
  * peut avoir ses propres réglages de signature (CharterSchedule).
+ *
+ * Issue #605 : les personnes qui doivent signer (CharterScope) et leur conformité (CharterCompliance).
  */
 class Charter extends Compat\Base\CharterBase
 {
@@ -129,7 +131,7 @@ class Charter extends Compat\Base\CharterBase
       }
        $input['revision'] = (string) ($input['revision'] ?? '') !== '' ? $input['revision'] : '1';
        $input['revision_date'] ??= date('Y-m-d');
-       return $this->checkSourceTarget($input) && self::checkManager($input, 0) ? $input : false;
+       return $this->checkSourceTarget($input) && self::checkManager($input, 0) ? self::checkScope($input, []) : false;
    }
 
    /**
@@ -169,7 +171,23 @@ class Charter extends Compat\Base\CharterBase
     * @return array<string, mixed>
     */
    private static function withoutFollowUp(array $input): array {
-       return array_diff_key($input, array_flip([...CharterReview::FIELDS, ...CharterSchedule::FIELDS]));
+       return array_diff_key($input, array_flip([...CharterReview::FIELDS, ...CharterSchedule::FIELDS, ...CharterScope::FIELDS]));
+   }
+
+   /**
+    * Issue #605 : au moins un groupe ou un profil quand le périmètre en demande.
+    *
+    * @param array<string, mixed> $input
+    * @param array<string, mixed> $current
+    * @return array<string, mixed>|false
+    */
+   private static function checkScope(array $input, array $current): array|false {
+       $input = CharterScope::restrictInput($input, $current);
+      if ($input === null) {
+          Session::addMessageAfterRedirect(__('Choisissez au moins un groupe ou un profil parmi les personnes qui doivent signer.', 'assetsign'), false, ERROR);
+          return false;
+      }
+       return $input;
    }
 
    /**
@@ -212,7 +230,7 @@ class Charter extends Compat\Base\CharterBase
       if (CharterReview::mustRearm($input, $this->fields)) {
           $input['review_alert'] = 0;
       }
-       return $input;
+       return self::checkScope($input, $this->fields);
    }
 
    /**
@@ -222,7 +240,7 @@ class Charter extends Compat\Base\CharterBase
     * @return array<string, mixed>
     */
    public static function normalizeInput(array $input): array {
-       $input = CharterSchedule::normalizeInput(CharterReview::normalizeInput($input));
+       $input = CharterScope::normalizeInput(CharterSchedule::normalizeInput(CharterReview::normalizeInput($input)));
       if (array_key_exists('name', $input)) {
           $input['name'] = mb_substr(trim((string) $input['name']), 0, 255);
       }
@@ -578,7 +596,7 @@ class Charter extends Compat\Base\CharterBase
     *
     * Issue #558 : avec $specificTerms, les conditions particulières, avec leur type de matériel.
     *
-    * @return list<array{id: int, name: string, target: string, source: string, revision: string, revision_date: string, is_active: bool, is_recursive: bool, entity: string, configured: bool, signers: int, review: array{manager: string, manager_state: string, date: string, state: string}}>
+    * @return list<array{id: int, name: string, target: string, source: string, revision: string, revision_date: string, is_active: bool, is_recursive: bool, entity: string, configured: bool, signers: int, review: array{manager: string, manager_state: string, date: string, state: string}, compliance: array<string, mixed>|null}>
     */
    public static function listForConfig(int $entitiesId, bool $specificTerms = false): array {
        global $DB;
@@ -613,6 +631,8 @@ class Charter extends Compat\Base\CharterBase
               'configured'    => $charter->isConfigured((int) $row['entities_id']),
               'signers'       => Campaign::countCurrentSigners($charter),
               'review'        => CharterReview::display($row),
+              // Issue #605 : null tant que les personnes qui doivent signer ne sont pas définies.
+              'compliance'    => CharterCompliance::summary($charter),
           ];
       }
        return $rows;
@@ -664,6 +684,9 @@ class Charter extends Compat\Base\CharterBase
            'review'            => CharterReview::display($this->fields),
            'review_soon_days'  => CharterReview::SOON_DAYS,
            'schedule'          => CharterSchedule::formData($this),
+           // Issue #605 : personnes qui doivent signer et conformité globale.
+           'scope'             => $isTerms ? null : (new CharterScope($this->fields))->formData(),
+           'compliance'        => $isNew || $isTerms ? null : CharterCompliance::summary($this),
            'manager_dropdown_safe_html' => $isTerms ? '' : (string) \User::dropdown([
                'name'        => 'users_id_manager',
                'value'       => (int) ($this->fields['users_id_manager'] ?? 0),
@@ -744,6 +767,13 @@ class Charter extends Compat\Base\CharterBase
              $migration->addKey($table, 'users_id_manager');
              $migration->migrationOneTable($table);
          }
+          // Issue #605 : 0 = pas de périmètre, les chartes existantes ne changent pas.
+         if (!$DB->fieldExists($table, 'signer_scope')) {
+             $migration->addField($table, 'signer_scope', 'tinyint NOT NULL DEFAULT 0', ['after' => 'resign_on_change']);
+             $migration->addField($table, 'signer_scope_ids', 'text', ['after' => 'signer_scope']);
+             $migration->addField($table, 'signer_subgroups', 'tinyint NOT NULL DEFAULT 1', ['after' => 'signer_scope_ids']);
+             $migration->migrationOneTable($table);
+         }
           return;
       }
        $migration->displayMessage('Création de la table ' . $table);
@@ -767,6 +797,9 @@ class Charter extends Compat\Base\CharterBase
              `renewal_months` smallint NOT NULL DEFAULT -1,
              `deadline_days` smallint NOT NULL DEFAULT -1,
              `resign_on_change` tinyint NOT NULL DEFAULT -1,
+             `signer_scope` tinyint NOT NULL DEFAULT 0,
+             `signer_scope_ids` text,
+             `signer_subgroups` tinyint NOT NULL DEFAULT 1,
              `date_creation` timestamp NULL DEFAULT NULL,
              `date_mod` timestamp NULL DEFAULT NULL,
              PRIMARY KEY (`id`),

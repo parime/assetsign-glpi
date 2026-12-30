@@ -71,6 +71,11 @@
     </div>
   </div>
 
+  {# Issue #323 : retour à distance #}
+  {% if return_shipment|default(null) %}
+    {{ include('@assetsign/_return_shipment.html.twig', return_shipment, with_context = false) }}
+  {% endif %}
+
   {# Issue #557 : licences logicielles des fiches du dossier, et celles que la personne a encore #}
   {% if licenses.lines|default([])|length or remaining_licenses|length %}
     <div class="card mb-3">

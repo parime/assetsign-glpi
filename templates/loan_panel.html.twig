@@ -1,0 +1,30 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #373 : prêts de matériel, au-dessus de la liste des attributions. #}
+<div class="card mb-3" id="assetsign-loan-panel">
+  <div class="card-body d-flex flex-wrap align-items-center gap-2">
+    <i class="ti ti-calendar-check fs-2" aria-hidden="true"></i>
+    <strong class="me-2">{{ __('Prêts de matériel', 'assetsign') }}</strong>
+    <span class="badge bg-primary-subtle text-primary-emphasis" data-loan-pickups="{{ pickups }}">{{ _n('%d retrait à préparer', '%d retraits à préparer', pickups, 'assetsign')|format(pickups) }}</span>
+    <span class="badge bg-info-subtle text-info-emphasis" data-loan-active="{{ loans }}">{{ _n('%d prêt en cours', '%d prêts en cours', loans, 'assetsign')|format(loans) }}</span>
+    {% if returns > 0 %}
+      <span class="badge bg-warning-subtle text-warning-emphasis" data-loan-returns="{{ returns }}">{{ _n('%d restitution à faire', '%d restitutions à faire', returns, 'assetsign')|format(returns) }}</span>
+    {% endif %}
+    {% if overdue > 0 %}
+      <span class="badge bg-danger-subtle text-danger-emphasis" data-loan-overdue="{{ overdue }}"><i class="ti ti-alert-triangle" aria-hidden="true"></i> {{ _n('%d en retard', '%d en retard', overdue, 'assetsign')|format(overdue) }}</span>
+    {% endif %}
+    <a href="{{ url }}" class="btn btn-sm btn-outline-secondary ms-auto"><i class="ti ti-list me-1" aria-hidden="true"></i>{{ __('Voir les prêts', 'assetsign') }}</a>
+  </div>
+</div>

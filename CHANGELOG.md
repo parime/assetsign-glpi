@@ -7,6 +7,66 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Gabarits : colonnes « Entité » et « Sous-entités », duplication** (#606, #607). La liste des gabarits
+  (Configuration > Intitulés) montre l'entité de chaque gabarit et s'il sert aux sous-entités. À la
+  création, l'entité se choisit dans le formulaire ; « Dupliquer » ouvre un nouveau gabarit prérempli.
+  Un gabarit partagé avec les sous-entités sert maintenant aux entités filles sans gabarit propre, avant
+  celui de l'entité racine.
+- **Configuration accessible depuis Parc > AssetSign** (#606). Un bouton « Configuration » s'affiche à
+  droite des onglets pour les profils qui ont le droit de la voir, et les chartes informatiques ont
+  leur propre onglet, à un clic de chaque page.
+- **Conformité globale d'une charte informatique** (#605). Dans la fiche d'une charte, choisissez les
+  personnes qui doivent la signer : tous les utilisateurs actifs, des groupes (sous-groupes compris ou
+  non) ou des profils. La page Parc > AssetSign > Chartes informatiques indique alors combien d'entre
+  elles ont signé la version en vigueur, quelle que soit la campagne. Un clic ouvre la liste des
+  personnes avec leur état (en règle, demande en cours, ancienne version signée, jamais signée, ignorée),
+  à filtrer par nom, état ou groupe. Cochez des personnes pour préparer une campagne qui ne s'adresse
+  qu'à elles : rien n'est envoyé avant son lancement. Le chiffre porte sur les entités visibles, et la
+  page le dit. Sans choix, rien ne change.
+- **Sortie du parc approuvée avant la fiche** (#372). Option par entité, désactivée par défaut
+  (Configuration > AssetSign > Sortie du parc > Approbation) : choix des sorties concernées (don, vente,
+  destruction, réforme) et de la personne ou du groupe qui approuve. Le technicien propose la sortie depuis
+  le matériel, avec son motif ; GLPI crée un ticket et demande sa validation à l'approbateur, avec les
+  notifications habituelles des validations. La fiche de sortie (ou la date de réforme) n'est possible
+  qu'après l'accord, un refus demande un motif, et la personne qui propose n'approuve pas sa propre
+  demande. Rien n'est créé ni modifié automatiquement sur le matériel. Les demandes et leurs réponses
+  restent visibles sur le matériel et dans Parc > AssetSign > Sortie et saisie > Demandes de sortie.
+- **Restitution à distance : colis, numéro de suivi et relances** (#323). Option par entité, désactivée par
+  défaut (Configuration > AssetSign > Restitution). Sur une fiche de restitution ou un dossier de départ,
+  le technicien choisit le mode de retour : en main propre, par colis ou dépôt sur site. Par colis, la
+  personne reçoit les consignes d'emballage et l'adresse de retour, puis indique le transporteur et le
+  numéro de suivi depuis « Mon matériel et mes documents ». Sans envoi, GLPI la relance aux délais choisis,
+  une seule fois par étape ; si le colis n'arrive pas, le responsable du parc et le technicien sont
+  prévenus. La personne peut signer avant l'envoi : le contrôle élément par élément reste possible à la
+  réception, et la fiche se termine avec la signature du technicien qui a reçu le matériel. La page
+  « Retours en attente » (Parc > AssetSign > Attributions) les classe du plus ancien au plus récent.
+  Aucun transporteur n'est appelé : le lien de suivi vient d'un modèle d'adresse https.
+- **Fiche de prêt signée au retrait d'un matériel réservé** (#373). Une case par entité, désactivée par
+  défaut (Configuration > AssetSign > Attribution). Depuis la réservation de GLPI, ou depuis Parc >
+  AssetSign > Attributions > « Voir les prêts », le technicien prépare une fiche déjà remplie
+  (bénéficiaire, matériel, date de retour prévue) et l'envoie à la signature. Une réservation donne une
+  seule fiche ; une fiche annulée ou expirée peut être refaite. La réservation n'est jamais modifiée :
+  si elle est prolongée, changée ou supprimée, l'écart est affiché et sa date se reprend d'un clic. La
+  page liste les retraits à préparer, les prêts en cours et en retard ; à l'échéance, ou quelques jours
+  avant (réglable), la restitution est proposée, jamais créée ni clôturée automatiquement. Le rappel et
+  le ticket de retard restent ceux des prêts temporaires.
+
+### Changed
+
+- La page « Export des documents signés » est maintenant dans Parc > AssetSign > Pilotage du parc, à côté
+  du contrôle d'intégrité (#323).
+- **Gabarits gérés dans les intitulés seulement** (#606). La page de configuration n'édite plus les
+  gabarits : chaque onglet de fiche indique le gabarit utilisé et mène à la liste. L'onglet « Compte
+  rendu d'intervention », qui ne contenait que son gabarit, disparaît.
+- **Un seul gabarit par défaut par type et par entité** (#607). Le dernier choisi remplace le précédent.
+  À l'entité racine, le seul gabarit par défaut d'un type ne peut plus être supprimé, désactivé, déplacé
+  ni perdre son statut, dans l'interface, par action massive ou par l'API ; un message explique pourquoi.
+- **« Signaler un problème » : réglage allégé** (#609). Les quatre listes de formulaires du catalogue ne
+  s'affichent que si le renvoi vers un formulaire est choisi. Leur valeur est gardée quand elles sont
+  masquées.
+
 ## [2.49.0] - 2026-12-30
 
 - Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).

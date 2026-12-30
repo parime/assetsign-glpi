@@ -43,7 +43,7 @@ class RunRemindersCommand extends Command
    }
 
    protected function execute(InputInterface $input, OutputInterface $output): int {
-       $count = Assetsign::runReminders();
+       $count = Assetsign::runReminders() + \GlpiPlugin\Assetsign\ReturnShipment::runReminders();
        $output->writeln(sprintf('%d relance(s) envoyée(s).', $count));
 
        return Command::SUCCESS;

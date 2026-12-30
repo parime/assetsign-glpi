@@ -3674,8 +3674,8 @@ msgstr ""
 #: templates/config_form.html.twig
 msgid ""
 "Les champs renseignés des blocs cochés s'ajoutent au tableau du matériel sur "
-"la fiche. Dans le texte du gabarit, un champ s'insère avec "
-"{champ:nom_du_champ} (nom système du champ dans Fields)."
+"la fiche. Dans le texte du gabarit, un champ s'insère avec {champ:"
+"nom_du_champ} (nom système du champ dans Fields)."
 msgstr ""
 "Заполненные поля отмеченных блоков добавляются в таблицу оборудования в "
 "акте. В тексте шаблона вставьте поле как {champ:nom_du_champ} (системное имя "
@@ -4396,23 +4396,6 @@ msgstr ""
 "Пример с вымышленными данными, те же шаблоны Twig, что и в настоящем PDF. "
 "Предпросмотр обновляется автоматически при изменении настройки или "
 "переключении вкладок, ещё до сохранения."
-
-#: templates/config_form.html.twig
-msgid ""
-"Ce gabarit est hérité d'une entité parente : l'enregistrer ici le modifie "
-"pour toutes les entités qui en héritent, pas seulement celle-ci."
-msgstr ""
-"Этот шаблон унаследован от родительской организации: сохранение здесь "
-"изменит его для всех организаций, которые его наследуют, а не только для "
-"этой."
-
-#: templates/config_form.html.twig
-msgid "Enregistrer le gabarit"
-msgstr "Сохранить шаблон"
-
-#: templates/config_form.html.twig
-msgid "Gérer tous les gabarits de ce type"
-msgstr "Управлять всеми шаблонами этого типа"
 
 #: templates/ticket_preparation_tab.html.twig
 msgid "Aucune fiche rattachée à ce ticket."
@@ -7180,12 +7163,12 @@ msgstr ""
 #, php-format
 msgid ""
 "GLPI refuse les adresses internes pour ce plugin : ajoutez %s à la constante "
-"GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/"
-"local_define.php)."
+"GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/local_define."
+"php)."
 msgstr ""
 "GLPI запрещает этому плагину внутренние адреса: добавьте %s в константу "
-"GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/"
-"local_define.php)."
+"GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/local_define."
+"php)."
 
 #: src/Compat/Http.php:244
 msgid ""
@@ -13741,3 +13724,1259 @@ msgid ""
 msgstr ""
 "Возврат № %1$s подписан: лицензия «%2$s» освобождена (возврат подтвердил(а) "
 "%3$s)"
+
+msgid "Transporteur"
+msgstr "Перевозчик"
+
+msgid "Numéro de suivi"
+msgstr "Номер отслеживания"
+
+msgid "Le colis est parti"
+msgstr "Посылка отправлена"
+
+msgid "Corriger l'envoi"
+msgstr "Исправить отправку"
+
+msgid "Matériel à renvoyer"
+msgstr "Оборудование к возврату"
+
+msgid "Envoi attendu le"
+msgstr "Ожидаемая дата отправки"
+
+msgid "Retour attendu le"
+msgstr "Ожидаемая дата возврата"
+
+msgid "Retour du matériel"
+msgstr "Возврат оборудования"
+
+msgid "Ce matériel revient avec tout le dossier de départ."
+msgstr "Это оборудование возвращается вместе со всем делом об увольнении."
+
+msgid "Ouvrir le dossier de départ"
+msgstr "Открыть дело об увольнении"
+
+msgid "Demandé le"
+msgstr "Дата запроса"
+
+msgid "Reçu le"
+msgstr "Дата получения"
+
+msgid "Contrôlé le"
+msgstr "Дата проверки"
+
+msgid ""
+"Choisissez comment le matériel revient. Par colis, la personne reçoit les "
+"consignes et l'adresse, indique le numéro de suivi, et la fiche se termine "
+"avec la signature du technicien après le contrôle."
+msgstr ""
+"Выберите, как возвращается оборудование. При отправке посылкой сотрудник "
+"получает инструкции и адрес, указывает номер отслеживания, а лист "
+"завершается подписью техника после проверки."
+
+msgid "Mode de retour"
+msgstr "Способ возврата"
+
+msgid "Date attendue"
+msgstr "Ожидаемая дата"
+
+msgid "Modifier la demande"
+msgstr "Изменить запрос"
+
+msgid "Demander le retour"
+msgstr "Запросить возврат"
+
+#, php-format
+msgid "%d élément reste à contrôler sur sa fiche de restitution."
+msgid_plural "%d éléments restent à contrôler sur leur fiche de restitution."
+msgstr[0] "%d элемент ещё нужно проверить в листе возврата."
+msgstr[1] "%d элемента ещё нужно проверить в листе возврата."
+msgstr[2] "%d элементов ещё нужно проверить в листе возврата."
+
+msgid "Tous les éléments inventoriés sont contrôlés."
+msgstr "Все учтённые элементы проверены."
+
+msgid "Matériel reçu"
+msgstr "Оборудование получено"
+
+msgid "Terminer le contrôle"
+msgstr "Завершить проверку"
+
+msgid "Ne plus suivre ce retour"
+msgstr "Больше не отслеживать этот возврат"
+
+msgid "Retour à distance"
+msgstr "Удалённый возврат"
+
+msgid ""
+"Suivi du matériel depuis la demande de retour jusqu'à son contrôle : en main "
+"propre, par colis ou déposé sur site. Le plugin n'appelle aucun "
+"transporteur : il affiche seulement un lien vers sa page de suivi."
+msgstr ""
+"Отслеживание оборудования от запроса возврата до проверки: лично, посылкой "
+"или со сдачей на месте. Плагин не обращается к перевозчику: он только "
+"показывает ссылку на его страницу отслеживания."
+
+msgid "Suivre le retour du matériel"
+msgstr "Отслеживать возврат оборудования"
+
+msgid ""
+"Ajoute le bloc « Retour du matériel » sur les fiches de restitution et les "
+"dossiers de départ, et la page « Retours en attente »."
+msgstr ""
+"Добавляет блок «Возврат оборудования» в листы возврата и дела об увольнении, "
+"а также страницу «Ожидаемые возвраты»."
+
+msgid "Adresse de retour"
+msgstr "Адрес возврата"
+
+msgid "Consignes d'emballage"
+msgstr "Инструкции по упаковке"
+
+msgid "Modèle d'adresse de suivi"
+msgstr "Шаблон адреса отслеживания"
+
+msgid ""
+"Adresse https:// de la page de suivi de votre transporteur ; le numéro du "
+"colis remplace {tracking}. Vide : le numéro est affiché sans lien."
+msgstr ""
+"Адрес https:// страницы отслеживания вашего перевозчика; номер посылки "
+"заменяет {tracking}. Пусто: номер показывается без ссылки."
+
+msgid "Délai pour renvoyer le matériel (jours)"
+msgstr "Срок возврата оборудования (дни)"
+
+msgid "Date attendue proposée à la demande, modifiable sur chaque retour."
+msgstr ""
+"Дата, предлагаемая при запросе; её можно изменить для каждого возврата."
+
+msgid "Relances (jours après la date attendue)"
+msgstr "Напоминания (дней после ожидаемой даты)"
+
+msgid ""
+"Nombres séparés par des virgules, par exemple 2,7. Colis seulement, tant "
+"qu'aucun numéro de suivi n'est indiqué. Vide : aucune relance."
+msgstr ""
+"Числа через запятую, например 2,7. Только для посылок, пока не указан номер "
+"отслеживания. Пусто: без напоминаний."
+
+msgid "Alerte au responsable du parc (jours)"
+msgstr "Оповещение ответственного за парк (дни)"
+
+msgid ""
+"Colis pas encore reçu : jours après la date attendue, ou après l'envoi s'il "
+"est parti. 0 : aucune alerte."
+msgstr ""
+"Посылка ещё не получена: дней после ожидаемой даты или после отправки, если "
+"она отправлена. 0: без оповещения."
+
+msgid "Responsable du parc"
+msgstr "Ответственный за парк"
+
+msgid ""
+"Prévenu, avec le technicien de la fiche, quand un colis n'arrive pas. Les "
+"messages se modifient dans Configuration > Notifications ; ils partent avec "
+"l'action automatique « assetsignReminders »."
+msgstr ""
+"Получает оповещение вместе с техником листа, если посылка не приходит. "
+"Сообщения изменяются в разделе Настройки > Уведомления; их отправляет "
+"автоматическое действие «assetsignReminders»."
+
+msgid "Colis envoyé le"
+msgstr "Посылка отправлена"
+
+msgid "Retours en attente"
+msgstr "Ожидаемые возвраты"
+
+msgid "Aucun retour en attente"
+msgstr "Нет ожидаемых возвратов"
+
+msgid ""
+"Un retour se demande depuis une fiche de restitution ou un dossier de départ."
+msgstr "Возврат запрашивается из листа возврата или дела об увольнении."
+
+#, php-format
+msgid "Depuis %d jour"
+msgid_plural "Depuis %d jours"
+msgstr[0] "%d день"
+msgstr[1] "%d дня"
+msgstr[2] "%d дней"
+
+msgid "Mode de retour enregistré."
+msgstr "Способ возврата сохранён."
+
+msgid "Envoi du colis enregistré."
+msgstr "Отправка посылки сохранена."
+
+msgid "Réception enregistrée. Contrôlez maintenant chaque élément."
+msgstr "Получение сохранено. Теперь проверьте каждый элемент."
+
+msgid "Contrôle du retour terminé"
+msgstr "Проверка возврата завершена"
+
+msgid "Le retour n'est plus suivi."
+msgstr "Возврат больше не отслеживается."
+
+msgid ""
+"Modèle d'adresse de suivi refusé : il doit commencer par https:// et "
+"contenir {tracking} après le nom du site. Le réglage précédent est conservé."
+msgstr ""
+"Шаблон адреса отслеживания отклонён: он должен начинаться с https:// и "
+"содержать {tracking} после имени сайта. Прежняя настройка сохранена."
+
+msgid ""
+"Responsable du parc refusé : choisissez une personne active qui a accès à "
+"cette entité. Le réglage précédent est conservé."
+msgstr ""
+"Ответственный за парк отклонён: выберите активного сотрудника с доступом к "
+"этой организации. Прежняя настройка сохранена."
+
+msgid ""
+"Le matériel dont le retour est demandé et pas encore contrôlé, du plus "
+"ancien au plus récent : en main propre, par colis ou déposé sur site."
+msgstr ""
+"Оборудование, возврат которого запрошен и ещё не проверен, начиная с самого "
+"старого: лично, посылкой или сданное на месте."
+
+msgid ""
+"Ouvrez un retour pour enregistrer sa réception, contrôler chaque élément et "
+"terminer le contrôle. Un retour se demande depuis une fiche de restitution "
+"ou un dossier de départ."
+msgstr ""
+"Откройте возврат, чтобы отметить получение, проверить каждый элемент и "
+"завершить проверку. Возврат запрашивается из листа возврата или дела об "
+"увольнении."
+
+msgid "Retour par colis : matériel à envoyer"
+msgstr "Возврат посылкой: оборудование к отправке"
+
+msgid "Retour par colis : relance"
+msgstr "Возврат посылкой: напоминание"
+
+msgid "Retour par colis : matériel non reçu"
+msgstr "Возврат посылкой: оборудование не получено"
+
+msgid "Personne qui restitue"
+msgstr "Сотрудник, возвращающий оборудование"
+
+msgid "Responsable du parc (réglage de l'entité)"
+msgstr "Ответственный за парк (настройка организации)"
+
+msgid "Lien de suivi du colis"
+msgstr "Ссылка для отслеживания посылки"
+
+msgid "Page où indiquer le numéro de suivi"
+msgstr "Страница для ввода номера отслеживания"
+
+msgid "Retour de matériel"
+msgid_plural "Retours de matériel"
+msgstr[0] "Возврат оборудования"
+msgstr[1] "Возврата оборудования"
+msgstr[2] "Возвратов оборудования"
+
+msgid "En main propre"
+msgstr "Лично"
+
+msgid "Par colis"
+msgstr "Посылкой"
+
+msgid "Dépôt sur site"
+msgstr "Сдача на месте"
+
+msgid "Demandé"
+msgstr "Запрошен"
+
+msgid "Expédié"
+msgstr "Отправлен"
+
+msgid "Reçu"
+msgstr "Получен"
+
+msgid "Contrôlé"
+msgstr "Проверен"
+
+msgid "Le retour de cette restitution ne peut pas être suivi."
+msgstr "Этот возврат нельзя отслеживать."
+
+msgid "Choisissez un mode de retour."
+msgstr "Выберите способ возврата."
+
+msgid "La date attendue n'est pas valable."
+msgstr "Ожидаемая дата недействительна."
+
+msgid ""
+"Le mode de retour ne peut plus être modifié : le matériel est déjà expédié "
+"ou reçu."
+msgstr ""
+"Способ возврата больше нельзя изменить: оборудование уже отправлено или "
+"получено."
+
+msgid "Le retour n'a pas pu être enregistré."
+msgstr "Не удалось сохранить возврат."
+
+#, php-format
+msgid "Mode de retour : %s"
+msgstr "Способ возврата: %s"
+
+msgid "Cette restitution n'est pas la vôtre."
+msgstr "Это не ваш возврат."
+
+msgid "L'envoi de ce retour ne peut plus être modifié."
+msgstr "Отправку этого возврата больше нельзя изменить."
+
+msgid "Indiquez le numéro de suivi du colis."
+msgstr "Укажите номер отслеживания посылки."
+
+msgid ""
+"La date d'envoi n'est pas valable : elle ne peut pas être dans le futur."
+msgstr "Дата отправки недействительна: она не может быть в будущем."
+
+#, php-format
+msgid "Colis expédié, numéro de suivi %s"
+msgstr "Посылка отправлена, номер отслеживания %s"
+
+msgid "Ce retour est déjà reçu."
+msgstr "Этот возврат уже получен."
+
+msgid "Enregistrez d'abord la réception du matériel."
+msgstr "Сначала отметьте получение оборудования."
+
+#, php-format
+msgid "Il reste %d élément à contrôler sur la fiche de restitution."
+msgid_plural "Il reste %d éléments à contrôler sur les fiches de restitution."
+msgstr[0] "Осталось проверить %d элемент в листе возврата."
+msgstr[1] "Осталось проверить %d элемента в листах возврата."
+msgstr[2] "Осталось проверить %d элементов в листах возврата."
+
+msgid ""
+"Le suivi ne peut plus être retiré : le matériel est déjà expédié ou reçu."
+msgstr ""
+"Отслеживание больше нельзя убрать: оборудование уже отправлено или получено."
+
+msgid "Suivi du retour retiré"
+msgstr "Отслеживание возврата убрано"
+
+msgid "Cette restitution est annulée ou introuvable."
+msgstr "Этот возврат отменён или не найден."
+
+msgid ""
+"Enregistrez d'abord la réception du colis et terminez le contrôle du retour."
+msgstr "Сначала отметьте получение посылки и завершите проверку возврата."
+
+#: templates/loan_list.html.twig templates/loan_panel.html.twig
+#: front/loan.php:29
+msgid "Prêts de matériel"
+msgstr "Выдача оборудования во временное пользование"
+
+#: templates/loan_list.html.twig
+msgid "Retour aux attributions"
+msgstr "Назад к выдачам"
+
+#: templates/loan_list.html.twig
+msgid ""
+"Les réservations se font dans Outils > Réservations. Ici, préparez la fiche "
+"signée au retrait, suivez les prêts et faites la restitution au retour. Rien "
+"n'est créé ni clôturé automatiquement."
+msgstr ""
+"Бронирование выполняется в разделе Инструменты > Бронирование. Здесь можно "
+"подготовить акт, подписываемый при получении, следить за выдачами и оформить "
+"возврат. Ничего не создаётся и не закрывается автоматически."
+
+#: templates/loan_list.html.twig
+msgid ""
+"Les fiches de prêt depuis une réservation ne sont pas activées pour vos "
+"entités (configuration du plugin, onglet Attribution). Les prêts déjà en "
+"cours restent affichés."
+msgstr ""
+"Акты временной выдачи по бронированию не включены для ваших организаций "
+"(настройки плагина, вкладка «Выдача»). Текущие выдачи по-прежнему "
+"отображаются."
+
+#: templates/loan_list.html.twig
+msgid "Retraits à préparer"
+msgstr "Выдачи к подготовке"
+
+#: templates/loan_list.html.twig
+#, php-format
+msgid "Aucune réservation à remettre dans les %d prochains jours."
+msgstr "Нет бронирований к выдаче в ближайшие дни (%d)."
+
+#: templates/loan_list.html.twig
+msgid "Retrait prévu"
+msgstr "Планируемая выдача"
+
+#: templates/loan_list.html.twig
+msgid "Fin de la réservation"
+msgstr "Окончание бронирования"
+
+#: templates/loan_list.html.twig templates/loan_reservation.html.twig
+msgid "Préparer la fiche de prêt"
+msgstr "Подготовить акт временной выдачи"
+
+#: templates/loan_list.html.twig
+msgid "Aucun prêt en cours."
+msgstr "Нет текущих выдач."
+
+#: templates/loan_list.html.twig
+#, php-format
+msgid "Seuls les %d prêts dont le retour est le plus proche sont affichés."
+msgstr "Показаны только выдачи с ближайшим сроком возврата (%d)."
+
+#: templates/_loan_differences.html.twig
+msgid ""
+"La réservation a été supprimée dans GLPI. Le prêt continue avec la date de "
+"cette fiche."
+msgstr ""
+"Бронирование удалено в GLPI. Выдача продолжается с датой из этого акта."
+
+#: templates/_loan_differences.html.twig
+#, php-format
+msgid ""
+"La réservation se termine maintenant le %s. La fiche garde sa date tant que "
+"vous ne la changez pas."
+msgstr ""
+"Бронирование теперь заканчивается %s. Дата в акте сохраняется, пока вы её не "
+"измените."
+
+#: templates/_loan_differences.html.twig
+msgid ""
+"Le bénéficiaire ou le matériel de la réservation a changé depuis. Fiche non "
+"signée : annulez-la, puis préparez-en une nouvelle. Fiche signée : faites la "
+"restitution."
+msgstr ""
+"Получатель или оборудование в бронировании с тех пор изменились. Акт не "
+"подписан: отмените его и подготовьте новый. Акт подписан: оформите возврат."
+
+#: templates/_loan_differences.html.twig
+#, php-format
+msgid "Reprendre la date de la réservation (%s)"
+msgstr "Взять дату бронирования (%s)"
+
+#: templates/_loan_origin.html.twig
+#, php-format
+msgid "Réservation n° %1$d : du %2$s au %3$s"
+msgstr "Бронирование № %1$d: с %2$s по %3$s"
+
+#: templates/_loan_origin.html.twig
+msgid "Ouvrir la réservation"
+msgstr "Открыть бронирование"
+
+#: templates/_loan_origin.html.twig
+#, php-format
+msgid "Fiche préparée depuis la réservation n° %d."
+msgstr "Акт подготовлен по бронированию № %d."
+
+#: templates/_loan_origin.html.twig
+msgid "Le retour est prévu : pensez à faire signer la restitution."
+msgstr "Подошёл срок возврата: не забудьте подписать возврат."
+
+#: templates/config_form.html.twig
+msgid "Prêts de matériel réservé"
+msgstr "Выдача забронированного оборудования"
+
+#: templates/config_form.html.twig
+msgid "Faire signer une fiche de prêt au retrait d'un matériel réservé"
+msgstr ""
+"Подписывать акт временной выдачи при получении забронированного оборудования"
+
+#: templates/config_form.html.twig
+msgid ""
+"Les réservations restent celles de GLPI (Outils > Réservations). Au retrait, "
+"le technicien prépare depuis la réservation, ou depuis Parc > AssetSign > "
+"Attributions, une fiche déjà remplie : bénéficiaire, matériel et date de "
+"retour prévue. Le matériel est alors affecté à la personne."
+msgstr ""
+"Бронирования остаются в GLPI (Инструменты > Бронирование). При получении "
+"специалист готовит из бронирования или из раздела Активы > AssetSign > "
+"Выдачи уже заполненный акт: получатель, оборудование и планируемая дата "
+"возврата. Оборудование при этом назначается сотруднику."
+
+#: templates/config_form.html.twig
+msgid "Proposer la restitution (jours avant le retour prévu, 0 = le jour même)"
+msgstr "Предлагать возврат (дней до планируемой даты, 0 = в тот же день)"
+
+#: templates/config_form.html.twig
+msgid ""
+"Un bouton apparaît sur la fiche et dans la liste des prêts ; rien n'est créé "
+"ni clôturé sans votre clic. Pour une restitution signée, cochez aussi "
+"« Signature lors de la restitution » (onglet Restitution). Le rappel par e-"
+"mail et le ticket de retard se règlent dans l'onglet Général."
+msgstr ""
+"Кнопка появляется в акте и в списке выдач; без вашего нажатия ничего не "
+"создаётся и не закрывается. Для подписанного возврата отметьте также "
+"«Подпись при возврате» (вкладка «Возврат»). Напоминание по почте и заявка о "
+"просрочке настраиваются на вкладке «Общие»."
+
+#: templates/loan_reservation.html.twig templates/loan_form.html.twig
+#: src/ReservedLoan.php:178
+msgid "Cette réservation a déjà une fiche de prêt."
+msgstr "У этого бронирования уже есть акт временной выдачи."
+
+#: templates/loan_reservation.html.twig
+msgid "Au retrait du matériel, faites signer une fiche de prêt déjà remplie."
+msgstr ""
+"При получении оборудования дайте подписать уже заполненный акт временной "
+"выдачи."
+
+#: templates/loan_panel.html.twig
+#, php-format
+msgid "%d retrait à préparer"
+msgid_plural "%d retraits à préparer"
+msgstr[0] "%d выдача к подготовке"
+msgstr[1] "%d выдачи к подготовке"
+msgstr[2] "%d выдач к подготовке"
+
+#: templates/loan_panel.html.twig
+#, php-format
+msgid "%d prêt en cours"
+msgid_plural "%d prêts en cours"
+msgstr[0] "%d текущая выдача"
+msgstr[1] "%d текущие выдачи"
+msgstr[2] "%d текущих выдач"
+
+#: templates/loan_panel.html.twig
+#, php-format
+msgid "%d restitution à faire"
+msgid_plural "%d restitutions à faire"
+msgstr[0] "%d возврат к оформлению"
+msgstr[1] "%d возврата к оформлению"
+msgstr[2] "%d возвратов к оформлению"
+
+#: templates/loan_panel.html.twig templates/loan_form.html.twig
+msgid "Voir les prêts"
+msgstr "Показать выдачи"
+
+#: templates/_loan_return.html.twig
+#, php-format
+msgid "Restitution signée impossible : %s"
+msgstr "Подписанный возврат невозможен: %s"
+
+#: templates/_loan_return.html.twig
+msgid ""
+"Le matériel sera retiré à cette personne dans GLPI et une fiche de "
+"restitution sera préparée pour sa signature. Continuer ?"
+msgstr ""
+"Оборудование будет снято с этого сотрудника в GLPI, и для подписи будет "
+"подготовлен акт возврата. Продолжить?"
+
+#: templates/_loan_return.html.twig
+msgid "Préparer la restitution"
+msgstr "Подготовить возврат"
+
+#: templates/loan_form.html.twig front/loan.form.php:71
+msgid "Fiche de prêt"
+msgstr "Акт временной выдачи"
+
+#: templates/loan_form.html.twig
+msgid "Réservation"
+msgstr "Бронирование"
+
+#: templates/loan_form.html.twig
+#, php-format
+msgid "Du %1$s au %2$s"
+msgstr "С %1$s по %2$s"
+
+#: templates/loan_form.html.twig
+msgid ""
+"La réservation n'a pas encore commencé : préparez la fiche au moment du "
+"retrait."
+msgstr "Бронирование ещё не началось: подготовьте акт в момент получения."
+
+#: templates/loan_form.html.twig
+msgid ""
+"Le matériel sera affecté à cette personne dans GLPI dès la préparation de la "
+"fiche."
+msgstr ""
+"Оборудование будет назначено этому сотруднику в GLPI сразу после подготовки "
+"акта."
+
+#: templates/loan_form.html.twig
+msgid "Compléter d'abord (brouillon)"
+msgstr "Сначала дополнить (черновик)"
+
+#: front/loan.form.php:58
+msgid "Fiche de prêt envoyée pour signature."
+msgstr "Акт временной выдачи отправлен на подпись."
+
+#: front/loan.form.php:60
+msgid ""
+"Fiche de prêt préparée en brouillon : complétez-la puis envoyez-la pour "
+"signature."
+msgstr ""
+"Акт временной выдачи подготовлен как черновик: дополните его и отправьте на "
+"подпись."
+
+#: src/Assetsign.php:2390
+msgid ""
+"Le matériel n'a pas pu être affecté à cette personne dans GLPI : aucune "
+"fiche n'a été créée."
+msgstr ""
+"Не удалось назначить оборудование этому сотруднику в GLPI: акт не создан."
+
+#: src/ReservedLoan.php:125
+msgid ""
+"Les fiches de prêt depuis une réservation sont désactivées pour cette entité."
+msgstr "Акты временной выдачи по бронированию отключены для этой организации."
+
+#: src/ReservedLoan.php:131
+msgid "Cette réservation est terminée."
+msgstr "Это бронирование завершено."
+
+#: src/ReservedLoan.php:141
+#, php-format
+msgid ""
+"Ce matériel est encore affecté à %s dans GLPI : faites d'abord sa "
+"restitution."
+msgstr ""
+"Это оборудование всё ещё назначено в GLPI: %s. Сначала оформите возврат."
+
+#: src/ReservedLoan.php:148
+#, php-format
+msgid ""
+"Ce matériel est déjà en prêt (fiche n° %s) : prolongez ce prêt ou faites la "
+"restitution."
+msgstr ""
+"Это оборудование уже выдано (акт № %s): продлите выдачу или оформите возврат."
+
+#: src/ReservedLoan.php:169
+msgid "La fiche de cette réservation est déjà en cours de préparation."
+msgstr "Акт для этого бронирования уже готовится."
+
+#: src/ReservedLoan.php:175
+msgid "Réservation introuvable."
+msgstr "Бронирование не найдено."
+
+#: src/ReservedLoan.php:261
+msgid "La date de la réservation ne peut pas être reprise sur cette fiche."
+msgstr "Дату бронирования нельзя использовать в этом акте."
+
+#, php-format
+msgid "Réponse de %1$s le %2$s"
+msgstr "Ответ: %1$s, %2$s"
+
+msgid ""
+"Le technicien propose la sortie depuis le matériel, avec son motif. GLPI "
+"crée un ticket et demande sa validation à l'approbateur. La fiche de sortie "
+"ne peut être créée qu'après son accord. La personne qui demande ne peut pas "
+"approuver sa propre demande."
+msgstr ""
+"Техник предлагает выбытие в карточке оборудования и указывает причину. GLPI "
+"создаёт заявку и запрашивает её согласование у утверждающего. Запись о "
+"выбытии можно создать только после согласования. Автор запроса не может "
+"согласовать его сам."
+
+msgid "Sorties à faire approuver"
+msgstr "Выбытия, требующие согласования"
+
+msgid ""
+"Aucune case cochée : les fiches se créent sans approbation. Pour la réforme, "
+"il n'y a pas de fiche : la date de réforme de l'onglet Gestion n'est posée "
+"qu'après l'accord."
+msgstr ""
+"Ничего не отмечено: записи создаются без согласования. Для списания записи "
+"нет: дата списания на вкладке «Управление» ставится только после "
+"согласования."
+
+msgid "Personne qui approuve"
+msgstr "Кто согласовывает"
+
+msgid "Ou groupe qui approuve"
+msgstr "Или группа, которая согласовывает"
+
+msgid ""
+"Le groupe n'est utilisé que si aucune personne n'est choisie ; la réponse "
+"d'un seul de ses membres suffit. L'approbateur a besoin du droit de valider "
+"les demandes dans son profil GLPI. Les messages sont ceux de la validation "
+"des tickets (Configuration > Notifications)."
+msgstr ""
+"Группа используется, только если не выбран сотрудник; достаточно ответа "
+"одного из её участников. Утверждающему нужно право согласовывать запросы в "
+"его профиле GLPI. Сообщения берутся из согласования заявок (Настройки > "
+"Уведомления)."
+
+msgid "Approbation"
+msgstr "Согласование"
+
+msgid "Toutes"
+msgstr "Все"
+
+msgid "Aucune demande de sortie"
+msgstr "Нет запросов на выбытие"
+
+msgid "Aucune demande de sortie en cours"
+msgstr "Нет текущих запросов на выбытие"
+
+msgid "Une sortie se propose depuis l'onglet Attributions du matériel."
+msgstr "Выбытие предлагается на вкладке «Выдачи» оборудования."
+
+msgid "Demande"
+msgstr "Запрос"
+
+#, php-format
+msgid "Par %1$s le %2$s"
+msgstr "%1$s, %2$s"
+
+msgid "Répondre dans le ticket"
+msgstr "Ответить в заявке"
+
+msgid "Fiche de sortie"
+msgstr "Запись о выбытии"
+
+msgid "Enregistrer la date de réforme"
+msgstr "Сохранить дату списания"
+
+msgid "Sortie du parc à faire approuver"
+msgstr "Выбытие на согласование"
+
+msgid ""
+"Cette entité fait approuver la sortie d'un matériel avant de créer sa fiche."
+msgstr ""
+"Эта организация требует согласовать выбытие оборудования до создания записи."
+
+#, php-format
+msgid "La demande sera envoyée à : %s."
+msgstr "Запрос будет отправлен: %s."
+
+msgid "Sortie proposée"
+msgstr "Предлагаемое выбытие"
+
+msgid "Choisir"
+msgstr "Выбрать"
+
+msgid "Exemple : écran cassé, réparation plus chère que le remplacement"
+msgstr "Пример: разбит экран, ремонт дороже замены"
+
+msgid "Proposer la sortie"
+msgstr "Предложить выбытие"
+
+msgid "Ouvrir l'onglet Attributions du matériel"
+msgstr "Открыть вкладку «Выдачи» оборудования"
+
+msgid ""
+"Sortie proposée. La fiche pourra être créée après l'accord de l'approbateur."
+msgstr "Выбытие предложено. Запись можно будет создать после согласования."
+
+msgid "Demande de sortie annulée."
+msgstr "Запрос на выбытие отменён."
+
+msgid "Réforme enregistrée."
+msgstr "Списание сохранено."
+
+msgid "Demande de sortie"
+msgid_plural "Demandes de sortie"
+msgstr[0] "Запрос на выбытие"
+msgstr[1] "Запросы на выбытие"
+msgstr[2] "Запросов на выбытие"
+
+msgid "En attente d'approbation"
+msgstr "Ожидает согласования"
+
+msgid "Approuvée, sortie à faire"
+msgstr "Согласовано, выбытие предстоит"
+
+msgid "Refusée"
+msgstr "Отклонено"
+
+msgid "Sortie enregistrée"
+msgstr "Выбытие оформлено"
+
+msgid ""
+"Approbateur refusé : cette personne n'a pas le droit d'approuver une demande "
+"dans cette entité (droit « Validation » des tickets de son profil). Le "
+"réglage précédent est conservé."
+msgstr ""
+"Утверждающий отклонён: у этого сотрудника нет права согласовывать запросы в "
+"этой организации (право «Согласование» заявок в его профиле). Прежняя "
+"настройка сохранена."
+
+msgid ""
+"Groupe d'approbateurs refusé : aucun de ses membres n'a le droit d'approuver "
+"une demande dans cette entité. Le réglage précédent est conservé."
+msgstr ""
+"Группа утверждающих отклонена: ни у одного участника нет права согласовывать "
+"запросы в этой организации. Прежняя настройка сохранена."
+
+msgid ""
+"Approbation des sorties non enregistrée : choisissez d'abord la personne ou "
+"le groupe qui approuve. Le réglage précédent est conservé."
+msgstr ""
+"Согласование выбытий не сохранено: сначала выберите сотрудника или группу. "
+"Прежняя настройка сохранена."
+
+msgid "Cette sortie attend encore son approbation : rien n'a été créé."
+msgstr "Это выбытие ещё ожидает согласования: ничего не создано."
+
+msgid ""
+"Cette sortie doit d'abord être approuvée : proposez-la depuis l'onglet "
+"Attributions du matériel."
+msgstr ""
+"Это выбытие сначала нужно согласовать: предложите его на вкладке «Выдачи» "
+"оборудования."
+
+#, php-format
+msgid "Sortie approuvée enregistrée : %s"
+msgstr "Согласованное выбытие оформлено: %s"
+
+msgid "Cette sortie ne peut pas être proposée pour ce matériel."
+msgstr "Это выбытие нельзя предложить для этого оборудования."
+
+msgid ""
+"Indiquez le motif de la sortie : l'approbateur en a besoin pour décider."
+msgstr "Укажите причину выбытия: она нужна утверждающему для решения."
+
+msgid "Une demande de sortie est déjà en cours pour ce matériel."
+msgstr "Для этого оборудования уже есть запрос на выбытие."
+
+#, php-format
+msgid "Sortie du parc à approuver : %1$s (%2$s)"
+msgstr "Выбытие на согласование: %1$s (%2$s)"
+
+msgid ""
+"Le ticket de la demande n'a pas pu être créé : un champ obligatoire du "
+"gabarit de ticket n'est sans doute pas renseigné."
+msgstr ""
+"Не удалось создать заявку: вероятно, не заполнено обязательное поле шаблона "
+"заявки."
+
+msgid "La demande de sortie n'a pas pu être enregistrée."
+msgstr "Не удалось сохранить запрос на выбытие."
+
+#, php-format
+msgid "Sortie proposée (%1$s), approbation demandée à %2$s, ticket n° %3$d"
+msgstr ""
+"Предложено выбытие (%1$s), согласование запрошено у: %2$s, заявка № %3$d"
+
+msgid ""
+"Votre profil GLPI ne permet pas de créer un ticket et de demander son "
+"approbation."
+msgstr ""
+"Ваш профиль GLPI не позволяет создать заявку и запросить её согласование."
+
+msgid ""
+"Aucun approbateur valable pour cette entité : demandez à un administrateur "
+"de vérifier l'onglet Approbation de la configuration du plugin."
+msgstr ""
+"Для этой организации нет действующего утверждающего: попросите "
+"администратора проверить вкладку «Согласование» в настройках плагина."
+
+msgid ""
+"Vous êtes l'approbateur de cette entité : une autre personne doit proposer "
+"cette sortie."
+msgstr ""
+"Вы утверждающий этой организации: выбытие должен предложить другой сотрудник."
+
+#, php-format
+msgid "Sortie proposée : %s"
+msgstr "Предлагаемое выбытие: %s"
+
+#, php-format
+msgid "Matériel : %1$s « %2$s »"
+msgstr "Оборудование: %1$s «%2$s»"
+
+#, php-format
+msgid "Modèle : %s"
+msgstr "Модель: %s"
+
+#, php-format
+msgid "Utilisateur actuel : %s"
+msgstr "Текущий пользователь: %s"
+
+msgid "Motif :"
+msgstr "Причина:"
+
+msgid "Cette demande ne peut plus être annulée."
+msgstr "Этот запрос больше нельзя отменить."
+
+#, php-format
+msgid "Demande de sortie annulée : %s"
+msgstr "Запрос на выбытие отменён: %s"
+
+msgid "Cette réforme n'est pas approuvée ou est déjà enregistrée."
+msgstr "Это списание не согласовано или уже сохранено."
+
+msgid ""
+"Votre profil GLPI ne permet pas de modifier les informations de gestion de "
+"ce matériel."
+msgstr ""
+"Ваш профиль GLPI не позволяет изменять управленческие данные этого "
+"оборудования."
+
+msgid ""
+"Vous avez proposé cette sortie du parc : une autre personne doit l'approuver "
+"ou la refuser."
+msgstr ""
+"Вы предложили это выбытие: согласовать или отклонить его должен другой "
+"сотрудник."
+
+#, php-format
+msgid "Sortie approuvée (%1$s) par %2$s"
+msgstr "Выбытие согласовано (%1$s): %2$s"
+
+#, php-format
+msgid "Sortie refusée (%1$s) par %2$s : %3$s"
+msgstr "Выбытие отклонено (%1$s): %2$s. %3$s"
+
+#, php-format
+msgid "Sortie de nouveau en attente d'approbation : %s"
+msgstr "Выбытие снова ожидает согласования: %s"
+
+msgid ""
+"Les sorties du parc proposées (don, vente, destruction, réforme) : qui les a "
+"demandées, qui les a approuvées ou refusées, quand et pourquoi."
+msgstr ""
+"Предложенные выбытия (дарение, продажа, уничтожение, списание): кто "
+"запросил, кто согласовал или отклонил, когда и почему."
+
+msgid ""
+"L'approbateur répond dans le ticket de la demande. Après son accord, ouvrez "
+"le matériel et créez la fiche de sortie. Une sortie se propose depuis "
+"l'onglet Attributions du matériel."
+msgstr ""
+"Утверждающий отвечает в заявке запроса. После согласования откройте "
+"оборудование и создайте запись о выбытии. Выбытие предлагается на вкладке "
+"«Выдачи» оборудования."
+
+#: src/SetupWizard.php:121 templates/_template_link.html.twig
+msgid "Configuration > Intitulés"
+msgstr "Настройки > Выпадающие списки"
+
+#: src/Template.php:273
+#, php-format
+msgid ""
+"Le gabarit « %1$s » est le seul gabarit par défaut du type « %2$s » à "
+"l'entité racine : il ne peut pas être supprimé, désactivé, déplacé ni perdre "
+"son statut par défaut. Choisissez d'abord un autre gabarit par défaut pour "
+"ce type."
+msgstr ""
+"Шаблон «%1$s» является единственным шаблоном по умолчанию типа «%2$s» в "
+"корневой организации: его нельзя удалить, отключить, переместить или лишить "
+"статуса по умолчанию. Сначала выберите другой шаблон по умолчанию для этого "
+"типа."
+
+#: src/Template.php:303
+#, php-format
+msgid "Le gabarit « %s » n'est plus le gabarit par défaut de ce type."
+msgstr "Шаблон «%s» больше не является шаблоном по умолчанию для этого типа."
+
+#: templates/_template_link.html.twig
+msgid "Aucun gabarit par défaut : la fiche n'a pas de texte."
+msgstr "Нет шаблона по умолчанию: в документе нет текста."
+
+#: templates/_template_link.html.twig
+msgid "Gérer les gabarits de ce type"
+msgstr "Управлять шаблонами этого типа"
+
+#: templates/_template_link.html.twig
+#, php-format
+msgid "Texte de la fiche (conditions générales, charte) : gabarit « %s »."
+msgstr "Текст документа (общие условия, регламент): шаблон «%s»."
+
+#: templates/config_form.html.twig
+msgid "Gérer les chartes"
+msgstr "Управлять регламентами"
+
+#: templates/template_form.html.twig
+msgid ""
+"Copie d'un gabarit existant : modifiez-la, puis cliquez sur « Créer ». Le "
+"gabarit d'origine ne change pas."
+msgstr ""
+"Копия существующего шаблона: измените её и нажмите «Создать». Исходный "
+"шаблон не изменится."
+
+#: templates/template_form.html.twig
+msgid "Dupliquer"
+msgstr "Дублировать"
+
+#: templates/template_form.html.twig
+msgid ""
+"Il remplace le gabarit par défaut actuel de ce type dans la même entité."
+msgstr ""
+"Он заменяет текущий шаблон по умолчанию этого типа в той же организации."
+
+#: templates/template_form.html.twig
+msgid ""
+"Lecture seule : votre profil ou votre entité ne permet pas de modifier ce "
+"gabarit."
+msgstr ""
+"Только чтение: ваш профиль или организация не позволяет изменять этот шаблон."
+
+#: templates/template_form.html.twig
+msgid ""
+"Seul gabarit par défaut de ce type à l'entité racine : il ne peut être ni "
+"supprimé, ni désactivé. Pour le remplacer, cochez cette case sur un autre "
+"gabarit du même type."
+msgstr ""
+"Единственный шаблон по умолчанию этого типа в корневой организации: его "
+"нельзя удалить или отключить. Чтобы заменить его, установите этот флажок в "
+"другом шаблоне того же типа."
+
+#: templates/template_form.html.twig
+msgid ""
+"Une entité sans gabarit par défaut utilise celui de l'entité parente la plus "
+"proche qui a coché « Sous-entités », puis celui de l'entité racine, qui sert "
+"toujours à toutes les entités."
+msgstr ""
+"Организация без шаблона по умолчанию использует шаблон ближайшей вышестоящей "
+"организации, в котором отмечены дочерние организации, затем шаблон корневой "
+"организации, который всегда служит всем организациям."
+
+#: templates/config_form.html.twig
+msgid ""
+"Ce gabarit est hérité d'une entité parente : l'enregistrer ici le modifie "
+"pour toutes les entités qui en héritent, pas seulement celle-ci."
+msgstr ""
+"Этот шаблон унаследован от родительской организации: сохранение здесь "
+"изменит его для всех организаций, которые его наследуют, а не только для "
+"этой."
+
+#: templates/config_form.html.twig
+msgid "Enregistrer le gabarit"
+msgstr "Сохранить шаблон"
+
+#: templates/config_form.html.twig
+msgid "Gérer tous les gabarits de ce type"
+msgstr "Управлять всеми шаблонами этого типа"
+
+msgid "Personne dans le périmètre"
+msgstr "Никого в области охвата"
+
+#, php-format
+msgid "%1$d sur %2$d en règle"
+msgstr "Соответствуют: %1$d из %2$d"
+
+msgid "Conformité globale"
+msgstr "Общее соответствие"
+
+msgid "Voir les personnes"
+msgstr "Показать сотрудников"
+
+msgid "Dans les entités que vous voyez"
+msgstr "В видимых вам организациях"
+
+#, php-format
+msgid "Nouvelle campagne : %1$s, révision %2$s"
+msgstr "Новая кампания: %1$s, редакция %2$s"
+
+msgid ""
+"Rien n'est encore envoyé. En lançant la campagne, chaque personne ci-dessous "
+"reçoit une demande de signature."
+msgstr ""
+"Пока ничего не отправлено. После запуска кампании каждый сотрудник из списка "
+"ниже получит запрос на подпись."
+
+msgid ""
+"GRC Manager affiche le taux de la dernière campagne de l'entité : après le "
+"lancement, ce sera celui de cette campagne, et non la conformité globale."
+msgstr ""
+"GRC Manager показывает долю подписей последней кампании организации: после "
+"запуска это будет доля этой кампании, а не общее соответствие."
+
+#, php-format
+msgid "Personnes invitées : %d"
+msgstr "Приглашено сотрудников: %d"
+
+msgid ""
+"Qui a signé la version en vigueur de cette charte, parmi toutes les "
+"personnes qui doivent la signer, quelle que soit la campagne."
+msgstr ""
+"Кто подписал действующую версию этого регламента среди всех, кто должен его "
+"подписать, независимо от кампании."
+
+msgid ""
+"Cliquez sur un état pour filtrer la liste, cochez les personnes à qui "
+"demander une signature, puis préparez la campagne. Rien n'est envoyé avant "
+"que vous la lanciez."
+msgstr ""
+"Нажмите на статус, чтобы отфильтровать список, отметьте сотрудников, у "
+"которых нужно запросить подпись, и подготовьте кампанию. До её запуска "
+"ничего не отправляется."
+
+#, php-format
+msgid "Conformité globale : %1$s, révision %2$s"
+msgstr "Общее соответствие: %1$s, редакция %2$s"
+
+msgid "Fiche de la charte"
+msgstr "Карточка регламента"
+
+msgid "Les personnes qui doivent signer ne sont pas définies"
+msgstr "Не указано, кто должен подписать"
+
+msgid ""
+"Choisissez-les dans la fiche de la charte : tous les utilisateurs actifs, "
+"des groupes ou des profils."
+msgstr ""
+"Выберите их в карточке регламента: все активные пользователи, группы или "
+"профили."
+
+msgid "Personnes qui doivent signer"
+msgstr "Кто должен подписать"
+
+#, php-format
+msgid ""
+"Ces chiffres portent seulement sur les entités que vous voyez : %1$d sur les "
+"%2$d de la charte."
+msgstr ""
+"Эти цифры относятся только к видимым вам организациям: %1$d из %2$d, на "
+"которые распространяется регламент."
+
+msgid ""
+"Ces chiffres portent sur les entités que vous voyez, soit toutes celles de "
+"la charte."
+msgstr ""
+"Эти цифры относятся к видимым вам организациям, то есть ко всем, на которые "
+"распространяется регламент."
+
+msgid ""
+"Une personne ignorée dans une campagne de cette version est comptée à part, "
+"hors du taux, comme dans la campagne."
+msgstr ""
+"Сотрудник, исключённый из кампании этой версии, учитывается отдельно и не "
+"входит в долю, как и в кампании."
+
+msgid ""
+"Une fiche de remise signée compte aussi, si la charte qu'elle porte est "
+"celle en vigueur."
+msgstr ""
+"Подписанный акт передачи тоже учитывается, если в нём содержится действующий "
+"регламент."
+
+msgid "Tous les états"
+msgstr "Все статусы"
+
+msgid "Groupe (sous-groupes compris)"
+msgstr "Группа (включая подгруппы)"
+
+msgid "Aucune personne ne correspond"
+msgstr "Подходящих сотрудников нет"
+
+msgid "Préparer une campagne avec les personnes cochées"
+msgstr "Подготовить кампанию для отмеченных сотрудников"
+
+#, php-format
+msgid ""
+"Avec toutes les personnes non conformes de la liste, sans demande en cours "
+"(%d)"
+msgstr ""
+"Для всех несоответствующих сотрудников из списка без текущего запроса (%d)"
+
+msgid "Rien n'est envoyé à cette étape."
+msgstr "На этом шаге ничего не отправляется."
+
+msgid "Cocher les personnes non conformes de la page"
+msgstr "Отметить несоответствующих сотрудников на странице"
+
+msgid "Campagne ou fiche"
+msgstr "Кампания или акт"
+
+#, php-format
+msgid "Choisir %s"
+msgstr "Выбрать: %s"
+
+#, php-format
+msgid "Fiche de remise %s"
+msgstr "Акт передачи %s"
+
+msgid "Dans une autre entité"
+msgstr "В другой организации"
+
+msgid "Périmètre"
+msgstr "Область охвата"
+
+msgid "Groupes"
+msgstr "Группы"
+
+msgid "Compter aussi les membres des sous-groupes"
+msgstr "Учитывать также участников подгрупп"
+
+msgid "Profils"
+msgstr "Профили"
+
+msgid ""
+"Sert à suivre la conformité globale : combien de ces personnes ont signé la "
+"version en vigueur, toutes campagnes confondues. Rien n'est envoyé et les "
+"campagnes ne changent pas. Seuls comptent les comptes actifs habilités dans "
+"l'entité de la charte (et ses sous-entités si elle les concerne)."
+msgstr ""
+"Служит для отслеживания общего соответствия: сколько из этих сотрудников "
+"подписали действующую версию по всем кампаниям. Ничего не отправляется, "
+"кампании не меняются. Учитываются только активные учётные записи с правами в "
+"организации регламента (и в её подорганизациях, если он на них "
+"распространяется)."
+
+msgid "Périmètre non défini"
+msgstr "Область охвата не задана"
+
+msgid "Cochez au moins une personne qui n'est pas en règle."
+msgstr "Отметьте хотя бы одного несоответствующего сотрудника."
+
+msgid "Personnes"
+msgstr "Сотрудники"
+
+msgid "Choisies dans la conformité de la charte"
+msgstr "Выбраны на странице соответствия регламенту"
+
+msgid ""
+"Aucune personne à inviter : celles que vous avez choisies sont en règle, ont "
+"déjà une demande en cours ou ne sont plus dans le périmètre."
+msgstr ""
+"Приглашать некого: выбранные сотрудники соответствуют, уже имеют текущий "
+"запрос или больше не входят в область охвата."
+
+msgid ""
+"Choisissez au moins un groupe ou un profil parmi les personnes qui doivent "
+"signer."
+msgstr ""
+"Выберите хотя бы одну группу или профиль для тех, кто должен подписать."
+
+msgid "En règle"
+msgstr "Соответствует"
+
+msgid "Jamais signée"
+msgstr "Не подписывал(а)"
+
+msgid "Ancienne version signée"
+msgstr "Подписана старая версия"
+
+msgid "Demande en cours"
+msgstr "Запрос отправлен"
+
+msgid "Cette charte est inactive : activez-la pour la faire signer."
+msgstr "Этот регламент неактивен: активируйте его, чтобы собирать подписи."
+
+msgid ""
+"Choisissez l'entité de la charte ou une de ses sous-entités dans le "
+"sélecteur d'entité de GLPI pour préparer une campagne."
+msgstr ""
+"Чтобы подготовить кампанию, выберите организацию регламента или одну из её "
+"подорганизаций в переключателе организаций GLPI."
+
+msgid "Cette charte n'a pas de contenu : complétez-la pour la faire signer."
+msgstr ""
+"У этого регламента нет содержания: заполните его, чтобы собирать подписи."
+
+msgid "Non défini (pas de suivi global)"
+msgstr "Не задано (без общего отслеживания)"
+
+msgid "Tous les utilisateurs actifs"
+msgstr "Все активные пользователи"
+
+msgid "Les membres d'un ou plusieurs groupes"
+msgstr "Участники одной или нескольких групп"
+
+msgid "Les personnes qui ont un ou plusieurs profils"
+msgstr "Сотрудники с одним или несколькими профилями"
+
+#, php-format
+msgid "Groupe supprimé ou d'une autre entité (n° %d)"
+msgstr "Группа удалена или относится к другой организации (№ %d)"
+
+#, php-format
+msgid "Profils : %s"
+msgstr "Профили: %s"
+
+#, php-format
+msgid "Groupes : %s (sous-groupes compris)"
+msgstr "Группы: %s (включая подгруппы)"
+
+#, php-format
+msgid "Groupes : %s (sans les sous-groupes)"
+msgstr "Группы: %s (без подгрупп)"

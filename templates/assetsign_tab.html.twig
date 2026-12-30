@@ -87,6 +87,11 @@
       </table>
     {% endif %}
 
+    {# Issue #372 : sorties du parc à faire approuver avant leur fiche. #}
+    {% if disposal|default(null) %}
+      {{ include('@assetsign/_disposal_requests.html.twig', disposal, with_context = false) }}
+    {% endif %}
+
     {% if can_create_manual %}
       <hr>
       {# Issue #322 : attestation d'effacement exigée par l'entité et absente. #}

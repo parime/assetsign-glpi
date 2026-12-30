@@ -1,0 +1,78 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #323 : retours en attente, le plus ancien d'abord. #}
+<div class="container-lg my-3">
+  <div class="card">
+    <div class="card-header"><h3 class="card-title mb-0"><i class="ti ti-truck-return me-2"></i>{{ __('Retours en attente', 'assetsign') }}</h3></div>
+    {% if returns is empty %}
+      <div class="card-body"><div class="empty">
+        <p class="empty-title">{{ __('Aucun retour en attente', 'assetsign') }}</p>
+        <p class="empty-subtitle text-muted">{{ __('Un retour se demande depuis une fiche de restitution ou un dossier de départ.', 'assetsign') }}</p>
+      </div></div>
+    {% else %}
+      <div class="table-responsive">
+        <table class="table table-vcenter card-table" data-return-count="{{ count }}">
+          <thead>
+            <tr>
+              <th>{{ __('Demandé le', 'assetsign') }}</th>
+              <th>{{ __('Personne', 'assetsign') }}</th>
+              <th>{{ __('Matériel', 'assetsign') }}</th>
+              <th>{{ __('Mode de retour', 'assetsign') }}</th>
+              <th>{{ __('État', 'assetsign') }}</th>
+              <th>{{ __('Date attendue', 'assetsign') }}</th>
+              <th>{{ __('Numéro de suivi', 'assetsign') }}</th>
+              <th><span class="visually-hidden">{{ __('Actions') }}</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for shipment in returns %}
+              <tr data-return-id="{{ shipment.id }}">
+                <td>{{ shipment.date_requested|formatted_date }}
+                  <div class="text-muted small">{{ _n('Depuis %d jour', 'Depuis %d jours', shipment.age, 'assetsign')|format(shipment.age) }}</div></td>
+                <td>{{ shipment.person }}</td>
+                <td>{{ shipment.items|slice(0, 3)|join(', ') }}{% if shipment.items|length > 3 %} <span class="text-muted small">+{{ shipment.items|length - 3 }}</span>{% endif %}
+                  {% if shipment.is_departure %}<div class="text-muted small"><i class="ti ti-door-exit me-1"></i>{{ __('Dossier de départ', 'assetsign') }}</div>{% endif %}</td>
+                <td>{{ shipment.mode_label }}</td>
+                <td>{{ include('@assetsign/_return_shipment_status.html.twig', {shipment: shipment}, with_context = false) }}</td>
+                <td>{{ shipment.date_expected|formatted_date }}</td>
+                <td>
+                  {% if shipment.tracking_url %}
+                    <a class="text-decoration-underline" href="{{ shipment.tracking_url }}" target="_blank" rel="noopener noreferrer">{{ shipment.tracking_number }}</a>
+                  {% else %}
+                    {{ shipment.tracking_number ?: '-' }}
+                  {% endif %}
+                  {% if shipment.carrier %}<div class="text-muted small">{{ shipment.carrier }}</div>{% endif %}
+                </td>
+                <td><a class="btn btn-sm btn-primary" href="{{ shipment.url }}#assetsign-return-shipment"><i class="ti ti-eye me-1"></i>{{ __('Ouvrir', 'assetsign') }}</a></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% if count > limit %}
+        <div class="card-footer">
+          {% include 'components/pager.html.twig' with {
+            'start': start,
+            'count': count,
+            'limit': limit,
+            'href': self_url,
+            'additional_params': '',
+            'no_limit_display': true
+          } %}
+        </div>
+      {% endif %}
+    {% endif %}
+  </div>
+</div>

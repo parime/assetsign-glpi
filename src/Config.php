@@ -143,6 +143,23 @@ class Config extends Compat\Base\ConfigBase
         'enable_license_lines'                => 0,
         'enable_consumable_lines'             => 0,
         'departure_check_licenses'            => 0,
+        // Issue #323 : retour a distance (ReturnShipment) : desactive par defaut, aucun transporteur
+        // n'est appele. Delais en jours apres la date d'envoi attendue ; 0 ou vide = aucun message.
+        'enable_return_tracking'              => 0,
+        'return_instructions'                 => '',
+        'return_address'                      => '',
+        'return_tracking_url'                 => '',
+        'return_shipping_days'                => 7,
+        'return_reminder_delays'              => '2,7',
+        'return_escalation_days'              => 14,
+        'return_manager_id'                   => 0,
+        // Issue #373 : fiches de prêt depuis les réservations de GLPI (ReservedLoan).
+        'enable_reserved_loans'               => 0,
+        'reserved_loan_return_days'           => 0,
+        // Issue #372 : approbation avant une fiche de sortie (DisposalRequest) : aucun type par defaut.
+        'disposal_approval_types'             => '[]',
+        'disposal_approver_id'                => 0,
+        'disposal_approver_group_id'          => 0,
         'enable_residual_value'               => 1,
         'residual_value_duration_months'      => 60,
         'enable_decision_aid'                 => 1,
@@ -468,26 +485,20 @@ class Config extends Compat\Base\ConfigBase
                'label'      => HelpdeskMenu::getLabel(),
                'max_length' => HelpdeskMenu::MAX_LENGTH,
            ],
-           // Gabarit par defaut de chaque type, edite directement dans l'onglet
-           // correspondant plutot que sur l'ecran separe front/template.form.php
-           // (cf. ROADMAP.md, "Rapprocher la gestion des gabarits de
-           // l'experience du plugin") : la sauvegarde elle-meme reste
-           // entierement geree par Template::showForm()/CommonDBTM, ce bloc ne
-           // fait que rapatrier l'affichage.
-           'templates' => [
-               Assetsign::TYPE_HANDOVER    => Template::getDefaultFor(Assetsign::TYPE_HANDOVER, $entities_id),
-               Assetsign::TYPE_RETURN      => Template::getDefaultFor(Assetsign::TYPE_RETURN, $entities_id),
-               Assetsign::TYPE_DON         => Template::getDefaultFor(Assetsign::TYPE_DON, $entities_id),
-               Assetsign::TYPE_VENTE       => Template::getDefaultFor(Assetsign::TYPE_VENTE, $entities_id),
-               Assetsign::TYPE_DESTRUCTION => Template::getDefaultFor(Assetsign::TYPE_DESTRUCTION, $entities_id),
-               Assetsign::TYPE_INTERVENTION => Template::getDefaultFor(Assetsign::TYPE_INTERVENTION, $entities_id),
-           ],
+           // Issue #606 : les gabarits se gèrent dans Configuration > Intitulés, ici un simple lien.
+           'template_links'         => Template::linksForConfig($entities_id),
+           'charter_list_url'       => Charter::canView() ? Charter::getListUrl(false, $entities_id) : '',
+           // Issue #609 : seul mode qui utilise un formulaire du catalogue par problème.
+           'report_form_mode'       => ReportRouting::MODE_FORM,
            'passport_type_labels'   => PassportEvent::getTypeLabels(),
            'passport_visible_types' => $config->getPassportVisibleTypes(),
            // Issue #322 : attestation d'effacement exigee.
            'wipe_mode_labels'    => WipeRequirement::getModeLabels(),
            'wipe_type_labels'    => WipeRequirement::getTypeLabels(),
            'wipe_required_types' => WipeRequirement::normalizeTypes($config->fields['wipe_required_types'] ?? '[]'),
+           // Issue #372 : types de sortie a faire approuver.
+           'disposal_type_labels'    => DisposalRequest::getExitLabels(),
+           'disposal_approval_types' => DisposalRequest::normalizeTypes($config->fields['disposal_approval_types'] ?? '[]'),
            // Issue #510 : duree de conservation des fiches terminees et apercu des fiches concernees.
            'retention_modes'   => Retention::getModeLabels(),
            'retention_preview' => Retention::preview($entities_id),
@@ -876,6 +887,10 @@ class Config extends Compat\Base\ConfigBase
        $data = self::checkReportTicketEntity($entities_id, self::buildRow($input));
        $data = self::checkRetentionPdfDeletion($entities_id, $data, $input);
        $data = StockThreshold::checkRecipients($entities_id, $data);
+       // Issue #323 : responsable du parc et modele d'adresse de suivi refuses avec un message.
+       $data = self::checkReturnSettings($entities_id, $data, $input);
+       // Issue #372 : approbateur sans droit, ou approbation sans approbateur, refuses avec un message.
+       $data = DisposalRequest::checkSettings($entities_id, $data);
 
        // Issue #231 : adresse du webhook chiffree ; un champ vide conserve l'adresse enregistree.
        $chatUrl = trim((string) ($input['chat_webhook_url'] ?? ''));
@@ -984,6 +999,36 @@ class Config extends Compat\Base\ConfigBase
            false,
            ERROR
        );
+       return $data;
+   }
+
+   /**
+    * Issue #323 : un modele d'adresse de suivi refuse, ou un responsable du parc sans acces a l'entite,
+    * ne remplace pas le reglage precedent.
+    *
+    * @param array<string, mixed> $data ligne produite par buildRow()
+    * @param array<string, mixed> $input
+    * @return array<string, mixed>
+    */
+   private static function checkReturnSettings(int $entities_id, array $data, array $input): array {
+       $current = self::getForEntity($entities_id)->fields;
+      if ($data['return_tracking_url'] === '' && trim((string) ($input['return_tracking_url'] ?? '')) !== '') {
+          $data['return_tracking_url'] = (string) ($current['return_tracking_url'] ?? '');
+          \Session::addMessageAfterRedirect(
+              htmlescape(__('Modèle d\'adresse de suivi refusé : il doit commencer par https:// et contenir {tracking} après le nom du site. Le réglage précédent est conservé.', 'assetsign')),
+              false,
+              ERROR
+          );
+      }
+       $manager = (int) $data['return_manager_id'];
+      if ($manager > 0 && $manager !== (int) ($current['return_manager_id'] ?? 0) && !\User::isValidUserForEntity($manager, $entities_id)) {
+          $data['return_manager_id'] = (int) ($current['return_manager_id'] ?? 0);
+          \Session::addMessageAfterRedirect(
+              htmlescape(__('Responsable du parc refusé : choisissez une personne active qui a accès à cette entité. Le réglage précédent est conservé.', 'assetsign')),
+              false,
+              ERROR
+          );
+      }
        return $data;
    }
 
@@ -1106,6 +1151,22 @@ class Config extends Compat\Base\ConfigBase
            'enable_license_lines' => (int) ($input['enable_license_lines'] ?? 0),
            'enable_consumable_lines' => (int) ($input['enable_consumable_lines'] ?? 0),
            'departure_check_licenses' => (int) ($input['departure_check_licenses'] ?? 0),
+           // Issue #323 : retour a distance.
+           'enable_return_tracking' => (int) !empty($input['enable_return_tracking']),
+           'return_instructions'    => mb_substr(trim((string) ($input['return_instructions'] ?? '')), 0, 5000),
+           'return_address'         => mb_substr(trim((string) ($input['return_address'] ?? '')), 0, 1000),
+           'return_tracking_url'    => ReturnShipmentLogic::sanitizeUrlTemplate((string) ($input['return_tracking_url'] ?? '')),
+           'return_shipping_days'   => max(0, min(90, (int) ($input['return_shipping_days'] ?? 7))),
+           'return_reminder_delays' => implode(',', ReturnShipmentLogic::delays((string) ($input['return_reminder_delays'] ?? '2,7'))),
+           'return_escalation_days' => max(0, min(365, (int) ($input['return_escalation_days'] ?? 14))),
+           'return_manager_id'      => max(0, (int) ($input['return_manager_id'] ?? 0)),
+           // Issue #373.
+           'enable_reserved_loans' => (int) ($input['enable_reserved_loans'] ?? 0),
+           'reserved_loan_return_days' => max(0, min(60, (int) ($input['reserved_loan_return_days'] ?? 0))),
+           // Issue #372 : approbation avant une fiche de sortie.
+           'disposal_approval_types'    => json_encode(DisposalRequest::normalizeTypes($input['disposal_approval_types'] ?? [])),
+           'disposal_approver_id'       => max(0, (int) ($input['disposal_approver_id'] ?? 0)),
+           'disposal_approver_group_id' => max(0, (int) ($input['disposal_approver_group_id'] ?? 0)),
            'enable_residual_value' => (int) ($input['enable_residual_value'] ?? 0),
            // "Duree personnalisable" (cf. ROADMAP.md, issue #77) : minimum 1 mois,
            // jamais 0 - PassportEvent::getResidualValue() s'en sert comme diviseur.
@@ -1598,6 +1659,19 @@ class Config extends Compat\Base\ConfigBase
                 `enable_license_lines` tinyint NOT NULL DEFAULT 0,
                 `enable_consumable_lines` tinyint NOT NULL DEFAULT 0,
                 `departure_check_licenses` tinyint NOT NULL DEFAULT 0,
+                `enable_return_tracking` tinyint NOT NULL DEFAULT 0,
+                `return_instructions` text,
+                `return_address` text,
+                `return_tracking_url` varchar(255) NOT NULL DEFAULT '',
+                `return_shipping_days` int unsigned NOT NULL DEFAULT 7,
+                `return_reminder_delays` varchar(255) NOT NULL DEFAULT '2,7',
+                `return_escalation_days` int unsigned NOT NULL DEFAULT 14,
+                `return_manager_id` int unsigned NOT NULL DEFAULT 0,
+                `enable_reserved_loans` tinyint NOT NULL DEFAULT 0,
+                `reserved_loan_return_days` int unsigned NOT NULL DEFAULT 0,
+                `disposal_approval_types` varchar(255) NOT NULL DEFAULT '[]',
+                `disposal_approver_id` int unsigned NOT NULL DEFAULT 0,
+                `disposal_approver_group_id` int unsigned NOT NULL DEFAULT 0,
                 `date_creation` timestamp NULL DEFAULT NULL,
                 `date_mod` timestamp NULL DEFAULT NULL,
                 PRIMARY KEY (`id`),
@@ -2063,6 +2137,31 @@ class Config extends Compat\Base\ConfigBase
              $migration->addField($table, 'enable_license_lines', 'bool', ['value' => 0]);
              $migration->addField($table, 'enable_consumable_lines', 'bool', ['value' => 0]);
              $migration->addField($table, 'departure_check_licenses', 'bool', ['value' => 0]);
+             $migration->migrationOneTable($table);
+         }
+         // Issue #323 : retour a distance, desactive par defaut (types de l'installation neuve).
+         if (!$DB->fieldExists($table, 'enable_return_tracking')) {
+             $migration->addField($table, 'enable_return_tracking', 'bool', ['value' => 0]);
+             $migration->addField($table, 'return_instructions', 'text', []);
+             $migration->addField($table, 'return_address', 'text', []);
+             $migration->addField($table, 'return_tracking_url', "varchar(255) NOT NULL DEFAULT ''");
+             $migration->addField($table, 'return_shipping_days', 'int unsigned NOT NULL DEFAULT 7');
+             $migration->addField($table, 'return_reminder_delays', "varchar(255) NOT NULL DEFAULT '2,7'");
+             $migration->addField($table, 'return_escalation_days', 'int unsigned NOT NULL DEFAULT 14');
+             $migration->addField($table, 'return_manager_id', 'int unsigned NOT NULL DEFAULT 0');
+             $migration->migrationOneTable($table);
+         }
+         // Issue #373 : fiches de prêt depuis les réservations, désactivées par défaut (rien ne change).
+         if (!$DB->fieldExists($table, 'enable_reserved_loans')) {
+             $migration->addField($table, 'enable_reserved_loans', 'bool', ['value' => 0]);
+             $migration->addField($table, 'reserved_loan_return_days', 'int unsigned NOT NULL DEFAULT 0');
+             $migration->migrationOneTable($table);
+         }
+         // Issue #372 : approbation avant une fiche de sortie, desactivee par defaut (rien ne change).
+         if (!$DB->fieldExists($table, 'disposal_approval_types')) {
+             $migration->addField($table, 'disposal_approval_types', "varchar(255) NOT NULL DEFAULT '[]'");
+             $migration->addField($table, 'disposal_approver_id', 'int unsigned NOT NULL DEFAULT 0');
+             $migration->addField($table, 'disposal_approver_group_id', 'int unsigned NOT NULL DEFAULT 0');
              $migration->migrationOneTable($table);
          }
          // Issue #449 : types des colonnes ajoutees par les migrations alignes sur l'installation neuve.

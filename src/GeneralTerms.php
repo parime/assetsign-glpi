@@ -75,6 +75,17 @@ final class GeneralTerms
       }
    }
 
+   /**
+    * Issue #605 : charte portée par une copie figée, composée comme celle d'une campagne (texte du gabarit
+    * et lien). Chaîne vide si la fiche ne portait pas de charte.
+    */
+   public static function charterHtml(string $json): string {
+      $copy = json_decode($json, true);
+      return is_array($copy) && !empty($copy['include_charter'])
+         ? Campaign::composeCharter((string) ($copy['charter_content'] ?? ''), (string) ($copy['charter_url'] ?? ''))
+         : '';
+   }
+
    private static function frozen(Assetsign $sheet): ?array {
       $copy = json_decode((string) ($sheet->fields[self::COLUMN] ?? ''), true);
       return is_array($copy) ? $copy : null;

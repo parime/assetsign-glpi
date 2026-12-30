@@ -23,10 +23,10 @@ use Session;
 /**
  * Issue #330 : organisation des sous-pages de l'unique entrée Parc > AssetSign (Menu).
  *
- * Quatre rubriques, chacune avec ses pages : Attributions (attributions, mouvements, départs,
- * campagnes d'attestation, chartes), Attestations d'effacement, Fiches de maintenance (droit propre,
+ * Cinq rubriques, chacune avec ses pages : Attributions (attributions, mouvements, départs,
+ * retours en attente, campagnes d'attestation), Chartes (droit propre), Attestations d'effacement, Fiches de maintenance (droit propre,
  * Profile::RIGHT_MAINTENANCE) et Pilotage du parc (tableau de bord RSE, quantités, renouvellement, contrôle
- * d'intégrité, inventaire physique, échéances). Chaque
+ * d'intégrité, export des documents signés, inventaire physique, échéances). Chaque
  * page déclare elle-même son entrée et son droit (getMenuContent()) : une page, et une rubrique
  * sans page visible, n'apparaissent pas pour qui n'a pas le droit.
  */
@@ -41,13 +41,23 @@ final class MenuSection
                'label' => Assetsign::shortTypeName(2),
                'icon'  => Assetsign::getIcon(),
                // Issue #507 : matériel à récupérer, à côté des départs.
-               'pages' => [Assetsign::class, Movement::class, Departure::class, Recovery::class, Campaign::class, Charter::class, ProofExport::class],
+               // Issue #323 : retours en attente, avant le matériel à récupérer (page masquée tant que
+               // le suivi des retours n'est pas activé). 7 pages au plus : l'export des documents signés
+               // est à côté du contrôle d'intégrité.
+               'pages' => [Assetsign::class, Movement::class, Departure::class, ReturnShipment::class, Recovery::class, Campaign::class],
+           ],
+           // Issue #606 : chartes atteintes d'un clic depuis toutes les pages d'AssetSign.
+           'charters' => [
+               'label' => Charter::shortTypeName(2),
+               'icon'  => Charter::getIcon(),
+               'pages' => [Charter::class],
            ],
            // Issue #326 : sortie du parc (effacement) et saisie d'un materiel (chaine de possession).
            'wipe' => [
                'label' => __('Sortie et saisie', 'assetsign'),
                'icon'  => WipeAttestation::getIcon(),
-               'pages' => [WipeAttestation::class, CustodyCase::class],
+               // Issue #372 : demandes de sortie du parc (page masquee tant que l'approbation n'est pas activee).
+               'pages' => [WipeAttestation::class, DisposalRequest::class, CustodyCase::class],
            ],
            'maintenance' => [
                'label' => Maintenance::getTypeName(2),
@@ -59,7 +69,7 @@ final class MenuSection
                'icon'  => 'ti ti-chart-pie',
                // Issue #374 : calendrier des échéances, lu avec le pilotage du parc.
                // Issue #554 : quantités et stock.
-               'pages' => [CsrDashboard::class, StockOverview::class, Renewal::class, IntegrityCheck::class, PhysicalInventory::class, Deadline::class],
+               'pages' => [CsrDashboard::class, StockOverview::class, Renewal::class, IntegrityCheck::class, ProofExport::class, PhysicalInventory::class, Deadline::class],
            ],
        ];
    }
@@ -88,6 +98,11 @@ final class MenuSection
                'purpose'  => __('Les dossiers de départ des salariés : tout le matériel à restituer par une même personne, signé en une seule fois.', 'assetsign'),
                'expected' => __('Suivez l\'avancement des signatures et relancez si besoin. Un départ se prépare depuis l\'onglet AssetSign du compte de la personne.', 'assetsign'),
            ],
+           ReturnShipment::class => [
+               'page'     => 'returnshipments',
+               'purpose'  => __('Le matériel dont le retour est demandé et pas encore contrôlé, du plus ancien au plus récent : en main propre, par colis ou déposé sur site.', 'assetsign'),
+               'expected' => __('Ouvrez un retour pour enregistrer sa réception, contrôler chaque élément et terminer le contrôle. Un retour se demande depuis une fiche de restitution ou un dossier de départ.', 'assetsign'),
+           ],
            Recovery::class => [
                'page'     => 'recovery',
                'purpose'  => __('Le matériel encore attribué à un compte désactivé, supprimé, ou dont la date de fin est passée ou proche : la question posée en audit sur la restitution des actifs.', 'assetsign'),
@@ -103,15 +118,15 @@ final class MenuSection
                'purpose'  => __('Les chartes informatiques que les personnes signent (responsabilité du matériel, usage de l\'IA, confidentialité...), avec leur responsable et leur prochaine révision.', 'assetsign'),
                'expected' => __('Ajoutez une charte, choisissez son responsable et la date de sa prochaine révision : il est prévenu à l\'approche de cette date, puis quand elle est dépassée. Le texte n\'est jamais modifié automatiquement.', 'assetsign'),
            ],
-           ProofExport::class => [
-               'page'     => 'proofexport',
-               'purpose'  => __('Remettre d\'un coup les documents signés d\'une période (fiches, attestations, chartes, départs, effacements) dans une archive ZIP, avec un index des preuves de chacun.', 'assetsign'),
-               'expected' => __('Choisissez la période et les types de document, puis exportez. Les PDF signés sont copiés tels quels et l\'index indique pour chacun son empreinte et le résultat du contrôle d\'intégrité. Conservez l\'archive comme un document confidentiel : elle contient des données personnelles.', 'assetsign'),
-           ],
            WipeAttestation::class => [
                'page'     => 'wipe',
                'purpose'  => __('Les preuves d\'effacement des données d\'un matériel avant un don, une vente ou une destruction.', 'assetsign'),
                'expected' => __('Enregistrez une attestation pour chaque matériel qui quitte le parc. La liste du haut montre les matériels déjà sortis sans attestation, à rattraper.', 'assetsign'),
+           ],
+           DisposalRequest::class => [
+               'page'     => 'disposalrequests',
+               'purpose'  => __('Les sorties du parc proposées (don, vente, destruction, réforme) : qui les a demandées, qui les a approuvées ou refusées, quand et pourquoi.', 'assetsign'),
+               'expected' => __('L\'approbateur répond dans le ticket de la demande. Après son accord, ouvrez le matériel et créez la fiche de sortie. Une sortie se propose depuis l\'onglet Attributions du matériel.', 'assetsign'),
            ],
            CustodyCase::class => [
                'page'     => 'custody',
@@ -142,6 +157,11 @@ final class MenuSection
                'page'     => 'integrity',
                'purpose'  => __('Vérifie que chaque fiche signée garde sa preuve : le PDF signé (ou le scan papier) existe toujours, son empreinte SHA-256 n\'a pas changé et il reste rattaché au matériel.', 'assetsign'),
                'expected' => __('Le contrôle tourne chaque semaine ; « Lancer le contrôle » le relance aussitôt. Ouvrez chaque fiche en anomalie pour comprendre ce qui a changé : rien n\'est corrigé automatiquement. L\'export CSV sert de preuve de contrôle.', 'assetsign'),
+           ],
+           ProofExport::class => [
+               'page'     => 'proofexport',
+               'purpose'  => __('Remettre d\'un coup les documents signés d\'une période (fiches, attestations, chartes, départs, effacements) dans une archive ZIP, avec un index des preuves de chacun.', 'assetsign'),
+               'expected' => __('Choisissez la période et les types de document, puis exportez. Les PDF signés sont copiés tels quels et l\'index indique pour chacun son empreinte et le résultat du contrôle d\'intégrité. Conservez l\'archive comme un document confidentiel : elle contient des données personnelles.', 'assetsign'),
            ],
            PhysicalInventory::class => [
                'page'     => 'physicalinventory',
@@ -268,6 +288,8 @@ final class MenuSection
            'groups' => $groups,
            'pages'  => $current,
            'team_url' => TeamSpace::members((int) Session::getLoginUserID()) !== [] ? $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/myteam.php' : '',
+           // Issue #606 : réglages du plugin, pour qui a le droit de les voir (même contrôle que la page).
+           'config_url' => Session::haveRight(Config::$rightname, READ) ? $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/config.php' : '',
        ]);
    }
 }

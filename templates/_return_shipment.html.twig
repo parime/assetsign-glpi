@@ -1,0 +1,98 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #323 : retour du matériel, sur la fiche de restitution et le dossier de départ
+   (variables : ReturnShipment::getDisplayData()). #}
+<div class="card mb-3" id="assetsign-return-shipment">
+  <div class="card-header d-flex flex-wrap align-items-center gap-2">
+    <h3 class="card-title mb-0"><i class="ti ti-truck-return me-2"></i>{{ __('Retour du matériel', 'assetsign') }}</h3>
+    {% if shipment %}
+      <span class="ms-auto">{{ shipment.mode_label }}</span>
+      {{ include('@assetsign/_return_shipment_status.html.twig', {shipment: shipment}, with_context = false) }}
+    {% endif %}
+  </div>
+  <div class="card-body">
+    {% if departure_url %}
+      <p><i class="ti ti-door-exit me-1"></i>{{ __('Ce matériel revient avec tout le dossier de départ.', 'assetsign') }}
+        <a class="text-decoration-underline" href="{{ departure_url }}#assetsign-return-shipment">{{ __('Ouvrir le dossier de départ', 'assetsign') }}</a></p>
+    {% endif %}
+
+    {% if shipment %}
+      <div class="row g-3 mb-3">
+        <div class="col-md-3"><div class="text-muted small">{{ __('Demandé le', 'assetsign') }}</div>{{ shipment.date_requested|formatted_date }}</div>
+        <div class="col-md-3"><div class="text-muted small">{{ shipment.is_parcel ? __('Envoi attendu le', 'assetsign') : __('Retour attendu le', 'assetsign') }}</div>{{ shipment.date_expected|formatted_date }}</div>
+        {% if shipment.date_received %}
+          <div class="col-md-3"><div class="text-muted small">{{ __('Reçu le', 'assetsign') }}</div>{{ shipment.date_received|formatted_date }}{% if shipment.receiver %} <span class="text-muted small">({{ shipment.receiver }})</span>{% endif %}</div>
+        {% endif %}
+        {% if shipment.date_checked %}
+          <div class="col-md-3"><div class="text-muted small">{{ __('Contrôlé le', 'assetsign') }}</div>{{ shipment.date_checked|formatted_date }}</div>
+        {% endif %}
+      </div>
+      {{ include('@assetsign/_return_shipment_details.html.twig', {shipment: shipment}, with_context = false) }}
+      {% if shipment.is_parcel and shipment.status < 2 and (can_manage or is_owner) %}
+        {{ include('@assetsign/_return_shipment_ship.html.twig', {shipment: shipment, action: action}, with_context = false) }}
+      {% endif %}
+    {% else %}
+      <p class="text-muted">{{ __('Choisissez comment le matériel revient. Par colis, la personne reçoit les consignes et l\'adresse, indique le numéro de suivi, et la fiche se termine avec la signature du technicien après le contrôle.', 'assetsign') }}</p>
+    {% endif %}
+
+    {% if can_request %}
+      <form method="post" action="{{ action }}" class="row g-2 align-items-end mb-3">
+        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="parent_type" value="{{ parent_type }}">
+        <input type="hidden" name="parent_id" value="{{ parent_id }}">
+        <div class="col-md-4">
+          <label class="form-label" for="return-mode">{{ __('Mode de retour', 'assetsign') }}</label>
+          <select class="form-select" id="return-mode" name="return_mode">
+            {% for value, label in modes %}
+              <option value="{{ value }}" {{ (shipment ? shipment.mode : 0) == value ? 'selected' : '' }}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label" for="return-expected">{{ __('Date attendue', 'assetsign') }}</label>
+          <input type="date" class="form-control" id="return-expected" name="date_expected" value="{{ default_expected }}">
+        </div>
+        <div class="col-md-5">
+          <button type="submit" name="request" value="1" class="btn {{ shipment ? 'btn-outline-secondary' : 'btn-primary' }}"><i class="ti ti-truck-return me-1"></i>{{ shipment ? __('Modifier la demande', 'assetsign') : __('Demander le retour', 'assetsign') }}</button>
+        </div>
+      </form>
+    {% endif %}
+
+    {% if shipment and can_manage and shipment.status < 3 %}
+      {% if shipment.status == 2 %}
+        <p class="{{ unchecked > 0 ? 'text-warning-emphasis' : 'text-muted' }}" data-return-unchecked="{{ unchecked }}">
+          <i class="ti ti-clipboard-check me-1"></i>
+          {% if unchecked > 0 %}
+            {{ _n('%d élément reste à contrôler sur sa fiche de restitution.', '%d éléments restent à contrôler sur leur fiche de restitution.', unchecked, 'assetsign')|format(unchecked) }}
+          {% else %}
+            {{ __('Tous les éléments inventoriés sont contrôlés.', 'assetsign') }}
+          {% endif %}
+        </p>
+      {% endif %}
+      <form method="post" action="{{ action }}" class="d-flex flex-wrap gap-2 m-0">
+        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="id" value="{{ shipment.id }}">
+        {% if shipment.status < 2 %}
+          <button type="submit" name="receive" value="1" class="btn btn-success"><i class="ti ti-package-import me-1"></i>{{ __('Matériel reçu', 'assetsign') }}</button>
+        {% else %}
+          <button type="submit" name="complete" value="1" class="btn btn-success" {{ unchecked > 0 ? 'disabled' : '' }}><i class="ti ti-circle-check me-1"></i>{{ __('Terminer le contrôle', 'assetsign') }}</button>
+        {% endif %}
+        {% if shipment.status == 0 %}
+          <button type="submit" name="stop" value="1" class="btn btn-outline-secondary"><i class="ti ti-x me-1"></i>{{ __('Ne plus suivre ce retour', 'assetsign') }}</button>
+        {% endif %}
+      </form>
+    {% endif %}
+  </div>
+</div>

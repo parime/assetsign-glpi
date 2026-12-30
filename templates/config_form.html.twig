@@ -12,7 +12,6 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
-{% import 'components/form/fields_macros.html.twig' as fields %}
 {# Issue #330 : tous les réglages du plugin se font ici ; choix de l'entité réglée. #}
 <form method="get" action="{{ config('root_doc') }}/plugins/assetsign/front/config.php" class="card card-sm mb-3" id="assetsign-config-entity">
   <div class="card-body d-flex align-items-center gap-2 flex-wrap">
@@ -44,8 +43,6 @@
   <li class="nav-item" role="presentation"><button class="nav-link text-body" data-bs-toggle="tab" data-bs-target="#tab-cosignature" type="button" role="tab" data-assetsign-preview-type="0">{{ __('Signatures supplémentaires', 'assetsign') }}</button></li>
   {# Issue #510 #}
   <li class="nav-item" role="presentation"><button class="nav-link text-body" data-bs-toggle="tab" data-bs-target="#tab-retention" type="button" role="tab" data-assetsign-preview-type="0">{{ __('Durée de conservation', 'assetsign') }}</button></li>
-  {# Issue #536 : gabarit du compte rendu d'intervention (onglet des tickets). #}
-  <li class="nav-item" role="presentation"><button class="nav-link text-body" data-bs-toggle="tab" data-bs-target="#tab-intervention" type="button" role="tab" data-assetsign-preview-type="6">{{ __('Compte rendu d\'intervention', 'assetsign') }}</button></li>
 </template>
 <template data-assetsign-config-pages="exit">
   <li class="nav-item" role="presentation"><button class="nav-link text-body" data-bs-toggle="tab" data-bs-target="#tab-don" type="button" role="tab" data-assetsign-preview-type="3">{{ __('Don', 'assetsign') }}</button></li>
@@ -53,6 +50,8 @@
   <li class="nav-item" role="presentation"><button class="nav-link text-body" data-bs-toggle="tab" data-bs-target="#tab-destruction" type="button" role="tab" data-assetsign-preview-type="5">{{ __('Destruction', 'assetsign') }}</button></li>
   <li class="nav-item" role="presentation"><button class="nav-link text-body" data-bs-toggle="tab" data-bs-target="#tab-reforme" type="button" role="tab" data-assetsign-preview-type="0">{{ __('Réforme', 'assetsign') }}</button></li>
   <li class="nav-item" role="presentation"><button class="nav-link text-body" data-bs-toggle="tab" data-bs-target="#tab-wipe" type="button" role="tab" data-assetsign-preview-type="0">{{ __('Effacement des données', 'assetsign') }}</button></li>
+  {# Issue #372 #}
+  <li class="nav-item" role="presentation"><button class="nav-link text-body" data-bs-toggle="tab" data-bs-target="#tab-disposal" type="button" role="tab" data-assetsign-preview-type="0">{{ __('Approbation', 'assetsign') }}</button></li>
 </template>
 <template data-assetsign-config-pages="operations">
   <li class="nav-item" role="presentation"><button class="nav-link text-body" data-bs-toggle="tab" data-bs-target="#tab-maintenance" type="button" role="tab" data-assetsign-preview-type="0">{{ __('Maintenance', 'assetsign') }}</button></li>
@@ -84,22 +83,6 @@
         <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
       </form>
     {% endif %}
-    {# Une forme cachee par type, portant les champs non visibles (jeton CSRF,
-       id, type, entite, is_default/is_active) : les champs visibles de
-       l'editeur de gabarit integre (macro template_editor plus bas) y sont
-       rattaches via l'attribut HTML5 form="...", jamais imbriques dans le
-       formulaire principal ci-dessous : meme motif que assetsign-test-email-form
-       (un <form> ne peut pas en contenir un autre en HTML valide). #}
-    {% for type, template in templates %}
-      <form method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/template.form.php" id="assetsign-template-form-{{ type }}" style="display:none;">
-        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
-        <input type="hidden" name="id" value="{{ template.fields.id|default(0) }}">
-        <input type="hidden" name="type" value="{{ type }}">
-        <input type="hidden" name="entities_id" value="{{ template.fields.entities_id|default(entity_id) }}">
-        <input type="hidden" name="is_default" value="1">
-        <input type="hidden" name="is_active" value="1">
-      </form>
-    {% endfor %}
     <form method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/config.php" enctype="multipart/form-data" id="assetsign-config-form" data-assetsign-preview-frame="assetsign-preview-frame">
       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
       <input type="hidden" name="entities_id" value="{{ entity_id }}">
@@ -428,7 +411,9 @@
             </select>
             <div class="form-text">{{ __('Quand le Catalogue de services de GLPI est le point d\'entrée des demandes, renvoyez-y les signalements : ses formulaires appliquent vos règles de qualification et d\'attribution. « Désactiver » masque les boutons et refuse tout signalement, la liste du matériel et les documents restent visibles. Réglage de cette entité, repris par ses sous-entités sans réglage propre.', 'assetsign') }}</div>
           </div>
-          <div class="mb-3">
+          {# Issue #609 : masqué par le script de la page si un autre mode est choisi ; les listes restent
+             dans le formulaire, leur valeur est donc gardée. Sans JavaScript, tout reste visible. #}
+          <div class="mb-3" id="assetsign-report-forms" data-assetsign-form-mode="{{ report_form_mode }}">
             <div class="form-label"><i class="ti ti-forms me-1"></i>{{ __('Formulaire du catalogue pour chaque problème', 'assetsign') }}</div>
             <div class="row g-2" style="max-width: 48rem;">
               {% for problem, entry in report_form_dropdowns %}
@@ -528,6 +513,9 @@
           {# Issue #590 : les chartes ont leur page (Parc > AssetSign > Chartes) ; ici, les réglages généraux. #}
           <p class="text-muted">{{ __('Chaque charte (responsabilité du matériel, usage de l\'IA, confidentialité...) a sa révision et ses signatures. Une nouvelle révision demande une nouvelle signature ; les personnes retrouvent leurs chartes dans « Mon matériel et mes documents ».', 'assetsign') }}</p>
           <p class="text-muted">{{ __('Les chartes, leur responsable et leur prochaine révision se gèrent dans Parc > AssetSign > Chartes, avec le droit « Chartes informatiques et conditions particulières » du profil.', 'assetsign') }}</p>
+          {% if charter_list_url %}
+            <p><a href="{{ charter_list_url }}" class="btn btn-outline-secondary btn-sm" data-assetsign-charters><i class="ti ti-file-certificate me-1"></i>{{ __('Gérer les chartes', 'assetsign') }}</a></p>
+          {% endif %}
           <h4 class="mt-3">{{ __('Signature et renouvellement', 'assetsign') }}</h4>
           <p class="text-muted">{{ __('Réglage général de l\'entité : chaque charte le suit, sauf si elle a son propre réglage.', 'assetsign') }}</p>
           <div class="mb-3">
@@ -566,7 +554,7 @@
         </div>
 
         <div class="tab-pane fade" id="tab-handover" role="tabpanel">
-          {{ _self.template_editor(0, templates[0], entity_id) }}
+          {{ include('@assetsign/_template_link.html.twig', {'link': template_links[0]}, with_context = false) }}
           {{ include('@assetsign/_specific_terms_settings.html.twig', {
             'terms': specific_terms, 'can_edit': can_edit_charters, 'form_url': charter_form_url, 'entity_id': entity_id,
           }, with_context = false) }}
@@ -593,6 +581,20 @@
               </div>
             {% endfor %}
           {% endif %}
+
+          {# Issue #373 : prêts de matériel réservé dans GLPI, désactivés par défaut. #}
+          <h4 class="mt-4"><i class="ti ti-calendar-check me-1"></i>{{ __('Prêts de matériel réservé', 'assetsign') }}</h4>
+          <div class="mb-3 form-check">
+            <input type="hidden" name="enable_reserved_loans" value="0">
+            <input type="checkbox" name="enable_reserved_loans" value="1" class="form-check-input" id="enable_reserved_loans" {{ config.enable_reserved_loans|default(0) ? 'checked' : '' }}>
+            <label class="form-check-label" for="enable_reserved_loans">{{ __('Faire signer une fiche de prêt au retrait d\'un matériel réservé', 'assetsign') }}</label>
+            <div class="form-text">{{ __('Les réservations restent celles de GLPI (Outils > Réservations). Au retrait, le technicien prépare depuis la réservation, ou depuis Parc > AssetSign > Attributions, une fiche déjà remplie : bénéficiaire, matériel et date de retour prévue. Le matériel est alors affecté à la personne.', 'assetsign') }}</div>
+          </div>
+          <div class="mb-3" style="max-width: 32rem;">
+            <label class="form-label" for="reserved_loan_return_days">{{ __('Proposer la restitution (jours avant le retour prévu, 0 = le jour même)', 'assetsign') }}</label>
+            <input type="number" min="0" max="60" name="reserved_loan_return_days" id="reserved_loan_return_days" class="form-control" value="{{ config.reserved_loan_return_days|default(0) }}">
+            <div class="form-text">{{ __('Un bouton apparaît sur la fiche et dans la liste des prêts ; rien n\'est créé ni clôturé sans votre clic. Pour une restitution signée, cochez aussi « Signature lors de la restitution » (onglet Restitution). Le rappel par e-mail et le ticket de retard se règlent dans l\'onglet Général.', 'assetsign') }}</div>
+          </div>
 
           {# Issue #221 : arrivee d'un salarie, ticket de preparation et remise du materiel. #}
           <h4 class="mt-4"><i class="ti ti-door-enter me-1"></i>{{ __('Arrivée d\'un salarié', 'assetsign') }}</h4>
@@ -627,7 +629,7 @@
 
         {# ---------------------------------------------------------------- Restitution #}
         <div class="tab-pane fade" id="tab-return" role="tabpanel">
-          {{ _self.template_editor(1, templates[1], entity_id) }}
+          {{ include('@assetsign/_template_link.html.twig', {'link': template_links[1]}, with_context = false) }}
           <div class="mb-3 form-check">
             <input type="hidden" name="sign_on_return" value="0">
             <input type="checkbox" name="sign_on_return" value="1" class="form-check-input" id="sign_on_return" {{ config.sign_on_return|default(0) ? 'checked' : '' }}>
@@ -679,11 +681,14 @@
             <label class="form-check-label" for="departure_check_licenses"><i class="ti ti-key me-1"></i>{{ __('Signaler un départ incomplet tant qu\'une licence reste affectée à la personne', 'assetsign') }}</label>
             <div class="form-text">{{ __('Le dossier de départ et la liste des départs indiquent « Incomplet » tant que la personne a une licence logicielle dans GLPI. La signature du matériel n\'est pas bloquée.', 'assetsign') }}</div>
           </div>
+
+          {# Issue #323 : retour à distance #}
+          {{ include('@assetsign/_return_tracking_settings.html.twig', {config: config, entity_id: entity_id}, with_context = false) }}
         </div>
 
         {# ---------------------------------------------------------------- Don #}
         <div class="tab-pane fade" id="tab-don" role="tabpanel">
-          {{ _self.template_editor(3, templates[3], entity_id) }}
+          {{ include('@assetsign/_template_link.html.twig', {'link': template_links[3]}, with_context = false) }}
           <div class="mb-3 form-check">
             <input type="hidden" name="enable_don" value="0">
             <input type="checkbox" name="enable_don" value="1" class="form-check-input" id="enable_don" {{ config.enable_don|default(0) ? 'checked' : '' }}>
@@ -704,7 +709,7 @@
 
         {# ---------------------------------------------------------------- Vente #}
         <div class="tab-pane fade" id="tab-vente" role="tabpanel">
-          {{ _self.template_editor(4, templates[4], entity_id) }}
+          {{ include('@assetsign/_template_link.html.twig', {'link': template_links[4]}, with_context = false) }}
           <div class="mb-3 form-check">
             <input type="hidden" name="enable_vente" value="0">
             <input type="checkbox" name="enable_vente" value="1" class="form-check-input" id="enable_vente" {{ config.enable_vente|default(0) ? 'checked' : '' }}>
@@ -729,7 +734,7 @@
 
         {# ---------------------------------------------------------------- Destruction #}
         <div class="tab-pane fade" id="tab-destruction" role="tabpanel">
-          {{ _self.template_editor(5, templates[5], entity_id) }}
+          {{ include('@assetsign/_template_link.html.twig', {'link': template_links[5]}, with_context = false) }}
           <div class="mb-3 form-check">
             <input type="hidden" name="enable_destruction" value="0">
             <input type="checkbox" name="enable_destruction" value="1" class="form-check-input" id="enable_destruction" {{ config.enable_destruction|default(0) ? 'checked' : '' }}>
@@ -1058,6 +1063,11 @@
           <p class="form-text"><i class="ti ti-info-circle me-1"></i>{{ __('Au quotidien, cette liste se trouve dans %s.', 'assetsign')|format(__('Assets') ~ ' > AssetSign > ' ~ call('GlpiPlugin\\Assetsign\\WipeAttestation::getTypeName', [2])) }}</p>
         </div>
 
+        {# ---------------------------------------------------------------- Approbation des sorties (issue #372) #}
+        <div class="tab-pane fade" id="tab-disposal" role="tabpanel">
+          {{ include('@assetsign/_disposal_settings.html.twig', {config: config, entity_id: entity_id, type_labels: disposal_type_labels, required_types: disposal_approval_types}, with_context = false) }}
+        </div>
+
         {# ---------------------------------------------------------------- Maintenance #}
         <div class="tab-pane fade" id="tab-maintenance" role="tabpanel">
           <p class="text-muted">{{ __('La fiche de maintenance est un sous-système séparé de celui des fiches signées (pas de bénéficiaire, pas de jeton, pas d\'e-mail) : elle génère toujours un PDF (même mise en page que les fiches attribution/don/vente, avec le logo), et peut en plus faire signer le technicien directement sur le formulaire de création si l\'option ci-dessous est activée. L\'accès se gère par le droit dédié (Administration > Profils).', 'assetsign') }}</p>
@@ -1104,14 +1114,6 @@
             <label class="form-check-label" for="enable_self_service_delegation">{{ __('Autoriser le bénéficiaire à se déléguer lui-même depuis la page de signature', 'assetsign') }}</label>
             <div class="form-text">{{ __('Nécessite le réglage ci-dessus. Le bénéficiaire choisit lui-même un autre compte GLPI (motif obligatoire) depuis son lien de signature ; ce lien devient alors invalide, seul le nouveau lien envoyé au délégué fonctionne.', 'assetsign') }}</div>
           </div>
-        </div>
-
-        {# ---------------------------------------------------------------- Compte rendu d'intervention (issue #536) #}
-        <div class="tab-pane fade" id="tab-intervention" role="tabpanel">
-          <div class="alert alert-info" role="status">
-            <i class="ti ti-clipboard-check me-1"></i>{{ __('Le compte rendu d\'intervention se rédige depuis l\'onglet « Compte rendu d\'intervention » d\'un ticket, pour les profils qui ont le droit « Comptes rendus d\'intervention » (Administration > Profils, onglet AssetSign). Il reprend les tâches, les durées et la solution du ticket ; le texte ci-dessous figure dans la rubrique « Attestation » du PDF, au-dessus de la signature du demandeur.', 'assetsign') }}
-          </div>
-          {{ _self.template_editor(6, templates[6], entity_id) }}
         </div>
 
         {# ---------------------------------------------------------------- Contre-signature (signatures multiples) #}
@@ -1285,63 +1287,6 @@
 </div>
 </div>
 
-{# Edition directe du gabarit par defaut de ce type, dans l'onglet lui-meme -
-   remplace l'ancien simple lien de renvoi vers front/template.form.php (cf.
-   ROADMAP.md, "Rapprocher la gestion des gabarits de l'experience du
-   plugin"). Chaque champ est rattache via l'attribut HTML5 form="..." a la
-   forme cachee "assetsign-template-form-{type}" declaree plus haut (jamais de
-   <form> imbrique dans le formulaire principal, invalide en HTML) : la
-   sauvegarde reste entierement geree par Template::showForm()/CommonDBTM,
-   ce bloc ne fait que rapatrier l'affichage. #}
-{% macro template_editor(type, template, entity_id) %}
-  {% set form_id = 'assetsign-template-form-' ~ type %}
-  <div class="card card-sm mb-3">
-    <div class="card-body">
-      {% if template.fields.entities_id is defined and template.fields.entities_id != entity_id %}
-        <div class="alert alert-info py-2 px-3 mb-3">
-          {{ __('Ce gabarit est hérité d\'une entité parente : l\'enregistrer ici le modifie pour toutes les entités qui en héritent, pas seulement celle-ci.', 'assetsign') }}
-        </div>
-      {% endif %}
-
-      <div class="mb-3">
-        <label class="form-label" for="assetsign-config-form-name">{{ __('Nom du gabarit', 'assetsign') }}</label>
-        <input id="assetsign-config-form-name" type="text" name="name" form="{{ form_id }}" class="form-control" value="{{ template.fields.name|default('') }}" required>
-      </div>
-
-      <div class="mb-3 form-check">
-        <input type="hidden" name="include_content" form="{{ form_id }}" value="0">
-        <input type="checkbox" name="include_content" form="{{ form_id }}" value="1" class="form-check-input" id="include_content_{{ type }}" {{ template.fields.include_content|default(1) ? 'checked' : '' }}>
-        <label class="form-check-label" for="include_content_{{ type }}">{{ __('Inclure les conditions générales dans le PDF', 'assetsign') }}</label>
-      </div>
-      <div class="mb-3">
-        {{ fields.textareaField('content', template.fields.content|default(''), __('Conditions générales (contrat)', 'assetsign'), {'enable_richtext': true, 'enable_images': false, 'rows': 6, 'additional_attributes': {'form': form_id}}) }}
-        <div class="form-text">{{ __('Variables disponibles, remplacées automatiquement sur le PDF :', 'assetsign') }}
-          <code>{beneficiaire}</code>, <code>{technicien}</code>, <code>{materiel}</code>, <code>{date}</code>,
-          <code>{entite}</code>, <code>{lieu}</code> {{ __('(lieu du matériel)', 'assetsign') }},
-          <code>{lieu_beneficiaire}</code> {{ __('(lieu du bénéficiaire)', 'assetsign') }}, <code>{champ:nom}</code>
-          {{ __('(champ du plugin Fields, si son bloc est retenu dans la configuration)', 'assetsign') }}.</div>
-      </div>
-
-      <div class="mb-3 form-check">
-        <input type="hidden" name="include_charter" form="{{ form_id }}" value="0">
-        <input type="checkbox" name="include_charter" form="{{ form_id }}" value="1" class="form-check-input" id="include_charter_{{ type }}" {{ template.fields.include_charter|default(1) ? 'checked' : '' }}>
-        <label class="form-check-label" for="include_charter_{{ type }}">{{ __('Inclure la charte informatique dans le PDF', 'assetsign') }}</label>
-      </div>
-      <div class="mb-3">
-        {{ fields.textareaField('charter_content', template.fields.charter_content|default(''), __('Charte informatique', 'assetsign'), {'enable_richtext': true, 'enable_images': false, 'rows': 6, 'additional_attributes': {'form': form_id}}) }}
-      </div>
-
-      {# Issue #274 : maîtrise documentaire du modèle (en-tête ISO des PDF, si activé). #}
-      {% include '@assetsign/_template_doc_control_fields.html.twig' with {tpl: template.fields|default({}), form_id: form_id, id_suffix: '_' ~ type} %}
-
-      <div class="d-flex gap-2 align-items-center">
-        <button type="submit" form="{{ form_id }}" name="{{ template.fields.id|default(0) ? 'update' : 'add' }}" class="btn btn-primary btn-sm">{{ __('Enregistrer le gabarit', 'assetsign') }}</button>
-        <a href="{{ config('root_doc') }}/plugins/assetsign/front/template.php?criteria[0][link]=AND&criteria[0][field]=2&criteria[0][searchtype]=equals&criteria[0][value]={{ type }}" class="btn btn-outline-secondary btn-sm">{{ __('Gérer tous les gabarits de ce type', 'assetsign') }}</a>
-      </div>
-    </div>
-  </div>
-{% endmacro %}
-
 <script>
 (function () {
   var fileInput = document.getElementById('assetsign-logo-file');
@@ -1486,6 +1431,17 @@
         pageButton.click();
       }
     }
+  }
+
+  // Issue #609 : formulaires du catalogue affichés seulement avec le mode qui les utilise.
+  var reportMode = document.getElementById('assetsign-report-mode');
+  var reportForms = document.getElementById('assetsign-report-forms');
+  if (reportMode && reportForms) {
+    var syncReportForms = function () {
+      reportForms.classList.toggle('d-none', reportMode.value !== reportForms.dataset.assetsignFormMode);
+    };
+    reportMode.addEventListener('change', syncReportForms);
+    syncReportForms();
   }
 
   // Delegation de signature (issue #115) : "auto-delegation" (self-service)

@@ -126,6 +126,10 @@ final class TechnicianSignature
       if (!self::canSign($assetsign, (int) Session::getLoginUserID())) {
           throw new \RuntimeException(__('Seul le technicien de la fiche peut la signer, une fois les autres signatures recueillies.', 'assetsign'));
       }
+      // Issue #323 : colis en route : la fiche ne se termine qu'apres la reception et le controle.
+      if (ReturnShipment::blocksTechnicianSignature($assetsign)) {
+          throw new \RuntimeException(__('Enregistrez d\'abord la réception du colis et terminez le contrôle du retour.', 'assetsign'));
+      }
        SignatureImageValidator::assertValid($signatureImagePng);
 
        $images = json_decode((string) ($assetsign->fields['technician_pending_images'] ?? ''), true);

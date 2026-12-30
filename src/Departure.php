@@ -217,6 +217,8 @@ class Departure extends Compat\Base\DepartureBase
                ['plugin_assetsign_departures_id' => $this->getID()],
                ['id' => (int) $pending['id']]
             );
+            // Issue #323 : un retour demandé pour cette seule fiche se suit désormais avec le dossier.
+            ReturnShipment::joinDeparture((int) $pending['id'], $this->getID());
          }
          return;
       }

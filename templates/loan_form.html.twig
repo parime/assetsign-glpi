@@ -1,0 +1,55 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #373 : retrait d'un matériel réservé, vérification avant de créer la fiche de prêt. #}
+<div class="container-lg my-3" id="assetsign-loan-form">
+  <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+    <h2 class="mb-0 me-auto"><i class="ti ti-calendar-check me-2" aria-hidden="true"></i>{{ __('Fiche de prêt', 'assetsign') }}</h2>
+    <a href="{{ list_url }}" class="btn btn-outline-secondary"><i class="ti ti-list me-1" aria-hidden="true"></i>{{ __('Voir les prêts', 'assetsign') }}</a>
+  </div>
+  <div class="card mb-3">
+    <div class="card-body">
+      {% include '@assetsign/_item_summary.html.twig' with {summary: summary, show_link: true} %}
+      <dl class="row mt-3 mb-0">
+        <dt class="col-sm-4">{{ __('Bénéficiaire', 'assetsign') }}</dt>
+        <dd class="col-sm-8">{{ borrower }}</dd>
+        <dt class="col-sm-4">{{ __('Réservation', 'assetsign') }}</dt>
+        <dd class="col-sm-8">{{ __('Du %1$s au %2$s', 'assetsign')|format(begin|formatted_datetime, end|formatted_datetime) }}</dd>
+        <dt class="col-sm-4">{{ __('Retour prévu', 'assetsign') }}</dt>
+        <dd class="col-sm-8" data-loan-return-date="{{ return_date }}">{{ return_date|formatted_date }}</dd>
+      </dl>
+    </div>
+  </div>
+  {% if has_sheet %}
+    <div class="alert alert-info d-flex flex-wrap align-items-center gap-2" role="status">
+      <span class="flex-fill">{{ __('Cette réservation a déjà une fiche de prêt.', 'assetsign') }}</span>
+      {% if sheet_url %}<a href="{{ sheet_url }}" class="btn btn-primary">{{ __('Ouvrir la fiche', 'assetsign') }}</a>{% endif %}
+    </div>
+  {% elseif reason %}
+    <div class="alert alert-warning" role="status" data-loan-blocked="1"><i class="ti ti-lock me-1" aria-hidden="true"></i>{{ reason }}</div>
+  {% else %}
+    {% if early %}
+      <div class="alert alert-warning" role="status"><i class="ti ti-clock me-1" aria-hidden="true"></i>{{ __('La réservation n\'a pas encore commencé : préparez la fiche au moment du retrait.', 'assetsign') }}</div>
+    {% endif %}
+    {% if not assigned %}
+      <p>{{ __('Le matériel sera affecté à cette personne dans GLPI dès la préparation de la fiche.', 'assetsign') }}</p>
+    {% endif %}
+    <form method="post" action="{{ form_url }}" class="d-flex flex-wrap gap-2">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="reservations_id" value="{{ reservations_id }}">
+      <button type="submit" name="prepare_and_send" value="1" class="btn btn-primary"><i class="ti ti-send me-1" aria-hidden="true"></i>{{ __('Envoyer pour signature', 'assetsign') }}</button>
+      <button type="submit" name="prepare" value="1" class="btn btn-outline-secondary"><i class="ti ti-pencil me-1" aria-hidden="true"></i>{{ __('Compléter d\'abord (brouillon)', 'assetsign') }}</button>
+    </form>
+  {% endif %}
+</div>

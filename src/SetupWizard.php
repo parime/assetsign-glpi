@@ -116,8 +116,9 @@ final class SetupWizard
                    && Template::getDefaultFor(Assetsign::TYPE_RETURN, $entitiesId) !== null
                    ? self::STATE_DONE
                    : self::STATE_TODO,
-               $configUrl . '#tab-handover',
-               $menu . ' > ' . __('Fiches signées', 'assetsign') . ' > ' . __('Attribution', 'assetsign'),
+               // Issue #606 : les gabarits se gèrent dans les intitulés de GLPI.
+               Template::canView() ? Template::getSearchURL() : $configUrl . '#tab-handover',
+               __('Configuration > Intitulés', 'assetsign') . ' > ' . Template::getTypeName(2),
            )
            ->addStep(
                'identity',

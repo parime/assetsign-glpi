@@ -1,0 +1,28 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #606 : le texte d'une fiche vient de son gabarit, géré dans Configuration > Intitulés. Cette
+   ligne le rappelle dans l'onglet de la fiche. Paramètre : link (Template::linksForConfig()). #}
+<p class="mb-3" data-assetsign-template-link>
+  <i class="ti ti-file-text me-1" aria-hidden="true"></i>
+  {% if link.name %}
+    {{ __('Texte de la fiche (conditions générales, charte) : gabarit « %s ».', 'assetsign')|format(link.name) }}
+  {% else %}
+    {% include '@assetsign/_badge.html.twig' with {kind: 'warning', label: __('Aucun gabarit par défaut : la fiche n\'a pas de texte.', 'assetsign')} only %}
+  {% endif %}
+  {% if link.url %}
+    <a href="{{ link.url }}" class="text-decoration-underline">{{ __('Gérer les gabarits de ce type', 'assetsign') }}</a>
+    <span class="text-muted small">({{ __('Configuration > Intitulés', 'assetsign') }})</span>
+  {% endif %}
+</p>
