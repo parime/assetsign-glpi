@@ -176,6 +176,15 @@ function plugin_assetsign_MassiveActions(string $itemtype): array {
  */
 function plugin_assetsign_post_item_form(array $params): void {
     $item = $params['item'] ?? null;
+   // Issue #373 : fiche de prêt depuis une réservation ; une erreur ne casse jamais le formulaire.
+   if ($item instanceof Reservation) {
+      try {
+          \GlpiPlugin\Assetsign\ReservedLoan::showOnReservation($item);
+      } catch (\Throwable $e) {
+          \Toolbox::logInFile('assetsign', sprintf("Fiche de pret de la reservation : %s\n", $e->getMessage()), true);
+      }
+       return;
+   }
    if (!$item instanceof CommonDBTM || $item->isNewItem() || !Session::haveRight(Assetsign::$rightname, UPDATE)) {
        return;
    }
@@ -511,6 +520,8 @@ function plugin_assetsign_install(): bool {
     AssetsignItem::install($migration);
     // Issue #557 : licences logicielles et consommables des fiches.
     \GlpiPlugin\Assetsign\SheetSupply::install($migration);
+    // Issue #373 : fiches de prêt des réservations de GLPI.
+    \GlpiPlugin\Assetsign\ReservedLoan::install($migration);
     VenteDetails::install($migration);
     // Meme motif 1-vers-1 que VenteDetails ci-dessus (issue #78, "fin de vie
     // structuree") : Don et Destruction ont chacun leur propre table dediee.

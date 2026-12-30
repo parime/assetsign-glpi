@@ -171,6 +171,11 @@
       </div>
     {% endif %}
 
+    {# Issue #373 : réservation d'origine du prêt et restitution proposée #}
+    {% if reserved_loan|default(null) %}
+      {% include '@assetsign/_loan_origin.html.twig' with {loan: reserved_loan} %}
+    {% endif %}
+
     {# Issue #183 : ticket a l'origine de la remise #}
     {% if linked_ticket|default(null) %}
       <p class="mb-2"><i class="ti ti-ticket me-1"></i>{{ __('Ticket lié :', 'assetsign') }}

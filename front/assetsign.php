@@ -38,6 +38,9 @@ $_GET = Assetsign::withDefaultFilter($_GET);
 // Issue #282 : compteurs cliquables et nouvelle attribution, au-dessus de la liste.
 Assetsign::showHome($_GET);
 
+// Issue #373 : prêts de matériel réservé (rien tant que la fonction n'est pas activée).
+\GlpiPlugin\Assetsign\ReservedLoan::showPanel();
+
 Search::show(Assetsign::class);
 
 Html::footer();

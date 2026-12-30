@@ -1,0 +1,26 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #193 : prets en cours sur la page d'accueil (cf. plugin_assetsign_display_central()) #}
+{# Issue #373 : dans le formulaire de réservation de GLPI (déjà un <form>) : un lien, jamais un envoi. #}
+<div class="card-body border-top d-flex flex-wrap align-items-center gap-2" id="assetsign-reservation-loan">
+  <i class="ti ti-writing-sign fs-2" aria-hidden="true"></i>
+  {% if has_sheet %}
+    <span class="flex-fill">{{ __('Cette réservation a déjà une fiche de prêt.', 'assetsign') }}</span>
+    {% if sheet_url %}<a href="{{ sheet_url }}" class="btn btn-outline-primary">{{ __('Ouvrir la fiche', 'assetsign') }}</a>{% endif %}
+  {% else %}
+    <span class="flex-fill">{{ __('Au retrait du matériel, faites signer une fiche de prêt déjà remplie.', 'assetsign') }}</span>
+    <a href="{{ url }}" class="btn btn-outline-primary"><i class="ti ti-file-plus me-1" aria-hidden="true"></i>{{ __('Préparer la fiche de prêt', 'assetsign') }}</a>
+  {% endif %}
+</div>

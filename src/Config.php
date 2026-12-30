@@ -143,6 +143,9 @@ class Config extends Compat\Base\ConfigBase
         'enable_license_lines'                => 0,
         'enable_consumable_lines'             => 0,
         'departure_check_licenses'            => 0,
+        // Issue #373 : fiches de prêt depuis les réservations de GLPI (ReservedLoan).
+        'enable_reserved_loans'               => 0,
+        'reserved_loan_return_days'           => 0,
         'enable_residual_value'               => 1,
         'residual_value_duration_months'      => 60,
         'enable_decision_aid'                 => 1,
@@ -1106,6 +1109,9 @@ class Config extends Compat\Base\ConfigBase
            'enable_license_lines' => (int) ($input['enable_license_lines'] ?? 0),
            'enable_consumable_lines' => (int) ($input['enable_consumable_lines'] ?? 0),
            'departure_check_licenses' => (int) ($input['departure_check_licenses'] ?? 0),
+           // Issue #373.
+           'enable_reserved_loans' => (int) ($input['enable_reserved_loans'] ?? 0),
+           'reserved_loan_return_days' => max(0, min(60, (int) ($input['reserved_loan_return_days'] ?? 0))),
            'enable_residual_value' => (int) ($input['enable_residual_value'] ?? 0),
            // "Duree personnalisable" (cf. ROADMAP.md, issue #77) : minimum 1 mois,
            // jamais 0 - PassportEvent::getResidualValue() s'en sert comme diviseur.
@@ -1598,6 +1604,8 @@ class Config extends Compat\Base\ConfigBase
                 `enable_license_lines` tinyint NOT NULL DEFAULT 0,
                 `enable_consumable_lines` tinyint NOT NULL DEFAULT 0,
                 `departure_check_licenses` tinyint NOT NULL DEFAULT 0,
+                `enable_reserved_loans` tinyint NOT NULL DEFAULT 0,
+                `reserved_loan_return_days` int unsigned NOT NULL DEFAULT 0,
                 `date_creation` timestamp NULL DEFAULT NULL,
                 `date_mod` timestamp NULL DEFAULT NULL,
                 PRIMARY KEY (`id`),
@@ -2063,6 +2071,12 @@ class Config extends Compat\Base\ConfigBase
              $migration->addField($table, 'enable_license_lines', 'bool', ['value' => 0]);
              $migration->addField($table, 'enable_consumable_lines', 'bool', ['value' => 0]);
              $migration->addField($table, 'departure_check_licenses', 'bool', ['value' => 0]);
+             $migration->migrationOneTable($table);
+         }
+         // Issue #373 : fiches de prêt depuis les réservations, désactivées par défaut (rien ne change).
+         if (!$DB->fieldExists($table, 'enable_reserved_loans')) {
+             $migration->addField($table, 'enable_reserved_loans', 'bool', ['value' => 0]);
+             $migration->addField($table, 'reserved_loan_return_days', 'int unsigned NOT NULL DEFAULT 0');
              $migration->migrationOneTable($table);
          }
          // Issue #449 : types des colonnes ajoutees par les migrations alignes sur l'installation neuve.
