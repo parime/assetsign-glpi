@@ -60,6 +60,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - La colonne « Matériel » de la liste affiche le nom du matériel (lien si l'utilisateur peut le lire)
   au lieu de son numéro interne ; une colonne PDF sans document est vide au lieu d'afficher « 0 ».
 - Les cartes du tableau de bord ouvrent la liste filtrée sur les fiches qu'elles comptent.
+- Actions proposées sur un matériel ou un ticket alignées sur les droits de GLPI.
 
 ### Fixed
 
