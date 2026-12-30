@@ -78,6 +78,11 @@
     </div>
   {% endif %}
 
+  {# Issue #587 : personne retirée de la campagne après l'invitation. #}
+  {% if is_ignored|default(false) %}
+    <div class="alert alert-info d-block" id="assetsign-attestation-ignored"><i class="ti ti-info-circle me-1"></i>{{ __('Cette demande ne vous concerne plus : aucune signature n\'est attendue.', 'assetsign') }}</div>
+  {% endif %}
+
   {% if can_answer %}
     <div class="row g-3">
       <div class="{{ is_charter ? 'col-12' : 'col-lg-7' }}">

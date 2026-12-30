@@ -19,4 +19,6 @@
   <div class="col"><div class="h1 mb-0 text-green">{{ stats.confirmed }}</div><div class="text-muted small">{{ __('Confirmées', 'assetsign') }}</div></div>
   {% if not is_charter %}<div class="col"><div class="h1 mb-0 text-orange">{{ stats.discrepancy }}</div><div class="text-muted small">{{ __('Écarts signalés', 'assetsign') }}</div></div>{% endif %}
   <div class="col"><div class="h1 mb-0 text-muted">{{ stats.pending }}</div><div class="text-muted small">{{ __('Sans réponse', 'assetsign') }}</div></div>
+  {# Issue #587 : hors du taux de réponse. #}
+  {% if stats.ignored|default(0) > 0 %}<div class="col"><div class="h1 mb-0 text-muted">{{ stats.ignored }}</div><div class="text-muted small">{{ __('Ignorées (hors taux)', 'assetsign') }}</div></div>{% endif %}
 </div>

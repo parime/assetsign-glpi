@@ -1,0 +1,26 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #587 : ignorer une personne qui n'a pas répondu. Paramètres : line, people, campaign_id, id_field, action, csrf_token. #}
+<details>
+  <summary class="btn btn-outline-secondary btn-sm text-nowrap" aria-label="{{ __('Ignorer %s', 'assetsign')|format(line.user) }}"><i class="ti ti-user-off me-1"></i>{{ __('Ignorer', 'assetsign') }}</summary>
+  <form method="post" action="{{ action }}" class="mt-2" style="min-width: 16rem;">
+    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+    <input type="hidden" name="{{ id_field }}" value="{{ campaign_id }}">
+    <input type="hidden" name="attestations_id" value="{{ line.id }}">
+    <label class="form-label" for="ignore-reason-{{ line.id }}">{{ __('Justificatif (obligatoire)', 'assetsign') }}</label>
+    <input type="text" class="form-control form-control-sm" name="reason" id="ignore-reason-{{ line.id }}" maxlength="{{ people.reason_max }}" required>
+    <button type="submit" name="people_action" value="ignore" class="btn btn-warning btn-sm mt-2"><i class="ti ti-check me-1"></i>{{ __('Confirmer', 'assetsign') }}</button>
+  </form>
+</details>

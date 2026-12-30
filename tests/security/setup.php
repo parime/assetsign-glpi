@@ -138,7 +138,7 @@ if (($argv[1] ?? '') === 'xss') {
         'users_id' => $ids['partant_A'], 'date_scan' => date('Y-m-d H:i:s'),
         'is_deleted' => 1, 'users_id_deleted' => $ids['partant_A'], 'date_deleted' => date('Y-m-d H:i:s'),
     ]);
-    $set('attestations', ['comment' => $canary, 'items' => json_encode([['name' => $canary]])], ['id' => $ids['attestation_A']]);
+    $set('attestations', ['origin' => 1, 'added_reason' => $canary, 'comment' => $canary, 'items' => json_encode([['name' => $canary]])], ['id' => $ids['attestation_A']]);
     $set('maintenances', ['comment' => $canary], ['id' => $ids['maintenance_A']]);
     $set('movements', ['comment' => $canary], ['id' => $ids['movement_A']]);
     $set('wipeattestations', [
@@ -244,6 +244,8 @@ if (($argv[1] ?? '') === 'snapshot') {
     // Issue #517 : chartes et attestations de l'entite B (aucune modification, aucune signature).
     $snapshot['charters_B'] = hash('sha256', (string) json_encode(iterator_to_array($DB->request(['FROM' => 'glpi_plugin_assetsign_charters', 'WHERE' => ['entities_id' => $b]]))));
     $snapshot['attestations_B'] = countElementsInTable('glpi_plugin_assetsign_attestations', ['entities_id' => $b]);
+    // Issue #587 : personne de B ignoree.
+    $snapshot['attestations_B.status'] = array_column(iterator_to_array($DB->request(['SELECT' => ['status'], 'FROM' => 'glpi_plugin_assetsign_attestations', 'WHERE' => ['entities_id' => $b], 'ORDER' => 'id']), false), 'status');
     $snapshot['config_B'] = hash('sha256', (string) json_encode(iterator_to_array($DB->request(['FROM' => 'glpi_plugin_assetsign_configs', 'WHERE' => ['entities_id' => $b]]))));
     // Issue #573 : campagnes de B intactes (ni supprimees, ni cloturees, ni changees de responsable) ;
     // celle de A reste ouverte : son responsable ne peut pas la cloturer avant l'echeance.

@@ -145,6 +145,7 @@ class Campaign extends Compat\Base\CampaignBase
           (new \Document_Item())->deleteByCriteria(['itemtype' => Attestation::class, 'items_id' => (int) $row['id']], true);
           (new Attestation())->delete(['id' => (int) $row['id'], '_no_message' => true], true);
       }
+       (new \Log())->deleteByCriteria(['itemtype' => self::class, 'items_id' => $this->getID()]);
        $this->logAction(sprintf('supprimée (%d réponse(s) signée(s), %d écart(s))', $impact['signed'], $impact['discrepancy']));
    }
 
@@ -433,6 +434,8 @@ class Campaign extends Compat\Base\CampaignBase
            'status'          => CampaignLogic::CAMPAIGN_OPEN,
            'users_id'        => Session::getLoginUserID() ?: 0,
            'users_id_manager' => $managerId,
+           // Issue #587 : périmètre d'origine, pour synchroniser la liste plus tard.
+           'resign_scope'    => $restrictTo !== null ? CampaignLogic::SCOPE_RESIGN : CampaignLogic::SCOPE_EVERYONE,
        ]);
       if (!$id) {
           return null;
@@ -443,25 +446,36 @@ class Campaign extends Compat\Base\CampaignBase
          if ($restrictTo !== null && !isset($restrictTo[$usersId])) {
              continue;
          }
-          $items = $type === CampaignLogic::TYPE_CHARTER ? [] : AssignedItems::find($usersId, (int) $campaign->fields['entities_id']);
-         if ($type === CampaignLogic::TYPE_HOLDING && $items === []) {
-             continue;
-         }
-          $attestation = new Attestation();
-          $attestationId = $attestation->add([
-              'plugin_assetsign_campaigns_id' => $id,
-              'users_id'                      => $usersId,
-              'entities_id'                   => $campaign->fields['entities_id'],
-              'status'                        => CampaignLogic::ATTESTATION_PENDING,
-              'items'                         => json_encode(array_map([AssignedItems::class, 'snapshot'], $items)),
-          ]);
-         if ($attestationId) {
-             $attestation->getFromDB($attestationId);
-             NotificationEvent::raiseEvent($campaign->getEventPrefix() . '_invitation', $attestation);
-         }
+          $campaign->invite($usersId);
       }
 
        return $campaign;
+   }
+
+   /**
+    * Demande envoyée à une personne : son attestation (liste du matériel figée à cet instant) et
+    * l'invitation. Rien si une attestation de détention n'aurait aucun matériel à lister.
+    *
+    * @param array<string, mixed> $extra colonnes de suivi (issue #587 : personne ajoutée après le lancement)
+    */
+   public function invite(int $usersId, array $extra = []): ?Attestation {
+       $items = $this->isCharter() ? [] : AssignedItems::find($usersId, (int) $this->fields['entities_id']);
+      if (!$this->isCharter() && $items === []) {
+          return null;
+      }
+       $attestation = new Attestation();
+       $attestationId = $attestation->add($extra + [
+           'plugin_assetsign_campaigns_id' => $this->getID(),
+           'users_id'                      => $usersId,
+           'entities_id'                   => $this->fields['entities_id'],
+           'status'                        => CampaignLogic::ATTESTATION_PENDING,
+           'items'                         => json_encode(array_map([AssignedItems::class, 'snapshot'], $items)),
+       ]);
+      if (!$attestationId || !$attestation->getFromDB((int) $attestationId)) {
+          return null;
+      }
+       NotificationEvent::raiseEvent($this->getEventPrefix() . '_invitation', $attestation);
+       return $attestation;
    }
 
    /**
@@ -642,7 +656,7 @@ class Campaign extends Compat\Base\CampaignBase
    }
 
    /**
-    * @return array{total: int, confirmed: int, discrepancy: int, pending: int, responded: int, response_rate: int}
+    * @return array{total: int, confirmed: int, discrepancy: int, pending: int, responded: int, response_rate: int, ignored: int}
     */
    public function getStats(): array {
        return CampaignLogic::stats(array_map('intval', array_column($this->getAttestations(), 'status')));
@@ -678,7 +692,7 @@ class Campaign extends Compat\Base\CampaignBase
    /**
     * Lignes du tableau de suivi et des exports.
     *
-    * @return list<array{id: int, user: string, status: int, items: int, date_answered: string|null, comment: string, gaps: list<string>, tickets_id: int, reminders: int}>
+    * @return list<array{id: int, user: string, status: int, items: int, date_answered: string|null, comment: string, gaps: list<string>, tickets_id: int, reminders: int, is_ignored: bool, scope_action: string, scope_reason: string, scope_author: string, scope_date: string|null}>
     */
    public function getReportLines(): array {
        $lines = [];
@@ -693,7 +707,8 @@ class Campaign extends Compat\Base\CampaignBase
               'gaps'          => CampaignLogic::sanitizeGaps(json_decode((string) ($row['gaps'] ?? ''), true)),
               'tickets_id'    => (int) $row['tickets_id'],
               'reminders'     => (int) $row['reminder_count'],
-          ];
+              'is_ignored'    => (int) $row['status'] === CampaignLogic::ATTESTATION_IGNORED,
+          ] + CampaignPeople::describe($row);
       }
        return $lines;
    }
@@ -1196,6 +1211,7 @@ class Campaign extends Compat\Base\CampaignBase
                 `charter_revision` varchar(50) NOT NULL DEFAULT '',
                 `charter_revision_date` date DEFAULT NULL,
                 `is_on_demand` tinyint NOT NULL DEFAULT 0,
+                `resign_scope` tinyint NOT NULL DEFAULT 0,
                 `entities_id` int unsigned NOT NULL DEFAULT 0,
                 `is_recursive` tinyint NOT NULL DEFAULT 1,
                 `groups_id` int unsigned NOT NULL DEFAULT 0,
@@ -1211,8 +1227,8 @@ class Campaign extends Compat\Base\CampaignBase
                 KEY `entities_id` (`entities_id`),
                 KEY `status` (`status`),
                 KEY `type` (`type`),
-                KEY `users_id_manager` (`users_id_manager`),
-                KEY `plugin_assetsign_charters_id` (`plugin_assetsign_charters_id`)
+                KEY `plugin_assetsign_charters_id` (`plugin_assetsign_charters_id`),
+                KEY `users_id_manager` (`users_id_manager`)
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;");
       } else if (!$DB->fieldExists($table, 'type')) {
           // Issue #204 : campagnes de charte informatique.
@@ -1245,6 +1261,13 @@ class Campaign extends Compat\Base\CampaignBase
           $migration->addField($table, 'users_id_manager', 'fkey', ['after' => 'users_id']);
           $migration->addKey($table, 'users_id_manager');
           $migration->migrationOneTable($table);
+      }
+       // Issue #587 : périmètre d'origine. Une campagne de charte déjà lancée ne dit pas si elle visait
+       // tout le monde ou les seuls signataires d'une ancienne version : signalé dans l'aperçu.
+      if (!$DB->fieldExists($table, 'resign_scope')) {
+          $migration->addField($table, 'resign_scope', "tinyint NOT NULL DEFAULT '0'", ['after' => 'is_on_demand']);
+          $migration->migrationOneTable($table);
+          $DB->update($table, ['resign_scope' => CampaignLogic::SCOPE_UNKNOWN], ['type' => CampaignLogic::TYPE_CHARTER, 'is_on_demand' => 0]);
       }
    }
 }

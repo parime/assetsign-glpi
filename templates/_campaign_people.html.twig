@@ -1,0 +1,88 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #587 : ajouter une personne et synchroniser la liste d'une campagne ouverte. Rien n'est
+   affiché à qui n'en a pas le droit. Paramètres : people (CampaignPeople::viewData()), campaign_id,
+   id_field, action, csrf_token. #}
+{% if people.can_manage|default(false) %}
+  {% set person_dropdown_safe_html = people.person_dropdown_safe_html %}
+  {% set page_url = action ~ '?' ~ id_field ~ '=' ~ campaign_id %}
+  <div class="card mb-3" id="assetsign-campaign-people">
+    <div class="card-header"><h4 class="card-title mb-0"><i class="ti ti-users me-2"></i>{{ __('Modifier la liste des personnes', 'assetsign') }}</h4></div>
+    <div class="card-body">
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <form method="post" action="{{ action }}">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+            <input type="hidden" name="{{ id_field }}" value="{{ campaign_id }}">
+            <h5>{{ __('Ajouter une personne', 'assetsign') }}</h5>
+            <label class="form-label">{{ __('Personne', 'assetsign') }}</label>
+            <div class="mb-2">{{ person_dropdown_safe_html|raw }}</div>
+            <label class="form-label" for="assetsign-add-reason">{{ __('Justificatif (obligatoire)', 'assetsign') }}</label>
+            <input type="text" class="form-control" name="reason" id="assetsign-add-reason" maxlength="{{ people.reason_max }}" required>
+            <div class="form-text">{{ __('Elle reçoit la même demande que les autres. Son compte doit être actif et habilité dans l\'entité de la campagne.', 'assetsign') }}</div>
+            <button type="submit" name="people_action" value="add" class="btn btn-primary btn-sm mt-2"><i class="ti ti-user-plus me-1"></i>{{ __('Ajouter à la campagne', 'assetsign') }}</button>
+          </form>
+        </div>
+        <div class="col-lg-5">
+          <h5>{{ __('Synchroniser la liste', 'assetsign') }}</h5>
+          <p class="text-muted">{{ __('Compare la liste au périmètre choisi au lancement : arrivées, départs, changements de groupe ou de profil. Vous voyez les changements avant de les appliquer.', 'assetsign') }}</p>
+          <a href="{{ page_url }}&sync=1#assetsign-campaign-sync" class="btn btn-outline-secondary btn-sm"><i class="ti ti-refresh me-1"></i>{{ __('Voir les changements', 'assetsign') }}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {% if people.error %}
+    <div class="alert alert-warning d-block" id="assetsign-campaign-sync" style="scroll-margin-top: 8rem;"><i class="ti ti-alert-triangle me-1"></i>{{ people.error }}</div>
+  {% elseif people.preview %}
+    {% set preview = people.preview %}
+    <div class="card border-primary mb-3" id="assetsign-campaign-sync" style="scroll-margin-top: 8rem;">
+      <div class="card-header"><h4 class="card-title mb-0"><i class="ti ti-refresh me-2"></i>{{ __('Aperçu de la synchronisation', 'assetsign') }}</h4></div>
+      <div class="card-body">
+        {% if preview.changes == 0 %}
+          <p class="mb-2"><i class="ti ti-circle-check text-green me-1"></i>{{ __('La liste est à jour : rien à changer.', 'assetsign') }}</p>
+        {% else %}
+          <p>{{ __('Rien n\'est encore modifié. Les personnes qui ont déjà répondu gardent leur réponse.', 'assetsign') }}</p>
+          {% if preview.is_unknown_scope and preview.groups.add|length > 0 %}
+            <div class="alert alert-warning d-block"><i class="ti ti-alert-triangle me-1"></i>{{ __('Cette campagne a été lancée avec une version précédente d\'AssetSign : si elle ne visait que les signataires d\'une ancienne version de la charte, vérifiez les ajouts proposés.', 'assetsign') }}</div>
+          {% endif %}
+        {% endif %}
+        {% set groups = {
+          add: {label: __('À ajouter (elles recevront la demande)', 'assetsign'), icon: 'ti-user-plus', badge: 'bg-success-subtle text-success-emphasis'},
+          restore: {label: __('À réintégrer (de retour dans le périmètre)', 'assetsign'), icon: 'ti-user-check', badge: 'bg-info-subtle text-info-emphasis'},
+          ignore: {label: __('À retirer (elles passent dans les personnes ignorées)', 'assetsign'), icon: 'ti-user-off', badge: 'bg-warning-subtle text-warning-emphasis'},
+          kept_added: {label: __('Conservées : ajoutées à la main', 'assetsign'), icon: 'ti-user-heart', badge: 'bg-secondary-subtle text-secondary-emphasis'},
+          kept_ignored: {label: __('Toujours ignorées : décision prise à la main', 'assetsign'), icon: 'ti-user-off', badge: 'bg-secondary-subtle text-secondary-emphasis'}
+        } %}
+        {% for key, group in groups %}
+          {% set names = preview.groups[key] %}
+          {% if names|length > 0 %}
+            <div class="mb-3" data-sync-group="{{ key }}">
+              <div><i class="ti {{ group.icon }} me-1"></i><strong>{{ group.label }}</strong> <span class="badge {{ group.badge }}">{{ names|length }}</span></div>
+              <div style="max-height: 12rem; overflow-y: auto;" tabindex="0" role="group" aria-label="{{ group.label }}">{{ names|join(', ') }}</div>
+            </div>
+          {% endif %}
+        {% endfor %}
+        <form method="post" action="{{ action }}" class="d-flex gap-2">
+          <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+          <input type="hidden" name="{{ id_field }}" value="{{ campaign_id }}">
+          <input type="hidden" name="fingerprint" value="{{ preview.fingerprint }}">
+          {% if preview.changes > 0 %}<button type="submit" name="people_action" value="sync" class="btn btn-primary"><i class="ti ti-check me-1"></i>{{ __('Appliquer les changements', 'assetsign') }}</button>{% endif %}
+          <a href="{{ page_url }}" class="btn btn-outline-secondary">{{ preview.changes > 0 ? __('Annuler', 'assetsign') : __('Fermer', 'assetsign') }}</a>
+        </form>
+      </div>
+    </div>
+  {% endif %}
+{% endif %}

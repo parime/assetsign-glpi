@@ -39,6 +39,24 @@ final class CampaignLogic
    public const ATTESTATION_PENDING     = 0;
    public const ATTESTATION_CONFIRMED   = 1;
    public const ATTESTATION_DISCREPANCY = 2;
+   /** Issue #587 : personne ignorée, avec justificatif : plus de relance ni de signature, réversible. */
+   public const ATTESTATION_IGNORED     = 3;
+
+   /** Issue #587 : comment la personne est entrée dans la campagne. */
+   public const ORIGIN_LAUNCH   = 0;
+   public const ORIGIN_MANUAL   = 1;
+   public const ORIGIN_SYNC     = 2;
+   /** Retirée par une synchronisation, puis réintégrée à la main : la synchronisation la conserve. */
+   public const ORIGIN_RESTORED = 3;
+   /** Personnes choisies à la main : jamais retirées par une synchronisation. */
+   public const MANUAL_ORIGINS = [self::ORIGIN_MANUAL, self::ORIGIN_RESTORED];
+
+   /** Issue #587 : périmètre d'origine d'une campagne de charte. */
+   public const SCOPE_EVERYONE = 0;
+   /** Limitée aux signataires d'une ancienne version (issue #224). */
+   public const SCOPE_RESIGN   = 1;
+   /** Lancée avant que ce choix soit enregistré : à vérifier dans l'aperçu. */
+   public const SCOPE_UNKNOWN  = 2;
 
    /** Matériel listé que la personne n'a plus. */
    public const GAP_MISSING = 'missing';
@@ -50,14 +68,17 @@ final class CampaignLogic
    public const GAPS = [self::GAP_MISSING, self::GAP_EXTRA, self::GAP_UNKNOWN];
 
    /**
+    * Issue #587 : les personnes ignorées sont comptées à part, hors du total et du taux de réponse.
+    *
     * @param list<int> $statuses statut de chaque attestation de la campagne
-    * @return array{total: int, confirmed: int, discrepancy: int, pending: int, responded: int, response_rate: int}
+    * @return array{total: int, confirmed: int, discrepancy: int, pending: int, responded: int, response_rate: int, ignored: int}
     */
    public static function stats(array $statuses): array {
        $counts = array_count_values($statuses);
        $confirmed = $counts[self::ATTESTATION_CONFIRMED] ?? 0;
        $discrepancy = $counts[self::ATTESTATION_DISCREPANCY] ?? 0;
-       $total = count($statuses);
+       $ignored = $counts[self::ATTESTATION_IGNORED] ?? 0;
+       $total = count($statuses) - $ignored;
        $responded = $confirmed + $discrepancy;
 
        return [
@@ -67,7 +88,41 @@ final class CampaignLogic
            'pending'       => $total - $responded,
            'responded'     => $responded,
            'response_rate' => $total === 0 ? 0 : (int) round(100 * $responded / $total),
+           'ignored'       => $ignored,
        ];
+   }
+
+   /**
+    * Issue #587 : ce qu'une synchronisation changerait. Une personne qui a répondu, ajoutée à la main
+    * ou ignorée à la main n'est jamais touchée.
+    *
+    * @param array<int, array{status: int, origin: int, by_sync: bool}> $people personnes de la campagne, par identifiant
+    * @param list<int> $inScope personnes du périmètre d'origine aujourd'hui
+    * @param list<int> $candidates personnes du périmètre à qui la campagne s'adresse
+    * @return array{add: list<int>, restore: list<int>, ignore: list<int>, kept_added: list<int>, kept_ignored: list<int>}
+    */
+   public static function syncPlan(array $people, array $inScope, array $candidates): array {
+       $inScope = array_flip($inScope);
+       $plan = [
+           'add'          => array_values(array_filter($candidates, static fn (int $id): bool => !isset($people[$id]))),
+           'restore'      => [],
+           'ignore'       => [],
+           'kept_added'   => [],
+           'kept_ignored' => [],
+       ];
+       foreach ($people as $usersId => $person) {
+          $key = match (true) {
+              $person['status'] === self::ATTESTATION_IGNORED && !$person['by_sync'] => 'kept_ignored',
+              $person['status'] === self::ATTESTATION_IGNORED                        => isset($inScope[$usersId]) ? 'restore' : null,
+              in_array($person['origin'], self::MANUAL_ORIGINS, true)                => 'kept_added',
+              $person['status'] === self::ATTESTATION_PENDING                        => isset($inScope[$usersId]) ? null : 'ignore',
+              default                                                               => null,
+          };
+            if ($key !== null) {
+                $plan[$key][] = $usersId;
+            }
+       }
+       return $plan;
    }
 
    /**

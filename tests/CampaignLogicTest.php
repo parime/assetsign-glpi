@@ -27,8 +27,9 @@ final class CampaignLogicTest extends TestCase
 {
    public function testStats(): void {
        $this->assertSame(
-           ['total' => 4, 'confirmed' => 2, 'discrepancy' => 1, 'pending' => 1, 'responded' => 3, 'response_rate' => 75],
-           CampaignLogic::stats([1, 1, 2, 0])
+           ['total' => 4, 'confirmed' => 2, 'discrepancy' => 1, 'pending' => 1, 'responded' => 3, 'response_rate' => 75, 'ignored' => 2],
+           CampaignLogic::stats([1, 1, 2, 0, 3, 3]),
+           'Les personnes ignorées sont comptées à part (issue #587).'
        );
        $this->assertSame(0, CampaignLogic::stats([])['response_rate']);
    }
