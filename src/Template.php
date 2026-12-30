@@ -423,12 +423,12 @@ class Template extends Compat\Base\TemplateBase
        ];
        $kept = FieldsPluginLogic::decodeContainerIds(Config::getForEntity($entitiesId)->fields['fields_containers'] ?? '[]');
        foreach (FieldsPluginValues::getContainers() as $container) {
-         if (!in_array($container['id'], $kept, true)) {
+          if (!in_array($container['id'], $kept, true)) {
              continue;
-         }
-         foreach ($container['fields'] as $field) {
+          }
+          foreach ($container['fields'] as $field) {
              $variables[] = ['value' => $field['placeholder'], 'label' => $container['label'] . ' > ' . $field['label']];
-         }
+          }
        }
        return $variables;
    }

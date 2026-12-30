@@ -235,16 +235,16 @@ class Renewal extends CommonGLPI
            static fn (array $row): bool => in_array(RenewalLogic::key($row), $keys, true)
                && (new $row['itemtype']())->can($row['items_id'], READ)
        ));
-       if (count($rows) !== count($keys)) {
+      if (count($rows) !== count($keys)) {
           throw new \RuntimeException(sprintf(
               __('%d matériel(s) coché(s) ne sont plus dans cette liste, ou ne vous sont pas accessibles : aucun changement n\'a été créé.', 'assetsign'),
               count($keys) - count($rows)
           ));
-       }
+      }
        $changeId = self::createChange($rows, $horizonMonths, $entitiesId);
-       if ($changeId <= 0) {
+      if ($changeId <= 0) {
           throw new \RuntimeException(__('GLPI a refusé la création du changement : vérifiez les champs obligatoires du gabarit de changement et vos droits dans cette entité.', 'assetsign'));
-       }
+      }
        return $changeId;
    }
 
