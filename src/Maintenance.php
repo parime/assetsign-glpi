@@ -499,7 +499,7 @@ class Maintenance extends Compat\Base\MaintenanceBase
              continue;
          }
           $target = new $itemtype();
-         if (!$target->getFromDB((int) $link['items_id']) || !$target->canViewItem()) {
+         if (!$target->getFromDB((int) $link['items_id']) || !$target->can((int) $link['items_id'], READ)) {
              continue;
          }
           $items[] = [
@@ -574,7 +574,7 @@ class Maintenance extends Compat\Base\MaintenanceBase
      */
    private static function reportToTicket(self $maintenance, int $tickets_id, array $documentIds, int $checked, int $photos): void {
        $ticket = new \Ticket();
-      if (!$ticket->getFromDB($tickets_id) || !$ticket->canViewItem()) {
+      if (!$ticket->getFromDB($tickets_id) || !$ticket->can($tickets_id, READ)) {
           return;
       }
       foreach ($documentIds as $documents_id) {
