@@ -56,7 +56,7 @@ final class SheetSupplyTest extends AssetsignTestCase
    }
 
    private function settings(array $settings = []): void {
-       Config::upsertForEntity($this->entity, $settings + ['enable_license_lines' => 1, 'enable_consumable_lines' => 1, 'departure_check_licenses' => 1]);
+       Config::upsertForEntity($this->entity, $settings + ['enable_license_lines' => 1, 'enable_consumable_lines' => 1, 'departure_check_licenses' => 1, 'passport_visible_types' => range(0, 7)]);
    }
 
    private function technician(int $licenseRight): int {
