@@ -49,6 +49,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Affichage des éléments liés (matériels, personnes, tickets) aligné sur les droits de GLPI.
+- « Relancer », « Copier un nouveau lien » et « Annuler » suivent les droits de GLPI sur la fiche.
 - **Liste des attributions allégée** (#571). Le tableau « Attributions en attente de signature »,
   qui répétait la liste, est retiré : « Copier un nouveau lien », « Relancer » et « Annuler » sont
   maintenant sur les lignes de la liste, colonne « Actions » (ajoutée une fois aux colonnes déjà
@@ -63,11 +64,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Inventaire physique : la clôture d'une campagne demande de nouveau confirmation (#570).
-
-### Security
-
-- Relancer, copier un nouveau lien et annuler vérifient le droit de modification sur la fiche
-  elle-même (entité comprise), et plus seulement le droit général du plugin.
 
 ## [2.43.0] - 2026-12-29
 
