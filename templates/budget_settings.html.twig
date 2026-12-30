@@ -13,6 +13,9 @@
  # -------------------------------------------------------------------------
  #}
 {# Issue #509 : réglages du budget du service (cf. front/budgetsettings.php). #}
+{% set stock_dropdown_safe_html = budget.stock_dropdown_safe_html %}
+{% set service_dropdown_safe_html = budget.service_dropdown_safe_html %}
+{% set budget_dropdown_safe_html = budget.budget_dropdown_safe_html %}
 <div class="container-lg my-3">
   <a href="{{ config_url }}?entities_id={{ entity_id }}" class="btn btn-sm btn-outline-secondary mb-3"><i class="ti ti-arrow-left me-1"></i>{{ __('Retour à la configuration', 'assetsign') }}</a>
 
@@ -63,7 +66,7 @@
             {% if budget.stock_locked %}
               <div class="form-control-plaintext">{{ budget.stock_name }}</div>
             {% else %}
-              {{ budget.stock_dropdown_safe_html|raw }}
+              {{ stock_dropdown_safe_html|raw }}
             {% endif %}
             <div class="form-text">{{ __('Vide : le budget du matériel rendu n\'est pas modifié.', 'assetsign') }}</div>
           </div>
@@ -119,12 +122,12 @@
             {% if budget.is_code %}
               <input type="text" name="code" id="assetsign-budget-code" class="form-control" maxlength="255" required>
             {% else %}
-              {{ budget.service_dropdown_safe_html|raw }}
+              {{ service_dropdown_safe_html|raw }}
             {% endif %}
           </div>
           <div class="col-md-5">
             <label class="form-label">{{ __('Budget', 'assetsign') }}</label>
-            {{ budget.budget_dropdown_safe_html|raw }}
+            {{ budget_dropdown_safe_html|raw }}
           </div>
           <div class="col-md-2">
             <button type="submit" name="add_mapping" value="1" class="btn btn-primary w-100"><i class="ti ti-plus me-1"></i>{{ _x('button', 'Add') }}</button>
