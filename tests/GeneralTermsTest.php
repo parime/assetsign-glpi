@@ -162,9 +162,9 @@ final class GeneralTermsTest extends AssetsignTestCase
       $this->assertSame($before, self::html($this->reload($sent)), 'Document identique après le changement.');
       $current = self::html($this->reload($draft));
       $this->assertStringContainsString('revApres', $current);
-      $this->assertStringContainsString('https://exemple.invalid/apres', $current);
       $this->assertStringNotContainsString('GeneralApres', $current, 'include_content décoché : section retirée du brouillon.');
-      $this->assertStringNotContainsString('CharteAvant', $current);
+      $this->assertStringNotContainsString('CharteAvant', $current, 'include_charter décoché : charte et adresse retirées.');
+      $this->assertStringNotContainsString('https://exemple.invalid/', $current);
       $paper = (new HandoverPdfBuilder())->renderPaperHtml($this->reload($sent), PaperSignature::VARIANT_FORM);
       $this->assertStringContainsString('GeneralAvant', $paper);
       $this->assertStringContainsString('CharteAvant', $paper);
