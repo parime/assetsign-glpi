@@ -1164,13 +1164,18 @@ class Assetsign extends Compat\Base\AssetsignBase
        return [$itemtypeHtml, (string) ob_get_clean()];
    }
 
-    /** @return list<array<string, mixed>> critères de recherche « statut parmi » de la liste */
+    /**
+     * Critères de recherche « statut parmi » de la liste, réunis dans un groupe : ils se combinent
+     * ainsi en bloc avec les autres filtres de la liste.
+     *
+     * @return list<array<string, mixed>>
+     */
    public static function statusCriteria(array $statuses): array {
        $criteria = [];
       foreach (array_values($statuses) as $k => $status) {
           $criteria[] = ['link' => $k === 0 ? 'AND' : 'OR', 'field' => 5, 'searchtype' => 'equals', 'value' => $status];
       }
-       return $criteria;
+       return [['link' => 'AND', 'criteria' => $criteria]];
    }
 
     /** Issue #571 : adresse de la liste filtrée sur ces statuts ; sans statut, toutes les fiches. */
@@ -1227,6 +1232,9 @@ class Assetsign extends Compat\Base\AssetsignBase
    private static function listedStatuses(array $params): ?array {
        $criteria = $params['criteria']
            ?? (isset($params['reset']) ? [] : ($_SESSION['glpisearch'][self::class]['criteria'] ?? []));
+      if (is_array($criteria) && count($criteria) === 1 && is_array(reset($criteria)['criteria'] ?? null)) {
+          $criteria = reset($criteria)['criteria']; // groupe de statusCriteria()
+      }
        $statuses = [];
       foreach (is_array($criteria) ? $criteria : [] as $criterion) {
           $value = is_array($criterion) ? ($criterion['value'] ?? '') : null;

@@ -53,6 +53,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   fait qu'avancer. Rien n'est posé pour un élément déclaré manquant au retour. L'écriture demande le
   droit de modifier le matériel et ses informations financières : celui de la personne qui scanne ou,
   à la signature, du technicien de la fiche. Elle est tracée dans l'historique du matériel.
+
+### Fixed
+
+- **Liste des attributions** : les filtres de statut (liste ouverte par défaut, compteurs, tableau de
+  bord) se combinent en bloc avec les autres filtres de la liste.
+
+## [2.48.0] - 2026-12-30
+
+- Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).
+
+### Added
+
 - **Chartes informatiques : responsable, prochaine révision et réglages propres** (#590). Chaque charte
   peut avoir un responsable et une date de prochaine révision : il reçoit un e-mail 30 jours avant,
   puis un autre si la date est dépassée, une seule fois à chaque étape. Le texte n'est jamais modifié
