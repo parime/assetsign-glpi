@@ -71,6 +71,12 @@
               <label class="form-label">{{ __('Profil (facultatif)', 'assetsign') }}</label>
               {{ profile_dropdown|raw }}
             </div>
+            {# Issue #573 : liste générée par GLPI (User::dropdown()). #}
+            <div class="col-md-6">
+              <label class="form-label">{{ __('Responsable de la campagne (facultatif)', 'assetsign') }}</label>
+              <div>{{ manager_dropdown|raw }}</div>
+              <div class="form-text">{{ __('Cette personne suit l\'avancement de la campagne depuis « Mon matériel et mes documents », même sans droit sur AssetSign.', 'assetsign') }}</div>
+            </div>
           </div>
           <button type="submit" name="launch" value="1" class="btn btn-primary mt-3"><i class="ti ti-send me-1"></i>{{ __('Lancer la campagne', 'assetsign') }}</button>
           <a href="{{ list_url }}" class="btn btn-link mt-3">{{ __('Retour aux campagnes', 'assetsign') }}</a>
@@ -86,12 +92,7 @@
         <a href="{{ list_url }}" class="ms-auto small">{{ __('Toutes les campagnes', 'assetsign') }}</a>
       </div>
       <div class="card-body">
-        <div class="row text-center">
-          <div class="col"><div class="h1 mb-0">{{ stats.response_rate }} %</div><div class="text-muted small">{{ __('Taux de réponse', 'assetsign') }}</div></div>
-          <div class="col"><div class="h1 mb-0 text-green">{{ stats.confirmed }}</div><div class="text-muted small">{{ __('Confirmées', 'assetsign') }}</div></div>
-          {% if not is_charter %}<div class="col"><div class="h1 mb-0 text-orange">{{ stats.discrepancy }}</div><div class="text-muted small">{{ __('Écarts signalés', 'assetsign') }}</div></div>{% endif %}
-          <div class="col"><div class="h1 mb-0 text-muted">{{ stats.pending }}</div><div class="text-muted small">{{ __('Sans réponse', 'assetsign') }}</div></div>
-        </div>
+        {{ include('@assetsign/_campaign_stats.html.twig', {stats: stats, is_charter: is_charter}, with_context = false) }}
         <div class="text-muted small mt-2">{{ __('Date limite', 'assetsign') }} : {{ campaign.date_deadline ? campaign.date_deadline|formatted_date : '-' }}</div>
         {# Issue #517 : charte et révision diffusées par la campagne. #}
         {% if is_charter and charter %}
@@ -111,6 +112,39 @@
             <input type="hidden" name="id" value="{{ campaign.id }}">
             <button type="submit" name="remind" value="1" class="btn btn-outline-secondary btn-sm"{{ stats.pending == 0 ? ' disabled' : '' }}><i class="ti ti-bell-ringing me-1"></i>{{ __('Relancer les non-répondants', 'assetsign') }}</button>
             <button type="submit" name="close" value="1" class="btn btn-outline-danger btn-sm" onclick="return confirm({{ __('Clôturer la campagne ? Les personnes sans réponse ne pourront plus attester.', 'assetsign')|json_encode }});"><i class="ti ti-lock me-1"></i>{{ __('Clôturer', 'assetsign') }}</button>
+          </form>
+        {% endif %}
+      </div>
+    </div>
+
+    {# Issue #573 : configuration de la campagne, en lecture seule ; seul le responsable se change. #}
+    <div class="card mb-3" id="assetsign-campaign-configuration">
+      <div class="card-header"><h4 class="card-title mb-0"><i class="ti ti-adjustments me-2"></i>{{ __('Configuration de la campagne', 'assetsign') }}</h4></div>
+      <div class="card-body">
+        <dl class="row mb-0">
+          {% for setting in configuration %}
+            <div class="col-sm-6 col-lg-3 mb-2">
+              <dt class="text-muted small fw-normal">{{ setting.label }}</dt>
+              <dd class="mb-0">{{ setting.value }}</dd>
+            </div>
+          {% endfor %}
+          {% if not manager_dropdown %}
+            <div class="col-sm-6 col-lg-3 mb-2">
+              <dt class="text-muted small fw-normal">{{ __('Responsable', 'assetsign') }}</dt>
+              <dd class="mb-0">{{ manager_name ?: __('Aucun', 'assetsign') }}</dd>
+            </div>
+          {% endif %}
+        </dl>
+        {% if manager_dropdown %}
+          <form method="post" action="{{ action }}" class="border-top pt-3 mt-2">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+            <input type="hidden" name="id" value="{{ campaign.id }}">
+            <label class="form-label">{{ __('Responsable', 'assetsign') }}</label>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <div>{{ manager_dropdown|raw }}</div>
+              <button type="submit" name="set_manager" value="1" class="btn btn-outline-secondary btn-sm"><i class="ti ti-device-floppy me-1"></i>{{ __('Enregistrer le responsable', 'assetsign') }}</button>
+            </div>
+            <div class="form-text">{{ __('Cette personne suit l\'avancement de la campagne depuis « Mon matériel et mes documents », même sans droit sur AssetSign.', 'assetsign') }}</div>
           </form>
         {% endif %}
       </div>
@@ -151,5 +185,38 @@
         </table>
       </div>
     </div>
+
+    {# Issue #573 : suppression, réservée au droit « Suppression des campagnes d'attestation ». #}
+    {% if can_purge %}
+      <details class="card mt-3" id="assetsign-campaign-delete">
+        <summary class="card-header text-danger"><i class="ti ti-trash me-2"></i>{{ __('Supprimer cette campagne', 'assetsign') }}</summary>
+        <div class="card-body">
+          {% if deletion_impact.answers > 0 %}
+            <div class="alert alert-danger">
+              <div><i class="ti ti-alert-triangle me-1"></i><strong>{{ __('Cette campagne contient des preuves : %1$d réponse(s) signée(s) et %2$d écart(s) signalé(s).', 'assetsign')|format(deletion_impact.signed, deletion_impact.discrepancy) }}</strong></div>
+              <ul class="mb-0 mt-2">
+                <li>{{ __('Le suivi, les réponses et les exports de la campagne disparaissent définitivement. Exportez-la d\'abord en PDF si vous en avez besoin.', 'assetsign') }}</li>
+                <li>{{ __('Les PDF signés ne sont pas détruits : ils restent dans l\'onglet Documents de la fiche de chaque personne, avec leur empreinte en commentaire. Ils n\'apparaissent plus dans AssetSign ni dans « Mes documents signés ».', 'assetsign') }}</li>
+                <li>{{ __('Les tickets déjà ouverts sont conservés.', 'assetsign') }}</li>
+                {% if is_charter %}<li>{{ __('Les personnes qui ont signé la charte dans cette campagne seront considérées comme ne l\'ayant pas signée.', 'assetsign') }}</li>{% endif %}
+              </ul>
+            </div>
+          {% else %}
+            <p>{{ __('Personne n\'a encore répondu : la campagne et ses invitations sont supprimées définitivement, aucune preuve n\'est perdue.', 'assetsign') }}</p>
+          {% endif %}
+          <form method="post" action="{{ action }}">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+            <input type="hidden" name="id" value="{{ campaign.id }}">
+            {% if deletion_impact.answers > 0 %}
+              <label class="form-check">
+                <input type="checkbox" class="form-check-input" name="confirm_answers" value="1" required>
+                <span class="form-check-label">{{ __('J\'ai compris : supprimer la campagne et ses réponses.', 'assetsign') }}</span>
+              </label>
+            {% endif %}
+            <button type="submit" name="purge" value="1" class="btn btn-danger" onclick="return confirm({{ __('Supprimer définitivement cette campagne ?', 'assetsign')|json_encode }});"><i class="ti ti-trash me-1"></i>{{ __('Supprimer définitivement', 'assetsign') }}</button>
+          </form>
+        </div>
+      </details>
+    {% endif %}
   {% endif %}
 </div>

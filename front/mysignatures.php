@@ -28,6 +28,9 @@
 
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Assetsign\Assetsign;
+use GlpiPlugin\Assetsign\Attestation;
+use GlpiPlugin\Assetsign\Campaign;
+use GlpiPlugin\Assetsign\CampaignLogic;
 use GlpiPlugin\Assetsign\Charter;
 use GlpiPlugin\Assetsign\HelpdeskMenu;
 use GlpiPlugin\Assetsign\MenuSection;
@@ -131,6 +134,26 @@ if (isset($_GET['charter'])) {
    }
 }
 
+// Issue #573 : suivi d'une campagne par son responsable, sans droit sur AssetSign. Une campagne dont
+// la personne n'est pas (ou plus) responsable, ou hors de ses entités, est introuvable.
+$managedCampaign = null;
+if (isset($_GET['campaign']) || isset($_POST['close_campaign'])) {
+    $campaignId = (int) ($_POST['close_campaign'] ?? $_GET['campaign']);
+    $managedCampaign = new Campaign();
+   if (!$managedCampaign->getFromDB($campaignId) || !$managedCampaign->canBeFollowedBy($usersId)) {
+       throw new \Glpi\Exception\Http\NotFoundHttpException();
+   }
+   if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['close_campaign'])) {
+      try {
+          $managedCampaign->closeAsManager($usersId);
+          Session::addMessageAfterRedirect(htmlescape(__('Campagne clôturée : les attestations ne peuvent plus être modifiées.', 'assetsign')));
+      } catch (\RuntimeException $e) {
+          Session::addMessageAfterRedirect(htmlescape($e->getMessage()), false, ERROR);
+      }
+       Html::redirect($selfUrl . '?campaign=' . $campaignId);
+   }
+}
+
 $title = __('Mon matériel et mes documents', 'assetsign');
 $isHelpdesk = Session::getCurrentInterface() === 'helpdesk';
 if ($isHelpdesk) {
@@ -151,6 +174,28 @@ if ($charterView !== null) {
         'back_url'   => $selfUrl . '#assetsign-my-charters',
         'action'     => $selfUrl,
         'csrf_token' => Session::getNewCSRFToken(),
+    ]);
+   if ($isHelpdesk) {
+       Html::helpFooter();
+   } else {
+       Html::footer();
+   }
+    return;
+}
+
+if ($managedCampaign !== null) {
+    TemplateRenderer::getInstance()->display('@assetsign/my_campaign.html.twig', [
+        'campaign'         => $managedCampaign->fields,
+        'is_charter'       => $managedCampaign->isCharter(),
+        'is_open'          => $managedCampaign->isOpen(),
+        'is_past_deadline' => CampaignLogic::isPastDeadline($managedCampaign->fields['date_deadline'], time()),
+        'can_close'        => $managedCampaign->canBeClosedByManager(),
+        'stats'            => $managedCampaign->getStats(),
+        'lines'            => $managedCampaign->getReportLines(),
+        'status_labels'    => Attestation::getStatusLabels(),
+        'back_url'         => $selfUrl . '#assetsign-my-campaigns',
+        'action'           => $selfUrl,
+        'csrf_token'       => Session::getNewCSRFToken(),
     ]);
    if ($isHelpdesk) {
        Html::helpFooter();
@@ -251,6 +296,14 @@ TemplateRenderer::getInstance()->display('@assetsign/my_signatures.html.twig', [
     'report_mode'   => $reportMode,
     // Issue #494 : tous les documents signés de l'utilisateur connecté.
     'signed_documents' => SignedDocuments::forUser($usersId),
+    // Issue #573 : campagnes dont l'utilisateur connecté est responsable.
+    'campaigns'        => array_map(static fn (Campaign $campaign): array => [
+        'id'            => (int) $campaign->getID(),
+        'name'          => (string) $campaign->fields['name'],
+        'date_deadline' => $campaign->fields['date_deadline'],
+        'is_open'       => $campaign->isOpen(),
+        'stats'         => $campaign->getStats(),
+    ], Campaign::managedBy($usersId)),
     // Issue #517 : chartes informatiques qui concernent l'utilisateur connecté.
     'charters'         => Charter::statusForUser($usersId),
     'action'     => $selfUrl,

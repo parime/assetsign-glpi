@@ -24,22 +24,22 @@ use GlpiPlugin\Assetsign\Campaign;
 use GlpiPlugin\Assetsign\Charter;
 use GlpiPlugin\Assetsign\Profile;
 
-global $CFG_GLPI, $DB;
+global $CFG_GLPI;
 
 Session::checkRight(Profile::RIGHT_ASSETSIGN, READ);
 
 Html::header(Campaign::getTypeName(2), $_SERVER['PHP_SELF'], 'assets', \GlpiPlugin\Assetsign\Menu::class, \GlpiPlugin\Assetsign\Campaign::class);
 \GlpiPlugin\Assetsign\MenuSection::show(\GlpiPlugin\Assetsign\Campaign::class);
 
+// Issue #573 : filtres de la liste (statut, nom, responsable), en GET pour garder l'adresse.
+$filters = [
+    'status'           => is_string($_GET['status'] ?? null) ? $_GET['status'] : '',
+    'name'             => is_string($_GET['name'] ?? null) ? mb_substr(trim($_GET['name']), 0, 255) : '',
+    'users_id_manager' => (int) ($_GET['users_id_manager'] ?? 0),
+];
 $rows = [];
-foreach ($DB->request([
-        'FROM'  => Campaign::getTable(),
-        'WHERE' => getEntitiesRestrictCriteria(Campaign::getTable(), '', '', true),
-        'ORDER' => 'date_creation DESC',
-    ]) as $row
-) {
-    $campaign = new Campaign();
-    $campaign->fields = $row;
+foreach (Campaign::findVisible($filters) as $campaign) {
+    $row = $campaign->fields;
     $rows[] = [
         'id'            => (int) $row['id'],
         'name'          => (string) $row['name'],
@@ -49,6 +49,7 @@ foreach ($DB->request([
         'date_deadline' => $row['date_deadline'],
         'date_creation' => $row['date_creation'],
         'stats'         => $campaign->getStats(),
+        'manager'       => (int) $row['users_id_manager'] > 0 ? getUserName((int) $row['users_id_manager']) : '',
     ];
 }
 
@@ -74,6 +75,10 @@ foreach ($followed !== [] ? $followed : [null] as $charter) {
 
 TemplateRenderer::getInstance()->display('@assetsign/campaign_list.html.twig', [
     'rows'       => $rows,
+    'filters'        => $filters,
+    'status_filters' => Campaign::getStatusFilters(),
+    'managers'       => Campaign::getVisibleManagers(),
+    'list_url'       => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/campaign.php',
     'outdated_charters' => $outdatedCharters,
     'versions_url'     => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/charterversions.php',
     'active_entity'    => $activeEntity,

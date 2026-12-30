@@ -41,14 +41,51 @@
       <p class="text-muted">{{ __('Inventaire contradictoire : chaque personne confirme en signant la liste du matériel qu\'elle détient, ou signale un écart. Preuve attendue en audit (ISO 27001 A.5.9, inventaire des actifs).', 'assetsign') }}</p>
       <p class="text-muted">{{ __('Charte informatique : chaque personne signe la charte, renouvelable automatiquement chaque année (Configuration). Preuve de sensibilisation (ISO 27001 A.5.10 et A.6.3).', 'assetsign') }}</p>
     </div>
+    {# Issue #573 : filtres de la liste. #}
+    {% set is_filtered = filters.status or filters.name or filters.users_id_manager %}
+    {% if rows is not empty or is_filtered %}
+      <div class="card-body py-2">
+        <form method="get" action="{{ list_url }}" class="row g-2 align-items-end">
+          <div class="col-md-3">
+            <label class="form-label" for="campaign-filter-status">{{ __('Statut') }}</label>
+            <select class="form-select" name="status" id="campaign-filter-status">
+              <option value="">{{ __('Toutes les campagnes', 'assetsign') }}</option>
+              {% for value, label in status_filters %}
+                <option value="{{ value }}"{{ filters.status == value ? ' selected' : '' }}>{{ label }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label" for="campaign-filter-name">{{ __('Nom de la campagne', 'assetsign') }}</label>
+            <input type="search" class="form-control" name="name" id="campaign-filter-name" maxlength="255" value="{{ filters.name }}">
+          </div>
+          {% if managers is not empty %}
+            <div class="col-md-3">
+              <label class="form-label" for="campaign-filter-manager">{{ __('Responsable', 'assetsign') }}</label>
+              <select class="form-select" name="users_id_manager" id="campaign-filter-manager">
+                <option value="0">{{ __('Tous les responsables', 'assetsign') }}</option>
+                {% for value, label in managers %}
+                  <option value="{{ value }}"{{ filters.users_id_manager == value ? ' selected' : '' }}>{{ label }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          {% endif %}
+          <div class="col-md-auto">
+            <button type="submit" class="btn btn-outline-primary"><i class="ti ti-filter me-1"></i>{{ __('Filtrer', 'assetsign') }}</button>
+            {% if is_filtered %}<a href="{{ list_url }}" class="btn btn-link">{{ __('Effacer les filtres', 'assetsign') }}</a>{% endif %}
+          </div>
+        </form>
+      </div>
+    {% endif %}
     {% if rows is empty %}
-      <div class="card-body"><div class="empty"><p class="empty-title">{{ __('Aucune campagne pour l\'instant', 'assetsign') }}</p></div></div>
+      <div class="card-body"><div class="empty"><p class="empty-title">{{ is_filtered ? __('Aucune campagne ne correspond à ces filtres', 'assetsign') : __('Aucune campagne pour l\'instant', 'assetsign') }}</p></div></div>
     {% else %}
       <div class="table-responsive">
         <table class="table table-vcenter card-table">
           <thead>
             <tr>
               <th>{{ __('Campagne', 'assetsign') }}</th>
+              <th>{{ __('Responsable', 'assetsign') }}</th>
               <th>{{ __('Date limite', 'assetsign') }}</th>
               <th>{{ __('Taux de réponse', 'assetsign') }}</th>
               <th>{{ __('Écarts', 'assetsign') }}</th>
@@ -59,6 +96,7 @@
             {% for row in rows %}
               <tr>
                 <td><a href="{{ form_url }}?id={{ row.id }}">{{ row.name }}</a>{% if row.is_charter %} <span class="badge bg-primary-subtle text-primary-emphasis">{{ __('Charte informatique', 'assetsign') }}</span>{% endif %}{% if row.is_on_demand %} <span class="badge bg-info-subtle text-info-emphasis">{{ __('Signature à la demande', 'assetsign') }}</span>{% endif %}<div class="text-muted small">{{ row.date_creation|formatted_datetime }}</div></td>
+                <td>{{ row.manager ?: '-' }}</td>
                 <td>{{ row.date_deadline ? row.date_deadline|formatted_date : '-' }}</td>
                 <td>
                   <div class="d-flex align-items-center gap-2">

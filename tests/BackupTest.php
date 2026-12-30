@@ -180,6 +180,7 @@ final class BackupTest extends TestCase
                 Profile::RIGHT_MAINTENANCE,
                 Profile::RIGHT_CUSTODY,
                 Profile::RIGHT_INTERVENTION,
+                Profile::RIGHT_CAMPAIGN,
             ],
             Backup::RIGHTS,
         );

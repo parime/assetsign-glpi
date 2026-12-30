@@ -45,7 +45,11 @@ class Profile extends \CommonGLPI
     // service peut l'ouvrir a des techniciens du support qui ne gerent pas les attributions.
    public const RIGHT_INTERVENTION = 'plugin_assetsign_intervention';
 
-   private const ALL_RIGHTS = [self::RIGHT_ASSETSIGN, self::RIGHT_CONFIG, self::RIGHT_TEMPLATE, self::RIGHT_MAINTENANCE, self::RIGHT_CUSTODY, self::RIGHT_INTERVENTION];
+    // Issue #573 : suppression definitive d'une campagne d'attestation et de ses reponses. Droit dedie,
+    // refuse par defaut hors profils administrateurs : le lancement et le suivi restent au droit des fiches.
+   public const RIGHT_CAMPAIGN = 'plugin_assetsign_campaign';
+
+   private const ALL_RIGHTS = [self::RIGHT_ASSETSIGN, self::RIGHT_CONFIG, self::RIGHT_TEMPLATE, self::RIGHT_MAINTENANCE, self::RIGHT_CUSTODY, self::RIGHT_INTERVENTION, self::RIGHT_CAMPAIGN];
 
     /**
      * Droits operationnels (utilisation quotidienne : consulter/creer/modifier
@@ -200,6 +204,8 @@ class Profile extends \CommonGLPI
            ['rights' => [READ => __('Read'), CREATE => __('Create'), UPDATE => __('Update')], 'label' => InterventionReport::getTypeName(\Session::getPluralNumber()), 'field' => self::RIGHT_INTERVENTION],
            ['itemtype' => Template::class, 'label' => Template::getTypeName(\Session::getPluralNumber()), 'field' => self::RIGHT_TEMPLATE],
            ['itemtype' => CustodyCase::class, 'label' => CustodyCase::getTypeName(\Session::getPluralNumber()), 'field' => self::RIGHT_CUSTODY],
+           // Issue #573 : seule la suppression définitive est contrôlée par ce droit.
+           ['rights' => [PURGE => _x('button', 'Delete permanently')], 'label' => __('Suppression des campagnes d\'attestation', 'assetsign'), 'field' => self::RIGHT_CAMPAIGN],
            // Seule la modification du parametrage est controlee (Config::RIGHTNAME, UPDATE).
            ['rights' => [READ => __('Read'), UPDATE => __('Update')], 'label' => __('Setup'), 'field' => self::RIGHT_CONFIG],
        ];
