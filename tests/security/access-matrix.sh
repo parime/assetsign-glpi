@@ -100,6 +100,11 @@ expect "front/config.php : configuration de B"                $DENY "$(code "$P/
 expect "front/charter.form.php : charte de A"                 200   "$(code "$P/charter.form.php?id=$(id charter_A)")"
 expect "front/charter.form.php : charte de B"                 $DENY "$(code "$P/charter.form.php?id=$(id charter_B)")"
 expect "front/charterversions.php : historique de la charte de B" $NF "$(code "$P/charterversions.php?charters_id=$(id charter_B)")"
+# Issue #605 : conformité globale d'une charte (comptes nommés et leurs signatures).
+expect "front/chartercompliance.php : charte de A"            200   "$(code "$P/chartercompliance.php?id=$(id charter_A)")"
+expect "front/chartercompliance.php : charte de B"            $DENY "$(code "$P/chartercompliance.php?id=$(id charter_B)")"
+expect "front/chartercompliance.php : conditions particulieres" 404 "$(code "$P/chartercompliance.php?id=$(id terms_A)")"
+expect "front/chartercompliance.php : charte inexistante"     404   "$(code "$P/chartercompliance.php?id=999999999")"
 # Issue #558 : conditions particulieres par type de materiel.
 expect "front/charter.form.php : conditions particulieres de A" 200   "$(code "$P/charter.form.php?id=$(id terms_A)")"
 expect "front/charter.form.php : conditions particulieres de B" $DENY "$(code "$P/charter.form.php?id=$(id terms_B)")"
@@ -193,6 +198,8 @@ expect "front/proofexport.php : archive inconnue"             404   "$(post proo
 expect "front/charter.form.php : modifier la charte de B"    $DENY_POST "$(post charter.form.php "update=1&id=$(id charter_B)&name=securite")"
 expect "front/charter.form.php : créer une charte dans B"    $DENY_POST "$(post charter.form.php "add=1&entities_id=$(id b)&name=securite&content_source=0&content=securite")"
 # Issue #558 : modifier, supprimer ou creer des conditions particulieres de B ; identifiant 0 refuse.
+expect "front/chartercompliance.php : preparer pour la charte de B" $DENY_POST "$(post chartercompliance.php "id=$(id charter_B)&prepare=all")"
+expect "front/chartercompliance.php : lancer pour la charte de B" $DENY_POST "$(post chartercompliance.php "id=$(id charter_B)&launch=1&users_ids=$(id technician)")"
 expect "front/charter.form.php : modifier les conditions de B"  $DENY_POST "$(post charter.form.php "update=1&id=$(id terms_B)&name=securite")"
 expect "front/charter.form.php : supprimer les conditions de B" $DENY_POST "$(post charter.form.php "purge=1&id=$(id terms_B)")"
 expect "front/charter.form.php : creer des conditions dans B"   $DENY_POST "$(post charter.form.php "add=1&entities_id=$(id b)&name=securite&target=Monitor%7C0&content=securite")"
@@ -468,6 +475,8 @@ else
     expect "front/charter.form.php ($login) : charte de A"      $ALLOWED "$(code "$P/charter.form.php?id=$(id charter_A)")"
     expect "front/charter.form.php ($login) : responsable et date de la charte de B" 403 "$(post charter.form.php "update=1&id=$(id charter_B)&users_id_manager=$(id technician)&next_review_date=2030-01-01")"
   done
+  expect "front/chartercompliance.php : sans le droit sur les chartes" 403 "$(code "$P/chartercompliance.php?id=$(id charter_A)")"
+  expect "front/chartercompliance.php : préparer sans ce droit" 403   "$(post chartercompliance.php "id=$(id charter_A)&prepare=all")"
   shows  "front/charter.php : sans le droit, aucune charte de A" "charter.form.php?id=$(id charter_A)\"" non "$charters"
   expect "front/charter.form.php : ajouter sans le droit"       403   "$(post charter.form.php "add=1&entities_id=$(id a)&name=securite&content_source=0&content=securite")"
   expect "front/charter.form.php : modifier sans le droit"      403   "$(post charter.form.php "update=1&id=$(id charter_A)&name=securite")"

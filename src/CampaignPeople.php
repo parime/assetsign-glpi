@@ -370,6 +370,10 @@ final class CampaignPeople
     */
    private function originScope(): array {
        $fields = $this->campaign->fields;
+      if ((int) $fields['resign_scope'] === CampaignLogic::SCOPE_SELECTION) {
+          // Issue #605 : personnes choisies une par une ; seules celles qui ont quitté l'entité partent.
+          return [Campaign::memberIds((int) $fields['entities_id'], !empty($fields['is_recursive'])), []];
+      }
        $charter = $this->campaign->getCharter();
        $isResign = $this->campaign->isTerms() || (int) $fields['resign_scope'] === CampaignLogic::SCOPE_RESIGN;
       if (((int) $fields['groups_id'] > 0 && !(new Group())->getFromDB((int) $fields['groups_id']))

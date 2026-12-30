@@ -17,6 +17,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Configuration accessible depuis Parc > AssetSign** (#606). Un bouton « Configuration » s'affiche à
   droite des onglets pour les profils qui ont le droit de la voir, et les chartes informatiques ont
   leur propre onglet, à un clic de chaque page.
+- **Conformité globale d'une charte informatique** (#605). Dans la fiche d'une charte, choisissez les
+  personnes qui doivent la signer : tous les utilisateurs actifs, des groupes (sous-groupes compris ou
+  non) ou des profils. La page Parc > AssetSign > Attributions > Chartes indique alors combien d'entre
+  elles ont signé la version en vigueur, quelle que soit la campagne. Un clic ouvre la liste des
+  personnes avec leur état (en règle, demande en cours, ancienne version signée, jamais signée,
+  ignorée), à filtrer par nom, état ou groupe. Cochez des personnes pour préparer une campagne qui ne
+  s'adresse qu'à elles : rien n'est envoyé avant son lancement. Le chiffre porte sur les entités
+  visibles, et la page le dit. Sans choix, rien ne change.
 - **Sortie du parc approuvée avant la fiche** (#372). Option par entité, désactivée par défaut
   (Configuration > AssetSign > Sortie du parc > Approbation) : choix des sorties concernées (don, vente,
   destruction, réforme) et de la personne ou du groupe qui approuve. Le technicien propose la sortie depuis

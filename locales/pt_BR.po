@@ -13252,8 +13252,15 @@ msgstr "Configurar > Listas suspensas"
 
 #: src/Template.php:273
 #, php-format
-msgid "Le gabarit « %1$s » est le seul gabarit par défaut du type « %2$s » à l'entité racine : il ne peut pas être supprimé, désactivé, déplacé ni perdre son statut par défaut. Choisissez d'abord un autre gabarit par défaut pour ce type."
-msgstr "O modelo “%1$s” é o único modelo padrão do tipo “%2$s” na entidade raiz: ele não pode ser excluído, desativado, movido nem perder o status de padrão. Escolha primeiro outro modelo padrão para este tipo."
+msgid ""
+"Le gabarit « %1$s » est le seul gabarit par défaut du type « %2$s » à "
+"l'entité racine : il ne peut pas être supprimé, désactivé, déplacé ni perdre "
+"son statut par défaut. Choisissez d'abord un autre gabarit par défaut pour "
+"ce type."
+msgstr ""
+"O modelo “%1$s” é o único modelo padrão do tipo “%2$s” na entidade raiz: ele "
+"não pode ser excluído, desativado, movido nem perder o status de padrão. "
+"Escolha primeiro outro modelo padrão para este tipo."
 
 #: src/Template.php:303
 #, php-format
@@ -13278,25 +13285,303 @@ msgid "Gérer les chartes"
 msgstr "Gerenciar as políticas"
 
 #: templates/template_form.html.twig
-msgid "Copie d'un gabarit existant : modifiez-la, puis cliquez sur « Créer ». Le gabarit d'origine ne change pas."
-msgstr "Cópia de um modelo existente: altere-a e clique em “Criar”. O modelo original não muda."
+msgid ""
+"Copie d'un gabarit existant : modifiez-la, puis cliquez sur « Créer ». Le "
+"gabarit d'origine ne change pas."
+msgstr ""
+"Cópia de um modelo existente: altere-a e clique em “Criar”. O modelo "
+"original não muda."
 
 #: templates/template_form.html.twig
 msgid "Dupliquer"
 msgstr "Duplicar"
 
 #: templates/template_form.html.twig
-msgid "Il remplace le gabarit par défaut actuel de ce type dans la même entité."
+msgid ""
+"Il remplace le gabarit par défaut actuel de ce type dans la même entité."
 msgstr "Ele substitui o modelo padrão atual deste tipo na mesma entidade."
 
 #: templates/template_form.html.twig
-msgid "Lecture seule : votre profil ou votre entité ne permet pas de modifier ce gabarit."
-msgstr "Somente leitura: seu perfil ou sua entidade não permite alterar este modelo."
+msgid ""
+"Lecture seule : votre profil ou votre entité ne permet pas de modifier ce "
+"gabarit."
+msgstr ""
+"Somente leitura: seu perfil ou sua entidade não permite alterar este modelo."
 
 #: templates/template_form.html.twig
-msgid "Seul gabarit par défaut de ce type à l'entité racine : il ne peut être ni supprimé, ni désactivé. Pour le remplacer, cochez cette case sur un autre gabarit du même type."
-msgstr "Único modelo padrão deste tipo na entidade raiz: não pode ser excluído nem desativado. Para substituí-lo, marque esta caixa em outro modelo do mesmo tipo."
+msgid ""
+"Seul gabarit par défaut de ce type à l'entité racine : il ne peut être ni "
+"supprimé, ni désactivé. Pour le remplacer, cochez cette case sur un autre "
+"gabarit du même type."
+msgstr ""
+"Único modelo padrão deste tipo na entidade raiz: não pode ser excluído nem "
+"desativado. Para substituí-lo, marque esta caixa em outro modelo do mesmo "
+"tipo."
 
 #: templates/template_form.html.twig
-msgid "Une entité sans gabarit par défaut utilise celui de l'entité parente la plus proche qui a coché « Sous-entités », puis celui de l'entité racine, qui sert toujours à toutes les entités."
-msgstr "Uma entidade sem modelo padrão usa o da entidade superior mais próxima que marcou “Entidades filhas” e, depois, o da entidade raiz, que sempre serve a todas as entidades."
+msgid ""
+"Une entité sans gabarit par défaut utilise celui de l'entité parente la plus "
+"proche qui a coché « Sous-entités », puis celui de l'entité racine, qui sert "
+"toujours à toutes les entités."
+msgstr ""
+"Uma entidade sem modelo padrão usa o da entidade superior mais próxima que "
+"marcou “Entidades filhas” e, depois, o da entidade raiz, que sempre serve a "
+"todas as entidades."
+
+#: templates/config_form.html.twig
+msgid ""
+"Ce gabarit est hérité d'une entité parente : l'enregistrer ici le modifie "
+"pour toutes les entités qui en héritent, pas seulement celle-ci."
+msgstr ""
+"Este modelo é herdado de uma entidade pai: salvá-lo aqui altera-o para todas "
+"as entidades que o herdam, não apenas esta."
+
+#: templates/config_form.html.twig
+msgid "Enregistrer le gabarit"
+msgstr "Salvar o modelo"
+
+#: templates/config_form.html.twig
+msgid "Gérer tous les gabarits de ce type"
+msgstr "Gerenciar todos os modelos deste tipo"
+
+msgid "Personne dans le périmètre"
+msgstr "Ninguém no escopo"
+
+#, php-format
+msgid "%1$d sur %2$d en règle"
+msgstr "%1$d de %2$d em conformidade"
+
+msgid "Conformité globale"
+msgstr "Conformidade global"
+
+msgid "Voir les personnes"
+msgstr "Ver as pessoas"
+
+msgid "Dans les entités que vous voyez"
+msgstr "Nas entidades que você vê"
+
+#, php-format
+msgid "Nouvelle campagne : %1$s, révision %2$s"
+msgstr "Nova campanha: %1$s, revisão %2$s"
+
+msgid ""
+"Rien n'est encore envoyé. En lançant la campagne, chaque personne ci-dessous "
+"reçoit une demande de signature."
+msgstr ""
+"Nada foi enviado ainda. Ao iniciar a campanha, cada pessoa abaixo recebe um "
+"pedido de assinatura."
+
+msgid ""
+"GRC Manager affiche le taux de la dernière campagne de l'entité : après le "
+"lancement, ce sera celui de cette campagne, et non la conformité globale."
+msgstr ""
+"O GRC Manager mostra a taxa da última campanha da entidade: após o início, "
+"será a desta campanha, e não a conformidade global."
+
+#, php-format
+msgid "Personnes invitées : %d"
+msgstr "Pessoas convidadas: %d"
+
+msgid ""
+"Qui a signé la version en vigueur de cette charte, parmi toutes les "
+"personnes qui doivent la signer, quelle que soit la campagne."
+msgstr ""
+"Quem assinou a versão em vigor desta política, entre todas as pessoas que "
+"devem assiná-la, seja qual for a campanha."
+
+msgid ""
+"Cliquez sur un état pour filtrer la liste, cochez les personnes à qui "
+"demander une signature, puis préparez la campagne. Rien n'est envoyé avant "
+"que vous la lanciez."
+msgstr ""
+"Clique em um status para filtrar a lista, marque as pessoas a quem pedir uma "
+"assinatura e prepare a campanha. Nada é enviado antes de você iniciá-la."
+
+#, php-format
+msgid "Conformité globale : %1$s, révision %2$s"
+msgstr "Conformidade global: %1$s, revisão %2$s"
+
+msgid "Fiche de la charte"
+msgstr "Ficha da política"
+
+msgid "Les personnes qui doivent signer ne sont pas définies"
+msgstr "As pessoas que devem assinar não estão definidas"
+
+msgid ""
+"Choisissez-les dans la fiche de la charte : tous les utilisateurs actifs, "
+"des groupes ou des profils."
+msgstr ""
+"Escolha-as na ficha da política: todos os usuários ativos, grupos ou perfis."
+
+msgid "Personnes qui doivent signer"
+msgstr "Pessoas que devem assinar"
+
+#, php-format
+msgid ""
+"Ces chiffres portent seulement sur les entités que vous voyez : %1$d sur les "
+"%2$d de la charte."
+msgstr ""
+"Estes números abrangem apenas as entidades que você vê: %1$d das %2$d da "
+"política."
+
+msgid ""
+"Ces chiffres portent sur les entités que vous voyez, soit toutes celles de "
+"la charte."
+msgstr ""
+"Estes números abrangem as entidades que você vê, ou seja, todas as da "
+"política."
+
+msgid ""
+"Une personne ignorée dans une campagne de cette version est comptée à part, "
+"hors du taux, comme dans la campagne."
+msgstr ""
+"Uma pessoa ignorada em uma campanha desta versão é contada à parte, fora da "
+"taxa, como na campanha."
+
+msgid ""
+"Une fiche de remise signée compte aussi, si la charte qu'elle porte est "
+"celle en vigueur."
+msgstr ""
+"Um termo de entrega assinado também conta, se a política que ele contém for "
+"a que está em vigor."
+
+msgid "Tous les états"
+msgstr "Todos os status"
+
+msgid "Groupe (sous-groupes compris)"
+msgstr "Grupo (incluindo subgrupos)"
+
+msgid "Aucune personne ne correspond"
+msgstr "Nenhuma pessoa corresponde"
+
+msgid "Préparer une campagne avec les personnes cochées"
+msgstr "Preparar uma campanha com as pessoas marcadas"
+
+#, php-format
+msgid ""
+"Avec toutes les personnes non conformes de la liste, sans demande en cours "
+"(%d)"
+msgstr ""
+"Com todas as pessoas da lista fora de conformidade e sem pedido em andamento "
+"(%d)"
+
+msgid "Rien n'est envoyé à cette étape."
+msgstr "Nada é enviado nesta etapa."
+
+msgid "Cocher les personnes non conformes de la page"
+msgstr "Marcar as pessoas da página fora de conformidade"
+
+msgid "Campagne ou fiche"
+msgstr "Campanha ou termo"
+
+#, php-format
+msgid "Choisir %s"
+msgstr "Selecionar %s"
+
+#, php-format
+msgid "Fiche de remise %s"
+msgstr "Termo de entrega %s"
+
+msgid "Dans une autre entité"
+msgstr "Em outra entidade"
+
+msgid "Périmètre"
+msgstr "Escopo"
+
+msgid "Groupes"
+msgstr "Grupos"
+
+msgid "Compter aussi les membres des sous-groupes"
+msgstr "Contar também os membros dos subgrupos"
+
+msgid "Profils"
+msgstr "Perfis"
+
+msgid ""
+"Sert à suivre la conformité globale : combien de ces personnes ont signé la "
+"version en vigueur, toutes campagnes confondues. Rien n'est envoyé et les "
+"campagnes ne changent pas. Seuls comptent les comptes actifs habilités dans "
+"l'entité de la charte (et ses sous-entités si elle les concerne)."
+msgstr ""
+"Serve para acompanhar a conformidade global: quantas dessas pessoas "
+"assinaram a versão em vigor, somando todas as campanhas. Nada é enviado e as "
+"campanhas não mudam. Contam apenas as contas ativas habilitadas na entidade "
+"da política (e em suas subentidades, se ela se aplicar a elas)."
+
+msgid "Périmètre non défini"
+msgstr "Escopo não definido"
+
+msgid "Cochez au moins une personne qui n'est pas en règle."
+msgstr "Marque pelo menos uma pessoa fora de conformidade."
+
+msgid "Personnes"
+msgstr "Pessoas"
+
+msgid "Choisies dans la conformité de la charte"
+msgstr "Escolhidas na conformidade da política"
+
+msgid ""
+"Aucune personne à inviter : celles que vous avez choisies sont en règle, ont "
+"déjà une demande en cours ou ne sont plus dans le périmètre."
+msgstr ""
+"Ninguém a convidar: as pessoas escolhidas estão em conformidade, já têm um "
+"pedido em andamento ou não estão mais no escopo."
+
+msgid ""
+"Choisissez au moins un groupe ou un profil parmi les personnes qui doivent "
+"signer."
+msgstr ""
+"Escolha pelo menos um grupo ou perfil para as pessoas que devem assinar."
+
+msgid "En règle"
+msgstr "Em conformidade"
+
+msgid "Jamais signée"
+msgstr "Nunca assinada"
+
+msgid "Ancienne version signée"
+msgstr "Versão antiga assinada"
+
+msgid "Demande en cours"
+msgstr "Pedido em andamento"
+
+msgid "Cette charte est inactive : activez-la pour la faire signer."
+msgstr "Esta política está inativa: ative-a para colher assinaturas."
+
+msgid ""
+"Choisissez l'entité de la charte ou une de ses sous-entités dans le "
+"sélecteur d'entité de GLPI pour préparer une campagne."
+msgstr ""
+"Escolha a entidade da política ou uma de suas subentidades no seletor de "
+"entidade do GLPI para preparar uma campanha."
+
+msgid "Cette charte n'a pas de contenu : complétez-la pour la faire signer."
+msgstr "Esta política não tem conteúdo: complete-a para colher assinaturas."
+
+msgid "Non défini (pas de suivi global)"
+msgstr "Não definido (sem acompanhamento global)"
+
+msgid "Tous les utilisateurs actifs"
+msgstr "Todos os usuários ativos"
+
+msgid "Les membres d'un ou plusieurs groupes"
+msgstr "Os membros de um ou mais grupos"
+
+msgid "Les personnes qui ont un ou plusieurs profils"
+msgstr "As pessoas que têm um ou mais perfis"
+
+#, php-format
+msgid "Groupe supprimé ou d'une autre entité (n° %d)"
+msgstr "Grupo excluído ou de outra entidade (nº %d)"
+
+#, php-format
+msgid "Profils : %s"
+msgstr "Perfis: %s"
+
+#, php-format
+msgid "Groupes : %s (sous-groupes compris)"
+msgstr "Grupos: %s (incluindo subgrupos)"
+
+#, php-format
+msgid "Groupes : %s (sans les sous-groupes)"
+msgstr "Grupos: %s (sem os subgrupos)"

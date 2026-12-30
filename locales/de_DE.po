@@ -13527,3 +13527,186 @@ msgstr "Eine Einheit ohne Standardvorlage verwendet die der nächsten übergeord
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Wartungsprüfpunkte"
+
+msgid "Personne dans le périmètre"
+msgstr "Niemand im Geltungsbereich"
+
+#, php-format
+msgid "%1$d sur %2$d en règle"
+msgstr "%1$d von %2$d konform"
+
+msgid "Conformité globale"
+msgstr "Gesamtkonformität"
+
+msgid "Voir les personnes"
+msgstr "Personen anzeigen"
+
+msgid "Dans les entités que vous voyez"
+msgstr "In den für Sie sichtbaren Einheiten"
+
+#, php-format
+msgid "Nouvelle campagne : %1$s, révision %2$s"
+msgstr "Neue Kampagne: %1$s, Revision %2$s"
+
+msgid "Rien n'est encore envoyé. En lançant la campagne, chaque personne ci-dessous reçoit une demande de signature."
+msgstr "Es wurde noch nichts versendet. Wenn Sie die Kampagne starten, erhält jede unten aufgeführte Person eine Unterschriftsanfrage."
+
+msgid "GRC Manager affiche le taux de la dernière campagne de l'entité : après le lancement, ce sera celui de cette campagne, et non la conformité globale."
+msgstr "GRC Manager zeigt die Quote der letzten Kampagne der Einheit an: Nach dem Start ist das die Quote dieser Kampagne und nicht die Gesamtkonformität."
+
+#, php-format
+msgid "Personnes invitées : %d"
+msgstr "Eingeladene Personen: %d"
+
+msgid "Qui a signé la version en vigueur de cette charte, parmi toutes les personnes qui doivent la signer, quelle que soit la campagne."
+msgstr "Wer die geltende Version dieser Richtlinie unterschrieben hat, unter allen Personen, die sie unterschreiben müssen, unabhängig von der Kampagne."
+
+msgid "Cliquez sur un état pour filtrer la liste, cochez les personnes à qui demander une signature, puis préparez la campagne. Rien n'est envoyé avant que vous la lanciez."
+msgstr "Klicken Sie auf einen Status, um die Liste zu filtern, wählen Sie die Personen aus, die unterschreiben sollen, und bereiten Sie dann die Kampagne vor. Vor dem Start wird nichts versendet."
+
+#, php-format
+msgid "Conformité globale : %1$s, révision %2$s"
+msgstr "Gesamtkonformität: %1$s, Revision %2$s"
+
+msgid "Fiche de la charte"
+msgstr "Formular der Richtlinie"
+
+msgid "Les personnes qui doivent signer ne sont pas définies"
+msgstr "Die Personen, die unterschreiben müssen, sind nicht festgelegt"
+
+msgid "Choisissez-les dans la fiche de la charte : tous les utilisateurs actifs, des groupes ou des profils."
+msgstr "Legen Sie sie im Formular der Richtlinie fest: alle aktiven Benutzer, Gruppen oder Profile."
+
+msgid "Personnes qui doivent signer"
+msgstr "Personen, die unterschreiben müssen"
+
+#, php-format
+msgid "Ces chiffres portent seulement sur les entités que vous voyez : %1$d sur les %2$d de la charte."
+msgstr "Diese Zahlen beziehen sich nur auf die für Sie sichtbaren Einheiten: %1$d von %2$d der Richtlinie."
+
+msgid "Ces chiffres portent sur les entités que vous voyez, soit toutes celles de la charte."
+msgstr "Diese Zahlen beziehen sich auf die für Sie sichtbaren Einheiten, also auf alle Einheiten der Richtlinie."
+
+msgid "Une personne ignorée dans une campagne de cette version est comptée à part, hors du taux, comme dans la campagne."
+msgstr "Eine in einer Kampagne dieser Version ignorierte Person wird wie in der Kampagne gesondert und außerhalb der Quote gezählt."
+
+msgid "Une fiche de remise signée compte aussi, si la charte qu'elle porte est celle en vigueur."
+msgstr "Ein unterschriebenes Übergabeprotokoll zählt ebenfalls, wenn die darin enthaltene Richtlinie die geltende ist."
+
+msgid "Tous les états"
+msgstr "Alle Status"
+
+msgid "Groupe (sous-groupes compris)"
+msgstr "Gruppe (einschließlich Untergruppen)"
+
+msgid "Aucune personne ne correspond"
+msgstr "Keine passende Person"
+
+msgid "Préparer une campagne avec les personnes cochées"
+msgstr "Kampagne mit den ausgewählten Personen vorbereiten"
+
+#, php-format
+msgid "Avec toutes les personnes non conformes de la liste, sans demande en cours (%d)"
+msgstr "Mit allen nicht konformen Personen der Liste ohne laufende Anfrage (%d)"
+
+msgid "Rien n'est envoyé à cette étape."
+msgstr "In diesem Schritt wird nichts versendet."
+
+msgid "Cocher les personnes non conformes de la page"
+msgstr "Nicht konforme Personen dieser Seite auswählen"
+
+msgid "Campagne ou fiche"
+msgstr "Kampagne oder Protokoll"
+
+#, php-format
+msgid "Choisir %s"
+msgstr "%s auswählen"
+
+#, php-format
+msgid "Fiche de remise %s"
+msgstr "Übergabeprotokoll %s"
+
+msgid "Dans une autre entité"
+msgstr "In einer anderen Einheit"
+
+msgid "Périmètre"
+msgstr "Geltungsbereich"
+
+msgid "Groupes"
+msgstr "Gruppen"
+
+msgid "Compter aussi les membres des sous-groupes"
+msgstr "Auch Mitglieder der Untergruppen zählen"
+
+msgid "Profils"
+msgstr "Profile"
+
+msgid "Sert à suivre la conformité globale : combien de ces personnes ont signé la version en vigueur, toutes campagnes confondues. Rien n'est envoyé et les campagnes ne changent pas. Seuls comptent les comptes actifs habilités dans l'entité de la charte (et ses sous-entités si elle les concerne)."
+msgstr "Dient der Verfolgung der Gesamtkonformität: wie viele dieser Personen die geltende Version unterschrieben haben, über alle Kampagnen hinweg. Es wird nichts versendet und die Kampagnen ändern sich nicht. Gezählt werden nur aktive Konten mit Berechtigung in der Einheit der Richtlinie (und in ihren Untereinheiten, wenn die Richtlinie dort gilt)."
+
+msgid "Périmètre non défini"
+msgstr "Geltungsbereich nicht festgelegt"
+
+msgid "Cochez au moins une personne qui n'est pas en règle."
+msgstr "Wählen Sie mindestens eine nicht konforme Person aus."
+
+msgid "Personnes"
+msgstr "Personen"
+
+msgid "Choisies dans la conformité de la charte"
+msgstr "Aus der Konformität der Richtlinie ausgewählt"
+
+msgid "Aucune personne à inviter : celles que vous avez choisies sont en règle, ont déjà une demande en cours ou ne sont plus dans le périmètre."
+msgstr "Niemand einzuladen: Die ausgewählten Personen sind konform, haben bereits eine laufende Anfrage oder gehören nicht mehr zum Geltungsbereich."
+
+msgid "Choisissez au moins un groupe ou un profil parmi les personnes qui doivent signer."
+msgstr "Wählen Sie mindestens eine Gruppe oder ein Profil für die Personen, die unterschreiben müssen."
+
+msgid "En règle"
+msgstr "Konform"
+
+msgid "Jamais signée"
+msgstr "Nie unterschrieben"
+
+msgid "Ancienne version signée"
+msgstr "Alte Version unterschrieben"
+
+msgid "Demande en cours"
+msgstr "Anfrage läuft"
+
+msgid "Cette charte est inactive : activez-la pour la faire signer."
+msgstr "Diese Richtlinie ist inaktiv: Aktivieren Sie sie, um sie unterschreiben zu lassen."
+
+msgid "Choisissez l'entité de la charte ou une de ses sous-entités dans le sélecteur d'entité de GLPI pour préparer une campagne."
+msgstr "Wählen Sie in der Einheitenauswahl von GLPI die Einheit der Richtlinie oder eine ihrer Untereinheiten, um eine Kampagne vorzubereiten."
+
+msgid "Cette charte n'a pas de contenu : complétez-la pour la faire signer."
+msgstr "Diese Richtlinie hat keinen Inhalt: Ergänzen Sie sie, um sie unterschreiben zu lassen."
+
+msgid "Non défini (pas de suivi global)"
+msgstr "Nicht festgelegt (keine Gesamtverfolgung)"
+
+msgid "Tous les utilisateurs actifs"
+msgstr "Alle aktiven Benutzer"
+
+msgid "Les membres d'un ou plusieurs groupes"
+msgstr "Mitglieder einer oder mehrerer Gruppen"
+
+msgid "Les personnes qui ont un ou plusieurs profils"
+msgstr "Personen mit einem oder mehreren Profilen"
+
+#, php-format
+msgid "Groupe supprimé ou d'une autre entité (n° %d)"
+msgstr "Gruppe gelöscht oder aus einer anderen Einheit (Nr. %d)"
+
+#, php-format
+msgid "Profils : %s"
+msgstr "Profile: %s"
+
+#, php-format
+msgid "Groupes : %s (sous-groupes compris)"
+msgstr "Gruppen: %s (einschließlich Untergruppen)"
+
+#, php-format
+msgid "Groupes : %s (sans les sous-groupes)"
+msgstr "Gruppen: %s (ohne Untergruppen)"

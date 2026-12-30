@@ -13371,3 +13371,186 @@ msgstr "Une entité sans gabarit par défaut utilise celui de l'entité parente 
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Points de contrôle de maintenance"
+
+msgid "Personne dans le périmètre"
+msgstr "Personne dans le périmètre"
+
+#, php-format
+msgid "%1$d sur %2$d en règle"
+msgstr "%1$d sur %2$d en règle"
+
+msgid "Conformité globale"
+msgstr "Conformité globale"
+
+msgid "Voir les personnes"
+msgstr "Voir les personnes"
+
+msgid "Dans les entités que vous voyez"
+msgstr "Dans les entités que vous voyez"
+
+#, php-format
+msgid "Nouvelle campagne : %1$s, révision %2$s"
+msgstr "Nouvelle campagne : %1$s, révision %2$s"
+
+msgid "Rien n'est encore envoyé. En lançant la campagne, chaque personne ci-dessous reçoit une demande de signature."
+msgstr "Rien n'est encore envoyé. En lançant la campagne, chaque personne ci-dessous reçoit une demande de signature."
+
+msgid "GRC Manager affiche le taux de la dernière campagne de l'entité : après le lancement, ce sera celui de cette campagne, et non la conformité globale."
+msgstr "GRC Manager affiche le taux de la dernière campagne de l'entité : après le lancement, ce sera celui de cette campagne, et non la conformité globale."
+
+#, php-format
+msgid "Personnes invitées : %d"
+msgstr "Personnes invitées : %d"
+
+msgid "Qui a signé la version en vigueur de cette charte, parmi toutes les personnes qui doivent la signer, quelle que soit la campagne."
+msgstr "Qui a signé la version en vigueur de cette charte, parmi toutes les personnes qui doivent la signer, quelle que soit la campagne."
+
+msgid "Cliquez sur un état pour filtrer la liste, cochez les personnes à qui demander une signature, puis préparez la campagne. Rien n'est envoyé avant que vous la lanciez."
+msgstr "Cliquez sur un état pour filtrer la liste, cochez les personnes à qui demander une signature, puis préparez la campagne. Rien n'est envoyé avant que vous la lanciez."
+
+#, php-format
+msgid "Conformité globale : %1$s, révision %2$s"
+msgstr "Conformité globale : %1$s, révision %2$s"
+
+msgid "Fiche de la charte"
+msgstr "Fiche de la charte"
+
+msgid "Les personnes qui doivent signer ne sont pas définies"
+msgstr "Les personnes qui doivent signer ne sont pas définies"
+
+msgid "Choisissez-les dans la fiche de la charte : tous les utilisateurs actifs, des groupes ou des profils."
+msgstr "Choisissez-les dans la fiche de la charte : tous les utilisateurs actifs, des groupes ou des profils."
+
+msgid "Personnes qui doivent signer"
+msgstr "Personnes qui doivent signer"
+
+#, php-format
+msgid "Ces chiffres portent seulement sur les entités que vous voyez : %1$d sur les %2$d de la charte."
+msgstr "Ces chiffres portent seulement sur les entités que vous voyez : %1$d sur les %2$d de la charte."
+
+msgid "Ces chiffres portent sur les entités que vous voyez, soit toutes celles de la charte."
+msgstr "Ces chiffres portent sur les entités que vous voyez, soit toutes celles de la charte."
+
+msgid "Une personne ignorée dans une campagne de cette version est comptée à part, hors du taux, comme dans la campagne."
+msgstr "Une personne ignorée dans une campagne de cette version est comptée à part, hors du taux, comme dans la campagne."
+
+msgid "Une fiche de remise signée compte aussi, si la charte qu'elle porte est celle en vigueur."
+msgstr "Une fiche de remise signée compte aussi, si la charte qu'elle porte est celle en vigueur."
+
+msgid "Tous les états"
+msgstr "Tous les états"
+
+msgid "Groupe (sous-groupes compris)"
+msgstr "Groupe (sous-groupes compris)"
+
+msgid "Aucune personne ne correspond"
+msgstr "Aucune personne ne correspond"
+
+msgid "Préparer une campagne avec les personnes cochées"
+msgstr "Préparer une campagne avec les personnes cochées"
+
+#, php-format
+msgid "Avec toutes les personnes non conformes de la liste, sans demande en cours (%d)"
+msgstr "Avec toutes les personnes non conformes de la liste, sans demande en cours (%d)"
+
+msgid "Rien n'est envoyé à cette étape."
+msgstr "Rien n'est envoyé à cette étape."
+
+msgid "Cocher les personnes non conformes de la page"
+msgstr "Cocher les personnes non conformes de la page"
+
+msgid "Campagne ou fiche"
+msgstr "Campagne ou fiche"
+
+#, php-format
+msgid "Choisir %s"
+msgstr "Choisir %s"
+
+#, php-format
+msgid "Fiche de remise %s"
+msgstr "Fiche de remise %s"
+
+msgid "Dans une autre entité"
+msgstr "Dans une autre entité"
+
+msgid "Périmètre"
+msgstr "Périmètre"
+
+msgid "Groupes"
+msgstr "Groupes"
+
+msgid "Compter aussi les membres des sous-groupes"
+msgstr "Compter aussi les membres des sous-groupes"
+
+msgid "Profils"
+msgstr "Profils"
+
+msgid "Sert à suivre la conformité globale : combien de ces personnes ont signé la version en vigueur, toutes campagnes confondues. Rien n'est envoyé et les campagnes ne changent pas. Seuls comptent les comptes actifs habilités dans l'entité de la charte (et ses sous-entités si elle les concerne)."
+msgstr "Sert à suivre la conformité globale : combien de ces personnes ont signé la version en vigueur, toutes campagnes confondues. Rien n'est envoyé et les campagnes ne changent pas. Seuls comptent les comptes actifs habilités dans l'entité de la charte (et ses sous-entités si elle les concerne)."
+
+msgid "Périmètre non défini"
+msgstr "Périmètre non défini"
+
+msgid "Cochez au moins une personne qui n'est pas en règle."
+msgstr "Cochez au moins une personne qui n'est pas en règle."
+
+msgid "Personnes"
+msgstr "Personnes"
+
+msgid "Choisies dans la conformité de la charte"
+msgstr "Choisies dans la conformité de la charte"
+
+msgid "Aucune personne à inviter : celles que vous avez choisies sont en règle, ont déjà une demande en cours ou ne sont plus dans le périmètre."
+msgstr "Aucune personne à inviter : celles que vous avez choisies sont en règle, ont déjà une demande en cours ou ne sont plus dans le périmètre."
+
+msgid "Choisissez au moins un groupe ou un profil parmi les personnes qui doivent signer."
+msgstr "Choisissez au moins un groupe ou un profil parmi les personnes qui doivent signer."
+
+msgid "En règle"
+msgstr "En règle"
+
+msgid "Jamais signée"
+msgstr "Jamais signée"
+
+msgid "Ancienne version signée"
+msgstr "Ancienne version signée"
+
+msgid "Demande en cours"
+msgstr "Demande en cours"
+
+msgid "Cette charte est inactive : activez-la pour la faire signer."
+msgstr "Cette charte est inactive : activez-la pour la faire signer."
+
+msgid "Choisissez l'entité de la charte ou une de ses sous-entités dans le sélecteur d'entité de GLPI pour préparer une campagne."
+msgstr "Choisissez l'entité de la charte ou une de ses sous-entités dans le sélecteur d'entité de GLPI pour préparer une campagne."
+
+msgid "Cette charte n'a pas de contenu : complétez-la pour la faire signer."
+msgstr "Cette charte n'a pas de contenu : complétez-la pour la faire signer."
+
+msgid "Non défini (pas de suivi global)"
+msgstr "Non défini (pas de suivi global)"
+
+msgid "Tous les utilisateurs actifs"
+msgstr "Tous les utilisateurs actifs"
+
+msgid "Les membres d'un ou plusieurs groupes"
+msgstr "Les membres d'un ou plusieurs groupes"
+
+msgid "Les personnes qui ont un ou plusieurs profils"
+msgstr "Les personnes qui ont un ou plusieurs profils"
+
+#, php-format
+msgid "Groupe supprimé ou d'une autre entité (n° %d)"
+msgstr "Groupe supprimé ou d'une autre entité (n° %d)"
+
+#, php-format
+msgid "Profils : %s"
+msgstr "Profils : %s"
+
+#, php-format
+msgid "Groupes : %s (sous-groupes compris)"
+msgstr "Groupes : %s (sous-groupes compris)"
+
+#, php-format
+msgid "Groupes : %s (sans les sous-groupes)"
+msgstr "Groupes : %s (sans les sous-groupes)"

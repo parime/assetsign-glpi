@@ -94,6 +94,38 @@
         <div class="form-text">{{ __('Facultatif. Le responsable reçoit un e-mail %d jours avant cette date, puis un autre si elle est dépassée. Une fois la charte relue, indiquez une nouvelle date.', 'assetsign')|format(review_soon_days) }}</div>
       </fieldset>
 
+      {# Issue #605 : personnes qui doivent signer, pour la conformité globale. #}
+      <fieldset class="mt-4" id="assetsign-charter-scope">
+        <legend class="h4">{{ __('Personnes qui doivent signer', 'assetsign') }}</legend>
+        {% if compliance %}
+          <div class="mb-3">{{ include('@assetsign/_charter_compliance_rate.html.twig', {compliance: compliance, with_label: true}, with_context = false) }}</div>
+        {% endif %}
+        <div class="row g-3">
+          <div class="col-md-5">
+            <label class="form-label" for="assetsign-charter-signer-scope">{{ __('Périmètre', 'assetsign') }}</label>
+            <select class="form-select" id="assetsign-charter-signer-scope" name="signer_scope">
+              {% for value, label in scope.modes %}<option value="{{ value }}" {{ value == scope.mode ? 'selected' : '' }}>{{ label }}</option>{% endfor %}
+            </select>
+          </div>
+          <div class="col-md-7" data-assetsign-scope-panel="2">
+            <input type="hidden" name="signer_groups" value="">
+            <label class="form-label" for="dropdown_signer_groups605">{{ __('Groupes', 'assetsign') }}</label>
+            {% do call('Dropdown::showFromArray', ['signer_groups', scope.groups, {'multiple': true, 'values': scope.mode == 2 ? scope.ids : [], 'width': '100%', 'rand': 605}]) %}
+            <label class="form-check mt-2">
+              <input type="hidden" name="signer_subgroups" value="0">
+              <input type="checkbox" class="form-check-input" name="signer_subgroups" value="1" {{ scope.subgroups ? 'checked' : '' }}>
+              <span class="form-check-label">{{ __('Compter aussi les membres des sous-groupes', 'assetsign') }}</span>
+            </label>
+          </div>
+          <div class="col-md-7" data-assetsign-scope-panel="3">
+            <input type="hidden" name="signer_profiles" value="">
+            <label class="form-label" for="dropdown_signer_profiles605">{{ __('Profils', 'assetsign') }}</label>
+            {% do call('Dropdown::showFromArray', ['signer_profiles', scope.profiles, {'multiple': true, 'values': scope.mode == 3 ? scope.ids : [], 'width': '100%', 'rand': 605}]) %}
+          </div>
+        </div>
+        <div class="form-text">{{ __('Sert à suivre la conformité globale : combien de ces personnes ont signé la version en vigueur, toutes campagnes confondues. Rien n\'est envoyé et les campagnes ne changent pas. Seuls comptent les comptes actifs habilités dans l\'entité de la charte (et ses sous-entités si elle les concerne).', 'assetsign') }}</div>
+      </fieldset>
+
       {# Issue #590 : réglages propres à la charte, « Réglage général » par défaut. #}
       <fieldset class="mt-4">
         <legend class="h4">{{ __('Signature et renouvellement', 'assetsign') }}</legend>
@@ -190,5 +222,15 @@
     };
     mode.addEventListener('change', syncRenewal);
     syncRenewal();
+
+    // Issue #605 : seule la liste du périmètre choisi est montrée.
+    var scope = document.getElementById('assetsign-charter-signer-scope');
+    var syncScope = function () {
+      document.querySelectorAll('[data-assetsign-scope-panel]').forEach(function (panel) {
+        panel.classList.toggle('d-none', panel.dataset.assetsignScopePanel !== scope.value);
+      });
+    };
+    scope.addEventListener('change', syncScope);
+    syncScope();
   })();
 </script>

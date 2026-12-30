@@ -1,0 +1,55 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #605 : campagne préparée depuis la conformité globale d'une charte. Rien n'est envoyé avant le
+   bouton « Lancer la campagne ». #}
+<div class="container-lg my-3">
+  <div class="card">
+    <div class="card-header"><h3 class="card-title mb-0"><i class="ti ti-clipboard-check me-2"></i>{{ __('Nouvelle campagne : %1$s, révision %2$s', 'assetsign')|format(charter.name, charter.revision) }}</h3></div>
+    <div class="card-body">
+      <div class="alert alert-info"><i class="ti ti-info-circle me-1"></i>{{ __('Rien n\'est encore envoyé. En lançant la campagne, chaque personne ci-dessous reçoit une demande de signature.', 'assetsign') }}</div>
+      {% if grc_note %}<div class="alert alert-warning"><i class="ti ti-chart-pie me-1"></i>{{ __('GRC Manager affiche le taux de la dernière campagne de l\'entité : après le lancement, ce sera celui de cette campagne, et non la conformité globale.', 'assetsign') }}</div>{% endif %}
+      <form method="post" action="{{ page_url }}">
+        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="id" value="{{ charter.id }}">
+        <input type="hidden" name="people" value="{{ people|map(p => p.id)|join(',') }}">
+        <div class="mb-3">
+          <strong>{{ __('Personnes invitées : %d', 'assetsign')|format(people|length) }}</strong>
+          <div class="border rounded p-2 mt-1" style="max-height: 12rem; overflow-y: auto;" tabindex="0" role="group" aria-label="{{ __('Personnes invitées : %d', 'assetsign')|format(people|length) }}">{{ people|map(p => p.name)|join(', ') }}</div>
+        </div>
+        <div class="row g-3">
+          <div class="col-md-8">
+            <label class="form-label" for="assetsign-compliance-campaign">{{ __('Nom de la campagne', 'assetsign') }}</label>
+            <input type="text" class="form-control" id="assetsign-compliance-campaign" name="name" maxlength="255" value="{{ default_name }}">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label" for="assetsign-compliance-deadline">{{ __('Date limite', 'assetsign') }}</label>
+            <input type="date" class="form-control" id="assetsign-compliance-deadline" name="date_deadline" value="{{ default_deadline }}">
+          </div>
+          <div class="col-md-8">
+            <label class="form-label" for="dropdown_users_id_manager605">{{ __('Responsable de la campagne (facultatif)', 'assetsign') }}</label>
+            {{ manager_dropdown_safe_html|raw }}
+            <div class="form-text">{{ __('Cette personne suit l\'avancement de la campagne depuis « Mon matériel et mes documents », même sans droit sur AssetSign.', 'assetsign') }}</div>
+          </div>
+          <div class="col-md-4">
+            <div class="form-label">{{ __('Entité', 'assetsign') }}</div>
+            <div class="form-control-plaintext">{{ entity_name }}</div>
+          </div>
+        </div>
+        <button type="submit" name="launch" value="1" class="btn btn-primary mt-3"><i class="ti ti-send me-1"></i>{{ __('Lancer la campagne', 'assetsign') }}</button>
+        <a href="{{ self_url }}" class="btn btn-link mt-3">{{ __('Annuler', 'assetsign') }}</a>
+      </form>
+    </div>
+  </div>
+</div>

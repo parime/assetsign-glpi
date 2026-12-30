@@ -14641,8 +14641,16 @@ msgstr "Настройки > Выпадающие списки"
 
 #: src/Template.php:273
 #, php-format
-msgid "Le gabarit « %1$s » est le seul gabarit par défaut du type « %2$s » à l'entité racine : il ne peut pas être supprimé, désactivé, déplacé ni perdre son statut par défaut. Choisissez d'abord un autre gabarit par défaut pour ce type."
-msgstr "Шаблон «%1$s» является единственным шаблоном по умолчанию типа «%2$s» в корневой организации: его нельзя удалить, отключить, переместить или лишить статуса по умолчанию. Сначала выберите другой шаблон по умолчанию для этого типа."
+msgid ""
+"Le gabarit « %1$s » est le seul gabarit par défaut du type « %2$s » à "
+"l'entité racine : il ne peut pas être supprimé, désactivé, déplacé ni perdre "
+"son statut par défaut. Choisissez d'abord un autre gabarit par défaut pour "
+"ce type."
+msgstr ""
+"Шаблон «%1$s» является единственным шаблоном по умолчанию типа «%2$s» в "
+"корневой организации: его нельзя удалить, отключить, переместить или лишить "
+"статуса по умолчанию. Сначала выберите другой шаблон по умолчанию для этого "
+"типа."
 
 #: src/Template.php:303
 #, php-format
@@ -14667,25 +14675,308 @@ msgid "Gérer les chartes"
 msgstr "Управлять регламентами"
 
 #: templates/template_form.html.twig
-msgid "Copie d'un gabarit existant : modifiez-la, puis cliquez sur « Créer ». Le gabarit d'origine ne change pas."
-msgstr "Копия существующего шаблона: измените её и нажмите «Создать». Исходный шаблон не изменится."
+msgid ""
+"Copie d'un gabarit existant : modifiez-la, puis cliquez sur « Créer ». Le "
+"gabarit d'origine ne change pas."
+msgstr ""
+"Копия существующего шаблона: измените её и нажмите «Создать». Исходный "
+"шаблон не изменится."
 
 #: templates/template_form.html.twig
 msgid "Dupliquer"
 msgstr "Дублировать"
 
 #: templates/template_form.html.twig
-msgid "Il remplace le gabarit par défaut actuel de ce type dans la même entité."
-msgstr "Он заменяет текущий шаблон по умолчанию этого типа в той же организации."
+msgid ""
+"Il remplace le gabarit par défaut actuel de ce type dans la même entité."
+msgstr ""
+"Он заменяет текущий шаблон по умолчанию этого типа в той же организации."
 
 #: templates/template_form.html.twig
-msgid "Lecture seule : votre profil ou votre entité ne permet pas de modifier ce gabarit."
-msgstr "Только чтение: ваш профиль или организация не позволяет изменять этот шаблон."
+msgid ""
+"Lecture seule : votre profil ou votre entité ne permet pas de modifier ce "
+"gabarit."
+msgstr ""
+"Только чтение: ваш профиль или организация не позволяет изменять этот шаблон."
 
 #: templates/template_form.html.twig
-msgid "Seul gabarit par défaut de ce type à l'entité racine : il ne peut être ni supprimé, ni désactivé. Pour le remplacer, cochez cette case sur un autre gabarit du même type."
-msgstr "Единственный шаблон по умолчанию этого типа в корневой организации: его нельзя удалить или отключить. Чтобы заменить его, установите этот флажок в другом шаблоне того же типа."
+msgid ""
+"Seul gabarit par défaut de ce type à l'entité racine : il ne peut être ni "
+"supprimé, ni désactivé. Pour le remplacer, cochez cette case sur un autre "
+"gabarit du même type."
+msgstr ""
+"Единственный шаблон по умолчанию этого типа в корневой организации: его "
+"нельзя удалить или отключить. Чтобы заменить его, установите этот флажок в "
+"другом шаблоне того же типа."
 
 #: templates/template_form.html.twig
-msgid "Une entité sans gabarit par défaut utilise celui de l'entité parente la plus proche qui a coché « Sous-entités », puis celui de l'entité racine, qui sert toujours à toutes les entités."
-msgstr "Организация без шаблона по умолчанию использует шаблон ближайшей вышестоящей организации, в котором отмечены дочерние организации, затем шаблон корневой организации, который всегда служит всем организациям."
+msgid ""
+"Une entité sans gabarit par défaut utilise celui de l'entité parente la plus "
+"proche qui a coché « Sous-entités », puis celui de l'entité racine, qui sert "
+"toujours à toutes les entités."
+msgstr ""
+"Организация без шаблона по умолчанию использует шаблон ближайшей вышестоящей "
+"организации, в котором отмечены дочерние организации, затем шаблон корневой "
+"организации, который всегда служит всем организациям."
+
+#: templates/config_form.html.twig
+msgid ""
+"Ce gabarit est hérité d'une entité parente : l'enregistrer ici le modifie "
+"pour toutes les entités qui en héritent, pas seulement celle-ci."
+msgstr ""
+"Этот шаблон унаследован от родительской организации: сохранение здесь "
+"изменит его для всех организаций, которые его наследуют, а не только для "
+"этой."
+
+#: templates/config_form.html.twig
+msgid "Enregistrer le gabarit"
+msgstr "Сохранить шаблон"
+
+#: templates/config_form.html.twig
+msgid "Gérer tous les gabarits de ce type"
+msgstr "Управлять всеми шаблонами этого типа"
+
+msgid "Personne dans le périmètre"
+msgstr "Никого в области охвата"
+
+#, php-format
+msgid "%1$d sur %2$d en règle"
+msgstr "Соответствуют: %1$d из %2$d"
+
+msgid "Conformité globale"
+msgstr "Общее соответствие"
+
+msgid "Voir les personnes"
+msgstr "Показать сотрудников"
+
+msgid "Dans les entités que vous voyez"
+msgstr "В видимых вам организациях"
+
+#, php-format
+msgid "Nouvelle campagne : %1$s, révision %2$s"
+msgstr "Новая кампания: %1$s, редакция %2$s"
+
+msgid ""
+"Rien n'est encore envoyé. En lançant la campagne, chaque personne ci-dessous "
+"reçoit une demande de signature."
+msgstr ""
+"Пока ничего не отправлено. После запуска кампании каждый сотрудник из списка "
+"ниже получит запрос на подпись."
+
+msgid ""
+"GRC Manager affiche le taux de la dernière campagne de l'entité : après le "
+"lancement, ce sera celui de cette campagne, et non la conformité globale."
+msgstr ""
+"GRC Manager показывает долю подписей последней кампании организации: после "
+"запуска это будет доля этой кампании, а не общее соответствие."
+
+#, php-format
+msgid "Personnes invitées : %d"
+msgstr "Приглашено сотрудников: %d"
+
+msgid ""
+"Qui a signé la version en vigueur de cette charte, parmi toutes les "
+"personnes qui doivent la signer, quelle que soit la campagne."
+msgstr ""
+"Кто подписал действующую версию этого регламента среди всех, кто должен его "
+"подписать, независимо от кампании."
+
+msgid ""
+"Cliquez sur un état pour filtrer la liste, cochez les personnes à qui "
+"demander une signature, puis préparez la campagne. Rien n'est envoyé avant "
+"que vous la lanciez."
+msgstr ""
+"Нажмите на статус, чтобы отфильтровать список, отметьте сотрудников, у "
+"которых нужно запросить подпись, и подготовьте кампанию. До её запуска "
+"ничего не отправляется."
+
+#, php-format
+msgid "Conformité globale : %1$s, révision %2$s"
+msgstr "Общее соответствие: %1$s, редакция %2$s"
+
+msgid "Fiche de la charte"
+msgstr "Карточка регламента"
+
+msgid "Les personnes qui doivent signer ne sont pas définies"
+msgstr "Не указано, кто должен подписать"
+
+msgid ""
+"Choisissez-les dans la fiche de la charte : tous les utilisateurs actifs, "
+"des groupes ou des profils."
+msgstr ""
+"Выберите их в карточке регламента: все активные пользователи, группы или "
+"профили."
+
+msgid "Personnes qui doivent signer"
+msgstr "Кто должен подписать"
+
+#, php-format
+msgid ""
+"Ces chiffres portent seulement sur les entités que vous voyez : %1$d sur les "
+"%2$d de la charte."
+msgstr ""
+"Эти цифры относятся только к видимым вам организациям: %1$d из %2$d, на "
+"которые распространяется регламент."
+
+msgid ""
+"Ces chiffres portent sur les entités que vous voyez, soit toutes celles de "
+"la charte."
+msgstr ""
+"Эти цифры относятся к видимым вам организациям, то есть ко всем, на которые "
+"распространяется регламент."
+
+msgid ""
+"Une personne ignorée dans une campagne de cette version est comptée à part, "
+"hors du taux, comme dans la campagne."
+msgstr ""
+"Сотрудник, исключённый из кампании этой версии, учитывается отдельно и не "
+"входит в долю, как и в кампании."
+
+msgid ""
+"Une fiche de remise signée compte aussi, si la charte qu'elle porte est "
+"celle en vigueur."
+msgstr ""
+"Подписанный акт передачи тоже учитывается, если в нём содержится действующий "
+"регламент."
+
+msgid "Tous les états"
+msgstr "Все статусы"
+
+msgid "Groupe (sous-groupes compris)"
+msgstr "Группа (включая подгруппы)"
+
+msgid "Aucune personne ne correspond"
+msgstr "Подходящих сотрудников нет"
+
+msgid "Préparer une campagne avec les personnes cochées"
+msgstr "Подготовить кампанию для отмеченных сотрудников"
+
+#, php-format
+msgid ""
+"Avec toutes les personnes non conformes de la liste, sans demande en cours "
+"(%d)"
+msgstr ""
+"Для всех несоответствующих сотрудников из списка без текущего запроса (%d)"
+
+msgid "Rien n'est envoyé à cette étape."
+msgstr "На этом шаге ничего не отправляется."
+
+msgid "Cocher les personnes non conformes de la page"
+msgstr "Отметить несоответствующих сотрудников на странице"
+
+msgid "Campagne ou fiche"
+msgstr "Кампания или акт"
+
+#, php-format
+msgid "Choisir %s"
+msgstr "Выбрать: %s"
+
+#, php-format
+msgid "Fiche de remise %s"
+msgstr "Акт передачи %s"
+
+msgid "Dans une autre entité"
+msgstr "В другой организации"
+
+msgid "Périmètre"
+msgstr "Область охвата"
+
+msgid "Groupes"
+msgstr "Группы"
+
+msgid "Compter aussi les membres des sous-groupes"
+msgstr "Учитывать также участников подгрупп"
+
+msgid "Profils"
+msgstr "Профили"
+
+msgid ""
+"Sert à suivre la conformité globale : combien de ces personnes ont signé la "
+"version en vigueur, toutes campagnes confondues. Rien n'est envoyé et les "
+"campagnes ne changent pas. Seuls comptent les comptes actifs habilités dans "
+"l'entité de la charte (et ses sous-entités si elle les concerne)."
+msgstr ""
+"Служит для отслеживания общего соответствия: сколько из этих сотрудников "
+"подписали действующую версию по всем кампаниям. Ничего не отправляется, "
+"кампании не меняются. Учитываются только активные учётные записи с правами в "
+"организации регламента (и в её подорганизациях, если он на них "
+"распространяется)."
+
+msgid "Périmètre non défini"
+msgstr "Область охвата не задана"
+
+msgid "Cochez au moins une personne qui n'est pas en règle."
+msgstr "Отметьте хотя бы одного несоответствующего сотрудника."
+
+msgid "Personnes"
+msgstr "Сотрудники"
+
+msgid "Choisies dans la conformité de la charte"
+msgstr "Выбраны на странице соответствия регламенту"
+
+msgid ""
+"Aucune personne à inviter : celles que vous avez choisies sont en règle, ont "
+"déjà une demande en cours ou ne sont plus dans le périmètre."
+msgstr ""
+"Приглашать некого: выбранные сотрудники соответствуют, уже имеют текущий "
+"запрос или больше не входят в область охвата."
+
+msgid ""
+"Choisissez au moins un groupe ou un profil parmi les personnes qui doivent "
+"signer."
+msgstr ""
+"Выберите хотя бы одну группу или профиль для тех, кто должен подписать."
+
+msgid "En règle"
+msgstr "Соответствует"
+
+msgid "Jamais signée"
+msgstr "Не подписывал(а)"
+
+msgid "Ancienne version signée"
+msgstr "Подписана старая версия"
+
+msgid "Demande en cours"
+msgstr "Запрос отправлен"
+
+msgid "Cette charte est inactive : activez-la pour la faire signer."
+msgstr "Этот регламент неактивен: активируйте его, чтобы собирать подписи."
+
+msgid ""
+"Choisissez l'entité de la charte ou une de ses sous-entités dans le "
+"sélecteur d'entité de GLPI pour préparer une campagne."
+msgstr ""
+"Чтобы подготовить кампанию, выберите организацию регламента или одну из её "
+"подорганизаций в переключателе организаций GLPI."
+
+msgid "Cette charte n'a pas de contenu : complétez-la pour la faire signer."
+msgstr ""
+"У этого регламента нет содержания: заполните его, чтобы собирать подписи."
+
+msgid "Non défini (pas de suivi global)"
+msgstr "Не задано (без общего отслеживания)"
+
+msgid "Tous les utilisateurs actifs"
+msgstr "Все активные пользователи"
+
+msgid "Les membres d'un ou plusieurs groupes"
+msgstr "Участники одной или нескольких групп"
+
+msgid "Les personnes qui ont un ou plusieurs profils"
+msgstr "Сотрудники с одним или несколькими профилями"
+
+#, php-format
+msgid "Groupe supprimé ou d'une autre entité (n° %d)"
+msgstr "Группа удалена или относится к другой организации (№ %d)"
+
+#, php-format
+msgid "Profils : %s"
+msgstr "Профили: %s"
+
+#, php-format
+msgid "Groupes : %s (sous-groupes compris)"
+msgstr "Группы: %s (включая подгруппы)"
+
+#, php-format
+msgid "Groupes : %s (sans les sous-groupes)"
+msgstr "Группы: %s (без подгрупп)"

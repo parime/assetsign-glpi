@@ -13167,3 +13167,186 @@ msgstr "An entity without a default template uses the one of the nearest parent 
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Maintenance checklist items"
+
+msgid "Personne dans le périmètre"
+msgstr "Nobody in the scope"
+
+#, php-format
+msgid "%1$d sur %2$d en règle"
+msgstr "%1$d of %2$d compliant"
+
+msgid "Conformité globale"
+msgstr "Overall compliance"
+
+msgid "Voir les personnes"
+msgstr "View people"
+
+msgid "Dans les entités que vous voyez"
+msgstr "In the entities you can see"
+
+#, php-format
+msgid "Nouvelle campagne : %1$s, révision %2$s"
+msgstr "New campaign: %1$s, revision %2$s"
+
+msgid "Rien n'est encore envoyé. En lançant la campagne, chaque personne ci-dessous reçoit une demande de signature."
+msgstr "Nothing has been sent yet. When you launch the campaign, each person below receives a signature request."
+
+msgid "GRC Manager affiche le taux de la dernière campagne de l'entité : après le lancement, ce sera celui de cette campagne, et non la conformité globale."
+msgstr "GRC Manager shows the rate of the entity's latest campaign: after the launch, it will be this campaign's rate, not the overall compliance."
+
+#, php-format
+msgid "Personnes invitées : %d"
+msgstr "People invited: %d"
+
+msgid "Qui a signé la version en vigueur de cette charte, parmi toutes les personnes qui doivent la signer, quelle que soit la campagne."
+msgstr "Who has signed the version of this charter in force, among all the people who must sign it, whatever the campaign."
+
+msgid "Cliquez sur un état pour filtrer la liste, cochez les personnes à qui demander une signature, puis préparez la campagne. Rien n'est envoyé avant que vous la lanciez."
+msgstr "Click a status to filter the list, tick the people to ask for a signature, then prepare the campaign. Nothing is sent before you launch it."
+
+#, php-format
+msgid "Conformité globale : %1$s, révision %2$s"
+msgstr "Overall compliance: %1$s, revision %2$s"
+
+msgid "Fiche de la charte"
+msgstr "Charter form"
+
+msgid "Les personnes qui doivent signer ne sont pas définies"
+msgstr "The people who must sign are not defined"
+
+msgid "Choisissez-les dans la fiche de la charte : tous les utilisateurs actifs, des groupes ou des profils."
+msgstr "Choose them in the charter form: all active users, groups or profiles."
+
+msgid "Personnes qui doivent signer"
+msgstr "People who must sign"
+
+#, php-format
+msgid "Ces chiffres portent seulement sur les entités que vous voyez : %1$d sur les %2$d de la charte."
+msgstr "These figures only cover the entities you can see: %1$d of the charter's %2$d."
+
+msgid "Ces chiffres portent sur les entités que vous voyez, soit toutes celles de la charte."
+msgstr "These figures cover the entities you can see, which are all those of the charter."
+
+msgid "Une personne ignorée dans une campagne de cette version est comptée à part, hors du taux, comme dans la campagne."
+msgstr "A person ignored in a campaign of this version is counted separately, outside the rate, as in the campaign."
+
+msgid "Une fiche de remise signée compte aussi, si la charte qu'elle porte est celle en vigueur."
+msgstr "A signed handover form also counts, if the charter it carries is the one in force."
+
+msgid "Tous les états"
+msgstr "All statuses"
+
+msgid "Groupe (sous-groupes compris)"
+msgstr "Group (including subgroups)"
+
+msgid "Aucune personne ne correspond"
+msgstr "No matching people"
+
+msgid "Préparer une campagne avec les personnes cochées"
+msgstr "Prepare a campaign with the ticked people"
+
+#, php-format
+msgid "Avec toutes les personnes non conformes de la liste, sans demande en cours (%d)"
+msgstr "With all non-compliant people in the list who have no pending request (%d)"
+
+msgid "Rien n'est envoyé à cette étape."
+msgstr "Nothing is sent at this stage."
+
+msgid "Cocher les personnes non conformes de la page"
+msgstr "Tick the non-compliant people on this page"
+
+msgid "Campagne ou fiche"
+msgstr "Campaign or form"
+
+#, php-format
+msgid "Choisir %s"
+msgstr "Select %s"
+
+#, php-format
+msgid "Fiche de remise %s"
+msgstr "Handover form %s"
+
+msgid "Dans une autre entité"
+msgstr "In another entity"
+
+msgid "Périmètre"
+msgstr "Scope"
+
+msgid "Groupes"
+msgstr "Groups"
+
+msgid "Compter aussi les membres des sous-groupes"
+msgstr "Also count subgroup members"
+
+msgid "Profils"
+msgstr "Profiles"
+
+msgid "Sert à suivre la conformité globale : combien de ces personnes ont signé la version en vigueur, toutes campagnes confondues. Rien n'est envoyé et les campagnes ne changent pas. Seuls comptent les comptes actifs habilités dans l'entité de la charte (et ses sous-entités si elle les concerne)."
+msgstr "Used to track overall compliance: how many of these people have signed the version in force, all campaigns combined. Nothing is sent and campaigns do not change. Only active accounts authorised in the charter's entity are counted (and in its sub-entities if the charter applies to them)."
+
+msgid "Périmètre non défini"
+msgstr "Scope not defined"
+
+msgid "Cochez au moins une personne qui n'est pas en règle."
+msgstr "Tick at least one person who is not compliant."
+
+msgid "Personnes"
+msgstr "People"
+
+msgid "Choisies dans la conformité de la charte"
+msgstr "Chosen from the charter's compliance page"
+
+msgid "Aucune personne à inviter : celles que vous avez choisies sont en règle, ont déjà une demande en cours ou ne sont plus dans le périmètre."
+msgstr "Nobody to invite: the people you chose are compliant, already have a pending request or are no longer in the scope."
+
+msgid "Choisissez au moins un groupe ou un profil parmi les personnes qui doivent signer."
+msgstr "Choose at least one group or profile among the people who must sign."
+
+msgid "En règle"
+msgstr "Compliant"
+
+msgid "Jamais signée"
+msgstr "Never signed"
+
+msgid "Ancienne version signée"
+msgstr "Old version signed"
+
+msgid "Demande en cours"
+msgstr "Request pending"
+
+msgid "Cette charte est inactive : activez-la pour la faire signer."
+msgstr "This charter is inactive: activate it to have it signed."
+
+msgid "Choisissez l'entité de la charte ou une de ses sous-entités dans le sélecteur d'entité de GLPI pour préparer une campagne."
+msgstr "Choose the charter's entity or one of its sub-entities in GLPI's entity selector to prepare a campaign."
+
+msgid "Cette charte n'a pas de contenu : complétez-la pour la faire signer."
+msgstr "This charter has no content: complete it to have it signed."
+
+msgid "Non défini (pas de suivi global)"
+msgstr "Not defined (no overall tracking)"
+
+msgid "Tous les utilisateurs actifs"
+msgstr "All active users"
+
+msgid "Les membres d'un ou plusieurs groupes"
+msgstr "Members of one or more groups"
+
+msgid "Les personnes qui ont un ou plusieurs profils"
+msgstr "People with one or more profiles"
+
+#, php-format
+msgid "Groupe supprimé ou d'une autre entité (n° %d)"
+msgstr "Group deleted or from another entity (no. %d)"
+
+#, php-format
+msgid "Profils : %s"
+msgstr "Profiles: %s"
+
+#, php-format
+msgid "Groupes : %s (sous-groupes compris)"
+msgstr "Groups: %s (including subgroups)"
+
+#, php-format
+msgid "Groupes : %s (sans les sous-groupes)"
+msgstr "Groups: %s (excluding subgroups)"

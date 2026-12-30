@@ -57,6 +57,8 @@ final class CampaignLogic
    public const SCOPE_RESIGN   = 1;
    /** Lancée avant que ce choix soit enregistré : à vérifier dans l'aperçu. */
    public const SCOPE_UNKNOWN  = 2;
+   /** Issue #605 : personnes choisies une par une dans la conformité globale de la charte. */
+   public const SCOPE_SELECTION = 3;
 
    /** Matériel listé que la personne n'a plus. */
    public const GAP_MISSING = 'missing';
