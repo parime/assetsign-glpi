@@ -15,7 +15,6 @@
  * -------------------------------------------------------------------------
  */
 
-
 namespace GlpiPlugin\Assetsign;
 
 use GlpiPlugin\Assetsign\Notification\NotificationTexts;

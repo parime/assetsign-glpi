@@ -21,8 +21,6 @@
  * et la fin du contrôle ; la personne qui restitue ne renseigne que l'envoi de son colis.
  */
 
-use Glpi\Exception\Http\AccessDeniedHttpException;
-use Glpi\Exception\Http\NotFoundHttpException;
 use GlpiPlugin\Assetsign\Assetsign;
 use GlpiPlugin\Assetsign\Departure;
 use GlpiPlugin\Assetsign\ReturnShipment;
@@ -51,13 +49,13 @@ if (isset($_POST['request'])) {
 // Même réponse pour un retour inconnu et pour celui de quelqu'un d'autre.
 $isOwner = $isFound && ReturnShipment::ownerId($parent) === (int) Session::getLoginUserID();
 if (!$isFound || (!$isOwner && !$parent->can($parent->getID(), READ))) {
-   throw new NotFoundHttpException();
+   throw new \Glpi\Exception\Http\NotFoundHttpException();
 }
 if (!isset($_POST['ship']) && !ReturnShipment::canManage($parent)) {
-   throw new AccessDeniedHttpException();
+   throw new \Glpi\Exception\Http\AccessDeniedHttpException();
 }
 if (!$isOwner && !ReturnShipment::canManage($parent)) {
-   throw new AccessDeniedHttpException();
+   throw new \Glpi\Exception\Http\AccessDeniedHttpException();
 }
 
 try {

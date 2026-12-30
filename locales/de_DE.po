@@ -12654,7 +12654,7 @@ msgid "Modèle d'adresse de suivi"
 msgstr "Vorlage der Verfolgungsadresse"
 
 msgid "Adresse https:// de la page de suivi de votre transporteur ; le numéro du colis remplace {tracking}. Vide : le numéro est affiché sans lien."
-msgstr "https://-Adresse der Verfolgungsseite Ihres Versanddienstes; die Sendungsnummer ersetzt {tracking}. Leer: Die Nummer wird ohne Link angezeigt."
+msgstr "Adresse https:// der Verfolgungsseite Ihres Versanddienstes; die Sendungsnummer ersetzt {tracking}. Leer: Die Nummer wird ohne Link angezeigt."
 
 msgid "Délai pour renvoyer le matériel (jours)"
 msgstr "Frist für die Rücksendung (Tage)"
