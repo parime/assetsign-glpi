@@ -41,7 +41,7 @@
         <tbody>
           {% for c in charters %}
             <tr>
-              <td><a href="{{ form_url }}?id={{ c.id }}">{{ c.name }}</a><div class="text-muted small">{{ c.entity }}{% if c.is_recursive %} ({{ __('et sous-entités', 'assetsign') }}){% endif %}</div></td>
+              <td><a href="{{ form_url }}?id={{ c.id }}" class="text-decoration-underline">{{ c.name }}</a><div class="text-muted small">{{ c.entity }}{% if c.is_recursive %} ({{ __('et sous-entités', 'assetsign') }}){% endif %}</div></td>
               <td>{{ c.revision }}{% if c.revision_date %}<div class="text-muted small">{{ c.revision_date|formatted_date }}</div>{% endif %}</td>
               <td>{{ c.source }}{% if not c.configured %} <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-alert-triangle me-1"></i>{{ __('Sans contenu', 'assetsign') }}</span>{% endif %}</td>
               <td>{% if c.review.manager %}{{ c.review.manager }}{% if c.review.manager_state == 'no_access' %}<div><span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-user-off me-1"></i>{{ __('À remplacer', 'assetsign') }}</span></div>{% endif %}{% else %}<span class="text-muted">{{ __('Aucun', 'assetsign') }}</span>{% endif %}</td>
