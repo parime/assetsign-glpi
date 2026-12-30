@@ -4968,8 +4968,8 @@ msgstr ""
 
 msgid ""
 "Les champs renseignés des blocs cochés s'ajoutent au tableau du matériel sur "
-"la fiche. Dans le texte du gabarit, un champ s'insère avec {champ:"
-"nom_du_champ} (nom système du champ dans Fields)."
+"la fiche. Dans le texte du gabarit, un champ s'insère avec "
+"{champ:nom_du_champ} (nom système du champ dans Fields)."
 msgstr ""
 "Los campos rellenados de los bloques marcados se añaden a la tabla del "
 "equipo en la ficha. En el texto de la plantilla, un campo se inserta con "
@@ -6827,8 +6827,8 @@ msgstr ""
 #, php-format
 msgid ""
 "GLPI refuse les adresses internes pour ce plugin : ajoutez %s à la constante "
-"GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/local_define."
-"php)."
+"GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/"
+"local_define.php)."
 msgstr ""
 "GLPI rechaza las direcciones internas para este plugin: añada %s a la "
 "constante GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/"
@@ -12023,6 +12023,352 @@ msgid ""
 msgstr ""
 "Los correos se ajustan en Configuración > Notificaciones de GLPI: los "
 "eventos, las plantillas y las notificaciones empiezan ahí por «AssetSign - »."
+
+#: templates/config_form.html.twig
+msgid "Renseigner la date de mise en service à la première attribution signée"
+msgstr ""
+"Rellenar la fecha de puesta en servicio con la primera asignación firmada"
+
+#: templates/config_form.html.twig
+msgid ""
+"Champ « Date de mise en service » de l'onglet Gestion du matériel. Une date "
+"déjà saisie n'est jamais remplacée."
+msgstr ""
+"Campo «Fecha de comienzo» de la pestaña Gestión del equipo. Una fecha ya "
+"introducida nunca se sustituye."
+
+#: templates/config_form.html.twig
+msgid ""
+"Renseigner la date du dernier inventaire physique à l'attribution signée, à "
+"la restitution signée et au scan"
+msgstr ""
+"Rellenar la fecha del último inventario físico con la asignación firmada, la "
+"devolución firmada y el escaneo"
+
+#: templates/config_form.html.twig
+msgid ""
+"La date ne fait qu'avancer ; rien n'est écrit pour un élément déclaré "
+"manquant au retour. Pour ces deux dates, le technicien de la fiche (ou la "
+"personne qui scanne) doit avoir le droit de modifier le matériel et ses "
+"informations financières : sinon, rien n'est écrit."
+msgstr ""
+"La fecha solo avanza; no se escribe nada para un elemento declarado como "
+"faltante en la devolución. Para ambas fechas, el técnico de la hoja (o la "
+"persona que escanea) debe tener permiso para modificar el equipo y su "
+"información financiera: si no, no se escribe nada."
+
+#: templates/departure_form.html.twig templates/pdf/departure_summary.html.twig
+#: templates/pdf/handover.html.twig
+msgid "Licences logicielles"
+msgstr "Licencias de software"
+
+#: templates/_sheet_supplies.html.twig templates/pdf/handover.html.twig
+msgid "Licences logicielles et consommables"
+msgstr "Licencias de software y consumibles"
+
+#: templates/pdf/departure_summary.html.twig templates/pdf/handover.html.twig
+msgid "Logiciel ou référence"
+msgstr "Software o referencia"
+
+#: templates/_sheet_supplies.html.twig
+#: templates/pdf/departure_summary.html.twig templates/pdf/handover.html.twig
+msgid "Rendue"
+msgstr "Devuelta"
+
+#: templates/_supply_return_badge.html.twig
+#: templates/pdf/departure_summary.html.twig templates/pdf/handover.html.twig
+msgid "Non rendue"
+msgstr "No devuelta"
+
+#: templates/_supply_return_badge.html.twig
+msgid "Rendue et libérée"
+msgstr "Devuelta y liberada"
+
+#: templates/_supply_return_badge.html.twig
+msgid "Rendue, libérée à la signature"
+msgstr "Devuelta, se libera con la firma"
+
+#: templates/_supply_return_badge.html.twig
+msgid "Rendue, à retirer dans GLPI"
+msgstr "Devuelta, por retirar en GLPI"
+
+#: templates/departure_form.html.twig templates/departure_list.html.twig
+msgid "Incomplet"
+msgstr "Incompleto"
+
+#: templates/departure_form.html.twig
+#, php-format
+msgid ""
+"Départ incomplet : %d licence est encore affectée à cette personne dans GLPI."
+msgid_plural ""
+"Départ incomplet : %d licences sont encore affectées à cette personne dans "
+"GLPI."
+msgstr[0] ""
+"Salida incompleta: %d licencia sigue asignada a esta persona en GLPI."
+msgstr[1] ""
+"Salida incompleta: %d licencias siguen asignadas a esta persona en GLPI."
+
+#: templates/departure_form.html.twig
+msgid ""
+"Ouvrez une fiche de restitution non signée de ce départ, ajoutez la licence "
+"et cochez « Rendue » : elle sera libérée à la signature. Si tout est déjà "
+"signé, retirez la licence depuis sa fiche dans GLPI."
+msgstr ""
+"Abra una ficha de restitución sin firmar de esta salida, añada la licencia y "
+"marque «Devuelta»: se liberará con la firma. Si ya está todo firmado, retire "
+"la licencia desde su ficha en GLPI."
+
+#: templates/departure_list.html.twig
+#, php-format
+msgid "%d licence encore affectée"
+msgid_plural "%d licences encore affectées"
+msgstr[0] "%d licencia todavía asignada"
+msgstr[1] "%d licencias todavía asignadas"
+
+#: templates/_sheet_supplies.html.twig
+msgid "Licences logicielles rendues"
+msgstr "Licencias de software devueltas"
+
+#: templates/_sheet_supplies.html.twig
+msgid ""
+"Cochez les licences que la personne rend, puis enregistrez : elles sont "
+"libérées dans GLPI à la signature, pas avant. Les consommables remis ne se "
+"restituent pas."
+msgstr ""
+"Marque las licencias que la persona devuelve y guarde: se liberan en GLPI "
+"con la firma, no antes. Los consumibles entregados no se devuelven."
+
+#: templates/_sheet_supplies.html.twig
+msgid ""
+"À l'envoi de la fiche, GLPI affecte la licence à la personne et sort les "
+"consommables du stock. La clé de licence n'apparaît jamais sur le document."
+msgstr ""
+"Al enviar la ficha, GLPI asigna la licencia a la persona y saca los "
+"consumibles del stock. La clave de licencia nunca aparece en el documento."
+
+#: templates/_sheet_supplies.html.twig
+msgid "Dans GLPI"
+msgstr "En GLPI"
+
+#: templates/_sheet_supplies.html.twig
+msgid "Affectée à la personne"
+msgstr "Asignada a la persona"
+
+#: templates/_sheet_supplies.html.twig
+msgid "Sorti du stock"
+msgstr "Retirado del stock"
+
+#: templates/_sheet_supplies.html.twig
+msgid "Non affecté : droit manquant"
+msgstr "No asignado: falta un permiso"
+
+#: templates/_sheet_supplies.html.twig
+msgid "Non affecté : stock insuffisant"
+msgstr "No asignado: stock insuficiente"
+
+#: templates/_sheet_supplies.html.twig
+msgid "À l'envoi de la fiche"
+msgstr "Al enviar la ficha"
+
+#: templates/_sheet_supplies.html.twig
+msgid "Non affecté"
+msgstr "No asignado"
+
+#: templates/_sheet_supplies.html.twig
+msgid "Enregistrer les licences rendues"
+msgstr "Guardar las licencias devueltas"
+
+#: templates/_sheet_supplies.html.twig
+msgid "Réessayer l'affectation dans GLPI"
+msgstr "Reintentar la asignación en GLPI"
+
+#: templates/_sheet_supplies.html.twig
+msgid "Aucune licence sur cette restitution."
+msgstr "Ninguna licencia en esta restitución."
+
+#: templates/_sheet_supplies.html.twig
+msgid "Aucune licence ni aucun consommable ajouté pour le moment."
+msgstr "Todavía no se ha añadido ninguna licencia ni consumible."
+
+#: templates/_sheet_supplies.html.twig
+#, php-format
+msgid ""
+"Votre profil n'a pas le droit de voir ces éléments dans GLPI, vous ne pouvez "
+"pas les ajouter : %s."
+msgstr ""
+"Su perfil no tiene permiso para ver estos elementos en GLPI, no puede "
+"añadirlos: %s."
+
+#: templates/_sheet_supplies.html.twig
+msgid "Ajouter une licence affectée à cette personne"
+msgstr "Añadir una licencia asignada a esta persona"
+
+#: templates/_sheet_supplies.html.twig
+msgid "Ajouter une licence ou un consommable"
+msgstr "Añadir una licencia o un consumible"
+
+#: templates/_sheet_supplies.html.twig
+#, php-format
+msgid "%d disponible"
+msgid_plural "%d disponibles"
+msgstr[0] "%d disponible"
+msgstr[1] "%d disponibles"
+
+#: templates/_sheet_supplies.html.twig
+msgid "Quantité (consommables)"
+msgstr "Cantidad (consumibles)"
+
+#: templates/_sheet_supplies.html.twig
+msgid "Cette personne n'a pas d'autre licence dans GLPI."
+msgstr "Esta persona no tiene ninguna otra licencia en GLPI."
+
+#: templates/_sheet_supplies.html.twig
+msgid ""
+"Aucune licence ni aucun consommable disponible pour l'entité de cette fiche."
+msgstr ""
+"No hay ninguna licencia ni consumible disponible para la entidad de esta "
+"ficha."
+
+#: templates/config_form.html.twig
+msgid ""
+"Signaler un départ incomplet tant qu'une licence reste affectée à la personne"
+msgstr ""
+"Señalar una salida incompleta mientras una licencia siga asignada a la "
+"persona"
+
+#: templates/config_form.html.twig
+msgid ""
+"Le dossier de départ et la liste des départs indiquent « Incomplet » tant "
+"que la personne a une licence logicielle dans GLPI. La signature du matériel "
+"n'est pas bloquée."
+msgstr ""
+"El expediente de salida y la lista de salidas indican «Incompleto» mientras "
+"la persona tenga una licencia de software en GLPI. La firma del material no "
+"se bloquea."
+
+#: templates/config_form.html.twig
+msgid "Ajouter des licences logicielles aux fiches de remise et de restitution"
+msgstr "Añadir licencias de software a las fichas de entrega y de restitución"
+
+#: templates/config_form.html.twig
+msgid ""
+"À l'envoi de la remise, la licence est affectée à la personne dans GLPI si "
+"le technicien a le droit de modifier les licences et s'il en reste. À la "
+"restitution, le technicien confirme les licences rendues : elles sont "
+"libérées à la signature. La clé n'apparaît jamais sur les documents."
+msgstr ""
+"Al enviar la entrega, la licencia se asigna a la persona en GLPI si el "
+"técnico tiene permiso para modificar las licencias y si quedan. En la "
+"restitución, el técnico confirma las licencias devueltas: se liberan con la "
+"firma. La clave nunca aparece en los documentos."
+
+#: templates/config_form.html.twig
+msgid "Ajouter des consommables aux fiches de remise"
+msgstr "Añadir consumibles a las fichas de entrega"
+
+#: templates/config_form.html.twig
+msgid ""
+"À l'envoi de la remise, les unités sortent du stock de GLPI au nom de la "
+"personne, si le technicien a le droit de modifier les consommables. Un "
+"consommable remis ne se restitue pas."
+msgstr ""
+"Al enviar la entrega, las unidades salen del stock de GLPI a nombre de la "
+"persona, si el técnico tiene permiso para modificar los consumibles. Un "
+"consumible entregado no se devuelve."
+
+#: src/Api/AssetsignFormController.php:347
+msgid "Élément retiré de la fiche."
+msgstr "Elemento retirado de la ficha."
+
+#: src/Api/AssetsignFormController.php:357
+msgid "Licences et consommables affectés dans GLPI."
+msgstr "Licencias y consumibles asignados en GLPI."
+
+#: src/Api/AssetsignFormController.php:366
+#, php-format
+msgid ""
+"Votre profil n'a pas le droit de retirer ces licences dans GLPI, elles "
+"resteront affectées à la personne après la signature : %s"
+msgstr ""
+"Su perfil no tiene permiso para retirar estas licencias en GLPI, seguirán "
+"asignadas a la persona después de la firma: %s"
+
+#: src/Api/AssetsignFormController.php:371
+msgid "Licences rendues enregistrées : elles seront libérées à la signature."
+msgstr "Licencias devueltas guardadas: se liberarán con la firma."
+
+#: src/SheetSupply.php:100
+msgid "Licence logicielle"
+msgstr "Licencia de software"
+
+#: src/SheetSupply.php:100
+msgid "Consommable"
+msgstr "Consumible"
+
+#: src/SheetSupply.php:112
+msgid "Cette fiche est déjà signée : sa liste ne peut plus changer."
+msgstr "Esta ficha ya está firmada: su lista ya no puede cambiar."
+
+#: src/SheetSupply.php:115
+msgid "Ce type d'élément ne peut pas être ajouté à cette fiche."
+msgstr "Este tipo de elemento no se puede añadir a esta ficha."
+
+#: src/SheetSupply.php:130
+msgid "Cette licence n'est pas affectée à cette personne dans GLPI."
+msgstr "Esta licencia no está asignada a esta persona en GLPI."
+
+#: src/SheetSupply.php:131
+msgid ""
+"Cet élément n'est plus disponible pour l'entité de cette fiche (stock "
+"épuisé, licence expirée ou réservée à une autre entité)."
+msgstr ""
+"Este elemento ya no está disponible para la entidad de esta ficha (stock "
+"agotado, licencia caducada o reservada a otra entidad)."
+
+#: src/SheetSupply.php:135
+#, php-format
+msgid "Stock insuffisant : %1$d demandé(s), %2$d disponible(s)."
+msgstr "Stock insuficiente: %1$d solicitado(s), %2$d disponible(s)."
+
+#: src/SheetSupply.php:205
+#, php-format
+msgid ""
+"« %s » figure sur la fiche, mais n'a pas été affecté dans GLPI : votre "
+"profil n'a pas le droit de modifier les licences ou les consommables."
+msgstr ""
+"«%s» figura en la ficha, pero no se ha asignado en GLPI: su perfil no tiene "
+"permiso para modificar las licencias o los consumibles."
+
+#: src/SheetSupply.php:206
+#, php-format
+msgid ""
+"« %s » figure sur la fiche, mais n'a pas été affecté dans GLPI : il n'y en a "
+"plus assez en stock."
+msgstr ""
+"«%s» figura en la ficha, pero no se ha asignado en GLPI: ya no queda "
+"suficiente en stock."
+
+#: src/SheetSupply.php:207
+#, php-format
+msgid "« %s » figure sur la fiche, mais n'a pas encore été affecté dans GLPI."
+msgstr "«%s» figura en la ficha, pero todavía no se ha asignado en GLPI."
+
+#: src/SheetSupply.php:217
+msgid ""
+"Une licence ou un consommable de cette fiche reste affecté à la personne "
+"dans GLPI : votre profil n'a pas le droit de le retirer."
+msgstr ""
+"Una licencia o un consumible de esta ficha sigue asignado a la persona en "
+"GLPI: su perfil no tiene permiso para retirarlo."
+
+#: src/SheetSupply.php:311
+#, php-format
+msgid ""
+"Restitution n° %1$s signée : licence « %2$s » libérée (retour confirmé par "
+"%3$s)"
+msgstr ""
+"Restitución n.º %1$s firmada: licencia «%2$s» liberada (devolución "
+"confirmada por %3$s)"
 
 #~ msgid "Configuration assetsign & signature"
 #~ msgstr "Configuración de entrega y firma"

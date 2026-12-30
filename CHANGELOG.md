@@ -7,6 +7,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Licences logicielles et consommables sur les fiches de remise et de restitution** (#557). Deux cases
+  par entité, désactivées par défaut (Configuration > AssetSign > Compléments). À l'envoi de la remise,
+  la licence est affectée à la personne et les consommables sortent du stock avec les affectations de
+  GLPI, une seule fois, jamais au-delà du stock, et seulement si la personne qui agit a le droit de GLPI
+  correspondant ; sinon la fiche reste possible et l'écran dit ce qui n'a pas été fait. Retirer la ligne
+  ou annuler la fiche avant la signature défait cette affectation. À la restitution, les licences remises
+  sont reprises, le technicien confirme celles qui sont rendues et elles sont libérées à la signature ;
+  un consommable ne se restitue pas. La clé de licence n'apparaît nulle part. Le passeport et le dossier
+  de départ citent ces licences, et une troisième case (onglet Restitution) signale un départ
+  « Incomplet » tant qu'une licence reste affectée à la personne.
+- **Dates de mise en service et du dernier inventaire physique renseignées seules** (#508). Deux cases
+  par entité, désactivées par défaut (Configuration > AssetSign > Compléments). La mise en service est
+  posée à la première attribution signée, seulement si le champ est vide ; le dernier inventaire
+  physique à l'attribution signée, à la restitution signée et au scan d'un inventaire physique, et ne
+  fait qu'avancer. Rien n'est posé pour un élément déclaré manquant au retour. L'écriture demande le
+  droit de modifier le matériel et ses informations financières : celui de la personne qui scanne ou,
+  à la signature, du technicien de la fiche. Elle est tracée dans l'historique du matériel.
+
+### Fixed
+
+- **Liste des attributions** : les filtres de statut (liste ouverte par défaut, compteurs, tableau de
+  bord) se combinent en bloc avec les autres filtres de la liste.
+
 ## [2.48.0] - 2026-12-30
 
 - Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).

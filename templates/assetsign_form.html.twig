@@ -997,6 +997,8 @@
         </div>
       </form>
     {% endif %}
+    {# Issue #557 : licences logicielles et consommables #}
+    {{ include('@assetsign/_sheet_supplies.html.twig', {'can_edit': can_edit_accessories, 'reopen': false}) }}
     {% endif %}
   </div>
 </div>

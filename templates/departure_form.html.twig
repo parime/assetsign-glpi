@@ -19,6 +19,8 @@
       <h3 class="card-title mb-0"><i class="ti ti-door-exit me-2"></i>{{ __('Départ de %s', 'assetsign')|format(user_name) }}</h3>
       {% set status_class = {0: 'bg-primary-subtle text-primary-emphasis', 1: 'bg-success-subtle text-success-emphasis', 2: 'bg-secondary-subtle text-secondary-emphasis'}[departure.status]|default('bg-secondary-subtle text-secondary-emphasis') %}
       <span class="badge {{ status_class }} ms-2">{{ status_label }}</span>
+      {% set remaining_licenses = can_manage ? (licenses.remaining|default([]) ?: []) : [] %}
+      {% if remaining_licenses|length %}<span class="badge bg-warning-subtle text-warning-emphasis ms-1"><i class="ti ti-alert-triangle me-1"></i>{{ __('Incomplet', 'assetsign') }}</span>{% endif %}
       {% if can_manage %}<a href="{{ list_url }}" class="ms-auto small">{{ __('Tous les départs', 'assetsign') }}</a>{% endif %}
     </div>
     <div class="card-body">
@@ -68,6 +70,35 @@
       </table>
     </div>
   </div>
+
+  {# Issue #557 : licences logicielles des fiches du dossier, et celles que la personne a encore #}
+  {% if licenses.lines|default([])|length or remaining_licenses|length %}
+    <div class="card mb-3">
+      <div class="card-header"><h3 class="card-title"><i class="ti ti-key me-1"></i>{{ __('Licences logicielles', 'assetsign') }}</h3></div>
+      {% if licenses.lines|default([])|length %}
+        <ul class="list-group list-group-flush">
+          {% for s in licenses.lines %}
+            <li class="list-group-item">
+              {{ include('@assetsign/_supply_label.html.twig', {'s': s}) }}
+              {{ include('@assetsign/_supply_return_badge.html.twig', {'s': s}) }}
+              {% if show_item_links %}<a href="{{ assetsign_url ~ s.plugin_assetsign_assetsigns_id }}" class="ms-2 small">{{ __('Voir la fiche', 'assetsign') }}</a>{% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+      {% if remaining_licenses|length %}
+        <div class="card-body">
+          <div class="alert alert-warning mb-0" role="status">
+            <div>
+              <strong>{{ _n('Départ incomplet : %d licence est encore affectée à cette personne dans GLPI.', 'Départ incomplet : %d licences sont encore affectées à cette personne dans GLPI.', remaining_licenses|length, 'assetsign')|format(remaining_licenses|length) }}</strong>
+              {% if can_see_licenses %}<ul class="mb-1">{% for name in remaining_licenses %}<li>{{ name }}</li>{% endfor %}</ul>{% endif %}
+              <div>{{ __('Ouvrez une fiche de restitution non signée de ce départ, ajoutez la licence et cochez « Rendue » : elle sera libérée à la signature. Si tout est déjà signé, retirez la licence depuis sa fiche dans GLPI.', 'assetsign') }}</div>
+            </div>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  {% endif %}
 
   {% if summary_url %}
     <div class="alert alert-success d-flex align-items-center gap-2">

@@ -105,6 +105,13 @@ La frise complète aussi automatiquement les dates connues depuis l'onglet **Inf
 
 La date de réforme peut d'ailleurs être **renseignée automatiquement** plutôt que saisie à la main : dans Configuration > AssetSign > onglet **Réforme**, choisissez les États du matériel qui doivent déclencher l'écriture de cette date (même mécanisme que les déclenchements Attribution/Restitution/Don/Vente). Aucune fiche n'est créée pour autant : seul le champ natif GLPI « Réforme » (onglet Finances/Infocom) est écrit à la date du jour, exactement ce que la frise ci-dessus affiche déjà en lecture seule. Une date déjà renseignée (saisie manuelle ou déclenchement précédent) n'est jamais écrasée.
 
+Deux autres dates de l'onglet Gestion peuvent se renseigner seules (Configuration > AssetSign > onglet **Compléments**, deux cases par entité, désactivées par défaut) :
+
+- **Date de mise en service** : posée à la première attribution signée du matériel, seulement si le champ est vide.
+- **Date du dernier inventaire physique** : posée à l'attribution signée, à la restitution signée et au scan d'un inventaire physique. La date ne fait qu'avancer ; rien n'est posé pour un élément déclaré manquant au contrôle du retour, ni retiré si vous supprimez ensuite une ligne du rapport d'inventaire.
+
+Le matériel remis avec le poste est traité comme le matériel principal ; pour une fiche signée sur papier, c'est la date de la signature papier qui compte. Rien n'est écrit sans une personne autorisée à modifier à la fois le matériel et ses informations financières : la personne qui scanne ou, à la signature, le **technicien de la fiche** (le bénéficiaire, souvent en libre-service, n'a pas ces droits et n'en reçoit aucun). Si les dates restent vides, vérifiez dans Administration > Profils que ce technicien a le droit de créer et de modifier les informations financières. Chaque date écrite apparaît dans l'onglet Historique du matériel.
+
 Les **tickets liés** au matériel apparaissent également dans la frise, en lecture seule (rien n'est recopié ni modifiable depuis cet onglet) : chaque technicien ne voit que les tickets auxquels il a réellement accès, exactement comme sur l'onglet Tickets natif du matériel. Désactivable par entité, dans le même onglet de configuration.
 
 La carte de synthèse affiche aussi des **indicateurs temporels** : l'âge du matériel (depuis son achat si la date est connue dans Infocom, sinon depuis son entrée dans GLPI : le libellé précise toujours laquelle des deux), le temps réellement utilisé (cumul des périodes où le matériel a été attribué à quelqu'un, en pourcentage de son âge) et le temps passé en stock. La durée de chaque « vie » (période d'attribution à une même personne) est également affichée directement dans la liste.
@@ -292,6 +299,18 @@ Au-delà de 50 documents ou 50 Mo, l'archive est préparée en arrière-plan (t�
 7 jours (réglable : Configuration du plugin, onglet Compléments). L'archive contient des données
 personnelles : conservez-la comme un document confidentiel.
 
+### Licences logicielles et consommables
+
+Une fiche de remise peut aussi citer des **licences logicielles** et des **consommables** déjà enregistrés dans GLPI. Activez-les dans Configuration > AssetSign > onglet **Compléments** (deux cases par entité, désactivées par défaut).
+
+- **Remise** : dans la section « Licences logicielles et consommables » de la fiche (ou dans la fenêtre de confirmation), choisissez l'élément, la quantité pour un consommable, puis **Ajouter**. À l'envoi, GLPI affecte la licence à la personne et sort les consommables du stock. Une licence que la personne avait déjà n'est pas affectée une seconde fois.
+- **Droits et stock** : il faut dans GLPI le droit de voir les licences ou les consommables pour les ajouter, et celui de les modifier pour que l'affectation se fasse. Sans ce droit, ou s'il n'y a plus assez de stock, l'élément reste sur la fiche et un badge dit « Non affecté ». Tant que la fiche n'est pas signée, une personne autorisée peut cliquer sur **Réessayer l'affectation dans GLPI** ; ensuite, faites-le depuis la licence ou le consommable.
+- **Erreur** : retirer la ligne ou annuler la fiche avant la signature défait ce que cette fiche avait affecté. Une fiche expirée, ou remplacée parce que le matériel change de main, ne défait rien.
+- **Restitution** : les licences de la dernière remise que la personne a toujours sont reprises ; vous pouvez en ajouter d'autres parmi les siennes. Cochez « Rendue » puis **Enregistrer les licences rendues** : elles sont libérées à la signature, pas avant. Si vous perdez entre-temps le droit de modifier les licences, elles ne sont pas libérées. Les consommables ne se restituent pas.
+- **Départ d'une personne** : le dossier et son PDF citent les licences des fiches. Avec la case « Signaler un départ incomplet… » (onglet **Restitution**), le dossier et la liste des départs indiquent « Incomplet » tant qu'une licence reste affectée ; la signature du matériel n'est pas bloquée.
+
+La **clé de licence** n'apparaît jamais, ni sur les documents, ni dans les e-mails, ni dans l'historique. Une passation directe d'une personne à une autre ne prend pas de licence ni de consommable.
+
 ### Quantités et stock
 
 Parc > AssetSign > Pilotage du parc > **Quantités et stock**. Le tableau compte vos matériels par
@@ -327,8 +346,9 @@ Si vous gardez le lieu de la campagne, tout son périmètre convient.
 Le **rapport de rapprochement** classe chaque matériel : *Trouvé* (scanné, rangé dans ce lieu dans
 GLPI), *À un autre emplacement* (scanné ici, mais GLPI le place ailleurs), *Absent* (attendu dans
 ce lieu, pas scanné), *En trop* (code qui ne correspond à aucun matériel de vos entités). L'export
-CSV sert de preuve d'inventaire ; **Clôturer la campagne** fige le rapport. Le plugin ne modifie
-jamais le parc : corrigez les écarts depuis la fiche du matériel. Il faut le droit de lecture
+CSV sert de preuve d'inventaire ; **Clôturer la campagne** fige le rapport. Le plugin ne corrige
+jamais le parc : corrigez les écarts depuis la fiche du matériel. Seule la date du dernier inventaire
+physique du matériel scanné peut être posée, si l'entité l'a choisi (désactivé par défaut). Il faut le droit de lecture
 AssetSign pour consulter, et le droit de modification pour créer une campagne et scanner ; seul le
 matériel de vos entités est pris en compte.
 
@@ -769,6 +789,18 @@ in the index.
 Above 50 documents or 50 MB, the archive is built in the background (`assetsignProofExport` task)
 and then offered on the same page, to you only. It is deleted after 7 days (configurable: plugin
 configuration, Extras tab). The archive holds personal data: keep it as a confidential document.
+
+### Software licences and consumables
+
+A handover form can also list **software licences** and **consumables** already recorded in GLPI. Turn them on in Configuration > AssetSign > **Extras** tab (two checkboxes per entity, off by default).
+
+- **Handover**: in the "Software licences and consumables" section of the form (or in the confirmation window), choose the item, the quantity for a consumable, then **Add**. When the form is sent, GLPI assigns the licence to the person and takes the consumables out of stock. A licence the person already had is not assigned a second time.
+- **Rights and stock**: in GLPI you need the right to view licences or consumables to add them, and the right to update them for the assignment to be made. Without it, or when stock is too low, the item stays on the form and a badge says "Not assigned". Until the form is signed, someone with the right can click **Retry the assignment in GLPI**; after that, do it from the licence or the consumable.
+- **Mistake**: removing the line or cancelling the form before it is signed undoes what this form had assigned. A form that expires, or is replaced because the equipment changes hands, undoes nothing.
+- **Return**: the licences of the last handover that the person still has are carried over; you can add others among theirs. Tick "Returned" then **Save returned licences**: they are released on signature, not before. If you lose the right to update licences in the meantime, they are not released. Consumables are not returned.
+- **Departure**: the departure file and its PDF list the licences of its forms. With the "Report a departure as incomplete…" checkbox (**Return** tab), the file and the list of departures show "Incomplete" while a licence is still assigned; signing for the equipment is not blocked.
+
+The **licence key** never appears, neither on documents, nor in e-mails, nor in the history. A direct transfer from one person to another takes no licence or consumable.
 
 ### Quantities and stock
 

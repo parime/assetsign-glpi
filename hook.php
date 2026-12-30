@@ -509,6 +509,8 @@ function plugin_assetsign_install(): bool {
     \GlpiPlugin\Assetsign\GeneralTerms::install($migration);
     // Issue #166 : objets du parc GLPI remis avec le materiel (n° de serie, modele...).
     AssetsignItem::install($migration);
+    // Issue #557 : licences logicielles et consommables des fiches.
+    \GlpiPlugin\Assetsign\SheetSupply::install($migration);
     VenteDetails::install($migration);
     // Meme motif 1-vers-1 que VenteDetails ci-dessus (issue #78, "fin de vie
     // structuree") : Don et Destruction ont chacun leur propre table dediee.

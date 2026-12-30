@@ -21,6 +21,7 @@ use GlpiPlugin\Assetsign\Assetsign;
 use GlpiPlugin\Assetsign\ConditionPhoto;
 use GlpiPlugin\Assetsign\HandoverParties;
 use GlpiPlugin\Assetsign\PaperSignature;
+use GlpiPlugin\Assetsign\SheetSupply;
 use GlpiPlugin\Assetsign\TechnicianSignature;
 
 /**
@@ -318,6 +319,62 @@ final class AssetsignFormController
           $message .= ' ' . sprintf(_n('%d accessoire est indiqué comme non rendu sur le document.', '%d accessoires sont indiqués comme non rendus sur le document.', $notReturned, 'assetsign'), $notReturned);
       }
        return $message;
+   }
+
+    /**
+     * Issue #557 : ajoute une licence ou un consommable (« Type:id »). Droit de modification de CETTE
+     * fiche exige, puis droit de lecture natif sur l'element (SheetSupply::add()).
+     *
+     * @return array{0: string, 1: bool} message a afficher et indicateur d'erreur
+     */
+   public function addSupply(Assetsign $assetsign, array $post): array {
+       $this->assertCanUpdate($assetsign);
+       [$itemtype, $itemsId] = explode(':', (string) ($post['supply'] ?? ''), 2) + ['', '0'];
+       $error = $assetsign->addSupply($itemtype, (int) $itemsId, (int) ($post['supply_quantity'] ?? 1));
+      if ($error !== null) {
+          return [$error, true];
+      }
+       SheetSupply::showWarnings($assetsign);
+
+       return [__('Élément ajouté : il apparaît sur le document.', 'assetsign'), false];
+   }
+
+    /** @return array{0: string, 1: bool} message a afficher et indicateur d'avertissement */
+   public function removeSupply(Assetsign $assetsign, array $post): array {
+       $this->assertCanUpdate($assetsign);
+
+       return $assetsign->removeSupply((int) ($post['supply_id'] ?? 0))
+           ? [__('Élément retiré de la fiche.', 'assetsign'), false]
+           : [SheetSupply::getUndoRefusedMessage(), true];
+   }
+
+    /** Issue #557 : nouvel essai d'affectation, sans doublon. */
+   public function assignSupplies(Assetsign $assetsign): string {
+       $this->assertCanUpdate($assetsign);
+       SheetSupply::assign($assetsign);
+       SheetSupply::showWarnings($assetsign);
+
+       return SheetSupply::getWarnings($assetsign) === [] ? __('Licences et consommables affectés dans GLPI.', 'assetsign') : '';
+   }
+
+    /** Issue #557 : licences rendues (cases cochees), liberees a la signature. */
+   public function saveSupplyReturn(Assetsign $assetsign, array $post): string {
+       $this->assertCanUpdate($assetsign);
+       $refused = $assetsign->saveSupplyReturn(array_values(array_map('intval', (array) ($post['returned_supplies'] ?? []))));
+      if ($refused !== []) {
+          \Session::addMessageAfterRedirect(htmlescape(sprintf(
+              __('Votre profil n\'a pas le droit de retirer ces licences dans GLPI, elles resteront affectées à la personne après la signature : %s', 'assetsign'),
+              implode(', ', $refused)
+          )), false, WARNING);
+      }
+
+       return __('Licences rendues enregistrées : elles seront libérées à la signature.', 'assetsign');
+   }
+
+   private function assertCanUpdate(Assetsign $assetsign): void {
+      if (!$assetsign->can($assetsign->getID(), UPDATE)) {
+          throw new \RuntimeException(__('Vous n\'avez pas le droit de modifier cette feuille.', 'assetsign'));
+      }
    }
 
    public function linkTicket(Assetsign $assetsign, array $post): string {

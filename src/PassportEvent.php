@@ -430,12 +430,13 @@ class PassportEvent extends Compat\Base\PassportEventBase
        unset($row);
        self::attachChecklistSummaries($rows);
        self::attachKitSummaries($rows);
+       SheetSupply::attachToEvents($rows);
        self::attachMovementSummaries($rows);
        // Issue #182 : controles qualite et kit d'une feuille concernent son materiel principal ; sur
        // le passeport d'un element remis AVEC ce materiel, ils induiraient en erreur.
       foreach ($rows as &$row) {
          if (($row['source_itemtype'] ?? null) === Assetsign::class && self::isHandedItemEvent($row, $item)) {
-             unset($row['checklist_summary'], $row['kit_summary']);
+             unset($row['checklist_summary'], $row['kit_summary'], $row['supplies']);
          }
       }
        unset($row);
@@ -1143,6 +1144,7 @@ class PassportEvent extends Compat\Base\PassportEventBase
        unset($row);
        self::attachChecklistSummaries($rows);
        self::attachKitSummaries($rows);
+       SheetSupply::attachToEvents($rows);
 
        \Glpi\Application\View\TemplateRenderer::getInstance()->display('@assetsign/passport_user_tab.html.twig', [
            'events'       => array_reverse($rows), // le plus recent en premier dans la frise

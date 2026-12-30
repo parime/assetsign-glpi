@@ -119,6 +119,23 @@
 </table>
 {% endif %}
 
+{% if supplies|default([])|length %}
+{# Issue #557 : licences (jamais leur clé) et consommables #}
+{% set is_supply_return = (assetsign.type|default(0)) == 1 %}
+<h2>{{ is_supply_return ? __('Licences logicielles', 'assetsign') : __('Licences logicielles et consommables', 'assetsign') }}</h2>
+<table class="data-table">
+    <tr><th>{{ __('Type', 'assetsign') }}</th><th>{{ __('Désignation', 'assetsign') }}</th><th>{{ __('Logiciel ou référence', 'assetsign') }}</th><th>{{ is_supply_return ? __('État au retour', 'assetsign') : __('Quantité', 'assetsign') }}</th></tr>
+    {% for s in supplies %}
+    <tr>
+        <td>{{ s.type_label }}</td>
+        <td>{{ s.name }}</td>
+        <td>{{ s.details|default('-') }}</td>
+        <td>{{ is_supply_return ? (s.is_returned ? __('Rendue', 'assetsign') : __('Non rendue', 'assetsign')) : s.quantity }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endif %}
+
 {% if replacement|default(null) %}
 {% include '@assetsign/pdf/_replacement.html.twig' %}
 {% endif %}

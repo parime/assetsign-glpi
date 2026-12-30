@@ -361,6 +361,26 @@ if (isset($_POST['add_inventoried_item'])) {
     Html::back();
 }
 
+// Issue #557 : licences logicielles et consommables.
+if (array_intersect_key($_POST, ['add_supply' => 1, 'remove_supply' => 1, 'assign_supplies' => 1, 'save_supply_return' => 1]) !== []) {
+    Session::checkRight(Assetsign::$rightname, UPDATE);
+   try {
+       [$message, $isWarning] = match (true) {
+           isset($_POST['add_supply'])      => $controller->addSupply($assetsign, $_POST),
+           isset($_POST['remove_supply'])   => $controller->removeSupply($assetsign, $_POST),
+           isset($_POST['assign_supplies']) => [$controller->assignSupplies($assetsign), false],
+           default                          => [$controller->saveSupplyReturn($assetsign, $_POST), false],
+       };
+      if ($message !== '') {
+          Session::addMessageAfterRedirect(htmlescape($message), false, $isWarning ? WARNING : INFO);
+      }
+   } catch (\RuntimeException $e) {
+       Session::addMessageAfterRedirect(htmlescape($e->getMessage()), false, ERROR);
+   }
+    $controller->reopenConfirmationIfAsked($assetsign, $_POST);
+    Html::back();
+}
+
 if (isset($_POST['add_connected_items'])) {
     Session::checkRight(Assetsign::$rightname, UPDATE);
     Session::addMessageAfterRedirect($controller->addConnectedItems($assetsign));

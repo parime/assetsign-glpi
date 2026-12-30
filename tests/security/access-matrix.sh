@@ -476,5 +476,16 @@ else
   code "$P/setup.php" >/dev/null; expect "front/config.php : réglages généraux sans ce droit"   200   "$(code "$P/config.php?entities_id=$(id a)")"
 fi
 
+# Issue #508 : réglages des dates de l'onglet Gestion (mise en service, dernier inventaire physique).
+expect "front/config.php : dates de l'onglet Gestion de B"      $DENY_W "$(post config.php "update=1&entities_id=$(id b)&recovery_end_date_days=30&fill_use_date=1&fill_inventory_date=1")"
+expect "front/config.php : dates sans jeton CSRF"               403   "$(code -d "update=1&entities_id=$(id a)&fill_use_date=1" "$P/config.php")"
+
+# Issue #557 : licences et consommables d'une fiche ; élément inexistant, rien n'est écrit.
+for action in "add_supply=1&supply=SoftwareLicense:0" "remove_supply=1&supply_id=0" "assign_supplies=1" "save_supply_return=1"; do
+  expect "front/assetsign.form.php : ${action%%=*} sur la feuille de B" $NF_POST "$(post assetsign.form.php "$action&id=$(id assetsign_B)")"
+  expect "front/assetsign.form.php : ${action%%=*} sans jeton CSRF" 403 "$(code -d "$action&id=$(id assetsign_A)" "$P/assetsign.form.php")"
+done
+expect "front/config.php : licences et consommables de B"       $DENY_W "$(post config.php "update=1&entities_id=$(id b)&recovery_end_date_days=30&enable_license_lines=1&enable_consumable_lines=1")"
+
 rm -f "$JAR"
 exit $FAIL

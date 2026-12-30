@@ -236,6 +236,8 @@ final class HandoverPdfBuilder
            'itemtype'            => Assetsign::getItemtypeLabel($assetsign->fields['itemtype']),
            'accessories'         => $assetsign->getAccessories(),
            'inventoried_items'   => AssetsignItem::getForAssetsign($assetsign->getID()),
+           // Issue #557 : licences (sans leur clé) et consommables.
+           'supplies'            => \GlpiPlugin\Assetsign\SheetSupply::getForSheet((int) $assetsign->getID()),
            'item_fields'         => $itemFields,
            // RichText::getSafeHtml() (pas seulement htmlspecialchars, qui casserait
            // la mise en forme voulue du gabarit) : ce contenu est affiche via

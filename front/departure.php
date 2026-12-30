@@ -57,6 +57,8 @@ foreach ($DB->request(['FROM' => Departure::getTable(), 'WHERE' => $where, 'ORDE
       'total'          => count($lines),
       'signed'         => count(array_filter($lines, static fn (array $l): bool => in_array($l['status'], \GlpiPlugin\Assetsign\Assetsign::STATUSES_SIGNED, true))),
       'reminders'      => (int) $row['reminder_count'],
+      // Issue #557 : licences encore affectées, si l'entité demande ce contrôle.
+      'licenses'       => count(\GlpiPlugin\Assetsign\SheetSupply::getRemainingLicenses($row) ?? []),
    ];
 }
 

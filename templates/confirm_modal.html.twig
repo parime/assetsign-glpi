@@ -98,6 +98,7 @@
           </div>
         </form>
 
+        {{ include('@assetsign/_sheet_supplies.html.twig', {'can_edit': true, 'reopen': true}) }}
         <hr class="my-3">
         <h4 class="mb-2"><i class="ti ti-plus me-1"></i>{{ __('Ajouter un écran, un périphérique, un téléphone…', 'assetsign') }}</h4>
         <form method="post" action="{{ form_action }}" class="row g-2 align-items-end mb-3">
