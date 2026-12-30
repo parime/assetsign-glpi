@@ -1033,7 +1033,7 @@ class Assetsign extends Compat\Base\AssetsignBase
            'user'        => $usersId > 0 ? (string) \User::getFriendlyNameById($usersId) : '',
            'users_id'    => $usersId,
            // Lien « Ouvrir la fiche du matériel » : seulement si l'utilisateur peut la lire.
-           'url'         => !$item->isNewItem() && $item->canViewItem() ? (string) $item->getLinkURL() : '',
+           'url'         => !$item->isNewItem() && $item->can($item->getID(), READ) ? (string) $item->getLinkURL() : '',
        ];
    }
 
@@ -3498,7 +3498,7 @@ class Assetsign extends Compat\Base\AssetsignBase
       }
       if (in_array($itemtype, AssetsignItem::getAllowedItemtypes(), true)) {
           $item = new $itemtype();
-         if (!$item->getFromDB($items_id) || !$item->canViewItem()) {
+         if (!$item->getFromDB($items_id) || !$item->can($items_id, READ)) {
              return __('Élément introuvable ou non visible avec vos droits.', 'assetsign');
          }
       }

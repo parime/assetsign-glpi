@@ -46,7 +46,7 @@
           <span class="avatar {{ c.color }}"><i class="{{ c.icon }} fs-2"></i></span>
           <div>
             <div class="h2 mb-0">{{ c.count }}</div>
-            <div class="text-secondary small">{{ c.label }}</div>
+            <div class="{{ c.active ? 'text-body' : 'text-secondary' }} small">{{ c.label }}</div>
           </div>
         </div>
       </a>
