@@ -481,20 +481,11 @@ class Config extends Compat\Base\ConfigBase
                'label'      => HelpdeskMenu::getLabel(),
                'max_length' => HelpdeskMenu::MAX_LENGTH,
            ],
-           // Gabarit par defaut de chaque type, edite directement dans l'onglet
-           // correspondant plutot que sur l'ecran separe front/template.form.php
-           // (cf. ROADMAP.md, "Rapprocher la gestion des gabarits de
-           // l'experience du plugin") : la sauvegarde elle-meme reste
-           // entierement geree par Template::showForm()/CommonDBTM, ce bloc ne
-           // fait que rapatrier l'affichage.
-           'templates' => [
-               Assetsign::TYPE_HANDOVER    => Template::getDefaultFor(Assetsign::TYPE_HANDOVER, $entities_id),
-               Assetsign::TYPE_RETURN      => Template::getDefaultFor(Assetsign::TYPE_RETURN, $entities_id),
-               Assetsign::TYPE_DON         => Template::getDefaultFor(Assetsign::TYPE_DON, $entities_id),
-               Assetsign::TYPE_VENTE       => Template::getDefaultFor(Assetsign::TYPE_VENTE, $entities_id),
-               Assetsign::TYPE_DESTRUCTION => Template::getDefaultFor(Assetsign::TYPE_DESTRUCTION, $entities_id),
-               Assetsign::TYPE_INTERVENTION => Template::getDefaultFor(Assetsign::TYPE_INTERVENTION, $entities_id),
-           ],
+           // Issue #606 : les gabarits se gèrent dans Configuration > Intitulés, ici un simple lien.
+           'template_links'         => Template::linksForConfig($entities_id),
+           'charter_list_url'       => Charter::canView() ? Charter::getListUrl(false, $entities_id) : '',
+           // Issue #609 : seul mode qui utilise un formulaire du catalogue par problème.
+           'report_form_mode'       => ReportRouting::MODE_FORM,
            'passport_type_labels'   => PassportEvent::getTypeLabels(),
            'passport_visible_types' => $config->getPassportVisibleTypes(),
            // Issue #322 : attestation d'effacement exigee.

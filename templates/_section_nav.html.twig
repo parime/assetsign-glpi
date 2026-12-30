@@ -30,6 +30,10 @@
       {% if team_url|default('') is not empty %}
          <a class="btn btn-sm btn-outline-secondary text-nowrap" href="{{ team_url }}" data-assetsign-team><i class="ti ti-users-group me-1" aria-hidden="true"></i>{{ __('Mon équipe', 'assetsign') }}</a>
       {% endif %}
+      {# Issue #606 : réglages du plugin, sans repasser par la liste des plugins. #}
+      {% if config_url|default('') is not empty %}
+         <a class="btn btn-sm btn-outline-secondary text-nowrap" href="{{ config_url }}" data-assetsign-config><i class="ti ti-settings me-1" aria-hidden="true"></i>{{ __('Configuration', 'assetsign') }}</a>
+      {% endif %}
    </div>
    {% if pages is not empty %}
       <div class="d-flex flex-wrap gap-2 mt-2 assetsign-section-pages">

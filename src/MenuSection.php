@@ -23,8 +23,8 @@ use Session;
 /**
  * Issue #330 : organisation des sous-pages de l'unique entrée Parc > AssetSign (Menu).
  *
- * Quatre rubriques, chacune avec ses pages : Attributions (attributions, mouvements, départs,
- * retours en attente, campagnes d'attestation, chartes), Attestations d'effacement, Fiches de maintenance (droit propre,
+ * Cinq rubriques, chacune avec ses pages : Attributions (attributions, mouvements, départs,
+ * retours en attente, campagnes d'attestation), Chartes (droit propre), Attestations d'effacement, Fiches de maintenance (droit propre,
  * Profile::RIGHT_MAINTENANCE) et Pilotage du parc (tableau de bord RSE, quantités, renouvellement, contrôle
  * d'intégrité, export des documents signés, inventaire physique, échéances). Chaque
  * page déclare elle-même son entrée et son droit (getMenuContent()) : une page, et une rubrique
@@ -44,7 +44,13 @@ final class MenuSection
                // Issue #323 : retours en attente, avant le matériel à récupérer (page masquée tant que
                // le suivi des retours n'est pas activé). 7 pages au plus : l'export des documents signés
                // est à côté du contrôle d'intégrité.
-               'pages' => [Assetsign::class, Movement::class, Departure::class, ReturnShipment::class, Recovery::class, Campaign::class, Charter::class],
+               'pages' => [Assetsign::class, Movement::class, Departure::class, ReturnShipment::class, Recovery::class, Campaign::class],
+           ],
+           // Issue #606 : chartes atteintes d'un clic depuis toutes les pages d'AssetSign.
+           'charters' => [
+               'label' => Charter::shortTypeName(2),
+               'icon'  => Charter::getIcon(),
+               'pages' => [Charter::class],
            ],
            // Issue #326 : sortie du parc (effacement) et saisie d'un materiel (chaine de possession).
            'wipe' => [
@@ -276,6 +282,8 @@ final class MenuSection
            'groups' => $groups,
            'pages'  => $current,
            'team_url' => TeamSpace::members((int) Session::getLoginUserID()) !== [] ? $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/myteam.php' : '',
+           // Issue #606 : réglages du plugin, pour qui a le droit de les voir (même contrôle que la page).
+           'config_url' => Session::haveRight(Config::$rightname, READ) ? $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/config.php' : '',
        ]);
    }
 }

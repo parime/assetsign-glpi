@@ -20,6 +20,7 @@ namespace GlpiPlugin\Assetsign\Tests;
 use GlpiPlugin\Assetsign\Assetsign;
 use GlpiPlugin\Assetsign\Campaign;
 use GlpiPlugin\Assetsign\ChecklistItem;
+use GlpiPlugin\Assetsign\Compat\Http;
 use GlpiPlugin\Assetsign\CustodyCase;
 use GlpiPlugin\Assetsign\Departure;
 use GlpiPlugin\Assetsign\Kit;
@@ -106,8 +107,40 @@ class UpgradeSeedingTest extends AssetsignTestCase
 
         $this->reinstall();
 
-        $this->assertSame([1, 2, 3, 4], $this->columns(Template::class));
+        $this->assertSame([1, 2, 3, 4, 80, 86], $this->columns(Template::class));
         $this->assertSame([2, 3, 4, 5], $this->columns(Maintenance::class));
+    }
+
+    /** Issue #607 : ajoutées une fois aux listes déjà réglées, jamais remises après un retrait. */
+    public function testEntityColumnsAreAddedOnceToExistingLists(): void
+    {
+        global $DB;
+        $where = ['itemtype' => Template::class, 'num' => [80, 86]];
+        $DB->delete('glpi_displaypreferences', $where);
+        $DB->insert('glpi_displaypreferences', [
+            'itemtype' => Template::class, 'num' => 3, 'rank' => 1, 'users_id' => 2, 'interface' => 'central',
+        ]);
+        \Config::setConfigurationValues(Http::CONFIG_CONTEXT, [Template::ENTITY_COLUMNS_KEY => '']);
+
+        $this->reinstall();
+
+        $this->assertSame([1, 2, 3, 4, 80, 86], $this->columns(Template::class));
+        $this->assertSame(2, countElementsInTable('glpi_displaypreferences', $where + ['users_id' => 2]));
+
+        $DB->delete('glpi_displaypreferences', $where);
+        $this->reinstall();
+        $this->assertSame([1, 2, 3, 4], $this->columns(Template::class), 'une colonne retirée reste retirée');
+    }
+
+    /** Issue #607 : un gabarit de la racine sert à toutes les entités, la colonne le dit après la mise à jour. */
+    public function testRootTemplatesAreMarkedRecursive(): void
+    {
+        global $DB;
+        $DB->update(Template::getTable(), ['is_recursive' => 0], ['entities_id' => 0]);
+
+        $this->reinstall();
+
+        $this->assertSame(0, countElementsInTable(Template::getTable(), ['entities_id' => 0, 'is_recursive' => 0]));
     }
 
     private function reinstall(): void

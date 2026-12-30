@@ -20,7 +20,16 @@
     <form method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/template.form.php" id="assetsign-template-form" data-assetsign-preview-frame="assetsign-template-preview-frame">
       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
       <input type="hidden" name="id" value="{{ item.fields.id|default(0) }}">
-      <input type="hidden" name="entities_id" value="{{ item.fields.entities_id|default(0) }}">
+      {% if not (is_new and multi_entities) %}
+        <input type="hidden" name="entities_id" value="{{ item.fields.entities_id|default(0) }}">
+      {% endif %}
+      {% if is_copy %}
+        <div class="alert alert-info py-2 px-3" role="status">{{ __('Copie d\'un gabarit existant : modifiez-la, choisissez son entité, puis cliquez sur « Créer ». Le gabarit d\'origine ne change pas.', 'assetsign') }}</div>
+      {% endif %}
+      {% if not can_save %}
+        <div class="alert alert-info py-2 px-3" role="status">{{ __('Lecture seule : votre profil ou votre entité ne permet pas de modifier ce gabarit.', 'assetsign') }}</div>
+      {% endif %}
+      <fieldset{{ can_save ? '' : ' disabled' }}>
 
       <div class="mb-3">
         <label class="form-label" for="assetsign-template-form-name">{{ __('Nom du gabarit', 'assetsign') }}</label>
@@ -29,12 +38,39 @@
 
       <div class="mb-3">
         <label class="form-label" for="assetsign-template-form-type">{{ __('Type d\'attribution concerné', 'assetsign') }}</label>
-        <select id="assetsign-template-form-type" name="type" class="form-select">
+        <select id="assetsign-template-form-type" name="type" class="form-select"{{ is_last_default ? ' disabled' : '' }}>
           {% for value, label in types %}
             <option value="{{ value }}" {{ item.fields.type is defined and item.fields.type == value ? 'selected' : '' }}>{{ label }}</option>
           {% endfor %}
         </select>
+        {% if is_last_default %}<input type="hidden" name="type" value="{{ item.fields.type }}">{% endif %}
       </div>
+
+      {# Issue #606 : l'entité se choisissait dans la page de configuration. Libellés du cœur de GLPI. #}
+      {% if multi_entities %}
+        <div class="mb-3" data-assetsign-template-entity>
+          <label class="form-label"{% if is_new %} for="dropdown_entities_id606"{% endif %}>{{ _n('Entity', 'Entities', 1) }}</label>
+          {% if is_new %}
+            <div>{{ entity_dropdown_safe_html|raw }}</div>
+          {% else %}
+            <div class="fw-bold">{{ entity_name }}</div>
+          {% endif %}
+          {% if is_new or item.fields.entities_id > 0 %}
+            <input type="hidden" name="is_recursive" value="0">
+            <div class="form-check mt-2">
+              <input type="checkbox" name="is_recursive" value="1" class="form-check-input" id="assetsign-template-recursive" {{ item.fields.is_recursive|default(0) ? 'checked' : '' }}>
+              <label class="form-check-label" for="assetsign-template-recursive">{{ __('Child entities') }}</label>
+            </div>
+          {% endif %}
+          <div class="form-text">{{ __('Une entité sans gabarit par défaut utilise celui de l\'entité parente la plus proche qui a coché « Sous-entités », puis celui de l\'entité racine, qui sert toujours à toutes les entités.', 'assetsign') }}</div>
+        </div>
+      {% endif %}
+
+      {% if not is_new and item.fields.type == intervention_type %}
+        <div class="alert alert-info" role="status">
+          <i class="ti ti-clipboard-check me-1"></i>{{ __('Le compte rendu d\'intervention se rédige depuis l\'onglet « Compte rendu d\'intervention » d\'un ticket, pour les profils qui ont le droit « Comptes rendus d\'intervention » (Administration > Profils, onglet AssetSign). Il reprend les tâches, les durées et la solution du ticket ; le texte ci-dessous figure dans la rubrique « Attestation » du PDF, au-dessus de la signature du demandeur.', 'assetsign') }}
+        </div>
+      {% endif %}
 
       <div class="mb-3 form-check">
         <input type="hidden" name="include_content" value="0">
@@ -42,8 +78,8 @@
         <label class="form-check-label" for="include_content">{{ __('Inclure les conditions générales dans le PDF', 'assetsign') }}</label>
       </div>
       <div class="mb-3">
-        {{ fields.textareaField('content', item.fields.content|default(default_content.content), __('Conditions générales (contrat)', 'assetsign'), {'enable_richtext': true, 'enable_images': false, 'rows': 8}) }}
-        {% if not (item.fields.id is defined and item.fields.id) %}
+        {{ fields.textareaField('content', item.fields.content|default(default_content.content), __('Conditions générales (contrat)', 'assetsign'), {'enable_richtext': true, 'enable_images': false, 'rows': 8, 'readonly': not can_save}) }}
+        {% if is_new and not is_copy %}
           <div class="form-text">{{ __('Texte de départ pré-rempli à titre d\'exemple : modifiez-le ou effacez-le librement.', 'assetsign') }}</div>
         {% endif %}
         <div class="form-text">{{ __('Variables disponibles, remplacées automatiquement sur le PDF :', 'assetsign') }}
@@ -60,7 +96,7 @@
         <div class="form-text">{{ __('Décochez pour ne jamais afficher cette section, y compris le lien vers la charte complète configuré au niveau de l\'entité.', 'assetsign') }}</div>
       </div>
       <div class="mb-3">
-        {{ fields.textareaField('charter_content', item.fields.charter_content|default(default_content.charter_content), __('Charte informatique', 'assetsign'), {'enable_richtext': true, 'enable_images': false, 'rows': 8}) }}
+        {{ fields.textareaField('charter_content', item.fields.charter_content|default(default_content.charter_content), __('Charte informatique', 'assetsign'), {'enable_richtext': true, 'enable_images': false, 'rows': 8, 'readonly': not can_save}) }}
         <div class="form-text">{{ __('Utilisez le bouton "lien" de la barre d\'outils pour renvoyer vers un document existant (ex: la charte informatique complète), plutôt que de tout retaper ici.', 'assetsign') }}</div>
         <div class="form-text">{{ __('Variables disponibles, remplacées automatiquement sur le PDF :', 'assetsign') }}
           <code>{beneficiaire}</code>, <code>{technicien}</code>, <code>{materiel}</code>, <code>{date}</code>,
@@ -70,27 +106,36 @@
       </div>
 
       {# Issue #274 : maîtrise documentaire du modèle (en-tête ISO des PDF, si activé). #}
-      {% include '@assetsign/_template_doc_control_fields.html.twig' with {tpl: item.fields, form_id: null, id_suffix: ''} %}
+      {% include '@assetsign/_template_doc_control_fields.html.twig' with {tpl: item.fields} %}
 
       <div class="mb-3 form-check">
-        <input type="hidden" name="is_default" value="0">
-        <input type="checkbox" name="is_default" value="1" class="form-check-input" id="is_default" {{ item.fields.is_default|default(0) ? 'checked' : '' }}>
+        <input type="hidden" name="is_default" value="{{ is_last_default ? 1 : 0 }}">
+        <input type="checkbox" name="is_default" value="1" class="form-check-input" id="is_default" {{ item.fields.is_default|default(0) ? 'checked' : '' }}{{ is_last_default ? ' disabled' : '' }}>
         <label class="form-check-label" for="is_default">{{ __('Gabarit par défaut pour ce type', 'assetsign') }}</label>
+        {% if is_last_default %}
+          <div class="form-text" data-assetsign-last-default><i class="ti ti-lock me-1"></i>{{ __('Seul gabarit par défaut de cette catégorie à l\'entité racine : il ne peut être ni supprimé, ni désactivé. Pour le remplacer, cochez cette case sur un autre gabarit de la même catégorie.', 'assetsign') }}</div>
+        {% else %}
+          <div class="form-text">{{ __('Il remplace le gabarit par défaut actuel de cette catégorie dans la même entité.', 'assetsign') }}</div>
+        {% endif %}
       </div>
 
       <div class="mb-3 form-check">
-        <input type="hidden" name="is_active" value="0">
-        <input type="checkbox" name="is_active" value="1" class="form-check-input" id="is_active" {{ item.fields.is_active|default(1) ? 'checked' : '' }}>
+        <input type="hidden" name="is_active" value="{{ is_last_default ? 1 : 0 }}">
+        <input type="checkbox" name="is_active" value="1" class="form-check-input" id="is_active" {{ item.fields.is_active|default(1) ? 'checked' : '' }}{{ is_last_default ? ' disabled' : '' }}>
         <label class="form-check-label" for="is_active">{{ __('Actif', 'assetsign') }}</label>
       </div>
 
-      <div class="d-flex gap-2">
-        {% if item.fields.id is defined and item.fields.id %}
-          <button type="submit" name="update" class="btn btn-primary">{{ __('Enregistrer', 'assetsign') }}</button>
-          <button type="submit" name="purge" class="btn btn-outline-danger" onclick="return confirm('{{ __('Supprimer ce gabarit ?', 'assetsign')|e('js') }}');">{{ __('Supprimer', 'assetsign') }}</button>
+      </fieldset>
+
+      <div class="d-flex flex-wrap gap-2">
+        {% if not is_new %}
+          {% if can_save %}<button type="submit" name="update" class="btn btn-primary">{{ __('Enregistrer', 'assetsign') }}</button>{% endif %}
+          {% if copy_url %}<a href="{{ copy_url }}" class="btn btn-outline-secondary"><i class="ti ti-copy me-1"></i>{{ __('Dupliquer', 'assetsign') }}</a>{% endif %}
+          {% if can_purge and not is_last_default %}<button type="submit" name="purge" class="btn btn-outline-danger" onclick="return confirm('{{ __('Supprimer ce gabarit ?', 'assetsign')|e('js') }}');">{{ __('Supprimer', 'assetsign') }}</button>{% endif %}
         {% else %}
           <button type="submit" name="add" class="btn btn-primary">{{ __('Créer', 'assetsign') }}</button>
         {% endif %}
+        <a href="{{ list_url }}" class="btn btn-ghost-secondary">{{ __('Retour à la liste', 'assetsign') }}</a>
       </div>
     </form>
   </div>

@@ -167,6 +167,12 @@ final class SetupWizardTest extends AssetsignTestCase
       }
    }
 
+   /** Issue #606 : les gabarits se relisent dans les intitulés, pas dans la configuration. */
+   public function testTemplatesStepLeadsToTheDropdownList(): void {
+       $urls = array_column(SetupWizard::forPlugin(0)->steps(), 'url', 'key');
+       $this->assertSame(\GlpiPlugin\Assetsign\Template::getSearchURL(), $urls['templates']);
+   }
+
    public function testPluginStepStatesFollowTheEntitySettings(): void {
        $entityId = $this->createTestEntity(0, 'PHPUnit assistant états');
        Config::upsertForEntity($entityId, [

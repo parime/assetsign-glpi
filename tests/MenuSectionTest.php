@@ -151,10 +151,47 @@ final class MenuSectionTest extends AssetsignTestCase
        // Quatre rubriques, puis les cinq pages de la rubrique Attributions (issue #323 : export dans Pilotage du parc).
        $this->assertSame(4, substr_count($html, 'data-assetsign-section='));
        $this->assertSame(4, substr_count($html, 'class="nav-link'));
-       $this->assertSame(5, substr_count($html, 'class="btn btn-sm'));
+       $this->assertSame(1, preg_match('#assetsign-section-pages">(.*?)</div>#s', $html, $pages));
+       $this->assertSame(5, substr_count($pages[1], 'class="btn btn-sm'));
        $this->assertSame(1, substr_count($html, 'aria-current="page"'));
        $this->assertMatchesRegularExpression('#btn-primary"[^>]*href="[^"]*front/campaign\.php"#', $html);
        $this->assertStringContainsString(Movement::getTypeName(2), $html);
+   }
+
+   /** Issue #606 : les chartes sont une rubrique, atteinte depuis toute page d'AssetSign. */
+   public function testChartersAreOneClickAwayFromEveryPage(): void {
+       $this->setRights(ALLSTANDARDRIGHT, ALLSTANDARDRIGHT, 0, READ);
+
+      foreach ([Assetsign::class, Maintenance::class, Renewal::class] as $page) {
+          $html = $this->nav($page);
+          $this->assertStringContainsString('data-assetsign-section="charters"', $html, $page);
+          $this->assertStringContainsString('/plugins/assetsign/front/charter.php"', $html, $page);
+      }
+       $this->setRights(ALLSTANDARDRIGHT, ALLSTANDARDRIGHT);
+       $this->assertStringNotContainsString('front/charter.php', $this->nav(Maintenance::class));
+   }
+
+   /** Issue #606 : la configuration s'ouvre depuis les pages d'AssetSign, seulement avec le droit de la voir. */
+   public function testConfigurationButtonFollowsItsRight(): void {
+       $this->setRights(READ, READ);
+       $saved = $_SESSION['glpiactiveprofile'][Config::$rightname] ?? 0;
+      try {
+          $_SESSION['glpiactiveprofile'][Config::$rightname] = READ;
+          $html = $this->nav(Maintenance::class);
+          $this->assertSame(1, substr_count($html, 'data-assetsign-config'));
+          $this->assertStringContainsString('/plugins/assetsign/front/config.php"', $html);
+
+          $_SESSION['glpiactiveprofile'][Config::$rightname] = 0;
+          $this->assertStringNotContainsString('front/config.php', $this->nav(Maintenance::class));
+      } finally {
+          $_SESSION['glpiactiveprofile'][Config::$rightname] = $saved;
+      }
+   }
+
+   private function nav(string $page): string {
+       ob_start();
+       MenuSection::show($page);
+       return (string) ob_get_clean();
    }
 
    public function testSingleSectionPageHasNoSecondRow(): void {

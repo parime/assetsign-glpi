@@ -21,7 +21,10 @@ $item = new Template();
 
 if (isset($_POST['add'])) {
     $item->check(-1, CREATE, $_POST);
-    $item->add($_POST);
+    $id = $item->add($_POST);
+   if ($id) {
+       Html::redirect(Template::getFormURLWithID((int) $id));
+   }
     Html::back();
 } else if (isset($_POST['update'])) {
     $item->check($_POST['id'], UPDATE);
@@ -29,7 +32,10 @@ if (isset($_POST['add'])) {
     Html::back();
 } else if (isset($_POST['purge'])) {
     $item->check($_POST['id'], PURGE);
-    $item->delete($_POST, true);
+   if (!$item->delete($_POST, true)) {
+       // Issue #607 : dernier gabarit par défaut de l'entité racine, refus expliqué par le modèle.
+       Html::back();
+   }
     Html::redirect(Template::getSearchURL());
 } else {
     Session::checkRight(Template::$rightname, READ);

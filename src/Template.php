@@ -20,12 +20,18 @@ namespace GlpiPlugin\Assetsign;
 use Migration;
 
 /**
- * Gabarit de contrat / charte, editable dans Configuration > Assetsign > Gabarits.
+ * Gabarit de contrat / charte, editable dans Configuration > Intitulés seulement (issue #606).
  * Le contenu est du HTML brut insere tel quel dans le PDF (balise Twig |raw).
  */
 class Template extends Compat\Base\TemplateBase
 {
    public const RIGHTNAME = Profile::RIGHT_TEMPLATE;
+
+   /** Issue #607 : colonnes « Entité » et « Sous-entités » de la liste (numéros du cœur de GLPI). */
+   private const ENTITY_COLUMNS = [80, 86];
+
+   /** Issue #607 : réglage interne, colonnes d'entité déjà ajoutées aux listes existantes. */
+   public const ENTITY_COLUMNS_KEY = 'templates_entity_columns';
 
     /**
      * Texte pre-rempli propose a l'administrateur pour un NOUVEAU gabarit : pas
@@ -64,6 +70,23 @@ class Template extends Compat\Base\TemplateBase
            ['id' => 2, 'table' => self::getTable(), 'field' => 'type', 'name' => __('Type d\'attribution', 'assetsign'), 'datatype' => 'specific'],
            ['id' => 3, 'table' => self::getTable(), 'field' => 'is_default', 'name' => __('Par défaut', 'assetsign'), 'datatype' => 'bool'],
            ['id' => 4, 'table' => self::getTable(), 'field' => 'is_active', 'name' => __('Actif'), 'datatype' => 'bool'],
+           // Issue #607 : mêmes numéros, libellés et règles que les intitulés du cœur (CommonDropdown).
+           [
+               'id'            => 80,
+               'table'         => 'glpi_entities',
+               'field'         => 'completename',
+               'name'          => \Entity::getTypeName(1),
+               'datatype'      => 'dropdown',
+               'massiveaction' => false,
+           ],
+           [
+               'id'            => 86,
+               'table'         => self::getTable(),
+               'field'         => 'is_recursive',
+               'name'          => __('Child entities'),
+               'datatype'      => 'bool',
+               'massiveaction' => false,
+           ],
        ];
    }
 
@@ -81,29 +104,33 @@ class Template extends Compat\Base\TemplateBase
        $this->initForm($ID, $options);
 
        // Pour un NOUVEAU gabarit (pas encore en base), pre-selectionne le type
-       // passe en parametre (lien "+ Nouveau gabarit" depuis l'onglet de
-       // configuration d'un type, cf. config_form.html.twig) : a defaut,
+       // passe en parametre (?type=N) : a defaut,
        // TYPE_HANDOVER (premiere option du select).
        $newTemplateType = (int) ($_GET['type'] ?? $options['type'] ?? Assetsign::TYPE_HANDOVER);
-      if ($this->isNewID($ID)) {
+       $isNew = $this->isNewID($ID);
+       $source = null;
+      if ($isNew) {
+          // Issue #606 : « Dupliquer » ouvre un nouveau gabarit prérempli ; rien n'est écrit avant « Créer ».
+          $source = $this->fillFromCopy((int) ($_GET['copy'] ?? $options['copy'] ?? 0));
+          $newTemplateType = $source !== null ? (int) $source->fields['type'] : $newTemplateType;
           $this->fields['type'] = $newTemplateType;
       }
 
        // Pre-remplit avec un texte par defaut raisonnable plutot que de laisser
        // les champs vides : cf. getDefaultContentFor().
-       $defaultContent = $this->isNewID($ID)
+       $defaultContent = $isNew && $source === null
            ? self::getDefaultContentFor($newTemplateType)
            : ['content' => $this->fields['content'] ?? '', 'charter_content' => $this->fields['charter_content'] ?? ''];
 
        // Apercu initial (avant toute interaction JS, cf. live-preview.js) : reprend
        // exactement ce que le formulaire affiche par defaut, pour un nouveau
        // gabarit comme pour un existant.
-       $previewType = $this->isNewID($ID) ? $newTemplateType : (int) $this->fields['type'];
+       $previewType = $isNew ? $newTemplateType : (int) $this->fields['type'];
        $previewHtml = (new Pdf\HandoverPdfBuilder())->renderPreview((int) ($this->fields['entities_id'] ?? 0), $previewType, [
            'content'         => $defaultContent['content'],
            'charter_content' => $defaultContent['charter_content'],
-           'include_content' => $this->isNewID($ID) ? true : (bool) $this->fields['include_content'],
-           'include_charter' => $this->isNewID($ID) ? true : (bool) $this->fields['include_charter'],
+           'include_content' => $isNew && $source === null ? true : (bool) $this->fields['include_content'],
+           'include_charter' => $isNew && $source === null ? true : (bool) $this->fields['include_charter'],
        ]);
 
        \Glpi\Application\View\TemplateRenderer::getInstance()->display('@assetsign/template_form.html.twig', [
@@ -119,17 +146,189 @@ class Template extends Compat\Base\TemplateBase
            'preview_csrf_token' => \Session::getNewCSRFToken(true),
            'default_content' => $defaultContent,
            'preview_html'    => $previewHtml,
+           'is_new'          => $isNew,
+           'is_copy'         => $source !== null,
+           'can_save'        => $isNew || $this->can((int) $ID, UPDATE),
+           'can_purge'       => !$isNew && $this->can((int) $ID, PURGE),
+           'list_url'        => self::getSearchURL(),
+           'copy_url'        => !$isNew && self::canCreate() ? self::getFormURL() . '?copy=' . (int) $ID : '',
+           // Issue #607 : dernier gabarit par défaut de sa catégorie à l'entité racine.
+           'is_last_default' => !$isNew && $this->isLastRootDefault(),
+           'intervention_type' => Assetsign::TYPE_INTERVENTION,
+           'multi_entities'  => \Session::isMultiEntitiesMode(),
+           'entity_name'     => \Dropdown::getDropdownName('glpi_entities', (int) $this->fields['entities_id']),
+           'entity_dropdown_safe_html' => $isNew ? \Entity::dropdown([
+               'name'    => 'entities_id',
+               'value'   => (int) $this->fields['entities_id'],
+               'entity'  => $_SESSION['glpiactiveentities'] ?? [],
+               'rand'    => 606,
+               'display' => false,
+           ]) : '',
        ]);
 
        return true;
    }
 
+    /**
+     * Issue #606 : reprend dans ce nouveau gabarit le contenu d'un gabarit lisible par l'utilisateur
+     * (jamais son statut par défaut). null si rien n'est à copier.
+     */
+   private function fillFromCopy(int $sourceId): ?self {
+       $source = new self();
+      if ($sourceId <= 0 || !$source->can($sourceId, READ)) {
+          return null;
+      }
+       $copied = [
+           'type', 'content', 'charter_content', 'include_content', 'include_charter',
+           'doc_code', 'doc_revision', 'doc_revision_date', 'is_recursive',
+       ];
+      foreach ($copied as $field) {
+          $this->fields[$field] = $source->fields[$field];
+      }
+       $this->fields['name'] = sprintf(__('%s (copy)'), $source->fields['name']);
+       $this->fields['is_default'] = 0;
+       $this->fields['is_active'] = 1;
+
+       return $source;
+   }
+
    public function prepareInputForAdd($input) {
+      if ((int) ($input['entities_id'] ?? 0) === 0) {
+          // Issue #607 : un gabarit de l'entité racine sert à toutes les entités (getDefaultFor()).
+          $input['is_recursive'] = 1;
+      }
        return self::normalizeDocControlInput($input);
    }
 
    public function prepareInputForUpdate($input) {
+       $next = $input + $this->fields;
+      if ($this->isLastRootDefault() && !self::isRootDefault($next, (int) $this->fields['type'])) {
+          $this->explainLastDefault();
+          return false;
+      }
+      if ((int) $next['entities_id'] === 0 && array_key_exists('is_recursive', $input)) {
+          $input['is_recursive'] = 1;
+      }
        return self::normalizeDocControlInput($input);
+   }
+
+    /**
+     * Issue #607 : appelée par CommonDBTM::delete() quelle que soit l'origine (formulaire, action
+     * massive, API). La désinstallation retire la table sans passer ici, et la purge d'une entité ne
+     * peut pas viser l'entité racine : les deux restent possibles.
+     */
+   public function pre_deleteItem(): bool {
+      if ($this->isLastRootDefault()) {
+          $this->explainLastDefault();
+          return false;
+      }
+       return true;
+   }
+
+   public function post_addItem(): void {
+       $this->replaceOtherDefaults();
+       parent::post_addItem();
+   }
+
+   public function post_updateItem($history = true): void {
+      if (array_intersect(['is_default', 'is_active', 'type'], $this->updates) !== []) {
+          $this->replaceOtherDefaults();
+      }
+       parent::post_updateItem($history);
+   }
+
+    /**
+     * Gabarit par défaut utilisable de l'entité racine, pour cette catégorie.
+     *
+     * @param array<string, mixed> $fields
+     */
+   private static function isRootDefault(array $fields, int $type): bool {
+       return (int) $fields['entities_id'] === 0
+           && (int) $fields['type'] === $type
+           && !empty($fields['is_default'])
+           && !empty($fields['is_active']);
+   }
+
+    /**
+     * Issue #607 : ce gabarit est-il le seul gabarit par défaut (actif) de sa catégorie à l'entité
+     * racine ? Sans lui, les fiches de cette catégorie n'auraient plus aucun texte.
+     */
+   public function isLastRootDefault(): bool {
+       $type = (int) ($this->fields['type'] ?? -1);
+      if (!isset(Assetsign::getTypes()[$type]) || !self::isRootDefault($this->fields, $type)) {
+          return false;
+      }
+
+       return countElementsInTable(self::getTable(), [
+           'type'        => $type,
+           'entities_id' => 0,
+           'is_default'  => 1,
+           'is_active'   => 1,
+           'NOT'         => ['id' => (int) $this->fields['id']],
+       ]) === 0;
+   }
+
+   private function explainLastDefault(): void {
+       \Session::addMessageAfterRedirect(htmlescape(sprintf(
+           __('Le gabarit « %1$s » est le seul gabarit par défaut de la catégorie « %2$s » à l\'entité racine : il ne peut pas être supprimé, désactivé, déplacé ni perdre son statut par défaut. Choisissez d\'abord un autre gabarit par défaut pour cette catégorie.', 'assetsign'),
+           (string) $this->fields['name'],
+           (string) Assetsign::getTypes()[(int) $this->fields['type']],
+       )), false, ERROR);
+   }
+
+    /**
+     * Un seul gabarit par défaut par catégorie et par entité : le dernier choisi remplace le
+     * précédent, dans la limite des droits de l'utilisateur sur celui-ci.
+     */
+   private function replaceOtherDefaults(): void {
+       global $DB;
+
+      if (empty($this->fields['is_default']) || empty($this->fields['is_active'])) {
+          return;
+      }
+       $others = $DB->request([
+           'SELECT' => ['id', 'name'],
+           'FROM'   => self::getTable(),
+           'WHERE'  => [
+               'type'        => (int) $this->fields['type'],
+               'entities_id' => (int) $this->fields['entities_id'],
+               'is_default'  => 1,
+               'NOT'         => ['id' => (int) $this->fields['id']],
+           ],
+       ]);
+      foreach ($others as $row) {
+          $other = new self();
+         if ($other->can((int) $row['id'], UPDATE) && $other->update(['id' => (int) $row['id'], 'is_default' => 0])) {
+             \Session::addMessageAfterRedirect(htmlescape(sprintf(
+                 __('Le gabarit « %s » n\'est plus le gabarit par défaut de cette catégorie.', 'assetsign'),
+                 (string) $row['name'],
+             )), false, INFO);
+         }
+      }
+   }
+
+    /** Liste des gabarits (Configuration > Intitulés), filtrée sur une catégorie. */
+   public static function listUrlForType(int $type): string {
+       return self::getSearchURL() . '?' . http_build_query([
+           'criteria' => [['link' => 'AND', 'field' => 2, 'searchtype' => 'equals', 'value' => $type]],
+       ]);
+   }
+
+    /**
+     * Issue #606 : pour la page de configuration, le gabarit utilisé par chaque catégorie de fiche
+     * dans cette entité et le lien vers la liste (vide sans le droit de l'ouvrir).
+     *
+     * @return array<int, array{name: string, url: string}>
+     */
+   public static function linksForConfig(int $entities_id): array {
+       $links = [];
+      foreach (array_keys(Assetsign::getTypes()) as $type) {
+          $links[(int) $type] = [
+              'name' => (string) (self::getDefaultFor((int) $type, $entities_id)?->fields['name'] ?? ''),
+              'url'  => self::canView() ? self::listUrlForType((int) $type) : '',
+          ];
+      }
+       return $links;
    }
 
     /**
@@ -153,20 +352,36 @@ class Template extends Compat\Base\TemplateBase
        return $input;
    }
 
+    /**
+     * Gabarit par défaut d'une catégorie pour une entité : le sien, sinon celui de l'entité parente
+     * la plus proche qui le partage avec ses sous-entités (issue #607), sinon celui de la racine.
+     */
    public static function getDefaultFor(int $type, int $entities_id): ?self {
        global $DB;
 
-      foreach ([$entities_id, 0] as $tryEntity) {
-          $rows = iterator_to_array($DB->request([
-              'FROM'  => self::getTable(),
-              'WHERE' => ['type' => $type, 'is_default' => 1, 'is_active' => 1, 'entities_id' => $tryEntity],
-              'LIMIT' => 1,
-          ]));
-         if (count($rows) > 0) {
-            $template = new self();
-            $template->getFromDB(reset($rows)['id']);
-            return $template;
-         }
+       $table = self::getTable();
+       $rows = $DB->request([
+           'SELECT'    => [$table . '.id'],
+           'FROM'      => $table,
+           'LEFT JOIN' => ['glpi_entities' => ['ON' => [$table => 'entities_id', 'glpi_entities' => 'id']]],
+           'WHERE'     => [
+               $table . '.type'       => $type,
+               $table . '.is_default' => 1,
+               $table . '.is_active'  => 1,
+               'OR'                   => [
+                   [$table . '.entities_id' => [$entities_id, 0]],
+                   [
+                       $table . '.entities_id'  => array_values(getAncestorsOf('glpi_entities', $entities_id)) ?: [0],
+                       $table . '.is_recursive' => 1,
+                   ],
+               ],
+           ],
+           'ORDER'     => ['glpi_entities.level DESC', $table . '.id ASC'],
+           'LIMIT'     => 1,
+       ]);
+      foreach ($rows as $row) {
+          $template = new self();
+          return $template->getFromDB((int) $row['id']) ? $template : null;
       }
        return null;
    }
@@ -244,7 +459,44 @@ class Template extends Compat\Base\TemplateBase
           self::seedIfMissing($table, \GlpiPlugin\Assetsign\Assetsign::TYPE_INTERVENTION, 'Gabarit de compte rendu d\'intervention par défaut');
       }
 
+       // Issue #607 : un gabarit de la racine a toujours servi à toutes les entités ; la colonne
+       // « Sous-entités » le dit aussi pour les gabarits créés avant.
+       $DB->update($table, ['is_recursive' => 1], ['entities_id' => 0, 'is_recursive' => 0]);
+
        self::seedDefaultDisplayPreferences();
+       self::addEntityColumnsToDisplayPreferences();
+   }
+
+    /**
+     * Issue #607 : ajoute « Entité » et « Sous-entités » aux listes déjà réglées (vue globale et vues
+     * personnelles). Une seule fois : une colonne retirée ensuite n'est jamais remise.
+     */
+   private static function addEntityColumnsToDisplayPreferences(): void {
+       global $DB;
+
+       $done = \Config::getConfigurationValues(Compat\Http::CONFIG_CONTEXT, [self::ENTITY_COLUMNS_KEY]);
+      if (!empty($done[self::ENTITY_COLUMNS_KEY])) {
+          return;
+      }
+       \Config::setConfigurationValues(Compat\Http::CONFIG_CONTEXT, [self::ENTITY_COLUMNS_KEY => '1']);
+
+       $views = [];
+      foreach ($DB->request(['FROM' => 'glpi_displaypreferences', 'WHERE' => ['itemtype' => self::class]]) as $row) {
+          $views[$row['users_id'] . '|' . $row['interface']][(int) $row['num']] = $row;
+      }
+      foreach ($views as $view) {
+          $first = reset($view);
+          $rank = max(array_map('intval', array_column($view, 'rank')));
+         foreach (array_diff(self::ENTITY_COLUMNS, array_keys($view)) as $num) {
+             $DB->insert('glpi_displaypreferences', [
+                 'itemtype'  => self::class,
+                 'num'       => $num,
+                 'rank'      => ++$rank,
+                 'users_id'  => $first['users_id'],
+                 'interface' => $first['interface'],
+             ]);
+         }
+      }
    }
 
     /**
@@ -266,7 +518,7 @@ class Template extends Compat\Base\TemplateBase
       }
 
        $rank = 1;
-      foreach ([1, 2, 3, 4] as $searchOptionId) {
+      foreach ([1, 2, 3, 4, ...self::ENTITY_COLUMNS] as $searchOptionId) {
           $DB->insert('glpi_displaypreferences', [
               'itemtype'  => self::class,
               'num'       => $searchOptionId,
