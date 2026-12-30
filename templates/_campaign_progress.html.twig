@@ -1,0 +1,51 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #633 : avancement des invitations et des relances groupées. Paramètres : progress
+   (CampaignQueue::progress()), campaign_id, action, csrf_token, can_update, is_task_running. #}
+{% set running = progress|filter(p => p.remaining > 0)|length > 0 %}
+{% if progress|length > 0 %}
+  <div class="card mb-3 {{ running ? 'border-primary' : 'border-warning' }}" id="assetsign-campaign-progress"{% if running and can_update %} data-url="{{ action }}" data-campaign="{{ campaign_id }}" data-token="{{ csrf_token }}"{% endif %}>
+    <div class="card-body">
+      {% for p in progress %}
+        {% set label = p.kind == 0 ? __('Invitations', 'assetsign') : __('Relances', 'assetsign') %}
+        <div class="mb-2" data-kind="{{ p.kind }}">
+          <div class="d-flex justify-content-between">
+            <strong><i class="ti {{ p.kind == 0 ? 'ti-send' : 'ti-bell-ringing' }} me-1"></i>{{ label }}</strong>
+            <span><span data-done>{{ p.done }}</span> / {{ p.total }}</span>
+          </div>
+          <div class="progress" role="progressbar" aria-label="{{ label }}" aria-valuenow="{{ p.percent }}" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width: {{ p.percent }}%"></div></div>
+          {% if p.failed > 0 %}<div class="text-danger small mt-1"><i class="ti ti-alert-triangle me-1"></i>{{ __('%d envoi(s) en échec après plusieurs essais. La cause est dans les journaux de GLPI.', 'assetsign')|format(p.failed) }}</div>{% endif %}
+        </div>
+      {% endfor %}
+      {% if running %}
+        {% if is_task_running %}
+          <div class="text-muted">{{ __('Les envois continuent automatiquement : vous pouvez quitter cette page. Personne ne reçoit deux fois la même demande.', 'assetsign') }}</div>
+        {% elseif can_update %}
+          <div class="text-warning-emphasis"><i class="ti ti-alert-triangle me-1"></i>{{ __('Gardez cette page ouverte jusqu\'à la fin : l\'action automatique « assetsignCampaignQueue » de GLPI n\'a pas tourné depuis une heure. Les envois reprendront à la prochaine ouverture de cette page.', 'assetsign') }}</div>
+        {% else %}
+          <div class="text-muted">{{ __('Les envois sont en cours.', 'assetsign') }}</div>
+        {% endif %}
+      {% endif %}
+      {% if can_update and progress|filter(p => p.failed > 0)|length > 0 %}
+        <form method="post" action="{{ action }}" class="mt-2">
+          <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+          <input type="hidden" name="id" value="{{ campaign_id }}">
+          <button type="submit" name="queue_retry" value="1" class="btn btn-outline-secondary btn-sm"><i class="ti ti-refresh me-1"></i>{{ __('Réessayer les envois en échec', 'assetsign') }}</button>
+        </form>
+      {% endif %}
+    </div>
+  </div>
+  {% if running and can_update %}<script src="{{ config('root_doc') }}/plugins/assetsign/js/campaign/progress.js?v={{ constant('PLUGIN_ASSETSIGN_VERSION') }}"></script>{% endif %}
+{% endif %}

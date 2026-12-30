@@ -37,22 +37,8 @@ final class AssignedItems
        global $DB;
 
        $items = [];
-      foreach ($itemtypes ?? Config::getForEntity($entitiesId)->getManagedItemtypes() as $itemtype) {
-         if (!is_subclass_of($itemtype, CommonDBTM::class)) {
-             continue;
-         }
-          $table = $itemtype::getTable();
-         if (!$DB->fieldExists($table, 'users_id')) {
-             continue;
-         }
-          // Actifs personnalises : une seule table pour toutes les definitions, filtrer sur la sienne.
-          $where = array_merge(['users_id' => $usersId], $itemtype::getSystemSQLCriteria());
-         foreach (['is_deleted', 'is_template'] as $flag) {
-            if ($DB->fieldExists($table, $flag)) {
-               $where[$flag] = 0;
-            }
-         }
-         foreach ($DB->request(['SELECT' => ['id'], 'FROM' => $table, 'WHERE' => $where, 'ORDER' => 'id']) as $row) {
+      foreach (self::criteria([$usersId], $itemtypes ?? Config::getForEntity($entitiesId)->getManagedItemtypes()) as $itemtype => $criteria) {
+         foreach ($DB->request(['SELECT' => ['id'], 'ORDER' => 'id'] + $criteria) as $row) {
              $item = new $itemtype();
             if ($item->getFromDB((int) $row['id'])) {
                 $items[] = $item;
@@ -61,6 +47,84 @@ final class AssignedItems
       }
 
        return $items;
+   }
+
+   /**
+    * Table et filtre du matériel affecté à ces personnes, par type de matériel.
+    *
+    * @param list<int> $usersIds
+    * @param array<string> $itemtypes
+    * @return array<class-string<CommonDBTM>, array{FROM: string, WHERE: array<mixed>}>
+    */
+   private static function criteria(array $usersIds, array $itemtypes): array {
+       global $DB;
+
+       $criteria = [];
+      foreach ($itemtypes as $itemtype) {
+         if (!is_subclass_of($itemtype, CommonDBTM::class)) {
+             continue;
+         }
+          $table = $itemtype::getTable();
+         if (!$DB->fieldExists($table, 'users_id')) {
+             continue;
+         }
+          // Actifs personnalises : une seule table pour toutes les definitions, filtrer sur la sienne.
+          $where = array_merge(['users_id' => $usersIds], $itemtype::getSystemSQLCriteria());
+         foreach (['is_deleted', 'is_template'] as $flag) {
+            if ($DB->fieldExists($table, $flag)) {
+               $where[$flag] = 0;
+            }
+         }
+          $criteria[$itemtype] = ['FROM' => $table, 'WHERE' => $where];
+      }
+       return $criteria;
+   }
+
+   /**
+    * Issue #633 : parmi ces personnes, celles qui ont au moins un matériel géré par l'entité, en une
+    * requête par type de matériel.
+    *
+    * @param list<int> $usersIds
+    * @return list<int> dans l'ordre reçu
+    */
+   public static function holders(array $usersIds, int $entitiesId): array {
+       global $DB;
+
+       $holders = [];
+      if ($usersIds === []) {
+          return [];
+      }
+      foreach (self::criteria($usersIds, Config::getForEntity($entitiesId)->getManagedItemtypes()) as $criteria) {
+         foreach ($DB->request(['SELECT' => ['users_id'], 'DISTINCT' => true] + $criteria) as $row) {
+             $holders[(int) $row['users_id']] = true;
+         }
+      }
+       return array_values(array_filter($usersIds, static fn (int $id): bool => isset($holders[$id])));
+   }
+
+   /**
+    * Issue #628 : matériel actuel de plusieurs personnes, en une requête par type de matériel. Même
+    * contenu et même ordre que find() puis snapshot().
+    *
+    * @param list<int> $usersIds
+    * @return array<int, list<array{itemtype: string, items_id: int, type_label: string, name: string, serial: string, otherserial: string}>>
+    *     par personne ; une personne sans matériel n'y figure pas
+    */
+   public static function snapshotsByUser(array $usersIds, int $entitiesId): array {
+       global $DB;
+
+       $snapshots = [];
+      if ($usersIds === []) {
+          return [];
+      }
+      foreach (self::criteria($usersIds, Config::getForEntity($entitiesId)->getManagedItemtypes()) as $itemtype => $criteria) {
+         foreach ($DB->request(['ORDER' => 'id'] + $criteria) as $row) {
+             $item = new $itemtype();
+             $item->fields = $row;
+             $snapshots[(int) $row['users_id']][] = self::snapshot($item);
+         }
+      }
+       return $snapshots;
    }
 
    /**

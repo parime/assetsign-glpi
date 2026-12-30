@@ -55,6 +55,8 @@
               <div class="text-muted small">
                 {{ [e.model, e.serial ? __('N° de série : %s', 'assetsign')|format(e.serial) : '', e.otherserial ? __('N° d\'inventaire : %s', 'assetsign')|format(e.otherserial) : '']|filter(v => v)|join(' · ') }}
               </div>
+              {# Issue #631 : option de l'entité ; rien sans valeur enregistrée. #}
+              {% if e.purchase_label|default('') %}<div class="small" data-purchase-value><i class="ti ti-coins me-1 text-muted"></i>{{ __('Valeur d\'achat : %s', 'assetsign')|format(e.purchase_label) }}</div>{% endif %}
             </div>
             <div class="d-flex flex-wrap gap-2">
               {% for d in e.documents %}

@@ -50,15 +50,24 @@
             <th>{{ __('Matériel', 'assetsign') }}</th>
             <th>{{ __('N° de série', 'assetsign') }}</th>
             <th>{{ __('N° d\'inventaire', 'assetsign') }}</th>
+            {% if show_value|default(false) %}<th class="text-end">{{ __('Valeur d\'achat', 'assetsign') }}</th>{% endif %}
           </tr>
         </thead>
         <tbody>
           {% for item in items %}
-            <tr><td>{{ item.type_label }}</td><td>{{ item.name }}</td><td>{{ item.serial }}</td><td>{{ item.otherserial }}</td></tr>
+            <tr><td>{{ item.type_label }}</td><td>{{ item.name }}</td><td>{{ item.serial }}</td><td>{{ item.otherserial }}</td>{% if show_value|default(false) %}<td class="text-end text-nowrap">{{ item.purchase_label|default('') }}</td>{% endif %}</tr>
           {% endfor %}
         </tbody>
       </table>
     </div>
+    {# Issue #631 : information seulement, reprise dans le PDF signé. #}
+    {% if show_value|default(false) %}
+      <div class="card-body border-top py-2 text-muted small" id="assetsign-purchase-note"><i class="ti ti-info-circle me-1"></i>{{ __('La valeur d\'achat est donnée pour information : c\'est le prix payé par l\'organisation. Elle figure aussi dans le PDF signé.', 'assetsign') }}</div>
+    {% endif %}
+    {# Issue #628 : la liste n'est plus celle de l'e-mail d'invitation. #}
+    {% if attestation.date_items|default(null) and attestation.status == 0 %}
+      <div class="card-body border-top py-2" id="assetsign-items-updated"><i class="ti ti-refresh me-1 text-muted"></i>{{ __('Liste mise à jour le %s : elle remplace celle de l\'e-mail d\'invitation.', 'assetsign')|format(attestation.date_items|formatted_datetime) }}</div>
+    {% endif %}
     {% endif %}
   </div>
 
@@ -93,6 +102,7 @@
               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
               <input type="hidden" name="id" value="{{ attestation.id }}">
               <input type="hidden" name="signature" id="attestation-signature">
+              <input type="hidden" name="items_seen" value="{{ items_seen|default('') }}">
               <label class="form-check mb-2">
                 <input type="checkbox" name="consent" value="1" class="form-check-input" id="attestation-consent">
                 <span class="form-check-label">{{ is_terms|default(false) ? __('J\'ai pris connaissance des conditions particulières ci-dessus et je m\'engage à les respecter.', 'assetsign') : is_charter ? __('J\'ai pris connaissance de la charte informatique ci-dessus et je m\'engage à la respecter.', 'assetsign') : __('J\'atteste détenir l\'ensemble du matériel listé ci-dessus, et seulement celui-ci.', 'assetsign') }}</span>
@@ -115,6 +125,7 @@
             <form method="post" action="{{ action }}">
               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
               <input type="hidden" name="id" value="{{ attestation.id }}">
+              <input type="hidden" name="items_seen" value="{{ items_seen|default('') }}">
               {% for key, label in gap_labels %}
                 <label class="form-check"><input type="checkbox" class="form-check-input" name="gaps[]" value="{{ key }}"><span class="form-check-label">{{ label }}</span></label>
               {% endfor %}

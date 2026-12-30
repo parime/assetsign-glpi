@@ -25,6 +25,7 @@ use GlpiPlugin\Assetsign\Attestation;
 use GlpiPlugin\Assetsign\Campaign;
 use GlpiPlugin\Assetsign\CampaignLogic;
 use GlpiPlugin\Assetsign\CampaignPeople;
+use GlpiPlugin\Assetsign\CampaignQueue;
 use GlpiPlugin\Assetsign\Profile;
 use GlpiPlugin\Assetsign\Security\CsvCell;
 
@@ -65,12 +66,7 @@ if (isset($_POST['launch_resign'])) {
       Session::addMessageAfterRedirect(__('La campagne n\'a pas pu être créée.', 'assetsign'), false, ERROR);
       Html::back();
    }
-   Session::addMessageAfterRedirect(sprintf(
-      $campaign->isTerms()
-         ? __('Campagne lancée : %d personne(s) invitée(s) à signer les nouvelles conditions particulières.', 'assetsign')
-         : __('Campagne lancée : %d personne(s) invitée(s) à signer la charte informatique.', 'assetsign'),
-      $campaign->getStats()['total']
-   ));
+   Session::addMessageAfterRedirect(htmlescape($campaign->launchMessage()));
    Html::redirect($selfUrl . '?id=' . $campaign->getID());
 }
 
@@ -102,12 +98,7 @@ if (isset($_POST['launch'])) {
       Session::addMessageAfterRedirect(__('La campagne n\'a pas pu être créée.', 'assetsign'), false, ERROR);
       Html::back();
    }
-   Session::addMessageAfterRedirect(sprintf(
-      $campaign->isCharter()
-         ? __('Campagne lancée : %d personne(s) invitée(s) à signer la charte informatique.', 'assetsign')
-         : __('Campagne lancée : %d personne(s) invitée(s) à attester leur matériel.', 'assetsign'),
-      $campaign->getStats()['total']
-   ));
+   Session::addMessageAfterRedirect(htmlescape($campaign->launchMessage()));
    Html::redirect($selfUrl . '?id=' . $campaign->getID());
 }
 
@@ -127,10 +118,42 @@ if ($id > 0 && (isset($_POST['remind']) || isset($_POST['close']))) {
       throw new \Glpi\Exception\Http\AccessDeniedHttpException();
    }
    if (isset($_POST['remind'])) {
-      Session::addMessageAfterRedirect(sprintf(__('%d relance(s) envoyée(s).', 'assetsign'), $campaign->remindPending()));
+      Session::addMessageAfterRedirect(htmlescape($campaign->remindMessage($campaign->remindPending())));
    } else {
       $campaign->close();
       Session::addMessageAfterRedirect(__('Campagne clôturée : les attestations ne peuvent plus être modifiées.', 'assetsign'));
+   }
+   Html::redirect($selfUrl . '?id=' . $id);
+}
+
+// Issue #633 : la page ouverte fait avancer les envois, par petits lots (appel AJAX de
+// js/campaign/progress.js) ; la réponse donne l'avancement. GLPI garde le jeton CSRF d'un appel AJAX.
+if ($id > 0 && isset($_POST['queue_step'])) {
+   if (!$campaign->can($id, UPDATE)) {
+      throw new \Glpi\Exception\Http\AccessDeniedHttpException();
+   }
+   header('Content-Type: application/json; charset=UTF-8');
+   // Session libérée : les autres onglets de la personne restent utilisables pendant le lot.
+   session_write_close();
+   CampaignQueue::run(CampaignQueue::SECONDS_STEP, $id);
+   echo json_encode(['progress' => CampaignQueue::progress($id)]);
+   return;
+}
+
+if ($id > 0 && (isset($_POST['rename']) || isset($_POST['queue_retry']))) {
+   if (!$campaign->can($id, UPDATE)) {
+      throw new \Glpi\Exception\Http\AccessDeniedHttpException();
+   }
+   if (isset($_POST['queue_retry'])) {
+      CampaignQueue::retry($id);
+   } else {
+      // Issue #626 : nom de la campagne, modifiable après le lancement.
+      try {
+         $campaign->rename(is_string($_POST['name'] ?? null) ? $_POST['name'] : '');
+         Session::addMessageAfterRedirect(htmlescape(__('Campagne renommée.', 'assetsign')));
+      } catch (\RuntimeException $e) {
+         Session::addMessageAfterRedirect(htmlescape($e->getMessage()), false, ERROR);
+      }
    }
    Html::redirect($selfUrl . '?id=' . $id);
 }
@@ -273,7 +296,11 @@ TemplateRenderer::getInstance()->display('@assetsign/campaign_form.html.twig', [
    'configuration'    => $id > 0 ? $campaign->getConfigurationSummary() : [],
    'manager_name'     => $id > 0 && (int) $campaign->fields['users_id_manager'] > 0 ? getUserName((int) $campaign->fields['users_id_manager']) : '',
    'manager_dropdown' => $managerDropdown,
-   'people'           => $id > 0 ? $people->viewData(isset($_GET['sync'])) : null,
+   'people'           => $id > 0 ? $people->viewData(isset($_GET['sync']), isset($_GET['sync_items'])) : null,
+   'progress'         => $id > 0 ? CampaignQueue::progress($id) : [],
+   'is_task_running'  => CampaignQueue::isTaskRunning(),
+   'can_update'       => $id > 0 && (bool) $campaign->can($id, UPDATE),
+   'name_max'         => Campaign::NAME_MAX,
    'history'          => $id > 0 ? $people->history() : [],
    'can_purge'        => $id > 0 && (bool) $campaign->can($id, PURGE),
    'deletion_impact'  => $id > 0 ? $campaign->getDeletionImpact() : null,

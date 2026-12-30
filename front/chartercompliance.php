@@ -72,10 +72,7 @@ if (isset($_POST['launch'])) {
       Html::redirect($selfUrl . '&prepare=1');
    }
    unset($_SESSION[$selectionKey]);
-   Session::addMessageAfterRedirect(htmlescape(sprintf(
-      __('Campagne lancée : %d personne(s) invitée(s) à signer la charte informatique.', 'assetsign'),
-      $campaign->getStats()['total']
-   )));
+   Session::addMessageAfterRedirect(htmlescape($campaign->launchMessage()));
    Html::redirect($CFG_GLPI['root_doc'] . '/plugins/assetsign/front/campaign.form.php?id=' . $campaign->getID());
 }
 

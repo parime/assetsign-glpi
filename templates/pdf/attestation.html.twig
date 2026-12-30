@@ -55,12 +55,15 @@
 
 <p>{{ __('Je soussigné(e) %s atteste détenir l\'ensemble du matériel listé ci-dessous, et seulement celui-ci.', 'assetsign')|format(user_name) }}</p>
 
+{# Issue #631 : valeurs d'achat montrées à la personne au moment de signer (option de l'entité). #}
+{% set show_value = items|filter(i => i.purchase_label|default(''))|length > 0 %}
 <table class="info-table">
-    <tr><th>{{ __('Type', 'assetsign') }}</th><th>{{ __('Matériel', 'assetsign') }}</th><th>{{ __('N° de série', 'assetsign') }}</th><th>{{ __('N° d\'inventaire', 'assetsign') }}</th></tr>
+    <tr><th>{{ __('Type', 'assetsign') }}</th><th>{{ __('Matériel', 'assetsign') }}</th><th>{{ __('N° de série', 'assetsign') }}</th><th>{{ __('N° d\'inventaire', 'assetsign') }}</th>{% if show_value %}<th>{{ __('Valeur d\'achat', 'assetsign') }}</th>{% endif %}</tr>
     {% for item in items %}
-    <tr><td>{{ item.type_label }}</td><td>{{ item.name }}</td><td>{{ item.serial }}</td><td>{{ item.otherserial }}</td></tr>
+    <tr><td>{{ item.type_label }}</td><td>{{ item.name }}</td><td>{{ item.serial }}</td><td>{{ item.otherserial }}</td>{% if show_value %}<td>{{ item.purchase_label|default('') }}</td>{% endif %}</tr>
     {% endfor %}
 </table>
+{% if show_value %}<p class="meta">{{ __('Valeur d\'achat affichée à la personne au moment de signer, pour information.', 'assetsign') }}</p>{% endif %}
 {% endif %}
 
 <h2>{{ __('Signature', 'assetsign') }}</h2>

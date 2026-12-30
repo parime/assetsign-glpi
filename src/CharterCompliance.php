@@ -95,6 +95,7 @@ final class CharterCompliance
       }
       if ($this->people !== []) {
          $this->readCampaigns();
+         $this->readQueue();
          $this->readSheets();
          uasort($this->people, static fn (array $a, array $b): int => [$a['sort'], $a['id']] <=> [$b['sort'], $b['id']]);
       }
@@ -158,6 +159,48 @@ final class CharterCompliance
                self::IGNORED => $row['date_ignored'],
                default       => $row['date_answered'],
             },
+            'revision'       => (string) $row['charter_revision'],
+            'source'         => 'campaign',
+            'source_id'      => (int) $row['campaigns_id'],
+            'source_label'   => (string) $row['campaign_name'],
+            'source_visible' => (bool) Session::haveAccessToEntity($entitiesId, (bool) $row['is_recursive']),
+         ]);
+      }
+   }
+
+   /**
+    * Issue #633 : invitation d'une campagne en cours de lancement, pas encore partie. Sans cela, la même
+    * personne pourrait recevoir deux demandes.
+    */
+   private function readQueue(): void {
+      global $DB;
+
+      $campaigns = Campaign::getTable();
+      $queue = CampaignQueue::getTable();
+      foreach ($DB->request([
+         'SELECT'     => [
+            "$queue.users_id", "$queue.date_creation", "$campaigns.id AS campaigns_id", "$campaigns.name AS campaign_name",
+            "$campaigns.entities_id", "$campaigns.is_recursive", "$campaigns.charter_revision", "$campaigns.charter_hash",
+         ],
+         'FROM'       => $queue,
+         'INNER JOIN' => [
+            $campaigns => ['FKEY' => [$queue => 'plugin_assetsign_campaigns_id', $campaigns => 'id']],
+         ],
+         'WHERE'      => [
+            "$queue.kind"                             => CampaignQueue::KIND_INVITE,
+            "$queue.date_done"                        => null,
+            "$campaigns.type"                         => CampaignLogic::TEXT_TYPES,
+            "$campaigns.status"                       => CampaignLogic::CAMPAIGN_OPEN,
+            "$campaigns.plugin_assetsign_charters_id" => $this->charter->getID(),
+         ],
+      ]) as $row) {
+         $entitiesId = (int) $row['entities_id'];
+         if (CampaignLogic::versionKey((string) $row['charter_revision'], (string) $row['charter_hash']) !== $this->currentKey($entitiesId)) {
+            continue;
+         }
+         $this->keepStrongest((int) $row['users_id'], [
+            'status'         => self::PENDING,
+            'date'           => (string) $row['date_creation'],
             'revision'       => (string) $row['charter_revision'],
             'source'         => 'campaign',
             'source_id'      => (int) $row['campaigns_id'],

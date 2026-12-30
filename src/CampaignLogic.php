@@ -127,6 +127,65 @@ final class CampaignLogic
        return $plan;
    }
 
+   /** Ce que la personne lit et atteste pour chaque matériel : tout le reste peut changer sans elle. */
+   private const ATTESTED_FIELDS = ['name', 'serial', 'otherserial'];
+
+   /**
+    * Issue #628 : ce qui sépare la liste figée d'une attestation du matériel actuel de la personne. Le
+    * libellé du type ne compte pas (il dépend de la langue).
+    *
+    * @param list<array<string, mixed>> $listed
+    * @param list<array<string, mixed>> $current
+    * @return array{added: list<array<string, mixed>>, removed: list<array<string, mixed>>, changed: list<array<string, mixed>>}
+    */
+   public static function equipmentDiff(array $listed, array $current): array {
+       $listed = self::itemsByKey($listed);
+       $current = self::itemsByKey($current);
+       $common = array_intersect_key($current, $listed);
+       return [
+           'added'   => array_values(array_diff_key($current, $listed)),
+           'removed' => array_values(array_diff_key($listed, $current)),
+           'changed' => array_values(array_filter(
+               $common,
+               static fn (array $item, string $key): bool => self::attested($item) !== self::attested($listed[$key]),
+               ARRAY_FILTER_USE_BOTH
+           )),
+       ];
+   }
+
+   /**
+    * @param list<array<string, mixed>> $items
+    * @return array<string, array<string, mixed>>
+    */
+   private static function itemsByKey(array $items): array {
+       $byKey = [];
+      foreach ($items as $item) {
+          $byKey[($item['itemtype'] ?? '') . ':' . ($item['items_id'] ?? 0)] = $item;
+      }
+       return $byKey;
+   }
+
+   /** @return list<string> */
+   private static function attested(array $item): array {
+       return array_map(static fn (string $field): string => (string) ($item[$field] ?? ''), self::ATTESTED_FIELDS);
+   }
+
+   /**
+    * Empreinte de la liste montrée à la personne, valeurs d'achat affichées comprises : elle ne signe que
+    * ce qu'elle a sous les yeux.
+    *
+    * @param list<array<string, mixed>> $items
+    */
+   public static function itemsFingerprint(array $items): string {
+       return hash('sha256', (string) json_encode(array_map(
+           static fn (array $item): array => [
+               (string) ($item['itemtype'] ?? ''), (int) ($item['items_id'] ?? 0), ...self::attested($item),
+               number_format((float) ($item['purchase_value'] ?? 0), 4, '.', ''),
+           ],
+           $items
+       )));
+   }
+
    /**
     * Types d'écart cochés, filtrés par liste blanche (jamais une valeur libre venue du formulaire).
     *

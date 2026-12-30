@@ -89,8 +89,26 @@
         <h3 class="card-title mb-0"><i class="ti ti-clipboard-check me-2"></i>{{ campaign.name }}</h3>
         <span class="badge {{ is_open ? 'bg-primary-subtle text-primary-emphasis' : 'bg-secondary-subtle text-secondary-emphasis' }}">{{ is_open ? __('Ouverte', 'assetsign') : __('Clôturée', 'assetsign') }}</span>
         {% if is_open and is_past_deadline %}<span class="badge bg-danger-subtle text-danger-emphasis">{{ __('Date limite dépassée', 'assetsign') }}</span>{% endif %}
+        {# Issue #626 #}
+        {% if can_update|default(false) %}
+          <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-toggle="collapse" data-bs-target="#assetsign-campaign-rename" aria-expanded="false" aria-controls="assetsign-campaign-rename"><i class="ti ti-pencil me-1"></i>{{ __('Renommer', 'assetsign') }}</button>
+        {% endif %}
         <a href="{{ list_url }}" class="ms-auto small">{{ __('Toutes les campagnes', 'assetsign') }}</a>
       </div>
+      {% if can_update|default(false) %}
+        <div class="collapse" id="assetsign-campaign-rename">
+          <form method="post" action="{{ action }}" class="card-body border-bottom">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+            <input type="hidden" name="id" value="{{ campaign.id }}">
+            <label class="form-label" for="assetsign-campaign-name">{{ __('Nom de la campagne', 'assetsign') }}</label>
+            <div class="d-flex flex-wrap gap-2">
+              <input type="text" class="form-control" style="max-width: 40rem;" name="name" id="assetsign-campaign-name" value="{{ campaign.name }}" maxlength="{{ name_max }}" required>
+              <button type="submit" name="rename" value="1" class="btn btn-primary"><i class="ti ti-device-floppy me-1"></i>{{ __('Enregistrer le nom', 'assetsign') }}</button>
+            </div>
+            <div class="form-text">{{ __('Les personnes voient le nouveau nom dans leurs demandes en attente. Les PDF déjà signés gardent l\'ancien.', 'assetsign') }}</div>
+          </form>
+        </div>
+      {% endif %}
       <div class="card-body">
         {{ include('@assetsign/_campaign_stats.html.twig', {stats: stats, is_charter: is_charter}, with_context = false) }}
         <div class="text-muted small mt-2">{{ __('Date limite', 'assetsign') }} : {{ campaign.date_deadline ? campaign.date_deadline|formatted_date : '-' }}</div>
@@ -110,12 +128,14 @@
           <form method="post" action="{{ action }}" class="d-flex gap-2 ms-auto">
             <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
             <input type="hidden" name="id" value="{{ campaign.id }}">
-            <button type="submit" name="remind" value="1" class="btn btn-outline-secondary btn-sm"{{ stats.pending == 0 ? ' disabled' : '' }}><i class="ti ti-bell-ringing me-1"></i>{{ __('Relancer les non-répondants', 'assetsign') }}</button>
+            <button type="submit" name="remind" value="1" class="btn btn-outline-secondary btn-sm"{{ stats.pending == 0 or progress|default([])|filter(p => p.kind == 1 and p.remaining > 0)|length > 0 ? ' disabled' : '' }}><i class="ti ti-bell-ringing me-1"></i>{{ __('Relancer les non-répondants', 'assetsign') }}</button>
             <button type="submit" name="close" value="1" class="btn btn-outline-danger btn-sm" onclick="return confirm({{ __('Clôturer la campagne ? Les personnes sans réponse ne pourront plus attester.', 'assetsign')|json_encode }});"><i class="ti ti-lock me-1"></i>{{ __('Clôturer', 'assetsign') }}</button>
           </form>
         {% endif %}
       </div>
     </div>
+
+    {{ include('@assetsign/_campaign_progress.html.twig', {progress: progress|default([]), campaign_id: campaign.id, action: action, csrf_token: csrf_token, can_update: can_update|default(false), is_task_running: is_task_running|default(false)}, with_context = false) }}
 
     {# Issue #573 : configuration de la campagne, en lecture seule ; seul le responsable se change. #}
     <div class="card mb-3" id="assetsign-campaign-configuration">
@@ -193,10 +213,10 @@
 
     {{ include('@assetsign/_campaign_ignored.html.twig', {lines: lines, people: people|default(null), campaign_id: campaign.id, id_field: 'id', action: action, csrf_token: csrf_token}, with_context = false) }}
 
-    {# Issue #587 : historique GLPI des changements de la liste. #}
+    {# Issue #587 : historique GLPI des changements de la liste, du matériel et du nom. #}
     {% if history|default([])|length > 0 %}
       <details class="card mt-3" id="assetsign-campaign-history">
-        <summary class="card-header"><i class="ti ti-history me-2"></i>{{ __('Historique de la liste', 'assetsign') }}</summary>
+        <summary class="card-header"><i class="ti ti-history me-2"></i>{{ __('Historique de la campagne', 'assetsign') }}</summary>
         <div class="table-responsive">
           <table class="table table-vcenter card-table">
             <thead><tr><th>{{ __('Date', 'assetsign') }}</th><th>{{ __('Par', 'assetsign') }}</th><th>{{ __('Modification', 'assetsign') }}</th></tr></thead>

@@ -57,6 +57,8 @@ if (isset($_GET['pdf'])) {
 }
 
 if ($isHolder && (isset($_POST['confirm']) || isset($_POST['report']))) {
+    // Issue #628 : empreinte de la liste que la personne avait sous les yeux.
+    $seen = is_string($_POST['items_seen'] ?? null) ? $_POST['items_seen'] : '';
    try {
       if (isset($_POST['confirm'])) {
          // Issue #517 : un article ou un document que la personne ne peut pas lire ne se signe pas.
@@ -69,7 +71,7 @@ if ($isHolder && (isset($_POST['confirm']) || isset($_POST['report']))) {
           $attestation->confirm((string) ($_POST['signature'] ?? ''), [
               'ip'         => $_SERVER['REMOTE_ADDR'] ?? '',
               'user_agent' => $_SERVER['HTTP_USER_AGENT'] ?? '',
-          ]);
+          ], $seen);
           Session::addMessageAfterRedirect(match (true) {
               $attestation->getCampaign()?->isTerms() ?? false => __('Conditions particulières signées. Merci !', 'assetsign'),
               $attestation->isCharter()                       => __('Charte informatique signée. Merci !', 'assetsign'),
@@ -78,7 +80,8 @@ if ($isHolder && (isset($_POST['confirm']) || isset($_POST['report']))) {
       } else {
           $attestation->reportDiscrepancy(
               CampaignLogic::sanitizeGaps($_POST['gaps'] ?? []),
-              (string) ($_POST['comment'] ?? '')
+              (string) ($_POST['comment'] ?? ''),
+              $seen
           );
           Session::addMessageAfterRedirect(__('Écart signalé : un ticket a été ouvert, le gestionnaire du parc va vous recontacter.', 'assetsign'));
       }
@@ -104,6 +107,7 @@ if ($isHelpdesk) {
 }
 
 $campaign = $attestation->getCampaign();
+$items = $attestation->getItemsToSign();
 // Issue #517 : contenu montré selon la source de la charte et les droits du lecteur dans GLPI.
 $charterDisplay = $isCharter ? Charter::displayForCampaign($campaign) : ['safe_html' => '', 'read_url' => '', 'can_view' => true];
 $charterItem = $isCharter ? $campaign?->getCharter() : null;
@@ -121,7 +125,10 @@ TemplateRenderer::getInstance()->display('@assetsign/attestation_form.html.twig'
     'user_name'     => getUserName((int) $attestation->fields['users_id']),
     'campaign_name' => $campaign !== null ? (string) $campaign->fields['name'] : '',
     'deadline'      => $campaign !== null ? $campaign->fields['date_deadline'] : null,
-    'items'         => $attestation->getItems(),
+    'items'         => $items,
+    'items_seen'    => CampaignLogic::itemsFingerprint($items),
+    // Issue #631 : la personne elle-même, ou un gestionnaire qui voit l'onglet Gestion du matériel.
+    'show_value'    => ($isHolder || Session::haveRight('infocom', READ)) && array_filter(array_column($items, 'purchase_label')) !== [],
     // Issue #587 : la personne ignorée ne voit ni le motif ni l'auteur, seulement qu'on n'attend rien d'elle.
     'is_ignored'    => (int) $attestation->fields['status'] === CampaignLogic::ATTESTATION_IGNORED,
     'status_label'  => $isHolder && (int) $attestation->fields['status'] === CampaignLogic::ATTESTATION_IGNORED

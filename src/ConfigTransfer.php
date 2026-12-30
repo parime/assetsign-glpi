@@ -218,6 +218,8 @@ final class ConfigTransfer
       'enable_in_person_signature'           => ['bool'],
       'allow_typed_signature'                => ['bool'],
       'enable_team_space'                    => ['bool'],
+      // Issue #631 : valeur d'achat montrée à la personne.
+      'show_purchase_value'                  => ['bool'],
       'departure_on_deactivation'            => ['bool'],
       'departure_on_end_date'                => ['bool'],
       'departure_end_date_days'              => ['int', 0, 90],

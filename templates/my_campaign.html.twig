@@ -40,6 +40,8 @@
     {% endif %}
   </div>
 
+  {{ include('@assetsign/_campaign_progress.html.twig', {progress: progress|default([]), campaign_id: campaign.id, action: action, csrf_token: csrf_token, can_update: false, is_task_running: true}, with_context = false) }}
+
   {{ include('@assetsign/_campaign_people.html.twig', {people: people|default(null), campaign_id: campaign.id, id_field: 'campaign', action: action, csrf_token: csrf_token}, with_context = false) }}
 
   {% set can_change_people = people.can_manage|default(false) %}

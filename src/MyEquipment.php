@@ -91,6 +91,20 @@ final class MyEquipment
    }
 
    /**
+    * Issue #631 : son propre matériel, avec la valeur d'achat si l'entité de la personne l'a choisi.
+    *
+    * @return list<array<string, mixed>>
+    */
+   public static function forSelfService(int $usersId): array {
+      $rows = self::forUser($usersId);
+      $user = new User();
+
+      return $rows !== [] && $user->getFromDB($usersId) && PurchaseValue::isShownFor((int) $user->fields['entities_id'])
+         ? PurchaseValue::add($rows)
+         : $rows;
+   }
+
+   /**
     * Feuilles signées par l'utilisateur pour ce matériel : feuille du matériel lui-même, ou feuille
     * d'un autre matériel avec lequel il a été remis (écran remis avec l'ordinateur, #166).
     *

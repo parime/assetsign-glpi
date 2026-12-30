@@ -295,6 +295,8 @@ class Config extends Compat\Base\ConfigBase
         'sheet_retention_mode'                => 0,
         'sheet_retention_years'               => 5,
         'sheet_retention_delete_pdf'          => 0,
+        // Issue #631 : valeur d'achat du materiel montree a la personne qui le detient.
+        'show_purchase_value'                 => 0,
     ];
 
    public static function getTypeName($nb = 0): string {
@@ -1277,6 +1279,9 @@ class Config extends Compat\Base\ConfigBase
        if (array_key_exists('sheet_retention_years', $input)) {
           $data['sheet_retention_years'] = Retention::clampYears((int) $input['sheet_retention_years']);
        }
+       if (array_key_exists('show_purchase_value', $input)) {
+          $data['show_purchase_value'] = (int) !empty($input['show_purchase_value']);
+       }
        if (array_key_exists('sheet_retention_delete_pdf', $input)) {
           $data['sheet_retention_delete_pdf'] = (int) $input['sheet_retention_delete_pdf'] === 1 ? 1 : 0;
        }
@@ -1671,6 +1676,7 @@ class Config extends Compat\Base\ConfigBase
                 `report_form_theft` int unsigned NOT NULL DEFAULT 0,
                 `retired_states` text,
                 `currency_before` tinyint NOT NULL DEFAULT 0,
+                `show_purchase_value` tinyint NOT NULL DEFAULT 0,
                 `sheet_retention_mode` tinyint NOT NULL DEFAULT 0,
                 `sheet_retention_years` int unsigned NOT NULL DEFAULT 5,
                 `sheet_retention_delete_pdf` tinyint NOT NULL DEFAULT 0,
@@ -2138,6 +2144,11 @@ class Config extends Compat\Base\ConfigBase
          if (!$DB->fieldExists($table, 'retired_states')) {
              $migration->addField($table, 'retired_states', 'text', []);
              $migration->addField($table, 'currency_before', 'bool', ['value' => 0]);
+             $migration->migrationOneTable($table);
+         }
+         // Issue #631 : valeur d'achat montree a la personne, desactivee (rien ne change).
+         if (!$DB->fieldExists($table, 'show_purchase_value')) {
+             $migration->addField($table, 'show_purchase_value', 'bool', ['value' => 0, 'after' => 'currency_before']);
              $migration->migrationOneTable($table);
          }
          // Issue #510 : duree de conservation des fiches terminees, desactivee (rien ne change).

@@ -545,6 +545,8 @@ function plugin_assetsign_install(): bool {
     // campagnes existantes à la charte historique).
     Charter::install($migration);
     Attestation::install($migration);
+    // Issue #633 : invitations et relances groupees en attente d'envoi.
+    \GlpiPlugin\Assetsign\CampaignQueue::install($migration);
     AssetsignAccessory::install($migration);
     // Issue #558 : conditions particulières figées sur les fiches (clé étrangère vers les fiches).
     \GlpiPlugin\Assetsign\SpecificTerms::install($migration);
@@ -737,6 +739,16 @@ function plugin_assetsign_register_crontasks(): void {
         DAY_TIMESTAMP,
         [
             'comment' => 'Relance les attestations de detention en attente jusqu\'a la date limite de leur campagne',
+            'mode'    => CronTask::MODE_EXTERNAL,
+        ]
+    );
+    // Issue #633 : suite des invitations et des relances groupees des campagnes, par lots.
+    CronTask::register(
+        Campaign::class,
+        'assetsignCampaignQueue',
+        MINUTE_TIMESTAMP,
+        [
+            'comment' => 'Envoie par lots les invitations et les relances groupees des campagnes',
             'mode'    => CronTask::MODE_EXTERNAL,
         ]
     );

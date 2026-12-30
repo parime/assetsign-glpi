@@ -32,6 +32,7 @@ use GlpiPlugin\Assetsign\Attestation;
 use GlpiPlugin\Assetsign\Campaign;
 use GlpiPlugin\Assetsign\CampaignLogic;
 use GlpiPlugin\Assetsign\CampaignPeople;
+use GlpiPlugin\Assetsign\CampaignQueue;
 use GlpiPlugin\Assetsign\Charter;
 use GlpiPlugin\Assetsign\HelpdeskMenu;
 use GlpiPlugin\Assetsign\MenuSection;
@@ -206,7 +207,8 @@ if ($managedCampaign !== null) {
         'stats'            => $managedCampaign->getStats(),
         'lines'            => $managedCampaign->getReportLines(),
         'status_labels'    => Attestation::getStatusLabels(),
-        'people'           => (new CampaignPeople($managedCampaign))->viewData(isset($_GET['sync'])),
+        'people'           => (new CampaignPeople($managedCampaign))->viewData(isset($_GET['sync']), isset($_GET['sync_items'])),
+        'progress'         => CampaignQueue::progress($managedCampaign->getID()),
         'back_url'         => $selfUrl . '#assetsign-my-campaigns',
         'action'           => $selfUrl,
         'csrf_token'       => Session::getNewCSRFToken(),
@@ -310,7 +312,7 @@ TemplateRenderer::getInstance()->display('@assetsign/my_signatures.html.twig', [
     'team_count' => count(TeamSpace::members($usersId)),
     'team_url'   => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/myteam.php',
     // Issue #194
-    'equipment'     => MyEquipment::forUser($usersId),
+    'equipment'     => MyEquipment::forSelfService($usersId),
     'problem_types' => MyEquipment::getProblemTypes(),
     'can_report'    => match ($reportMode) {
         ReportRouting::MODE_DISABLED => false,
