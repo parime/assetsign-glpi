@@ -19,6 +19,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   s'ajoute à l'onglet AssetSign des profils : à la mise à niveau, seuls les profils qui pouvaient
   modifier la configuration du plugin le reçoivent.
 
+### Changed
+
+- **Conditions générales figées à l'envoi** (#589). Le texte du gabarit (conditions générales, charte
+  informatique, cases d'affichage, adresse de la charte, code et révision du formulaire) est copié sur
+  la fiche à l'envoi à la signature, ou à l'impression de la version papier d'un brouillon : la
+  personne signe le texte qui lui a été envoyé, même si le gabarit change entre-temps. Les brouillons
+  suivent le gabarit en vigueur ; les fiches envoyées avant la mise à jour et les fiches signées ne
+  changent pas.
+
 ## [2.46.0] - 2026-12-30
 
 ### Added
