@@ -167,11 +167,11 @@ final class LinkedItemsDisplayTest extends AssetsignTestCase
        $_SESSION['glpiactiveprofile']['followup'] = 0;
 
        $this->assertTrue(InterventionReport::canCreateFor($ticket));
-       $this->assertStringContainsString('ticket_handover.php', $this->handoverTab($ticket));
+       $this->assertStringContainsString('ti-package-export', $this->handoverTab($ticket));
 
        $_SESSION['glpiactiveprofile']['ticket'] = \Ticket::READMY;
        $this->assertFalse(InterventionReport::canCreateFor($ticket));
-       $this->assertStringNotContainsString('ticket_handover.php', $this->handoverTab($ticket));
+       $this->assertStringNotContainsString('ti-package-export', $this->handoverTab($ticket));
    }
 
    private function handoverTab(\Ticket $ticket): string {
