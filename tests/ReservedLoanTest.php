@@ -114,7 +114,8 @@ final class ReservedLoanTest extends AssetsignTestCase
    }
 
    public function testTheFeatureIsOffByDefault(): void {
-      $this->assertSame(0, (int) Config::DEFAULTS['enable_reserved_loans']);
+      global $DB;
+      $this->assertSame('0', (string) $DB->listFields(Config::getTable(), false)['enable_reserved_loans']['Default']);
       $this->settings(['enable_reserved_loans' => 0]);
       $reservation = $this->reservation();
 
