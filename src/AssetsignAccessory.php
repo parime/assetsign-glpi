@@ -63,7 +63,7 @@ class AssetsignAccessory extends Compat\Base\AssetsignAccessoryBase
      * Issue #431 : statuts d'une restitution qui retiennent ses accessoires rendus (envoyee, en
      * attente ou signee). Un brouillon, une fiche annulee ou expiree n'a rien repris.
      */
-   private const COUNTED_RETURN_STATUSES = [
+   public const COUNTED_RETURN_STATUSES = [
        Assetsign::STATUS_PENDING,
        ...Assetsign::STATUSES_AWAITING_SIGNATURE,
        ...Assetsign::STATUSES_SIGNED,

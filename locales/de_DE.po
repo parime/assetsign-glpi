@@ -10513,3 +10513,215 @@ msgstr "Signierte Belege exportieren (ZIP)"
 
 msgid "Préparer une archive ZIP des fiches signées sélectionnées, avec l'index des preuves ? Les fiches non signées sont ignorées."
 msgstr "Ein ZIP-Archiv der ausgewählten signierten Belege mit Nachweisindex erstellen? Nicht signierte Belege werden ignoriert."
+
+msgid "Matériels en stock"
+msgstr "Geräte auf Lager"
+
+msgid "Matériels attribués"
+msgstr "Zugewiesene Geräte"
+
+msgid "Matériels en prêt"
+msgstr "Verliehene Geräte"
+
+msgid "Matériels en prêt, retour en retard"
+msgstr "Verliehene Geräte, Rückgabe überfällig"
+
+msgid "Types de matériel en stock bas"
+msgstr "Gerätetypen mit niedrigem Bestand"
+
+msgid "Combien de matériels sont en stock, attribués, en prêt ou en réparation, par type et par lieu ou entité, et ceux qui vont manquer."
+msgstr "Wie viele Geräte auf Lager, zugewiesen, verliehen oder in Reparatur sind, nach Typ und nach Standort oder Entität, und welche bald ausgehen."
+
+msgid "Cliquez sur un nombre pour voir les matériels concernés. Réglez les seuils de stock bas et les personnes à prévenir dans la configuration du plugin, onglet Compléments. Un ticket de réapprovisionnement peut être préparé depuis cette page : il n'est créé que si vous l'enregistrez."
+msgstr "Klicken Sie auf eine Zahl, um die betreffenden Geräte zu sehen. Legen Sie die Schwellen für niedrigen Bestand und die zu benachrichtigenden Personen in der Plugin-Konfiguration, Reiter Ergänzungen, fest. Auf dieser Seite kann ein Nachbestellungsticket vorbereitet werden: Es wird erst angelegt, wenn Sie es speichern."
+
+msgid "Stock bas de matériel"
+msgstr "Niedriger Gerätebestand"
+
+msgid "Destinataires de l'alerte de stock bas (réglages d'AssetSign)"
+msgstr "Empfänger der Warnung bei niedrigem Bestand (AssetSign-Einstellungen)"
+
+msgid "Nombre de types en stock bas"
+msgstr "Anzahl der Typen mit niedrigem Bestand"
+
+msgid "Lien vers les quantités du parc"
+msgstr "Link zu den Gerätemengen"
+
+msgid "Quantité en stock"
+msgstr "Menge auf Lager"
+
+msgid "Seuil d'alerte"
+msgstr "Warnschwelle"
+
+msgid "Quantités et stock"
+msgstr "Mengen und Bestand"
+
+msgid "En stock"
+msgstr "Auf Lager"
+
+msgid "Attribué"
+msgstr "Zugewiesen"
+
+msgid "En prêt"
+msgstr "Verliehen"
+
+msgid "Prêt en retard"
+msgstr "Überfällige Leihe"
+
+msgid "En réparation"
+msgstr "In Reparatur"
+
+msgid "Sans type"
+msgstr "Ohne Typ"
+
+msgid "Sans modèle"
+msgstr "Ohne Modell"
+
+msgid "Sans lieu"
+msgstr "Ohne Standort"
+
+msgid "Total"
+msgstr "Gesamt"
+
+msgid "Non rendus"
+msgstr "Nicht zurückgegeben"
+
+msgid "Remis"
+msgstr "Ausgegeben"
+
+msgid "Rendus"
+msgstr "Zurückgegeben"
+
+msgid "Seuil de stock bas"
+msgid_plural "Seuils de stock bas"
+msgstr[0] "Schwelle für niedrigen Bestand"
+msgstr[1] "Schwellen für niedrigen Bestand"
+
+msgid "Alerte de stock bas : une personne ou un groupe sans accès à cette entité n'a pas été ajouté aux destinataires."
+msgstr "Warnung bei niedrigem Bestand: Eine Person oder Gruppe ohne Zugriff auf diese Entität wurde nicht zu den Empfängern hinzugefügt."
+
+#, php-format
+msgid "%s : tous les types"
+msgstr "%s: alle Typen"
+
+msgid "Prévient quand le stock d'un type de matériel atteint son seuil bas (une seule fois par baisse)"
+msgstr "Benachrichtigt, wenn der Bestand eines Gerätetyps seine untere Schwelle erreicht (nur einmal pro Rückgang)"
+
+#, php-format
+msgid "Réapprovisionnement : %s"
+msgstr "Nachbestellung: %s"
+
+#, php-format
+msgid "Stock bas pour « %1$s » dans l'entité %2$s : il en reste %3$d, le seuil d'alerte est de %4$d."
+msgstr "Niedriger Bestand für „%1$s“ in der Entität %2$s: noch %3$d vorhanden, die Warnschwelle liegt bei %4$d."
+
+msgid "Quantité à commander :"
+msgstr "Zu bestellende Menge:"
+
+msgid "Ajouter un seuil"
+msgstr "Schwelle hinzufügen"
+
+msgid "Choisir un type de matériel"
+msgstr "Gerätetyp auswählen"
+
+msgid "Groupes à prévenir"
+msgstr "Zu benachrichtigende Gruppen"
+
+msgid "Le matériel dans l'un de ces statuts est compté à part dans la page « Quantités et stock ». Les statuts « en stock » se choisissent plus bas, sur cette page."
+msgstr "Geräte mit einem dieser Status werden auf der Seite „Mengen und Bestand“ gesondert gezählt. Die Status „auf Lager“ werden weiter unten auf dieser Seite gewählt."
+
+msgid "Le stock compté est celui de cette entité et de toutes ses sous-entités. Ces seuils ne valent que pour l'entité réglée ici. Videz la quantité ou retirez la ligne pour supprimer un seuil."
+msgstr "Gezählt wird der Bestand dieser Entität und aller ihrer Unterentitäten. Diese Schwellen gelten nur für die hier eingestellte Entität. Leeren Sie die Menge oder entfernen Sie die Zeile, um eine Schwelle zu löschen."
+
+msgid "Personnes à prévenir"
+msgstr "Zu benachrichtigende Personen"
+
+msgid "Quantités et stock bas"
+msgstr "Mengen und niedriger Bestand"
+
+msgid "Retirer ce seuil"
+msgstr "Diese Schwelle entfernen"
+
+msgid "Seuils de stock bas"
+msgstr "Schwellen für niedrigen Bestand"
+
+msgid "Statuts considérés comme « en réparation »"
+msgstr "Als „in Reparatur“ geltende Status"
+
+msgid "Un e-mail part une seule fois quand un type atteint son seuil, puis de nouveau seulement si son stock est remonté entre-temps. La personne doit avoir une adresse e-mail et un accès à cette entité. Le texte se modifie dans Configuration > Notifications."
+msgstr "Eine E-Mail wird nur einmal gesendet, wenn ein Typ seine Schwelle erreicht, und danach erst wieder, wenn der Bestand zwischenzeitlich gestiegen ist. Die Person muss eine E-Mail-Adresse und Zugriff auf diese Entität haben. Der Text lässt sich unter Einrichtung > Benachrichtigungen ändern."
+
+msgid "ou moins"
+msgstr "oder weniger verbleiben"
+
+msgid "prévenir quand il en reste"
+msgstr "benachrichtigen, wenn noch"
+
+msgid "Aucun matériel."
+msgstr "Keine Geräte."
+
+msgid "Retour aux quantités"
+msgstr "Zurück zu den Mengen"
+
+msgid "Retour de prêt prévu"
+msgstr "Voraussichtliche Rückgabe"
+
+msgid "Accessoires remis et non rendus"
+msgstr "Ausgegebenes, nicht zurückgegebenes Zubehör"
+
+msgid "Afficher"
+msgstr "Anzeigen"
+
+msgid "Aucun accessoire remis sur les fiches de vos entités actives."
+msgstr "Kein Zubehör auf den Formularen Ihrer aktiven Entitäten ausgegeben."
+
+msgid "Aucun matériel à compter dans vos entités actives."
+msgstr "Keine zu zählenden Geräte in Ihren aktiven Entitäten."
+
+msgid "Chaque matériel est compté dans une seule colonne, sauf « Prêt en retard », déjà compris dans « En prêt ». « Autre » : matériel sans utilisateur dont le statut n'est ni « en stock » ni « en réparation ». La corbeille, les gabarits et les matériels retirés du parc ne sont pas comptés."
+msgstr "Jedes Gerät wird in genau einer Spalte gezählt, außer „Überfällige Leihe“, die bereits in „Verliehen“ enthalten ist. „Sonstiges“: Gerät ohne Benutzer, dessen Status weder „auf Lager“ noch „in Reparatur“ ist. Papierkorb, Vorlagen und ausgemusterte Geräte werden nicht gezählt."
+
+msgid "D'après les fiches d'attribution et de restitution. Ces accessoires n'ont pas de fiche dans GLPI : leur stock n'est pas connu."
+msgstr "Laut Übergabe- und Rückgabeformularen. Dieses Zubehör hat keinen Eintrag in GLPI: Sein Bestand ist nicht bekannt."
+
+msgid "Détailler par modèle"
+msgstr "Nach Modell aufschlüsseln"
+
+msgid "Entité et ses sous-entités"
+msgstr "Entität und ihre Unterentitäten"
+
+msgid "Ouvre un nouveau ticket prérempli, à relire avant de l'enregistrer"
+msgstr "Öffnet ein neues vorausgefülltes Ticket, das vor dem Speichern zu prüfen ist"
+
+msgid "Par entité"
+msgstr "Nach Entität"
+
+msgid "Par lieu"
+msgstr "Nach Standort"
+
+msgid "Préparer un ticket"
+msgstr "Ticket vorbereiten"
+
+msgid "Quantités par type de matériel"
+msgstr "Mengen nach Gerätetyp"
+
+msgid "Regrouper"
+msgstr "Gruppieren"
+
+msgid "Seuls les types de matériel gérés par AssetSign, et que vous avez le droit de voir, sont comptés."
+msgstr "Gezählt werden nur die von AssetSign verwalteten Gerätetypen, die Sie sehen dürfen."
+
+msgid "Statuts, seuils de stock bas et personnes à prévenir : Configuration"
+msgstr "Status, Schwellen für niedrigen Bestand und zu benachrichtigende Personen: Konfiguration"
+
+msgid "Stock bas"
+msgstr "Niedriger Bestand"
+
+msgid "Total de toutes les lignes"
+msgstr "Summe aller Zeilen"
+
+msgid "Tout le matériel"
+msgstr "Alle Geräte"
+
+msgid "Voir ces matériels"
+msgstr "Diese Geräte anzeigen"

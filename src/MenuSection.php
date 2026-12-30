@@ -24,7 +24,7 @@ use Glpi\Application\View\TemplateRenderer;
  *
  * Quatre rubriques, chacune avec ses pages : Attributions (attributions, mouvements, départs,
  * campagnes d'attestation), Attestations d'effacement, Fiches de maintenance (droit propre,
- * Profile::RIGHT_MAINTENANCE) et Pilotage du parc (tableau de bord RSE, renouvellement, contrôle
+ * Profile::RIGHT_MAINTENANCE) et Pilotage du parc (tableau de bord RSE, quantités, renouvellement, contrôle
  * d'intégrité, inventaire physique, échéances). Chaque
  * page déclare elle-même son entrée et son droit (getMenuContent()) : une page, et une rubrique
  * sans page visible, n'apparaissent pas pour qui n'a pas le droit.
@@ -57,7 +57,8 @@ final class MenuSection
                'label' => __('Pilotage du parc', 'assetsign'),
                'icon'  => 'ti ti-chart-pie',
                // Issue #374 : calendrier des échéances, lu avec le pilotage du parc.
-               'pages' => [CsrDashboard::class, Renewal::class, IntegrityCheck::class, PhysicalInventory::class, Deadline::class],
+               // Issue #554 : quantités et stock.
+               'pages' => [CsrDashboard::class, StockOverview::class, Renewal::class, IntegrityCheck::class, PhysicalInventory::class, Deadline::class],
            ],
        ];
    }
@@ -120,6 +121,11 @@ final class MenuSection
                'page'     => 'csr',
                'purpose'  => __('Les indicateurs environnementaux du parc des entités actives : empreinte de fabrication, réemploi, âge et filières de fin de vie.', 'assetsign'),
                'expected' => __('Rien à saisir ici : les chiffres viennent des données renseignées sur les matériels. Complétez-les pour améliorer le taux de couverture.', 'assetsign'),
+           ],
+           StockOverview::class => [
+               'page'     => 'stock',
+               'purpose'  => __('Combien de matériels sont en stock, attribués, en prêt ou en réparation, par type et par lieu ou entité, et ceux qui vont manquer.', 'assetsign'),
+               'expected' => __('Cliquez sur un nombre pour voir les matériels concernés. Réglez les seuils de stock bas et les personnes à prévenir dans la configuration du plugin, onglet Compléments. Un ticket de réapprovisionnement peut être préparé depuis cette page : il n\'est créé que si vous l\'enregistrez.', 'assetsign'),
            ],
            Renewal::class => [
                'page'     => 'renewal',

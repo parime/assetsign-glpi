@@ -1,0 +1,181 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #554 : quantités du parc (GlpiPlugin\Assetsign\StockOverview). #}
+{% macro number(row, category, value, self_url, filters, class) %}
+  {%- if value > 0 -%}
+    <a class="{{ class }}" href="{{ self_url }}?{{ {
+      'list': category, 'itemtype': row.itemtype, 'types_id': row.types_id, 'models_id': row.models_id,
+      'group_id': row.group_id, 'by': filters.by, 'models': filters.models ? 1 : 0
+    }|url_encode }}" title="{{ __('Voir ces matériels', 'assetsign') }}">{{ value }}</a>
+  {%- else -%}
+    <span class="text-muted">0</span>
+  {%- endif -%}
+{% endmacro %}
+{% set badges = {
+  'stock': 'badge bg-success-subtle text-success-emphasis',
+  'assigned': 'badge bg-info-subtle text-info-emphasis',
+  'loan': 'badge bg-warning-subtle text-warning-emphasis',
+  'overdue': 'badge bg-danger-subtle text-danger-emphasis',
+  'repair': 'badge bg-secondary-subtle text-secondary-emphasis',
+  'other': 'badge bg-secondary-subtle text-secondary-emphasis'
+} %}
+<div class="container-xl my-3" id="assetsign-stock">
+  {% if low_stock is not empty %}
+    <div class="card mb-3" id="assetsign-stock-low">
+      <div class="card-header"><h3 class="card-title mb-0"><i class="ti ti-alert-triangle me-2"></i>{{ __('Stock bas', 'assetsign') }}</h3></div>
+      <div class="table-responsive">
+        <table class="table table-vcenter card-table">
+          <thead>
+            <tr>
+              <th>{{ __('Type de matériel', 'assetsign') }}</th>
+              <th>{{ __('Entité et ses sous-entités', 'assetsign') }}</th>
+              <th class="text-end">{{ __('Quantité en stock', 'assetsign') }}</th>
+              <th class="text-end">{{ __('Seuil d\'alerte', 'assetsign') }}</th>
+              {% if can_ticket %}<th class="w-1"></th>{% endif %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for low in low_stock %}
+              <tr>
+                <td>{{ low.label }}</td>
+                <td>{{ low.entity }}</td>
+                <td class="text-end"><span class="{{ low.stock == 0 ? badges.overdue : badges.loan }}">{{ low.stock }}</span></td>
+                <td class="text-end">{{ low.threshold }}</td>
+                {% if can_ticket %}
+                  <td class="text-nowrap">
+                    <form method="post" action="{{ restock_url }}">
+                      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                      <input type="hidden" name="stockthresholds_id" value="{{ low.id }}">
+                      <button type="submit" class="btn btn-sm btn-outline-primary" title="{{ __('Ouvre un nouveau ticket prérempli, à relire avant de l\'enregistrer', 'assetsign') }}"><i class="ti ti-ticket me-1"></i>{{ __('Préparer un ticket', 'assetsign') }}</button>
+                    </form>
+                  </td>
+                {% endif %}
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  {% endif %}
+
+  <div class="card mb-3">
+    <div class="card-header d-flex flex-wrap align-items-center gap-2">
+      <h3 class="card-title mb-0"><i class="ti ti-packages me-2"></i>{{ __('Quantités par type de matériel', 'assetsign') }}</h3>
+      <form method="get" action="{{ self_url }}" class="d-flex flex-wrap align-items-center gap-2 ms-auto">
+        <select name="itemtype" class="form-select form-select-sm w-auto" aria-label="{{ __('Matériel', 'assetsign') }}">
+          <option value="">{{ __('Tout le matériel', 'assetsign') }}</option>
+          {% for class, label in itemtypes %}
+            <option value="{{ class }}" {{ filters.itemtype == class ? 'selected' : '' }}>{{ label }}</option>
+          {% endfor %}
+        </select>
+        <select name="by" class="form-select form-select-sm w-auto" aria-label="{{ __('Regrouper', 'assetsign') }}">
+          <option value="location" {{ filters.by == 'location' ? 'selected' : '' }}>{{ __('Par lieu', 'assetsign') }}</option>
+          <option value="entity" {{ filters.by == 'entity' ? 'selected' : '' }}>{{ __('Par entité', 'assetsign') }}</option>
+        </select>
+        <label class="form-check form-check-inline mb-0">
+          <input type="checkbox" name="models" value="1" class="form-check-input" {{ filters.models ? 'checked' : '' }}>
+          <span class="form-check-label">{{ __('Détailler par modèle', 'assetsign') }}</span>
+        </label>
+        <button type="submit" class="btn btn-sm btn-primary">{{ __('Afficher', 'assetsign') }}</button>
+      </form>
+    </div>
+    {% if rows is empty %}
+      <div class="card-body"><div class="empty"><p class="empty-title">{{ __('Aucun matériel à compter dans vos entités actives.', 'assetsign') }}</p><p class="empty-subtitle text-muted">{{ __('Seuls les types de matériel gérés par AssetSign, et que vous avez le droit de voir, sont comptés.', 'assetsign') }}</p></div></div>
+    {% else %}
+      <div class="table-responsive">
+        <table class="table table-vcenter card-table">
+          <thead>
+            <tr>
+              <th>{{ __('Type de matériel', 'assetsign') }}</th>
+              {% if filters.models %}<th>{{ __('Modèle', 'assetsign') }}</th>{% endif %}
+              <th>{{ filters.by == 'entity' ? __('Entité', 'assetsign') : __('Lieu', 'assetsign') }}</th>
+              {% for label in categories %}<th class="text-end">{{ label }}</th>{% endfor %}
+              <th class="text-end">{{ __('Total', 'assetsign') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in rows %}
+              <tr>
+                <td><span class="text-muted small">{{ row.itemtype_label }}</span><br>{{ row.type_label }}</td>
+                {% if filters.models %}<td>{{ row.model_label }}</td>{% endif %}
+                <td>{{ row.group_label }}</td>
+                {% for category in categories|keys %}
+                  <td class="text-end">{{ _self.number(row, category, row[category], self_url, filters, badges[category]) }}</td>
+                {% endfor %}
+                <td class="text-end fw-bold">{{ row.total }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+          <tfoot>
+            <tr class="fw-bold">
+              <td colspan="{{ filters.models ? 3 : 2 }}">{{ __('Total de toutes les lignes', 'assetsign') }}</td>
+              {% for category in categories|keys %}<td class="text-end">{{ totals[category] }}</td>{% endfor %}
+              <td class="text-end">{{ totals.total }}</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    {% endif %}
+    <div class="card-footer d-flex flex-wrap align-items-center gap-2">
+      <a class="btn btn-outline-secondary" href="{{ self_url }}?{{ filter_query }}&amp;export=csv"><i class="ti ti-file-spreadsheet me-1"></i>{{ __('Exporter (CSV)', 'assetsign') }}</a>
+      {% if config_url %}<a class="ms-auto" href="{{ config_url }}">{{ __('Statuts, seuils de stock bas et personnes à prévenir : Configuration', 'assetsign') }}</a>{% endif %}
+      {% if count > limit %}
+        <div class="w-100">
+          {% include 'components/pager.html.twig' with {
+            'start': start, 'count': count, 'limit': limit, 'href': self_url,
+            'additional_params': filter_query, 'no_limit_display': true
+          } %}
+        </div>
+      {% endif %}
+    </div>
+    <div class="card-body text-muted small">
+      <i class="ti ti-info-circle me-1"></i>{{ __('Chaque matériel est compté dans une seule colonne, sauf « Prêt en retard », déjà compris dans « En prêt ». « Autre » : matériel sans utilisateur dont le statut n\'est ni « en stock » ni « en réparation ». La corbeille, les gabarits et les matériels retirés du parc ne sont pas comptés.', 'assetsign') }}
+    </div>
+  </div>
+
+  <div class="card" id="assetsign-stock-accessories">
+    <div class="card-header"><h3 class="card-title mb-0"><i class="ti ti-plug me-2"></i>{{ __('Accessoires remis et non rendus', 'assetsign') }}</h3></div>
+    {% if accessories is empty %}
+      <div class="card-body text-muted">{{ __('Aucun accessoire remis sur les fiches de vos entités actives.', 'assetsign') }}</div>
+    {% else %}
+      <div class="table-responsive">
+        <table class="table table-vcenter card-table">
+          <thead>
+            <tr>
+              <th>{{ __('Accessoire', 'assetsign') }}</th>
+              <th class="text-end">{{ __('Remis', 'assetsign') }}</th>
+              <th class="text-end">{{ __('Rendus', 'assetsign') }}</th>
+              <th class="text-end">{{ __('Non rendus', 'assetsign') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for accessory in accessories %}
+              <tr>
+                <td>{{ accessory.name }}</td>
+                <td class="text-end">{{ accessory.handed }}</td>
+                <td class="text-end">{{ accessory.returned }}</td>
+                <td class="text-end"><span class="{{ accessory.outstanding > 0 ? badges.loan : badges.stock }}">{{ accessory.outstanding }}</span></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div class="card-footer d-flex flex-wrap align-items-center gap-2">
+        <a class="btn btn-outline-secondary" href="{{ self_url }}?export=accessories"><i class="ti ti-file-spreadsheet me-1"></i>{{ __('Exporter (CSV)', 'assetsign') }}</a>
+        <span class="text-muted small">{{ __('D\'après les fiches d\'attribution et de restitution. Ces accessoires n\'ont pas de fiche dans GLPI : leur stock n\'est pas connu.', 'assetsign') }}</span>
+      </div>
+    {% endif %}
+  </div>
+</div>

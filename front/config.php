@@ -55,6 +55,10 @@ if (isset($_POST['update'])) {
    }
 
     Config::upsertForEntity($entities_id, $input);
+    // Issue #554 : seuils de stock bas de l'entité (marqueur : le bloc était dans le formulaire).
+   if (isset($_POST['stock_thresholds_sent'])) {
+       \GlpiPlugin\Assetsign\StockThreshold::saveForEntity($entities_id, $_POST);
+   }
     // Issue #347 : adresses internes pour les appels sortants. Reglage global (toutes les
     // entites), reserve au droit de modifier la configuration generale de GLPI.
    if (isset($_POST['http_allow_private_networks']) && Session::haveRight('config', UPDATE)) {

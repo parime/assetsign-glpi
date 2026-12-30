@@ -262,6 +262,23 @@ Au-delà de 50 documents ou 50 Mo, l'archive est préparée en arrière-plan (t�
 7 jours (réglable : Configuration du plugin, onglet Compléments). L'archive contient des données
 personnelles : conservez-la comme un document confidentiel.
 
+### Quantités et stock
+
+Parc > AssetSign > Pilotage du parc > **Quantités et stock**. Le tableau compte vos matériels par
+type et par lieu (ou par entité, et par modèle si vous le cochez) : en stock, attribués, en prêt,
+prêts en retard, en réparation, autres. Chaque matériel n'est compté que dans une colonne, sauf les
+prêts en retard, déjà compris dans les prêts. **Cliquez sur un nombre** pour voir les matériels
+concernés ; **Exporter (CSV)** enregistre le tableau. Plus bas, les accessoires du catalogue
+d'AssetSign : remis, rendus et non rendus.
+
+Pour être prévenu avant la rupture : Configuration du plugin, onglet **Compléments**, rubrique
+**Quantités et stock bas**. Choisissez un type et la quantité à partir de laquelle prévenir, puis les
+personnes ou groupes à prévenir. Le stock compté est celui de l'entité et de toutes ses
+sous-entités. La tâche planifiée `assetsignStockAlerts` vérifie chaque jour et envoie un seul e-mail
+par baisse (les notifications de GLPI doivent être activées). Les types au seuil bas s'affichent en
+haut de la page, avec **Préparer un ticket** : le ticket de réapprovisionnement est prérempli, il
+n'est créé que si vous l'enregistrez.
+
 ### Inventaire physique par scan des étiquettes QR
 
 Parc > AssetSign > Pilotage du parc > **Inventaires physiques**. Créez une campagne pour un lieu
@@ -678,6 +695,22 @@ in the index.
 Above 50 documents or 50 MB, the archive is built in the background (`assetsignProofExport` task)
 and then offered on the same page, to you only. It is deleted after 7 days (configurable: plugin
 configuration, Extras tab). The archive holds personal data: keep it as a confidential document.
+
+### Quantities and stock
+
+Assets > AssetSign > Fleet management > **Quantities and stock**. The table counts your assets by type
+and by location (or by entity, and by model if you tick the box): in stock, assigned, on loan,
+overdue loans, in repair, other. Each asset is counted in a single column, except overdue loans,
+already included in the loans. **Click a number** to see the assets concerned; the CSV export saves
+the table. Further down, the accessories of the AssetSign catalogue: handed out, returned and not
+returned.
+
+To be warned before running out: plugin configuration, **Extras** tab, **Quantities and low stock**
+section. Choose a type and the quantity at which to notify, then the people or groups to notify. The
+stock counted is that of the entity and all its sub-entities. The `assetsignStockAlerts` automatic
+action checks every day and sends a single e-mail per drop (GLPI notifications must be enabled).
+Types at their low threshold are shown at the top of the page, with **Prepare a ticket**: the
+restocking ticket is pre-filled and only created if you save it.
 
 ### Physical inventory by scanning QR labels
 

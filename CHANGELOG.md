@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Quantités et stock par type de matériel** (#554). Parc > AssetSign > Pilotage du parc, page
+  « Quantités et stock » : pour chaque type (et modèle, en option), par lieu ou par entité, nombre de
+  matériels en stock, attribués, en prêt (dont en retard), en réparation ou autre ; un clic sur un
+  nombre ouvre la liste des matériels ; exports CSV. Les accessoires du catalogue d'AssetSign sont
+  comptés à part : remis, rendus, non rendus. Seuils de stock bas par type et par entité
+  (sous-entités comprises), statuts « en réparation », personnes et groupes à prévenir dans la
+  configuration du plugin, onglet Compléments. La tâche automatique `assetsignStockAlerts` envoie une
+  notification GLPI modifiable, une seule fois par baisse ; depuis la page, « Préparer un ticket »
+  ouvre un ticket de réapprovisionnement prérempli, jamais créé d'office. Cinq cartes pour le tableau
+  de bord de GLPI. Tout est limité aux entités actives et aux types de matériel que l'utilisateur
+  peut lire.
+
 ## [2.43.0] - 2026-12-29
 
 - Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).

@@ -10524,3 +10524,215 @@ msgstr "Exporter les fiches signées (ZIP)"
 
 msgid "Préparer une archive ZIP des fiches signées sélectionnées, avec l'index des preuves ? Les fiches non signées sont ignorées."
 msgstr "Préparer une archive ZIP des fiches signées sélectionnées, avec l'index des preuves ? Les fiches non signées sont ignorées."
+
+msgid "Matériels en stock"
+msgstr "Matériels en stock"
+
+msgid "Matériels attribués"
+msgstr "Matériels attribués"
+
+msgid "Matériels en prêt"
+msgstr "Matériels en prêt"
+
+msgid "Matériels en prêt, retour en retard"
+msgstr "Matériels en prêt, retour en retard"
+
+msgid "Types de matériel en stock bas"
+msgstr "Types de matériel en stock bas"
+
+msgid "Combien de matériels sont en stock, attribués, en prêt ou en réparation, par type et par lieu ou entité, et ceux qui vont manquer."
+msgstr "Combien de matériels sont en stock, attribués, en prêt ou en réparation, par type et par lieu ou entité, et ceux qui vont manquer."
+
+msgid "Cliquez sur un nombre pour voir les matériels concernés. Réglez les seuils de stock bas et les personnes à prévenir dans la configuration du plugin, onglet Compléments. Un ticket de réapprovisionnement peut être préparé depuis cette page : il n'est créé que si vous l'enregistrez."
+msgstr "Cliquez sur un nombre pour voir les matériels concernés. Réglez les seuils de stock bas et les personnes à prévenir dans la configuration du plugin, onglet Compléments. Un ticket de réapprovisionnement peut être préparé depuis cette page : il n'est créé que si vous l'enregistrez."
+
+msgid "Stock bas de matériel"
+msgstr "Stock bas de matériel"
+
+msgid "Destinataires de l'alerte de stock bas (réglages d'AssetSign)"
+msgstr "Destinataires de l'alerte de stock bas (réglages d'AssetSign)"
+
+msgid "Nombre de types en stock bas"
+msgstr "Nombre de types en stock bas"
+
+msgid "Lien vers les quantités du parc"
+msgstr "Lien vers les quantités du parc"
+
+msgid "Quantité en stock"
+msgstr "Quantité en stock"
+
+msgid "Seuil d'alerte"
+msgstr "Seuil d'alerte"
+
+msgid "Quantités et stock"
+msgstr "Quantités et stock"
+
+msgid "En stock"
+msgstr "En stock"
+
+msgid "Attribué"
+msgstr "Attribué"
+
+msgid "En prêt"
+msgstr "En prêt"
+
+msgid "Prêt en retard"
+msgstr "Prêt en retard"
+
+msgid "En réparation"
+msgstr "En réparation"
+
+msgid "Sans type"
+msgstr "Sans type"
+
+msgid "Sans modèle"
+msgstr "Sans modèle"
+
+msgid "Sans lieu"
+msgstr "Sans lieu"
+
+msgid "Total"
+msgstr "Total"
+
+msgid "Non rendus"
+msgstr "Non rendus"
+
+msgid "Remis"
+msgstr "Remis"
+
+msgid "Rendus"
+msgstr "Rendus"
+
+msgid "Seuil de stock bas"
+msgid_plural "Seuils de stock bas"
+msgstr[0] "Seuil de stock bas"
+msgstr[1] "Seuils de stock bas"
+
+msgid "Alerte de stock bas : une personne ou un groupe sans accès à cette entité n'a pas été ajouté aux destinataires."
+msgstr "Alerte de stock bas : une personne ou un groupe sans accès à cette entité n'a pas été ajouté aux destinataires."
+
+#, php-format
+msgid "%s : tous les types"
+msgstr "%s : tous les types"
+
+msgid "Prévient quand le stock d'un type de matériel atteint son seuil bas (une seule fois par baisse)"
+msgstr "Prévient quand le stock d'un type de matériel atteint son seuil bas (une seule fois par baisse)"
+
+#, php-format
+msgid "Réapprovisionnement : %s"
+msgstr "Réapprovisionnement : %s"
+
+#, php-format
+msgid "Stock bas pour « %1$s » dans l'entité %2$s : il en reste %3$d, le seuil d'alerte est de %4$d."
+msgstr "Stock bas pour « %1$s » dans l'entité %2$s : il en reste %3$d, le seuil d'alerte est de %4$d."
+
+msgid "Quantité à commander :"
+msgstr "Quantité à commander :"
+
+msgid "Ajouter un seuil"
+msgstr "Ajouter un seuil"
+
+msgid "Choisir un type de matériel"
+msgstr "Choisir un type de matériel"
+
+msgid "Groupes à prévenir"
+msgstr "Groupes à prévenir"
+
+msgid "Le matériel dans l'un de ces statuts est compté à part dans la page « Quantités et stock ». Les statuts « en stock » se choisissent plus bas, sur cette page."
+msgstr "Le matériel dans l'un de ces statuts est compté à part dans la page « Quantités et stock ». Les statuts « en stock » se choisissent plus bas, sur cette page."
+
+msgid "Le stock compté est celui de cette entité et de toutes ses sous-entités. Ces seuils ne valent que pour l'entité réglée ici. Videz la quantité ou retirez la ligne pour supprimer un seuil."
+msgstr "Le stock compté est celui de cette entité et de toutes ses sous-entités. Ces seuils ne valent que pour l'entité réglée ici. Videz la quantité ou retirez la ligne pour supprimer un seuil."
+
+msgid "Personnes à prévenir"
+msgstr "Personnes à prévenir"
+
+msgid "Quantités et stock bas"
+msgstr "Quantités et stock bas"
+
+msgid "Retirer ce seuil"
+msgstr "Retirer ce seuil"
+
+msgid "Seuils de stock bas"
+msgstr "Seuils de stock bas"
+
+msgid "Statuts considérés comme « en réparation »"
+msgstr "Statuts considérés comme « en réparation »"
+
+msgid "Un e-mail part une seule fois quand un type atteint son seuil, puis de nouveau seulement si son stock est remonté entre-temps. La personne doit avoir une adresse e-mail et un accès à cette entité. Le texte se modifie dans Configuration > Notifications."
+msgstr "Un e-mail part une seule fois quand un type atteint son seuil, puis de nouveau seulement si son stock est remonté entre-temps. La personne doit avoir une adresse e-mail et un accès à cette entité. Le texte se modifie dans Configuration > Notifications."
+
+msgid "ou moins"
+msgstr "ou moins"
+
+msgid "prévenir quand il en reste"
+msgstr "prévenir quand il en reste"
+
+msgid "Aucun matériel."
+msgstr "Aucun matériel."
+
+msgid "Retour aux quantités"
+msgstr "Retour aux quantités"
+
+msgid "Retour de prêt prévu"
+msgstr "Retour de prêt prévu"
+
+msgid "Accessoires remis et non rendus"
+msgstr "Accessoires remis et non rendus"
+
+msgid "Afficher"
+msgstr "Afficher"
+
+msgid "Aucun accessoire remis sur les fiches de vos entités actives."
+msgstr "Aucun accessoire remis sur les fiches de vos entités actives."
+
+msgid "Aucun matériel à compter dans vos entités actives."
+msgstr "Aucun matériel à compter dans vos entités actives."
+
+msgid "Chaque matériel est compté dans une seule colonne, sauf « Prêt en retard », déjà compris dans « En prêt ». « Autre » : matériel sans utilisateur dont le statut n'est ni « en stock » ni « en réparation ». La corbeille, les gabarits et les matériels retirés du parc ne sont pas comptés."
+msgstr "Chaque matériel est compté dans une seule colonne, sauf « Prêt en retard », déjà compris dans « En prêt ». « Autre » : matériel sans utilisateur dont le statut n'est ni « en stock » ni « en réparation ». La corbeille, les gabarits et les matériels retirés du parc ne sont pas comptés."
+
+msgid "D'après les fiches d'attribution et de restitution. Ces accessoires n'ont pas de fiche dans GLPI : leur stock n'est pas connu."
+msgstr "D'après les fiches d'attribution et de restitution. Ces accessoires n'ont pas de fiche dans GLPI : leur stock n'est pas connu."
+
+msgid "Détailler par modèle"
+msgstr "Détailler par modèle"
+
+msgid "Entité et ses sous-entités"
+msgstr "Entité et ses sous-entités"
+
+msgid "Ouvre un nouveau ticket prérempli, à relire avant de l'enregistrer"
+msgstr "Ouvre un nouveau ticket prérempli, à relire avant de l'enregistrer"
+
+msgid "Par entité"
+msgstr "Par entité"
+
+msgid "Par lieu"
+msgstr "Par lieu"
+
+msgid "Préparer un ticket"
+msgstr "Préparer un ticket"
+
+msgid "Quantités par type de matériel"
+msgstr "Quantités par type de matériel"
+
+msgid "Regrouper"
+msgstr "Regrouper"
+
+msgid "Seuls les types de matériel gérés par AssetSign, et que vous avez le droit de voir, sont comptés."
+msgstr "Seuls les types de matériel gérés par AssetSign, et que vous avez le droit de voir, sont comptés."
+
+msgid "Statuts, seuils de stock bas et personnes à prévenir : Configuration"
+msgstr "Statuts, seuils de stock bas et personnes à prévenir : Configuration"
+
+msgid "Stock bas"
+msgstr "Stock bas"
+
+msgid "Total de toutes les lignes"
+msgstr "Total de toutes les lignes"
+
+msgid "Tout le matériel"
+msgstr "Tout le matériel"
+
+msgid "Voir ces matériels"
+msgstr "Voir ces matériels"

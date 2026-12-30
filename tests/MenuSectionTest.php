@@ -39,6 +39,7 @@ use GlpiPlugin\Assetsign\PhysicalInventory;
 use GlpiPlugin\Assetsign\Profile;
 use GlpiPlugin\Assetsign\Recovery;
 use GlpiPlugin\Assetsign\Renewal;
+use GlpiPlugin\Assetsign\StockOverview;
 use GlpiPlugin\Assetsign\Template;
 use GlpiPlugin\Assetsign\WipeAttestation;
 
@@ -99,7 +100,7 @@ final class MenuSectionTest extends AssetsignTestCase
        $this->assertSame(
            [
                Assetsign::class, Movement::class, Departure::class, Recovery::class, Campaign::class, ProofExport::class,
-               WipeAttestation::class, CustodyCase::class, Maintenance::class, CsrDashboard::class, Renewal::class, IntegrityCheck::class, PhysicalInventory::class,
+               WipeAttestation::class, CustodyCase::class, Maintenance::class, CsrDashboard::class, StockOverview::class, Renewal::class, IntegrityCheck::class, PhysicalInventory::class,
                Deadline::class,
            ],
            array_keys($menu['options'])

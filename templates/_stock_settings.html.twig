@@ -1,0 +1,87 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #554 : réglages des quantités et du stock bas (onglet Compléments de la configuration).
+   Variables : stock_settings, stock_users_dropdown, stock_groups_dropdown (StockThreshold::formData()),
+   all_states. #}
+<h4 id="assetsign-stock-settings"><i class="ti ti-packages me-1"></i>{{ __('Quantités et stock bas', 'assetsign') }}</h4>
+<div class="mb-3" style="max-width: 900px;">
+  <input type="hidden" name="stock_repair_states" value="">
+  {% if all_states|default({})|length %}
+    <label class="form-label"><i class="ti ti-tool me-1"></i>{{ __('Statuts considérés comme « en réparation »', 'assetsign') }}</label>
+    <div class="form-text mt-0 mb-1">{{ __('Le matériel dans l\'un de ces statuts est compté à part dans la page « Quantités et stock ». Les statuts « en stock » se choisissent plus bas, sur cette page.', 'assetsign') }}</div>
+    {% for id, name in all_states %}
+      <div class="form-check form-check-inline">
+        <input type="checkbox" name="stock_repair_states[]" value="{{ id }}" class="form-check-input" id="stock_repair_state_{{ id }}" {{ id in stock_settings.repair_states ? 'checked' : '' }}>
+        <label class="form-check-label" for="stock_repair_state_{{ id }}">{{ name }}</label>
+      </div>
+    {% endfor %}
+  {% endif %}
+</div>
+{% macro threshold_row(row, stock_settings) %}
+  <div class="d-flex flex-wrap align-items-center gap-2 mb-2" data-assetsign-threshold>
+    <select name="stock_threshold_type[]" class="form-select w-auto" style="min-width: 260px;" aria-label="{{ __('Type de matériel', 'assetsign') }}">
+      <option value="">{{ __('Choisir un type de matériel', 'assetsign') }}</option>
+      {% for group in stock_settings.choices %}
+        <optgroup label="{{ group.label }}">
+          {% for value, label in group.choices %}
+            <option value="{{ value }}" {{ value == row.choice|default('') ? 'selected' : '' }}>{{ label }}</option>
+          {% endfor %}
+        </optgroup>
+      {% endfor %}
+    </select>
+    <span>{{ __('prévenir quand il en reste', 'assetsign') }}</span>
+    <input type="number" name="stock_threshold_value[]" class="form-control" style="width: 110px;" min="0" max="{{ stock_settings.max }}" value="{{ row.threshold|default('') }}" aria-label="{{ __('Seuil d\'alerte', 'assetsign') }}">
+    <span>{{ __('ou moins', 'assetsign') }}</span>
+    <button type="button" class="btn btn-sm btn-ghost-danger" data-assetsign-threshold-remove title="{{ __('Retirer ce seuil', 'assetsign') }}" aria-label="{{ __('Retirer ce seuil', 'assetsign') }}"><i class="ti ti-trash"></i></button>
+  </div>
+{% endmacro %}
+<div class="mb-3" style="max-width: 900px;">
+  <input type="hidden" name="stock_thresholds_sent" value="1">
+  <div class="form-label"><i class="ti ti-alert-triangle me-1"></i>{{ __('Seuils de stock bas', 'assetsign') }}</div>
+  <div class="form-text mt-0 mb-2">{{ __('Le stock compté est celui de cette entité et de toutes ses sous-entités. Ces seuils ne valent que pour l\'entité réglée ici. Videz la quantité ou retirez la ligne pour supprimer un seuil.', 'assetsign') }}</div>
+  <div id="assetsign-stock-thresholds">
+    {% for row in stock_settings.thresholds %}{{ _self.threshold_row(row, stock_settings) }}{% endfor %}
+    {{ _self.threshold_row({}, stock_settings) }}
+  </div>
+  <template id="assetsign-stock-threshold-template">{{ _self.threshold_row({}, stock_settings) }}</template>
+  <button type="button" class="btn btn-sm btn-outline-secondary" id="assetsign-stock-threshold-add"><i class="ti ti-plus me-1"></i>{{ __('Ajouter un seuil', 'assetsign') }}</button>
+</div>
+<div class="row g-3 mb-3" style="max-width: 900px;">
+  <div class="col-md-6">
+    <input type="hidden" name="stock_alert_users" value="">
+    <div class="form-label"><i class="ti ti-user me-1"></i>{{ __('Personnes à prévenir', 'assetsign') }}</div>
+    {{ stock_users_dropdown|raw }}
+  </div>
+  <div class="col-md-6">
+    <input type="hidden" name="stock_alert_groups" value="">
+    <div class="form-label"><i class="ti ti-users me-1"></i>{{ __('Groupes à prévenir', 'assetsign') }}</div>
+    {{ stock_groups_dropdown|raw }}
+  </div>
+  <div class="col-12 form-text mt-1">{{ __('Un e-mail part une seule fois quand un type atteint son seuil, puis de nouveau seulement si son stock est remonté entre-temps. La personne doit avoir une adresse e-mail et un accès à cette entité. Le texte se modifie dans Configuration > Notifications.', 'assetsign') }}</div>
+</div>
+<script>
+  (function () {
+    var list = document.getElementById('assetsign-stock-thresholds');
+    document.getElementById('assetsign-stock-threshold-add').addEventListener('click', function () {
+      list.appendChild(document.getElementById('assetsign-stock-threshold-template').content.cloneNode(true));
+    });
+    list.addEventListener('click', function (event) {
+      var button = event.target.closest('[data-assetsign-threshold-remove]');
+      if (button) {
+        button.closest('[data-assetsign-threshold]').remove();
+      }
+    });
+  })();
+</script>
