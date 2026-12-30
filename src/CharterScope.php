@@ -17,7 +17,6 @@
 
 namespace GlpiPlugin\Assetsign;
 
-use Session;
 
 /**
  * Issue #605 : personnes qui doivent signer une charte informatique (tous les utilisateurs actifs, des
