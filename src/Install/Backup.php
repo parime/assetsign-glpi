@@ -99,6 +99,7 @@ final class Backup
         'glpi_plugin_assetsign_sheetsupplies',
         'glpi_plugin_assetsign_returnshipments',
         'glpi_plugin_assetsign_reservedloans',
+        'glpi_plugin_assetsign_disposalrequests',
         'glpi_plugin_assetsign_tokens',
         'glpi_plugin_assetsign_custodycases',
         'glpi_plugin_assetsign_custodyevents',

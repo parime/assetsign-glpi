@@ -31,7 +31,7 @@ if (is_readable(__DIR__ . '/vendor/autoload.php')) {
     require_once __DIR__ . '/vendor/autoload.php';
 }
 
-define('PLUGIN_ASSETSIGN_VERSION', '2.47.0');
+define('PLUGIN_ASSETSIGN_VERSION', '2.48.0');
 define('PLUGIN_ASSETSIGN_MIN_GLPI', '11.0.0');
 // GLPI 11 ET 12 depuis un seul code source (cf. src/Compat/).
 define('PLUGIN_ASSETSIGN_MAX_GLPI', '12.99.99');
@@ -103,6 +103,10 @@ function plugin_init_assetsign(): void {
     $PLUGIN_HOOKS[Hooks::ITEM_ADD]['assetsign']    = $itemHooks + ['User' => 'plugin_assetsign_user_add'];
     // Issue #157 : la desactivation d'un compte peut preparer son depart (Departure::onUserUpdate()).
     $PLUGIN_HOOKS[Hooks::ITEM_UPDATE]['assetsign'] = $itemHooks + ['User' => 'plugin_assetsign_user_update'];
+    // Issue #372 : reponse a la validation GLPI d'une demande de sortie du parc.
+    $PLUGIN_HOOKS[Hooks::PRE_ITEM_UPDATE]['assetsign'][TicketValidation::class] = [\GlpiPlugin\Assetsign\DisposalRequest::class, 'onValidationPreUpdate'];
+    $PLUGIN_HOOKS[Hooks::ITEM_UPDATE]['assetsign'][TicketValidation::class] = [\GlpiPlugin\Assetsign\DisposalRequest::class, 'onValidationUpdate'];
+    $PLUGIN_HOOKS[Hooks::ITEM_PURGE]['assetsign'][TicketValidation::class] = [\GlpiPlugin\Assetsign\DisposalRequest::class, 'onValidationPurge'];
 
     $purgeHooks = array_fill_keys($manageableItemtypes, 'plugin_assetsign_item_pre_purge');
     $PLUGIN_HOOKS[Hooks::PRE_ITEM_PURGE]['assetsign'] = $purgeHooks;

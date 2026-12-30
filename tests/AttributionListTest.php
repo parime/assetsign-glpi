@@ -75,8 +75,10 @@ class AttributionListTest extends AssetsignTestCase
 
        $params = Assetsign::withDefaultFilter(['start' => 0]);
 
-       $this->assertSame(Assetsign::STATUSES_LISTED_AS_PENDING, array_column($params['criteria'], 'value'));
-       $this->assertSame(['AND', 'OR', 'OR', 'OR'], array_column($params['criteria'], 'link'));
+       $this->assertSame(['AND'], array_column($params['criteria'], 'link'), 'Un seul groupe, combine aux autres filtres.');
+       $group = $params['criteria'][0]['criteria'];
+       $this->assertSame(Assetsign::STATUSES_LISTED_AS_PENDING, array_column($group, 'value'));
+       $this->assertSame(['AND', 'OR', 'OR', 'OR'], array_column($group, 'link'));
        $this->assertSame(0, $params['start']);
        $this->assertSame(1, substr_count($this->home($params), 'aria-current="true"'));
    }
@@ -206,6 +208,9 @@ class AttributionListTest extends AssetsignTestCase
    }
 
    public function testListRendersThroughTheSearchEngine(): void {
+      foreach (Assetsign::STATUSES_LISTED_AS_PENDING as $status) {
+          $this->entityWithSheet($status);
+      }
        $sheet = $this->entityWithSheet();
 
        $data = \Search::getDatas(Assetsign::class, Assetsign::withDefaultFilter([]), [3, Assetsign::SEARCH_OPTION_ACTIONS]);

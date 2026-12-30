@@ -12996,6 +12996,289 @@ msgstr "Reserva no encontrada."
 msgid "La date de la réservation ne peut pas être reprise sur cette fiche."
 msgstr "La fecha de la reserva no se puede usar en esta ficha."
 
+#, php-format
+msgid "Réponse de %1$s le %2$s"
+msgstr "Respuesta de %1$s el %2$s"
+
+msgid ""
+"Le technicien propose la sortie depuis le matériel, avec son motif. GLPI "
+"crée un ticket et demande sa validation à l'approbateur. La fiche de sortie "
+"ne peut être créée qu'après son accord. La personne qui demande ne peut pas "
+"approuver sa propre demande."
+msgstr ""
+"El técnico propone la salida desde el equipo, con su motivo. GLPI crea un "
+"ticket y pide su validación al aprobador. La ficha de salida solo puede "
+"crearse tras su aprobación. La persona que la solicita no puede aprobar su "
+"propia solicitud."
+
+msgid "Sorties à faire approuver"
+msgstr "Salidas que requieren aprobación"
+
+msgid ""
+"Aucune case cochée : les fiches se créent sans approbation. Pour la réforme, "
+"il n'y a pas de fiche : la date de réforme de l'onglet Gestion n'est posée "
+"qu'après l'accord."
+msgstr ""
+"Ninguna casilla marcada: las fichas se crean sin aprobación. El "
+"desmantelamiento no tiene ficha: la fecha de desmantelamiento de la pestaña "
+"Gestión solo se registra tras la aprobación."
+
+msgid "Personne qui approuve"
+msgstr "Persona que aprueba"
+
+msgid "Ou groupe qui approuve"
+msgstr "O grupo que aprueba"
+
+msgid ""
+"Le groupe n'est utilisé que si aucune personne n'est choisie ; la réponse "
+"d'un seul de ses membres suffit. L'approbateur a besoin du droit de valider "
+"les demandes dans son profil GLPI. Les messages sont ceux de la validation "
+"des tickets (Configuration > Notifications)."
+msgstr ""
+"El grupo solo se usa si no se ha elegido ninguna persona; basta la respuesta "
+"de uno de sus miembros. El aprobador necesita el derecho de validar "
+"solicitudes en su perfil de GLPI. Los mensajes son los de la validación de "
+"tickets (Configuración > Notificaciones)."
+
+msgid "Approbation"
+msgstr "Aprobación"
+
+msgid "Toutes"
+msgstr "Todas"
+
+msgid "Aucune demande de sortie"
+msgstr "Ninguna solicitud de salida"
+
+msgid "Aucune demande de sortie en cours"
+msgstr "Ninguna solicitud de salida en curso"
+
+msgid "Une sortie se propose depuis l'onglet Attributions du matériel."
+msgstr "Una salida se propone desde la pestaña Atribuciones del equipo."
+
+msgid "Demande"
+msgstr "Solicitud"
+
+#, php-format
+msgid "Par %1$s le %2$s"
+msgstr "Por %1$s el %2$s"
+
+msgid "Répondre dans le ticket"
+msgstr "Responder en el ticket"
+
+msgid "Fiche de sortie"
+msgstr "Ficha de salida"
+
+msgid "Enregistrer la date de réforme"
+msgstr "Registrar la fecha de desmantelamiento"
+
+msgid "Sortie du parc à faire approuver"
+msgstr "Salida del parque por aprobar"
+
+msgid ""
+"Cette entité fait approuver la sortie d'un matériel avant de créer sa fiche."
+msgstr ""
+"Esta entidad exige aprobar la salida de un equipo antes de crear su ficha."
+
+#, php-format
+msgid "La demande sera envoyée à : %s."
+msgstr "La solicitud se enviará a: %s."
+
+msgid "Sortie proposée"
+msgstr "Salida propuesta"
+
+msgid "Choisir"
+msgstr "Elegir"
+
+msgid "Exemple : écran cassé, réparation plus chère que le remplacement"
+msgstr "Ejemplo: pantalla rota, reparación más cara que la sustitución"
+
+msgid "Proposer la sortie"
+msgstr "Proponer la salida"
+
+msgid "Ouvrir l'onglet Attributions du matériel"
+msgstr "Abrir la pestaña Atribuciones del equipo"
+
+msgid ""
+"Sortie proposée. La fiche pourra être créée après l'accord de l'approbateur."
+msgstr "Salida propuesta. La ficha podrá crearse tras la aprobación."
+
+msgid "Demande de sortie annulée."
+msgstr "Solicitud de salida cancelada."
+
+msgid "Réforme enregistrée."
+msgstr "Desmantelamiento registrado."
+
+msgid "Demande de sortie"
+msgid_plural "Demandes de sortie"
+msgstr[0] "Solicitud de salida"
+msgstr[1] "Solicitudes de salida"
+
+msgid "En attente d'approbation"
+msgstr "Pendiente de aprobación"
+
+msgid "Approuvée, sortie à faire"
+msgstr "Aprobada, salida por hacer"
+
+msgid "Refusée"
+msgstr "Rechazada"
+
+msgid "Sortie enregistrée"
+msgstr "Salida registrada"
+
+msgid ""
+"Approbateur refusé : cette personne n'a pas le droit d'approuver une demande "
+"dans cette entité (droit « Validation » des tickets de son profil). Le "
+"réglage précédent est conservé."
+msgstr ""
+"Aprobador rechazado: esta persona no tiene derecho a aprobar una solicitud "
+"en esta entidad (derecho «Validación» de los tickets de su perfil). Se "
+"conserva el ajuste anterior."
+
+msgid ""
+"Groupe d'approbateurs refusé : aucun de ses membres n'a le droit d'approuver "
+"une demande dans cette entité. Le réglage précédent est conservé."
+msgstr ""
+"Grupo de aprobadores rechazado: ninguno de sus miembros tiene derecho a "
+"aprobar una solicitud en esta entidad. Se conserva el ajuste anterior."
+
+msgid ""
+"Approbation des sorties non enregistrée : choisissez d'abord la personne ou "
+"le groupe qui approuve. Le réglage précédent est conservé."
+msgstr ""
+"Aprobación de las salidas no guardada: elija primero la persona o el grupo "
+"que aprueba. Se conserva el ajuste anterior."
+
+msgid "Cette sortie attend encore son approbation : rien n'a été créé."
+msgstr "Esta salida sigue pendiente de aprobación: no se ha creado nada."
+
+msgid ""
+"Cette sortie doit d'abord être approuvée : proposez-la depuis l'onglet "
+"Attributions du matériel."
+msgstr ""
+"Esta salida debe aprobarse primero: propóngala desde la pestaña Atribuciones "
+"del equipo."
+
+#, php-format
+msgid "Sortie approuvée enregistrée : %s"
+msgstr "Salida aprobada registrada: %s"
+
+msgid "Cette sortie ne peut pas être proposée pour ce matériel."
+msgstr "Esta salida no puede proponerse para este equipo."
+
+msgid ""
+"Indiquez le motif de la sortie : l'approbateur en a besoin pour décider."
+msgstr "Indique el motivo de la salida: el aprobador lo necesita para decidir."
+
+msgid "Une demande de sortie est déjà en cours pour ce matériel."
+msgstr "Ya hay una solicitud de salida en curso para este equipo."
+
+#, php-format
+msgid "Sortie du parc à approuver : %1$s (%2$s)"
+msgstr "Salida del parque por aprobar: %1$s (%2$s)"
+
+msgid ""
+"Le ticket de la demande n'a pas pu être créé : un champ obligatoire du "
+"gabarit de ticket n'est sans doute pas renseigné."
+msgstr ""
+"No se pudo crear el ticket de la solicitud: probablemente falta un campo "
+"obligatorio de la plantilla de ticket."
+
+msgid "La demande de sortie n'a pas pu être enregistrée."
+msgstr "No se pudo guardar la solicitud de salida."
+
+#, php-format
+msgid "Sortie proposée (%1$s), approbation demandée à %2$s, ticket n° %3$d"
+msgstr "Salida propuesta (%1$s), aprobación solicitada a %2$s, ticket n.º %3$d"
+
+msgid ""
+"Votre profil GLPI ne permet pas de créer un ticket et de demander son "
+"approbation."
+msgstr ""
+"Su perfil de GLPI no permite crear un ticket y solicitar su aprobación."
+
+msgid ""
+"Aucun approbateur valable pour cette entité : demandez à un administrateur "
+"de vérifier l'onglet Approbation de la configuration du plugin."
+msgstr ""
+"Ningún aprobador válido para esta entidad: pida a un administrador que "
+"revise la pestaña Aprobación de la configuración del plugin."
+
+msgid ""
+"Vous êtes l'approbateur de cette entité : une autre personne doit proposer "
+"cette sortie."
+msgstr ""
+"Usted es el aprobador de esta entidad: otra persona debe proponer esta "
+"salida."
+
+#, php-format
+msgid "Sortie proposée : %s"
+msgstr "Salida propuesta: %s"
+
+#, php-format
+msgid "Matériel : %1$s « %2$s »"
+msgstr "Equipo: %1$s «%2$s»"
+
+#, php-format
+msgid "Modèle : %s"
+msgstr "Modelo: %s"
+
+#, php-format
+msgid "Utilisateur actuel : %s"
+msgstr "Usuario actual: %s"
+
+msgid "Motif :"
+msgstr "Motivo:"
+
+msgid "Cette demande ne peut plus être annulée."
+msgstr "Esta solicitud ya no puede cancelarse."
+
+#, php-format
+msgid "Demande de sortie annulée : %s"
+msgstr "Solicitud de salida cancelada: %s"
+
+msgid "Cette réforme n'est pas approuvée ou est déjà enregistrée."
+msgstr "Este desmantelamiento no está aprobado o ya está registrado."
+
+msgid ""
+"Votre profil GLPI ne permet pas de modifier les informations de gestion de "
+"ce matériel."
+msgstr ""
+"Su perfil de GLPI no permite modificar la información de gestión de este "
+"equipo."
+
+msgid ""
+"Vous avez proposé cette sortie du parc : une autre personne doit l'approuver "
+"ou la refuser."
+msgstr "Usted propuso esta salida: otra persona debe aprobarla o rechazarla."
+
+#, php-format
+msgid "Sortie approuvée (%1$s) par %2$s"
+msgstr "Salida aprobada (%1$s) por %2$s"
+
+#, php-format
+msgid "Sortie refusée (%1$s) par %2$s : %3$s"
+msgstr "Salida rechazada (%1$s) por %2$s: %3$s"
+
+#, php-format
+msgid "Sortie de nouveau en attente d'approbation : %s"
+msgstr "Salida de nuevo pendiente de aprobación: %s"
+
+msgid ""
+"Les sorties du parc proposées (don, vente, destruction, réforme) : qui les a "
+"demandées, qui les a approuvées ou refusées, quand et pourquoi."
+msgstr ""
+"Las salidas propuestas (donación, venta, destrucción, desmantelamiento): "
+"quién las solicitó, quién las aprobó o rechazó, cuándo y por qué."
+
+msgid ""
+"L'approbateur répond dans le ticket de la demande. Après son accord, ouvrez "
+"le matériel et créez la fiche de sortie. Une sortie se propose depuis "
+"l'onglet Attributions du matériel."
+msgstr ""
+"El aprobador responde en el ticket de la solicitud. Tras su aprobación, abra "
+"el equipo y cree la ficha de salida. Una salida se propone desde la pestaña "
+"Atribuciones del equipo."
+
 #~ msgid "Configuration assetsign & signature"
 #~ msgstr "Configuración de entrega y firma"
 
@@ -13083,9 +13366,6 @@ msgstr "Estas cifras solo abarcan las entidades que usted ve: %1$d de las %2$d d
 
 msgid "Ces chiffres portent sur les entités que vous voyez, soit toutes celles de la charte."
 msgstr "Estas cifras abarcan las entidades que usted ve, es decir, todas las de la normativa."
-
-msgid "Toutes"
-msgstr "Todas"
 
 msgid "Une personne ignorée dans une campagne de cette version est comptée à part, hors du taux, comme dans la campagne."
 msgstr "Una persona ignorada en una campaña de esta versión se cuenta aparte, fuera de la tasa, como en la campaña."

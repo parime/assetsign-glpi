@@ -13167,6 +13167,301 @@ msgid "La date de la réservation ne peut pas être reprise sur cette fiche."
 msgstr ""
 "Das Datum der Reservierung kann für dieses Formular nicht übernommen werden."
 
+#, php-format
+msgid "Réponse de %1$s le %2$s"
+msgstr "Antwort von %1$s am %2$s"
+
+msgid ""
+"Le technicien propose la sortie depuis le matériel, avec son motif. GLPI "
+"crée un ticket et demande sa validation à l'approbateur. La fiche de sortie "
+"ne peut être créée qu'après son accord. La personne qui demande ne peut pas "
+"approuver sa propre demande."
+msgstr ""
+"Der Techniker schlägt das Ausscheiden im Gerätedatensatz mit einem Grund "
+"vor. GLPI erstellt ein Ticket und bittet die genehmigende Person um "
+"Freigabe. Das Ausscheidungsblatt kann erst nach der Genehmigung erstellt "
+"werden. Wer die Anfrage stellt, kann sie nicht selbst genehmigen."
+
+msgid "Sorties à faire approuver"
+msgstr "Genehmigungspflichtige Ausscheidungen"
+
+msgid ""
+"Aucune case cochée : les fiches se créent sans approbation. Pour la réforme, "
+"il n'y a pas de fiche : la date de réforme de l'onglet Gestion n'est posée "
+"qu'après l'accord."
+msgstr ""
+"Kein Kästchen angekreuzt: Die Blätter werden ohne Genehmigung erstellt. Für "
+"die Außerbetriebnahme gibt es kein Blatt: Das Datum der Außerbetriebnahme im "
+"Reiter Verwaltung wird erst nach der Genehmigung gesetzt."
+
+msgid "Personne qui approuve"
+msgstr "Genehmigende Person"
+
+msgid "Ou groupe qui approuve"
+msgstr "Oder genehmigende Gruppe"
+
+msgid ""
+"Le groupe n'est utilisé que si aucune personne n'est choisie ; la réponse "
+"d'un seul de ses membres suffit. L'approbateur a besoin du droit de valider "
+"les demandes dans son profil GLPI. Les messages sont ceux de la validation "
+"des tickets (Configuration > Notifications)."
+msgstr ""
+"Die Gruppe wird nur verwendet, wenn keine Person ausgewählt ist; die Antwort "
+"eines Mitglieds genügt. Die genehmigende Person braucht in ihrem GLPI-Profil "
+"das Recht, Anfragen zu genehmigen. Die Nachrichten sind die der "
+"Ticketgenehmigungen (Konfiguration > Benachrichtigungen)."
+
+msgid "Approbation"
+msgstr "Genehmigung"
+
+msgid "Toutes"
+msgstr "Alle"
+
+msgid "Aucune demande de sortie"
+msgstr "Keine Ausscheidungsanfrage"
+
+msgid "Aucune demande de sortie en cours"
+msgstr "Keine laufende Ausscheidungsanfrage"
+
+msgid "Une sortie se propose depuis l'onglet Attributions du matériel."
+msgstr "Ein Ausscheiden wird im Reiter Zuweisungen des Geräts vorgeschlagen."
+
+msgid "Demande"
+msgstr "Anfrage"
+
+#, php-format
+msgid "Par %1$s le %2$s"
+msgstr "Von %1$s am %2$s"
+
+msgid "Répondre dans le ticket"
+msgstr "Im Ticket antworten"
+
+msgid "Fiche de sortie"
+msgstr "Ausscheidungsblatt"
+
+msgid "Enregistrer la date de réforme"
+msgstr "Datum der Außerbetriebnahme speichern"
+
+msgid "Sortie du parc à faire approuver"
+msgstr "Zu genehmigendes Ausscheiden"
+
+msgid ""
+"Cette entité fait approuver la sortie d'un matériel avant de créer sa fiche."
+msgstr ""
+"Diese Entität lässt das Ausscheiden eines Geräts genehmigen, bevor das Blatt "
+"erstellt wird."
+
+#, php-format
+msgid "La demande sera envoyée à : %s."
+msgstr "Die Anfrage wird gesendet an: %s."
+
+msgid "Sortie proposée"
+msgstr "Vorgeschlagenes Ausscheiden"
+
+msgid "Choisir"
+msgstr "Auswählen"
+
+msgid "Exemple : écran cassé, réparation plus chère que le remplacement"
+msgstr "Beispiel: Bildschirm defekt, Reparatur teurer als Ersatz"
+
+msgid "Proposer la sortie"
+msgstr "Ausscheiden vorschlagen"
+
+msgid "Ouvrir l'onglet Attributions du matériel"
+msgstr "Reiter Zuweisungen des Geräts öffnen"
+
+msgid ""
+"Sortie proposée. La fiche pourra être créée après l'accord de l'approbateur."
+msgstr ""
+"Ausscheiden vorgeschlagen. Das Blatt kann nach der Genehmigung erstellt "
+"werden."
+
+msgid "Demande de sortie annulée."
+msgstr "Ausscheidungsanfrage storniert."
+
+msgid "Réforme enregistrée."
+msgstr "Außerbetriebnahme gespeichert."
+
+msgid "Demande de sortie"
+msgid_plural "Demandes de sortie"
+msgstr[0] "Ausscheidungsanfrage"
+msgstr[1] "Ausscheidungsanfragen"
+
+msgid "En attente d'approbation"
+msgstr "Wartet auf Genehmigung"
+
+msgid "Approuvée, sortie à faire"
+msgstr "Genehmigt, Ausscheiden ausstehend"
+
+msgid "Refusée"
+msgstr "Abgelehnt"
+
+msgid "Sortie enregistrée"
+msgstr "Ausscheiden erfasst"
+
+msgid ""
+"Approbateur refusé : cette personne n'a pas le droit d'approuver une demande "
+"dans cette entité (droit « Validation » des tickets de son profil). Le "
+"réglage précédent est conservé."
+msgstr ""
+"Genehmigende Person abgelehnt: Diese Person darf in dieser Entität keine "
+"Anfrage genehmigen (Ticketrecht „Genehmigung“ ihres Profils). Die vorherige "
+"Einstellung bleibt erhalten."
+
+msgid ""
+"Groupe d'approbateurs refusé : aucun de ses membres n'a le droit d'approuver "
+"une demande dans cette entité. Le réglage précédent est conservé."
+msgstr ""
+"Genehmigende Gruppe abgelehnt: Kein Mitglied darf in dieser Entität eine "
+"Anfrage genehmigen. Die vorherige Einstellung bleibt erhalten."
+
+msgid ""
+"Approbation des sorties non enregistrée : choisissez d'abord la personne ou "
+"le groupe qui approuve. Le réglage précédent est conservé."
+msgstr ""
+"Genehmigung des Ausscheidens nicht gespeichert: Wählen Sie zuerst die "
+"genehmigende Person oder Gruppe. Die vorherige Einstellung bleibt erhalten."
+
+msgid "Cette sortie attend encore son approbation : rien n'a été créé."
+msgstr ""
+"Dieses Ausscheiden wartet noch auf Genehmigung: Es wurde nichts erstellt."
+
+msgid ""
+"Cette sortie doit d'abord être approuvée : proposez-la depuis l'onglet "
+"Attributions du matériel."
+msgstr ""
+"Dieses Ausscheiden muss zuerst genehmigt werden: Schlagen Sie es im Reiter "
+"Zuweisungen des Geräts vor."
+
+#, php-format
+msgid "Sortie approuvée enregistrée : %s"
+msgstr "Genehmigtes Ausscheiden erfasst: %s"
+
+msgid "Cette sortie ne peut pas être proposée pour ce matériel."
+msgstr "Dieses Ausscheiden kann für dieses Gerät nicht vorgeschlagen werden."
+
+msgid ""
+"Indiquez le motif de la sortie : l'approbateur en a besoin pour décider."
+msgstr ""
+"Geben Sie den Grund an: Die genehmigende Person braucht ihn für ihre "
+"Entscheidung."
+
+msgid "Une demande de sortie est déjà en cours pour ce matériel."
+msgstr "Für dieses Gerät läuft bereits eine Ausscheidungsanfrage."
+
+#, php-format
+msgid "Sortie du parc à approuver : %1$s (%2$s)"
+msgstr "Zu genehmigendes Ausscheiden: %1$s (%2$s)"
+
+msgid ""
+"Le ticket de la demande n'a pas pu être créé : un champ obligatoire du "
+"gabarit de ticket n'est sans doute pas renseigné."
+msgstr ""
+"Das Ticket der Anfrage konnte nicht erstellt werden: Ein Pflichtfeld der "
+"Ticketvorlage ist wahrscheinlich nicht ausgefüllt."
+
+msgid "La demande de sortie n'a pas pu être enregistrée."
+msgstr "Die Ausscheidungsanfrage konnte nicht gespeichert werden."
+
+#, php-format
+msgid "Sortie proposée (%1$s), approbation demandée à %2$s, ticket n° %3$d"
+msgstr ""
+"Ausscheiden vorgeschlagen (%1$s), Genehmigung angefragt bei %2$s, Ticket Nr. "
+"%3$d"
+
+msgid ""
+"Votre profil GLPI ne permet pas de créer un ticket et de demander son "
+"approbation."
+msgstr ""
+"Ihr GLPI-Profil erlaubt es nicht, ein Ticket zu erstellen und seine "
+"Genehmigung anzufragen."
+
+msgid ""
+"Aucun approbateur valable pour cette entité : demandez à un administrateur "
+"de vérifier l'onglet Approbation de la configuration du plugin."
+msgstr ""
+"Keine gültige genehmigende Person für diese Entität: Bitten Sie einen "
+"Administrator, den Reiter Genehmigung der Plugin-Konfiguration zu prüfen."
+
+msgid ""
+"Vous êtes l'approbateur de cette entité : une autre personne doit proposer "
+"cette sortie."
+msgstr ""
+"Sie sind die genehmigende Person dieser Entität: Jemand anderes muss dieses "
+"Ausscheiden vorschlagen."
+
+#, php-format
+msgid "Sortie proposée : %s"
+msgstr "Vorgeschlagenes Ausscheiden: %s"
+
+#, php-format
+msgid "Matériel : %1$s « %2$s »"
+msgstr "Gerät: %1$s „%2$s“"
+
+#, php-format
+msgid "Modèle : %s"
+msgstr "Modell: %s"
+
+#, php-format
+msgid "Utilisateur actuel : %s"
+msgstr "Aktueller Benutzer: %s"
+
+msgid "Motif :"
+msgstr "Grund:"
+
+msgid "Cette demande ne peut plus être annulée."
+msgstr "Diese Anfrage kann nicht mehr storniert werden."
+
+#, php-format
+msgid "Demande de sortie annulée : %s"
+msgstr "Ausscheidungsanfrage storniert: %s"
+
+msgid "Cette réforme n'est pas approuvée ou est déjà enregistrée."
+msgstr "Diese Außerbetriebnahme ist nicht genehmigt oder bereits gespeichert."
+
+msgid ""
+"Votre profil GLPI ne permet pas de modifier les informations de gestion de "
+"ce matériel."
+msgstr ""
+"Ihr GLPI-Profil erlaubt es nicht, die Verwaltungsinformationen dieses Geräts "
+"zu ändern."
+
+msgid ""
+"Vous avez proposé cette sortie du parc : une autre personne doit l'approuver "
+"ou la refuser."
+msgstr ""
+"Sie haben dieses Ausscheiden vorgeschlagen: Jemand anderes muss es "
+"genehmigen oder ablehnen."
+
+#, php-format
+msgid "Sortie approuvée (%1$s) par %2$s"
+msgstr "Ausscheiden genehmigt (%1$s) von %2$s"
+
+#, php-format
+msgid "Sortie refusée (%1$s) par %2$s : %3$s"
+msgstr "Ausscheiden abgelehnt (%1$s) von %2$s: %3$s"
+
+#, php-format
+msgid "Sortie de nouveau en attente d'approbation : %s"
+msgstr "Ausscheiden wartet erneut auf Genehmigung: %s"
+
+msgid ""
+"Les sorties du parc proposées (don, vente, destruction, réforme) : qui les a "
+"demandées, qui les a approuvées ou refusées, quand et pourquoi."
+msgstr ""
+"Vorgeschlagene Ausscheidungen (Spende, Verkauf, Vernichtung, "
+"Außerbetriebnahme): wer sie angefragt, wer sie genehmigt oder abgelehnt hat, "
+"wann und warum."
+
+msgid ""
+"L'approbateur répond dans le ticket de la demande. Après son accord, ouvrez "
+"le matériel et créez la fiche de sortie. Une sortie se propose depuis "
+"l'onglet Attributions du matériel."
+msgstr ""
+"Die genehmigende Person antwortet im Ticket der Anfrage. Öffnen Sie nach der "
+"Genehmigung das Gerät und erstellen Sie das Ausscheidungsblatt. Ein "
+"Ausscheiden wird im Reiter Zuweisungen des Geräts vorgeschlagen."
+
 #~ msgid "Configuration assetsign & signature"
 #~ msgstr "Konfiguration Übergabe & Unterschrift"
 
@@ -13255,9 +13550,6 @@ msgstr "Diese Zahlen beziehen sich nur auf die für Sie sichtbaren Einheiten: %1
 
 msgid "Ces chiffres portent sur les entités que vous voyez, soit toutes celles de la charte."
 msgstr "Diese Zahlen beziehen sich auf die für Sie sichtbaren Einheiten, also auf alle Einheiten der Richtlinie."
-
-msgid "Toutes"
-msgstr "Alle"
 
 msgid "Une personne ignorée dans une campagne de cette version est comptée à part, hors du taux, comme dans la campagne."
 msgstr "Eine in einer Kampagne dieser Version ignorierte Person wird wie in der Kampagne gesondert und außerhalb der Quote gezählt."

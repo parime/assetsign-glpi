@@ -1,0 +1,69 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #372 : demandes de sortie du parc, en cours ou toutes. #}
+<div class="container-lg my-3">
+  <div class="card">
+    <div class="card-header d-flex flex-wrap align-items-center gap-2">
+      <h3 class="card-title mb-0"><i class="ti ti-recycle me-2"></i>{{ title }}</h3>
+      <div class="btn-group ms-auto">
+        <a href="{{ self_url }}" class="btn btn-sm {{ is_history ? 'btn-outline-secondary' : 'btn-primary' }}" {{ is_history ? '' : 'aria-current="true"' }}>{{ __('En cours', 'assetsign') }}</a>
+        <a href="{{ self_url }}?history=1" class="btn btn-sm {{ is_history ? 'btn-primary' : 'btn-outline-secondary' }}" {{ is_history ? 'aria-current="true"' : '' }}>{{ __('Toutes', 'assetsign') }}</a>
+      </div>
+    </div>
+    {% if requests is empty %}
+      <div class="card-body"><div class="empty">
+        <p class="empty-title">{{ is_history ? __('Aucune demande de sortie', 'assetsign') : __('Aucune demande de sortie en cours', 'assetsign') }}</p>
+        <p class="empty-subtitle text-muted">{{ __('Une sortie se propose depuis l\'onglet Attributions du matériel.', 'assetsign') }}</p>
+      </div></div>
+    {% else %}
+      <div class="table-responsive">
+        <table class="table table-vcenter card-table" data-disposal-count="{{ count }}">
+          <thead>
+            <tr>
+              <th>{{ __('Demande', 'assetsign') }}</th>
+              <th>{{ __('Matériel', 'assetsign') }}</th>
+              <th>{{ __('Motif', 'assetsign') }}</th>
+              <th>{{ __('État', 'assetsign') }}</th>
+              <th><span class="visually-hidden">{{ __('Actions') }}</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for request in requests %}
+              <tr data-disposal-id="{{ request.id }}">
+                <td>{{ request.type_label }}<div class="small text-muted">{{ __('Par %1$s le %2$s', 'assetsign')|format(request.requester, request.date_requested|formatted_datetime) }}</div></td>
+                <td>{% if request.item_url %}<a class="text-decoration-underline" href="{{ request.item_url }}">{{ request.item_name }}</a>{% else %}{{ request.item_name }}{% endif %}</td>
+                <td>{{ request.reason|nl2br }}</td>
+                <td>{{ include('@assetsign/_disposal_request_decision.html.twig', {request: request}, with_context = false) }}</td>
+                <td>{{ include('@assetsign/_disposal_request_actions.html.twig', {request: request, action: action}, with_context = false) }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% if count > limit %}
+        <div class="card-footer">
+          {% include 'components/pager.html.twig' with {
+            'start': start,
+            'count': count,
+            'limit': limit,
+            'href': self_url,
+            'additional_params': is_history ? 'history=1' : '',
+            'no_limit_display': true
+          } %}
+        </div>
+      {% endif %}
+    {% endif %}
+  </div>
+</div>
