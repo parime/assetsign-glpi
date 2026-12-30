@@ -94,6 +94,9 @@ class Retention
        'technician_pending_images'    => null,
        'observations'                 => null,
        'beneficiary_comment'          => null,
+       'service_source'               => '',
+       'service_id'                   => 0,
+       'service_label'                => '',
    ];
 
     /** Traces de signature effacees (l'empreinte du PDF, la date et la methode restent). */

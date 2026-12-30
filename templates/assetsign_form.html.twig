@@ -139,6 +139,9 @@
       </div>
     {% endif %}
 
+    {% if budget|default(null) %}
+      {% include '@assetsign/_sheet_budget.html.twig' with {budget: budget} only %}
+    {% endif %}
     {% if parties|default(null) %}
       {% include '@assetsign/_handover_parties.html.twig' %}
     {% endif %}

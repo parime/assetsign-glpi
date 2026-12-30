@@ -16026,3 +16026,190 @@ msgstr "Код сообщает техник (условие)"
 
 msgid "Lien externe avec code"
 msgstr "Внешняя ссылка с кодом"
+
+msgid "Le budget de l'onglet Gestion d'un matériel suit le service de la personne qui l'utilise."
+msgstr "Бюджет на вкладке «Управление» оборудования соответствует отделу сотрудника, который им пользуется."
+
+msgid "Attribution signée : le matériel, et celui remis avec, passent sur le budget du service."
+msgstr "Подписанная выдача: оборудование и переданное с ним переходят в бюджет отдела."
+
+msgid "Restitution signée : ils reviennent au budget de stock, sauf un élément déclaré manquant."
+msgstr "Подписанный возврат: всё возвращается в складской бюджет, кроме предмета, отмеченного как отсутствующий."
+
+msgid "Service inconnu ou sans budget : rien n'est modifié ni bloqué, et la fiche le dit."
+msgstr "Отдел неизвестен или не имеет бюджета: ничего не меняется и не блокируется, и лист сообщает об этом."
+
+msgid "La personne qui envoie la fiche doit avoir le droit de modifier le matériel et sa gestion financière. Ce droit est vérifié à l'envoi ; la personne qui signe n'en a pas besoin."
+msgstr "Отправитель листа должен иметь право изменять оборудование и его финансовые данные. Это право проверяется при отправке; подписывающему оно не нужно."
+
+msgid "Imputation active"
+msgstr "Отнесение включено"
+
+msgid "Imputation désactivée"
+msgstr "Отнесение отключено"
+
+msgid "Votre profil ne permet pas de lire les budgets de GLPI : vous ne pouvez pas en choisir."
+msgstr "Ваш профиль не позволяет просматривать бюджеты GLPI: выбрать бюджет нельзя."
+
+msgid "Mettre à jour le budget du matériel à la signature"
+msgstr "Обновлять бюджет оборудования при подписании"
+
+msgid "Où lire le service de la personne"
+msgstr "Откуда брать отдел сотрудника"
+
+msgid "Groupe : le groupe par défaut de la personne ou, à défaut, son groupe quand il est unique. Un champ du compte est en général rempli par l'annuaire ; ne choisissez pas un champ qui contient un numéro propre à chaque personne."
+msgstr "Группа: группа сотрудника по умолчанию или, если её нет, его единственная группа. Поле учётной записи обычно заполняется каталогом; не выбирайте поле с личным номером сотрудника."
+
+msgid "Budget de stock (matériel rendu)"
+msgstr "Складской бюджет (возвращённое оборудование)"
+
+msgid "Vide : le budget du matériel rendu n'est pas modifié."
+msgstr "Пусто: бюджет возвращённого оборудования не меняется."
+
+msgid "Supprimer les réglages et les correspondances de cette entité ?"
+msgstr "Удалить настройки и соответствия этой организации?"
+
+msgid "Budget de chaque service"
+msgstr "Бюджет каждого отдела"
+
+msgid "Aucune correspondance pour le moment : aucun budget de service ne sera posé."
+msgstr "Соответствий пока нет: бюджет отдела устанавливаться не будет."
+
+msgid "Budget"
+msgstr "Бюджет"
+
+msgid "Budget supprimé"
+msgstr "Бюджет удалён"
+
+msgid "Retirer cette correspondance"
+msgstr "Удалить это соответствие"
+
+#, php-format
+msgid "%d correspondance d'une autre source est conservée : elle resservira si vous rechoisissez cette source."
+msgid_plural "%d correspondances d'autres sources sont conservées : elles resserviront si vous rechoisissez ces sources."
+msgstr[0] "Сохранено %d соответствие из другого источника: оно снова будет использоваться, если выбрать этот источник."
+msgstr[1] "Сохранено %d соответствия из других источников: они снова будут использоваться, если выбрать эти источники."
+msgstr[2] "Сохранено %d соответствий из других источников: они снова будут использоваться, если выбрать эти источники."
+
+msgid "Code du service"
+msgstr "Код отдела"
+
+msgid "Plusieurs services peuvent mener au même budget. Un service déjà dans la liste change de budget."
+msgstr "Несколько отделов могут вести к одному бюджету. Для отдела, уже находящегося в списке, бюджет заменяется."
+
+msgid "Enregistrez d'abord les réglages de cette entité pour ajouter des services."
+msgstr "Чтобы добавить отделы, сначала сохраните настройки этой организации."
+
+msgid "Budget du service"
+msgstr "Бюджет отдела"
+
+msgid "Retour au budget de stock"
+msgstr "Возврат в складской бюджет"
+
+#, php-format
+msgid "Service : %s"
+msgstr "Отдел: %s"
+
+msgid "Service inconnu"
+msgstr "Отдел неизвестен"
+
+msgid "Ce qui a été fait à la signature dans l'onglet Gestion de chaque matériel. Un budget non modifié peut être corrigé à la main sur le matériel."
+msgstr "Что было сделано при подписании на вкладке «Управление» каждого оборудования. Неизменённый бюджет можно исправить вручную в карточке оборудования."
+
+msgid "Rien ne change avant la signature. Un budget non trouvé n'empêche ni l'envoi ni la signature."
+msgstr "До подписания ничего не меняется. Отсутствие бюджета не мешает ни отправке, ни подписанию."
+
+msgid "Si l'entité lit le service dans un champ du compte (réglage « Budget du service du bénéficiaire »), le service est celui noté sur la fiche à sa signature, pour toute la durée d'usage."
+msgstr "Если организация берёт отдел из поля учётной записи (настройка «Бюджет отдела получателя»), на весь срок использования действует отдел, записанный в листе при подписании."
+
+msgid "Budget du service du bénéficiaire"
+msgstr "Бюджет отдела получателя"
+
+msgid "Régler les budgets"
+msgstr "Настроить бюджеты"
+
+msgid "Groupe GLPI de la personne"
+msgstr "Группа сотрудника в GLPI"
+
+#, php-format
+msgid "Champ du compte : %s"
+msgstr "Поле учётной записи: %s"
+
+msgid "aucun budget"
+msgstr "нет бюджета"
+
+#, php-format
+msgid "Budget « %1$s » remplacé par « %2$s » à la signature de la fiche n° %3$s, d'après les droits de %4$s, qui l'a envoyée"
+msgstr "Бюджет «%1$s» заменён на «%2$s» при подписании листа № %3$s на основании прав пользователя %4$s, отправившего лист"
+
+msgid "Budget posé"
+msgstr "Бюджет установлен"
+
+msgid "Déjà sur ce budget"
+msgstr "Уже в этом бюджете"
+
+msgid "À la signature"
+msgstr "При подписании"
+
+msgid "Après le contrôle du retour"
+msgstr "После проверки возврата"
+
+msgid "Après les deux signatures de la passation"
+msgstr "После обеих подписей при передаче"
+
+msgid "Non modifié : élément déclaré manquant"
+msgstr "Не изменено: предмет отмечен как отсутствующий"
+
+msgid "Non modifié : service de la personne inconnu"
+msgstr "Не изменено: отдел сотрудника неизвестен"
+
+msgid "Non modifié : aucun budget pour ce service"
+msgstr "Не изменено: для этого отдела нет бюджета"
+
+msgid "Non modifié : aucun budget de stock choisi"
+msgstr "Не изменено: складской бюджет не выбран"
+
+msgid "Non modifié : la personne qui a envoyé la fiche n'a pas le droit de modifier ce matériel ou sa gestion financière"
+msgstr "Не изменено: у отправителя листа нет права изменять это оборудование или его финансовые данные"
+
+msgid "Non modifié : aucun droit vérifié à l'envoi (envoi automatique, ou option activée depuis)"
+msgstr "Не изменено: при отправке права не проверялись (автоматическая отправка или параметр включён позже)"
+
+msgid "Non modifié : le matériel a changé d'entité depuis l'envoi"
+msgstr "Не изменено: после отправки оборудование перешло в другую организацию"
+
+msgid "Non modifié : le matériel est attribué à une autre personne"
+msgstr "Не изменено: оборудование закреплено за другим сотрудником"
+
+msgid "Non modifié : budget supprimé ou indisponible dans l'entité du matériel"
+msgstr "Не изменено: бюджет удалён или недоступен в организации оборудования"
+
+msgid "Non modifié : matériel absent ou sans gestion financière"
+msgstr "Не изменено: оборудование отсутствует или не имеет финансовых данных"
+
+msgid "Non modifié : erreur, voir le journal du plugin"
+msgstr "Не изменено: ошибка, смотрите журнал плагина"
+
+msgid "Choisissez où lire le service de la personne."
+msgstr "Выберите, откуда брать отдел сотрудника."
+
+msgid "Enregistrez d'abord les réglages de cette entité."
+msgstr "Сначала сохраните настройки этой организации."
+
+msgid "Choisissez un service."
+msgstr "Выберите отдел."
+
+msgid "Choisissez un budget de cette entité que vous avez le droit de lire."
+msgstr "Выберите бюджет этой организации, который вы вправе просматривать."
+
+#, php-format
+msgid "Budget supprimé (n° %d)"
+msgstr "Удалённый бюджет (№ %d)"
+
+#, php-format
+msgid "Budget n° %d, non visible avec vos droits"
+msgstr "Бюджет № %d, недоступен с вашими правами"
+
+#, php-format
+msgid "Service n° %d, non visible avec vos droits"
+msgstr "Отдел № %d, недоступен с вашими правами"

@@ -153,6 +153,7 @@
             </a>
           </div>
           {% include '@assetsign/_seal_summary.html.twig' with {seal: seal, entity_id: entity_id} only %}
+          {% include '@assetsign/_budget_summary.html.twig' with {budget: service_budget, entity_id: entity_id} only %}
           {# Issue #474 : accessoires et kit d'exemple encore sous leur nom livre (en francais). #}
           {% if sample_rename %}
             <div class="alert alert-info py-2 px-3 mb-3" style="max-width: 900px;">

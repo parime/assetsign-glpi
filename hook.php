@@ -588,6 +588,9 @@ function plugin_assetsign_install(): bool {
     // Issue #375 : scellement des PDF signés (cle etrangere vers glpi_plugin_assetsign_assetsigns).
     \GlpiPlugin\Assetsign\SealSettings::install($migration);
     \GlpiPlugin\Assetsign\DocumentSeal::install($migration);
+    // Issue #509 : budget du service du beneficiaire (cle etrangere vers glpi_plugin_assetsign_assetsigns).
+    \GlpiPlugin\Assetsign\BudgetSettings::install($migration);
+    \GlpiPlugin\Assetsign\BudgetAllocation::install($migration);
     \GlpiPlugin\Assetsign\IntegrityCheck::install($migration);
     // Issue #510 : registre des fiches anonymisees (cle etrangere vers glpi_plugin_assetsign_assetsigns).
     \GlpiPlugin\Assetsign\Retention::install($migration);

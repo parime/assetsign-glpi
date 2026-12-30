@@ -14733,3 +14733,189 @@ msgstr "Link esterno con codice"
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Punti di controllo di manutenzione"
+
+msgid "Le budget de l'onglet Gestion d'un matériel suit le service de la personne qui l'utilise."
+msgstr "Il budget della scheda Gestione di un materiale segue il reparto della persona che lo usa."
+
+msgid "Attribution signée : le matériel, et celui remis avec, passent sur le budget du service."
+msgstr "Assegnazione firmata: il materiale, e quello consegnato insieme, passano sul budget del reparto."
+
+msgid "Restitution signée : ils reviennent au budget de stock, sauf un élément déclaré manquant."
+msgstr "Restituzione firmata: tornano al budget di magazzino, tranne un elemento dichiarato mancante."
+
+msgid "Service inconnu ou sans budget : rien n'est modifié ni bloqué, et la fiche le dit."
+msgstr "Reparto sconosciuto o senza budget: nulla è modificato né bloccato, e la scheda lo indica."
+
+msgid "La personne qui envoie la fiche doit avoir le droit de modifier le matériel et sa gestion financière. Ce droit est vérifié à l'envoi ; la personne qui signe n'en a pas besoin."
+msgstr "Chi invia la scheda deve avere il diritto di modificare il materiale e la sua gestione finanziaria. Questo diritto è verificato all'invio; chi firma non ne ha bisogno."
+
+msgid "Imputation active"
+msgstr "Imputazione attiva"
+
+msgid "Imputation désactivée"
+msgstr "Imputazione disattivata"
+
+msgid "Votre profil ne permet pas de lire les budgets de GLPI : vous ne pouvez pas en choisir."
+msgstr "Il proprio profilo non consente di leggere i budget di GLPI: non è possibile sceglierne uno."
+
+msgid "Mettre à jour le budget du matériel à la signature"
+msgstr "Aggiornare il budget del materiale alla firma"
+
+msgid "Où lire le service de la personne"
+msgstr "Dove leggere il reparto della persona"
+
+msgid "Groupe : le groupe par défaut de la personne ou, à défaut, son groupe quand il est unique. Un champ du compte est en général rempli par l'annuaire ; ne choisissez pas un champ qui contient un numéro propre à chaque personne."
+msgstr "Gruppo: il gruppo predefinito della persona o, in mancanza, il suo gruppo quando è unico. Un campo dell'account è di solito compilato dalla directory; non scegliere un campo che contiene un numero proprio di ogni persona."
+
+msgid "Budget de stock (matériel rendu)"
+msgstr "Budget di magazzino (materiale restituito)"
+
+msgid "Vide : le budget du matériel rendu n'est pas modifié."
+msgstr "Vuoto: il budget del materiale restituito non è modificato."
+
+msgid "Supprimer les réglages et les correspondances de cette entité ?"
+msgstr "Eliminare le impostazioni e le corrispondenze di questa entità?"
+
+msgid "Budget de chaque service"
+msgstr "Budget di ogni reparto"
+
+msgid "Aucune correspondance pour le moment : aucun budget de service ne sera posé."
+msgstr "Nessuna corrispondenza per il momento: nessun budget di reparto sarà impostato."
+
+msgid "Budget"
+msgstr "Budget"
+
+msgid "Budget supprimé"
+msgstr "Budget eliminato"
+
+msgid "Retirer cette correspondance"
+msgstr "Rimuovi questa corrispondenza"
+
+#, php-format
+msgid "%d correspondance d'une autre source est conservée : elle resservira si vous rechoisissez cette source."
+msgid_plural "%d correspondances d'autres sources sont conservées : elles resserviront si vous rechoisissez ces sources."
+msgstr[0] "%d corrispondenza di un'altra fonte è conservata: servirà di nuovo se si sceglie ancora quella fonte."
+msgstr[1] "%d corrispondenze di altre fonti sono conservate: serviranno di nuovo se si scelgono ancora quelle fonti."
+
+msgid "Code du service"
+msgstr "Codice del reparto"
+
+msgid "Plusieurs services peuvent mener au même budget. Un service déjà dans la liste change de budget."
+msgstr "Più reparti possono portare allo stesso budget. Un reparto già in elenco cambia budget."
+
+msgid "Enregistrez d'abord les réglages de cette entité pour ajouter des services."
+msgstr "Salvare prima le impostazioni di questa entità per aggiungere reparti."
+
+msgid "Budget du service"
+msgstr "Budget del reparto"
+
+msgid "Retour au budget de stock"
+msgstr "Ritorno al budget di magazzino"
+
+#, php-format
+msgid "Service : %s"
+msgstr "Reparto: %s"
+
+msgid "Service inconnu"
+msgstr "Reparto sconosciuto"
+
+msgid "Ce qui a été fait à la signature dans l'onglet Gestion de chaque matériel. Un budget non modifié peut être corrigé à la main sur le matériel."
+msgstr "Ciò che è stato fatto alla firma nella scheda Gestione di ogni materiale. Un budget non modificato può essere corretto a mano sul materiale."
+
+msgid "Rien ne change avant la signature. Un budget non trouvé n'empêche ni l'envoi ni la signature."
+msgstr "Nulla cambia prima della firma. Un budget non trovato non impedisce né l'invio né la firma."
+
+msgid "Si l'entité lit le service dans un champ du compte (réglage « Budget du service du bénéficiaire »), le service est celui noté sur la fiche à sa signature, pour toute la durée d'usage."
+msgstr "Se l'entità legge il reparto in un campo dell'account (impostazione «Budget del reparto del beneficiario»), il reparto è quello annotato sulla scheda alla firma, per tutta la durata d'uso."
+
+msgid "Budget du service du bénéficiaire"
+msgstr "Budget del reparto del beneficiario"
+
+msgid "Régler les budgets"
+msgstr "Configura i budget"
+
+msgid "Groupe GLPI de la personne"
+msgstr "Gruppo GLPI della persona"
+
+#, php-format
+msgid "Champ du compte : %s"
+msgstr "Campo dell'account: %s"
+
+msgid "aucun budget"
+msgstr "nessun budget"
+
+#, php-format
+msgid "Budget « %1$s » remplacé par « %2$s » à la signature de la fiche n° %3$s, d'après les droits de %4$s, qui l'a envoyée"
+msgstr "Budget «%1$s» sostituito da «%2$s» alla firma della scheda n. %3$s, in base ai diritti di %4$s, che l'ha inviata"
+
+msgid "Budget posé"
+msgstr "Budget impostato"
+
+msgid "Déjà sur ce budget"
+msgstr "Già su questo budget"
+
+msgid "À la signature"
+msgstr "Alla firma"
+
+msgid "Après le contrôle du retour"
+msgstr "Dopo il controllo del reso"
+
+msgid "Après les deux signatures de la passation"
+msgstr "Dopo le due firme del passaggio"
+
+msgid "Non modifié : élément déclaré manquant"
+msgstr "Non modificato: elemento dichiarato mancante"
+
+msgid "Non modifié : service de la personne inconnu"
+msgstr "Non modificato: reparto della persona sconosciuto"
+
+msgid "Non modifié : aucun budget pour ce service"
+msgstr "Non modificato: nessun budget per questo reparto"
+
+msgid "Non modifié : aucun budget de stock choisi"
+msgstr "Non modificato: nessun budget di magazzino scelto"
+
+msgid "Non modifié : la personne qui a envoyé la fiche n'a pas le droit de modifier ce matériel ou sa gestion financière"
+msgstr "Non modificato: chi ha inviato la scheda non può modificare questo materiale o la sua gestione finanziaria"
+
+msgid "Non modifié : aucun droit vérifié à l'envoi (envoi automatique, ou option activée depuis)"
+msgstr "Non modificato: nessun diritto verificato all'invio (invio automatico o opzione attivata dopo)"
+
+msgid "Non modifié : le matériel a changé d'entité depuis l'envoi"
+msgstr "Non modificato: il materiale ha cambiato entità dopo l'invio"
+
+msgid "Non modifié : le matériel est attribué à une autre personne"
+msgstr "Non modificato: il materiale è assegnato a un'altra persona"
+
+msgid "Non modifié : budget supprimé ou indisponible dans l'entité du matériel"
+msgstr "Non modificato: budget eliminato o non disponibile nell'entità del materiale"
+
+msgid "Non modifié : matériel absent ou sans gestion financière"
+msgstr "Non modificato: materiale assente o senza gestione finanziaria"
+
+msgid "Non modifié : erreur, voir le journal du plugin"
+msgstr "Non modificato: errore, vedere il registro del plugin"
+
+msgid "Choisissez où lire le service de la personne."
+msgstr "Scegliere dove leggere il reparto della persona."
+
+msgid "Enregistrez d'abord les réglages de cette entité."
+msgstr "Salvare prima le impostazioni di questa entità."
+
+msgid "Choisissez un service."
+msgstr "Scegliere un reparto."
+
+msgid "Choisissez un budget de cette entité que vous avez le droit de lire."
+msgstr "Scegliere un budget di questa entità che si ha il diritto di leggere."
+
+#, php-format
+msgid "Budget supprimé (n° %d)"
+msgstr "Budget eliminato (n. %d)"
+
+#, php-format
+msgid "Budget n° %d, non visible avec vos droits"
+msgstr "Budget n. %d, non visibile con i propri diritti"
+
+#, php-format
+msgid "Service n° %d, non visible avec vos droits"
+msgstr "Reparto n. %d, non visibile con i propri diritti"

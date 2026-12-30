@@ -36,6 +36,9 @@ final class UsageReportLogic {
    /** Duree maximale d'une periode, en annees. */
    public const MAX_YEARS = 5;
 
+   /** « group » d'une ligne dont le service vient d'un champ du compte, fige sur la fiche (issue #509). */
+   public const FROM_ACCOUNT = -1;
+
    /** Remise : debut d'une detention. */
    public const EVENT_START = 'start';
    /** Restitution : fin de la detention de cette personne. */
@@ -198,8 +201,9 @@ final class UsageReportLogic {
       $totals = [];
       $items = [];
       foreach ($rows as $row) {
-         $group = (int) $row['group'];
-         $totals[$group] ??= ['group' => $group, 'service' => (string) $row['service'], 'days' => 0, 'items' => 0];
+         $groupId = (int) $row['group'];
+         $group = $groupId === self::FROM_ACCOUNT ? 'account:' . $row['service'] : $groupId;
+         $totals[$group] ??= ['group' => $groupId, 'service' => (string) $row['service'], 'days' => 0, 'items' => 0];
          $totals[$group]['days'] += (int) $row['days'];
          $items[$group][$row['itemtype'] . ':' . $row['items_id']] = true;
       }
