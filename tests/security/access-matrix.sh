@@ -544,13 +544,13 @@ for action in external_send external_code external_revoke; do
   expect "front/assetsign.form.php : $action sur la feuille de B" $NF_POST "$(post assetsign.form.php "$action=1&id=$(id assetsign_B)")"
   expect "front/assetsign.form.php : $action sans jeton CSRF"  403   "$(code -d "$action=1&id=$(id assetsign_A)" "$P/assetsign.form.php")"
 done
-expect "front/config.php : signature sans compte de B"         $DENY_W "$(post config.php "update=1&entities_id=$(id b)&recovery_end_date_days=30&external_sign_validity_days=2")"
-expect "front/config.php : signature sans compte, option coupée" 302 "$(post config.php "update=1&entities_id=$(id a)&recovery_end_date_days=30")"
+expect "front/config.php : signature sans compte de B"         $DENY_W "$(post config.php "update=1&entities_id=$(id b)&recovery_end_date_days=30&enable_passport=1&enable_reserved_loans=1&external_sign_validity_days=2")"
+expect "front/config.php : signature sans compte, option coupée" 302 "$(post config.php "update=1&entities_id=$(id a)&recovery_end_date_days=30&enable_passport=1&enable_reserved_loans=1")"
 XJAR=$(mktemp); XP=$P/externalsign.php; FORGED=$(printf 'A%.0s' $(seq 1 43))
 anon() { curl -s -c "$XJAR" -b "$XJAR" "$@"; }
 expect "front/externalsign.php : option désactivée"            404   "$(anon -o /dev/null -w '%{http_code}' "$XP")"
 expect "front/externalsign.php : envoi, option désactivée"     404   "$(anon -o /dev/null -w '%{http_code}' -d "action=open" "$XP")"
-expect "front/config.php : signature sans compte, option active" 302 "$(post config.php "update=1&entities_id=$(id a)&recovery_end_date_days=30&external_sign_types%5B%5D=0")"
+expect "front/config.php : signature sans compte, option active" 302 "$(post config.php "update=1&entities_id=$(id a)&recovery_end_date_days=30&enable_passport=1&enable_reserved_loans=1&external_sign_types%5B%5D=0")"
 xpage=$(anon -D "$XJAR.h" "$XP"); xheaders=$(tr -d '\r' < "$XJAR.h")
 shows  "front/externalsign.php : page affichée sans connexion" 'id="code-form"' oui "$xpage"
 shows  "front/externalsign.php : rien des fiches"              "securite" non "$xpage"
@@ -572,7 +572,7 @@ expect "front/externalsign.php : code demandé, lien inventé"   '{"success":tru
 expect "front/externalsign.php : sans jeton de formulaire"     403   "$(anon -o /dev/null -w '%{http_code}' -d "action=request_code&t=$FORGED" "$XP")"
 expect "front/externalsign.php : depuis un autre site"         403   "$(anon -o /dev/null -w '%{http_code}' -H 'Sec-Fetch-Site: cross-site' -d "action=request_code&t=$FORGED&form_token=$XFORM" "$XP")"
 expect "front/externalsign.php : n'ouvre pas GLPI"             non   "$([ "$(anon -o /dev/null -w '%{http_code}' "$P/assetsign.php")" = 200 ] && echo oui || echo non)"
-expect "front/config.php : signature sans compte, option coupée" 302 "$(post config.php "update=1&entities_id=$(id a)&recovery_end_date_days=30")"
+expect "front/config.php : signature sans compte, option coupée" 302 "$(post config.php "update=1&entities_id=$(id a)&recovery_end_date_days=30&enable_passport=1&enable_reserved_loans=1")"
 rm -f "$XJAR" "$XJAR.h"
 
 rm -f "$JAR"
