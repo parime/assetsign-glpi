@@ -84,7 +84,8 @@
     <div class="card-body">
       <div class="row g-2" role="radiogroup" aria-label="{{ __('2. Choisir l\'action', 'assetsign') }}">
         {% for c in cards %}
-          <div class="col-12 col-sm-6 col-lg">
+          {# Au-delà de six cartes, quatre par ligne : sur une seule ligne à 1280 px, les titres débordaient. #}
+          <div class="col-12 col-sm-6 {{ cards|length > 6 ? 'col-lg-3' : 'col-lg' }}">
             <input type="radio" class="btn-check" name="assetsign_action" id="assetsign-action-{{ c.type }}" value="{{ c.type }}"
                    data-action="{{ c.action }}" autocomplete="off" {{ c.reason ? 'disabled' : '' }}>
             <label class="card card-sm h-100 assetsign-action-card" for="assetsign-action-{{ c.type }}">

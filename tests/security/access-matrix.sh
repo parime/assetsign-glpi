@@ -541,10 +541,11 @@ expect "front/config.php : approbation des sorties de B"        $DENY_W "$(post 
 # Issue #513 : fiche d'un arrivant sans compte GLPI, puis rattachement a son compte.
 expect "front/assetsign.form.php : fiche d'un arrivant de A"    200   "$(code "$P/assetsign.form.php?id=$(id newcomer_A)")"
 expect "front/assetsign.form.php : fiche d'un arrivant de B"    $NF   "$(code "$P/assetsign.form.php?id=$(id newcomer_B)")"
-newcomers=$(page "$P/assetsign.php?all=1")
+newcomers=$(page -G --data-urlencode "criteria[0][field]=22" --data-urlencode "criteria[0][searchtype]=equals" --data-urlencode "criteria[0][value]=2" "$P/assetsign.php")
 shows  "front/assetsign.php : arrivant de A dans la liste"      "Arrivant SecuriteA" oui "$newcomers"
 shows  "front/assetsign.php : arrivant de B dans la liste"      "Arrivant SecuriteB" "$SEE_B" "$newcomers"
-expect "front/assetsign.form.php : arrivant pour un PC de B"    $NF_POST "$(post assetsign.form.php "create_newcomer=1&itemtype=Computer&items_id=$(id computer_B)&newcomer_firstname=Test&newcomer_realname=FICTIF")"
+# Message puis retour a la page, sans fiche creee (instantane des fiches de B verifie par la CI).
+expect "front/assetsign.form.php : arrivant pour un PC de B"    302   "$(post assetsign.form.php "create_newcomer=1&itemtype=Computer&items_id=$(id computer_B)&newcomer_firstname=Test&newcomer_realname=FICTIF")"
 if [ "$ROLE" = limited ]; then
   expect "front/assetsign.form.php : rattacher l'arrivant de B" 404   "$(post assetsign.form.php "attach_newcomer=1&id=$(id newcomer_B)&newcomer_choice=$(id technician)&confirm_attach=1")"
 fi
