@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.46.0] - 2026-12-30
+
 ### Added
 
 - **Conditions particulières par type de matériel** (#558). Véhicule, téléphone, badge, ordinateur de
