@@ -10707,3 +10707,101 @@ msgstr ""
 
 msgid "Dossier de départ"
 msgstr "Teczka odejścia"
+
+msgid "Personne qui remet le matériel enregistrée."
+msgstr "Zapisano osobę przekazującą sprzęt."
+
+msgid "Utilisateur précédent"
+msgstr "Poprzedni użytkownik"
+
+msgid "Groupe précédent"
+msgstr "Poprzednia grupa"
+
+msgid "Remis en main propre par"
+msgstr "Przekazane osobiście przez"
+
+msgid ""
+"Cette fiche ne peut plus être modifiée (déjà signée, expirée ou annulée)."
+msgstr ""
+"Tego dokumentu nie można już zmienić (podpisany, wygasły lub anulowany)."
+
+msgid "Personne introuvable, inactive ou sans accès à l'entité de cette fiche."
+msgstr ""
+"Osoba nie istnieje, jest nieaktywna lub nie ma dostępu do jednostki tego "
+"dokumentu."
+
+#, php-format
+msgid "Remis en main propre par : %1$s (avant : %2$s)"
+msgstr "Przekazane osobiście przez: %1$s (wcześniej: %2$s)"
+
+msgid "Non renseigné"
+msgstr "Nie podano"
+
+msgid "Affecté avant la remise à"
+msgstr "Przed przekazaniem przypisane do"
+
+msgid "Affecté avant la reprise à"
+msgstr "Przed zwrotem przypisane do"
+
+msgid "Création automatique"
+msgstr "Utworzone automatycznie"
+
+#, php-format
+msgid "Groupe : %s"
+msgstr "Grupa: %s"
+
+msgid "Non enregistré (fiche créée avant cette fonction)"
+msgstr "Nie zarejestrowano (dokument utworzony przed dodaniem tej funkcji)"
+
+msgid ""
+"Par défaut, la personne qui prépare la fiche. Modifiable jusqu'à la "
+"signature."
+msgstr ""
+"Domyślnie osoba przygotowująca dokument. Można zmienić do momentu podpisania."
+
+msgid "Personne (matériel non affecté)"
+msgstr "Nikt (sprzęt nieprzypisany)"
+
+msgid "Préparation et remise"
+msgstr "Przygotowanie i przekazanie"
+
+msgid "Repris en main propre par"
+msgstr "Odebrane osobiście przez"
+
+msgid "Avec un emplacement de signature sur le document à signer à la main."
+msgstr "Z miejscem na podpis w dokumencie podpisywanym odręcznie."
+
+msgid ""
+"Ces quatre réglages s'appliquent aux prochains documents ; un PDF déjà signé "
+"n'est jamais modifié."
+msgstr ""
+"Te cztery ustawienia dotyczą przyszłych dokumentów; podpisany już plik PDF "
+"nigdy nie jest zmieniany."
+
+msgid "PDF : afficher les adresses e-mail"
+msgstr "PDF: pokaż adresy e-mail"
+
+msgid "PDF : afficher qui a préparé le document"
+msgstr "PDF: pokaż, kto przygotował dokument"
+
+msgid "PDF : afficher qui remet le matériel en main propre"
+msgstr "PDF: pokaż, kto osobiście przekazuje sprzęt"
+
+msgid "PDF : afficher à qui le matériel était affecté avant la remise"
+msgstr "PDF: pokaż, do kogo sprzęt był przypisany przed przekazaniem"
+
+msgid ""
+"Utilisateur et groupe. Le bénéficiaire lit ce document : décochez si le nom "
+"du détenteur précédent ne doit pas lui être communiqué."
+msgstr ""
+"Użytkownik i grupa. Odbiorca czyta ten dokument: odznacz, jeśli nie powinien "
+"poznać nazwiska poprzedniego posiadacza."
+
+msgid "Document préparé par"
+msgstr "Dokument przygotowany przez"
+
+msgid "Partie qui remet"
+msgstr "Strona przekazująca"
+
+msgid "Partie qui reprend"
+msgstr "Strona odbierająca"

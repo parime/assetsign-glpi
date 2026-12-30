@@ -28,6 +28,7 @@ use GlpiPlugin\Assetsign\DestructionDetails;
 use GlpiPlugin\Assetsign\DonDetails;
 use GlpiPlugin\Assetsign\FieldsPluginLogic;
 use GlpiPlugin\Assetsign\FieldsPluginValues;
+use GlpiPlugin\Assetsign\HandoverParties;
 use GlpiPlugin\Assetsign\InterventionReport;
 use GlpiPlugin\Assetsign\PaperSignature;
 use GlpiPlugin\Assetsign\QrCode;
@@ -114,6 +115,21 @@ final class HandoverPdfBuilder
        $beneficiary = $assetsign->getBeneficiary();
        $beneficiaryName = PdfMetadata::personName($beneficiary);
        $signers = [];
+       // Issue #572 : la personne qui remet le matériel signe à gauche du bénéficiaire.
+       $handedOverId = 0;
+       $handedOver = new \User();
+      if (!empty(Config::getForEntity((int) $assetsign->fields['entities_id'])->fields['pdf_show_handed_over_by'])
+           && (int) ($assetsign->fields['users_id_handedover'] ?? 0) > 0
+           && $handedOver->getFromDB((int) $assetsign->fields['users_id_handedover'])
+       ) {
+          $handedOverId = $handedOver->getID();
+          $signers[] = [
+              'role'      => (int) $assetsign->fields['type'] === Assetsign::TYPE_RETURN ? 'taken_back' : 'handed_over',
+              'name'      => PdfMetadata::personName($handedOver->fields),
+              'title'     => PdfMetadata::signerTitle($handedOver->fields),
+              'on_behalf' => '',
+          ];
+      }
        $delegate = $assetsign->getDelegate();
       if ($delegate !== null) {
           $signers[] = ['role' => 'delegate', 'name' => PdfMetadata::personName($delegate), 'title' => PdfMetadata::signerTitle($delegate), 'on_behalf' => $beneficiaryName];
@@ -125,7 +141,7 @@ final class HandoverPdfBuilder
           $signers[] = ['role' => 'cosigner', 'name' => PdfMetadata::personName($cosigner), 'title' => PdfMetadata::signerTitle($cosigner), 'on_behalf' => ''];
       }
        $technician = new \User();
-      if ((int) $assetsign->fields['users_id_tech'] > 0 && $technician->getFromDB((int) $assetsign->fields['users_id_tech'])) {
+      if ((int) $assetsign->fields['users_id_tech'] > 0 && (int) $assetsign->fields['users_id_tech'] !== $handedOverId && $technician->getFromDB((int) $assetsign->fields['users_id_tech'])) {
           $signers[] = ['role' => 'technician', 'name' => PdfMetadata::personName($technician->fields), 'title' => PdfMetadata::signerTitle($technician->fields), 'on_behalf' => ''];
       }
        return $signers;
@@ -275,6 +291,9 @@ final class HandoverPdfBuilder
            'intervention'       => (int) $assetsign->fields['type'] === Assetsign::TYPE_INTERVENTION
                ? InterventionReport::getDisplayDataForSheet($assetsign)
                : null,
+           // Issue #572 : partie qui remet (à gauche) et bénéficiaire (à droite) ; adresses e-mail.
+           'parties'            => HandoverParties::getForPdf($assetsign, $config),
+           'show_emails'        => (bool) ($config->fields['pdf_show_emails'] ?? 1),
        ], $extra));
    }
 
@@ -414,8 +433,13 @@ final class HandoverPdfBuilder
            'lieu_beneficiaire' => htmlescape('Siège > Bureau 204'),
        ];
 
+       $settings = array_intersect_key($overrides, ['pdf_show_prepared_by' => 1, 'pdf_show_previous_assignee' => 1, 'pdf_show_handed_over_by' => 1, 'pdf_show_emails' => 1])
+           + $config->fields;
+
        return TemplateRenderer::getInstance()->render('@assetsign/pdf/handover.html.twig', [
            'html_lang'           => PdfLanguage::htmlLang(),
+           'parties'             => HandoverParties::getSample($type, $settings),
+           'show_emails'         => (bool) ($settings['pdf_show_emails'] ?? 1),
            // Issue #273 : exemple de reference au format de l'entite (vide : identifiant, comme avant).
            'assetsign'              => ['id' => 0, 'date_creation' => date('Y-m-d H:i:s'), 'reference' => $config->getReferencePreview()['example']],
            'user'                => ['firstname' => 'Alex', 'realname' => 'Dupont', 'name' => 'adupont', 'email' => 'alex.dupont@exemple.fr'],

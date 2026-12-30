@@ -10752,3 +10752,101 @@ msgstr "Cette fiche se relance et s'annule depuis le dossier de départ."
 
 msgid "Dossier de départ"
 msgstr "Dossier de départ"
+
+msgid "Personne qui remet le matériel enregistrée."
+msgstr "Personne qui remet le matériel enregistrée."
+
+msgid "Utilisateur précédent"
+msgstr "Utilisateur précédent"
+
+msgid "Groupe précédent"
+msgstr "Groupe précédent"
+
+msgid "Remis en main propre par"
+msgstr "Remis en main propre par"
+
+msgid ""
+"Cette fiche ne peut plus être modifiée (déjà signée, expirée ou annulée)."
+msgstr ""
+"Cette fiche ne peut plus être modifiée (déjà signée, expirée ou annulée)."
+
+msgid "Personne introuvable, inactive ou sans accès à l'entité de cette fiche."
+msgstr ""
+"Personne introuvable, inactive ou sans accès à l'entité de cette fiche."
+
+#, php-format
+msgid "Remis en main propre par : %1$s (avant : %2$s)"
+msgstr "Remis en main propre par : %1$s (avant : %2$s)"
+
+msgid "Non renseigné"
+msgstr "Non renseigné"
+
+msgid "Affecté avant la remise à"
+msgstr "Affecté avant la remise à"
+
+msgid "Affecté avant la reprise à"
+msgstr "Affecté avant la reprise à"
+
+msgid "Création automatique"
+msgstr "Création automatique"
+
+#, php-format
+msgid "Groupe : %s"
+msgstr "Groupe : %s"
+
+msgid "Non enregistré (fiche créée avant cette fonction)"
+msgstr "Non enregistré (fiche créée avant cette fonction)"
+
+msgid ""
+"Par défaut, la personne qui prépare la fiche. Modifiable jusqu'à la "
+"signature."
+msgstr ""
+"Par défaut, la personne qui prépare la fiche. Modifiable jusqu'à la "
+"signature."
+
+msgid "Personne (matériel non affecté)"
+msgstr "Personne (matériel non affecté)"
+
+msgid "Préparation et remise"
+msgstr "Préparation et remise"
+
+msgid "Repris en main propre par"
+msgstr "Repris en main propre par"
+
+msgid "Avec un emplacement de signature sur le document à signer à la main."
+msgstr "Avec un emplacement de signature sur le document à signer à la main."
+
+msgid ""
+"Ces quatre réglages s'appliquent aux prochains documents ; un PDF déjà signé "
+"n'est jamais modifié."
+msgstr ""
+"Ces quatre réglages s'appliquent aux prochains documents ; un PDF déjà signé "
+"n'est jamais modifié."
+
+msgid "PDF : afficher les adresses e-mail"
+msgstr "PDF : afficher les adresses e-mail"
+
+msgid "PDF : afficher qui a préparé le document"
+msgstr "PDF : afficher qui a préparé le document"
+
+msgid "PDF : afficher qui remet le matériel en main propre"
+msgstr "PDF : afficher qui remet le matériel en main propre"
+
+msgid "PDF : afficher à qui le matériel était affecté avant la remise"
+msgstr "PDF : afficher à qui le matériel était affecté avant la remise"
+
+msgid ""
+"Utilisateur et groupe. Le bénéficiaire lit ce document : décochez si le nom "
+"du détenteur précédent ne doit pas lui être communiqué."
+msgstr ""
+"Utilisateur et groupe. Le bénéficiaire lit ce document : décochez si le nom "
+"du détenteur précédent ne doit pas lui être communiqué."
+
+msgid "Document préparé par"
+msgstr "Document préparé par"
+
+msgid "Partie qui remet"
+msgstr "Partie qui remet"
+
+msgid "Partie qui reprend"
+msgstr "Partie qui reprend"

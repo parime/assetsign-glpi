@@ -390,7 +390,8 @@ class Assetsign extends Compat\Base\AssetsignBase
            'massiveaction'    => false,
        ];
 
-       return $tab;
+       // Issue #572 : qui a préparé la fiche, affectation précédente, qui a remis le matériel.
+       return array_merge($tab, HandoverParties::searchOptions(self::getTable()));
    }
 
     /**
@@ -494,9 +495,18 @@ class Assetsign extends Compat\Base\AssetsignBase
        return true;
    }
 
-    /** Issue #273 : la reference est figee a la creation, aucune mise a jour ne peut la changer. */
+    /** Issue #572 : préparateur, affectation précédente et personne qui remet, figés dès la création. */
+   public function prepareInputForAdd($input) {
+       $input = parent::prepareInputForAdd($input);
+       return is_array($input) ? HandoverParties::completeInput($input) : $input;
+   }
+
+    /**
+     * Issue #273 : la reference est figee a la creation, aucune mise a jour ne peut la changer ; de
+     * meme pour le préparateur et l'affectation précédente (issue #572).
+     */
    public function prepareInputForUpdate($input) {
-       unset($input['reference']);
+       unset($input['reference'], $input['users_id_prepared'], $input['users_id_previous'], $input['previous_groups'], $input['parties_recorded']);
        return parent::prepareInputForUpdate($input);
    }
 
@@ -740,6 +750,8 @@ class Assetsign extends Compat\Base\AssetsignBase
            'intervention'     => !$this->isNewID($ID) && (int) $this->fields['type'] === self::TYPE_INTERVENTION
                ? InterventionReport::getDisplayDataForSheet($this)
                : null,
+           // Issue #572 : préparateur, affectation précédente, remise en main propre.
+           'parties'      => $this->isNewID($ID) ? null : HandoverParties::getDisplayData($this),
            'csrf_token'   => \Session::getNewCSRFToken(),
        ]);
 
@@ -2026,6 +2038,7 @@ class Assetsign extends Compat\Base\AssetsignBase
            'type'                        => $type,
            'status'                      => $asDraft ? self::STATUS_DRAFT : self::STATUS_PENDING,
            'tickets_id'                  => $tickets_id,
+           '_previous_assignment'        => HandoverParties::beforeChange($item),
        ]);
 
       if (!$id) {
@@ -5266,6 +5279,7 @@ class Assetsign extends Compat\Base\AssetsignBase
              $migration->migrationOneTable($table);
          }
       }
+       HandoverParties::migrate($migration, $table);
 
        // Resultats de checklist qualite (cf. ROADMAP.md V1, issue #74, ChecklistItem) :
        // meme motif dual-table que glpi_plugin_assetsign_maintenancechecklistvalues

@@ -12099,3 +12099,100 @@ msgstr ""
 
 msgid "Dossier de départ"
 msgstr "Дело об увольнении"
+
+msgid "Personne qui remet le matériel enregistrée."
+msgstr "Сотрудник, передающий оборудование, сохранён."
+
+msgid "Utilisateur précédent"
+msgstr "Предыдущий пользователь"
+
+msgid "Groupe précédent"
+msgstr "Предыдущая группа"
+
+msgid "Remis en main propre par"
+msgstr "Передал лично"
+
+msgid ""
+"Cette fiche ne peut plus être modifiée (déjà signée, expirée ou annulée)."
+msgstr ""
+"Этот документ больше нельзя изменить (уже подписан, истёк или отменён)."
+
+msgid "Personne introuvable, inactive ou sans accès à l'entité de cette fiche."
+msgstr ""
+"Сотрудник не найден, неактивен или не имеет доступа к организации этого "
+"документа."
+
+#, php-format
+msgid "Remis en main propre par : %1$s (avant : %2$s)"
+msgstr "Передал лично: %1$s (ранее: %2$s)"
+
+msgid "Non renseigné"
+msgstr "Не указано"
+
+msgid "Affecté avant la remise à"
+msgstr "До передачи закреплено за"
+
+msgid "Affecté avant la reprise à"
+msgstr "До возврата закреплено за"
+
+msgid "Création automatique"
+msgstr "Создано автоматически"
+
+#, php-format
+msgid "Groupe : %s"
+msgstr "Группа: %s"
+
+msgid "Non enregistré (fiche créée avant cette fonction)"
+msgstr "Не записано (документ создан до появления этой функции)"
+
+msgid ""
+"Par défaut, la personne qui prépare la fiche. Modifiable jusqu'à la "
+"signature."
+msgstr "По умолчанию тот, кто готовит документ. Можно изменить до подписания."
+
+msgid "Personne (matériel non affecté)"
+msgstr "Никто (оборудование не закреплено)"
+
+msgid "Préparation et remise"
+msgstr "Подготовка и передача"
+
+msgid "Repris en main propre par"
+msgstr "Принял обратно лично"
+
+msgid "Avec un emplacement de signature sur le document à signer à la main."
+msgstr "С местом для подписи в документе, подписываемом от руки."
+
+msgid ""
+"Ces quatre réglages s'appliquent aux prochains documents ; un PDF déjà signé "
+"n'est jamais modifié."
+msgstr ""
+"Эти четыре настройки действуют для будущих документов; уже подписанный PDF "
+"никогда не изменяется."
+
+msgid "PDF : afficher les adresses e-mail"
+msgstr "PDF: показывать адреса электронной почты"
+
+msgid "PDF : afficher qui a préparé le document"
+msgstr "PDF: показывать, кто подготовил документ"
+
+msgid "PDF : afficher qui remet le matériel en main propre"
+msgstr "PDF: показывать, кто лично передаёт оборудование"
+
+msgid "PDF : afficher à qui le matériel était affecté avant la remise"
+msgstr "PDF: показывать, за кем было закреплено оборудование до передачи"
+
+msgid ""
+"Utilisateur et groupe. Le bénéficiaire lit ce document : décochez si le nom "
+"du détenteur précédent ne doit pas lui être communiqué."
+msgstr ""
+"Пользователь и группа. Получатель читает этот документ: снимите флажок, если "
+"ему нельзя сообщать имя предыдущего владельца."
+
+msgid "Document préparé par"
+msgstr "Документ подготовил"
+
+msgid "Partie qui remet"
+msgstr "Передающая сторона"
+
+msgid "Partie qui reprend"
+msgstr "Принимающая сторона"

@@ -132,6 +132,10 @@
       </div>
     {% endif %}
 
+    {% if parties|default(null) %}
+      {% include '@assetsign/_handover_parties.html.twig' %}
+    {% endif %}
+
     {# Issue #193 : pret temporaire - une date de retour prevue fait de l'attribution un pret #}
     {% set loan_until = item.fields.loan_until|default(null) %}
     {% if loan_until or can_edit_loan|default(false) %}
