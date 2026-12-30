@@ -14607,7 +14607,7 @@ msgid ""
 msgstr ""
 "%1$d altro/i dispositivo/i da rinnovare non figurano in questo cambiamento, "
 "limitato a %2$d dispositivi (impostazione della Configurazione). L'elenco "
-"completo è in Risorse > AssetSign > Rinnovo del parco."
+"completo è in Asset > AssetSign > Rinnovo del parco."
 
 msgid "Ouvrez et lisez la charte avant de signer :"
 msgstr "Aprire e leggere il regolamento prima di firmare:"
