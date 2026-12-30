@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.45.0] - 2026-12-30
+
 ### Added
 
 - **« Mon équipe » pour les responsables** (#569). Dans « Mon matériel et mes documents »,
