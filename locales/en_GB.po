@@ -13093,8 +13093,15 @@ msgstr "Setup > Dropdowns"
 
 #: src/Template.php:273
 #, php-format
-msgid "Le gabarit « %1$s » est le seul gabarit par défaut du type « %2$s » à l'entité racine : il ne peut pas être supprimé, désactivé, déplacé ni perdre son statut par défaut. Choisissez d'abord un autre gabarit par défaut pour ce type."
-msgstr "Template \"%1$s\" is the only default template of type \"%2$s\" in the root entity: it cannot be deleted, deactivated, moved or lose its default status. First choose another default template for this type."
+msgid ""
+"Le gabarit « %1$s » est le seul gabarit par défaut du type « %2$s » à "
+"l'entité racine : il ne peut pas être supprimé, désactivé, déplacé ni perdre "
+"son statut par défaut. Choisissez d'abord un autre gabarit par défaut pour "
+"ce type."
+msgstr ""
+"Template \"%1$s\" is the only default template of type \"%2$s\" in the root "
+"entity: it cannot be deleted, deactivated, moved or lose its default status. "
+"First choose another default template for this type."
 
 #: src/Template.php:303
 #, php-format
@@ -13119,54 +13126,50 @@ msgid "Gérer les chartes"
 msgstr "Manage charters"
 
 #: templates/template_form.html.twig
-msgid "Copie d'un gabarit existant : modifiez-la, puis cliquez sur « Créer ». Le gabarit d'origine ne change pas."
-msgstr "Copy of an existing template: edit it, then click \"Create\". The original template does not change."
+msgid ""
+"Copie d'un gabarit existant : modifiez-la, puis cliquez sur « Créer ». Le "
+"gabarit d'origine ne change pas."
+msgstr ""
+"Copy of an existing template: edit it, then click \"Create\". The original "
+"template does not change."
 
 #: templates/template_form.html.twig
 msgid "Dupliquer"
 msgstr "Duplicate"
 
 #: templates/template_form.html.twig
-msgid "Il remplace le gabarit par défaut actuel de ce type dans la même entité."
-msgstr "It replaces the current default template of this type in the same entity."
+msgid ""
+"Il remplace le gabarit par défaut actuel de ce type dans la même entité."
+msgstr ""
+"It replaces the current default template of this type in the same entity."
 
 #: templates/template_form.html.twig
-msgid "Lecture seule : votre profil ou votre entité ne permet pas de modifier ce gabarit."
-msgstr "Read only: your profile or your entity does not allow you to edit this template."
+msgid ""
+"Lecture seule : votre profil ou votre entité ne permet pas de modifier ce "
+"gabarit."
+msgstr ""
+"Read only: your profile or your entity does not allow you to edit this "
+"template."
 
 #: templates/template_form.html.twig
-msgid "Seul gabarit par défaut de ce type à l'entité racine : il ne peut être ni supprimé, ni désactivé. Pour le remplacer, cochez cette case sur un autre gabarit du même type."
-msgstr "Only default template of this type in the root entity: it cannot be deleted or deactivated. To replace it, tick this box on another template of the same type."
+msgid ""
+"Seul gabarit par défaut de ce type à l'entité racine : il ne peut être ni "
+"supprimé, ni désactivé. Pour le remplacer, cochez cette case sur un autre "
+"gabarit du même type."
+msgstr ""
+"Only default template of this type in the root entity: it cannot be deleted "
+"or deactivated. To replace it, tick this box on another template of the same "
+"type."
 
 #: templates/template_form.html.twig
-msgid "Une entité sans gabarit par défaut utilise celui de l'entité parente la plus proche qui a coché « Sous-entités », puis celui de l'entité racine, qui sert toujours à toutes les entités."
-msgstr "An entity without a default template uses the one of the nearest parent entity that ticked \"Child entities\", then the one of the root entity, which always serves every entity."
-
-#~ msgid "Configuration assetsign & signature"
-#~ msgstr "Handover & signature configuration"
-
-#~ msgid "+ Nouveau gabarit"
-#~ msgstr "+ New template"
-
-#~ msgid "Accessoires d'attribution"
-#~ msgstr "Attribution accessories"
-
-#~ msgid ""
-#~ "Ce matériel n'a pas d'utilisateur assigné : créez manuellement une fiche "
-#~ "de %s depuis l'onglet \"Assetsigns\" ci-dessous (bénéficiaire interne ou "
-#~ "externe)."
-#~ msgstr ""
-#~ "This asset has no user assigned: manually create a %s record from the "
-#~ "\"Handovers\" tab below (internal or external beneficiary)."
-
-#~ msgid "Fiches de maintenance"
-#~ msgstr "Maintenance records"
-
-#~ msgid "Gabarits d'attribution"
-#~ msgstr "Attribution templates"
-
-#~ msgid "Points de contrôle de maintenance"
-#~ msgstr "Maintenance checklist items"
+msgid ""
+"Une entité sans gabarit par défaut utilise celui de l'entité parente la plus "
+"proche qui a coché « Sous-entités », puis celui de l'entité racine, qui sert "
+"toujours à toutes les entités."
+msgstr ""
+"An entity without a default template uses the one of the nearest parent "
+"entity that ticked \"Child entities\", then the one of the root entity, "
+"which always serves every entity."
 
 msgid "Personne dans le périmètre"
 msgstr "Nobody in the scope"
@@ -13188,21 +13191,38 @@ msgstr "In the entities you can see"
 msgid "Nouvelle campagne : %1$s, révision %2$s"
 msgstr "New campaign: %1$s, revision %2$s"
 
-msgid "Rien n'est encore envoyé. En lançant la campagne, chaque personne ci-dessous reçoit une demande de signature."
-msgstr "Nothing has been sent yet. When you launch the campaign, each person below receives a signature request."
+msgid ""
+"Rien n'est encore envoyé. En lançant la campagne, chaque personne ci-dessous "
+"reçoit une demande de signature."
+msgstr ""
+"Nothing has been sent yet. When you launch the campaign, each person below "
+"receives a signature request."
 
-msgid "GRC Manager affiche le taux de la dernière campagne de l'entité : après le lancement, ce sera celui de cette campagne, et non la conformité globale."
-msgstr "GRC Manager shows the rate of the entity's latest campaign: after the launch, it will be this campaign's rate, not the overall compliance."
+msgid ""
+"GRC Manager affiche le taux de la dernière campagne de l'entité : après le "
+"lancement, ce sera celui de cette campagne, et non la conformité globale."
+msgstr ""
+"GRC Manager shows the rate of the entity's latest campaign: after the "
+"launch, it will be this campaign's rate, not the overall compliance."
 
 #, php-format
 msgid "Personnes invitées : %d"
 msgstr "People invited: %d"
 
-msgid "Qui a signé la version en vigueur de cette charte, parmi toutes les personnes qui doivent la signer, quelle que soit la campagne."
-msgstr "Who has signed the version of this charter in force, among all the people who must sign it, whatever the campaign."
+msgid ""
+"Qui a signé la version en vigueur de cette charte, parmi toutes les "
+"personnes qui doivent la signer, quelle que soit la campagne."
+msgstr ""
+"Who has signed the version of this charter in force, among all the people "
+"who must sign it, whatever the campaign."
 
-msgid "Cliquez sur un état pour filtrer la liste, cochez les personnes à qui demander une signature, puis préparez la campagne. Rien n'est envoyé avant que vous la lanciez."
-msgstr "Click a status to filter the list, tick the people to ask for a signature, then prepare the campaign. Nothing is sent before you launch it."
+msgid ""
+"Cliquez sur un état pour filtrer la liste, cochez les personnes à qui "
+"demander une signature, puis préparez la campagne. Rien n'est envoyé avant "
+"que vous la lanciez."
+msgstr ""
+"Click a status to filter the list, tick the people to ask for a signature, "
+"then prepare the campaign. Nothing is sent before you launch it."
 
 #, php-format
 msgid "Conformité globale : %1$s, révision %2$s"
@@ -13214,24 +13234,42 @@ msgstr "Charter form"
 msgid "Les personnes qui doivent signer ne sont pas définies"
 msgstr "The people who must sign are not defined"
 
-msgid "Choisissez-les dans la fiche de la charte : tous les utilisateurs actifs, des groupes ou des profils."
+msgid ""
+"Choisissez-les dans la fiche de la charte : tous les utilisateurs actifs, "
+"des groupes ou des profils."
 msgstr "Choose them in the charter form: all active users, groups or profiles."
 
 msgid "Personnes qui doivent signer"
 msgstr "People who must sign"
 
 #, php-format
-msgid "Ces chiffres portent seulement sur les entités que vous voyez : %1$d sur les %2$d de la charte."
-msgstr "These figures only cover the entities you can see: %1$d of the charter's %2$d."
+msgid ""
+"Ces chiffres portent seulement sur les entités que vous voyez : %1$d sur les "
+"%2$d de la charte."
+msgstr ""
+"These figures only cover the entities you can see: %1$d of the charter's "
+"%2$d."
 
-msgid "Ces chiffres portent sur les entités que vous voyez, soit toutes celles de la charte."
-msgstr "These figures cover the entities you can see, which are all those of the charter."
+msgid ""
+"Ces chiffres portent sur les entités que vous voyez, soit toutes celles de "
+"la charte."
+msgstr ""
+"These figures cover the entities you can see, which are all those of the "
+"charter."
 
-msgid "Une personne ignorée dans une campagne de cette version est comptée à part, hors du taux, comme dans la campagne."
-msgstr "A person ignored in a campaign of this version is counted separately, outside the rate, as in the campaign."
+msgid ""
+"Une personne ignorée dans une campagne de cette version est comptée à part, "
+"hors du taux, comme dans la campagne."
+msgstr ""
+"A person ignored in a campaign of this version is counted separately, "
+"outside the rate, as in the campaign."
 
-msgid "Une fiche de remise signée compte aussi, si la charte qu'elle porte est celle en vigueur."
-msgstr "A signed handover form also counts, if the charter it carries is the one in force."
+msgid ""
+"Une fiche de remise signée compte aussi, si la charte qu'elle porte est "
+"celle en vigueur."
+msgstr ""
+"A signed handover form also counts, if the charter it carries is the one in "
+"force."
 
 msgid "Tous les états"
 msgstr "All statuses"
@@ -13246,8 +13284,11 @@ msgid "Préparer une campagne avec les personnes cochées"
 msgstr "Prepare a campaign with the ticked people"
 
 #, php-format
-msgid "Avec toutes les personnes non conformes de la liste, sans demande en cours (%d)"
-msgstr "With all non-compliant people in the list who have no pending request (%d)"
+msgid ""
+"Avec toutes les personnes non conformes de la liste, sans demande en cours "
+"(%d)"
+msgstr ""
+"With all non-compliant people in the list who have no pending request (%d)"
 
 msgid "Rien n'est envoyé à cette étape."
 msgstr "Nothing is sent at this stage."
@@ -13281,8 +13322,16 @@ msgstr "Also count subgroup members"
 msgid "Profils"
 msgstr "Profiles"
 
-msgid "Sert à suivre la conformité globale : combien de ces personnes ont signé la version en vigueur, toutes campagnes confondues. Rien n'est envoyé et les campagnes ne changent pas. Seuls comptent les comptes actifs habilités dans l'entité de la charte (et ses sous-entités si elle les concerne)."
-msgstr "Used to track overall compliance: how many of these people have signed the version in force, all campaigns combined. Nothing is sent and campaigns do not change. Only active accounts authorised in the charter's entity are counted (and in its sub-entities if the charter applies to them)."
+msgid ""
+"Sert à suivre la conformité globale : combien de ces personnes ont signé la "
+"version en vigueur, toutes campagnes confondues. Rien n'est envoyé et les "
+"campagnes ne changent pas. Seuls comptent les comptes actifs habilités dans "
+"l'entité de la charte (et ses sous-entités si elle les concerne)."
+msgstr ""
+"Used to track overall compliance: how many of these people have signed the "
+"version in force, all campaigns combined. Nothing is sent and campaigns do "
+"not change. Only active accounts authorised in the charter's entity are "
+"counted (and in its sub-entities if the charter applies to them)."
 
 msgid "Périmètre non défini"
 msgstr "Scope not defined"
@@ -13296,10 +13345,16 @@ msgstr "People"
 msgid "Choisies dans la conformité de la charte"
 msgstr "Chosen from the charter's compliance page"
 
-msgid "Aucune personne à inviter : celles que vous avez choisies sont en règle, ont déjà une demande en cours ou ne sont plus dans le périmètre."
-msgstr "Nobody to invite: the people you chose are compliant, already have a pending request or are no longer in the scope."
+msgid ""
+"Aucune personne à inviter : celles que vous avez choisies sont en règle, ont "
+"déjà une demande en cours ou ne sont plus dans le périmètre."
+msgstr ""
+"Nobody to invite: the people you chose are compliant, already have a pending "
+"request or are no longer in the scope."
 
-msgid "Choisissez au moins un groupe ou un profil parmi les personnes qui doivent signer."
+msgid ""
+"Choisissez au moins un groupe ou un profil parmi les personnes qui doivent "
+"signer."
 msgstr "Choose at least one group or profile among the people who must sign."
 
 msgid "En règle"
@@ -13317,8 +13372,12 @@ msgstr "Request pending"
 msgid "Cette charte est inactive : activez-la pour la faire signer."
 msgstr "This charter is inactive: activate it to have it signed."
 
-msgid "Choisissez l'entité de la charte ou une de ses sous-entités dans le sélecteur d'entité de GLPI pour préparer une campagne."
-msgstr "Choose the charter's entity or one of its sub-entities in GLPI's entity selector to prepare a campaign."
+msgid ""
+"Choisissez l'entité de la charte ou une de ses sous-entités dans le "
+"sélecteur d'entité de GLPI pour préparer une campagne."
+msgstr ""
+"Choose the charter's entity or one of its sub-entities in GLPI's entity "
+"selector to prepare a campaign."
 
 msgid "Cette charte n'a pas de contenu : complétez-la pour la faire signer."
 msgstr "This charter has no content: complete it to have it signed."
@@ -13414,8 +13473,8 @@ msgstr ""
 "asset counts too, one row per item."
 
 msgid ""
-"Le jour de remise compte, le jour de retour ne compte pas. Un matériel rendu"
-" puis remis le même jour n'est donc compté qu'une fois."
+"Le jour de remise compte, le jour de retour ne compte pas. Un matériel rendu "
+"puis remis le même jour n'est donc compté qu'une fois."
 msgstr ""
 "The handover day counts, the return day does not. An asset returned then "
 "handed over on the same day is therefore counted only once."
@@ -13436,8 +13495,8 @@ msgstr ""
 
 msgid ""
 "Changement de service pendant la période : les jours sont partagés d'après "
-"l'historique de la fiche utilisateur, le jour du changement comptant pour le"
-" nouveau service. Si cet historique a été purgé, tout est compté au service "
+"l'historique de la fiche utilisateur, le jour du changement comptant pour le "
+"nouveau service. Si cet historique a été purgé, tout est compté au service "
 "actuel."
 msgstr ""
 "Change of department during the period: days are split using the history of "
@@ -13446,8 +13505,8 @@ msgstr ""
 "department."
 
 msgid ""
-"Sans service connu (personne sans groupe, avec plusieurs groupes sans groupe"
-" par défaut, ou fiche anonymisée), les jours sont totalisés dans « Sans "
+"Sans service connu (personne sans groupe, avec plusieurs groupes sans groupe "
+"par défaut, ou fiche anonymisée), les jours sont totalisés dans « Sans "
 "service », jamais répartis."
 msgstr ""
 "Without a known department (person without a group, with several groups and "
@@ -13457,8 +13516,8 @@ msgstr ""
 msgid ""
 "Un matériel repris sans restitution signée continue de compter : il est "
 "signalé « À vérifier » s'il n'est plus affecté à cette personne dans GLPI. "
-"Les fiches à la corbeille et celles d'un matériel supprimé définitivement ne"
-" comptent pas."
+"Les fiches à la corbeille et celles d'un matériel supprimé définitivement ne "
+"comptent pas."
 msgstr ""
 "An asset taken back without a signed return keeps counting: it is flagged "
 "\"To check\" if it is no longer assigned to that person in GLPI. Forms in "
@@ -13483,11 +13542,11 @@ msgid_plural ""
 "%d lignes à vérifier : le matériel n'est plus affecté à ces personnes dans "
 "GLPI, mais aucune restitution n'est signée."
 msgstr[0] ""
-"%d row to check: the asset is no longer assigned to this person in GLPI, but"
-" no return has been signed."
+"%d row to check: the asset is no longer assigned to this person in GLPI, but "
+"no return has been signed."
 msgstr[1] ""
-"%d rows to check: the assets are no longer assigned to these people in GLPI,"
-" but no return has been signed."
+"%d rows to check: the assets are no longer assigned to these people in GLPI, "
+"but no return has been signed."
 
 msgid "Aucun jour d'usage sur cette période."
 msgstr "No day of use over this period."
@@ -13554,8 +13613,8 @@ msgstr "Newcomer without an account: %s"
 
 msgid ""
 "Cette fiche ne peut être ni envoyée ni signée avant d'être rattachée au "
-"compte GLPI de la personne. Le rattachement attribue le matériel à ce compte"
-" dans GLPI et efface le nom saisi."
+"compte GLPI de la personne. Le rattachement attribue le matériel à ce compte "
+"dans GLPI et efface le nom saisi."
 msgstr ""
 "This form can be neither sent nor signed until it is linked to the person's "
 "GLPI account. Linking assigns the asset to that account in GLPI and erases "
@@ -13568,8 +13627,8 @@ msgid ""
 "Aucun compte actif de l'entité ne porte un nom proche. Le compte n'est peut-"
 "être pas encore créé, ou n'a pas encore de profil dans cette entité."
 msgstr ""
-"No active account in the entity has a similar name. The account may not have"
-" been created yet, or may not have a profile in this entity yet."
+"No active account in the entity has a similar name. The account may not have "
+"been created yet, or may not have a profile in this entity yet."
 
 #, php-format
 msgid "identifiant : %s"
@@ -13589,8 +13648,8 @@ msgid "Rattacher à ce compte"
 msgstr "Link to this account"
 
 msgid ""
-"La personne n'arrive plus ? La fiche part à la corbeille et le nom saisi est"
-" effacé."
+"La personne n'arrive plus ? La fiche part à la corbeille et le nom saisi est "
+"effacé."
 msgstr ""
 "Is the person no longer coming? The form goes to the trash bin and the name "
 "you typed is erased."
@@ -13605,8 +13664,8 @@ msgid ""
 "Fiche préparée au nom de l'arrivant. Rattachez-la à son compte dès qu'il "
 "existe : elle pourra alors être envoyée pour signature."
 msgstr ""
-"Form prepared under the newcomer's name. Link it to their account as soon as"
-" it exists: it can then be sent for signature."
+"Form prepared under the newcomer's name. Link it to their account as soon as "
+"it exists: it can then be sent for signature."
 
 msgid "Rattachement au compte"
 msgstr "Link to the account"
@@ -13696,8 +13755,8 @@ msgid ""
 "exportez en CSV pour appliquer vos tarifs. Rien n'est modifié depuis cette "
 "page."
 msgstr ""
-"Choose the period and the entity, check the flagged rows, then export to CSV"
-" to apply your rates. Nothing is changed from this page."
+"Choose the period and the entity, check the flagged rows, then export to CSV "
+"to apply your rates. Nothing is changed from this page."
 
 msgid ""
 "Fiche rattachée au compte et matériel attribué dans GLPI. Relisez la fiche, "
@@ -13734,3 +13793,332 @@ msgid ""
 msgstr ""
 "AssetSign, chargeback: %1$s exports %2$d row(s) from %3$s to %4$s, without "
 "the beneficiaries' names"
+
+msgid "Signature d'un document"
+msgstr "Signing a document"
+
+msgid ""
+"Merci, votre signature a bien été enregistrée. Vous pouvez fermer cette page."
+msgstr "Thank you, your signature has been recorded. You can close this page."
+
+msgid ""
+"Si ce lien est valable et si l'envoi par e-mail est prévu, un code vient de "
+"partir à l'adresse qui a reçu le lien. Attendez une minute avant d'en "
+"redemander un."
+msgstr ""
+"If this link is valid and codes are sent by e-mail, a code has just been "
+"sent to the address that received the link. Wait one minute before asking "
+"for another one."
+
+msgid "Le lien est incomplet : ouvrez-le depuis l'e-mail reçu."
+msgstr "The link is incomplete: open it from the e-mail you received."
+
+msgid "Activez JavaScript dans votre navigateur pour signer."
+msgstr "Turn on JavaScript in your browser to sign."
+
+msgid "Saisissez votre code"
+msgstr "Enter your code"
+
+msgid ""
+"Ce code à 8 chiffres protège le document. Il vous est donné par la personne "
+"qui vous a contacté, ou envoyé par e-mail."
+msgstr ""
+"This 8-digit code protects the document. The person who contacted you gives "
+"it to you, or it is sent to you by e-mail."
+
+msgid "Code"
+msgstr "Code"
+
+msgid "Voir le document"
+msgstr "View the document"
+
+msgid "Recevoir le code par e-mail"
+msgstr "Receive the code by e-mail"
+
+msgid "Après 5 codes erronés, le lien est bloqué : demandez-en un nouveau."
+msgstr "After 5 wrong codes the link is locked: ask for a new one."
+
+msgid "Document à signer"
+msgstr "Document to sign"
+
+msgid "J'ai lu le document ci-dessus et j'accepte son contenu."
+msgstr "I have read the document above and I accept its content."
+
+msgid ""
+"Signature à distance sans compte GLPI : lien à usage unique et code envoyés "
+"à l'adresse e-mail du signataire"
+msgstr ""
+"Remote signature without a GLPI account: single-use link and code sent to "
+"the signer's e-mail address"
+
+msgid ""
+"Signature à distance sans compte GLPI : lien à usage unique envoyé par e-"
+"mail et code donné séparément par le technicien"
+msgstr ""
+"Remote signature without a GLPI account: single-use link sent by e-mail and "
+"code given separately by the technician"
+
+msgid "Vérification de l'identité"
+msgstr "Identity check"
+
+msgid "Signature à distance sans compte GLPI"
+msgstr "Remote signature without a GLPI account"
+
+msgid "Code à donner de vive voix"
+msgstr "Code to give by voice"
+
+#, php-format
+msgid ""
+"Appelez la personne à un numéro que vous connaissez et vérifiez à qui vous "
+"parlez. Ce code est valable %d minutes, ne sert qu'une fois et ne sera plus "
+"affiché."
+msgstr ""
+"Call the person on a number you already know and check who you are talking "
+"to. This code is valid for %d minutes, works only once and will not be shown "
+"again."
+
+#, php-format
+msgid "Dernier lien envoyé à %1$s (%2$s)."
+msgstr "Last link sent to %1$s (%2$s)."
+
+#, php-format
+msgid "Il est valable jusqu'au %s."
+msgstr "It is valid until %s."
+
+msgid ""
+"Pour une personne qui ne peut pas se connecter à GLPI : elle reçoit un lien "
+"par e-mail, saisit le code que vous lui donnez, relit le document et signe."
+msgstr ""
+"For a person who cannot log in to GLPI: they receive a link by e-mail, enter "
+"the code you give them, read the document and sign."
+
+msgid "Afficher un code à donner"
+msgstr "Show a code to give"
+
+msgid "Adresse e-mail"
+msgstr "E-mail address"
+
+msgid "Envoyer un nouveau lien"
+msgstr "Send a new link"
+
+#, php-format
+msgid "Envoyer le lien à %s"
+msgstr "Send the link to %s"
+
+msgid "Révoquer le lien"
+msgstr "Revoke the link"
+
+msgid "Journal du lien"
+msgstr "Link log"
+
+msgid "Action"
+msgstr "Action"
+
+msgid ""
+"Pour une personne qui n'a pas de compte GLPI ou ne peut plus s'y connecter : "
+"elle reçoit un lien à usage unique, saisit un code, relit le document et "
+"signe. Les autres bénéficiaires continuent de se connecter."
+msgstr ""
+"For a person who has no GLPI account or can no longer log in: they receive a "
+"single-use link, enter a code, read the document and sign. Other recipients "
+"keep logging in."
+
+msgid ""
+"Aucune case cochée : option désactivée, aucune page n'est ouverte sans "
+"connexion."
+msgstr "No box ticked: option off, no page is open without logging in."
+
+msgid "Envoyer le code par e-mail"
+msgstr "Send the code by e-mail"
+
+msgid ""
+"Décoché (plus sûr) : le technicien donne le code au téléphone. Coché : le "
+"code part à la même adresse que le lien, ce qui prouve seulement l'accès à "
+"cette messagerie."
+msgstr ""
+"Unticked (safer): the technician gives the code over the phone. Ticked: the "
+"code goes to the same address as the link, which only proves access to that "
+"mailbox."
+
+msgid "Validité du lien (jours)"
+msgstr "Link validity (days)"
+
+#, php-format
+msgid "Lien de signature envoyé à %s."
+msgstr "Signing link sent to %s."
+
+msgid "Le lien de signature ne fonctionne plus."
+msgstr "The signing link no longer works."
+
+msgid ""
+"Lien ou code non valable. Vérifiez le code, ou demandez un nouveau lien à "
+"votre interlocuteur."
+msgstr ""
+"Invalid link or code. Check the code, or ask your contact for a new link."
+
+msgid ""
+"Le document a changé depuis son affichage : rechargez la page et relisez-le "
+"avant de signer."
+msgstr ""
+"The document has changed since it was shown: reload the page and read it "
+"again before signing."
+
+msgid "Cochez la case d'acceptation avant de signer."
+msgstr "Tick the acceptance box before signing."
+
+msgid ""
+"La signature n'a pas pu être enregistrée. Réessayez, ou prévenez votre "
+"interlocuteur."
+msgstr "The signature could not be recorded. Try again, or tell your contact."
+
+#, php-format
+msgid "Signé à distance sans compte GLPI par %s"
+msgstr "Signed remotely without a GLPI account by %s"
+
+msgid "Signature sans compte GLPI"
+msgid_plural "Signatures sans compte GLPI"
+msgstr[0] "Signature without a GLPI account"
+msgstr[1] "Signatures without a GLPI account"
+
+msgid "Lien envoyé par e-mail"
+msgstr "Link sent by e-mail"
+
+msgid "Code affiché au technicien"
+msgstr "Code shown to the technician"
+
+msgid "Code envoyé par e-mail"
+msgstr "Code sent by e-mail"
+
+msgid "Code accepté"
+msgstr "Code accepted"
+
+msgid "Code refusé"
+msgstr "Code refused"
+
+msgid "Document affiché"
+msgstr "Document shown"
+
+msgid "Lien révoqué par l'équipe"
+msgstr "Link revoked by the team"
+
+msgid "Lien fermé : la fiche a changé"
+msgstr "Link closed: the sheet has changed"
+
+msgid "Lien bloqué après trop d'essais"
+msgstr "Link locked after too many attempts"
+
+msgid "Lien expiré"
+msgstr "Link expired"
+
+msgid "Signature en cours"
+msgstr "Signature in progress"
+
+msgid "Révoqué"
+msgstr "Revoked"
+
+msgid "Bloqué"
+msgstr "Locked"
+
+msgid "Cette fiche ne peut pas être signée à distance sans compte GLPI."
+msgstr "This sheet cannot be signed remotely without a GLPI account."
+
+msgid ""
+"Aucune adresse e-mail valable pour cette personne : complétez son compte "
+"GLPI ou, pour une personne externe, le contact de la fiche."
+msgstr ""
+"No valid e-mail address for this person: complete their GLPI account or, for "
+"an external person, the contact of the sheet."
+
+msgid ""
+"Les notifications par e-mail de GLPI sont désactivées : le lien ne peut pas "
+"être envoyé."
+msgstr "GLPI e-mail notifications are turned off: the link cannot be sent."
+
+msgid ""
+"L'adresse de GLPI (Configuration > Générale) doit commencer par https:// "
+"pour envoyer ce lien."
+msgstr ""
+"The GLPI address (Setup > General) must start with https:// to send this "
+"link."
+
+msgid "Choisissez une adresse e-mail enregistrée pour cette personne."
+msgstr "Choose an e-mail address recorded for this person."
+
+msgid "Le lien n'a pas pu être créé."
+msgstr "The link could not be created."
+
+msgid ""
+"Le lien n'a pas pu être envoyé : vérifiez la notification « AssetSign - "
+"Signature sans compte GLPI : lien » (Configuration > Notifications)."
+msgstr ""
+"The link could not be sent: check the notification \"AssetSign - Signature "
+"sans compte GLPI : lien\" (Setup > Notifications)."
+
+#, php-format
+msgid "Lien de signature sans compte GLPI envoyé à %s"
+msgstr "Signing link without a GLPI account sent to %s"
+
+msgid "Aucun lien en attente d'un code pour cette fiche."
+msgstr "No link is waiting for a code on this sheet."
+
+msgid "Aucun lien en attente pour cette fiche."
+msgstr "No pending link for this sheet."
+
+msgid "Lien de signature sans compte GLPI révoqué"
+msgstr "Signing link without a GLPI account revoked"
+
+msgid "La clé de sécurité de GLPI est introuvable."
+msgstr "The GLPI security key cannot be found."
+
+msgid "Signature sans compte GLPI : lien"
+msgstr "Signature without a GLPI account: link"
+
+msgid "Signature sans compte GLPI : code"
+msgstr "Signature without a GLPI account: code"
+
+msgid "Signataire sans compte GLPI"
+msgstr "Signer without a GLPI account"
+
+msgid "Entité de la fiche"
+msgstr "Entity of the sheet"
+
+msgid "Code à usage unique"
+msgstr "Single-use code"
+
+msgid "Durée de validité du code (minutes)"
+msgstr "Code validity (minutes)"
+
+msgid "Code demandé par e-mail (condition)"
+msgstr "Code requested by e-mail (condition)"
+
+msgid "Code donné par le technicien (condition)"
+msgstr "Code given by the technician (condition)"
+
+msgid "Lien externe avec code"
+msgstr "External link with a code"
+
+#~ msgid "Configuration assetsign & signature"
+#~ msgstr "Handover & signature configuration"
+
+#~ msgid "+ Nouveau gabarit"
+#~ msgstr "+ New template"
+
+#~ msgid "Accessoires d'attribution"
+#~ msgstr "Attribution accessories"
+
+#~ msgid ""
+#~ "Ce matériel n'a pas d'utilisateur assigné : créez manuellement une fiche "
+#~ "de %s depuis l'onglet \"Assetsigns\" ci-dessous (bénéficiaire interne ou "
+#~ "externe)."
+#~ msgstr ""
+#~ "This asset has no user assigned: manually create a %s record from the "
+#~ "\"Handovers\" tab below (internal or external beneficiary)."
+
+#~ msgid "Fiches de maintenance"
+#~ msgstr "Maintenance records"
+
+#~ msgid "Gabarits d'attribution"
+#~ msgstr "Attribution templates"
+
+#~ msgid "Points de contrôle de maintenance"
+#~ msgstr "Maintenance checklist items"

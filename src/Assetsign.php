@@ -443,6 +443,10 @@ class Assetsign extends Compat\Base\AssetsignBase
      */
    public function post_updateItem($history = true) {
        parent::post_updateItem($history);
+      // Issue #553 : un lien de signature sans compte ne survit pas a la signature, l'annulation, l'expiration ou la delegation.
+      if (array_intersect(['status', 'delegated_users_id', 'is_deleted'], $this->updates) !== []) {
+          ExternalSignature::onSheetUpdated($this);
+      }
       if (in_array('status', $this->updates, true) && (int) ($this->fields['transfer_peer_id'] ?? 0) > 0) {
          try {
              Transfer::onStatusChange($this);
@@ -525,6 +529,11 @@ class Assetsign extends Compat\Base\AssetsignBase
           \Log::history((int) $id, $type, ['0', '', $message], 0, \Log::HISTORY_LOG_SIMPLE_MESSAGE);
       }
        return true;
+   }
+
+    /** Message dans l'historique de la fiche. */
+   public function logMessage(string $message): void {
+       \Log::history($this->getID(), self::class, ['0', '', $message], 0, \Log::HISTORY_LOG_SIMPLE_MESSAGE);
    }
 
     /** Issue #572 : préparateur, affectation précédente et personne qui remet, figés dès la création. */
@@ -838,6 +847,8 @@ class Assetsign extends Compat\Base\AssetsignBase
            'parties'      => $this->isNewID($ID) ? null : HandoverParties::getDisplayData($this),
            // Issue #513 : arrivant sans compte, panneau de rattachement.
            'newcomer'     => $this->isNewID($ID) ? null : NewcomerSheet::getDisplayData($this),
+           // Issue #553 : signature à distance sans compte GLPI.
+           'external_signature' => $this->isNewID($ID) ? null : ExternalSignature::getDisplayData($this),
            'csrf_token'   => \Session::getNewCSRFToken(),
        ]);
 
@@ -4884,11 +4895,14 @@ class Assetsign extends Compat\Base\AssetsignBase
            'itemtype'     => $this->fields['itemtype'],
            'items_id'     => $this->fields['items_id'],
        ]);
-       (new Document_Item())->add([
-           'documents_id' => $documents_id,
-           'itemtype'     => 'User',
-           'items_id'     => $this->fields['users_id'],
-       ]);
+       // Issue #553 : une personne externe peut signer, sans compte auquel joindre le document.
+      if ((int) $this->fields['users_id'] > 0) {
+          (new Document_Item())->add([
+              'documents_id' => $documents_id,
+              'itemtype'     => 'User',
+              'items_id'     => $this->fields['users_id'],
+          ]);
+      }
 
        $_SESSION['MESSAGE_AFTER_REDIRECT'] = $messagesBefore;
        return $document;

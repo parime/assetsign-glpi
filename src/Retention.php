@@ -428,6 +428,7 @@ class Retention
        $DB->delete(Token::getTable(), ['plugin_assetsign_assetsigns_id' => $sheetId]);
        ReturnShipment::anonymizeForSheet($sheetId);
        DisposalRequest::anonymizeForSheet($sheetId);
+       ExternalSignature::anonymizeForSheet($sheetId);
        $DB->update(DamageMarker::getTable(), ['description' => null], ['plugin_assetsign_assetsigns_id' => $sheetId]);
        // Historique propre de la fiche : ses messages citent le beneficiaire ou son delegue.
        $DB->delete('glpi_logs', ['itemtype' => Assetsign::class, 'items_id' => $sheetId]);

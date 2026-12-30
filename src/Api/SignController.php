@@ -196,26 +196,39 @@ final class SignController
    }
 
     /**
+     * Issue #553 : signature d'une personne sans compte GLPI (ExternalSignController), dont le lien, le
+     * code et l'image sont deja verifies. Meme suite que pour un beneficiaire connecte : contre-signature
+     * et signature du technicien comprises. Sans session, le signataire est fourni par l'appelant.
+     *
+     * @param array{ip: string, user_agent: string, signature_method: string, identity_check: string} $meta
+     * @param array<string, mixed> $signer
+     */
+   public function submitExternal(Assetsign $assetsign, string $signatureImagePng, array $meta, array $signer): void {
+       $this->submitBeneficiarySignature($assetsign, $signatureImagePng, $meta, null, $signer);
+   }
+
+    /**
      * Chemin existant (beneficiaire ou delegue), inchange: sauf a l'issue
      * #143 : si la fiche requiert une contre-signature (cosigner_users_id
      * snapshote par Assetsign::launchWorkflow()), elle passe en attente du
      * responsable (markAwaitingCosignature()) au lieu d'etre consideree
      * signee (markSigned()), et le jeton frais du responsable est retourne.
      */
-   private function submitBeneficiarySignature(Assetsign $assetsign, string $signatureImagePng, array $meta, ?array $witness = null): ?string {
+   private function submitBeneficiarySignature(Assetsign $assetsign, string $signatureImagePng, array $meta, ?array $witness = null, ?array $externalSigner = null): ?string {
        // getActualSigner() (pas getBeneficiary()) : reflete QUI a reellement
        // signe (delegue ou beneficiaire d'origine), cf. son docblock : sans
        // quoi la preuve de signature mentirait des qu'un delegue signe.
        // Signature sur place (issue #152) : la session est celle du technicien
        // temoin, le signataire est donc le signataire ATTENDU (getExpectedSigner()).
-       $signer = $witness !== null ? $assetsign->getExpectedSigner() : $assetsign->getActualSigner();
+       $signer = $externalSigner ?? ($witness !== null ? $assetsign->getExpectedSigner() : $assetsign->getActualSigner());
        $witnessName = $witness !== null
            ? trim(\formatUserName(0, $witness['name'] ?? '', $witness['realname'] ?? '', $witness['firstname'] ?? ''))
            : null;
 
        $stamper = new SignatureStamper();
        $method = ($meta['signature_method'] ?? 'drawn') === 'typed' ? 'typed' : 'drawn';
-       $result = $stamper->apply($assetsign, $signatureImagePng, $signer, $witnessName, $method);
+       $identityCheck = (string) ($meta['identity_check'] ?? '');
+       $result = $stamper->apply($assetsign, $signatureImagePng, $signer, $witnessName, $method, $identityCheck);
 
        $proof = [
            'signer_name'   => trim(\formatUserName(0, $signer['name'] ?? '', $signer['realname'] ?? '', $signer['firstname'] ?? '')),
@@ -226,6 +239,7 @@ final class SignController
            'signed_at'     => $result['signed_at'],
            'witness_name'  => $witnessName,
            'signature_method' => $method,
+           'identity_check' => $identityCheck,
        ];
 
        // Issue #482 : passation : l'image est gardee pour le PDF de passation, avant le changement de
@@ -289,6 +303,7 @@ final class SignController
            'signer_email'    => $beneficiaryProof['signer_email'] ?? ($beneficiarySignerIdentity['email'] ?? ''),
            // Issue #280 : titre GLPI de qui a signe a l'etape beneficiaire (delegue eventuel).
            'signer_title'    => PdfMetadata::signerTitle($assetsign->getExpectedSigner()),
+           'identity_check'  => (string) ($beneficiaryProof['identity_check'] ?? ''),
        ];
 
        $cosignerIdentity = $assetsign->getCosigner() ?? [];

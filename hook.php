@@ -524,6 +524,8 @@ function plugin_assetsign_install(): bool {
     \GlpiPlugin\Assetsign\ReturnShipment::install($migration);
     // Issue #373 : fiches de prêt des réservations de GLPI.
     \GlpiPlugin\Assetsign\ReservedLoan::install($migration);
+    // Issue #553 : signature à distance sans compte GLPI (clé étrangère vers les fiches).
+    \GlpiPlugin\Assetsign\ExternalSignature::install($migration);
     // Issue #372 : demandes de sortie du parc, approuvees par la validation des tickets.
     \GlpiPlugin\Assetsign\DisposalRequest::install($migration);
     VenteDetails::install($migration);
@@ -589,6 +591,7 @@ function plugin_assetsign_install(): bool {
     NotificationTargetStockThreshold::install();
     NotificationTargetCharter::install();
     \GlpiPlugin\Assetsign\NotificationTargetReturnShipment::install();
+    \GlpiPlugin\Assetsign\NotificationTargetExternalSignature::install();
 
     plugin_assetsign_register_crontasks();
 
@@ -849,6 +852,7 @@ function plugin_assetsign_uninstall(): bool {
     NotificationTargetStockThreshold::uninstall();
     NotificationTargetCharter::uninstall();
     \GlpiPlugin\Assetsign\NotificationTargetReturnShipment::uninstall();
+    \GlpiPlugin\Assetsign\NotificationTargetExternalSignature::uninstall();
 
     // Retire toutes les taches planifiees enregistrees par ce plugin
     CronTask::Unregister('assetsign');

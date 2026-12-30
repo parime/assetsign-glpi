@@ -336,6 +336,32 @@ Pour le matériel d'une personne en télétravail ou sur un autre site. Activez 
 - **Lien de suivi** : indiquez l'adresse https de la page de suivi du transporteur, avec `{tracking}` à la place du numéro. Le plugin n'appelle aucun transporteur : il affiche seulement ce lien.
 - **Retours en attente** (Parc > AssetSign > Attributions) : tous les retours pas encore contrôlés, le plus ancien d'abord.
 
+### Signature à distance sans compte GLPI
+
+Pour une personne qui n'a pas de compte GLPI (don, vente ou destruction à un bénéficiaire externe) ou qui
+ne peut pas se connecter. **Désactivée par défaut**, par entité et par type de fiche : Configuration >
+AssetSign > Signatures supplémentaires.
+
+1. Sur la fiche, bloc **Signature à distance sans compte GLPI**, cliquez sur **Envoyer le lien**. Le lien
+   part à l'adresse du contact de la fiche, ou à une adresse du compte GLPI : elle ne se saisit pas à la main.
+   Vous ne voyez jamais le lien.
+2. Appelez la personne à un numéro que vous connaissez, puis cliquez sur **Afficher un code à donner** et
+   dictez-lui les 8 chiffres. Le code vaut 30 minutes et ne s'affiche qu'une fois.
+3. La personne ouvre le lien, saisit le code, relit le PDF, coche la case d'acceptation et signe.
+
+- **Un lien = une signature.** Il expire après 3 jours (réglable de 1 à 14) et cesse de fonctionner dès que
+  la fiche est signée, annulée ou déléguée, dès que vous envoyez un nouveau lien, ou avec **Révoquer le lien**.
+- **5 codes erronés bloquent le lien** : envoyez-en un nouveau. Trop d'échecs depuis une même adresse IP la
+  bloquent 15 minutes.
+- **Code par e-mail** (option) : la page propose de l'envoyer à la même adresse que le lien. C'est plus
+  simple, mais cela prouve seulement l'accès à cette messagerie.
+- **Preuve** : le PDF signé et la section « Preuve de signature » disent comment l'identité a été vérifiée.
+  Le **Journal du lien** garde chaque action : envoi, code, document affiché, signature, refus.
+- **À prévoir** : les notifications par e-mail actives et une adresse GLPI en `https://`. Derrière un
+  serveur mandataire, GLPI doit recevoir l'adresse IP réelle des visiteurs, sinon ils partagent la même limite.
+- La personne n'est pas connectée à GLPI et ne reçoit pas de copie du PDF signé : envoyez-la-lui si besoin.
+  Les fiches d'un dossier de départ se signent toujours depuis le dossier.
+
 ### Prêts de matériel réservé
 
 Les réservations restent celles de GLPI (Outils > Réservations). Le plugin les lit, sans jamais les modifier, pour faire signer une **fiche de prêt au retrait**. Activez-le dans Configuration > AssetSign > onglet **Attribution** (case par entité, désactivée par défaut).
@@ -565,7 +591,7 @@ Chaque carte renvoie vers la liste filtrée correspondante en un clic, et respec
 ### FAQ
 
 **Un compte GLPI est-il obligatoire pour signer ?**
-Oui pour un bénéficiaire interne (workflow Remise/Restitution/Don/Vente habituel). Pour Don et Vente uniquement, un bénéficiaire externe (nom/contact en texte libre, sans compte GLPI) peut être choisi lors de la création manuelle : dans ce cas, aucune signature électronique n'est demandée : le PDF généré fait directement foi.
+Oui pour un bénéficiaire interne (workflow Remise/Restitution/Don/Vente habituel). Pour Don et Vente uniquement, un bénéficiaire externe (nom/contact en texte libre, sans compte GLPI) peut être choisi lors de la création manuelle : dans ce cas, aucune signature électronique n'est demandée : le PDF généré fait directement foi. Si votre administrateur a activé la [signature à distance sans compte GLPI](#signature-à-distance-sans-compte-glpi), ces personnes peuvent signer avec un lien et un code.
 
 **Et si le bénéficiaire ne peut pas se connecter à GLPI (pas de mot de passe, pas de poste) ?**
 Faites-le signer sur place, si votre administrateur a activé « Autoriser la signature sur place » (Configuration > AssetSign, onglet Général, désactivé par défaut). Sur la fiche Assetsign, le bouton **Faire signer sur place** ouvre la page de signature sur votre écran (tablette, PC du guichet) : remettez-le au bénéficiaire, qui relit le document et signe. Le PDF signé indique « Signature recueillie sur place, en présence de » votre nom : vous attestez ainsi de son identité. Si la signature a été déléguée, c'est le délégué qui signe.
@@ -907,6 +933,32 @@ For the equipment of a person working from home or on another site. Enable **Tra
 - **Tracking link**: enter the https address of the carrier's tracking page, with `{tracking}` in place of the number. The plugin never calls a carrier: it only shows this link.
 - **Pending returns** (Assets > AssetSign > Assignments): every return not yet checked, oldest first.
 
+### Remote signature without a GLPI account
+
+For a person who has no GLPI account (donation, sale or destruction with an external beneficiary) or who
+cannot log in. **Off by default**, per entity and per sheet type: Configuration > AssetSign > Additional
+signatures.
+
+1. On the sheet, in the **Remote signature without a GLPI account** block, click **Send the link**. It goes
+   to the contact address of the sheet, or to an address of the GLPI account: it cannot be typed by hand.
+   You never see the link.
+2. Call the person on a number you already know, click **Show a code to give** and read out the 8 digits.
+   The code is valid for 30 minutes and is shown only once.
+3. The person opens the link, enters the code, reads the PDF, ticks the acceptance box and signs.
+
+- **One link = one signature.** It expires after 3 days (1 to 14) and stops working as soon as the sheet is
+  signed, cancelled or delegated, when you send a new link, or with **Revoke the link**.
+- **5 wrong codes lock the link**: send a new one. Too many failures from one IP address block it for 15
+  minutes.
+- **Code by e-mail** (option): the page offers to send it to the same address as the link. It is simpler,
+  but only proves access to that mailbox.
+- **Proof**: the signed PDF and the "Signature proof" section state how the identity was checked. The **Link
+  log** keeps every action: link sent, code, document shown, signature, refusals.
+- **You need** e-mail notifications enabled and a GLPI address in `https://`. Behind a reverse proxy, GLPI
+  must receive the visitors' real IP address, otherwise they share the same limit.
+- The person is not logged in to GLPI and does not receive a copy of the signed PDF: send it if needed.
+  Sheets of a departure file are still signed from that file.
+
 ### Loans of reserved equipment
 
 Reservations stay in GLPI (Tools > Reservations). The plugin reads them, and never changes them, to have a **loan form signed at pick-up**. Turn it on in Configuration > AssetSign > **Handover** tab (one checkbox per entity, off by default).
@@ -1092,7 +1144,7 @@ Each card links to the matching filtered list in one click, and respects the cur
 ### FAQ
 
 **Is a GLPI account required to sign?**
-Yes, for an internal recipient (the usual Handover/Return/Donation/Sale workflow). For Donation and Sale only, an external recipient (free-text name/contact, no GLPI account) can be chosen during manual creation: in that case, no electronic signature is requested: the generated PDF serves directly as proof.
+Yes, for an internal recipient (the usual Handover/Return/Donation/Sale workflow). For Donation and Sale only, an external recipient (free-text name/contact, no GLPI account) can be chosen during manual creation: in that case, no electronic signature is requested: the generated PDF serves directly as proof. If your administrator turned on [remote signature without a GLPI account](#remote-signature-without-a-glpi-account), these people can sign with a link and a code.
 
 **What if the recipient cannot log in to GLPI (no password, no workstation)?**
 Have them sign on site, if your administrator has enabled "Allow on-site signature" (Configuration > AssetSign, General tab, off by default). On the Assetsign record, the **Have it signed on site** button opens the signature page on your screen (tablet, front-desk PC): hand it to the recipient, who reads the document and signs. The signed PDF states "Signature collected on site, in the presence of" your name: you thereby vouch for their identity. If the signature was delegated, the delegate signs.

@@ -1,0 +1,45 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #553 : onglet Signatures supplémentaires de la configuration. Variables : config, types, external_sign_types. #}
+<h4 class="mt-4"><i class="ti ti-mail-share me-1"></i>{{ __('Signature à distance sans compte GLPI', 'assetsign') }}</h4>
+<p class="text-muted">
+  {{ __('Pour une personne qui n\'a pas de compte GLPI ou ne peut plus s\'y connecter : elle reçoit un lien à usage unique, saisit un code, relit le document et signe. Les autres bénéficiaires continuent de se connecter.', 'assetsign') }}
+</p>
+<div class="mb-3">
+  <div class="form-label">{{ __('Fiches concernées', 'assetsign') }}</div>
+  <input type="hidden" name="external_sign_types[]" value="-1">
+  {% for value, label in call('GlpiPlugin\\Assetsign\\Assetsign::getTypes') %}
+    <div class="form-check">
+      <input type="checkbox" name="external_sign_types[]" value="{{ value }}" class="form-check-input"
+             id="external_sign_type_{{ value }}" {{ value in external_sign_types|default([]) ? 'checked' : '' }}>
+      <label class="form-check-label" for="external_sign_type_{{ value }}">{{ label }}</label>
+    </div>
+  {% endfor %}
+  <div class="form-text">{{ __('Aucune case cochée : option désactivée, aucune page n\'est ouverte sans connexion.', 'assetsign') }}</div>
+</div>
+<div class="mb-3 form-check">
+  <input type="hidden" name="external_sign_code_email" value="0">
+  <input type="checkbox" name="external_sign_code_email" value="1" class="form-check-input" id="external_sign_code_email"
+         {{ config.external_sign_code_email|default(0) ? 'checked' : '' }}>
+  <label class="form-check-label" for="external_sign_code_email">{{ __('Envoyer le code par e-mail', 'assetsign') }}</label>
+  <div class="form-text">
+    {{ __('Décoché (plus sûr) : le technicien donne le code au téléphone. Coché : le code part à la même adresse que le lien, ce qui prouve seulement l\'accès à cette messagerie.', 'assetsign') }}
+  </div>
+</div>
+<div class="mb-3" style="max-width: 320px;">
+  <label class="form-label" for="external_sign_validity_days">{{ __('Validité du lien (jours)', 'assetsign') }}</label>
+  <input type="number" min="1" max="14" name="external_sign_validity_days" id="external_sign_validity_days" class="form-control"
+         value="{{ config.external_sign_validity_days|default(3) }}">
+</div>

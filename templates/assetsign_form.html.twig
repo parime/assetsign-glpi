@@ -348,6 +348,11 @@
       {% endif %}
     </div>
 
+    {# Issue #553 : lien à usage unique protégé par un code, pour une personne sans compte GLPI. #}
+    {% if external_signature|default(null) %}
+      {% include '@assetsign/_external_signature.html.twig' with {external: external_signature, sheet_id: item.fields.id} %}
+    {% endif %}
+
     {# Issue #276 : version papier, quand la signature électronique n'est pas possible. #}
     {% if paper.is_signed|default(false) %}
       <div class="alert alert-teal mt-4 d-flex align-items-start gap-2" role="status">
@@ -533,6 +538,13 @@
           <tr>
             <th>{{ __('Recueillie sur place, en présence de', 'assetsign') }}</th>
             <td><i class="ti ti-device-tablet me-1"></i>{{ proof.witness_name }}</td>
+          </tr>
+          {% endif %}
+          {% if proof.identity_check|default('') is not empty %}
+          {# Issue #553 : signature à distance sans compte GLPI. #}
+          <tr>
+            <th>{{ __('Vérification de l\'identité', 'assetsign') }}</th>
+            <td><i class="ti ti-shield-check me-1"></i>{% include '@assetsign/_identity_check.html.twig' with {identity_check: proof.identity_check} only %}</td>
           </tr>
           {% endif %}
           {% set proof_on_paper = proof.signature_method|default('drawn') == 'paper' %}

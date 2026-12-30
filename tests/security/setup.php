@@ -132,6 +132,12 @@ if (($argv[1] ?? '') === 'xss') {
         'plugin_assetsign_assetsigns_id' => $ids['assetsign_A'], 'plugin_assetsign_charters_id' => $ids['terms_A'],
         'name' => $canary, 'revision' => $canary, 'revision_date' => date('Y-m-d'), 'content' => '<p>Conditions figees</p>' . $canary,
     ]);
+    // Issue #553 : lien de signature sans compte GLPI, affiche sur la fiche de A.
+    $DB->insert('glpi_plugin_assetsign_externalsignatures', [
+        'entities_id' => $ids['a'], 'plugin_assetsign_assetsigns_id' => $ids['assetsign_A'], 'status' => 3,
+        'token_hash' => hash('sha256', uniqid('', true)), 'signer_name' => $canary, 'signer_email' => $canary,
+        'date_expiration' => date('Y-m-d H:i:s'),
+    ]);
     // Issue #368 : campagne d'inventaire physique (nom, commentaire, code scanne inconnu).
     $set('physicalinventories', ['name' => $canary, 'comment' => $canary], ['id' => $ids['physicalinventory_A']]);
     $DB->insert('glpi_plugin_assetsign_physicalinventoryscans', [
@@ -216,6 +222,8 @@ if (($argv[1] ?? '') === 'snapshot') {
     }
     foreach ($DB->request(['FROM' => 'glpi_plugin_assetsign_assetsigns', 'WHERE' => ['itemtype' => 'Computer', 'items_id' => $computerB]]) as $row) {
         $snapshot['assetsign_B.status'] = (int) $row['status'];
+        // Issue #553 : aucun lien de signature sans compte GLPI cree sur la fiche de B.
+        $snapshot['assetsign_B.external'] = countElementsInTable('glpi_plugin_assetsign_externalsignatures', ['plugin_assetsign_assetsigns_id' => $row['id']]);
         $snapshot['assetsign_B.markers'] = countElementsInTable('glpi_plugin_assetsign_damagemarkers', ['plugin_assetsign_assetsigns_id' => $row['id']]);
         $snapshot['assetsign_B.photos'] = countElementsInTable('glpi_plugin_assetsign_conditionphotos', ['plugin_assetsign_assetsigns_id' => $row['id']]);
         // Issue #276 : version papier (impression tracee, scan joint).
