@@ -55,6 +55,16 @@ const PLUGIN_ASSETSIGN_HEALTH_INCIDENTS_FULL_DEGRADATION_COUNT = 5; // 5 tickets
 const PLUGIN_ASSETSIGN_HEALTH_DAMAGE_FULL_DEGRADATION_POINTS = 6; // 6 points (1=mineur, 2=majeur)
 const PLUGIN_ASSETSIGN_HEALTH_MOVEMENTS_FULL_DEGRADATION_COUNT = 5; // 5 "vies" (changements de detenteur)
 
+/**
+ * Appelée par GLPI avant l'ouverture de la session, donc avant plugin_init_assetsign().
+ *
+ * Issue #553 : page « stateless », le cookie de session n'est ni lu ni envoyé. Une session GLPI ouverte
+ * dans le même navigateur est donc ignorée. Déclarée plus tard, elle n'aurait aucun effet.
+ */
+function plugin_assetsign_boot(): void {
+    \Glpi\Http\SessionManager::registerPluginStatelessPath('assetsign', '#^/front/externalsign\.php$#');
+}
+
 function plugin_init_assetsign(): void {
     global $PLUGIN_HOOKS, $CFG_GLPI;
 
@@ -143,6 +153,17 @@ function plugin_init_assetsign(): void {
         \Glpi\Http\Firewall::STRATEGY_AUTHENTICATED
     );
 
+    // --- Signature à distance sans compte GLPI (issue #553) ------------------------------
+    // Seule page du plugin ouverte sans connexion. Déclaration officielle de GLPI 11 et 12 :
+    // Firewall (aucun contrôle de connexion) ici, SessionManager dans plugin_assetsign_boot().
+    // Une page sans session n'a pas le contrôle CSRF du cœur : front/externalsign.php a le sien.
+    // Contrôles : option de l'entité, jeton du lien, code (GlpiPlugin\Assetsign\Api\ExternalSignController).
+    \Glpi\Http\Firewall::addPluginStrategyForLegacyScripts(
+        'assetsign',
+        '#^/front/externalsign\.php$#',
+        \Glpi\Http\Firewall::STRATEGY_NO_CHECK
+    );
+
     // --- Vidage automatique d'OPcache apres mise a jour --------------------------------
     // front/opcache_reset.php (appele automatiquement par plugin_assetsign_install(),
     // cf. hook.php) restreint lui-meme l'acces a 127.0.0.1/::1 : aucune session
@@ -176,6 +197,8 @@ function plugin_init_assetsign(): void {
     Plugin::registerClass(\GlpiPlugin\Assetsign\Arrival::class);
     // Issue #323 : retours a distance, porteurs de leurs propres notifications.
     Plugin::registerClass(\GlpiPlugin\Assetsign\ReturnShipment::class);
+    // Issue #553 : signature sans compte GLPI, porteuse de ses propres notifications.
+    Plugin::registerClass(\GlpiPlugin\Assetsign\ExternalSignature::class);
     // Issue #158 : campagnes d'attestation et attestations (porteuses de leurs notifications).
     Plugin::registerClass(\GlpiPlugin\Assetsign\Campaign::class);
     // Issue #374 : échéances publiées dans le planning de GLPI (filtre « Échéances »).
@@ -250,6 +273,7 @@ function plugin_init_assetsign(): void {
        \GlpiPlugin\Assetsign\Attestation::class,
        \GlpiPlugin\Assetsign\Charter::class,
        \GlpiPlugin\Assetsign\Departure::class,
+       \GlpiPlugin\Assetsign\ExternalSignature::class,
        \GlpiPlugin\Assetsign\ReturnShipment::class,
        \GlpiPlugin\Assetsign\StockThreshold::class,
    ] as $notifiedItemtype) {

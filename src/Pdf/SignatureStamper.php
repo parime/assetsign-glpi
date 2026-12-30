@@ -41,7 +41,7 @@ final class SignatureStamper
      * $witnessName : technicien en presence duquel la signature a ete recueillie, mentionne
      * sur le PDF (null pour une signature depuis la propre session du signataire).
      */
-   public function apply(\GlpiPlugin\Assetsign\Assetsign $assetsign, string $signaturePngDataUrl, ?array $signer = null, ?string $witnessName = null, string $signatureMethod = 'drawn'): array {
+   public function apply(\GlpiPlugin\Assetsign\Assetsign $assetsign, string $signaturePngDataUrl, ?array $signer = null, ?string $witnessName = null, string $signatureMethod = 'drawn', string $identityCheck = ''): array {
        $signedAt = date('Y-m-d H:i:s');
 
        // getActualSigner() (pas le beneficiaire d'origine systematiquement) :
@@ -59,6 +59,7 @@ final class SignatureStamper
            'signer_title'    => PdfMetadata::signerTitle($signer),
            'witness_name'    => $witnessName,
            'signature_method' => $signatureMethod,
+           'identity_check'  => $identityCheck,
        ]);
 
        $protect = (bool) Config::getForEntity((int) $assetsign->fields['entities_id'])->fields['protect_pdf'];
@@ -85,7 +86,7 @@ final class SignatureStamper
      * (cosigner_pending_signature + la preuve de signature deja stockee),
      * et celle du responsable, tout juste soumise.
      *
-     * @param array{signature_image:string,signed_at:string,signer_name:string,signer_email:string,signer_title?:string} $beneficiarySigner
+     * @param array{signature_image:string,signed_at:string,signer_name:string,signer_email:string,signer_title?:string,identity_check?:string} $beneficiarySigner
      * @param array{signature_image:string,signed_at:string,signer_name:string,signer_email:string,signer_title?:string} $cosignerSigner
      * @return array{path:string,hash:string,signed_at:string}
      */

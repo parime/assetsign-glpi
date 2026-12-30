@@ -91,6 +91,10 @@ if (($argv[1] ?? '') === 'xss') {
         'observations' => $canary, 'beneficiary_comment' => $canary, 'delegation_reason' => $canary,
         'external_beneficiary_name' => $canary, 'external_beneficiary_contact' => $canary, 'reference' => $canary,
     ], $sheet);
+    // Issue #513 : nom saisi d'un arrivant ; issue #514 : service d'une personne qui detient du materiel.
+    $set('assetsigns', ['external_beneficiary_name' => $canary], ['id' => $ids['newcomer_A']]);
+    $DB->insert('glpi_groups', ['name' => $canary, 'completename' => $canary, 'entities_id' => 0, 'is_recursive' => 1]);
+    $DB->update('glpi_users', ['groups_id' => (int) $DB->insertId()], ['id' => $ids['equipier_A']]);
     // Issue #370 : feuille jumelle d'une passation (encadre « Passation », noms des deux personnes).
     $peerId = $insert('glpi_plugin_assetsign_assetsigns', [
         'entities_id' => $ids['a'], 'itemtype' => 'Computer', 'items_id' => $ids['computer_A'],
@@ -127,6 +131,12 @@ if (($argv[1] ?? '') === 'xss') {
     $DB->insert('glpi_plugin_assetsign_sheetterms', [
         'plugin_assetsign_assetsigns_id' => $ids['assetsign_A'], 'plugin_assetsign_charters_id' => $ids['terms_A'],
         'name' => $canary, 'revision' => $canary, 'revision_date' => date('Y-m-d'), 'content' => '<p>Conditions figees</p>' . $canary,
+    ]);
+    // Issue #553 : lien de signature sans compte GLPI, affiche sur la fiche de A.
+    $DB->insert('glpi_plugin_assetsign_externalsignatures', [
+        'entities_id' => $ids['a'], 'plugin_assetsign_assetsigns_id' => $ids['assetsign_A'], 'status' => 3,
+        'token_hash' => hash('sha256', uniqid('', true)), 'signer_name' => $canary, 'signer_email' => $canary,
+        'date_expiration' => date('Y-m-d H:i:s'),
     ]);
     // Issue #368 : campagne d'inventaire physique (nom, commentaire, code scanne inconnu).
     $set('physicalinventories', ['name' => $canary, 'comment' => $canary], ['id' => $ids['physicalinventory_A']]);
@@ -212,6 +222,8 @@ if (($argv[1] ?? '') === 'snapshot') {
     }
     foreach ($DB->request(['FROM' => 'glpi_plugin_assetsign_assetsigns', 'WHERE' => ['itemtype' => 'Computer', 'items_id' => $computerB]]) as $row) {
         $snapshot['assetsign_B.status'] = (int) $row['status'];
+        // Issue #553 : aucun lien de signature sans compte GLPI cree sur la fiche de B.
+        $snapshot['assetsign_B.external'] = countElementsInTable('glpi_plugin_assetsign_externalsignatures', ['plugin_assetsign_assetsigns_id' => $row['id']]);
         $snapshot['assetsign_B.markers'] = countElementsInTable('glpi_plugin_assetsign_damagemarkers', ['plugin_assetsign_assetsigns_id' => $row['id']]);
         $snapshot['assetsign_B.photos'] = countElementsInTable('glpi_plugin_assetsign_conditionphotos', ['plugin_assetsign_assetsigns_id' => $row['id']]);
         // Issue #276 : version papier (impression tracee, scan joint).
@@ -251,6 +263,8 @@ if (($argv[1] ?? '') === 'snapshot') {
     // Issue #373 : fiches de prêt et affectations du matériel réservé de B.
     $snapshot['loans_B'] = array_values(iterator_to_array($DB->request(['SELECT' => ['id', 'status', 'loan_until'], 'FROM' => 'glpi_plugin_assetsign_assetsigns', 'WHERE' => ['entities_id' => $b, 'NOT' => ['loan_until' => null]], 'ORDER' => 'id'])));
     $snapshot['loan_computers_B'] = array_column(iterator_to_array($DB->request(['SELECT' => ['users_id'], 'FROM' => 'glpi_computers', 'WHERE' => ['name' => 'PC securite B reserve'], 'ORDER' => 'id']), false), 'users_id');
+    // Issue #513 : fiche d'un arrivant de B, ni rattachee ni annulee.
+    $snapshot['newcomers_B'] = array_values(iterator_to_array($DB->request(['SELECT' => ['id', 'status', 'users_id', 'external_beneficiary_name'], 'FROM' => 'glpi_plugin_assetsign_assetsigns', 'WHERE' => ['entities_id' => $b, 'beneficiary_type' => Assetsign::BENEFICIARY_NEWCOMER], 'ORDER' => 'id'])));
     $snapshot['config_B'] = hash('sha256', (string) json_encode(iterator_to_array($DB->request(['FROM' => 'glpi_plugin_assetsign_configs', 'WHERE' => ['entities_id' => $b]]))));
     // Issue #573 : campagnes de B intactes (ni supprimees, ni cloturees, ni changees de responsable) ;
     // celle de A reste ouverte : son responsable ne peut pas la cloturer avant l'echeance.
@@ -619,6 +633,20 @@ foreach (['responsable' => ['securite-responsable', $a, 0], 'equipier_A' => ['se
         'entities_id' => $entity, 'itemtype' => 'Computer', 'items_id' => $teamPc->getID(), 'users_id' => $person,
         'type' => Assetsign::TYPE_HANDOVER, 'status' => Assetsign::STATUS_SIGNED,
         'document_id_signed' => $teamDocument->getID(), 'date_signed' => date('Y-m-d H:i:s'),
+    ]);
+}
+
+// Issue #513 : fiche d'un arrivant sans compte GLPI, dans chaque entite (materiel distinct).
+foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
+    $newcomerPc = new Computer();
+    if (!$newcomerPc->getFromDBByCrit(['name' => 'PC arrivant securite ' . $suffix])) {
+        $newcomerPc->getFromDB((int) $newcomerPc->add(['name' => 'PC arrivant securite ' . $suffix, 'entities_id' => $entity]));
+    }
+    $DB->delete('glpi_plugin_assetsign_assetsigns', ['itemtype' => 'Computer', 'items_id' => $newcomerPc->getID()]);
+    $ids['newcomer_' . $suffix] = $insert('glpi_plugin_assetsign_assetsigns', [
+        'entities_id' => $entity, 'itemtype' => 'Computer', 'items_id' => $newcomerPc->getID(), 'users_id' => 0,
+        'type' => Assetsign::TYPE_HANDOVER, 'status' => Assetsign::STATUS_DRAFT,
+        'beneficiary_type' => Assetsign::BENEFICIARY_NEWCOMER, 'external_beneficiary_name' => 'Arrivant Securite' . $suffix,
     ]);
 }
 

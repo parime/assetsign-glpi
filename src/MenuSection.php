@@ -24,7 +24,7 @@ use Session;
  * Issue #330 : organisation des sous-pages de l'unique entrée Parc > AssetSign (Menu).
  *
  * Cinq rubriques, chacune avec ses pages : Attributions (attributions, mouvements, départs,
- * retours en attente, campagnes d'attestation), Chartes (droit propre), Attestations d'effacement, Fiches de maintenance (droit propre,
+ * retours en attente, campagnes d'attestation, refacturation), Chartes (droit propre), Attestations d'effacement, Fiches de maintenance (droit propre,
  * Profile::RIGHT_MAINTENANCE) et Pilotage du parc (tableau de bord RSE, quantités, renouvellement, contrôle
  * d'intégrité, export des documents signés, inventaire physique, échéances). Chaque
  * page déclare elle-même son entrée et son droit (getMenuContent()) : une page, et une rubrique
@@ -41,10 +41,11 @@ final class MenuSection
                'label' => Assetsign::shortTypeName(2),
                'icon'  => Assetsign::getIcon(),
                // Issue #507 : matériel à récupérer, à côté des départs.
+               // Issue #514 : refacturation, calculée sur les attributions signées.
                // Issue #323 : retours en attente, avant le matériel à récupérer (page masquée tant que
                // le suivi des retours n'est pas activé). 7 pages au plus : l'export des documents signés
                // est à côté du contrôle d'intégrité.
-               'pages' => [Assetsign::class, Movement::class, Departure::class, ReturnShipment::class, Recovery::class, Campaign::class],
+               'pages' => [Assetsign::class, Movement::class, Departure::class, ReturnShipment::class, Recovery::class, Campaign::class, UsageReport::class],
            ],
            // Issue #606 : chartes atteintes d'un clic depuis toutes les pages d'AssetSign.
            'charters' => [
@@ -112,6 +113,11 @@ final class MenuSection
                'page'     => 'campaigns',
                'purpose'  => __('Les campagnes d\'attestation de détention : chaque personne confirme le matériel qu\'elle détient, ou signale un écart.', 'assetsign'),
                'expected' => __('Lancez une campagne avec « Nouvelle campagne », puis suivez le taux de réponse et les écarts, et relancez les personnes sans réponse avant la date limite.', 'assetsign'),
+           ],
+           UsageReport::class => [
+               'page'     => 'usagereport',
+               'purpose'  => __('Combien de jours chaque matériel a été utilisé par chaque service sur une période, pour préparer une refacturation interne.', 'assetsign'),
+               'expected' => __('Choisissez la période et l\'entité, vérifiez les lignes signalées, puis exportez en CSV pour appliquer vos tarifs. Rien n\'est modifié depuis cette page.', 'assetsign'),
            ],
            Charter::class => [
                'page'     => 'charters',

@@ -68,7 +68,7 @@
         <div class="col-6">
           <i class="ti ti-arrow-big-right-line me-1"></i>{{ __('Avant : à la remise', 'assetsign') }}
           {% if photos.before %}
-            <a href="{{ photos.before.url }}" class="fw-normal small ms-1">{{ __('Fiche n° %s', 'assetsign')|format(photos.before.reference) }}</a>
+            <a href="{{ photos.before.url }}" class="text-decoration-underline fw-normal small ms-1">{{ __('Fiche n° %s', 'assetsign')|format(photos.before.reference) }}</a>
           {% endif %}
         </div>
         <div class="col-6"><i class="ti ti-arrow-back-up me-1"></i>{{ __('Après : à la restitution', 'assetsign') }}</div>

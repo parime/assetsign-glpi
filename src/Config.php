@@ -174,6 +174,12 @@ class Config extends Compat\Base\ConfigBase
         // (empreinte carbone ET duree d'amortissement Infocom::sink_time) qu'aucune
         // instance existante n'a encore faites pour ce nouvel indicateur.
         'enable_reuse_benefit'                => 0,
+        // --- Issue #553 : signature à distance sans compte GLPI (ExternalSignature) ---
+        // Aucun type de fiche : option désactivée, la page publique n'existe pas (404).
+        'external_sign_types'                 => '[]',
+        'external_sign_code_email'            => 0,
+        'external_sign_validity_days'         => 3,
+        // --- Fin issue #553 ---
         // Signatures multiples (issue #143) : contre-signature du responsable
         // hierarchique du beneficiaire (User::users_id_supervisor), en plus
         // de la signature du beneficiaire lui-meme, pour une Attribution
@@ -263,6 +269,8 @@ class Config extends Compat\Base\ConfigBase
         // Issue #280 : technicien de la fiche = technicien responsable du materiel s'il existe.
         // Desactive par defaut : la fiche garde la personne qui la genere, comme avant.
         'technician_from_item'                => 0,
+        // Issue #513 : fiche d'un arrivant sans compte GLPI. Desactivee par defaut.
+        'enable_newcomer_sheets'              => 0,
         // Issue #322 : attestation d'effacement exigee avant une sortie de materiel. Desactivee par
         // defaut ; l'administrateur choisit d'avertir ou de bloquer, et pour quels types de fiche.
         'wipe_requirement'                    => 0,
@@ -501,6 +509,8 @@ class Config extends Compat\Base\ConfigBase
            // Issue #372 : types de sortie a faire approuver.
            'disposal_type_labels'    => DisposalRequest::getExitLabels(),
            'disposal_approval_types' => DisposalRequest::normalizeTypes($config->fields['disposal_approval_types'] ?? '[]'),
+           // Issue #553 : types de fiche signables sans compte GLPI.
+           'external_sign_types' => ExternalSignature::normalizeTypes($config->fields['external_sign_types'] ?? '[]'),
            // Issue #510 : duree de conservation des fiches terminees et apercu des fiches concernees.
            'retention_modes'   => Retention::getModeLabels(),
            'retention_preview' => Retention::preview($entities_id),
@@ -1181,6 +1191,8 @@ class Config extends Compat\Base\ConfigBase
            'residual_value_low_threshold_percent' => max(0, min(100, (int) ($input['residual_value_low_threshold_percent'] ?? 20))),
            'enable_environmental_passport' => (int) ($input['enable_environmental_passport'] ?? 0),
            'enable_reuse_benefit' => (int) ($input['enable_reuse_benefit'] ?? 0),
+           // Issue #553 : bloc à part, normalisé par ExternalSignature.
+           ...ExternalSignature::settingsRow($input),
            'enable_co_signature' => (int) ($input['enable_co_signature'] ?? 0),
            'technician_signature_handover' => (int) !empty($input['technician_signature_handover']),
            'technician_signature_return' => (int) !empty($input['technician_signature_return']),
@@ -1213,6 +1225,7 @@ class Config extends Compat\Base\ConfigBase
            'doc_header_enabled'  => (int) !empty($input['doc_header_enabled']),
            // Issue #280 : technicien responsable du materiel.
            'technician_from_item' => (int) !empty($input['technician_from_item']),
+           'enable_newcomer_sheets' => (int) !empty($input['enable_newcomer_sheets']), // issue #513
            'doc_header_doc_type' => mb_substr(trim((string) ($input['doc_header_doc_type'] ?? '')), 0, Pdf\DocumentControlHeader::MAX_LENGTH),
            // Issue #322 : attestation d'effacement exigee (mode et types de fiche concernes).
            'wipe_requirement'    => WipeRequirement::normalizeMode($input['wipe_requirement'] ?? 0),
@@ -1642,6 +1655,7 @@ class Config extends Compat\Base\ConfigBase
                 `doc_header_enabled` tinyint NOT NULL DEFAULT 0,
                 `doc_header_doc_type` varchar(255) NOT NULL DEFAULT '',
                 `technician_from_item` tinyint NOT NULL DEFAULT 0,
+                `enable_newcomer_sheets` tinyint NOT NULL DEFAULT 0,
                 `wipe_requirement` int NOT NULL DEFAULT 0,
                 `wipe_required_types` varchar(255) NOT NULL DEFAULT '[3,4]',
                 `report_ticket_entity` int NOT NULL DEFAULT -1,
@@ -1674,6 +1688,9 @@ class Config extends Compat\Base\ConfigBase
                 `disposal_approval_types` varchar(255) NOT NULL DEFAULT '[]',
                 `disposal_approver_id` int unsigned NOT NULL DEFAULT 0,
                 `disposal_approver_group_id` int unsigned NOT NULL DEFAULT 0,
+                `external_sign_types` varchar(255) NOT NULL DEFAULT '[]',
+                `external_sign_code_email` tinyint NOT NULL DEFAULT 0,
+                `external_sign_validity_days` int unsigned NOT NULL DEFAULT 3,
                 `date_creation` timestamp NULL DEFAULT NULL,
                 `date_mod` timestamp NULL DEFAULT NULL,
                 PRIMARY KEY (`id`),
@@ -1811,6 +1828,10 @@ class Config extends Compat\Base\ConfigBase
          // Issue #280 : technicien responsable du materiel, desactive (rien ne change).
          if (!$DB->fieldExists($table, 'technician_from_item')) {
              $migration->addField($table, 'technician_from_item', 'bool', ['value' => 0]);
+         }
+         // Issue #513 : fiche d'un arrivant sans compte, desactivee (rien ne change).
+         if (!$DB->fieldExists($table, 'enable_newcomer_sheets')) {
+             $migration->addField($table, 'enable_newcomer_sheets', 'bool', ['value' => 0, 'after' => 'technician_from_item']);
          }
          if (!$DB->fieldExists($table, 'wipe_requirement')) {
              // Issue #322 : attestation d'effacement exigee, desactivee par defaut.
@@ -2164,6 +2185,13 @@ class Config extends Compat\Base\ConfigBase
              $migration->addField($table, 'disposal_approval_types', "varchar(255) NOT NULL DEFAULT '[]'");
              $migration->addField($table, 'disposal_approver_id', 'int unsigned NOT NULL DEFAULT 0');
              $migration->addField($table, 'disposal_approver_group_id', 'int unsigned NOT NULL DEFAULT 0');
+             $migration->migrationOneTable($table);
+         }
+         // Issue #553 : signature à distance sans compte GLPI, désactivée par défaut.
+         if (!$DB->fieldExists($table, 'external_sign_types')) {
+             $migration->addField($table, 'external_sign_types', "varchar(255) NOT NULL DEFAULT '[]'", ['after' => 'disposal_approver_group_id']);
+             $migration->addField($table, 'external_sign_code_email', 'bool', ['value' => 0, 'after' => 'external_sign_types']);
+             $migration->addField($table, 'external_sign_validity_days', 'int unsigned NOT NULL DEFAULT 3', ['after' => 'external_sign_code_email']);
              $migration->migrationOneTable($table);
          }
          // Issue #449 : types des colonnes ajoutees par les migrations alignes sur l'installation neuve.

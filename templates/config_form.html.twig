@@ -478,6 +478,14 @@
             <div class="form-text">{{ __('Le champ « Technicien » du matériel désigne alors le technicien de la fiche (variable {technicien}, notifications, brouillons à envoyer). Sans technicien responsable, ou si la case est décochée, c\'est la personne qui génère la fiche, comme avant.', 'assetsign') }}</div>
           </div>
 
+          {# Issue #513 : fiche d'un arrivant dont le compte n'existe pas encore. #}
+          <div class="mb-3 form-check">
+            <input type="hidden" name="enable_newcomer_sheets" value="0">
+            <input type="checkbox" name="enable_newcomer_sheets" value="1" class="form-check-input" id="enable_newcomer_sheets" {{ config.enable_newcomer_sheets|default(0) ? 'checked' : '' }}>
+            <label class="form-check-label" for="enable_newcomer_sheets">{{ __('Préparer la fiche d\'un arrivant avant la création de son compte GLPI', 'assetsign') }}</label>
+            <div class="form-text">{{ __('Ajoute l\'action « Arrivant sans compte » à « Nouvelle attribution » : la fiche est préparée au nom saisi. Rien n\'est envoyé ni signé avant qu\'un technicien l\'ait rattachée au compte de la personne. Si l\'arrivée est annulée, le nom saisi est effacé.', 'assetsign') }}</div>
+          </div>
+
           {# Issue #274 : en-tête de maîtrise documentaire (cartouche ISO) sur chaque page des PDF. #}
           <fieldset class="border rounded p-3 mb-3">
             <legend class="float-none w-auto px-2 fs-5"><i class="ti ti-file-certificate me-1"></i>{{ __('En-tête de maîtrise documentaire (ISO)', 'assetsign') }}</legend>
@@ -1142,6 +1150,8 @@
             <label class="form-check-label" for="technician_signature_return">{{ __('Faire signer le technicien sur les fiches de restitution', 'assetsign') }}</label>
             <div class="form-text">{{ __('S\'applique aux fiches envoyées après l\'activation. Les fiches d\'un dossier de départ, signées depuis le dossier, ne sont pas concernées.', 'assetsign') }}</div>
           </div>
+
+          {% include '@assetsign/_external_signature_settings.html.twig' %}
         </div>
 
         {# ---------------------------------------------------------------- Score de santé #}

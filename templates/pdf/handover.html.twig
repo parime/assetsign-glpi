@@ -264,6 +264,10 @@
         {# Issue #275 : signature saisie en tapant son nom (signature electronique simple). #}
         <p class="proof">{{ __('Signature saisie en tapant son nom', 'assetsign') }}</p>
         {% endif %}
+        {% if identity_check|default('') is not empty %}
+        {# Issue #553 : signature à distance sans compte GLPI. #}
+        <p class="proof">{% include '@assetsign/_identity_check.html.twig' %}</p>
+        {% endif %}
         {% if witness_name|default('') is not empty %}
         {# Signature sur place (issue #152) : recueillie sur l'ecran d'un technicien, qui atteste
            de l'identite du signataire. Texte fixe en francais, comme le reste du PDF archive. #}
@@ -280,6 +284,9 @@
             {{ __('Signature déléguée par %1$s le %2$s', 'assetsign')|format(delegated_by_name|default(beneficiary_name), delegation_date|date('d/m/Y')) }}{% if delegation_reason %} - {{ __('motif : %s', 'assetsign')|format(delegation_reason) }}{% endif %}
         </p>
         {% endif %}
+    {% elseif beneficiary_is_newcomer|default(false) %}
+        {# Issue #513 : aperçu avant le rattachement : aucune signature à recueillir. #}
+        <p>{{ __('En attente de rattachement au compte GLPI de la personne : ce document ne peut pas encore être signé.', 'assetsign') }}</p>
     {% elseif beneficiary_is_external|default(false) %}
         {# Beneficiaire externe : aucune signature electronique possible (pas
            de compte GLPI pour se connecter), le document genere EST le

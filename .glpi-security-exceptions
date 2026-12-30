@@ -1,10 +1,6 @@
 # Exceptions justifiées des contrôles de sécurité communs (parime/glpi-plugin-security).
 # Format : « <contrôle> <identifiant> : <justification> », une par ligne ; « # » : commentaire.
 
-# Jeton de simulation volontairement forgé (32 caractères hexadécimaux 0123…) : la matrice d'accès
-# vérifie qu'un jeton inconnu n'applique aucun import. Ce n'est le secret d'aucun service.
-gitleaks tests/security/access-matrix.sh:generic-api-key:188 : jeton forgé du test d'accès (import refusé), aucun secret réel
-
 # Issue #392 : l'unique entrée d'usage du plugin est rangée dans le secteur natif Parc. Remise,
 # restitution, mouvements, effacement, maintenance, inventaire physique et renouvellement sont la vie
 # du matériel : un gestionnaire de parc les cherche à côté des ordinateurs. Les réglages restent
@@ -28,6 +24,7 @@ crawl orphan front/mysignatures.php : page personnelle, ouverte par l'entrée du
 # Fonctions désactivées par défaut (issues #323, #372 et #373) : leur page n'apparaît dans Parc > AssetSign
 # qu'une fois l'option cochée ; l'instance du parcours garde les réglages d'origine.
 crawl orphan front/returnshipment.php : option « Suivre le retour du matériel » désactivée par défaut, lien affiché dans Attributions une fois activée
+crawl orphan front/externalsign.php : page publique de signature sans compte GLPI (issue #553), désactivée par défaut, ouverte seulement par le lien envoyé au signataire
 crawl orphan front/loan.php : option « fiches de prêt depuis une réservation » désactivée par défaut, encadré affiché dans Attributions une fois activée
 crawl orphan front/disposalrequest.php : approbation des sorties (issue #372) désactivée par défaut, page affichée dans Sortie et saisie une fois activée
 # Éditeur de texte riche TinyMCE fourni par le cœur GLPI (texte de la charte d'un gabarit) : la

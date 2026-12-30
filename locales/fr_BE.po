@@ -13296,8 +13296,16 @@ msgstr "Configuration > Intitulés"
 
 #: src/Template.php:273
 #, php-format
-msgid "Le gabarit « %1$s » est le seul gabarit par défaut du type « %2$s » à l'entité racine : il ne peut pas être supprimé, désactivé, déplacé ni perdre son statut par défaut. Choisissez d'abord un autre gabarit par défaut pour ce type."
-msgstr "Le gabarit « %1$s » est le seul gabarit par défaut du type « %2$s » à l'entité racine : il ne peut pas être supprimé, désactivé, déplacé ni perdre son statut par défaut. Choisissez d'abord un autre gabarit par défaut pour ce type."
+msgid ""
+"Le gabarit « %1$s » est le seul gabarit par défaut du type « %2$s » à "
+"l'entité racine : il ne peut pas être supprimé, désactivé, déplacé ni perdre "
+"son statut par défaut. Choisissez d'abord un autre gabarit par défaut pour "
+"ce type."
+msgstr ""
+"Le gabarit « %1$s » est le seul gabarit par défaut du type « %2$s » à "
+"l'entité racine : il ne peut pas être supprimé, désactivé, déplacé ni perdre "
+"son statut par défaut. Choisissez d'abord un autre gabarit par défaut pour "
+"ce type."
 
 #: src/Template.php:303
 #, php-format
@@ -13322,55 +13330,50 @@ msgid "Gérer les chartes"
 msgstr "Gérer les chartes"
 
 #: templates/template_form.html.twig
-msgid "Copie d'un gabarit existant : modifiez-la, puis cliquez sur « Créer ». Le gabarit d'origine ne change pas."
-msgstr "Copie d'un gabarit existant : modifiez-la, puis cliquez sur « Créer ». Le gabarit d'origine ne change pas."
+msgid ""
+"Copie d'un gabarit existant : modifiez-la, puis cliquez sur « Créer ». Le "
+"gabarit d'origine ne change pas."
+msgstr ""
+"Copie d'un gabarit existant : modifiez-la, puis cliquez sur « Créer ». Le "
+"gabarit d'origine ne change pas."
 
 #: templates/template_form.html.twig
 msgid "Dupliquer"
 msgstr "Dupliquer"
 
 #: templates/template_form.html.twig
-msgid "Il remplace le gabarit par défaut actuel de ce type dans la même entité."
-msgstr "Il remplace le gabarit par défaut actuel de ce type dans la même entité."
+msgid ""
+"Il remplace le gabarit par défaut actuel de ce type dans la même entité."
+msgstr ""
+"Il remplace le gabarit par défaut actuel de ce type dans la même entité."
 
 #: templates/template_form.html.twig
-msgid "Lecture seule : votre profil ou votre entité ne permet pas de modifier ce gabarit."
-msgstr "Lecture seule : votre profil ou votre entité ne permet pas de modifier ce gabarit."
+msgid ""
+"Lecture seule : votre profil ou votre entité ne permet pas de modifier ce "
+"gabarit."
+msgstr ""
+"Lecture seule : votre profil ou votre entité ne permet pas de modifier ce "
+"gabarit."
 
 #: templates/template_form.html.twig
-msgid "Seul gabarit par défaut de ce type à l'entité racine : il ne peut être ni supprimé, ni désactivé. Pour le remplacer, cochez cette case sur un autre gabarit du même type."
-msgstr "Seul gabarit par défaut de ce type à l'entité racine : il ne peut être ni supprimé, ni désactivé. Pour le remplacer, cochez cette case sur un autre gabarit du même type."
+msgid ""
+"Seul gabarit par défaut de ce type à l'entité racine : il ne peut être ni "
+"supprimé, ni désactivé. Pour le remplacer, cochez cette case sur un autre "
+"gabarit du même type."
+msgstr ""
+"Seul gabarit par défaut de ce type à l'entité racine : il ne peut être ni "
+"supprimé, ni désactivé. Pour le remplacer, cochez cette case sur un autre "
+"gabarit du même type."
 
 #: templates/template_form.html.twig
-msgid "Une entité sans gabarit par défaut utilise celui de l'entité parente la plus proche qui a coché « Sous-entités », puis celui de l'entité racine, qui sert toujours à toutes les entités."
-msgstr "Une entité sans gabarit par défaut utilise celui de l'entité parente la plus proche qui a coché « Sous-entités », puis celui de l'entité racine, qui sert toujours à toutes les entités."
-
-#~ msgid "Configuration assetsign & signature"
-#~ msgstr "Configuration assetsign & signature"
-
-#~ msgid "+ Nouveau gabarit"
-#~ msgstr "+ Nouveau gabarit"
-
-#~ msgid "Accessoires d'attribution"
-#~ msgstr "Accessoires d'attribution"
-
-#~ msgid ""
-#~ "Ce matériel n'a pas d'utilisateur assigné : créez manuellement une fiche "
-#~ "de %s depuis l'onglet \"Assetsigns\" ci-dessous (bénéficiaire interne ou "
-#~ "externe)."
-#~ msgstr ""
-#~ "Ce matériel n'a pas d'utilisateur assigné : créez manuellement une fiche "
-#~ "de %s depuis l'onglet \"Assetsigns\" ci-dessous (bénéficiaire interne ou "
-#~ "externe)."
-
-#~ msgid "Fiches de maintenance"
-#~ msgstr "Fiches de maintenance"
-
-#~ msgid "Gabarits d'attribution"
-#~ msgstr "Gabarits d'attribution"
-
-#~ msgid "Points de contrôle de maintenance"
-#~ msgstr "Points de contrôle de maintenance"
+msgid ""
+"Une entité sans gabarit par défaut utilise celui de l'entité parente la plus "
+"proche qui a coché « Sous-entités », puis celui de l'entité racine, qui sert "
+"toujours à toutes les entités."
+msgstr ""
+"Une entité sans gabarit par défaut utilise celui de l'entité parente la plus "
+"proche qui a coché « Sous-entités », puis celui de l'entité racine, qui sert "
+"toujours à toutes les entités."
 
 msgid "Personne dans le périmètre"
 msgstr "Personne dans le périmètre"
@@ -13392,21 +13395,39 @@ msgstr "Dans les entités que vous voyez"
 msgid "Nouvelle campagne : %1$s, révision %2$s"
 msgstr "Nouvelle campagne : %1$s, révision %2$s"
 
-msgid "Rien n'est encore envoyé. En lançant la campagne, chaque personne ci-dessous reçoit une demande de signature."
-msgstr "Rien n'est encore envoyé. En lançant la campagne, chaque personne ci-dessous reçoit une demande de signature."
+msgid ""
+"Rien n'est encore envoyé. En lançant la campagne, chaque personne ci-dessous "
+"reçoit une demande de signature."
+msgstr ""
+"Rien n'est encore envoyé. En lançant la campagne, chaque personne ci-dessous "
+"reçoit une demande de signature."
 
-msgid "GRC Manager affiche le taux de la dernière campagne de l'entité : après le lancement, ce sera celui de cette campagne, et non la conformité globale."
-msgstr "GRC Manager affiche le taux de la dernière campagne de l'entité : après le lancement, ce sera celui de cette campagne, et non la conformité globale."
+msgid ""
+"GRC Manager affiche le taux de la dernière campagne de l'entité : après le "
+"lancement, ce sera celui de cette campagne, et non la conformité globale."
+msgstr ""
+"GRC Manager affiche le taux de la dernière campagne de l'entité : après le "
+"lancement, ce sera celui de cette campagne, et non la conformité globale."
 
 #, php-format
 msgid "Personnes invitées : %d"
 msgstr "Personnes invitées : %d"
 
-msgid "Qui a signé la version en vigueur de cette charte, parmi toutes les personnes qui doivent la signer, quelle que soit la campagne."
-msgstr "Qui a signé la version en vigueur de cette charte, parmi toutes les personnes qui doivent la signer, quelle que soit la campagne."
+msgid ""
+"Qui a signé la version en vigueur de cette charte, parmi toutes les "
+"personnes qui doivent la signer, quelle que soit la campagne."
+msgstr ""
+"Qui a signé la version en vigueur de cette charte, parmi toutes les "
+"personnes qui doivent la signer, quelle que soit la campagne."
 
-msgid "Cliquez sur un état pour filtrer la liste, cochez les personnes à qui demander une signature, puis préparez la campagne. Rien n'est envoyé avant que vous la lanciez."
-msgstr "Cliquez sur un état pour filtrer la liste, cochez les personnes à qui demander une signature, puis préparez la campagne. Rien n'est envoyé avant que vous la lanciez."
+msgid ""
+"Cliquez sur un état pour filtrer la liste, cochez les personnes à qui "
+"demander une signature, puis préparez la campagne. Rien n'est envoyé avant "
+"que vous la lanciez."
+msgstr ""
+"Cliquez sur un état pour filtrer la liste, cochez les personnes à qui "
+"demander une signature, puis préparez la campagne. Rien n'est envoyé avant "
+"que vous la lanciez."
 
 #, php-format
 msgid "Conformité globale : %1$s, révision %2$s"
@@ -13418,24 +13439,44 @@ msgstr "Fiche de la charte"
 msgid "Les personnes qui doivent signer ne sont pas définies"
 msgstr "Les personnes qui doivent signer ne sont pas définies"
 
-msgid "Choisissez-les dans la fiche de la charte : tous les utilisateurs actifs, des groupes ou des profils."
-msgstr "Choisissez-les dans la fiche de la charte : tous les utilisateurs actifs, des groupes ou des profils."
+msgid ""
+"Choisissez-les dans la fiche de la charte : tous les utilisateurs actifs, "
+"des groupes ou des profils."
+msgstr ""
+"Choisissez-les dans la fiche de la charte : tous les utilisateurs actifs, "
+"des groupes ou des profils."
 
 msgid "Personnes qui doivent signer"
 msgstr "Personnes qui doivent signer"
 
 #, php-format
-msgid "Ces chiffres portent seulement sur les entités que vous voyez : %1$d sur les %2$d de la charte."
-msgstr "Ces chiffres portent seulement sur les entités que vous voyez : %1$d sur les %2$d de la charte."
+msgid ""
+"Ces chiffres portent seulement sur les entités que vous voyez : %1$d sur les "
+"%2$d de la charte."
+msgstr ""
+"Ces chiffres portent seulement sur les entités que vous voyez : %1$d sur les "
+"%2$d de la charte."
 
-msgid "Ces chiffres portent sur les entités que vous voyez, soit toutes celles de la charte."
-msgstr "Ces chiffres portent sur les entités que vous voyez, soit toutes celles de la charte."
+msgid ""
+"Ces chiffres portent sur les entités que vous voyez, soit toutes celles de "
+"la charte."
+msgstr ""
+"Ces chiffres portent sur les entités que vous voyez, soit toutes celles de "
+"la charte."
 
-msgid "Une personne ignorée dans une campagne de cette version est comptée à part, hors du taux, comme dans la campagne."
-msgstr "Une personne ignorée dans une campagne de cette version est comptée à part, hors du taux, comme dans la campagne."
+msgid ""
+"Une personne ignorée dans une campagne de cette version est comptée à part, "
+"hors du taux, comme dans la campagne."
+msgstr ""
+"Une personne ignorée dans une campagne de cette version est comptée à part, "
+"hors du taux, comme dans la campagne."
 
-msgid "Une fiche de remise signée compte aussi, si la charte qu'elle porte est celle en vigueur."
-msgstr "Une fiche de remise signée compte aussi, si la charte qu'elle porte est celle en vigueur."
+msgid ""
+"Une fiche de remise signée compte aussi, si la charte qu'elle porte est "
+"celle en vigueur."
+msgstr ""
+"Une fiche de remise signée compte aussi, si la charte qu'elle porte est "
+"celle en vigueur."
 
 msgid "Tous les états"
 msgstr "Tous les états"
@@ -13450,8 +13491,12 @@ msgid "Préparer une campagne avec les personnes cochées"
 msgstr "Préparer une campagne avec les personnes cochées"
 
 #, php-format
-msgid "Avec toutes les personnes non conformes de la liste, sans demande en cours (%d)"
-msgstr "Avec toutes les personnes non conformes de la liste, sans demande en cours (%d)"
+msgid ""
+"Avec toutes les personnes non conformes de la liste, sans demande en cours "
+"(%d)"
+msgstr ""
+"Avec toutes les personnes non conformes de la liste, sans demande en cours "
+"(%d)"
 
 msgid "Rien n'est envoyé à cette étape."
 msgstr "Rien n'est envoyé à cette étape."
@@ -13485,8 +13530,16 @@ msgstr "Compter aussi les membres des sous-groupes"
 msgid "Profils"
 msgstr "Profils"
 
-msgid "Sert à suivre la conformité globale : combien de ces personnes ont signé la version en vigueur, toutes campagnes confondues. Rien n'est envoyé et les campagnes ne changent pas. Seuls comptent les comptes actifs habilités dans l'entité de la charte (et ses sous-entités si elle les concerne)."
-msgstr "Sert à suivre la conformité globale : combien de ces personnes ont signé la version en vigueur, toutes campagnes confondues. Rien n'est envoyé et les campagnes ne changent pas. Seuls comptent les comptes actifs habilités dans l'entité de la charte (et ses sous-entités si elle les concerne)."
+msgid ""
+"Sert à suivre la conformité globale : combien de ces personnes ont signé la "
+"version en vigueur, toutes campagnes confondues. Rien n'est envoyé et les "
+"campagnes ne changent pas. Seuls comptent les comptes actifs habilités dans "
+"l'entité de la charte (et ses sous-entités si elle les concerne)."
+msgstr ""
+"Sert à suivre la conformité globale : combien de ces personnes ont signé la "
+"version en vigueur, toutes campagnes confondues. Rien n'est envoyé et les "
+"campagnes ne changent pas. Seuls comptent les comptes actifs habilités dans "
+"l'entité de la charte (et ses sous-entités si elle les concerne)."
 
 msgid "Périmètre non défini"
 msgstr "Périmètre non défini"
@@ -13500,11 +13553,19 @@ msgstr "Personnes"
 msgid "Choisies dans la conformité de la charte"
 msgstr "Choisies dans la conformité de la charte"
 
-msgid "Aucune personne à inviter : celles que vous avez choisies sont en règle, ont déjà une demande en cours ou ne sont plus dans le périmètre."
-msgstr "Aucune personne à inviter : celles que vous avez choisies sont en règle, ont déjà une demande en cours ou ne sont plus dans le périmètre."
+msgid ""
+"Aucune personne à inviter : celles que vous avez choisies sont en règle, ont "
+"déjà une demande en cours ou ne sont plus dans le périmètre."
+msgstr ""
+"Aucune personne à inviter : celles que vous avez choisies sont en règle, ont "
+"déjà une demande en cours ou ne sont plus dans le périmètre."
 
-msgid "Choisissez au moins un groupe ou un profil parmi les personnes qui doivent signer."
-msgstr "Choisissez au moins un groupe ou un profil parmi les personnes qui doivent signer."
+msgid ""
+"Choisissez au moins un groupe ou un profil parmi les personnes qui doivent "
+"signer."
+msgstr ""
+"Choisissez au moins un groupe ou un profil parmi les personnes qui doivent "
+"signer."
 
 msgid "En règle"
 msgstr "En règle"
@@ -13521,8 +13582,12 @@ msgstr "Demande en cours"
 msgid "Cette charte est inactive : activez-la pour la faire signer."
 msgstr "Cette charte est inactive : activez-la pour la faire signer."
 
-msgid "Choisissez l'entité de la charte ou une de ses sous-entités dans le sélecteur d'entité de GLPI pour préparer une campagne."
-msgstr "Choisissez l'entité de la charte ou une de ses sous-entités dans le sélecteur d'entité de GLPI pour préparer une campagne."
+msgid ""
+"Choisissez l'entité de la charte ou une de ses sous-entités dans le "
+"sélecteur d'entité de GLPI pour préparer une campagne."
+msgstr ""
+"Choisissez l'entité de la charte ou une de ses sous-entités dans le "
+"sélecteur d'entité de GLPI pour préparer une campagne."
 
 msgid "Cette charte n'a pas de contenu : complétez-la pour la faire signer."
 msgstr "Cette charte n'a pas de contenu : complétez-la pour la faire signer."
@@ -13576,11 +13641,19 @@ msgstr "Certificat absent ou illisible"
 msgid "Essai de scellement"
 msgstr "Essai de scellement"
 
-msgid "Ce document sert seulement à vérifier le scellement avec un lecteur PDF. Il n'a aucune valeur."
-msgstr "Ce document sert seulement à vérifier le scellement avec un lecteur PDF. Il n'a aucune valeur."
+msgid ""
+"Ce document sert seulement à vérifier le scellement avec un lecteur PDF. Il "
+"n'a aucune valeur."
+msgstr ""
+"Ce document sert seulement à vérifier le scellement avec un lecteur PDF. Il "
+"n'a aucune valeur."
 
-msgid "Les réglages du scellement des PDF signés (certificat, clé privée, horodatage) ne sont pas dans le fichier non plus."
-msgstr "Les réglages du scellement des PDF signés (certificat, clé privée, horodatage) ne sont pas dans le fichier non plus."
+msgid ""
+"Les réglages du scellement des PDF signés (certificat, clé privée, "
+"horodatage) ne sont pas dans le fichier non plus."
+msgstr ""
+"Les réglages du scellement des PDF signés (certificat, clé privée, "
+"horodatage) ne sont pas dans le fichier non plus."
 
 msgid "Scellement des PDF signés"
 msgstr "Scellement des PDF signés"
@@ -13595,7 +13668,8 @@ msgstr "certificat valable jusqu'au %s, à renouveler."
 
 #, php-format
 msgid "%1$d PDF signé n'a pas pu être scellé ces %2$d derniers jours."
-msgid_plural "%1$d PDF signés n'ont pas pu être scellés ces %2$d derniers jours."
+msgid_plural ""
+"%1$d PDF signés n'ont pas pu être scellés ces %2$d derniers jours."
 msgstr[0] "%1$d PDF signé n'a pas pu être scellé ces %2$d derniers jours."
 msgstr[1] "%1$d PDF signés n'ont pas pu être scellés ces %2$d derniers jours."
 
@@ -13605,8 +13679,12 @@ msgstr "Voir le contrôle d'intégrité"
 msgid "Scellement du PDF"
 msgstr "Scellement du PDF"
 
-msgid "La signature de la personne est bien enregistrée et le PDF signé est conservé, sans scellement. Prévenez l'administrateur du plugin."
-msgstr "La signature de la personne est bien enregistrée et le PDF signé est conservé, sans scellement. Prévenez l'administrateur du plugin."
+msgid ""
+"La signature de la personne est bien enregistrée et le PDF signé est "
+"conservé, sans scellement. Prévenez l'administrateur du plugin."
+msgstr ""
+"La signature de la personne est bien enregistrée et le PDF signé est "
+"conservé, sans scellement. Prévenez l'administrateur du plugin."
 
 #, php-format
 msgid "Certificat : %s"
@@ -13622,28 +13700,58 @@ msgstr "PAdES, niveau B-T"
 msgid "PAdES, niveau B-B"
 msgstr "PAdES, niveau B-B"
 
-msgid "Chaque PDF signé d'une fiche peut être scellé avec le certificat de votre organisation : un lecteur PDF montre alors si le fichier a été modifié depuis. Tout se fait sur ce serveur, sans prestataire."
-msgstr "Chaque PDF signé d'une fiche peut être scellé avec le certificat de votre organisation : un lecteur PDF montre alors si le fichier a été modifié depuis. Tout se fait sur ce serveur, sans prestataire."
+msgid ""
+"Chaque PDF signé d'une fiche peut être scellé avec le certificat de votre "
+"organisation : un lecteur PDF montre alors si le fichier a été modifié "
+"depuis. Tout se fait sur ce serveur, sans prestataire."
+msgstr ""
+"Chaque PDF signé d'une fiche peut être scellé avec le certificat de votre "
+"organisation : un lecteur PDF montre alors si le fichier a été modifié "
+"depuis. Tout se fait sur ce serveur, sans prestataire."
 
-msgid "Format : PAdES de base, niveau B-B (norme ETSI EN 319 142-1), ou B-T avec un horodatage."
-msgstr "Format : PAdES de base, niveau B-B (norme ETSI EN 319 142-1), ou B-T avec un horodatage."
+msgid ""
+"Format : PAdES de base, niveau B-B (norme ETSI EN 319 142-1), ou B-T avec un "
+"horodatage."
+msgstr ""
+"Format : PAdES de base, niveau B-B (norme ETSI EN 319 142-1), ou B-T avec un "
+"horodatage."
 
-msgid "Le scellement engage l'organisation. Il ne remplace pas la signature de la personne et ne la rend pas « qualifiée »."
-msgstr "Le scellement engage l'organisation. Il ne remplace pas la signature de la personne et ne la rend pas « qualifiée »."
+msgid ""
+"Le scellement engage l'organisation. Il ne remplace pas la signature de la "
+"personne et ne la rend pas « qualifiée »."
+msgstr ""
+"Le scellement engage l'organisation. Il ne remplace pas la signature de la "
+"personne et ne la rend pas « qualifiée »."
 
-msgid "Avec un certificat interne, un lecteur PDF peut afficher « identité inconnue » tant que votre autorité n'y est pas déclarée. La détection des modifications fonctionne quand même."
-msgstr "Avec un certificat interne, un lecteur PDF peut afficher « identité inconnue » tant que votre autorité n'y est pas déclarée. La détection des modifications fonctionne quand même."
+msgid ""
+"Avec un certificat interne, un lecteur PDF peut afficher « identité "
+"inconnue » tant que votre autorité n'y est pas déclarée. La détection des "
+"modifications fonctionne quand même."
+msgstr ""
+"Avec un certificat interne, un lecteur PDF peut afficher « identité "
+"inconnue » tant que votre autorité n'y est pas déclarée. La détection des "
+"modifications fonctionne quand même."
 
-msgid "Sont scellés : les PDF signés à l'écran des fiches (attribution, restitution, don, vente, destruction, compte rendu d'intervention). Les papiers numérisés et les autres documents ne le sont pas."
-msgstr "Sont scellés : les PDF signés à l'écran des fiches (attribution, restitution, don, vente, destruction, compte rendu d'intervention). Les papiers numérisés et les autres documents ne le sont pas."
+msgid ""
+"Sont scellés : les PDF signés à l'écran des fiches (attribution, "
+"restitution, don, vente, destruction, compte rendu d'intervention). Les "
+"papiers numérisés et les autres documents ne le sont pas."
+msgstr ""
+"Sont scellés : les PDF signés à l'écran des fiches (attribution, "
+"restitution, don, vente, destruction, compte rendu d'intervention). Les "
+"papiers numérisés et les autres documents ne le sont pas."
 
 #, php-format
 msgid "Entité : %s"
 msgstr "Entité : %s"
 
 #, php-format
-msgid "Cette entité n'a pas de réglages propres : ceux de « %s » s'appliquent. Enregistrez ce formulaire pour lui en donner."
-msgstr "Cette entité n'a pas de réglages propres : ceux de « %s » s'appliquent. Enregistrez ce formulaire pour lui en donner."
+msgid ""
+"Cette entité n'a pas de réglages propres : ceux de « %s » s'appliquent. "
+"Enregistrez ce formulaire pour lui en donner."
+msgstr ""
+"Cette entité n'a pas de réglages propres : ceux de « %s » s'appliquent. "
+"Enregistrez ce formulaire pour lui en donner."
 
 msgid "Certificat au nom de"
 msgstr "Certificat au nom de"
@@ -13678,14 +13786,20 @@ msgstr "Remplacer le certificat (.p12 ou .pfx)"
 msgid "Fichier du certificat et de sa clé (.p12 ou .pfx)"
 msgstr "Fichier du certificat et de sa clé (.p12 ou .pfx)"
 
-msgid "Clé RSA de 2048 bits au moins, ou à courbe elliptique. La clé privée est chiffrée avec la clé de GLPI : elle n'est jamais réaffichée ni exportée."
-msgstr "Clé RSA de 2048 bits au moins, ou à courbe elliptique. La clé privée est chiffrée avec la clé de GLPI : elle n'est jamais réaffichée ni exportée."
+msgid ""
+"Clé RSA de 2048 bits au moins, ou à courbe elliptique. La clé privée est "
+"chiffrée avec la clé de GLPI : elle n'est jamais réaffichée ni exportée."
+msgstr ""
+"Clé RSA de 2048 bits au moins, ou à courbe elliptique. La clé privée est "
+"chiffrée avec la clé de GLPI : elle n'est jamais réaffichée ni exportée."
 
 msgid "Mot de passe du fichier"
 msgstr "Mot de passe du fichier"
 
-msgid "Il sert seulement à ouvrir le fichier maintenant : il n'est pas enregistré."
-msgstr "Il sert seulement à ouvrir le fichier maintenant : il n'est pas enregistré."
+msgid ""
+"Il sert seulement à ouvrir le fichier maintenant : il n'est pas enregistré."
+msgstr ""
+"Il sert seulement à ouvrir le fichier maintenant : il n'est pas enregistré."
 
 msgid "Supprimer le certificat enregistré (décochez aussi le scellement)"
 msgstr "Supprimer le certificat enregistré (décochez aussi le scellement)"
@@ -13693,8 +13807,12 @@ msgstr "Supprimer le certificat enregistré (décochez aussi le scellement)"
 msgid "Prévenir avant l'expiration du certificat (jours)"
 msgstr "Prévenir avant l'expiration du certificat (jours)"
 
-msgid "L'avertissement s'affiche sur la page d'accueil des personnes qui peuvent modifier ces réglages."
-msgstr "L'avertissement s'affiche sur la page d'accueil des personnes qui peuvent modifier ces réglages."
+msgid ""
+"L'avertissement s'affiche sur la page d'accueil des personnes qui peuvent "
+"modifier ces réglages."
+msgstr ""
+"L'avertissement s'affiche sur la page d'accueil des personnes qui peuvent "
+"modifier ces réglages."
 
 msgid "Horodatage (facultatif)"
 msgstr "Horodatage (facultatif)"
@@ -13702,8 +13820,16 @@ msgstr "Horodatage (facultatif)"
 msgid "Adresse du service d'horodatage (RFC 3161)"
 msgstr "Adresse du service d'horodatage (RFC 3161)"
 
-msgid "Laissez vide pour ne rien appeler. Sinon, à chaque signature, GLPI envoie à ce service une empreinte (SHA-256), jamais le document ni un nom. Le service atteste la date, sans dépendre de l'horloge du serveur. S'il ne répond pas, le PDF est scellé sans horodatage et la fiche le dit."
-msgstr "Laissez vide pour ne rien appeler. Sinon, à chaque signature, GLPI envoie à ce service une empreinte (SHA-256), jamais le document ni un nom. Le service atteste la date, sans dépendre de l'horloge du serveur. S'il ne répond pas, le PDF est scellé sans horodatage et la fiche le dit."
+msgid ""
+"Laissez vide pour ne rien appeler. Sinon, à chaque signature, GLPI envoie à "
+"ce service une empreinte (SHA-256), jamais le document ni un nom. Le service "
+"atteste la date, sans dépendre de l'horloge du serveur. S'il ne répond pas, "
+"le PDF est scellé sans horodatage et la fiche le dit."
+msgstr ""
+"Laissez vide pour ne rien appeler. Sinon, à chaque signature, GLPI envoie à "
+"ce service une empreinte (SHA-256), jamais le document ni un nom. Le service "
+"atteste la date, sans dépendre de l'horloge du serveur. S'il ne répond pas, "
+"le PDF est scellé sans horodatage et la fiche le dit."
 
 msgid "Revenir aux réglages de l'entité parente"
 msgstr "Revenir aux réglages de l'entité parente"
@@ -13738,8 +13864,12 @@ msgstr "Ce fichier n'est pas un certificat au format PKCS#12 (.p12 ou .pfx)."
 msgid "Mot de passe du certificat incorrect."
 msgstr "Mot de passe du certificat incorrect."
 
-msgid "Ce fichier utilise un chiffrement ancien, refusé par OpenSSL : exportez de nouveau le certificat en choisissant le chiffrement AES-256."
-msgstr "Ce fichier utilise un chiffrement ancien, refusé par OpenSSL : exportez de nouveau le certificat en choisissant le chiffrement AES-256."
+msgid ""
+"Ce fichier utilise un chiffrement ancien, refusé par OpenSSL : exportez de "
+"nouveau le certificat en choisissant le chiffrement AES-256."
+msgstr ""
+"Ce fichier utilise un chiffrement ancien, refusé par OpenSSL : exportez de "
+"nouveau le certificat en choisissant le chiffrement AES-256."
 
 msgid "Le fichier ne contient pas à la fois le certificat et sa clé privée."
 msgstr "Le fichier ne contient pas à la fois le certificat et sa clé privée."
@@ -13747,11 +13877,17 @@ msgstr "Le fichier ne contient pas à la fois le certificat et sa clé privée."
 msgid "La clé privée ne correspond pas au certificat."
 msgstr "La clé privée ne correspond pas au certificat."
 
-msgid "Type de clé non pris en charge : utilisez une clé RSA ou à courbe elliptique (EC)."
-msgstr "Type de clé non pris en charge : utilisez une clé RSA ou à courbe elliptique (EC)."
+msgid ""
+"Type de clé non pris en charge : utilisez une clé RSA ou à courbe elliptique "
+"(EC)."
+msgstr ""
+"Type de clé non pris en charge : utilisez une clé RSA ou à courbe elliptique "
+"(EC)."
 
-msgid "Clé trop courte : au moins 2048 bits en RSA, 256 bits à courbe elliptique."
-msgstr "Clé trop courte : au moins 2048 bits en RSA, 256 bits à courbe elliptique."
+msgid ""
+"Clé trop courte : au moins 2048 bits en RSA, 256 bits à courbe elliptique."
+msgstr ""
+"Clé trop courte : au moins 2048 bits en RSA, 256 bits à courbe elliptique."
 
 msgid "Certificat illisible."
 msgstr "Certificat illisible."
@@ -13765,8 +13901,10 @@ msgstr "Le certificat n'est pas encore valable."
 msgid "Ce certificat n'est pas prévu pour signer (usage de la clé)."
 msgstr "Ce certificat n'est pas prévu pour signer (usage de la clé)."
 
-msgid "La clé privée enregistrée est illisible : importez de nouveau le certificat."
-msgstr "La clé privée enregistrée est illisible : importez de nouveau le certificat."
+msgid ""
+"La clé privée enregistrée est illisible : importez de nouveau le certificat."
+msgstr ""
+"La clé privée enregistrée est illisible : importez de nouveau le certificat."
 
 msgid "La structure du PDF ne permet pas de le sceller."
 msgstr "La structure du PDF ne permet pas de le sceller."
@@ -13786,11 +13924,19 @@ msgstr "Le scellement n'a pas été fait avec le certificat attendu."
 msgid "Le service d'horodatage a refusé la demande."
 msgstr "Le service d'horodatage a refusé la demande."
 
-msgid "Le service d'horodatage n'a pas répondu correctement (détail dans le journal assetsign)."
-msgstr "Le service d'horodatage n'a pas répondu correctement (détail dans le journal assetsign)."
+msgid ""
+"Le service d'horodatage n'a pas répondu correctement (détail dans le journal "
+"assetsign)."
+msgstr ""
+"Le service d'horodatage n'a pas répondu correctement (détail dans le journal "
+"assetsign)."
 
-msgid "Le service d'horodatage était trop lent ou en panne pour les fiches précédentes : il n'a pas été rappelé."
-msgstr "Le service d'horodatage était trop lent ou en panne pour les fiches précédentes : il n'a pas été rappelé."
+msgid ""
+"Le service d'horodatage était trop lent ou en panne pour les fiches "
+"précédentes : il n'a pas été rappelé."
+msgstr ""
+"Le service d'horodatage était trop lent ou en panne pour les fiches "
+"précédentes : il n'a pas été rappelé."
 
 msgid "La réponse du service d'horodatage est trop volumineuse."
 msgstr "La réponse du service d'horodatage est trop volumineuse."
@@ -13798,8 +13944,12 @@ msgstr "La réponse du service d'horodatage est trop volumineuse."
 msgid "La réponse du service d'horodatage ne correspond pas à la demande."
 msgstr "La réponse du service d'horodatage ne correspond pas à la demande."
 
-msgid "Le certificat du service d'horodatage n'est pas prévu pour horodater, ou n'est plus valable."
-msgstr "Le certificat du service d'horodatage n'est pas prévu pour horodater, ou n'est plus valable."
+msgid ""
+"Le certificat du service d'horodatage n'est pas prévu pour horodater, ou "
+"n'est plus valable."
+msgstr ""
+"Le certificat du service d'horodatage n'est pas prévu pour horodater, ou "
+"n'est plus valable."
 
 msgid "La réponse du service d'horodatage est illisible."
 msgstr "La réponse du service d'horodatage est illisible."
@@ -13807,11 +13957,741 @@ msgstr "La réponse du service d'horodatage est illisible."
 msgid "Algorithme de signature non pris en charge."
 msgstr "Algorithme de signature non pris en charge."
 
-msgid "L'adresse du service d'horodatage ne doit contenir ni identifiant ni mot de passe."
-msgstr "L'adresse du service d'horodatage ne doit contenir ni identifiant ni mot de passe."
+msgid ""
+"L'adresse du service d'horodatage ne doit contenir ni identifiant ni mot de "
+"passe."
+msgstr ""
+"L'adresse du service d'horodatage ne doit contenir ni identifiant ni mot de "
+"passe."
 
 msgid "Adresse trop longue (255 caractères au plus)."
 msgstr "Adresse trop longue (255 caractères au plus)."
 
-msgid "Erreur technique pendant le scellement (détail dans le journal assetsign)."
-msgstr "Erreur technique pendant le scellement (détail dans le journal assetsign)."
+msgid ""
+"Erreur technique pendant le scellement (détail dans le journal assetsign)."
+msgstr ""
+"Erreur technique pendant le scellement (détail dans le journal assetsign)."
+
+msgid ""
+"La fiche est préparée au nom saisi. Quand le compte GLPI existe, vous "
+"confirmez son rattachement : la personne peut alors signer. Le matériel "
+"reste non attribué dans GLPI jusque-là."
+msgstr ""
+"La fiche est préparée au nom saisi. Quand le compte GLPI existe, vous "
+"confirmez son rattachement : la personne peut alors signer. Le matériel "
+"reste non attribué dans GLPI jusque-là."
+
+msgid "En attente de rattachement"
+msgstr "En attente de rattachement"
+
+#, php-format
+msgid ""
+"Période refusée : la date de début doit précéder la date de fin, sur %d ans "
+"au plus. Le mois précédent est affiché."
+msgstr ""
+"Période refusée : la date de début doit précéder la date de fin, sur %d ans "
+"au plus. Le mois précédent est affiché."
+
+#, php-format
+msgid "Jours d'usage du %1$s au %2$s"
+msgstr "Jours d'usage du %1$s au %2$s"
+
+msgid "Période"
+msgstr "Période"
+
+msgid "Du"
+msgstr "Du"
+
+msgid "Au (compris)"
+msgstr "Au (compris)"
+
+msgid "Ajouter le nom du bénéficiaire"
+msgstr "Ajouter le nom du bénéficiaire"
+
+msgid "Calculer"
+msgstr "Calculer"
+
+msgid "Exporter les totaux (CSV)"
+msgstr "Exporter les totaux (CSV)"
+
+msgid "Exporter le détail (CSV)"
+msgstr "Exporter le détail (CSV)"
+
+msgid ""
+"Même calcul qu'à l'écran. Chaque export est noté dans les journaux de GLPI."
+msgstr ""
+"Même calcul qu'à l'écran. Chaque export est noté dans les journaux de GLPI."
+
+msgid "Règle de calcul"
+msgstr "Règle de calcul"
+
+msgid ""
+"Seules les fiches signées comptent, à leur date de signature : remise, "
+"restitution, remplacement, don, vente, destruction. Le matériel remis avec "
+"compte aussi, une ligne par matériel."
+msgstr ""
+"Seules les fiches signées comptent, à leur date de signature : remise, "
+"restitution, remplacement, don, vente, destruction. Le matériel remis avec "
+"compte aussi, une ligne par matériel."
+
+msgid ""
+"Le jour de remise compte, le jour de retour ne compte pas. Un matériel rendu "
+"puis remis le même jour n'est donc compté qu'une fois."
+msgstr ""
+"Le jour de remise compte, le jour de retour ne compte pas. Un matériel rendu "
+"puis remis le même jour n'est donc compté qu'une fois."
+
+msgid ""
+"Une attribution en cours compte jusqu'à la fin de la période. Si la période "
+"n'est pas terminée, elle compte jusqu'à aujourd'hui compris."
+msgstr ""
+"Une attribution en cours compte jusqu'à la fin de la période. Si la période "
+"n'est pas terminée, elle compte jusqu'à aujourd'hui compris."
+
+msgid ""
+"Le service est le groupe par défaut de la personne dans GLPI ou, si elle "
+"n'en a pas, son groupe quand il est unique."
+msgstr ""
+"Le service est le groupe par défaut de la personne dans GLPI ou, si elle "
+"n'en a pas, son groupe quand il est unique."
+
+msgid ""
+"Changement de service pendant la période : les jours sont partagés d'après "
+"l'historique de la fiche utilisateur, le jour du changement comptant pour le "
+"nouveau service. Si cet historique a été purgé, tout est compté au service "
+"actuel."
+msgstr ""
+"Changement de service pendant la période : les jours sont partagés d'après "
+"l'historique de la fiche utilisateur, le jour du changement comptant pour le "
+"nouveau service. Si cet historique a été purgé, tout est compté au service "
+"actuel."
+
+msgid ""
+"Sans service connu (personne sans groupe, avec plusieurs groupes sans groupe "
+"par défaut, ou fiche anonymisée), les jours sont totalisés dans « Sans "
+"service », jamais répartis."
+msgstr ""
+"Sans service connu (personne sans groupe, avec plusieurs groupes sans groupe "
+"par défaut, ou fiche anonymisée), les jours sont totalisés dans « Sans "
+"service », jamais répartis."
+
+msgid ""
+"Un matériel repris sans restitution signée continue de compter : il est "
+"signalé « À vérifier » s'il n'est plus affecté à cette personne dans GLPI. "
+"Les fiches à la corbeille et celles d'un matériel supprimé définitivement ne "
+"comptent pas."
+msgstr ""
+"Un matériel repris sans restitution signée continue de compter : il est "
+"signalé « À vérifier » s'il n'est plus affecté à cette personne dans GLPI. "
+"Les fiches à la corbeille et celles d'un matériel supprimé définitivement ne "
+"comptent pas."
+
+msgid ""
+"La page compte des jours, sans montant : appliquez vos tarifs dans le "
+"fichier exporté."
+msgstr ""
+"La page compte des jours, sans montant : appliquez vos tarifs dans le "
+"fichier exporté."
+
+#, php-format
+msgid "Période non terminée : les jours sont comptés jusqu'au %s compris."
+msgstr "Période non terminée : les jours sont comptés jusqu'au %s compris."
+
+#, php-format
+msgid ""
+"%d ligne à vérifier : le matériel n'est plus affecté à cette personne dans "
+"GLPI, mais aucune restitution n'est signée."
+msgid_plural ""
+"%d lignes à vérifier : le matériel n'est plus affecté à ces personnes dans "
+"GLPI, mais aucune restitution n'est signée."
+msgstr[0] ""
+"%d ligne à vérifier : le matériel n'est plus affecté à cette personne dans "
+"GLPI, mais aucune restitution n'est signée."
+msgstr[1] ""
+"%d lignes à vérifier : le matériel n'est plus affecté à ces personnes dans "
+"GLPI, mais aucune restitution n'est signée."
+
+msgid "Aucun jour d'usage sur cette période."
+msgstr "Aucun jour d'usage sur cette période."
+
+msgid "Aucune attribution signée n'était en cours dans les entités choisies."
+msgstr "Aucune attribution signée n'était en cours dans les entités choisies."
+
+msgid "Total par service"
+msgstr "Total par service"
+
+msgid "Service"
+msgstr "Service"
+
+msgid "Jours d'usage"
+msgstr "Jours d'usage"
+
+msgid "Détail par matériel"
+msgstr "Détail par matériel"
+
+#, php-format
+msgid ""
+"%1$d premières lignes sur %2$d : l'export contient tout, et les totaux "
+"portent sur toutes les lignes."
+msgstr ""
+"%1$d premières lignes sur %2$d : l'export contient tout, et les totaux "
+"portent sur toutes les lignes."
+
+msgid "Premier jour compté"
+msgstr "Premier jour compté"
+
+msgid "Dernier jour compté"
+msgstr "Dernier jour compté"
+
+msgid "Ouvrir la fiche de remise"
+msgstr "Ouvrir la fiche de remise"
+
+msgid "À vérifier"
+msgstr "À vérifier"
+
+msgid "Préparer la fiche d'un arrivant avant la création de son compte GLPI"
+msgstr "Préparer la fiche d'un arrivant avant la création de son compte GLPI"
+
+msgid ""
+"Ajoute l'action « Arrivant sans compte » à « Nouvelle attribution » : la "
+"fiche est préparée au nom saisi. Rien n'est envoyé ni signé avant qu'un "
+"technicien l'ait rattachée au compte de la personne. Si l'arrivée est "
+"annulée, le nom saisi est effacé."
+msgstr ""
+"Ajoute l'action « Arrivant sans compte » à « Nouvelle attribution » : la "
+"fiche est préparée au nom saisi. Rien n'est envoyé ni signé avant qu'un "
+"technicien l'ait rattachée au compte de la personne. Si l'arrivée est "
+"annulée, le nom saisi est effacé."
+
+msgid ""
+"En attente de rattachement au compte GLPI de la personne : ce document ne "
+"peut pas encore être signé."
+msgstr ""
+"En attente de rattachement au compte GLPI de la personne : ce document ne "
+"peut pas encore être signé."
+
+#, php-format
+msgid "Arrivant sans compte : %s"
+msgstr "Arrivant sans compte : %s"
+
+msgid ""
+"Cette fiche ne peut être ni envoyée ni signée avant d'être rattachée au "
+"compte GLPI de la personne. Le rattachement attribue le matériel à ce compte "
+"dans GLPI et efface le nom saisi."
+msgstr ""
+"Cette fiche ne peut être ni envoyée ni signée avant d'être rattachée au "
+"compte GLPI de la personne. Le rattachement attribue le matériel à ce compte "
+"dans GLPI et efface le nom saisi."
+
+msgid "Comptes au nom proche"
+msgstr "Comptes au nom proche"
+
+msgid ""
+"Aucun compte actif de l'entité ne porte un nom proche. Le compte n'est peut-"
+"être pas encore créé, ou n'a pas encore de profil dans cette entité."
+msgstr ""
+"Aucun compte actif de l'entité ne porte un nom proche. Le compte n'est peut-"
+"être pas encore créé, ou n'a pas encore de profil dans cette entité."
+
+#, php-format
+msgid "identifiant : %s"
+msgstr "identifiant : %s"
+
+msgid "Un autre compte :"
+msgstr "Un autre compte :"
+
+msgid ""
+"J'ai vérifié que ce compte est bien celui de la personne qui a reçu le "
+"matériel."
+msgstr ""
+"J'ai vérifié que ce compte est bien celui de la personne qui a reçu le "
+"matériel."
+
+msgid "Rattacher à ce compte"
+msgstr "Rattacher à ce compte"
+
+msgid ""
+"La personne n'arrive plus ? La fiche part à la corbeille et le nom saisi est "
+"effacé."
+msgstr ""
+"La personne n'arrive plus ? La fiche part à la corbeille et le nom saisi est "
+"effacé."
+
+msgid "Arrivée annulée"
+msgstr "Arrivée annulée"
+
+msgid "Trimestre précédent"
+msgstr "Trimestre précédent"
+
+msgid ""
+"Fiche préparée au nom de l'arrivant. Rattachez-la à son compte dès qu'il "
+"existe : elle pourra alors être envoyée pour signature."
+msgstr ""
+"Fiche préparée au nom de l'arrivant. Rattachez-la à son compte dès qu'il "
+"existe : elle pourra alors être envoyée pour signature."
+
+msgid "Rattachement au compte"
+msgstr "Rattachement au compte"
+
+msgid "Arrivant à rattacher"
+msgstr "Arrivant à rattacher"
+
+msgid "Compte GLPI"
+msgstr "Compte GLPI"
+
+msgid "Arrivants à rattacher à un compte"
+msgstr "Arrivants à rattacher à un compte"
+
+msgid "Arrivant sans compte"
+msgstr "Arrivant sans compte"
+
+msgid ""
+"Le compte GLPI de la personne n'existe pas encore : préparez la fiche à son "
+"nom, elle sera signée une fois rattachée à son compte."
+msgstr ""
+"Le compte GLPI de la personne n'existe pas encore : préparez la fiche à son "
+"nom, elle sera signée une fois rattachée à son compte."
+
+msgid ""
+"Cette fiche attend son rattachement à un compte GLPI : rien ne peut être "
+"envoyé ni signé avant."
+msgstr ""
+"Cette fiche attend son rattachement à un compte GLPI : rien ne peut être "
+"envoyé ni signé avant."
+
+msgid "Ce matériel est déjà attribué à une personne."
+msgstr "Ce matériel est déjà attribué à une personne."
+
+msgid "Le prénom et le nom de l'arrivant sont obligatoires."
+msgstr "Le prénom et le nom de l'arrivant sont obligatoires."
+
+msgid "Mêmes nom et prénom"
+msgstr "Mêmes nom et prénom"
+
+msgid "Même nom de famille"
+msgstr "Même nom de famille"
+
+msgid "Nom proche"
+msgstr "Nom proche"
+
+msgid "Cette fiche n'attend pas de rattachement à un compte."
+msgstr "Cette fiche n'attend pas de rattachement à un compte."
+
+msgid "Choisissez le compte GLPI de la personne."
+msgstr "Choisissez le compte GLPI de la personne."
+
+msgid "Cochez la confirmation : le rattachement engage la personne choisie."
+msgstr "Cochez la confirmation : le rattachement engage la personne choisie."
+
+msgid ""
+"Ce matériel a été attribué entre-temps à une autre personne dans GLPI : "
+"annulez cette fiche ou corrigez le matériel."
+msgstr ""
+"Ce matériel a été attribué entre-temps à une autre personne dans GLPI : "
+"annulez cette fiche ou corrigez le matériel."
+
+msgid "Le matériel n'a pas pu être affecté à cette personne dans GLPI."
+msgstr "Le matériel n'a pas pu être affecté à cette personne dans GLPI."
+
+#, php-format
+msgid "Fiche n° %1$s de l'arrivant « %2$s » rattachée au compte %3$s"
+msgstr "Fiche n° %1$s de l'arrivant « %2$s » rattachée au compte %3$s"
+
+msgid "En attente de rattachement depuis aujourd'hui"
+msgstr "En attente de rattachement depuis aujourd'hui"
+
+#, php-format
+msgid "En attente de rattachement depuis %d jour"
+msgid_plural "En attente de rattachement depuis %d jours"
+msgstr[0] "En attente de rattachement depuis %d jour"
+msgstr[1] "En attente de rattachement depuis %d jours"
+
+msgid ""
+"Combien de jours chaque matériel a été utilisé par chaque service sur une "
+"période, pour préparer une refacturation interne."
+msgstr ""
+"Combien de jours chaque matériel a été utilisé par chaque service sur une "
+"période, pour préparer une refacturation interne."
+
+msgid ""
+"Choisissez la période et l'entité, vérifiez les lignes signalées, puis "
+"exportez en CSV pour appliquer vos tarifs. Rien n'est modifié depuis cette "
+"page."
+msgstr ""
+"Choisissez la période et l'entité, vérifiez les lignes signalées, puis "
+"exportez en CSV pour appliquer vos tarifs. Rien n'est modifié depuis cette "
+"page."
+
+msgid ""
+"Fiche rattachée au compte et matériel attribué dans GLPI. Relisez la fiche, "
+"puis envoyez-la pour signature."
+msgstr ""
+"Fiche rattachée au compte et matériel attribué dans GLPI. Relisez la fiche, "
+"puis envoyez-la pour signature."
+
+msgid "Refacturation"
+msgstr "Refacturation"
+
+#, php-format
+msgid "Service supprimé (n° %d)"
+msgstr "Service supprimé (n° %d)"
+
+msgid "Sans service"
+msgstr "Sans service"
+
+msgid "À vérifier : plus affecté à cette personne dans GLPI"
+msgstr "À vérifier : plus affecté à cette personne dans GLPI"
+
+#, php-format
+msgid ""
+"AssetSign, refacturation : %1$s exporte %2$d ligne(s) du %3$s au %4$s, avec "
+"le nom des bénéficiaires"
+msgstr ""
+"AssetSign, refacturation : %1$s exporte %2$d ligne(s) du %3$s au %4$s, avec "
+"le nom des bénéficiaires"
+
+#, php-format
+msgid ""
+"AssetSign, refacturation : %1$s exporte %2$d ligne(s) du %3$s au %4$s, sans "
+"le nom des bénéficiaires"
+msgstr ""
+"AssetSign, refacturation : %1$s exporte %2$d ligne(s) du %3$s au %4$s, sans "
+"le nom des bénéficiaires"
+
+msgid "Signature d'un document"
+msgstr "Signature d'un document"
+
+msgid ""
+"Merci, votre signature a bien été enregistrée. Vous pouvez fermer cette page."
+msgstr ""
+"Merci, votre signature a bien été enregistrée. Vous pouvez fermer cette page."
+
+msgid ""
+"Si ce lien est valable et si l'envoi par e-mail est prévu, un code vient de "
+"partir à l'adresse qui a reçu le lien. Attendez une minute avant d'en "
+"redemander un."
+msgstr ""
+"Si ce lien est valable et si l'envoi par e-mail est prévu, un code vient de "
+"partir à l'adresse qui a reçu le lien. Attendez une minute avant d'en "
+"redemander un."
+
+msgid "Le lien est incomplet : ouvrez-le depuis l'e-mail reçu."
+msgstr "Le lien est incomplet : ouvrez-le depuis l'e-mail reçu."
+
+msgid "Activez JavaScript dans votre navigateur pour signer."
+msgstr "Activez JavaScript dans votre navigateur pour signer."
+
+msgid "Saisissez votre code"
+msgstr "Saisissez votre code"
+
+msgid ""
+"Ce code à 8 chiffres protège le document. Il vous est donné par la personne "
+"qui vous a contacté, ou envoyé par e-mail."
+msgstr ""
+"Ce code à 8 chiffres protège le document. Il vous est donné par la personne "
+"qui vous a contacté, ou envoyé par e-mail."
+
+msgid "Code"
+msgstr "Code"
+
+msgid "Voir le document"
+msgstr "Voir le document"
+
+msgid "Recevoir le code par e-mail"
+msgstr "Recevoir le code par e-mail"
+
+msgid "Après 5 codes erronés, le lien est bloqué : demandez-en un nouveau."
+msgstr "Après 5 codes erronés, le lien est bloqué : demandez-en un nouveau."
+
+msgid "Document à signer"
+msgstr "Document à signer"
+
+msgid "J'ai lu le document ci-dessus et j'accepte son contenu."
+msgstr "J'ai lu le document ci-dessus et j'accepte son contenu."
+
+msgid ""
+"Signature à distance sans compte GLPI : lien à usage unique et code envoyés "
+"à l'adresse e-mail du signataire"
+msgstr ""
+"Signature à distance sans compte GLPI : lien à usage unique et code envoyés "
+"à l'adresse e-mail du signataire"
+
+msgid ""
+"Signature à distance sans compte GLPI : lien à usage unique envoyé par e-"
+"mail et code donné séparément par le technicien"
+msgstr ""
+"Signature à distance sans compte GLPI : lien à usage unique envoyé par e-"
+"mail et code donné séparément par le technicien"
+
+msgid "Vérification de l'identité"
+msgstr "Vérification de l'identité"
+
+msgid "Signature à distance sans compte GLPI"
+msgstr "Signature à distance sans compte GLPI"
+
+msgid "Code à donner de vive voix"
+msgstr "Code à donner de vive voix"
+
+#, php-format
+msgid ""
+"Appelez la personne à un numéro que vous connaissez et vérifiez à qui vous "
+"parlez. Ce code est valable %d minutes, ne sert qu'une fois et ne sera plus "
+"affiché."
+msgstr ""
+"Appelez la personne à un numéro que vous connaissez et vérifiez à qui vous "
+"parlez. Ce code est valable %d minutes, ne sert qu'une fois et ne sera plus "
+"affiché."
+
+#, php-format
+msgid "Dernier lien envoyé à %1$s (%2$s)."
+msgstr "Dernier lien envoyé à %1$s (%2$s)."
+
+#, php-format
+msgid "Il est valable jusqu'au %s."
+msgstr "Il est valable jusqu'au %s."
+
+msgid ""
+"Pour une personne qui ne peut pas se connecter à GLPI : elle reçoit un lien "
+"par e-mail, saisit le code que vous lui donnez, relit le document et signe."
+msgstr ""
+"Pour une personne qui ne peut pas se connecter à GLPI : elle reçoit un lien "
+"par e-mail, saisit le code que vous lui donnez, relit le document et signe."
+
+msgid "Afficher un code à donner"
+msgstr "Afficher un code à donner"
+
+msgid "Adresse e-mail"
+msgstr "Adresse e-mail"
+
+msgid "Envoyer un nouveau lien"
+msgstr "Envoyer un nouveau lien"
+
+#, php-format
+msgid "Envoyer le lien à %s"
+msgstr "Envoyer le lien à %s"
+
+msgid "Révoquer le lien"
+msgstr "Révoquer le lien"
+
+msgid "Journal du lien"
+msgstr "Journal du lien"
+
+msgid "Action"
+msgstr "Action"
+
+msgid ""
+"Pour une personne qui n'a pas de compte GLPI ou ne peut plus s'y connecter : "
+"elle reçoit un lien à usage unique, saisit un code, relit le document et "
+"signe. Les autres bénéficiaires continuent de se connecter."
+msgstr ""
+"Pour une personne qui n'a pas de compte GLPI ou ne peut plus s'y connecter : "
+"elle reçoit un lien à usage unique, saisit un code, relit le document et "
+"signe. Les autres bénéficiaires continuent de se connecter."
+
+msgid ""
+"Aucune case cochée : option désactivée, aucune page n'est ouverte sans "
+"connexion."
+msgstr ""
+"Aucune case cochée : option désactivée, aucune page n'est ouverte sans "
+"connexion."
+
+msgid "Envoyer le code par e-mail"
+msgstr "Envoyer le code par e-mail"
+
+msgid ""
+"Décoché (plus sûr) : le technicien donne le code au téléphone. Coché : le "
+"code part à la même adresse que le lien, ce qui prouve seulement l'accès à "
+"cette messagerie."
+msgstr ""
+"Décoché (plus sûr) : le technicien donne le code au téléphone. Coché : le "
+"code part à la même adresse que le lien, ce qui prouve seulement l'accès à "
+"cette messagerie."
+
+msgid "Validité du lien (jours)"
+msgstr "Validité du lien (jours)"
+
+#, php-format
+msgid "Lien de signature envoyé à %s."
+msgstr "Lien de signature envoyé à %s."
+
+msgid "Le lien de signature ne fonctionne plus."
+msgstr "Le lien de signature ne fonctionne plus."
+
+msgid ""
+"Lien ou code non valable. Vérifiez le code, ou demandez un nouveau lien à "
+"votre interlocuteur."
+msgstr ""
+"Lien ou code non valable. Vérifiez le code, ou demandez un nouveau lien à "
+"votre interlocuteur."
+
+msgid ""
+"Le document a changé depuis son affichage : rechargez la page et relisez-le "
+"avant de signer."
+msgstr ""
+"Le document a changé depuis son affichage : rechargez la page et relisez-le "
+"avant de signer."
+
+msgid "Cochez la case d'acceptation avant de signer."
+msgstr "Cochez la case d'acceptation avant de signer."
+
+msgid ""
+"La signature n'a pas pu être enregistrée. Réessayez, ou prévenez votre "
+"interlocuteur."
+msgstr ""
+"La signature n'a pas pu être enregistrée. Réessayez, ou prévenez votre "
+"interlocuteur."
+
+#, php-format
+msgid "Signé à distance sans compte GLPI par %s"
+msgstr "Signé à distance sans compte GLPI par %s"
+
+msgid "Signature sans compte GLPI"
+msgid_plural "Signatures sans compte GLPI"
+msgstr[0] "Signature sans compte GLPI"
+msgstr[1] "Signatures sans compte GLPI"
+
+msgid "Lien envoyé par e-mail"
+msgstr "Lien envoyé par e-mail"
+
+msgid "Code affiché au technicien"
+msgstr "Code affiché au technicien"
+
+msgid "Code envoyé par e-mail"
+msgstr "Code envoyé par e-mail"
+
+msgid "Code accepté"
+msgstr "Code accepté"
+
+msgid "Code refusé"
+msgstr "Code refusé"
+
+msgid "Document affiché"
+msgstr "Document affiché"
+
+msgid "Lien révoqué par l'équipe"
+msgstr "Lien révoqué par l'équipe"
+
+msgid "Lien fermé : la fiche a changé"
+msgstr "Lien fermé : la fiche a changé"
+
+msgid "Lien bloqué après trop d'essais"
+msgstr "Lien bloqué après trop d'essais"
+
+msgid "Lien expiré"
+msgstr "Lien expiré"
+
+msgid "Signature en cours"
+msgstr "Signature en cours"
+
+msgid "Révoqué"
+msgstr "Révoqué"
+
+msgid "Bloqué"
+msgstr "Bloqué"
+
+msgid "Cette fiche ne peut pas être signée à distance sans compte GLPI."
+msgstr "Cette fiche ne peut pas être signée à distance sans compte GLPI."
+
+msgid ""
+"Aucune adresse e-mail valable pour cette personne : complétez son compte "
+"GLPI ou, pour une personne externe, le contact de la fiche."
+msgstr ""
+"Aucune adresse e-mail valable pour cette personne : complétez son compte "
+"GLPI ou, pour une personne externe, le contact de la fiche."
+
+msgid ""
+"Les notifications par e-mail de GLPI sont désactivées : le lien ne peut pas "
+"être envoyé."
+msgstr ""
+"Les notifications par e-mail de GLPI sont désactivées : le lien ne peut pas "
+"être envoyé."
+
+msgid ""
+"L'adresse de GLPI (Configuration > Générale) doit commencer par https:// "
+"pour envoyer ce lien."
+msgstr ""
+"L'adresse de GLPI (Configuration > Générale) doit commencer par https:// "
+"pour envoyer ce lien."
+
+msgid "Choisissez une adresse e-mail enregistrée pour cette personne."
+msgstr "Choisissez une adresse e-mail enregistrée pour cette personne."
+
+msgid "Le lien n'a pas pu être créé."
+msgstr "Le lien n'a pas pu être créé."
+
+msgid ""
+"Le lien n'a pas pu être envoyé : vérifiez la notification « AssetSign - "
+"Signature sans compte GLPI : lien » (Configuration > Notifications)."
+msgstr ""
+"Le lien n'a pas pu être envoyé : vérifiez la notification « AssetSign - "
+"Signature sans compte GLPI : lien » (Configuration > Notifications)."
+
+#, php-format
+msgid "Lien de signature sans compte GLPI envoyé à %s"
+msgstr "Lien de signature sans compte GLPI envoyé à %s"
+
+msgid "Aucun lien en attente d'un code pour cette fiche."
+msgstr "Aucun lien en attente d'un code pour cette fiche."
+
+msgid "Aucun lien en attente pour cette fiche."
+msgstr "Aucun lien en attente pour cette fiche."
+
+msgid "Lien de signature sans compte GLPI révoqué"
+msgstr "Lien de signature sans compte GLPI révoqué"
+
+msgid "La clé de sécurité de GLPI est introuvable."
+msgstr "La clé de sécurité de GLPI est introuvable."
+
+msgid "Signature sans compte GLPI : lien"
+msgstr "Signature sans compte GLPI : lien"
+
+msgid "Signature sans compte GLPI : code"
+msgstr "Signature sans compte GLPI : code"
+
+msgid "Signataire sans compte GLPI"
+msgstr "Signataire sans compte GLPI"
+
+msgid "Entité de la fiche"
+msgstr "Entité de la fiche"
+
+msgid "Code à usage unique"
+msgstr "Code à usage unique"
+
+msgid "Durée de validité du code (minutes)"
+msgstr "Durée de validité du code (minutes)"
+
+msgid "Code demandé par e-mail (condition)"
+msgstr "Code demandé par e-mail (condition)"
+
+msgid "Code donné par le technicien (condition)"
+msgstr "Code donné par le technicien (condition)"
+
+msgid "Lien externe avec code"
+msgstr "Lien externe avec code"
+
+#~ msgid "Configuration assetsign & signature"
+#~ msgstr "Configuration assetsign & signature"
+
+#~ msgid "+ Nouveau gabarit"
+#~ msgstr "+ Nouveau gabarit"
+
+#~ msgid "Accessoires d'attribution"
+#~ msgstr "Accessoires d'attribution"
+
+#~ msgid ""
+#~ "Ce matériel n'a pas d'utilisateur assigné : créez manuellement une fiche "
+#~ "de %s depuis l'onglet \"Assetsigns\" ci-dessous (bénéficiaire interne ou "
+#~ "externe)."
+#~ msgstr ""
+#~ "Ce matériel n'a pas d'utilisateur assigné : créez manuellement une fiche "
+#~ "de %s depuis l'onglet \"Assetsigns\" ci-dessous (bénéficiaire interne ou "
+#~ "externe)."
+
+#~ msgid "Fiches de maintenance"
+#~ msgstr "Fiches de maintenance"
+
+#~ msgid "Gabarits d'attribution"
+#~ msgstr "Gabarits d'attribution"
+
+#~ msgid "Points de contrôle de maintenance"
+#~ msgstr "Points de contrôle de maintenance"

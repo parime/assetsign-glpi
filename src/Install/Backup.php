@@ -102,6 +102,8 @@ final class Backup
         'glpi_plugin_assetsign_reservedloans',
         'glpi_plugin_assetsign_disposalrequests',
         'glpi_plugin_assetsign_tokens',
+        'glpi_plugin_assetsign_externalsignatures',
+        'glpi_plugin_assetsign_externalsignatureevents',
         'glpi_plugin_assetsign_custodycases',
         'glpi_plugin_assetsign_custodyevents',
         'glpi_plugin_assetsign_wipeattestations',
@@ -144,6 +146,7 @@ final class Backup
         'glpi_plugin_assetsign_configs.passport_visible_types',
         'glpi_plugin_assetsign_configs.enable_environmental_passport',
         'glpi_plugin_assetsign_tokens.token_hash',
+        'glpi_plugin_assetsign_externalsignatures.token_hash',
     ];
 
     /**

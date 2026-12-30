@@ -262,7 +262,10 @@
                 link.textContent = window.ASSETSIGN_I18N.backToHome;
                 p2.appendChild(link);
                 card.appendChild(p1);
-                card.appendChild(p2);
+                // Signature sans compte GLPI (issue #553) : aucun lien vers GLPI.
+                if (!window.ASSETSIGN_NO_HOME) {
+                    card.appendChild(p2);
+                }
                 wrap.appendChild(card);
                 document.body.textContent = '';
                 document.body.appendChild(wrap);

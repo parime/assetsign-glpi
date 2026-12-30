@@ -203,6 +203,8 @@ class Token extends Compat\Base\TokenBase
            new \Glpi\DBAL\QueryExpression('date_creation < DATE_SUB(NOW(), INTERVAL ' . self::CLEANUP_RETENTION_DAYS . ' DAY)'),
        ]);
        $task->addVolume($DB->affectedRows());
+       // Issue #553 : liens de signature sans compte GLPI.
+       $task->addVolume(ExternalSignature::cleanup());
        return 1;
    }
 

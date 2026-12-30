@@ -13452,8 +13452,16 @@ msgstr "Konfiguration > Rubriken"
 
 #: src/Template.php:273
 #, php-format
-msgid "Le gabarit « %1$s » est le seul gabarit par défaut du type « %2$s » à l'entité racine : il ne peut pas être supprimé, désactivé, déplacé ni perdre son statut par défaut. Choisissez d'abord un autre gabarit par défaut pour ce type."
-msgstr "Die Vorlage „%1$s“ ist die einzige Standardvorlage des Typs „%2$s“ in der Root-Einheit: Sie kann weder gelöscht, deaktiviert oder verschoben werden noch ihren Standardstatus verlieren. Wählen Sie zuerst eine andere Standardvorlage für diesen Typ."
+msgid ""
+"Le gabarit « %1$s » est le seul gabarit par défaut du type « %2$s » à "
+"l'entité racine : il ne peut pas être supprimé, désactivé, déplacé ni perdre "
+"son statut par défaut. Choisissez d'abord un autre gabarit par défaut pour "
+"ce type."
+msgstr ""
+"Die Vorlage „%1$s“ ist die einzige Standardvorlage des Typs „%2$s“ in der "
+"Root-Einheit: Sie kann weder gelöscht, deaktiviert oder verschoben werden "
+"noch ihren Standardstatus verlieren. Wählen Sie zuerst eine andere "
+"Standardvorlage für diesen Typ."
 
 #: src/Template.php:303
 #, php-format
@@ -13478,55 +13486,50 @@ msgid "Gérer les chartes"
 msgstr "Richtlinien verwalten"
 
 #: templates/template_form.html.twig
-msgid "Copie d'un gabarit existant : modifiez-la, puis cliquez sur « Créer ». Le gabarit d'origine ne change pas."
-msgstr "Kopie einer vorhandenen Vorlage: Bearbeiten Sie sie und klicken Sie dann auf „Erstellen“. Die ursprüngliche Vorlage bleibt unverändert."
+msgid ""
+"Copie d'un gabarit existant : modifiez-la, puis cliquez sur « Créer ». Le "
+"gabarit d'origine ne change pas."
+msgstr ""
+"Kopie einer vorhandenen Vorlage: Bearbeiten Sie sie und klicken Sie dann auf "
+"„Erstellen“. Die ursprüngliche Vorlage bleibt unverändert."
 
 #: templates/template_form.html.twig
 msgid "Dupliquer"
 msgstr "Duplizieren"
 
 #: templates/template_form.html.twig
-msgid "Il remplace le gabarit par défaut actuel de ce type dans la même entité."
-msgstr "Sie ersetzt die aktuelle Standardvorlage dieses Typs in derselben Einheit."
+msgid ""
+"Il remplace le gabarit par défaut actuel de ce type dans la même entité."
+msgstr ""
+"Sie ersetzt die aktuelle Standardvorlage dieses Typs in derselben Einheit."
 
 #: templates/template_form.html.twig
-msgid "Lecture seule : votre profil ou votre entité ne permet pas de modifier ce gabarit."
-msgstr "Nur Lesezugriff: Ihr Profil oder Ihre Einheit erlaubt es nicht, diese Vorlage zu ändern."
+msgid ""
+"Lecture seule : votre profil ou votre entité ne permet pas de modifier ce "
+"gabarit."
+msgstr ""
+"Nur Lesezugriff: Ihr Profil oder Ihre Einheit erlaubt es nicht, diese "
+"Vorlage zu ändern."
 
 #: templates/template_form.html.twig
-msgid "Seul gabarit par défaut de ce type à l'entité racine : il ne peut être ni supprimé, ni désactivé. Pour le remplacer, cochez cette case sur un autre gabarit du même type."
-msgstr "Einzige Standardvorlage dieses Typs in der Root-Einheit: Sie kann weder gelöscht noch deaktiviert werden. Um sie zu ersetzen, aktivieren Sie dieses Kästchen bei einer anderen Vorlage desselben Typs."
+msgid ""
+"Seul gabarit par défaut de ce type à l'entité racine : il ne peut être ni "
+"supprimé, ni désactivé. Pour le remplacer, cochez cette case sur un autre "
+"gabarit du même type."
+msgstr ""
+"Einzige Standardvorlage dieses Typs in der Root-Einheit: Sie kann weder "
+"gelöscht noch deaktiviert werden. Um sie zu ersetzen, aktivieren Sie dieses "
+"Kästchen bei einer anderen Vorlage desselben Typs."
 
 #: templates/template_form.html.twig
-msgid "Une entité sans gabarit par défaut utilise celui de l'entité parente la plus proche qui a coché « Sous-entités », puis celui de l'entité racine, qui sert toujours à toutes les entités."
-msgstr "Eine Einheit ohne Standardvorlage verwendet die der nächsten übergeordneten Einheit, bei der „Untereinheiten“ aktiviert ist, danach die der Root-Einheit, die immer für alle Einheiten gilt."
-
-#~ msgid "Configuration assetsign & signature"
-#~ msgstr "Konfiguration Übergabe & Unterschrift"
-
-#~ msgid "+ Nouveau gabarit"
-#~ msgstr "+ Neue Vorlage"
-
-#~ msgid "Accessoires d'attribution"
-#~ msgstr "Zuweisungszubehör"
-
-#~ msgid ""
-#~ "Ce matériel n'a pas d'utilisateur assigné : créez manuellement une fiche "
-#~ "de %s depuis l'onglet \"Assetsigns\" ci-dessous (bénéficiaire interne ou "
-#~ "externe)."
-#~ msgstr ""
-#~ "Diesem Gerät ist kein Benutzer zugewiesen: Erstellen Sie manuell ein %s-"
-#~ "Blatt über den unten stehenden Reiter \"Übergaben\" (interner oder "
-#~ "externer Empfänger)."
-
-#~ msgid "Fiches de maintenance"
-#~ msgstr "Wartungsblätter"
-
-#~ msgid "Gabarits d'attribution"
-#~ msgstr "Zuweisungsvorlagen"
-
-#~ msgid "Points de contrôle de maintenance"
-#~ msgstr "Wartungsprüfpunkte"
+msgid ""
+"Une entité sans gabarit par défaut utilise celui de l'entité parente la plus "
+"proche qui a coché « Sous-entités », puis celui de l'entité racine, qui sert "
+"toujours à toutes les entités."
+msgstr ""
+"Eine Einheit ohne Standardvorlage verwendet die der nächsten übergeordneten "
+"Einheit, bei der „Untereinheiten“ aktiviert ist, danach die der Root-"
+"Einheit, die immer für alle Einheiten gilt."
 
 msgid "Personne dans le périmètre"
 msgstr "Niemand im Geltungsbereich"
@@ -13548,21 +13551,39 @@ msgstr "In den für Sie sichtbaren Einheiten"
 msgid "Nouvelle campagne : %1$s, révision %2$s"
 msgstr "Neue Kampagne: %1$s, Revision %2$s"
 
-msgid "Rien n'est encore envoyé. En lançant la campagne, chaque personne ci-dessous reçoit une demande de signature."
-msgstr "Es wurde noch nichts versendet. Wenn Sie die Kampagne starten, erhält jede unten aufgeführte Person eine Unterschriftsanfrage."
+msgid ""
+"Rien n'est encore envoyé. En lançant la campagne, chaque personne ci-dessous "
+"reçoit une demande de signature."
+msgstr ""
+"Es wurde noch nichts versendet. Wenn Sie die Kampagne starten, erhält jede "
+"unten aufgeführte Person eine Unterschriftsanfrage."
 
-msgid "GRC Manager affiche le taux de la dernière campagne de l'entité : après le lancement, ce sera celui de cette campagne, et non la conformité globale."
-msgstr "GRC Manager zeigt die Quote der letzten Kampagne der Einheit an: Nach dem Start ist das die Quote dieser Kampagne und nicht die Gesamtkonformität."
+msgid ""
+"GRC Manager affiche le taux de la dernière campagne de l'entité : après le "
+"lancement, ce sera celui de cette campagne, et non la conformité globale."
+msgstr ""
+"GRC Manager zeigt die Quote der letzten Kampagne der Einheit an: Nach dem "
+"Start ist das die Quote dieser Kampagne und nicht die Gesamtkonformität."
 
 #, php-format
 msgid "Personnes invitées : %d"
 msgstr "Eingeladene Personen: %d"
 
-msgid "Qui a signé la version en vigueur de cette charte, parmi toutes les personnes qui doivent la signer, quelle que soit la campagne."
-msgstr "Wer die geltende Version dieser Richtlinie unterschrieben hat, unter allen Personen, die sie unterschreiben müssen, unabhängig von der Kampagne."
+msgid ""
+"Qui a signé la version en vigueur de cette charte, parmi toutes les "
+"personnes qui doivent la signer, quelle que soit la campagne."
+msgstr ""
+"Wer die geltende Version dieser Richtlinie unterschrieben hat, unter allen "
+"Personen, die sie unterschreiben müssen, unabhängig von der Kampagne."
 
-msgid "Cliquez sur un état pour filtrer la liste, cochez les personnes à qui demander une signature, puis préparez la campagne. Rien n'est envoyé avant que vous la lanciez."
-msgstr "Klicken Sie auf einen Status, um die Liste zu filtern, wählen Sie die Personen aus, die unterschreiben sollen, und bereiten Sie dann die Kampagne vor. Vor dem Start wird nichts versendet."
+msgid ""
+"Cliquez sur un état pour filtrer la liste, cochez les personnes à qui "
+"demander une signature, puis préparez la campagne. Rien n'est envoyé avant "
+"que vous la lanciez."
+msgstr ""
+"Klicken Sie auf einen Status, um die Liste zu filtern, wählen Sie die "
+"Personen aus, die unterschreiben sollen, und bereiten Sie dann die Kampagne "
+"vor. Vor dem Start wird nichts versendet."
 
 #, php-format
 msgid "Conformité globale : %1$s, révision %2$s"
@@ -13574,24 +13595,44 @@ msgstr "Formular der Richtlinie"
 msgid "Les personnes qui doivent signer ne sont pas définies"
 msgstr "Die Personen, die unterschreiben müssen, sind nicht festgelegt"
 
-msgid "Choisissez-les dans la fiche de la charte : tous les utilisateurs actifs, des groupes ou des profils."
-msgstr "Legen Sie sie im Formular der Richtlinie fest: alle aktiven Benutzer, Gruppen oder Profile."
+msgid ""
+"Choisissez-les dans la fiche de la charte : tous les utilisateurs actifs, "
+"des groupes ou des profils."
+msgstr ""
+"Legen Sie sie im Formular der Richtlinie fest: alle aktiven Benutzer, "
+"Gruppen oder Profile."
 
 msgid "Personnes qui doivent signer"
 msgstr "Personen, die unterschreiben müssen"
 
 #, php-format
-msgid "Ces chiffres portent seulement sur les entités que vous voyez : %1$d sur les %2$d de la charte."
-msgstr "Diese Zahlen beziehen sich nur auf die für Sie sichtbaren Einheiten: %1$d von %2$d der Richtlinie."
+msgid ""
+"Ces chiffres portent seulement sur les entités que vous voyez : %1$d sur les "
+"%2$d de la charte."
+msgstr ""
+"Diese Zahlen beziehen sich nur auf die für Sie sichtbaren Einheiten: %1$d "
+"von %2$d der Richtlinie."
 
-msgid "Ces chiffres portent sur les entités que vous voyez, soit toutes celles de la charte."
-msgstr "Diese Zahlen beziehen sich auf die für Sie sichtbaren Einheiten, also auf alle Einheiten der Richtlinie."
+msgid ""
+"Ces chiffres portent sur les entités que vous voyez, soit toutes celles de "
+"la charte."
+msgstr ""
+"Diese Zahlen beziehen sich auf die für Sie sichtbaren Einheiten, also auf "
+"alle Einheiten der Richtlinie."
 
-msgid "Une personne ignorée dans une campagne de cette version est comptée à part, hors du taux, comme dans la campagne."
-msgstr "Eine in einer Kampagne dieser Version ignorierte Person wird wie in der Kampagne gesondert und außerhalb der Quote gezählt."
+msgid ""
+"Une personne ignorée dans une campagne de cette version est comptée à part, "
+"hors du taux, comme dans la campagne."
+msgstr ""
+"Eine in einer Kampagne dieser Version ignorierte Person wird wie in der "
+"Kampagne gesondert und außerhalb der Quote gezählt."
 
-msgid "Une fiche de remise signée compte aussi, si la charte qu'elle porte est celle en vigueur."
-msgstr "Ein unterschriebenes Übergabeprotokoll zählt ebenfalls, wenn die darin enthaltene Richtlinie die geltende ist."
+msgid ""
+"Une fiche de remise signée compte aussi, si la charte qu'elle porte est "
+"celle en vigueur."
+msgstr ""
+"Ein unterschriebenes Übergabeprotokoll zählt ebenfalls, wenn die darin "
+"enthaltene Richtlinie die geltende ist."
 
 msgid "Tous les états"
 msgstr "Alle Status"
@@ -13606,8 +13647,11 @@ msgid "Préparer une campagne avec les personnes cochées"
 msgstr "Kampagne mit den ausgewählten Personen vorbereiten"
 
 #, php-format
-msgid "Avec toutes les personnes non conformes de la liste, sans demande en cours (%d)"
-msgstr "Mit allen nicht konformen Personen der Liste ohne laufende Anfrage (%d)"
+msgid ""
+"Avec toutes les personnes non conformes de la liste, sans demande en cours "
+"(%d)"
+msgstr ""
+"Mit allen nicht konformen Personen der Liste ohne laufende Anfrage (%d)"
 
 msgid "Rien n'est envoyé à cette étape."
 msgstr "In diesem Schritt wird nichts versendet."
@@ -13641,8 +13685,17 @@ msgstr "Auch Mitglieder der Untergruppen zählen"
 msgid "Profils"
 msgstr "Profile"
 
-msgid "Sert à suivre la conformité globale : combien de ces personnes ont signé la version en vigueur, toutes campagnes confondues. Rien n'est envoyé et les campagnes ne changent pas. Seuls comptent les comptes actifs habilités dans l'entité de la charte (et ses sous-entités si elle les concerne)."
-msgstr "Dient der Verfolgung der Gesamtkonformität: wie viele dieser Personen die geltende Version unterschrieben haben, über alle Kampagnen hinweg. Es wird nichts versendet und die Kampagnen ändern sich nicht. Gezählt werden nur aktive Konten mit Berechtigung in der Einheit der Richtlinie (und in ihren Untereinheiten, wenn die Richtlinie dort gilt)."
+msgid ""
+"Sert à suivre la conformité globale : combien de ces personnes ont signé la "
+"version en vigueur, toutes campagnes confondues. Rien n'est envoyé et les "
+"campagnes ne changent pas. Seuls comptent les comptes actifs habilités dans "
+"l'entité de la charte (et ses sous-entités si elle les concerne)."
+msgstr ""
+"Dient der Verfolgung der Gesamtkonformität: wie viele dieser Personen die "
+"geltende Version unterschrieben haben, über alle Kampagnen hinweg. Es wird "
+"nichts versendet und die Kampagnen ändern sich nicht. Gezählt werden nur "
+"aktive Konten mit Berechtigung in der Einheit der Richtlinie (und in ihren "
+"Untereinheiten, wenn die Richtlinie dort gilt)."
 
 msgid "Périmètre non défini"
 msgstr "Geltungsbereich nicht festgelegt"
@@ -13656,11 +13709,19 @@ msgstr "Personen"
 msgid "Choisies dans la conformité de la charte"
 msgstr "Aus der Konformität der Richtlinie ausgewählt"
 
-msgid "Aucune personne à inviter : celles que vous avez choisies sont en règle, ont déjà une demande en cours ou ne sont plus dans le périmètre."
-msgstr "Niemand einzuladen: Die ausgewählten Personen sind konform, haben bereits eine laufende Anfrage oder gehören nicht mehr zum Geltungsbereich."
+msgid ""
+"Aucune personne à inviter : celles que vous avez choisies sont en règle, ont "
+"déjà une demande en cours ou ne sont plus dans le périmètre."
+msgstr ""
+"Niemand einzuladen: Die ausgewählten Personen sind konform, haben bereits "
+"eine laufende Anfrage oder gehören nicht mehr zum Geltungsbereich."
 
-msgid "Choisissez au moins un groupe ou un profil parmi les personnes qui doivent signer."
-msgstr "Wählen Sie mindestens eine Gruppe oder ein Profil für die Personen, die unterschreiben müssen."
+msgid ""
+"Choisissez au moins un groupe ou un profil parmi les personnes qui doivent "
+"signer."
+msgstr ""
+"Wählen Sie mindestens eine Gruppe oder ein Profil für die Personen, die "
+"unterschreiben müssen."
 
 msgid "En règle"
 msgstr "Konform"
@@ -13675,13 +13736,21 @@ msgid "Demande en cours"
 msgstr "Anfrage läuft"
 
 msgid "Cette charte est inactive : activez-la pour la faire signer."
-msgstr "Diese Richtlinie ist inaktiv: Aktivieren Sie sie, um sie unterschreiben zu lassen."
+msgstr ""
+"Diese Richtlinie ist inaktiv: Aktivieren Sie sie, um sie unterschreiben zu "
+"lassen."
 
-msgid "Choisissez l'entité de la charte ou une de ses sous-entités dans le sélecteur d'entité de GLPI pour préparer une campagne."
-msgstr "Wählen Sie in der Einheitenauswahl von GLPI die Einheit der Richtlinie oder eine ihrer Untereinheiten, um eine Kampagne vorzubereiten."
+msgid ""
+"Choisissez l'entité de la charte ou une de ses sous-entités dans le "
+"sélecteur d'entité de GLPI pour préparer une campagne."
+msgstr ""
+"Wählen Sie in der Einheitenauswahl von GLPI die Einheit der Richtlinie oder "
+"eine ihrer Untereinheiten, um eine Kampagne vorzubereiten."
 
 msgid "Cette charte n'a pas de contenu : complétez-la pour la faire signer."
-msgstr "Diese Richtlinie hat keinen Inhalt: Ergänzen Sie sie, um sie unterschreiben zu lassen."
+msgstr ""
+"Diese Richtlinie hat keinen Inhalt: Ergänzen Sie sie, um sie unterschreiben "
+"zu lassen."
 
 msgid "Non défini (pas de suivi global)"
 msgstr "Nicht festgelegt (keine Gesamtverfolgung)"
@@ -13732,11 +13801,19 @@ msgstr "Zertifikat fehlt oder ist unlesbar"
 msgid "Essai de scellement"
 msgstr "Versiegelungstest"
 
-msgid "Ce document sert seulement à vérifier le scellement avec un lecteur PDF. Il n'a aucune valeur."
-msgstr "Dieses Dokument dient nur dazu, die Versiegelung mit einem PDF-Leser zu prüfen. Es hat keinen Wert."
+msgid ""
+"Ce document sert seulement à vérifier le scellement avec un lecteur PDF. Il "
+"n'a aucune valeur."
+msgstr ""
+"Dieses Dokument dient nur dazu, die Versiegelung mit einem PDF-Leser zu "
+"prüfen. Es hat keinen Wert."
 
-msgid "Les réglages du scellement des PDF signés (certificat, clé privée, horodatage) ne sont pas dans le fichier non plus."
-msgstr "Die Einstellungen zur Versiegelung signierter PDFs (Zertifikat, privater Schlüssel, Zeitstempel) sind ebenfalls nicht in der Datei."
+msgid ""
+"Les réglages du scellement des PDF signés (certificat, clé privée, "
+"horodatage) ne sont pas dans le fichier non plus."
+msgstr ""
+"Die Einstellungen zur Versiegelung signierter PDFs (Zertifikat, privater "
+"Schlüssel, Zeitstempel) sind ebenfalls nicht in der Datei."
 
 msgid "Scellement des PDF signés"
 msgstr "Versiegelung signierter PDFs"
@@ -13751,9 +13828,13 @@ msgstr "Zertifikat gültig bis %s, bitte erneuern."
 
 #, php-format
 msgid "%1$d PDF signé n'a pas pu être scellé ces %2$d derniers jours."
-msgid_plural "%1$d PDF signés n'ont pas pu être scellés ces %2$d derniers jours."
-msgstr[0] "%1$d signiertes PDF konnte in den letzten %2$d Tagen nicht versiegelt werden."
-msgstr[1] "%1$d signierte PDFs konnten in den letzten %2$d Tagen nicht versiegelt werden."
+msgid_plural ""
+"%1$d PDF signés n'ont pas pu être scellés ces %2$d derniers jours."
+msgstr[0] ""
+"%1$d signiertes PDF konnte in den letzten %2$d Tagen nicht versiegelt werden."
+msgstr[1] ""
+"%1$d signierte PDFs konnten in den letzten %2$d Tagen nicht versiegelt "
+"werden."
 
 msgid "Voir le contrôle d'intégrité"
 msgstr "Integritätsprüfung ansehen"
@@ -13761,8 +13842,12 @@ msgstr "Integritätsprüfung ansehen"
 msgid "Scellement du PDF"
 msgstr "PDF-Siegel"
 
-msgid "La signature de la personne est bien enregistrée et le PDF signé est conservé, sans scellement. Prévenez l'administrateur du plugin."
-msgstr "Die Unterschrift der Person ist gespeichert und das signierte PDF bleibt erhalten, ohne Siegel. Informieren Sie den Administrator des Plugins."
+msgid ""
+"La signature de la personne est bien enregistrée et le PDF signé est "
+"conservé, sans scellement. Prévenez l'administrateur du plugin."
+msgstr ""
+"Die Unterschrift der Person ist gespeichert und das signierte PDF bleibt "
+"erhalten, ohne Siegel. Informieren Sie den Administrator des Plugins."
 
 #, php-format
 msgid "Certificat : %s"
@@ -13778,28 +13863,58 @@ msgstr "PAdES, Niveau B-T"
 msgid "PAdES, niveau B-B"
 msgstr "PAdES, Niveau B-B"
 
-msgid "Chaque PDF signé d'une fiche peut être scellé avec le certificat de votre organisation : un lecteur PDF montre alors si le fichier a été modifié depuis. Tout se fait sur ce serveur, sans prestataire."
-msgstr "Jedes signierte PDF eines Blatts kann mit dem Zertifikat Ihrer Organisation versiegelt werden: Ein PDF-Leser zeigt dann, ob die Datei seitdem geändert wurde. Alles geschieht auf diesem Server, ohne Dienstleister."
+msgid ""
+"Chaque PDF signé d'une fiche peut être scellé avec le certificat de votre "
+"organisation : un lecteur PDF montre alors si le fichier a été modifié "
+"depuis. Tout se fait sur ce serveur, sans prestataire."
+msgstr ""
+"Jedes signierte PDF eines Blatts kann mit dem Zertifikat Ihrer Organisation "
+"versiegelt werden: Ein PDF-Leser zeigt dann, ob die Datei seitdem geändert "
+"wurde. Alles geschieht auf diesem Server, ohne Dienstleister."
 
-msgid "Format : PAdES de base, niveau B-B (norme ETSI EN 319 142-1), ou B-T avec un horodatage."
-msgstr "Format: PAdES Baseline, Niveau B-B (Norm ETSI EN 319 142-1), oder B-T mit Zeitstempel."
+msgid ""
+"Format : PAdES de base, niveau B-B (norme ETSI EN 319 142-1), ou B-T avec un "
+"horodatage."
+msgstr ""
+"Format: PAdES Baseline, Niveau B-B (Norm ETSI EN 319 142-1), oder B-T mit "
+"Zeitstempel."
 
-msgid "Le scellement engage l'organisation. Il ne remplace pas la signature de la personne et ne la rend pas « qualifiée »."
-msgstr "Das Siegel verpflichtet die Organisation. Es ersetzt nicht die Unterschrift der Person und macht sie nicht „qualifiziert“."
+msgid ""
+"Le scellement engage l'organisation. Il ne remplace pas la signature de la "
+"personne et ne la rend pas « qualifiée »."
+msgstr ""
+"Das Siegel verpflichtet die Organisation. Es ersetzt nicht die Unterschrift "
+"der Person und macht sie nicht „qualifiziert“."
 
-msgid "Avec un certificat interne, un lecteur PDF peut afficher « identité inconnue » tant que votre autorité n'y est pas déclarée. La détection des modifications fonctionne quand même."
-msgstr "Mit einem internen Zertifikat zeigt ein PDF-Leser möglicherweise „unbekannte Identität“ an, solange Ihre Zertifizierungsstelle dort nicht eingetragen ist. Änderungen werden trotzdem erkannt."
+msgid ""
+"Avec un certificat interne, un lecteur PDF peut afficher « identité "
+"inconnue » tant que votre autorité n'y est pas déclarée. La détection des "
+"modifications fonctionne quand même."
+msgstr ""
+"Mit einem internen Zertifikat zeigt ein PDF-Leser möglicherweise „unbekannte "
+"Identität“ an, solange Ihre Zertifizierungsstelle dort nicht eingetragen "
+"ist. Änderungen werden trotzdem erkannt."
 
-msgid "Sont scellés : les PDF signés à l'écran des fiches (attribution, restitution, don, vente, destruction, compte rendu d'intervention). Les papiers numérisés et les autres documents ne le sont pas."
-msgstr "Versiegelt werden: am Bildschirm signierte PDFs der Blätter (Zuweisung, Rückgabe, Spende, Verkauf, Vernichtung, Einsatzbericht). Gescannte Papiere und andere Dokumente nicht."
+msgid ""
+"Sont scellés : les PDF signés à l'écran des fiches (attribution, "
+"restitution, don, vente, destruction, compte rendu d'intervention). Les "
+"papiers numérisés et les autres documents ne le sont pas."
+msgstr ""
+"Versiegelt werden: am Bildschirm signierte PDFs der Blätter (Zuweisung, "
+"Rückgabe, Spende, Verkauf, Vernichtung, Einsatzbericht). Gescannte Papiere "
+"und andere Dokumente nicht."
 
 #, php-format
 msgid "Entité : %s"
 msgstr "Entität: %s"
 
 #, php-format
-msgid "Cette entité n'a pas de réglages propres : ceux de « %s » s'appliquent. Enregistrez ce formulaire pour lui en donner."
-msgstr "Diese Entität hat keine eigenen Einstellungen: Es gelten die von „%s“. Speichern Sie dieses Formular, um eigene festzulegen."
+msgid ""
+"Cette entité n'a pas de réglages propres : ceux de « %s » s'appliquent. "
+"Enregistrez ce formulaire pour lui en donner."
+msgstr ""
+"Diese Entität hat keine eigenen Einstellungen: Es gelten die von „%s“. "
+"Speichern Sie dieses Formular, um eigene festzulegen."
 
 msgid "Certificat au nom de"
 msgstr "Zertifikat ausgestellt für"
@@ -13834,14 +13949,21 @@ msgstr "Zertifikat ersetzen (.p12 oder .pfx)"
 msgid "Fichier du certificat et de sa clé (.p12 ou .pfx)"
 msgstr "Datei mit dem Zertifikat und seinem Schlüssel (.p12 oder .pfx)"
 
-msgid "Clé RSA de 2048 bits au moins, ou à courbe elliptique. La clé privée est chiffrée avec la clé de GLPI : elle n'est jamais réaffichée ni exportée."
-msgstr "RSA-Schlüssel mit mindestens 2048 Bit oder elliptische Kurve. Der private Schlüssel wird mit dem GLPI-Schlüssel verschlüsselt: Er wird nie wieder angezeigt oder exportiert."
+msgid ""
+"Clé RSA de 2048 bits au moins, ou à courbe elliptique. La clé privée est "
+"chiffrée avec la clé de GLPI : elle n'est jamais réaffichée ni exportée."
+msgstr ""
+"RSA-Schlüssel mit mindestens 2048 Bit oder elliptische Kurve. Der private "
+"Schlüssel wird mit dem GLPI-Schlüssel verschlüsselt: Er wird nie wieder "
+"angezeigt oder exportiert."
 
 msgid "Mot de passe du fichier"
 msgstr "Passwort der Datei"
 
-msgid "Il sert seulement à ouvrir le fichier maintenant : il n'est pas enregistré."
-msgstr "Es dient nur dazu, die Datei jetzt zu öffnen: Es wird nicht gespeichert."
+msgid ""
+"Il sert seulement à ouvrir le fichier maintenant : il n'est pas enregistré."
+msgstr ""
+"Es dient nur dazu, die Datei jetzt zu öffnen: Es wird nicht gespeichert."
 
 msgid "Supprimer le certificat enregistré (décochez aussi le scellement)"
 msgstr "Gespeichertes Zertifikat löschen (auch die Versiegelung abwählen)"
@@ -13849,8 +13971,12 @@ msgstr "Gespeichertes Zertifikat löschen (auch die Versiegelung abwählen)"
 msgid "Prévenir avant l'expiration du certificat (jours)"
 msgstr "Vor Ablauf des Zertifikats warnen (Tage)"
 
-msgid "L'avertissement s'affiche sur la page d'accueil des personnes qui peuvent modifier ces réglages."
-msgstr "Die Warnung erscheint auf der Startseite der Personen, die diese Einstellungen ändern dürfen."
+msgid ""
+"L'avertissement s'affiche sur la page d'accueil des personnes qui peuvent "
+"modifier ces réglages."
+msgstr ""
+"Die Warnung erscheint auf der Startseite der Personen, die diese "
+"Einstellungen ändern dürfen."
 
 msgid "Horodatage (facultatif)"
 msgstr "Zeitstempel (optional)"
@@ -13858,8 +13984,17 @@ msgstr "Zeitstempel (optional)"
 msgid "Adresse du service d'horodatage (RFC 3161)"
 msgstr "Adresse des Zeitstempeldienstes (RFC 3161)"
 
-msgid "Laissez vide pour ne rien appeler. Sinon, à chaque signature, GLPI envoie à ce service une empreinte (SHA-256), jamais le document ni un nom. Le service atteste la date, sans dépendre de l'horloge du serveur. S'il ne répond pas, le PDF est scellé sans horodatage et la fiche le dit."
-msgstr "Leer lassen, um nichts aufzurufen. Andernfalls sendet GLPI bei jeder Unterschrift einen Hashwert (SHA-256) an diesen Dienst, nie das Dokument oder einen Namen. Der Dienst bestätigt das Datum unabhängig von der Serveruhr. Antwortet er nicht, wird das PDF ohne Zeitstempel versiegelt und das Blatt zeigt es an."
+msgid ""
+"Laissez vide pour ne rien appeler. Sinon, à chaque signature, GLPI envoie à "
+"ce service une empreinte (SHA-256), jamais le document ni un nom. Le service "
+"atteste la date, sans dépendre de l'horloge du serveur. S'il ne répond pas, "
+"le PDF est scellé sans horodatage et la fiche le dit."
+msgstr ""
+"Leer lassen, um nichts aufzurufen. Andernfalls sendet GLPI bei jeder "
+"Unterschrift einen Hashwert (SHA-256) an diesen Dienst, nie das Dokument "
+"oder einen Namen. Der Dienst bestätigt das Datum unabhängig von der "
+"Serveruhr. Antwortet er nicht, wird das PDF ohne Zeitstempel versiegelt und "
+"das Blatt zeigt es an."
 
 msgid "Revenir aux réglages de l'entité parente"
 msgstr "Zu den Einstellungen der übergeordneten Entität zurückkehren"
@@ -13894,20 +14029,33 @@ msgstr "Diese Datei ist kein Zertifikat im PKCS#12-Format (.p12 oder .pfx)."
 msgid "Mot de passe du certificat incorrect."
 msgstr "Falsches Zertifikatspasswort."
 
-msgid "Ce fichier utilise un chiffrement ancien, refusé par OpenSSL : exportez de nouveau le certificat en choisissant le chiffrement AES-256."
-msgstr "Diese Datei verwendet eine alte Verschlüsselung, die OpenSSL ablehnt: Exportieren Sie das Zertifikat erneut mit AES-256-Verschlüsselung."
+msgid ""
+"Ce fichier utilise un chiffrement ancien, refusé par OpenSSL : exportez de "
+"nouveau le certificat en choisissant le chiffrement AES-256."
+msgstr ""
+"Diese Datei verwendet eine alte Verschlüsselung, die OpenSSL ablehnt: "
+"Exportieren Sie das Zertifikat erneut mit AES-256-Verschlüsselung."
 
 msgid "Le fichier ne contient pas à la fois le certificat et sa clé privée."
-msgstr "Die Datei enthält nicht sowohl das Zertifikat als auch seinen privaten Schlüssel."
+msgstr ""
+"Die Datei enthält nicht sowohl das Zertifikat als auch seinen privaten "
+"Schlüssel."
 
 msgid "La clé privée ne correspond pas au certificat."
 msgstr "Der private Schlüssel passt nicht zum Zertifikat."
 
-msgid "Type de clé non pris en charge : utilisez une clé RSA ou à courbe elliptique (EC)."
-msgstr "Schlüsseltyp nicht unterstützt: Verwenden Sie einen RSA- oder Elliptische-Kurven-Schlüssel (EC)."
+msgid ""
+"Type de clé non pris en charge : utilisez une clé RSA ou à courbe elliptique "
+"(EC)."
+msgstr ""
+"Schlüsseltyp nicht unterstützt: Verwenden Sie einen RSA- oder Elliptische-"
+"Kurven-Schlüssel (EC)."
 
-msgid "Clé trop courte : au moins 2048 bits en RSA, 256 bits à courbe elliptique."
-msgstr "Schlüssel zu kurz: mindestens 2048 Bit bei RSA, 256 Bit bei elliptischer Kurve."
+msgid ""
+"Clé trop courte : au moins 2048 bits en RSA, 256 bits à courbe elliptique."
+msgstr ""
+"Schlüssel zu kurz: mindestens 2048 Bit bei RSA, 256 Bit bei elliptischer "
+"Kurve."
 
 msgid "Certificat illisible."
 msgstr "Unlesbares Zertifikat."
@@ -13919,10 +14067,14 @@ msgid "Le certificat n'est pas encore valable."
 msgstr "Das Zertifikat ist noch nicht gültig."
 
 msgid "Ce certificat n'est pas prévu pour signer (usage de la clé)."
-msgstr "Dieses Zertifikat ist nicht zum Signieren vorgesehen (Schlüsselverwendung)."
+msgstr ""
+"Dieses Zertifikat ist nicht zum Signieren vorgesehen (Schlüsselverwendung)."
 
-msgid "La clé privée enregistrée est illisible : importez de nouveau le certificat."
-msgstr "Der gespeicherte private Schlüssel ist unlesbar: Importieren Sie das Zertifikat erneut."
+msgid ""
+"La clé privée enregistrée est illisible : importez de nouveau le certificat."
+msgstr ""
+"Der gespeicherte private Schlüssel ist unlesbar: Importieren Sie das "
+"Zertifikat erneut."
 
 msgid "La structure du PDF ne permet pas de le sceller."
 msgstr "Die Struktur des PDFs erlaubt keine Versiegelung."
@@ -13942,11 +14094,19 @@ msgstr "Das Siegel wurde nicht mit dem erwarteten Zertifikat erstellt."
 msgid "Le service d'horodatage a refusé la demande."
 msgstr "Der Zeitstempeldienst hat die Anfrage abgelehnt."
 
-msgid "Le service d'horodatage n'a pas répondu correctement (détail dans le journal assetsign)."
-msgstr "Der Zeitstempeldienst hat nicht korrekt geantwortet (Details im Protokoll assetsign)."
+msgid ""
+"Le service d'horodatage n'a pas répondu correctement (détail dans le journal "
+"assetsign)."
+msgstr ""
+"Der Zeitstempeldienst hat nicht korrekt geantwortet (Details im Protokoll "
+"assetsign)."
 
-msgid "Le service d'horodatage était trop lent ou en panne pour les fiches précédentes : il n'a pas été rappelé."
-msgstr "Der Zeitstempeldienst war bei den vorherigen Blättern zu langsam oder ausgefallen: Er wurde nicht erneut aufgerufen."
+msgid ""
+"Le service d'horodatage était trop lent ou en panne pour les fiches "
+"précédentes : il n'a pas été rappelé."
+msgstr ""
+"Der Zeitstempeldienst war bei den vorherigen Blättern zu langsam oder "
+"ausgefallen: Er wurde nicht erneut aufgerufen."
 
 msgid "La réponse du service d'horodatage est trop volumineuse."
 msgstr "Die Antwort des Zeitstempeldienstes ist zu groß."
@@ -13954,8 +14114,12 @@ msgstr "Die Antwort des Zeitstempeldienstes ist zu groß."
 msgid "La réponse du service d'horodatage ne correspond pas à la demande."
 msgstr "Die Antwort des Zeitstempeldienstes passt nicht zur Anfrage."
 
-msgid "Le certificat du service d'horodatage n'est pas prévu pour horodater, ou n'est plus valable."
-msgstr "Das Zertifikat des Zeitstempeldienstes ist nicht für Zeitstempel vorgesehen oder nicht mehr gültig."
+msgid ""
+"Le certificat du service d'horodatage n'est pas prévu pour horodater, ou "
+"n'est plus valable."
+msgstr ""
+"Das Zertifikat des Zeitstempeldienstes ist nicht für Zeitstempel vorgesehen "
+"oder nicht mehr gültig."
 
 msgid "La réponse du service d'horodatage est illisible."
 msgstr "Die Antwort des Zeitstempeldienstes ist unlesbar."
@@ -13963,11 +14127,748 @@ msgstr "Die Antwort des Zeitstempeldienstes ist unlesbar."
 msgid "Algorithme de signature non pris en charge."
 msgstr "Signaturalgorithmus nicht unterstützt."
 
-msgid "L'adresse du service d'horodatage ne doit contenir ni identifiant ni mot de passe."
-msgstr "Die Adresse des Zeitstempeldienstes darf weder Benutzernamen noch Passwort enthalten."
+msgid ""
+"L'adresse du service d'horodatage ne doit contenir ni identifiant ni mot de "
+"passe."
+msgstr ""
+"Die Adresse des Zeitstempeldienstes darf weder Benutzernamen noch Passwort "
+"enthalten."
 
 msgid "Adresse trop longue (255 caractères au plus)."
 msgstr "Adresse zu lang (höchstens 255 Zeichen)."
 
-msgid "Erreur technique pendant le scellement (détail dans le journal assetsign)."
-msgstr "Technischer Fehler bei der Versiegelung (Details im Protokoll assetsign)."
+msgid ""
+"Erreur technique pendant le scellement (détail dans le journal assetsign)."
+msgstr ""
+"Technischer Fehler bei der Versiegelung (Details im Protokoll assetsign)."
+
+msgid ""
+"La fiche est préparée au nom saisi. Quand le compte GLPI existe, vous "
+"confirmez son rattachement : la personne peut alors signer. Le matériel "
+"reste non attribué dans GLPI jusque-là."
+msgstr ""
+"Das Blatt wird auf den eingegebenen Namen vorbereitet. Sobald das GLPI-Konto "
+"existiert, bestätigen Sie die Zuordnung: Die Person kann dann "
+"unterschreiben. Bis dahin bleibt das Gerät in GLPI nicht zugewiesen."
+
+msgid "En attente de rattachement"
+msgstr "Wartet auf Zuordnung"
+
+#, php-format
+msgid ""
+"Période refusée : la date de début doit précéder la date de fin, sur %d ans "
+"au plus. Le mois précédent est affiché."
+msgstr ""
+"Zeitraum abgelehnt: Das Startdatum muss vor dem Enddatum liegen, höchstens "
+"%d Jahre. Der Vormonat wird angezeigt."
+
+#, php-format
+msgid "Jours d'usage du %1$s au %2$s"
+msgstr "Nutzungstage vom %1$s bis %2$s"
+
+msgid "Période"
+msgstr "Zeitraum"
+
+msgid "Du"
+msgstr "Von"
+
+msgid "Au (compris)"
+msgstr "Bis (einschließlich)"
+
+msgid "Ajouter le nom du bénéficiaire"
+msgstr "Namen des Empfängers hinzufügen"
+
+msgid "Calculer"
+msgstr "Berechnen"
+
+msgid "Exporter les totaux (CSV)"
+msgstr "Summen exportieren (CSV)"
+
+msgid "Exporter le détail (CSV)"
+msgstr "Details exportieren (CSV)"
+
+msgid ""
+"Même calcul qu'à l'écran. Chaque export est noté dans les journaux de GLPI."
+msgstr ""
+"Gleiche Berechnung wie auf dem Bildschirm. Jeder Export wird in den GLPI-"
+"Protokollen vermerkt."
+
+msgid "Règle de calcul"
+msgstr "Berechnungsregel"
+
+msgid ""
+"Seules les fiches signées comptent, à leur date de signature : remise, "
+"restitution, remplacement, don, vente, destruction. Le matériel remis avec "
+"compte aussi, une ligne par matériel."
+msgstr ""
+"Nur unterschriebene Blätter zählen, mit ihrem Unterschriftsdatum: Übergabe, "
+"Rückgabe, Austausch, Spende, Verkauf, Vernichtung. Mit übergebene Geräte "
+"zählen ebenfalls, eine Zeile je Gerät."
+
+msgid ""
+"Le jour de remise compte, le jour de retour ne compte pas. Un matériel rendu "
+"puis remis le même jour n'est donc compté qu'une fois."
+msgstr ""
+"Der Übergabetag zählt, der Rückgabetag nicht. Ein am selben Tag "
+"zurückgegebenes und wieder übergebenes Gerät wird daher nur einmal gezählt."
+
+msgid ""
+"Une attribution en cours compte jusqu'à la fin de la période. Si la période "
+"n'est pas terminée, elle compte jusqu'à aujourd'hui compris."
+msgstr ""
+"Eine laufende Übergabe zählt bis zum Ende des Zeitraums. Ist der Zeitraum "
+"noch nicht beendet, zählt sie bis einschließlich heute."
+
+msgid ""
+"Le service est le groupe par défaut de la personne dans GLPI ou, si elle "
+"n'en a pas, son groupe quand il est unique."
+msgstr ""
+"Die Abteilung ist die Standardgruppe der Person in GLPI oder, falls keine "
+"vorhanden ist, ihre Gruppe, wenn sie nur eine hat."
+
+msgid ""
+"Changement de service pendant la période : les jours sont partagés d'après "
+"l'historique de la fiche utilisateur, le jour du changement comptant pour le "
+"nouveau service. Si cet historique a été purgé, tout est compté au service "
+"actuel."
+msgstr ""
+"Abteilungswechsel im Zeitraum: Die Tage werden anhand der Historie des "
+"Benutzers aufgeteilt, der Tag des Wechsels zählt für die neue Abteilung. "
+"Wurde diese Historie bereinigt, zählt alles für die aktuelle Abteilung."
+
+msgid ""
+"Sans service connu (personne sans groupe, avec plusieurs groupes sans groupe "
+"par défaut, ou fiche anonymisée), les jours sont totalisés dans « Sans "
+"service », jamais répartis."
+msgstr ""
+"Ohne bekannte Abteilung (Person ohne Gruppe, mit mehreren Gruppen ohne "
+"Standardgruppe oder anonymisiertes Blatt) werden die Tage unter «Ohne "
+"Abteilung» summiert und nie verteilt."
+
+msgid ""
+"Un matériel repris sans restitution signée continue de compter : il est "
+"signalé « À vérifier » s'il n'est plus affecté à cette personne dans GLPI. "
+"Les fiches à la corbeille et celles d'un matériel supprimé définitivement ne "
+"comptent pas."
+msgstr ""
+"Ein ohne unterschriebene Rückgabe zurückgenommenes Gerät zählt weiter: Es "
+"wird mit «Zu prüfen» gekennzeichnet, wenn es dieser Person in GLPI nicht "
+"mehr zugewiesen ist. Blätter im Papierkorb und Blätter eines endgültig "
+"gelöschten Geräts zählen nicht."
+
+msgid ""
+"La page compte des jours, sans montant : appliquez vos tarifs dans le "
+"fichier exporté."
+msgstr ""
+"Die Seite zählt Tage, ohne Beträge: Wenden Sie Ihre Tarife in der "
+"exportierten Datei an."
+
+#, php-format
+msgid "Période non terminée : les jours sont comptés jusqu'au %s compris."
+msgstr "Zeitraum nicht beendet: Die Tage werden bis einschließlich %s gezählt."
+
+#, php-format
+msgid ""
+"%d ligne à vérifier : le matériel n'est plus affecté à cette personne dans "
+"GLPI, mais aucune restitution n'est signée."
+msgid_plural ""
+"%d lignes à vérifier : le matériel n'est plus affecté à ces personnes dans "
+"GLPI, mais aucune restitution n'est signée."
+msgstr[0] ""
+"%d Zeile zu prüfen: Das Gerät ist dieser Person in GLPI nicht mehr "
+"zugewiesen, aber keine Rückgabe ist unterschrieben."
+msgstr[1] ""
+"%d Zeilen zu prüfen: Die Geräte sind diesen Personen in GLPI nicht mehr "
+"zugewiesen, aber keine Rückgabe ist unterschrieben."
+
+msgid "Aucun jour d'usage sur cette période."
+msgstr "Keine Nutzungstage in diesem Zeitraum."
+
+msgid "Aucune attribution signée n'était en cours dans les entités choisies."
+msgstr "In den gewählten Einheiten lief keine unterschriebene Übergabe."
+
+msgid "Total par service"
+msgstr "Summe je Abteilung"
+
+msgid "Service"
+msgstr "Abteilung"
+
+msgid "Jours d'usage"
+msgstr "Nutzungstage"
+
+msgid "Détail par matériel"
+msgstr "Details je Gerät"
+
+#, php-format
+msgid ""
+"%1$d premières lignes sur %2$d : l'export contient tout, et les totaux "
+"portent sur toutes les lignes."
+msgstr ""
+"Erste %1$d von %2$d Zeilen: Der Export enthält alles, und die Summen "
+"umfassen alle Zeilen."
+
+msgid "Premier jour compté"
+msgstr "Erster gezählter Tag"
+
+msgid "Dernier jour compté"
+msgstr "Letzter gezählter Tag"
+
+msgid "Ouvrir la fiche de remise"
+msgstr "Übergabeblatt öffnen"
+
+msgid "À vérifier"
+msgstr "Zu prüfen"
+
+msgid "Préparer la fiche d'un arrivant avant la création de son compte GLPI"
+msgstr "Blatt einer neuen Person vor dem Anlegen ihres GLPI-Kontos vorbereiten"
+
+msgid ""
+"Ajoute l'action « Arrivant sans compte » à « Nouvelle attribution » : la "
+"fiche est préparée au nom saisi. Rien n'est envoyé ni signé avant qu'un "
+"technicien l'ait rattachée au compte de la personne. Si l'arrivée est "
+"annulée, le nom saisi est effacé."
+msgstr ""
+"Fügt die Aktion «Neue Person ohne Konto» zu «Neue Übergabe» hinzu: Das Blatt "
+"wird auf den eingegebenen Namen vorbereitet. Nichts wird gesendet oder "
+"unterschrieben, bevor ein Techniker es dem Konto der Person zugeordnet hat. "
+"Wird die Ankunft abgesagt, wird der eingegebene Name gelöscht."
+
+msgid ""
+"En attente de rattachement au compte GLPI de la personne : ce document ne "
+"peut pas encore être signé."
+msgstr ""
+"Wartet auf die Zuordnung zum GLPI-Konto der Person: Dieses Dokument kann "
+"noch nicht unterschrieben werden."
+
+#, php-format
+msgid "Arrivant sans compte : %s"
+msgstr "Neue Person ohne Konto: %s"
+
+msgid ""
+"Cette fiche ne peut être ni envoyée ni signée avant d'être rattachée au "
+"compte GLPI de la personne. Le rattachement attribue le matériel à ce compte "
+"dans GLPI et efface le nom saisi."
+msgstr ""
+"Dieses Blatt kann weder gesendet noch unterschrieben werden, bevor es dem "
+"GLPI-Konto der Person zugeordnet ist. Die Zuordnung weist das Gerät diesem "
+"Konto in GLPI zu und löscht den eingegebenen Namen."
+
+msgid "Comptes au nom proche"
+msgstr "Konten mit ähnlichem Namen"
+
+msgid ""
+"Aucun compte actif de l'entité ne porte un nom proche. Le compte n'est peut-"
+"être pas encore créé, ou n'a pas encore de profil dans cette entité."
+msgstr ""
+"Kein aktives Konto der Einheit hat einen ähnlichen Namen. Das Konto ist "
+"vielleicht noch nicht angelegt oder hat noch kein Profil in dieser Einheit."
+
+#, php-format
+msgid "identifiant : %s"
+msgstr "Anmeldename: %s"
+
+msgid "Un autre compte :"
+msgstr "Ein anderes Konto:"
+
+msgid ""
+"J'ai vérifié que ce compte est bien celui de la personne qui a reçu le "
+"matériel."
+msgstr ""
+"Ich habe geprüft, dass dieses Konto wirklich der Person gehört, die das "
+"Gerät erhalten hat."
+
+msgid "Rattacher à ce compte"
+msgstr "Diesem Konto zuordnen"
+
+msgid ""
+"La personne n'arrive plus ? La fiche part à la corbeille et le nom saisi est "
+"effacé."
+msgstr ""
+"Kommt die Person doch nicht? Das Blatt kommt in den Papierkorb und der "
+"eingegebene Name wird gelöscht."
+
+msgid "Arrivée annulée"
+msgstr "Ankunft abgesagt"
+
+msgid "Trimestre précédent"
+msgstr "Vorheriges Quartal"
+
+msgid ""
+"Fiche préparée au nom de l'arrivant. Rattachez-la à son compte dès qu'il "
+"existe : elle pourra alors être envoyée pour signature."
+msgstr ""
+"Blatt auf den Namen der neuen Person vorbereitet. Ordnen Sie es ihrem Konto "
+"zu, sobald es existiert: Es kann dann zur Unterschrift gesendet werden."
+
+msgid "Rattachement au compte"
+msgstr "Zuordnung zum Konto"
+
+msgid "Arrivant à rattacher"
+msgstr "Zuzuordnende neue Person"
+
+msgid "Compte GLPI"
+msgstr "GLPI-Konto"
+
+msgid "Arrivants à rattacher à un compte"
+msgstr "Einem Konto zuzuordnende neue Personen"
+
+msgid "Arrivant sans compte"
+msgstr "Neue Person ohne Konto"
+
+msgid ""
+"Le compte GLPI de la personne n'existe pas encore : préparez la fiche à son "
+"nom, elle sera signée une fois rattachée à son compte."
+msgstr ""
+"Das GLPI-Konto der Person existiert noch nicht: Bereiten Sie das Blatt auf "
+"ihren Namen vor, es wird nach der Zuordnung zu ihrem Konto unterschrieben."
+
+msgid ""
+"Cette fiche attend son rattachement à un compte GLPI : rien ne peut être "
+"envoyé ni signé avant."
+msgstr ""
+"Dieses Blatt wartet auf die Zuordnung zu einem GLPI-Konto: Vorher kann "
+"nichts gesendet oder unterschrieben werden."
+
+msgid "Ce matériel est déjà attribué à une personne."
+msgstr "Dieses Gerät ist bereits einer Person zugewiesen."
+
+msgid "Le prénom et le nom de l'arrivant sont obligatoires."
+msgstr "Vorname und Nachname der neuen Person sind erforderlich."
+
+msgid "Mêmes nom et prénom"
+msgstr "Gleicher Vor- und Nachname"
+
+msgid "Même nom de famille"
+msgstr "Gleicher Nachname"
+
+msgid "Nom proche"
+msgstr "Ähnlicher Name"
+
+msgid "Cette fiche n'attend pas de rattachement à un compte."
+msgstr "Dieses Blatt wartet nicht auf die Zuordnung zu einem Konto."
+
+msgid "Choisissez le compte GLPI de la personne."
+msgstr "Wählen Sie das GLPI-Konto der Person."
+
+msgid "Cochez la confirmation : le rattachement engage la personne choisie."
+msgstr ""
+"Setzen Sie das Häkchen zur Bestätigung: Die Zuordnung ist für die gewählte "
+"Person verbindlich."
+
+msgid ""
+"Ce matériel a été attribué entre-temps à une autre personne dans GLPI : "
+"annulez cette fiche ou corrigez le matériel."
+msgstr ""
+"Dieses Gerät wurde in GLPI inzwischen einer anderen Person zugewiesen: "
+"Stornieren Sie dieses Blatt oder korrigieren Sie das Gerät."
+
+msgid "Le matériel n'a pas pu être affecté à cette personne dans GLPI."
+msgstr "Das Gerät konnte dieser Person in GLPI nicht zugewiesen werden."
+
+#, php-format
+msgid "Fiche n° %1$s de l'arrivant « %2$s » rattachée au compte %3$s"
+msgstr "Blatt Nr. %1$s der neuen Person «%2$s» dem Konto %3$s zugeordnet"
+
+msgid "En attente de rattachement depuis aujourd'hui"
+msgstr "Wartet seit heute auf Zuordnung"
+
+#, php-format
+msgid "En attente de rattachement depuis %d jour"
+msgid_plural "En attente de rattachement depuis %d jours"
+msgstr[0] "Wartet seit %d Tag auf Zuordnung"
+msgstr[1] "Wartet seit %d Tagen auf Zuordnung"
+
+msgid ""
+"Combien de jours chaque matériel a été utilisé par chaque service sur une "
+"période, pour préparer une refacturation interne."
+msgstr ""
+"Wie viele Tage jedes Gerät von jeder Abteilung in einem Zeitraum genutzt "
+"wurde, um eine interne Weiterverrechnung vorzubereiten."
+
+msgid ""
+"Choisissez la période et l'entité, vérifiez les lignes signalées, puis "
+"exportez en CSV pour appliquer vos tarifs. Rien n'est modifié depuis cette "
+"page."
+msgstr ""
+"Wählen Sie Zeitraum und Einheit, prüfen Sie die gekennzeichneten Zeilen und "
+"exportieren Sie dann als CSV, um Ihre Tarife anzuwenden. Von dieser Seite "
+"aus wird nichts geändert."
+
+msgid ""
+"Fiche rattachée au compte et matériel attribué dans GLPI. Relisez la fiche, "
+"puis envoyez-la pour signature."
+msgstr ""
+"Blatt dem Konto zugeordnet und Gerät in GLPI zugewiesen. Lesen Sie das Blatt "
+"noch einmal durch und senden Sie es dann zur Unterschrift."
+
+msgid "Refacturation"
+msgstr "Weiterverrechnung"
+
+#, php-format
+msgid "Service supprimé (n° %d)"
+msgstr "Gelöschte Abteilung (Nr. %d)"
+
+msgid "Sans service"
+msgstr "Ohne Abteilung"
+
+msgid "À vérifier : plus affecté à cette personne dans GLPI"
+msgstr "Zu prüfen: dieser Person in GLPI nicht mehr zugewiesen"
+
+#, php-format
+msgid ""
+"AssetSign, refacturation : %1$s exporte %2$d ligne(s) du %3$s au %4$s, avec "
+"le nom des bénéficiaires"
+msgstr ""
+"AssetSign, Weiterverrechnung: %1$s exportiert %2$d Zeile(n) vom %3$s bis "
+"%4$s, mit den Namen der Empfänger"
+
+#, php-format
+msgid ""
+"AssetSign, refacturation : %1$s exporte %2$d ligne(s) du %3$s au %4$s, sans "
+"le nom des bénéficiaires"
+msgstr ""
+"AssetSign, Weiterverrechnung: %1$s exportiert %2$d Zeile(n) vom %3$s bis "
+"%4$s, ohne die Namen der Empfänger"
+
+msgid "Signature d'un document"
+msgstr "Unterzeichnung eines Dokuments"
+
+msgid ""
+"Merci, votre signature a bien été enregistrée. Vous pouvez fermer cette page."
+msgstr ""
+"Vielen Dank, Ihre Unterschrift wurde gespeichert. Sie können diese Seite "
+"schließen."
+
+msgid ""
+"Si ce lien est valable et si l'envoi par e-mail est prévu, un code vient de "
+"partir à l'adresse qui a reçu le lien. Attendez une minute avant d'en "
+"redemander un."
+msgstr ""
+"Wenn dieser Link gültig ist und der Versand per E-Mail vorgesehen ist, wurde "
+"soeben ein Code an die Adresse gesendet, die den Link erhalten hat. Warten "
+"Sie eine Minute, bevor Sie einen weiteren anfordern."
+
+msgid "Le lien est incomplet : ouvrez-le depuis l'e-mail reçu."
+msgstr "Der Link ist unvollständig: Öffnen Sie ihn aus der erhaltenen E-Mail."
+
+msgid "Activez JavaScript dans votre navigateur pour signer."
+msgstr "Aktivieren Sie JavaScript in Ihrem Browser, um zu unterschreiben."
+
+msgid "Saisissez votre code"
+msgstr "Geben Sie Ihren Code ein"
+
+msgid ""
+"Ce code à 8 chiffres protège le document. Il vous est donné par la personne "
+"qui vous a contacté, ou envoyé par e-mail."
+msgstr ""
+"Dieser 8-stellige Code schützt das Dokument. Sie erhalten ihn von der "
+"Person, die Sie kontaktiert hat, oder per E-Mail."
+
+msgid "Code"
+msgstr "Code"
+
+msgid "Voir le document"
+msgstr "Dokument anzeigen"
+
+msgid "Recevoir le code par e-mail"
+msgstr "Code per E-Mail erhalten"
+
+msgid "Après 5 codes erronés, le lien est bloqué : demandez-en un nouveau."
+msgstr ""
+"Nach 5 falschen Codes wird der Link gesperrt: Fordern Sie einen neuen an."
+
+msgid "Document à signer"
+msgstr "Zu unterschreibendes Dokument"
+
+msgid "J'ai lu le document ci-dessus et j'accepte son contenu."
+msgstr "Ich habe das obige Dokument gelesen und akzeptiere seinen Inhalt."
+
+msgid ""
+"Signature à distance sans compte GLPI : lien à usage unique et code envoyés "
+"à l'adresse e-mail du signataire"
+msgstr ""
+"Fernunterschrift ohne GLPI-Konto: Einmal-Link und Code an die E-Mail-Adresse "
+"des Unterzeichners gesendet"
+
+msgid ""
+"Signature à distance sans compte GLPI : lien à usage unique envoyé par e-"
+"mail et code donné séparément par le technicien"
+msgstr ""
+"Fernunterschrift ohne GLPI-Konto: Einmal-Link per E-Mail gesendet, Code "
+"separat vom Techniker mitgeteilt"
+
+msgid "Vérification de l'identité"
+msgstr "Identitätsprüfung"
+
+msgid "Signature à distance sans compte GLPI"
+msgstr "Fernunterschrift ohne GLPI-Konto"
+
+msgid "Code à donner de vive voix"
+msgstr "Mündlich mitzuteilender Code"
+
+#, php-format
+msgid ""
+"Appelez la personne à un numéro que vous connaissez et vérifiez à qui vous "
+"parlez. Ce code est valable %d minutes, ne sert qu'une fois et ne sera plus "
+"affiché."
+msgstr ""
+"Rufen Sie die Person unter einer Ihnen bekannten Nummer an und prüfen Sie, "
+"mit wem Sie sprechen. Dieser Code ist %d Minuten gültig, funktioniert nur "
+"einmal und wird nicht erneut angezeigt."
+
+#, php-format
+msgid "Dernier lien envoyé à %1$s (%2$s)."
+msgstr "Letzter Link gesendet an %1$s (%2$s)."
+
+#, php-format
+msgid "Il est valable jusqu'au %s."
+msgstr "Er ist gültig bis %s."
+
+msgid ""
+"Pour une personne qui ne peut pas se connecter à GLPI : elle reçoit un lien "
+"par e-mail, saisit le code que vous lui donnez, relit le document et signe."
+msgstr ""
+"Für eine Person, die sich nicht bei GLPI anmelden kann: Sie erhält einen "
+"Link per E-Mail, gibt den von Ihnen mitgeteilten Code ein, liest das "
+"Dokument und unterschreibt."
+
+msgid "Afficher un code à donner"
+msgstr "Code zum Mitteilen anzeigen"
+
+msgid "Adresse e-mail"
+msgstr "E-Mail-Adresse"
+
+msgid "Envoyer un nouveau lien"
+msgstr "Neuen Link senden"
+
+#, php-format
+msgid "Envoyer le lien à %s"
+msgstr "Link senden an %s"
+
+msgid "Révoquer le lien"
+msgstr "Link widerrufen"
+
+msgid "Journal du lien"
+msgstr "Protokoll des Links"
+
+msgid "Action"
+msgstr "Aktion"
+
+msgid ""
+"Pour une personne qui n'a pas de compte GLPI ou ne peut plus s'y connecter : "
+"elle reçoit un lien à usage unique, saisit un code, relit le document et "
+"signe. Les autres bénéficiaires continuent de se connecter."
+msgstr ""
+"Für eine Person ohne GLPI-Konto oder ohne Zugang: Sie erhält einen Einmal-"
+"Link, gibt einen Code ein, liest das Dokument und unterschreibt. Alle "
+"anderen melden sich weiterhin an."
+
+msgid ""
+"Aucune case cochée : option désactivée, aucune page n'est ouverte sans "
+"connexion."
+msgstr ""
+"Kein Kästchen angekreuzt: Option deaktiviert, keine Seite ist ohne Anmeldung "
+"zugänglich."
+
+msgid "Envoyer le code par e-mail"
+msgstr "Code per E-Mail senden"
+
+msgid ""
+"Décoché (plus sûr) : le technicien donne le code au téléphone. Coché : le "
+"code part à la même adresse que le lien, ce qui prouve seulement l'accès à "
+"cette messagerie."
+msgstr ""
+"Nicht angekreuzt (sicherer): Der Techniker teilt den Code am Telefon mit. "
+"Angekreuzt: Der Code geht an dieselbe Adresse wie der Link, was nur den "
+"Zugang zu diesem Postfach belegt."
+
+msgid "Validité du lien (jours)"
+msgstr "Gültigkeit des Links (Tage)"
+
+#, php-format
+msgid "Lien de signature envoyé à %s."
+msgstr "Unterschriftslink gesendet an %s."
+
+msgid "Le lien de signature ne fonctionne plus."
+msgstr "Der Unterschriftslink funktioniert nicht mehr."
+
+msgid ""
+"Lien ou code non valable. Vérifiez le code, ou demandez un nouveau lien à "
+"votre interlocuteur."
+msgstr ""
+"Link oder Code ungültig. Prüfen Sie den Code oder bitten Sie Ihre "
+"Kontaktperson um einen neuen Link."
+
+msgid ""
+"Le document a changé depuis son affichage : rechargez la page et relisez-le "
+"avant de signer."
+msgstr ""
+"Das Dokument wurde seit der Anzeige geändert: Laden Sie die Seite neu und "
+"lesen Sie es vor dem Unterschreiben erneut."
+
+msgid "Cochez la case d'acceptation avant de signer."
+msgstr "Kreuzen Sie vor dem Unterschreiben das Zustimmungskästchen an."
+
+msgid ""
+"La signature n'a pas pu être enregistrée. Réessayez, ou prévenez votre "
+"interlocuteur."
+msgstr ""
+"Die Unterschrift konnte nicht gespeichert werden. Versuchen Sie es erneut "
+"oder informieren Sie Ihre Kontaktperson."
+
+#, php-format
+msgid "Signé à distance sans compte GLPI par %s"
+msgstr "Aus der Ferne ohne GLPI-Konto unterschrieben von %s"
+
+msgid "Signature sans compte GLPI"
+msgid_plural "Signatures sans compte GLPI"
+msgstr[0] "Unterschrift ohne GLPI-Konto"
+msgstr[1] "Unterschriften ohne GLPI-Konto"
+
+msgid "Lien envoyé par e-mail"
+msgstr "Link per E-Mail gesendet"
+
+msgid "Code affiché au technicien"
+msgstr "Code dem Techniker angezeigt"
+
+msgid "Code envoyé par e-mail"
+msgstr "Code per E-Mail gesendet"
+
+msgid "Code accepté"
+msgstr "Code akzeptiert"
+
+msgid "Code refusé"
+msgstr "Code abgelehnt"
+
+msgid "Document affiché"
+msgstr "Dokument angezeigt"
+
+msgid "Lien révoqué par l'équipe"
+msgstr "Link vom Team widerrufen"
+
+msgid "Lien fermé : la fiche a changé"
+msgstr "Link geschlossen: Der Schein wurde geändert"
+
+msgid "Lien bloqué après trop d'essais"
+msgstr "Link nach zu vielen Versuchen gesperrt"
+
+msgid "Lien expiré"
+msgstr "Link abgelaufen"
+
+msgid "Signature en cours"
+msgstr "Unterschrift läuft"
+
+msgid "Révoqué"
+msgstr "Widerrufen"
+
+msgid "Bloqué"
+msgstr "Gesperrt"
+
+msgid "Cette fiche ne peut pas être signée à distance sans compte GLPI."
+msgstr ""
+"Dieser Schein kann nicht aus der Ferne ohne GLPI-Konto unterschrieben werden."
+
+msgid ""
+"Aucune adresse e-mail valable pour cette personne : complétez son compte "
+"GLPI ou, pour une personne externe, le contact de la fiche."
+msgstr ""
+"Keine gültige E-Mail-Adresse für diese Person: Ergänzen Sie das GLPI-Konto "
+"oder bei einer externen Person den Kontakt des Scheins."
+
+msgid ""
+"Les notifications par e-mail de GLPI sont désactivées : le lien ne peut pas "
+"être envoyé."
+msgstr ""
+"Die E-Mail-Benachrichtigungen von GLPI sind deaktiviert: Der Link kann nicht "
+"gesendet werden."
+
+msgid ""
+"L'adresse de GLPI (Configuration > Générale) doit commencer par https:// "
+"pour envoyer ce lien."
+msgstr ""
+"Die GLPI-Adresse (Konfiguration > Allgemein) muss mit https:// beginnen, um "
+"diesen Link zu senden."
+
+msgid "Choisissez une adresse e-mail enregistrée pour cette personne."
+msgstr "Wählen Sie eine für diese Person hinterlegte E-Mail-Adresse."
+
+msgid "Le lien n'a pas pu être créé."
+msgstr "Der Link konnte nicht erstellt werden."
+
+msgid ""
+"Le lien n'a pas pu être envoyé : vérifiez la notification « AssetSign - "
+"Signature sans compte GLPI : lien » (Configuration > Notifications)."
+msgstr ""
+"Der Link konnte nicht gesendet werden: Prüfen Sie die Benachrichtigung "
+"„AssetSign - Signature sans compte GLPI : lien“ (Konfiguration > "
+"Benachrichtigungen)."
+
+#, php-format
+msgid "Lien de signature sans compte GLPI envoyé à %s"
+msgstr "Unterschriftslink ohne GLPI-Konto gesendet an %s"
+
+msgid "Aucun lien en attente d'un code pour cette fiche."
+msgstr "Für diesen Schein wartet kein Link auf einen Code."
+
+msgid "Aucun lien en attente pour cette fiche."
+msgstr "Kein offener Link für diesen Schein."
+
+msgid "Lien de signature sans compte GLPI révoqué"
+msgstr "Unterschriftslink ohne GLPI-Konto widerrufen"
+
+msgid "La clé de sécurité de GLPI est introuvable."
+msgstr "Der Sicherheitsschlüssel von GLPI wurde nicht gefunden."
+
+msgid "Signature sans compte GLPI : lien"
+msgstr "Unterschrift ohne GLPI-Konto: Link"
+
+msgid "Signature sans compte GLPI : code"
+msgstr "Unterschrift ohne GLPI-Konto: Code"
+
+msgid "Signataire sans compte GLPI"
+msgstr "Unterzeichner ohne GLPI-Konto"
+
+msgid "Entité de la fiche"
+msgstr "Entität des Scheins"
+
+msgid "Code à usage unique"
+msgstr "Einmal-Code"
+
+msgid "Durée de validité du code (minutes)"
+msgstr "Gültigkeit des Codes (Minuten)"
+
+msgid "Code demandé par e-mail (condition)"
+msgstr "Code per E-Mail angefordert (Bedingung)"
+
+msgid "Code donné par le technicien (condition)"
+msgstr "Code vom Techniker mitgeteilt (Bedingung)"
+
+msgid "Lien externe avec code"
+msgstr "Externer Link mit Code"
+
+#~ msgid "Configuration assetsign & signature"
+#~ msgstr "Konfiguration Übergabe & Unterschrift"
+
+#~ msgid "+ Nouveau gabarit"
+#~ msgstr "+ Neue Vorlage"
+
+#~ msgid "Accessoires d'attribution"
+#~ msgstr "Zuweisungszubehör"
+
+#~ msgid ""
+#~ "Ce matériel n'a pas d'utilisateur assigné : créez manuellement une fiche "
+#~ "de %s depuis l'onglet \"Assetsigns\" ci-dessous (bénéficiaire interne ou "
+#~ "externe)."
+#~ msgstr ""
+#~ "Diesem Gerät ist kein Benutzer zugewiesen: Erstellen Sie manuell ein %s-"
+#~ "Blatt über den unten stehenden Reiter \"Übergaben\" (interner oder "
+#~ "externer Empfänger)."
+
+#~ msgid "Fiches de maintenance"
+#~ msgstr "Wartungsblätter"
+
+#~ msgid "Gabarits d'attribution"
+#~ msgstr "Zuweisungsvorlagen"
+
+#~ msgid "Points de contrôle de maintenance"
+#~ msgstr "Wartungsprüfpunkte"

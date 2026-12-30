@@ -52,6 +52,10 @@ class Signature extends Compat\Base\SignatureBase
     /** Issue #506 : preuve de la signature du technicien de la fiche (cf. TechnicianSignature). */
    public const ROLE_TECHNICIAN = 'technician';
 
+    /** Issue #553 : signature sans compte GLPI, identité vérifiée par un code (envoyé par e-mail ou donné par le technicien). */
+   public const IDENTITY_CODE_EMAIL = 'code_email';
+   public const IDENTITY_CODE_TEAM  = 'code_team';
+
    public static function recordProofForAssetsign(Assetsign $assetsign, array $proof): int {
        return self::insertProof(['plugin_assetsign_assetsigns_id' => $assetsign->getID()], $proof);
    }
@@ -83,6 +87,10 @@ class Signature extends Compat\Base\SignatureBase
            // Issue #506 : role du signataire ('technician' pour le technicien de la fiche ; vide pour
            // le beneficiaire et le responsable, distingues par leur ordre comme avant).
            'signer_role'   => ($proof['signer_role'] ?? '') === self::ROLE_TECHNICIAN ? self::ROLE_TECHNICIAN : '',
+           // Issue #553 : vide pour toute signature faite avec un compte GLPI ou sur papier.
+           'identity_check' => in_array($proof['identity_check'] ?? '', [self::IDENTITY_CODE_EMAIL, self::IDENTITY_CODE_TEAM], true)
+               ? $proof['identity_check']
+               : '',
            'date_creation' => date('Y-m-d H:i:s'),
        ]) ? $DB->insertId() : 0;
    }
@@ -157,6 +165,7 @@ class Signature extends Compat\Base\SignatureBase
                 `witness_name` varchar(255) DEFAULT NULL,
                 `signature_method` varchar(20) NOT NULL DEFAULT 'drawn',
                 `signer_role` varchar(20) NOT NULL DEFAULT '',
+                `identity_check` varchar(20) NOT NULL DEFAULT '',
                 `date_creation` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
                 PRIMARY KEY (`id`),
                 KEY `plugin_assetsign_assetsigns_id` (`plugin_assetsign_assetsigns_id`),
@@ -201,6 +210,10 @@ class Signature extends Compat\Base\SignatureBase
          // Issue #506 : role du signataire (vide pour toutes les preuves existantes).
          if (!$DB->fieldExists($table, 'signer_role')) {
              $DB->doQuery("ALTER TABLE `$table` ADD `signer_role` varchar(20) NOT NULL DEFAULT '' AFTER `signature_method`");
+         }
+         // Issue #553 : signature sans compte GLPI, identité vérifiée par un code.
+         if (!$DB->fieldExists($table, 'identity_check')) {
+             $DB->doQuery("ALTER TABLE `$table` ADD `identity_check` varchar(20) NOT NULL DEFAULT '' AFTER `signer_role`");
          }
          if (!$DB->fieldExists($table, 'plugin_assetsign_maintenances_id')) {
              $migration->displayMessage("Mise à jour de $table pour les preuves de signature de Maintenance");
