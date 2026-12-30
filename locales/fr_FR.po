@@ -4970,12 +4970,12 @@ msgstr ""
 
 msgid ""
 "Les champs renseignés des blocs cochés s'ajoutent au tableau du matériel sur "
-"la fiche. Dans le texte du gabarit, un champ s'insère avec "
-"{champ:nom_du_champ} (nom système du champ dans Fields)."
+"la fiche. Dans le texte du gabarit, un champ s'insère avec {champ:"
+"nom_du_champ} (nom système du champ dans Fields)."
 msgstr ""
 "Les champs renseignés des blocs cochés s'ajoutent au tableau du matériel sur "
-"la fiche. Dans le texte du gabarit, un champ s'insère avec "
-"{champ:nom_du_champ} (nom système du champ dans Fields)."
+"la fiche. Dans le texte du gabarit, un champ s'insère avec {champ:"
+"nom_du_champ} (nom système du champ dans Fields)."
 
 msgid "(champ du plugin Fields, si son bloc est retenu dans la configuration)"
 msgstr "(champ du plugin Fields, si son bloc est retenu dans la configuration)"
@@ -6834,12 +6834,12 @@ msgstr ""
 #, php-format
 msgid ""
 "GLPI refuse les adresses internes pour ce plugin : ajoutez %s à la constante "
-"GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/"
-"local_define.php)."
+"GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/local_define."
+"php)."
 msgstr ""
 "GLPI refuse les adresses internes pour ce plugin : ajoutez %s à la constante "
-"GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/"
-"local_define.php)."
+"GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/local_define."
+"php)."
 
 msgid ""
 "Le serveur a répondu par une redirection, qui n'est jamais suivie : indiquez "
@@ -12393,36 +12393,6 @@ msgstr ""
 "Restitution n° %1$s signée : licence « %2$s » libérée (retour confirmé par "
 "%3$s)"
 
-#~ msgid "Configuration assetsign & signature"
-#~ msgstr "Configuration assetsign & signature"
-
-#~ msgid "+ Nouveau gabarit"
-#~ msgstr "+ Nouveau gabarit"
-
-#~ msgid "Gérer les gabarits de ce type"
-#~ msgstr "Gérer les gabarits de ce type"
-
-#~ msgid "Accessoires d'attribution"
-#~ msgstr "Accessoires d'attribution"
-
-#~ msgid ""
-#~ "Ce matériel n'a pas d'utilisateur assigné : créez manuellement une fiche "
-#~ "de %s depuis l'onglet \"Assetsigns\" ci-dessous (bénéficiaire interne ou "
-#~ "externe)."
-#~ msgstr ""
-#~ "Ce matériel n'a pas d'utilisateur assigné : créez manuellement une fiche "
-#~ "de %s depuis l'onglet \"Assetsigns\" ci-dessous (bénéficiaire interne ou "
-#~ "externe)."
-
-#~ msgid "Fiches de maintenance"
-#~ msgstr "Fiches de maintenance"
-
-#~ msgid "Gabarits d'attribution"
-#~ msgstr "Gabarits d'attribution"
-
-#~ msgid "Points de contrôle de maintenance"
-#~ msgstr "Points de contrôle de maintenance"
-
 msgid "Transporteur"
 msgstr "Transporteur"
 
@@ -12462,8 +12432,14 @@ msgstr "Reçu le"
 msgid "Contrôlé le"
 msgstr "Contrôlé le"
 
-msgid "Choisissez comment le matériel revient. Par colis, la personne reçoit les consignes et l'adresse, indique le numéro de suivi, et la fiche se termine avec la signature du technicien après le contrôle."
-msgstr "Choisissez comment le matériel revient. Par colis, la personne reçoit les consignes et l'adresse, indique le numéro de suivi, et la fiche se termine avec la signature du technicien après le contrôle."
+msgid ""
+"Choisissez comment le matériel revient. Par colis, la personne reçoit les "
+"consignes et l'adresse, indique le numéro de suivi, et la fiche se termine "
+"avec la signature du technicien après le contrôle."
+msgstr ""
+"Choisissez comment le matériel revient. Par colis, la personne reçoit les "
+"consignes et l'adresse, indique le numéro de suivi, et la fiche se termine "
+"avec la signature du technicien après le contrôle."
 
 msgid "Mode de retour"
 msgstr "Mode de retour"
@@ -12498,14 +12474,24 @@ msgstr "Ne plus suivre ce retour"
 msgid "Retour à distance"
 msgstr "Retour à distance"
 
-msgid "Suivi du matériel depuis la demande de retour jusqu'à son contrôle : en main propre, par colis ou déposé sur site. Le plugin n'appelle aucun transporteur : il affiche seulement un lien vers sa page de suivi."
-msgstr "Suivi du matériel depuis la demande de retour jusqu'à son contrôle : en main propre, par colis ou déposé sur site. Le plugin n'appelle aucun transporteur : il affiche seulement un lien vers sa page de suivi."
+msgid ""
+"Suivi du matériel depuis la demande de retour jusqu'à son contrôle : en main "
+"propre, par colis ou déposé sur site. Le plugin n'appelle aucun "
+"transporteur : il affiche seulement un lien vers sa page de suivi."
+msgstr ""
+"Suivi du matériel depuis la demande de retour jusqu'à son contrôle : en main "
+"propre, par colis ou déposé sur site. Le plugin n'appelle aucun "
+"transporteur : il affiche seulement un lien vers sa page de suivi."
 
 msgid "Suivre le retour du matériel"
 msgstr "Suivre le retour du matériel"
 
-msgid "Ajoute le bloc « Retour du matériel » sur les fiches de restitution et les dossiers de départ, et la page « Retours en attente »."
-msgstr "Ajoute le bloc « Retour du matériel » sur les fiches de restitution et les dossiers de départ, et la page « Retours en attente »."
+msgid ""
+"Ajoute le bloc « Retour du matériel » sur les fiches de restitution et les "
+"dossiers de départ, et la page « Retours en attente »."
+msgstr ""
+"Ajoute le bloc « Retour du matériel » sur les fiches de restitution et les "
+"dossiers de départ, et la page « Retours en attente »."
 
 msgid "Adresse de retour"
 msgstr "Adresse de retour"
@@ -12516,8 +12502,12 @@ msgstr "Consignes d'emballage"
 msgid "Modèle d'adresse de suivi"
 msgstr "Modèle d'adresse de suivi"
 
-msgid "Adresse https:// de la page de suivi de votre transporteur ; le numéro du colis remplace {tracking}. Vide : le numéro est affiché sans lien."
-msgstr "Adresse https:// de la page de suivi de votre transporteur ; le numéro du colis remplace {tracking}. Vide : le numéro est affiché sans lien."
+msgid ""
+"Adresse https:// de la page de suivi de votre transporteur ; le numéro du "
+"colis remplace {tracking}. Vide : le numéro est affiché sans lien."
+msgstr ""
+"Adresse https:// de la page de suivi de votre transporteur ; le numéro du "
+"colis remplace {tracking}. Vide : le numéro est affiché sans lien."
 
 msgid "Délai pour renvoyer le matériel (jours)"
 msgstr "Délai pour renvoyer le matériel (jours)"
@@ -12528,20 +12518,34 @@ msgstr "Date attendue proposée à la demande, modifiable sur chaque retour."
 msgid "Relances (jours après la date attendue)"
 msgstr "Relances (jours après la date attendue)"
 
-msgid "Nombres séparés par des virgules, par exemple 2,7. Colis seulement, tant qu'aucun numéro de suivi n'est indiqué. Vide : aucune relance."
-msgstr "Nombres séparés par des virgules, par exemple 2,7. Colis seulement, tant qu'aucun numéro de suivi n'est indiqué. Vide : aucune relance."
+msgid ""
+"Nombres séparés par des virgules, par exemple 2,7. Colis seulement, tant "
+"qu'aucun numéro de suivi n'est indiqué. Vide : aucune relance."
+msgstr ""
+"Nombres séparés par des virgules, par exemple 2,7. Colis seulement, tant "
+"qu'aucun numéro de suivi n'est indiqué. Vide : aucune relance."
 
 msgid "Alerte au responsable du parc (jours)"
 msgstr "Alerte au responsable du parc (jours)"
 
-msgid "Colis pas encore reçu : jours après la date attendue, ou après l'envoi s'il est parti. 0 : aucune alerte."
-msgstr "Colis pas encore reçu : jours après la date attendue, ou après l'envoi s'il est parti. 0 : aucune alerte."
+msgid ""
+"Colis pas encore reçu : jours après la date attendue, ou après l'envoi s'il "
+"est parti. 0 : aucune alerte."
+msgstr ""
+"Colis pas encore reçu : jours après la date attendue, ou après l'envoi s'il "
+"est parti. 0 : aucune alerte."
 
 msgid "Responsable du parc"
 msgstr "Responsable du parc"
 
-msgid "Prévenu, avec le technicien de la fiche, quand un colis n'arrive pas. Les messages se modifient dans Configuration > Notifications ; ils partent avec l'action automatique « assetsignReminders »."
-msgstr "Prévenu, avec le technicien de la fiche, quand un colis n'arrive pas. Les messages se modifient dans Configuration > Notifications ; ils partent avec l'action automatique « assetsignReminders »."
+msgid ""
+"Prévenu, avec le technicien de la fiche, quand un colis n'arrive pas. Les "
+"messages se modifient dans Configuration > Notifications ; ils partent avec "
+"l'action automatique « assetsignReminders »."
+msgstr ""
+"Prévenu, avec le technicien de la fiche, quand un colis n'arrive pas. Les "
+"messages se modifient dans Configuration > Notifications ; ils partent avec "
+"l'action automatique « assetsignReminders »."
 
 msgid "Colis envoyé le"
 msgstr "Colis envoyé le"
@@ -12552,8 +12556,10 @@ msgstr "Retours en attente"
 msgid "Aucun retour en attente"
 msgstr "Aucun retour en attente"
 
-msgid "Un retour se demande depuis une fiche de restitution ou un dossier de départ."
-msgstr "Un retour se demande depuis une fiche de restitution ou un dossier de départ."
+msgid ""
+"Un retour se demande depuis une fiche de restitution ou un dossier de départ."
+msgstr ""
+"Un retour se demande depuis une fiche de restitution ou un dossier de départ."
 
 #, php-format
 msgid "Depuis %d jour"
@@ -12576,17 +12582,35 @@ msgstr "Contrôle du retour terminé"
 msgid "Le retour n'est plus suivi."
 msgstr "Le retour n'est plus suivi."
 
-msgid "Modèle d'adresse de suivi refusé : il doit commencer par https:// et contenir {tracking} après le nom du site. Le réglage précédent est conservé."
-msgstr "Modèle d'adresse de suivi refusé : il doit commencer par https:// et contenir {tracking} après le nom du site. Le réglage précédent est conservé."
+msgid ""
+"Modèle d'adresse de suivi refusé : il doit commencer par https:// et "
+"contenir {tracking} après le nom du site. Le réglage précédent est conservé."
+msgstr ""
+"Modèle d'adresse de suivi refusé : il doit commencer par https:// et "
+"contenir {tracking} après le nom du site. Le réglage précédent est conservé."
 
-msgid "Responsable du parc refusé : choisissez une personne active qui a accès à cette entité. Le réglage précédent est conservé."
-msgstr "Responsable du parc refusé : choisissez une personne active qui a accès à cette entité. Le réglage précédent est conservé."
+msgid ""
+"Responsable du parc refusé : choisissez une personne active qui a accès à "
+"cette entité. Le réglage précédent est conservé."
+msgstr ""
+"Responsable du parc refusé : choisissez une personne active qui a accès à "
+"cette entité. Le réglage précédent est conservé."
 
-msgid "Le matériel dont le retour est demandé et pas encore contrôlé, du plus ancien au plus récent : en main propre, par colis ou déposé sur site."
-msgstr "Le matériel dont le retour est demandé et pas encore contrôlé, du plus ancien au plus récent : en main propre, par colis ou déposé sur site."
+msgid ""
+"Le matériel dont le retour est demandé et pas encore contrôlé, du plus "
+"ancien au plus récent : en main propre, par colis ou déposé sur site."
+msgstr ""
+"Le matériel dont le retour est demandé et pas encore contrôlé, du plus "
+"ancien au plus récent : en main propre, par colis ou déposé sur site."
 
-msgid "Ouvrez un retour pour enregistrer sa réception, contrôler chaque élément et terminer le contrôle. Un retour se demande depuis une fiche de restitution ou un dossier de départ."
-msgstr "Ouvrez un retour pour enregistrer sa réception, contrôler chaque élément et terminer le contrôle. Un retour se demande depuis une fiche de restitution ou un dossier de départ."
+msgid ""
+"Ouvrez un retour pour enregistrer sa réception, contrôler chaque élément et "
+"terminer le contrôle. Un retour se demande depuis une fiche de restitution "
+"ou un dossier de départ."
+msgstr ""
+"Ouvrez un retour pour enregistrer sa réception, contrôler chaque élément et "
+"terminer le contrôle. Un retour se demande depuis une fiche de restitution "
+"ou un dossier de départ."
 
 msgid "Retour par colis : matériel à envoyer"
 msgstr "Retour par colis : matériel à envoyer"
@@ -12644,8 +12668,12 @@ msgstr "Choisissez un mode de retour."
 msgid "La date attendue n'est pas valable."
 msgstr "La date attendue n'est pas valable."
 
-msgid "Le mode de retour ne peut plus être modifié : le matériel est déjà expédié ou reçu."
-msgstr "Le mode de retour ne peut plus être modifié : le matériel est déjà expédié ou reçu."
+msgid ""
+"Le mode de retour ne peut plus être modifié : le matériel est déjà expédié "
+"ou reçu."
+msgstr ""
+"Le mode de retour ne peut plus être modifié : le matériel est déjà expédié "
+"ou reçu."
 
 msgid "Le retour n'a pas pu être enregistré."
 msgstr "Le retour n'a pas pu être enregistré."
@@ -12663,8 +12691,10 @@ msgstr "L'envoi de ce retour ne peut plus être modifié."
 msgid "Indiquez le numéro de suivi du colis."
 msgstr "Indiquez le numéro de suivi du colis."
 
-msgid "La date d'envoi n'est pas valable : elle ne peut pas être dans le futur."
-msgstr "La date d'envoi n'est pas valable : elle ne peut pas être dans le futur."
+msgid ""
+"La date d'envoi n'est pas valable : elle ne peut pas être dans le futur."
+msgstr ""
+"La date d'envoi n'est pas valable : elle ne peut pas être dans le futur."
 
 #, php-format
 msgid "Colis expédié, numéro de suivi %s"
@@ -12682,8 +12712,10 @@ msgid_plural "Il reste %d éléments à contrôler sur les fiches de restitution
 msgstr[0] "Il reste %d élément à contrôler sur la fiche de restitution."
 msgstr[1] "Il reste %d éléments à contrôler sur les fiches de restitution."
 
-msgid "Le suivi ne peut plus être retiré : le matériel est déjà expédié ou reçu."
-msgstr "Le suivi ne peut plus être retiré : le matériel est déjà expédié ou reçu."
+msgid ""
+"Le suivi ne peut plus être retiré : le matériel est déjà expédié ou reçu."
+msgstr ""
+"Le suivi ne peut plus être retiré : le matériel est déjà expédié ou reçu."
 
 msgid "Suivi du retour retiré"
 msgstr "Suivi du retour retiré"
@@ -12691,5 +12723,327 @@ msgstr "Suivi du retour retiré"
 msgid "Cette restitution est annulée ou introuvable."
 msgstr "Cette restitution est annulée ou introuvable."
 
-msgid "Enregistrez d'abord la réception du colis et terminez le contrôle du retour."
-msgstr "Enregistrez d'abord la réception du colis et terminez le contrôle du retour."
+msgid ""
+"Enregistrez d'abord la réception du colis et terminez le contrôle du retour."
+msgstr ""
+"Enregistrez d'abord la réception du colis et terminez le contrôle du retour."
+
+#: templates/loan_list.html.twig templates/loan_panel.html.twig
+#: front/loan.php:29
+msgid "Prêts de matériel"
+msgstr "Prêts de matériel"
+
+#: templates/loan_list.html.twig
+msgid "Retour aux attributions"
+msgstr "Retour aux attributions"
+
+#: templates/loan_list.html.twig
+msgid ""
+"Les réservations se font dans Outils > Réservations. Ici, préparez la fiche "
+"signée au retrait, suivez les prêts et faites la restitution au retour. Rien "
+"n'est créé ni clôturé automatiquement."
+msgstr ""
+"Les réservations se font dans Outils > Réservations. Ici, préparez la fiche "
+"signée au retrait, suivez les prêts et faites la restitution au retour. Rien "
+"n'est créé ni clôturé automatiquement."
+
+#: templates/loan_list.html.twig
+msgid ""
+"Les fiches de prêt depuis une réservation ne sont pas activées pour vos "
+"entités (configuration du plugin, onglet Attribution). Les prêts déjà en "
+"cours restent affichés."
+msgstr ""
+"Les fiches de prêt depuis une réservation ne sont pas activées pour vos "
+"entités (configuration du plugin, onglet Attribution). Les prêts déjà en "
+"cours restent affichés."
+
+#: templates/loan_list.html.twig
+msgid "Retraits à préparer"
+msgstr "Retraits à préparer"
+
+#: templates/loan_list.html.twig
+#, php-format
+msgid "Aucune réservation à remettre dans les %d prochains jours."
+msgstr "Aucune réservation à remettre dans les %d prochains jours."
+
+#: templates/loan_list.html.twig
+msgid "Retrait prévu"
+msgstr "Retrait prévu"
+
+#: templates/loan_list.html.twig
+msgid "Fin de la réservation"
+msgstr "Fin de la réservation"
+
+#: templates/loan_list.html.twig templates/loan_reservation.html.twig
+msgid "Préparer la fiche de prêt"
+msgstr "Préparer la fiche de prêt"
+
+#: templates/loan_list.html.twig
+msgid "Aucun prêt en cours."
+msgstr "Aucun prêt en cours."
+
+#: templates/loan_list.html.twig
+#, php-format
+msgid "Seuls les %d prêts dont le retour est le plus proche sont affichés."
+msgstr "Seuls les %d prêts dont le retour est le plus proche sont affichés."
+
+#: templates/_loan_differences.html.twig
+msgid ""
+"La réservation a été supprimée dans GLPI. Le prêt continue avec la date de "
+"cette fiche."
+msgstr ""
+"La réservation a été supprimée dans GLPI. Le prêt continue avec la date de "
+"cette fiche."
+
+#: templates/_loan_differences.html.twig
+#, php-format
+msgid ""
+"La réservation se termine maintenant le %s. La fiche garde sa date tant que "
+"vous ne la changez pas."
+msgstr ""
+"La réservation se termine maintenant le %s. La fiche garde sa date tant que "
+"vous ne la changez pas."
+
+#: templates/_loan_differences.html.twig
+msgid ""
+"Le bénéficiaire ou le matériel de la réservation a changé depuis. Fiche non "
+"signée : annulez-la, puis préparez-en une nouvelle. Fiche signée : faites la "
+"restitution."
+msgstr ""
+"Le bénéficiaire ou le matériel de la réservation a changé depuis. Fiche non "
+"signée : annulez-la, puis préparez-en une nouvelle. Fiche signée : faites la "
+"restitution."
+
+#: templates/_loan_differences.html.twig
+#, php-format
+msgid "Reprendre la date de la réservation (%s)"
+msgstr "Reprendre la date de la réservation (%s)"
+
+#: templates/_loan_origin.html.twig
+#, php-format
+msgid "Réservation n° %1$d : du %2$s au %3$s"
+msgstr "Réservation n° %1$d : du %2$s au %3$s"
+
+#: templates/_loan_origin.html.twig
+msgid "Ouvrir la réservation"
+msgstr "Ouvrir la réservation"
+
+#: templates/_loan_origin.html.twig
+#, php-format
+msgid "Fiche préparée depuis la réservation n° %d."
+msgstr "Fiche préparée depuis la réservation n° %d."
+
+#: templates/_loan_origin.html.twig
+msgid "Le retour est prévu : pensez à faire signer la restitution."
+msgstr "Le retour est prévu : pensez à faire signer la restitution."
+
+#: templates/config_form.html.twig
+msgid "Prêts de matériel réservé"
+msgstr "Prêts de matériel réservé"
+
+#: templates/config_form.html.twig
+msgid "Faire signer une fiche de prêt au retrait d'un matériel réservé"
+msgstr "Faire signer une fiche de prêt au retrait d'un matériel réservé"
+
+#: templates/config_form.html.twig
+msgid ""
+"Les réservations restent celles de GLPI (Outils > Réservations). Au retrait, "
+"le technicien prépare depuis la réservation, ou depuis Parc > AssetSign > "
+"Attributions, une fiche déjà remplie : bénéficiaire, matériel et date de "
+"retour prévue. Le matériel est alors affecté à la personne."
+msgstr ""
+"Les réservations restent celles de GLPI (Outils > Réservations). Au retrait, "
+"le technicien prépare depuis la réservation, ou depuis Parc > AssetSign > "
+"Attributions, une fiche déjà remplie : bénéficiaire, matériel et date de "
+"retour prévue. Le matériel est alors affecté à la personne."
+
+#: templates/config_form.html.twig
+msgid "Proposer la restitution (jours avant le retour prévu, 0 = le jour même)"
+msgstr ""
+"Proposer la restitution (jours avant le retour prévu, 0 = le jour même)"
+
+#: templates/config_form.html.twig
+msgid ""
+"Un bouton apparaît sur la fiche et dans la liste des prêts ; rien n'est créé "
+"ni clôturé sans votre clic. Pour une restitution signée, cochez aussi "
+"« Signature lors de la restitution » (onglet Restitution). Le rappel par e-"
+"mail et le ticket de retard se règlent dans l'onglet Général."
+msgstr ""
+"Un bouton apparaît sur la fiche et dans la liste des prêts ; rien n'est créé "
+"ni clôturé sans votre clic. Pour une restitution signée, cochez aussi "
+"« Signature lors de la restitution » (onglet Restitution). Le rappel par e-"
+"mail et le ticket de retard se règlent dans l'onglet Général."
+
+#: templates/loan_reservation.html.twig templates/loan_form.html.twig
+#: src/ReservedLoan.php:178
+msgid "Cette réservation a déjà une fiche de prêt."
+msgstr "Cette réservation a déjà une fiche de prêt."
+
+#: templates/loan_reservation.html.twig
+msgid "Au retrait du matériel, faites signer une fiche de prêt déjà remplie."
+msgstr "Au retrait du matériel, faites signer une fiche de prêt déjà remplie."
+
+#: templates/loan_panel.html.twig
+#, php-format
+msgid "%d retrait à préparer"
+msgid_plural "%d retraits à préparer"
+msgstr[0] "%d retrait à préparer"
+msgstr[1] "%d retraits à préparer"
+
+#: templates/loan_panel.html.twig
+#, php-format
+msgid "%d prêt en cours"
+msgid_plural "%d prêts en cours"
+msgstr[0] "%d prêt en cours"
+msgstr[1] "%d prêts en cours"
+
+#: templates/loan_panel.html.twig
+#, php-format
+msgid "%d restitution à faire"
+msgid_plural "%d restitutions à faire"
+msgstr[0] "%d restitution à faire"
+msgstr[1] "%d restitutions à faire"
+
+#: templates/loan_panel.html.twig templates/loan_form.html.twig
+msgid "Voir les prêts"
+msgstr "Voir les prêts"
+
+#: templates/_loan_return.html.twig
+#, php-format
+msgid "Restitution signée impossible : %s"
+msgstr "Restitution signée impossible : %s"
+
+#: templates/_loan_return.html.twig
+msgid ""
+"Le matériel sera retiré à cette personne dans GLPI et une fiche de "
+"restitution sera préparée pour sa signature. Continuer ?"
+msgstr ""
+"Le matériel sera retiré à cette personne dans GLPI et une fiche de "
+"restitution sera préparée pour sa signature. Continuer ?"
+
+#: templates/_loan_return.html.twig
+msgid "Préparer la restitution"
+msgstr "Préparer la restitution"
+
+#: templates/loan_form.html.twig front/loan.form.php:71
+msgid "Fiche de prêt"
+msgstr "Fiche de prêt"
+
+#: templates/loan_form.html.twig
+msgid "Réservation"
+msgstr "Réservation"
+
+#: templates/loan_form.html.twig
+#, php-format
+msgid "Du %1$s au %2$s"
+msgstr "Du %1$s au %2$s"
+
+#: templates/loan_form.html.twig
+msgid ""
+"La réservation n'a pas encore commencé : préparez la fiche au moment du "
+"retrait."
+msgstr ""
+"La réservation n'a pas encore commencé : préparez la fiche au moment du "
+"retrait."
+
+#: templates/loan_form.html.twig
+msgid ""
+"Le matériel sera affecté à cette personne dans GLPI dès la préparation de la "
+"fiche."
+msgstr ""
+"Le matériel sera affecté à cette personne dans GLPI dès la préparation de la "
+"fiche."
+
+#: templates/loan_form.html.twig
+msgid "Compléter d'abord (brouillon)"
+msgstr "Compléter d'abord (brouillon)"
+
+#: front/loan.form.php:58
+msgid "Fiche de prêt envoyée pour signature."
+msgstr "Fiche de prêt envoyée pour signature."
+
+#: front/loan.form.php:60
+msgid ""
+"Fiche de prêt préparée en brouillon : complétez-la puis envoyez-la pour "
+"signature."
+msgstr ""
+"Fiche de prêt préparée en brouillon : complétez-la puis envoyez-la pour "
+"signature."
+
+#: src/Assetsign.php:2390
+msgid ""
+"Le matériel n'a pas pu être affecté à cette personne dans GLPI : aucune "
+"fiche n'a été créée."
+msgstr ""
+"Le matériel n'a pas pu être affecté à cette personne dans GLPI : aucune "
+"fiche n'a été créée."
+
+#: src/ReservedLoan.php:125
+msgid ""
+"Les fiches de prêt depuis une réservation sont désactivées pour cette entité."
+msgstr ""
+"Les fiches de prêt depuis une réservation sont désactivées pour cette entité."
+
+#: src/ReservedLoan.php:131
+msgid "Cette réservation est terminée."
+msgstr "Cette réservation est terminée."
+
+#: src/ReservedLoan.php:141
+#, php-format
+msgid ""
+"Ce matériel est encore affecté à %s dans GLPI : faites d'abord sa "
+"restitution."
+msgstr ""
+"Ce matériel est encore affecté à %s dans GLPI : faites d'abord sa "
+"restitution."
+
+#: src/ReservedLoan.php:148
+#, php-format
+msgid ""
+"Ce matériel est déjà en prêt (fiche n° %s) : prolongez ce prêt ou faites la "
+"restitution."
+msgstr ""
+"Ce matériel est déjà en prêt (fiche n° %s) : prolongez ce prêt ou faites la "
+"restitution."
+
+#: src/ReservedLoan.php:169
+msgid "La fiche de cette réservation est déjà en cours de préparation."
+msgstr "La fiche de cette réservation est déjà en cours de préparation."
+
+#: src/ReservedLoan.php:175
+msgid "Réservation introuvable."
+msgstr "Réservation introuvable."
+
+#: src/ReservedLoan.php:261
+msgid "La date de la réservation ne peut pas être reprise sur cette fiche."
+msgstr "La date de la réservation ne peut pas être reprise sur cette fiche."
+
+#~ msgid "Configuration assetsign & signature"
+#~ msgstr "Configuration assetsign & signature"
+
+#~ msgid "+ Nouveau gabarit"
+#~ msgstr "+ Nouveau gabarit"
+
+#~ msgid "Gérer les gabarits de ce type"
+#~ msgstr "Gérer les gabarits de ce type"
+
+#~ msgid "Accessoires d'attribution"
+#~ msgstr "Accessoires d'attribution"
+
+#~ msgid ""
+#~ "Ce matériel n'a pas d'utilisateur assigné : créez manuellement une fiche "
+#~ "de %s depuis l'onglet \"Assetsigns\" ci-dessous (bénéficiaire interne ou "
+#~ "externe)."
+#~ msgstr ""
+#~ "Ce matériel n'a pas d'utilisateur assigné : créez manuellement une fiche "
+#~ "de %s depuis l'onglet \"Assetsigns\" ci-dessous (bénéficiaire interne ou "
+#~ "externe)."
+
+#~ msgid "Fiches de maintenance"
+#~ msgstr "Fiches de maintenance"
+
+#~ msgid "Gabarits d'attribution"
+#~ msgstr "Gabarits d'attribution"
+
+#~ msgid "Points de contrôle de maintenance"
+#~ msgstr "Points de contrôle de maintenance"

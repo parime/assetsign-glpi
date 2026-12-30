@@ -651,6 +651,8 @@ class Assetsign extends Compat\Base\AssetsignBase
                && \Session::haveRight(self::$rightname, UPDATE),
            'loan_returned'        => !$this->isNewID($ID) && !empty($this->fields['loan_until']) && Loan::isReturned($this->fields),
            'today'                => date('Y-m-d'),
+           // Issue #373 : réservation d'origine du prêt et restitution proposée.
+           'reserved_loan'        => $this->isNewID($ID) ? null : ReservedLoan::getSheetData($this),
            // Issue #166 : objets du parc remis avec le materiel, et peripheriques connectes pas encore
            // ajoutes (proposes tant que la fiche est modifiable).
            'inventoried_items'    => $this->isNewID($ID) ? [] : $this->getInventoriedItems(),
@@ -2376,6 +2378,45 @@ class Assetsign extends Compat\Base\AssetsignBase
        $assetsign->attachConnectedItemsIfConfigured();
        $assetsign->launchWorkflow(null, true);
        return $assetsign;
+   }
+
+    /**
+     * Issue #373 : fiche de pret d'un materiel reserve dans GLPI, en brouillon, avec sa date de
+     * retour prevue. Appelee par ReservedLoan::prepare(), qui controle les droits. Le materiel est
+     * affecte a l'emprunteur (sinon Loan le verrait comme rendu), sans que cette affectation cree
+     * une seconde fiche.
+     *
+     * @throws \RuntimeException si l'affectation ou la fiche echoue
+     */
+   public static function createForReservation(CommonDBTM $item, int $users_id, string $loanUntil): self {
+       $assign = $item->isField('users_id') && (int) $item->fields['users_id'] !== $users_id;
+      if ($assign && !$item->update(['id' => $item->getID(), 'users_id' => $users_id, '_assetsign_handed_item' => true])) {
+          throw new \RuntimeException(__('Le matériel n\'a pas pu être affecté à cette personne dans GLPI : aucune fiche n\'a été créée.', 'assetsign'));
+      }
+       self::cancelPendingAssetsignsFor($item);
+
+       $template = Template::getDefaultFor(self::TYPE_HANDOVER, (int) $item->fields['entities_id']);
+       $sheet = new self();
+       $id = $sheet->add([
+           'entities_id'                   => $item->fields['entities_id'],
+           'itemtype'                      => $item->getType(),
+           'items_id'                      => $item->getID(),
+           'users_id'                      => $users_id,
+           'users_id_tech'                 => self::resolveTechnicianId($item),
+           'plugin_assetsign_templates_id' => $template ? $template->getID() : 0,
+           'type'                          => self::TYPE_HANDOVER,
+           'status'                        => self::STATUS_DRAFT,
+           'loan_until'                    => $loanUntil,
+       ] + ($assign ? ['_previous_assignment' => HandoverParties::beforeChange($item)] : []));
+      if (!$id) {
+         if ($assign) {
+             $item->update(['id' => $item->getID(), 'users_id' => 0, '_assetsign_handed_item' => true]);
+         }
+          throw new \RuntimeException(__('Échec de la création de la fiche.', 'assetsign'));
+      }
+       $sheet->getFromDB($id);
+       $sheet->attachConnectedItems(true, false);
+       return $sheet;
    }
 
     /**

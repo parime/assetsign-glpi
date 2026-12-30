@@ -4990,8 +4990,8 @@ msgstr ""
 
 msgid ""
 "Les champs renseignés des blocs cochés s'ajoutent au tableau du matériel sur "
-"la fiche. Dans le texte du gabarit, un champ s'insère avec "
-"{champ:nom_du_champ} (nom système du champ dans Fields)."
+"la fiche. Dans le texte du gabarit, un champ s'insère avec {champ:"
+"nom_du_champ} (nom système du champ dans Fields)."
 msgstr ""
 "I campi compilati dei blocchi selezionati si aggiungono alla tabella "
 "dell'attrezzatura sulla scheda. Nel testo del modello, un campo si inserisce "
@@ -6860,8 +6860,8 @@ msgstr ""
 #, php-format
 msgid ""
 "GLPI refuse les adresses internes pour ce plugin : ajoutez %s à la constante "
-"GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/"
-"local_define.php)."
+"GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/local_define."
+"php)."
 msgstr ""
 "GLPI rifiuta gli indirizzi interni per questo plugin: aggiungere %s alla "
 "costante GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/"
@@ -12423,36 +12423,6 @@ msgstr ""
 "Restituzione n. %1$s firmata: licenza «%2$s» liberata (restituzione "
 "confermata da %3$s)"
 
-#~ msgid "Configuration assetsign & signature"
-#~ msgstr "Configurazione consegna e firma"
-
-#~ msgid "+ Nouveau gabarit"
-#~ msgstr "+ Nuovo modello"
-
-#~ msgid "Gérer les gabarits de ce type"
-#~ msgstr "Gestisci i modelli di questo tipo"
-
-#~ msgid "Accessoires d'attribution"
-#~ msgstr "Accessori di attribuzione"
-
-#~ msgid ""
-#~ "Ce matériel n'a pas d'utilisateur assigné : créez manuellement une fiche "
-#~ "de %s depuis l'onglet \"Assetsigns\" ci-dessous (bénéficiaire interne ou "
-#~ "externe)."
-#~ msgstr ""
-#~ "Questo dispositivo non ha un utente assegnato: creare manualmente una "
-#~ "scheda di %s dalla scheda \"Consegne\" qui sotto (beneficiario interno o "
-#~ "esterno)."
-
-#~ msgid "Fiches de maintenance"
-#~ msgstr "Schede di manutenzione"
-
-#~ msgid "Gabarits d'attribution"
-#~ msgstr "Modelli di attribuzione"
-
-#~ msgid "Points de contrôle de maintenance"
-#~ msgstr "Punti di controllo di manutenzione"
-
 msgid "Transporteur"
 msgstr "Corriere"
 
@@ -12492,8 +12462,14 @@ msgstr "Ricevuto il"
 msgid "Contrôlé le"
 msgstr "Controllato il"
 
-msgid "Choisissez comment le matériel revient. Par colis, la personne reçoit les consignes et l'adresse, indique le numéro de suivi, et la fiche se termine avec la signature du technicien après le contrôle."
-msgstr "Scelga come rientra l'attrezzatura. Con un pacco, la persona riceve le istruzioni e l'indirizzo, indica il numero di tracciamento e la scheda si conclude con la firma del tecnico dopo il controllo."
+msgid ""
+"Choisissez comment le matériel revient. Par colis, la personne reçoit les "
+"consignes et l'adresse, indique le numéro de suivi, et la fiche se termine "
+"avec la signature du technicien après le contrôle."
+msgstr ""
+"Scelga come rientra l'attrezzatura. Con un pacco, la persona riceve le "
+"istruzioni e l'indirizzo, indica il numero di tracciamento e la scheda si "
+"conclude con la firma del tecnico dopo il controllo."
 
 msgid "Mode de retour"
 msgstr "Modalità di reso"
@@ -12511,7 +12487,8 @@ msgstr "Richiedere il reso"
 msgid "%d élément reste à contrôler sur sa fiche de restitution."
 msgid_plural "%d éléments restent à contrôler sur leur fiche de restitution."
 msgstr[0] "%d elemento resta da controllare sulla sua scheda di restituzione."
-msgstr[1] "%d elementi restano da controllare sulla loro scheda di restituzione."
+msgstr[1] ""
+"%d elementi restano da controllare sulla loro scheda di restituzione."
 
 msgid "Tous les éléments inventoriés sont contrôlés."
 msgstr "Tutti gli elementi inventariati sono controllati."
@@ -12528,14 +12505,24 @@ msgstr "Non seguire più questo reso"
 msgid "Retour à distance"
 msgstr "Reso a distanza"
 
-msgid "Suivi du matériel depuis la demande de retour jusqu'à son contrôle : en main propre, par colis ou déposé sur site. Le plugin n'appelle aucun transporteur : il affiche seulement un lien vers sa page de suivi."
-msgstr "Monitoraggio dell'attrezzatura dalla richiesta di reso al controllo: a mano, con un pacco o depositata in sede. Il plugin non chiama alcun corriere: mostra solo un link alla sua pagina di tracciamento."
+msgid ""
+"Suivi du matériel depuis la demande de retour jusqu'à son contrôle : en main "
+"propre, par colis ou déposé sur site. Le plugin n'appelle aucun "
+"transporteur : il affiche seulement un lien vers sa page de suivi."
+msgstr ""
+"Monitoraggio dell'attrezzatura dalla richiesta di reso al controllo: a mano, "
+"con un pacco o depositata in sede. Il plugin non chiama alcun corriere: "
+"mostra solo un link alla sua pagina di tracciamento."
 
 msgid "Suivre le retour du matériel"
 msgstr "Seguire il reso dell'attrezzatura"
 
-msgid "Ajoute le bloc « Retour du matériel » sur les fiches de restitution et les dossiers de départ, et la page « Retours en attente »."
-msgstr "Aggiunge il blocco «Reso dell'attrezzatura» alle schede di restituzione e alle pratiche di uscita, e la pagina «Resi in attesa»."
+msgid ""
+"Ajoute le bloc « Retour du matériel » sur les fiches de restitution et les "
+"dossiers de départ, et la page « Retours en attente »."
+msgstr ""
+"Aggiunge il blocco «Reso dell'attrezzatura» alle schede di restituzione e "
+"alle pratiche di uscita, e la pagina «Resi in attesa»."
 
 msgid "Adresse de retour"
 msgstr "Indirizzo di restituzione"
@@ -12546,8 +12533,12 @@ msgstr "Istruzioni di imballaggio"
 msgid "Modèle d'adresse de suivi"
 msgstr "Modello di indirizzo di tracciamento"
 
-msgid "Adresse https:// de la page de suivi de votre transporteur ; le numéro du colis remplace {tracking}. Vide : le numéro est affiché sans lien."
-msgstr "Indirizzo https:// della pagina di tracciamento del suo corriere; il numero del pacco sostituisce {tracking}. Vuoto: il numero è mostrato senza link."
+msgid ""
+"Adresse https:// de la page de suivi de votre transporteur ; le numéro du "
+"colis remplace {tracking}. Vide : le numéro est affiché sans lien."
+msgstr ""
+"Indirizzo https:// della pagina di tracciamento del suo corriere; il numero "
+"del pacco sostituisce {tracking}. Vuoto: il numero è mostrato senza link."
 
 msgid "Délai pour renvoyer le matériel (jours)"
 msgstr "Termine per rispedire l'attrezzatura (giorni)"
@@ -12558,20 +12549,34 @@ msgstr "Data prevista proposta alla richiesta, modificabile su ogni reso."
 msgid "Relances (jours après la date attendue)"
 msgstr "Promemoria (giorni dopo la data prevista)"
 
-msgid "Nombres séparés par des virgules, par exemple 2,7. Colis seulement, tant qu'aucun numéro de suivi n'est indiqué. Vide : aucune relance."
-msgstr "Numeri separati da virgole, per esempio 2,7. Solo pacchi, finché non è indicato un numero di tracciamento. Vuoto: nessun promemoria."
+msgid ""
+"Nombres séparés par des virgules, par exemple 2,7. Colis seulement, tant "
+"qu'aucun numéro de suivi n'est indiqué. Vide : aucune relance."
+msgstr ""
+"Numeri separati da virgole, per esempio 2,7. Solo pacchi, finché non è "
+"indicato un numero di tracciamento. Vuoto: nessun promemoria."
 
 msgid "Alerte au responsable du parc (jours)"
 msgstr "Avviso al responsabile del parco (giorni)"
 
-msgid "Colis pas encore reçu : jours après la date attendue, ou après l'envoi s'il est parti. 0 : aucune alerte."
-msgstr "Pacco non ancora ricevuto: giorni dopo la data prevista, o dopo la spedizione se è partito. 0: nessun avviso."
+msgid ""
+"Colis pas encore reçu : jours après la date attendue, ou après l'envoi s'il "
+"est parti. 0 : aucune alerte."
+msgstr ""
+"Pacco non ancora ricevuto: giorni dopo la data prevista, o dopo la "
+"spedizione se è partito. 0: nessun avviso."
 
 msgid "Responsable du parc"
 msgstr "Responsabile del parco"
 
-msgid "Prévenu, avec le technicien de la fiche, quand un colis n'arrive pas. Les messages se modifient dans Configuration > Notifications ; ils partent avec l'action automatique « assetsignReminders »."
-msgstr "Avvisato, con il tecnico della scheda, quando un pacco non arriva. I messaggi si modificano in Configurazione > Notifiche; partono con l'azione automatica «assetsignReminders»."
+msgid ""
+"Prévenu, avec le technicien de la fiche, quand un colis n'arrive pas. Les "
+"messages se modifient dans Configuration > Notifications ; ils partent avec "
+"l'action automatique « assetsignReminders »."
+msgstr ""
+"Avvisato, con il tecnico della scheda, quando un pacco non arriva. I "
+"messaggi si modificano in Configurazione > Notifiche; partono con l'azione "
+"automatica «assetsignReminders»."
 
 msgid "Colis envoyé le"
 msgstr "Pacco spedito il"
@@ -12582,8 +12587,10 @@ msgstr "Resi in attesa"
 msgid "Aucun retour en attente"
 msgstr "Nessun reso in attesa"
 
-msgid "Un retour se demande depuis une fiche de restitution ou un dossier de départ."
-msgstr "Un reso si richiede da una scheda di restituzione o da una pratica di uscita."
+msgid ""
+"Un retour se demande depuis une fiche de restitution ou un dossier de départ."
+msgstr ""
+"Un reso si richiede da una scheda di restituzione o da una pratica di uscita."
 
 #, php-format
 msgid "Depuis %d jour"
@@ -12606,17 +12613,37 @@ msgstr "Controllo del reso terminato"
 msgid "Le retour n'est plus suivi."
 msgstr "Il reso non è più seguito."
 
-msgid "Modèle d'adresse de suivi refusé : il doit commencer par https:// et contenir {tracking} après le nom du site. Le réglage précédent est conservé."
-msgstr "Modello di indirizzo di tracciamento rifiutato: deve iniziare con https:// e contenere {tracking} dopo il nome del sito. L'impostazione precedente è mantenuta."
+msgid ""
+"Modèle d'adresse de suivi refusé : il doit commencer par https:// et "
+"contenir {tracking} après le nom du site. Le réglage précédent est conservé."
+msgstr ""
+"Modello di indirizzo di tracciamento rifiutato: deve iniziare con https:// e "
+"contenere {tracking} dopo il nome del sito. L'impostazione precedente è "
+"mantenuta."
 
-msgid "Responsable du parc refusé : choisissez une personne active qui a accès à cette entité. Le réglage précédent est conservé."
-msgstr "Responsabile del parco rifiutato: scelga una persona attiva che abbia accesso a questa entità. L'impostazione precedente è mantenuta."
+msgid ""
+"Responsable du parc refusé : choisissez une personne active qui a accès à "
+"cette entité. Le réglage précédent est conservé."
+msgstr ""
+"Responsabile del parco rifiutato: scelga una persona attiva che abbia "
+"accesso a questa entità. L'impostazione precedente è mantenuta."
 
-msgid "Le matériel dont le retour est demandé et pas encore contrôlé, du plus ancien au plus récent : en main propre, par colis ou déposé sur site."
-msgstr "L'attrezzatura di cui è stato richiesto il reso e non ancora controllata, dalla più vecchia alla più recente: a mano, con un pacco o depositata in sede."
+msgid ""
+"Le matériel dont le retour est demandé et pas encore contrôlé, du plus "
+"ancien au plus récent : en main propre, par colis ou déposé sur site."
+msgstr ""
+"L'attrezzatura di cui è stato richiesto il reso e non ancora controllata, "
+"dalla più vecchia alla più recente: a mano, con un pacco o depositata in "
+"sede."
 
-msgid "Ouvrez un retour pour enregistrer sa réception, contrôler chaque élément et terminer le contrôle. Un retour se demande depuis une fiche de restitution ou un dossier de départ."
-msgstr "Apra un reso per registrarne la ricezione, controllare ogni elemento e terminare il controllo. Un reso si richiede da una scheda di restituzione o da una pratica di uscita."
+msgid ""
+"Ouvrez un retour pour enregistrer sa réception, contrôler chaque élément et "
+"terminer le contrôle. Un retour se demande depuis une fiche de restitution "
+"ou un dossier de départ."
+msgstr ""
+"Apra un reso per registrarne la ricezione, controllare ogni elemento e "
+"terminare il controllo. Un reso si richiede da una scheda di restituzione o "
+"da una pratica di uscita."
 
 msgid "Retour par colis : matériel à envoyer"
 msgstr "Reso con pacco: attrezzatura da spedire"
@@ -12674,8 +12701,12 @@ msgstr "Scelga una modalità di reso."
 msgid "La date attendue n'est pas valable."
 msgstr "La data prevista non è valida."
 
-msgid "Le mode de retour ne peut plus être modifié : le matériel est déjà expédié ou reçu."
-msgstr "La modalità di reso non può più essere modificata: l'attrezzatura è già stata spedita o ricevuta."
+msgid ""
+"Le mode de retour ne peut plus être modifié : le matériel est déjà expédié "
+"ou reçu."
+msgstr ""
+"La modalità di reso non può più essere modificata: l'attrezzatura è già "
+"stata spedita o ricevuta."
 
 msgid "Le retour n'a pas pu être enregistré."
 msgstr "Non è stato possibile salvare il reso."
@@ -12693,7 +12724,8 @@ msgstr "La spedizione di questo reso non può più essere modificata."
 msgid "Indiquez le numéro de suivi du colis."
 msgstr "Indichi il numero di tracciamento del pacco."
 
-msgid "La date d'envoi n'est pas valable : elle ne peut pas être dans le futur."
+msgid ""
+"La date d'envoi n'est pas valable : elle ne peut pas être dans le futur."
 msgstr "La data di spedizione non è valida: non può essere futura."
 
 #, php-format
@@ -12712,8 +12744,11 @@ msgid_plural "Il reste %d éléments à contrôler sur les fiches de restitution
 msgstr[0] "Resta %d elemento da controllare sulla scheda di restituzione."
 msgstr[1] "Restano %d elementi da controllare sulle schede di restituzione."
 
-msgid "Le suivi ne peut plus être retiré : le matériel est déjà expédié ou reçu."
-msgstr "Il monitoraggio non può più essere rimosso: l'attrezzatura è già stata spedita o ricevuta."
+msgid ""
+"Le suivi ne peut plus être retiré : le matériel est déjà expédié ou reçu."
+msgstr ""
+"Il monitoraggio non può più essere rimosso: l'attrezzatura è già stata "
+"spedita o ricevuta."
 
 msgid "Suivi du retour retiré"
 msgstr "Monitoraggio del reso rimosso"
@@ -12721,5 +12756,329 @@ msgstr "Monitoraggio del reso rimosso"
 msgid "Cette restitution est annulée ou introuvable."
 msgstr "Questa restituzione è annullata o introvabile."
 
-msgid "Enregistrez d'abord la réception du colis et terminez le contrôle du retour."
+msgid ""
+"Enregistrez d'abord la réception du colis et terminez le contrôle du retour."
 msgstr "Registri prima la ricezione del pacco e termini il controllo del reso."
+
+#: templates/loan_list.html.twig templates/loan_panel.html.twig
+#: front/loan.php:29
+msgid "Prêts de matériel"
+msgstr "Prestiti di attrezzature"
+
+#: templates/loan_list.html.twig
+msgid "Retour aux attributions"
+msgstr "Torna alle attribuzioni"
+
+#: templates/loan_list.html.twig
+msgid ""
+"Les réservations se font dans Outils > Réservations. Ici, préparez la fiche "
+"signée au retrait, suivez les prêts et faites la restitution au retour. Rien "
+"n'est créé ni clôturé automatiquement."
+msgstr ""
+"Le prenotazioni si fanno in Strumenti > Prenotazioni. Qui si prepara la "
+"scheda firmata al ritiro, si seguono i prestiti e si effettua la "
+"restituzione al rientro. Nulla viene creato o chiuso automaticamente."
+
+#: templates/loan_list.html.twig
+msgid ""
+"Les fiches de prêt depuis une réservation ne sont pas activées pour vos "
+"entités (configuration du plugin, onglet Attribution). Les prêts déjà en "
+"cours restent affichés."
+msgstr ""
+"Le schede di prestito da una prenotazione non sono attive per le sue entità "
+"(configurazione del plugin, scheda Attribuzione). I prestiti già in corso "
+"restano visibili."
+
+#: templates/loan_list.html.twig
+msgid "Retraits à préparer"
+msgstr "Ritiri da preparare"
+
+#: templates/loan_list.html.twig
+#, php-format
+msgid "Aucune réservation à remettre dans les %d prochains jours."
+msgstr "Nessuna prenotazione da consegnare nei prossimi %d giorni."
+
+#: templates/loan_list.html.twig
+msgid "Retrait prévu"
+msgstr "Ritiro previsto"
+
+#: templates/loan_list.html.twig
+msgid "Fin de la réservation"
+msgstr "Fine della prenotazione"
+
+#: templates/loan_list.html.twig templates/loan_reservation.html.twig
+msgid "Préparer la fiche de prêt"
+msgstr "Prepara la scheda di prestito"
+
+#: templates/loan_list.html.twig
+msgid "Aucun prêt en cours."
+msgstr "Nessun prestito in corso."
+
+#: templates/loan_list.html.twig
+#, php-format
+msgid "Seuls les %d prêts dont le retour est le plus proche sont affichés."
+msgstr "Sono mostrati solo i %d prestiti con la restituzione più vicina."
+
+#: templates/_loan_differences.html.twig
+msgid ""
+"La réservation a été supprimée dans GLPI. Le prêt continue avec la date de "
+"cette fiche."
+msgstr ""
+"La prenotazione è stata eliminata in GLPI. Il prestito continua con la data "
+"di questa scheda."
+
+#: templates/_loan_differences.html.twig
+#, php-format
+msgid ""
+"La réservation se termine maintenant le %s. La fiche garde sa date tant que "
+"vous ne la changez pas."
+msgstr ""
+"La prenotazione termina ora il %s. La scheda mantiene la sua data finché non "
+"la modifica."
+
+#: templates/_loan_differences.html.twig
+msgid ""
+"Le bénéficiaire ou le matériel de la réservation a changé depuis. Fiche non "
+"signée : annulez-la, puis préparez-en une nouvelle. Fiche signée : faites la "
+"restitution."
+msgstr ""
+"Il beneficiario o l'attrezzatura della prenotazione è cambiato nel "
+"frattempo. Scheda non firmata: annullarla e prepararne una nuova. Scheda "
+"firmata: effettuare la restituzione."
+
+#: templates/_loan_differences.html.twig
+#, php-format
+msgid "Reprendre la date de la réservation (%s)"
+msgstr "Usa la data della prenotazione (%s)"
+
+#: templates/_loan_origin.html.twig
+#, php-format
+msgid "Réservation n° %1$d : du %2$s au %3$s"
+msgstr "Prenotazione n. %1$d: dal %2$s al %3$s"
+
+#: templates/_loan_origin.html.twig
+msgid "Ouvrir la réservation"
+msgstr "Apri la prenotazione"
+
+#: templates/_loan_origin.html.twig
+#, php-format
+msgid "Fiche préparée depuis la réservation n° %d."
+msgstr "Scheda preparata dalla prenotazione n. %d."
+
+#: templates/_loan_origin.html.twig
+msgid "Le retour est prévu : pensez à faire signer la restitution."
+msgstr "La restituzione è prevista: ricordi di farla firmare."
+
+#: templates/config_form.html.twig
+msgid "Prêts de matériel réservé"
+msgstr "Prestiti di attrezzature prenotate"
+
+#: templates/config_form.html.twig
+msgid "Faire signer une fiche de prêt au retrait d'un matériel réservé"
+msgstr ""
+"Far firmare una scheda di prestito al ritiro di un'attrezzatura prenotata"
+
+#: templates/config_form.html.twig
+msgid ""
+"Les réservations restent celles de GLPI (Outils > Réservations). Au retrait, "
+"le technicien prépare depuis la réservation, ou depuis Parc > AssetSign > "
+"Attributions, une fiche déjà remplie : bénéficiaire, matériel et date de "
+"retour prévue. Le matériel est alors affecté à la personne."
+msgstr ""
+"Le prenotazioni restano quelle di GLPI (Strumenti > Prenotazioni). Al "
+"ritiro, il tecnico prepara dalla prenotazione, o da Asset > AssetSign > "
+"Attribuzioni, una scheda già compilata: beneficiario, attrezzatura e data di "
+"restituzione prevista. L'attrezzatura viene quindi assegnata alla persona."
+
+#: templates/config_form.html.twig
+msgid "Proposer la restitution (jours avant le retour prévu, 0 = le jour même)"
+msgstr ""
+"Proporre la restituzione (giorni prima della restituzione prevista, 0 = il "
+"giorno stesso)"
+
+#: templates/config_form.html.twig
+msgid ""
+"Un bouton apparaît sur la fiche et dans la liste des prêts ; rien n'est créé "
+"ni clôturé sans votre clic. Pour une restitution signée, cochez aussi "
+"« Signature lors de la restitution » (onglet Restitution). Le rappel par e-"
+"mail et le ticket de retard se règlent dans l'onglet Général."
+msgstr ""
+"Un pulsante appare sulla scheda e nell'elenco dei prestiti; nulla viene "
+"creato o chiuso senza il suo clic. Per una restituzione firmata, selezionare "
+"anche «Firma alla restituzione» (scheda Restituzione). Il promemoria via e-"
+"mail e il ticket di ritardo si impostano nella scheda Generale."
+
+#: templates/loan_reservation.html.twig templates/loan_form.html.twig
+#: src/ReservedLoan.php:178
+msgid "Cette réservation a déjà une fiche de prêt."
+msgstr "Questa prenotazione ha già una scheda di prestito."
+
+#: templates/loan_reservation.html.twig
+msgid "Au retrait du matériel, faites signer une fiche de prêt déjà remplie."
+msgstr ""
+"Al ritiro dell'attrezzatura, faccia firmare una scheda di prestito già "
+"compilata."
+
+#: templates/loan_panel.html.twig
+#, php-format
+msgid "%d retrait à préparer"
+msgid_plural "%d retraits à préparer"
+msgstr[0] "%d ritiro da preparare"
+msgstr[1] "%d ritiri da preparare"
+
+#: templates/loan_panel.html.twig
+#, php-format
+msgid "%d prêt en cours"
+msgid_plural "%d prêts en cours"
+msgstr[0] "%d prestito in corso"
+msgstr[1] "%d prestiti in corso"
+
+#: templates/loan_panel.html.twig
+#, php-format
+msgid "%d restitution à faire"
+msgid_plural "%d restitutions à faire"
+msgstr[0] "%d restituzione da fare"
+msgstr[1] "%d restituzioni da fare"
+
+#: templates/loan_panel.html.twig templates/loan_form.html.twig
+msgid "Voir les prêts"
+msgstr "Vedi i prestiti"
+
+#: templates/_loan_return.html.twig
+#, php-format
+msgid "Restitution signée impossible : %s"
+msgstr "Restituzione firmata impossibile: %s"
+
+#: templates/_loan_return.html.twig
+msgid ""
+"Le matériel sera retiré à cette personne dans GLPI et une fiche de "
+"restitution sera préparée pour sa signature. Continuer ?"
+msgstr ""
+"L'attrezzatura sarà ritirata a questa persona in GLPI e sarà preparata una "
+"scheda di restituzione da firmare. Continuare?"
+
+#: templates/_loan_return.html.twig
+msgid "Préparer la restitution"
+msgstr "Prepara la restituzione"
+
+#: templates/loan_form.html.twig front/loan.form.php:71
+msgid "Fiche de prêt"
+msgstr "Scheda di prestito"
+
+#: templates/loan_form.html.twig
+msgid "Réservation"
+msgstr "Prenotazione"
+
+#: templates/loan_form.html.twig
+#, php-format
+msgid "Du %1$s au %2$s"
+msgstr "Dal %1$s al %2$s"
+
+#: templates/loan_form.html.twig
+msgid ""
+"La réservation n'a pas encore commencé : préparez la fiche au moment du "
+"retrait."
+msgstr ""
+"La prenotazione non è ancora iniziata: preparare la scheda al momento del "
+"ritiro."
+
+#: templates/loan_form.html.twig
+msgid ""
+"Le matériel sera affecté à cette personne dans GLPI dès la préparation de la "
+"fiche."
+msgstr ""
+"L'attrezzatura sarà assegnata a questa persona in GLPI appena preparata la "
+"scheda."
+
+#: templates/loan_form.html.twig
+msgid "Compléter d'abord (brouillon)"
+msgstr "Completare prima (bozza)"
+
+#: front/loan.form.php:58
+msgid "Fiche de prêt envoyée pour signature."
+msgstr "Scheda di prestito inviata per la firma."
+
+#: front/loan.form.php:60
+msgid ""
+"Fiche de prêt préparée en brouillon : complétez-la puis envoyez-la pour "
+"signature."
+msgstr ""
+"Scheda di prestito preparata come bozza: completarla e inviarla per la firma."
+
+#: src/Assetsign.php:2390
+msgid ""
+"Le matériel n'a pas pu être affecté à cette personne dans GLPI : aucune "
+"fiche n'a été créée."
+msgstr ""
+"Non è stato possibile assegnare l'attrezzatura a questa persona in GLPI: "
+"nessuna scheda creata."
+
+#: src/ReservedLoan.php:125
+msgid ""
+"Les fiches de prêt depuis une réservation sont désactivées pour cette entité."
+msgstr ""
+"Le schede di prestito da una prenotazione sono disattivate per questa entità."
+
+#: src/ReservedLoan.php:131
+msgid "Cette réservation est terminée."
+msgstr "Questa prenotazione è terminata."
+
+#: src/ReservedLoan.php:141
+#, php-format
+msgid ""
+"Ce matériel est encore affecté à %s dans GLPI : faites d'abord sa "
+"restitution."
+msgstr ""
+"Questa attrezzatura è ancora assegnata a %s in GLPI: effettuare prima la "
+"restituzione."
+
+#: src/ReservedLoan.php:148
+#, php-format
+msgid ""
+"Ce matériel est déjà en prêt (fiche n° %s) : prolongez ce prêt ou faites la "
+"restitution."
+msgstr ""
+"Questa attrezzatura è già in prestito (scheda n. %s): prolungare il prestito "
+"o effettuare la restituzione."
+
+#: src/ReservedLoan.php:169
+msgid "La fiche de cette réservation est déjà en cours de préparation."
+msgstr "La scheda di questa prenotazione è già in preparazione."
+
+#: src/ReservedLoan.php:175
+msgid "Réservation introuvable."
+msgstr "Prenotazione non trovata."
+
+#: src/ReservedLoan.php:261
+msgid "La date de la réservation ne peut pas être reprise sur cette fiche."
+msgstr "La data della prenotazione non può essere usata su questa scheda."
+
+#~ msgid "Configuration assetsign & signature"
+#~ msgstr "Configurazione consegna e firma"
+
+#~ msgid "+ Nouveau gabarit"
+#~ msgstr "+ Nuovo modello"
+
+#~ msgid "Gérer les gabarits de ce type"
+#~ msgstr "Gestisci i modelli di questo tipo"
+
+#~ msgid "Accessoires d'attribution"
+#~ msgstr "Accessori di attribuzione"
+
+#~ msgid ""
+#~ "Ce matériel n'a pas d'utilisateur assigné : créez manuellement une fiche "
+#~ "de %s depuis l'onglet \"Assetsigns\" ci-dessous (bénéficiaire interne ou "
+#~ "externe)."
+#~ msgstr ""
+#~ "Questo dispositivo non ha un utente assegnato: creare manualmente una "
+#~ "scheda di %s dalla scheda \"Consegne\" qui sotto (beneficiario interno o "
+#~ "esterno)."
+
+#~ msgid "Fiches de maintenance"
+#~ msgstr "Schede di manutenzione"
+
+#~ msgid "Gabarits d'attribution"
+#~ msgstr "Modelli di attribuzione"
+
+#~ msgid "Points de contrôle de maintenance"
+#~ msgstr "Punti di controllo di manutenzione"

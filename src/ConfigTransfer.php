@@ -218,6 +218,9 @@ final class ConfigTransfer
       'departure_ticket'                     => ['bool'],
       'loan_reminder_days'                   => ['int', 0, 60],
       'loan_overdue_ticket'                  => ['bool'],
+      // Issue #373.
+      'enable_reserved_loans'                => ['bool'],
+      'reserved_loan_return_days'            => ['int', 0, 60],
       'arrival_on_creation'                  => ['bool'],
       'arrival_on_reactivation'              => ['bool'],
       'arrival_on_begin_date'                => ['bool'],

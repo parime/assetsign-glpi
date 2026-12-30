@@ -1,0 +1,35 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #373 : sur la fiche de prêt, réservation d'origine et restitution proposée. #}
+<div class="alert alert-info d-flex flex-wrap align-items-center gap-2" id="assetsign-loan-origin">
+  <i class="ti ti-calendar-check fs-2" aria-hidden="true"></i>
+  <div class="flex-fill">
+    {% if loan.origin %}
+      {% if loan.origin.state == 'found' %}
+        <div>{{ __('Réservation n° %1$d : du %2$s au %3$s', 'assetsign')|format(loan.origin.id, loan.origin.begin|formatted_datetime, loan.origin.end|formatted_datetime) }}
+          {% if loan.origin.url %}<a class="text-decoration-underline ms-1" href="{{ loan.origin.url }}">{{ __('Ouvrir la réservation', 'assetsign') }}</a>{% endif %}</div>
+      {% else %}
+        <div>{{ __('Fiche préparée depuis la réservation n° %d.', 'assetsign')|format(loan.origin.id) }}</div>
+      {% endif %}
+      {% include '@assetsign/_loan_differences.html.twig' with {origin: loan.origin, sheets_id: loan.sheets_id, form_url: loan.form_url} %}
+    {% endif %}
+    {% if loan.proposal %}
+      <div class="fw-bold">{{ __('Le retour est prévu : pensez à faire signer la restitution.', 'assetsign') }}</div>
+    {% endif %}
+  </div>
+  {% if loan.proposal %}
+    {% include '@assetsign/_loan_return.html.twig' with {proposal: loan.proposal} %}
+  {% endif %}
+</div>

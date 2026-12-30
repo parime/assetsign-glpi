@@ -1,0 +1,114 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #373 : retraits à préparer, prêts en cours et en retard, restitutions proposées. #}
+<div class="container-xl my-3" id="assetsign-loans">
+  <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+    <h2 class="mb-0 me-auto"><i class="ti ti-calendar-check me-2" aria-hidden="true"></i>{{ __('Prêts de matériel', 'assetsign') }}</h2>
+    <a href="{{ list_url }}" class="btn btn-outline-secondary"><i class="ti ti-arrow-left me-1" aria-hidden="true"></i>{{ __('Retour aux attributions', 'assetsign') }}</a>
+  </div>
+  <p class="text-secondary">{{ __('Les réservations se font dans Outils > Réservations. Ici, préparez la fiche signée au retrait, suivez les prêts et faites la restitution au retour. Rien n\'est créé ni clôturé automatiquement.', 'assetsign') }}</p>
+  {% if not available %}
+    <div class="alert alert-info" role="status">{{ __('Les fiches de prêt depuis une réservation ne sont pas activées pour vos entités (configuration du plugin, onglet Attribution). Les prêts déjà en cours restent affichés.', 'assetsign') }}</div>
+  {% else %}
+    <div class="card mb-3" id="assetsign-loan-pickups">
+      <div class="card-header"><h3 class="card-title">{{ __('Retraits à préparer', 'assetsign') }}</h3></div>
+      {% if pickups is empty %}
+        <div class="card-body text-secondary">{{ __('Aucune réservation à remettre dans les %d prochains jours.', 'assetsign')|format(days) }}</div>
+      {% else %}
+        <div class="table-responsive">
+          <table class="table table-vcenter card-table">
+            <thead>
+              <tr>
+                <th>{{ __('Matériel', 'assetsign') }}</th>
+                <th>{{ __('Emprunteur', 'assetsign') }}</th>
+                <th>{{ __('Retrait prévu', 'assetsign') }}</th>
+                <th>{{ __('Fin de la réservation', 'assetsign') }}</th>
+                <th><span class="visually-hidden">{{ __('Actions') }}</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for p in pickups %}
+                <tr data-loan-reservation="{{ p.reservations_id }}">
+                  <td>{{ p.item }} <span class="text-secondary small">{{ p.type }}</span></td>
+                  <td>{{ p.borrower }}</td>
+                  <td>{{ p.begin|formatted_datetime }}</td>
+                  <td>{{ p.end|formatted_datetime }}</td>
+                  <td class="text-end">
+                    {% if p.reason %}
+                      <span class="small text-secondary"><i class="ti ti-lock me-1" aria-hidden="true"></i>{{ p.reason }}</span>
+                    {% elseif can_prepare %}
+                      <a href="{{ p.url }}" class="btn btn-sm btn-primary"><i class="ti ti-file-plus me-1" aria-hidden="true"></i>{{ __('Préparer la fiche de prêt', 'assetsign') }}</a>
+                    {% endif %}
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% endif %}
+    </div>
+  {% endif %}
+
+  <div class="card" id="assetsign-loan-active">
+    <div class="card-header"><h3 class="card-title">{{ __('Prêts en cours', 'assetsign') }}</h3></div>
+    {% if loans is empty %}
+      <div class="card-body text-secondary">{{ __('Aucun prêt en cours.', 'assetsign') }}</div>
+    {% else %}
+      <div class="table-responsive">
+        <table class="table table-vcenter card-table">
+          <thead>
+            <tr>
+              <th>{{ __('Matériel', 'assetsign') }}</th>
+              <th>{{ __('Emprunteur', 'assetsign') }}</th>
+              <th class="w-25">{{ __('Retour prévu', 'assetsign') }}</th>
+              <th>{{ __('Signature', 'assetsign') }}</th>
+              <th><span class="visually-hidden">{{ __('Actions') }}</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for l in loans %}
+              <tr data-loan-sheet="{{ l.id }}">
+                <td>{{ l.item|default('-') }} <span class="text-secondary small">{{ l.type }}</span></td>
+                <td>{{ l.borrower|default('-') }}</td>
+                <td>
+                  {{ l.until|formatted_date }}
+                  {% if l.overdue %}
+                    <span class="badge bg-danger-subtle text-danger-emphasis"><i class="ti ti-alert-triangle" aria-hidden="true"></i> {{ __('En retard', 'assetsign') }}</span>
+                  {% endif %}
+                  {% if l.origin %}
+                    {% include '@assetsign/_loan_differences.html.twig' with {origin: l.origin, sheets_id: l.id} %}
+                  {% endif %}
+                </td>
+                <td><span class="badge {{ l.badge }}">{{ l.status }}</span></td>
+                <td class="text-end">
+                  {% if l.tickets_id > 0 %}
+                    <a class="btn btn-sm btn-outline-secondary" href="{{ 'Ticket'|itemtype_form_path(l.tickets_id) }}"><i class="ti ti-ticket me-1" aria-hidden="true"></i>{{ __('Ticket n° %d', 'assetsign')|format(l.tickets_id) }}</a>
+                  {% endif %}
+                  <a class="btn btn-sm btn-outline-secondary" href="{{ l.url }}"><i class="ti ti-file-text me-1" aria-hidden="true"></i>{{ __('Ouvrir la fiche', 'assetsign') }}</a>
+                  {% if l.proposal %}
+                    {% include '@assetsign/_loan_return.html.twig' with {proposal: l.proposal} %}
+                  {% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% if loans|length >= limit %}
+        <div class="card-footer text-secondary small">{{ __('Seuls les %d prêts dont le retour est le plus proche sont affichés.', 'assetsign')|format(limit) }}</div>
+      {% endif %}
+    {% endif %}
+  </div>
+</div>

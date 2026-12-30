@@ -19,6 +19,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   réception, et la fiche se termine avec la signature du technicien qui a reçu le matériel. La page
   « Retours en attente » (Parc > AssetSign > Attributions) les classe du plus ancien au plus récent.
   Aucun transporteur n'est appelé : le lien de suivi vient d'un modèle d'adresse https.
+- **Fiche de prêt signée au retrait d'un matériel réservé** (#373). Une case par entité, désactivée par
+  défaut (Configuration > AssetSign > Attribution). Depuis la réservation de GLPI, ou depuis Parc >
+  AssetSign > Attributions > « Voir les prêts », le technicien prépare une fiche déjà remplie
+  (bénéficiaire, matériel, date de retour prévue) et l'envoie à la signature. Une réservation donne une
+  seule fiche ; une fiche annulée ou expirée peut être refaite. La réservation n'est jamais modifiée :
+  si elle est prolongée, changée ou supprimée, l'écart est affiché et sa date se reprend d'un clic. La
+  page liste les retraits à préparer, les prêts en cours et en retard ; à l'échéance, ou quelques jours
+  avant (réglable), la restitution est proposée, jamais créée ni clôturée automatiquement. Le rappel et
+  le ticket de retard restent ceux des prêts temporaires.
 - **Licences logicielles et consommables sur les fiches de remise et de restitution** (#557). Deux cases
   par entité, désactivées par défaut (Configuration > AssetSign > Compléments). À l'envoi de la remise,
   la licence est affectée à la personne et les consommables sortent du stock avec les affectations de

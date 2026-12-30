@@ -113,6 +113,8 @@ if (($argv[1] ?? '') === 'xss') {
         'snapshot_name' => $canary, 'snapshot_email' => $canary, 'snapshot_entity_name' => $canary,
         'comment' => $canary,
     ]);
+    // Issue #373 : matériel réservé et matériel prêté.
+    $DB->update('glpi_computers', ['name' => $canary, 'serial' => $canary, 'otherserial' => $canary], ['id' => [$ids['loan_computer_A'], $ids['lent_computer_A']]]);
     // Issue #569 : personne de l'équipe du responsable (identité et matériel).
     $DB->update('glpi_users', ['realname' => $canary, 'firstname' => $canary, 'registration_number' => $canary], ['id' => $ids['equipier_A']]);
     $DB->update('glpi_computers', ['name' => $canary, 'serial' => $canary, 'otherserial' => $canary], ['users_id' => $ids['equipier_A']]);
@@ -246,6 +248,9 @@ if (($argv[1] ?? '') === 'snapshot') {
     $snapshot['attestations_B'] = countElementsInTable('glpi_plugin_assetsign_attestations', ['entities_id' => $b]);
     // Issue #587 : personne de B ignoree.
     $snapshot['attestations_B.status'] = array_column(iterator_to_array($DB->request(['SELECT' => ['status'], 'FROM' => 'glpi_plugin_assetsign_attestations', 'WHERE' => ['entities_id' => $b], 'ORDER' => 'id']), false), 'status');
+    // Issue #373 : fiches de prêt et affectations du matériel réservé de B.
+    $snapshot['loans_B'] = array_values(iterator_to_array($DB->request(['SELECT' => ['id', 'status', 'loan_until'], 'FROM' => 'glpi_plugin_assetsign_assetsigns', 'WHERE' => ['entities_id' => $b, 'NOT' => ['loan_until' => null]], 'ORDER' => 'id'])));
+    $snapshot['loan_computers_B'] = array_column(iterator_to_array($DB->request(['SELECT' => ['users_id'], 'FROM' => 'glpi_computers', 'WHERE' => ['name' => 'PC securite B reserve'], 'ORDER' => 'id']), false), 'users_id');
     $snapshot['config_B'] = hash('sha256', (string) json_encode(iterator_to_array($DB->request(['FROM' => 'glpi_plugin_assetsign_configs', 'WHERE' => ['entities_id' => $b]]))));
     // Issue #573 : campagnes de B intactes (ni supprimees, ni cloturees, ni changees de responsable) ;
     // celle de A reste ouverte : son responsable ne peut pas la cloturer avant l'echeance.
@@ -310,6 +315,8 @@ ProfileRight::updateProfileRights($profileId, [
     'user'                         => READ,
     // Issue #374 : fins de garantie du calendrier des echeances (gestion financiere du materiel).
     'infocom'                      => READ,
+    // Issue #373 : réservations de GLPI (fiche de prêt au retrait).
+    'reservation'                  => ALLSTANDARDRIGHT | ReservationItem::RESERVEANITEM,
     'config'                       => 0,
     'entity'                       => 0,
 ]);
@@ -344,12 +351,32 @@ $ids = ['a' => $a, 'b' => $b, 'technician' => $technician];
 foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
     // Etat de configuration connu a chaque execution (le test d'ecriture du super-admin sur
     // front/config.php le modifie) : l'etiquette QR doit etre disponible dans les deux entites.
-    \GlpiPlugin\Assetsign\Config::upsertForEntity($entity, ['enable_qr_label' => 1, 'enable_passport' => 1, 'enable_team_space' => 1]);
+    \GlpiPlugin\Assetsign\Config::upsertForEntity($entity, ['enable_qr_label' => 1, 'enable_passport' => 1, 'enable_team_space' => 1, 'enable_reserved_loans' => 1]);
     $leaving = $userId('securite-partant-' . strtolower($suffix), $entity);
     $ids['partant_' . $suffix] = $leaving;
 
     $computer = new Computer();
     $ids['computer_' . $suffix] = (int) $computer->add(['name' => 'PC securite ' . $suffix, 'entities_id' => $entity]);
+
+    // Issue #373 : matériel réservé à remettre, et prêt en retard dont la restitution est proposée.
+    $loanComputer = (int) $computer->add(['name' => 'PC securite ' . $suffix . ' reserve', 'entities_id' => $entity]);
+    $ids['loan_computer_' . $suffix] = $loanComputer;
+    $ids['reservation_' . $suffix] = (int) (new Reservation())->add([
+        'reservationitems_id' => (int) (new ReservationItem())->add(['itemtype' => 'Computer', 'items_id' => $loanComputer, 'entities_id' => $entity, 'is_active' => 1]),
+        'begin' => date('Y-m-d H:i:s', time() - 3600), 'end' => date('Y-m-d H:i:s', time() + 3 * 86400),
+        'users_id' => $leaving, 'comment' => '', '_disablenotif' => true,
+    ]);
+    $lentComputer = (int) $computer->add(['name' => 'PC securite ' . $suffix . ' prete', 'entities_id' => $entity]);
+    $ids['lent_computer_' . $suffix] = $lentComputer;
+    $DB->update('glpi_computers', ['users_id' => $leaving], ['id' => $lentComputer]);
+    $ids['loan_sheet_' . $suffix] = $insert('glpi_plugin_assetsign_assetsigns', [
+        'entities_id' => $entity, 'itemtype' => 'Computer', 'items_id' => $lentComputer, 'users_id' => $leaving,
+        'type' => Assetsign::TYPE_HANDOVER, 'status' => Assetsign::STATUS_SIGNED, 'loan_until' => date('Y-m-d', time() - 2 * 86400),
+        'loan_tickets_id' => 0,
+    ]);
+    $DB->insert('glpi_plugin_assetsign_reservedloans', [
+        'reservations_id' => 900000000 + $ids['loan_sheet_' . $suffix], 'plugin_assetsign_assetsigns_id' => $ids['loan_sheet_' . $suffix],
+    ]);
 
     $sheet = new Assetsign();
     $ids['assetsign_' . $suffix] = (int) $sheet->add([

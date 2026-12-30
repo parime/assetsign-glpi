@@ -594,6 +594,20 @@
             {% endfor %}
           {% endif %}
 
+          {# Issue #373 : prêts de matériel réservé dans GLPI, désactivés par défaut. #}
+          <h4 class="mt-4"><i class="ti ti-calendar-check me-1"></i>{{ __('Prêts de matériel réservé', 'assetsign') }}</h4>
+          <div class="mb-3 form-check">
+            <input type="hidden" name="enable_reserved_loans" value="0">
+            <input type="checkbox" name="enable_reserved_loans" value="1" class="form-check-input" id="enable_reserved_loans" {{ config.enable_reserved_loans|default(0) ? 'checked' : '' }}>
+            <label class="form-check-label" for="enable_reserved_loans">{{ __('Faire signer une fiche de prêt au retrait d\'un matériel réservé', 'assetsign') }}</label>
+            <div class="form-text">{{ __('Les réservations restent celles de GLPI (Outils > Réservations). Au retrait, le technicien prépare depuis la réservation, ou depuis Parc > AssetSign > Attributions, une fiche déjà remplie : bénéficiaire, matériel et date de retour prévue. Le matériel est alors affecté à la personne.', 'assetsign') }}</div>
+          </div>
+          <div class="mb-3" style="max-width: 32rem;">
+            <label class="form-label" for="reserved_loan_return_days">{{ __('Proposer la restitution (jours avant le retour prévu, 0 = le jour même)', 'assetsign') }}</label>
+            <input type="number" min="0" max="60" name="reserved_loan_return_days" id="reserved_loan_return_days" class="form-control" value="{{ config.reserved_loan_return_days|default(0) }}">
+            <div class="form-text">{{ __('Un bouton apparaît sur la fiche et dans la liste des prêts ; rien n\'est créé ni clôturé sans votre clic. Pour une restitution signée, cochez aussi « Signature lors de la restitution » (onglet Restitution). Le rappel par e-mail et le ticket de retard se règlent dans l\'onglet Général.', 'assetsign') }}</div>
+          </div>
+
           {# Issue #221 : arrivee d'un salarie, ticket de preparation et remise du materiel. #}
           <h4 class="mt-4"><i class="ti ti-door-enter me-1"></i>{{ __('Arrivée d\'un salarié', 'assetsign') }}</h4>
           <p class="text-muted">{{ __('Un ticket « Arrivée de … » pour l\'équipe, avec une tâche par étape ci-dessous ; le matériel se remet ensuite depuis l\'onglet « Remise de matériel » du ticket. L\'action « Préparer l\'arrivée » est toujours disponible dans l\'onglet « Attributions » de la fiche utilisateur ; les déclencheurs automatiques ci-dessous sont facultatifs.', 'assetsign') }}</p>

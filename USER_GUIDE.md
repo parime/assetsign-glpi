@@ -324,6 +324,18 @@ Pour le matériel d'une personne en télétravail ou sur un autre site. Activez 
 - **Lien de suivi** : indiquez l'adresse https de la page de suivi du transporteur, avec `{tracking}` à la place du numéro. Le plugin n'appelle aucun transporteur : il affiche seulement ce lien.
 - **Retours en attente** (Parc > AssetSign > Attributions) : tous les retours pas encore contrôlés, le plus ancien d'abord.
 
+### Prêts de matériel réservé
+
+Les réservations restent celles de GLPI (Outils > Réservations). Le plugin les lit, sans jamais les modifier, pour faire signer une **fiche de prêt au retrait**. Activez-le dans Configuration > AssetSign > onglet **Attribution** (case par entité, désactivée par défaut).
+
+- **Au retrait** : ouvrez la réservation et cliquez sur **Préparer la fiche de prêt**, ou passez par Parc > AssetSign > Attributions > **Voir les prêts** (réservations en cours et des 7 prochains jours). Vérifiez le bénéficiaire, le matériel et la date de retour, puis **Envoyer pour signature**, ou **Compléter d'abord (brouillon)** pour ajouter des accessoires. Le matériel est affecté à la personne dans GLPI ; il faut le droit de le modifier.
+- **Une réservation, une fiche** : le bouton mène ensuite à la fiche existante. Si cette fiche est annulée ou expire, une nouvelle peut être préparée.
+- **Matériel pas encore rendu** : tant qu'il est affecté à quelqu'un d'autre, ou déjà en prêt, la page le dit et la fiche n'est pas créée.
+- **Réservation modifiée ensuite** : la fiche ne change pas toute seule. Prolongée ou raccourcie : **Reprendre la date de la réservation** met la fiche à jour (le document déjà signé reste tel quel). Supprimée : le prêt continue avec la date de la fiche. Autre bénéficiaire ou autre matériel : annulez la fiche si elle n'est pas signée, sinon faites la restitution.
+- **Au retour** : le jour prévu (ou quelques jours avant, délai réglable), un bouton **Préparer la restitution** apparaît sur la fiche et dans la liste des prêts. Rien n'est créé ni clôturé sans votre clic. Il faut aussi « Signature lors de la restitution » (onglet **Restitution**).
+
+La page montre tous les prêts en cours, réservés ou non, et ceux **en retard**. Le rappel par e-mail et le ticket de retard sont ceux des prêts temporaires (onglet **Général**).
+
 ### Quantités et stock
 
 Parc > AssetSign > Pilotage du parc > **Quantités et stock**. Le tableau compte vos matériels par
@@ -827,6 +839,18 @@ For the equipment of a person working from home or on another site. Enable **Tra
 - **Reminders**: the person is reminded until the parcel is sent, by default 2 and 7 days after the expected date. If it has still not been received 14 days after the expected date (or after it was sent), the fleet manager and the technician are notified once. Messages are sent by the `assetsignReminders` automatic action and can be changed in Setup > Notifications. There is no reminder for a return in person or a drop-off.
 - **Tracking link**: enter the https address of the carrier's tracking page, with `{tracking}` in place of the number. The plugin never calls a carrier: it only shows this link.
 - **Pending returns** (Assets > AssetSign > Assignments): every return not yet checked, oldest first.
+
+### Loans of reserved equipment
+
+Reservations stay in GLPI (Tools > Reservations). The plugin reads them, and never changes them, to have a **loan form signed at pick-up**. Turn it on in Configuration > AssetSign > **Handover** tab (one checkbox per entity, off by default).
+
+- **At pick-up**: open the reservation and click **Prepare the loan form**, or go through Assets > AssetSign > Handovers > **View loans** (current reservations and those of the next 7 days). Check the beneficiary, the equipment and the return date, then **Send for signature**, or **Complete it first (draft)** to add accessories. The equipment is assigned to the person in GLPI; you need the right to update it.
+- **One reservation, one form**: the button then leads to the existing form. If that form is cancelled or expires, a new one can be prepared.
+- **Equipment not returned yet**: while it is assigned to someone else, or already on loan, the page says so and no form is created.
+- **Reservation changed afterwards**: the form does not change by itself. Extended or shortened: **Use the reservation date** updates the form (a document already signed stays as it is). Deleted: the loan goes on with the date on the form. Another beneficiary or other equipment: cancel the form if it is not signed, otherwise do the return.
+- **On return**: on the planned day (or a few days before, configurable), a **Prepare the return** button appears on the form and in the list of loans. Nothing is created or closed without your click. "Signature on return" (**Return** tab) is also needed.
+
+The page shows all current loans, reserved or not, and the **overdue** ones. The reminder e-mail and the overdue ticket are those of temporary loans (**General** tab).
 
 ### Quantities and stock
 
