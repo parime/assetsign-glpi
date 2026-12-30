@@ -61,7 +61,7 @@ login glpi glpi
 # Issue #512 : setup.php (assistant de configuration) est vérifié avant config.php, qui ouvrirait
 # sinon l'assistant à sa place (302) à la première visite de la session.
 for url in \
-  "assetsign.form.php?id=$(id assetsign_A)" "campaign.form.php?id=$(id campaign_A)" \
+  "assetsign.form.php?id=$(id assetsign_A)" "campaign.form.php?id=$(id campaign_A)" "campaign.form.php?id=$(id campaign_A)&sync_items=1" \
   "attestation.form.php?id=$(id attestation_A)" "departure.form.php?id=$(id departure_A)" \
   "maintenance.form.php?id=$(id maintenance_A)" "movement.form.php?id=$(id movement_A)" "assetsign.form.php?id=$(id techsign_A)"   "wipeattestation.form.php?id=$(id wipe_A)" wipeattestation.php \
   "custodycase.form.php?id=$(id custody_A)" custodycase.php \

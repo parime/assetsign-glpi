@@ -272,7 +272,7 @@ if (($argv[1] ?? '') === 'snapshot') {
     $snapshot['config_B'] = hash('sha256', (string) json_encode(iterator_to_array($DB->request(['FROM' => 'glpi_plugin_assetsign_configs', 'WHERE' => ['entities_id' => $b]]))));
     // Issue #573 : campagnes de B intactes (ni supprimees, ni cloturees, ni changees de responsable) ;
     // celle de A reste ouverte : son responsable ne peut pas la cloturer avant l'echeance.
-    $snapshot['campaigns_B'] = array_values(iterator_to_array($DB->request(['SELECT' => ['id', 'status', 'users_id_manager'], 'FROM' => 'glpi_plugin_assetsign_campaigns', 'WHERE' => ['entities_id' => $b], 'ORDER' => 'id'])));
+    $snapshot['campaigns_B'] = array_values(iterator_to_array($DB->request(['SELECT' => ['id', 'name', 'status', 'users_id_manager'], 'FROM' => 'glpi_plugin_assetsign_campaigns', 'WHERE' => ['entities_id' => $b], 'ORDER' => 'id'])));
     $snapshot['campaigns_A.status'] = array_column(iterator_to_array($DB->request(['SELECT' => ['status'], 'FROM' => 'glpi_plugin_assetsign_campaigns', 'WHERE' => ['entities_id' => $a], 'ORDER' => 'id']), false), 'status');
     // Issue #554 : seuils de stock bas de l'entite B.
     $snapshot['stockthresholds_B'] = hash('sha256', (string) json_encode(iterator_to_array($DB->request(['FROM' => 'glpi_plugin_assetsign_stockthresholds', 'WHERE' => ['entities_id' => $b]]))));

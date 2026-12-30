@@ -424,6 +424,20 @@ if [ "$ROLE" = limited ]; then
   shows "front/mysignatures.php : apercu de la synchronisation de A" 'name="fingerprint"' oui "$(page "$P/mysignatures.php?campaign=$(id campaign_A)&sync=1")"
 fi
 
+# Issues #626, #628, #633 : nom, matériel et envois d'une campagne. Rien ne change en B (instantané vérifié par
+# la CI) : le technicien de A est refusé ; pour le super-admin, nom vide ou aperçu périmé.
+expect "front/campaign.form.php : renommer une campagne de B"     $DENY_POST "$(post campaign.form.php "rename=1&name=&id=$(id campaign_B)")"
+expect "front/campaign.form.php : renommer sans jeton CSRF"       403 "$(code -d "rename=1&name=test&id=$(id campaign_A)" "$P/campaign.form.php")"
+expect "front/campaign.form.php : matériel d'une campagne de B"   $DENY_POST "$(post campaign.form.php "people_action=sync_items&fingerprint=x&id=$(id campaign_B)")"
+expect "front/campaign.form.php : aperçu du matériel en B"        $DENY "$(code "$P/campaign.form.php?id=$(id campaign_B)&sync_items=1")"
+shows  "front/campaign.form.php : aperçu du matériel en A"        "assetsign-campaign-sync" oui "$(page "$P/campaign.form.php?id=$(id campaign_A)&sync_items=1")"
+expect "front/campaign.form.php : réessayer les envois de B"      $DENY_POST "$(post campaign.form.php "queue_retry=1&id=$(id campaign_B)")"
+expect "front/mysignatures.php : matériel d'une campagne de B"    404 "$(post mysignatures.php "people_action=sync_items&fingerprint=x&campaign=$(id campaign_B)")"
+expect "front/mysignatures.php : aperçu du matériel en B"         404 "$(code "$P/mysignatures.php?campaign=$(id campaign_B)&sync_items=1")"
+if [ "$ROLE" = limited ]; then
+  expect "front/campaign.form.php : avancer les envois de B"      403 "$(post campaign.form.php "queue_step=1&id=$(id campaign_B)")"
+fi
+
 # Issue #569 : « Mon équipe ». Ni le technicien ni le super-admin ne sont responsables de l'équipier de A :
 # leurs droits sur le plugin n'ouvrent rien ici. Puis un responsable en libre-service : son équipe de A,
 # mais ni une personne d'un autre responsable, ni une personne de B dont il est pourtant le responsable

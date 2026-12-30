@@ -11409,13 +11409,6 @@ msgstr ""
 
 #: templates/config_form.html.twig
 msgid ""
-"Les champs renseignés des blocs cochés s'ajoutent au tableau du matériel sur "
-"la fiche. Dans le texte du gabarit, un champ s'insère avec {champ:"
-"nom_du_champ} (nom système du champ dans Fields)."
-msgstr ""
-
-#: templates/config_form.html.twig
-msgid ""
 "Les chartes, leur responsable et leur prochaine révision se gèrent dans Parc "
 "> AssetSign > Chartes, avec le droit « Chartes informatiques et conditions "
 "particulières » du profil."

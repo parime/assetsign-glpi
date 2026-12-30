@@ -4891,15 +4891,6 @@ msgstr ""
 "The sheet is given to the recipient: do not tick a block that holds internal "
 "information (purchase price, cost code…)."
 
-msgid ""
-"Les champs renseignés des blocs cochés s'ajoutent au tableau du matériel sur "
-"la fiche. Dans le texte du gabarit, un champ s'insère avec {champ:"
-"nom_du_champ} (nom système du champ dans Fields)."
-msgstr ""
-"Filled-in fields of the ticked blocks are added to the equipment table on "
-"the sheet. In the template text, insert a field with {champ:field_name} (the "
-"field's system name in Fields)."
-
 msgid "(champ du plugin Fields, si son bloc est retenu dans la configuration)"
 msgstr "(Fields plugin field, if its block is selected in the configuration)"
 
