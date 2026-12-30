@@ -4961,15 +4961,6 @@ msgstr ""
 "Formularz trafia do adresata: nie zaznaczaj bloku zawierającego informacje "
 "wewnętrzne (cena zakupu, centrum kosztów…)."
 
-msgid ""
-"Les champs renseignés des blocs cochés s'ajoutent au tableau du matériel sur "
-"la fiche. Dans le texte du gabarit, un champ s'insère avec {champ:"
-"nom_du_champ} (nom système du champ dans Fields)."
-msgstr ""
-"Wypełnione pola zaznaczonych bloków są dodawane do tabeli sprzętu w "
-"formularzu. W tekście szablonu wstaw pole za pomocą {champ:nazwa_pola} "
-"(nazwa systemowa pola w Fields)."
-
 msgid "(champ du plugin Fields, si son bloc est retenu dans la configuration)"
 msgstr "(pole wtyczki Fields, jeśli jego blok jest wybrany w konfiguracji)"
 

@@ -3672,16 +3672,6 @@ msgstr ""
 "информацию (цена закупки, код затрат…)."
 
 #: templates/config_form.html.twig
-msgid ""
-"Les champs renseignés des blocs cochés s'ajoutent au tableau du matériel sur "
-"la fiche. Dans le texte du gabarit, un champ s'insère avec {champ:"
-"nom_du_champ} (nom système du champ dans Fields)."
-msgstr ""
-"Заполненные поля отмеченных блоков добавляются в таблицу оборудования в "
-"акте. В тексте шаблона вставьте поле как {champ:nom_du_champ} (системное имя "
-"поля в Fields)."
-
-#: templates/config_form.html.twig
 msgid "Envoi des feuilles déclenchées automatiquement"
 msgstr "Отправка автоматически созданных актов"
 
