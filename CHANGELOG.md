@@ -72,6 +72,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- La page « Export des documents signés » est maintenant dans Parc > AssetSign > Pilotage du parc, à côté
+  du contrôle d'intégrité (#323).
 - **Gabarits gérés dans les intitulés seulement** (#606). La page de configuration n'édite plus les
   gabarits : chaque onglet de fiche indique le gabarit utilisé et mène à la liste. L'onglet « Compte
   rendu d'intervention », qui ne contenait que son gabarit, disparaît.
@@ -115,8 +117,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- La page « Export des documents signés » est maintenant dans Parc > AssetSign > Pilotage du parc, à côté
-  du contrôle d'intégrité (#323).
 - **Notifications du plugin faciles à trouver** (#591). Dans Configuration > Notifications, les types
   d'éléments, les évènements, les modèles et les notifications du plugin commencent par
   « AssetSign - », par exemple « AssetSign - Relance de signature », et ces types sont proposés dans
