@@ -381,10 +381,11 @@ foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
         'entities_id' => $entity, 'name' => 'Inventaire securite ' . $suffix, 'locations_id' => $locationId, 'users_id' => $leaving,
     ]);
     $ids['location_' . $suffix] = $locationId;
-    $ids['physicalinventoryscan_' . $suffix] = $insert('glpi_plugin_assetsign_physicalinventoryscans', [
+    $DB->insert('glpi_plugin_assetsign_physicalinventoryscans', [
         'physicalinventories_id' => $ids['physicalinventory_' . $suffix], 'code' => 'SN-SECURITE-' . $suffix,
         'itemtype' => 'Computer', 'items_id' => $ids['computer_' . $suffix], 'users_id' => $leaving, 'date_scan' => date('Y-m-d H:i:s'),
     ]);
+    $ids['physicalinventoryscan_' . $suffix] = (int) $DB->insertId();
     $ids['attestation_' . $suffix] = $insert('glpi_plugin_assetsign_attestations', [
         'entities_id' => $entity, 'users_id' => $leaving, 'plugin_assetsign_campaigns_id' => $ids['campaign_' . $suffix],
     ]);
