@@ -219,6 +219,8 @@ final class PhysicalInventoryTest extends AssetsignTestCase
            'can_scan'   => true,
            'self_url'   => '/plugins/assetsign/front/physicalinventory.form.php?id=' . $campaign->getID(),
            'list_url'   => '/plugins/assetsign/front/physicalinventory.php',
+           'scan_locations' => [$room => '<i>salle</i>'],
+           'scan_location'  => $room,
            'scan_url'   => '/plugins/assetsign/front/physicalinventoryscan.php',
            'scan_token' => 'token',
        ]);
@@ -229,5 +231,127 @@ final class PhysicalInventoryTest extends AssetsignTestCase
        // Issue #519 : le champ de saisie a le focus a l'ouverture, et le rapport peut etre recharge seul.
        $this->assertMatchesRegularExpression('/<input[^>]*id="pi-code"[^>]*autofocus/', $html);
        $this->assertStringContainsString('fragment=report', $html);
+       // Issue #570 : lieu du technicien (echappe), un filtre par colonne.
+       $this->assertStringNotContainsString('<i>salle</i>', $html);
+       $this->assertMatchesRegularExpression('/<option value="' . $room . '" selected>/', $html);
+       $this->assertSame(6, substr_count($html, 'data-filter="'));
+   }
+
+    /** @return array{int, int, int, int} entite, etage, salle 1, salle 2 (sous-lieux de l'etage) */
+   private function floor(string $name): array {
+       $entityId = $this->createTestEntity(0, 'PHPUnit ' . $name);
+       $floor = $this->createTestLocation('PHPUnit etage ' . $name);
+       $rooms = [];
+      foreach (['1', '2'] as $number) {
+          $rooms[] = (int) (new \Location())->add(['name' => 'PHPUnit salle ' . $number, 'locations_id' => $floor, 'entities_id' => 0, 'is_recursive' => 1]);
+      }
+       return [$entityId, $floor, $rooms[0], $rooms[1]];
+   }
+
+   public function testScanLocationIsLimitedToTheCampaign(): void {
+       [$entityId, $floor, $room1, $room2] = $this->floor('lieux');
+       $outside = $this->createTestLocation('PHPUnit hors campagne');
+       $campaign = $this->campaign($entityId, $floor);
+
+       // Sans les sous-lieux : seul le lieu de la campagne est propose et accepte.
+       $this->assertSame([$floor], array_keys($campaign->getScanLocations()));
+       $this->assertSame('location', $campaign->recordScan('PHPUNIT-CODE', 2, [$entityId], $room1)['result']);
+
+       $campaign->update(['id' => $campaign->getID(), 'include_sublocations' => 1]);
+       $this->assertSame([$floor, $room1, $room2], array_keys($campaign->getScanLocations()));
+       $this->assertSame('location', $campaign->recordScan('PHPUNIT-CODE', 2, [$entityId], $outside)['result']);
+       $this->assertSame(0, $campaign->countScans());
+       $this->assertSame('recorded', $campaign->recordScan('PHPUNIT-CODE', 2, [$entityId], $room1)['result']);
+       $this->assertStringContainsString('PHPUnit salle 1', (string) $campaign->getReport([$entityId])['rows'][0]['scan_location']);
+
+       PhysicalInventory::rememberScanLocation($campaign->getID(), $room1);
+       $this->assertSame($room1, PhysicalInventory::getRememberedScanLocation($campaign->getID()));
+       $this->assertSame(0, PhysicalInventory::getRememberedScanLocation($campaign->getID() + 1));
+   }
+
+   public function testScanLocationDecidesFoundOrMoved(): void {
+       [$entityId, $floor, $room1, $room2] = $this->floor('statuts');
+       $this->computer($entityId, 'PHPUNIT-LIEU-A', $room1, 'SN-LIEU-A');
+       $this->computer($entityId, 'PHPUNIT-LIEU-B', $room2, 'SN-LIEU-B');
+       $this->computer($entityId, 'PHPUNIT-LIEU-C', $room2, 'SN-LIEU-C');
+       $this->computer($entityId, 'PHPUNIT-LIEU-D1', $room1, 'SN-LIEU-D');
+       $this->computer($entityId, 'PHPUNIT-LIEU-D2', $room2, 'SN-LIEU-D');
+       $this->computer($entityId, 'PHPUNIT-LIEU-E1', $room2, 'SN-LIEU-E');
+       $this->computer($entityId, 'PHPUNIT-LIEU-E2', $room2, 'SN-LIEU-E');
+       $campaign = $this->campaign($entityId, $floor);
+       $campaign->update(['id' => $campaign->getID(), 'include_sublocations' => 1]);
+       $entities = [$entityId];
+
+       $this->assertSame(PhysicalInventory::STATUS_FOUND, $campaign->recordScan('SN-LIEU-A', 2, $entities, $room1)['status']);
+       // Range dans la salle 2 selon GLPI, scanne dans la salle 1 : ecart.
+       $this->assertSame(PhysicalInventory::STATUS_MOVED, $campaign->recordScan('SN-LIEU-B', 2, $entities, $room1)['status']);
+       // Sans lieu precis : tout l'etage convient.
+       $this->assertSame(PhysicalInventory::STATUS_FOUND, $campaign->recordScan('SN-LIEU-C', 2, $entities)['status']);
+       // Doublon : celui de la salle ou se trouve le technicien, puis, a defaut, ceux de la campagne.
+       $this->assertSame(PhysicalInventory::STATUS_FOUND, $campaign->recordScan('SN-LIEU-D', 2, $entities, $room1)['status']);
+       $this->assertSame(PhysicalInventory::STATUS_MOVED, $campaign->recordScan('SN-LIEU-E', 2, $entities, $room1)['status']);
+
+       $statuses = array_column($campaign->getReport($entities)['rows'], 'status', 'name');
+       ksort($statuses);
+       $this->assertSame([
+           'PHPUNIT-LIEU-A'  => PhysicalInventory::STATUS_FOUND,
+           'PHPUNIT-LIEU-B'  => PhysicalInventory::STATUS_MOVED,
+           'PHPUNIT-LIEU-C'  => PhysicalInventory::STATUS_FOUND,
+           'PHPUNIT-LIEU-D1' => PhysicalInventory::STATUS_FOUND,
+           'PHPUNIT-LIEU-D2' => PhysicalInventory::STATUS_MISSING,
+           'PHPUNIT-LIEU-E1' => PhysicalInventory::STATUS_MOVED,
+           'PHPUNIT-LIEU-E2' => PhysicalInventory::STATUS_MOVED,
+       ], $statuses);
+   }
+
+   public function testDeletedRowIsTracedAndCanBeScannedAgain(): void {
+       $entityId = $this->createTestEntity(0, 'PHPUnit Inventaire suppression');
+       $other = $this->createTestEntity(0, 'PHPUnit Inventaire suppression autre');
+       $room = $this->createTestLocation('PHPUnit salle suppression');
+       $this->computer($entityId, 'PHPUNIT-SUPPR', $room, 'SN-SUPPR');
+       $campaign = $this->campaign($entityId, $room);
+       $second = $this->campaign($entityId, $room);
+       $campaign->recordScan('SN-SUPPR', 2, [$entityId]);
+       $campaign->recordScan('ERREUR', 2, [$entityId]);
+       $ids = array_column($campaign->getReport([$entityId])['rows'], 'scan_id', 'code');
+
+       $this->assertNull($second->deleteScan($ids['ERREUR'], 2, [$entityId]), 'Ligne d\'une autre campagne.');
+       $this->assertNull($campaign->deleteScan($ids['SN-SUPPR'], 2, [$other]), 'Matériel hors des entités de l\'utilisateur.');
+       $this->assertSame(2, $campaign->countScans());
+
+       $this->assertSame('ERREUR', $campaign->deleteScan($ids['ERREUR'], 2, [$entityId]));
+       $this->assertNull($campaign->deleteScan($ids['ERREUR'], 2, [$entityId]), 'Déjà supprimée.');
+       $this->assertSame('PHPUNIT-SUPPR', $campaign->deleteScan($ids['SN-SUPPR'], 2, [$entityId]));
+       $this->assertSame(0, $campaign->countScans());
+
+       $report = $campaign->getReport([$entityId]);
+       $this->assertSame([PhysicalInventory::STATUS_MISSING], array_column($report['rows'], 'status'), 'Le matériel attendu redevient absent.');
+       $this->assertSame(['PHPUNIT-SUPPR', ''], array_column($report['deleted'], 'name'));
+       $this->assertSame(getUserName(2), $report['deleted'][0]['deleted_by']);
+       $this->assertNotSame('', $report['deleted'][0]['date_deleted']);
+       $this->assertCount(1, $campaign->getReport([$other])['deleted'], 'Le matériel d\'une autre entité n\'est pas montré.');
+
+       $html = $this->renderReport($campaign, $report, true);
+       $this->assertStringContainsString('ERREUR', $html);
+       $this->assertStringNotContainsString('name="delete_scan"', $html, 'Un matériel absent n\'a pas de ligne à supprimer.');
+
+       // Le code peut etre scanne de nouveau ; campagne cloturee : plus de suppression.
+       $this->assertSame('recorded', $campaign->recordScan('SN-SUPPR', 2, [$entityId])['result']);
+       $report = $campaign->getReport([$entityId]);
+       $this->assertStringContainsString('name="delete_scan"', $this->renderReport($campaign, $report, true));
+       $this->assertStringNotContainsString('name="delete_scan"', $this->renderReport($campaign, $report, false));
+       $campaign->close();
+       $this->assertNull($campaign->deleteScan($report['rows'][0]['scan_id'], 2, [$entityId]));
+   }
+
+    /** @param array<string, mixed> $report */
+   private function renderReport(PhysicalInventory $campaign, array $report, bool $canScan): string {
+       return \Glpi\Application\View\TemplateRenderer::getInstance()->render('@assetsign/physicalinventory_report.html.twig', [
+           'report'   => $report,
+           'labels'   => PhysicalInventory::getStatusLabels(),
+           'colors'   => PhysicalInventory::getStatusColors(),
+           'self_url' => '/plugins/assetsign/front/physicalinventory.form.php?id=' . $campaign->getID(),
+           'can_scan' => $canScan,
+       ]);
    }
 }

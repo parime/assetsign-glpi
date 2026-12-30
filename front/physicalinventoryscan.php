@@ -31,9 +31,12 @@ if (!$campaign->getFromDB($id) || !$campaign->can($id, UPDATE)) {
    return;
 }
 
+$scanLocation = (int) ($_POST['locations_id'] ?? 0);
 $result = $campaign->recordScan(
     (string) ($_POST['code'] ?? ''),
     (int) Session::getLoginUserID(),
-    array_map('intval', (array) ($_SESSION['glpiactiveentities'] ?? []))
+    array_map('intval', (array) ($_SESSION['glpiactiveentities'] ?? [])),
+    $scanLocation
 );
+PhysicalInventory::rememberScanLocation($id, $scanLocation);
 echo json_encode(['success' => $result['result'] === 'recorded'] + $result);

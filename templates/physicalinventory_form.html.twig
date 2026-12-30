@@ -54,7 +54,16 @@
         <form method="post" action="{{ self_url }}" class="row g-2 align-items-end" data-manual-form>
           <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
           <input type="hidden" name="id" value="{{ campaign.id }}">
-          <div class="col-md-6">
+          {# Issue #570 : lieu où se trouve le technicien, dans les limites de la campagne. #}
+          <div class="col-md-5">
+            <label class="form-label" for="pi-scan-location"><i class="ti ti-map-pin me-1"></i>{{ __('Lieu où vous vous trouvez', 'assetsign') }}</label>
+            <select id="pi-scan-location" name="locations_id" class="form-select" data-scan-location>
+              {% for lid, lname in scan_locations %}
+                <option value="{{ lid }}"{{ lid == scan_location ? ' selected' : '' }}>{{ lname }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col-md-5">
             <label class="form-label" for="pi-code">{{ __('Saisie manuelle : numéro de série, numéro d\'inventaire ou nom', 'assetsign') }}</label>
             <input type="text" id="pi-code" name="code" class="form-control" maxlength="255" required autocomplete="off" autofocus data-manual-code>
           </div>
@@ -62,6 +71,7 @@
             <button type="submit" name="scan" value="1" class="btn btn-outline-secondary"><i class="ti ti-keyboard me-1"></i>{{ __('Enregistrer', 'assetsign') }}</button>
           </div>
           <div class="col-12 small" data-manual-feedback role="status" aria-live="polite"></div>
+          <div class="col-12 form-text">{{ __('Le lieu choisi est enregistré avec chaque scan, caméra comprise. Un matériel que GLPI range ailleurs que dans ce lieu ou ses sous-lieux est signalé « À un autre emplacement ».', 'assetsign') }}</div>
           <div class="col-12 form-text">{{ __('Une douchette (lecteur de codes-barres) peut scanner à la suite : chaque code validé par Entrée est enregistré et le champ reste prêt pour le suivant.', 'assetsign') }}</div>
         </form>
       </div>
@@ -70,11 +80,16 @@
     <script src="{{ config('root_doc') }}/plugins/assetsign/js/inventory/scan.js?v={{ constant('PLUGIN_ASSETSIGN_VERSION') }}"></script>
   {% endif %}
 
-  <div class="card" id="assetsign-inventory-report" data-report-url="{{ self_url }}&amp;fragment=report">
+  <div class="card" id="assetsign-inventory-report" data-campaign="{{ campaign.id }}" data-report-url="{{ self_url }}&amp;fragment=report">
     <div data-report-content>
       {{ include('@assetsign/physicalinventory_report.html.twig') }}
     </div>
     {% if can_scan %}
+      {# Issue #570 : un seul formulaire (et un seul jeton) pour les boutons « Supprimer » du rapport, rechargé à part. #}
+      <form method="post" action="{{ self_url }}" id="pi-delete-form" data-assetsign-confirm="{{ __('Supprimer cette ligne du rapport ?', 'assetsign') }}">
+        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="id" value="{{ campaign.id }}">
+      </form>
       <div class="card-footer">
         <form method="post" action="{{ self_url }}" data-assetsign-confirm="{{ __('Clôturer la campagne ? Elle ne recevra plus de scan.', 'assetsign') }}">
           <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
@@ -85,3 +100,4 @@
     {% endif %}
   </div>
 </div>
+<script src="{{ config('root_doc') }}/plugins/assetsign/js/inventory/report.js?v={{ constant('PLUGIN_ASSETSIGN_VERSION') }}"></script>
