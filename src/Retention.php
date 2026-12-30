@@ -81,6 +81,8 @@ class Retention
     /** Valeurs ecrites dans la fiche anonymisee (identite, traces, commentaires libres). */
    private const SHEET_ERASED = [
        'users_id'                     => 0,
+       'users_id_previous'            => 0,
+       'parties_recorded'             => 0,
        'delegated_users_id'           => 0,
        'delegation_reason'            => null,
        'delegated_by_users_id'        => 0,

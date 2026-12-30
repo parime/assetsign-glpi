@@ -28,6 +28,12 @@
   <p class="text-muted">{{ __('Trouvé : scanné et rangé dans ce lieu dans GLPI. À un autre emplacement : scanné ici, mais GLPI le place ailleurs. Absent : attendu dans ce lieu, pas scanné. En trop : code scanné qui ne correspond à aucun matériel de vos entités. Rien n\'est modifié dans GLPI : corrigez les écarts depuis la fiche du matériel.', 'assetsign') }}</p>
   <p class="text-muted">{{ __('En trop (doublon) : code porté par plusieurs matériels, dont aucun n\'est attendu dans ce lieu. Quand l\'un d\'eux est attendu ici, il est marqué trouvé.', 'assetsign') }}</p>
 </div>
+{% if report.rows is not empty %}
+  <div class="card-body py-2 d-flex flex-wrap align-items-center gap-2 small">
+    <span role="status"><i class="ti ti-filter me-1"></i>{{ __('Lignes affichées :', 'assetsign') }} <span data-filter-count>{{ report.rows|length }}</span> / {{ report.rows|length }}</span>
+    <button type="button" class="btn btn-link btn-sm p-0 d-none" data-filter-reset><i class="ti ti-filter-off me-1"></i>{{ __('Effacer les filtres', 'assetsign') }}</button>
+  </div>
+{% endif %}
 {% if report.rows is empty %}
   <div class="card-body"><div class="empty"><p class="empty-title">{{ __('Aucun matériel attendu ni scanné pour l\'instant.', 'assetsign') }}</p></div></div>
 {% else %}
@@ -39,22 +45,75 @@
           <th>{{ __('Matériel', 'assetsign') }}</th>
           <th>{{ __('Numéro de série', 'assetsign') }}</th>
           <th>{{ __('Emplacement dans GLPI', 'assetsign') }}</th>
+          <th>{{ __('Lieu du scan', 'assetsign') }}</th>
           <th>{{ __('Scan', 'assetsign') }}</th>
+          {% if can_scan|default(false) %}<th class="w-1"><span class="visually-hidden">{{ __('Actions', 'assetsign') }}</span></th>{% endif %}
+        </tr>
+        {# Issue #570 : un filtre par colonne, appliqué dans le navigateur (js/inventory/report.js). #}
+        <tr data-filter-row>
+          <th>
+            <select class="form-select form-select-sm" data-filter="status" aria-label="{{ __('Filtrer : %s', 'assetsign')|format(__('Résultat', 'assetsign')) }}">
+              <option value="">{{ __('Tous', 'assetsign') }}</option>
+              {% for status, label in labels %}<option value="{{ status }}">{{ label }}</option>{% endfor %}
+            </select>
+          </th>
+          {% for key, label in {item: __('Matériel', 'assetsign'), serial: __('Numéro de série', 'assetsign'), location: __('Emplacement dans GLPI', 'assetsign'), scan_location: __('Lieu du scan', 'assetsign'), scan: __('Scan', 'assetsign')} %}
+            <th><input type="search" class="form-control form-control-sm" data-filter="{{ key }}" autocomplete="off" placeholder="{{ __('Filtrer', 'assetsign') }}" aria-label="{{ __('Filtrer : %s', 'assetsign')|format(label) }}"></th>
+          {% endfor %}
+          {% if can_scan|default(false) %}<th></th>{% endif %}
         </tr>
       </thead>
       <tbody>
         {% for row in report.rows %}
-          <tr>
+          <tr data-report-row data-status="{{ row.status }}">
             <td><span class="badge bg-{{ row.color }}-subtle text-{{ row.color }}-emphasis">{{ row.label }}</span></td>
-            <td>
+            <td data-col="item">
               {% if row.url %}<a href="{{ row.url }}">{{ row.name ?: '-' }}</a> <span class="text-muted small">{{ row.type }}</span>{% else %}<code>{{ row.code }}</code>{% endif %}
             </td>
-            <td>{{ row.serial }}{% if row.otherserial %}<div class="text-muted small">{{ row.otherserial }}</div>{% endif %}</td>
-            <td>{{ row.location }}</td>
-            <td>{% if row.date_scan %}{{ row.date_scan|formatted_datetime }}<div class="text-muted small">{{ row.scanned_by }}</div>{% else %}-{% endif %}</td>
+            <td data-col="serial">{{ row.serial }}{% if row.otherserial %}<div class="text-muted small">{{ row.otherserial }}</div>{% endif %}</td>
+            <td data-col="location">{{ row.location }}</td>
+            <td data-col="scan_location">{{ row.scan_location }}</td>
+            <td data-col="scan">{% if row.date_scan %}{{ row.date_scan|formatted_datetime }}<div class="text-muted small">{{ row.scanned_by }}</div>{% else %}-{% endif %}</td>
+            {% if can_scan|default(false) %}
+              <td>
+                {% if row.scan_id %}
+                  <button type="submit" form="pi-delete-form" name="delete_scan" value="{{ row.scan_id }}" class="btn btn-ghost-danger btn-icon btn-sm" data-confirm-detail="{{ row.name ?: row.code }}" title="{{ __('Supprimer cette ligne', 'assetsign') }}" aria-label="{{ __('Supprimer cette ligne', 'assetsign') }}"><i class="ti ti-trash"></i></button>
+                {% endif %}
+              </td>
+            {% endif %}
           </tr>
         {% endfor %}
       </tbody>
     </table>
   </div>
+{% endif %}
+{# Issue #570 : trace des lignes supprimées (qui, quand). #}
+{% if report.deleted|default([]) is not empty %}
+  <details class="card-body border-top">
+    <summary><i class="ti ti-history me-1"></i>{{ __('Lignes supprimées du rapport : %d', 'assetsign')|format(report.deleted|length) }}</summary>
+    <div class="table-responsive mt-2">
+      <table class="table table-sm table-vcenter mb-0">
+        <thead>
+          <tr>
+            <th>{{ __('Matériel', 'assetsign') }}</th>
+            <th>{{ __('Code scanné', 'assetsign') }}</th>
+            <th>{{ __('Lieu du scan', 'assetsign') }}</th>
+            <th>{{ __('Scan', 'assetsign') }}</th>
+            <th>{{ __('Supprimée par', 'assetsign') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in report.deleted %}
+            <tr>
+              <td>{{ row.name ?: '-' }}</td>
+              <td class="text-break"><code>{{ row.code }}</code></td>
+              <td>{{ row.scan_location ?: '-' }}</td>
+              <td>{{ row.date_scan|formatted_datetime }}<div class="text-muted small">{{ row.scanned_by }}</div></td>
+              <td>{{ row.date_deleted|formatted_datetime }}<div class="text-muted small">{{ row.deleted_by }}</div></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </details>
 {% endif %}
