@@ -25,10 +25,11 @@ crawl axe:label front/token.form.php : fiche générique du cœur GLPI (champ .i
 # simplifié (bandeau principal, issue #523) et bandeau de l'accueil quand un document attend une signature.
 # Elle n'est volontairement pas une sous-page de Parc > AssetSign, réservée aux gestionnaires.
 crawl orphan front/mysignatures.php : page personnelle, ouverte par l'entrée du portail simplifié et le bandeau de l'accueil
-# Fonctions désactivées par défaut (issues #323 et #373) : leur page n'apparaît dans Parc > AssetSign >
-# Attributions qu'une fois l'option cochée ; l'instance du parcours garde les réglages d'origine.
+# Fonctions désactivées par défaut (issues #323, #372 et #373) : leur page n'apparaît dans Parc > AssetSign
+# qu'une fois l'option cochée ; l'instance du parcours garde les réglages d'origine.
 crawl orphan front/returnshipment.php : option « Suivre le retour du matériel » désactivée par défaut, lien affiché dans Attributions une fois activée
 crawl orphan front/loan.php : option « fiches de prêt depuis une réservation » désactivée par défaut, encadré affiché dans Attributions une fois activée
+crawl orphan front/disposalrequest.php : approbation des sorties (issue #372) désactivée par défaut, page affichée dans Sortie et saisie une fois activée
 # Éditeur de texte riche TinyMCE fourni par le cœur GLPI (texte de la charte d'un gabarit) : la
 # poignée de redimensionnement de sa barre d'état porte un attribut ARIA refusé par axe.
 crawl axe:aria-prohibited-attr front/template.form.php : poignée de redimensionnement de l'éditeur TinyMCE du cœur GLPI

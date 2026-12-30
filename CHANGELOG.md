@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Sortie du parc approuvée avant la fiche** (#372). Option par entité, désactivée par défaut
+  (Configuration > AssetSign > Sortie du parc > Approbation) : choix des sorties concernées (don, vente,
+  destruction, réforme) et de la personne ou du groupe qui approuve. Le technicien propose la sortie depuis
+  le matériel, avec son motif ; GLPI crée un ticket et demande sa validation à l'approbateur, avec les
+  notifications habituelles des validations. La fiche de sortie (ou la date de réforme) n'est possible
+  qu'après l'accord, un refus demande un motif, et la personne qui propose n'approuve pas sa propre
+  demande. Rien n'est créé ni modifié automatiquement sur le matériel. Les demandes et leurs réponses
+  restent visibles sur le matériel et dans Parc > AssetSign > Sortie et saisie > Demandes de sortie.
 - **Restitution à distance : colis, numéro de suivi et relances** (#323). Option par entité, désactivée par
   défaut (Configuration > AssetSign > Restitution). Sur une fiche de restitution ou un dossier de départ,
   le technicien choisit le mode de retour : en main propre, par colis ou dépôt sur site. Par colis, la

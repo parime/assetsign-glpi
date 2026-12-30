@@ -21,7 +21,7 @@ AssetSign n'ajoute **qu'une entrée** aux menus de GLPI : **Parc > AssetSign**. 
 | Rubrique | Pages |
 |---|---|
 | **Attributions** | Attributions (liste et nouvelle attribution), Mouvements, Départs, Retours en attente (si le suivi des retours est activé), Matériel à récupérer, Campagnes d'attestation |
-| **Sortie et saisie** | Attestations d'effacement des données (et matériels sortis sans attestation), Chaînes de possession des matériels saisis |
+| **Sortie et saisie** | Attestations d'effacement des données (et matériels sortis sans attestation), Demandes de sortie (si l'approbation est activée), Chaînes de possession des matériels saisis |
 | **Fiches de maintenance** | Fiches de maintenance et de préparation de poste |
 | **Pilotage du parc** | Tableau de bord RSE, Renouvellement du parc, Contrôle d'intégrité des preuves, Export des documents signés, Inventaires physiques, Échéances |
 
@@ -336,6 +336,19 @@ Les réservations restent celles de GLPI (Outils > Réservations). Le plugin les
 
 La page montre tous les prêts en cours, réservés ou non, et ceux **en retard**. Le rappel par e-mail et le ticket de retard sont ceux des prêts temporaires (onglet **Général**).
 
+### Faire approuver une sortie du parc
+
+Pour qu'un responsable donne son accord avant un don, une vente, une destruction ou une réforme. À activer par entité dans Configuration > AssetSign > **Sortie du parc**, onglet **Approbation** (désactivé par défaut) : cochez les sorties concernées, puis choisissez la personne ou le groupe qui approuve. L'approbateur doit avoir le droit de valider les demandes dans son profil GLPI.
+
+1. **Proposer** : sur le matériel, onglet **Attributions**, bloc « Sortie du parc à faire approuver », choisissez la sortie, indiquez le motif, puis cliquez sur **Proposer la sortie**. GLPI crée un ticket, y rattache le matériel et demande sa validation. Votre profil doit permettre de créer un ticket et d'en demander la validation.
+2. **Répondre** : l'approbateur reçoit la notification de validation de GLPI et répond dans le ticket. Un refus demande un motif. La personne qui a proposé la sortie ne peut pas y répondre, même si elle fait partie du groupe.
+3. **Créer la fiche** : après l'accord, le bouton « Créer une fiche de… » apparaît sur le matériel. Un accord sert à une seule fiche ; si elle est annulée ou expire, il peut resservir. La fiche est rattachée au ticket.
+
+- **Changement de statut** : si un statut du matériel crée d'habitude la fiche, rien n'est créé tant que la sortie n'est pas approuvée ; un message l'indique.
+- **Réforme** : elle n'a pas de fiche. La date de réforme de l'onglet Gestion n'est posée par le plugin qu'après l'accord, par le statut du matériel ou par le bouton **Enregistrer la date de réforme**.
+- **Historique** : la demande, la réponse et la sortie sont dans l'historique du matériel et du ticket, et dans Parc > AssetSign > Sortie et saisie > **Demandes de sortie**.
+- Supprimer le ticket ou sa validation ferme la demande : il faut en proposer une nouvelle.
+
 ### Quantités et stock
 
 Parc > AssetSign > Pilotage du parc > **Quantités et stock**. Le tableau compte vos matériels par
@@ -567,7 +580,7 @@ AssetSign adds **a single entry** to GLPI's menus: **Assets > AssetSign**. At th
 | Section | Pages |
 |---|---|
 | **Assignments** | Assignments (list and new assignment), Movements, Departures, Pending returns (if return tracking is enabled), Attestation campaigns |
-| **Exit and seizure** | Data wiping attestations (and equipment that left without one), Chains of custody of seized items |
+| **Exit and seizure** | Data wiping attestations (and equipment that left without one), Disposal requests (if approval is enabled), Chains of custody of seized items |
 | **Maintenance records** | Maintenance and workstation preparation records |
 | **Fleet management** | CSR dashboard, Fleet renewal, Integrity check of signed proofs, Export of signed documents, Physical inventories |
 
@@ -851,6 +864,19 @@ Reservations stay in GLPI (Tools > Reservations). The plugin reads them, and nev
 - **On return**: on the planned day (or a few days before, configurable), a **Prepare the return** button appears on the form and in the list of loans. Nothing is created or closed without your click. "Signature on return" (**Return** tab) is also needed.
 
 The page shows all current loans, reserved or not, and the **overdue** ones. The reminder e-mail and the overdue ticket are those of temporary loans (**General** tab).
+
+### Having a disposal approved
+
+To have a manager agree before a donation, a sale, a destruction or a decommissioning. Enable it per entity in Setup > AssetSign > **Leaving the inventory**, **Approval** tab (disabled by default): tick the disposals concerned, then choose the person or group who approves. The approver needs the right to approve requests in their GLPI profile.
+
+1. **Propose**: on the item, **Handovers** tab, "Disposal to be approved" block, choose the disposal, enter the reason, then click **Propose the disposal**. GLPI creates a ticket, links the item to it and requests its approval. Your profile must allow you to create a ticket and request its approval.
+2. **Answer**: the approver receives the GLPI approval notification and answers in the ticket. A refusal needs a reason. The person who proposed the disposal cannot answer, even as a member of the group.
+3. **Create the record**: once approved, the "Create a … record" button appears on the item. One approval allows a single record; if it is cancelled or expires, the approval can be used again. The record is linked to the ticket.
+
+- **Status change**: if a status of the item usually creates the record, nothing is created until the disposal is approved; a message says so.
+- **Decommissioning**: it has no record. The plugin only sets the decommission date of the Management tab after approval, through the item's status or the **Save the decommission date** button.
+- **History**: the request, the answer and the disposal are in the history of the item and of the ticket, and in Assets > AssetSign > Exit and seizure > **Disposal requests**.
+- Deleting the ticket or its approval closes the request: a new one must be proposed.
 
 ### Quantities and stock
 
