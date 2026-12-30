@@ -47,7 +47,7 @@
                 <td>
                   {% if item.until %}
                     <span class="badge {{ item.overdue ? 'bg-danger-subtle text-danger-emphasis' : 'bg-warning-subtle text-warning-emphasis' }}">{{ item.until|formatted_date }}</span>
-                    {% if item.loan_url %}<a class="ms-1" href="{{ item.loan_url }}">{{ __('Fiche', 'assetsign') }}</a>{% endif %}
+                    {% if item.loan_url %}<a class="text-decoration-underline ms-1" href="{{ item.loan_url }}">{{ __('Fiche', 'assetsign') }}</a>{% endif %}
                   {% endif %}
                 </td>
               </tr>
