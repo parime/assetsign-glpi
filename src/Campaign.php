@@ -796,52 +796,39 @@ class Campaign extends Compat\Base\CampaignBase
        global $DB;
 
        $count = 0;
-      foreach ($DB->request(['FROM' => Config::getTable(), 'WHERE' => ['charter_campaign_enabled' => 1]]) as $config) {
-          $entitiesId = (int) $config['entities_id'];
-         foreach (self::chartersToFollow($entitiesId) as $charter) {
-             $last = $DB->request([
-                 'SELECT' => ['date_creation'],
-                 'FROM'   => self::getTable(),
-                 'WHERE'  => self::charterCriteria($entitiesId, $charter) + ['entities_id' => $entitiesId, 'is_on_demand' => 0],
-                 'ORDER'  => 'date_creation DESC',
-                 'LIMIT'  => 1,
-             ])->current();
-            if (!CampaignLogic::charterRenewalDue($last['date_creation'] ?? null, (int) $config['charter_renewal_months'], time())) {
-                continue;
-            }
-             $count += self::launchFollowUp($entitiesId, $charter, (int) $config['charter_deadline_days'], false);
+       // Issue #590 : réglage général de l'entité, ou réglage propre à la charte.
+      foreach (CharterSchedule::renewals() as $plan) {
+          $last = $DB->request([
+              'SELECT' => ['date_creation'],
+              'FROM'   => self::getTable(),
+              'WHERE'  => self::charterCriteria($plan['entities_id'], $plan['charter']) + ['entities_id' => $plan['entities_id'], 'is_on_demand' => 0],
+              'ORDER'  => 'date_creation DESC',
+              'LIMIT'  => 1,
+          ])->current();
+         if (CampaignLogic::charterRenewalDue($last['date_creation'] ?? null, $plan['months'], time())) {
+             $count += self::launchFollowUp($plan, false);
          }
       }
        return $count;
    }
 
    /**
-    * Issue #517 : chartes suivies par les tâches automatiques d'une entité : ses chartes actives
-    * qui ont un contenu, sinon la charte historique sans fiche (null).
+    * Campagne lancée par une tâche automatique (renouvellement ou nouvelle version) : 1 ou 0.
     *
-    * @return list<Charter|null>
+    * @param array{entities_id: int, charter: ?Charter, deadline_days: int, is_recursive: bool} $plan
     */
-   private static function chartersToFollow(int $entitiesId): array {
-       $charters = array_values(array_filter(
-           Charter::forEntity($entitiesId),
-           static fn (Charter $charter): bool => $charter->isConfigured($entitiesId)
-       ));
-       return $charters !== [] ? $charters : [null];
-   }
-
-   /** Campagne lancée par une tâche automatique (renouvellement ou nouvelle version) : 1 ou 0. */
-   private static function launchFollowUp(int $entitiesId, ?Charter $charter, int $deadlineDays, bool $onlyOutdated): int {
+   private static function launchFollowUp(array $plan, bool $onlyOutdated): int {
       try {
           $campaign = self::launch([
               'name'          => '',
               'type'          => CampaignLogic::TYPE_CHARTER,
-              'charters_id'   => $charter?->getID() ?? 0,
+              'charters_id'   => $plan['charter']?->getID() ?? 0,
               'only_outdated' => $onlyOutdated,
-              'entities_id'   => $entitiesId,
-              'is_recursive'  => true,
+              'entities_id'   => $plan['entities_id'],
+              'is_recursive'  => $plan['is_recursive'],
               'groups_id'     => 0,
               'profiles_id'   => 0,
-              'date_deadline' => date('Y-m-d', strtotime('+' . max(1, $deadlineDays) . ' days')),
+              'date_deadline' => date('Y-m-d', strtotime('+' . $plan['deadline_days'] . ' days')),
           ]);
       } catch (\RuntimeException $e) {
           \Glpi\Error\ErrorHandler::logCaughtException($e);
@@ -1181,19 +1168,13 @@ class Campaign extends Compat\Base\CampaignBase
     * @return int nombre de campagnes lancees
     */
    public static function runCharterVersionChecks(): int {
-       global $DB;
-
        $count = 0;
-      foreach ($DB->request(['FROM' => Config::getTable(), 'WHERE' => ['charter_resign_on_change' => 1]]) as $config) {
-          $entitiesId = (int) $config['entities_id'];
-         foreach (self::chartersToFollow($entitiesId) as $charter) {
-            if (!self::isCurrentCharterUndistributed($entitiesId, $charter)
-                || self::findRunningCharter($entitiesId, $charter) !== null
-                || self::outdatedSignerIds($entitiesId, $charter) === []
-            ) {
-                continue;
-            }
-             $count += self::launchFollowUp($entitiesId, $charter, (int) $config['charter_deadline_days'], true);
+      foreach (CharterSchedule::resigns() as $plan) {
+         if (self::isCurrentCharterUndistributed($plan['entities_id'], $plan['charter'])
+             && self::findRunningCharter($plan['entities_id'], $plan['charter']) === null
+             && self::outdatedSignerIds($plan['entities_id'], $plan['charter']) !== []
+         ) {
+             $count += self::launchFollowUp($plan, true);
          }
       }
        return $count;

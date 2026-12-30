@@ -12792,3 +12792,111 @@ msgstr "Удалить эти условия окончательно?"
 
 msgid "Texte des conditions"
 msgstr "Текст условий"
+
+msgid "Chartes"
+msgstr "Регламенты"
+
+msgid "Cette personne ne peut pas être responsable : son compte doit être actif et habilité dans l'entité de la charte."
+msgstr "Этот человек не может быть ответственным: его учётная запись должна быть активна и иметь права в организации регламента."
+
+msgid "Prévient le responsable d'une charte à l'approche de sa prochaine révision, puis quand la date est dépassée"
+msgstr "Уведомляет ответственного за регламент о приближении следующего пересмотра, а затем о пропуске даты"
+
+msgid "Les chartes informatiques que les personnes signent (responsabilité du matériel, usage de l'IA, confidentialité...), avec leur responsable et leur prochaine révision."
+msgstr "ИТ-регламенты, которые подписывают люди (ответственность за оборудование, использование ИИ, конфиденциальность...), с ответственным и датой следующего пересмотра."
+
+msgid "Ajoutez une charte, choisissez son responsable et la date de sa prochaine révision : il est prévenu à l'approche de cette date, puis quand elle est dépassée. Le texte n'est jamais modifié automatiquement."
+msgstr "Добавьте регламент, выберите ответственного и дату следующего пересмотра: он получит уведомление, когда дата приблизится и когда она пройдёт. Текст никогда не меняется автоматически."
+
+msgid "Charte à réviser bientôt"
+msgstr "Скоро пересмотр регламента"
+
+msgid "Révision de la charte en retard"
+msgstr "Пересмотр регламента просрочен"
+
+msgid "Responsable de la charte"
+msgstr "Ответственный за регламент"
+
+msgid "Prochaine révision"
+msgstr "Следующий пересмотр"
+
+msgid "Lien vers la charte"
+msgstr "Ссылка на регламент"
+
+msgid "Chartes informatiques et conditions particulières"
+msgstr "ИТ-регламенты и особые условия"
+
+msgid "Révision en retard"
+msgstr "Пересмотр просрочен"
+
+msgid "À réviser bientôt"
+msgstr "Скоро пересмотр"
+
+msgid "Cette personne n'a pas d'adresse e-mail dans GLPI : elle ne reçoit pas les rappels."
+msgstr "У этого человека нет адреса электронной почты в GLPI: он не получает напоминания."
+
+msgid "Cette personne n'a plus de compte actif dans l'entité : choisissez un autre responsable, sinon personne ne reçoit les rappels."
+msgstr "У этого человека больше нет активной учётной записи в организации: выберите другого ответственного, иначе напоминания никто не получит."
+
+msgid "Date de la prochaine révision"
+msgstr "Дата следующего пересмотра"
+
+#, php-format
+msgid "Facultatif. Le responsable reçoit un e-mail %d jours avant cette date, puis un autre si elle est dépassée. Une fois la charte relue, indiquez une nouvelle date."
+msgstr "Необязательно. Ответственный получает письмо за %d дней до этой даты, а затем ещё одно, если она прошла. После пересмотра регламента укажите новую дату."
+
+msgid "Faire signer périodiquement"
+msgstr "Периодическое подписание"
+
+msgid "Le réglage général se trouve dans la configuration du plugin. Avec une période choisie ici, la première campagne de signature part au prochain passage de la tâche planifiée, si aucune n'a eu lieu pendant cette période."
+msgstr "Общая настройка находится в конфигурации плагина. Если период выбран здесь, первая кампания подписания начнётся при следующем запуске запланированной задачи, если за этот период кампаний не было."
+
+msgid "Nouvelle signature automatique quand la charte change"
+msgstr "Автоматическое повторное подписание при изменении регламента"
+
+msgid "Oui, à la période choisie ici"
+msgstr "Да, с выбранным здесь периодом"
+
+msgid "Responsable et prochaine révision"
+msgstr "Ответственный и следующий пересмотр"
+
+msgid "Retour aux chartes"
+msgstr "Назад к регламентам"
+
+#, php-format
+msgid "Réglage général (%d)"
+msgstr "Общая настройка (%d)"
+
+msgid "Réglage général (non)"
+msgstr "Общая настройка (нет)"
+
+msgid "Réglage général (oui)"
+msgstr "Общая настройка (да)"
+
+#, php-format
+msgid "Réglage général (tous les %d mois)"
+msgstr "Общая настройка (каждые %d мес.)"
+
+msgid "Vide : réglage général."
+msgstr "Пусто: общая настройка."
+
+msgid "Historique des versions"
+msgstr "История версий"
+
+msgid "Responsable"
+msgstr "Ответственный"
+
+msgid "Réglages généraux"
+msgstr "Общие настройки"
+
+msgid "À remplacer"
+msgstr "Нужна замена"
+
+msgid "Les chartes, leur responsable et leur prochaine révision se gèrent dans Parc > AssetSign > Chartes, avec le droit « Chartes informatiques et conditions particulières » du profil."
+msgstr "Регламенты, ответственные и следующий пересмотр управляются в разделе Активы > AssetSign > Регламенты, с правом профиля «ИТ-регламенты и особые условия»."
+
+msgid "Ouvrir les chartes"
+msgstr "Открыть регламенты"
+
+msgid "Réglage général de l'entité : chaque charte le suit, sauf si elle a son propre réglage."
+msgstr "Общая настройка организации: каждый регламент следует ей, если у него нет собственной настройки."

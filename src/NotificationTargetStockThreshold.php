@@ -21,11 +21,7 @@ use Entity;
 use GlpiPlugin\Assetsign\Notification\NotificationTexts;
 use GlpiPlugin\Assetsign\Notification\PluginNotifications;
 use Group_User;
-use Notification;
-use Notification_NotificationTemplate;
 use NotificationTarget;
-use NotificationTemplate;
-use NotificationTemplateTranslation;
 use User;
 use UserEmail;
 
@@ -143,21 +139,6 @@ class NotificationTargetStockThreshold extends NotificationTarget
    }
 
    public static function uninstall(): void {
-      global $DB;
-
-      $ids = static fn (string $table): array => array_map('intval', array_column(iterator_to_array($DB->request([
-         'SELECT' => ['id'], 'FROM' => $table, 'WHERE' => ['itemtype' => StockThreshold::class],
-      ]), false), 'id'));
-      $notifIds = $ids(Notification::getTable());
-      $templateIds = $ids(NotificationTemplate::getTable());
-      if ($notifIds !== []) {
-         $DB->delete(NotificationTarget::getTable(), ['notifications_id' => $notifIds]);
-         $DB->delete(Notification_NotificationTemplate::getTable(), ['notifications_id' => $notifIds]);
-         $DB->delete(Notification::getTable(), ['id' => $notifIds]);
-      }
-      if ($templateIds !== []) {
-         $DB->delete(NotificationTemplateTranslation::getTable(), ['notificationtemplates_id' => $templateIds]);
-         $DB->delete(NotificationTemplate::getTable(), ['id' => $templateIds]);
-      }
+      PluginNotifications::uninstall(StockThreshold::class);
    }
 }

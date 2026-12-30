@@ -11481,3 +11481,111 @@ msgstr "Eliminare definitivamente queste condizioni?"
 
 msgid "Texte des conditions"
 msgstr "Testo delle condizioni"
+
+msgid "Chartes"
+msgstr "Regolamenti"
+
+msgid "Cette personne ne peut pas être responsable : son compte doit être actif et habilité dans l'entité de la charte."
+msgstr "Questa persona non può essere responsabile: il suo account deve essere attivo e autorizzato nell'entità del regolamento."
+
+msgid "Prévient le responsable d'une charte à l'approche de sa prochaine révision, puis quand la date est dépassée"
+msgstr "Avvisa il responsabile di un regolamento all'avvicinarsi della prossima revisione, poi quando la data è superata"
+
+msgid "Les chartes informatiques que les personnes signent (responsabilité du matériel, usage de l'IA, confidentialité...), avec leur responsable et leur prochaine révision."
+msgstr "I regolamenti informatici che le persone firmano (responsabilità del materiale, uso dell'IA, riservatezza...), con il loro responsabile e la prossima revisione."
+
+msgid "Ajoutez une charte, choisissez son responsable et la date de sa prochaine révision : il est prévenu à l'approche de cette date, puis quand elle est dépassée. Le texte n'est jamais modifié automatiquement."
+msgstr "Aggiunga un regolamento, scelga il responsabile e la data della prossima revisione: viene avvisato all'avvicinarsi di questa data, poi quando è superata. Il testo non viene mai modificato automaticamente."
+
+msgid "Charte à réviser bientôt"
+msgstr "Regolamento da rivedere a breve"
+
+msgid "Révision de la charte en retard"
+msgstr "Revisione del regolamento in ritardo"
+
+msgid "Responsable de la charte"
+msgstr "Responsabile del regolamento"
+
+msgid "Prochaine révision"
+msgstr "Prossima revisione"
+
+msgid "Lien vers la charte"
+msgstr "Link al regolamento"
+
+msgid "Chartes informatiques et conditions particulières"
+msgstr "Regolamenti informatici e condizioni particolari"
+
+msgid "Révision en retard"
+msgstr "Revisione in ritardo"
+
+msgid "À réviser bientôt"
+msgstr "Da rivedere a breve"
+
+msgid "Cette personne n'a pas d'adresse e-mail dans GLPI : elle ne reçoit pas les rappels."
+msgstr "Questa persona non ha un indirizzo e-mail in GLPI: non riceve i promemoria."
+
+msgid "Cette personne n'a plus de compte actif dans l'entité : choisissez un autre responsable, sinon personne ne reçoit les rappels."
+msgstr "Questa persona non ha più un account attivo nell'entità: scelga un altro responsabile, altrimenti nessuno riceve i promemoria."
+
+msgid "Date de la prochaine révision"
+msgstr "Data della prossima revisione"
+
+#, php-format
+msgid "Facultatif. Le responsable reçoit un e-mail %d jours avant cette date, puis un autre si elle est dépassée. Une fois la charte relue, indiquez une nouvelle date."
+msgstr "Facoltativo. Il responsabile riceve un'e-mail %d giorni prima di questa data, poi un'altra se è superata. Una volta riletto il regolamento, indichi una nuova data."
+
+msgid "Faire signer périodiquement"
+msgstr "Far firmare periodicamente"
+
+msgid "Le réglage général se trouve dans la configuration du plugin. Avec une période choisie ici, la première campagne de signature part au prochain passage de la tâche planifiée, si aucune n'a eu lieu pendant cette période."
+msgstr "L'impostazione generale si trova nella configurazione del plugin. Con un periodo scelto qui, la prima campagna di firma parte alla prossima esecuzione dell'attività pianificata, se non ce n'è stata nessuna in questo periodo."
+
+msgid "Nouvelle signature automatique quand la charte change"
+msgstr "Nuova firma automatica quando il regolamento cambia"
+
+msgid "Oui, à la période choisie ici"
+msgstr "Sì, con il periodo scelto qui"
+
+msgid "Responsable et prochaine révision"
+msgstr "Responsabile e prossima revisione"
+
+msgid "Retour aux chartes"
+msgstr "Torna ai regolamenti"
+
+#, php-format
+msgid "Réglage général (%d)"
+msgstr "Impostazione generale (%d)"
+
+msgid "Réglage général (non)"
+msgstr "Impostazione generale (no)"
+
+msgid "Réglage général (oui)"
+msgstr "Impostazione generale (sì)"
+
+#, php-format
+msgid "Réglage général (tous les %d mois)"
+msgstr "Impostazione generale (ogni %d mesi)"
+
+msgid "Vide : réglage général."
+msgstr "Vuoto: impostazione generale."
+
+msgid "Historique des versions"
+msgstr "Cronologia delle versioni"
+
+msgid "Responsable"
+msgstr "Responsabile"
+
+msgid "Réglages généraux"
+msgstr "Impostazioni generali"
+
+msgid "À remplacer"
+msgstr "Da sostituire"
+
+msgid "Les chartes, leur responsable et leur prochaine révision se gèrent dans Parc > AssetSign > Chartes, avec le droit « Chartes informatiques et conditions particulières » du profil."
+msgstr "I regolamenti, il loro responsabile e la prossima revisione si gestiscono in Asset > AssetSign > Regolamenti, con il permesso «Regolamenti informatici e condizioni particolari» del profilo."
+
+msgid "Ouvrir les chartes"
+msgstr "Aprire i regolamenti"
+
+msgid "Réglage général de l'entité : chaque charte le suit, sauf si elle a son propre réglage."
+msgstr "Impostazione generale dell'entità: ogni regolamento la segue, salvo se ha una propria impostazione."

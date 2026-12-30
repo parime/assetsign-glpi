@@ -16,19 +16,16 @@
  */
 
 /**
- * Issue #517 : fiche d'une charte informatique (nom, révision, source du contenu), ouverte depuis
- * l'onglet « Chartes informatiques » de la configuration du plugin. Aucune entrée de menu.
+ * Issue #517 : fiche d'une charte informatique (nom, révision, source du contenu), ouverte depuis la
+ * page « Chartes » (Parc > AssetSign, issue #590) et contrôlée par le droit des chartes.
  * Issue #558 : même page pour les conditions particulières d'un type de matériel (specific_terms=1
  * pour en créer), ouverte depuis Fiches signées > Attribution.
  */
 
 use GlpiPlugin\Assetsign\Charter;
-use GlpiPlugin\Assetsign\Config;
-
-global $CFG_GLPI;
+use GlpiPlugin\Assetsign\Menu;
 
 $item = new Charter();
-$configUrl = static fn (int $entitiesId): string => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/config.php?entities_id=' . $entitiesId;
 
 // check() accepte l'identifiant 0 comme un nouvel objet : refusé pour une modification ou une suppression.
 if ((isset($_POST['update']) || isset($_POST['purge'])) && (int) ($_POST['id'] ?? 0) <= 0) {
@@ -38,7 +35,10 @@ if ((isset($_POST['update']) || isset($_POST['purge'])) && (int) ($_POST['id'] ?
 if (isset($_POST['add'])) {
     $item->check(-1, CREATE, $_POST);
     $id = $item->add($_POST);
-    Html::redirect($id ? Charter::getFormURLWithID((int) $id) : $configUrl((int) ($_POST['entities_id'] ?? 0)));
+   if ($id) {
+       Html::redirect(Charter::getFormURLWithID((int) $id));
+   }
+    Html::back();
 } else if (isset($_POST['update'])) {
     $item->check((int) $_POST['id'], UPDATE);
     // L'entité ne change pas : seule celle d'origine vient d'être contrôlée.
@@ -47,15 +47,14 @@ if (isset($_POST['add'])) {
     Html::back();
 } else if (isset($_POST['purge'])) {
     $item->check((int) $_POST['id'], PURGE);
-    $entitiesId = (int) $item->fields['entities_id'];
-    $anchor = $item->isSpecificTerms() ? '#tab-handover' : '#tab-charters';
+    $listUrl = Charter::getListUrl($item->isSpecificTerms(), (int) $item->fields['entities_id']);
    if ($item->delete(['id' => (int) $_POST['id']], true)) {
-       Html::redirect($configUrl($entitiesId) . $anchor);
+       Html::redirect($listUrl);
    }
     Html::back();
 }
 
-Session::checkRight(Config::$rightname, READ);
+Session::checkRight(Charter::$rightname, READ);
 $id = (int) ($_GET['id'] ?? 0);
 if ($id > 0) {
     $item->check($id, READ);
@@ -67,7 +66,11 @@ if ($id > 0) {
 }
 
 $specificTerms = $id > 0 ? $item->isSpecificTerms() : !empty($_GET['specific_terms']);
-Html::header($specificTerms ? __('Conditions particulières', 'assetsign') : Charter::getTypeName(1), $_SERVER['PHP_SELF'], 'config', \Plugin::class);
+if ($specificTerms) {
+    Html::header(__('Conditions particulières', 'assetsign'), $_SERVER['PHP_SELF'], 'config', \Plugin::class);
+} else {
+    Html::header(Charter::getTypeName(1), $_SERVER['PHP_SELF'], 'assets', Menu::class, Charter::class);
+}
 $item->showForm($id, [
     'entities_id'    => $entitiesId ?? Session::getActiveEntity(),
     'specific_terms' => $specificTerms,

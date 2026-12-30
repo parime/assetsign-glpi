@@ -40,8 +40,10 @@ if (isset($_POST['launch_resign'])) {
    if (!Session::haveAccessToEntity($launchEntityId)) {
       throw new \Glpi\Exception\Http\AccessDeniedHttpException();
    }
-   $deadlineDays = max(1, (int) (\GlpiPlugin\Assetsign\Config::getForEntity($launchEntityId)->fields['charter_deadline_days'] ?? 30));
    try {
+      // Issue #590 : délai propre à la charte, sinon celui de la configuration.
+      $resignCharter = Campaign::resolveCharter($launchEntityId, (int) ($_POST['charters_id'] ?? 0));
+      $deadlineDays = \GlpiPlugin\Assetsign\CharterSchedule::deadlineDays($resignCharter, $launchEntityId);
       $campaign = Campaign::launch([
          'name'          => '',
          'type'          => CampaignLogic::TYPE_CHARTER,

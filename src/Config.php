@@ -341,10 +341,11 @@ class Config extends Compat\Base\ConfigBase
        $stockSettings = StockThreshold::formData($entities_id, $config);
        \Glpi\Application\View\TemplateRenderer::getInstance()->display('@assetsign/config_form.html.twig', [
            'config'          => $config->fields,
-           // Issue #517 : chartes informatiques de l'entité réglée (onglet Chartes informatiques).
-           'charters'          => Charter::listForConfig($entities_id),
+           // Issue #590 : les chartes ont leur page ; la configuration n'en garde que les réglages généraux.
+           'can_view_charters' => (bool) Charter::canView(),
+           'charters_url'      => Charter::getListUrl(false, $entities_id),
            // Issue #558 : conditions particulières par type de matériel (Fiches signées > Attribution).
-           'specific_terms'    => Charter::listForConfig($entities_id, true),
+           'specific_terms'    => Charter::canView() ? Charter::listForConfig($entities_id, true) : [],
            'can_edit_charters' => Charter::canCreate(),
            'charter_form_url'  => Charter::getFormURL(),
            // Issue #221 : liste effective des taches d'arrivee (la liste par defaut si vide).

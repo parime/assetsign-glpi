@@ -11403,3 +11403,111 @@ msgstr "Trwale usunąć te warunki?"
 
 msgid "Texte des conditions"
 msgstr "Treść warunków"
+
+msgid "Chartes"
+msgstr "Regulaminy"
+
+msgid "Cette personne ne peut pas être responsable : son compte doit être actif et habilité dans l'entité de la charte."
+msgstr "Ta osoba nie może być odpowiedzialna: jej konto musi być aktywne i uprawnione w jednostce regulaminu."
+
+msgid "Prévient le responsable d'une charte à l'approche de sa prochaine révision, puis quand la date est dépassée"
+msgstr "Powiadamia osobę odpowiedzialną za regulamin, gdy zbliża się jego następny przegląd, a potem gdy termin minął"
+
+msgid "Les chartes informatiques que les personnes signent (responsabilité du matériel, usage de l'IA, confidentialité...), avec leur responsable et leur prochaine révision."
+msgstr "Regulaminy IT podpisywane przez użytkowników (odpowiedzialność za sprzęt, korzystanie z AI, poufność...), wraz z osobą odpowiedzialną i następnym przeglądem."
+
+msgid "Ajoutez une charte, choisissez son responsable et la date de sa prochaine révision : il est prévenu à l'approche de cette date, puis quand elle est dépassée. Le texte n'est jamais modifié automatiquement."
+msgstr "Dodaj regulamin, wybierz osobę odpowiedzialną i datę następnego przeglądu: otrzyma ona powiadomienie, gdy data się zbliża, a potem gdy minie. Tekst nigdy nie jest zmieniany automatycznie."
+
+msgid "Charte à réviser bientôt"
+msgstr "Regulamin wkrótce do przeglądu"
+
+msgid "Révision de la charte en retard"
+msgstr "Przegląd regulaminu opóźniony"
+
+msgid "Responsable de la charte"
+msgstr "Osoba odpowiedzialna za regulamin"
+
+msgid "Prochaine révision"
+msgstr "Następny przegląd"
+
+msgid "Lien vers la charte"
+msgstr "Link do regulaminu"
+
+msgid "Chartes informatiques et conditions particulières"
+msgstr "Regulaminy IT i warunki szczególne"
+
+msgid "Révision en retard"
+msgstr "Przegląd opóźniony"
+
+msgid "À réviser bientôt"
+msgstr "Wkrótce do przeglądu"
+
+msgid "Cette personne n'a pas d'adresse e-mail dans GLPI : elle ne reçoit pas les rappels."
+msgstr "Ta osoba nie ma adresu e-mail w GLPI: nie otrzymuje przypomnień."
+
+msgid "Cette personne n'a plus de compte actif dans l'entité : choisissez un autre responsable, sinon personne ne reçoit les rappels."
+msgstr "Ta osoba nie ma już aktywnego konta w jednostce: wybierz inną osobę odpowiedzialną, w przeciwnym razie nikt nie otrzyma przypomnień."
+
+msgid "Date de la prochaine révision"
+msgstr "Data następnego przeglądu"
+
+#, php-format
+msgid "Facultatif. Le responsable reçoit un e-mail %d jours avant cette date, puis un autre si elle est dépassée. Une fois la charte relue, indiquez une nouvelle date."
+msgstr "Opcjonalnie. Osoba odpowiedzialna otrzymuje e-mail %d dni przed tą datą, a potem kolejny, jeśli termin minął. Po przeglądzie regulaminu podaj nową datę."
+
+msgid "Faire signer périodiquement"
+msgstr "Podpisywanie okresowe"
+
+msgid "Le réglage général se trouve dans la configuration du plugin. Avec une période choisie ici, la première campagne de signature part au prochain passage de la tâche planifiée, si aucune n'a eu lieu pendant cette période."
+msgstr "Ustawienie ogólne znajduje się w konfiguracji wtyczki. Przy okresie wybranym tutaj pierwsza kampania podpisów rozpocznie się przy następnym uruchomieniu zaplanowanego zadania, jeśli w tym okresie żadnej nie było."
+
+msgid "Nouvelle signature automatique quand la charte change"
+msgstr "Automatyczny nowy podpis po zmianie regulaminu"
+
+msgid "Oui, à la période choisie ici"
+msgstr "Tak, w okresie wybranym tutaj"
+
+msgid "Responsable et prochaine révision"
+msgstr "Osoba odpowiedzialna i następny przegląd"
+
+msgid "Retour aux chartes"
+msgstr "Powrót do regulaminów"
+
+#, php-format
+msgid "Réglage général (%d)"
+msgstr "Ustawienie ogólne (%d)"
+
+msgid "Réglage général (non)"
+msgstr "Ustawienie ogólne (nie)"
+
+msgid "Réglage général (oui)"
+msgstr "Ustawienie ogólne (tak)"
+
+#, php-format
+msgid "Réglage général (tous les %d mois)"
+msgstr "Ustawienie ogólne (co %d mies.)"
+
+msgid "Vide : réglage général."
+msgstr "Puste: ustawienie ogólne."
+
+msgid "Historique des versions"
+msgstr "Historia wersji"
+
+msgid "Responsable"
+msgstr "Osoba odpowiedzialna"
+
+msgid "Réglages généraux"
+msgstr "Ustawienia ogólne"
+
+msgid "À remplacer"
+msgstr "Do zastąpienia"
+
+msgid "Les chartes, leur responsable et leur prochaine révision se gèrent dans Parc > AssetSign > Chartes, avec le droit « Chartes informatiques et conditions particulières » du profil."
+msgstr "Regulaminami, osobami odpowiedzialnymi i następnym przeglądem zarządza się w Zasoby > AssetSign > Regulaminy, z uprawnieniem profilu „Regulaminy IT i warunki szczególne”."
+
+msgid "Ouvrir les chartes"
+msgstr "Otwórz regulaminy"
+
+msgid "Réglage général de l'entité : chaque charte le suit, sauf si elle a son propre réglage."
+msgstr "Ustawienie ogólne jednostki: każdy regulamin je stosuje, chyba że ma własne ustawienie."

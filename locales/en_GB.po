@@ -11287,3 +11287,111 @@ msgstr "Permanently delete these terms?"
 
 msgid "Texte des conditions"
 msgstr "Text of the terms"
+
+msgid "Chartes"
+msgstr "Charters"
+
+msgid "Cette personne ne peut pas être responsable : son compte doit être actif et habilité dans l'entité de la charte."
+msgstr "This person cannot be the owner: their account must be active and authorized in the charter's entity."
+
+msgid "Prévient le responsable d'une charte à l'approche de sa prochaine révision, puis quand la date est dépassée"
+msgstr "Notifies the owner of a charter when its next review is approaching, then when the date has passed"
+
+msgid "Les chartes informatiques que les personnes signent (responsabilité du matériel, usage de l'IA, confidentialité...), avec leur responsable et leur prochaine révision."
+msgstr "The IT charters people sign (equipment responsibility, AI use, confidentiality...), with their owner and their next review."
+
+msgid "Ajoutez une charte, choisissez son responsable et la date de sa prochaine révision : il est prévenu à l'approche de cette date, puis quand elle est dépassée. Le texte n'est jamais modifié automatiquement."
+msgstr "Add a charter, choose its owner and the date of its next review: they are notified when this date approaches, then when it has passed. The text is never changed automatically."
+
+msgid "Charte à réviser bientôt"
+msgstr "Charter due for review soon"
+
+msgid "Révision de la charte en retard"
+msgstr "Charter review overdue"
+
+msgid "Responsable de la charte"
+msgstr "Charter owner"
+
+msgid "Prochaine révision"
+msgstr "Next review"
+
+msgid "Lien vers la charte"
+msgstr "Link to the charter"
+
+msgid "Chartes informatiques et conditions particulières"
+msgstr "IT charters and specific terms"
+
+msgid "Révision en retard"
+msgstr "Review overdue"
+
+msgid "À réviser bientôt"
+msgstr "Due for review soon"
+
+msgid "Cette personne n'a pas d'adresse e-mail dans GLPI : elle ne reçoit pas les rappels."
+msgstr "This person has no email address in GLPI: they do not receive the reminders."
+
+msgid "Cette personne n'a plus de compte actif dans l'entité : choisissez un autre responsable, sinon personne ne reçoit les rappels."
+msgstr "This person no longer has an active account in the entity: choose another owner, otherwise nobody receives the reminders."
+
+msgid "Date de la prochaine révision"
+msgstr "Next review date"
+
+#, php-format
+msgid "Facultatif. Le responsable reçoit un e-mail %d jours avant cette date, puis un autre si elle est dépassée. Une fois la charte relue, indiquez une nouvelle date."
+msgstr "Optional. The owner receives an email %d days before this date, then another one if it has passed. Once the charter has been reviewed, set a new date."
+
+msgid "Faire signer périodiquement"
+msgstr "Have it signed periodically"
+
+msgid "Le réglage général se trouve dans la configuration du plugin. Avec une période choisie ici, la première campagne de signature part au prochain passage de la tâche planifiée, si aucune n'a eu lieu pendant cette période."
+msgstr "The general setting is in the plugin configuration. With a period chosen here, the first signature campaign starts the next time the scheduled task runs, if none took place during this period."
+
+msgid "Nouvelle signature automatique quand la charte change"
+msgstr "Automatic new signature when the charter changes"
+
+msgid "Oui, à la période choisie ici"
+msgstr "Yes, at the period chosen here"
+
+msgid "Responsable et prochaine révision"
+msgstr "Owner and next review"
+
+msgid "Retour aux chartes"
+msgstr "Back to charters"
+
+#, php-format
+msgid "Réglage général (%d)"
+msgstr "General setting (%d)"
+
+msgid "Réglage général (non)"
+msgstr "General setting (no)"
+
+msgid "Réglage général (oui)"
+msgstr "General setting (yes)"
+
+#, php-format
+msgid "Réglage général (tous les %d mois)"
+msgstr "General setting (every %d months)"
+
+msgid "Vide : réglage général."
+msgstr "Empty: general setting."
+
+msgid "Historique des versions"
+msgstr "Version history"
+
+msgid "Responsable"
+msgstr "Owner"
+
+msgid "Réglages généraux"
+msgstr "General settings"
+
+msgid "À remplacer"
+msgstr "To be replaced"
+
+msgid "Les chartes, leur responsable et leur prochaine révision se gèrent dans Parc > AssetSign > Chartes, avec le droit « Chartes informatiques et conditions particulières » du profil."
+msgstr "Charters, their owner and their next review are managed in Assets > AssetSign > Charters, with the \"IT charters and specific terms\" right of the profile."
+
+msgid "Ouvrir les chartes"
+msgstr "Open the charters"
+
+msgid "Réglage général de l'entité : chaque charte le suit, sauf si elle a son propre réglage."
+msgstr "General setting of the entity: every charter follows it, unless it has its own setting."

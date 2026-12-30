@@ -21,6 +21,7 @@ use Notification;
 use Notification_NotificationTemplate;
 use NotificationTarget;
 use NotificationTemplate;
+use NotificationTemplateTranslation;
 
 /**
  * Issue #473 : installation commune des notifications des campagnes d'attestation et des départs
@@ -68,6 +69,30 @@ final class PluginNotifications
                  'items_id'         => $target,
              ]);
          }
+      }
+   }
+
+   /**
+    * Désinstallation : notifications, cibles et modèles d'un type d'objet du plugin.
+    *
+    * @param class-string $itemtype
+    */
+   public static function uninstall(string $itemtype): void {
+      global $DB;
+
+      $ids = static fn (string $table): array => array_map('intval', array_column(iterator_to_array($DB->request([
+         'SELECT' => ['id'], 'FROM' => $table, 'WHERE' => ['itemtype' => $itemtype],
+      ]), false), 'id'));
+      $notifIds = $ids(Notification::getTable());
+      $templateIds = $ids(NotificationTemplate::getTable());
+      if ($notifIds !== []) {
+         $DB->delete(NotificationTarget::getTable(), ['notifications_id' => $notifIds]);
+         $DB->delete(Notification_NotificationTemplate::getTable(), ['notifications_id' => $notifIds]);
+         $DB->delete(Notification::getTable(), ['id' => $notifIds]);
+      }
+      if ($templateIds !== []) {
+         $DB->delete(NotificationTemplateTranslation::getTable(), ['notificationtemplates_id' => $templateIds]);
+         $DB->delete(NotificationTemplate::getTable(), ['id' => $templateIds]);
       }
    }
 

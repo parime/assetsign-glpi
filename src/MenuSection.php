@@ -24,7 +24,7 @@ use Session;
  * Issue #330 : organisation des sous-pages de l'unique entrée Parc > AssetSign (Menu).
  *
  * Quatre rubriques, chacune avec ses pages : Attributions (attributions, mouvements, départs,
- * campagnes d'attestation), Attestations d'effacement, Fiches de maintenance (droit propre,
+ * campagnes d'attestation, chartes), Attestations d'effacement, Fiches de maintenance (droit propre,
  * Profile::RIGHT_MAINTENANCE) et Pilotage du parc (tableau de bord RSE, quantités, renouvellement, contrôle
  * d'intégrité, inventaire physique, échéances). Chaque
  * page déclare elle-même son entrée et son droit (getMenuContent()) : une page, et une rubrique
@@ -41,7 +41,7 @@ final class MenuSection
                'label' => Assetsign::getTypeName(2),
                'icon'  => Assetsign::getIcon(),
                // Issue #507 : matériel à récupérer, à côté des départs.
-               'pages' => [Assetsign::class, Movement::class, Departure::class, Recovery::class, Campaign::class, ProofExport::class],
+               'pages' => [Assetsign::class, Movement::class, Departure::class, Recovery::class, Campaign::class, Charter::class, ProofExport::class],
            ],
            // Issue #326 : sortie du parc (effacement) et saisie d'un materiel (chaine de possession).
            'wipe' => [
@@ -97,6 +97,11 @@ final class MenuSection
                'page'     => 'campaigns',
                'purpose'  => __('Les campagnes d\'attestation de détention : chaque personne confirme le matériel qu\'elle détient, ou signale un écart.', 'assetsign'),
                'expected' => __('Lancez une campagne avec « Nouvelle campagne », puis suivez le taux de réponse et les écarts, et relancez les personnes sans réponse avant la date limite.', 'assetsign'),
+           ],
+           Charter::class => [
+               'page'     => 'charters',
+               'purpose'  => __('Les chartes informatiques que les personnes signent (responsabilité du matériel, usage de l\'IA, confidentialité...), avec leur responsable et leur prochaine révision.', 'assetsign'),
+               'expected' => __('Ajoutez une charte, choisissez son responsable et la date de sa prochaine révision : il est prévenu à l\'approche de cette date, puis quand elle est dépassée. Le texte n\'est jamais modifié automatiquement.', 'assetsign'),
            ],
            ProofExport::class => [
                'page'     => 'proofexport',

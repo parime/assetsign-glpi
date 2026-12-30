@@ -11431,3 +11431,111 @@ msgstr "¿Eliminar definitivamente estas condiciones?"
 
 msgid "Texte des conditions"
 msgstr "Texto de las condiciones"
+
+msgid "Chartes"
+msgstr "Normativas"
+
+msgid "Cette personne ne peut pas être responsable : son compte doit être actif et habilité dans l'entité de la charte."
+msgstr "Esta persona no puede ser responsable: su cuenta debe estar activa y autorizada en la entidad de la normativa."
+
+msgid "Prévient le responsable d'une charte à l'approche de sa prochaine révision, puis quand la date est dépassée"
+msgstr "Avisa al responsable de una normativa cuando se acerca su próxima revisión y cuando la fecha ha pasado"
+
+msgid "Les chartes informatiques que les personnes signent (responsabilité du matériel, usage de l'IA, confidentialité...), avec leur responsable et leur prochaine révision."
+msgstr "Las normativas informáticas que firman las personas (responsabilidad del material, uso de la IA, confidencialidad...), con su responsable y su próxima revisión."
+
+msgid "Ajoutez une charte, choisissez son responsable et la date de sa prochaine révision : il est prévenu à l'approche de cette date, puis quand elle est dépassée. Le texte n'est jamais modifié automatiquement."
+msgstr "Añada una normativa, elija su responsable y la fecha de su próxima revisión: se le avisa cuando se acerca esa fecha y cuando ha pasado. El texto nunca se modifica automáticamente."
+
+msgid "Charte à réviser bientôt"
+msgstr "Normativa que revisar pronto"
+
+msgid "Révision de la charte en retard"
+msgstr "Revisión de la normativa atrasada"
+
+msgid "Responsable de la charte"
+msgstr "Responsable de la normativa"
+
+msgid "Prochaine révision"
+msgstr "Próxima revisión"
+
+msgid "Lien vers la charte"
+msgstr "Enlace a la normativa"
+
+msgid "Chartes informatiques et conditions particulières"
+msgstr "Normativas informáticas y condiciones particulares"
+
+msgid "Révision en retard"
+msgstr "Revisión atrasada"
+
+msgid "À réviser bientôt"
+msgstr "Revisar pronto"
+
+msgid "Cette personne n'a pas d'adresse e-mail dans GLPI : elle ne reçoit pas les rappels."
+msgstr "Esta persona no tiene dirección de correo en GLPI: no recibe los recordatorios."
+
+msgid "Cette personne n'a plus de compte actif dans l'entité : choisissez un autre responsable, sinon personne ne reçoit les rappels."
+msgstr "Esta persona ya no tiene una cuenta activa en la entidad: elija otro responsable; de lo contrario, nadie recibe los recordatorios."
+
+msgid "Date de la prochaine révision"
+msgstr "Fecha de la próxima revisión"
+
+#, php-format
+msgid "Facultatif. Le responsable reçoit un e-mail %d jours avant cette date, puis un autre si elle est dépassée. Une fois la charte relue, indiquez une nouvelle date."
+msgstr "Opcional. El responsable recibe un correo %d días antes de esta fecha y otro si ha pasado. Una vez revisada la normativa, indique una nueva fecha."
+
+msgid "Faire signer périodiquement"
+msgstr "Hacer firmar periódicamente"
+
+msgid "Le réglage général se trouve dans la configuration du plugin. Avec une période choisie ici, la première campagne de signature part au prochain passage de la tâche planifiée, si aucune n'a eu lieu pendant cette période."
+msgstr "El ajuste general se encuentra en la configuración del plugin. Con un período elegido aquí, la primera campaña de firma empieza en la próxima ejecución de la tarea programada, si no hubo ninguna durante ese período."
+
+msgid "Nouvelle signature automatique quand la charte change"
+msgstr "Nueva firma automática cuando cambia la normativa"
+
+msgid "Oui, à la période choisie ici"
+msgstr "Sí, con el período elegido aquí"
+
+msgid "Responsable et prochaine révision"
+msgstr "Responsable y próxima revisión"
+
+msgid "Retour aux chartes"
+msgstr "Volver a las normativas"
+
+#, php-format
+msgid "Réglage général (%d)"
+msgstr "Ajuste general (%d)"
+
+msgid "Réglage général (non)"
+msgstr "Ajuste general (no)"
+
+msgid "Réglage général (oui)"
+msgstr "Ajuste general (sí)"
+
+#, php-format
+msgid "Réglage général (tous les %d mois)"
+msgstr "Ajuste general (cada %d meses)"
+
+msgid "Vide : réglage général."
+msgstr "Vacío: ajuste general."
+
+msgid "Historique des versions"
+msgstr "Historial de versiones"
+
+msgid "Responsable"
+msgstr "Responsable"
+
+msgid "Réglages généraux"
+msgstr "Ajustes generales"
+
+msgid "À remplacer"
+msgstr "Por reemplazar"
+
+msgid "Les chartes, leur responsable et leur prochaine révision se gèrent dans Parc > AssetSign > Chartes, avec le droit « Chartes informatiques et conditions particulières » du profil."
+msgstr "Las normativas, su responsable y su próxima revisión se gestionan en Activos > AssetSign > Normativas, con el permiso «Normativas informáticas y condiciones particulares» del perfil."
+
+msgid "Ouvrir les chartes"
+msgstr "Abrir las normativas"
+
+msgid "Réglage général de l'entité : chaque charte le suit, sauf si elle a son propre réglage."
+msgstr "Ajuste general de la entidad: cada normativa lo sigue, salvo si tiene su propio ajuste."
