@@ -61,7 +61,7 @@
           </div>
           {% if managers is not empty %}
             <div class="col-md-3">
-              <label class="form-label" for="campaign-filter-manager">{{ __('Responsable', 'assetsign') }}</label>
+              <label class="form-label" for="campaign-filter-manager">{{ __('Responsable de la campagne', 'assetsign') }}</label>
               <select class="form-select" name="users_id_manager" id="campaign-filter-manager">
                 <option value="0">{{ __('Tous les responsables', 'assetsign') }}</option>
                 {% for value, label in managers %}
@@ -85,7 +85,7 @@
           <thead>
             <tr>
               <th>{{ __('Campagne', 'assetsign') }}</th>
-              <th>{{ __('Responsable', 'assetsign') }}</th>
+              <th>{{ __('Responsable de la campagne', 'assetsign') }}</th>
               <th>{{ __('Date limite', 'assetsign') }}</th>
               <th>{{ __('Taux de réponse', 'assetsign') }}</th>
               <th>{{ __('Écarts', 'assetsign') }}</th>

@@ -9,6 +9,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+msgid "Responsable de la campagne"
+msgstr "Verantwortliche Person der Kampagne"
+
 msgid "Responsable de la campagne enregistré."
 msgstr "Verantwortliche Person der Kampagne gespeichert."
 
@@ -112,9 +115,6 @@ msgstr "Bereits eröffnete Tickets bleiben erhalten."
 
 msgid "Personne n'a encore répondu : la campagne et ses invitations sont supprimées définitivement, aucune preuve n'est perdue."
 msgstr "Es hat noch niemand geantwortet: Die Kampagne und ihre Einladungen werden endgültig gelöscht, es geht kein Nachweis verloren."
-
-msgid "Responsable"
-msgstr "Verantwortliche Person"
 
 msgid "Responsable de la campagne (facultatif)"
 msgstr "Verantwortliche Person der Kampagne (optional)"

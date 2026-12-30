@@ -10,6 +10,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+msgid "Responsable de la campagne"
+msgstr "Responsável pela campanha"
+
 msgid "Responsable de la campagne enregistré."
 msgstr "Responsável pela campanha salvo."
 
@@ -113,9 +116,6 @@ msgstr "Os chamados já abertos são mantidos."
 
 msgid "Personne n'a encore répondu : la campagne et ses invitations sont supprimées définitivement, aucune preuve n'est perdue."
 msgstr "Ninguém respondeu ainda: a campanha e seus convites são excluídos definitivamente, nenhuma prova é perdida."
-
-msgid "Responsable"
-msgstr "Responsável"
 
 msgid "Responsable de la campagne (facultatif)"
 msgstr "Responsável pela campanha (opcional)"

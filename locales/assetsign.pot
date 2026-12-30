@@ -18,6 +18,10 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
+#: templates/campaign_form.html.twig templates/campaign_list.html.twig
+msgid "Responsable de la campagne"
+msgstr ""
+
 #: templates/my_campaign.html.twig
 msgid "Aucune personne n'a été invitée."
 msgstr ""
@@ -44,10 +48,6 @@ msgstr ""
 
 #: templates/campaign_form.html.twig
 msgid "Responsable de la campagne (facultatif)"
-msgstr ""
-
-#: templates/campaign_form.html.twig templates/campaign_list.html.twig
-msgid "Responsable"
 msgstr ""
 
 #: templates/campaign_form.html.twig

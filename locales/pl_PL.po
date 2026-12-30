@@ -11,6 +11,9 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
 "|| n%100>=20) ? 1 : 2);\n"
 
+msgid "Responsable de la campagne"
+msgstr "Osoba odpowiedzialna za kampanię"
+
 msgid "Responsable de la campagne enregistré."
 msgstr "Zapisano osobę odpowiedzialną za kampanię."
 
@@ -114,9 +117,6 @@ msgstr "Otwarte już zgłoszenia zostają zachowane."
 
 msgid "Personne n'a encore répondu : la campagne et ses invitations sont supprimées définitivement, aucune preuve n'est perdue."
 msgstr "Nikt jeszcze nie odpowiedział: kampania i jej zaproszenia zostaną trwale usunięte, żaden dowód nie zostanie utracony."
-
-msgid "Responsable"
-msgstr "Osoba odpowiedzialna"
 
 msgid "Responsable de la campagne (facultatif)"
 msgstr "Osoba odpowiedzialna za kampanię (opcjonalnie)"

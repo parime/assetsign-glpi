@@ -130,7 +130,7 @@
           {% endfor %}
           {% if not manager_dropdown %}
             <div class="col-sm-6 col-lg-3 mb-2">
-              <dt class="text-muted small fw-normal">{{ __('Responsable', 'assetsign') }}</dt>
+              <dt class="text-muted small fw-normal">{{ __('Responsable de la campagne', 'assetsign') }}</dt>
               <dd class="mb-0">{{ manager_name ?: __('Aucun', 'assetsign') }}</dd>
             </div>
           {% endif %}
@@ -139,7 +139,7 @@
           <form method="post" action="{{ action }}" class="border-top pt-3 mt-2">
             <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
             <input type="hidden" name="id" value="{{ campaign.id }}">
-            <label class="form-label">{{ __('Responsable', 'assetsign') }}</label>
+            <label class="form-label">{{ __('Responsable de la campagne', 'assetsign') }}</label>
             <div class="d-flex flex-wrap align-items-center gap-2">
               <div>{{ manager_dropdown|raw }}</div>
               <button type="submit" name="set_manager" value="1" class="btn btn-outline-secondary btn-sm"><i class="ti ti-device-floppy me-1"></i>{{ __('Enregistrer le responsable', 'assetsign') }}</button>

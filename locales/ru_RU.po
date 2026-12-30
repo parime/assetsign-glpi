@@ -14,6 +14,9 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Responsable de la campagne"
+msgstr "Ответственный за кампанию"
+
 msgid "Responsable de la campagne enregistré."
 msgstr "Ответственный за кампанию сохранён."
 
@@ -117,9 +120,6 @@ msgstr "Уже открытые заявки сохраняются."
 
 msgid "Personne n'a encore répondu : la campagne et ses invitations sont supprimées définitivement, aucune preuve n'est perdue."
 msgstr "Пока никто не ответил: кампания и её приглашения удаляются безвозвратно, доказательства не теряются."
-
-msgid "Responsable"
-msgstr "Ответственный"
 
 msgid "Responsable de la campagne (facultatif)"
 msgstr "Ответственный за кампанию (необязательно)"
