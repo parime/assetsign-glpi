@@ -109,7 +109,7 @@ final class PdfSealer
       }
       $this->previousXref = (int) $match[1];
       $table = substr($this->pdf, $this->previousXref);
-      if (preg_match('/^\s*xref\s+0 (\d+)\s+((?:\d{10} \d{5} [nf]\s+)+)trailer\s*<<(.*)>>\s*startxref/s', $table, $match) !== 1) {
+      if (preg_match('/^\s*xref\s+0 (\d+)\s+((?:\d{10} \d{5} [nf]\s+)++)trailer\s*<<(.*)>>\s*startxref/s', $table, $match) !== 1) {
          throw new \GlpiPlugin\Assetsign\Seal\SealException('pdf_unsupported');
       }
       $this->size = (int) $match[1];
