@@ -57,7 +57,7 @@
             failures = 0;
             show(data.progress);
             if (data.progress.some(function (kind) { return kind.remaining > 0; })) {
-                window.setTimeout(step, 300);
+                window.setTimeout(step, 1000);
             } else {
                 window.location.reload();
             }

@@ -27,7 +27,7 @@ use Migration;
  *
  * Sans doublon : une ligne par personne et par type d'envoi (clé unique), réservée et traitée dans une
  * même transaction. Un arrêt en cours de route annule l'envoi de la personne en cours et la laisse à
- * faire ; deux exécutions en même temps ne prennent jamais la même ligne.
+ * faire. Une seule exécution à la fois ; sans ce verrou, la réservation suffirait à éviter un doublon.
  */
 final class CampaignQueue
 {
@@ -42,6 +42,9 @@ final class CampaignQueue
    public const MAX_ATTEMPTS = 3;
 
    private const CHUNK = 50;
+
+   /** Une seule exécution à la fois : deux en même temps s'attendraient à chaque personne. */
+   private const LOCK = 'assetsign_campaignqueue';
 
    public static function getTable(): string {
        return 'glpi_plugin_assetsign_campaignqueues';
@@ -122,9 +125,22 @@ final class CampaignQueue
    /**
     * Traite des personnes pendant au plus $seconds (au moins une), d'une campagne ou de toutes.
     *
-    * @return int nombre d'envois faits
+    * @return int nombre d'envois faits ; 0 si une autre exécution est en cours
     */
    public static function run(float $seconds, int $campaignsId = 0): int {
+       global $DB;
+
+      if (!$DB->getLock(self::LOCK)) {
+          return 0;
+      }
+      try {
+          return self::runLocked($seconds, $campaignsId);
+      } finally {
+          $DB->releaseLock(self::LOCK);
+      }
+   }
+
+   private static function runLocked(float $seconds, int $campaignsId): int {
        global $DB;
 
        $until = microtime(true) + $seconds;
