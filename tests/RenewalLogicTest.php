@@ -64,4 +64,34 @@ final class RenewalLogicTest extends TestCase
        // Hiérarchie incohérente en base (boucle) : pas de boucle infinie.
        $this->assertSame([1, 2], RenewalLogic::withDescendants([1], [1 => 2, 2 => 1]));
    }
+
+   /** Issue #615 : maximum par changement, filtres et pagination de la liste. */
+   public function testChangeMaximumFiltersAndPages(): void {
+       $this->assertSame([1, 10, 100], array_map(RenewalLogic::normalizeChangeMax(...), [0, 10, 5000]));
+       $this->assertSame(
+           ['q' => 'pc', 'itemtype' => 'Computer', 'year' => '2024', 'free' => true],
+           RenewalLogic::normalizeFilters(['q' => ' pc ', 'itemtype' => 'Computer', 'year' => '2024', 'free' => '1'])
+       );
+       $none = RenewalLogic::normalizeFilters(['q' => ['x'], 'year' => '20x4', 'free' => 'oui']);
+       $this->assertSame(['q' => '', 'itemtype' => '', 'year' => '', 'free' => false], $none);
+
+       $row = static fn (string $type, int $id, string $name, string $end, string $user): array =>
+           ['itemtype' => $type, 'items_id' => $id, 'name' => $name, 'serial' => 'SN' . $id, 'user' => $user, 'end_of_life' => $end];
+       $rows = [
+           $row('Computer', 1, 'PC-UN', '2024-02-01', 'Élodie'),
+           $row('Computer', 2, 'PC-DEUX', '2025-02-01', ''),
+           $row('Monitor', 1, 'ECRAN', '2025-03-01', 'Paul'),
+       ];
+       $names = static fn (array $filters): array =>
+           array_column(RenewalLogic::filter($rows, $filters + $none, ['Computer:1' => 7]), 'name');
+       $this->assertSame(['PC-UN', 'PC-DEUX', 'ECRAN'], $names([]));
+       $this->assertSame(['PC-UN'], $names(['q' => 'élodie']), 'Utilisateur, sans tenir compte de la casse.');
+       $this->assertSame(['PC-DEUX'], $names(['q' => 'sn2']));
+       $this->assertSame(['ECRAN'], $names(['itemtype' => 'Monitor']));
+       $this->assertSame(['PC-DEUX', 'ECRAN'], $names(['year' => '2025']));
+       $this->assertSame(['PC-DEUX', 'ECRAN'], $names(['free' => true]), 'Déjà dans un changement en cours.');
+
+       $this->assertSame(['page' => 3, 'pages' => 3, 'offset' => 100], RenewalLogic::paginate(101, 50, 99));
+       $this->assertSame(['page' => 1, 'pages' => 1, 'offset' => 0], RenewalLogic::paginate(0, 50, -1));
+   }
 }

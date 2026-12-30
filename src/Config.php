@@ -244,6 +244,7 @@ class Config extends Compat\Base\ConfigBase
         // fiche financiere ne la precise pas, et changement groupe mensuel (desactive par defaut).
         'renewal_default_years'               => 4,
         'renewal_monthly_change'              => 0,
+        'renewal_change_max'                  => Renewal::CHANGE_MAX_DEFAULT, // issue #615
         // Issue #273 : reference de document. Format vide = identifiant interne de la fiche
         // (comportement historique) ; regles du format dans DocumentReferenceFormat.
         'reference_format'                    => '',
@@ -1219,6 +1220,7 @@ class Config extends Compat\Base\ConfigBase
            'charter_resign_on_change' => (int) ($input['charter_resign_on_change'] ?? 0),
            'renewal_default_years' => max(1, min(15, (int) ($input['renewal_default_years'] ?? 4))),
            'renewal_monthly_change' => (int) ($input['renewal_monthly_change'] ?? 0),
+           'renewal_change_max' => RenewalLogic::normalizeChangeMax((int) ($input['renewal_change_max'] ?? Renewal::CHANGE_MAX_DEFAULT)),
            // Issue #274 : en-tete de maitrise documentaire.
            'doc_header_enabled'  => (int) !empty($input['doc_header_enabled']),
            // Issue #280 : technicien responsable du materiel.
@@ -1636,6 +1638,7 @@ class Config extends Compat\Base\ConfigBase
                 `renewal_default_years` int unsigned NOT NULL DEFAULT 4,
                 `renewal_monthly_change` tinyint NOT NULL DEFAULT 0,
                 `renewal_last_change` date DEFAULT NULL,
+                `renewal_change_max` int unsigned NOT NULL DEFAULT 10,
                 `reference_format` varchar(255) NOT NULL DEFAULT '',
                 `reference_prefix` varchar(255) NOT NULL DEFAULT '',
                 `reference_seq_digits` int unsigned NOT NULL DEFAULT 6,
@@ -1793,6 +1796,11 @@ class Config extends Compat\Base\ConfigBase
              $migration->addField($table, 'renewal_default_years', 'integer', ['value' => 4]);
              $migration->addField($table, 'renewal_monthly_change', 'bool', ['value' => 0]);
              $migration->addField($table, 'renewal_last_change', 'date', []);
+             $migration->migrationOneTable($table);
+         }
+         // Issue #615 : nombre maximal de matériels par ticket de changement.
+         if (!$DB->fieldExists($table, 'renewal_change_max')) {
+             $migration->addField($table, 'renewal_change_max', 'int unsigned NOT NULL DEFAULT 10', ['after' => 'renewal_last_change']);
              $migration->migrationOneTable($table);
          }
          // Issue #273 : reference de document (format vide = identifiant interne, comme avant).

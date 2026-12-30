@@ -14,6 +14,10 @@
  #}
 {# Issue #222 : contenu du ticket de changement groupe #}
 <p>{{ __('Matériels dont l\'amortissement se termine dans les %d prochains mois (fins déjà passées comprises). Aucune donnée des matériels n\'a été modifiée.', 'assetsign')|format(horizon) }}</p>
+{# Issue #615 #}
+{% if left_out|default(0) > 0 %}
+<p><strong>{{ __('%1$d autre(s) matériel(s) à renouveler ne figurent pas dans ce changement, limité à %2$d matériels (réglage de la Configuration). La liste complète est dans Parc > AssetSign > Renouvellement du parc.', 'assetsign')|format(left_out, max) }}</strong></p>
+{% endif %}
 <p><strong>{{ __('Budget estimé par année', 'assetsign') }}</strong></p>
 <ul>
 {% for year, b in budget %}<li>{{ year }} : {{ b.budget_label }} ({{ __('%d matériel(s)', 'assetsign')|format(b.count) }})</li>{% endfor %}

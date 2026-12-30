@@ -434,6 +434,29 @@ par baisse (les notifications de GLPI doivent être activées). Les types au seu
 haut de la page, avec **Préparer un ticket** : le ticket de réapprovisionnement est prérempli, il
 n'est créé que si vous l'enregistrez.
 
+### Renouvellement du parc
+
+**Parc > AssetSign > Pilotage du parc > Renouvellement du parc** liste les matériels dont l'amortissement se
+termine dans la période choisie, avec le budget par année et un export CSV de toute la liste.
+
+![Choix des matériels du renouvellement](docs/screenshots/renouvellement-parc.png)
+
+Pour ouvrir un ticket de changement :
+
+1. Filtrez la liste (nom, numéro de série, utilisateur, type, année). « Masquer les matériels déjà dans un
+   changement en cours » évite de prendre deux fois le même.
+2. Cochez les matériels. Le choix suit d'une page et d'un filtre à l'autre ; les noms cochés restent affichés en
+   haut de la liste et se retirent d'un clic.
+3. Cliquez sur « Créer le changement avec les matériels cochés ». Chaque matériel est rattaché au changement.
+
+**Maximum par changement** : 10 par défaut, de 1 à 100 (Configuration > Plugins > AssetSign > onglet Général,
+« Nombre maximal de matériels par ticket de changement »), par entité. Au-delà, la création est refusée avec une
+explication et le choix est rendu. GLPI rattache les matériels un par un : un nombre élevé rallonge la création.
+
+**Changement mensuel** (facultatif, même onglet) : il prend les fins d'amortissement les plus anciennes, dans la
+limite du même maximum, sans les matériels d'un changement en cours. Le texte du changement dit combien d'autres
+matériels restent à renouveler.
+
 ### Inventaire physique par scan des étiquettes QR
 
 Parc > AssetSign > Pilotage du parc > **Inventaires physiques**. Créez une campagne pour un lieu
@@ -1029,6 +1052,26 @@ stock counted is that of the entity and all its sub-entities. The `assetsignStoc
 action checks every day and sends a single e-mail per drop (GLPI notifications must be enabled).
 Types at their low threshold are shown at the top of the page, with **Prepare a ticket**: the
 restocking ticket is pre-filled and only created if you save it.
+
+### Fleet renewal
+
+**Assets > AssetSign > Fleet management > Fleet renewal** lists the devices whose depreciation ends within the
+chosen period, with the budget per year and a CSV export of the whole list.
+
+To open a change ticket:
+
+1. Filter the list (name, serial number, user, type, year). "Hide devices already in an open change" avoids taking
+   the same one twice.
+2. Tick the devices. Your choice is kept from one page and one filter to the next; the ticked names stay above the
+   list and can be removed with one click.
+3. Click "Create the change with the ticked devices". Each device is linked to the change.
+
+**Maximum per change**: 10 by default, from 1 to 100 (Setup > Plugins > AssetSign > General tab, "Maximum number of
+devices per change ticket"), per entity. Beyond it, the creation is refused with an explanation and your choice is
+given back. GLPI links devices one at a time: a high number makes the creation longer.
+
+**Monthly change** (optional, same tab): it takes the oldest depreciation ends, up to the same maximum, leaving out
+devices of an open change. The text of the change says how many other devices remain to be renewed.
 
 ### Physical inventory by scanning QR labels
 

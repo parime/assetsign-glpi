@@ -44,53 +44,125 @@
     </div>
     <div class="card-footer d-flex flex-wrap gap-2">
       <a class="btn btn-outline-secondary" href="{{ self_url }}?horizon={{ horizon }}&export=csv"><i class="ti ti-file-spreadsheet me-1"></i>{{ __('Exporter (CSV)', 'assetsign') }}</a>
-      {% if can_change and rows is not empty %}
-        <form method="post" action="{{ self_url }}">
-          <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
-          <input type="hidden" name="horizon" value="{{ horizon }}">
-          <button type="submit" name="create_change" value="1" class="btn btn-primary"><i class="ti ti-clipboard-plus me-1"></i>{{ __('Créer le ticket de changement', 'assetsign') }}</button>
-        </form>
-      {% endif %}
-      <a class="ms-auto align-self-center" href="{{ config_url }}">{{ __('Durée par défaut, matériels retirés, devise et changement mensuel : Configuration', 'assetsign') }}</a>
+      <a class="ms-auto align-self-center" href="{{ config_url }}">{{ __('Durée par défaut, matériels retirés, devise, maximum par changement et changement mensuel : Configuration', 'assetsign') }}</a>
     </div>
   </div>
 
-  <div class="card">
-    {% if rows is empty %}
+  {# Issue #615 : choix des matériels à mettre dans le changement, une page à la fois. #}
+  <div class="card" id="assetsign-renewal-list">
+    {% if total == 0 %}
       <div class="card-body"><div class="empty"><p class="empty-title">{{ __('Aucun matériel à renouveler sur cette période.', 'assetsign') }}</p><p class="empty-subtitle text-muted">{{ __('Les matériels sans date de mise en service ni d\'achat dans leur fiche financière ne sont pas comptés.', 'assetsign') }}</p></div></div>
     {% else %}
-      <div class="table-responsive">
-        <table class="table table-vcenter card-table">
-          <thead>
-            <tr>
-              <th>{{ __('Matériel', 'assetsign') }}</th>
-              <th>{{ __('Utilisateur', 'assetsign') }}</th>
-              <th>{{ __('Mise en service', 'assetsign') }}</th>
-              <th>{{ __('Fin d\'amortissement', 'assetsign') }}</th>
-              <th class="text-end">{{ __('Valeur d\'achat', 'assetsign') }}</th>
-              {% if can_replace|default(false) %}<th class="w-1"></th>{% endif %}
-            </tr>
-          </thead>
-          <tbody>
-            {% for r in rows %}
-              <tr>
-                <td><span class="text-muted small">{{ r.type }}</span><br><a href="{{ r.url }}">{{ r.name }}</a></td>
-                <td>{{ r.user }}</td>
-                <td>{{ r.start ? r.start|formatted_date : '' }}</td>
-                <td><span class="badge {{ r.end_of_life < today ? 'bg-danger-subtle text-danger-emphasis' : 'bg-warning-subtle text-warning-emphasis' }}">{{ r.end_of_life|formatted_date }}</span></td>
-                <td class="text-end text-nowrap">{{ r.value_label ?: '-' }}</td>
-                {% if can_replace|default(false) %}
-                  <td class="text-nowrap">
-                    {% if r.replace_url|default('') %}
-                      <a href="{{ r.replace_url }}" class="btn btn-sm btn-outline-primary" title="{{ __('Remplacer ce matériel par un autre (une seule fiche signée)', 'assetsign') }}"><i class="ti ti-replace me-1"></i>{{ __('Remplacer', 'assetsign') }}</a>
-                    {% endif %}
-                  </td>
-                {% endif %}
-              </tr>
-            {% endfor %}
-          </tbody>
-        </table>
+      <div class="card-body border-bottom">
+        <form method="get" action="{{ self_url }}#assetsign-renewal-list" class="row g-2 align-items-end" role="search">
+          <input type="hidden" name="horizon" value="{{ horizon }}">
+          <div class="col-md-3">
+            <label class="form-label" for="renewal-q">{{ __('Nom, numéro de série ou utilisateur', 'assetsign') }}</label>
+            <input type="search" class="form-control" id="renewal-q" name="q" maxlength="100" value="{{ filters.q }}">
+          </div>
+          <div class="col-sm-6 col-md-3">
+            <label class="form-label" for="renewal-itemtype">{{ __('Type', 'assetsign') }}</label>
+            <select class="form-select" id="renewal-itemtype" name="itemtype">
+              <option value="">{{ __('Tous les types', 'assetsign') }}</option>
+              {% for value, label in itemtypes %}<option value="{{ value }}" {{ filters.itemtype == value ? 'selected' : '' }}>{{ label }}</option>{% endfor %}
+            </select>
+          </div>
+          <div class="col-sm-6 col-md-3">
+            <label class="form-label" for="renewal-year">{{ __('Fin d\'amortissement', 'assetsign') }}</label>
+            <select class="form-select" id="renewal-year" name="year">
+              <option value="">{{ __('Toutes les années', 'assetsign') }}</option>
+              {% for year, b in budget %}<option value="{{ year }}" {{ filters.year == year ? 'selected' : '' }}>{{ year }} ({{ b.count }})</option>{% endfor %}
+            </select>
+          </div>
+          <div class="col-md-3 d-flex gap-2">
+            <button type="submit" class="btn btn-outline-primary"><i class="ti ti-filter me-1"></i>{{ __('Filtrer', 'assetsign') }}</button>
+            {% if query is not empty %}<a class="btn btn-ghost-secondary" href="{{ self_url }}?horizon={{ horizon }}#assetsign-renewal-list">{{ __('Tout afficher', 'assetsign') }}</a>{% endif %}
+          </div>
+          <div class="col-12">
+            <label class="form-check mb-0"><input type="checkbox" class="form-check-input" name="free" value="1" {{ filters.free ? 'checked' : '' }}><span class="form-check-label">{{ __('Masquer les matériels déjà dans un changement en cours', 'assetsign') }}</span></label>
+          </div>
+        </form>
       </div>
+      <form method="post" action="{{ self_url }}" id="assetsign-renewal-form" data-submit-once data-max="{{ change_max }}" data-storage-key="{{ storage_key }}"
+            data-text-count="{{ __('%1$d matériel(s) coché(s) sur %2$d au maximum', 'assetsign') }}"
+            data-text-full="{{ __('Maximum atteint : décochez un matériel pour en choisir un autre.', 'assetsign') }}"
+            data-text-remove="{{ __('Retirer %s', 'assetsign') }}"{% if restored is not empty %} data-restored="{{ restored|json_encode|e('html_attr') }}"{% endif %}>
+        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="horizon" value="{{ horizon }}">
+        {% for name, value in query %}<input type="hidden" name="{{ name }}" value="{{ value }}">{% endfor %}
+        {% if can_change %}
+          <div class="card-body border-bottom bg-body assetsign-renewal-bar" data-renewal-bar>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <button type="submit" name="create_change" value="1" class="btn btn-primary"><i class="ti ti-clipboard-plus me-1"></i>{{ __('Créer le changement avec les matériels cochés', 'assetsign') }}</button>
+              <button type="button" class="btn btn-ghost-secondary d-none" data-renewal-clear>{{ __('Tout décocher', 'assetsign') }}</button>
+              <span role="status" aria-live="polite" data-renewal-status>{{ __('Cochez les matériels à mettre dans le changement (%d au maximum).', 'assetsign')|format(change_max) }}</span>
+            </div>
+            <div class="d-flex flex-wrap gap-1 mt-2 d-none" data-renewal-chosen aria-label="{{ __('Matériels cochés', 'assetsign') }}"></div>
+          </div>
+        {% endif %}
+        {% if rows is empty %}
+          <div class="card-body text-muted">{{ __('Aucun matériel ne correspond à ces filtres.', 'assetsign') }}</div>
+        {% else %}
+          <div class="table-responsive">
+            <table class="table table-vcenter card-table">
+              <thead>
+                <tr>
+                  {% if can_change %}<th class="w-1"><input type="checkbox" class="form-check-input" data-renewal-page aria-label="{{ __('Cocher les matériels de cette page, dans la limite du maximum', 'assetsign') }}" title="{{ __('Cocher les matériels de cette page, dans la limite du maximum', 'assetsign') }}"></th>{% endif %}
+                  <th>{{ __('Matériel', 'assetsign') }}</th>
+                  <th>{{ __('Utilisateur', 'assetsign') }}</th>
+                  <th>{{ __('Mise en service', 'assetsign') }}</th>
+                  <th>{{ __('Fin d\'amortissement', 'assetsign') }}</th>
+                  <th class="text-end">{{ __('Valeur d\'achat', 'assetsign') }}</th>
+                  {% if can_replace|default(false) %}<th class="w-1"></th>{% endif %}
+                </tr>
+              </thead>
+              <tbody>
+                {% for r in rows %}
+                  <tr>
+                    {% if can_change %}<td><input type="checkbox" class="form-check-input" name="items[]" value="{{ r.key }}" data-label="{{ r.name }}" aria-label="{{ __('Choisir %s', 'assetsign')|format(r.name) }}"></td>{% endif %}
+                    <td>
+                      <span class="text-muted small">{{ r.type }}{% if r.serial %} · {{ r.serial }}{% endif %}</span><br><a href="{{ r.url }}">{{ r.name }}</a>
+                      {% if r.change_id %}
+                        <br><span class="badge bg-info-subtle text-info-emphasis"><i class="ti ti-clipboard-check me-1"></i>{% if r.change_url %}<a class="text-reset text-decoration-underline" href="{{ r.change_url }}">{{ __('Déjà dans le changement n°%d', 'assetsign')|format(r.change_id) }}</a>{% else %}{{ __('Déjà dans un changement en cours', 'assetsign') }}{% endif %}</span>
+                      {% endif %}
+                    </td>
+                    <td>{{ r.user }}</td>
+                    <td>{{ r.start ? r.start|formatted_date : '' }}</td>
+                    <td><span class="badge {{ r.end_of_life < today ? 'bg-danger-subtle text-danger-emphasis' : 'bg-warning-subtle text-warning-emphasis' }}">{{ r.end_of_life|formatted_date }}</span></td>
+                    <td class="text-end text-nowrap">{{ r.value_label ?: '-' }}</td>
+                    {% if can_replace|default(false) %}
+                      <td class="text-nowrap">
+                        {% if r.replace_url|default('') %}
+                          <a href="{{ r.replace_url }}" class="btn btn-sm btn-outline-primary" title="{{ __('Remplacer ce matériel par un autre (une seule fiche signée)', 'assetsign') }}"><i class="ti ti-replace me-1"></i>{{ __('Remplacer', 'assetsign') }}</a>
+                        {% endif %}
+                      </td>
+                    {% endif %}
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% endif %}
+      </form>
+      <div class="card-footer d-flex flex-wrap align-items-center gap-2">
+        <span class="text-muted">{{ __('%1$d à %2$d sur %3$d matériel(s)', 'assetsign')|format(filtered ? paging.offset + 1 : 0, min(paging.offset + per_page, filtered), filtered) }}{% if filtered != total %} ({{ __('%d sans filtre', 'assetsign')|format(total) }}){% endif %}</span>
+        {% if paging.pages > 1 %}
+          <nav class="ms-auto" aria-label="{{ __('Pages de la liste', 'assetsign') }}">
+            <ul class="pagination m-0">
+              {% set shown = [1, paging.page - 2, paging.page - 1, paging.page, paging.page + 1, paging.page + 2, paging.pages]|filter(n => n >= 1 and n <= paging.pages) %}
+              {% set last = 0 %}
+              {% for n in 1..paging.pages %}
+                {% if n in shown %}
+                  {% if n > last + 1 %}<li class="page-item disabled"><span class="page-link">…</span></li>{% endif %}
+                  <li class="page-item {{ n == paging.page ? 'active' : '' }}"><a class="page-link" {{ n == paging.page ? 'aria-current="page"' : '' }} href="{{ self_url }}?{{ {horizon: horizon, page: n}|merge(query)|url_encode }}#assetsign-renewal-list">{{ n }}</a></li>
+                  {% set last = n %}
+                {% endif %}
+              {% endfor %}
+            </ul>
+          </nav>
+        {% endif %}
+      </div>
+      {% if can_change %}<script src="{{ config('root_doc') }}/plugins/assetsign/js/inventory/renewal.js?v={{ constant('PLUGIN_ASSETSIGN_VERSION') }}"></script>{% endif %}
     {% endif %}
   </div>
 </div>

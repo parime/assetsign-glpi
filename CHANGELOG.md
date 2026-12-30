@@ -28,6 +28,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   l'accepte), relit le PDF et signe. Le lien expire, se bloque après 5 codes erronés et peut être révoqué ;
   la fiche en garde le journal, et le PDF signé dit comment l'identité a été vérifiée.
 
+### Fixed
+
+- **Renouvellement du parc : création du changement avec un grand parc** (#615). Le bouton prenait tous les
+  matériels de la liste et GLPI les rattache un par un : avec 1 500 matériels, la page dépassait 8 minutes et le
+  changement restait incomplet. Les matériels se cochent maintenant dans la liste, filtrée et affichée page par
+  page, avec un maximum par changement réglable par entité (10 par défaut), contrôlé aussi par le serveur. Un
+  matériel déjà dans un changement en cours est signalé. Le changement mensuel suit le même maximum : il prend
+  les plus anciens et dit combien de matériels restent.
+
 ## [2.50.0] - 2026-12-30
 
 ### Added

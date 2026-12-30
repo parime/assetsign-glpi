@@ -237,6 +237,7 @@ final class ConfigTransfer
       'charter_resign_on_change'             => ['bool'],
       'renewal_default_years'                => ['int', 1, 15],
       'renewal_monthly_change'               => ['bool'],
+      'renewal_change_max'                   => ['int', 1, Renewal::CHANGE_MAX_LIMIT],
       // Issue #273 : format de la référence de document (les compteurs, propres à l'instance, ne
       // sont jamais exportés : la numérotation repart de celle de l'entité cible).
       'reference_format'                     => ['string', DocumentReferenceFormat::MAX_FORMAT_LENGTH],

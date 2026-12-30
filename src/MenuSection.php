@@ -157,7 +157,7 @@ final class MenuSection
            Renewal::class => [
                'page'     => 'renewal',
                'purpose'  => __('Les matériels qui arrivent en fin d\'amortissement sur la période choisie, avec le budget de remplacement par année.', 'assetsign'),
-               'expected' => __('Choisissez la période, puis exportez la liste en CSV ou créez un ticket de changement groupé pour planifier le remplacement.', 'assetsign'),
+               'expected' => __('Choisissez la période, puis cochez les matériels à remplacer pour en faire un ticket de changement, ou exportez toute la liste en CSV.', 'assetsign'),
            ],
            IntegrityCheck::class => [
                'page'     => 'integrity',

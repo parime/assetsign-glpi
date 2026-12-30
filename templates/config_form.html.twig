@@ -335,6 +335,12 @@
             <input type="checkbox" name="renewal_monthly_change" value="1" class="form-check-input" id="renewal_monthly_change" {{ config.renewal_monthly_change|default(0) ? 'checked' : '' }}>
             <label class="form-check-label" for="renewal_monthly_change">{{ __('Créer chaque mois un ticket de changement listant les matériels à renouveler dans les 12 mois', 'assetsign') }}</label>
           </div>
+          {# Issue #615 #}
+          <div class="mb-3">
+            <label class="form-label" for="renewal_change_max">{{ __('Nombre maximal de matériels par ticket de changement', 'assetsign') }}</label>
+            <input type="number" name="renewal_change_max" id="renewal_change_max" class="form-control" min="1" max="{{ constant('GlpiPlugin\\Assetsign\\Renewal::CHANGE_MAX_LIMIT') }}" value="{{ config.renewal_change_max|default(10) }}" aria-describedby="renewal_change_max_help">
+            <div class="form-text" id="renewal_change_max_help">{{ __('Vaut pour les matériels cochés dans la page Renouvellement du parc et pour le changement mensuel, qui prend les fins d\'amortissement les plus anciennes. GLPI rattache les matériels un par un : plus le nombre est grand, plus la création est longue.', 'assetsign') }}</div>
+          </div>
           {# Issue #498 : États d'un matériel retiré, exclu du renouvellement du parc. #}
           <div class="mb-3">
             <div class="form-label">{{ __('États d\'un matériel retiré (exclu du renouvellement)', 'assetsign') }}</div>
