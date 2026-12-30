@@ -221,8 +221,11 @@ final class NewcomerSheetTest extends AssetsignTestCase
 
       $free = $this->createTestComputer($this->entityId, 'PHPUnit PC desactive');
       $this->assertSame('', NewcomerSheet::unavailableReason($free));
+      $actions = fn (): array => array_column(Assetsign::actionCards($free)['cards'], 'reason', 'action');
+      $this->assertSame('', $actions()['newcomer'] ?? null);
       $DB->update(Config::getTable(), ['enable_newcomer_sheets' => 0], ['entities_id' => $this->entityId]);
       $this->assertRefused(fn () => $this->newcomer('Zoé', 'Quarantine', $free), 'Réglage désactivé.');
+      $this->assertArrayNotHasKey('newcomer', $actions(), 'Action absente tant que le réglage est désactivé.');
    }
 
    public function testCancelledArrivalErasesTheTypedData(): void {

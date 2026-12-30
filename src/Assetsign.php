@@ -1550,13 +1550,15 @@ class Assetsign extends Compat\Base\AssetsignBase
        $cards = [
            ['action' => 'handover', 'type' => self::TYPE_HANDOVER, 'reason' => $handoverReason,
                'help' => __('Remettre le matériel à un utilisateur : il le signe à réception.', 'assetsign')],
-           // Issue #513 : arrivant dont le compte n'existe pas encore.
-           ['action' => 'newcomer', 'type' => 'newcomer', 'reason' => NewcomerSheet::unavailableReason($item),
-               'label' => __('Arrivant sans compte', 'assetsign'), 'icon' => 'ti ti-user-question',
-               'help' => __('Le compte GLPI de la personne n\'existe pas encore : préparez la fiche à son nom, elle sera signée une fois rattachée à son compte.', 'assetsign')],
            ['action' => 'return', 'type' => self::TYPE_RETURN, 'reason' => $returnReason,
                'help' => __('Reprendre le matériel à son utilisateur actuel : il signe la restitution.', 'assetsign')],
        ];
+       // Issue #513 : arrivant dont le compte n'existe pas encore (rien d'affiche si le reglage est desactive).
+       if (!empty($config->fields['enable_newcomer_sheets'])) {
+           $cards[] = ['action' => 'newcomer', 'type' => 'newcomer', 'reason' => NewcomerSheet::unavailableReason($item),
+               'label' => __('Arrivant sans compte', 'assetsign'), 'icon' => 'ti ti-user-question',
+               'help' => __('Le compte GLPI de la personne n\'existe pas encore : préparez la fiche à son nom, elle sera signée une fois rattachée à son compte.', 'assetsign')];
+       }
        // Issue #370 : passation directe du detenteur actuel a un autre (deux fiches, deux signatures).
        $cards[] = ['action' => 'transfer', 'type' => 'transfer', 'reason' => Transfer::unavailableReason($item, $config),
            'label' => __('Passation', 'assetsign'), 'icon' => Transfer::getIcon(),
