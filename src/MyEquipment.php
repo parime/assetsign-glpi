@@ -58,9 +58,11 @@ final class MyEquipment
    /**
     * Matériel affecté à l'utilisateur, avec ses feuilles signées (la plus récente d'abord).
     *
+    * @param bool $restrictToActiveEntities vrai pour un responsable (#569) : seulement le matériel des
+    *                                       entités auxquelles le compte connecté a accès
     * @return list<array{key: string, itemtype: string, items_id: int, type_label: string, name: string, model: string, serial: string, otherserial: string, documents: list<array{id: int, label: string, date: string, on_paper: bool}>}>
     */
-   public static function forUser(int $usersId): array {
+   public static function forUser(int $usersId, bool $restrictToActiveEntities = false): array {
       $user = new User();
       if ($usersId <= 0 || !$user->getFromDB($usersId)) {
          return [];
@@ -68,6 +70,9 @@ final class MyEquipment
 
       $rows = [];
       foreach (AssignedItems::find($usersId, (int) $user->fields['entities_id']) as $item) {
+         if ($restrictToActiveEntities && !Session::haveAccessToEntity($item->getEntityID(), $item->isRecursive())) {
+            continue;
+         }
          $snapshot = AssignedItems::snapshot($item);
          $rows[] = [
             'key'         => $item->getType() . ':' . $item->getID(),

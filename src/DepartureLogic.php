@@ -27,6 +27,12 @@ final class DepartureLogic
    public const TRIGGER_MANUAL       = 0;
    public const TRIGGER_DEACTIVATION = 1;
    public const TRIGGER_END_DATE     = 2;
+   /** Issue #569 : déclaré par le responsable de la personne (TeamSpace). */
+   public const TRIGGER_SUPERVISOR   = 3;
+
+   /** Date déclarée par un responsable : au plus 90 jours passés, au plus deux ans à venir. */
+   public const DECLARED_DAYS_BEFORE = 90;
+   public const DECLARED_DAYS_AFTER  = 730;
 
    public const STATUS_OPEN      = 0;
    public const STATUS_SIGNED    = 1;
@@ -58,6 +64,21 @@ final class DepartureLogic
       }
 
        return $end >= $now - 86400 && $end <= $now + $days * 86400;
+   }
+
+    /**
+     * Issue #569 : date de départ saisie par un responsable : vraie date AAAA-MM-JJ, dans une
+     * fenêtre plausible autour d'aujourd'hui.
+     */
+   public static function isDeclaredDateValid(string $date, int $now): bool {
+       $day = \DateTimeImmutable::createFromFormat('!Y-m-d', $date);
+      if ($day === false || $day->format('Y-m-d') !== $date) {
+          return false;
+      }
+       $today = (new \DateTimeImmutable(date('Y-m-d', $now)));
+
+       return $day >= $today->modify('-' . self::DECLARED_DAYS_BEFORE . ' days')
+           && $day <= $today->modify('+' . self::DECLARED_DAYS_AFTER . ' days');
    }
 
     /**

@@ -165,6 +165,19 @@ final class MenuSection
    }
 
     /**
+     * Issue #569 : encadré d'aide de « Mon équipe » (TeamSpace).
+     *
+     * @return array{page: string, purpose: string, expected: string}
+     */
+   public static function teamHelp(): array {
+       return [
+           'page'     => 'my-team',
+           'purpose'  => __('Les personnes dont vous êtes le responsable direct dans GLPI, avec leur matériel actuel et leurs documents signés.', 'assetsign'),
+           'expected' => __('Ouvrez une personne pour voir ce qui lui est confié. Si elle quitte l\'organisation, déclarez son départ : le service informatique organise la restitution du matériel.', 'assetsign'),
+       ];
+   }
+
+    /**
      * Entrée de menu d'une page, telle qu'elle la déclare (droits compris), ou null.
      *
      * @return array<string, mixed>|null

@@ -48,6 +48,7 @@ foreach ($DB->request(['FROM' => Departure::getTable(), 'WHERE' => $where, 'ORDE
    $rows[] = [
       'id'             => (int) $row['id'],
       'user'           => getUserName((int) $row['users_id']),
+      'declared_by'    => (int) ($row['users_id_requester'] ?? 0) > 0 ? getUserName((int) $row['users_id_requester']) : '',
       'trigger'        => Departure::getTriggerLabels()[(int) $row['trigger_type']] ?? '',
       'status'         => (int) $row['status'],
       'status_label'   => Departure::getStatusLabels()[(int) $row['status']] ?? '',

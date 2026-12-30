@@ -1,0 +1,100 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #569 : une personne de « Mon équipe » : matériel actuel, documents signés, départ (front/myteam.php). #}
+{% set full_name = (member.firstname ~ ' ' ~ member.realname)|trim ?: member.login %}
+<div class="container-lg my-3 assetsign-my-team-member">
+  <div class="card">
+    <div class="card-header d-flex align-items-center">
+      <h3 class="card-title"><i class="ti ti-user me-2"></i>{{ full_name }}</h3>
+      <a href="{{ action }}" class="btn btn-sm btn-outline-secondary ms-auto"><i class="ti ti-arrow-left me-1"></i>{{ __('Mon équipe', 'assetsign') }}</a>
+    </div>
+    <div class="card-body">
+      <div class="row g-3">
+        <div class="col-md-3"><div class="text-muted small">{{ __('Nom', 'assetsign') }}</div>{{ member.realname ?: '-' }}</div>
+        <div class="col-md-3"><div class="text-muted small">{{ __('Prénom', 'assetsign') }}</div>{{ member.firstname ?: '-' }}</div>
+        <div class="col-md-2"><div class="text-muted small">{{ __('Matricule', 'assetsign') }}</div>{{ member.registration_number ?: '-' }}</div>
+        <div class="col-md-4"><div class="text-muted small">{{ __('Courriel', 'assetsign') }}</div>{{ member.email ?: '-' }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mt-3">
+    <div class="card-header">
+      <h3 class="card-title">
+        <i class="ti ti-devices me-2"></i>{{ __('Matériel actuel', 'assetsign') }}
+        {% if equipment|length > 0 %}<span class="badge bg-primary-subtle text-primary-emphasis ms-2">{{ equipment|length }}</span>{% endif %}
+      </h3>
+    </div>
+    {% if equipment is empty %}
+      <div class="card-body py-3">
+        <i class="ti ti-info-circle text-muted me-1"></i><span class="text-muted">{{ __('Aucun matériel n\'est affecté à cette personne.', 'assetsign') }}</span>
+      </div>
+    {% else %}
+      <div class="table-responsive">
+        <table class="table table-vcenter card-table">
+          <thead>
+            <tr>
+              <th>{{ __('Matériel', 'assetsign') }}</th>
+              <th>{{ __('Modèle', 'assetsign') }}</th>
+              <th>{{ __('N° de série', 'assetsign') }}</th>
+              <th>{{ __('N° d\'inventaire', 'assetsign') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for e in equipment %}
+              <tr>
+                <td><span class="badge bg-secondary-subtle text-secondary-emphasis me-1">{{ e.type_label }}</span><strong>{{ e.name }}</strong></td>
+                <td>{{ e.model }}</td>
+                <td>{{ e.serial }}</td>
+                <td>{{ e.otherserial }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endif %}
+  </div>
+
+  {{ include('@assetsign/_signed_documents.html.twig', {
+    'documents': documents,
+    'documents_title': __('Documents signés', 'assetsign'),
+    'documents_empty': __('Aucun document signé pour cette personne.', 'assetsign'),
+    'download_url': action,
+    'download_params': {'user': member.id},
+  }, with_context = false) }}
+  <p class="text-muted small mt-2 mb-0"><i class="ti ti-info-circle me-1"></i>{{ __('Seuls le matériel et les documents des entités auxquelles vous avez accès sont affichés.', 'assetsign') }}</p>
+
+  <div class="card mt-3">
+    <div class="card-header"><h3 class="card-title"><i class="ti ti-door-exit me-2"></i>{{ __('Départ de la personne', 'assetsign') }}</h3></div>
+    <div class="card-body">
+      {% if member.departure is not null %}
+        <span class="badge bg-warning-subtle text-warning-emphasis me-1">{{ __('Départ en cours', 'assetsign') }}</span>
+        {% if member.departure %}{{ __('Date de départ', 'assetsign') }} : {{ member.departure|formatted_date }}.{% endif %}
+        {{ __('Le service informatique s\'occupe de la restitution du matériel. En cas d\'erreur, contactez-le : lui seul peut annuler le départ.', 'assetsign') }}
+      {% else %}
+        <p class="text-muted">{{ __('Déclarer un départ ouvre un dossier que le service informatique suit et peut annuler. La personne est aussitôt invitée à signer la restitution de son matériel : prévenez-la avant. Son compte et son matériel ne changent pas automatiquement.', 'assetsign') }}</p>
+        <form method="post" action="{{ action }}" class="d-flex flex-wrap align-items-end gap-3">
+          <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+          <input type="hidden" name="user" value="{{ member.id }}">
+          <div>
+            <label class="form-label" for="assetsign-team-date">{{ __('Date de départ', 'assetsign') }}</label>
+            <input type="date" class="form-control" name="date_departure" id="assetsign-team-date" required>
+          </div>
+          <button type="submit" name="declare_departure" value="1" class="btn btn-warning"><i class="ti ti-door-exit me-1"></i>{{ __('Déclarer le départ', 'assetsign') }}</button>
+        </form>
+      {% endif %}
+    </div>
+  </div>
+</div>

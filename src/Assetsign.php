@@ -2097,8 +2097,9 @@ class Assetsign extends Compat\Base\AssetsignBase
      * desactive par defaut), le technicien responsable du materiel (champ « Technicien » de GLPI)
      * quand il est renseigne ; sinon, comme avant, la personne qui genere la fiche.
      */
-   public static function resolveTechnicianId(CommonDBTM $item): int {
-       $sessionUser = (int) (Session::getLoginUserID() ?: 0);
+   public static function resolveTechnicianId(CommonDBTM $item, bool $sessionIsTechnician = true): int {
+       // Issue #569 : un responsable qui déclare un départ n'est pas le technicien des fiches.
+       $sessionUser = $sessionIsTechnician ? (int) (Session::getLoginUserID() ?: 0) : 0;
        $config = Config::getForEntity((int) ($item->fields['entities_id'] ?? 0));
       if (empty($config->fields['technician_from_item'])) {
           return $sessionUser;
@@ -2174,7 +2175,7 @@ class Assetsign extends Compat\Base\AssetsignBase
      * PDF), mais en mode groupe : ni lien ni e-mail individuels (cf.
      * launchWorkflow()), signature depuis la page du dossier.
      */
-   public static function createForDeparture(CommonDBTM $item, int $users_id, int $departures_id): ?self {
+   public static function createForDeparture(CommonDBTM $item, int $users_id, int $departures_id, bool $sessionIsTechnician = true): ?self {
        $template = Template::getDefaultFor(self::TYPE_RETURN, (int) $item->fields['entities_id']);
 
        $assetsign = new self();
@@ -2183,7 +2184,7 @@ class Assetsign extends Compat\Base\AssetsignBase
            'itemtype'                       => $item->getType(),
            'items_id'                       => $item->getID(),
            'users_id'                       => $users_id,
-           'users_id_tech'                  => self::resolveTechnicianId($item),
+           'users_id_tech'                  => self::resolveTechnicianId($item, $sessionIsTechnician),
            'plugin_assetsign_templates_id'  => $template ? $template->getID() : 0,
            'plugin_assetsign_kits_id'       => self::resolveKitForAutomaticCreation($item, self::TYPE_RETURN),
            'plugin_assetsign_departures_id' => $departures_id,

@@ -44,7 +44,7 @@
               <tr>
                 <td><a href="{{ form_url ~ row.id }}">{{ row.user }}</a></td>
                 <td>{{ row.date_departure ? row.date_departure|formatted_date : '-' }}</td>
-                <td>{{ row.trigger }}</td>
+                <td>{{ row.trigger }}{% if row.declared_by|default('') %}<div class="text-muted small">{{ row.declared_by }}</div>{% endif %}</td>
                 <td>
                   <div class="d-flex align-items-center gap-2">
                     <div class="progress" style="width: 80px; height: 6px;"><div class="progress-bar bg-green" style="width: {{ row.total > 0 ? (100 * row.signed / row.total)|round : 0 }}%"></div></div>
