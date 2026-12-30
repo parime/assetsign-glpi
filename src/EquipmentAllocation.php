@@ -304,7 +304,8 @@ class EquipmentAllocation extends CommonGLPI
             $ma->itemDone($item->getType(), $id, MassiveAction::ACTION_OK);
          } else {
             $ma->itemDone($item->getType(), $id, MassiveAction::ACTION_KO);
-            $ma->addMessage(sprintf(__('Ce profil ne vaut pas pour l\'entité de %s.', 'assetsign'), $item->getName()));
+            // Le cœur affiche ce message tel quel.
+            $ma->addMessage(htmlescape(sprintf(__('Ce profil ne vaut pas pour l\'entité de %s.', 'assetsign'), $item->getName())));
          }
       }
    }

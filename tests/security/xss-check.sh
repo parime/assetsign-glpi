@@ -75,7 +75,9 @@ for url in \
   "bulktransfer.php?from=$(id partant_A)&to=$(id technician)" \
   loan.php "loan.form.php?reservations_id=$(id reservation_A)" "assetsign.form.php?id=$(id loan_sheet_A)" \
   "assetsign.form.php?id=$(id newcomer_A)" "usagereport.php?from=$(date +%F)&to=$(date +%F)&with_person=1" \
-  "replacement.php?itemtype=Computer&items_id=$(id computer_A)"; do
+  "replacement.php?itemtype=Computer&items_id=$(id computer_A)" \
+  equipmentprofile.php "equipmentprofile.form.php?id=$(id equipment_user_A)" equipmentcompliance.php "equipmentcompliance.php?target=Location" \
+  "assetsign.form.php?for_user=$(id equipier_A)"; do
   check "front/$url" "$P/$url"
 done
 # Issue #605 : la page de préparation n'existe qu'une fois des personnes choisies.
@@ -88,6 +90,10 @@ done
 for t in 'GlpiPlugin\Assetsign\Assetsign' 'GlpiPlugin\Assetsign\PassportEvent'; do
   check "onglet $t (utilisateur)" "$(tab User "$t" "$(id partant_A)")"
 done
+
+# Issue #611 : onglet « Dotation » d'une personne et d'un lieu.
+check "onglet Dotation (utilisateur)" "$(tab User 'GlpiPlugin\Assetsign\EquipmentAllocation' "$(id equipier_A)")"
+check "onglet Dotation (lieu)" "$(tab Location 'GlpiPlugin\Assetsign\EquipmentAllocation' "$(id equipment_place_A)")"
 
 # Cote beneficiaire : page de signature et « Mon materiel ».
 login securite-partant-a 'Secrev#2026'

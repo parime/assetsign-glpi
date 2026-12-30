@@ -21,6 +21,7 @@ AssetSign n'ajoute **qu'une entrée** aux menus de GLPI : **Parc > AssetSign**. 
 | Rubrique | Pages |
 |---|---|
 | **Attributions** | Attributions (liste et nouvelle attribution), Mouvements, Départs, Retours en attente (si le suivi des retours est activé), Matériel à récupérer, Campagnes d'attestation |
+| **Dotations** | Matériel attendu et trouvé, par personne ou par lieu (affichée dès qu'un profil de dotation existe) |
 | **Sortie et saisie** | Attestations d'effacement des données (et matériels sortis sans attestation), Demandes de sortie (si l'approbation est activée), Chaînes de possession des matériels saisis |
 | **Maintenance** | Fiches de maintenance et de préparation de poste |
 | **Pilotage du parc** | Tableau de bord RSE, Renouvellement du parc, Contrôle d'intégrité des preuves, Export des documents signés, Inventaires physiques, Échéances |
@@ -49,7 +50,7 @@ En tête de chaque page, un encadré **« À quoi sert cette page ? »** rappell
 
 #### Les intitulés (Configuration > Intitulés)
 
-Trois listes déroulantes configurables par l'administrateur apparaissent comme n'importe quel autre intitulé natif de GLPI (Configuration > Intitulés), sans écran séparé à connaître :
+Quatre listes déroulantes configurables par l'administrateur apparaissent comme n'importe quel autre intitulé natif de GLPI (Configuration > Intitulés), sans écran séparé à connaître :
 
 **Accessoires de remise** - le catalogue proposé lors de l'ajout d'un accessoire sur une fiche (chargeur, sacoche, souris...) :
 
@@ -68,6 +69,8 @@ Trois listes déroulantes configurables par l'administrateur apparaissent comme 
 **Points de contrôle de maintenance** - chaque point définit son propre type de saisie (case à cocher, texte libre, ou menu déroulant avec ses propres options), configuré directement depuis cette liste :
 
 ![Liste des points de contrôle de maintenance dans Intitulés](docs/screenshots/intitules-checklist-maintenance.png)
+
+**Profils de dotation** - le matériel attendu pour une personne ou un lieu, voir « Comparer le matériel à une dotation prévue ».
 
 #### Les listes transverses (Parc > AssetSign > Attributions / Maintenance)
 
@@ -404,6 +407,27 @@ Comment les jours sont comptés :
 
 Le nom des bénéficiaires n'apparaît que si vous cochez **Ajouter le nom du bénéficiaire**. Chaque export est noté dans les journaux de GLPI (Administration > Journaux).
 
+### Comparer le matériel à une dotation prévue
+
+Un **profil de dotation** dit quel matériel une personne ou un lieu doit avoir : un portable et un téléphone pour un directeur, un écran et un point d'accès pour une salle de réunion. AssetSign compare ensuite avec le matériel de GLPI. Tant qu'aucun profil n'existe, rien ne s'affiche.
+
+![Page Dotations : personnes comparées à leur profil](docs/screenshots/dotations.png)
+
+1. **Créer le profil** : Configuration > Intitulés > AssetSign > **Profils de dotation**. Choisissez l'entité, « Utilisateur » ou « Lieu », puis ajoutez une ligne par matériel attendu : le type (« tous les types » d'ordinateur, ou « Portable » seulement) et la quantité. Les actifs personnalisés de GLPI sont proposés aussi. Un profil sans ligne signifie : aucun matériel attendu.
+2. **Le choisir** : onglet **Dotation** de la fiche d'un utilisateur ou d'un lieu. Pour plusieurs à la fois, cochez-les dans la liste des utilisateurs ou des lieux, puis Actions > **Choisir le profil de dotation**.
+3. **Suivre** : Parc > AssetSign > **Dotations**. Pour chaque profil, combien sont conformes, à combien il manque du matériel, combien en ont trop. Cliquez sur un nombre pour voir la liste, filtrez par nom, profil, résultat ou groupe, puis exportez en CSV.
+4. **Corriger** : **Attribuer** ouvre « Nouvelle attribution » pour cette personne, avec le matériel en stock parmi ce qui manque. Rien n'est attribué automatiquement.
+
+Ce qui compte :
+
+- **Pour une personne** : le matériel dont elle est l'utilisateur dans GLPI (champ « Utilisateur »), prêts compris.
+- **Pour un lieu** : le matériel placé exactement dans ce lieu et sans utilisateur. Une case du profil permet de compter aussi celui qui a un utilisateur.
+- **Ne comptent pas** : la corbeille, les gabarits et les statuts réglés comme sortis du parc. Un matériel en réparation compte.
+- **Jamais deux fois** : un matériel répond d'abord à la ligne de son type précis, puis à celle de « tous les types ». Le reste est « en trop », pour les types attendus par le profil et ceux qu'AssetSign gère dans l'entité du matériel.
+- **Sans profil** : compté à part, jamais « non conforme ».
+
+Droits : la page demande la lecture des attributions et des utilisateurs (ou des lieux) ; choisir un profil demande leur modification. Un matériel que vous ne pouvez pas voir dans GLPI est compté sans être nommé, et la ligne le signale. Le choix du profil est noté dans l'historique de la fiche ; il disparaît avec le compte ou le lieu et ne contient aucun nom.
+
 ### Faire approuver une sortie du parc
 
 Pour qu'un responsable donne son accord avant un don, une vente, une destruction ou une réforme. À activer par entité dans Configuration > AssetSign > **Sortie du parc**, onglet **Approbation** (désactivé par défaut) : cochez les sorties concernées, puis choisissez la personne ou le groupe qui approuve. L'approbateur doit avoir le droit de valider les demandes dans son profil GLPI.
@@ -648,6 +672,7 @@ AssetSign adds **a single entry** to GLPI's menus: **Assets > AssetSign**. At th
 | Section | Pages |
 |---|---|
 | **Assignments** | Assignments (list and new assignment), Movements, Departures, Pending returns (if return tracking is enabled), Attestation campaigns |
+| **Expected equipment** | Expected and found equipment, by person or by location (shown as soon as an equipment profile exists) |
 | **Exit and seizure** | Data wiping attestations (and equipment that left without one), Disposal requests (if approval is enabled), Chains of custody of seized items |
 | **Maintenance** | Maintenance and workstation preparation records |
 | **Fleet management** | CSR dashboard, Fleet renewal, Integrity check of signed proofs, Export of signed documents, Physical inventories |
@@ -676,7 +701,7 @@ At the top of each page, a **"What is this page for?"** box recalls its purpose 
 
 #### Dropdowns (Configuration > Dropdowns)
 
-Three dropdown lists configurable by the administrator appear like any other native GLPI dropdown (Configuration > Dropdowns), with no separate screen to learn:
+Four dropdown lists configurable by the administrator appear like any other native GLPI dropdown (Configuration > Dropdowns), with no separate screen to learn:
 
 **Handover accessories** - the catalog offered when adding an accessory to a record (charger, bag, mouse...):
 
@@ -695,6 +720,8 @@ Three dropdown lists configurable by the administrator appear like any other nat
 **Maintenance checklist items** - each item defines its own input type (checkbox, free text, or dropdown with its own options), configured directly from this list:
 
 ![Liste des points de contrôle de maintenance dans Intitulés](docs/screenshots/intitules-checklist-maintenance.png)
+
+**Equipment profiles** - the equipment expected for a person or a location, see "Comparing equipment with what is expected".
 
 #### Cross-asset lists (Assets > AssetSign > Assignments / Maintenance)
 
@@ -1000,6 +1027,27 @@ How days are counted:
 - **Change of department**: days are split using the history of the user record; the day of the change counts for the new department. If that history has been purged, everything is counted for the current department.
 
 Beneficiary names only appear if you tick **Add the beneficiary's name**. Each export is recorded in the GLPI logs (Administration > Logs).
+
+### Comparing equipment with what is expected
+
+An **equipment profile** says what equipment a person or a location should have: a laptop and a phone for a director, a screen and an access point for a meeting room. AssetSign then compares it with the assets in GLPI. As long as no profile exists, nothing is displayed.
+
+![Expected equipment page: people compared with their profile](docs/screenshots/dotations.png)
+
+1. **Create the profile**: Setup > Dropdowns > AssetSign > **Equipment profiles**. Choose the entity, "User" or "Location", then add one line per expected item: the type ("all types" of computer, or "Laptop" only) and the quantity. GLPI custom assets are offered too. A profile without any line means: no equipment expected.
+2. **Choose it**: **Expected equipment** tab of a user or a location. For several at once, tick them in the list of users or locations, then Actions > **Choose the equipment profile**.
+3. **Follow up**: Assets > AssetSign > **Expected equipment**. For each profile, how many are compliant, how many are missing equipment, how many have too much. Click a number to see the list, filter by name, profile, result or group, then export to CSV.
+4. **Correct**: **Assign** opens "New handover" for this person, with the assets in stock among what is missing. Nothing is assigned automatically.
+
+What counts:
+
+- **For a person**: the assets whose user in GLPI is this person ("User" field), loans included.
+- **For a location**: the assets placed exactly in this location and without a user. A box in the profile also counts those that have a user.
+- **Not counted**: the trash bin, templates and the statuses set as out of the fleet. An asset under repair counts.
+- **Never twice**: an asset first meets the line of its specific type, then the "all types" line. The rest is "extra", for the types expected by the profile and those AssetSign manages in the entity of the asset.
+- **No profile**: counted separately, never "not compliant".
+
+Rights: the page requires reading assignments and users (or locations); choosing a profile requires updating them. An asset you cannot see in GLPI is counted without being named, and the line says so. The choice of the profile is recorded in the history of the user or location; it disappears with the account or the location and contains no name.
 
 ### Having a disposal approved
 

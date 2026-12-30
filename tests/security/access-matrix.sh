@@ -607,6 +607,32 @@ expect "front/usagereport.php : export des totaux"              200   "$(code "$
 expect "front/usagereport.php : entité de B"                    $DENY "$(code "$P/usagereport.php?$usage&entities_id=$(id b)")"
 expect "front/usagereport.php : export de l'entité de B"        $DENY "$(code "$P/usagereport.php?$usage&entities_id=$(id b)&export=detail")"
 expect "front/usagereport.php : paramètres forgés"              200   "$(code "$P/usagereport.php?from=2026-13-45%27&to%5B%5D=x&entities_id=abc&with_person%5B%5D=1&export=..%2Fx")"
+# Issue #611 : dotations. Personnes, lieux et profils de B absents de l'écran et de l'export du
+# technicien de A ; rien n'est choisi pour B, ni avec un profil de B.
+for target in User Location; do
+  case $target in User) key=user mine=equipier-a theirs=equipier-b ;; *) key=location mine="Lieu dotation securite A" theirs="Lieu dotation securite B" ;; esac
+  for view in "" "&export=csv"; do
+    body=$(page "$P/equipmentcompliance.php?target=$target$view")
+    expect "front/equipmentcompliance.php : $target$view"         200   "$(code "$P/equipmentcompliance.php?target=$target$view")"
+    shows  "front/equipmentcompliance.php : $target$view, A"      "$mine" oui "$body"
+    shows  "front/equipmentcompliance.php : $target$view, B"      "$theirs" "$SEE_B" "$body"
+    shows  "front/equipmentcompliance.php : $target$view, profil de B" "Dotation $key securite B" "$SEE_B" "$body"
+  done
+done
+shows  "front/equipmentcompliance.php : encadré d'aide"         "assetsign-page-help" oui "$(page "$P/equipmentcompliance.php")"
+expect "front/equipmentcompliance.php : autre type d'élément"   404   "$(code "$P/equipmentcompliance.php?target=Computer")"
+expect "front/equipmentcompliance.php : paramètres forgés"      200   "$(code "$P/equipmentcompliance.php?name%5B%5D=x&profile=abc&status=%27&groups_id%5B%5D=1&start=-5&export=..%2Fx")"
+expect "front/equipmentprofile.php : la liste s'affiche"        200   "$(code "$P/equipmentprofile.php?all=1")"
+shows  "front/equipmentprofile.php : profil de B"               "securite B" "$SEE_B" "$(page "$P/equipmentprofile.php?all=1")"
+expect "fiche du profil de dotation de A"                       200   "$(code "$P/equipmentprofile.form.php?id=$(id equipment_user_A)")"
+expect "fiche du profil de dotation de B"                       $DENY "$(code "$P/equipmentprofile.form.php?id=$(id equipment_user_B)")"
+expect "fiche du profil de dotation de B : modification"        $DENY_POST "$(post equipmentprofile.form.php "update=1&id=$(id equipment_user_B)&comment=securite")"
+expect "front/assetsign.form.php : attribution pour une personne de B" $NF "$(code "$P/assetsign.form.php?for_user=$(id equipier_B)")"
+expect "front/equipmentallocation.form.php : personne de B"     $DENY_POST "$(post equipmentallocation.form.php "itemtype=User&items_id=$(id equipier_B)&equipment_profile=$(id equipment_user_B)")"
+expect "front/equipmentallocation.form.php : lieu de B"         $DENY_POST "$(post equipmentallocation.form.php "itemtype=Location&items_id=$(id equipment_place_B)&equipment_profile=$(id equipment_location_B)")"
+expect "front/equipmentallocation.form.php : lieu de A, profil de B (refusé, message)" 302 "$(post equipmentallocation.form.php "itemtype=Location&items_id=$(id equipment_place_A)&equipment_profile=$(id equipment_location_B)")"
+expect "front/equipmentallocation.form.php : autre type d'élément" 404 "$(post equipmentallocation.form.php "itemtype=Computer&items_id=$(id computer_A)&equipment_profile=0")"
+
 if [ "$ROLE" = limited ]; then
   rm -f "$JAR"
   token=$(curl -s -c "$JAR" -b "$JAR" "$BASE/" | grep -o 'name="_glpi_csrf_token" value="[^"]*"' | sed 's/.*value="//;s/"//')
@@ -614,6 +640,7 @@ if [ "$ROLE" = limited ]; then
     --data-urlencode "_glpi_csrf_token=$token" -d noAUTO=1 "$BASE/front/login.php"
   expect "front/usagereport.php : sans le droit sur les attributions" 403 "$(code "$P/usagereport.php")"
   expect "front/usagereport.php : export sans ce droit"         403   "$(code "$P/usagereport.php?$usage&export=detail")"
+  expect "front/equipmentcompliance.php : sans le droit sur les attributions" 403 "$(code "$P/equipmentcompliance.php")"
 fi
 
 rm -f "$JAR"

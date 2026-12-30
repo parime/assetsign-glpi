@@ -27,6 +27,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   par e-mail, saisit un code à 8 chiffres donné par le technicien (ou envoyé par e-mail si l'entité
   l'accepte), relit le PDF et signe. Le lien expire, se bloque après 5 codes erronés et peut être révoqué ;
   la fiche en garde le journal, et le PDF signé dit comment l'identité a été vérifiée.
+- **Profils de dotation : matériel attendu d'une personne ou d'un lieu** (#611). Un profil (Configuration >
+  Intitulés > Profils de dotation) liste les types de matériel attendus et leur quantité, actifs personnalisés
+  compris. Il se choisit dans l'onglet « Dotation » d'un utilisateur ou d'un lieu, ou pour plusieurs à la fois
+  depuis la liste. Parc > AssetSign > Dotations montre alors qui est conforme, ce qui manque et ce qui est en
+  trop, avec filtres et export CSV ; « Attribuer » ouvre une nouvelle attribution avec le matériel en stock.
+  La page écrit ce qui compte, et rien n'est compté deux fois. Une personne sans profil est comptée à part.
+  Rien ne s'affiche tant qu'aucun profil n'existe, et rien n'est modifié automatiquement.
+
+### Changed
+
+- L'onglet « Fiches de maintenance » de Parc > AssetSign s'appelle « Maintenance », pour que toutes les
+  rubriques tiennent sur une ligne (#611).
 
 ## [2.50.0] - 2026-12-30
 
