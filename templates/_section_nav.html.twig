@@ -23,6 +23,12 @@
             </a>
          </li>
       {% endfor %}
+      {# Issue #569 : espace du responsable, seulement pour un compte qui a une équipe. #}
+      {% if team_url|default('') is not empty %}
+         <li class="nav-item ms-auto" role="presentation">
+            <a class="nav-link text-body" href="{{ team_url }}" data-assetsign-team><i class="ti ti-users-group me-1" aria-hidden="true"></i>{{ __('Mon équipe', 'assetsign') }}</a>
+         </li>
+      {% endif %}
    </ul>
    {% if pages is not empty %}
       <div class="d-flex flex-wrap gap-2 mt-2 assetsign-section-pages">

@@ -162,6 +162,19 @@ final class TeamSpaceTest extends AssetsignTestCase
        $this->assertOutOfReach($this->person('Seul', 0));
    }
 
+   public function testAssetSignPagesLinkToTheTeamOnlyWhenThereIsOne(): void {
+       $_SESSION['glpiactiveprofile'][Assetsign::$rightname] = READ;
+       $nav = static function (): string {
+           ob_start();
+           \GlpiPlugin\Assetsign\MenuSection::show(Departure::class);
+           return (string) ob_get_clean();
+       };
+       $this->assertStringContainsString('/front/myteam.php', $nav());
+
+       $_SESSION['glpiID'] = $this->memberId;
+       $this->assertStringNotContainsString('/front/myteam.php', $nav());
+   }
+
    public function testManagersNeverManageThemselves(): void {
        global $DB;
        $DB->update('glpi_users', ['users_id_supervisor' => $this->managerId], ['id' => $this->managerId]);

@@ -18,6 +18,7 @@
 namespace GlpiPlugin\Assetsign;
 
 use Glpi\Application\View\TemplateRenderer;
+use Session;
 
 /**
  * Issue #330 : organisation des sous-pages de l'unique entrée Parc > AssetSign (Menu).
@@ -261,6 +262,7 @@ final class MenuSection
        TemplateRenderer::getInstance()->display('@assetsign/_section_nav.html.twig', [
            'groups' => $groups,
            'pages'  => $current,
+           'team_url' => TeamSpace::members((int) Session::getLoginUserID()) !== [] ? $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/myteam.php' : '',
        ]);
    }
 }

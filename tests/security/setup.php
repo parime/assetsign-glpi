@@ -303,7 +303,7 @@ $ids = ['a' => $a, 'b' => $b, 'technician' => $technician];
 foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
     // Etat de configuration connu a chaque execution (le test d'ecriture du super-admin sur
     // front/config.php le modifie) : l'etiquette QR doit etre disponible dans les deux entites.
-    \GlpiPlugin\Assetsign\Config::upsertForEntity($entity, ['enable_qr_label' => 1, 'enable_passport' => 1]);
+    \GlpiPlugin\Assetsign\Config::upsertForEntity($entity, ['enable_qr_label' => 1, 'enable_passport' => 1, 'enable_team_space' => 1]);
     $leaving = $userId('securite-partant-' . strtolower($suffix), $entity);
     $ids['partant_' . $suffix] = $leaving;
 
@@ -499,12 +499,11 @@ foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
 // Issue #569 : espace « Mon équipe » (front/myteam.php), ouvert dans A et dans B. Le responsable est
 // un utilisateur Self-Service de A. Dans A : une personne de son équipe et une personne d'un autre
 // responsable ; dans B : une personne dont il est aussi le responsable, mais dont il ne voit pas
-// l'entité. Chacune a un PC et une feuille signée avec son PDF.
-foreach ([$a, $b] as $entity) {
-    \GlpiPlugin\Assetsign\Config::upsertForEntity($entity, ['enable_team_space' => 1]);
-}
+// l'entité. Chacune a un PC et une feuille signée avec son PDF. Le super-admin a aussi une équipe : le
+// lien « Mon équipe » des pages d'AssetSign s'affiche pour lui (parcours de toutes les pages).
 $ids['responsable'] = $userId('securite-responsable', $a);
 foreach (['responsable' => ['securite-responsable', $a, 0], 'equipier_A' => ['securite-equipier-a', $a, $ids['responsable']],
+    'equipier_admin' => ['securite-equipier-admin', $a, (int) Session::getLoginUserID()],
     'autre_A' => ['securite-autre-a', $a, $ids['technician']], 'equipier_B' => ['securite-equipier-b', $b, $ids['responsable']]] as $key => [$login, $entity, $supervisor]) {
     $person = $userId($login, $entity);
     $ids[$key] = $person;

@@ -359,11 +359,11 @@ expect "front/stockrestock.form.php : stock bas de B"           $NF_POST "$(post
 expect "front/stockrestock.form.php : sans jeton CSRF"          403   "$(code -d "stockthresholds_id=$(id stockthreshold_A)" "$P/stockrestock.form.php")"
 expect "front/config.php : seuils de stock bas de B"            $DENY_W "$(post config.php "update=1&entities_id=$(id b)&recovery_end_date_days=30&stock_thresholds_sent=1")"
 
-# Issue #569 : « Mon équipe ». Ni le technicien ni le super-admin ne sont responsables de ces personnes :
+# Issue #569 : « Mon équipe ». Ni le technicien ni le super-admin ne sont responsables de l'équipier de A :
 # leurs droits sur le plugin n'ouvrent rien ici. Puis un responsable en libre-service : son équipe de A,
 # mais ni une personne d'un autre responsable, ni une personne de B dont il est pourtant le responsable
 # (entité qu'il ne voit pas), en changeant l'identifiant de la personne ou du document.
-expect "front/myteam.php : page sans équipe"                    200   "$(code "$P/myteam.php")"
+expect "front/myteam.php : page « Mon équipe »"                 200   "$(code "$P/myteam.php")"
 expect "front/myteam.php : personne de l'équipe d'un autre"     404   "$(code "$P/myteam.php?user=$(id equipier_A)")"
 expect "front/myteam.php : son document signé"                  404   "$(code "$P/myteam.php?user=$(id equipier_A)&doc=sheet&id=$(id feuille_equipier_A)")"
 expect "front/myteam.php : son départ"                          404   "$(post myteam.php "declare_departure=1&user=$(id equipier_A)&date_departure=$(date +%F)")"
