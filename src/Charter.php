@@ -145,10 +145,10 @@ class Charter extends Compat\Base\CharterBase
            'target_itemtype' => $target['itemtype'],
            'target_types_id' => $target['types_id'],
        ];
-      if (countElementsInTable(self::getTable(), $criteria) > 0) {
+       if (countElementsInTable(self::getTable(), $criteria) > 0) {
           Session::addMessageAfterRedirect(__('Cette entité a déjà des conditions pour ce type de matériel : modifiez-les.', 'assetsign'), false, ERROR);
           return null;
-      }
+       }
        // Le texte complet doit figurer sur la fiche : toujours saisi ici, jamais un lien.
        return $criteria + ['content_source' => self::SOURCE_TEXT] + $input;
    }
