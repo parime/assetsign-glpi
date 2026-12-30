@@ -10370,3 +10370,215 @@ msgstr "Export signed forms (ZIP)"
 
 msgid "Préparer une archive ZIP des fiches signées sélectionnées, avec l'index des preuves ? Les fiches non signées sont ignorées."
 msgstr "Build a ZIP archive of the selected signed forms, with the proof index? Unsigned forms are ignored."
+
+msgid "Matériels en stock"
+msgstr "Assets in stock"
+
+msgid "Matériels attribués"
+msgstr "Assigned assets"
+
+msgid "Matériels en prêt"
+msgstr "Assets on loan"
+
+msgid "Matériels en prêt, retour en retard"
+msgstr "Assets on loan, return overdue"
+
+msgid "Types de matériel en stock bas"
+msgstr "Asset types low in stock"
+
+msgid "Combien de matériels sont en stock, attribués, en prêt ou en réparation, par type et par lieu ou entité, et ceux qui vont manquer."
+msgstr "How many assets are in stock, assigned, on loan or in repair, by type and by location or entity, and which ones are about to run out."
+
+msgid "Cliquez sur un nombre pour voir les matériels concernés. Réglez les seuils de stock bas et les personnes à prévenir dans la configuration du plugin, onglet Compléments. Un ticket de réapprovisionnement peut être préparé depuis cette page : il n'est créé que si vous l'enregistrez."
+msgstr "Click a number to see the assets concerned. Set the low-stock thresholds and the people to notify in the plugin configuration, Extras tab. A restocking ticket can be prepared from this page: it is only created if you save it."
+
+msgid "Stock bas de matériel"
+msgstr "Low asset stock"
+
+msgid "Destinataires de l'alerte de stock bas (réglages d'AssetSign)"
+msgstr "Recipients of the low-stock alert (AssetSign settings)"
+
+msgid "Nombre de types en stock bas"
+msgstr "Number of types low in stock"
+
+msgid "Lien vers les quantités du parc"
+msgstr "Link to the asset quantities"
+
+msgid "Quantité en stock"
+msgstr "Quantity in stock"
+
+msgid "Seuil d'alerte"
+msgstr "Alert threshold"
+
+msgid "Quantités et stock"
+msgstr "Quantities and stock"
+
+msgid "En stock"
+msgstr "In stock"
+
+msgid "Attribué"
+msgstr "Assigned"
+
+msgid "En prêt"
+msgstr "On loan"
+
+msgid "Prêt en retard"
+msgstr "Overdue loan"
+
+msgid "En réparation"
+msgstr "In repair"
+
+msgid "Sans type"
+msgstr "No type"
+
+msgid "Sans modèle"
+msgstr "No model"
+
+msgid "Sans lieu"
+msgstr "No location"
+
+msgid "Total"
+msgstr "Total"
+
+msgid "Non rendus"
+msgstr "Not returned"
+
+msgid "Remis"
+msgstr "Handed out"
+
+msgid "Rendus"
+msgstr "Returned"
+
+msgid "Seuil de stock bas"
+msgid_plural "Seuils de stock bas"
+msgstr[0] "Low-stock threshold"
+msgstr[1] "Low-stock thresholds"
+
+msgid "Alerte de stock bas : une personne ou un groupe sans accès à cette entité n'a pas été ajouté aux destinataires."
+msgstr "Low-stock alert: a person or group without access to this entity was not added to the recipients."
+
+#, php-format
+msgid "%s : tous les types"
+msgstr "%s: all types"
+
+msgid "Prévient quand le stock d'un type de matériel atteint son seuil bas (une seule fois par baisse)"
+msgstr "Notifies when the stock of an asset type reaches its low threshold (only once per drop)"
+
+#, php-format
+msgid "Réapprovisionnement : %s"
+msgstr "Restocking: %s"
+
+#, php-format
+msgid "Stock bas pour « %1$s » dans l'entité %2$s : il en reste %3$d, le seuil d'alerte est de %4$d."
+msgstr "Low stock for “%1$s” in entity %2$s: %3$d left, the alert threshold is %4$d."
+
+msgid "Quantité à commander :"
+msgstr "Quantity to order:"
+
+msgid "Ajouter un seuil"
+msgstr "Add a threshold"
+
+msgid "Choisir un type de matériel"
+msgstr "Choose an asset type"
+
+msgid "Groupes à prévenir"
+msgstr "Groups to notify"
+
+msgid "Le matériel dans l'un de ces statuts est compté à part dans la page « Quantités et stock ». Les statuts « en stock » se choisissent plus bas, sur cette page."
+msgstr "Assets in one of these statuses are counted separately on the “Quantities and stock” page. The “in stock” statuses are chosen further down this page."
+
+msgid "Le stock compté est celui de cette entité et de toutes ses sous-entités. Ces seuils ne valent que pour l'entité réglée ici. Videz la quantité ou retirez la ligne pour supprimer un seuil."
+msgstr "The stock counted is that of this entity and all its sub-entities. These thresholds only apply to the entity being set here. Clear the quantity or remove the row to delete a threshold."
+
+msgid "Personnes à prévenir"
+msgstr "People to notify"
+
+msgid "Quantités et stock bas"
+msgstr "Quantities and low stock"
+
+msgid "Retirer ce seuil"
+msgstr "Remove this threshold"
+
+msgid "Seuils de stock bas"
+msgstr "Low-stock thresholds"
+
+msgid "Statuts considérés comme « en réparation »"
+msgstr "Statuses considered “in repair”"
+
+msgid "Un e-mail part une seule fois quand un type atteint son seuil, puis de nouveau seulement si son stock est remonté entre-temps. La personne doit avoir une adresse e-mail et un accès à cette entité. Le texte se modifie dans Configuration > Notifications."
+msgstr "An e-mail is sent only once when a type reaches its threshold, then again only if its stock has gone back up in the meantime. The person must have an e-mail address and access to this entity. The text can be edited in Setup > Notifications."
+
+msgid "ou moins"
+msgstr "or fewer"
+
+msgid "prévenir quand il en reste"
+msgstr "notify when there are"
+
+msgid "Aucun matériel."
+msgstr "No assets."
+
+msgid "Retour aux quantités"
+msgstr "Back to quantities"
+
+msgid "Retour de prêt prévu"
+msgstr "Expected loan return"
+
+msgid "Accessoires remis et non rendus"
+msgstr "Accessories handed out and not returned"
+
+msgid "Afficher"
+msgstr "Show"
+
+msgid "Aucun accessoire remis sur les fiches de vos entités actives."
+msgstr "No accessories handed out on the forms of your active entities."
+
+msgid "Aucun matériel à compter dans vos entités actives."
+msgstr "No assets to count in your active entities."
+
+msgid "Chaque matériel est compté dans une seule colonne, sauf « Prêt en retard », déjà compris dans « En prêt ». « Autre » : matériel sans utilisateur dont le statut n'est ni « en stock » ni « en réparation ». La corbeille, les gabarits et les matériels retirés du parc ne sont pas comptés."
+msgstr "Each asset is counted in a single column, except “Overdue loan”, already included in “On loan”. “Other”: asset without a user whose status is neither “in stock” nor “in repair”. The trash, templates and assets removed from the fleet are not counted."
+
+msgid "D'après les fiches d'attribution et de restitution. Ces accessoires n'ont pas de fiche dans GLPI : leur stock n'est pas connu."
+msgstr "Based on handover and return forms. These accessories have no record in GLPI: their stock is not known."
+
+msgid "Détailler par modèle"
+msgstr "Break down by model"
+
+msgid "Entité et ses sous-entités"
+msgstr "Entity and its sub-entities"
+
+msgid "Ouvre un nouveau ticket prérempli, à relire avant de l'enregistrer"
+msgstr "Opens a new pre-filled ticket, to review before saving it"
+
+msgid "Par entité"
+msgstr "By entity"
+
+msgid "Par lieu"
+msgstr "By location"
+
+msgid "Préparer un ticket"
+msgstr "Prepare a ticket"
+
+msgid "Quantités par type de matériel"
+msgstr "Quantities by asset type"
+
+msgid "Regrouper"
+msgstr "Group by"
+
+msgid "Seuls les types de matériel gérés par AssetSign, et que vous avez le droit de voir, sont comptés."
+msgstr "Only the asset types managed by AssetSign, and that you are allowed to see, are counted."
+
+msgid "Statuts, seuils de stock bas et personnes à prévenir : Configuration"
+msgstr "Statuses, low-stock thresholds and people to notify: Configuration"
+
+msgid "Stock bas"
+msgstr "Low stock"
+
+msgid "Total de toutes les lignes"
+msgstr "Total of all rows"
+
+msgid "Tout le matériel"
+msgstr "All assets"
+
+msgid "Voir ces matériels"
+msgstr "See these assets"

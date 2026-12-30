@@ -20,6 +20,8 @@ namespace GlpiPlugin\Assetsign\Dashboard;
 use GlpiPlugin\Assetsign\Assetsign;
 use GlpiPlugin\Assetsign\CreationFailure;
 use GlpiPlugin\Assetsign\Recovery;
+use GlpiPlugin\Assetsign\StockCount;
+use GlpiPlugin\Assetsign\StockOverview;
 
 /**
  * Fonctions "provider" des cartes de tableau de bord du plugin (widgets
@@ -99,6 +101,39 @@ final class CardProvider
            'url'    => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/recovery.php',
            'label'  => $label,
            'icon'   => Recovery::getIcon(),
+       ];
+   }
+
+    /** Issue #554 : quantités du parc, entités actives et matériel lisible seulement. */
+   public static function stockAvailable(array $params = []): array {
+       return self::stock(StockOverview::cardNumber(StockCount::STOCK), __('Matériels en stock', 'assetsign'));
+   }
+
+   public static function stockAssigned(array $params = []): array {
+       return self::stock(StockOverview::cardNumber(StockCount::ASSIGNED), __('Matériels attribués', 'assetsign'), 'ti ti-user-check');
+   }
+
+   public static function stockLoaned(array $params = []): array {
+       return self::stock(StockOverview::cardNumber(StockCount::LOAN), __('Matériels en prêt', 'assetsign'), 'ti ti-calendar-time');
+   }
+
+   public static function stockOverdue(array $params = []): array {
+       return self::stock(StockOverview::cardNumber(StockCount::OVERDUE), __('Matériels en prêt, retour en retard', 'assetsign'), 'ti ti-calendar-x');
+   }
+
+    /** Issue #554 : types au seuil bas, seulement si tout le périmètre du seuil est visible. */
+   public static function stockLow(array $params = []): array {
+       return self::stock(count(StockOverview::lowStock()), __('Types de matériel en stock bas', 'assetsign'), 'ti ti-alert-triangle');
+   }
+
+   private static function stock(int $number, string $label, ?string $icon = null): array {
+       global $CFG_GLPI;
+
+       return [
+           'number' => $number,
+           'url'    => $CFG_GLPI['root_doc'] . StockOverview::PAGE,
+           'label'  => $label,
+           'icon'   => $icon ?? StockOverview::getIcon(),
        ];
    }
 

@@ -10503,3 +10503,215 @@ msgstr "Exportar las fichas firmadas (ZIP)"
 
 msgid "Préparer une archive ZIP des fiches signées sélectionnées, avec l'index des preuves ? Les fiches non signées sont ignorées."
 msgstr "¿Preparar un archivo ZIP de las fichas firmadas seleccionadas, con el índice de pruebas? Las fichas sin firmar se ignoran."
+
+msgid "Matériels en stock"
+msgstr "Equipos en stock"
+
+msgid "Matériels attribués"
+msgstr "Equipos asignados"
+
+msgid "Matériels en prêt"
+msgstr "Equipos en préstamo"
+
+msgid "Matériels en prêt, retour en retard"
+msgstr "Equipos en préstamo, devolución atrasada"
+
+msgid "Types de matériel en stock bas"
+msgstr "Tipos de equipo con stock bajo"
+
+msgid "Combien de matériels sont en stock, attribués, en prêt ou en réparation, par type et par lieu ou entité, et ceux qui vont manquer."
+msgstr "Cuántos equipos están en stock, asignados, en préstamo o en reparación, por tipo y por ubicación o entidad, y cuáles van a faltar."
+
+msgid "Cliquez sur un nombre pour voir les matériels concernés. Réglez les seuils de stock bas et les personnes à prévenir dans la configuration du plugin, onglet Compléments. Un ticket de réapprovisionnement peut être préparé depuis cette page : il n'est créé que si vous l'enregistrez."
+msgstr "Haga clic en un número para ver los equipos correspondientes. Defina los umbrales de stock bajo y las personas a avisar en la configuración del plugin, pestaña Complementos. Desde esta página se puede preparar un ticket de reposición: solo se crea si usted lo guarda."
+
+msgid "Stock bas de matériel"
+msgstr "Stock bajo de equipos"
+
+msgid "Destinataires de l'alerte de stock bas (réglages d'AssetSign)"
+msgstr "Destinatarios de la alerta de stock bajo (ajustes de AssetSign)"
+
+msgid "Nombre de types en stock bas"
+msgstr "Número de tipos con stock bajo"
+
+msgid "Lien vers les quantités du parc"
+msgstr "Enlace a las cantidades del parque"
+
+msgid "Quantité en stock"
+msgstr "Cantidad en stock"
+
+msgid "Seuil d'alerte"
+msgstr "Umbral de alerta"
+
+msgid "Quantités et stock"
+msgstr "Cantidades y stock"
+
+msgid "En stock"
+msgstr "En stock"
+
+msgid "Attribué"
+msgstr "Asignado"
+
+msgid "En prêt"
+msgstr "En préstamo"
+
+msgid "Prêt en retard"
+msgstr "Préstamo atrasado"
+
+msgid "En réparation"
+msgstr "En reparación"
+
+msgid "Sans type"
+msgstr "Sin tipo"
+
+msgid "Sans modèle"
+msgstr "Sin modelo"
+
+msgid "Sans lieu"
+msgstr "Sin ubicación"
+
+msgid "Total"
+msgstr "Total"
+
+msgid "Non rendus"
+msgstr "No devueltos"
+
+msgid "Remis"
+msgstr "Entregados"
+
+msgid "Rendus"
+msgstr "Devueltos"
+
+msgid "Seuil de stock bas"
+msgid_plural "Seuils de stock bas"
+msgstr[0] "Umbral de stock bajo"
+msgstr[1] "Umbrales de stock bajo"
+
+msgid "Alerte de stock bas : une personne ou un groupe sans accès à cette entité n'a pas été ajouté aux destinataires."
+msgstr "Alerta de stock bajo: una persona o un grupo sin acceso a esta entidad no se ha añadido a los destinatarios."
+
+#, php-format
+msgid "%s : tous les types"
+msgstr "%s: todos los tipos"
+
+msgid "Prévient quand le stock d'un type de matériel atteint son seuil bas (une seule fois par baisse)"
+msgstr "Avisa cuando el stock de un tipo de equipo alcanza su umbral bajo (una sola vez por bajada)"
+
+#, php-format
+msgid "Réapprovisionnement : %s"
+msgstr "Reposición: %s"
+
+#, php-format
+msgid "Stock bas pour « %1$s » dans l'entité %2$s : il en reste %3$d, le seuil d'alerte est de %4$d."
+msgstr "Stock bajo de «%1$s» en la entidad %2$s: quedan %3$d, el umbral de alerta es %4$d."
+
+msgid "Quantité à commander :"
+msgstr "Cantidad a pedir:"
+
+msgid "Ajouter un seuil"
+msgstr "Añadir un umbral"
+
+msgid "Choisir un type de matériel"
+msgstr "Elegir un tipo de equipo"
+
+msgid "Groupes à prévenir"
+msgstr "Grupos a avisar"
+
+msgid "Le matériel dans l'un de ces statuts est compté à part dans la page « Quantités et stock ». Les statuts « en stock » se choisissent plus bas, sur cette page."
+msgstr "Los equipos en uno de estos estados se cuentan aparte en la página «Cantidades y stock». Los estados «en stock» se eligen más abajo, en esta página."
+
+msgid "Le stock compté est celui de cette entité et de toutes ses sous-entités. Ces seuils ne valent que pour l'entité réglée ici. Videz la quantité ou retirez la ligne pour supprimer un seuil."
+msgstr "El stock contado es el de esta entidad y todas sus subentidades. Estos umbrales solo valen para la entidad configurada aquí. Vacíe la cantidad o quite la línea para eliminar un umbral."
+
+msgid "Personnes à prévenir"
+msgstr "Personas a avisar"
+
+msgid "Quantités et stock bas"
+msgstr "Cantidades y stock bajo"
+
+msgid "Retirer ce seuil"
+msgstr "Quitar este umbral"
+
+msgid "Seuils de stock bas"
+msgstr "Umbrales de stock bajo"
+
+msgid "Statuts considérés comme « en réparation »"
+msgstr "Estados considerados «en reparación»"
+
+msgid "Un e-mail part une seule fois quand un type atteint son seuil, puis de nouveau seulement si son stock est remonté entre-temps. La personne doit avoir une adresse e-mail et un accès à cette entité. Le texte se modifie dans Configuration > Notifications."
+msgstr "Se envía un correo una sola vez cuando un tipo alcanza su umbral, y de nuevo solo si su stock ha subido entretanto. La persona debe tener una dirección de correo y acceso a esta entidad. El texto se modifica en Configuración > Notificaciones."
+
+msgid "ou moins"
+msgstr "o menos"
+
+msgid "prévenir quand il en reste"
+msgstr "avisar cuando queden"
+
+msgid "Aucun matériel."
+msgstr "Ningún equipo."
+
+msgid "Retour aux quantités"
+msgstr "Volver a las cantidades"
+
+msgid "Retour de prêt prévu"
+msgstr "Devolución de préstamo prevista"
+
+msgid "Accessoires remis et non rendus"
+msgstr "Accesorios entregados y no devueltos"
+
+msgid "Afficher"
+msgstr "Mostrar"
+
+msgid "Aucun accessoire remis sur les fiches de vos entités actives."
+msgstr "Ningún accesorio entregado en las fichas de sus entidades activas."
+
+msgid "Aucun matériel à compter dans vos entités actives."
+msgstr "Ningún equipo que contar en sus entidades activas."
+
+msgid "Chaque matériel est compté dans une seule colonne, sauf « Prêt en retard », déjà compris dans « En prêt ». « Autre » : matériel sans utilisateur dont le statut n'est ni « en stock » ni « en réparation ». La corbeille, les gabarits et les matériels retirés du parc ne sont pas comptés."
+msgstr "Cada equipo se cuenta en una sola columna, salvo «Préstamo atrasado», ya incluido en «En préstamo». «Otro»: equipo sin usuario cuyo estado no es ni «en stock» ni «en reparación». La papelera, las plantillas y los equipos retirados del parque no se cuentan."
+
+msgid "D'après les fiches d'attribution et de restitution. Ces accessoires n'ont pas de fiche dans GLPI : leur stock n'est pas connu."
+msgstr "Según las fichas de atribución y de devolución. Estos accesorios no tienen ficha en GLPI: su stock no se conoce."
+
+msgid "Détailler par modèle"
+msgstr "Detallar por modelo"
+
+msgid "Entité et ses sous-entités"
+msgstr "Entidad y sus subentidades"
+
+msgid "Ouvre un nouveau ticket prérempli, à relire avant de l'enregistrer"
+msgstr "Abre un nuevo ticket prellenado, que debe revisar antes de guardarlo"
+
+msgid "Par entité"
+msgstr "Por entidad"
+
+msgid "Par lieu"
+msgstr "Por ubicación"
+
+msgid "Préparer un ticket"
+msgstr "Preparar un ticket"
+
+msgid "Quantités par type de matériel"
+msgstr "Cantidades por tipo de equipo"
+
+msgid "Regrouper"
+msgstr "Agrupar"
+
+msgid "Seuls les types de matériel gérés par AssetSign, et que vous avez le droit de voir, sont comptés."
+msgstr "Solo se cuentan los tipos de equipo gestionados por AssetSign que usted tiene derecho a ver."
+
+msgid "Statuts, seuils de stock bas et personnes à prévenir : Configuration"
+msgstr "Estados, umbrales de stock bajo y personas a avisar: Configuración"
+
+msgid "Stock bas"
+msgstr "Stock bajo"
+
+msgid "Total de toutes les lignes"
+msgstr "Total de todas las líneas"
+
+msgid "Tout le matériel"
+msgstr "Todos los equipos"
+
+msgid "Voir ces matériels"
+msgstr "Ver estos equipos"

@@ -79,6 +79,8 @@ final class ConfigTransfer
       'report_ticket_entity',
       // Issue #479 : identifiants de formulaires du catalogue, propres à cette instance.
       'report_form_breakdown', 'report_form_damage', 'report_form_loss', 'report_form_theft',
+      // Issue #554 : utilisateurs et groupes prévenus d'un stock bas, propres à cette instance.
+      'stock_alert_users', 'stock_alert_groups',
    ];
 
    /** Secrets : jamais exportés, ignorés (et signalés) s'ils figurent dans un fichier importé. */
@@ -159,6 +161,7 @@ final class ConfigTransfer
       'managed_itemtypes'                    => ['itemtypes'],
       'handover_states'                      => ['states'],
       'stock_states'                         => ['states'],
+      'stock_repair_states'                  => ['states'],
       'return_returned_state'                => ['state'],
       'return_damaged_state'                 => ['state'],
       'return_missing_ticket'                => ['bool'],

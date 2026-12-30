@@ -1,0 +1,28 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #554 : contenu par défaut de la notification « Stock bas de matériel » (Notification\NotificationTexts).
+   Texte figé, balises ##...## de GLPI. #}
+{%- block stock_low__fr_FR_subject %}{% verbatim %}Stock bas : ##stock.entity##{% endverbatim %}{% endblock -%}
+{%- block stock_low__fr_FR_html %}{% verbatim %}<p>Le stock de ces types de matériel a atteint son seuil d'alerte (entité ##stock.entity## et ses sous-entités) :</p><ul>##FOREACHlows##<li>##low.type## : <strong>##low.quantity##</strong> en stock (seuil : ##low.threshold##)</li>##ENDFOREACHlows##</ul><p><a href="##stock.url##">Voir les quantités et préparer un réapprovisionnement</a></p>{% endverbatim %}{% endblock -%}
+{%- block stock_low__en_GB_subject %}{% verbatim %}Low stock: ##stock.entity##{% endverbatim %}{% endblock -%}
+{%- block stock_low__en_GB_html %}{% verbatim %}<p>The stock of these equipment types has reached its alert threshold (entity ##stock.entity## and its sub-entities):</p><ul>##FOREACHlows##<li>##low.type##: <strong>##low.quantity##</strong> in stock (threshold: ##low.threshold##)</li>##ENDFOREACHlows##</ul><p><a href="##stock.url##">View quantities and prepare restocking</a></p>{% endverbatim %}{% endblock -%}
+{%- block stock_low__es_ES_subject %}{% verbatim %}Existencias bajas: ##stock.entity##{% endverbatim %}{% endblock -%}
+{%- block stock_low__es_ES_html %}{% verbatim %}<p>Las existencias de estos tipos de material han alcanzado su umbral de alerta (entidad ##stock.entity## y sus subentidades):</p><ul>##FOREACHlows##<li>##low.type##: <strong>##low.quantity##</strong> en existencias (umbral: ##low.threshold##)</li>##ENDFOREACHlows##</ul><p><a href="##stock.url##">Ver las cantidades y preparar la reposición</a></p>{% endverbatim %}{% endblock -%}
+{%- block stock_low__de_DE_subject %}{% verbatim %}Niedriger Bestand: ##stock.entity##{% endverbatim %}{% endblock -%}
+{%- block stock_low__de_DE_html %}{% verbatim %}<p>Der Bestand dieser Gerätetypen hat seinen Schwellenwert erreicht (Entität ##stock.entity## und ihre Untereinheiten):</p><ul>##FOREACHlows##<li>##low.type##: <strong>##low.quantity##</strong> auf Lager (Schwellenwert: ##low.threshold##)</li>##ENDFOREACHlows##</ul><p><a href="##stock.url##">Mengen ansehen und Nachbestellung vorbereiten</a></p>{% endverbatim %}{% endblock -%}
+{%- block stock_low__it_IT_subject %}{% verbatim %}Scorte basse: ##stock.entity##{% endverbatim %}{% endblock -%}
+{%- block stock_low__it_IT_html %}{% verbatim %}<p>Le scorte di questi tipi di attrezzatura hanno raggiunto la soglia di avviso (entità ##stock.entity## e relative sotto-entità):</p><ul>##FOREACHlows##<li>##low.type##: <strong>##low.quantity##</strong> in magazzino (soglia: ##low.threshold##)</li>##ENDFOREACHlows##</ul><p><a href="##stock.url##">Vedere le quantità e preparare il riassortimento</a></p>{% endverbatim %}{% endblock -%}
+{%- block stock_low__ru_RU_subject %}{% verbatim %}Низкий запас: ##stock.entity##{% endverbatim %}{% endblock -%}
+{%- block stock_low__ru_RU_html %}{% verbatim %}<p>Запас этих типов оборудования достиг порога оповещения (организация ##stock.entity## и её подорганизации):</p><ul>##FOREACHlows##<li>##low.type##: на складе <strong>##low.quantity##</strong> (порог: ##low.threshold##)</li>##ENDFOREACHlows##</ul><p><a href="##stock.url##">Посмотреть количество и подготовить пополнение</a></p>{% endverbatim %}{% endblock -%}

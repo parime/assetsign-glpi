@@ -11057,3 +11057,287 @@ msgid ""
 "Prépare les archives de documents signés demandées et supprime les archives "
 "expirées"
 msgstr ""
+
+#: hook.php:296 src/Dashboard/CardProvider.php:109
+msgid "Matériels en stock"
+msgstr ""
+
+#: hook.php:303 src/Dashboard/CardProvider.php:113
+msgid "Matériels attribués"
+msgstr ""
+
+#: hook.php:310 src/Dashboard/CardProvider.php:117
+msgid "Matériels en prêt"
+msgstr ""
+
+#: hook.php:317 src/Dashboard/CardProvider.php:121
+msgid "Matériels en prêt, retour en retard"
+msgstr ""
+
+#: hook.php:324 src/Dashboard/CardProvider.php:126
+#: src/NotificationTargetStockThreshold.php:130
+msgid "Types de matériel en stock bas"
+msgstr ""
+
+#: src/MenuSection.php:127
+msgid "Combien de matériels sont en stock, attribués, en prêt ou en réparation, par type et par lieu ou entité, et ceux qui vont manquer."
+msgstr ""
+
+#: src/MenuSection.php:128
+msgid "Cliquez sur un nombre pour voir les matériels concernés. Réglez les seuils de stock bas et les personnes à prévenir dans la configuration du plugin, onglet Compléments. Un ticket de réapprovisionnement peut être préparé depuis cette page : il n'est créé que si vous l'enregistrez."
+msgstr ""
+
+#: src/NotificationTargetStockThreshold.php:49
+msgid "Stock bas de matériel"
+msgstr ""
+
+#: src/NotificationTargetStockThreshold.php:53
+msgid "Destinataires de l'alerte de stock bas (réglages d'AssetSign)"
+msgstr ""
+
+#: src/NotificationTargetStockThreshold.php:121
+msgid "Nombre de types en stock bas"
+msgstr ""
+
+#: src/NotificationTargetStockThreshold.php:122
+msgid "Lien vers les quantités du parc"
+msgstr ""
+
+#: src/NotificationTargetStockThreshold.php:124
+#: templates/stock_overview.html.twig
+msgid "Quantité en stock"
+msgstr ""
+
+#: src/NotificationTargetStockThreshold.php:125
+#: templates/_stock_settings.html.twig templates/stock_overview.html.twig
+msgid "Seuil d'alerte"
+msgstr ""
+
+#: src/StockOverview.php:40
+msgid "Quantités et stock"
+msgstr ""
+
+#: src/StockOverview.php:78
+msgid "En stock"
+msgstr ""
+
+#: src/StockOverview.php:79
+msgid "Attribué"
+msgstr ""
+
+#: src/StockOverview.php:80
+msgid "En prêt"
+msgstr ""
+
+#: src/StockOverview.php:81
+msgid "Prêt en retard"
+msgstr ""
+
+#: src/StockOverview.php:82
+msgid "En réparation"
+msgstr ""
+
+#: src/StockOverview.php:126 src/StockOverview.php:274
+msgid "Sans type"
+msgstr ""
+
+#: src/StockOverview.php:127
+msgid "Sans modèle"
+msgstr ""
+
+#: src/StockOverview.php:128
+msgid "Sans lieu"
+msgstr ""
+
+#: src/StockOverview.php:201 templates/stock_overview.html.twig
+msgid "Total"
+msgstr ""
+
+#: src/StockOverview.php:222 templates/stock_overview.html.twig
+msgid "Non rendus"
+msgstr ""
+
+#: src/StockOverview.php:222 templates/stock_overview.html.twig
+msgid "Remis"
+msgstr ""
+
+#: src/StockOverview.php:222 templates/stock_overview.html.twig
+msgid "Rendus"
+msgstr ""
+
+#: src/StockThreshold.php:50
+msgid "Seuil de stock bas"
+msgid_plural "Seuils de stock bas"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/StockThreshold.php:108
+msgid "Alerte de stock bas : une personne ou un groupe sans accès à cette entité n'a pas été ajouté aux destinataires."
+msgstr ""
+
+#: src/StockThreshold.php:227
+#, php-format
+msgid "%s : tous les types"
+msgstr ""
+
+#: src/StockThreshold.php:386
+msgid "Prévient quand le stock d'un type de matériel atteint son seuil bas (une seule fois par baisse)"
+msgstr ""
+
+#: src/StockThreshold.php:449
+#, php-format
+msgid "Réapprovisionnement : %s"
+msgstr ""
+
+#: src/StockThreshold.php:452
+#, php-format
+msgid "Stock bas pour « %1$s » dans l'entité %2$s : il en reste %3$d, le seuil d'alerte est de %4$d."
+msgstr ""
+
+#: src/StockThreshold.php:458
+msgid "Quantité à commander :"
+msgstr ""
+
+#: templates/_stock_settings.html.twig
+msgid "Ajouter un seuil"
+msgstr ""
+
+#: templates/_stock_settings.html.twig
+msgid "Choisir un type de matériel"
+msgstr ""
+
+#: templates/_stock_settings.html.twig
+msgid "Groupes à prévenir"
+msgstr ""
+
+#: templates/_stock_settings.html.twig
+msgid "Le matériel dans l'un de ces statuts est compté à part dans la page « Quantités et stock ». Les statuts « en stock » se choisissent plus bas, sur cette page."
+msgstr ""
+
+#: templates/_stock_settings.html.twig
+msgid "Le stock compté est celui de cette entité et de toutes ses sous-entités. Ces seuils ne valent que pour l'entité réglée ici. Videz la quantité ou retirez la ligne pour supprimer un seuil."
+msgstr ""
+
+#: templates/_stock_settings.html.twig
+msgid "Personnes à prévenir"
+msgstr ""
+
+#: templates/_stock_settings.html.twig
+msgid "Quantités et stock bas"
+msgstr ""
+
+#: templates/_stock_settings.html.twig
+msgid "Retirer ce seuil"
+msgstr ""
+
+#: templates/_stock_settings.html.twig
+msgid "Seuils de stock bas"
+msgstr ""
+
+#: templates/_stock_settings.html.twig
+msgid "Statuts considérés comme « en réparation »"
+msgstr ""
+
+#: templates/_stock_settings.html.twig
+msgid "Un e-mail part une seule fois quand un type atteint son seuil, puis de nouveau seulement si son stock est remonté entre-temps. La personne doit avoir une adresse e-mail et un accès à cette entité. Le texte se modifie dans Configuration > Notifications."
+msgstr ""
+
+#: templates/_stock_settings.html.twig
+msgid "ou moins"
+msgstr ""
+
+#: templates/_stock_settings.html.twig
+msgid "prévenir quand il en reste"
+msgstr ""
+
+#: templates/stock_items.html.twig
+msgid "Aucun matériel."
+msgstr ""
+
+#: templates/stock_items.html.twig
+msgid "Retour aux quantités"
+msgstr ""
+
+#: templates/stock_items.html.twig
+msgid "Retour de prêt prévu"
+msgstr ""
+
+#: templates/stock_overview.html.twig
+msgid "Accessoires remis et non rendus"
+msgstr ""
+
+#: templates/stock_overview.html.twig
+msgid "Afficher"
+msgstr ""
+
+#: templates/stock_overview.html.twig
+msgid "Aucun accessoire remis sur les fiches de vos entités actives."
+msgstr ""
+
+#: templates/stock_overview.html.twig
+msgid "Aucun matériel à compter dans vos entités actives."
+msgstr ""
+
+#: templates/stock_overview.html.twig
+msgid "Chaque matériel est compté dans une seule colonne, sauf « Prêt en retard », déjà compris dans « En prêt ». « Autre » : matériel sans utilisateur dont le statut n'est ni « en stock » ni « en réparation ». La corbeille, les gabarits et les matériels retirés du parc ne sont pas comptés."
+msgstr ""
+
+#: templates/stock_overview.html.twig
+msgid "D'après les fiches d'attribution et de restitution. Ces accessoires n'ont pas de fiche dans GLPI : leur stock n'est pas connu."
+msgstr ""
+
+#: templates/stock_overview.html.twig
+msgid "Détailler par modèle"
+msgstr ""
+
+#: templates/stock_overview.html.twig
+msgid "Entité et ses sous-entités"
+msgstr ""
+
+#: templates/stock_overview.html.twig
+msgid "Ouvre un nouveau ticket prérempli, à relire avant de l'enregistrer"
+msgstr ""
+
+#: templates/stock_overview.html.twig
+msgid "Par entité"
+msgstr ""
+
+#: templates/stock_overview.html.twig
+msgid "Par lieu"
+msgstr ""
+
+#: templates/stock_overview.html.twig
+msgid "Préparer un ticket"
+msgstr ""
+
+#: templates/stock_overview.html.twig
+msgid "Quantités par type de matériel"
+msgstr ""
+
+#: templates/stock_overview.html.twig
+msgid "Regrouper"
+msgstr ""
+
+#: templates/stock_overview.html.twig
+msgid "Seuls les types de matériel gérés par AssetSign, et que vous avez le droit de voir, sont comptés."
+msgstr ""
+
+#: templates/stock_overview.html.twig
+msgid "Statuts, seuils de stock bas et personnes à prévenir : Configuration"
+msgstr ""
+
+#: templates/stock_overview.html.twig
+msgid "Stock bas"
+msgstr ""
+
+#: templates/stock_overview.html.twig
+msgid "Total de toutes les lignes"
+msgstr ""
+
+#: templates/stock_overview.html.twig
+msgid "Tout le matériel"
+msgstr ""
+
+#: templates/stock_overview.html.twig
+msgid "Voir ces matériels"
+msgstr ""

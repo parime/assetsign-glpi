@@ -788,6 +788,8 @@
               <div class="form-text">{{ __('Délai compté depuis la demande. Ce réglage vaut pour toutes les entités.', 'assetsign') }}</div>
             </div>
           {% endif %}
+          {# Issue #554 : quantités, seuils de stock bas et destinataires de l'alerte. #}
+          {{ include('@assetsign/_stock_settings.html.twig') }}
           {# Issue #273 : reference de document (numerotation sequentielle) #}
           <h4><i class="ti ti-hash me-1"></i>{{ __('Référence de document', 'assetsign') }}</h4>
           <div class="row g-3 mb-2" style="max-width: 900px;">
