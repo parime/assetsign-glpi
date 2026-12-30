@@ -32,6 +32,7 @@ use GlpiPlugin\Assetsign\HandoverParties;
 use GlpiPlugin\Assetsign\InterventionReport;
 use GlpiPlugin\Assetsign\PaperSignature;
 use GlpiPlugin\Assetsign\QrCode;
+use GlpiPlugin\Assetsign\TechnicianSignature;
 use GlpiPlugin\Assetsign\Template;
 use GlpiPlugin\Assetsign\VenteDetails;
 use GlpiPlugin\Assetsign\WipeAttestation;
@@ -140,8 +141,13 @@ final class HandoverPdfBuilder
       if ($cosigner !== null) {
           $signers[] = ['role' => 'cosigner', 'name' => PdfMetadata::personName($cosigner), 'title' => PdfMetadata::signerTitle($cosigner), 'on_behalf' => ''];
       }
+       // Le technicien de la fiche garde son cadre si personne d'autre ne remet le matériel, ou si
+       // l'entité exige sa signature (issue #506) et qu'il n'est pas lui-même la personne qui remet.
+       $technicianSigns = $handedOverId === 0
+           || ((int) $assetsign->fields['users_id_tech'] !== $handedOverId
+               && TechnicianSignature::isEnabledFor(Config::getForEntity((int) $assetsign->fields['entities_id']), (int) $assetsign->fields['type']));
        $technician = new \User();
-      if ((int) $assetsign->fields['users_id_tech'] > 0 && (int) $assetsign->fields['users_id_tech'] !== $handedOverId && $technician->getFromDB((int) $assetsign->fields['users_id_tech'])) {
+      if ((int) $assetsign->fields['users_id_tech'] > 0 && $technicianSigns && $technician->getFromDB((int) $assetsign->fields['users_id_tech'])) {
           $signers[] = ['role' => 'technician', 'name' => PdfMetadata::personName($technician->fields), 'title' => PdfMetadata::signerTitle($technician->fields), 'on_behalf' => ''];
       }
        return $signers;

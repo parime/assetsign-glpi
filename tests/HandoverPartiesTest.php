@@ -31,6 +31,21 @@ use GlpiPlugin\Assetsign\Pdf\HandoverPdfBuilder;
  */
 class HandoverPartiesTest extends AssetsignTestCase
 {
+    /** @var array<string, mixed> */
+   private array $savedSession = [];
+
+    /** Un technicien est connecte : sans session (tache planifiee), il n'y a pas de preparateur. */
+   protected function setUp(): void {
+       parent::setUp();
+       $this->savedSession = $_SESSION;
+       $_SESSION['glpiID'] = 2;
+   }
+
+   protected function tearDown(): void {
+       $_SESSION = $this->savedSession;
+       parent::tearDown();
+   }
+
    private function person(string $first, string $last, int $entity): int {
        return (int) (new \User())->add([
            'name' => 'phpunit_' . uniqid(), 'firstname' => $first, 'realname' => $last, 'is_active' => 1,
@@ -150,6 +165,7 @@ class HandoverPartiesTest extends AssetsignTestCase
        $paper = (new HandoverPdfBuilder())->renderPaperHtml($sheet, PaperSignature::VARIANT_FORM);
        $sign = substr($paper, (int) strpos($paper, 'class="paper-sign-table"'));
        $this->assertLessThan(strpos($sign, 'Beneficiaire'), strpos($sign, 'Remettant'));
+       $this->assertSame(2, substr_count(substr($sign, 0, (int) strpos($sign, '</table>')), 'class="paper-sign-cell"'), 'Une signature par partie.');
 
        Config::upsertForEntity($entity, ['pdf_show_previous_assignee' => 0, 'pdf_show_handed_over_by' => 0]);
        $partial = (new HandoverPdfBuilder())->renderHtml($sheet);
@@ -209,14 +225,12 @@ class HandoverPartiesTest extends AssetsignTestCase
    public function testListOffersTheFourColumns(): void {
        $entity = $this->createTestEntity(0, 'PHPUnit Remise colonnes');
        $this->createBareAssetsign($entity);
-       $saved = $_SESSION;
        $_SESSION['glpiactiveentities'] = [$entity];
        $_SESSION['glpiactiveentities_string'] = "'$entity'";
        $_SESSION['glpiparententities'] = [0];
        $_SESSION['glpiparententities_string'] = "'0'";
        $criteria = [['link' => 'AND', 'field' => 21, 'searchtype' => 'equals', 'value' => (int) \Session::getLoginUserID()]];
        $data = \Search::getDatas(Assetsign::class, ['criteria' => $criteria], [18, 19, 20, 21]);
-       $_SESSION = $saved;
 
        $this->assertSame(1, $data['data']['totalcount']);
        $this->assertStringContainsString('user.form.php', $data['data']['rows'][0][Assetsign::class . '_18']['displayname']);

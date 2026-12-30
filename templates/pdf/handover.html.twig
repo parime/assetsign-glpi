@@ -265,8 +265,8 @@
         {% if parties and parties.show.handed_over and parties.handed_over_by %}
         {# Issue #572 : la partie qui remet à gauche, le bénéficiaire à droite. #}
         <table class="parties-table"><tr>
-            <td>{{ parties.is_return ? __('Repris en main propre par', 'assetsign') : __('Remis en main propre par', 'assetsign') }} : <strong>{{ parties.handed_over_by }}</strong><br><br>______________________________</td>
-            <td>{{ __('Signature de l\'utilisateur :', 'assetsign') }} <strong>{{ beneficiary_name }}</strong><br><br>______________________________</td>
+            <td>{{ parties.is_return ? __('Repris en main propre par', 'assetsign') : __('Remis en main propre par', 'assetsign') }}<br><strong>{{ parties.handed_over_by }}</strong><br><br>______________________________</td>
+            <td>{{ __('Bénéficiaire', 'assetsign') }}<br><strong>{{ beneficiary_name }}</strong><br><br>______________________________</td>
         </tr></table>
         {% else %}
         <p>{{ __('Signature de l\'utilisateur :', 'assetsign') }} ______________________________</p>
