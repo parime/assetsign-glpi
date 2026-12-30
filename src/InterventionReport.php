@@ -113,7 +113,7 @@ class InterventionReport extends Compat\Base\InterventionReportBase
        return Session::haveRight(self::$rightname, CREATE)
            && !$ticket->isNewItem()
            && $ticket->can($ticket->getID(), READ)
-           && ($ticket->canUpdateItem() || $ticket->canAddFollowups());
+           && ($ticket->can($ticket->getID(), UPDATE) || $ticket->canAddFollowups());
    }
 
     /**

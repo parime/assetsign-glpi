@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Affichage des éléments liés (matériels, personnes, tickets) aligné sur les droits de GLPI.
+- Actions proposées sur un matériel ou un ticket alignées sur les droits de GLPI.
 
 ## [2.43.0] - 2026-12-29
 
