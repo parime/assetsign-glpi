@@ -50,7 +50,7 @@ The same mechanism also works in reverse: when equipment is **returned** (unassi
 - **CSR dashboard**: manufacturing footprint of the fleet, impact avoided through reuse, age and actual lifetime, end-of-life channels (donations, sales, destructions): only from data actually entered, with its coverage rate.
 - **Installs without breaking anything**: works immediately with your existing custom assets, respects native GLPI rights, no data duplicated beyond what the signature workflow genuinely requires.
 - **IT charter, physical inventory, renewal**: charter signing campaigns (a new signature is asked when it changes); room-by-room physical inventory, QR labels scanned with the browser camera and a report of found, missing, misplaced or unknown items; equipment reaching the end of its depreciation with a forecast budget per year, CSV export and a grouped change ticket; monthly calendar of deadlines (loan returns, expiring links, campaigns, departures, account ends, warranty ends).
-- **Self-service for every user**: "My equipment", "My documents to sign" and "My signed documents" (sheets, attestations, charters, departure summaries), with no particular right in GLPI.
+- **Self-service for every user**: "My equipment", "My documents to sign" and "My signed documents" (sheets, attestations, charters, departure summaries), with no particular right in GLPI. Optional "My team": a manager sees the equipment and signed documents of their direct reports and declares a departure.
 - **Interface in 8 languages** (French, English, Spanish, German, Italian, Polish, Portuguese, Russian), detected automatically from the recipient's account language.
 
 ## Installation

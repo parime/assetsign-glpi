@@ -9,6 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **« Mon équipe » pour les responsables** (#569). Dans « Mon matériel et mes documents »,
+  libre-service compris, un responsable (champ « Superviseur » de la fiche utilisateur de GLPI) voit
+  les personnes actives dont il est le responsable direct (nom, prénom, matricule, courriel), ouvre
+  pour chacune son matériel actuel et ses documents signés, et peut déclarer son départ : le dossier
+  de départ habituel est ouvert, le service informatique le suit et peut l'annuler, aucun compte ni
+  matériel n'est modifié. **Désactivé par défaut** car cette page montre des données de personnes :
+  à activer par entité dans la configuration du plugin, onglet Général. Le lien hiérarchique,
+  l'activité du compte et les entités sont vérifiés à chaque requête, téléchargements compris.
+
 - **Quantités et stock par type de matériel** (#554). Parc > AssetSign > Pilotage du parc, page
   « Quantités et stock » : pour chaque type (et modèle, en option), par lieu ou par entité, nombre de
   matériels en stock, attribués, en prêt (dont en retard), en réparation ou autre ; un clic sur un

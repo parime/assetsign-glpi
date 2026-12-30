@@ -10582,3 +10582,82 @@ msgstr "All assets"
 
 msgid "Voir ces matériels"
 msgstr "See these assets"
+
+msgid "Départ déclaré. Le service informatique le suit et la personne est invitée à signer la restitution de son matériel."
+msgstr "Departure declared. IT is following it up and the person is invited to sign the return of their equipment."
+
+msgid "Mon équipe"
+msgstr "My team"
+
+msgid "Déclaré par le responsable"
+msgstr "Declared by the manager"
+
+#, php-format
+msgid "Départ déclaré par %s, responsable de cette personne."
+msgstr "Departure declared by %s, this person's manager."
+
+msgid "Les personnes dont vous êtes le responsable direct dans GLPI, avec leur matériel actuel et leurs documents signés."
+msgstr "The people whose direct manager you are in GLPI, with their current equipment and signed documents."
+
+msgid "Ouvrez une personne pour voir ce qui lui est confié. Si elle quitte l'organisation, déclarez son départ : le service informatique organise la restitution du matériel."
+msgstr "Open a person to see what has been entrusted to them. If they are leaving the organisation, declare their departure: IT organises the return of the equipment."
+
+msgid "Indiquez une date de départ valide."
+msgstr "Enter a valid departure date."
+
+msgid "Un départ est déjà en cours pour cette personne."
+msgstr "A departure is already in progress for this person."
+
+msgid "Aucun matériel suivi n'est à restituer pour cette personne : le départ n'a pas été enregistré. Prévenez directement le service informatique."
+msgstr "This person has no tracked equipment to return: the departure was not recorded. Tell IT directly."
+
+msgid "Dans « Mon matériel et mes documents », libre-service compris, un responsable voit les personnes actives dont il est le responsable direct (champ « Superviseur » de leur fiche GLPI) : nom, prénom, matricule, courriel, matériel actuel et documents signés. Il peut aussi déclarer leur départ. Cette fonction montre des données de personnes : vérifiez que les superviseurs sont à jour et informez les personnes concernées avant de l'activer. Réglage de l'entité des personnes, repris par ses sous-entités sans réglage propre."
+msgstr "In \"My equipment and documents\", self-service included, a manager sees the active people whose direct manager they are (\"Supervisor\" field of their GLPI record): last name, first name, administrative number, email, current equipment and signed documents. They can also declare their departure. This feature shows personal data: check that supervisors are up to date and inform the people concerned before enabling it. Setting of the people's entity, also used by its child entities without their own setting."
+
+msgid "Ouvrir « Mon équipe » aux responsables"
+msgstr "Open \"My team\" to managers"
+
+msgid "Le matériel et les documents signés des personnes dont vous êtes le responsable."
+msgstr "The equipment and signed documents of the people you manage."
+
+msgid "Voir mon équipe"
+msgstr "See my team"
+
+msgid "Courriel"
+msgstr "Email"
+
+msgid "Matricule"
+msgstr "Administrative number"
+
+msgid "Matériel et documents"
+msgstr "Equipment and documents"
+
+msgid "Personne à afficher"
+msgstr "Nobody to show"
+
+msgid "Prénom"
+msgstr "First name"
+
+msgid "Vous n'êtes le responsable d'aucune personne active dans GLPI, ou cet espace n'est pas ouvert pour son entité. Le responsable est le « Superviseur » indiqué sur la fiche de chaque utilisateur : en cas d'erreur, contactez le service informatique."
+msgstr "You are not the manager of any active person in GLPI, or this space is not open for their entity. The manager is the \"Supervisor\" shown on each user's record: if there is a mistake, contact IT."
+
+msgid "Aucun document signé pour cette personne."
+msgstr "No signed document for this person."
+
+msgid "Aucun matériel n'est affecté à cette personne."
+msgstr "No equipment is assigned to this person."
+
+msgid "Déclarer le départ"
+msgstr "Declare the departure"
+
+msgid "Déclarer un départ ouvre un dossier que le service informatique suit et peut annuler. La personne est aussitôt invitée à signer la restitution de son matériel : prévenez-la avant. Son compte et son matériel ne changent pas automatiquement."
+msgstr "Declaring a departure opens a file that IT follows up and can cancel. The person is immediately invited to sign the return of their equipment: tell them first. Their account and equipment do not change automatically."
+
+msgid "Le service informatique s'occupe de la restitution du matériel. En cas d'erreur, contactez-le : lui seul peut annuler le départ."
+msgstr "IT is handling the return of the equipment. If this is a mistake, contact them: only they can cancel the departure."
+
+msgid "Matériel actuel"
+msgstr "Current equipment"
+
+msgid "Seuls le matériel et les documents des entités auxquelles vous avez accès sont affichés."
+msgstr "Only the equipment and documents of the entities you have access to are shown."

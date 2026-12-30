@@ -10736,3 +10736,82 @@ msgstr "Tout le matériel"
 
 msgid "Voir ces matériels"
 msgstr "Voir ces matériels"
+
+msgid "Départ déclaré. Le service informatique le suit et la personne est invitée à signer la restitution de son matériel."
+msgstr "Départ déclaré. Le service informatique le suit et la personne est invitée à signer la restitution de son matériel."
+
+msgid "Mon équipe"
+msgstr "Mon équipe"
+
+msgid "Déclaré par le responsable"
+msgstr "Déclaré par le responsable"
+
+#, php-format
+msgid "Départ déclaré par %s, responsable de cette personne."
+msgstr "Départ déclaré par %s, responsable de cette personne."
+
+msgid "Les personnes dont vous êtes le responsable direct dans GLPI, avec leur matériel actuel et leurs documents signés."
+msgstr "Les personnes dont vous êtes le responsable direct dans GLPI, avec leur matériel actuel et leurs documents signés."
+
+msgid "Ouvrez une personne pour voir ce qui lui est confié. Si elle quitte l'organisation, déclarez son départ : le service informatique organise la restitution du matériel."
+msgstr "Ouvrez une personne pour voir ce qui lui est confié. Si elle quitte l'organisation, déclarez son départ : le service informatique organise la restitution du matériel."
+
+msgid "Indiquez une date de départ valide."
+msgstr "Indiquez une date de départ valide."
+
+msgid "Un départ est déjà en cours pour cette personne."
+msgstr "Un départ est déjà en cours pour cette personne."
+
+msgid "Aucun matériel suivi n'est à restituer pour cette personne : le départ n'a pas été enregistré. Prévenez directement le service informatique."
+msgstr "Aucun matériel suivi n'est à restituer pour cette personne : le départ n'a pas été enregistré. Prévenez directement le service informatique."
+
+msgid "Dans « Mon matériel et mes documents », libre-service compris, un responsable voit les personnes actives dont il est le responsable direct (champ « Superviseur » de leur fiche GLPI) : nom, prénom, matricule, courriel, matériel actuel et documents signés. Il peut aussi déclarer leur départ. Cette fonction montre des données de personnes : vérifiez que les superviseurs sont à jour et informez les personnes concernées avant de l'activer. Réglage de l'entité des personnes, repris par ses sous-entités sans réglage propre."
+msgstr "Dans « Mon matériel et mes documents », libre-service compris, un responsable voit les personnes actives dont il est le responsable direct (champ « Superviseur » de leur fiche GLPI) : nom, prénom, matricule, courriel, matériel actuel et documents signés. Il peut aussi déclarer leur départ. Cette fonction montre des données de personnes : vérifiez que les superviseurs sont à jour et informez les personnes concernées avant de l'activer. Réglage de l'entité des personnes, repris par ses sous-entités sans réglage propre."
+
+msgid "Ouvrir « Mon équipe » aux responsables"
+msgstr "Ouvrir « Mon équipe » aux responsables"
+
+msgid "Le matériel et les documents signés des personnes dont vous êtes le responsable."
+msgstr "Le matériel et les documents signés des personnes dont vous êtes le responsable."
+
+msgid "Voir mon équipe"
+msgstr "Voir mon équipe"
+
+msgid "Courriel"
+msgstr "Courriel"
+
+msgid "Matricule"
+msgstr "Matricule"
+
+msgid "Matériel et documents"
+msgstr "Matériel et documents"
+
+msgid "Personne à afficher"
+msgstr "Personne à afficher"
+
+msgid "Prénom"
+msgstr "Prénom"
+
+msgid "Vous n'êtes le responsable d'aucune personne active dans GLPI, ou cet espace n'est pas ouvert pour son entité. Le responsable est le « Superviseur » indiqué sur la fiche de chaque utilisateur : en cas d'erreur, contactez le service informatique."
+msgstr "Vous n'êtes le responsable d'aucune personne active dans GLPI, ou cet espace n'est pas ouvert pour son entité. Le responsable est le « Superviseur » indiqué sur la fiche de chaque utilisateur : en cas d'erreur, contactez le service informatique."
+
+msgid "Aucun document signé pour cette personne."
+msgstr "Aucun document signé pour cette personne."
+
+msgid "Aucun matériel n'est affecté à cette personne."
+msgstr "Aucun matériel n'est affecté à cette personne."
+
+msgid "Déclarer le départ"
+msgstr "Déclarer le départ"
+
+msgid "Déclarer un départ ouvre un dossier que le service informatique suit et peut annuler. La personne est aussitôt invitée à signer la restitution de son matériel : prévenez-la avant. Son compte et son matériel ne changent pas automatiquement."
+msgstr "Déclarer un départ ouvre un dossier que le service informatique suit et peut annuler. La personne est aussitôt invitée à signer la restitution de son matériel : prévenez-la avant. Son compte et son matériel ne changent pas automatiquement."
+
+msgid "Le service informatique s'occupe de la restitution du matériel. En cas d'erreur, contactez-le : lui seul peut annuler le départ."
+msgstr "Le service informatique s'occupe de la restitution du matériel. En cas d'erreur, contactez-le : lui seul peut annuler le départ."
+
+msgid "Matériel actuel"
+msgstr "Matériel actuel"
+
+msgid "Seuls le matériel et les documents des entités auxquelles vous avez accès sont affichés."
+msgstr "Seuls le matériel et les documents des entités auxquelles vous avez accès sont affichés."

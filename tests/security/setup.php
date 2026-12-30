@@ -113,6 +113,9 @@ if (($argv[1] ?? '') === 'xss') {
         'snapshot_name' => $canary, 'snapshot_email' => $canary, 'snapshot_entity_name' => $canary,
         'comment' => $canary,
     ]);
+    // Issue #569 : personne de l'équipe du responsable (identité et matériel).
+    $DB->update('glpi_users', ['realname' => $canary, 'firstname' => $canary, 'registration_number' => $canary], ['id' => $ids['equipier_A']]);
+    $DB->update('glpi_computers', ['name' => $canary, 'serial' => $canary, 'otherserial' => $canary], ['users_id' => $ids['equipier_A']]);
     $set('campaigns', ['name' => $canary], ['id' => $ids['campaign_A']]);
     // Issue #517 : nom, revision et texte d'une charte.
     $set('charters', ['name' => $canary, 'revision' => $canary, 'content' => $canary], ['id' => $ids['charter_A']]);
@@ -491,6 +494,53 @@ foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
     $ids['stockthreshold_' . $suffix] = (int) $DB->request([
         'SELECT' => ['id'], 'FROM' => 'glpi_plugin_assetsign_stockthresholds', 'WHERE' => ['entities_id' => $entity, 'types_id' => $stockType->getID()],
     ])->current()['id'];
+}
+
+// Issue #569 : espace « Mon équipe » (front/myteam.php), ouvert dans A et dans B. Le responsable est
+// un utilisateur Self-Service de A. Dans A : une personne de son équipe et une personne d'un autre
+// responsable ; dans B : une personne dont il est aussi le responsable, mais dont il ne voit pas
+// l'entité. Chacune a un PC et une feuille signée avec son PDF.
+foreach ([$a, $b] as $entity) {
+    \GlpiPlugin\Assetsign\Config::upsertForEntity($entity, ['enable_team_space' => 1]);
+}
+$ids['responsable'] = $userId('securite-responsable', $a);
+foreach (['responsable' => ['securite-responsable', $a, 0], 'equipier_A' => ['securite-equipier-a', $a, $ids['responsable']],
+    'autre_A' => ['securite-autre-a', $a, $ids['technician']], 'equipier_B' => ['securite-equipier-b', $b, $ids['responsable']]] as $key => [$login, $entity, $supervisor]) {
+    $person = $userId($login, $entity);
+    $ids[$key] = $person;
+    $DB->update('glpi_users', ['entities_id' => $entity, 'is_active' => 1, 'users_id_supervisor' => $supervisor], ['id' => $person]);
+    $DB->delete('glpi_profiles_users', ['users_id' => $person]);
+    $DB->insert('glpi_profiles_users', [
+        'users_id' => $person, 'profiles_id' => $selfServiceProfile->getID(), 'entities_id' => $entity,
+        'is_recursive' => 0, 'is_dynamic' => 0, 'is_default_profile' => 1,
+    ]);
+    if ($key === 'responsable') {
+        continue;
+    }
+    // Le script est lancé plusieurs fois : départ de l'essai précédent retiré, matériel repris.
+    $DB->delete('glpi_plugin_assetsign_departures', ['users_id' => $person]);
+    $teamPc = new Computer();
+    if (!$teamPc->getFromDBByCrit(['name' => 'PC equipe securite ' . $key])) {
+        $teamPc->getFromDB((int) $teamPc->add(['name' => 'PC equipe securite ' . $key, 'entities_id' => $entity]));
+    }
+    $DB->update('glpi_computers', ['users_id' => $person], ['id' => $teamPc->getID()]);
+    $DB->delete('glpi_plugin_assetsign_assetsigns', ['users_id' => $person]);
+    $pdfPath = 'PDF/securite-equipe-' . $key . '.pdf';
+    if (!is_dir(GLPI_DOC_DIR . '/PDF')) {
+        mkdir(GLPI_DOC_DIR . '/PDF', 0o755, true);
+    }
+    file_put_contents(GLPI_DOC_DIR . '/' . $pdfPath, "%PDF-1.4\n% " . $key . "\n%%EOF\n");
+    $teamDocument = new Document();
+    if (!$teamDocument->getFromDBByCrit(['filepath' => $pdfPath])) {
+        $DB->insert('glpi_documents', ['name' => $key, 'filename' => $key . '.pdf', 'filepath' => $pdfPath, 'mime' => 'application/pdf',
+            'entities_id' => $entity, 'sha1sum' => sha1_file(GLPI_DOC_DIR . '/' . $pdfPath)]);
+        $teamDocument->getFromDB((int) $DB->insertId());
+    }
+    $ids['feuille_' . $key] = $insert('glpi_plugin_assetsign_assetsigns', [
+        'entities_id' => $entity, 'itemtype' => 'Computer', 'items_id' => $teamPc->getID(), 'users_id' => $person,
+        'type' => Assetsign::TYPE_HANDOVER, 'status' => Assetsign::STATUS_SIGNED,
+        'document_id_signed' => $teamDocument->getID(), 'date_signed' => date('Y-m-d H:i:s'),
+    ]);
 }
 
 // Issue #371 : un controle d'integrite enregistre, pour la page front/integrity.php.

@@ -122,6 +122,11 @@ else
   echo "OK  bandeau de l'interface simplifiee (intitule echappe)"
 fi
 
+# Issue #569 : « Mon équipe » (identité et matériel piégés).
+login securite-responsable 'Secrev#2026'
+check "front/myteam.php (responsable)" "$P/myteam.php"
+check "front/myteam.php (personne de l'équipe)" "$P/myteam.php?user=$(id equipier_A)"
+
 # Issue #506 : la fiche qui attend le technicien de A figure dans ses documents à signer (bénéficiaire
 # piégé, échappé), avec un lien vers le pavé de la fiche.
 login securite-tech 'Secrev#2026'

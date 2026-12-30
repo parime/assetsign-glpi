@@ -10725,3 +10725,82 @@ msgstr "Alle Geräte"
 
 msgid "Voir ces matériels"
 msgstr "Diese Geräte anzeigen"
+
+msgid "Départ déclaré. Le service informatique le suit et la personne est invitée à signer la restitution de son matériel."
+msgstr "Austritt gemeldet. Die IT kümmert sich darum und die Person wird gebeten, die Rückgabe ihrer Geräte zu unterschreiben."
+
+msgid "Mon équipe"
+msgstr "Mein Team"
+
+msgid "Déclaré par le responsable"
+msgstr "Vom Vorgesetzten gemeldet"
+
+#, php-format
+msgid "Départ déclaré par %s, responsable de cette personne."
+msgstr "Austritt gemeldet von %s, Vorgesetzter dieser Person."
+
+msgid "Les personnes dont vous êtes le responsable direct dans GLPI, avec leur matériel actuel et leurs documents signés."
+msgstr "Die Personen, deren direkter Vorgesetzter Sie in GLPI sind, mit ihren aktuellen Geräten und unterschriebenen Dokumenten."
+
+msgid "Ouvrez une personne pour voir ce qui lui est confié. Si elle quitte l'organisation, déclarez son départ : le service informatique organise la restitution du matériel."
+msgstr "Öffnen Sie eine Person, um zu sehen, was ihr anvertraut wurde. Verlässt sie die Organisation, melden Sie ihren Austritt: Die IT organisiert die Rückgabe der Geräte."
+
+msgid "Indiquez une date de départ valide."
+msgstr "Geben Sie ein gültiges Austrittsdatum an."
+
+msgid "Un départ est déjà en cours pour cette personne."
+msgstr "Für diese Person läuft bereits ein Austritt."
+
+msgid "Aucun matériel suivi n'est à restituer pour cette personne : le départ n'a pas été enregistré. Prévenez directement le service informatique."
+msgstr "Diese Person hat keine erfassten Geräte zurückzugeben: Der Austritt wurde nicht gespeichert. Informieren Sie die IT direkt."
+
+msgid "Dans « Mon matériel et mes documents », libre-service compris, un responsable voit les personnes actives dont il est le responsable direct (champ « Superviseur » de leur fiche GLPI) : nom, prénom, matricule, courriel, matériel actuel et documents signés. Il peut aussi déclarer leur départ. Cette fonction montre des données de personnes : vérifiez que les superviseurs sont à jour et informez les personnes concernées avant de l'activer. Réglage de l'entité des personnes, repris par ses sous-entités sans réglage propre."
+msgstr "Unter „Meine Geräte und Dokumente“, auch im Self-Service, sieht ein Vorgesetzter die aktiven Personen, deren direkter Vorgesetzter er ist (Feld „Vorgesetzter“ ihres GLPI-Kontos): Name, Vorname, Personalnummer, E-Mail, aktuelle Geräte und unterschriebene Dokumente. Er kann auch ihren Austritt melden. Diese Funktion zeigt personenbezogene Daten: Prüfen Sie vor der Aktivierung, ob die Vorgesetzten aktuell sind, und informieren Sie die betroffenen Personen. Einstellung der Entität der Personen, gilt auch für Unterentitäten ohne eigene Einstellung."
+
+msgid "Ouvrir « Mon équipe » aux responsables"
+msgstr "„Mein Team“ für Vorgesetzte öffnen"
+
+msgid "Le matériel et les documents signés des personnes dont vous êtes le responsable."
+msgstr "Die Geräte und unterschriebenen Dokumente der Personen, deren Vorgesetzter Sie sind."
+
+msgid "Voir mon équipe"
+msgstr "Mein Team ansehen"
+
+msgid "Courriel"
+msgstr "E-Mail"
+
+msgid "Matricule"
+msgstr "Personalnummer"
+
+msgid "Matériel et documents"
+msgstr "Geräte und Dokumente"
+
+msgid "Personne à afficher"
+msgstr "Keine Person anzuzeigen"
+
+msgid "Prénom"
+msgstr "Vorname"
+
+msgid "Vous n'êtes le responsable d'aucune personne active dans GLPI, ou cet espace n'est pas ouvert pour son entité. Le responsable est le « Superviseur » indiqué sur la fiche de chaque utilisateur : en cas d'erreur, contactez le service informatique."
+msgstr "Sie sind in GLPI von keiner aktiven Person der Vorgesetzte, oder dieser Bereich ist für deren Entität nicht geöffnet. Maßgeblich ist der „Vorgesetzte“ im Konto jedes Benutzers: Wenden Sie sich bei einem Fehler an die IT."
+
+msgid "Aucun document signé pour cette personne."
+msgstr "Kein unterschriebenes Dokument für diese Person."
+
+msgid "Aucun matériel n'est affecté à cette personne."
+msgstr "Dieser Person sind keine Geräte zugewiesen."
+
+msgid "Déclarer le départ"
+msgstr "Austritt melden"
+
+msgid "Déclarer un départ ouvre un dossier que le service informatique suit et peut annuler. La personne est aussitôt invitée à signer la restitution de son matériel : prévenez-la avant. Son compte et son matériel ne changent pas automatiquement."
+msgstr "Mit der Meldung wird ein Vorgang eröffnet, den die IT verfolgt und abbrechen kann. Die Person wird sofort gebeten, die Rückgabe ihrer Geräte zu unterschreiben: Informieren Sie sie vorher. Konto und Geräte ändern sich nicht automatisch."
+
+msgid "Le service informatique s'occupe de la restitution du matériel. En cas d'erreur, contactez-le : lui seul peut annuler le départ."
+msgstr "Die IT kümmert sich um die Rückgabe der Geräte. Wenden Sie sich bei einem Irrtum an sie: Nur sie kann den Austritt abbrechen."
+
+msgid "Matériel actuel"
+msgstr "Aktuelle Geräte"
+
+msgid "Seuls le matériel et les documents des entités auxquelles vous avez accès sont affichés."
+msgstr "Es werden nur Geräte und Dokumente der Entitäten angezeigt, auf die Sie Zugriff haben."

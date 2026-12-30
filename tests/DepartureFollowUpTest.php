@@ -29,7 +29,7 @@ final class DepartureFollowUpTest extends AssetsignTestCase
 {
    public function testEveryTriggerAndStatusHasALabel(): void {
        $this->assertSame(
-           [DepartureLogic::TRIGGER_MANUAL, DepartureLogic::TRIGGER_DEACTIVATION, DepartureLogic::TRIGGER_END_DATE],
+           [DepartureLogic::TRIGGER_MANUAL, DepartureLogic::TRIGGER_DEACTIVATION, DepartureLogic::TRIGGER_END_DATE, DepartureLogic::TRIGGER_SUPERVISOR],
            array_keys(Departure::getTriggerLabels())
        );
        $this->assertSame(

@@ -124,7 +124,11 @@ final class TeamSpaceTest extends AssetsignTestCase
 
    public function testTheFeatureIsDisabledByDefault(): void {
        global $DB;
-       $this->assertSame(0, Config::DEFAULTS['enable_team_space']);
+       $fresh = $this->createTestEntity(0, 'PHPUnit Equipe sans reglage ' . random_int(1, mt_getrandmax()));
+       $DB->insert(Config::getTable(), ['entities_id' => $fresh]);
+       $this->assertSame(0, (int) Config::getForEntity($fresh)->fields['enable_team_space']);
+       Config::upsertForEntity($fresh, ['enable_team_space' => 1]);
+       $this->assertSame(1, (int) Config::getForEntity($fresh)->fields['enable_team_space']);
        $this->assertSame([$this->memberId], $this->teamIds());
 
        $DB->update(Config::getTable(), ['enable_team_space' => 0], ['entities_id' => $this->entityId]);
