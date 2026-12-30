@@ -402,7 +402,7 @@ expect "front/campaign.form.php : ignorer sans jeton CSRF"        403 "$(code -d
 expect "front/mysignatures.php : ignorer une personne de B"       404 "$(post mysignatures.php "people_action=ignore&reason=test&campaign=$(id campaign_B)&attestations_id=$(id attestation_B)")"
 shows  "front/campaign.form.php : modifier la liste de A"         "assetsign-campaign-people" oui "$(page "$P/campaign.form.php?id=$(id campaign_A)")"
 if [ "$ROLE" = limited ]; then
-  shows "front/mysignatures.php : apercu de la synchronisation de A" "assetsign-campaign-sync" oui "$(page "$P/mysignatures.php?campaign=$(id campaign_A)&sync=1")"
+  shows "front/mysignatures.php : apercu de la synchronisation de A" 'name="fingerprint"' oui "$(page "$P/mysignatures.php?campaign=$(id campaign_A)&sync=1")"
 fi
 
 # Issue #569 : « Mon équipe ». Ni le technicien ni le super-admin ne sont responsables de l'équipier de A :

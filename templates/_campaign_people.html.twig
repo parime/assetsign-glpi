@@ -45,10 +45,10 @@
   </div>
 
   {% if people.error %}
-    <div class="alert alert-warning d-block" id="assetsign-campaign-sync"><i class="ti ti-alert-triangle me-1"></i>{{ people.error }}</div>
+    <div class="alert alert-warning d-block" id="assetsign-campaign-sync" style="scroll-margin-top: 8rem;"><i class="ti ti-alert-triangle me-1"></i>{{ people.error }}</div>
   {% elseif people.preview %}
     {% set preview = people.preview %}
-    <div class="card border-primary mb-3" id="assetsign-campaign-sync">
+    <div class="card border-primary mb-3" id="assetsign-campaign-sync" style="scroll-margin-top: 8rem;">
       <div class="card-header"><h4 class="card-title mb-0"><i class="ti ti-refresh me-2"></i>{{ __('Aperçu de la synchronisation', 'assetsign') }}</h4></div>
       <div class="card-body">
         {% if preview.changes == 0 %}
