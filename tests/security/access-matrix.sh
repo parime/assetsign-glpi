@@ -487,7 +487,14 @@ for action in "add_supply=1&supply=SoftwareLicense:0" "remove_supply=1&supply_id
 done
 expect "front/config.php : licences et consommables de B"       $DENY_W "$(post config.php "update=1&entities_id=$(id b)&recovery_end_date_days=30&enable_license_lines=1&enable_consumable_lines=1")"
 
-# Issue #373 : prêts de matériel réservé (liste, retrait, reprise de la date).
+# Issue #373 : prêts de matériel réservé (liste, retrait, reprise de la date). Les contrôles précédents
+# ont changé de compte et réécrit les réglages des deux entités : compte de départ, puis réglage actif.
+rm -f "$JAR"
+token=$(curl -s -c "$JAR" -b "$JAR" "$BASE/" | grep -o 'name="_glpi_csrf_token" value="[^"]*"' | sed 's/.*value="//;s/"//')
+curl -s -o /dev/null -c "$JAR" -b "$JAR" --data-urlencode "login_name=$LOGIN" --data-urlencode "login_password=$PASSWORD" \
+  --data-urlencode "_glpi_csrf_token=$token" -d noAUTO=1 "$BASE/front/login.php"
+expect "front/config.php : prêts réservés de A"               302   "$(post config.php "update=1&entities_id=$(id a)&recovery_end_date_days=30&enable_reserved_loans=1")"
+expect "front/config.php : prêts réservés de B"               $DENY_W "$(post config.php "update=1&entities_id=$(id b)&recovery_end_date_days=30&enable_reserved_loans=1")"
 loans=$(page "$P/loan.php")
 expect "front/loan.php : liste"                               200   "$(code "$P/loan.php")"
 shows  "front/loan.php : retrait de A"                        "reservations_id=$(id reservation_A)\"" oui "$loans"
@@ -500,7 +507,6 @@ expect "front/loan.form.php : réservation inexistante"        404   "$(code "$P
 expect "front/loan.form.php : préparer la fiche de B"         $NF_POST "$(post loan.form.php "prepare=1&reservations_id=$(id reservation_B)")"
 expect "front/loan.form.php : reprendre la date, fiche de B"  $NF_POST "$(post loan.form.php "align=1&id=$(id loan_sheet_B)")"
 expect "front/loan.form.php : préparer sans jeton CSRF"       403   "$(code -d "prepare=1&reservations_id=$(id reservation_A)" "$P/loan.form.php")"
-expect "front/config.php : prêts réservés de B"               $DENY_W "$(post config.php "update=1&entities_id=$(id b)&recovery_end_date_days=30&enable_reserved_loans=1")"
 
 rm -f "$JAR"
 exit $FAIL
