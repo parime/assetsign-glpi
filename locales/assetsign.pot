@@ -15346,3 +15346,316 @@ msgid ""
 "AssetSign, refacturation : %1$s exporte %2$d ligne(s) du %3$s au %4$s, sans "
 "le nom des bénéficiaires"
 msgstr ""
+
+#: front/equipmentallocation.form.php:44
+msgid "Ce profil ne peut pas être choisi ici."
+msgstr ""
+
+#: front/equipmentallocation.form.php:44
+msgid "Profil de dotation enregistré."
+msgstr ""
+
+#: src/EquipmentAllocation.php:52
+msgid "Dotations"
+msgstr ""
+
+#: src/EquipmentAllocation.php:155
+#, php-format
+msgid "Profil de dotation : %1$s, avant : %2$s"
+msgstr ""
+
+#: src/EquipmentAllocation.php:195
+msgid "Dotation"
+msgstr ""
+
+#: src/EquipmentAllocation.php:277
+msgid "Choisir le profil de dotation"
+msgstr ""
+
+#: src/EquipmentAllocation.php:307
+#, php-format
+msgid "Ce profil ne vaut pas pour l'entité de %s."
+msgstr ""
+
+#: src/EquipmentAllocation.php:339
+#, php-format
+msgid "AssetSign, dotations : %1$s exporte %2$d ligne(s)"
+msgstr ""
+
+#: src/EquipmentCompliance.php:71 templates/_equipment_result.html.twig
+msgid "Non conforme"
+msgstr ""
+
+#: src/EquipmentCompliance.php:72 templates/equipment_compliance.html.twig
+msgid "Il manque du matériel"
+msgstr ""
+
+#: src/EquipmentCompliance.php:73 templates/equipment_compliance.html.twig
+msgid "Il y a du matériel en trop"
+msgstr ""
+
+#: src/EquipmentCompliance.php:74
+msgid "Il manque du matériel, et il y en a en trop"
+msgstr ""
+
+#: src/EquipmentCompliance.php:75 templates/_equipment_result.html.twig
+#: templates/equipment_compliance.html.twig
+msgid "Sans profil"
+msgstr ""
+
+#: src/EquipmentCompliance.php:97
+msgid "Profil d'une entité que vous ne voyez pas"
+msgstr ""
+
+#: src/EquipmentCompliance.php:99
+#, php-format
+msgid "Profil désactivé : %s"
+msgstr ""
+
+#: src/EquipmentCompliance.php:480 templates/equipment_compliance.html.twig
+msgid "Il manque"
+msgstr ""
+
+#: src/EquipmentCompliance.php:482
+msgid "Matériels comptés que vous ne pouvez pas voir"
+msgstr ""
+
+#: src/EquipmentCompliance.php:515
+#, php-format
+msgid "%d matériel que vous ne pouvez pas voir"
+msgid_plural "%d matériels que vous ne pouvez pas voir"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/EquipmentProfile.php:46 templates/_equipment_massive_action.html.twig
+#: templates/equipment_compliance.html.twig templates/equipment_tab.html.twig
+msgid "Profil de dotation"
+msgid_plural "Profils de dotation"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/EquipmentProfile.php:134
+msgid "Type de matériel désactivé ou supprimé"
+msgstr ""
+
+#: src/EquipmentProfile.php:144
+#, php-format
+msgid "type supprimé (n° %d)"
+msgstr ""
+
+#: src/EquipmentProfile.php:154 src/EquipmentProfile.php:251
+#: templates/_equipment_profile_fields.html.twig
+msgid "Ce profil décrit"
+msgstr ""
+
+#: src/EquipmentProfile.php:155 templates/equipment_tab.html.twig
+msgid "Matériel attendu"
+msgstr ""
+
+#: src/EquipmentProfile.php:214
+msgid ""
+"Ce profil est déjà attribué : créez un autre profil pour changer ce qu'il "
+"décrit."
+msgstr ""
+
+#: src/MenuSection.php:132
+msgid ""
+"Compare le matériel de chaque personne ou de chaque lieu à ce que son profil "
+"de dotation prévoit : ce qui manque et ce qui est en trop."
+msgstr ""
+
+#: src/MenuSection.php:133
+msgid ""
+"Ouvrez un profil pour voir les personnes ou les lieux non conformes, puis "
+"attribuez ce qui manque ou reprenez ce qui est en trop. Rien n'est modifié "
+"depuis cette page."
+msgstr ""
+
+#: templates/_equipment_massive_action.html.twig
+msgid "Aucun (retirer le profil)"
+msgstr ""
+
+#: templates/_equipment_massive_action.html.twig
+msgid "Choisir un profil"
+msgstr ""
+
+#: templates/_equipment_profile_fields.html.twig
+msgid "Ajouter une ligne"
+msgstr ""
+
+#: templates/_equipment_profile_fields.html.twig
+#, php-format
+msgid "Ce profil est déjà attribué (%d fois) : ce choix ne change plus."
+msgstr ""
+
+#: templates/_equipment_profile_fields.html.twig
+msgid ""
+"Choisissez « tous les types », ou un type précis (Portable, Écran 24 "
+"pouces...). Chaque matériel ne répond qu'à une ligne, celle de son type "
+"précis d'abord. Sans aucune ligne, le profil signifie : aucun matériel "
+"attendu."
+msgstr ""
+
+#: templates/_equipment_profile_fields.html.twig
+msgid "Compter aussi le matériel du lieu qui a un utilisateur"
+msgstr ""
+
+#: templates/_equipment_profile_fields.html.twig
+msgid "Retirer cette ligne"
+msgstr ""
+
+#: templates/_equipment_result.html.twig
+#, php-format
+msgid "Résultat calculé avec %s."
+msgstr ""
+
+#: templates/_equipment_result.html.twig
+msgid "parmi"
+msgstr ""
+
+#: templates/_equipment_rules.html.twig
+msgid ""
+"Le reste est en trop, pour les types attendus par le profil et ceux "
+"qu'AssetSign gère dans l'entité du matériel."
+msgstr ""
+
+#: templates/_equipment_rules.html.twig
+msgid ""
+"Matériel de la personne : celui dont elle est l'utilisateur dans GLPI (champ "
+"« Utilisateur »), prêts compris."
+msgstr ""
+
+#: templates/_equipment_rules.html.twig
+msgid ""
+"Matériel du lieu : celui qui est placé exactement dans ce lieu (pas dans un "
+"sous-lieu) et qui n'a pas d'utilisateur, sauf si le profil demande de le "
+"compter aussi."
+msgstr ""
+
+#: templates/_equipment_rules.html.twig
+msgid ""
+"Matériel du lieu : celui qui est placé exactement dans ce lieu (pas dans un "
+"sous-lieu) et qui n'a pas d'utilisateur."
+msgstr ""
+
+#: templates/_equipment_rules.html.twig
+msgid ""
+"Matériel du lieu : celui qui est placé exactement dans ce lieu (pas dans un "
+"sous-lieu), avec ou sans utilisateur, comme le demande ce profil."
+msgstr ""
+
+#: templates/_equipment_rules.html.twig
+msgid ""
+"Ne comptent pas : la corbeille, les gabarits et les statuts réglés comme "
+"sortis du parc. Un matériel en réparation compte."
+msgstr ""
+
+#: templates/_equipment_rules.html.twig
+msgid ""
+"Un matériel n'est compté qu'une fois : il répond d'abord à la ligne de son "
+"type précis, puis à celle de tous les types."
+msgstr ""
+
+#: templates/assetsign_new.html.twig
+#, php-format
+msgid "Attribution pour %s"
+msgstr ""
+
+#: templates/assetsign_new.html.twig
+msgid "Aucun matériel de ces types en stock : recherchez-le ci-dessus."
+msgstr ""
+
+#: templates/assetsign_new.html.twig
+msgid "En stock, parmi ce qui manque"
+msgstr ""
+
+#: templates/assetsign_new.html.twig
+msgid "Il manque, d'après son profil de dotation :"
+msgstr ""
+
+#: templates/equipment_compliance.html.twig
+msgid "Attribuer"
+msgstr ""
+
+#: templates/equipment_compliance.html.twig
+msgid "Aucun profil n'est encore attribué"
+msgstr ""
+
+#: templates/equipment_compliance.html.twig
+msgid "Aucun résultat"
+msgstr ""
+
+#: templates/equipment_compliance.html.twig
+msgid "Comment le résultat est calculé"
+msgstr ""
+
+#: templates/equipment_compliance.html.twig
+msgid "Comptés à part, jamais « non conforme »."
+msgstr ""
+
+#: templates/equipment_compliance.html.twig
+msgid ""
+"Créez un profil dans Configuration > Intitulés > Profils de dotation, puis "
+"choisissez-le dans l'onglet Dotation de chaque fiche, ou pour plusieurs à la "
+"fois avec les actions de la liste."
+msgstr ""
+
+#: templates/equipment_compliance.html.twig
+msgid "Exporter la liste filtrée en CSV"
+msgstr ""
+
+#: templates/equipment_compliance.html.twig
+msgid "Lieux"
+msgstr ""
+
+#: templates/equipment_compliance.html.twig
+msgid "Liste des lieux"
+msgstr ""
+
+#: templates/equipment_compliance.html.twig
+msgid "Liste des utilisateurs"
+msgstr ""
+
+#: templates/equipment_compliance.html.twig
+msgid "Profils de dotation"
+msgstr ""
+
+#: templates/equipment_compliance.html.twig templates/equipment_tab.html.twig
+msgid "Préparer une attribution avec ce qui manque"
+msgstr ""
+
+#: templates/equipment_compliance.html.twig
+msgid "Résultat par profil"
+msgstr ""
+
+#: templates/equipment_profile_list.html.twig
+msgid "Voir qui est conforme"
+msgstr ""
+
+#: templates/equipment_tab.html.twig
+msgid "Attendu"
+msgstr ""
+
+#: templates/equipment_tab.html.twig
+msgid "Aucun profil"
+msgstr ""
+
+#: templates/equipment_tab.html.twig
+msgid "Ce profil n'attend aucun matériel."
+msgstr ""
+
+#: templates/equipment_tab.html.twig
+msgid "Matériel attendu dans ce lieu"
+msgstr ""
+
+#: templates/equipment_tab.html.twig
+msgid "Matériel attendu pour cette personne"
+msgstr ""
+
+#: templates/equipment_tab.html.twig
+msgid "Matériel compté"
+msgstr ""
+
+#: templates/equipment_tab.html.twig
+msgid "Toutes les dotations"
+msgstr ""

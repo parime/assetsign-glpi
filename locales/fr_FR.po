@@ -14343,3 +14343,217 @@ msgstr "Lien externe avec code"
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Points de contrôle de maintenance"
+
+msgid "Ce profil ne peut pas être choisi ici."
+msgstr "Ce profil ne peut pas être choisi ici."
+
+msgid "Profil de dotation enregistré."
+msgstr "Profil de dotation enregistré."
+
+msgid "Dotations"
+msgstr "Dotations"
+
+#, php-format
+msgid "Profil de dotation : %1$s, avant : %2$s"
+msgstr "Profil de dotation : %1$s, avant : %2$s"
+
+msgid "Dotation"
+msgstr "Dotation"
+
+msgid "Choisir le profil de dotation"
+msgstr "Choisir le profil de dotation"
+
+#, php-format
+msgid "Ce profil ne vaut pas pour l'entité de %s."
+msgstr "Ce profil ne vaut pas pour l'entité de %s."
+
+#, php-format
+msgid "AssetSign, dotations : %1$s exporte %2$d ligne(s)"
+msgstr "AssetSign, dotations : %1$s exporte %2$d ligne(s)"
+
+msgid "Non conforme"
+msgstr "Non conforme"
+
+msgid "Il manque du matériel"
+msgstr "Il manque du matériel"
+
+msgid "Il y a du matériel en trop"
+msgstr "Il y a du matériel en trop"
+
+msgid "Il manque du matériel, et il y en a en trop"
+msgstr "Il manque du matériel, et il y en a en trop"
+
+msgid "Sans profil"
+msgstr "Sans profil"
+
+msgid "Profil d'une entité que vous ne voyez pas"
+msgstr "Profil d'une entité que vous ne voyez pas"
+
+#, php-format
+msgid "Profil désactivé : %s"
+msgstr "Profil désactivé : %s"
+
+msgid "Il manque"
+msgstr "Il manque"
+
+msgid "Matériels comptés que vous ne pouvez pas voir"
+msgstr "Matériels comptés que vous ne pouvez pas voir"
+
+#, php-format
+msgid "%d matériel que vous ne pouvez pas voir"
+msgid_plural "%d matériels que vous ne pouvez pas voir"
+msgstr[0] "%d matériel que vous ne pouvez pas voir"
+msgstr[1] "%d matériels que vous ne pouvez pas voir"
+
+msgid "Profil de dotation"
+msgid_plural "Profils de dotation"
+msgstr[0] "Profil de dotation"
+msgstr[1] "Profils de dotation"
+
+msgid "Type de matériel désactivé ou supprimé"
+msgstr "Type de matériel désactivé ou supprimé"
+
+#, php-format
+msgid "type supprimé (n° %d)"
+msgstr "type supprimé (n° %d)"
+
+msgid "Ce profil décrit"
+msgstr "Ce profil décrit"
+
+msgid "Matériel attendu"
+msgstr "Matériel attendu"
+
+msgid "Ce profil est déjà attribué : créez un autre profil pour changer ce qu'il décrit."
+msgstr "Ce profil est déjà attribué : créez un autre profil pour changer ce qu'il décrit."
+
+msgid "Compare le matériel de chaque personne ou de chaque lieu à ce que son profil de dotation prévoit : ce qui manque et ce qui est en trop."
+msgstr "Compare le matériel de chaque personne ou de chaque lieu à ce que son profil de dotation prévoit : ce qui manque et ce qui est en trop."
+
+msgid "Ouvrez un profil pour voir les personnes ou les lieux non conformes, puis attribuez ce qui manque ou reprenez ce qui est en trop. Rien n'est modifié depuis cette page."
+msgstr "Ouvrez un profil pour voir les personnes ou les lieux non conformes, puis attribuez ce qui manque ou reprenez ce qui est en trop. Rien n'est modifié depuis cette page."
+
+msgid "Aucun (retirer le profil)"
+msgstr "Aucun (retirer le profil)"
+
+msgid "Choisir un profil"
+msgstr "Choisir un profil"
+
+msgid "Ajouter une ligne"
+msgstr "Ajouter une ligne"
+
+#, php-format
+msgid "Ce profil est déjà attribué (%d fois) : ce choix ne change plus."
+msgstr "Ce profil est déjà attribué (%d fois) : ce choix ne change plus."
+
+msgid "Choisissez « tous les types », ou un type précis (Portable, Écran 24 pouces...). Chaque matériel ne répond qu'à une ligne, celle de son type précis d'abord. Sans aucune ligne, le profil signifie : aucun matériel attendu."
+msgstr "Choisissez « tous les types », ou un type précis (Portable, Écran 24 pouces...). Chaque matériel ne répond qu'à une ligne, celle de son type précis d'abord. Sans aucune ligne, le profil signifie : aucun matériel attendu."
+
+msgid "Compter aussi le matériel du lieu qui a un utilisateur"
+msgstr "Compter aussi le matériel du lieu qui a un utilisateur"
+
+msgid "Retirer cette ligne"
+msgstr "Retirer cette ligne"
+
+#, php-format
+msgid "Résultat calculé avec %s."
+msgstr "Résultat calculé avec %s."
+
+msgid "parmi"
+msgstr "parmi"
+
+msgid "Le reste est en trop, pour les types attendus par le profil et ceux qu'AssetSign gère dans l'entité du matériel."
+msgstr "Le reste est en trop, pour les types attendus par le profil et ceux qu'AssetSign gère dans l'entité du matériel."
+
+msgid "Matériel de la personne : celui dont elle est l'utilisateur dans GLPI (champ « Utilisateur »), prêts compris."
+msgstr "Matériel de la personne : celui dont elle est l'utilisateur dans GLPI (champ « Utilisateur »), prêts compris."
+
+msgid "Matériel du lieu : celui qui est placé exactement dans ce lieu (pas dans un sous-lieu) et qui n'a pas d'utilisateur, sauf si le profil demande de le compter aussi."
+msgstr "Matériel du lieu : celui qui est placé exactement dans ce lieu (pas dans un sous-lieu) et qui n'a pas d'utilisateur, sauf si le profil demande de le compter aussi."
+
+msgid "Matériel du lieu : celui qui est placé exactement dans ce lieu (pas dans un sous-lieu) et qui n'a pas d'utilisateur."
+msgstr "Matériel du lieu : celui qui est placé exactement dans ce lieu (pas dans un sous-lieu) et qui n'a pas d'utilisateur."
+
+msgid "Matériel du lieu : celui qui est placé exactement dans ce lieu (pas dans un sous-lieu), avec ou sans utilisateur, comme le demande ce profil."
+msgstr "Matériel du lieu : celui qui est placé exactement dans ce lieu (pas dans un sous-lieu), avec ou sans utilisateur, comme le demande ce profil."
+
+msgid "Ne comptent pas : la corbeille, les gabarits et les statuts réglés comme sortis du parc. Un matériel en réparation compte."
+msgstr "Ne comptent pas : la corbeille, les gabarits et les statuts réglés comme sortis du parc. Un matériel en réparation compte."
+
+msgid "Un matériel n'est compté qu'une fois : il répond d'abord à la ligne de son type précis, puis à celle de tous les types."
+msgstr "Un matériel n'est compté qu'une fois : il répond d'abord à la ligne de son type précis, puis à celle de tous les types."
+
+#, php-format
+msgid "Attribution pour %s"
+msgstr "Attribution pour %s"
+
+msgid "Aucun matériel de ces types en stock : recherchez-le ci-dessus."
+msgstr "Aucun matériel de ces types en stock : recherchez-le ci-dessus."
+
+msgid "En stock, parmi ce qui manque"
+msgstr "En stock, parmi ce qui manque"
+
+msgid "Il manque, d'après son profil de dotation :"
+msgstr "Il manque, d'après son profil de dotation :"
+
+msgid "Attribuer"
+msgstr "Attribuer"
+
+msgid "Aucun profil n'est encore attribué"
+msgstr "Aucun profil n'est encore attribué"
+
+msgid "Aucun résultat"
+msgstr "Aucun résultat"
+
+msgid "Comment le résultat est calculé"
+msgstr "Comment le résultat est calculé"
+
+msgid "Comptés à part, jamais « non conforme »."
+msgstr "Comptés à part, jamais « non conforme »."
+
+msgid "Créez un profil dans Configuration > Intitulés > Profils de dotation, puis choisissez-le dans l'onglet Dotation de chaque fiche, ou pour plusieurs à la fois avec les actions de la liste."
+msgstr "Créez un profil dans Configuration > Intitulés > Profils de dotation, puis choisissez-le dans l'onglet Dotation de chaque fiche, ou pour plusieurs à la fois avec les actions de la liste."
+
+msgid "Exporter la liste filtrée en CSV"
+msgstr "Exporter la liste filtrée en CSV"
+
+msgid "Lieux"
+msgstr "Lieux"
+
+msgid "Liste des lieux"
+msgstr "Liste des lieux"
+
+msgid "Liste des utilisateurs"
+msgstr "Liste des utilisateurs"
+
+msgid "Profils de dotation"
+msgstr "Profils de dotation"
+
+msgid "Préparer une attribution avec ce qui manque"
+msgstr "Préparer une attribution avec ce qui manque"
+
+msgid "Résultat par profil"
+msgstr "Résultat par profil"
+
+msgid "Voir qui est conforme"
+msgstr "Voir qui est conforme"
+
+msgid "Attendu"
+msgstr "Attendu"
+
+msgid "Aucun profil"
+msgstr "Aucun profil"
+
+msgid "Ce profil n'attend aucun matériel."
+msgstr "Ce profil n'attend aucun matériel."
+
+msgid "Matériel attendu dans ce lieu"
+msgstr "Matériel attendu dans ce lieu"
+
+msgid "Matériel attendu pour cette personne"
+msgstr "Matériel attendu pour cette personne"
+
+msgid "Matériel compté"
+msgstr "Matériel compté"
+
+msgid "Toutes les dotations"
+msgstr "Toutes les dotations"

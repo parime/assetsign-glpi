@@ -15677,3 +15677,219 @@ msgstr "Код сообщает техник (условие)"
 
 msgid "Lien externe avec code"
 msgstr "Внешняя ссылка с кодом"
+
+msgid "Ce profil ne peut pas être choisi ici."
+msgstr "Этот профиль нельзя выбрать здесь."
+
+msgid "Profil de dotation enregistré."
+msgstr "Профиль оснащения сохранён."
+
+msgid "Dotations"
+msgstr "Оснащение"
+
+#, php-format
+msgid "Profil de dotation : %1$s, avant : %2$s"
+msgstr "Профиль оснащения: %1$s, ранее: %2$s"
+
+msgid "Dotation"
+msgstr "Оснащение"
+
+msgid "Choisir le profil de dotation"
+msgstr "Выбрать профиль оснащения"
+
+#, php-format
+msgid "Ce profil ne vaut pas pour l'entité de %s."
+msgstr "Этот профиль не действует для организации: %s."
+
+#, php-format
+msgid "AssetSign, dotations : %1$s exporte %2$d ligne(s)"
+msgstr "AssetSign, оснащение: %1$s экспортирует строк: %2$d"
+
+msgid "Non conforme"
+msgstr "Не соответствует"
+
+msgid "Il manque du matériel"
+msgstr "Не хватает оборудования"
+
+msgid "Il y a du matériel en trop"
+msgstr "Есть лишнее оборудование"
+
+msgid "Il manque du matériel, et il y en a en trop"
+msgstr "Оборудования не хватает, и есть лишнее"
+
+msgid "Sans profil"
+msgstr "Без профиля"
+
+msgid "Profil d'une entité que vous ne voyez pas"
+msgstr "Профиль организации, которую вы не видите"
+
+#, php-format
+msgid "Profil désactivé : %s"
+msgstr "Отключённый профиль: %s"
+
+msgid "Il manque"
+msgstr "Не хватает"
+
+msgid "Matériels comptés que vous ne pouvez pas voir"
+msgstr "Учтённое оборудование, которое вы не видите"
+
+#, php-format
+msgid "%d matériel que vous ne pouvez pas voir"
+msgid_plural "%d matériels que vous ne pouvez pas voir"
+msgstr[0] "%d единица оборудования, которую вы не видите"
+msgstr[1] "%d единицы оборудования, которые вы не видите"
+msgstr[2] "%d единиц оборудования, которые вы не видите"
+
+msgid "Profil de dotation"
+msgid_plural "Profils de dotation"
+msgstr[0] "Профиль оснащения"
+msgstr[1] "Профиля оснащения"
+msgstr[2] "Профилей оснащения"
+
+msgid "Type de matériel désactivé ou supprimé"
+msgstr "Тип оборудования отключён или удалён"
+
+#, php-format
+msgid "type supprimé (n° %d)"
+msgstr "удалённый тип (№ %d)"
+
+msgid "Ce profil décrit"
+msgstr "Этот профиль описывает"
+
+msgid "Matériel attendu"
+msgstr "Ожидаемое оборудование"
+
+msgid "Ce profil est déjà attribué : créez un autre profil pour changer ce qu'il décrit."
+msgstr "Этот профиль уже назначен: создайте другой, чтобы изменить то, что он описывает."
+
+msgid "Compare le matériel de chaque personne ou de chaque lieu à ce que son profil de dotation prévoit : ce qui manque et ce qui est en trop."
+msgstr "Сравнивает оборудование каждого сотрудника или местоположения с профилем оснащения: чего не хватает и что лишнее."
+
+msgid "Ouvrez un profil pour voir les personnes ou les lieux non conformes, puis attribuez ce qui manque ou reprenez ce qui est en trop. Rien n'est modifié depuis cette page."
+msgstr "Откройте профиль, чтобы увидеть несоответствующих сотрудников или местоположения, затем выдайте недостающее или заберите лишнее. На этой странице ничего не изменяется."
+
+msgid "Aucun (retirer le profil)"
+msgstr "Нет (убрать профиль)"
+
+msgid "Choisir un profil"
+msgstr "Выберите профиль"
+
+msgid "Ajouter une ligne"
+msgstr "Добавить строку"
+
+#, php-format
+msgid "Ce profil est déjà attribué (%d fois) : ce choix ne change plus."
+msgstr "Этот профиль уже назначен (раз: %d): этот выбор больше не меняется."
+
+msgid "Choisissez « tous les types », ou un type précis (Portable, Écran 24 pouces...). Chaque matériel ne répond qu'à une ligne, celle de son type précis d'abord. Sans aucune ligne, le profil signifie : aucun matériel attendu."
+msgstr "Выберите «все типы» или конкретный тип (Ноутбук, Экран 24 дюйма...). Каждая единица соответствует только одной строке, сначала строке своего точного типа. Без строк профиль означает: оборудование не ожидается."
+
+msgid "Compter aussi le matériel du lieu qui a un utilisateur"
+msgstr "Учитывать также оборудование местоположения, у которого есть пользователь"
+
+msgid "Retirer cette ligne"
+msgstr "Убрать эту строку"
+
+#, php-format
+msgid "Résultat calculé avec %s."
+msgstr "При расчёте учтено: %s."
+
+msgid "parmi"
+msgstr "среди"
+
+msgid "Le reste est en trop, pour les types attendus par le profil et ceux qu'AssetSign gère dans l'entité du matériel."
+msgstr "Остальное считается лишним: для типов, ожидаемых профилем, и типов, которыми AssetSign управляет в организации оборудования."
+
+msgid "Matériel de la personne : celui dont elle est l'utilisateur dans GLPI (champ « Utilisateur »), prêts compris."
+msgstr "Оборудование сотрудника: то, у которого он указан пользователем в GLPI (поле «Пользователь»), включая выданное во временное пользование."
+
+msgid "Matériel du lieu : celui qui est placé exactement dans ce lieu (pas dans un sous-lieu) et qui n'a pas d'utilisateur, sauf si le profil demande de le compter aussi."
+msgstr "Оборудование местоположения: то, которое находится именно здесь (не во вложенном местоположении) и не имеет пользователя, если только профиль не требует учитывать и его."
+
+msgid "Matériel du lieu : celui qui est placé exactement dans ce lieu (pas dans un sous-lieu) et qui n'a pas d'utilisateur."
+msgstr "Оборудование местоположения: то, которое находится именно здесь (не во вложенном местоположении) и не имеет пользователя."
+
+msgid "Matériel du lieu : celui qui est placé exactement dans ce lieu (pas dans un sous-lieu), avec ou sans utilisateur, comme le demande ce profil."
+msgstr "Оборудование местоположения: то, которое находится именно здесь (не во вложенном местоположении), с пользователем или без, как требует этот профиль."
+
+msgid "Ne comptent pas : la corbeille, les gabarits et les statuts réglés comme sortis du parc. Un matériel en réparation compte."
+msgstr "Не учитываются: корзина, шаблоны и статусы, заданные как выбывшие из парка. Оборудование в ремонте учитывается."
+
+msgid "Un matériel n'est compté qu'une fois : il répond d'abord à la ligne de son type précis, puis à celle de tous les types."
+msgstr "Каждая единица учитывается один раз: сначала в строке своего точного типа, затем в строке всех типов."
+
+#, php-format
+msgid "Attribution pour %s"
+msgstr "Выдача для: %s"
+
+msgid "Aucun matériel de ces types en stock : recherchez-le ci-dessus."
+msgstr "На складе нет оборудования этих типов: найдите его выше."
+
+msgid "En stock, parmi ce qui manque"
+msgstr "На складе, из недостающего"
+
+msgid "Il manque, d'après son profil de dotation :"
+msgstr "Не хватает по профилю оснащения:"
+
+msgid "Attribuer"
+msgstr "Выдать"
+
+msgid "Aucun profil n'est encore attribué"
+msgstr "Пока не назначен ни один профиль"
+
+msgid "Aucun résultat"
+msgstr "Нет результатов"
+
+msgid "Comment le résultat est calculé"
+msgstr "Как рассчитывается результат"
+
+msgid "Comptés à part, jamais « non conforme »."
+msgstr "Учитываются отдельно, никогда не «не соответствует»."
+
+msgid "Créez un profil dans Configuration > Intitulés > Profils de dotation, puis choisissez-le dans l'onglet Dotation de chaque fiche, ou pour plusieurs à la fois avec les actions de la liste."
+msgstr "Создайте профиль в разделе Настройки > Выпадающие списки > Профили оснащения, затем выберите его на вкладке «Оснащение» каждой карточки или сразу для нескольких через действия списка."
+
+msgid "Exporter la liste filtrée en CSV"
+msgstr "Экспортировать отфильтрованный список в CSV"
+
+msgid "Lieux"
+msgstr "Местоположения"
+
+msgid "Liste des lieux"
+msgstr "Список местоположений"
+
+msgid "Liste des utilisateurs"
+msgstr "Список пользователей"
+
+msgid "Profils de dotation"
+msgstr "Профили оснащения"
+
+msgid "Préparer une attribution avec ce qui manque"
+msgstr "Подготовить выдачу недостающего"
+
+msgid "Résultat par profil"
+msgstr "Результат по профилям"
+
+msgid "Voir qui est conforme"
+msgstr "Посмотреть, кто соответствует"
+
+msgid "Attendu"
+msgstr "Ожидается"
+
+msgid "Aucun profil"
+msgstr "Нет профиля"
+
+msgid "Ce profil n'attend aucun matériel."
+msgstr "Этот профиль не предусматривает оборудования."
+
+msgid "Matériel attendu dans ce lieu"
+msgstr "Оборудование, ожидаемое в этом местоположении"
+
+msgid "Matériel attendu pour cette personne"
+msgstr "Оборудование, ожидаемое для этого сотрудника"
+
+msgid "Matériel compté"
+msgstr "Учтённое оборудование"
+
+msgid "Toutes les dotations"
+msgstr "Всё оснащение"

@@ -14382,3 +14382,217 @@ msgstr "Link esterno con codice"
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Punti di controllo di manutenzione"
+
+msgid "Ce profil ne peut pas être choisi ici."
+msgstr "Questo profilo non può essere scelto qui."
+
+msgid "Profil de dotation enregistré."
+msgstr "Profilo di dotazione salvato."
+
+msgid "Dotations"
+msgstr "Dotazioni"
+
+#, php-format
+msgid "Profil de dotation : %1$s, avant : %2$s"
+msgstr "Profilo di dotazione: %1$s, prima: %2$s"
+
+msgid "Dotation"
+msgstr "Dotazione"
+
+msgid "Choisir le profil de dotation"
+msgstr "Scegliere il profilo di dotazione"
+
+#, php-format
+msgid "Ce profil ne vaut pas pour l'entité de %s."
+msgstr "Questo profilo non vale per l'entità di %s."
+
+#, php-format
+msgid "AssetSign, dotations : %1$s exporte %2$d ligne(s)"
+msgstr "AssetSign, dotazioni: %1$s esporta %2$d riga/righe"
+
+msgid "Non conforme"
+msgstr "Non conforme"
+
+msgid "Il manque du matériel"
+msgstr "Mancano dispositivi"
+
+msgid "Il y a du matériel en trop"
+msgstr "Ci sono dispositivi in eccesso"
+
+msgid "Il manque du matériel, et il y en a en trop"
+msgstr "Mancano dispositivi e altri sono in eccesso"
+
+msgid "Sans profil"
+msgstr "Senza profilo"
+
+msgid "Profil d'une entité que vous ne voyez pas"
+msgstr "Profilo di un'entità che non può vedere"
+
+#, php-format
+msgid "Profil désactivé : %s"
+msgstr "Profilo disattivato: %s"
+
+msgid "Il manque"
+msgstr "Manca"
+
+msgid "Matériels comptés que vous ne pouvez pas voir"
+msgstr "Dispositivi conteggiati che non può vedere"
+
+#, php-format
+msgid "%d matériel que vous ne pouvez pas voir"
+msgid_plural "%d matériels que vous ne pouvez pas voir"
+msgstr[0] "%d dispositivo che non può vedere"
+msgstr[1] "%d dispositivi che non può vedere"
+
+msgid "Profil de dotation"
+msgid_plural "Profils de dotation"
+msgstr[0] "Profilo di dotazione"
+msgstr[1] "Profili di dotazione"
+
+msgid "Type de matériel désactivé ou supprimé"
+msgstr "Tipo di dispositivo disattivato o eliminato"
+
+#, php-format
+msgid "type supprimé (n° %d)"
+msgstr "tipo eliminato (n. %d)"
+
+msgid "Ce profil décrit"
+msgstr "Questo profilo descrive"
+
+msgid "Matériel attendu"
+msgstr "Dispositivi previsti"
+
+msgid "Ce profil est déjà attribué : créez un autre profil pour changer ce qu'il décrit."
+msgstr "Questo profilo è già assegnato: crei un altro profilo per cambiare ciò che descrive."
+
+msgid "Compare le matériel de chaque personne ou de chaque lieu à ce que son profil de dotation prévoit : ce qui manque et ce qui est en trop."
+msgstr "Confronta i dispositivi di ogni persona o ubicazione con quanto prevede il profilo di dotazione: ciò che manca e ciò che è in eccesso."
+
+msgid "Ouvrez un profil pour voir les personnes ou les lieux non conformes, puis attribuez ce qui manque ou reprenez ce qui est en trop. Rien n'est modifié depuis cette page."
+msgstr "Apra un profilo per vedere le persone o le ubicazioni non conformi, poi assegni ciò che manca o ritiri ciò che è in eccesso. Nulla viene modificato da questa pagina."
+
+msgid "Aucun (retirer le profil)"
+msgstr "Nessuno (rimuovere il profilo)"
+
+msgid "Choisir un profil"
+msgstr "Scegliere un profilo"
+
+msgid "Ajouter une ligne"
+msgstr "Aggiungere una riga"
+
+#, php-format
+msgid "Ce profil est déjà attribué (%d fois) : ce choix ne change plus."
+msgstr "Questo profilo è già assegnato (%d volte): questa scelta non cambia più."
+
+msgid "Choisissez « tous les types », ou un type précis (Portable, Écran 24 pouces...). Chaque matériel ne répond qu'à une ligne, celle de son type précis d'abord. Sans aucune ligne, le profil signifie : aucun matériel attendu."
+msgstr "Scelga «tutti i tipi» o un tipo preciso (Portatile, Schermo 24 pollici...). Ogni dispositivo risponde a una sola riga, prima a quella del suo tipo preciso. Senza righe, il profilo significa: nessun dispositivo previsto."
+
+msgid "Compter aussi le matériel du lieu qui a un utilisateur"
+msgstr "Contare anche i dispositivi dell'ubicazione che hanno un utente"
+
+msgid "Retirer cette ligne"
+msgstr "Rimuovere questa riga"
+
+#, php-format
+msgid "Résultat calculé avec %s."
+msgstr "Risultato calcolato con %s."
+
+msgid "parmi"
+msgstr "tra"
+
+msgid "Le reste est en trop, pour les types attendus par le profil et ceux qu'AssetSign gère dans l'entité du matériel."
+msgstr "Il resto è in eccesso, per i tipi previsti dal profilo e quelli che AssetSign gestisce nell'entità del dispositivo."
+
+msgid "Matériel de la personne : celui dont elle est l'utilisateur dans GLPI (champ « Utilisateur »), prêts compris."
+msgstr "Dispositivi della persona: quelli di cui è l'utente in GLPI (campo «Utente»), prestiti compresi."
+
+msgid "Matériel du lieu : celui qui est placé exactement dans ce lieu (pas dans un sous-lieu) et qui n'a pas d'utilisateur, sauf si le profil demande de le compter aussi."
+msgstr "Dispositivi dell'ubicazione: quelli posti esattamente in questa ubicazione (non in una sotto-ubicazione) e senza utente, salvo se il profilo chiede di contare anche quelli."
+
+msgid "Matériel du lieu : celui qui est placé exactement dans ce lieu (pas dans un sous-lieu) et qui n'a pas d'utilisateur."
+msgstr "Dispositivi dell'ubicazione: quelli posti esattamente in questa ubicazione (non in una sotto-ubicazione) e senza utente."
+
+msgid "Matériel du lieu : celui qui est placé exactement dans ce lieu (pas dans un sous-lieu), avec ou sans utilisateur, comme le demande ce profil."
+msgstr "Dispositivi dell'ubicazione: quelli posti esattamente in questa ubicazione (non in una sotto-ubicazione), con o senza utente, come chiede questo profilo."
+
+msgid "Ne comptent pas : la corbeille, les gabarits et les statuts réglés comme sortis du parc. Un matériel en réparation compte."
+msgstr "Non contano: il cestino, i modelli e gli stati impostati come usciti dal parco. Un dispositivo in riparazione conta."
+
+msgid "Un matériel n'est compté qu'une fois : il répond d'abord à la ligne de son type précis, puis à celle de tous les types."
+msgstr "Un dispositivo è contato una sola volta: risponde prima alla riga del suo tipo preciso, poi a quella di tutti i tipi."
+
+#, php-format
+msgid "Attribution pour %s"
+msgstr "Consegna per %s"
+
+msgid "Aucun matériel de ces types en stock : recherchez-le ci-dessus."
+msgstr "Nessun dispositivo di questi tipi in magazzino: lo cerchi qui sopra."
+
+msgid "En stock, parmi ce qui manque"
+msgstr "In magazzino, tra ciò che manca"
+
+msgid "Il manque, d'après son profil de dotation :"
+msgstr "Manca, secondo il suo profilo di dotazione:"
+
+msgid "Attribuer"
+msgstr "Assegnare"
+
+msgid "Aucun profil n'est encore attribué"
+msgstr "Nessun profilo è ancora assegnato"
+
+msgid "Aucun résultat"
+msgstr "Nessun risultato"
+
+msgid "Comment le résultat est calculé"
+msgstr "Come viene calcolato il risultato"
+
+msgid "Comptés à part, jamais « non conforme »."
+msgstr "Contati a parte, mai «non conforme»."
+
+msgid "Créez un profil dans Configuration > Intitulés > Profils de dotation, puis choisissez-le dans l'onglet Dotation de chaque fiche, ou pour plusieurs à la fois avec les actions de la liste."
+msgstr "Crei un profilo in Configurazione > Menu a tendina > Profili di dotazione, poi lo scelga nella scheda Dotazione di ogni elemento, o per più elementi insieme con le azioni dell'elenco."
+
+msgid "Exporter la liste filtrée en CSV"
+msgstr "Esportare l'elenco filtrato in CSV"
+
+msgid "Lieux"
+msgstr "Ubicazioni"
+
+msgid "Liste des lieux"
+msgstr "Elenco delle ubicazioni"
+
+msgid "Liste des utilisateurs"
+msgstr "Elenco degli utenti"
+
+msgid "Profils de dotation"
+msgstr "Profili di dotazione"
+
+msgid "Préparer une attribution avec ce qui manque"
+msgstr "Preparare una consegna con ciò che manca"
+
+msgid "Résultat par profil"
+msgstr "Risultato per profilo"
+
+msgid "Voir qui est conforme"
+msgstr "Vedere chi è conforme"
+
+msgid "Attendu"
+msgstr "Previsto"
+
+msgid "Aucun profil"
+msgstr "Nessun profilo"
+
+msgid "Ce profil n'attend aucun matériel."
+msgstr "Questo profilo non prevede dispositivi."
+
+msgid "Matériel attendu dans ce lieu"
+msgstr "Dispositivi previsti in questa ubicazione"
+
+msgid "Matériel attendu pour cette personne"
+msgstr "Dispositivi previsti per questa persona"
+
+msgid "Matériel compté"
+msgstr "Dispositivi contati"
+
+msgid "Toutes les dotations"
+msgstr "Tutte le dotazioni"
