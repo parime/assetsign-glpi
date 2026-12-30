@@ -112,7 +112,7 @@ final class Der
       $start = $offset;
       $total = strlen($data);
       if ($start + 2 > $total) {
-         throw new SealException('invalid_asn1');
+         throw new \GlpiPlugin\Assetsign\Seal\SealException('invalid_asn1');
       }
       $tag = ord($data[$start]);
       $length = ord($data[$start + 1]);
@@ -121,14 +121,14 @@ final class Der
          $size = $length & 0x7F;
          // Longueur indéfinie (0x80) interdite en DER ; plus de quatre octets : jamais ici.
          if ($size < 1 || $size > 4 || $position + $size > $total) {
-            throw new SealException('invalid_asn1');
+            throw new \GlpiPlugin\Assetsign\Seal\SealException('invalid_asn1');
          }
          $length = (int) hexdec(bin2hex(substr($data, $position, $size)));
          $position += $size;
       }
       // Identification sur plusieurs octets : jamais utilisée par les structures lues ici.
       if (($tag & 0x1F) === 0x1F || $length > $total - $position) {
-         throw new SealException('invalid_asn1');
+         throw new \GlpiPlugin\Assetsign\Seal\SealException('invalid_asn1');
       }
       $offset = $position + $length;
 
@@ -140,7 +140,7 @@ final class Der
       $offset = 0;
       $node = self::read($data, $offset);
       if ($offset !== strlen($data)) {
-         throw new SealException('invalid_asn1');
+         throw new \GlpiPlugin\Assetsign\Seal\SealException('invalid_asn1');
       }
 
       return $node;
@@ -161,7 +161,7 @@ final class Der
    public function child(int $index, int $tag): self {
       $child = $this->children()[$index] ?? null;
       if ($child === null) {
-         throw new SealException('invalid_asn1');
+         throw new \GlpiPlugin\Assetsign\Seal\SealException('invalid_asn1');
       }
 
       return $child->expect($tag);
@@ -169,7 +169,7 @@ final class Der
 
    public function expect(int $tag): self {
       if ($this->tag !== $tag) {
-         throw new SealException('invalid_asn1');
+         throw new \GlpiPlugin\Assetsign\Seal\SealException('invalid_asn1');
       }
 
       return $this;
@@ -178,7 +178,7 @@ final class Der
    public function toOid(): string {
       $bytes = $this->expect(self::OID)->content;
       if ($bytes === '') {
-         throw new SealException('invalid_asn1');
+         throw new \GlpiPlugin\Assetsign\Seal\SealException('invalid_asn1');
       }
       $numbers = [];
       $value = 0;

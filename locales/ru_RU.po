@@ -14980,3 +14980,266 @@ msgstr "Группы: %s (включая подгруппы)"
 #, php-format
 msgid "Groupes : %s (sans les sous-groupes)"
 msgstr "Группы: %s (без подгрупп)"
+
+msgid "Scellement désactivé"
+msgstr "Опечатывание отключено"
+
+msgid "Scellement actif"
+msgstr "Опечатывание включено"
+
+#, php-format
+msgid "Certificat périmé dans %d jour"
+msgid_plural "Certificat périmé dans %d jours"
+msgstr[0] "Сертификат истекает через %d день"
+msgstr[1] "Сертификат истекает через %d дня"
+msgstr[2] "Сертификат истекает через %d дней"
+
+msgid "Certificat périmé : les PDF ne sont plus scellés"
+msgstr "Срок сертификата истёк: PDF больше не опечатываются"
+
+msgid "Certificat absent ou illisible"
+msgstr "Сертификат отсутствует или не читается"
+
+msgid "Essai de scellement"
+msgstr "Проверка опечатывания"
+
+msgid "Ce document sert seulement à vérifier le scellement avec un lecteur PDF. Il n'a aucune valeur."
+msgstr "Этот документ нужен только для проверки опечатывания в программе чтения PDF. Он не имеет силы."
+
+msgid "Les réglages du scellement des PDF signés (certificat, clé privée, horodatage) ne sont pas dans le fichier non plus."
+msgstr "Настройки опечатывания подписанных PDF (сертификат, закрытый ключ, метка времени) тоже не входят в файл."
+
+msgid "Scellement des PDF signés"
+msgstr "Опечатывание подписанных PDF"
+
+#, php-format
+msgid "certificat périmé depuis le %s, les PDF ne sont plus scellés."
+msgstr "срок сертификата истёк %s, PDF больше не опечатываются."
+
+#, php-format
+msgid "certificat valable jusqu'au %s, à renouveler."
+msgstr "сертификат действует до %s, его нужно обновить."
+
+#, php-format
+msgid "%1$d PDF signé n'a pas pu être scellé ces %2$d derniers jours."
+msgid_plural "%1$d PDF signés n'ont pas pu être scellés ces %2$d derniers jours."
+msgstr[0] "%1$d подписанный PDF не удалось опечатать за последние %2$d дн."
+msgstr[1] "%1$d подписанных PDF не удалось опечатать за последние %2$d дн."
+msgstr[2] "%1$d подписанных PDF не удалось опечатать за последние %2$d дн."
+
+msgid "Voir le contrôle d'intégrité"
+msgstr "Открыть проверку целостности"
+
+msgid "Scellement du PDF"
+msgstr "Печать PDF"
+
+msgid "La signature de la personne est bien enregistrée et le PDF signé est conservé, sans scellement. Prévenez l'administrateur du plugin."
+msgstr "Подпись человека сохранена, подписанный PDF тоже, но без печати. Сообщите администратору плагина."
+
+#, php-format
+msgid "Certificat : %s"
+msgstr "Сертификат: %s"
+
+#, php-format
+msgid "Horodaté le %1$s par %2$s"
+msgstr "Метка времени: %1$s, служба %2$s"
+
+msgid "PAdES, niveau B-T"
+msgstr "PAdES, уровень B-T"
+
+msgid "PAdES, niveau B-B"
+msgstr "PAdES, уровень B-B"
+
+msgid "Chaque PDF signé d'une fiche peut être scellé avec le certificat de votre organisation : un lecteur PDF montre alors si le fichier a été modifié depuis. Tout se fait sur ce serveur, sans prestataire."
+msgstr "Каждый подписанный PDF листа можно опечатать сертификатом вашей организации: программа чтения PDF покажет, изменялся ли файл после этого. Всё происходит на этом сервере, без сторонних служб."
+
+msgid "Format : PAdES de base, niveau B-B (norme ETSI EN 319 142-1), ou B-T avec un horodatage."
+msgstr "Формат: базовый PAdES, уровень B-B (стандарт ETSI EN 319 142-1) или B-T с меткой времени."
+
+msgid "Le scellement engage l'organisation. Il ne remplace pas la signature de la personne et ne la rend pas « qualifiée »."
+msgstr "Печать ставится от имени организации. Она не заменяет подпись человека и не делает её «квалифицированной»."
+
+msgid "Avec un certificat interne, un lecteur PDF peut afficher « identité inconnue » tant que votre autorité n'y est pas déclarée. La détection des modifications fonctionne quand même."
+msgstr "С внутренним сертификатом программа чтения PDF может показывать «неизвестная личность», пока ваш центр сертификации в ней не добавлен. Изменения всё равно обнаруживаются."
+
+msgid "Sont scellés : les PDF signés à l'écran des fiches (attribution, restitution, don, vente, destruction, compte rendu d'intervention). Les papiers numérisés et les autres documents ne le sont pas."
+msgstr "Опечатываются PDF листов, подписанные на экране (выдача, возврат, дарение, продажа, уничтожение, отчёт о работах). Сканы бумаг и другие документы не опечатываются."
+
+#, php-format
+msgid "Entité : %s"
+msgstr "Организация: %s"
+
+#, php-format
+msgid "Cette entité n'a pas de réglages propres : ceux de « %s » s'appliquent. Enregistrez ce formulaire pour lui en donner."
+msgstr "У этой организации нет своих настроек: действуют настройки «%s». Сохраните форму, чтобы задать свои."
+
+msgid "Certificat au nom de"
+msgstr "Сертификат выдан на имя"
+
+msgid "Délivré par"
+msgstr "Кем выдан"
+
+msgid "autosigné"
+msgstr "самоподписанный"
+
+msgid "Valable jusqu'au"
+msgstr "Действует до"
+
+msgid "Aucun certificat enregistré."
+msgstr "Сертификат не сохранён."
+
+msgid "Télécharger un PDF d'essai scellé"
+msgstr "Скачать пробный опечатанный PDF"
+
+msgid "L'essai appelle aussi le service d'horodatage."
+msgstr "Проверка также обращается к службе меток времени."
+
+msgid "Sceller chaque PDF signé"
+msgstr "Опечатывать каждый подписанный PDF"
+
+msgid "Certificat de l'organisation"
+msgstr "Сертификат организации"
+
+msgid "Remplacer le certificat (.p12 ou .pfx)"
+msgstr "Заменить сертификат (.p12 или .pfx)"
+
+msgid "Fichier du certificat et de sa clé (.p12 ou .pfx)"
+msgstr "Файл сертификата с ключом (.p12 или .pfx)"
+
+msgid "Clé RSA de 2048 bits au moins, ou à courbe elliptique. La clé privée est chiffrée avec la clé de GLPI : elle n'est jamais réaffichée ni exportée."
+msgstr "Ключ RSA не короче 2048 бит или ключ на эллиптической кривой. Закрытый ключ шифруется ключом GLPI: он больше не показывается и не экспортируется."
+
+msgid "Mot de passe du fichier"
+msgstr "Пароль файла"
+
+msgid "Il sert seulement à ouvrir le fichier maintenant : il n'est pas enregistré."
+msgstr "Нужен только для открытия файла сейчас: он не сохраняется."
+
+msgid "Supprimer le certificat enregistré (décochez aussi le scellement)"
+msgstr "Удалить сохранённый сертификат (снимите также флажок опечатывания)"
+
+msgid "Prévenir avant l'expiration du certificat (jours)"
+msgstr "Предупреждать до окончания срока сертификата (дней)"
+
+msgid "L'avertissement s'affiche sur la page d'accueil des personnes qui peuvent modifier ces réglages."
+msgstr "Предупреждение видно на главной странице тем, кто может менять эти настройки."
+
+msgid "Horodatage (facultatif)"
+msgstr "Метка времени (необязательно)"
+
+msgid "Adresse du service d'horodatage (RFC 3161)"
+msgstr "Адрес службы меток времени (RFC 3161)"
+
+msgid "Laissez vide pour ne rien appeler. Sinon, à chaque signature, GLPI envoie à ce service une empreinte (SHA-256), jamais le document ni un nom. Le service atteste la date, sans dépendre de l'horloge du serveur. S'il ne répond pas, le PDF est scellé sans horodatage et la fiche le dit."
+msgstr "Оставьте пустым, чтобы ничего не вызывать. Иначе при каждой подписи GLPI отправляет этой службе хеш (SHA-256), но никогда не документ и не имя. Служба удостоверяет дату независимо от часов сервера. Если она не отвечает, PDF опечатывается без метки времени, и лист это показывает."
+
+msgid "Revenir aux réglages de l'entité parente"
+msgstr "Вернуться к настройкам вышестоящей организации"
+
+msgid "PDF non scellé"
+msgstr "PDF не опечатан"
+
+msgid "PDF scellé, sans horodatage"
+msgstr "PDF опечатан, без метки времени"
+
+msgid "PDF scellé et horodaté"
+msgstr "PDF опечатан, с меткой времени"
+
+msgid "PDF scellé"
+msgstr "PDF опечатан"
+
+msgid "Régler le scellement"
+msgstr "Настроить опечатывание"
+
+msgid "Rien n'a été enregistré."
+msgstr "Ничего не сохранено."
+
+msgid "PDF signé non scellé : le scellement a échoué"
+msgstr "Подписанный PDF не опечатан: ошибка опечатывания"
+
+msgid "Scellement du PDF invalide"
+msgstr "Недействительная печать PDF"
+
+msgid "Ce fichier n'est pas un certificat au format PKCS#12 (.p12 ou .pfx)."
+msgstr "Этот файл не является сертификатом в формате PKCS#12 (.p12 или .pfx)."
+
+msgid "Mot de passe du certificat incorrect."
+msgstr "Неверный пароль сертификата."
+
+msgid "Ce fichier utilise un chiffrement ancien, refusé par OpenSSL : exportez de nouveau le certificat en choisissant le chiffrement AES-256."
+msgstr "В файле используется старое шифрование, которое OpenSSL не принимает: экспортируйте сертификат заново с шифрованием AES-256."
+
+msgid "Le fichier ne contient pas à la fois le certificat et sa clé privée."
+msgstr "В файле нет одновременно сертификата и его закрытого ключа."
+
+msgid "La clé privée ne correspond pas au certificat."
+msgstr "Закрытый ключ не соответствует сертификату."
+
+msgid "Type de clé non pris en charge : utilisez une clé RSA ou à courbe elliptique (EC)."
+msgstr "Тип ключа не поддерживается: используйте ключ RSA или на эллиптической кривой (EC)."
+
+msgid "Clé trop courte : au moins 2048 bits en RSA, 256 bits à courbe elliptique."
+msgstr "Ключ слишком короткий: не менее 2048 бит для RSA, 256 бит для эллиптической кривой."
+
+msgid "Certificat illisible."
+msgstr "Сертификат не читается."
+
+msgid "Le certificat a expiré."
+msgstr "Срок действия сертификата истёк."
+
+msgid "Le certificat n'est pas encore valable."
+msgstr "Сертификат ещё не действует."
+
+msgid "Ce certificat n'est pas prévu pour signer (usage de la clé)."
+msgstr "Этот сертификат не предназначен для подписи (назначение ключа)."
+
+msgid "La clé privée enregistrée est illisible : importez de nouveau le certificat."
+msgstr "Сохранённый закрытый ключ не читается: импортируйте сертификат заново."
+
+msgid "La structure du PDF ne permet pas de le sceller."
+msgstr "Структура PDF не позволяет его опечатать."
+
+msgid "Le PDF ne contient pas de scellement."
+msgstr "В PDF нет печати."
+
+msgid "Le PDF a été modifié après son scellement."
+msgstr "PDF был изменён после опечатывания."
+
+msgid "La signature du scellement est fausse."
+msgstr "Подпись печати неверна."
+
+msgid "Le scellement n'a pas été fait avec le certificat attendu."
+msgstr "Печать поставлена не тем сертификатом."
+
+msgid "Le service d'horodatage a refusé la demande."
+msgstr "Служба меток времени отклонила запрос."
+
+msgid "Le service d'horodatage n'a pas répondu correctement (détail dans le journal assetsign)."
+msgstr "Служба меток времени не ответила должным образом (подробности в журнале assetsign)."
+
+msgid "Le service d'horodatage était trop lent ou en panne pour les fiches précédentes : il n'a pas été rappelé."
+msgstr "Служба меток времени работала слишком медленно или была недоступна для предыдущих листов: повторно она не вызывалась."
+
+msgid "La réponse du service d'horodatage est trop volumineuse."
+msgstr "Ответ службы меток времени слишком велик."
+
+msgid "La réponse du service d'horodatage ne correspond pas à la demande."
+msgstr "Ответ службы меток времени не соответствует запросу."
+
+msgid "Le certificat du service d'horodatage n'est pas prévu pour horodater, ou n'est plus valable."
+msgstr "Сертификат службы меток времени не предназначен для этого или уже недействителен."
+
+msgid "La réponse du service d'horodatage est illisible."
+msgstr "Ответ службы меток времени не читается."
+
+msgid "Algorithme de signature non pris en charge."
+msgstr "Алгоритм подписи не поддерживается."
+
+msgid "L'adresse du service d'horodatage ne doit contenir ni identifiant ni mot de passe."
+msgstr "Адрес службы меток времени не должен содержать логин или пароль."
+
+msgid "Adresse trop longue (255 caractères au plus)."
+msgstr "Слишком длинный адрес (не более 255 символов)."
+
+msgid "Erreur technique pendant le scellement (détail dans le journal assetsign)."
+msgstr "Техническая ошибка при опечатывании (подробности в журнале assetsign)."

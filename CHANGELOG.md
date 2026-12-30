@@ -9,6 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Scellement des PDF signés avec le certificat de l'organisation, sans prestataire** (#375). Option par
+  entité, désactivée par défaut (Configuration > AssetSign > Général > Régler le scellement). Chaque PDF
+  signé d'une fiche est scellé sur le serveur, au format PAdES de base (niveau B-B, ETSI EN 319 142-1) :
+  un lecteur PDF montre toute modification faite ensuite. Horodatage facultatif par un service RFC 3161
+  choisi par l'organisation (niveau B-T) : seule une empreinte lui est envoyée, et rien n'est appelé sans
+  adresse. La clé privée est chiffrée avec la clé de GLPI, jamais réaffichée ni exportée avec la
+  configuration ; le mot de passe du fichier n'est pas enregistré. Un échec ne perd jamais la signature :
+  la fiche l'affiche avec sa cause. Le contrôle d'intégrité vérifie aussi le scellement, et la page
+  d'accueil des administrateurs prévient avant l'expiration du certificat.
 - **Gabarits : colonnes « Entité » et « Sous-entités », duplication** (#606, #607). La liste des gabarits
   (Configuration > Intitulés) montre l'entité de chaque gabarit et s'il sert aux sous-entités. À la
   création, l'entité se choisit dans le formulaire ; « Dupliquer » ouvre un nouveau gabarit prérempli.

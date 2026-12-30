@@ -51,7 +51,7 @@ final class TimestampClient
       $started = microtime(true);
       try {
          $this->timestamp = $this->call($hash);
-      } catch (SealException $e) {
+      } catch (\GlpiPlugin\Assetsign\Seal\SealException $e) {
          $this->error = $e->reason;
          if ($e->reason === 'timestamp_unreachable') {
             self::$spent = self::BUDGET_SECONDS;
@@ -74,7 +74,7 @@ final class TimestampClient
          \Toolbox::logInFile('assetsign', sprintf("Horodatage : %s\n", (string) $error));
          $code = explode(':', (string) $error, 2)[0];
          $known = [Http::ERROR_SCHEME, Http::ERROR_HOST, Http::ERROR_INTERNAL, Http::ERROR_ALLOWLIST, Http::ERROR_GLPI_CONTEXT, Http::ERROR_REDIRECT];
-         throw new SealException(in_array($code, $known, true) ? $code : 'timestamp_unreachable');
+         throw new \GlpiPlugin\Assetsign\Seal\SealException(in_array($code, $known, true) ? $code : 'timestamp_unreachable');
       }
 
       return Timestamp::fromReply($response['body'], $hash, $nonce);

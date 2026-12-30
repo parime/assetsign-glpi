@@ -60,13 +60,13 @@ final class CmsReader
    public static function verify(string $der, ?string $detachedContent = null): self {
       $contentInfo = Der::parse($der)->expect(Der::SEQUENCE);
       if ($contentInfo->child(0, Der::OID)->toOid() !== CadesSignature::OID_SIGNED_DATA) {
-         throw new SealException('invalid_cms');
+         throw new \GlpiPlugin\Assetsign\Seal\SealException('invalid_cms');
       }
       $signedData = $contentInfo->child(1, Der::CONTEXT_0)->child(0, Der::SEQUENCE)->children();
-      $encapsulated = ($signedData[2] ?? throw new SealException('invalid_cms'))->expect(Der::SEQUENCE)->children();
-      $contentType = ($encapsulated[0] ?? throw new SealException('invalid_cms'))->toOid();
+      $encapsulated = ($signedData[2] ?? self::reject('invalid_cms'))->expect(Der::SEQUENCE)->children();
+      $contentType = ($encapsulated[0] ?? self::reject('invalid_cms'))->toOid();
       if ($detachedContent === null) {
-         $content = ($encapsulated[1] ?? throw new SealException('invalid_cms'))
+         $content = ($encapsulated[1] ?? self::reject('invalid_cms'))
             ->expect(Der::CONTEXT_0)->child(0, Der::OCTET_STRING)->content;
       } else {
          $content = $detachedContent;
@@ -80,7 +80,7 @@ final class CmsReader
       }
       $signers = end($signedData)->expect(Der::SET)->children();
       if (count($signers) !== 1) {
-         throw new SealException('invalid_cms');
+         throw new \GlpiPlugin\Assetsign\Seal\SealException('invalid_cms');
       }
 
       return self::verifySigner($signers[0]->expect(Der::SEQUENCE), $contentType, $content, $certificates);
@@ -90,33 +90,33 @@ final class CmsReader
    private static function verifySigner(Der $signer, string $contentType, string $content, array $certificates): self {
       $fields = $signer->children();
       if (count($fields) < 6) {
-         throw new SealException('invalid_cms');
+         throw new \GlpiPlugin\Assetsign\Seal\SealException('invalid_cms');
       }
-      $digest = self::DIGESTS[$fields[2]->child(0, Der::OID)->toOid()] ?? throw new SealException('unsupported_algorithm');
+      $digest = self::DIGESTS[$fields[2]->child(0, Der::OID)->toOid()] ?? self::reject('unsupported_algorithm');
       $signed = self::attributes($fields[3]->expect(Der::CONTEXT_0));
-      if (($signed[CadesSignature::OID_CONTENT_TYPE] ?? throw new SealException('invalid_cms'))->toOid() !== $contentType) {
-         throw new SealException('invalid_cms');
+      if (($signed[CadesSignature::OID_CONTENT_TYPE] ?? self::reject('invalid_cms'))->toOid() !== $contentType) {
+         throw new \GlpiPlugin\Assetsign\Seal\SealException('invalid_cms');
       }
-      $expected = ($signed[CadesSignature::OID_MESSAGE_DIGEST] ?? throw new SealException('invalid_cms'))
+      $expected = ($signed[CadesSignature::OID_MESSAGE_DIGEST] ?? self::reject('invalid_cms'))
          ->expect(Der::OCTET_STRING)->content;
       if (!hash_equals($expected, hash($digest, $content, true))) {
-         throw new SealException('content_modified');
+         throw new \GlpiPlugin\Assetsign\Seal\SealException('content_modified');
       }
 
       $certificate = self::signingCertificate($signed, $certificates);
       if ($fields[1]->tag === Der::SEQUENCE && $fields[1]->raw !== SealCertificate::issuerAndSerialOf($certificate)) {
-         throw new SealException('signer_certificate');
+         throw new \GlpiPlugin\Assetsign\Seal\SealException('signer_certificate');
       }
 
       $algorithm = $fields[4]->child(0, Der::OID)->toOid();
       if (!array_key_exists($algorithm, self::SIGNATURES)) {
-         throw new SealException('unsupported_algorithm');
+         throw new \GlpiPlugin\Assetsign\Seal\SealException('unsupported_algorithm');
       }
       $signature = $fields[5]->expect(Der::OCTET_STRING)->content;
       $attributes = Der::encode(Der::SET, $fields[3]->content);
       $key = @openssl_pkey_get_public(SealCertificate::derToPem($certificate));
       if ($key === false || openssl_verify($attributes, $signature, $key, self::SIGNATURES[$algorithm] ?? $digest) !== 1) {
-         throw new SealException('signature_invalid');
+         throw new \GlpiPlugin\Assetsign\Seal\SealException('signature_invalid');
       }
 
       return new self(
@@ -128,6 +128,10 @@ final class CmsReader
       );
    }
 
+   private static function reject(string $reason): never {
+      throw new \GlpiPlugin\Assetsign\Seal\SealException($reason);
+   }
+
    /** @return array<string, Der> première valeur de chaque attribut */
    private static function attributes(Der $set): array {
       $attributes = [];
@@ -135,7 +139,7 @@ final class CmsReader
          $oid = $attribute->expect(Der::SEQUENCE)->child(0, Der::OID)->toOid();
          $value = $attribute->child(1, Der::SET)->children()[0] ?? null;
          if ($value === null || isset($attributes[$oid])) {
-            throw new SealException('invalid_cms');
+            throw new \GlpiPlugin\Assetsign\Seal\SealException('invalid_cms');
          }
          $attributes[$oid] = $value;
       }
@@ -152,7 +156,7 @@ final class CmsReader
       if (isset($signed[CadesSignature::OID_SIGNING_CERT_V2])) {
          $id = $signed[CadesSignature::OID_SIGNING_CERT_V2]->child(0, Der::SEQUENCE)->child(0, Der::SEQUENCE)->children();
          if (($id[0]->tag ?? 0) === Der::SEQUENCE) {
-            $algorithm = self::DIGESTS[$id[0]->child(0, Der::OID)->toOid()] ?? throw new SealException('unsupported_algorithm');
+            $algorithm = self::DIGESTS[$id[0]->child(0, Der::OID)->toOid()] ?? self::reject('unsupported_algorithm');
             array_shift($id);
          }
       } else if (isset($signed[CadesSignature::OID_SIGNING_CERTIFICATE])) {
@@ -161,15 +165,15 @@ final class CmsReader
          $algorithm = 'sha1';
          $id = $signed[CadesSignature::OID_SIGNING_CERTIFICATE]->child(0, Der::SEQUENCE)->child(0, Der::SEQUENCE)->children();
       } else {
-         throw new SealException('signer_certificate');
+         throw new \GlpiPlugin\Assetsign\Seal\SealException('signer_certificate');
       }
-      $hash = ($id[0] ?? throw new SealException('invalid_cms'))->expect(Der::OCTET_STRING)->content;
+      $hash = ($id[0] ?? self::reject('invalid_cms'))->expect(Der::OCTET_STRING)->content;
       foreach ($certificates as $certificate) {
          if (hash_equals($hash, hash($algorithm, $certificate, true))) {
             return $certificate;
          }
       }
 
-      throw new SealException('signer_certificate');
+      throw new \GlpiPlugin\Assetsign\Seal\SealException('signer_certificate');
    }
 }

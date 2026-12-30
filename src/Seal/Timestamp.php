@@ -49,13 +49,13 @@ final class Timestamp
    /** TimeStampResp (article 2.4.2) : refusée si un seul des contrôles demandés à l'article 2.2 échoue. */
    public static function fromReply(string $reply, string $hash, string $nonce): self {
       if ($reply === '' || strlen($reply) > self::MAX_REPLY_BYTES) {
-         throw new SealException('timestamp_reply');
+         throw new \GlpiPlugin\Assetsign\Seal\SealException('timestamp_reply');
       }
       $response = Der::parse($reply)->expect(Der::SEQUENCE);
       // 0 : accordé, 1 : accordé avec modifications ; toute autre valeur est un refus.
       $status = $response->child(0, Der::SEQUENCE)->child(0, Der::INTEGER)->content;
       if (!in_array($status, ["\x00", "\x01"], true)) {
-         throw new SealException('timestamp_refused');
+         throw new \GlpiPlugin\Assetsign\Seal\SealException('timestamp_refused');
       }
 
       return self::fromToken($response->child(1, Der::SEQUENCE)->raw, $hash, $nonce);
@@ -64,18 +64,18 @@ final class Timestamp
    public static function fromToken(string $token, string $hash, ?string $nonce = null): self {
       $cms = CmsReader::verify($token);
       if ($cms->contentType !== self::OID_TST_INFO) {
-         throw new SealException('timestamp_reply');
+         throw new \GlpiPlugin\Assetsign\Seal\SealException('timestamp_reply');
       }
       $info = Der::parse($cms->content)->expect(Der::SEQUENCE);
       $imprint = $info->child(2, Der::SEQUENCE);
       if ($imprint->child(0, Der::SEQUENCE)->child(0, Der::OID)->toOid() !== CadesSignature::OID_SHA256
          || !hash_equals($hash, $imprint->child(1, Der::OCTET_STRING)->content)
       ) {
-         throw new SealException('timestamp_mismatch');
+         throw new \GlpiPlugin\Assetsign\Seal\SealException('timestamp_mismatch');
       }
       $time = self::parseTime($info->child(4, Der::GENERALIZED_TIME)->content);
       if ($nonce !== null && !self::hasNonce($info, $nonce)) {
-         throw new SealException('timestamp_mismatch');
+         throw new \GlpiPlugin\Assetsign\Seal\SealException('timestamp_mismatch');
       }
 
       $pem = SealCertificate::derToPem($cms->certificateDer);
@@ -84,7 +84,7 @@ final class Timestamp
          || $time->getTimestamp() < (int) ($data['validFrom_time_t'] ?? 0)
          || $time->getTimestamp() > (int) ($data['validTo_time_t'] ?? 0)
       ) {
-         throw new SealException('timestamp_certificate');
+         throw new \GlpiPlugin\Assetsign\Seal\SealException('timestamp_certificate');
       }
 
       return new self($token, $time, SealCertificate::describe($pem)['subject']);
@@ -103,11 +103,11 @@ final class Timestamp
 
    private static function parseTime(string $value): \DateTimeImmutable {
       if (preg_match('/^(\d{14})(?:\.\d+)?Z$/', $value, $match) !== 1) {
-         throw new SealException('timestamp_reply');
+         throw new \GlpiPlugin\Assetsign\Seal\SealException('timestamp_reply');
       }
       $time = \DateTimeImmutable::createFromFormat('!YmdHis', $match[1], new \DateTimeZone('UTC'));
       if ($time === false) {
-         throw new SealException('timestamp_reply');
+         throw new \GlpiPlugin\Assetsign\Seal\SealException('timestamp_reply');
       }
 
       return $time;

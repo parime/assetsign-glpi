@@ -19,7 +19,6 @@ namespace GlpiPlugin\Assetsign;
 
 use GlpiPlugin\Assetsign\Compat\Http;
 use GlpiPlugin\Assetsign\Seal\SealCertificate;
-use GlpiPlugin\Assetsign\Seal\SealException;
 use Migration;
 
 /**
@@ -75,12 +74,12 @@ final class SealSettings
    /** Certificat enregistré, clé déchiffrée. @param array<string, mixed> $row */
    public static function certificate(array $row): SealCertificate {
       if ((string) ($row['certificate'] ?? '') === '') {
-         throw new SealException('certificate_missing');
+         throw new \GlpiPlugin\Assetsign\Seal\SealException('certificate_missing');
       }
       try {
          $key = (string) (new \GLPIKey())->decrypt((string) ($row['private_key'] ?? ''));
       } catch (\Throwable $e) {
-         throw new SealException('key_unreadable', $e);
+         throw new \GlpiPlugin\Assetsign\Seal\SealException('key_unreadable', $e);
       }
 
       $chain = json_decode((string) ($row['chain'] ?? '[]'), true);
@@ -123,7 +122,7 @@ final class SealSettings
             $values += ['certificate' => null, 'private_key' => null, 'chain' => null];
             $hasCertificate = false;
          }
-      } catch (SealException $e) {
+      } catch (\GlpiPlugin\Assetsign\Seal\SealException $e) {
          return $e->reason;
       }
       $active = !empty($input['is_active']);
@@ -156,7 +155,7 @@ final class SealSettings
          || !is_file($path)
          || (int) filesize($path) > SealCertificate::MAX_FILE_BYTES
       ) {
-         throw new SealException('file_not_pkcs12');
+         throw new \GlpiPlugin\Assetsign\Seal\SealException('file_not_pkcs12');
       }
       $certificate = SealCertificate::fromPkcs12((string) file_get_contents($path), $password);
       $certificate->assertUsable();
@@ -232,7 +231,7 @@ final class SealSettings
       }
       try {
          $data['certificate'] = SealCertificate::describe((string) $row['certificate']);
-      } catch (SealException) {
+      } catch (\GlpiPlugin\Assetsign\Seal\SealException) {
          return $data;
       }
       $left = $data['certificate']['valid_to_time'] - time();

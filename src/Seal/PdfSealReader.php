@@ -31,7 +31,7 @@ final class PdfSealReader
       $pattern = '/\/SubFilter \/ETSI\.CAdES\.detached\s+\/ByteRange \[0 (\d+) +(\d+) +(\d+) *\]\s*\/Contents </';
       $found = preg_match_all($pattern, $pdf, $matches, PREG_SET_ORDER | PREG_OFFSET_CAPTURE);
       if ($found !== 1) {
-         throw new SealException('seal_missing');
+         throw new \GlpiPlugin\Assetsign\Seal\SealException('seal_missing');
       }
       [$match] = $matches;
       $start = (int) $match[1][0];
@@ -39,20 +39,20 @@ final class PdfSealReader
       $contents = (int) $match[0][1] + strlen((string) $match[0][0]) - 1;
       // Couverture complète (ETSI EN 319 142-1, article 6.3, exigence k) : seul Contents est exclu.
       if ($start !== $contents || $end <= $start + 2 || $end + (int) $match[3][0] !== strlen($pdf) || $pdf[$end - 1] !== '>') {
-         throw new SealException('content_modified');
+         throw new \GlpiPlugin\Assetsign\Seal\SealException('content_modified');
       }
       $hex = substr($pdf, $start + 1, $end - $start - 2);
       $bytes = ctype_xdigit($hex) && strlen($hex) % 2 === 0 ? (string) hex2bin($hex) : '';
       $offset = 0;
       $cms = Der::read($bytes, $offset)->raw;
       if (trim(substr($bytes, $offset), "\0") !== '') {
-         throw new SealException('content_modified');
+         throw new \GlpiPlugin\Assetsign\Seal\SealException('content_modified');
       }
 
       $signature = CmsReader::verify($cms, substr($pdf, 0, $start) . substr($pdf, $end));
       $print = hash('sha256', $signature->certificateDer);
       if ($fingerprint !== null && $fingerprint !== '' && !hash_equals(strtolower($fingerprint), $print)) {
-         throw new SealException('signer_certificate');
+         throw new \GlpiPlugin\Assetsign\Seal\SealException('signer_certificate');
       }
       $token = $signature->unsignedAttributes[CadesSignature::OID_TIMESTAMP] ?? null;
 

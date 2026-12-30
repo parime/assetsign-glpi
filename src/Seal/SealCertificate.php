@@ -41,20 +41,20 @@ final class SealCertificate
    /** Lit et contrôle un fichier importé. Le mot de passe sert ici seulement : il n'est pas conservé. */
    public static function fromPkcs12(string $content, #[\SensitiveParameter] string $password): self {
       if ($content === '' || strlen($content) > self::MAX_FILE_BYTES || $content[0] !== "\x30") {
-         throw new SealException('file_not_pkcs12');
+         throw new \GlpiPlugin\Assetsign\Seal\SealException('file_not_pkcs12');
       }
       self::clearErrors();
       $parts = [];
       if (!@openssl_pkcs12_read($content, $parts, $password)) {
          $errors = self::clearErrors();
-         throw new SealException(match (true) {
+         throw new \GlpiPlugin\Assetsign\Seal\SealException(match (true) {
             str_contains($errors, 'mac verify')   => 'wrong_password',
             str_contains($errors, 'unsupported')  => 'legacy_encryption',
             default                               => 'file_not_pkcs12',
          });
       }
       if (empty($parts['cert']) || empty($parts['pkey'])) {
-         throw new SealException('key_missing');
+         throw new \GlpiPlugin\Assetsign\Seal\SealException('key_missing');
       }
 
       return self::fromPem(
@@ -70,13 +70,13 @@ final class SealCertificate
       $x509 = @openssl_x509_read($certificate);
       $key = @openssl_pkey_get_private($privateKey);
       if ($x509 === false) {
-         throw new SealException('certificate_invalid');
+         throw new \GlpiPlugin\Assetsign\Seal\SealException('certificate_invalid');
       }
       if ($key === false) {
-         throw new SealException('key_unreadable');
+         throw new \GlpiPlugin\Assetsign\Seal\SealException('key_unreadable');
       }
       if (!openssl_x509_check_private_key($x509, $key)) {
-         throw new SealException('key_mismatch');
+         throw new \GlpiPlugin\Assetsign\Seal\SealException('key_mismatch');
       }
       self::checkKey($key);
 
@@ -97,10 +97,10 @@ final class SealCertificate
       $minimum = match ($details['type'] ?? -1) {
          OPENSSL_KEYTYPE_RSA => self::MIN_RSA_BITS,
          OPENSSL_KEYTYPE_EC  => self::MIN_EC_BITS,
-         default             => throw new SealException('key_type'),
+         default             => throw new \GlpiPlugin\Assetsign\Seal\SealException('key_type'),
       };
       if ((int) ($details['bits'] ?? 0) < $minimum) {
-         throw new SealException('key_too_short');
+         throw new \GlpiPlugin\Assetsign\Seal\SealException('key_too_short');
       }
    }
 
@@ -109,14 +109,14 @@ final class SealCertificate
       $now ??= time();
       $data = self::parse($this->certificatePem);
       if ((int) ($data['validFrom_time_t'] ?? 0) > $now) {
-         throw new SealException('certificate_not_yet_valid');
+         throw new \GlpiPlugin\Assetsign\Seal\SealException('certificate_not_yet_valid');
       }
       if ((int) ($data['validTo_time_t'] ?? 0) < $now) {
-         throw new SealException('certificate_expired');
+         throw new \GlpiPlugin\Assetsign\Seal\SealException('certificate_expired');
       }
       $usage = (string) ($data['extensions']['keyUsage'] ?? '');
       if ($usage !== '' && preg_match('/Digital Signature|Non Repudiation/i', $usage) !== 1) {
-         throw new SealException('certificate_usage');
+         throw new \GlpiPlugin\Assetsign\Seal\SealException('certificate_usage');
       }
    }
 
@@ -145,7 +145,7 @@ final class SealCertificate
    public static function parse(string $certificatePem): array {
       $data = @openssl_x509_parse($certificatePem);
       if (!is_array($data)) {
-         throw new SealException('certificate_invalid');
+         throw new \GlpiPlugin\Assetsign\Seal\SealException('certificate_invalid');
       }
 
       return $data;
@@ -172,7 +172,7 @@ final class SealCertificate
    public function exportPrivateKey(): string {
       $pem = '';
       if (!openssl_pkey_export($this->key, $pem)) {
-         throw new SealException('key_unreadable');
+         throw new \GlpiPlugin\Assetsign\Seal\SealException('key_unreadable');
       }
 
       return $pem;
@@ -201,7 +201,7 @@ final class SealCertificate
       // Le champ version, [0] explicite, est absent d'un certificat X.509 v1.
       $first = ($fields[0]->tag ?? 0) === Der::CONTEXT_0 ? 1 : 0;
       if (!isset($fields[$first + 2])) {
-         throw new SealException('certificate_invalid');
+         throw new \GlpiPlugin\Assetsign\Seal\SealException('certificate_invalid');
       }
 
       return Der::sequence(
@@ -212,7 +212,7 @@ final class SealCertificate
 
    public static function pemToDer(string $pem): string {
       if (preg_match('/-----BEGIN CERTIFICATE-----(.+?)-----END CERTIFICATE-----/s', $pem, $match) !== 1) {
-         throw new SealException('certificate_invalid');
+         throw new \GlpiPlugin\Assetsign\Seal\SealException('certificate_invalid');
       }
 
       return (string) base64_decode((string) preg_replace('/\s+/', '', $match[1]), true);

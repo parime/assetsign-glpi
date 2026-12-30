@@ -66,7 +66,7 @@ final class CadesSignature
       // La signature porte sur le codage SET des attributs (RFC 5652, article 5.4).
       $value = '';
       if (!openssl_sign(Der::encode(Der::SET, $attributes), $value, $certificate->privateKey(), OPENSSL_ALGO_SHA256)) {
-         throw new SealException('signing_failed');
+         throw new \GlpiPlugin\Assetsign\Seal\SealException('signing_failed');
       }
 
       return new self($certificate, $attributes, $value);

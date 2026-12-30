@@ -63,7 +63,7 @@ final class PdfSealer
 
       $position = strrpos($document, '/Contents <' . str_repeat('0', 64));
       if ($position === false) {
-         throw new SealException('pdf_unsupported');
+         throw new \GlpiPlugin\Assetsign\Seal\SealException('pdf_unsupported');
       }
       $start = $position + strlen('/Contents ');
       $end = $start + 2 * $room + 2;
@@ -81,7 +81,7 @@ final class PdfSealer
          $cms = $signature->toDer();
       }
       if (strlen($cms) > $room) {
-         throw new SealException('signature_too_large');
+         throw new \GlpiPlugin\Assetsign\Seal\SealException('signature_too_large');
       }
 
       return [
@@ -95,7 +95,7 @@ final class PdfSealer
       $placeholder = str_repeat('*', self::RANGE_WIDTH);
       $position = strpos($document, $placeholder, strlen($this->pdf));
       if ($position === false) {
-         throw new SealException('pdf_unsupported');
+         throw new \GlpiPlugin\Assetsign\Seal\SealException('pdf_unsupported');
       }
 
       return substr_replace($document, str_pad((string) $value, self::RANGE_WIDTH), $position, self::RANGE_WIDTH);
@@ -105,12 +105,12 @@ final class PdfSealer
       if (!str_starts_with($this->pdf, '%PDF-')
          || preg_match('/startxref\s+(\d+)\s+%%EOF\s*$/', substr($this->pdf, -64), $match) !== 1
       ) {
-         throw new SealException('pdf_unsupported');
+         throw new \GlpiPlugin\Assetsign\Seal\SealException('pdf_unsupported');
       }
       $this->previousXref = (int) $match[1];
       $table = substr($this->pdf, $this->previousXref);
       if (preg_match('/^\s*xref\s+0 (\d+)\s+((?:\d{10} \d{5} [nf]\s+)+)trailer\s*<<(.*)>>\s*startxref/s', $table, $match) !== 1) {
-         throw new SealException('pdf_unsupported');
+         throw new \GlpiPlugin\Assetsign\Seal\SealException('pdf_unsupported');
       }
       $this->size = (int) $match[1];
       foreach (str_split($match[2], 20) as $number => $entry) {
@@ -118,11 +118,11 @@ final class PdfSealer
       }
       // Déjà mis à jour, déjà signé ou avec un formulaire : jamais le cas d'un PDF tout juste produit.
       if (str_contains($match[3], '/Prev') || preg_match('/\/ByteRange\s*\[/', $this->pdf) === 1) {
-         throw new SealException('pdf_unsupported');
+         throw new \GlpiPlugin\Assetsign\Seal\SealException('pdf_unsupported');
       }
       $this->trailer = trim((string) preg_replace('/\/Size\s+\d+/', '', $match[3]));
       if (str_contains($this->trailer, '/Encrypt') !== ($this->stringCipher !== null)) {
-         throw new SealException('pdf_encrypted');
+         throw new \GlpiPlugin\Assetsign\Seal\SealException('pdf_encrypted');
       }
    }
 
@@ -133,7 +133,7 @@ final class PdfSealer
       if ($end === false
          || preg_match('/^\s*' . $number . ' 0 obj\s*(<<.*>>)\s*$/s', substr($this->pdf, $offset, $end - $offset), $match) !== 1
       ) {
-         throw new SealException('pdf_unsupported');
+         throw new \GlpiPlugin\Assetsign\Seal\SealException('pdf_unsupported');
       }
 
       return $match[1];
@@ -141,7 +141,7 @@ final class PdfSealer
 
    private static function reference(string $dictionary, string $pattern): int {
       if (preg_match('/' . $pattern . '\s*(\d+) 0 R/', $dictionary, $match) !== 1) {
-         throw new SealException('pdf_unsupported');
+         throw new \GlpiPlugin\Assetsign\Seal\SealException('pdf_unsupported');
       }
 
       return (int) $match[1];
@@ -151,7 +151,7 @@ final class PdfSealer
       $catalogId = self::reference($this->trailer, '\/Root');
       $catalog = $this->dictionary($catalogId);
       if (str_contains($catalog, '/AcroForm') || str_contains($catalog, '/Perms')) {
-         throw new SealException('pdf_unsupported');
+         throw new \GlpiPlugin\Assetsign\Seal\SealException('pdf_unsupported');
       }
       $pageId = self::reference($this->dictionary(self::reference($catalog, '\/Pages')), '\/Kids\s*\[');
       $page = $this->dictionary($pageId);
@@ -199,7 +199,7 @@ final class PdfSealer
       $count = 0;
       $extended = (string) preg_replace('/(\/Annots\s*\[[^\]]*)\]/', '${1} ' . $fieldId . ' 0 R]', $page, 1, $count);
       if ($count !== 1) {
-         throw new SealException('pdf_unsupported');
+         throw new \GlpiPlugin\Assetsign\Seal\SealException('pdf_unsupported');
       }
 
       return $extended;

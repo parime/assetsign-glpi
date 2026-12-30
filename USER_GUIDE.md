@@ -287,11 +287,54 @@ Parc > AssetSign > Pilotage du parc > **Contrôle d'intégrité des preuves**. C
 tâche planifiée `assetsignIntegrity` vérifie toutes les fiches signées (ou en attente de
 contre-signature) : le PDF signé ou le scan papier existe toujours dans GLPI et sur le disque, son
 empreinte SHA-256 est celle enregistrée dans la preuve de signature, et le document reste rattaché
-au matériel. Une fiche marquée signée sans PDF ni preuve est aussi signalée. Le bouton **Lancer le
+au matériel. Une fiche marquée signée sans PDF ni preuve est aussi signalée, comme un PDF dont le
+scellement a échoué ou n'est plus valide. Le bouton **Lancer le
 contrôle** le relance aussitôt (droit de modification AssetSign) ; l'export CSV de la liste des
 anomalies sert de preuve de contrôle lors d'un audit. Rien n'est corrigé automatiquement : ouvrez la
 fiche en cause pour comprendre ce qui a changé. Les 60 derniers contrôles sont conservés, chaque
 utilisateur n'en voit que la part de ses entités.
+
+### Scellement des PDF signés
+
+Désactivé par défaut. Configuration > Plugins > AssetSign > onglet **Général** > **Régler le
+scellement** (droit de modification de la configuration). Les réglages valent pour l'entité choisie et
+ses sous-entités qui n'ont pas les leurs.
+
+Chaque PDF signé à l'écran d'une fiche (attribution, restitution, don, vente, destruction, compte rendu
+d'intervention) est scellé avec le certificat de votre organisation, en toute dernière étape. Un lecteur
+PDF montre alors si le fichier a été modifié depuis. Tout se fait sur le serveur GLPI, sans prestataire.
+
+1. Préparez un fichier **.p12** ou **.pfx** qui contient le certificat et sa clé privée : clé RSA de
+   2048 bits au moins, ou à courbe elliptique. Il peut venir de votre autorité interne ou être acheté.
+   Si GLPI signale un chiffrement ancien, exportez-le de nouveau en choisissant AES-256.
+2. Importez-le avec son mot de passe. GLPI vérifie le fichier, la clé, les dates et l'usage du
+   certificat, puis affiche son nom, son émetteur et sa date de fin. La clé privée est chiffrée avec la
+   clé de GLPI : elle n'est jamais réaffichée, ni exportée avec la configuration. Le mot de passe n'est
+   pas enregistré. Les sauvegardes du plugin gardent la clé sous sa forme chiffrée.
+3. Cliquez sur **Télécharger un PDF d'essai scellé** et ouvrez-le dans votre lecteur PDF.
+4. Cochez **Sceller chaque PDF signé**.
+
+**Ce que vaut ce scellement.** Il suit le profil PAdES de base, niveau **B-B** (norme ETSI EN 319 142-1),
+ou **B-T** avec un horodatage. Il engage l'organisation : il ne remplace pas la signature de la personne
+et n'est pas un cachet « qualifié » au sens du règlement eIDAS. Avec un certificat interne, un lecteur
+PDF peut afficher « identité inconnue » tant que votre autorité n'y est pas déclarée ; les modifications
+sont détectées quand même. Les niveaux de conservation longue (B-LT, B-LTA) ne sont pas faits.
+
+**Horodatage (facultatif).** Indiquez l'adresse d'un service RFC 3161 : le vôtre ou celui d'un
+fournisseur. Aucune adresse n'est proposée, et rien n'est appelé si le champ est vide. À chaque
+signature, GLPI lui envoie une empreinte SHA-256, jamais le document ni un nom. GLPI contrôle la réponse
+(empreinte, certificat, signature), mais pas que l'autorité est reconnue : c'est à vous de la choisir.
+L'adresse suit les mêmes règles que les autres appels du plugin (adresses internes refusées sauf
+autorisation). Les services qui demandent un identifiant ne sont pas pris en charge.
+
+**En cas de problème.** La signature de la personne n'est jamais perdue. Si le scellement échoue, le PDF
+signé est gardé sans scellement, et la fiche l'affiche en rouge avec la cause ; si seul l'horodatage
+échoue, le PDF est scellé et la fiche dit « sans horodatage ». Ces PDF ne sont pas scellés après coup.
+La page d'accueil des administrateurs du plugin signale les échecs récents et l'expiration prochaine du
+certificat (30 jours avant, réglable). Un certificat périmé ne scelle plus.
+
+Ne sont pas scellés : les papiers numérisés, les fiches de maintenance, les mouvements, les attestations
+et les autres documents.
 
 ### Export en lot des documents signés
 
@@ -830,10 +873,52 @@ Assets > AssetSign > Fleet management > **Integrity check of signed proofs**. Ev
 `assetsignIntegrity` automatic action checks every signed sheet (or sheet awaiting
 countersignature): the signed PDF or paper scan still exists in GLPI and on disk, its SHA-256 hash
 matches the one recorded in the signature proof, and the document is still attached to the asset. A
-sheet marked as signed without any PDF or proof is reported too. The **Run the check** button runs
+sheet marked as signed without any PDF or proof is reported too, as is a PDF whose seal failed or is no
+longer valid. The **Run the check** button runs
 it immediately (AssetSign update right); the CSV export of the anomalies is evidence of the check
 for an audit. Nothing is fixed automatically: open the sheet concerned to see what changed. The last
 60 checks are kept, and each user only sees the part covering their entities.
+
+### Sealing signed PDFs
+
+Disabled by default. Configuration > Plugins > AssetSign > **General** tab > **Set up sealing**
+(configuration update right). The settings apply to the chosen entity and to its sub-entities without
+their own.
+
+Each PDF signed on screen from a sheet (assignment, return, donation, sale, destruction, intervention
+report) is sealed with your organisation's certificate, as the very last step. A PDF reader then shows
+whether the file has been changed since. Everything happens on the GLPI server, with no provider.
+
+1. Prepare a **.p12** or **.pfx** file holding the certificate and its private key: RSA key of at least
+   2048 bits, or elliptic curve. It can come from your internal authority or be purchased. If GLPI
+   reports an old encryption, export it again and choose AES-256.
+2. Import it with its password. GLPI checks the file, the key, the dates and the certificate usage, then
+   shows its name, issuer and end date. The private key is encrypted with the GLPI key: it is never shown
+   again, nor exported with the configuration. The password is not stored. Plugin backups keep the key
+   in its encrypted form.
+3. Click **Download a sealed test PDF** and open it in your PDF reader.
+4. Tick **Seal every signed PDF**.
+
+**What this seal is worth.** It follows the PAdES baseline profile, level **B-B** (ETSI EN 319 142-1), or
+**B-T** with a timestamp. It commits the organisation: it does not replace the person's signature and is
+not a "qualified" seal under the eIDAS regulation. With an internal certificate, a PDF reader may show
+"unknown identity" until your authority is declared in it; changes are detected all the same. The
+long-term levels (B-LT, B-LTA) are not produced.
+
+**Timestamp (optional).** Enter the address of an RFC 3161 service: your own or a provider's. No address
+is suggested, and nothing is called when the field is empty. At each signature, GLPI sends it a SHA-256
+digest, never the document or a name. GLPI checks the reply (digest, certificate, signature) but not that
+the authority is a recognised one: choosing it is up to you. The address follows the same rules as the
+plugin's other calls (internal addresses refused unless allowed). Services that require credentials are
+not supported.
+
+**If something goes wrong.** The person's signature is never lost. If sealing fails, the signed PDF is
+kept unsealed and the sheet shows it in red with the cause; if only the timestamp fails, the PDF is sealed
+and the sheet says "no timestamp". These PDFs are not sealed afterwards. The home page of the plugin
+administrators reports recent failures and the upcoming expiry of the certificate (30 days before,
+adjustable). An expired certificate no longer seals.
+
+Not sealed: scanned papers, maintenance records, movements, attestations and other documents.
 
 ### Bulk export of signed documents
 

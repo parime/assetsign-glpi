@@ -13710,3 +13710,264 @@ msgstr "Gruppen: %s (einschließlich Untergruppen)"
 #, php-format
 msgid "Groupes : %s (sans les sous-groupes)"
 msgstr "Gruppen: %s (ohne Untergruppen)"
+
+msgid "Scellement désactivé"
+msgstr "Versiegelung deaktiviert"
+
+msgid "Scellement actif"
+msgstr "Versiegelung aktiv"
+
+#, php-format
+msgid "Certificat périmé dans %d jour"
+msgid_plural "Certificat périmé dans %d jours"
+msgstr[0] "Zertifikat läuft in %d Tag ab"
+msgstr[1] "Zertifikat läuft in %d Tagen ab"
+
+msgid "Certificat périmé : les PDF ne sont plus scellés"
+msgstr "Zertifikat abgelaufen: PDFs werden nicht mehr versiegelt"
+
+msgid "Certificat absent ou illisible"
+msgstr "Zertifikat fehlt oder ist unlesbar"
+
+msgid "Essai de scellement"
+msgstr "Versiegelungstest"
+
+msgid "Ce document sert seulement à vérifier le scellement avec un lecteur PDF. Il n'a aucune valeur."
+msgstr "Dieses Dokument dient nur dazu, die Versiegelung mit einem PDF-Leser zu prüfen. Es hat keinen Wert."
+
+msgid "Les réglages du scellement des PDF signés (certificat, clé privée, horodatage) ne sont pas dans le fichier non plus."
+msgstr "Die Einstellungen zur Versiegelung signierter PDFs (Zertifikat, privater Schlüssel, Zeitstempel) sind ebenfalls nicht in der Datei."
+
+msgid "Scellement des PDF signés"
+msgstr "Versiegelung signierter PDFs"
+
+#, php-format
+msgid "certificat périmé depuis le %s, les PDF ne sont plus scellés."
+msgstr "Zertifikat seit %s abgelaufen, PDFs werden nicht mehr versiegelt."
+
+#, php-format
+msgid "certificat valable jusqu'au %s, à renouveler."
+msgstr "Zertifikat gültig bis %s, bitte erneuern."
+
+#, php-format
+msgid "%1$d PDF signé n'a pas pu être scellé ces %2$d derniers jours."
+msgid_plural "%1$d PDF signés n'ont pas pu être scellés ces %2$d derniers jours."
+msgstr[0] "%1$d signiertes PDF konnte in den letzten %2$d Tagen nicht versiegelt werden."
+msgstr[1] "%1$d signierte PDFs konnten in den letzten %2$d Tagen nicht versiegelt werden."
+
+msgid "Voir le contrôle d'intégrité"
+msgstr "Integritätsprüfung ansehen"
+
+msgid "Scellement du PDF"
+msgstr "PDF-Siegel"
+
+msgid "La signature de la personne est bien enregistrée et le PDF signé est conservé, sans scellement. Prévenez l'administrateur du plugin."
+msgstr "Die Unterschrift der Person ist gespeichert und das signierte PDF bleibt erhalten, ohne Siegel. Informieren Sie den Administrator des Plugins."
+
+#, php-format
+msgid "Certificat : %s"
+msgstr "Zertifikat: %s"
+
+#, php-format
+msgid "Horodaté le %1$s par %2$s"
+msgstr "Zeitgestempelt am %1$s durch %2$s"
+
+msgid "PAdES, niveau B-T"
+msgstr "PAdES, Niveau B-T"
+
+msgid "PAdES, niveau B-B"
+msgstr "PAdES, Niveau B-B"
+
+msgid "Chaque PDF signé d'une fiche peut être scellé avec le certificat de votre organisation : un lecteur PDF montre alors si le fichier a été modifié depuis. Tout se fait sur ce serveur, sans prestataire."
+msgstr "Jedes signierte PDF eines Blatts kann mit dem Zertifikat Ihrer Organisation versiegelt werden: Ein PDF-Leser zeigt dann, ob die Datei seitdem geändert wurde. Alles geschieht auf diesem Server, ohne Dienstleister."
+
+msgid "Format : PAdES de base, niveau B-B (norme ETSI EN 319 142-1), ou B-T avec un horodatage."
+msgstr "Format: PAdES Baseline, Niveau B-B (Norm ETSI EN 319 142-1), oder B-T mit Zeitstempel."
+
+msgid "Le scellement engage l'organisation. Il ne remplace pas la signature de la personne et ne la rend pas « qualifiée »."
+msgstr "Das Siegel verpflichtet die Organisation. Es ersetzt nicht die Unterschrift der Person und macht sie nicht „qualifiziert“."
+
+msgid "Avec un certificat interne, un lecteur PDF peut afficher « identité inconnue » tant que votre autorité n'y est pas déclarée. La détection des modifications fonctionne quand même."
+msgstr "Mit einem internen Zertifikat zeigt ein PDF-Leser möglicherweise „unbekannte Identität“ an, solange Ihre Zertifizierungsstelle dort nicht eingetragen ist. Änderungen werden trotzdem erkannt."
+
+msgid "Sont scellés : les PDF signés à l'écran des fiches (attribution, restitution, don, vente, destruction, compte rendu d'intervention). Les papiers numérisés et les autres documents ne le sont pas."
+msgstr "Versiegelt werden: am Bildschirm signierte PDFs der Blätter (Zuweisung, Rückgabe, Spende, Verkauf, Vernichtung, Einsatzbericht). Gescannte Papiere und andere Dokumente nicht."
+
+#, php-format
+msgid "Entité : %s"
+msgstr "Entität: %s"
+
+#, php-format
+msgid "Cette entité n'a pas de réglages propres : ceux de « %s » s'appliquent. Enregistrez ce formulaire pour lui en donner."
+msgstr "Diese Entität hat keine eigenen Einstellungen: Es gelten die von „%s“. Speichern Sie dieses Formular, um eigene festzulegen."
+
+msgid "Certificat au nom de"
+msgstr "Zertifikat ausgestellt für"
+
+msgid "Délivré par"
+msgstr "Ausgestellt von"
+
+msgid "autosigné"
+msgstr "selbstsigniert"
+
+msgid "Valable jusqu'au"
+msgstr "Gültig bis"
+
+msgid "Aucun certificat enregistré."
+msgstr "Kein Zertifikat gespeichert."
+
+msgid "Télécharger un PDF d'essai scellé"
+msgstr "Versiegeltes Test-PDF herunterladen"
+
+msgid "L'essai appelle aussi le service d'horodatage."
+msgstr "Der Test ruft auch den Zeitstempeldienst auf."
+
+msgid "Sceller chaque PDF signé"
+msgstr "Jedes signierte PDF versiegeln"
+
+msgid "Certificat de l'organisation"
+msgstr "Zertifikat der Organisation"
+
+msgid "Remplacer le certificat (.p12 ou .pfx)"
+msgstr "Zertifikat ersetzen (.p12 oder .pfx)"
+
+msgid "Fichier du certificat et de sa clé (.p12 ou .pfx)"
+msgstr "Datei mit dem Zertifikat und seinem Schlüssel (.p12 oder .pfx)"
+
+msgid "Clé RSA de 2048 bits au moins, ou à courbe elliptique. La clé privée est chiffrée avec la clé de GLPI : elle n'est jamais réaffichée ni exportée."
+msgstr "RSA-Schlüssel mit mindestens 2048 Bit oder elliptische Kurve. Der private Schlüssel wird mit dem GLPI-Schlüssel verschlüsselt: Er wird nie wieder angezeigt oder exportiert."
+
+msgid "Mot de passe du fichier"
+msgstr "Passwort der Datei"
+
+msgid "Il sert seulement à ouvrir le fichier maintenant : il n'est pas enregistré."
+msgstr "Es dient nur dazu, die Datei jetzt zu öffnen: Es wird nicht gespeichert."
+
+msgid "Supprimer le certificat enregistré (décochez aussi le scellement)"
+msgstr "Gespeichertes Zertifikat löschen (auch die Versiegelung abwählen)"
+
+msgid "Prévenir avant l'expiration du certificat (jours)"
+msgstr "Vor Ablauf des Zertifikats warnen (Tage)"
+
+msgid "L'avertissement s'affiche sur la page d'accueil des personnes qui peuvent modifier ces réglages."
+msgstr "Die Warnung erscheint auf der Startseite der Personen, die diese Einstellungen ändern dürfen."
+
+msgid "Horodatage (facultatif)"
+msgstr "Zeitstempel (optional)"
+
+msgid "Adresse du service d'horodatage (RFC 3161)"
+msgstr "Adresse des Zeitstempeldienstes (RFC 3161)"
+
+msgid "Laissez vide pour ne rien appeler. Sinon, à chaque signature, GLPI envoie à ce service une empreinte (SHA-256), jamais le document ni un nom. Le service atteste la date, sans dépendre de l'horloge du serveur. S'il ne répond pas, le PDF est scellé sans horodatage et la fiche le dit."
+msgstr "Leer lassen, um nichts aufzurufen. Andernfalls sendet GLPI bei jeder Unterschrift einen Hashwert (SHA-256) an diesen Dienst, nie das Dokument oder einen Namen. Der Dienst bestätigt das Datum unabhängig von der Serveruhr. Antwortet er nicht, wird das PDF ohne Zeitstempel versiegelt und das Blatt zeigt es an."
+
+msgid "Revenir aux réglages de l'entité parente"
+msgstr "Zu den Einstellungen der übergeordneten Entität zurückkehren"
+
+msgid "PDF non scellé"
+msgstr "PDF nicht versiegelt"
+
+msgid "PDF scellé, sans horodatage"
+msgstr "PDF versiegelt, ohne Zeitstempel"
+
+msgid "PDF scellé et horodaté"
+msgstr "PDF versiegelt und zeitgestempelt"
+
+msgid "PDF scellé"
+msgstr "PDF versiegelt"
+
+msgid "Régler le scellement"
+msgstr "Versiegelung einrichten"
+
+msgid "Rien n'a été enregistré."
+msgstr "Es wurde nichts gespeichert."
+
+msgid "PDF signé non scellé : le scellement a échoué"
+msgstr "Signiertes PDF nicht versiegelt: Versiegelung fehlgeschlagen"
+
+msgid "Scellement du PDF invalide"
+msgstr "Ungültiges PDF-Siegel"
+
+msgid "Ce fichier n'est pas un certificat au format PKCS#12 (.p12 ou .pfx)."
+msgstr "Diese Datei ist kein Zertifikat im PKCS#12-Format (.p12 oder .pfx)."
+
+msgid "Mot de passe du certificat incorrect."
+msgstr "Falsches Zertifikatspasswort."
+
+msgid "Ce fichier utilise un chiffrement ancien, refusé par OpenSSL : exportez de nouveau le certificat en choisissant le chiffrement AES-256."
+msgstr "Diese Datei verwendet eine alte Verschlüsselung, die OpenSSL ablehnt: Exportieren Sie das Zertifikat erneut mit AES-256-Verschlüsselung."
+
+msgid "Le fichier ne contient pas à la fois le certificat et sa clé privée."
+msgstr "Die Datei enthält nicht sowohl das Zertifikat als auch seinen privaten Schlüssel."
+
+msgid "La clé privée ne correspond pas au certificat."
+msgstr "Der private Schlüssel passt nicht zum Zertifikat."
+
+msgid "Type de clé non pris en charge : utilisez une clé RSA ou à courbe elliptique (EC)."
+msgstr "Schlüsseltyp nicht unterstützt: Verwenden Sie einen RSA- oder Elliptische-Kurven-Schlüssel (EC)."
+
+msgid "Clé trop courte : au moins 2048 bits en RSA, 256 bits à courbe elliptique."
+msgstr "Schlüssel zu kurz: mindestens 2048 Bit bei RSA, 256 Bit bei elliptischer Kurve."
+
+msgid "Certificat illisible."
+msgstr "Unlesbares Zertifikat."
+
+msgid "Le certificat a expiré."
+msgstr "Das Zertifikat ist abgelaufen."
+
+msgid "Le certificat n'est pas encore valable."
+msgstr "Das Zertifikat ist noch nicht gültig."
+
+msgid "Ce certificat n'est pas prévu pour signer (usage de la clé)."
+msgstr "Dieses Zertifikat ist nicht zum Signieren vorgesehen (Schlüsselverwendung)."
+
+msgid "La clé privée enregistrée est illisible : importez de nouveau le certificat."
+msgstr "Der gespeicherte private Schlüssel ist unlesbar: Importieren Sie das Zertifikat erneut."
+
+msgid "La structure du PDF ne permet pas de le sceller."
+msgstr "Die Struktur des PDFs erlaubt keine Versiegelung."
+
+msgid "Le PDF ne contient pas de scellement."
+msgstr "Das PDF enthält kein Siegel."
+
+msgid "Le PDF a été modifié après son scellement."
+msgstr "Das PDF wurde nach der Versiegelung geändert."
+
+msgid "La signature du scellement est fausse."
+msgstr "Die Signatur des Siegels ist falsch."
+
+msgid "Le scellement n'a pas été fait avec le certificat attendu."
+msgstr "Das Siegel wurde nicht mit dem erwarteten Zertifikat erstellt."
+
+msgid "Le service d'horodatage a refusé la demande."
+msgstr "Der Zeitstempeldienst hat die Anfrage abgelehnt."
+
+msgid "Le service d'horodatage n'a pas répondu correctement (détail dans le journal assetsign)."
+msgstr "Der Zeitstempeldienst hat nicht korrekt geantwortet (Details im Protokoll assetsign)."
+
+msgid "Le service d'horodatage était trop lent ou en panne pour les fiches précédentes : il n'a pas été rappelé."
+msgstr "Der Zeitstempeldienst war bei den vorherigen Blättern zu langsam oder ausgefallen: Er wurde nicht erneut aufgerufen."
+
+msgid "La réponse du service d'horodatage est trop volumineuse."
+msgstr "Die Antwort des Zeitstempeldienstes ist zu groß."
+
+msgid "La réponse du service d'horodatage ne correspond pas à la demande."
+msgstr "Die Antwort des Zeitstempeldienstes passt nicht zur Anfrage."
+
+msgid "Le certificat du service d'horodatage n'est pas prévu pour horodater, ou n'est plus valable."
+msgstr "Das Zertifikat des Zeitstempeldienstes ist nicht für Zeitstempel vorgesehen oder nicht mehr gültig."
+
+msgid "La réponse du service d'horodatage est illisible."
+msgstr "Die Antwort des Zeitstempeldienstes ist unlesbar."
+
+msgid "Algorithme de signature non pris en charge."
+msgstr "Signaturalgorithmus nicht unterstützt."
+
+msgid "L'adresse du service d'horodatage ne doit contenir ni identifiant ni mot de passe."
+msgstr "Die Adresse des Zeitstempeldienstes darf weder Benutzernamen noch Passwort enthalten."
+
+msgid "Adresse trop longue (255 caractères au plus)."
+msgstr "Adresse zu lang (höchstens 255 Zeichen)."
+
+msgid "Erreur technique pendant le scellement (détail dans le journal assetsign)."
+msgstr "Technischer Fehler bei der Versiegelung (Details im Protokoll assetsign)."

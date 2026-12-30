@@ -19,7 +19,6 @@ namespace GlpiPlugin\Assetsign;
 
 use GlpiPlugin\Assetsign\Seal\PdfSealer;
 use GlpiPlugin\Assetsign\Seal\PdfSealReader;
-use GlpiPlugin\Assetsign\Seal\SealException;
 use GlpiPlugin\Assetsign\Seal\SealMessages;
 use GlpiPlugin\Assetsign\Seal\TimestampClient;
 use Migration;
@@ -89,7 +88,7 @@ final class DocumentSeal
             'time'        => $check['timestamp'] !== null ? date('Y-m-d H:i:s', $check['timestamp']->time->getTimestamp()) : null,
             'authority'   => $check['timestamp']->authority ?? '',
          ];
-      } catch (SealException $e) {
+      } catch (\GlpiPlugin\Assetsign\Seal\SealException $e) {
          return self::failure($pdf, $e->reason, $e);
       } catch (\Throwable $e) {
          return self::failure($pdf, 'technical', $e);
@@ -192,7 +191,7 @@ final class DocumentSeal
       }
       try {
          PdfSealReader::verify((string) file_get_contents($path), (string) $seal['fingerprint']);
-      } catch (SealException) {
+      } catch (\GlpiPlugin\Assetsign\Seal\SealException) {
          return IntegrityCheck::ANOMALY_SEAL_INVALID;
       }
 
