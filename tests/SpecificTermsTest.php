@@ -112,6 +112,14 @@ final class SpecificTermsTest extends AssetsignTestCase
       return $sheet;
    }
 
+   private function member(int $entityId, string $name): int {
+      global $DB;
+      $usersId = $this->createTestUser($name, 'Versionfictif', ['entities_id' => $entityId]);
+      $DB->delete('glpi_profiles_users', ['users_id' => $usersId]);
+      $DB->insert('glpi_profiles_users', ['users_id' => $usersId, 'profiles_id' => 1, 'entities_id' => $entityId, 'is_recursive' => 0]);
+      return $usersId;
+   }
+
    private function reload(Assetsign $sheet): Assetsign {
       $fresh = new Assetsign();
       $this->assertTrue($fresh->getFromDB($sheet->getID()));
@@ -401,8 +409,8 @@ final class SpecificTermsTest extends AssetsignTestCase
 
    public function testANewVersionIsOnlyProposedToCurrentHolders(): void {
       $entityId = $this->createTestEntity(0, 'PHPUnit 558 Version');
-      $holder = $this->createTestUser('Dora', 'Detentricefictive');
-      $former = $this->createTestUser('Fred', 'Ancienfictif');
+      $holder = $this->member($entityId, 'Dora');
+      $former = $this->member($entityId, 'Fred');
       $terms = $this->terms($entityId, 'PremiereVersion');
       $kept = $this->computer($entityId, 0, $holder);
       $returned = $this->computer($entityId, 0, $former);
@@ -425,6 +433,7 @@ final class SpecificTermsTest extends AssetsignTestCase
       Config::upsertForEntity($entityId, ['charter_campaign_enabled' => 1, 'charter_resign_on_change' => 1, 'manage_Computer' => 1]);
       Campaign::runCharterFollowUp();
       Campaign::runCharterRenewals();
+      Campaign::runCharterVersionChecks();
       $criteria = ['plugin_assetsign_charters_id' => $terms->getID()];
       $this->assertSame(0, countElementsInTable(Campaign::getTable(), $criteria));
 

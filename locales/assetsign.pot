@@ -1471,10 +1471,6 @@ msgid "Exporter la configuration"
 msgstr ""
 
 #: templates/config_transfer.html.twig
-msgid "Inclure les gabarits par défaut"
-msgstr ""
-
-#: templates/config_transfer.html.twig
 msgid "Inclure le logo"
 msgstr ""
 
@@ -1501,10 +1497,6 @@ msgstr ""
 
 #: templates/config_transfer.html.twig
 msgid "Entité cible"
-msgstr ""
-
-#: templates/config_transfer.html.twig
-msgid "Importer les gabarits par défaut"
 msgstr ""
 
 #: templates/config_transfer.html.twig
@@ -11872,4 +11864,366 @@ msgstr ""
 msgid ""
 "Aucun matériel suivi n'est à restituer pour cette personne : le départ n'a "
 "pas été enregistré. Prévenez directement le service informatique."
+msgstr ""
+
+#: front/attestation.form.php:74
+msgid "Conditions particulières signées. Merci !"
+msgstr ""
+
+#: front/attestation.form.php:95 front/charter.form.php:70
+#: front/mysignatures.php:273 src/ProofExport.php:443
+#: templates/campaign_list.html.twig
+#: templates/config_transfer_preview.html.twig
+#: templates/pdf/attestation.html.twig templates/sign_page.html.twig
+msgid "Conditions particulières"
+msgstr ""
+
+#: front/campaign.form.php:67
+#, php-format
+msgid ""
+"Campagne lancée : %d personne(s) invitée(s) à signer les nouvelles "
+"conditions particulières."
+msgstr ""
+
+#: front/charterversions.php:60 templates/campaign_list.html.twig
+#: templates/charter_versions.html.twig templates/specific_terms_form.html.twig
+msgid "Historique des conditions particulières"
+msgstr ""
+
+#: src/Attestation.php:264
+#, php-format
+msgid "Conditions particulières signées - %s"
+msgstr ""
+
+#: src/Campaign.php:234
+msgid "Signature de conditions particulières"
+msgstr ""
+
+#: src/Campaign.php:406
+msgid ""
+"Aucun détenteur actuel n'a signé une ancienne version de ces conditions : "
+"aucune nouvelle signature à demander."
+msgstr ""
+
+#: src/Campaign.php:750
+#, php-format
+msgid ""
+"Les conditions particulières de la campagne « %1$s » n'ont pas été signées "
+"avant le %2$s par :"
+msgstr ""
+
+#: src/Campaign.php:764
+#, php-format
+msgid "Conditions particulières non signées : %1$d personne(s) (%2$s)"
+msgstr ""
+
+#: src/Campaign.php:1113
+msgid "Fiches de remise"
+msgstr ""
+
+#: src/Charter.php:113 src/Charter.php:164
+msgid "Donnez un nom à ces conditions."
+msgstr ""
+
+#: src/Charter.php:140
+msgid "Choisissez le type de matériel concerné."
+msgstr ""
+
+#: src/Charter.php:149
+msgid ""
+"Cette entité a déjà des conditions pour ce type de matériel : modifiez-les."
+msgstr ""
+
+#: src/Charter.php:232
+msgid ""
+"Des fiches portent déjà ces conditions : désactivez-les plutôt que de les "
+"supprimer."
+msgstr ""
+
+#: src/NotificationTargetAttestation.php:53
+msgid "Conditions particulières à signer"
+msgstr ""
+
+#: src/NotificationTargetAttestation.php:54
+msgid "Conditions particulières : relance"
+msgstr ""
+
+#: src/SpecificTerms.php:447
+msgid "Véhicule"
+msgstr ""
+
+#: src/SpecificTerms.php:448 templates/specific_terms_form.html.twig
+msgid "Téléphone mobile"
+msgstr ""
+
+#: src/SpecificTerms.php:449
+msgid "Ordinateur en télétravail"
+msgstr ""
+
+#: src/SpecificTerms.php:450
+msgid "Badge d'accès"
+msgstr ""
+
+#: src/SpecificTerms.php:451
+msgid "Matériel coûteux"
+msgstr ""
+
+#: src/SpecificTermsTransfer.php:137
+#, php-format
+msgid ""
+"Conditions particulières « %1$s » ignorées : le type de matériel « %2$s » "
+"n'existe pas sur cette instance."
+msgstr ""
+
+#: src/SpecificTermsTransfer.php:163
+#, php-format
+msgid "Conditions particulières « %s » ignorées : droit insuffisant."
+msgstr ""
+
+#: templates/_specific_terms_settings.html.twig
+msgid "Ajouter des conditions"
+msgstr ""
+
+#: templates/_specific_terms_settings.html.twig
+msgid "Conditions particulières par type de matériel"
+msgstr ""
+
+#: templates/_specific_terms_settings.html.twig
+#: templates/specific_terms_form.html.twig
+msgid "Matériel concerné"
+msgstr ""
+
+#: templates/_specific_terms_settings.html.twig
+#: templates/specific_terms_form.html.twig
+msgid "Titre sur la fiche"
+msgstr ""
+
+#: templates/_specific_terms_settings.html.twig
+msgid ""
+"Un véhicule, un téléphone ou un badge peut demander des engagements propres. "
+"Ils s'ajoutent sous les conditions générales de la fiche de remise, une "
+"seule fois par type. Sans réglage, les fiches ne changent pas."
+msgstr ""
+
+#: templates/attestation_form.html.twig
+#, php-format
+msgid "Conditions particulières de %s"
+msgstr ""
+
+#: templates/attestation_form.html.twig
+#, php-format
+msgid "Conditions signées le %s."
+msgstr ""
+
+#: templates/attestation_form.html.twig
+msgid "J'ai lu les conditions : je signe"
+msgstr ""
+
+#: templates/attestation_form.html.twig
+msgid ""
+"J'ai pris connaissance des conditions particulières ci-dessus et je m'engage "
+"à les respecter."
+msgstr ""
+
+#: templates/campaign_form.html.twig
+#, php-format
+msgid "Conditions : %1$s, révision %2$s"
+msgstr ""
+
+#: templates/campaign_list.html.twig
+#, php-format
+msgid ""
+"Ces conditions particulières ont changé : %d détenteur(s) actuel(s) ont "
+"signé une ancienne version."
+msgstr ""
+
+#: templates/charter_versions.html.twig
+msgid "Aucune fiche signée ne porte encore ces conditions"
+msgstr ""
+
+#: templates/config_transfer.html.twig
+msgid "Importer les gabarits par défaut et les conditions particulières"
+msgstr ""
+
+#: templates/config_transfer.html.twig
+msgid "Inclure les gabarits par défaut et les conditions particulières"
+msgstr ""
+
+#: templates/config_transfer_preview.html.twig
+msgid ""
+"Les fiches déjà envoyées ou signées gardent leur texte, et aucune signature "
+"n'est demandée."
+msgstr ""
+
+#: templates/config_transfer_preview.html.twig
+msgid "nouvelles conditions dans cette entité"
+msgstr ""
+
+#: templates/pdf/attestation.html.twig
+#, php-format
+msgid "Conditions particulières - %s"
+msgstr ""
+
+#: templates/pdf/attestation.html.twig
+#, php-format
+msgid ""
+"Je soussigné(e) %s déclare avoir pris connaissance des conditions "
+"particulières ci-dessous et m'engage à les respecter."
+msgstr ""
+
+#: templates/pdf/handover.html.twig
+#, php-format
+msgid "Conditions particulières : %s"
+msgstr ""
+
+#: templates/sign_page.html.twig
+msgid ""
+"Elles s'ajoutent aux conditions générales pour le matériel qui vous est "
+"remis et figurent aussi dans le document ci-dessus."
+msgstr ""
+
+#: templates/sign_page.html.twig
+msgid ""
+"J'ai lu et j'accepte les conditions générales, les conditions particulières "
+"et la charte informatique présentées dans le document ci-dessus."
+msgstr ""
+
+#: templates/specific_terms_examples.html.twig
+msgid ""
+"Il n'est ni prêté ni sorti des locaux sans accord écrit du service "
+"responsable."
+msgstr ""
+
+#: templates/specific_terms_examples.html.twig
+msgid ""
+"L'ordinateur est transporté dans un sac adapté et n'est jamais laissé "
+"visible dans un véhicule."
+msgstr ""
+
+#: templates/specific_terms_examples.html.twig
+msgid "L'usage personnel reste occasionnel et ne dépasse pas le forfait prévu."
+msgstr ""
+
+#: templates/specific_terms_examples.html.twig
+msgid ""
+"La carte carburant sert uniquement à ce véhicule. Son code n'est ni "
+"communiqué ni conservé avec elle."
+msgstr ""
+
+#: templates/specific_terms_examples.html.twig
+msgid ""
+"La personne vérifie que son logement est assuré et signale tout dommage au "
+"service informatique."
+msgstr ""
+
+#: templates/specific_terms_examples.html.twig
+msgid ""
+"La perte ou le vol est signalé sans délai au service informatique, pour "
+"bloquer la ligne et l'appareil."
+msgstr ""
+
+#: templates/specific_terms_examples.html.twig
+msgid "La perte ou le vol est signalé sans délai, pour désactiver le badge."
+msgstr ""
+
+#: templates/specific_terms_examples.html.twig
+msgid "Le badge est personnel : il n'est ni prêté ni copié."
+msgstr ""
+
+#: templates/specific_terms_examples.html.twig
+msgid "Le badge est rendu au plus tard le dernier jour de présence."
+msgstr ""
+
+#: templates/specific_terms_examples.html.twig
+msgid ""
+"Le matériel est rangé dans un lieu fermé à clé quand il n'est pas utilisé."
+msgstr ""
+
+#: templates/specific_terms_examples.html.twig
+msgid ""
+"Le téléphone est verrouillé par un code et ses mises à jour sont installées."
+msgstr ""
+
+#: templates/specific_terms_examples.html.twig
+msgid ""
+"Le véhicule est conduit uniquement par la personne désignée sur cette fiche, "
+"titulaire d'un permis valide. Toute suspension du permis est signalée sans "
+"délai."
+msgstr ""
+
+#: templates/specific_terms_examples.html.twig
+msgid ""
+"Tout accident, vol ou dommage est déclaré au service responsable le jour "
+"même, avec les documents utiles."
+msgstr ""
+
+#: templates/specific_terms_examples.html.twig
+msgid ""
+"Une caution éventuelle, son montant et ses conditions de restitution sont à "
+"préciser ici : [à compléter]."
+msgstr ""
+
+#: templates/specific_terms_examples.html.twig
+msgid ""
+"À domicile, il est utilisé par la seule personne désignée et verrouillé en "
+"son absence."
+msgstr ""
+
+#: templates/specific_terms_form.html.twig
+#, php-format
+msgid ""
+"%d détenteur(s) actuel(s) ont signé une version précédente. Rien ne leur est "
+"envoyé : vous pouvez leur proposer de signer celle-ci depuis la page des "
+"campagnes."
+msgstr ""
+
+#: templates/specific_terms_form.html.twig
+msgid "Ajoutées aux nouvelles fiches"
+msgstr ""
+
+#: templates/specific_terms_form.html.twig
+msgid ""
+"Choisissez le matériel, écrivez le texte et indiquez une nouvelle révision à "
+"chaque changement. Les fiches déjà envoyées ou signées gardent leur texte ; "
+"aucune nouvelle signature n'est demandée sans vous."
+msgstr ""
+
+#: templates/specific_terms_form.html.twig
+msgid ""
+"Des conditions propres à un type de matériel (véhicule, téléphone, "
+"badge...), ajoutées sous les conditions générales des fiches de remise."
+msgstr ""
+
+#: templates/specific_terms_form.html.twig
+msgid ""
+"Exemples à adapter, à faire valider par votre service juridique : ce ne sont "
+"pas des conseils juridiques."
+msgstr ""
+
+#: templates/specific_terms_form.html.twig
+msgid ""
+"Le texte a changé alors que des fiches portent déjà cette révision : "
+"indiquez une nouvelle révision."
+msgstr ""
+
+#: templates/specific_terms_form.html.twig
+msgid ""
+"Les conditions d'un type précis remplacent celles de « tous les types », et "
+"celles d'une sous-entité remplacent celles de son entité parente."
+msgstr ""
+
+#: templates/specific_terms_form.html.twig
+msgid "Nouvelles conditions particulières"
+msgstr ""
+
+#: templates/specific_terms_form.html.twig
+msgid "Partir d'un exemple (facultatif)"
+msgstr ""
+
+#: templates/specific_terms_form.html.twig
+msgid "Supprimer définitivement ces conditions ?"
+msgstr ""
+
+#: templates/specific_terms_form.html.twig
+msgid "Texte des conditions"
 msgstr ""

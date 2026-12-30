@@ -5815,9 +5815,6 @@ msgstr "Konfiguration exportieren oder importieren"
 msgid "Exporter la configuration"
 msgstr "Konfiguration exportieren"
 
-msgid "Inclure les gabarits par défaut"
-msgstr "Standardvorlagen einschließen"
-
 msgid "Inclure le logo"
 msgstr "Logo einschließen"
 
@@ -5838,9 +5835,6 @@ msgstr "Höchstens %d MB."
 
 msgid "Entité cible"
 msgstr "Zieleinheit"
-
-msgid "Importer les gabarits par défaut"
-msgstr "Standardvorlagen importieren"
 
 msgid "Importer le logo"
 msgstr "Logo importieren"
@@ -11345,3 +11339,227 @@ msgstr "Für diese Person läuft bereits ein Austritt."
 
 msgid "Aucun matériel suivi n'est à restituer pour cette personne : le départ n'a pas été enregistré. Prévenez directement le service informatique."
 msgstr "Diese Person hat keine erfassten Geräte zurückzugeben: Der Austritt wurde nicht gespeichert. Informieren Sie die IT direkt."
+
+msgid "Conditions particulières signées. Merci !"
+msgstr "Besondere Bedingungen unterschrieben. Vielen Dank!"
+
+msgid "Conditions particulières"
+msgstr "Besondere Bedingungen"
+
+#, php-format
+msgid "Campagne lancée : %d personne(s) invitée(s) à signer les nouvelles conditions particulières."
+msgstr "Kampagne gestartet: %d Person(en) zur Unterschrift der neuen besonderen Bedingungen eingeladen."
+
+msgid "Historique des conditions particulières"
+msgstr "Verlauf der besonderen Bedingungen"
+
+#, php-format
+msgid "Conditions particulières signées - %s"
+msgstr "Unterschriebene besondere Bedingungen - %s"
+
+msgid "Signature de conditions particulières"
+msgstr "Unterschrift besonderer Bedingungen"
+
+msgid "Aucun détenteur actuel n'a signé une ancienne version de ces conditions : aucune nouvelle signature à demander."
+msgstr "Kein aktueller Inhaber hat eine frühere Fassung dieser Bedingungen unterschrieben: keine neue Unterschrift erforderlich."
+
+#, php-format
+msgid "Les conditions particulières de la campagne « %1$s » n'ont pas été signées avant le %2$s par :"
+msgstr "Die besonderen Bedingungen der Kampagne „%1$s“ wurden nicht vor dem %2$s unterschrieben von:"
+
+#, php-format
+msgid "Conditions particulières non signées : %1$d personne(s) (%2$s)"
+msgstr "Nicht unterschriebene besondere Bedingungen: %1$d Person(en) (%2$s)"
+
+msgid "Fiches de remise"
+msgstr "Übergabescheine"
+
+msgid "Donnez un nom à ces conditions."
+msgstr "Geben Sie diesen Bedingungen einen Namen."
+
+msgid "Choisissez le type de matériel concerné."
+msgstr "Wählen Sie den betroffenen Gerätetyp."
+
+msgid "Cette entité a déjà des conditions pour ce type de matériel : modifiez-les."
+msgstr "Diese Einheit hat bereits Bedingungen für diesen Gerätetyp: Bearbeiten Sie diese."
+
+msgid "Des fiches portent déjà ces conditions : désactivez-les plutôt que de les supprimer."
+msgstr "Einige Scheine enthalten diese Bedingungen bereits: Deaktivieren Sie sie, statt sie zu löschen."
+
+msgid "Conditions particulières à signer"
+msgstr "Besondere Bedingungen zu unterschreiben"
+
+msgid "Conditions particulières : relance"
+msgstr "Besondere Bedingungen: Erinnerung"
+
+msgid "Véhicule"
+msgstr "Fahrzeug"
+
+msgid "Téléphone mobile"
+msgstr "Mobiltelefon"
+
+msgid "Ordinateur en télétravail"
+msgstr "Computer im Homeoffice"
+
+msgid "Badge d'accès"
+msgstr "Zugangsausweis"
+
+msgid "Matériel coûteux"
+msgstr "Teures Gerät"
+
+#, php-format
+msgid "Conditions particulières « %1$s » ignorées : le type de matériel « %2$s » n'existe pas sur cette instance."
+msgstr "Besondere Bedingungen „%1$s“ ignoriert: Der Gerätetyp „%2$s“ existiert auf dieser Instanz nicht."
+
+#, php-format
+msgid "Conditions particulières « %s » ignorées : droit insuffisant."
+msgstr "Besondere Bedingungen „%s“ ignoriert: unzureichende Rechte."
+
+msgid "Ajouter des conditions"
+msgstr "Bedingungen hinzufügen"
+
+msgid "Conditions particulières par type de matériel"
+msgstr "Besondere Bedingungen je Gerätetyp"
+
+msgid "Matériel concerné"
+msgstr "Betroffenes Gerät"
+
+msgid "Titre sur la fiche"
+msgstr "Titel auf dem Schein"
+
+msgid "Un véhicule, un téléphone ou un badge peut demander des engagements propres. Ils s'ajoutent sous les conditions générales de la fiche de remise, une seule fois par type. Sans réglage, les fiches ne changent pas."
+msgstr "Ein Fahrzeug, ein Telefon oder ein Ausweis kann eigene Verpflichtungen erfordern. Sie stehen unter den allgemeinen Bedingungen des Übergabescheins, nur einmal je Typ. Ohne Einstellung ändern sich die Scheine nicht."
+
+#, php-format
+msgid "Conditions particulières de %s"
+msgstr "Besondere Bedingungen von %s"
+
+#, php-format
+msgid "Conditions signées le %s."
+msgstr "Bedingungen am %s unterschrieben."
+
+msgid "J'ai lu les conditions : je signe"
+msgstr "Ich habe die Bedingungen gelesen: Ich unterschreibe"
+
+msgid "J'ai pris connaissance des conditions particulières ci-dessus et je m'engage à les respecter."
+msgstr "Ich habe die obigen besonderen Bedingungen zur Kenntnis genommen und verpflichte mich, sie einzuhalten."
+
+#, php-format
+msgid "Conditions : %1$s, révision %2$s"
+msgstr "Bedingungen: %1$s, Revision %2$s"
+
+#, php-format
+msgid "Ces conditions particulières ont changé : %d détenteur(s) actuel(s) ont signé une ancienne version."
+msgstr "Diese besonderen Bedingungen haben sich geändert: %d aktuelle(r) Inhaber haben eine frühere Fassung unterschrieben."
+
+msgid "Aucune fiche signée ne porte encore ces conditions"
+msgstr "Noch kein unterschriebener Schein enthält diese Bedingungen"
+
+msgid "Importer les gabarits par défaut et les conditions particulières"
+msgstr "Standardvorlagen und besondere Bedingungen importieren"
+
+msgid "Inclure les gabarits par défaut et les conditions particulières"
+msgstr "Standardvorlagen und besondere Bedingungen einschließen"
+
+msgid "Les fiches déjà envoyées ou signées gardent leur texte, et aucune signature n'est demandée."
+msgstr "Bereits versendete oder unterschriebene Scheine behalten ihren Text, und es wird keine Unterschrift angefordert."
+
+msgid "nouvelles conditions dans cette entité"
+msgstr "neue Bedingungen in dieser Einheit"
+
+#, php-format
+msgid "Conditions particulières - %s"
+msgstr "Besondere Bedingungen - %s"
+
+#, php-format
+msgid "Je soussigné(e) %s déclare avoir pris connaissance des conditions particulières ci-dessous et m'engage à les respecter."
+msgstr "Ich, %s, erkläre, die nachstehenden besonderen Bedingungen zur Kenntnis genommen zu haben, und verpflichte mich, sie einzuhalten."
+
+#, php-format
+msgid "Conditions particulières : %s"
+msgstr "Besondere Bedingungen: %s"
+
+msgid "Elles s'ajoutent aux conditions générales pour le matériel qui vous est remis et figurent aussi dans le document ci-dessus."
+msgstr "Sie ergänzen die allgemeinen Bedingungen für die Ihnen übergebenen Geräte und stehen auch im obigen Dokument."
+
+msgid "J'ai lu et j'accepte les conditions générales, les conditions particulières et la charte informatique présentées dans le document ci-dessus."
+msgstr "Ich habe die allgemeinen Bedingungen, die besonderen Bedingungen und die IT-Charta im obigen Dokument gelesen und akzeptiere sie."
+
+msgid "Il n'est ni prêté ni sorti des locaux sans accord écrit du service responsable."
+msgstr "Es wird ohne schriftliche Zustimmung der zuständigen Abteilung weder verliehen noch aus den Räumlichkeiten entfernt."
+
+msgid "L'ordinateur est transporté dans un sac adapté et n'est jamais laissé visible dans un véhicule."
+msgstr "Der Computer wird in einer geeigneten Tasche transportiert und nie sichtbar in einem Fahrzeug zurückgelassen."
+
+msgid "L'usage personnel reste occasionnel et ne dépasse pas le forfait prévu."
+msgstr "Die private Nutzung bleibt gelegentlich und überschreitet den vorgesehenen Tarif nicht."
+
+msgid "La carte carburant sert uniquement à ce véhicule. Son code n'est ni communiqué ni conservé avec elle."
+msgstr "Die Tankkarte wird nur für dieses Fahrzeug verwendet. Ihr Code wird weder weitergegeben noch mit ihr aufbewahrt."
+
+msgid "La personne vérifie que son logement est assuré et signale tout dommage au service informatique."
+msgstr "Die Person prüft, ob ihre Wohnung versichert ist, und meldet jeden Schaden der IT-Abteilung."
+
+msgid "La perte ou le vol est signalé sans délai au service informatique, pour bloquer la ligne et l'appareil."
+msgstr "Verlust oder Diebstahl wird unverzüglich der IT-Abteilung gemeldet, um Leitung und Gerät zu sperren."
+
+msgid "La perte ou le vol est signalé sans délai, pour désactiver le badge."
+msgstr "Verlust oder Diebstahl wird unverzüglich gemeldet, um den Ausweis zu sperren."
+
+msgid "Le badge est personnel : il n'est ni prêté ni copié."
+msgstr "Der Ausweis ist persönlich: Er wird weder verliehen noch kopiert."
+
+msgid "Le badge est rendu au plus tard le dernier jour de présence."
+msgstr "Der Ausweis wird spätestens am letzten Anwesenheitstag zurückgegeben."
+
+msgid "Le matériel est rangé dans un lieu fermé à clé quand il n'est pas utilisé."
+msgstr "Das Gerät wird bei Nichtgebrauch an einem verschlossenen Ort aufbewahrt."
+
+msgid "Le téléphone est verrouillé par un code et ses mises à jour sont installées."
+msgstr "Das Telefon ist mit einem Code gesperrt und seine Updates werden installiert."
+
+msgid "Le véhicule est conduit uniquement par la personne désignée sur cette fiche, titulaire d'un permis valide. Toute suspension du permis est signalée sans délai."
+msgstr "Das Fahrzeug wird nur von der auf diesem Schein genannten Person mit gültigem Führerschein gefahren. Jeder Entzug des Führerscheins wird unverzüglich gemeldet."
+
+msgid "Tout accident, vol ou dommage est déclaré au service responsable le jour même, avec les documents utiles."
+msgstr "Jeder Unfall, Diebstahl oder Schaden wird am selben Tag mit den nötigen Unterlagen der zuständigen Abteilung gemeldet."
+
+msgid "Une caution éventuelle, son montant et ses conditions de restitution sont à préciser ici : [à compléter]."
+msgstr "Eine etwaige Kaution, ihre Höhe und die Bedingungen ihrer Rückzahlung sind hier anzugeben: [zu ergänzen]."
+
+msgid "À domicile, il est utilisé par la seule personne désignée et verrouillé en son absence."
+msgstr "Zu Hause wird er nur von der genannten Person genutzt und bei ihrer Abwesenheit gesperrt."
+
+#, php-format
+msgid "%d détenteur(s) actuel(s) ont signé une version précédente. Rien ne leur est envoyé : vous pouvez leur proposer de signer celle-ci depuis la page des campagnes."
+msgstr "%d aktuelle(r) Inhaber haben eine frühere Fassung unterschrieben. Es wird ihnen nichts gesendet: Sie können ihnen diese Fassung auf der Kampagnenseite zur Unterschrift anbieten."
+
+msgid "Ajoutées aux nouvelles fiches"
+msgstr "Neuen Scheinen hinzugefügt"
+
+msgid "Choisissez le matériel, écrivez le texte et indiquez une nouvelle révision à chaque changement. Les fiches déjà envoyées ou signées gardent leur texte ; aucune nouvelle signature n'est demandée sans vous."
+msgstr "Wählen Sie das Gerät, schreiben Sie den Text und geben Sie bei jeder Änderung eine neue Revision an. Bereits versendete oder unterschriebene Scheine behalten ihren Text; ohne Sie wird keine neue Unterschrift angefordert."
+
+msgid "Des conditions propres à un type de matériel (véhicule, téléphone, badge...), ajoutées sous les conditions générales des fiches de remise."
+msgstr "Bedingungen für einen Gerätetyp (Fahrzeug, Telefon, Ausweis...), die unter den allgemeinen Bedingungen der Übergabescheine stehen."
+
+msgid "Exemples à adapter, à faire valider par votre service juridique : ce ne sont pas des conseils juridiques."
+msgstr "Beispiele zum Anpassen, von Ihrer Rechtsabteilung prüfen zu lassen: Sie sind keine Rechtsberatung."
+
+msgid "Le texte a changé alors que des fiches portent déjà cette révision : indiquez une nouvelle révision."
+msgstr "Der Text wurde geändert, obwohl Scheine diese Revision bereits enthalten: Geben Sie eine neue Revision an."
+
+msgid "Les conditions d'un type précis remplacent celles de « tous les types », et celles d'une sous-entité remplacent celles de son entité parente."
+msgstr "Die Bedingungen eines bestimmten Typs ersetzen die für „alle Typen“, und die einer Untereinheit ersetzen die ihrer übergeordneten Einheit."
+
+msgid "Nouvelles conditions particulières"
+msgstr "Neue besondere Bedingungen"
+
+msgid "Partir d'un exemple (facultatif)"
+msgstr "Von einem Beispiel ausgehen (optional)"
+
+msgid "Supprimer définitivement ces conditions ?"
+msgstr "Diese Bedingungen endgültig löschen?"
+
+msgid "Texte des conditions"
+msgstr "Text der Bedingungen"

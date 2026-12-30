@@ -5756,9 +5756,6 @@ msgstr "Exportar o importar la configuración"
 msgid "Exporter la configuration"
 msgstr "Exportar la configuración"
 
-msgid "Inclure les gabarits par défaut"
-msgstr "Incluir las plantillas predeterminadas"
-
 msgid "Inclure le logo"
 msgstr "Incluir el logotipo"
 
@@ -5781,9 +5778,6 @@ msgstr "%d MB como máximo."
 
 msgid "Entité cible"
 msgstr "Entidad de destino"
-
-msgid "Importer les gabarits par défaut"
-msgstr "Importar las plantillas predeterminadas"
 
 msgid "Importer le logo"
 msgstr "Importar el logotipo"
@@ -11213,3 +11207,227 @@ msgstr "Ya hay una salida en curso para esta persona."
 
 msgid "Aucun matériel suivi n'est à restituer pour cette personne : le départ n'a pas été enregistré. Prévenez directement le service informatique."
 msgstr "Esta persona no tiene material registrado que devolver: la salida no se ha guardado. Avise directamente al servicio de informática."
+
+msgid "Conditions particulières signées. Merci !"
+msgstr "Condiciones particulares firmadas. ¡Gracias!"
+
+msgid "Conditions particulières"
+msgstr "Condiciones particulares"
+
+#, php-format
+msgid "Campagne lancée : %d personne(s) invitée(s) à signer les nouvelles conditions particulières."
+msgstr "Campaña iniciada: %d persona(s) invitada(s) a firmar las nuevas condiciones particulares."
+
+msgid "Historique des conditions particulières"
+msgstr "Historial de las condiciones particulares"
+
+#, php-format
+msgid "Conditions particulières signées - %s"
+msgstr "Condiciones particulares firmadas - %s"
+
+msgid "Signature de conditions particulières"
+msgstr "Firma de condiciones particulares"
+
+msgid "Aucun détenteur actuel n'a signé une ancienne version de ces conditions : aucune nouvelle signature à demander."
+msgstr "Ningún poseedor actual ha firmado una versión anterior de estas condiciones: no hay ninguna firma nueva que solicitar."
+
+#, php-format
+msgid "Les conditions particulières de la campagne « %1$s » n'ont pas été signées avant le %2$s par :"
+msgstr "Las condiciones particulares de la campaña «%1$s» no fueron firmadas antes del %2$s por:"
+
+#, php-format
+msgid "Conditions particulières non signées : %1$d personne(s) (%2$s)"
+msgstr "Condiciones particulares sin firmar: %1$d persona(s) (%2$s)"
+
+msgid "Fiches de remise"
+msgstr "Fichas de entrega"
+
+msgid "Donnez un nom à ces conditions."
+msgstr "Dé un nombre a estas condiciones."
+
+msgid "Choisissez le type de matériel concerné."
+msgstr "Elija el tipo de equipo correspondiente."
+
+msgid "Cette entité a déjà des conditions pour ce type de matériel : modifiez-les."
+msgstr "Esta entidad ya tiene condiciones para este tipo de equipo: modifíquelas."
+
+msgid "Des fiches portent déjà ces conditions : désactivez-les plutôt que de les supprimer."
+msgstr "Algunas fichas ya incluyen estas condiciones: desactívelas en lugar de eliminarlas."
+
+msgid "Conditions particulières à signer"
+msgstr "Condiciones particulares por firmar"
+
+msgid "Conditions particulières : relance"
+msgstr "Condiciones particulares: recordatorio"
+
+msgid "Véhicule"
+msgstr "Vehículo"
+
+msgid "Téléphone mobile"
+msgstr "Teléfono móvil"
+
+msgid "Ordinateur en télétravail"
+msgstr "Ordenador en teletrabajo"
+
+msgid "Badge d'accès"
+msgstr "Tarjeta de acceso"
+
+msgid "Matériel coûteux"
+msgstr "Equipo costoso"
+
+#, php-format
+msgid "Conditions particulières « %1$s » ignorées : le type de matériel « %2$s » n'existe pas sur cette instance."
+msgstr "Condiciones particulares «%1$s» ignoradas: el tipo de equipo «%2$s» no existe en esta instancia."
+
+#, php-format
+msgid "Conditions particulières « %s » ignorées : droit insuffisant."
+msgstr "Condiciones particulares «%s» ignoradas: permisos insuficientes."
+
+msgid "Ajouter des conditions"
+msgstr "Añadir condiciones"
+
+msgid "Conditions particulières par type de matériel"
+msgstr "Condiciones particulares por tipo de equipo"
+
+msgid "Matériel concerné"
+msgstr "Equipo correspondiente"
+
+msgid "Titre sur la fiche"
+msgstr "Título en la ficha"
+
+msgid "Un véhicule, un téléphone ou un badge peut demander des engagements propres. Ils s'ajoutent sous les conditions générales de la fiche de remise, une seule fois par type. Sans réglage, les fiches ne changent pas."
+msgstr "Un vehículo, un teléfono o una tarjeta puede exigir compromisos propios. Se añaden bajo las condiciones generales de la ficha de entrega, una sola vez por tipo. Sin configuración, las fichas no cambian."
+
+#, php-format
+msgid "Conditions particulières de %s"
+msgstr "Condiciones particulares de %s"
+
+#, php-format
+msgid "Conditions signées le %s."
+msgstr "Condiciones firmadas el %s."
+
+msgid "J'ai lu les conditions : je signe"
+msgstr "He leído las condiciones: firmo"
+
+msgid "J'ai pris connaissance des conditions particulières ci-dessus et je m'engage à les respecter."
+msgstr "He leído las condiciones particulares anteriores y me comprometo a respetarlas."
+
+#, php-format
+msgid "Conditions : %1$s, révision %2$s"
+msgstr "Condiciones: %1$s, revisión %2$s"
+
+#, php-format
+msgid "Ces conditions particulières ont changé : %d détenteur(s) actuel(s) ont signé une ancienne version."
+msgstr "Estas condiciones particulares han cambiado: %d poseedor(es) actual(es) firmaron una versión anterior."
+
+msgid "Aucune fiche signée ne porte encore ces conditions"
+msgstr "Ninguna ficha firmada incluye todavía estas condiciones"
+
+msgid "Importer les gabarits par défaut et les conditions particulières"
+msgstr "Importar las plantillas predeterminadas y las condiciones particulares"
+
+msgid "Inclure les gabarits par défaut et les conditions particulières"
+msgstr "Incluir las plantillas predeterminadas y las condiciones particulares"
+
+msgid "Les fiches déjà envoyées ou signées gardent leur texte, et aucune signature n'est demandée."
+msgstr "Las fichas ya enviadas o firmadas conservan su texto y no se solicita ninguna firma."
+
+msgid "nouvelles conditions dans cette entité"
+msgstr "nuevas condiciones en esta entidad"
+
+#, php-format
+msgid "Conditions particulières - %s"
+msgstr "Condiciones particulares - %s"
+
+#, php-format
+msgid "Je soussigné(e) %s déclare avoir pris connaissance des conditions particulières ci-dessous et m'engage à les respecter."
+msgstr "Yo, %s, declaro haber leído las condiciones particulares siguientes y me comprometo a respetarlas."
+
+#, php-format
+msgid "Conditions particulières : %s"
+msgstr "Condiciones particulares: %s"
+
+msgid "Elles s'ajoutent aux conditions générales pour le matériel qui vous est remis et figurent aussi dans le document ci-dessus."
+msgstr "Complementan las condiciones generales del equipo que se le entrega y también figuran en el documento anterior."
+
+msgid "J'ai lu et j'accepte les conditions générales, les conditions particulières et la charte informatique présentées dans le document ci-dessus."
+msgstr "He leído y acepto las condiciones generales, las condiciones particulares y la carta informática presentadas en el documento anterior."
+
+msgid "Il n'est ni prêté ni sorti des locaux sans accord écrit du service responsable."
+msgstr "No se presta ni se saca de las instalaciones sin el acuerdo escrito del servicio responsable."
+
+msgid "L'ordinateur est transporté dans un sac adapté et n'est jamais laissé visible dans un véhicule."
+msgstr "El ordenador se transporta en una bolsa adecuada y nunca se deja a la vista en un vehículo."
+
+msgid "L'usage personnel reste occasionnel et ne dépasse pas le forfait prévu."
+msgstr "El uso personal es ocasional y no supera la tarifa prevista."
+
+msgid "La carte carburant sert uniquement à ce véhicule. Son code n'est ni communiqué ni conservé avec elle."
+msgstr "La tarjeta de combustible se usa solo para este vehículo. Su código no se comunica ni se guarda junto a ella."
+
+msgid "La personne vérifie que son logement est assuré et signale tout dommage au service informatique."
+msgstr "La persona comprueba que su vivienda está asegurada y comunica cualquier daño al servicio informático."
+
+msgid "La perte ou le vol est signalé sans délai au service informatique, pour bloquer la ligne et l'appareil."
+msgstr "La pérdida o el robo se comunica sin demora al servicio informático, para bloquear la línea y el aparato."
+
+msgid "La perte ou le vol est signalé sans délai, pour désactiver le badge."
+msgstr "La pérdida o el robo se comunica sin demora, para desactivar la tarjeta."
+
+msgid "Le badge est personnel : il n'est ni prêté ni copié."
+msgstr "La tarjeta es personal: no se presta ni se copia."
+
+msgid "Le badge est rendu au plus tard le dernier jour de présence."
+msgstr "La tarjeta se devuelve a más tardar el último día de presencia."
+
+msgid "Le matériel est rangé dans un lieu fermé à clé quand il n'est pas utilisé."
+msgstr "El equipo se guarda en un lugar cerrado con llave cuando no se utiliza."
+
+msgid "Le téléphone est verrouillé par un code et ses mises à jour sont installées."
+msgstr "El teléfono está bloqueado con un código y sus actualizaciones se instalan."
+
+msgid "Le véhicule est conduit uniquement par la personne désignée sur cette fiche, titulaire d'un permis valide. Toute suspension du permis est signalée sans délai."
+msgstr "El vehículo lo conduce únicamente la persona designada en esta ficha, titular de un permiso válido. Toda suspensión del permiso se comunica sin demora."
+
+msgid "Tout accident, vol ou dommage est déclaré au service responsable le jour même, avec les documents utiles."
+msgstr "Todo accidente, robo o daño se declara al servicio responsable el mismo día, con los documentos necesarios."
+
+msgid "Une caution éventuelle, son montant et ses conditions de restitution sont à préciser ici : [à compléter]."
+msgstr "Una posible fianza, su importe y sus condiciones de devolución deben precisarse aquí: [por completar]."
+
+msgid "À domicile, il est utilisé par la seule personne désignée et verrouillé en son absence."
+msgstr "En el domicilio, lo utiliza únicamente la persona designada y se bloquea en su ausencia."
+
+#, php-format
+msgid "%d détenteur(s) actuel(s) ont signé une version précédente. Rien ne leur est envoyé : vous pouvez leur proposer de signer celle-ci depuis la page des campagnes."
+msgstr "%d poseedor(es) actual(es) firmaron una versión anterior. No se les envía nada: puede proponerles que firmen esta desde la página de campañas."
+
+msgid "Ajoutées aux nouvelles fiches"
+msgstr "Añadidas a las nuevas fichas"
+
+msgid "Choisissez le matériel, écrivez le texte et indiquez une nouvelle révision à chaque changement. Les fiches déjà envoyées ou signées gardent leur texte ; aucune nouvelle signature n'est demandée sans vous."
+msgstr "Elija el equipo, escriba el texto e indique una nueva revisión con cada cambio. Las fichas ya enviadas o firmadas conservan su texto; no se solicita ninguna firma nueva sin usted."
+
+msgid "Des conditions propres à un type de matériel (véhicule, téléphone, badge...), ajoutées sous les conditions générales des fiches de remise."
+msgstr "Condiciones propias de un tipo de equipo (vehículo, teléfono, tarjeta...), añadidas bajo las condiciones generales de las fichas de entrega."
+
+msgid "Exemples à adapter, à faire valider par votre service juridique : ce ne sont pas des conseils juridiques."
+msgstr "Ejemplos para adaptar y hacer validar por su servicio jurídico: no son asesoramiento jurídico."
+
+msgid "Le texte a changé alors que des fiches portent déjà cette révision : indiquez une nouvelle révision."
+msgstr "El texto ha cambiado aunque ya hay fichas con esta revisión: indique una nueva revisión."
+
+msgid "Les conditions d'un type précis remplacent celles de « tous les types », et celles d'une sous-entité remplacent celles de son entité parente."
+msgstr "Las condiciones de un tipo concreto sustituyen a las de «todos los tipos», y las de una subentidad sustituyen a las de su entidad superior."
+
+msgid "Nouvelles conditions particulières"
+msgstr "Nuevas condiciones particulares"
+
+msgid "Partir d'un exemple (facultatif)"
+msgstr "Partir de un ejemplo (opcional)"
+
+msgid "Supprimer définitivement ces conditions ?"
+msgstr "¿Eliminar definitivamente estas condiciones?"
+
+msgid "Texte des conditions"
+msgstr "Texto de las condiciones"

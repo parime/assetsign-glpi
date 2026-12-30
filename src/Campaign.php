@@ -368,7 +368,7 @@ class Campaign extends Compat\Base\CampaignBase
     *   hors du périmètre (issue #573)
     */
    public static function launch(array $input): ?self {
-       $type = (int) ($input['type'] ?? CampaignLogic::TYPE_HOLDING) === CampaignLogic::TYPE_CHARTER
+       $type = in_array((int) ($input['type'] ?? CampaignLogic::TYPE_HOLDING), CampaignLogic::TEXT_TYPES, true)
            ? CampaignLogic::TYPE_CHARTER
            : CampaignLogic::TYPE_HOLDING;
        $managerId = max(0, (int) ($input['users_id_manager'] ?? 0));
