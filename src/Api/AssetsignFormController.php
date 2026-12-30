@@ -18,8 +18,8 @@
 namespace GlpiPlugin\Assetsign\Api;
 
 use GlpiPlugin\Assetsign\Assetsign;
-use GlpiPlugin\Assetsign\ExternalSignature;
 use GlpiPlugin\Assetsign\ConditionPhoto;
+use GlpiPlugin\Assetsign\ExternalSignature;
 use GlpiPlugin\Assetsign\HandoverParties;
 use GlpiPlugin\Assetsign\PaperSignature;
 use GlpiPlugin\Assetsign\SheetSupply;

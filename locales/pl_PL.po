@@ -13786,7 +13786,7 @@ msgid "Les notifications par e-mail de GLPI sont désactivées : le lien ne peut
 msgstr "Powiadomienia e-mail GLPI są wyłączone: nie można wysłać linku."
 
 msgid "L'adresse de GLPI (Configuration > Générale) doit commencer par https:// pour envoyer ce lien."
-msgstr "Adres GLPI (Konfiguracja > Ogólne) musi zaczynać się od https://, aby wysłać ten link."
+msgstr "Adres GLPI (Konfiguracja > Ogólne) musi zaczynać się od https:// przed wysłaniem tego linku."
 
 msgid "Choisissez une adresse e-mail enregistrée pour cette personne."
 msgstr "Wybierz adres e-mail zapisany dla tej osoby."

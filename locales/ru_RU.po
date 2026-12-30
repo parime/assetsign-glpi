@@ -15165,7 +15165,7 @@ msgid "Les notifications par e-mail de GLPI sont désactivées : le lien ne peut
 msgstr "Почтовые уведомления GLPI отключены: ссылку нельзя отправить."
 
 msgid "L'adresse de GLPI (Configuration > Générale) doit commencer par https:// pour envoyer ce lien."
-msgstr "Чтобы отправить ссылку, адрес GLPI (Настройки > Общие) должен начинаться с https://."
+msgstr "Адрес GLPI (Настройки > Общие) должен начинаться с https:// для отправки этой ссылки."
 
 msgid "Choisissez une adresse e-mail enregistrée pour cette personne."
 msgstr "Выберите адрес, записанный для этого человека."

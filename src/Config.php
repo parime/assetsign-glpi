@@ -2179,9 +2179,9 @@ class Config extends Compat\Base\ConfigBase
          }
          // Issue #553 : signature à distance sans compte GLPI, désactivée par défaut.
          if (!$DB->fieldExists($table, 'external_sign_types')) {
-             $migration->addField($table, 'external_sign_types', "varchar(255) NOT NULL DEFAULT '[]'");
-             $migration->addField($table, 'external_sign_code_email', 'bool', ['value' => 0]);
-             $migration->addField($table, 'external_sign_validity_days', 'int unsigned NOT NULL DEFAULT 3');
+             $migration->addField($table, 'external_sign_types', "varchar(255) NOT NULL DEFAULT '[]'", ['after' => 'disposal_approver_group_id']);
+             $migration->addField($table, 'external_sign_code_email', 'bool', ['value' => 0, 'after' => 'external_sign_types']);
+             $migration->addField($table, 'external_sign_validity_days', 'int unsigned NOT NULL DEFAULT 3', ['after' => 'external_sign_code_email']);
              $migration->migrationOneTable($table);
          }
          // Issue #449 : types des colonnes ajoutees par les migrations alignes sur l'installation neuve.
