@@ -9,6 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Chartes informatiques : responsable, prochaine révision et réglages propres** (#590). Chaque charte
+  peut avoir un responsable et une date de prochaine révision : il reçoit un e-mail 30 jours avant,
+  puis un autre si la date est dépassée, une seule fois à chaque étape. Le texte n'est jamais modifié
+  automatiquement. Chaque charte peut aussi avoir sa période de signature, son délai pour signer et sa
+  nouvelle signature automatique ; sans choix, elle suit le réglage général, comme avant. Les chartes
+  se gèrent maintenant dans Parc > AssetSign > Attributions > Chartes, et la configuration garde le
+  réglage général. Un nouveau droit « Chartes informatiques et conditions particulières »
+  s'ajoute à l'onglet AssetSign des profils : à la mise à niveau, seuls les profils qui pouvaient
+  modifier la configuration du plugin le reçoivent.
 - **Campagnes ouvertes : ajouter, ignorer et synchroniser les personnes** (#587). La personne
   responsable de la campagne, ou une personne qui a le droit de modification AssetSign, peut ajouter
   une personne (compte actif et habilité dans l'entité de la campagne, sans doublon) ou en ignorer une
@@ -19,15 +28,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   est inscrite dans l'historique, visible sur la page de la campagne. L'export CSV gagne quatre colonnes
   à la fin (modification de la liste, justificatif, auteur, date) et le rapport PDF une section
   « Modifications de la liste » s'il y en a. Une campagne clôturée ne se modifie pas.
-- **Chartes informatiques : responsable, prochaine révision et réglages propres** (#590). Chaque charte
-  peut avoir un responsable et une date de prochaine révision : il reçoit un e-mail 30 jours avant,
-  puis un autre si la date est dépassée, une seule fois à chaque étape. Le texte n'est jamais modifié
-  automatiquement. Chaque charte peut aussi avoir sa période de signature, son délai pour signer et sa
-  nouvelle signature automatique ; sans choix, elle suit le réglage général, comme avant. Les chartes
-  se gèrent maintenant dans Parc > AssetSign > Attributions > Chartes, et la configuration garde le
-  réglage général. Un nouveau droit « Chartes informatiques et conditions particulières »
-  s'ajoute à l'onglet AssetSign des profils : à la mise à niveau, seuls les profils qui pouvaient
-  modifier la configuration du plugin le reçoivent.
+
+### Changed
+
+- **Notifications du plugin faciles à trouver** (#591). Dans Configuration > Notifications, les types
+  d'éléments, les évènements, les modèles et les notifications du plugin commencent par
+  « AssetSign - », par exemple « AssetSign - Relance de signature », et ces types sont proposés dans
+  les filtres et à la création d'une notification ou d'un modèle. La mise à jour ne renomme que les
+  noms d'origine : un nom modifié par l'administrateur est gardé, comme l'activation, les
+  destinataires et les textes. L'avis dans un outil de messagerie (Teams, Slack, Mattermost) ne
+  change pas : les webhooks de GLPI 11 et 12 n'acceptent pas les types d'éléments d'un plugin.
+
+### Fixed
+
+- **Mise à jour bloquée par une notification ajoutée** (#591). Une deuxième notification créée par
+  l'administrateur sur un évènement du plugin faisait échouer la mise à jour suivante.
 
 ## [2.47.0] - 2026-12-30
 

@@ -50,11 +50,12 @@ use User;
  */
 class Departure extends Compat\Base\DepartureBase
 {
+   use Notification\NotifiedItemtype;
    use PdfRenderingHelpers;
 
    public const RIGHTNAME = Profile::RIGHT_ASSETSIGN;
 
-   public static function getTypeName($nb = 0): string {
+   public static function shortTypeName(int $nb = 0): string {
       return _n('Départ', 'Départs', $nb, 'assetsign');
    }
 
@@ -582,6 +583,6 @@ class Departure extends Compat\Base\DepartureBase
 
     /** Pas de bouton « Ajouter » : cf. Assetsign::withoutAddLink(). */
    public static function getMenuContent(): array {
-       return Assetsign::withoutAddLink(parent::getMenuContent());
+       return Assetsign::withoutAddLink(parent::getMenuContent(), self::shortTypeName(Session::getPluralNumber()));
    }
 }

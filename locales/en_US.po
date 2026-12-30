@@ -11855,6 +11855,13 @@ msgstr "To remove (they move to the ignored people)"
 msgid "À réintégrer (de retour dans le périmètre)"
 msgstr "To reinstate (back in scope)"
 
+msgid ""
+"Les e-mails se règlent dans Configuration > Notifications de GLPI : "
+"évènements, modèles et notifications y commencent par « AssetSign - »."
+msgstr ""
+"E-mails are set in Setup > Notifications in GLPI: events, templates and "
+"notifications there start with \"AssetSign - \"."
+
 #~ msgid "Configuration assetsign & signature"
 #~ msgstr "Handover & signature configuration"
 

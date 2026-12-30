@@ -34,6 +34,7 @@ use Session;
  */
 class Assetsign extends Compat\Base\AssetsignBase
 {
+   use Notification\NotifiedItemtype;
    public const RIGHTNAME = Profile::RIGHT_ASSETSIGN;
 
     /**
@@ -170,7 +171,7 @@ class Assetsign extends Compat\Base\AssetsignBase
    // present sur une autre fiche en attente.
    public const STATUSES_STILL_EDITABLE = [self::STATUS_DRAFT, self::STATUS_PENDING, self::STATUS_SENT, self::STATUS_VIEWED];
 
-   public static function getTypeName($nb = 0): string {
+   public static function shortTypeName(int $nb = 0): string {
        return _n('Attribution', 'Attributions', $nb, 'assetsign');
    }
 
@@ -201,7 +202,7 @@ class Assetsign extends Compat\Base\AssetsignBase
      * intitulés natifs, rangés dans Configuration > Intitulés.
      */
    public static function getMenuContent(): array {
-       return self::withoutAddLink(parent::getMenuContent());
+       return self::withoutAddLink(parent::getMenuContent(), self::shortTypeName(\Session::getPluralNumber()));
    }
 
     /**
@@ -221,7 +222,7 @@ class Assetsign extends Compat\Base\AssetsignBase
 
        $tab[] = [
            'id'   => 'common',
-           'name' => self::getTypeName(1),
+           'name' => self::shortTypeName(1),
        ];
 
        // Row link (issue: la liste "Gestion des fiches" n'offrait aucun moyen de revenir a
@@ -1570,7 +1571,7 @@ class Assetsign extends Compat\Base\AssetsignBase
        // Issue #517 : chartes informatiques qui concernent la personne, et sa signature de chacune.
        \Glpi\Application\View\TemplateRenderer::getInstance()->display('@assetsign/_my_charters.html.twig', [
            'charters'       => Charter::statusForUser($users_id),
-           'charters_title' => Charter::getTypeName(\Session::getPluralNumber()),
+           'charters_title' => Charter::shortTypeName(\Session::getPluralNumber()),
            'charters_intro' => __('Chartes informatiques qui concernent cette personne et révision qu\'elle a signée.', 'assetsign'),
            'charters_empty' => __('Aucune charte informatique ne concerne cette personne.', 'assetsign'),
            'download_url'   => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/mysignatures.php',
@@ -2275,13 +2276,17 @@ class Assetsign extends Compat\Base\AssetsignBase
      * menu (droit CREATE) menait a une page « element introuvable ». Retire de ces menus.
      *
      * @param array<string, mixed>|false $menu false quand l'utilisateur ne voit pas ce menu
+     * @param string|null $title nom de la page, si celui du type ne convient pas (issue #591)
      * @return array<string, mixed>
      */
-   public static function withoutAddLink(array|false $menu): array {
+   public static function withoutAddLink(array|false $menu, ?string $title = null): array {
       if (!is_array($menu)) {
           return [];
       }
        unset($menu['links']['add']);
+      if ($title !== null) {
+          $menu['title'] = $title;
+      }
        return $menu;
    }
 

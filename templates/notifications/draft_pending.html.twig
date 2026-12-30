@@ -12,9 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
-{# Contenu par défaut de la notification « Attribution : feuille restée en brouillon » (semé à l'installation, cf.
+{# Contenu par défaut de la notification « AssetSign - Feuille restée en brouillon » (semé à l'installation, cf.
    Notification\DefaultNotificationContent). Texte figé, balises ##…## de GLPI. #}
-{%- block name %}{% verbatim %}Attribution : feuille restée en brouillon{% endverbatim %}{% endblock -%}
+{%- block name %}{% verbatim %}Feuille restée en brouillon{% endverbatim %}{% endblock -%}
 {%- block fr_FR_subject %}{% verbatim %}Feuille pas encore envoyée (##assetsign.type##) : ##assetsign.item.name##{% endverbatim %}{% endblock -%}
 {%- block fr_FR_html %}{% verbatim %}<p>La feuille (##assetsign.type##) pour <strong>##assetsign.item.name##</strong> (##assetsign.user.name##) est toujours en brouillon : le bénéficiaire ne l'a pas reçue.</p><p><a href="##assetsign.url##">Ouvrir la feuille</a> pour la compléter et l'envoyer, ou indiquer qu'elle ne sera pas signée.</p>{% endverbatim %}{% endblock -%}
 {%- block en_GB_subject %}{% verbatim %}##assetsign.type## form not sent yet: ##assetsign.item.name##{% endverbatim %}{% endblock -%}

@@ -12001,3 +12001,10 @@ msgstr "A retirar (passam para as pessoas ignoradas)"
 
 msgid "À réintégrer (de retour dans le périmètre)"
 msgstr "A reintegrar (de volta ao escopo)"
+
+msgid ""
+"Les e-mails se règlent dans Configuration > Notifications de GLPI : "
+"évènements, modèles et notifications y commencent par « AssetSign - »."
+msgstr ""
+"Os e-mails são configurados em Configurar > Notificações do GLPI: eventos, "
+"modelos e notificações começam ali com \"AssetSign - \"."

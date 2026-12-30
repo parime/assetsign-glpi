@@ -24,12 +24,12 @@ namespace GlpiPlugin\Assetsign;
 // --force echouait avec "Attempted to load class DefaultNotificationContent from
 // namespace Notification").
 use GlpiPlugin\Assetsign\Notification\DefaultNotificationContent;
+use GlpiPlugin\Assetsign\Notification\PluginNotifications;
 use GlpiPlugin\Assetsign\Notification\TemplateLanguages;
 use Notification;
 use Notification_NotificationTemplate;
 use NotificationTarget;
 use NotificationTemplate;
-use NotificationTemplateTranslation;
 
 /**
  * Cible et contenu des notifications de remise. Resolue automatiquement par
@@ -75,7 +75,7 @@ class NotificationTargetAssetsign extends NotificationTarget
    public const TARGET_COSIGNER = 900004;
 
    public function getEvents(): array {
-       return [
+       return PluginNotifications::labels([
            'new'           => __('Nouvelle attribution de matériel', 'assetsign'),
            'reminder'      => __('Relance de signature', 'assetsign'),
            'signed'        => __('Document signé', 'assetsign'),
@@ -93,7 +93,7 @@ class NotificationTargetAssetsign extends NotificationTarget
            'draft_pending' => __('Feuille restée en brouillon', 'assetsign'),
            // Issue #193 : pret temporaire arrivant a echeance.
            'loan_due' => __('Prêt arrivant à échéance', 'assetsign'),
-       ];
+       ]);
    }
 
    public function addAdditionalTargets($event = '') {
@@ -207,7 +207,7 @@ class NotificationTargetAssetsign extends NotificationTarget
        $assetsign = $this->obj;
 
        $events = $this->getAllEvents();
-       $this->data['##assetsign.action##'] = $events[$event] ?? '';
+       $this->data['##assetsign.action##'] = PluginNotifications::shortLabel($events[$event] ?? '');
        $this->data['##assetsign.id##']     = (string) $assetsign->getID();
        $this->data['##assetsign.type##']   = Assetsign::getTypes()[(int) $assetsign->fields['type']] ?? '';
 
@@ -292,6 +292,9 @@ class NotificationTargetAssetsign extends NotificationTarget
      */
    private const NOTIFICATION_LANGUAGES = ['en_GB', 'es_ES', 'de_DE', 'it_IT', 'ru_RU'];
 
+   /** Issue #591 : débuts des noms livrés avant « AssetSign - ». */
+   private const FORMER_NAME_PREFIXES = ['Attribution', 'Assetsign', 'Remise'];
+
     /**
      * Seme les 5 notifications par defaut a l'installation (editables ensuite
      * dans Configuration > Notifications comme n'importe quelle notification
@@ -308,14 +311,19 @@ class NotificationTargetAssetsign extends NotificationTarget
        // type : cf. Notification\DefaultNotificationContent pour le contenu.
       foreach (array_keys((new self())->getEvents()) as $event) {
           $def = DefaultNotificationContent::forEvent($event);
-          $existing = new Notification();
-          $alreadyInstalled = $existing->getFromDBByCrit(['itemtype' => Assetsign::class, 'event' => $event]);
+          $name = PluginNotifications::label($def['name']);
+          // Issue #591 : noms livrés par les versions précédentes, « Attribution : relance de signature ».
+          PluginNotifications::renameShipped(Assetsign::class, $event, array_map(
+              static fn (string $prefix): string => $prefix . ' : ' . lcfirst($def['name']),
+              self::FORMER_NAME_PREFIXES
+          ), $name);
+          $existingId = PluginNotifications::idOf(Assetsign::class, $event);
 
-         if ($alreadyInstalled) {
+         if ($existingId > 0) {
             // Montee de version : ajoute uniquement les traductions manquantes
             // sur une installation existante (semee avant l'ajout de chaque
             // langue), sans toucher au reste ni recreer quoi que ce soit.
-            $templates_id = self::getTemplateIdForEvent($event);
+            $templates_id = PluginNotifications::templateIdOf($existingId);
             foreach (self::NOTIFICATION_LANGUAGES as $language) {
                 TemplateLanguages::addMissing($templates_id, $language, $def[$language]);
             }
@@ -323,14 +331,14 @@ class NotificationTargetAssetsign extends NotificationTarget
             TemplateLanguages::upgradeDefault($templates_id, array_diff_key($def, ['name' => true]));
 
             if (in_array($event, ['signed', 'expired', 'expiring_soon', 'draft_pending', 'loan_due'], true)) {
-                self::migrateTechnicianTarget((int) $existing->getID());
+                self::migrateTechnicianTarget($existingId);
             }
             continue;
          }
 
           $template = new NotificationTemplate();
           $templates_id = $template->add([
-              'name'     => $def['name'],
+              'name'     => $name,
               'itemtype' => Assetsign::class,
           ]);
 
@@ -338,7 +346,7 @@ class NotificationTargetAssetsign extends NotificationTarget
 
           $notification = new Notification();
           $notifications_id = $notification->add([
-              'name'         => $def['name'],
+              'name'         => $name,
               'entities_id'  => 0,
               'is_recursive' => 1,
               'itemtype'     => Assetsign::class,
@@ -414,59 +422,12 @@ class NotificationTargetAssetsign extends NotificationTarget
    }
 
     /**
-     * Retrouve le gabarit associe a l'evenement (via Notification_NotificationTemplate).
-     */
-   private static function getTemplateIdForEvent(string $event): int {
-       global $DB;
-
-       $notification = new Notification();
-      if (!$notification->getFromDBByCrit(['itemtype' => Assetsign::class, 'event' => $event])) {
-          return 0;
-      }
-
-      foreach ($DB->request([
-           'FROM'  => Notification_NotificationTemplate::getTable(),
-           'WHERE' => ['notifications_id' => $notification->getID()],
-       ]) as $row) {
-          return (int) $row['notificationtemplates_id'];
-      }
-
-       return 0;
-   }
-
-    /**
      * Retire les notifications, gabarits et cibles semes par install().
      * Sans cela, une desinstallation/reinstallation laisse les anciennes
      * lignes en place et le garde-fou d'idempotence d'install() empeche
      * toute correction ulterieure du seed (ex: changement de type de cible).
      */
    public static function uninstall(): void {
-       global $DB;
-
-       $notifIds = [];
-      foreach ($DB->request(['FROM' => Notification::getTable(), 'WHERE' => ['itemtype' => Assetsign::class]]) as $row) {
-          $notifIds[] = (int) $row['id'];
-      }
-
-      if ($notifIds === []) {
-          return;
-      }
-
-       $templateIds = [];
-      foreach ($DB->request([
-           'FROM'  => Notification_NotificationTemplate::getTable(),
-           'WHERE' => ['notifications_id' => $notifIds],
-       ]) as $row) {
-          $templateIds[] = (int) $row['notificationtemplates_id'];
-      }
-
-       $DB->delete(NotificationTarget::getTable(), ['notifications_id' => $notifIds]);
-       $DB->delete(Notification_NotificationTemplate::getTable(), ['notifications_id' => $notifIds]);
-       $DB->delete(Notification::getTable(), ['id' => $notifIds]);
-
-      if ($templateIds !== []) {
-          $DB->delete(NotificationTemplateTranslation::getTable(), ['notificationtemplates_id' => $templateIds]);
-          $DB->delete(NotificationTemplate::getTable(), ['id' => $templateIds]);
-      }
+       PluginNotifications::uninstall(Assetsign::class);
    }
 }

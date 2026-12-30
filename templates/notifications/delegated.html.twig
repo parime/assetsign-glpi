@@ -12,9 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
-{# Contenu par défaut de la notification « Attribution : signature déléguée » (semé à l'installation, cf.
+{# Contenu par défaut de la notification « AssetSign - Signature déléguée » (semé à l'installation, cf.
    Notification\DefaultNotificationContent). Texte figé, balises ##…## de GLPI. #}
-{%- block name %}{% verbatim %}Attribution : signature déléguée{% endverbatim %}{% endblock -%}
+{%- block name %}{% verbatim %}Signature déléguée{% endverbatim %}{% endblock -%}
 {%- block fr_FR_subject %}{% verbatim %}La signature d'un document de ##assetsign.type## vous a été déléguée{% endverbatim %}{% endblock -%}
 {%- block fr_FR_html %}{% verbatim %}<p>Bonjour ##assetsign.delegate.name##,</p><p>La signature du document de ##assetsign.type## pour le matériel <strong>##assetsign.item.name##</strong>, normalement confiée à ##assetsign.user.name##, vous a été déléguée.</p><p>Motif : ##assetsign.delegation.reason##</p><p><a href="##assetsign.sign_url##">Consulter et signer le document</a></p><p>Ce lien est valable jusqu'au ##assetsign.deadline##.</p>{% endverbatim %}{% endblock -%}
 {%- block en_GB_subject %}{% verbatim %}A ##assetsign.type## document signature has been delegated to you{% endverbatim %}{% endblock -%}

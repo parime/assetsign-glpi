@@ -69,7 +69,7 @@ $specificTerms = $id > 0 ? $item->isSpecificTerms() : !empty($_GET['specific_ter
 if ($specificTerms) {
     Html::header(__('Conditions particulières', 'assetsign'), $_SERVER['PHP_SELF'], 'config', \Plugin::class);
 } else {
-    Html::header(Charter::getTypeName(1), $_SERVER['PHP_SELF'], 'assets', Menu::class, Charter::class);
+    Html::header(Charter::shortTypeName(1), $_SERVER['PHP_SELF'], 'assets', Menu::class, Charter::class);
 }
 $item->showForm($id, [
     'entities_id'    => $entitiesId ?? Session::getActiveEntity(),

@@ -12017,6 +12017,13 @@ msgstr "Por retirar (pasan a las personas ignoradas)"
 msgid "À réintégrer (de retour dans le périmètre)"
 msgstr "Por reincorporar (de vuelta en el perímetro)"
 
+msgid ""
+"Les e-mails se règlent dans Configuration > Notifications de GLPI : "
+"évènements, modèles et notifications y commencent par « AssetSign - »."
+msgstr ""
+"Los correos se ajustan en Configuración > Notificaciones de GLPI: los "
+"eventos, las plantillas y las notificaciones empiezan ahí por «AssetSign - »."
+
 #~ msgid "Configuration assetsign & signature"
 #~ msgstr "Configuración de entrega y firma"
 

@@ -12069,6 +12069,13 @@ msgstr "Da rimuovere (passano tra le persone ignorate)"
 msgid "À réintégrer (de retour dans le périmètre)"
 msgstr "Da reintegrare (di nuovo nel perimetro)"
 
+msgid ""
+"Les e-mails se règlent dans Configuration > Notifications de GLPI : "
+"évènements, modèles et notifications y commencent par « AssetSign - »."
+msgstr ""
+"Le e-mail si impostano in Configurazione > Notifiche di GLPI: eventi, "
+"modelli e notifiche iniziano con «AssetSign - »."
+
 #~ msgid "Configuration assetsign & signature"
 #~ msgstr "Configurazione consegna e firma"
 

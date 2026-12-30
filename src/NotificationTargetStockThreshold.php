@@ -42,7 +42,7 @@ class NotificationTargetStockThreshold extends NotificationTarget
    private const LANGUAGES = ['en_GB', 'es_ES', 'de_DE', 'it_IT', 'ru_RU'];
 
    public function getEvents() {
-      return [self::EVENT_LOW => __('Stock bas de matériel', 'assetsign')];
+      return PluginNotifications::labels([self::EVENT_LOW => __('Stock bas de matériel', 'assetsign')]);
    }
 
    public function addAdditionalTargets($event = '') {
@@ -86,7 +86,7 @@ class NotificationTargetStockThreshold extends NotificationTarget
       global $CFG_GLPI;
 
       $rows = (array) ($options['stock_rows'] ?? []);
-      $this->data['##stock.action##'] = $this->getAllEvents()[$event] ?? '';
+      $this->data['##stock.action##'] = PluginNotifications::shortLabel($this->getAllEvents()[$event] ?? '');
       $this->data['##stock.entity##'] = (string) \Dropdown::getDropdownName(Entity::getTable(), (int) $this->obj->fields['entities_id']);
       $this->data['##stock.count##']  = (string) count($rows);
       $this->data['##stock.url##']    = $CFG_GLPI['url_base'] . StockOverview::PAGE;

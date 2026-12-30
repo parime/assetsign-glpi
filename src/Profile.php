@@ -213,7 +213,7 @@ class Profile extends \CommonGLPI
      */
    public static function getRightsMatrix(): array {
        return [
-           ['itemtype' => Assetsign::class, 'label' => Assetsign::getTypeName(\Session::getPluralNumber()), 'field' => self::RIGHT_ASSETSIGN],
+           ['itemtype' => Assetsign::class, 'label' => Assetsign::shortTypeName(\Session::getPluralNumber()), 'field' => self::RIGHT_ASSETSIGN],
            ['itemtype' => Maintenance::class, 'label' => Maintenance::getTypeName(\Session::getPluralNumber()), 'field' => self::RIGHT_MAINTENANCE],
            // Issue #536 : lire (onglet du ticket), créer (rédiger et envoyer), modifier (faire signer sur place).
            ['rights' => [READ => __('Read'), CREATE => __('Create'), UPDATE => __('Update')], 'label' => InterventionReport::getTypeName(\Session::getPluralNumber()), 'field' => self::RIGHT_INTERVENTION],

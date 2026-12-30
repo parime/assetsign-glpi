@@ -47,6 +47,7 @@ use Session;
  */
 class Charter extends Compat\Base\CharterBase
 {
+   use Notification\NotifiedItemtype;
    // Issue #590 : droit propre aux chartes, conditions particulières comprises.
    public const RIGHTNAME = Profile::RIGHT_CHARTER;
 
@@ -63,7 +64,7 @@ class Charter extends Compat\Base\CharterBase
 
    public const REVISION_MAX_LENGTH = 50;
 
-   public static function getTypeName($nb = 0): string {
+   public static function shortTypeName(int $nb = 0): string {
        // Pas de _n() : « Charte informatique » est déjà une chaîne simple du plugin, et une forme
        // plurielle sur la même chaîne changerait sa traduction partout.
        return $nb > 1 ? __('Chartes informatiques', 'assetsign') : __('Charte informatique', 'assetsign');

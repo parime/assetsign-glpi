@@ -13386,3 +13386,10 @@ msgstr "Убрать (перейдут в исключённые)"
 
 msgid "À réintégrer (de retour dans le périmètre)"
 msgstr "Вернуть (снова в охвате)"
+
+msgid ""
+"Les e-mails se règlent dans Configuration > Notifications de GLPI : "
+"évènements, modèles et notifications y commencent par « AssetSign - »."
+msgstr ""
+"Электронные письма настраиваются в GLPI в разделе Настройки > Уведомления: "
+"события, шаблоны и уведомления там начинаются с «AssetSign - »."

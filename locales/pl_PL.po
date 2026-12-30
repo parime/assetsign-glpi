@@ -12003,3 +12003,10 @@ msgstr "Do usunięcia (trafią do osób pominiętych)"
 
 msgid "À réintégrer (de retour dans le périmètre)"
 msgstr "Do przywrócenia (ponownie w zakresie)"
+
+msgid ""
+"Les e-mails se règlent dans Configuration > Notifications de GLPI : "
+"évènements, modèles et notifications y commencent par « AssetSign - »."
+msgstr ""
+"Wiadomości e-mail ustawia się w GLPI w Konfiguracja > Powiadomienia: "
+"zdarzenia, szablony i powiadomienia zaczynają się tam od „AssetSign - ”."
