@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.47.0] - 2026-12-30
+
 ### Changed
 
 - **Conditions générales figées à l'envoi** (#589). Le texte du gabarit (conditions générales, charte
