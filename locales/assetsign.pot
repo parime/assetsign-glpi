@@ -13017,3 +13017,221 @@ msgid ""
 "Une attestation en échec est conservée mais ne permet pas la sortie du "
 "matériel."
 msgstr ""
+
+msgid "Licences logicielles"
+msgstr ""
+
+msgid "Licences logicielles et consommables"
+msgstr ""
+
+msgid "Logiciel ou référence"
+msgstr ""
+
+msgid "Rendue"
+msgstr ""
+
+msgid "Non rendue"
+msgstr ""
+
+msgid "Rendue et libérée"
+msgstr ""
+
+msgid "Rendue, libérée à la signature"
+msgstr ""
+
+msgid "Rendue, à retirer dans GLPI"
+msgstr ""
+
+msgid "Incomplet"
+msgstr ""
+
+#, php-format
+msgid ""
+"Départ incomplet : %d licence est encore affectée à cette personne dans GLPI."
+msgid_plural ""
+"Départ incomplet : %d licences sont encore affectées à cette personne dans "
+"GLPI."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid ""
+"Ouvrez une fiche de restitution non signée de ce départ, ajoutez la licence "
+"et cochez « Rendue » : elle sera libérée à la signature. Si tout est déjà "
+"signé, retirez la licence depuis sa fiche dans GLPI."
+msgstr ""
+
+#, php-format
+msgid "%d licence encore affectée"
+msgid_plural "%d licences encore affectées"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Licences logicielles rendues"
+msgstr ""
+
+msgid ""
+"Cochez les licences que la personne rend, puis enregistrez : elles sont "
+"libérées dans GLPI à la signature, pas avant. Les consommables remis ne se "
+"restituent pas."
+msgstr ""
+
+msgid ""
+"À l'envoi de la fiche, GLPI affecte la licence à la personne et sort les "
+"consommables du stock. La clé de licence n'apparaît jamais sur le document."
+msgstr ""
+
+msgid "Dans GLPI"
+msgstr ""
+
+msgid "Affectée à la personne"
+msgstr ""
+
+msgid "Sorti du stock"
+msgstr ""
+
+msgid "Non affecté : droit manquant"
+msgstr ""
+
+msgid "Non affecté : stock insuffisant"
+msgstr ""
+
+msgid "À l'envoi de la fiche"
+msgstr ""
+
+msgid "Non affecté"
+msgstr ""
+
+msgid "Enregistrer les licences rendues"
+msgstr ""
+
+msgid "Réessayer l'affectation dans GLPI"
+msgstr ""
+
+msgid "Aucune licence sur cette restitution."
+msgstr ""
+
+msgid "Aucune licence ni aucun consommable ajouté pour le moment."
+msgstr ""
+
+#, php-format
+msgid ""
+"Votre profil n'a pas le droit de voir ces éléments dans GLPI, vous ne pouvez "
+"pas les ajouter : %s."
+msgstr ""
+
+msgid "Ajouter une licence affectée à cette personne"
+msgstr ""
+
+msgid "Ajouter une licence ou un consommable"
+msgstr ""
+
+#, php-format
+msgid "%d disponible"
+msgid_plural "%d disponibles"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Quantité (consommables)"
+msgstr ""
+
+msgid "Cette personne n'a pas d'autre licence dans GLPI."
+msgstr ""
+
+msgid ""
+"Aucune licence ni aucun consommable disponible pour l'entité de cette fiche."
+msgstr ""
+
+msgid ""
+"Signaler un départ incomplet tant qu'une licence reste affectée à la personne"
+msgstr ""
+
+msgid ""
+"Le dossier de départ et la liste des départs indiquent « Incomplet » tant "
+"que la personne a une licence logicielle dans GLPI. La signature du matériel "
+"n'est pas bloquée."
+msgstr ""
+
+msgid "Ajouter des licences logicielles aux fiches de remise et de restitution"
+msgstr ""
+
+msgid ""
+"À l'envoi de la remise, la licence est affectée à la personne dans GLPI si "
+"le technicien a le droit de modifier les licences et s'il en reste. À la "
+"restitution, le technicien confirme les licences rendues : elles sont "
+"libérées à la signature. La clé n'apparaît jamais sur les documents."
+msgstr ""
+
+msgid "Ajouter des consommables aux fiches de remise"
+msgstr ""
+
+msgid ""
+"À l'envoi de la remise, les unités sortent du stock de GLPI au nom de la "
+"personne, si le technicien a le droit de modifier les consommables. Un "
+"consommable remis ne se restitue pas."
+msgstr ""
+
+msgid "Élément retiré de la fiche."
+msgstr ""
+
+msgid "Licences et consommables affectés dans GLPI."
+msgstr ""
+
+#, php-format
+msgid ""
+"Votre profil n'a pas le droit de retirer ces licences dans GLPI, elles "
+"resteront affectées à la personne après la signature : %s"
+msgstr ""
+
+msgid "Licences rendues enregistrées : elles seront libérées à la signature."
+msgstr ""
+
+msgid "Licence logicielle"
+msgstr ""
+
+msgid "Consommable"
+msgstr ""
+
+msgid "Cette fiche est déjà signée : sa liste ne peut plus changer."
+msgstr ""
+
+msgid "Ce type d'élément ne peut pas être ajouté à cette fiche."
+msgstr ""
+
+msgid "Cette licence n'est pas affectée à cette personne dans GLPI."
+msgstr ""
+
+msgid ""
+"Cet élément n'est plus disponible pour l'entité de cette fiche (stock "
+"épuisé, licence expirée ou réservée à une autre entité)."
+msgstr ""
+
+#, php-format
+msgid "Stock insuffisant : %1$d demandé(s), %2$d disponible(s)."
+msgstr ""
+
+#, php-format
+msgid ""
+"« %s » figure sur la fiche, mais n'a pas été affecté dans GLPI : votre "
+"profil n'a pas le droit de modifier les licences ou les consommables."
+msgstr ""
+
+#, php-format
+msgid ""
+"« %s » figure sur la fiche, mais n'a pas été affecté dans GLPI : il n'y en a "
+"plus assez en stock."
+msgstr ""
+
+#, php-format
+msgid "« %s » figure sur la fiche, mais n'a pas encore été affecté dans GLPI."
+msgstr ""
+
+msgid ""
+"Une licence ou un consommable de cette fiche reste affecté à la personne "
+"dans GLPI : votre profil n'a pas le droit de le retirer."
+msgstr ""
+
+#, php-format
+msgid ""
+"Restitution n° %1$s signée : licence « %2$s » libérée (retour confirmé par "
+"%3$s)"
+msgstr ""

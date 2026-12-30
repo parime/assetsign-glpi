@@ -47,6 +47,7 @@ final class SheetSupplyTest extends AssetsignTestCase
        $this->settings();
        // Technicien connecte : ses droits sont relus dans ses profils a la signature.
        $_SESSION['glpiID'] = $this->technician(READ | UPDATE);
+       $_SESSION['glpiactive_entity'] = $this->entity;
    }
 
    protected function tearDown(): void {

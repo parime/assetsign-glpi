@@ -3674,8 +3674,8 @@ msgstr ""
 #: templates/config_form.html.twig
 msgid ""
 "Les champs renseignés des blocs cochés s'ajoutent au tableau du matériel sur "
-"la fiche. Dans le texte du gabarit, un champ s'insère avec {champ:"
-"nom_du_champ} (nom système du champ dans Fields)."
+"la fiche. Dans le texte du gabarit, un champ s'insère avec "
+"{champ:nom_du_champ} (nom système du champ dans Fields)."
 msgstr ""
 "Заполненные поля отмеченных блоков добавляются в таблицу оборудования в "
 "акте. В тексте шаблона вставьте поле как {champ:nom_du_champ} (системное имя "
@@ -7180,12 +7180,12 @@ msgstr ""
 #, php-format
 msgid ""
 "GLPI refuse les adresses internes pour ce plugin : ajoutez %s à la constante "
-"GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/local_define."
-"php)."
+"GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/"
+"local_define.php)."
 msgstr ""
 "GLPI запрещает этому плагину внутренние адреса: добавьте %s в константу "
-"GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/local_define."
-"php)."
+"GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/"
+"local_define.php)."
 
 #: src/Compat/Http.php:244
 msgid ""
@@ -13397,11 +13397,285 @@ msgstr ""
 msgid "Renseigner la date de mise en service à la première attribution signée"
 msgstr "Заполнять дату ввода в эксплуатацию при первой подписанной выдаче"
 
-msgid "Champ « Date de mise en service » de l'onglet Gestion du matériel. Une date déjà saisie n'est jamais remplacée."
-msgstr "Поле «Дата ввода в эксплуатацию» на вкладке «Управление» оборудования. Уже указанная дата никогда не заменяется."
+msgid ""
+"Champ « Date de mise en service » de l'onglet Gestion du matériel. Une date "
+"déjà saisie n'est jamais remplacée."
+msgstr ""
+"Поле «Дата ввода в эксплуатацию» на вкладке «Управление» оборудования. Уже "
+"указанная дата никогда не заменяется."
 
-msgid "Renseigner la date du dernier inventaire physique à l'attribution signée, à la restitution signée et au scan"
-msgstr "Заполнять дату последней физической инвентаризации при подписанной выдаче, подписанном возврате и сканировании"
+msgid ""
+"Renseigner la date du dernier inventaire physique à l'attribution signée, à "
+"la restitution signée et au scan"
+msgstr ""
+"Заполнять дату последней физической инвентаризации при подписанной выдаче, "
+"подписанном возврате и сканировании"
 
-msgid "La date ne fait qu'avancer ; rien n'est écrit pour un élément déclaré manquant au retour. Pour ces deux dates, le technicien de la fiche (ou la personne qui scanne) doit avoir le droit de modifier le matériel et ses informations financières : sinon, rien n'est écrit."
-msgstr "Дата только сдвигается вперёд; для элемента, отмеченного при возврате как отсутствующий, ничего не записывается. Для обеих дат техник листа (или сканирующий сотрудник) должен иметь право изменять оборудование и его финансовую информацию: иначе ничего не записывается."
+msgid ""
+"La date ne fait qu'avancer ; rien n'est écrit pour un élément déclaré "
+"manquant au retour. Pour ces deux dates, le technicien de la fiche (ou la "
+"personne qui scanne) doit avoir le droit de modifier le matériel et ses "
+"informations financières : sinon, rien n'est écrit."
+msgstr ""
+"Дата только сдвигается вперёд; для элемента, отмеченного при возврате как "
+"отсутствующий, ничего не записывается. Для обеих дат техник листа (или "
+"сканирующий сотрудник) должен иметь право изменять оборудование и его "
+"финансовую информацию: иначе ничего не записывается."
+
+msgid "Licences logicielles"
+msgstr "Лицензии на ПО"
+
+msgid "Licences logicielles et consommables"
+msgstr "Лицензии на ПО и расходные материалы"
+
+msgid "Logiciel ou référence"
+msgstr "ПО или артикул"
+
+msgid "Rendue"
+msgstr "Возвращена"
+
+msgid "Non rendue"
+msgstr "Не возвращена"
+
+msgid "Rendue et libérée"
+msgstr "Возвращена и освобождена"
+
+msgid "Rendue, libérée à la signature"
+msgstr "Возвращена, освободится после подписания"
+
+msgid "Rendue, à retirer dans GLPI"
+msgstr "Возвращена, нужно снять в GLPI"
+
+msgid "Incomplet"
+msgstr "Не завершено"
+
+#, php-format
+msgid ""
+"Départ incomplet : %d licence est encore affectée à cette personne dans GLPI."
+msgid_plural ""
+"Départ incomplet : %d licences sont encore affectées à cette personne dans "
+"GLPI."
+msgstr[0] ""
+"Увольнение не завершено: за этим человеком в GLPI ещё закреплена %d лицензия."
+msgstr[1] ""
+"Увольнение не завершено: за этим человеком в GLPI ещё закреплены %d лицензии."
+msgstr[2] ""
+"Увольнение не завершено: за этим человеком в GLPI ещё закреплено %d лицензий."
+
+msgid ""
+"Ouvrez une fiche de restitution non signée de ce départ, ajoutez la licence "
+"et cochez « Rendue » : elle sera libérée à la signature. Si tout est déjà "
+"signé, retirez la licence depuis sa fiche dans GLPI."
+msgstr ""
+"Откройте неподписанный акт возврата этого увольнения, добавьте лицензию и "
+"отметьте «Возвращена»: она освободится после подписания. Если всё уже "
+"подписано, снимите лицензию в её карточке в GLPI."
+
+#, php-format
+msgid "%d licence encore affectée"
+msgid_plural "%d licences encore affectées"
+msgstr[0] "%d лицензия ещё закреплена"
+msgstr[1] "%d лицензии ещё закреплены"
+msgstr[2] "%d лицензий ещё закреплено"
+
+msgid "Licences logicielles rendues"
+msgstr "Возвращённые лицензии на ПО"
+
+msgid ""
+"Cochez les licences que la personne rend, puis enregistrez : elles sont "
+"libérées dans GLPI à la signature, pas avant. Les consommables remis ne se "
+"restituent pas."
+msgstr ""
+"Отметьте лицензии, которые возвращает человек, и сохраните: в GLPI они "
+"освободятся только после подписания. Выданные расходные материалы не "
+"возвращаются."
+
+msgid ""
+"À l'envoi de la fiche, GLPI affecte la licence à la personne et sort les "
+"consommables du stock. La clé de licence n'apparaît jamais sur le document."
+msgstr ""
+"При отправке акта GLPI закрепляет лицензию за человеком и списывает "
+"расходные материалы со склада. Ключ лицензии никогда не появляется в "
+"документе."
+
+msgid "Dans GLPI"
+msgstr "В GLPI"
+
+msgid "Affectée à la personne"
+msgstr "Закреплена за человеком"
+
+msgid "Sorti du stock"
+msgstr "Списано со склада"
+
+msgid "Non affecté : droit manquant"
+msgstr "Не закреплено: нет права"
+
+msgid "Non affecté : stock insuffisant"
+msgstr "Не закреплено: недостаточно на складе"
+
+msgid "À l'envoi de la fiche"
+msgstr "При отправке акта"
+
+msgid "Non affecté"
+msgstr "Не закреплено"
+
+msgid "Enregistrer les licences rendues"
+msgstr "Сохранить возвращённые лицензии"
+
+msgid "Réessayer l'affectation dans GLPI"
+msgstr "Повторить закрепление в GLPI"
+
+msgid "Aucune licence sur cette restitution."
+msgstr "В этом возврате нет лицензий."
+
+msgid "Aucune licence ni aucun consommable ajouté pour le moment."
+msgstr "Лицензии и расходные материалы пока не добавлены."
+
+#, php-format
+msgid ""
+"Votre profil n'a pas le droit de voir ces éléments dans GLPI, vous ne pouvez "
+"pas les ajouter : %s."
+msgstr ""
+"Ваш профиль не имеет права просматривать эти объекты в GLPI, добавить их "
+"нельзя: %s."
+
+msgid "Ajouter une licence affectée à cette personne"
+msgstr "Добавить лицензию, закреплённую за этим человеком"
+
+msgid "Ajouter une licence ou un consommable"
+msgstr "Добавить лицензию или расходный материал"
+
+#, php-format
+msgid "%d disponible"
+msgid_plural "%d disponibles"
+msgstr[0] "доступно: %d"
+msgstr[1] "доступно: %d"
+msgstr[2] "доступно: %d"
+
+msgid "Quantité (consommables)"
+msgstr "Количество (расходные материалы)"
+
+msgid "Cette personne n'a pas d'autre licence dans GLPI."
+msgstr "У этого человека нет других лицензий в GLPI."
+
+msgid ""
+"Aucune licence ni aucun consommable disponible pour l'entité de cette fiche."
+msgstr ""
+"Для организации этого акта нет доступных лицензий и расходных материалов."
+
+msgid ""
+"Signaler un départ incomplet tant qu'une licence reste affectée à la personne"
+msgstr ""
+"Отмечать увольнение как незавершённое, пока за человеком закреплена лицензия"
+
+msgid ""
+"Le dossier de départ et la liste des départs indiquent « Incomplet » tant "
+"que la personne a une licence logicielle dans GLPI. La signature du matériel "
+"n'est pas bloquée."
+msgstr ""
+"В деле об увольнении и в списке увольнений указано «Не завершено», пока у "
+"человека есть лицензия на ПО в GLPI. Подписание возврата оборудования не "
+"блокируется."
+
+msgid "Ajouter des licences logicielles aux fiches de remise et de restitution"
+msgstr "Добавлять лицензии на ПО в акты выдачи и возврата"
+
+msgid ""
+"À l'envoi de la remise, la licence est affectée à la personne dans GLPI si "
+"le technicien a le droit de modifier les licences et s'il en reste. À la "
+"restitution, le technicien confirme les licences rendues : elles sont "
+"libérées à la signature. La clé n'apparaît jamais sur les documents."
+msgstr ""
+"При отправке выдачи лицензия закрепляется за человеком в GLPI, если техник "
+"имеет право изменять лицензии и они ещё есть. При возврате техник "
+"подтверждает возвращённые лицензии: они освобождаются после подписания. Ключ "
+"никогда не появляется в документах."
+
+msgid "Ajouter des consommables aux fiches de remise"
+msgstr "Добавлять расходные материалы в акты выдачи"
+
+msgid ""
+"À l'envoi de la remise, les unités sortent du stock de GLPI au nom de la "
+"personne, si le technicien a le droit de modifier les consommables. Un "
+"consommable remis ne se restitue pas."
+msgstr ""
+"При отправке выдачи единицы списываются со склада GLPI на имя человека, если "
+"техник имеет право изменять расходные материалы. Выданный расходный материал "
+"не возвращается."
+
+msgid "Élément retiré de la fiche."
+msgstr "Объект удалён из акта."
+
+msgid "Licences et consommables affectés dans GLPI."
+msgstr "Лицензии и расходные материалы закреплены в GLPI."
+
+#, php-format
+msgid ""
+"Votre profil n'a pas le droit de retirer ces licences dans GLPI, elles "
+"resteront affectées à la personne après la signature : %s"
+msgstr ""
+"Ваш профиль не имеет права снимать эти лицензии в GLPI, после подписания они "
+"останутся закреплены за человеком: %s"
+
+msgid "Licences rendues enregistrées : elles seront libérées à la signature."
+msgstr "Возвращённые лицензии сохранены: они освободятся после подписания."
+
+msgid "Licence logicielle"
+msgstr "Лицензия на ПО"
+
+msgid "Consommable"
+msgstr "Расходный материал"
+
+msgid "Cette fiche est déjà signée : sa liste ne peut plus changer."
+msgstr "Этот акт уже подписан: его список больше нельзя изменить."
+
+msgid "Ce type d'élément ne peut pas être ajouté à cette fiche."
+msgstr "Объект этого типа нельзя добавить в этот акт."
+
+msgid "Cette licence n'est pas affectée à cette personne dans GLPI."
+msgstr "Эта лицензия не закреплена за этим человеком в GLPI."
+
+msgid ""
+"Cet élément n'est plus disponible pour l'entité de cette fiche (stock "
+"épuisé, licence expirée ou réservée à une autre entité)."
+msgstr ""
+"Этот объект больше недоступен для организации этого акта (нет на складе, "
+"лицензия истекла или предназначена для другой организации)."
+
+#, php-format
+msgid "Stock insuffisant : %1$d demandé(s), %2$d disponible(s)."
+msgstr "Недостаточно на складе: запрошено %1$d, доступно %2$d."
+
+#, php-format
+msgid ""
+"« %s » figure sur la fiche, mais n'a pas été affecté dans GLPI : votre "
+"profil n'a pas le droit de modifier les licences ou les consommables."
+msgstr ""
+"«%s» есть в акте, но не закреплено в GLPI: ваш профиль не имеет права "
+"изменять лицензии или расходные материалы."
+
+#, php-format
+msgid ""
+"« %s » figure sur la fiche, mais n'a pas été affecté dans GLPI : il n'y en a "
+"plus assez en stock."
+msgstr ""
+"«%s» есть в акте, но не закреплено в GLPI: на складе больше недостаточно."
+
+#, php-format
+msgid "« %s » figure sur la fiche, mais n'a pas encore été affecté dans GLPI."
+msgstr "«%s» есть в акте, но ещё не закреплено в GLPI."
+
+msgid ""
+"Une licence ou un consommable de cette fiche reste affecté à la personne "
+"dans GLPI : votre profil n'a pas le droit de le retirer."
+msgstr ""
+"Лицензия или расходный материал из этого акта остаётся закреплён за "
+"человеком в GLPI: ваш профиль не имеет права его снять."
+
+#, php-format
+msgid ""
+"Restitution n° %1$s signée : licence « %2$s » libérée (retour confirmé par "
+"%3$s)"
+msgstr ""
+"Возврат № %1$s подписан: лицензия «%2$s» освобождена (возврат подтвердил(а) "
+"%3$s)"

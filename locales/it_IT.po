@@ -4990,8 +4990,8 @@ msgstr ""
 
 msgid ""
 "Les champs renseignés des blocs cochés s'ajoutent au tableau du matériel sur "
-"la fiche. Dans le texte du gabarit, un champ s'insère avec {champ:"
-"nom_du_champ} (nom système du champ dans Fields)."
+"la fiche. Dans le texte du gabarit, un champ s'insère avec "
+"{champ:nom_du_champ} (nom système du champ dans Fields)."
 msgstr ""
 "I campi compilati dei blocchi selezionati si aggiungono alla tabella "
 "dell'attrezzatura sulla scheda. Nel testo del modello, un campo si inserisce "
@@ -6860,8 +6860,8 @@ msgstr ""
 #, php-format
 msgid ""
 "GLPI refuse les adresses internes pour ce plugin : ajoutez %s à la constante "
-"GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/local_define."
-"php)."
+"GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/"
+"local_define.php)."
 msgstr ""
 "GLPI rifiuta gli indirizzi interni per questo plugin: aggiungere %s alla "
 "costante GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/"
@@ -12076,6 +12076,291 @@ msgstr ""
 "Le e-mail si impostano in Configurazione > Notifiche di GLPI: eventi, "
 "modelli e notifiche iniziano con «AssetSign - »."
 
+msgid "Renseigner la date de mise en service à la première attribution signée"
+msgstr "Compilare la data di messa in servizio alla prima assegnazione firmata"
+
+msgid ""
+"Champ « Date de mise en service » de l'onglet Gestion du matériel. Une date "
+"déjà saisie n'est jamais remplacée."
+msgstr ""
+"Campo «Data di collaudo» della scheda Gestione del materiale. Una data già "
+"inserita non viene mai sostituita."
+
+msgid ""
+"Renseigner la date du dernier inventaire physique à l'attribution signée, à "
+"la restitution signée et au scan"
+msgstr ""
+"Compilare la data dell'ultimo inventario fisico all'assegnazione firmata, "
+"alla restituzione firmata e alla scansione"
+
+msgid ""
+"La date ne fait qu'avancer ; rien n'est écrit pour un élément déclaré "
+"manquant au retour. Pour ces deux dates, le technicien de la fiche (ou la "
+"personne qui scanne) doit avoir le droit de modifier le matériel et ses "
+"informations financières : sinon, rien n'est écrit."
+msgstr ""
+"La data può solo avanzare; non viene scritto nulla per un elemento "
+"dichiarato mancante alla restituzione. Per entrambe le date, il tecnico "
+"della scheda (o la persona che scansiona) deve avere il diritto di "
+"modificare il materiale e le sue informazioni finanziarie: altrimenti non "
+"viene scritto nulla."
+
+msgid "Licences logicielles"
+msgstr "Licenze software"
+
+msgid "Licences logicielles et consommables"
+msgstr "Licenze software e materiali di consumo"
+
+msgid "Logiciel ou référence"
+msgstr "Software o riferimento"
+
+msgid "Rendue"
+msgstr "Restituita"
+
+msgid "Non rendue"
+msgstr "Non restituita"
+
+msgid "Rendue et libérée"
+msgstr "Restituita e liberata"
+
+msgid "Rendue, libérée à la signature"
+msgstr "Restituita, liberata alla firma"
+
+msgid "Rendue, à retirer dans GLPI"
+msgstr "Restituita, da rimuovere in GLPI"
+
+msgid "Incomplet"
+msgstr "Incompleto"
+
+#, php-format
+msgid ""
+"Départ incomplet : %d licence est encore affectée à cette personne dans GLPI."
+msgid_plural ""
+"Départ incomplet : %d licences sont encore affectées à cette personne dans "
+"GLPI."
+msgstr[0] ""
+"Uscita incompleta: %d licenza è ancora assegnata a questa persona in GLPI."
+msgstr[1] ""
+"Uscita incompleta: %d licenze sono ancora assegnate a questa persona in GLPI."
+
+msgid ""
+"Ouvrez une fiche de restitution non signée de ce départ, ajoutez la licence "
+"et cochez « Rendue » : elle sera libérée à la signature. Si tout est déjà "
+"signé, retirez la licence depuis sa fiche dans GLPI."
+msgstr ""
+"Aprite una scheda di restituzione non firmata di questa uscita, aggiungete "
+"la licenza e selezionate «Restituita»: sarà liberata alla firma. Se tutto è "
+"già firmato, rimuovete la licenza dalla sua scheda in GLPI."
+
+#, php-format
+msgid "%d licence encore affectée"
+msgid_plural "%d licences encore affectées"
+msgstr[0] "%d licenza ancora assegnata"
+msgstr[1] "%d licenze ancora assegnate"
+
+msgid "Licences logicielles rendues"
+msgstr "Licenze software restituite"
+
+msgid ""
+"Cochez les licences que la personne rend, puis enregistrez : elles sont "
+"libérées dans GLPI à la signature, pas avant. Les consommables remis ne se "
+"restituent pas."
+msgstr ""
+"Selezionate le licenze che la persona restituisce, poi salvate: sono "
+"liberate in GLPI alla firma, non prima. I materiali di consumo consegnati "
+"non si restituiscono."
+
+msgid ""
+"À l'envoi de la fiche, GLPI affecte la licence à la personne et sort les "
+"consommables du stock. La clé de licence n'apparaît jamais sur le document."
+msgstr ""
+"All'invio della scheda, GLPI assegna la licenza alla persona e preleva i "
+"materiali di consumo dalle scorte. La chiave di licenza non appare mai sul "
+"documento."
+
+msgid "Dans GLPI"
+msgstr "In GLPI"
+
+msgid "Affectée à la personne"
+msgstr "Assegnata alla persona"
+
+msgid "Sorti du stock"
+msgstr "Prelevato dalle scorte"
+
+msgid "Non affecté : droit manquant"
+msgstr "Non assegnato: diritto mancante"
+
+msgid "Non affecté : stock insuffisant"
+msgstr "Non assegnato: scorte insufficienti"
+
+msgid "À l'envoi de la fiche"
+msgstr "All'invio della scheda"
+
+msgid "Non affecté"
+msgstr "Non assegnato"
+
+msgid "Enregistrer les licences rendues"
+msgstr "Salva le licenze restituite"
+
+msgid "Réessayer l'affectation dans GLPI"
+msgstr "Riprova l'assegnazione in GLPI"
+
+msgid "Aucune licence sur cette restitution."
+msgstr "Nessuna licenza su questa restituzione."
+
+msgid "Aucune licence ni aucun consommable ajouté pour le moment."
+msgstr "Nessuna licenza né materiale di consumo aggiunto per ora."
+
+#, php-format
+msgid ""
+"Votre profil n'a pas le droit de voir ces éléments dans GLPI, vous ne pouvez "
+"pas les ajouter : %s."
+msgstr ""
+"Il vostro profilo non ha il diritto di vedere questi elementi in GLPI, non "
+"potete aggiungerli: %s."
+
+msgid "Ajouter une licence affectée à cette personne"
+msgstr "Aggiungi una licenza assegnata a questa persona"
+
+msgid "Ajouter une licence ou un consommable"
+msgstr "Aggiungi una licenza o un materiale di consumo"
+
+#, php-format
+msgid "%d disponible"
+msgid_plural "%d disponibles"
+msgstr[0] "%d disponibile"
+msgstr[1] "%d disponibili"
+
+msgid "Quantité (consommables)"
+msgstr "Quantità (materiali di consumo)"
+
+msgid "Cette personne n'a pas d'autre licence dans GLPI."
+msgstr "Questa persona non ha altre licenze in GLPI."
+
+msgid ""
+"Aucune licence ni aucun consommable disponible pour l'entité de cette fiche."
+msgstr ""
+"Nessuna licenza né materiale di consumo disponibile per l'entità di questa "
+"scheda."
+
+msgid ""
+"Signaler un départ incomplet tant qu'une licence reste affectée à la personne"
+msgstr ""
+"Segnala un'uscita incompleta finché una licenza resta assegnata alla persona"
+
+msgid ""
+"Le dossier de départ et la liste des départs indiquent « Incomplet » tant "
+"que la personne a une licence logicielle dans GLPI. La signature du matériel "
+"n'est pas bloquée."
+msgstr ""
+"Il fascicolo di uscita e l'elenco delle uscite indicano «Incompleto» finché "
+"la persona ha una licenza software in GLPI. La firma del materiale non è "
+"bloccata."
+
+msgid "Ajouter des licences logicielles aux fiches de remise et de restitution"
+msgstr "Aggiungere licenze software alle schede di consegna e di restituzione"
+
+msgid ""
+"À l'envoi de la remise, la licence est affectée à la personne dans GLPI si "
+"le technicien a le droit de modifier les licences et s'il en reste. À la "
+"restitution, le technicien confirme les licences rendues : elles sont "
+"libérées à la signature. La clé n'apparaît jamais sur les documents."
+msgstr ""
+"All'invio della consegna, la licenza è assegnata alla persona in GLPI se il "
+"tecnico ha il diritto di modificare le licenze e se ne restano. Alla "
+"restituzione, il tecnico conferma le licenze restituite: sono liberate alla "
+"firma. La chiave non appare mai sui documenti."
+
+msgid "Ajouter des consommables aux fiches de remise"
+msgstr "Aggiungere materiali di consumo alle schede di consegna"
+
+msgid ""
+"À l'envoi de la remise, les unités sortent du stock de GLPI au nom de la "
+"personne, si le technicien a le droit de modifier les consommables. Un "
+"consommable remis ne se restitue pas."
+msgstr ""
+"All'invio della consegna, le unità escono dalle scorte di GLPI a nome della "
+"persona, se il tecnico ha il diritto di modificare i materiali di consumo. "
+"Un materiale di consumo consegnato non si restituisce."
+
+msgid "Élément retiré de la fiche."
+msgstr "Elemento rimosso dalla scheda."
+
+msgid "Licences et consommables affectés dans GLPI."
+msgstr "Licenze e materiali di consumo assegnati in GLPI."
+
+#, php-format
+msgid ""
+"Votre profil n'a pas le droit de retirer ces licences dans GLPI, elles "
+"resteront affectées à la personne après la signature : %s"
+msgstr ""
+"Il vostro profilo non ha il diritto di rimuovere queste licenze in GLPI, "
+"resteranno assegnate alla persona dopo la firma: %s"
+
+msgid "Licences rendues enregistrées : elles seront libérées à la signature."
+msgstr "Licenze restituite salvate: saranno liberate alla firma."
+
+msgid "Licence logicielle"
+msgstr "Licenza software"
+
+msgid "Consommable"
+msgstr "Materiale di consumo"
+
+msgid "Cette fiche est déjà signée : sa liste ne peut plus changer."
+msgstr "Questa scheda è già firmata: il suo elenco non può più cambiare."
+
+msgid "Ce type d'élément ne peut pas être ajouté à cette fiche."
+msgstr "Questo tipo di elemento non può essere aggiunto a questa scheda."
+
+msgid "Cette licence n'est pas affectée à cette personne dans GLPI."
+msgstr "Questa licenza non è assegnata a questa persona in GLPI."
+
+msgid ""
+"Cet élément n'est plus disponible pour l'entité de cette fiche (stock "
+"épuisé, licence expirée ou réservée à une autre entité)."
+msgstr ""
+"Questo elemento non è più disponibile per l'entità di questa scheda (scorte "
+"esaurite, licenza scaduta o riservata a un'altra entità)."
+
+#, php-format
+msgid "Stock insuffisant : %1$d demandé(s), %2$d disponible(s)."
+msgstr "Scorte insufficienti: %1$d richiesti, %2$d disponibili."
+
+#, php-format
+msgid ""
+"« %s » figure sur la fiche, mais n'a pas été affecté dans GLPI : votre "
+"profil n'a pas le droit de modifier les licences ou les consommables."
+msgstr ""
+"«%s» figura sulla scheda, ma non è stato assegnato in GLPI: il vostro "
+"profilo non ha il diritto di modificare le licenze o i materiali di consumo."
+
+#, php-format
+msgid ""
+"« %s » figure sur la fiche, mais n'a pas été affecté dans GLPI : il n'y en a "
+"plus assez en stock."
+msgstr ""
+"«%s» figura sulla scheda, ma non è stato assegnato in GLPI: non ce n'è più "
+"abbastanza nelle scorte."
+
+#, php-format
+msgid "« %s » figure sur la fiche, mais n'a pas encore été affecté dans GLPI."
+msgstr "«%s» figura sulla scheda, ma non è ancora stato assegnato in GLPI."
+
+msgid ""
+"Une licence ou un consommable de cette fiche reste affecté à la personne "
+"dans GLPI : votre profil n'a pas le droit de le retirer."
+msgstr ""
+"Una licenza o un materiale di consumo di questa scheda resta assegnato alla "
+"persona in GLPI: il vostro profilo non ha il diritto di rimuoverlo."
+
+#, php-format
+msgid ""
+"Restitution n° %1$s signée : licence « %2$s » libérée (retour confirmé par "
+"%3$s)"
+msgstr ""
+"Restituzione n. %1$s firmata: licenza «%2$s» liberata (restituzione "
+"confermata da %3$s)"
+
 #~ msgid "Configuration assetsign & signature"
 #~ msgstr "Configurazione consegna e firma"
 
@@ -12105,15 +12390,3 @@ msgstr ""
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Punti di controllo di manutenzione"
-
-msgid "Renseigner la date de mise en service à la première attribution signée"
-msgstr "Compilare la data di messa in servizio alla prima assegnazione firmata"
-
-msgid "Champ « Date de mise en service » de l'onglet Gestion du matériel. Une date déjà saisie n'est jamais remplacée."
-msgstr "Campo «Data di collaudo» della scheda Gestione del materiale. Una data già inserita non viene mai sostituita."
-
-msgid "Renseigner la date du dernier inventaire physique à l'attribution signée, à la restitution signée et au scan"
-msgstr "Compilare la data dell'ultimo inventario fisico all'assegnazione firmata, alla restituzione firmata e alla scansione"
-
-msgid "La date ne fait qu'avancer ; rien n'est écrit pour un élément déclaré manquant au retour. Pour ces deux dates, le technicien de la fiche (ou la personne qui scanne) doit avoir le droit de modifier le matériel et ses informations financières : sinon, rien n'est écrit."
-msgstr "La data può solo avanzare; non viene scritto nulla per un elemento dichiarato mancante alla restituzione. Per entrambe le date, il tecnico della scheda (o la persona che scansiona) deve avere il diritto di modificare il materiale e le sue informazioni finanziarie: altrimenti non viene scritto nulla."
