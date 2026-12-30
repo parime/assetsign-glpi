@@ -11695,9 +11695,6 @@ msgstr ""
 msgid "Fermer"
 msgstr "Close"
 
-msgid "Historique de la liste"
-msgstr "List history"
-
 msgid "Ignorer"
 msgstr "Ignore"
 
@@ -15180,3 +15177,181 @@ msgstr "Budget no. %d, not visible with your rights"
 #, php-format
 msgid "Service n° %d, non visible avec vos droits"
 msgstr "Department no. %d, not visible with your rights"
+
+#, php-format
+msgid "Valeur d'achat : %s"
+msgstr "Purchase value: %s"
+
+msgid "Valeur d'achat affichée à la personne au moment de signer, pour information."
+msgstr "Purchase value shown to the person when signing, for information."
+
+msgid "Synchroniser le matériel"
+msgstr "Synchronise the equipment"
+
+msgid "L'inventaire a changé depuis le lancement ? Met à jour la liste des personnes en attente. Une réponse déjà donnée ne change jamais. Vous voyez les changements avant de les appliquer."
+msgstr "Has the inventory changed since the launch? Updates the list of the people who have not answered. An answer already given never changes. You see the changes before applying them."
+
+msgid "Synchroniser le matériel des personnes en attente"
+msgstr "Synchronise the equipment of pending people"
+
+msgid "Montrer à chaque personne la valeur d'achat de son matériel"
+msgstr "Show each person the purchase value of their equipment"
+
+msgid "La valeur vient de l'onglet Gestion du matériel. Elle s'affiche dans « Mon matériel » et à la signature d'une campagne d'attestation de détention, puis figure dans le PDF signé. Un matériel sans valeur n'affiche rien. La devise est celle de l'entité du matériel (« Symbole monétaire », plus haut sur cette page). Réglage de l'entité de la personne ou de la campagne."
+msgstr "The value comes from the Management tab of the item. It is shown in \"My equipment\" and when signing a holding attestation campaign, then appears in the signed PDF. An item without a value shows nothing. The currency is that of the item's entity (\"Currency symbol\", higher on this page). Setting of the entity of the person or of the campaign."
+
+msgid "Renommer"
+msgstr "Rename"
+
+msgid "Enregistrer le nom"
+msgstr "Save the name"
+
+msgid "Les personnes voient le nouveau nom dans leurs demandes en attente. Les PDF déjà signés gardent l'ancien."
+msgstr "People see the new name in their pending requests. PDFs already signed keep the old one."
+
+msgid "Historique de la campagne"
+msgstr "Campaign history"
+
+msgid "Aperçu de la synchronisation du matériel"
+msgstr "Preview of the equipment synchronisation"
+
+msgid "Le matériel des personnes en attente est à jour : rien à changer."
+msgstr "The equipment of pending people is up to date: nothing to change."
+
+#, php-format
+msgid "%1$d personne(s) concernée(s) sur %2$d en attente."
+msgstr "%1$d person(s) concerned out of %2$d pending."
+
+#, php-format
+msgid "%d matériel(s) ajouté(s)"
+msgstr "%d item(s) added"
+
+#, php-format
+msgid "%d matériel(s) retiré(s)"
+msgstr "%d item(s) removed"
+
+#, php-format
+msgid "%d matériel(s) corrigé(s)"
+msgstr "%d item(s) corrected"
+
+msgid "Rien n'est encore modifié. Les personnes qui ont déjà répondu gardent leur réponse et leur liste. Le lien déjà reçu par e-mail reste valable : il ouvre la liste à jour."
+msgstr "Nothing has been changed yet. People who have already answered keep their answer and their list. The link already received by email remains valid: it opens the up-to-date list."
+
+#, php-format
+msgid "%d personne(s) n'ont plus aucun matériel : elles n'ont plus rien à attester et passent dans les personnes ignorées. Vous pourrez les réintégrer."
+msgstr "%d person(s) no longer hold any equipment: they have nothing left to attest and move to the ignored people. You can reinstate them."
+
+msgid "Ce qui change"
+msgstr "What changes"
+
+msgid "Plus de matériel"
+msgstr "No more equipment"
+
+#, php-format
+msgid "Ajouté : %s"
+msgstr "Added: %s"
+
+#, php-format
+msgid "Retiré : %s"
+msgstr "Removed: %s"
+
+#, php-format
+msgid "Nom ou numéro corrigé : %s"
+msgstr "Name or number corrected: %s"
+
+#, php-format
+msgid "%d changement(s) sur du matériel dont vous ne voyez pas le détail"
+msgstr "%d change(s) on equipment whose details you cannot see"
+
+#, php-format
+msgid "Et %d autre(s) personne(s), non détaillée(s) ici."
+msgstr "And %d other person(s), not detailed here."
+
+msgid "Relancer ces personnes par e-mail, avec leur liste à jour"
+msgstr "Remind these people by email, with their up-to-date list"
+
+msgid "Compte comme une relance. Sans cette case, aucun e-mail ne part."
+msgstr "Counts as a reminder. Without this box, no email is sent."
+
+msgid "Mettre à jour le matériel"
+msgstr "Update the equipment"
+
+msgid "La valeur d'achat est donnée pour information : c'est le prix payé par l'organisation. Elle figure aussi dans le PDF signé."
+msgstr "The purchase value is given for information: it is the price paid by the organisation. It also appears in the signed PDF."
+
+#, php-format
+msgid "Liste mise à jour le %s : elle remplace celle de l'e-mail d'invitation."
+msgstr "List updated on %s: it replaces the one in the invitation email."
+
+msgid "Invitations"
+msgstr "Invitations"
+
+#, php-format
+msgid "%d envoi(s) en échec après plusieurs essais. La cause est dans les journaux de GLPI."
+msgstr "%d message(s) failed after several attempts. The cause is in the GLPI logs."
+
+msgid "Les envois continuent automatiquement : vous pouvez quitter cette page. Personne ne reçoit deux fois la même demande."
+msgstr "Sending continues automatically: you can leave this page. Nobody receives the same request twice."
+
+msgid "Gardez cette page ouverte jusqu'à la fin : l'action automatique « assetsignCampaignQueue » de GLPI n'a pas tourné depuis une heure. Les envois reprendront à la prochaine ouverture de cette page."
+msgstr "Keep this page open until the end: the GLPI automatic action \"assetsignCampaignQueue\" has not run for an hour. Sending will resume the next time this page is opened."
+
+msgid "Les envois sont en cours."
+msgstr "Sending is in progress."
+
+msgid "Réessayer les envois en échec"
+msgstr "Retry the failed messages"
+
+msgid "Campagne renommée."
+msgstr "Campaign renamed."
+
+msgid "La liste a été mise à jour depuis l'ouverture de la page : relisez-la, puis répondez de nouveau."
+msgstr "The list has been updated since the page was opened: read it again, then answer again."
+
+#, php-format
+msgid "Campagne lancée : %1$d personne(s) déjà invitée(s) sur %2$d. Les autres invitations partent automatiquement."
+msgstr "Campaign launched: %1$d person(s) already invited out of %2$d. The other invitations are sent automatically."
+
+msgid "L'invitation n'a pas pu être enregistrée."
+msgstr "The invitation could not be saved."
+
+msgid "Une relance est déjà en cours : elle continue automatiquement."
+msgstr "A reminder is already in progress: it continues automatically."
+
+#, php-format
+msgid "%1$d relance(s) envoyée(s) sur %2$d. Les autres partent automatiquement."
+msgstr "%1$d reminder(s) sent out of %2$d. The others are sent automatically."
+
+msgid "Indiquez un nom pour la campagne."
+msgstr "Enter a name for the campaign."
+
+#, php-format
+msgid "Le nom est limité à %d caractères."
+msgstr "The name is limited to %d characters."
+
+msgid "La campagne n'a pas pu être renommée."
+msgstr "The campaign could not be renamed."
+
+#, php-format
+msgid "Campagne renommée : « %1$s » devient « %2$s »"
+msgstr "Campaign renamed: \"%1$s\" becomes \"%2$s\""
+
+msgid "Campagnes d'attestation et de charte : envoi par lots des invitations et des relances groupées"
+msgstr "Attestation and charter campaigns: invitations and group reminders sent in batches"
+
+msgid "Le matériel ne se synchronise que sur une campagne ouverte d'attestation de détention."
+msgstr "Equipment can only be synchronised on an open holding attestation campaign."
+
+msgid "Plus aucun matériel à attester"
+msgstr "No equipment left to attest"
+
+#, php-format
+msgid "Matériel synchronisé : %1$s (%2$d ajouté(s), %3$d retiré(s), %4$d corrigé(s))"
+msgstr "Equipment synchronised: %1$s (%2$d added, %3$d removed, %4$d corrected)"
+
+#, php-format
+msgid "Matériel synchronisé : %1$d liste(s) mise(s) à jour, %2$d personne(s) sans matériel passée(s) dans les personnes ignorées."
+msgstr "Equipment synchronised: %1$d list(s) updated, %2$d person(s) without equipment moved to the ignored people."
+
+msgid "Les invitations du lancement sont encore en cours d'envoi : synchronisez la liste quand elles seront toutes parties."
+msgstr "The launch invitations are still being sent: synchronise the list once they have all gone."

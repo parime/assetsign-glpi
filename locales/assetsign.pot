@@ -9918,10 +9918,6 @@ msgid "Groupe (facultatif)"
 msgstr ""
 
 #: templates/campaign_form.html.twig
-msgid "Historique de la liste"
-msgstr ""
-
-#: templates/campaign_form.html.twig
 msgid "Inclure les sous-entités"
 msgstr ""
 
@@ -16619,4 +16615,274 @@ msgid ""
 "lien : vérifiez que les bénéficiaires peuvent l'ouvrir. Un texte est recopié "
 "en entier. Le PDF porte toujours le nom, la révision et l'empreinte de la "
 "charte."
+msgstr ""
+
+#: templates/_my_equipment.html.twig
+#, php-format
+msgid "Valeur d'achat : %s"
+msgstr ""
+
+#: templates/pdf/attestation.html.twig
+msgid ""
+"Valeur d'achat affichée à la personne au moment de signer, pour information."
+msgstr ""
+
+#: templates/_campaign_people.html.twig
+msgid "Synchroniser le matériel"
+msgstr ""
+
+#: templates/_campaign_people.html.twig
+msgid ""
+"L'inventaire a changé depuis le lancement ? Met à jour la liste des "
+"personnes en attente. Une réponse déjà donnée ne change jamais. Vous voyez "
+"les changements avant de les appliquer."
+msgstr ""
+
+#: templates/_campaign_people.html.twig
+msgid "Synchroniser le matériel des personnes en attente"
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid "Montrer à chaque personne la valeur d'achat de son matériel"
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"La valeur vient de l'onglet Gestion du matériel. Elle s'affiche dans « Mon "
+"matériel » et à la signature d'une campagne d'attestation de détention, puis "
+"figure dans le PDF signé. Un matériel sans valeur n'affiche rien. La devise "
+"est celle de l'entité du matériel (« Symbole monétaire », plus haut sur "
+"cette page). Réglage de l'entité de la personne ou de la campagne."
+msgstr ""
+
+#: templates/campaign_form.html.twig
+msgid "Renommer"
+msgstr ""
+
+#: templates/campaign_form.html.twig
+msgid "Enregistrer le nom"
+msgstr ""
+
+#: templates/campaign_form.html.twig
+msgid ""
+"Les personnes voient le nouveau nom dans leurs demandes en attente. Les PDF "
+"déjà signés gardent l'ancien."
+msgstr ""
+
+#: templates/campaign_form.html.twig
+msgid "Historique de la campagne"
+msgstr ""
+
+#: templates/_campaign_equipment_sync.html.twig
+msgid "Aperçu de la synchronisation du matériel"
+msgstr ""
+
+#: templates/_campaign_equipment_sync.html.twig
+msgid "Le matériel des personnes en attente est à jour : rien à changer."
+msgstr ""
+
+#: templates/_campaign_equipment_sync.html.twig
+#, php-format
+msgid "%1$d personne(s) concernée(s) sur %2$d en attente."
+msgstr ""
+
+#: templates/_campaign_equipment_sync.html.twig
+#, php-format
+msgid "%d matériel(s) ajouté(s)"
+msgstr ""
+
+#: templates/_campaign_equipment_sync.html.twig
+#, php-format
+msgid "%d matériel(s) retiré(s)"
+msgstr ""
+
+#: templates/_campaign_equipment_sync.html.twig
+#, php-format
+msgid "%d matériel(s) corrigé(s)"
+msgstr ""
+
+#: templates/_campaign_equipment_sync.html.twig
+msgid ""
+"Rien n'est encore modifié. Les personnes qui ont déjà répondu gardent leur "
+"réponse et leur liste. Le lien déjà reçu par e-mail reste valable : il ouvre "
+"la liste à jour."
+msgstr ""
+
+#: templates/_campaign_equipment_sync.html.twig
+#, php-format
+msgid ""
+"%d personne(s) n'ont plus aucun matériel : elles n'ont plus rien à attester "
+"et passent dans les personnes ignorées. Vous pourrez les réintégrer."
+msgstr ""
+
+#: templates/_campaign_equipment_sync.html.twig
+msgid "Ce qui change"
+msgstr ""
+
+#: templates/_campaign_equipment_sync.html.twig
+msgid "Plus de matériel"
+msgstr ""
+
+#: templates/_campaign_equipment_sync.html.twig
+#, php-format
+msgid "Ajouté : %s"
+msgstr ""
+
+#: templates/_campaign_equipment_sync.html.twig
+#, php-format
+msgid "Retiré : %s"
+msgstr ""
+
+#: templates/_campaign_equipment_sync.html.twig
+#, php-format
+msgid "Nom ou numéro corrigé : %s"
+msgstr ""
+
+#: templates/_campaign_equipment_sync.html.twig
+#, php-format
+msgid "%d changement(s) sur du matériel dont vous ne voyez pas le détail"
+msgstr ""
+
+#: templates/_campaign_equipment_sync.html.twig
+#, php-format
+msgid "Et %d autre(s) personne(s), non détaillée(s) ici."
+msgstr ""
+
+#: templates/_campaign_equipment_sync.html.twig
+msgid "Relancer ces personnes par e-mail, avec leur liste à jour"
+msgstr ""
+
+#: templates/_campaign_equipment_sync.html.twig
+msgid "Compte comme une relance. Sans cette case, aucun e-mail ne part."
+msgstr ""
+
+#: templates/_campaign_equipment_sync.html.twig
+msgid "Mettre à jour le matériel"
+msgstr ""
+
+#: templates/attestation_form.html.twig
+msgid ""
+"La valeur d'achat est donnée pour information : c'est le prix payé par "
+"l'organisation. Elle figure aussi dans le PDF signé."
+msgstr ""
+
+#: templates/attestation_form.html.twig
+#, php-format
+msgid "Liste mise à jour le %s : elle remplace celle de l'e-mail d'invitation."
+msgstr ""
+
+#: templates/_campaign_progress.html.twig
+msgid "Invitations"
+msgstr ""
+
+#: templates/_campaign_progress.html.twig
+#, php-format
+msgid ""
+"%d envoi(s) en échec après plusieurs essais. La cause est dans les journaux "
+"de GLPI."
+msgstr ""
+
+#: templates/_campaign_progress.html.twig
+msgid ""
+"Les envois continuent automatiquement : vous pouvez quitter cette page. "
+"Personne ne reçoit deux fois la même demande."
+msgstr ""
+
+#: templates/_campaign_progress.html.twig
+msgid ""
+"Gardez cette page ouverte jusqu'à la fin : l'action automatique "
+"« assetsignCampaignQueue » de GLPI n'a pas tourné depuis une heure. Les "
+"envois reprendront à la prochaine ouverture de cette page."
+msgstr ""
+
+#: templates/_campaign_progress.html.twig
+msgid "Les envois sont en cours."
+msgstr ""
+
+#: templates/_campaign_progress.html.twig
+msgid "Réessayer les envois en échec"
+msgstr ""
+
+#: front/campaign.form.php:153
+msgid "Campagne renommée."
+msgstr ""
+
+#: src/Attestation.php:121
+msgid ""
+"La liste a été mise à jour depuis l'ouverture de la page : relisez-la, puis "
+"répondez de nouveau."
+msgstr ""
+
+#: src/Campaign.php:524
+#, php-format
+msgid ""
+"Campagne lancée : %1$d personne(s) déjà invitée(s) sur %2$d. Les autres "
+"invitations partent automatiquement."
+msgstr ""
+
+#: src/Campaign.php:557
+msgid "L'invitation n'a pas pu être enregistrée."
+msgstr ""
+
+#: src/Campaign.php:789
+msgid "Une relance est déjà en cours : elle continue automatiquement."
+msgstr ""
+
+#: src/Campaign.php:792
+#, php-format
+msgid ""
+"%1$d relance(s) envoyée(s) sur %2$d. Les autres partent automatiquement."
+msgstr ""
+
+#: src/Campaign.php:807
+msgid "Indiquez un nom pour la campagne."
+msgstr ""
+
+#: src/Campaign.php:810
+#, php-format
+msgid "Le nom est limité à %d caractères."
+msgstr ""
+
+#: src/Campaign.php:817
+msgid "La campagne n'a pas pu être renommée."
+msgstr ""
+
+#: src/Campaign.php:820
+#, php-format
+msgid "Campagne renommée : « %1$s » devient « %2$s »"
+msgstr ""
+
+#: src/Campaign.php:860
+msgid ""
+"Campagnes d'attestation et de charte : envoi par lots des invitations et des "
+"relances groupées"
+msgstr ""
+
+#: src/CampaignEquipment.php:51
+msgid ""
+"Le matériel ne se synchronise que sur une campagne ouverte d'attestation de "
+"détention."
+msgstr ""
+
+#: src/CampaignEquipment.php:152
+msgid "Plus aucun matériel à attester"
+msgstr ""
+
+#: src/CampaignEquipment.php:179
+#, php-format
+msgid ""
+"Matériel synchronisé : %1$s (%2$d ajouté(s), %3$d retiré(s), %4$d corrigé(s))"
+msgstr ""
+
+#: src/CampaignPeople.php:102
+#, php-format
+msgid ""
+"Matériel synchronisé : %1$d liste(s) mise(s) à jour, %2$d personne(s) sans "
+"matériel passée(s) dans les personnes ignorées."
+msgstr ""
+
+#: src/CampaignPeople.php:166
+msgid ""
+"Les invitations du lancement sont encore en cours d'envoi : synchronisez la "
+"liste quand elles seront toutes parties."
 msgstr ""

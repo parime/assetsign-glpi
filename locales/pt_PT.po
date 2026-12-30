@@ -11842,9 +11842,6 @@ msgstr ""
 msgid "Fermer"
 msgstr "Fechar"
 
-msgid "Historique de la liste"
-msgstr "Histórico da lista"
-
 msgid "Ignorer"
 msgstr "Ignorar"
 
@@ -15412,3 +15409,181 @@ msgstr "Orçamento nº %d, não visível com seus direitos"
 #, php-format
 msgid "Service n° %d, non visible avec vos droits"
 msgstr "Departamento nº %d, não visível com seus direitos"
+
+#, php-format
+msgid "Valeur d'achat : %s"
+msgstr "Valor de compra: %s"
+
+msgid "Valeur d'achat affichée à la personne au moment de signer, pour information."
+msgstr "Valor de compra mostrado à pessoa no momento da assinatura, a título informativo."
+
+msgid "Synchroniser le matériel"
+msgstr "Sincronizar o equipamento"
+
+msgid "L'inventaire a changé depuis le lancement ? Met à jour la liste des personnes en attente. Une réponse déjà donnée ne change jamais. Vous voyez les changements avant de les appliquer."
+msgstr "O inventário mudou desde o lançamento? Atualiza a lista das pessoas pendentes. Uma resposta já dada nunca muda. Você vê as mudanças antes de aplicá-las."
+
+msgid "Synchroniser le matériel des personnes en attente"
+msgstr "Sincronizar o equipamento das pessoas pendentes"
+
+msgid "Montrer à chaque personne la valeur d'achat de son matériel"
+msgstr "Mostrar a cada pessoa o valor de compra do seu equipamento"
+
+msgid "La valeur vient de l'onglet Gestion du matériel. Elle s'affiche dans « Mon matériel » et à la signature d'une campagne d'attestation de détention, puis figure dans le PDF signé. Un matériel sans valeur n'affiche rien. La devise est celle de l'entité du matériel (« Symbole monétaire », plus haut sur cette page). Réglage de l'entité de la personne ou de la campagne."
+msgstr "O valor vem da aba Gestão do equipamento. Ele aparece em \"Meu equipamento\" e na assinatura de uma campanha de atestado de posse, e depois consta no PDF assinado. Um equipamento sem valor não mostra nada. A moeda é a da entidade do equipamento (\"Símbolo monetário\", mais acima nesta página). Configuração da entidade da pessoa ou da campanha."
+
+msgid "Renommer"
+msgstr "Renomear"
+
+msgid "Enregistrer le nom"
+msgstr "Salvar o nome"
+
+msgid "Les personnes voient le nouveau nom dans leurs demandes en attente. Les PDF déjà signés gardent l'ancien."
+msgstr "As pessoas veem o novo nome nos seus pedidos pendentes. Os PDFs já assinados mantêm o antigo."
+
+msgid "Historique de la campagne"
+msgstr "Histórico da campanha"
+
+msgid "Aperçu de la synchronisation du matériel"
+msgstr "Prévia da sincronização do equipamento"
+
+msgid "Le matériel des personnes en attente est à jour : rien à changer."
+msgstr "O equipamento das pessoas pendentes está em dia: nada a mudar."
+
+#, php-format
+msgid "%1$d personne(s) concernée(s) sur %2$d en attente."
+msgstr "%1$d pessoa(s) afetada(s) de %2$d pendente(s)."
+
+#, php-format
+msgid "%d matériel(s) ajouté(s)"
+msgstr "%d equipamento(s) adicionado(s)"
+
+#, php-format
+msgid "%d matériel(s) retiré(s)"
+msgstr "%d equipamento(s) retirado(s)"
+
+#, php-format
+msgid "%d matériel(s) corrigé(s)"
+msgstr "%d equipamento(s) corrigido(s)"
+
+msgid "Rien n'est encore modifié. Les personnes qui ont déjà répondu gardent leur réponse et leur liste. Le lien déjà reçu par e-mail reste valable : il ouvre la liste à jour."
+msgstr "Nada foi modificado ainda. As pessoas que já responderam mantêm a sua resposta e a sua lista. O link já recebido por e-mail continua válido: ele abre a lista atualizada."
+
+#, php-format
+msgid "%d personne(s) n'ont plus aucun matériel : elles n'ont plus rien à attester et passent dans les personnes ignorées. Vous pourrez les réintégrer."
+msgstr "%d pessoa(s) não têm mais nenhum equipamento: não têm mais nada a atestar e passam para as pessoas ignoradas. Você poderá reintegrá-las."
+
+msgid "Ce qui change"
+msgstr "O que muda"
+
+msgid "Plus de matériel"
+msgstr "Sem equipamento"
+
+#, php-format
+msgid "Ajouté : %s"
+msgstr "Adicionado: %s"
+
+#, php-format
+msgid "Retiré : %s"
+msgstr "Retirado: %s"
+
+#, php-format
+msgid "Nom ou numéro corrigé : %s"
+msgstr "Nome ou número corrigido: %s"
+
+#, php-format
+msgid "%d changement(s) sur du matériel dont vous ne voyez pas le détail"
+msgstr "%d mudança(s) em equipamentos cujos detalhes você não vê"
+
+#, php-format
+msgid "Et %d autre(s) personne(s), non détaillée(s) ici."
+msgstr "E mais %d pessoa(s), não detalhada(s) aqui."
+
+msgid "Relancer ces personnes par e-mail, avec leur liste à jour"
+msgstr "Lembrar essas pessoas por e-mail, com a lista atualizada"
+
+msgid "Compte comme une relance. Sans cette case, aucun e-mail ne part."
+msgstr "Conta como um lembrete. Sem esta caixa, nenhum e-mail é enviado."
+
+msgid "Mettre à jour le matériel"
+msgstr "Atualizar o equipamento"
+
+msgid "La valeur d'achat est donnée pour information : c'est le prix payé par l'organisation. Elle figure aussi dans le PDF signé."
+msgstr "O valor de compra é informativo: é o preço pago pela organização. Ele também consta no PDF assinado."
+
+#, php-format
+msgid "Liste mise à jour le %s : elle remplace celle de l'e-mail d'invitation."
+msgstr "Lista atualizada em %s: ela substitui a do e-mail de convite."
+
+msgid "Invitations"
+msgstr "Convites"
+
+#, php-format
+msgid "%d envoi(s) en échec après plusieurs essais. La cause est dans les journaux de GLPI."
+msgstr "%d envio(s) com falha após várias tentativas. A causa está nos registros do GLPI."
+
+msgid "Les envois continuent automatiquement : vous pouvez quitter cette page. Personne ne reçoit deux fois la même demande."
+msgstr "Os envios continuam automaticamente: você pode sair desta página. Ninguém recebe o mesmo pedido duas vezes."
+
+msgid "Gardez cette page ouverte jusqu'à la fin : l'action automatique « assetsignCampaignQueue » de GLPI n'a pas tourné depuis une heure. Les envois reprendront à la prochaine ouverture de cette page."
+msgstr "Mantenha esta página aberta até o fim: a ação automática \"assetsignCampaignQueue\" do GLPI não é executada há uma hora. Os envios serão retomados na próxima abertura desta página."
+
+msgid "Les envois sont en cours."
+msgstr "Os envios estão em andamento."
+
+msgid "Réessayer les envois en échec"
+msgstr "Tentar novamente os envios com falha"
+
+msgid "Campagne renommée."
+msgstr "Campanha renomeada."
+
+msgid "La liste a été mise à jour depuis l'ouverture de la page : relisez-la, puis répondez de nouveau."
+msgstr "A lista foi atualizada desde a abertura da página: leia-a novamente e responda outra vez."
+
+#, php-format
+msgid "Campagne lancée : %1$d personne(s) déjà invitée(s) sur %2$d. Les autres invitations partent automatiquement."
+msgstr "Campanha lançada: %1$d pessoa(s) já convidada(s) de %2$d. Os outros convites são enviados automaticamente."
+
+msgid "L'invitation n'a pas pu être enregistrée."
+msgstr "Não foi possível salvar o convite."
+
+msgid "Une relance est déjà en cours : elle continue automatiquement."
+msgstr "Um lembrete já está em andamento: ele continua automaticamente."
+
+#, php-format
+msgid "%1$d relance(s) envoyée(s) sur %2$d. Les autres partent automatiquement."
+msgstr "%1$d lembrete(s) enviado(s) de %2$d. Os outros são enviados automaticamente."
+
+msgid "Indiquez un nom pour la campagne."
+msgstr "Informe um nome para a campanha."
+
+#, php-format
+msgid "Le nom est limité à %d caractères."
+msgstr "O nome é limitado a %d caracteres."
+
+msgid "La campagne n'a pas pu être renommée."
+msgstr "Não foi possível renomear a campanha."
+
+#, php-format
+msgid "Campagne renommée : « %1$s » devient « %2$s »"
+msgstr "Campanha renomeada: \"%1$s\" passa a ser \"%2$s\""
+
+msgid "Campagnes d'attestation et de charte : envoi par lots des invitations et des relances groupées"
+msgstr "Campanhas de atestado e de termo: envio em lotes dos convites e dos lembretes em grupo"
+
+msgid "Le matériel ne se synchronise que sur une campagne ouverte d'attestation de détention."
+msgstr "O equipamento só é sincronizado em uma campanha aberta de atestado de posse."
+
+msgid "Plus aucun matériel à attester"
+msgstr "Nenhum equipamento a atestar"
+
+#, php-format
+msgid "Matériel synchronisé : %1$s (%2$d ajouté(s), %3$d retiré(s), %4$d corrigé(s))"
+msgstr "Equipamento sincronizado: %1$s (%2$d adicionado(s), %3$d retirado(s), %4$d corrigido(s))"
+
+#, php-format
+msgid "Matériel synchronisé : %1$d liste(s) mise(s) à jour, %2$d personne(s) sans matériel passée(s) dans les personnes ignorées."
+msgstr "Equipamento sincronizado: %1$d lista(s) atualizada(s), %2$d pessoa(s) sem equipamento passada(s) para as pessoas ignoradas."
+
+msgid "Les invitations du lancement sont encore en cours d'envoi : synchronisez la liste quand elles seront toutes parties."
+msgstr "Os convites do lançamento ainda estão sendo enviados: sincronize a lista quando todos tiverem saído."

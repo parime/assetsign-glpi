@@ -11843,9 +11843,6 @@ msgstr ""
 msgid "Fermer"
 msgstr "Zamknij"
 
-msgid "Historique de la liste"
-msgstr "Historia listy"
-
 msgid "Ignorer"
 msgstr "Pomiń"
 
@@ -15444,3 +15441,181 @@ msgstr "Budżet nr %d, niewidoczny przy Twoich uprawnieniach"
 #, php-format
 msgid "Service n° %d, non visible avec vos droits"
 msgstr "Dział nr %d, niewidoczny przy Twoich uprawnieniach"
+
+#, php-format
+msgid "Valeur d'achat : %s"
+msgstr "Wartość zakupu: %s"
+
+msgid "Valeur d'achat affichée à la personne au moment de signer, pour information."
+msgstr "Wartość zakupu pokazana osobie w chwili podpisu, informacyjnie."
+
+msgid "Synchroniser le matériel"
+msgstr "Synchronizuj sprzęt"
+
+msgid "L'inventaire a changé depuis le lancement ? Met à jour la liste des personnes en attente. Une réponse déjà donnée ne change jamais. Vous voyez les changements avant de les appliquer."
+msgstr "Czy inwentarz zmienił się od uruchomienia? Aktualizuje listę osób oczekujących. Udzielona już odpowiedź nigdy się nie zmienia. Zmiany widać przed ich zastosowaniem."
+
+msgid "Synchroniser le matériel des personnes en attente"
+msgstr "Synchronizuj sprzęt osób oczekujących"
+
+msgid "Montrer à chaque personne la valeur d'achat de son matériel"
+msgstr "Pokaż każdej osobie wartość zakupu jej sprzętu"
+
+msgid "La valeur vient de l'onglet Gestion du matériel. Elle s'affiche dans « Mon matériel » et à la signature d'une campagne d'attestation de détention, puis figure dans le PDF signé. Un matériel sans valeur n'affiche rien. La devise est celle de l'entité du matériel (« Symbole monétaire », plus haut sur cette page). Réglage de l'entité de la personne ou de la campagne."
+msgstr "Wartość pochodzi z karty Zarządzanie sprzętu. Jest widoczna w „Mój sprzęt” i przy podpisywaniu kampanii poświadczenia posiadania, a potem w podpisanym pliku PDF. Sprzęt bez wartości nic nie pokazuje. Waluta jest walutą jednostki sprzętu („Symbol waluty”, wyżej na tej stronie). Ustawienie jednostki osoby lub kampanii."
+
+msgid "Renommer"
+msgstr "Zmień nazwę"
+
+msgid "Enregistrer le nom"
+msgstr "Zapisz nazwę"
+
+msgid "Les personnes voient le nouveau nom dans leurs demandes en attente. Les PDF déjà signés gardent l'ancien."
+msgstr "Osoby widzą nową nazwę w oczekujących prośbach. Już podpisane pliki PDF zachowują starą."
+
+msgid "Historique de la campagne"
+msgstr "Historia kampanii"
+
+msgid "Aperçu de la synchronisation du matériel"
+msgstr "Podgląd synchronizacji sprzętu"
+
+msgid "Le matériel des personnes en attente est à jour : rien à changer."
+msgstr "Sprzęt osób oczekujących jest aktualny: nic do zmiany."
+
+#, php-format
+msgid "%1$d personne(s) concernée(s) sur %2$d en attente."
+msgstr "Dotyczy osób: %1$d z %2$d oczekujących."
+
+#, php-format
+msgid "%d matériel(s) ajouté(s)"
+msgstr "Dodany sprzęt: %d"
+
+#, php-format
+msgid "%d matériel(s) retiré(s)"
+msgstr "Usunięty sprzęt: %d"
+
+#, php-format
+msgid "%d matériel(s) corrigé(s)"
+msgstr "Poprawiony sprzęt: %d"
+
+msgid "Rien n'est encore modifié. Les personnes qui ont déjà répondu gardent leur réponse et leur liste. Le lien déjà reçu par e-mail reste valable : il ouvre la liste à jour."
+msgstr "Nic jeszcze nie zostało zmienione. Osoby, które już odpowiedziały, zachowują odpowiedź i listę. Link otrzymany e-mailem pozostaje ważny: otwiera aktualną listę."
+
+#, php-format
+msgid "%d personne(s) n'ont plus aucun matériel : elles n'ont plus rien à attester et passent dans les personnes ignorées. Vous pourrez les réintégrer."
+msgstr "Osoby bez żadnego sprzętu: %d. Nie mają już czego poświadczać i przechodzą do osób pominiętych. Można je przywrócić."
+
+msgid "Ce qui change"
+msgstr "Co się zmienia"
+
+msgid "Plus de matériel"
+msgstr "Brak sprzętu"
+
+#, php-format
+msgid "Ajouté : %s"
+msgstr "Dodano: %s"
+
+#, php-format
+msgid "Retiré : %s"
+msgstr "Usunięto: %s"
+
+#, php-format
+msgid "Nom ou numéro corrigé : %s"
+msgstr "Poprawiona nazwa lub numer: %s"
+
+#, php-format
+msgid "%d changement(s) sur du matériel dont vous ne voyez pas le détail"
+msgstr "Zmiany w sprzęcie, którego szczegółów nie widać: %d"
+
+#, php-format
+msgid "Et %d autre(s) personne(s), non détaillée(s) ici."
+msgstr "Oraz inne osoby, bez szczegółów: %d."
+
+msgid "Relancer ces personnes par e-mail, avec leur liste à jour"
+msgstr "Przypomnij tym osobom e-mailem, z aktualną listą"
+
+msgid "Compte comme une relance. Sans cette case, aucun e-mail ne part."
+msgstr "Liczy się jako przypomnienie. Bez zaznaczenia nie zostanie wysłany żaden e-mail."
+
+msgid "Mettre à jour le matériel"
+msgstr "Zaktualizuj sprzęt"
+
+msgid "La valeur d'achat est donnée pour information : c'est le prix payé par l'organisation. Elle figure aussi dans le PDF signé."
+msgstr "Wartość zakupu podano informacyjnie: to cena zapłacona przez organizację. Znajduje się także w podpisanym pliku PDF."
+
+#, php-format
+msgid "Liste mise à jour le %s : elle remplace celle de l'e-mail d'invitation."
+msgstr "Lista zaktualizowana %s: zastępuje listę z e-maila z zaproszeniem."
+
+msgid "Invitations"
+msgstr "Zaproszenia"
+
+#, php-format
+msgid "%d envoi(s) en échec après plusieurs essais. La cause est dans les journaux de GLPI."
+msgstr "Nieudane wysyłki po kilku próbach: %d. Przyczyna jest w dziennikach GLPI."
+
+msgid "Les envois continuent automatiquement : vous pouvez quitter cette page. Personne ne reçoit deux fois la même demande."
+msgstr "Wysyłka trwa automatycznie: można opuścić tę stronę. Nikt nie otrzyma tej samej prośby dwa razy."
+
+msgid "Gardez cette page ouverte jusqu'à la fin : l'action automatique « assetsignCampaignQueue » de GLPI n'a pas tourné depuis une heure. Les envois reprendront à la prochaine ouverture de cette page."
+msgstr "Proszę pozostawić tę stronę otwartą do końca: automatyczna akcja GLPI „assetsignCampaignQueue” nie działała od godziny. Wysyłka zostanie wznowiona przy następnym otwarciu tej strony."
+
+msgid "Les envois sont en cours."
+msgstr "Wysyłka jest w toku."
+
+msgid "Réessayer les envois en échec"
+msgstr "Ponów nieudane wysyłki"
+
+msgid "Campagne renommée."
+msgstr "Zmieniono nazwę kampanii."
+
+msgid "La liste a été mise à jour depuis l'ouverture de la page : relisez-la, puis répondez de nouveau."
+msgstr "Lista została zaktualizowana od otwarcia strony: proszę ją przeczytać ponownie i jeszcze raz odpowiedzieć."
+
+#, php-format
+msgid "Campagne lancée : %1$d personne(s) déjà invitée(s) sur %2$d. Les autres invitations partent automatiquement."
+msgstr "Kampania uruchomiona: zaproszono już %1$d z %2$d osób. Pozostałe zaproszenia są wysyłane automatycznie."
+
+msgid "L'invitation n'a pas pu être enregistrée."
+msgstr "Nie udało się zapisać zaproszenia."
+
+msgid "Une relance est déjà en cours : elle continue automatiquement."
+msgstr "Przypomnienie jest już w toku: trwa automatycznie."
+
+#, php-format
+msgid "%1$d relance(s) envoyée(s) sur %2$d. Les autres partent automatiquement."
+msgstr "Wysłano przypomnienia: %1$d z %2$d. Pozostałe są wysyłane automatycznie."
+
+msgid "Indiquez un nom pour la campagne."
+msgstr "Proszę podać nazwę kampanii."
+
+#, php-format
+msgid "Le nom est limité à %d caractères."
+msgstr "Nazwa może mieć najwyżej %d znaków."
+
+msgid "La campagne n'a pas pu être renommée."
+msgstr "Nie udało się zmienić nazwy kampanii."
+
+#, php-format
+msgid "Campagne renommée : « %1$s » devient « %2$s »"
+msgstr "Zmieniono nazwę kampanii: „%1$s” na „%2$s”"
+
+msgid "Campagnes d'attestation et de charte : envoi par lots des invitations et des relances groupées"
+msgstr "Kampanie poświadczeń i regulaminu: wysyłka partiami zaproszeń i zbiorczych przypomnień"
+
+msgid "Le matériel ne se synchronise que sur une campagne ouverte d'attestation de détention."
+msgstr "Sprzęt można synchronizować tylko w otwartej kampanii poświadczenia posiadania."
+
+msgid "Plus aucun matériel à attester"
+msgstr "Brak sprzętu do poświadczenia"
+
+#, php-format
+msgid "Matériel synchronisé : %1$s (%2$d ajouté(s), %3$d retiré(s), %4$d corrigé(s))"
+msgstr "Sprzęt zsynchronizowany: %1$s (dodano %2$d, usunięto %3$d, poprawiono %4$d)"
+
+#, php-format
+msgid "Matériel synchronisé : %1$d liste(s) mise(s) à jour, %2$d personne(s) sans matériel passée(s) dans les personnes ignorées."
+msgstr "Sprzęt zsynchronizowany: zaktualizowane listy: %1$d, osoby bez sprzętu przeniesione do pominiętych: %2$d."
+
+msgid "Les invitations du lancement sont encore en cours d'envoi : synchronisez la liste quand elles seront toutes parties."
+msgstr "Zaproszenia z uruchomienia są nadal wysyłane: proszę zsynchronizować listę, gdy wszystkie zostaną wysłane."
