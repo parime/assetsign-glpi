@@ -14122,3 +14122,259 @@ msgstr "External link with a code"
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Maintenance checklist items"
+
+#, php-format
+msgid ""
+"Cette charte est choisie dans des gabarits d'attribution : %s. Choisissez-y "
+"d'abord une autre charte."
+msgstr ""
+"This charter is chosen in handover templates: %s. Choose another charter "
+"there first."
+
+#, php-format
+msgid ""
+"Gabarit « %1$s » : aucune charte active « %2$s » dans cette entité, "
+"choisissez-la dans le gabarit."
+msgstr ""
+"Template \"%1$s\": no active charter \"%2$s\" in this entity, choose it in "
+"the template."
+
+msgid "Année"
+msgstr "Year"
+
+msgid "Mois"
+msgstr "Month"
+
+msgid "Jour"
+msgstr "Day"
+
+msgid "Numéro séquentiel"
+msgstr "Sequential number"
+
+#, php-format
+msgid "Type de fiche (%s)"
+msgstr "Form type (%s)"
+
+#, php-format
+msgid "%d caractères au hasard"
+msgstr "%d random characters"
+
+msgid ""
+"Choisissez la période, puis cochez les matériels à remplacer pour en faire "
+"un ticket de changement, ou exportez toute la liste en CSV."
+msgstr ""
+"Choose the period, then tick the devices to replace to turn them into a "
+"change, or export the whole list as CSV."
+
+msgid "Cochez au moins un matériel à mettre dans le changement."
+msgstr "Tick at least one device to include in the change."
+
+#, php-format
+msgid ""
+"%1$d matériels cochés pour un maximum de %2$d par changement : aucun "
+"changement n'a été créé. Décochez-en, ou augmentez le maximum dans la "
+"Configuration."
+msgstr ""
+"%1$d devices ticked for a maximum of %2$d per change: no change was created."
+" Untick some, or raise the maximum in the Configuration."
+
+#, php-format
+msgid ""
+"%d matériel(s) coché(s) ne sont plus dans cette liste, ou ne vous sont pas "
+"accessibles : aucun changement n'a été créé."
+msgstr ""
+"%d ticked device(s) are no longer in this list, or are not accessible to "
+"you: no change was created."
+
+msgid ""
+"GLPI a refusé la création du changement : vérifiez les champs obligatoires "
+"du gabarit de changement et vos droits dans cette entité."
+msgstr ""
+"GLPI refused to create the change: check the mandatory fields of the change "
+"template and your rights in this entity."
+
+msgid ""
+"Cette charte ne peut pas être choisie : elle doit être active, avoir un "
+"contenu et concerner l'entité du gabarit."
+msgstr ""
+"This charter cannot be chosen: it must be active, have content and apply to "
+"the template's entity."
+
+#, php-format
+msgid "%d gabarit(s) d'une autre entité"
+msgstr "%d template(s) of another entity"
+
+msgid "Date de la fiche"
+msgstr "Date of the form"
+
+msgid ""
+"Une ligne de ce texte = une ligne sur l'étiquette. Une ligne dont toutes les"
+" variables sont vides n'est pas imprimée."
+msgstr ""
+"One line of this text = one line on the label. A line whose variables are "
+"all empty is not printed."
+
+msgid "Insérer une variable"
+msgstr "Insert a variable"
+
+msgid ""
+"Les champs renseignés des blocs cochés s'ajoutent au tableau du matériel sur"
+" la fiche. Une fois ces blocs enregistrés, le bouton « Insérer une variable "
+"» des gabarits propose leurs champs."
+msgstr ""
+"The filled-in fields of the ticked blocks are added to the equipment table "
+"on the form. Once these blocks are saved, the \"Insert a variable\" button "
+"of the templates offers their fields."
+
+msgid "Nombre maximal de matériels par ticket de changement"
+msgstr "Maximum number of devices per change"
+
+msgid ""
+"Vaut pour les matériels cochés dans la page Renouvellement du parc et pour "
+"le changement mensuel, qui prend les fins d'amortissement les plus "
+"anciennes. GLPI rattache les matériels un par un : plus le nombre est grand,"
+" plus la création est longue."
+msgstr ""
+"Applies to the devices ticked on the Fleet renewal page and to the monthly "
+"change, which takes the oldest depreciation end dates. GLPI attaches devices"
+" one by one: the higher the number, the longer the creation takes."
+
+#, php-format
+msgid "Charte informatique : %s"
+msgstr "IT charter: %s"
+
+#, php-format
+msgid ""
+"Charte modifiée entre l'envoi et la signature. Version à la signature : "
+"révision %1$s, empreinte %2$s %3$s"
+msgstr ""
+"Charter changed between sending and signing. Version at signing: revision "
+"%1$s, fingerprint %2$s %3$s"
+
+msgid "Charte à lire dans GLPI :"
+msgstr "Charter to read in GLPI:"
+
+msgid "Contenu de la charte introuvable dans GLPI."
+msgstr "Content of the charter not found in GLPI."
+
+#, php-format
+msgid "Document : %s"
+msgstr "Document: %s"
+
+#, php-format
+msgid "Empreinte %1$s de la charte : %2$s"
+msgstr "%1$s fingerprint of the charter: %2$s"
+
+msgid "La charte n'était plus disponible dans GLPI au moment de la signature."
+msgstr "The charter was no longer available in GLPI at the time of signing."
+
+#, php-format
+msgid "%1$d matériel(s) coché(s) sur %2$d au maximum"
+msgstr "%1$d device(s) ticked out of a maximum of %2$d"
+
+#, php-format
+msgid "%1$d à %2$d sur %3$d matériel(s)"
+msgstr "%1$d to %2$d of %3$d device(s)"
+
+#, php-format
+msgid "%d sans filtre"
+msgstr "%d without filter"
+
+msgid "Aucun matériel ne correspond à ces filtres."
+msgstr "No device matches these filters."
+
+msgid "Cocher les matériels de cette page, dans la limite du maximum"
+msgstr "Tick the devices on this page, up to the maximum"
+
+#, php-format
+msgid "Cochez les matériels à mettre dans le changement (%d au maximum)."
+msgstr "Tick the devices to include in the change (%d at most)."
+
+msgid "Créer le changement avec les matériels cochés"
+msgstr "Create the change with the ticked devices"
+
+msgid ""
+"Durée par défaut, matériels retirés, devise, maximum par changement et "
+"changement mensuel : Configuration"
+msgstr ""
+"Default duration, retired devices, currency, maximum per change and monthly "
+"change: Configuration"
+
+#, php-format
+msgid "Déjà dans le changement n°%d"
+msgstr "Already in change #%d"
+
+msgid "Déjà dans un changement en cours"
+msgstr "Already in an ongoing change"
+
+msgid "Masquer les matériels déjà dans un changement en cours"
+msgstr "Hide devices already in an ongoing change"
+
+msgid "Matériels cochés"
+msgstr "Ticked devices"
+
+msgid "Maximum atteint : décochez un matériel pour en choisir un autre."
+msgstr "Maximum reached: untick a device to choose another one."
+
+msgid "Nom, numéro de série ou utilisateur"
+msgstr "Name, serial number or user"
+
+msgid "Pages de la liste"
+msgstr "List pages"
+
+#, php-format
+msgid "Retirer %s"
+msgstr "Remove %s"
+
+msgid "Tout afficher"
+msgstr "Show all"
+
+msgid "Tout décocher"
+msgstr "Untick all"
+
+msgid "Toutes les années"
+msgstr "All years"
+
+#, php-format
+msgid ""
+"%1$d autre(s) matériel(s) à renouveler ne figurent pas dans ce changement, "
+"limité à %2$d matériels (réglage de la Configuration). La liste complète est"
+" dans Parc > AssetSign > Renouvellement du parc."
+msgstr ""
+"%1$d other device(s) to renew are not in this change, limited to %2$d "
+"devices (Configuration setting). The full list is in Assets > AssetSign > "
+"Fleet renewal."
+
+msgid "Ouvrez et lisez la charte avant de signer :"
+msgstr "Open and read the charter before signing:"
+
+#, php-format
+msgid "%1$s, révision %2$s (%3$s)"
+msgstr "%1$s, revision %2$s (%3$s)"
+
+msgid "Aucune charte de la liste"
+msgstr "No charter from the list"
+
+msgid ""
+"Le contenu de cette charte est introuvable : choisissez une autre charte."
+msgstr "The content of this charter cannot be found: choose another charter."
+
+msgid "Texte propre à ce gabarit"
+msgstr "Text specific to this template"
+
+msgid ""
+"Texte saisi avant la liste des chartes. Il reste enregistré si vous "
+"choisissez une charte, et revient si vous reprenez ce choix."
+msgstr ""
+"Text entered before the list of charters. It stays saved if you choose a "
+"charter, and comes back if you select this option again."
+
+msgid ""
+"Un article de la base de connaissances ou un document GLPI apparaît par son "
+"lien : vérifiez que les bénéficiaires peuvent l'ouvrir. Un texte est recopié"
+" en entier. Le PDF porte toujours le nom, la révision et l'empreinte de la "
+"charte."
+msgstr ""
+"A knowledge base article or a GLPI document appears as a link: check that "
+"beneficiaries can open it. A text is copied in full. The PDF always shows "
+"the name, revision and fingerprint of the charter."

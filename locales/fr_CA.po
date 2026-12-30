@@ -14343,3 +14343,264 @@ msgstr "Lien externe avec code"
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Points de contrôle de maintenance"
+
+#, php-format
+msgid ""
+"Cette charte est choisie dans des gabarits d'attribution : %s. Choisissez-y "
+"d'abord une autre charte."
+msgstr ""
+"Cette charte est choisie dans des gabarits d'attribution : %s. Choisissez-y "
+"d'abord une autre charte."
+
+#, php-format
+msgid ""
+"Gabarit « %1$s » : aucune charte active « %2$s » dans cette entité, "
+"choisissez-la dans le gabarit."
+msgstr ""
+"Gabarit « %1$s » : aucune charte active « %2$s » dans cette entité, "
+"choisissez-la dans le gabarit."
+
+msgid "Année"
+msgstr "Année"
+
+msgid "Mois"
+msgstr "Mois"
+
+msgid "Jour"
+msgstr "Jour"
+
+msgid "Numéro séquentiel"
+msgstr "Numéro séquentiel"
+
+#, php-format
+msgid "Type de fiche (%s)"
+msgstr "Type de fiche (%s)"
+
+#, php-format
+msgid "%d caractères au hasard"
+msgstr "%d caractères au hasard"
+
+msgid ""
+"Choisissez la période, puis cochez les matériels à remplacer pour en faire "
+"un ticket de changement, ou exportez toute la liste en CSV."
+msgstr ""
+"Choisissez la période, puis cochez les matériels à remplacer pour en faire "
+"un ticket de changement, ou exportez toute la liste en CSV."
+
+msgid "Cochez au moins un matériel à mettre dans le changement."
+msgstr "Cochez au moins un matériel à mettre dans le changement."
+
+#, php-format
+msgid ""
+"%1$d matériels cochés pour un maximum de %2$d par changement : aucun "
+"changement n'a été créé. Décochez-en, ou augmentez le maximum dans la "
+"Configuration."
+msgstr ""
+"%1$d matériels cochés pour un maximum de %2$d par changement : aucun "
+"changement n'a été créé. Décochez-en, ou augmentez le maximum dans la "
+"Configuration."
+
+#, php-format
+msgid ""
+"%d matériel(s) coché(s) ne sont plus dans cette liste, ou ne vous sont pas "
+"accessibles : aucun changement n'a été créé."
+msgstr ""
+"%d matériel(s) coché(s) ne sont plus dans cette liste, ou ne vous sont pas "
+"accessibles : aucun changement n'a été créé."
+
+msgid ""
+"GLPI a refusé la création du changement : vérifiez les champs obligatoires "
+"du gabarit de changement et vos droits dans cette entité."
+msgstr ""
+"GLPI a refusé la création du changement : vérifiez les champs obligatoires "
+"du gabarit de changement et vos droits dans cette entité."
+
+msgid ""
+"Cette charte ne peut pas être choisie : elle doit être active, avoir un "
+"contenu et concerner l'entité du gabarit."
+msgstr ""
+"Cette charte ne peut pas être choisie : elle doit être active, avoir un "
+"contenu et concerner l'entité du gabarit."
+
+#, php-format
+msgid "%d gabarit(s) d'une autre entité"
+msgstr "%d gabarit(s) d'une autre entité"
+
+msgid "Date de la fiche"
+msgstr "Date de la fiche"
+
+msgid ""
+"Une ligne de ce texte = une ligne sur l'étiquette. Une ligne dont toutes les"
+" variables sont vides n'est pas imprimée."
+msgstr ""
+"Une ligne de ce texte = une ligne sur l'étiquette. Une ligne dont toutes les"
+" variables sont vides n'est pas imprimée."
+
+msgid "Insérer une variable"
+msgstr "Insérer une variable"
+
+msgid ""
+"Les champs renseignés des blocs cochés s'ajoutent au tableau du matériel sur"
+" la fiche. Une fois ces blocs enregistrés, le bouton « Insérer une variable "
+"» des gabarits propose leurs champs."
+msgstr ""
+"Les champs renseignés des blocs cochés s'ajoutent au tableau du matériel sur"
+" la fiche. Une fois ces blocs enregistrés, le bouton « Insérer une variable "
+"» des gabarits propose leurs champs."
+
+msgid "Nombre maximal de matériels par ticket de changement"
+msgstr "Nombre maximal de matériels par ticket de changement"
+
+msgid ""
+"Vaut pour les matériels cochés dans la page Renouvellement du parc et pour "
+"le changement mensuel, qui prend les fins d'amortissement les plus "
+"anciennes. GLPI rattache les matériels un par un : plus le nombre est grand,"
+" plus la création est longue."
+msgstr ""
+"Vaut pour les matériels cochés dans la page Renouvellement du parc et pour "
+"le changement mensuel, qui prend les fins d'amortissement les plus "
+"anciennes. GLPI rattache les matériels un par un : plus le nombre est grand,"
+" plus la création est longue."
+
+#, php-format
+msgid "Charte informatique : %s"
+msgstr "Charte informatique : %s"
+
+#, php-format
+msgid ""
+"Charte modifiée entre l'envoi et la signature. Version à la signature : "
+"révision %1$s, empreinte %2$s %3$s"
+msgstr ""
+"Charte modifiée entre l'envoi et la signature. Version à la signature : "
+"révision %1$s, empreinte %2$s %3$s"
+
+msgid "Charte à lire dans GLPI :"
+msgstr "Charte à lire dans GLPI :"
+
+msgid "Contenu de la charte introuvable dans GLPI."
+msgstr "Contenu de la charte introuvable dans GLPI."
+
+#, php-format
+msgid "Document : %s"
+msgstr "Document : %s"
+
+#, php-format
+msgid "Empreinte %1$s de la charte : %2$s"
+msgstr "Empreinte %1$s de la charte : %2$s"
+
+msgid "La charte n'était plus disponible dans GLPI au moment de la signature."
+msgstr ""
+"La charte n'était plus disponible dans GLPI au moment de la signature."
+
+#, php-format
+msgid "%1$d matériel(s) coché(s) sur %2$d au maximum"
+msgstr "%1$d matériel(s) coché(s) sur %2$d au maximum"
+
+#, php-format
+msgid "%1$d à %2$d sur %3$d matériel(s)"
+msgstr "%1$d à %2$d sur %3$d matériel(s)"
+
+#, php-format
+msgid "%d sans filtre"
+msgstr "%d sans filtre"
+
+msgid "Aucun matériel ne correspond à ces filtres."
+msgstr "Aucun matériel ne correspond à ces filtres."
+
+msgid "Cocher les matériels de cette page, dans la limite du maximum"
+msgstr "Cocher les matériels de cette page, dans la limite du maximum"
+
+#, php-format
+msgid "Cochez les matériels à mettre dans le changement (%d au maximum)."
+msgstr "Cochez les matériels à mettre dans le changement (%d au maximum)."
+
+msgid "Créer le changement avec les matériels cochés"
+msgstr "Créer le changement avec les matériels cochés"
+
+msgid ""
+"Durée par défaut, matériels retirés, devise, maximum par changement et "
+"changement mensuel : Configuration"
+msgstr ""
+"Durée par défaut, matériels retirés, devise, maximum par changement et "
+"changement mensuel : Configuration"
+
+#, php-format
+msgid "Déjà dans le changement n°%d"
+msgstr "Déjà dans le changement n°%d"
+
+msgid "Déjà dans un changement en cours"
+msgstr "Déjà dans un changement en cours"
+
+msgid "Masquer les matériels déjà dans un changement en cours"
+msgstr "Masquer les matériels déjà dans un changement en cours"
+
+msgid "Matériels cochés"
+msgstr "Matériels cochés"
+
+msgid "Maximum atteint : décochez un matériel pour en choisir un autre."
+msgstr "Maximum atteint : décochez un matériel pour en choisir un autre."
+
+msgid "Nom, numéro de série ou utilisateur"
+msgstr "Nom, numéro de série ou utilisateur"
+
+msgid "Pages de la liste"
+msgstr "Pages de la liste"
+
+#, php-format
+msgid "Retirer %s"
+msgstr "Retirer %s"
+
+msgid "Tout afficher"
+msgstr "Tout afficher"
+
+msgid "Tout décocher"
+msgstr "Tout décocher"
+
+msgid "Toutes les années"
+msgstr "Toutes les années"
+
+#, php-format
+msgid ""
+"%1$d autre(s) matériel(s) à renouveler ne figurent pas dans ce changement, "
+"limité à %2$d matériels (réglage de la Configuration). La liste complète est"
+" dans Parc > AssetSign > Renouvellement du parc."
+msgstr ""
+"%1$d autre(s) matériel(s) à renouveler ne figurent pas dans ce changement, "
+"limité à %2$d matériels (réglage de la Configuration). La liste complète est"
+" dans Parc > AssetSign > Renouvellement du parc."
+
+msgid "Ouvrez et lisez la charte avant de signer :"
+msgstr "Ouvrez et lisez la charte avant de signer :"
+
+#, php-format
+msgid "%1$s, révision %2$s (%3$s)"
+msgstr "%1$s, révision %2$s (%3$s)"
+
+msgid "Aucune charte de la liste"
+msgstr "Aucune charte de la liste"
+
+msgid ""
+"Le contenu de cette charte est introuvable : choisissez une autre charte."
+msgstr ""
+"Le contenu de cette charte est introuvable : choisissez une autre charte."
+
+msgid "Texte propre à ce gabarit"
+msgstr "Texte propre à ce gabarit"
+
+msgid ""
+"Texte saisi avant la liste des chartes. Il reste enregistré si vous "
+"choisissez une charte, et revient si vous reprenez ce choix."
+msgstr ""
+"Texte saisi avant la liste des chartes. Il reste enregistré si vous "
+"choisissez une charte, et revient si vous reprenez ce choix."
+
+msgid ""
+"Un article de la base de connaissances ou un document GLPI apparaît par son "
+"lien : vérifiez que les bénéficiaires peuvent l'ouvrir. Un texte est recopié"
+" en entier. Le PDF porte toujours le nom, la révision et l'empreinte de la "
+"charte."
+msgstr ""
+"Un article de la base de connaissances ou un document GLPI apparaît par son "
+"lien : vérifiez que les bénéficiaires peuvent l'ouvrir. Un texte est recopié"
+" en entier. Le PDF porte toujours le nom, la révision et l'empreinte de la "
+"charte."

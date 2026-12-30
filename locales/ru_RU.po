@@ -15677,3 +15677,262 @@ msgstr "Код сообщает техник (условие)"
 
 msgid "Lien externe avec code"
 msgstr "Внешняя ссылка с кодом"
+
+#, php-format
+msgid ""
+"Cette charte est choisie dans des gabarits d'attribution : %s. Choisissez-y "
+"d'abord une autre charte."
+msgstr ""
+"Этот регламент выбран в шаблонах выдачи: %s. Сначала выберите в них другой "
+"регламент."
+
+#, php-format
+msgid ""
+"Gabarit « %1$s » : aucune charte active « %2$s » dans cette entité, "
+"choisissez-la dans le gabarit."
+msgstr ""
+"Шаблон «%1$s»: в этой организации нет активного регламента «%2$s», выберите "
+"его в шаблоне."
+
+msgid "Année"
+msgstr "Год"
+
+msgid "Mois"
+msgstr "Месяц"
+
+msgid "Jour"
+msgstr "День"
+
+msgid "Numéro séquentiel"
+msgstr "Порядковый номер"
+
+#, php-format
+msgid "Type de fiche (%s)"
+msgstr "Тип формы (%s)"
+
+#, php-format
+msgid "%d caractères au hasard"
+msgstr "Случайных символов: %d"
+
+msgid ""
+"Choisissez la période, puis cochez les matériels à remplacer pour en faire "
+"un ticket de changement, ou exportez toute la liste en CSV."
+msgstr ""
+"Выберите период, затем отметьте оборудование для замены, чтобы создать "
+"изменение, или экспортируйте весь список в CSV."
+
+msgid "Cochez au moins un matériel à mettre dans le changement."
+msgstr "Отметьте хотя бы одну единицу оборудования для изменения."
+
+#, php-format
+msgid ""
+"%1$d matériels cochés pour un maximum de %2$d par changement : aucun "
+"changement n'a été créé. Décochez-en, ou augmentez le maximum dans la "
+"Configuration."
+msgstr ""
+"Отмечено единиц оборудования: %1$d, максимум на одно изменение: %2$d. "
+"Изменение не создано. Снимите часть отметок или увеличьте максимум в "
+"настройках."
+
+#, php-format
+msgid ""
+"%d matériel(s) coché(s) ne sont plus dans cette liste, ou ne vous sont pas "
+"accessibles : aucun changement n'a été créé."
+msgstr ""
+"Отмеченное оборудование, которого больше нет в списке или которое вам "
+"недоступно: %d. Изменение не создано."
+
+msgid ""
+"GLPI a refusé la création du changement : vérifiez les champs obligatoires "
+"du gabarit de changement et vos droits dans cette entité."
+msgstr ""
+"GLPI отказал в создании изменения: проверьте обязательные поля шаблона "
+"изменения и свои права в этой организации."
+
+msgid ""
+"Cette charte ne peut pas être choisie : elle doit être active, avoir un "
+"contenu et concerner l'entité du gabarit."
+msgstr ""
+"Этот регламент нельзя выбрать: он должен быть активным, иметь содержание и "
+"относиться к организации шаблона."
+
+#, php-format
+msgid "%d gabarit(s) d'une autre entité"
+msgstr "Шаблоны другой организации: %d"
+
+msgid "Date de la fiche"
+msgstr "Дата формы"
+
+msgid ""
+"Une ligne de ce texte = une ligne sur l'étiquette. Une ligne dont toutes les"
+" variables sont vides n'est pas imprimée."
+msgstr ""
+"Одна строка этого текста = одна строка на этикетке. Строка, в которой все "
+"переменные пусты, не печатается."
+
+msgid "Insérer une variable"
+msgstr "Вставить переменную"
+
+msgid ""
+"Les champs renseignés des blocs cochés s'ajoutent au tableau du matériel sur"
+" la fiche. Une fois ces blocs enregistrés, le bouton « Insérer une variable "
+"» des gabarits propose leurs champs."
+msgstr ""
+"Заполненные поля отмеченных блоков добавляются в таблицу оборудования в "
+"форме. После сохранения этих блоков кнопка «Вставить переменную» в шаблонах "
+"предлагает их поля."
+
+msgid "Nombre maximal de matériels par ticket de changement"
+msgstr "Максимальное число единиц оборудования на изменение"
+
+msgid ""
+"Vaut pour les matériels cochés dans la page Renouvellement du parc et pour "
+"le changement mensuel, qui prend les fins d'amortissement les plus "
+"anciennes. GLPI rattache les matériels un par un : plus le nombre est grand,"
+" plus la création est longue."
+msgstr ""
+"Применяется к оборудованию, отмеченному на странице обновления парка, и к "
+"ежемесячному изменению, которое берёт самые старые даты окончания "
+"амортизации. GLPI привязывает оборудование по одной единице: чем больше "
+"число, тем дольше создание."
+
+#, php-format
+msgid "Charte informatique : %s"
+msgstr "ИТ-регламент: %s"
+
+#, php-format
+msgid ""
+"Charte modifiée entre l'envoi et la signature. Version à la signature : "
+"révision %1$s, empreinte %2$s %3$s"
+msgstr ""
+"Регламент изменён между отправкой и подписанием. Версия на момент "
+"подписания: редакция %1$s, хеш %2$s %3$s"
+
+msgid "Charte à lire dans GLPI :"
+msgstr "Прочитать регламент в GLPI:"
+
+msgid "Contenu de la charte introuvable dans GLPI."
+msgstr "Содержание регламента не найдено в GLPI."
+
+#, php-format
+msgid "Document : %s"
+msgstr "Документ: %s"
+
+#, php-format
+msgid "Empreinte %1$s de la charte : %2$s"
+msgstr "Хеш %1$s регламента: %2$s"
+
+msgid "La charte n'était plus disponible dans GLPI au moment de la signature."
+msgstr "На момент подписания регламент уже не был доступен в GLPI."
+
+#, php-format
+msgid "%1$d matériel(s) coché(s) sur %2$d au maximum"
+msgstr "Отмечено единиц оборудования: %1$d, максимум: %2$d"
+
+#, php-format
+msgid "%1$d à %2$d sur %3$d matériel(s)"
+msgstr "%1$d - %2$d из %3$d единиц оборудования"
+
+#, php-format
+msgid "%d sans filtre"
+msgstr "Без фильтра: %d"
+
+msgid "Aucun matériel ne correspond à ces filtres."
+msgstr "Нет оборудования, подходящего под эти фильтры."
+
+msgid "Cocher les matériels de cette page, dans la limite du maximum"
+msgstr "Отметить оборудование на этой странице в пределах максимума"
+
+#, php-format
+msgid "Cochez les matériels à mettre dans le changement (%d au maximum)."
+msgstr "Отметьте оборудование для изменения (не более %d)."
+
+msgid "Créer le changement avec les matériels cochés"
+msgstr "Создать изменение с отмеченным оборудованием"
+
+msgid ""
+"Durée par défaut, matériels retirés, devise, maximum par changement et "
+"changement mensuel : Configuration"
+msgstr ""
+"Срок по умолчанию, списанное оборудование, валюта, максимум на изменение и "
+"ежемесячное изменение: настройки"
+
+#, php-format
+msgid "Déjà dans le changement n°%d"
+msgstr "Уже в изменении № %d"
+
+msgid "Déjà dans un changement en cours"
+msgstr "Уже в текущем изменении"
+
+msgid "Masquer les matériels déjà dans un changement en cours"
+msgstr "Скрыть оборудование, уже включённое в текущее изменение"
+
+msgid "Matériels cochés"
+msgstr "Отмеченное оборудование"
+
+msgid "Maximum atteint : décochez un matériel pour en choisir un autre."
+msgstr ""
+"Достигнут максимум: снимите отметку с одной единицы, чтобы выбрать другую."
+
+msgid "Nom, numéro de série ou utilisateur"
+msgstr "Имя, серийный номер или пользователь"
+
+msgid "Pages de la liste"
+msgstr "Страницы списка"
+
+#, php-format
+msgid "Retirer %s"
+msgstr "Убрать %s"
+
+msgid "Tout afficher"
+msgstr "Показать всё"
+
+msgid "Tout décocher"
+msgstr "Снять все отметки"
+
+msgid "Toutes les années"
+msgstr "Все годы"
+
+#, php-format
+msgid ""
+"%1$d autre(s) matériel(s) à renouveler ne figurent pas dans ce changement, "
+"limité à %2$d matériels (réglage de la Configuration). La liste complète est"
+" dans Parc > AssetSign > Renouvellement du parc."
+msgstr ""
+"Другое оборудование для обновления, не вошедшее в это изменение: %1$d. "
+"Изменение ограничено %2$d единицами (параметр настроек). Полный список: "
+"Активы > AssetSign > обновление парка."
+
+msgid "Ouvrez et lisez la charte avant de signer :"
+msgstr "Откройте и прочитайте регламент перед подписанием:"
+
+#, php-format
+msgid "%1$s, révision %2$s (%3$s)"
+msgstr "%1$s, редакция %2$s (%3$s)"
+
+msgid "Aucune charte de la liste"
+msgstr "Без регламента из списка"
+
+msgid ""
+"Le contenu de cette charte est introuvable : choisissez une autre charte."
+msgstr "Содержание этого регламента не найдено: выберите другой регламент."
+
+msgid "Texte propre à ce gabarit"
+msgstr "Собственный текст этого шаблона"
+
+msgid ""
+"Texte saisi avant la liste des chartes. Il reste enregistré si vous "
+"choisissez une charte, et revient si vous reprenez ce choix."
+msgstr ""
+"Текст, введённый до появления списка регламентов. Он сохраняется, если вы "
+"выберете регламент, и возвращается, если снова выбрать этот вариант."
+
+msgid ""
+"Un article de la base de connaissances ou un document GLPI apparaît par son "
+"lien : vérifiez que les bénéficiaires peuvent l'ouvrir. Un texte est recopié"
+" en entier. Le PDF porte toujours le nom, la révision et l'empreinte de la "
+"charte."
+msgstr ""
+"Статья базы знаний или документ GLPI отображается ссылкой: убедитесь, что "
+"получатели могут её открыть. Текст копируется полностью. PDF всегда содержит"
+" название, редакцию и хеш регламента."

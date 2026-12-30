@@ -3449,12 +3449,6 @@ msgid ""
 "avec le budget de remplacement par année."
 msgstr ""
 
-#: src/MenuSection.php:139
-msgid ""
-"Choisissez la période, puis exportez la liste en CSV ou créez un ticket de "
-"changement groupé pour planifier le remplacement."
-msgstr ""
-
 #: src/MenuSection.php:143
 msgid ""
 "Vérifie que chaque fiche signée garde sa preuve : le PDF signé (ou le scan "
@@ -6271,18 +6265,6 @@ msgstr ""
 msgid "Texte de l'étiquette"
 msgstr ""
 
-#: templates/_qr_label_settings_fields.html.twig
-msgid ""
-"Une ligne de ce texte = une ligne sur l'étiquette. Marqueurs remplacés par "
-"la valeur du matériel :"
-msgstr ""
-
-#: templates/_qr_label_settings_fields.html.twig
-msgid ""
-"{manufacturers_id} donne le nom du fabricant, {entity} celui de l'entité. "
-"Une ligne dont tous les marqueurs sont vides n'est pas imprimée."
-msgstr ""
-
 #: templates/_replacement_card.html.twig
 msgid "Appliqué à la signature"
 msgstr ""
@@ -8331,26 +8313,6 @@ msgid "%1$d étape(s) faite(s) sur %2$d"
 msgstr ""
 
 #: templates/config_form.html.twig
-msgid "(6 caractères au hasard)"
-msgstr ""
-
-#: templates/config_form.html.twig templates/template_form.html.twig
-msgid "(champ du plugin Fields, si son bloc est retenu dans la configuration)"
-msgstr ""
-
-#: templates/config_form.html.twig templates/template_form.html.twig
-msgid "(lieu du bénéficiaire)"
-msgstr ""
-
-#: templates/config_form.html.twig templates/template_form.html.twig
-msgid "(lieu du matériel)"
-msgstr ""
-
-#: templates/config_form.html.twig
-msgid "(numéro séquentiel)"
-msgstr ""
-
-#: templates/config_form.html.twig
 msgid ""
 "Achat, commande, livraison, mise en service, garantie, réforme : lues "
 "directement depuis l'onglet Infocom du matériel, jamais copiées ni "
@@ -9200,13 +9162,6 @@ msgstr ""
 
 #: templates/config_form.html.twig
 msgid ""
-"Les champs renseignés des blocs cochés s'ajoutent au tableau du matériel sur "
-"la fiche. Dans le texte du gabarit, un champ s'insère avec {champ:"
-"nom_du_champ} (nom système du champ dans Fields)."
-msgstr ""
-
-#: templates/config_form.html.twig
-msgid ""
 "Les chartes, leur responsable et leur prochaine révision se gèrent dans Parc "
 "> AssetSign > Chartes, avec le droit « Chartes informatiques et conditions "
 "particulières » du profil."
@@ -9264,10 +9219,6 @@ msgstr ""
 
 #: templates/config_form.html.twig
 msgid "Manuel : préparer en brouillon, envoi par bouton"
-msgstr ""
-
-#: templates/config_form.html.twig
-msgid "Marqueurs :"
 msgstr ""
 
 #: templates/config_form.html.twig
@@ -9909,10 +9860,6 @@ msgid ""
 "matériel (champ natif GLPI \"Durée d'amortissement\", en années). N'affiche "
 "rien tant que cette durée n'est pas dépassée, ou si l'empreinte carbone ci-"
 "dessus n'a pas été saisie : jamais une estimation."
-msgstr ""
-
-#: templates/config_form.html.twig templates/template_form.html.twig
-msgid "Variables disponibles, remplacées automatiquement sur le PDF :"
 msgstr ""
 
 #: templates/config_form.html.twig
@@ -12420,16 +12367,6 @@ msgid ""
 msgstr ""
 
 #: templates/renewal.html.twig
-msgid "Créer le ticket de changement"
-msgstr ""
-
-#: templates/renewal.html.twig
-msgid ""
-"Durée par défaut, matériels retirés, devise et changement mensuel : "
-"Configuration"
-msgstr ""
-
-#: templates/renewal.html.twig
 #, php-format
 msgid "Déjà amortis (%s)"
 msgstr ""
@@ -13103,13 +13040,6 @@ msgstr ""
 
 #: templates/template_form.html.twig
 msgid "Type d'attribution concerné"
-msgstr ""
-
-#: templates/template_form.html.twig
-msgid ""
-"Utilisez le bouton \"lien\" de la barre d'outils pour renvoyer vers un "
-"document existant (ex: la charte informatique complète), plutôt que de tout "
-"retaper ici."
 msgstr ""
 
 #: templates/ticket_preparation_tab.html.twig
@@ -15345,4 +15275,281 @@ msgstr ""
 msgid ""
 "AssetSign, refacturation : %1$s exporte %2$d ligne(s) du %3$s au %4$s, sans "
 "le nom des bénéficiaires"
+msgstr ""
+
+#: src/Charter.php:319
+#, php-format
+msgid ""
+"Cette charte est choisie dans des gabarits d'attribution : %s. Choisissez-y "
+"d'abord une autre charte."
+msgstr ""
+
+#: src/ConfigTransfer.php:824
+#, php-format
+msgid ""
+"Gabarit « %1$s » : aucune charte active « %2$s » dans cette entité, "
+"choisissez-la dans le gabarit."
+msgstr ""
+
+#: src/DocumentReferenceFormat.php:69
+msgid "Année"
+msgstr ""
+
+#: src/DocumentReferenceFormat.php:70
+msgid "Mois"
+msgstr ""
+
+#: src/DocumentReferenceFormat.php:71
+msgid "Jour"
+msgstr ""
+
+#: src/DocumentReferenceFormat.php:72
+msgid "Numéro séquentiel"
+msgstr ""
+
+#: src/DocumentReferenceFormat.php:73
+#, php-format
+msgid "Type de fiche (%s)"
+msgstr ""
+
+#: src/DocumentReferenceFormat.php:74
+#, php-format
+msgid "%d caractères au hasard"
+msgstr ""
+
+#: src/MenuSection.php:160
+msgid ""
+"Choisissez la période, puis cochez les matériels à remplacer pour en faire "
+"un ticket de changement, ou exportez toute la liste en CSV."
+msgstr ""
+
+#: src/Renewal.php:224
+msgid "Cochez au moins un matériel à mettre dans le changement."
+msgstr ""
+
+#: src/Renewal.php:228
+#, php-format
+msgid ""
+"%1$d matériels cochés pour un maximum de %2$d par changement : aucun "
+"changement n'a été créé. Décochez-en, ou augmentez le maximum dans la "
+"Configuration."
+msgstr ""
+
+#: src/Renewal.php:240
+#, php-format
+msgid ""
+"%d matériel(s) coché(s) ne sont plus dans cette liste, ou ne vous sont pas "
+"accessibles : aucun changement n'a été créé."
+msgstr ""
+
+#: src/Renewal.php:246
+msgid ""
+"GLPI a refusé la création du changement : vérifiez les champs obligatoires "
+"du gabarit de changement et vos droits dans cette entité."
+msgstr ""
+
+#: src/Template.php:380
+msgid ""
+"Cette charte ne peut pas être choisie : elle doit être active, avoir un "
+"contenu et concerner l'entité du gabarit."
+msgstr ""
+
+#: src/Template.php:403
+#, php-format
+msgid "%d gabarit(s) d'une autre entité"
+msgstr ""
+
+#: src/Template.php:419
+msgid "Date de la fiche"
+msgstr ""
+
+#: templates/_qr_label_settings_fields.html.twig
+msgid ""
+"Une ligne de ce texte = une ligne sur l'étiquette. Une ligne dont toutes les "
+"variables sont vides n'est pas imprimée."
+msgstr ""
+
+#: templates/_variables.html.twig
+msgid "Insérer une variable"
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"Les champs renseignés des blocs cochés s'ajoutent au tableau du matériel sur "
+"la fiche. Une fois ces blocs enregistrés, le bouton « Insérer une variable » "
+"des gabarits propose leurs champs."
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid "Nombre maximal de matériels par ticket de changement"
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"Vaut pour les matériels cochés dans la page Renouvellement du parc et pour "
+"le changement mensuel, qui prend les fins d'amortissement les plus "
+"anciennes. GLPI rattache les matériels un par un : plus le nombre est grand, "
+"plus la création est longue."
+msgstr ""
+
+#: templates/pdf/handover.html.twig templates/sign_page.html.twig
+#, php-format
+msgid "Charte informatique : %s"
+msgstr ""
+
+#: templates/pdf/handover.html.twig
+#, php-format
+msgid ""
+"Charte modifiée entre l'envoi et la signature. Version à la signature : "
+"révision %1$s, empreinte %2$s %3$s"
+msgstr ""
+
+#: templates/pdf/handover.html.twig
+msgid "Charte à lire dans GLPI :"
+msgstr ""
+
+#: templates/pdf/handover.html.twig
+msgid "Contenu de la charte introuvable dans GLPI."
+msgstr ""
+
+#: templates/pdf/handover.html.twig
+#, php-format
+msgid "Document : %s"
+msgstr ""
+
+#: templates/pdf/handover.html.twig
+#, php-format
+msgid "Empreinte %1$s de la charte : %2$s"
+msgstr ""
+
+#: templates/pdf/handover.html.twig
+msgid "La charte n'était plus disponible dans GLPI au moment de la signature."
+msgstr ""
+
+#: templates/renewal.html.twig
+#, php-format
+msgid "%1$d matériel(s) coché(s) sur %2$d au maximum"
+msgstr ""
+
+#: templates/renewal.html.twig
+#, php-format
+msgid "%1$d à %2$d sur %3$d matériel(s)"
+msgstr ""
+
+#: templates/renewal.html.twig
+#, php-format
+msgid "%d sans filtre"
+msgstr ""
+
+#: templates/renewal.html.twig
+msgid "Aucun matériel ne correspond à ces filtres."
+msgstr ""
+
+#: templates/renewal.html.twig
+msgid "Cocher les matériels de cette page, dans la limite du maximum"
+msgstr ""
+
+#: templates/renewal.html.twig
+#, php-format
+msgid "Cochez les matériels à mettre dans le changement (%d au maximum)."
+msgstr ""
+
+#: templates/renewal.html.twig
+msgid "Créer le changement avec les matériels cochés"
+msgstr ""
+
+#: templates/renewal.html.twig
+msgid ""
+"Durée par défaut, matériels retirés, devise, maximum par changement et "
+"changement mensuel : Configuration"
+msgstr ""
+
+#: templates/renewal.html.twig
+#, php-format
+msgid "Déjà dans le changement n°%d"
+msgstr ""
+
+#: templates/renewal.html.twig
+msgid "Déjà dans un changement en cours"
+msgstr ""
+
+#: templates/renewal.html.twig
+msgid "Masquer les matériels déjà dans un changement en cours"
+msgstr ""
+
+#: templates/renewal.html.twig
+msgid "Matériels cochés"
+msgstr ""
+
+#: templates/renewal.html.twig
+msgid "Maximum atteint : décochez un matériel pour en choisir un autre."
+msgstr ""
+
+#: templates/renewal.html.twig
+msgid "Nom, numéro de série ou utilisateur"
+msgstr ""
+
+#: templates/renewal.html.twig
+msgid "Pages de la liste"
+msgstr ""
+
+#: templates/renewal.html.twig
+#, php-format
+msgid "Retirer %s"
+msgstr ""
+
+#: templates/renewal.html.twig
+msgid "Tout afficher"
+msgstr ""
+
+#: templates/renewal.html.twig
+msgid "Tout décocher"
+msgstr ""
+
+#: templates/renewal.html.twig
+msgid "Toutes les années"
+msgstr ""
+
+#: templates/renewal_change.html.twig
+#, php-format
+msgid ""
+"%1$d autre(s) matériel(s) à renouveler ne figurent pas dans ce changement, "
+"limité à %2$d matériels (réglage de la Configuration). La liste complète est "
+"dans Parc > AssetSign > Renouvellement du parc."
+msgstr ""
+
+#: templates/sign_page.html.twig
+msgid "Ouvrez et lisez la charte avant de signer :"
+msgstr ""
+
+#: templates/template_form.html.twig
+#, php-format
+msgid "%1$s, révision %2$s (%3$s)"
+msgstr ""
+
+#: templates/template_form.html.twig
+msgid "Aucune charte de la liste"
+msgstr ""
+
+#: templates/template_form.html.twig
+msgid ""
+"Le contenu de cette charte est introuvable : choisissez une autre charte."
+msgstr ""
+
+#: templates/template_form.html.twig
+msgid "Texte propre à ce gabarit"
+msgstr ""
+
+#: templates/template_form.html.twig
+msgid ""
+"Texte saisi avant la liste des chartes. Il reste enregistré si vous "
+"choisissez une charte, et revient si vous reprenez ce choix."
+msgstr ""
+
+#: templates/template_form.html.twig
+msgid ""
+"Un article de la base de connaissances ou un document GLPI apparaît par son "
+"lien : vérifiez que les bénéficiaires peuvent l'ouvrir. Un texte est recopié "
+"en entier. Le PDF porte toujours le nom, la révision et l'empreinte de la "
+"charte."
 msgstr ""

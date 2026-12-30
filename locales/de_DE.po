@@ -14510,3 +14510,269 @@ msgstr "Externer Link mit Code"
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Wartungsprüfpunkte"
+
+#, php-format
+msgid ""
+"Cette charte est choisie dans des gabarits d'attribution : %s. Choisissez-y "
+"d'abord une autre charte."
+msgstr ""
+"Diese Richtlinie ist in Übergabevorlagen ausgewählt: %s. Wählen Sie dort "
+"zuerst eine andere Richtlinie."
+
+#, php-format
+msgid ""
+"Gabarit « %1$s » : aucune charte active « %2$s » dans cette entité, "
+"choisissez-la dans le gabarit."
+msgstr ""
+"Vorlage „%1$s“: keine aktive Richtlinie „%2$s“ in dieser Entität, wählen Sie"
+" sie in der Vorlage aus."
+
+msgid "Année"
+msgstr "Jahr"
+
+msgid "Mois"
+msgstr "Monat"
+
+msgid "Jour"
+msgstr "Tag"
+
+msgid "Numéro séquentiel"
+msgstr "Laufende Nummer"
+
+#, php-format
+msgid "Type de fiche (%s)"
+msgstr "Formulartyp (%s)"
+
+#, php-format
+msgid "%d caractères au hasard"
+msgstr "%d zufällige Zeichen"
+
+msgid ""
+"Choisissez la période, puis cochez les matériels à remplacer pour en faire "
+"un ticket de changement, ou exportez toute la liste en CSV."
+msgstr ""
+"Wählen Sie den Zeitraum und haken Sie die zu ersetzenden Geräte an, um "
+"daraus eine Änderung zu erstellen, oder exportieren Sie die ganze Liste als "
+"CSV."
+
+msgid "Cochez au moins un matériel à mettre dans le changement."
+msgstr "Haken Sie mindestens ein Gerät für die Änderung an."
+
+#, php-format
+msgid ""
+"%1$d matériels cochés pour un maximum de %2$d par changement : aucun "
+"changement n'a été créé. Décochez-en, ou augmentez le maximum dans la "
+"Configuration."
+msgstr ""
+"%1$d Geräte angehakt bei höchstens %2$d pro Änderung: Es wurde keine "
+"Änderung erstellt. Entfernen Sie einige oder erhöhen Sie das Maximum in der "
+"Konfiguration."
+
+#, php-format
+msgid ""
+"%d matériel(s) coché(s) ne sont plus dans cette liste, ou ne vous sont pas "
+"accessibles : aucun changement n'a été créé."
+msgstr ""
+"%d angehakte(s) Gerät(e) sind nicht mehr in dieser Liste oder für Sie nicht "
+"zugänglich: Es wurde keine Änderung erstellt."
+
+msgid ""
+"GLPI a refusé la création du changement : vérifiez les champs obligatoires "
+"du gabarit de changement et vos droits dans cette entité."
+msgstr ""
+"GLPI hat die Erstellung der Änderung abgelehnt: Prüfen Sie die Pflichtfelder"
+" der Änderungsvorlage und Ihre Rechte in dieser Entität."
+
+msgid ""
+"Cette charte ne peut pas être choisie : elle doit être active, avoir un "
+"contenu et concerner l'entité du gabarit."
+msgstr ""
+"Diese Richtlinie kann nicht ausgewählt werden: Sie muss aktiv sein, einen "
+"Inhalt haben und für die Entität der Vorlage gelten."
+
+#, php-format
+msgid "%d gabarit(s) d'une autre entité"
+msgstr "%d Vorlage(n) einer anderen Entität"
+
+msgid "Date de la fiche"
+msgstr "Datum des Formulars"
+
+msgid ""
+"Une ligne de ce texte = une ligne sur l'étiquette. Une ligne dont toutes les"
+" variables sont vides n'est pas imprimée."
+msgstr ""
+"Eine Zeile dieses Textes = eine Zeile auf dem Etikett. Eine Zeile, deren "
+"Variablen alle leer sind, wird nicht gedruckt."
+
+msgid "Insérer une variable"
+msgstr "Variable einfügen"
+
+msgid ""
+"Les champs renseignés des blocs cochés s'ajoutent au tableau du matériel sur"
+" la fiche. Une fois ces blocs enregistrés, le bouton « Insérer une variable "
+"» des gabarits propose leurs champs."
+msgstr ""
+"Die ausgefüllten Felder der angehakten Blöcke werden in der Gerätetabelle "
+"des Formulars ergänzt. Sobald diese Blöcke gespeichert sind, bietet die "
+"Schaltfläche „Variable einfügen“ der Vorlagen ihre Felder an."
+
+msgid "Nombre maximal de matériels par ticket de changement"
+msgstr "Höchstzahl der Geräte pro Änderung"
+
+msgid ""
+"Vaut pour les matériels cochés dans la page Renouvellement du parc et pour "
+"le changement mensuel, qui prend les fins d'amortissement les plus "
+"anciennes. GLPI rattache les matériels un par un : plus le nombre est grand,"
+" plus la création est longue."
+msgstr ""
+"Gilt für die auf der Seite Erneuerung des Bestands angehakten Geräte und für"
+" die monatliche Änderung, die die ältesten Abschreibungsenden nimmt. GLPI "
+"ordnet die Geräte einzeln zu: Je höher die Zahl, desto länger dauert die "
+"Erstellung."
+
+#, php-format
+msgid "Charte informatique : %s"
+msgstr "IT-Nutzungsrichtlinie: %s"
+
+#, php-format
+msgid ""
+"Charte modifiée entre l'envoi et la signature. Version à la signature : "
+"révision %1$s, empreinte %2$s %3$s"
+msgstr ""
+"Richtlinie zwischen Versand und Unterschrift geändert. Version bei der "
+"Unterschrift: Revision %1$s, Prüfsumme %2$s %3$s"
+
+msgid "Charte à lire dans GLPI :"
+msgstr "Richtlinie in GLPI lesen:"
+
+msgid "Contenu de la charte introuvable dans GLPI."
+msgstr "Inhalt der Richtlinie in GLPI nicht gefunden."
+
+#, php-format
+msgid "Document : %s"
+msgstr "Dokument: %s"
+
+#, php-format
+msgid "Empreinte %1$s de la charte : %2$s"
+msgstr "%1$s-Prüfsumme der Richtlinie: %2$s"
+
+msgid "La charte n'était plus disponible dans GLPI au moment de la signature."
+msgstr ""
+"Die Richtlinie war zum Zeitpunkt der Unterschrift nicht mehr in GLPI "
+"verfügbar."
+
+#, php-format
+msgid "%1$d matériel(s) coché(s) sur %2$d au maximum"
+msgstr "%1$d Gerät(e) von höchstens %2$d angehakt"
+
+#, php-format
+msgid "%1$d à %2$d sur %3$d matériel(s)"
+msgstr "%1$d bis %2$d von %3$d Gerät(en)"
+
+#, php-format
+msgid "%d sans filtre"
+msgstr "%d ohne Filter"
+
+msgid "Aucun matériel ne correspond à ces filtres."
+msgstr "Kein Gerät entspricht diesen Filtern."
+
+msgid "Cocher les matériels de cette page, dans la limite du maximum"
+msgstr "Geräte dieser Seite bis zum Maximum anhaken"
+
+#, php-format
+msgid "Cochez les matériels à mettre dans le changement (%d au maximum)."
+msgstr "Haken Sie die Geräte für die Änderung an (höchstens %d)."
+
+msgid "Créer le changement avec les matériels cochés"
+msgstr "Änderung mit den angehakten Geräten erstellen"
+
+msgid ""
+"Durée par défaut, matériels retirés, devise, maximum par changement et "
+"changement mensuel : Configuration"
+msgstr ""
+"Standarddauer, ausgemusterte Geräte, Währung, Maximum pro Änderung und "
+"monatliche Änderung: Konfiguration"
+
+#, php-format
+msgid "Déjà dans le changement n°%d"
+msgstr "Bereits in Änderung Nr. %d"
+
+msgid "Déjà dans un changement en cours"
+msgstr "Bereits in einer laufenden Änderung"
+
+msgid "Masquer les matériels déjà dans un changement en cours"
+msgstr "Geräte in einer laufenden Änderung ausblenden"
+
+msgid "Matériels cochés"
+msgstr "Angehakte Geräte"
+
+msgid "Maximum atteint : décochez un matériel pour en choisir un autre."
+msgstr "Maximum erreicht: Entfernen Sie ein Gerät, um ein anderes zu wählen."
+
+msgid "Nom, numéro de série ou utilisateur"
+msgstr "Name, Seriennummer oder Benutzer"
+
+msgid "Pages de la liste"
+msgstr "Seiten der Liste"
+
+#, php-format
+msgid "Retirer %s"
+msgstr "%s entfernen"
+
+msgid "Tout afficher"
+msgstr "Alle anzeigen"
+
+msgid "Tout décocher"
+msgstr "Alle abwählen"
+
+msgid "Toutes les années"
+msgstr "Alle Jahre"
+
+#, php-format
+msgid ""
+"%1$d autre(s) matériel(s) à renouveler ne figurent pas dans ce changement, "
+"limité à %2$d matériels (réglage de la Configuration). La liste complète est"
+" dans Parc > AssetSign > Renouvellement du parc."
+msgstr ""
+"%1$d weitere(s) zu erneuernde(s) Gerät(e) sind nicht in dieser Änderung "
+"enthalten, die auf %2$d Geräte begrenzt ist (Einstellung der Konfiguration)."
+" Die vollständige Liste steht unter Assets > AssetSign > Erneuerung des "
+"Bestands."
+
+msgid "Ouvrez et lisez la charte avant de signer :"
+msgstr "Öffnen und lesen Sie die Richtlinie vor der Unterschrift:"
+
+#, php-format
+msgid "%1$s, révision %2$s (%3$s)"
+msgstr "%1$s, Revision %2$s (%3$s)"
+
+msgid "Aucune charte de la liste"
+msgstr "Keine Richtlinie aus der Liste"
+
+msgid ""
+"Le contenu de cette charte est introuvable : choisissez une autre charte."
+msgstr ""
+"Der Inhalt dieser Richtlinie wurde nicht gefunden: Wählen Sie eine andere "
+"Richtlinie."
+
+msgid "Texte propre à ce gabarit"
+msgstr "Eigener Text dieser Vorlage"
+
+msgid ""
+"Texte saisi avant la liste des chartes. Il reste enregistré si vous "
+"choisissez une charte, et revient si vous reprenez ce choix."
+msgstr ""
+"Vor der Richtlinienliste erfasster Text. Er bleibt gespeichert, wenn Sie "
+"eine Richtlinie wählen, und erscheint wieder, wenn Sie diese Option erneut "
+"wählen."
+
+msgid ""
+"Un article de la base de connaissances ou un document GLPI apparaît par son "
+"lien : vérifiez que les bénéficiaires peuvent l'ouvrir. Un texte est recopié"
+" en entier. Le PDF porte toujours le nom, la révision et l'empreinte de la "
+"charte."
+msgstr ""
+"Ein Artikel der Wissensdatenbank oder ein GLPI-Dokument erscheint als Link: "
+"Prüfen Sie, ob die Empfänger ihn öffnen können. Ein Text wird vollständig "
+"übernommen. Die PDF enthält immer Name, Revision und Prüfsumme der "
+"Richtlinie."

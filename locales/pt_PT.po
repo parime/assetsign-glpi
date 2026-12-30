@@ -14275,3 +14275,261 @@ msgstr "Código informado pelo técnico (condição)"
 
 msgid "Lien externe avec code"
 msgstr "Link externo com código"
+
+#, php-format
+msgid ""
+"Cette charte est choisie dans des gabarits d'attribution : %s. Choisissez-y "
+"d'abord une autre charte."
+msgstr ""
+"Esta política está escolhida em modelos de entrega: %s. Escolha antes outra "
+"política neles."
+
+#, php-format
+msgid ""
+"Gabarit « %1$s » : aucune charte active « %2$s » dans cette entité, "
+"choisissez-la dans le gabarit."
+msgstr ""
+"Modelo \"%1$s\": nenhuma política ativa \"%2$s\" nesta entidade, escolha-a "
+"no modelo."
+
+msgid "Année"
+msgstr "Ano"
+
+msgid "Mois"
+msgstr "Mês"
+
+msgid "Jour"
+msgstr "Dia"
+
+msgid "Numéro séquentiel"
+msgstr "Número sequencial"
+
+#, php-format
+msgid "Type de fiche (%s)"
+msgstr "Tipo de ficha (%s)"
+
+#, php-format
+msgid "%d caractères au hasard"
+msgstr "%d caracteres aleatórios"
+
+msgid ""
+"Choisissez la période, puis cochez les matériels à remplacer pour en faire "
+"un ticket de changement, ou exportez toute la liste en CSV."
+msgstr ""
+"Escolha o período e marque os equipamentos a substituir para criar uma "
+"mudança, ou exporte toda a lista em CSV."
+
+msgid "Cochez au moins un matériel à mettre dans le changement."
+msgstr "Marque pelo menos um equipamento para incluir na mudança."
+
+#, php-format
+msgid ""
+"%1$d matériels cochés pour un maximum de %2$d par changement : aucun "
+"changement n'a été créé. Décochez-en, ou augmentez le maximum dans la "
+"Configuration."
+msgstr ""
+"%1$d equipamentos marcados para um máximo de %2$d por mudança: nenhuma "
+"mudança foi criada. Desmarque alguns ou aumente o máximo na Configuração."
+
+#, php-format
+msgid ""
+"%d matériel(s) coché(s) ne sont plus dans cette liste, ou ne vous sont pas "
+"accessibles : aucun changement n'a été créé."
+msgstr ""
+"%d equipamento(s) marcado(s) não estão mais nesta lista ou não são "
+"acessíveis para você: nenhuma mudança foi criada."
+
+msgid ""
+"GLPI a refusé la création du changement : vérifiez les champs obligatoires "
+"du gabarit de changement et vos droits dans cette entité."
+msgstr ""
+"O GLPI recusou a criação da mudança: verifique os campos obrigatórios do "
+"modelo de mudança e seus direitos nesta entidade."
+
+msgid ""
+"Cette charte ne peut pas être choisie : elle doit être active, avoir un "
+"contenu et concerner l'entité du gabarit."
+msgstr ""
+"Esta política não pode ser escolhida: ela deve estar ativa, ter conteúdo e "
+"abranger a entidade do modelo."
+
+#, php-format
+msgid "%d gabarit(s) d'une autre entité"
+msgstr "%d modelo(s) de outra entidade"
+
+msgid "Date de la fiche"
+msgstr "Data da ficha"
+
+msgid ""
+"Une ligne de ce texte = une ligne sur l'étiquette. Une ligne dont toutes les"
+" variables sont vides n'est pas imprimée."
+msgstr ""
+"Uma linha deste texto = uma linha na etiqueta. Uma linha com todas as "
+"variáveis vazias não é impressa."
+
+msgid "Insérer une variable"
+msgstr "Inserir uma variável"
+
+msgid ""
+"Les champs renseignés des blocs cochés s'ajoutent au tableau du matériel sur"
+" la fiche. Une fois ces blocs enregistrés, le bouton « Insérer une variable "
+"» des gabarits propose leurs champs."
+msgstr ""
+"Os campos preenchidos dos blocos marcados são adicionados à tabela do "
+"equipamento na ficha. Depois de salvar esses blocos, o botão \"Inserir uma "
+"variável\" dos modelos oferece seus campos."
+
+msgid "Nombre maximal de matériels par ticket de changement"
+msgstr "Número máximo de equipamentos por mudança"
+
+msgid ""
+"Vaut pour les matériels cochés dans la page Renouvellement du parc et pour "
+"le changement mensuel, qui prend les fins d'amortissement les plus "
+"anciennes. GLPI rattache les matériels un par un : plus le nombre est grand,"
+" plus la création est longue."
+msgstr ""
+"Vale para os equipamentos marcados na página Renovação do parque e para a "
+"mudança mensal, que pega os fins de depreciação mais antigos. O GLPI vincula"
+" os equipamentos um a um: quanto maior o número, mais demorada é a criação."
+
+#, php-format
+msgid "Charte informatique : %s"
+msgstr "Política de uso de TI: %s"
+
+#, php-format
+msgid ""
+"Charte modifiée entre l'envoi et la signature. Version à la signature : "
+"révision %1$s, empreinte %2$s %3$s"
+msgstr ""
+"Política alterada entre o envio e a assinatura. Versão na assinatura: "
+"revisão %1$s, impressão digital %2$s %3$s"
+
+msgid "Charte à lire dans GLPI :"
+msgstr "Política para ler no GLPI:"
+
+msgid "Contenu de la charte introuvable dans GLPI."
+msgstr "Conteúdo da política não encontrado no GLPI."
+
+#, php-format
+msgid "Document : %s"
+msgstr "Documento: %s"
+
+#, php-format
+msgid "Empreinte %1$s de la charte : %2$s"
+msgstr "Impressão digital %1$s da política: %2$s"
+
+msgid "La charte n'était plus disponible dans GLPI au moment de la signature."
+msgstr ""
+"A política não estava mais disponível no GLPI no momento da assinatura."
+
+#, php-format
+msgid "%1$d matériel(s) coché(s) sur %2$d au maximum"
+msgstr "%1$d equipamento(s) marcado(s) de no máximo %2$d"
+
+#, php-format
+msgid "%1$d à %2$d sur %3$d matériel(s)"
+msgstr "%1$d a %2$d de %3$d equipamento(s)"
+
+#, php-format
+msgid "%d sans filtre"
+msgstr "%d sem filtro"
+
+msgid "Aucun matériel ne correspond à ces filtres."
+msgstr "Nenhum equipamento corresponde a esses filtros."
+
+msgid "Cocher les matériels de cette page, dans la limite du maximum"
+msgstr "Marcar os equipamentos desta página, até o máximo"
+
+#, php-format
+msgid "Cochez les matériels à mettre dans le changement (%d au maximum)."
+msgstr "Marque os equipamentos para incluir na mudança (%d no máximo)."
+
+msgid "Créer le changement avec les matériels cochés"
+msgstr "Criar a mudança com os equipamentos marcados"
+
+msgid ""
+"Durée par défaut, matériels retirés, devise, maximum par changement et "
+"changement mensuel : Configuration"
+msgstr ""
+"Duração padrão, equipamentos retirados, moeda, máximo por mudança e mudança "
+"mensal: Configuração"
+
+#, php-format
+msgid "Déjà dans le changement n°%d"
+msgstr "Já está na mudança nº %d"
+
+msgid "Déjà dans un changement en cours"
+msgstr "Já está em uma mudança em andamento"
+
+msgid "Masquer les matériels déjà dans un changement en cours"
+msgstr "Ocultar os equipamentos que já estão em uma mudança em andamento"
+
+msgid "Matériels cochés"
+msgstr "Equipamentos marcados"
+
+msgid "Maximum atteint : décochez un matériel pour en choisir un autre."
+msgstr "Máximo atingido: desmarque um equipamento para escolher outro."
+
+msgid "Nom, numéro de série ou utilisateur"
+msgstr "Nome, número de série ou usuário"
+
+msgid "Pages de la liste"
+msgstr "Páginas da lista"
+
+#, php-format
+msgid "Retirer %s"
+msgstr "Remover %s"
+
+msgid "Tout afficher"
+msgstr "Mostrar tudo"
+
+msgid "Tout décocher"
+msgstr "Desmarcar tudo"
+
+msgid "Toutes les années"
+msgstr "Todos os anos"
+
+#, php-format
+msgid ""
+"%1$d autre(s) matériel(s) à renouveler ne figurent pas dans ce changement, "
+"limité à %2$d matériels (réglage de la Configuration). La liste complète est"
+" dans Parc > AssetSign > Renouvellement du parc."
+msgstr ""
+"%1$d outro(s) equipamento(s) a renovar não constam nesta mudança, limitada a"
+" %2$d equipamentos (ajuste da Configuração). A lista completa está em Ativos"
+" > AssetSign > Renovação do parque."
+
+msgid "Ouvrez et lisez la charte avant de signer :"
+msgstr "Abra e leia a política antes de assinar:"
+
+#, php-format
+msgid "%1$s, révision %2$s (%3$s)"
+msgstr "%1$s, revisão %2$s (%3$s)"
+
+msgid "Aucune charte de la liste"
+msgstr "Nenhuma política da lista"
+
+msgid ""
+"Le contenu de cette charte est introuvable : choisissez une autre charte."
+msgstr "O conteúdo desta política não foi encontrado: escolha outra política."
+
+msgid "Texte propre à ce gabarit"
+msgstr "Texto próprio deste modelo"
+
+msgid ""
+"Texte saisi avant la liste des chartes. Il reste enregistré si vous "
+"choisissez une charte, et revient si vous reprenez ce choix."
+msgstr ""
+"Texto digitado antes da lista de políticas. Ele continua salvo se você "
+"escolher uma política e volta se você retomar esta opção."
+
+msgid ""
+"Un article de la base de connaissances ou un document GLPI apparaît par son "
+"lien : vérifiez que les bénéficiaires peuvent l'ouvrir. Un texte est recopié"
+" en entier. Le PDF porte toujours le nom, la révision et l'empreinte de la "
+"charte."
+msgstr ""
+"Um artigo da base de conhecimento ou um documento do GLPI aparece como link:"
+" verifique se os beneficiários podem abri-lo. Um texto é copiado por "
+"inteiro. O PDF sempre traz o nome, a revisão e a impressão digital da "
+"política."
