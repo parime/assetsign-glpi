@@ -487,5 +487,20 @@ for action in "add_supply=1&supply=SoftwareLicense:0" "remove_supply=1&supply_id
 done
 expect "front/config.php : licences et consommables de B"       $DENY_W "$(post config.php "update=1&entities_id=$(id b)&recovery_end_date_days=30&enable_license_lines=1&enable_consumable_lines=1")"
 
+# Issue #373 : prêts de matériel réservé (liste, retrait, reprise de la date).
+loans=$(page "$P/loan.php")
+expect "front/loan.php : liste"                               200   "$(code "$P/loan.php")"
+shows  "front/loan.php : retrait de A"                        "reservations_id=$(id reservation_A)\"" oui "$loans"
+shows  "front/loan.php : retrait de B"                        "reservations_id=$(id reservation_B)\"" $SEE_B "$loans"
+shows  "front/loan.php : prêt de A"                           "data-loan-sheet=\"$(id loan_sheet_A)\"" oui "$loans"
+shows  "front/loan.php : prêt de B"                           "data-loan-sheet=\"$(id loan_sheet_B)\"" $SEE_B "$loans"
+expect "front/loan.form.php : réservation de A"               200   "$(code "$P/loan.form.php?reservations_id=$(id reservation_A)")"
+expect "front/loan.form.php : réservation de B"               $NF   "$(code "$P/loan.form.php?reservations_id=$(id reservation_B)")"
+expect "front/loan.form.php : réservation inexistante"        404   "$(code "$P/loan.form.php?reservations_id=999999999")"
+expect "front/loan.form.php : préparer la fiche de B"         $NF_POST "$(post loan.form.php "prepare=1&reservations_id=$(id reservation_B)")"
+expect "front/loan.form.php : reprendre la date, fiche de B"  $NF_POST "$(post loan.form.php "align=1&id=$(id loan_sheet_B)")"
+expect "front/loan.form.php : préparer sans jeton CSRF"       403   "$(code -d "prepare=1&reservations_id=$(id reservation_A)" "$P/loan.form.php")"
+expect "front/config.php : prêts réservés de B"               $DENY_W "$(post config.php "update=1&entities_id=$(id b)&recovery_end_date_days=30&enable_reserved_loans=1")"
+
 rm -f "$JAR"
 exit $FAIL

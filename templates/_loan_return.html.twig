@@ -12,7 +12,6 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
-{# Issue #193 : prets en cours sur la page d'accueil (cf. plugin_assetsign_display_central()) #}
 {# Issue #373 : restitution proposée à l'échéance ; même action que « Nouvelle attribution > Restitution ». #}
 {% if proposal.reason %}
   <span class="small text-secondary" data-loan-return="unavailable"><i class="ti ti-lock me-1" aria-hidden="true"></i>{{ __('Restitution signée impossible : %s', 'assetsign')|format(proposal.reason) }}</span>

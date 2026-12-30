@@ -13741,3 +13741,223 @@ msgid ""
 msgstr ""
 "Возврат № %1$s подписан: лицензия «%2$s» освобождена (возврат подтвердил(а) "
 "%3$s)"
+
+#: templates/loan_list.html.twig templates/loan_panel.html.twig
+#: front/loan.php:29
+msgid "Prêts de matériel"
+msgstr "Выдача оборудования во временное пользование"
+
+#: templates/loan_list.html.twig
+msgid "Retour aux attributions"
+msgstr "Назад к выдачам"
+
+#: templates/loan_list.html.twig
+msgid "Les réservations se font dans Outils > Réservations. Ici, préparez la fiche signée au retrait, suivez les prêts et faites la restitution au retour. Rien n'est créé ni clôturé automatiquement."
+msgstr "Бронирование выполняется в разделе Инструменты > Бронирование. Здесь можно подготовить акт, подписываемый при получении, следить за выдачами и оформить возврат. Ничего не создаётся и не закрывается автоматически."
+
+#: templates/loan_list.html.twig
+msgid "Les fiches de prêt depuis une réservation ne sont pas activées pour vos entités (configuration du plugin, onglet Attribution). Les prêts déjà en cours restent affichés."
+msgstr "Акты временной выдачи по бронированию не включены для ваших организаций (настройки плагина, вкладка «Выдача»). Текущие выдачи по-прежнему отображаются."
+
+#: templates/loan_list.html.twig
+msgid "Retraits à préparer"
+msgstr "Выдачи к подготовке"
+
+#: templates/loan_list.html.twig
+#, php-format
+msgid "Aucune réservation à remettre dans les %d prochains jours."
+msgstr "Нет бронирований к выдаче в ближайшие дни (%d)."
+
+#: templates/loan_list.html.twig
+msgid "Retrait prévu"
+msgstr "Планируемая выдача"
+
+#: templates/loan_list.html.twig
+msgid "Fin de la réservation"
+msgstr "Окончание бронирования"
+
+#: templates/loan_list.html.twig templates/loan_reservation.html.twig
+msgid "Préparer la fiche de prêt"
+msgstr "Подготовить акт временной выдачи"
+
+#: templates/loan_list.html.twig
+msgid "Aucun prêt en cours."
+msgstr "Нет текущих выдач."
+
+#: templates/loan_list.html.twig
+#, php-format
+msgid "Seuls les %d prêts dont le retour est le plus proche sont affichés."
+msgstr "Показаны только выдачи с ближайшим сроком возврата (%d)."
+
+#: templates/_loan_differences.html.twig
+msgid "La réservation a été supprimée dans GLPI. Le prêt continue avec la date de cette fiche."
+msgstr "Бронирование удалено в GLPI. Выдача продолжается с датой из этого акта."
+
+#: templates/_loan_differences.html.twig
+#, php-format
+msgid "La réservation se termine maintenant le %s. La fiche garde sa date tant que vous ne la changez pas."
+msgstr "Бронирование теперь заканчивается %s. Дата в акте сохраняется, пока вы её не измените."
+
+#: templates/_loan_differences.html.twig
+msgid "Le bénéficiaire ou le matériel de la réservation a changé depuis. Fiche non signée : annulez-la, puis préparez-en une nouvelle. Fiche signée : faites la restitution."
+msgstr "Получатель или оборудование в бронировании с тех пор изменились. Акт не подписан: отмените его и подготовьте новый. Акт подписан: оформите возврат."
+
+#: templates/_loan_differences.html.twig
+#, php-format
+msgid "Reprendre la date de la réservation (%s)"
+msgstr "Взять дату бронирования (%s)"
+
+#: templates/_loan_origin.html.twig
+#, php-format
+msgid "Réservation n° %1$d : du %2$s au %3$s"
+msgstr "Бронирование № %1$d: с %2$s по %3$s"
+
+#: templates/_loan_origin.html.twig
+msgid "Ouvrir la réservation"
+msgstr "Открыть бронирование"
+
+#: templates/_loan_origin.html.twig
+#, php-format
+msgid "Fiche préparée depuis la réservation n° %d."
+msgstr "Акт подготовлен по бронированию № %d."
+
+#: templates/_loan_origin.html.twig
+msgid "Le retour est prévu : pensez à faire signer la restitution."
+msgstr "Подошёл срок возврата: не забудьте подписать возврат."
+
+#: templates/config_form.html.twig
+msgid "Prêts de matériel réservé"
+msgstr "Выдача забронированного оборудования"
+
+#: templates/config_form.html.twig
+msgid "Faire signer une fiche de prêt au retrait d'un matériel réservé"
+msgstr "Подписывать акт временной выдачи при получении забронированного оборудования"
+
+#: templates/config_form.html.twig
+msgid "Les réservations restent celles de GLPI (Outils > Réservations). Au retrait, le technicien prépare depuis la réservation, ou depuis Parc > AssetSign > Attributions, une fiche déjà remplie : bénéficiaire, matériel et date de retour prévue. Le matériel est alors affecté à la personne."
+msgstr "Бронирования остаются в GLPI (Инструменты > Бронирование). При получении специалист готовит из бронирования или из раздела Активы > AssetSign > Выдачи уже заполненный акт: получатель, оборудование и планируемая дата возврата. Оборудование при этом назначается сотруднику."
+
+#: templates/config_form.html.twig
+msgid "Proposer la restitution (jours avant le retour prévu, 0 = le jour même)"
+msgstr "Предлагать возврат (дней до планируемой даты, 0 = в тот же день)"
+
+#: templates/config_form.html.twig
+msgid "Un bouton apparaît sur la fiche et dans la liste des prêts ; rien n'est créé ni clôturé sans votre clic. Pour une restitution signée, cochez aussi « Signature lors de la restitution » (onglet Restitution). Le rappel par e-mail et le ticket de retard se règlent dans l'onglet Général."
+msgstr "Кнопка появляется в акте и в списке выдач; без вашего нажатия ничего не создаётся и не закрывается. Для подписанного возврата отметьте также «Подпись при возврате» (вкладка «Возврат»). Напоминание по почте и заявка о просрочке настраиваются на вкладке «Общие»."
+
+#: templates/loan_reservation.html.twig templates/loan_form.html.twig
+#: src/ReservedLoan.php:178
+msgid "Cette réservation a déjà une fiche de prêt."
+msgstr "У этого бронирования уже есть акт временной выдачи."
+
+#: templates/loan_reservation.html.twig
+msgid "Au retrait du matériel, faites signer une fiche de prêt déjà remplie."
+msgstr "При получении оборудования дайте подписать уже заполненный акт временной выдачи."
+
+#: templates/loan_panel.html.twig
+#, php-format
+msgid "%d retrait à préparer"
+msgid_plural "%d retraits à préparer"
+msgstr[0] "%d выдача к подготовке"
+msgstr[1] "%d выдачи к подготовке"
+msgstr[2] "%d выдач к подготовке"
+
+#: templates/loan_panel.html.twig
+#, php-format
+msgid "%d prêt en cours"
+msgid_plural "%d prêts en cours"
+msgstr[0] "%d текущая выдача"
+msgstr[1] "%d текущие выдачи"
+msgstr[2] "%d текущих выдач"
+
+#: templates/loan_panel.html.twig
+#, php-format
+msgid "%d restitution à faire"
+msgid_plural "%d restitutions à faire"
+msgstr[0] "%d возврат к оформлению"
+msgstr[1] "%d возврата к оформлению"
+msgstr[2] "%d возвратов к оформлению"
+
+#: templates/loan_panel.html.twig templates/loan_form.html.twig
+msgid "Voir les prêts"
+msgstr "Показать выдачи"
+
+#: templates/_loan_return.html.twig
+#, php-format
+msgid "Restitution signée impossible : %s"
+msgstr "Подписанный возврат невозможен: %s"
+
+#: templates/_loan_return.html.twig
+msgid "Le matériel sera retiré à cette personne dans GLPI et une fiche de restitution sera préparée pour sa signature. Continuer ?"
+msgstr "Оборудование будет снято с этого сотрудника в GLPI, и для подписи будет подготовлен акт возврата. Продолжить?"
+
+#: templates/_loan_return.html.twig
+msgid "Préparer la restitution"
+msgstr "Подготовить возврат"
+
+#: templates/loan_form.html.twig front/loan.form.php:71
+msgid "Fiche de prêt"
+msgstr "Акт временной выдачи"
+
+#: templates/loan_form.html.twig
+msgid "Réservation"
+msgstr "Бронирование"
+
+#: templates/loan_form.html.twig
+#, php-format
+msgid "Du %1$s au %2$s"
+msgstr "С %1$s по %2$s"
+
+#: templates/loan_form.html.twig
+msgid "La réservation n'a pas encore commencé : préparez la fiche au moment du retrait."
+msgstr "Бронирование ещё не началось: подготовьте акт в момент получения."
+
+#: templates/loan_form.html.twig
+msgid "Le matériel sera affecté à cette personne dans GLPI dès la préparation de la fiche."
+msgstr "Оборудование будет назначено этому сотруднику в GLPI сразу после подготовки акта."
+
+#: templates/loan_form.html.twig
+msgid "Compléter d'abord (brouillon)"
+msgstr "Сначала дополнить (черновик)"
+
+#: front/loan.form.php:58
+msgid "Fiche de prêt envoyée pour signature."
+msgstr "Акт временной выдачи отправлен на подпись."
+
+#: front/loan.form.php:60
+msgid "Fiche de prêt préparée en brouillon : complétez-la puis envoyez-la pour signature."
+msgstr "Акт временной выдачи подготовлен как черновик: дополните его и отправьте на подпись."
+
+#: src/Assetsign.php:2390
+msgid "Le matériel n'a pas pu être affecté à cette personne dans GLPI : aucune fiche n'a été créée."
+msgstr "Не удалось назначить оборудование этому сотруднику в GLPI: акт не создан."
+
+#: src/ReservedLoan.php:125
+msgid "Les fiches de prêt depuis une réservation sont désactivées pour cette entité."
+msgstr "Акты временной выдачи по бронированию отключены для этой организации."
+
+#: src/ReservedLoan.php:131
+msgid "Cette réservation est terminée."
+msgstr "Это бронирование завершено."
+
+#: src/ReservedLoan.php:141
+#, php-format
+msgid "Ce matériel est encore affecté à %s dans GLPI : faites d'abord sa restitution."
+msgstr "Это оборудование всё ещё назначено в GLPI: %s. Сначала оформите возврат."
+
+#: src/ReservedLoan.php:148
+#, php-format
+msgid "Ce matériel est déjà en prêt (fiche n° %s) : prolongez ce prêt ou faites la restitution."
+msgstr "Это оборудование уже выдано (акт № %s): продлите выдачу или оформите возврат."
+
+#: src/ReservedLoan.php:169
+msgid "La fiche de cette réservation est déjà en cours de préparation."
+msgstr "Акт для этого бронирования уже готовится."
+
+#: src/ReservedLoan.php:175
+msgid "Réservation introuvable."
+msgstr "Бронирование не найдено."
+
+#: src/ReservedLoan.php:261
+msgid "La date de la réservation ne peut pas être reprise sur cette fiche."
+msgstr "Дату бронирования нельзя использовать в этом акте."

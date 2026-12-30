@@ -12358,3 +12358,223 @@ msgid ""
 msgstr ""
 "Zwrot nr %1$s podpisany: licencja „%2$s” zwolniona (zwrot potwierdzony przez "
 "%3$s)"
+
+#: templates/loan_list.html.twig templates/loan_panel.html.twig
+#: front/loan.php:29
+msgid "Prêts de matériel"
+msgstr "Wypożyczenia sprzętu"
+
+#: templates/loan_list.html.twig
+msgid "Retour aux attributions"
+msgstr "Powrót do przekazań"
+
+#: templates/loan_list.html.twig
+msgid "Les réservations se font dans Outils > Réservations. Ici, préparez la fiche signée au retrait, suivez les prêts et faites la restitution au retour. Rien n'est créé ni clôturé automatiquement."
+msgstr "Rezerwacje wykonuje się w Narzędzia > Rezerwacje. Tutaj przygotujesz formularz podpisywany przy odbiorze, prześledzisz wypożyczenia i wykonasz zwrot. Nic nie jest tworzone ani zamykane automatycznie."
+
+#: templates/loan_list.html.twig
+msgid "Les fiches de prêt depuis une réservation ne sont pas activées pour vos entités (configuration du plugin, onglet Attribution). Les prêts déjà en cours restent affichés."
+msgstr "Formularze wypożyczenia z rezerwacji nie są włączone dla Twoich jednostek (konfiguracja wtyczki, zakładka Przekazanie). Trwające wypożyczenia są nadal widoczne."
+
+#: templates/loan_list.html.twig
+msgid "Retraits à préparer"
+msgstr "Odbiory do przygotowania"
+
+#: templates/loan_list.html.twig
+#, php-format
+msgid "Aucune réservation à remettre dans les %d prochains jours."
+msgstr "Brak rezerwacji do wydania w ciągu najbliższych %d dni."
+
+#: templates/loan_list.html.twig
+msgid "Retrait prévu"
+msgstr "Planowany odbiór"
+
+#: templates/loan_list.html.twig
+msgid "Fin de la réservation"
+msgstr "Koniec rezerwacji"
+
+#: templates/loan_list.html.twig templates/loan_reservation.html.twig
+msgid "Préparer la fiche de prêt"
+msgstr "Przygotuj formularz wypożyczenia"
+
+#: templates/loan_list.html.twig
+msgid "Aucun prêt en cours."
+msgstr "Brak trwających wypożyczeń."
+
+#: templates/loan_list.html.twig
+#, php-format
+msgid "Seuls les %d prêts dont le retour est le plus proche sont affichés."
+msgstr "Wyświetlane są tylko wypożyczenia z najbliższym terminem zwrotu (%d)."
+
+#: templates/_loan_differences.html.twig
+msgid "La réservation a été supprimée dans GLPI. Le prêt continue avec la date de cette fiche."
+msgstr "Rezerwacja została usunięta w GLPI. Wypożyczenie trwa z datą z tego formularza."
+
+#: templates/_loan_differences.html.twig
+#, php-format
+msgid "La réservation se termine maintenant le %s. La fiche garde sa date tant que vous ne la changez pas."
+msgstr "Rezerwacja kończy się teraz %s. Formularz zachowuje swoją datę, dopóki jej nie zmienisz."
+
+#: templates/_loan_differences.html.twig
+msgid "Le bénéficiaire ou le matériel de la réservation a changé depuis. Fiche non signée : annulez-la, puis préparez-en une nouvelle. Fiche signée : faites la restitution."
+msgstr "Odbiorca lub sprzęt w rezerwacji zmienił się od tego czasu. Formularz niepodpisany: anuluj go i przygotuj nowy. Formularz podpisany: wykonaj zwrot."
+
+#: templates/_loan_differences.html.twig
+#, php-format
+msgid "Reprendre la date de la réservation (%s)"
+msgstr "Użyj daty rezerwacji (%s)"
+
+#: templates/_loan_origin.html.twig
+#, php-format
+msgid "Réservation n° %1$d : du %2$s au %3$s"
+msgstr "Rezerwacja nr %1$d: od %2$s do %3$s"
+
+#: templates/_loan_origin.html.twig
+msgid "Ouvrir la réservation"
+msgstr "Otwórz rezerwację"
+
+#: templates/_loan_origin.html.twig
+#, php-format
+msgid "Fiche préparée depuis la réservation n° %d."
+msgstr "Formularz przygotowany z rezerwacji nr %d."
+
+#: templates/_loan_origin.html.twig
+msgid "Le retour est prévu : pensez à faire signer la restitution."
+msgstr "Nadszedł termin zwrotu: pamiętaj o podpisaniu zwrotu."
+
+#: templates/config_form.html.twig
+msgid "Prêts de matériel réservé"
+msgstr "Wypożyczenia zarezerwowanego sprzętu"
+
+#: templates/config_form.html.twig
+msgid "Faire signer une fiche de prêt au retrait d'un matériel réservé"
+msgstr "Podpisywanie formularza wypożyczenia przy odbiorze zarezerwowanego sprzętu"
+
+#: templates/config_form.html.twig
+msgid "Les réservations restent celles de GLPI (Outils > Réservations). Au retrait, le technicien prépare depuis la réservation, ou depuis Parc > AssetSign > Attributions, une fiche déjà remplie : bénéficiaire, matériel et date de retour prévue. Le matériel est alors affecté à la personne."
+msgstr "Rezerwacje pozostają w GLPI (Narzędzia > Rezerwacje). Przy odbiorze technik przygotowuje z rezerwacji lub z Zasoby > AssetSign > Przekazania wypełniony formularz: odbiorca, sprzęt i planowany termin zwrotu. Sprzęt zostaje wtedy przypisany do osoby."
+
+#: templates/config_form.html.twig
+msgid "Proposer la restitution (jours avant le retour prévu, 0 = le jour même)"
+msgstr "Proponuj zwrot (dni przed planowanym zwrotem, 0 = tego samego dnia)"
+
+#: templates/config_form.html.twig
+msgid "Un bouton apparaît sur la fiche et dans la liste des prêts ; rien n'est créé ni clôturé sans votre clic. Pour une restitution signée, cochez aussi « Signature lors de la restitution » (onglet Restitution). Le rappel par e-mail et le ticket de retard se règlent dans l'onglet Général."
+msgstr "Na formularzu i na liście wypożyczeń pojawia się przycisk; nic nie jest tworzone ani zamykane bez Twojego kliknięcia. Aby zwrot był podpisywany, zaznacz też „Podpis przy zwrocie” (zakładka Zwrot). Przypomnienie e-mail i zgłoszenie o opóźnieniu ustawia się w zakładce Ogólne."
+
+#: templates/loan_reservation.html.twig templates/loan_form.html.twig
+#: src/ReservedLoan.php:178
+msgid "Cette réservation a déjà une fiche de prêt."
+msgstr "Ta rezerwacja ma już formularz wypożyczenia."
+
+#: templates/loan_reservation.html.twig
+msgid "Au retrait du matériel, faites signer une fiche de prêt déjà remplie."
+msgstr "Przy odbiorze sprzętu poproś o podpisanie wypełnionego formularza wypożyczenia."
+
+#: templates/loan_panel.html.twig
+#, php-format
+msgid "%d retrait à préparer"
+msgid_plural "%d retraits à préparer"
+msgstr[0] "%d odbiór do przygotowania"
+msgstr[1] "%d odbiory do przygotowania"
+msgstr[2] "%d odbiorów do przygotowania"
+
+#: templates/loan_panel.html.twig
+#, php-format
+msgid "%d prêt en cours"
+msgid_plural "%d prêts en cours"
+msgstr[0] "%d trwające wypożyczenie"
+msgstr[1] "%d trwające wypożyczenia"
+msgstr[2] "%d trwających wypożyczeń"
+
+#: templates/loan_panel.html.twig
+#, php-format
+msgid "%d restitution à faire"
+msgid_plural "%d restitutions à faire"
+msgstr[0] "%d zwrot do wykonania"
+msgstr[1] "%d zwroty do wykonania"
+msgstr[2] "%d zwrotów do wykonania"
+
+#: templates/loan_panel.html.twig templates/loan_form.html.twig
+msgid "Voir les prêts"
+msgstr "Zobacz wypożyczenia"
+
+#: templates/_loan_return.html.twig
+#, php-format
+msgid "Restitution signée impossible : %s"
+msgstr "Podpisany zwrot niemożliwy: %s"
+
+#: templates/_loan_return.html.twig
+msgid "Le matériel sera retiré à cette personne dans GLPI et une fiche de restitution sera préparée pour sa signature. Continuer ?"
+msgstr "Sprzęt zostanie odpisany tej osobie w GLPI i zostanie przygotowany formularz zwrotu do podpisu. Kontynuować?"
+
+#: templates/_loan_return.html.twig
+msgid "Préparer la restitution"
+msgstr "Przygotuj zwrot"
+
+#: templates/loan_form.html.twig front/loan.form.php:71
+msgid "Fiche de prêt"
+msgstr "Formularz wypożyczenia"
+
+#: templates/loan_form.html.twig
+msgid "Réservation"
+msgstr "Rezerwacja"
+
+#: templates/loan_form.html.twig
+#, php-format
+msgid "Du %1$s au %2$s"
+msgstr "Od %1$s do %2$s"
+
+#: templates/loan_form.html.twig
+msgid "La réservation n'a pas encore commencé : préparez la fiche au moment du retrait."
+msgstr "Rezerwacja jeszcze się nie rozpoczęła: przygotuj formularz przy odbiorze."
+
+#: templates/loan_form.html.twig
+msgid "Le matériel sera affecté à cette personne dans GLPI dès la préparation de la fiche."
+msgstr "Sprzęt zostanie przypisany tej osobie w GLPI z chwilą przygotowania formularza."
+
+#: templates/loan_form.html.twig
+msgid "Compléter d'abord (brouillon)"
+msgstr "Najpierw uzupełnij (szkic)"
+
+#: front/loan.form.php:58
+msgid "Fiche de prêt envoyée pour signature."
+msgstr "Formularz wypożyczenia wysłany do podpisu."
+
+#: front/loan.form.php:60
+msgid "Fiche de prêt préparée en brouillon : complétez-la puis envoyez-la pour signature."
+msgstr "Formularz wypożyczenia przygotowany jako szkic: uzupełnij go i wyślij do podpisu."
+
+#: src/Assetsign.php:2390
+msgid "Le matériel n'a pas pu être affecté à cette personne dans GLPI : aucune fiche n'a été créée."
+msgstr "Nie udało się przypisać sprzętu tej osobie w GLPI: nie utworzono formularza."
+
+#: src/ReservedLoan.php:125
+msgid "Les fiches de prêt depuis une réservation sont désactivées pour cette entité."
+msgstr "Formularze wypożyczenia z rezerwacji są wyłączone dla tej jednostki."
+
+#: src/ReservedLoan.php:131
+msgid "Cette réservation est terminée."
+msgstr "Ta rezerwacja się zakończyła."
+
+#: src/ReservedLoan.php:141
+#, php-format
+msgid "Ce matériel est encore affecté à %s dans GLPI : faites d'abord sa restitution."
+msgstr "Ten sprzęt jest nadal przypisany w GLPI do: %s. Najpierw wykonaj zwrot."
+
+#: src/ReservedLoan.php:148
+#, php-format
+msgid "Ce matériel est déjà en prêt (fiche n° %s) : prolongez ce prêt ou faites la restitution."
+msgstr "Ten sprzęt jest już wypożyczony (formularz nr %s): przedłuż wypożyczenie lub wykonaj zwrot."
+
+#: src/ReservedLoan.php:169
+msgid "La fiche de cette réservation est déjà en cours de préparation."
+msgstr "Formularz dla tej rezerwacji jest już przygotowywany."
+
+#: src/ReservedLoan.php:175
+msgid "Réservation introuvable."
+msgstr "Nie znaleziono rezerwacji."
+
+#: src/ReservedLoan.php:261
+msgid "La date de la réservation ne peut pas être reprise sur cette fiche."
+msgstr "Nie można użyć daty rezerwacji w tym formularzu."
