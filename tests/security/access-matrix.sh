@@ -473,7 +473,7 @@ else
   expect "front/charter.form.php : modifier sans le droit"      403   "$(post charter.form.php "update=1&id=$(id charter_A)&name=securite")"
   expect "front/charter.form.php : supprimer sans le droit"     403   "$(post charter.form.php "purge=1&id=$(id charter_A)")"
   expect "front/charter.form.php : conditions sans le droit"    403   "$(code "$P/charter.form.php?id=$(id terms_A)")"
-  expect "front/config.php : réglages généraux sans ce droit"   200   "$(code "$P/config.php?entities_id=$(id a)")"
+  code "$P/setup.php" >/dev/null; expect "front/config.php : réglages généraux sans ce droit"   200   "$(code "$P/config.php?entities_id=$(id a)")"
 fi
 
 # Issue #508 : réglages des dates de l'onglet Gestion (mise en service, dernier inventaire physique).
