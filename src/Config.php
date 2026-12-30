@@ -263,6 +263,8 @@ class Config extends Compat\Base\ConfigBase
         // Issue #280 : technicien de la fiche = technicien responsable du materiel s'il existe.
         // Desactive par defaut : la fiche garde la personne qui la genere, comme avant.
         'technician_from_item'                => 0,
+        // Issue #513 : fiche d'un arrivant sans compte GLPI. Desactivee par defaut.
+        'enable_newcomer_sheets'              => 0,
         // Issue #322 : attestation d'effacement exigee avant une sortie de materiel. Desactivee par
         // defaut ; l'administrateur choisit d'avertir ou de bloquer, et pour quels types de fiche.
         'wipe_requirement'                    => 0,
@@ -1211,6 +1213,7 @@ class Config extends Compat\Base\ConfigBase
            'doc_header_enabled'  => (int) !empty($input['doc_header_enabled']),
            // Issue #280 : technicien responsable du materiel.
            'technician_from_item' => (int) !empty($input['technician_from_item']),
+           'enable_newcomer_sheets' => (int) !empty($input['enable_newcomer_sheets']), // issue #513
            'doc_header_doc_type' => mb_substr(trim((string) ($input['doc_header_doc_type'] ?? '')), 0, Pdf\DocumentControlHeader::MAX_LENGTH),
            // Issue #322 : attestation d'effacement exigee (mode et types de fiche concernes).
            'wipe_requirement'    => WipeRequirement::normalizeMode($input['wipe_requirement'] ?? 0),
@@ -1640,6 +1643,7 @@ class Config extends Compat\Base\ConfigBase
                 `doc_header_enabled` tinyint NOT NULL DEFAULT 0,
                 `doc_header_doc_type` varchar(255) NOT NULL DEFAULT '',
                 `technician_from_item` tinyint NOT NULL DEFAULT 0,
+                `enable_newcomer_sheets` tinyint NOT NULL DEFAULT 0,
                 `wipe_requirement` int NOT NULL DEFAULT 0,
                 `wipe_required_types` varchar(255) NOT NULL DEFAULT '[3,4]',
                 `report_ticket_entity` int NOT NULL DEFAULT -1,
@@ -1809,6 +1813,10 @@ class Config extends Compat\Base\ConfigBase
          // Issue #280 : technicien responsable du materiel, desactive (rien ne change).
          if (!$DB->fieldExists($table, 'technician_from_item')) {
              $migration->addField($table, 'technician_from_item', 'bool', ['value' => 0]);
+         }
+         // Issue #513 : fiche d'un arrivant sans compte, desactivee (rien ne change).
+         if (!$DB->fieldExists($table, 'enable_newcomer_sheets')) {
+             $migration->addField($table, 'enable_newcomer_sheets', 'bool', ['value' => 0, 'after' => 'technician_from_item']);
          }
          if (!$DB->fieldExists($table, 'wipe_requirement')) {
              // Issue #322 : attestation d'effacement exigee, desactivee par defaut.

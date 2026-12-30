@@ -104,6 +104,12 @@ class Assetsign extends Compat\Base\AssetsignBase
      * utilisateur GLPI affecte au materiel).
      */
    public const BENEFICIARY_EXTERNAL = 1;
+    /**
+     * Issue #513 : arrivant dont le compte GLPI n'existe pas encore (nom en texte libre, meme colonne
+     * que l'externe). Provisoire : la fiche reste en brouillon jusqu'a son rattachement a un compte,
+     * confirme par une personne (cf. NewcomerSheet), et redevient alors BENEFICIARY_INTERNAL.
+     */
+   public const BENEFICIARY_NEWCOMER = 2;
 
     // --- Types --------------------------------------------------------------------
    public const TYPE_HANDOVER = 0; // assetsign
@@ -155,6 +161,9 @@ class Assetsign extends Compat\Base\AssetsignBase
     /** Issue #282 : fiches en attente affichees en tete de la liste (les autres : liste filtree). */
    /** Issue #571 : colonne « Actions » de la liste (copier un nouveau lien, relancer, annuler). */
    public const SEARCH_OPTION_ACTIONS = 17;
+
+   /** Issue #513 : colonne « Rattachement au compte » (18 a 21 : cf. HandoverParties). */
+   public const SEARCH_OPTION_NEWCOMER = 22;
 
    /** Issue #571 : réglage interne, colonne « Actions » déjà ajoutée aux listes existantes. */
    public const ACTIONS_COLUMN_KEY = 'attributions_actions_column';
@@ -391,6 +400,18 @@ class Assetsign extends Compat\Base\AssetsignBase
            'massiveaction'    => false,
        ];
 
+       // Issue #513 : fiche d'un arrivant qui attend son rattachement a un compte, avec son anciennete.
+       $tab[] = [
+           'id'               => self::SEARCH_OPTION_NEWCOMER,
+           'table'            => self::getTable(),
+           'field'            => 'beneficiary_type',
+           'name'             => __('Rattachement au compte', 'assetsign'),
+           'datatype'         => 'specific',
+           'searchtype'       => 'equals',
+           'additionalfields' => ['status', 'date_creation', 'is_deleted'],
+           'massiveaction'    => false,
+       ];
+
        // Issue #572 : qui a préparé la fiche, affectation précédente, qui a remis le matériel.
        return array_merge($tab, HandoverParties::searchOptions(self::getTable()));
    }
@@ -550,6 +571,9 @@ class Assetsign extends Compat\Base\AssetsignBase
       if ($field === 'type') {
           return self::getTypes()[$values['type']] ?? $values['type'];
       }
+      if ($field === 'beneficiary_type') {
+          return self::newcomerCell($values);
+      }
       if ($field === 'items_id' && isset($values['itemtype'])) {
           return self::itemCell((string) $values['itemtype'], (int) $values['items_id']);
       }
@@ -578,6 +602,34 @@ class Assetsign extends Compat\Base\AssetsignBase
     /** Cellule vide : sur une chaîne vide, le moteur de recherche affiche la valeur brute (« 0 », numéro). */
    private static function emptyCell(): string {
        return TwigBlocks::fragment('components/empty_cell.html.twig');
+   }
+
+    /** Issue #513 : filtre « Rattachement au compte » du moteur de recherche. */
+   public static function getSpecificValueToSelect($field, $name = '', $values = '', array $options = []) {
+      if ($field === 'beneficiary_type') {
+          return \Dropdown::showFromArray($name, [
+              self::BENEFICIARY_NEWCOMER => __('Arrivant à rattacher', 'assetsign'),
+              self::BENEFICIARY_INTERNAL => __('Compte GLPI', 'assetsign'),
+              self::BENEFICIARY_EXTERNAL => __('Externe', 'assetsign'),
+          ], ['value' => (int) (is_array($values) ? ($values[$field] ?? 0) : $values), 'display' => false]);
+      }
+       return parent::getSpecificValueToSelect($field, $name, $values, $options);
+   }
+
+    /**
+     * Issue #513 : pastille « En attente de rattachement » d'une ligne de la liste.
+     *
+     * @param array<string, mixed> $values
+     */
+   private static function newcomerCell(array $values): string {
+       $badge = NewcomerSheet::badge($values);
+      if ($badge === null) {
+          return self::emptyCell();
+      }
+      if ((int) \Search::$output_type !== \Search::HTML_OUTPUT) {
+          return $badge['label'];
+      }
+       return TwigBlocks::fragment('components/newcomer_badge.html.twig', ['badge' => $badge]);
    }
 
     /** Issue #571 : matériel d'une ligne de la liste ; lien seulement si l'utilisateur peut le lire. */
@@ -784,6 +836,8 @@ class Assetsign extends Compat\Base\AssetsignBase
                : null,
            // Issue #572 : préparateur, affectation précédente, remise en main propre.
            'parties'      => $this->isNewID($ID) ? null : HandoverParties::getDisplayData($this),
+           // Issue #513 : arrivant sans compte, panneau de rattachement.
+           'newcomer'     => $this->isNewID($ID) ? null : NewcomerSheet::getDisplayData($this),
            'csrf_token'   => \Session::getNewCSRFToken(),
        ]);
 
@@ -1280,6 +1334,18 @@ class Assetsign extends Compat\Base\AssetsignBase
               'active' => $listed === $statuses,
           ];
        }
+       // Issue #513 : arrivants sans compte ; compteur affiche seulement s'il y en a.
+       $newcomers = NewcomerSheet::countPending();
+       if ($newcomers > 0) {
+          $counters[] = [
+              'label'  => __('Arrivants à rattacher à un compte', 'assetsign'),
+              'icon'   => 'ti ti-user-question',
+              'color'  => 'bg-warning-subtle text-warning-emphasis',
+              'count'  => $newcomers,
+              'url'    => NewcomerSheet::getListURL(),
+              'active' => NewcomerSheet::isListed($params),
+          ];
+       }
 
        \Glpi\Application\View\TemplateRenderer::getInstance()->display('@assetsign/attributions_home.html.twig', [
            'counters'     => $counters,
@@ -1316,11 +1382,16 @@ class Assetsign extends Compat\Base\AssetsignBase
        return $links;
    }
 
+    /** Beneficiaire sans compte, au nom saisi en texte : externe, ou arrivant pas encore rattache (#513). */
+   public function hasTypedBeneficiary(): bool {
+       return in_array((int) ($this->fields['beneficiary_type'] ?? self::BENEFICIARY_INTERNAL), [self::BENEFICIARY_EXTERNAL, self::BENEFICIARY_NEWCOMER], true);
+   }
+
     /**
      * Nom affiche du beneficiaire : compte GLPI (prenom nom) ou nom saisi pour un externe.
      */
    public function getBeneficiaryDisplayName(): string {
-      if ((int) ($this->fields['beneficiary_type'] ?? 0) === self::BENEFICIARY_EXTERNAL) {
+      if ($this->hasTypedBeneficiary()) {
           return (string) ($this->fields['external_beneficiary_name'] ?? '');
       }
        $usersId = (int) ($this->fields['users_id'] ?? 0);
@@ -1479,6 +1550,10 @@ class Assetsign extends Compat\Base\AssetsignBase
        $cards = [
            ['action' => 'handover', 'type' => self::TYPE_HANDOVER, 'reason' => $handoverReason,
                'help' => __('Remettre le matériel à un utilisateur : il le signe à réception.', 'assetsign')],
+           // Issue #513 : arrivant dont le compte n'existe pas encore.
+           ['action' => 'newcomer', 'type' => 'newcomer', 'reason' => NewcomerSheet::unavailableReason($item),
+               'label' => __('Arrivant sans compte', 'assetsign'), 'icon' => 'ti ti-user-question',
+               'help' => __('Le compte GLPI de la personne n\'existe pas encore : préparez la fiche à son nom, elle sera signée une fois rattachée à son compte.', 'assetsign')],
            ['action' => 'return', 'type' => self::TYPE_RETURN, 'reason' => $returnReason,
                'help' => __('Reprendre le matériel à son utilisateur actuel : il signe la restitution.', 'assetsign')],
        ];
@@ -2041,6 +2116,13 @@ class Assetsign extends Compat\Base\AssetsignBase
 
        // Le materiel est purge : on conserve l'historique des remises (preuve),
        // on ne les supprime jamais en cascade.
+      foreach ($DB->request(['FROM' => self::getTable(), 'WHERE' => [
+           'itemtype'         => $item->getType(),
+           'items_id'         => $item->getID(),
+           'beneficiary_type' => self::BENEFICIARY_NEWCOMER,
+       ]]) as $row) {
+          NewcomerSheet::eraseIfNewcomer($row); // issue #513
+      }
        $DB->update(self::getTable(), ['is_deleted' => 1], [
            'itemtype' => $item->getType(),
            'items_id' => $item->getID(),
@@ -2198,6 +2280,7 @@ class Assetsign extends Compat\Base\AssetsignBase
       if ((int) $this->fields['status'] !== self::STATUS_DRAFT) {
           throw new \RuntimeException(__('Cette feuille a déjà été envoyée.', 'assetsign'));
       }
+       NewcomerSheet::assertAttached($this);
        // Issue #322 : attestation d'effacement exigee avant l'envoi (bloquant) ou signalee.
        $wipeMode = WipeRequirement::check(
            (string) $this->fields['itemtype'],
@@ -2905,6 +2988,7 @@ class Assetsign extends Compat\Base\AssetsignBase
        ]) as $row) {
           $DB->update(self::getTable(), ['status' => self::STATUS_CANCELLED], ['id' => $row['id']]);
           Token::invalidateForAssetsign((int) $row['id']);
+          NewcomerSheet::eraseIfNewcomer($row);
           // Ecrit directement en SQL (pas via update()) pour eviter un aller-retour
           // complet par assetsign dans une boucle de reaffectation : l'historique natif
           // de CommonDBTM (declenche par update()) est donc court-circuite ici, on le
@@ -2942,6 +3026,9 @@ class Assetsign extends Compat\Base\AssetsignBase
       }
        $this->update(['id' => $this->getID(), 'status' => self::STATUS_CANCELLED]);
        Token::invalidateForAssetsign($this->getID());
+       // Issue #513 : arrivee annulee, les donnees de la personne sont effacees.
+       NewcomerSheet::eraseIfNewcomer($this->fields);
+       $this->getFromDB($this->getID());
    }
 
     /**
@@ -3100,6 +3187,7 @@ class Assetsign extends Compat\Base\AssetsignBase
      * Genere le PDF, cree le jeton de signature, envoie la notification initiale.
      */
    public function launchWorkflow(?Config $config = null, bool $grouped = false): void {
+       NewcomerSheet::assertAttached($this); // issue #513 : ni lien, ni signature sans compte
        $config ??= Config::getForEntity((int) $this->fields['entities_id']);
 
        // Point de passage commun a toutes les voies de creation (automatique par
@@ -3222,8 +3310,8 @@ class Assetsign extends Compat\Base\AssetsignBase
    }
 
    public function getBeneficiary(): array {
-      if ((int) ($this->fields['beneficiary_type'] ?? self::BENEFICIARY_INTERNAL) === self::BENEFICIARY_EXTERNAL) {
-          // Beneficiaire externe (cf. BENEFICIARY_EXTERNAL) : pas de ligne
+      if ($this->hasTypedBeneficiary()) {
+          // Beneficiaire externe (cf. BENEFICIARY_EXTERNAL) ou arrivant : pas de ligne
           // glpi_users a joindre, le nom/contact vient du texte libre saisi
           // a la creation (cf. createManual()). Meme forme de tableau que le
           // cas interne ci-dessous (firstname/realname/email) pour que les
@@ -5171,6 +5259,8 @@ class Assetsign extends Compat\Base\AssetsignBase
            'status'        => self::STATUS_DRAFT,
            'is_deleted'    => 0,
            'users_id_tech' => [$users_id, 0],
+           // Issue #513 : une fiche d'arrivant ne peut pas partir avant son rattachement (autre compteur).
+           'NOT'           => ['beneficiary_type' => self::BENEFICIARY_NEWCOMER],
        ] + getEntitiesRestrictCriteria(self::getTable(), '', '', true);
    }
 

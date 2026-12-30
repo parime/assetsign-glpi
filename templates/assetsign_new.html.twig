@@ -116,6 +116,30 @@
         </div>
       </form>
 
+      {# Issue #513 : arrivant dont le compte n'existe pas encore. #}
+      <form method="post" action="{{ form_url }}" class="row g-2 align-items-end mt-3 assetsign-action-form" data-action="newcomer" hidden>
+        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="itemtype" value="{{ item.getType() }}">
+        <input type="hidden" name="items_id" value="{{ item.getID() }}">
+        <div class="col-12">
+          <div class="alert alert-info mb-0 d-flex gap-2">
+            <i class="ti ti-info-circle"></i>
+            <div>{{ __('La fiche est préparée au nom saisi. Quand le compte GLPI existe, vous confirmez son rattachement : la personne peut alors signer. Le matériel reste non attribué dans GLPI jusque-là.', 'assetsign') }}</div>
+          </div>
+        </div>
+        <div class="col-12 col-md-auto">
+          <label class="form-label" for="assetsign-newcomer-firstname">{{ __('Prénom', 'assetsign') }}</label>
+          <input type="text" name="newcomer_firstname" id="assetsign-newcomer-firstname" class="form-control" maxlength="100" autocomplete="off" required>
+        </div>
+        <div class="col-12 col-md-auto">
+          <label class="form-label" for="assetsign-newcomer-realname">{{ __('Nom', 'assetsign') }}</label>
+          <input type="text" name="newcomer_realname" id="assetsign-newcomer-realname" class="form-control" maxlength="100" autocomplete="off" required>
+        </div>
+        <div class="col-12 col-md-auto">
+          <button type="submit" name="create_newcomer" value="1" class="btn btn-primary w-100"><i class="ti ti-user-question me-1"></i>{{ __('Préparer la feuille', 'assetsign') }}</button>
+        </div>
+      </form>
+
       {# Restitution : retirer l'utilisateur du matériel déclenche la feuille de restitution. #}
       <form method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/assign_user_asset.php" class="mt-3 assetsign-action-form" data-action="return" hidden>
         <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">

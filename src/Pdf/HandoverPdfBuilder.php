@@ -232,6 +232,8 @@ final class HandoverPdfBuilder
            'assetsign'              => $assetsign->fields,
            'user'                => $user,
            'beneficiary_is_external' => (int) ($assetsign->fields['beneficiary_type'] ?? Assetsign::BENEFICIARY_INTERNAL) === Assetsign::BENEFICIARY_EXTERNAL,
+           // Issue #513 : apercu de la fiche d'un arrivant, sans cadre de signature.
+           'beneficiary_is_newcomer' => (int) ($assetsign->fields['beneficiary_type'] ?? 0) === Assetsign::BENEFICIARY_NEWCOMER,
            'item'                => $item,
            'itemtype'            => Assetsign::getItemtypeLabel($assetsign->fields['itemtype']),
            'accessories'         => $assetsign->getAccessories(),

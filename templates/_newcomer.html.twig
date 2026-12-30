@@ -1,0 +1,64 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #513 : arrivant dont le compte GLPI n'existait pas à la préparation de la fiche. Les comptes
+   au nom proche sont proposés ; aucun n'est choisi d'avance, la personne connectée confirme. #}
+<div class="card mb-3" style="border-left: 4px solid var(--tblr-warning);" id="assetsign-newcomer">
+  <div class="card-header d-flex flex-wrap align-items-center gap-2">
+    <h3 class="card-title mb-0"><i class="ti ti-user-question me-1"></i>{{ __('Arrivant sans compte : %s', 'assetsign')|format(newcomer.name) }}</h3>
+    {{ include('@assetsign/components/newcomer_badge.html.twig', {badge: newcomer.badge}, with_context = false) }}
+  </div>
+  <div class="card-body">
+    <p class="mb-3">{{ __('Cette fiche ne peut être ni envoyée ni signée avant d\'être rattachée au compte GLPI de la personne. Le rattachement attribue le matériel à ce compte dans GLPI et efface le nom saisi.', 'assetsign') }}</p>
+    {% if newcomer.can_attach %}
+      <form method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/assetsign.form.php">
+        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="id" value="{{ item.fields.id }}">
+        <fieldset class="mb-3">
+          <legend class="fs-4 mb-2">{{ __('Comptes au nom proche', 'assetsign') }}</legend>
+          {% if newcomer.candidates is empty %}
+            <p class="text-secondary mb-2"><i class="ti ti-user-off me-1"></i>{{ __('Aucun compte actif de l\'entité ne porte un nom proche. Le compte n\'est peut-être pas encore créé, ou n\'a pas encore de profil dans cette entité.', 'assetsign') }}</p>
+          {% endif %}
+          {% for c in newcomer.candidates %}
+            <div class="form-check mb-2">
+              <input class="form-check-input" type="radio" name="newcomer_choice" value="{{ c.id }}" id="assetsign-newcomer-{{ c.id }}" required>
+              <label class="form-check-label" for="assetsign-newcomer-{{ c.id }}">
+                <strong>{{ c.name }}</strong> <span class="text-secondary">{{ __('identifiant : %s', 'assetsign')|format(c.login) }}</span>
+                <span class="badge ms-1 {{ c.match == newcomer.match_full ? 'bg-success-subtle text-success-emphasis' : 'bg-secondary-subtle text-secondary-emphasis' }}">{{ newcomer.match_labels[c.match] }}</span>
+              </label>
+            </div>
+          {% endfor %}
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="newcomer_choice" value="other" id="assetsign-newcomer-other" required>
+            <label class="form-check-label" for="assetsign-newcomer-other">{{ __('Un autre compte :', 'assetsign') }}</label>
+            <div class="mt-1">
+              {% do call('User::dropdown', [{'name': 'users_id', 'right': 'all', 'entity': item.fields.entities_id, 'entity_sons': true}]) %}
+            </div>
+          </div>
+        </fieldset>
+        <div class="form-check mb-3">
+          <input class="form-check-input" type="checkbox" name="confirm_attach" value="1" id="assetsign-newcomer-confirm" required>
+          <label class="form-check-label" for="assetsign-newcomer-confirm">{{ __('J\'ai vérifié que ce compte est bien celui de la personne qui a reçu le matériel.', 'assetsign') }}</label>
+        </div>
+        <button type="submit" name="attach_newcomer" value="1" class="btn btn-primary"><i class="ti ti-link me-1"></i>{{ __('Rattacher à ce compte', 'assetsign') }}</button>
+      </form>
+      <form method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/assetsign.form.php" class="mt-3 pt-3 border-top d-flex flex-wrap align-items-center gap-2">
+        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="id" value="{{ item.fields.id }}">
+        <span class="text-secondary flex-fill">{{ __('La personne n\'arrive plus ? La fiche part à la corbeille et le nom saisi est effacé.', 'assetsign') }}</span>
+        <button type="submit" name="discard_draft" value="1" class="btn btn-outline-danger"><i class="ti ti-user-x me-1"></i>{{ __('Arrivée annulée', 'assetsign') }}</button>
+      </form>
+    {% endif %}
+  </div>
+</div>

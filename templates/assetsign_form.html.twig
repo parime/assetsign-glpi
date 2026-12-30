@@ -90,8 +90,14 @@
       {% include '@assetsign/_replacement_card.html.twig' %}
     {% endif %}
 
+    {# Issue #513 : arrivant sans compte #}
+    {% if newcomer|default(null) %}
+      {% include '@assetsign/_newcomer.html.twig' %}
+    {% endif %}
+
     {# Issue #170 : brouillon pas encore envoye (attribution confirmee plus tard) #}
     {% if item.fields.status == 0 and can_edit_accessories %}
+      {% if not newcomer|default(null) %}
       <div class="alert alert-warning d-flex align-items-center gap-2">
         <i class="ti ti-mail-pause"></i>
         <div class="flex-fill">{{ __('Brouillon : cette feuille n\'a pas encore été envoyée au bénéficiaire. Complétez-la si besoin, puis envoyez-la.', 'assetsign') }}</div>
@@ -102,6 +108,7 @@
           <button type="submit" name="discard_draft" class="btn btn-outline-danger btn-sm">{{ __('Ne pas faire signer', 'assetsign') }}</button>
         </form>
       </div>
+      {% endif %}
 
       {# Issue #163 : modifier la feuille avant l'envoi #}
       <div class="card mb-3">
@@ -226,6 +233,8 @@
           {% if beneficiary.email|default('') is not empty %}({{ beneficiary.email }}){% endif %}
           {% if item.fields.beneficiary_type == 1 %}
             <span class="badge bg-secondary">{{ __('Externe', 'assetsign') }}</span>
+          {% elseif newcomer|default(null) %}
+            {{ include('@assetsign/components/newcomer_badge.html.twig', {badge: newcomer.badge}, with_context = false) }}
           {% endif %}
         </td>
       </tr>

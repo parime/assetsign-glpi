@@ -280,6 +280,9 @@
             {{ __('Signature déléguée par %1$s le %2$s', 'assetsign')|format(delegated_by_name|default(beneficiary_name), delegation_date|date('d/m/Y')) }}{% if delegation_reason %} - {{ __('motif : %s', 'assetsign')|format(delegation_reason) }}{% endif %}
         </p>
         {% endif %}
+    {% elseif beneficiary_is_newcomer|default(false) %}
+        {# Issue #513 : aperçu avant le rattachement : aucune signature à recueillir. #}
+        <p>{{ __('En attente de rattachement au compte GLPI de la personne : ce document ne peut pas encore être signé.', 'assetsign') }}</p>
     {% elseif beneficiary_is_external|default(false) %}
         {# Beneficiaire externe : aucune signature electronique possible (pas
            de compte GLPI pour se connecter), le document genere EST le

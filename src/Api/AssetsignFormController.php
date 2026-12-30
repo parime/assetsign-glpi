@@ -20,6 +20,7 @@ namespace GlpiPlugin\Assetsign\Api;
 use GlpiPlugin\Assetsign\Assetsign;
 use GlpiPlugin\Assetsign\ConditionPhoto;
 use GlpiPlugin\Assetsign\HandoverParties;
+use GlpiPlugin\Assetsign\NewcomerSheet;
 use GlpiPlugin\Assetsign\PaperSignature;
 use GlpiPlugin\Assetsign\SheetSupply;
 use GlpiPlugin\Assetsign\TechnicianSignature;
@@ -62,6 +63,36 @@ final class AssetsignFormController
        );
 
        return __('Fiche créée.', 'assetsign');
+   }
+
+    /**
+     * Issue #513 : fiche d'un arrivant dont le compte n'existe pas encore.
+     *
+     * @throws \RuntimeException message pour l'utilisateur
+     */
+   public function createNewcomer(array $post): Assetsign {
+       return NewcomerSheet::create(
+           (string) ($post['itemtype'] ?? ''),
+           (int) ($post['items_id'] ?? 0),
+           (string) ($post['newcomer_firstname'] ?? ''),
+           (string) ($post['newcomer_realname'] ?? '')
+       );
+   }
+
+    /**
+     * Issue #513 : rattachement au compte choisi dans la liste proposee, ou dans la liste complete.
+     *
+     * @throws \RuntimeException message pour l'utilisateur
+     */
+   public function attachNewcomer(Assetsign $assetsign, array $post): string {
+       $choice = (string) ($post['newcomer_choice'] ?? 'other');
+       NewcomerSheet::attach(
+           $assetsign,
+           (int) ($choice === 'other' ? ($post['users_id'] ?? 0) : $choice),
+           !empty($post['confirm_attach'])
+       );
+
+       return __('Fiche rattachée au compte et matériel attribué dans GLPI. Relisez la fiche, puis envoyez-la pour signature.', 'assetsign');
    }
 
     /**

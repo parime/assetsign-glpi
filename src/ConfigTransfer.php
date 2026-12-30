@@ -257,6 +257,8 @@ final class ConfigTransfer
       'doc_header_doc_type'                  => ['string', Pdf\DocumentControlHeader::MAX_LENGTH],
       // Issue #280 : technicien responsable du matériel.
       'technician_from_item'                 => ['bool'],
+      // Issue #513 : fiche d'un arrivant sans compte GLPI.
+      'enable_newcomer_sheets'               => ['bool'],
       // Issue #322 : attestation d'effacement exigée avant une sortie de matériel.
       'wipe_requirement'                     => ['enum', [0, 1, 2]],
       // Issue #479 : comportement de « Signaler un problème ».
