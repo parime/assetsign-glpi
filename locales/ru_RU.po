@@ -14980,3 +14980,241 @@ msgstr "Группы: %s (включая подгруппы)"
 #, php-format
 msgid "Groupes : %s (sans les sous-groupes)"
 msgstr "Группы: %s (без подгрупп)"
+
+msgid "Signature d'un document"
+msgstr "Подписание документа"
+
+msgid "Merci, votre signature a bien été enregistrée. Vous pouvez fermer cette page."
+msgstr "Спасибо, ваша подпись сохранена. Эту страницу можно закрыть."
+
+msgid "Si ce lien est valable et si l'envoi par e-mail est prévu, un code vient de partir à l'adresse qui a reçu le lien. Attendez une minute avant d'en redemander un."
+msgstr "Если ссылка действительна и предусмотрена отправка по электронной почте, код только что отправлен на адрес, получивший ссылку. Подождите минуту, прежде чем запрашивать новый."
+
+msgid "Le lien est incomplet : ouvrez-le depuis l'e-mail reçu."
+msgstr "Ссылка неполная: откройте её из полученного письма."
+
+msgid "Activez JavaScript dans votre navigateur pour signer."
+msgstr "Чтобы подписать, включите JavaScript в браузере."
+
+msgid "Saisissez votre code"
+msgstr "Введите код"
+
+msgid "Ce code à 8 chiffres protège le document. Il vous est donné par la personne qui vous a contacté, ou envoyé par e-mail."
+msgstr "Этот код из 8 цифр защищает документ. Его сообщает человек, который с вами связался, или он приходит по электронной почте."
+
+msgid "Code"
+msgstr "Код"
+
+msgid "Voir le document"
+msgstr "Показать документ"
+
+msgid "Recevoir le code par e-mail"
+msgstr "Получить код по электронной почте"
+
+msgid "Après 5 codes erronés, le lien est bloqué : demandez-en un nouveau."
+msgstr "После 5 неверных кодов ссылка блокируется: запросите новую."
+
+msgid "Document à signer"
+msgstr "Документ на подпись"
+
+msgid "J'ai lu le document ci-dessus et j'accepte son contenu."
+msgstr "Я прочитал(а) документ выше и согласен(на) с его содержанием."
+
+msgid "Signature à distance sans compte GLPI : lien à usage unique et code envoyés à l'adresse e-mail du signataire"
+msgstr "Удалённая подпись без учётной записи GLPI: одноразовая ссылка и код отправлены на электронный адрес подписанта"
+
+msgid "Signature à distance sans compte GLPI : lien à usage unique envoyé par e-mail et code donné séparément par le technicien"
+msgstr "Удалённая подпись без учётной записи GLPI: одноразовая ссылка отправлена по почте, код отдельно сообщён техником"
+
+msgid "Vérification de l'identité"
+msgstr "Проверка личности"
+
+msgid "Signature à distance sans compte GLPI"
+msgstr "Удалённая подпись без учётной записи GLPI"
+
+msgid "Code à donner de vive voix"
+msgstr "Код для устной передачи"
+
+#, php-format
+msgid "Appelez la personne à un numéro que vous connaissez et vérifiez à qui vous parlez. Ce code est valable %d minutes, ne sert qu'une fois et ne sera plus affiché."
+msgstr "Позвоните человеку по известному вам номеру и убедитесь, с кем говорите. Код действует %d минут, только один раз, и больше не будет показан."
+
+#, php-format
+msgid "Dernier lien envoyé à %1$s (%2$s)."
+msgstr "Последняя ссылка отправлена: %1$s (%2$s)."
+
+#, php-format
+msgid "Il est valable jusqu'au %s."
+msgstr "Она действует до %s."
+
+msgid "Pour une personne qui ne peut pas se connecter à GLPI : elle reçoit un lien par e-mail, saisit le code que vous lui donnez, relit le document et signe."
+msgstr "Для человека, который не может войти в GLPI: он получает ссылку по почте, вводит сообщённый вами код, читает документ и подписывает."
+
+msgid "Afficher un code à donner"
+msgstr "Показать код для передачи"
+
+msgid "Adresse e-mail"
+msgstr "Адрес электронной почты"
+
+msgid "Envoyer un nouveau lien"
+msgstr "Отправить новую ссылку"
+
+#, php-format
+msgid "Envoyer le lien à %s"
+msgstr "Отправить ссылку: %s"
+
+msgid "Révoquer le lien"
+msgstr "Отозвать ссылку"
+
+msgid "Journal du lien"
+msgstr "Журнал ссылки"
+
+msgid "Action"
+msgstr "Действие"
+
+msgid "Pour une personne qui n'a pas de compte GLPI ou ne peut plus s'y connecter : elle reçoit un lien à usage unique, saisit un code, relit le document et signe. Les autres bénéficiaires continuent de se connecter."
+msgstr "Для человека без учётной записи GLPI или без возможности войти: он получает одноразовую ссылку, вводит код, читает документ и подписывает. Остальные получатели по-прежнему входят в систему."
+
+msgid "Aucune case cochée : option désactivée, aucune page n'est ouverte sans connexion."
+msgstr "Ничего не отмечено: функция отключена, ни одна страница не открыта без входа."
+
+msgid "Envoyer le code par e-mail"
+msgstr "Отправлять код по электронной почте"
+
+msgid "Décoché (plus sûr) : le technicien donne le code au téléphone. Coché : le code part à la même adresse que le lien, ce qui prouve seulement l'accès à cette messagerie."
+msgstr "Не отмечено (надёжнее): техник сообщает код по телефону. Отмечено: код уходит на тот же адрес, что и ссылка, и подтверждает только доступ к этому ящику."
+
+msgid "Validité du lien (jours)"
+msgstr "Срок действия ссылки (дни)"
+
+#, php-format
+msgid "Lien de signature envoyé à %s."
+msgstr "Ссылка для подписи отправлена: %s."
+
+msgid "Le lien de signature ne fonctionne plus."
+msgstr "Ссылка для подписи больше не действует."
+
+msgid "Lien ou code non valable. Vérifiez le code, ou demandez un nouveau lien à votre interlocuteur."
+msgstr "Недействительная ссылка или код. Проверьте код или попросите новую ссылку."
+
+msgid "Le document a changé depuis son affichage : rechargez la page et relisez-le avant de signer."
+msgstr "Документ изменился после показа: обновите страницу и перечитайте его перед подписанием."
+
+msgid "Cochez la case d'acceptation avant de signer."
+msgstr "Перед подписанием отметьте согласие."
+
+msgid "La signature n'a pas pu être enregistrée. Réessayez, ou prévenez votre interlocuteur."
+msgstr "Не удалось сохранить подпись. Повторите попытку или сообщите вашему контактному лицу."
+
+#, php-format
+msgid "Signé à distance sans compte GLPI par %s"
+msgstr "Подписано удалённо без учётной записи GLPI: %s"
+
+msgid "Signature sans compte GLPI"
+msgid_plural "Signatures sans compte GLPI"
+msgstr[0] "Подпись без учётной записи GLPI"
+msgstr[1] "Подписи без учётной записи GLPI"
+msgstr[2] "Подписей без учётной записи GLPI"
+
+msgid "Lien envoyé par e-mail"
+msgstr "Ссылка отправлена по электронной почте"
+
+msgid "Code affiché au technicien"
+msgstr "Код показан технику"
+
+msgid "Code envoyé par e-mail"
+msgstr "Код отправлен по электронной почте"
+
+msgid "Code accepté"
+msgstr "Код принят"
+
+msgid "Code refusé"
+msgstr "Код отклонён"
+
+msgid "Document affiché"
+msgstr "Документ показан"
+
+msgid "Lien révoqué par l'équipe"
+msgstr "Ссылка отозвана командой"
+
+msgid "Lien fermé : la fiche a changé"
+msgstr "Ссылка закрыта: карточка изменилась"
+
+msgid "Lien bloqué après trop d'essais"
+msgstr "Ссылка заблокирована: слишком много попыток"
+
+msgid "Lien expiré"
+msgstr "Срок действия ссылки истёк"
+
+msgid "Signature en cours"
+msgstr "Идёт подписание"
+
+msgid "Révoqué"
+msgstr "Отозвана"
+
+msgid "Bloqué"
+msgstr "Заблокирована"
+
+msgid "Cette fiche ne peut pas être signée à distance sans compte GLPI."
+msgstr "Эту карточку нельзя подписать удалённо без учётной записи GLPI."
+
+msgid "Aucune adresse e-mail valable pour cette personne : complétez son compte GLPI ou, pour une personne externe, le contact de la fiche."
+msgstr "Нет действительного адреса электронной почты: дополните учётную запись GLPI или, для внешнего лица, контакт в карточке."
+
+msgid "Les notifications par e-mail de GLPI sont désactivées : le lien ne peut pas être envoyé."
+msgstr "Почтовые уведомления GLPI отключены: ссылку нельзя отправить."
+
+msgid "L'adresse de GLPI (Configuration > Générale) doit commencer par https:// pour envoyer ce lien."
+msgstr "Чтобы отправить ссылку, адрес GLPI (Настройки > Общие) должен начинаться с https://."
+
+msgid "Choisissez une adresse e-mail enregistrée pour cette personne."
+msgstr "Выберите адрес, записанный для этого человека."
+
+msgid "Le lien n'a pas pu être créé."
+msgstr "Не удалось создать ссылку."
+
+msgid "Le lien n'a pas pu être envoyé : vérifiez la notification « AssetSign - Signature sans compte GLPI : lien » (Configuration > Notifications)."
+msgstr "Не удалось отправить ссылку: проверьте уведомление «AssetSign - Signature sans compte GLPI : lien» (Настройки > Уведомления)."
+
+#, php-format
+msgid "Lien de signature sans compte GLPI envoyé à %s"
+msgstr "Ссылка для подписи без учётной записи GLPI отправлена: %s"
+
+msgid "Aucun lien en attente d'un code pour cette fiche."
+msgstr "Для этой карточки нет ссылки, ожидающей кода."
+
+msgid "Aucun lien en attente pour cette fiche."
+msgstr "Для этой карточки нет действующей ссылки."
+
+msgid "Lien de signature sans compte GLPI révoqué"
+msgstr "Ссылка для подписи без учётной записи GLPI отозвана"
+
+msgid "La clé de sécurité de GLPI est introuvable."
+msgstr "Ключ безопасности GLPI не найден."
+
+msgid "Signature sans compte GLPI : lien"
+msgstr "Подпись без учётной записи GLPI: ссылка"
+
+msgid "Signature sans compte GLPI : code"
+msgstr "Подпись без учётной записи GLPI: код"
+
+msgid "Signataire sans compte GLPI"
+msgstr "Подписант без учётной записи GLPI"
+
+msgid "Entité de la fiche"
+msgstr "Организация карточки"
+
+msgid "Code à usage unique"
+msgstr "Одноразовый код"
+
+msgid "Durée de validité du code (minutes)"
+msgstr "Срок действия кода (минуты)"
+
+msgid "Code demandé par e-mail (condition)"
+msgstr "Код запрашивается по почте (условие)"
+
+msgid "Code donné par le technicien (condition)"
+msgstr "Код сообщает техник (условие)"
+
+msgid "Lien externe avec code"
+msgstr "Внешняя ссылка с кодом"

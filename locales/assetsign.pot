@@ -14585,3 +14585,353 @@ msgstr ""
 msgid "Une entité sans gabarit par défaut utilise celui de l'entité parente la plus proche qui a coché « Sous-entités », puis celui de l'entité racine, qui sert toujours à toutes les entités."
 msgstr ""
 
+#: templates/external_sign.html.twig
+msgid "Signature d'un document"
+msgstr ""
+
+#: templates/external_sign.html.twig
+msgid ""
+"Merci, votre signature a bien été enregistrée. Vous pouvez fermer cette page."
+msgstr ""
+
+#: templates/external_sign.html.twig
+msgid ""
+"Si ce lien est valable et si l'envoi par e-mail est prévu, un code vient de "
+"partir à l'adresse qui a reçu le lien. Attendez une minute avant d'en "
+"redemander un."
+msgstr ""
+
+#: templates/external_sign.html.twig
+msgid "Le lien est incomplet : ouvrez-le depuis l'e-mail reçu."
+msgstr ""
+
+#: templates/external_sign.html.twig
+msgid "Activez JavaScript dans votre navigateur pour signer."
+msgstr ""
+
+#: templates/external_sign.html.twig
+msgid "Saisissez votre code"
+msgstr ""
+
+#: templates/external_sign.html.twig
+msgid ""
+"Ce code à 8 chiffres protège le document. Il vous est donné par la personne "
+"qui vous a contacté, ou envoyé par e-mail."
+msgstr ""
+
+#: templates/external_sign.html.twig
+msgid "Code"
+msgstr ""
+
+#: templates/external_sign.html.twig
+msgid "Voir le document"
+msgstr ""
+
+#: templates/external_sign.html.twig
+msgid "Recevoir le code par e-mail"
+msgstr ""
+
+#: templates/external_sign.html.twig
+msgid "Après 5 codes erronés, le lien est bloqué : demandez-en un nouveau."
+msgstr ""
+
+#: templates/external_sign.html.twig
+msgid "Document à signer"
+msgstr ""
+
+#: templates/external_sign.html.twig
+msgid "J'ai lu le document ci-dessus et j'accepte son contenu."
+msgstr ""
+
+#: templates/_identity_check.html.twig
+msgid ""
+"Signature à distance sans compte GLPI : lien à usage unique et code envoyés "
+"à l'adresse e-mail du signataire"
+msgstr ""
+
+#: templates/_identity_check.html.twig
+msgid ""
+"Signature à distance sans compte GLPI : lien à usage unique envoyé par e-"
+"mail et code donné séparément par le technicien"
+msgstr ""
+
+#: templates/assetsign_form.html.twig
+msgid "Vérification de l'identité"
+msgstr ""
+
+#: templates/_external_signature.html.twig
+#: templates/_external_signature_settings.html.twig
+msgid "Signature à distance sans compte GLPI"
+msgstr ""
+
+#: templates/_external_signature.html.twig
+msgid "Code à donner de vive voix"
+msgstr ""
+
+#: templates/_external_signature.html.twig
+#, php-format
+msgid ""
+"Appelez la personne à un numéro que vous connaissez et vérifiez à qui vous "
+"parlez. Ce code est valable %d minutes, ne sert qu'une fois et ne sera plus "
+"affiché."
+msgstr ""
+
+#: templates/_external_signature.html.twig
+#, php-format
+msgid "Dernier lien envoyé à %1$s (%2$s)."
+msgstr ""
+
+#: templates/_external_signature.html.twig
+#, php-format
+msgid "Il est valable jusqu'au %s."
+msgstr ""
+
+#: templates/_external_signature.html.twig
+msgid ""
+"Pour une personne qui ne peut pas se connecter à GLPI : elle reçoit un lien "
+"par e-mail, saisit le code que vous lui donnez, relit le document et signe."
+msgstr ""
+
+#: templates/_external_signature.html.twig
+msgid "Afficher un code à donner"
+msgstr ""
+
+#: templates/_external_signature.html.twig
+msgid "Adresse e-mail"
+msgstr ""
+
+#: templates/_external_signature.html.twig
+msgid "Envoyer un nouveau lien"
+msgstr ""
+
+#: templates/_external_signature.html.twig
+#, php-format
+msgid "Envoyer le lien à %s"
+msgstr ""
+
+#: templates/_external_signature.html.twig
+msgid "Révoquer le lien"
+msgstr ""
+
+#: templates/_external_signature.html.twig
+msgid "Journal du lien"
+msgstr ""
+
+#: templates/_external_signature.html.twig
+msgid "Action"
+msgstr ""
+
+#: templates/_external_signature_settings.html.twig
+msgid ""
+"Pour une personne qui n'a pas de compte GLPI ou ne peut plus s'y connecter : "
+"elle reçoit un lien à usage unique, saisit un code, relit le document et "
+"signe. Les autres bénéficiaires continuent de se connecter."
+msgstr ""
+
+#: templates/_external_signature_settings.html.twig
+msgid ""
+"Aucune case cochée : option désactivée, aucune page n'est ouverte sans "
+"connexion."
+msgstr ""
+
+#: templates/_external_signature_settings.html.twig
+msgid "Envoyer le code par e-mail"
+msgstr ""
+
+#: templates/_external_signature_settings.html.twig
+msgid ""
+"Décoché (plus sûr) : le technicien donne le code au téléphone. Coché : le "
+"code part à la même adresse que le lien, ce qui prouve seulement l'accès à "
+"cette messagerie."
+msgstr ""
+
+#: templates/_external_signature_settings.html.twig
+msgid "Validité du lien (jours)"
+msgstr ""
+
+#: src/Api/AssetsignFormController.php:213
+#, php-format
+msgid "Lien de signature envoyé à %s."
+msgstr ""
+
+#: src/Api/AssetsignFormController.php:220
+msgid "Le lien de signature ne fonctionne plus."
+msgstr ""
+
+#: src/Api/ExternalSignController.php:71
+msgid ""
+"Lien ou code non valable. Vérifiez le code, ou demandez un nouveau lien à "
+"votre interlocuteur."
+msgstr ""
+
+#: src/Api/ExternalSignController.php:164
+msgid ""
+"Le document a changé depuis son affichage : rechargez la page et relisez-le "
+"avant de signer."
+msgstr ""
+
+#: src/Api/ExternalSignController.php:167
+msgid "Cochez la case d'acceptation avant de signer."
+msgstr ""
+
+#: src/Api/ExternalSignController.php:198
+msgid ""
+"La signature n'a pas pu être enregistrée. Réessayez, ou prévenez votre "
+"interlocuteur."
+msgstr ""
+
+#: src/Api/ExternalSignController.php:201
+#, php-format
+msgid "Signé à distance sans compte GLPI par %s"
+msgstr ""
+
+#: src/ExternalSignature.php:93
+msgid "Signature sans compte GLPI"
+msgid_plural "Signatures sans compte GLPI"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/ExternalSignature.php:103
+msgid "Lien envoyé par e-mail"
+msgstr ""
+
+#: src/ExternalSignature.php:104
+msgid "Code affiché au technicien"
+msgstr ""
+
+#: src/ExternalSignature.php:105
+msgid "Code envoyé par e-mail"
+msgstr ""
+
+#: src/ExternalSignature.php:106
+msgid "Code accepté"
+msgstr ""
+
+#: src/ExternalSignature.php:107
+msgid "Code refusé"
+msgstr ""
+
+#: src/ExternalSignature.php:108
+msgid "Document affiché"
+msgstr ""
+
+#: src/ExternalSignature.php:110
+msgid "Lien révoqué par l'équipe"
+msgstr ""
+
+#: src/ExternalSignature.php:111
+msgid "Lien fermé : la fiche a changé"
+msgstr ""
+
+#: src/ExternalSignature.php:112
+msgid "Lien bloqué après trop d'essais"
+msgstr ""
+
+#: src/ExternalSignature.php:113
+msgid "Lien expiré"
+msgstr ""
+
+#: src/ExternalSignature.php:121
+msgid "Signature en cours"
+msgstr ""
+
+#: src/ExternalSignature.php:123
+msgid "Révoqué"
+msgstr ""
+
+#: src/ExternalSignature.php:124
+msgid "Bloqué"
+msgstr ""
+
+#: src/ExternalSignature.php:222
+msgid "Cette fiche ne peut pas être signée à distance sans compte GLPI."
+msgstr ""
+
+#: src/ExternalSignature.php:224
+msgid ""
+"Aucune adresse e-mail valable pour cette personne : complétez son compte "
+"GLPI ou, pour une personne externe, le contact de la fiche."
+msgstr ""
+
+#: src/ExternalSignature.php:226
+msgid ""
+"Les notifications par e-mail de GLPI sont désactivées : le lien ne peut pas "
+"être envoyé."
+msgstr ""
+
+#: src/ExternalSignature.php:228
+msgid ""
+"L'adresse de GLPI (Configuration > Générale) doit commencer par https:// "
+"pour envoyer ce lien."
+msgstr ""
+
+#: src/ExternalSignature.php:260
+msgid "Choisissez une adresse e-mail enregistrée pour cette personne."
+msgstr ""
+
+#: src/ExternalSignature.php:279
+msgid "Le lien n'a pas pu être créé."
+msgstr ""
+
+#: src/ExternalSignature.php:288
+msgid ""
+"Le lien n'a pas pu être envoyé : vérifiez la notification « AssetSign - "
+"Signature sans compte GLPI : lien » (Configuration > Notifications)."
+msgstr ""
+
+#: src/ExternalSignature.php:291
+#, php-format
+msgid "Lien de signature sans compte GLPI envoyé à %s"
+msgstr ""
+
+#: src/ExternalSignature.php:313
+msgid "Aucun lien en attente d'un code pour cette fiche."
+msgstr ""
+
+#: src/ExternalSignature.php:341
+msgid "Aucun lien en attente pour cette fiche."
+msgstr ""
+
+#: src/ExternalSignature.php:343
+msgid "Lien de signature sans compte GLPI révoqué"
+msgstr ""
+
+#: src/ExternalSignatureLogic.php:67
+msgid "La clé de sécurité de GLPI est introuvable."
+msgstr ""
+
+#: src/NotificationTargetExternalSignature.php:39
+msgid "Signature sans compte GLPI : lien"
+msgstr ""
+
+#: src/NotificationTargetExternalSignature.php:40
+msgid "Signature sans compte GLPI : code"
+msgstr ""
+
+#: src/NotificationTargetExternalSignature.php:55
+msgid "Signataire sans compte GLPI"
+msgstr ""
+
+#: src/NotificationTargetExternalSignature.php:100
+msgid "Entité de la fiche"
+msgstr ""
+
+#: src/NotificationTargetExternalSignature.php:103
+msgid "Code à usage unique"
+msgstr ""
+
+#: src/NotificationTargetExternalSignature.php:104
+msgid "Durée de validité du code (minutes)"
+msgstr ""
+
+#: src/NotificationTargetExternalSignature.php:105
+msgid "Code demandé par e-mail (condition)"
+msgstr ""
+
+#: src/NotificationTargetExternalSignature.php:106
+msgid "Code donné par le technicien (condition)"
+msgstr ""
+
+#: src/ProofExport.php:417
+msgid "Lien externe avec code"
+msgstr ""

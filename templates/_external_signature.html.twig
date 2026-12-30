@@ -33,7 +33,8 @@
     {% endif %}
     {% if external.last %}
       <p class="mb-2">
-        {{ __('Dernier lien envoyé à %1$s (%2$s), valable jusqu\'au %3$s.', 'assetsign')|format(external.last.signer_name, external.last.signer_email, external.last.date_expiration|formatted_datetime) }}
+        {{ __('Dernier lien envoyé à %1$s (%2$s).', 'assetsign')|format(external.last.signer_name, external.last.signer_email) }}
+        {% if external.is_open %}{{ __('Il est valable jusqu\'au %s.', 'assetsign')|format(external.last.date_expiration|formatted_datetime) }}{% endif %}
       </p>
     {% elseif external.can_manage %}
       <p class="text-muted">

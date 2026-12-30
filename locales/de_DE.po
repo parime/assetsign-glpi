@@ -13710,3 +13710,240 @@ msgstr "Gruppen: %s (einschließlich Untergruppen)"
 #, php-format
 msgid "Groupes : %s (sans les sous-groupes)"
 msgstr "Gruppen: %s (ohne Untergruppen)"
+
+msgid "Signature d'un document"
+msgstr "Unterzeichnung eines Dokuments"
+
+msgid "Merci, votre signature a bien été enregistrée. Vous pouvez fermer cette page."
+msgstr "Vielen Dank, Ihre Unterschrift wurde gespeichert. Sie können diese Seite schließen."
+
+msgid "Si ce lien est valable et si l'envoi par e-mail est prévu, un code vient de partir à l'adresse qui a reçu le lien. Attendez une minute avant d'en redemander un."
+msgstr "Wenn dieser Link gültig ist und der Versand per E-Mail vorgesehen ist, wurde soeben ein Code an die Adresse gesendet, die den Link erhalten hat. Warten Sie eine Minute, bevor Sie einen weiteren anfordern."
+
+msgid "Le lien est incomplet : ouvrez-le depuis l'e-mail reçu."
+msgstr "Der Link ist unvollständig: Öffnen Sie ihn aus der erhaltenen E-Mail."
+
+msgid "Activez JavaScript dans votre navigateur pour signer."
+msgstr "Aktivieren Sie JavaScript in Ihrem Browser, um zu unterschreiben."
+
+msgid "Saisissez votre code"
+msgstr "Geben Sie Ihren Code ein"
+
+msgid "Ce code à 8 chiffres protège le document. Il vous est donné par la personne qui vous a contacté, ou envoyé par e-mail."
+msgstr "Dieser 8-stellige Code schützt das Dokument. Sie erhalten ihn von der Person, die Sie kontaktiert hat, oder per E-Mail."
+
+msgid "Code"
+msgstr "Code"
+
+msgid "Voir le document"
+msgstr "Dokument anzeigen"
+
+msgid "Recevoir le code par e-mail"
+msgstr "Code per E-Mail erhalten"
+
+msgid "Après 5 codes erronés, le lien est bloqué : demandez-en un nouveau."
+msgstr "Nach 5 falschen Codes wird der Link gesperrt: Fordern Sie einen neuen an."
+
+msgid "Document à signer"
+msgstr "Zu unterschreibendes Dokument"
+
+msgid "J'ai lu le document ci-dessus et j'accepte son contenu."
+msgstr "Ich habe das obige Dokument gelesen und akzeptiere seinen Inhalt."
+
+msgid "Signature à distance sans compte GLPI : lien à usage unique et code envoyés à l'adresse e-mail du signataire"
+msgstr "Fernunterschrift ohne GLPI-Konto: Einmal-Link und Code an die E-Mail-Adresse des Unterzeichners gesendet"
+
+msgid "Signature à distance sans compte GLPI : lien à usage unique envoyé par e-mail et code donné séparément par le technicien"
+msgstr "Fernunterschrift ohne GLPI-Konto: Einmal-Link per E-Mail gesendet, Code separat vom Techniker mitgeteilt"
+
+msgid "Vérification de l'identité"
+msgstr "Identitätsprüfung"
+
+msgid "Signature à distance sans compte GLPI"
+msgstr "Fernunterschrift ohne GLPI-Konto"
+
+msgid "Code à donner de vive voix"
+msgstr "Mündlich mitzuteilender Code"
+
+#, php-format
+msgid "Appelez la personne à un numéro que vous connaissez et vérifiez à qui vous parlez. Ce code est valable %d minutes, ne sert qu'une fois et ne sera plus affiché."
+msgstr "Rufen Sie die Person unter einer Ihnen bekannten Nummer an und prüfen Sie, mit wem Sie sprechen. Dieser Code ist %d Minuten gültig, funktioniert nur einmal und wird nicht erneut angezeigt."
+
+#, php-format
+msgid "Dernier lien envoyé à %1$s (%2$s)."
+msgstr "Letzter Link gesendet an %1$s (%2$s)."
+
+#, php-format
+msgid "Il est valable jusqu'au %s."
+msgstr "Er ist gültig bis %s."
+
+msgid "Pour une personne qui ne peut pas se connecter à GLPI : elle reçoit un lien par e-mail, saisit le code que vous lui donnez, relit le document et signe."
+msgstr "Für eine Person, die sich nicht bei GLPI anmelden kann: Sie erhält einen Link per E-Mail, gibt den von Ihnen mitgeteilten Code ein, liest das Dokument und unterschreibt."
+
+msgid "Afficher un code à donner"
+msgstr "Code zum Mitteilen anzeigen"
+
+msgid "Adresse e-mail"
+msgstr "E-Mail-Adresse"
+
+msgid "Envoyer un nouveau lien"
+msgstr "Neuen Link senden"
+
+#, php-format
+msgid "Envoyer le lien à %s"
+msgstr "Link senden an %s"
+
+msgid "Révoquer le lien"
+msgstr "Link widerrufen"
+
+msgid "Journal du lien"
+msgstr "Protokoll des Links"
+
+msgid "Action"
+msgstr "Aktion"
+
+msgid "Pour une personne qui n'a pas de compte GLPI ou ne peut plus s'y connecter : elle reçoit un lien à usage unique, saisit un code, relit le document et signe. Les autres bénéficiaires continuent de se connecter."
+msgstr "Für eine Person ohne GLPI-Konto oder ohne Zugang: Sie erhält einen Einmal-Link, gibt einen Code ein, liest das Dokument und unterschreibt. Alle anderen melden sich weiterhin an."
+
+msgid "Aucune case cochée : option désactivée, aucune page n'est ouverte sans connexion."
+msgstr "Kein Kästchen angekreuzt: Option deaktiviert, keine Seite ist ohne Anmeldung zugänglich."
+
+msgid "Envoyer le code par e-mail"
+msgstr "Code per E-Mail senden"
+
+msgid "Décoché (plus sûr) : le technicien donne le code au téléphone. Coché : le code part à la même adresse que le lien, ce qui prouve seulement l'accès à cette messagerie."
+msgstr "Nicht angekreuzt (sicherer): Der Techniker teilt den Code am Telefon mit. Angekreuzt: Der Code geht an dieselbe Adresse wie der Link, was nur den Zugang zu diesem Postfach belegt."
+
+msgid "Validité du lien (jours)"
+msgstr "Gültigkeit des Links (Tage)"
+
+#, php-format
+msgid "Lien de signature envoyé à %s."
+msgstr "Unterschriftslink gesendet an %s."
+
+msgid "Le lien de signature ne fonctionne plus."
+msgstr "Der Unterschriftslink funktioniert nicht mehr."
+
+msgid "Lien ou code non valable. Vérifiez le code, ou demandez un nouveau lien à votre interlocuteur."
+msgstr "Link oder Code ungültig. Prüfen Sie den Code oder bitten Sie Ihre Kontaktperson um einen neuen Link."
+
+msgid "Le document a changé depuis son affichage : rechargez la page et relisez-le avant de signer."
+msgstr "Das Dokument wurde seit der Anzeige geändert: Laden Sie die Seite neu und lesen Sie es vor dem Unterschreiben erneut."
+
+msgid "Cochez la case d'acceptation avant de signer."
+msgstr "Kreuzen Sie vor dem Unterschreiben das Zustimmungskästchen an."
+
+msgid "La signature n'a pas pu être enregistrée. Réessayez, ou prévenez votre interlocuteur."
+msgstr "Die Unterschrift konnte nicht gespeichert werden. Versuchen Sie es erneut oder informieren Sie Ihre Kontaktperson."
+
+#, php-format
+msgid "Signé à distance sans compte GLPI par %s"
+msgstr "Aus der Ferne ohne GLPI-Konto unterschrieben von %s"
+
+msgid "Signature sans compte GLPI"
+msgid_plural "Signatures sans compte GLPI"
+msgstr[0] "Unterschrift ohne GLPI-Konto"
+msgstr[1] "Unterschriften ohne GLPI-Konto"
+
+msgid "Lien envoyé par e-mail"
+msgstr "Link per E-Mail gesendet"
+
+msgid "Code affiché au technicien"
+msgstr "Code dem Techniker angezeigt"
+
+msgid "Code envoyé par e-mail"
+msgstr "Code per E-Mail gesendet"
+
+msgid "Code accepté"
+msgstr "Code akzeptiert"
+
+msgid "Code refusé"
+msgstr "Code abgelehnt"
+
+msgid "Document affiché"
+msgstr "Dokument angezeigt"
+
+msgid "Lien révoqué par l'équipe"
+msgstr "Link vom Team widerrufen"
+
+msgid "Lien fermé : la fiche a changé"
+msgstr "Link geschlossen: Der Schein wurde geändert"
+
+msgid "Lien bloqué après trop d'essais"
+msgstr "Link nach zu vielen Versuchen gesperrt"
+
+msgid "Lien expiré"
+msgstr "Link abgelaufen"
+
+msgid "Signature en cours"
+msgstr "Unterschrift läuft"
+
+msgid "Révoqué"
+msgstr "Widerrufen"
+
+msgid "Bloqué"
+msgstr "Gesperrt"
+
+msgid "Cette fiche ne peut pas être signée à distance sans compte GLPI."
+msgstr "Dieser Schein kann nicht aus der Ferne ohne GLPI-Konto unterschrieben werden."
+
+msgid "Aucune adresse e-mail valable pour cette personne : complétez son compte GLPI ou, pour une personne externe, le contact de la fiche."
+msgstr "Keine gültige E-Mail-Adresse für diese Person: Ergänzen Sie das GLPI-Konto oder bei einer externen Person den Kontakt des Scheins."
+
+msgid "Les notifications par e-mail de GLPI sont désactivées : le lien ne peut pas être envoyé."
+msgstr "Die E-Mail-Benachrichtigungen von GLPI sind deaktiviert: Der Link kann nicht gesendet werden."
+
+msgid "L'adresse de GLPI (Configuration > Générale) doit commencer par https:// pour envoyer ce lien."
+msgstr "Die GLPI-Adresse (Konfiguration > Allgemein) muss mit https:// beginnen, um diesen Link zu senden."
+
+msgid "Choisissez une adresse e-mail enregistrée pour cette personne."
+msgstr "Wählen Sie eine für diese Person hinterlegte E-Mail-Adresse."
+
+msgid "Le lien n'a pas pu être créé."
+msgstr "Der Link konnte nicht erstellt werden."
+
+msgid "Le lien n'a pas pu être envoyé : vérifiez la notification « AssetSign - Signature sans compte GLPI : lien » (Configuration > Notifications)."
+msgstr "Der Link konnte nicht gesendet werden: Prüfen Sie die Benachrichtigung „AssetSign - Signature sans compte GLPI : lien“ (Konfiguration > Benachrichtigungen)."
+
+#, php-format
+msgid "Lien de signature sans compte GLPI envoyé à %s"
+msgstr "Unterschriftslink ohne GLPI-Konto gesendet an %s"
+
+msgid "Aucun lien en attente d'un code pour cette fiche."
+msgstr "Für diesen Schein wartet kein Link auf einen Code."
+
+msgid "Aucun lien en attente pour cette fiche."
+msgstr "Kein offener Link für diesen Schein."
+
+msgid "Lien de signature sans compte GLPI révoqué"
+msgstr "Unterschriftslink ohne GLPI-Konto widerrufen"
+
+msgid "La clé de sécurité de GLPI est introuvable."
+msgstr "Der Sicherheitsschlüssel von GLPI wurde nicht gefunden."
+
+msgid "Signature sans compte GLPI : lien"
+msgstr "Unterschrift ohne GLPI-Konto: Link"
+
+msgid "Signature sans compte GLPI : code"
+msgstr "Unterschrift ohne GLPI-Konto: Code"
+
+msgid "Signataire sans compte GLPI"
+msgstr "Unterzeichner ohne GLPI-Konto"
+
+msgid "Entité de la fiche"
+msgstr "Entität des Scheins"
+
+msgid "Code à usage unique"
+msgstr "Einmal-Code"
+
+msgid "Durée de validité du code (minutes)"
+msgstr "Gültigkeit des Codes (Minuten)"
+
+msgid "Code demandé par e-mail (condition)"
+msgstr "Code per E-Mail angefordert (Bedingung)"
+
+msgid "Code donné par le technicien (condition)"
+msgstr "Code vom Techniker mitgeteilt (Bedingung)"
+
+msgid "Lien externe avec code"
+msgstr "Externer Link mit Code"
