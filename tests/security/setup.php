@@ -435,6 +435,8 @@ foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
     $ids['charter_' . $suffix] = $insert('glpi_plugin_assetsign_charters', [
         'entities_id' => $entity, 'is_recursive' => 0, 'is_active' => 1, 'name' => 'Charte securite ' . $suffix,
         'content' => '<p>Charte securite ' . $suffix . '</p>', 'revision' => '1', 'revision_date' => date('Y-m-d'),
+        // Issue #605 : tous les utilisateurs actifs doivent la signer.
+        'signer_scope' => 1,
     ]);
     // Issue #558 : conditions particulieres des ordinateurs, propres a l'entite.
     $ids['terms_' . $suffix] = $insert('glpi_plugin_assetsign_charters', [

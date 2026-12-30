@@ -48,7 +48,7 @@
           <span class="fs-3">{{ __('%1$d sur %2$d en règle', 'assetsign')|format(stats.signed, stats.total) }}</span>
         </div>
         <div class="progress my-2" role="progressbar" aria-label="{{ __('Conformité globale', 'assetsign') }}" aria-valuenow="{{ stats.rate }}" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-success" style="width: {{ stats.rate }}%"></div></div>
-        <div class="text-muted"><i class="ti ti-users me-1"></i>{{ __('Personnes qui doivent signer', 'assetsign') }} : {{ scope_label }}</div>
+        <div class="text-muted"><i class="ti ti-users me-1"></i>{{ __('%1$s : %2$s', 'assetsign')|format(__('Personnes qui doivent signer', 'assetsign'), scope_label) }}</div>
         {% if is_partial %}
           <div class="alert alert-info mt-2 mb-0"><i class="ti ti-eye me-1"></i>{{ __('Ces chiffres portent seulement sur les entités que vous voyez : %1$d sur les %2$d de la charte.', 'assetsign')|format(visible_entities, concerned_entities) }}</div>
         {% else %}
