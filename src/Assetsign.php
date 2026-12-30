@@ -1487,12 +1487,12 @@ class Assetsign extends Compat\Base\AssetsignBase
            'for_user_name' => (string) $forUser?->getFriendlyName(),
            'missing'    => [],
        ];
-      if ($forUser !== null && $item === null) {
+       if ($forUser !== null && $item === null) {
           $params['missing'] = EquipmentCompliance::forTarget($forUser)['missing'] ?? [];
-         if ($search === '') {
+          if ($search === '') {
              $params['results'] = EquipmentCompliance::availableFor($params['missing']);
-         }
-      }
+          }
+       }
 
        if ($item !== null) {
           $params +=self::actionCards($item) + [

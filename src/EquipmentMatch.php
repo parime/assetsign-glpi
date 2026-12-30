@@ -89,6 +89,6 @@ final class EquipmentMatch
          }
       }
 
-      return ['lines' => array_values($lines), 'surplus' => $surplus];
+      return ['lines' => $lines, 'surplus' => $surplus];
    }
 }

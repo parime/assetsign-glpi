@@ -195,7 +195,8 @@ if (($argv[1] ?? '') === 'xss') {
     $DB->update('glpi_computers', ['name' => $canary, 'serial' => $canary], ['computertypes_id' => $ids['stock_type_A']]);
     // Issue #611 : profils de dotation, lieu et nom de la personne qui ont un profil.
     $set('equipmentprofiles', ['name' => $canary, 'comment' => $canary], ['id' => [$ids['equipment_user_A'], $ids['equipment_location_A']]]);
-    $DB->update('glpi_locations', ['name' => $canary, 'completename' => $canary], ['id' => $ids['equipment_place_A']]);
+    // Un nom de lieu est unique dans son entite : un mot de plus que le lieu ci-dessus.
+    $DB->update('glpi_locations', ['name' => $canary . ' dotation', 'completename' => $canary . ' dotation'], ['id' => $ids['equipment_place_A']]);
     // Issue #507 : personne au compte desactive et PC a recuperer (vue « Materiel a recuperer »).
     $DB->update('glpi_users', ['realname' => $canary, 'firstname' => $canary], ['id' => $ids['inactif_A']]);
     $DB->update('glpi_computers', ['name' => $canary], ['id' => $ids['recovery_pc_A']]);

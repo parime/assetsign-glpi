@@ -21,7 +21,6 @@ use CommonDBTM;
 use CommonGLPI;
 use Glpi\Application\View\TemplateRenderer;
 use Glpi\Event;
-use Location;
 use Log;
 use MassiveAction;
 use Migration;
@@ -279,7 +278,7 @@ class EquipmentAllocation extends CommonGLPI
 
    public static function showMassiveActionsSubForm(MassiveAction $ma): bool {
       if ($ma->getAction() !== self::ACTION) {
-         return parent::showMassiveActionsSubForm($ma);
+         return false;
       }
       TemplateRenderer::getInstance()->display('@assetsign/_equipment_massive_action.html.twig', [
          'choices' => EquipmentProfile::choicesFor((string) $ma->getItemtype(false)),
@@ -291,7 +290,6 @@ class EquipmentAllocation extends CommonGLPI
    /** @param array<int|string> $ids */
    public static function processMassiveActionsForOneItemtype(MassiveAction $ma, CommonDBTM $item, array $ids): void {
       if ($ma->getAction() !== self::ACTION) {
-         parent::processMassiveActionsForOneItemtype($ma, $item, $ids);
          return;
       }
       $value = $ma->getInput()['equipment_profile'] ?? '';

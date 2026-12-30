@@ -332,8 +332,9 @@ final class EquipmentCompliance
       }
       $table = $item::getTable();
       $where[] = getEntitiesRestrictCriteria($table, '', '', $item->maybeRecursive());
-      if (method_exists($item, 'getAssignableVisiblityCriteria')) {
-         $where[] = $item::getAssignableVisiblityCriteria();
+      $class = $item::class;
+      if (method_exists($class, 'getAssignableVisiblityCriteria')) {
+         $where[] = $class::getAssignableVisiblityCriteria();
       }
       $ids = [];
       foreach ($DB->request(['SELECT' => ["$table.id"], 'FROM' => $table, 'WHERE' => $where]) as $row) {

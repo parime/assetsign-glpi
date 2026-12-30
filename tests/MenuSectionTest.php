@@ -28,6 +28,7 @@ use GlpiPlugin\Assetsign\CsrDashboard;
 use GlpiPlugin\Assetsign\CustodyCase;
 use GlpiPlugin\Assetsign\Deadline;
 use GlpiPlugin\Assetsign\Departure;
+use GlpiPlugin\Assetsign\EquipmentProfile;
 use GlpiPlugin\Assetsign\IntegrityCheck;
 use GlpiPlugin\Assetsign\ProofExport;
 use GlpiPlugin\Assetsign\Kit;
@@ -55,7 +56,10 @@ final class MenuSectionTest extends AssetsignTestCase
    private array $savedRights = [];
 
    protected function setUp(): void {
+       global $DB;
        parent::setUp();
+       // Issue #611 : la rubrique Dotations n'existe qu'avec un profil ; annulé avec la transaction du test.
+       $DB->delete(EquipmentProfile::getTable(), [1]);
       foreach ([Profile::RIGHT_ASSETSIGN, Profile::RIGHT_MAINTENANCE, Profile::RIGHT_CUSTODY, Profile::RIGHT_CHARTER] as $right) {
           $this->savedRights[$right] = $_SESSION['glpiactiveprofile'][$right] ?? 0;
       }

@@ -21,6 +21,8 @@ use CommonDBTM;
 use Computer;
 use ComputerType;
 use Glpi\Application\View\TemplateRenderer;
+use Glpi\Asset\AssetDefinition;
+use Glpi\Asset\AssetDefinitionManager;
 use GlpiPlugin\Assetsign\Assetsign;
 use GlpiPlugin\Assetsign\Config;
 use GlpiPlugin\Assetsign\EquipmentAllocation;
@@ -31,6 +33,7 @@ use GlpiPlugin\Assetsign\Profile;
 use Location;
 use MassiveAction;
 use Phone;
+use ReflectionClass;
 use User;
 
 /**
@@ -231,6 +234,39 @@ final class EquipmentComplianceTest extends AssetsignTestCase
       $row = $this->situation($person);
       $this->assertSame(EquipmentCompliance::MISSING, $row['status']);
       $this->assertSame([], $row['items']);
+   }
+
+   public function testACustomAssetCanBeExpected(): void {
+      global $CFG_GLPI;
+      $savedTypes = $CFG_GLPI['asset_types'];
+      $definition = new AssetDefinition();
+      $definition->getFromDB((int) $definition->add([
+         'system_name' => 'Phpunitdotation' . random_int(1000, 9999), 'label' => 'Casque', 'is_active' => 1,
+         'capacities' => [], 'profiles' => [],
+      ]));
+      $manager = AssetDefinitionManager::getInstance();
+      $definitions = (new ReflectionClass($manager))->getParentClass()->getProperty('definitions');
+      $savedDefinitions = $definitions->getValue($manager);
+      try {
+         $manager->registerDefinition($definition);
+         $manager->bootstrapDefinition($definition);
+         $class = $definition->getAssetClassName();
+         if (!in_array($class, $CFG_GLPI['asset_types'], true)) {
+            $CFG_GLPI['asset_types'][] = $class;
+         }
+         $person = $this->person('Casque');
+         $profile = $this->profile([$class . ':0' => 1]);
+         EquipmentAllocation::assign($person, $profile->getID());
+         $this->assertSame(EquipmentCompliance::MISSING, $this->situation($person)['status']);
+
+         $id = (new $class())->add(['name' => 'PHPUnit casque', 'entities_id' => $this->entityId, 'users_id' => $person->getID()]);
+         $this->assertIsInt($id);
+         $this->assertSame(EquipmentCompliance::OK, $this->situation($person)['status']);
+      } finally {
+         // La base est restaurée par le test : la définition ne doit pas rester en mémoire.
+         $definitions->setValue($manager, $savedDefinitions);
+         $CFG_GLPI['asset_types'] = $savedTypes;
+      }
    }
 
    public function testATypeNotManagedByAssetSignIsNotASurplus(): void {
@@ -445,6 +481,26 @@ final class EquipmentComplianceTest extends AssetsignTestCase
       $this->assertSame(2, $run('999999999')['ko']);
       $this->assertSame(2, $run('0')['ok']);
       $this->assertSame(0, EquipmentAllocation::countUses($profile->getID()));
+   }
+
+   public function testTheMassiveActionMessageIsEscaped(): void {
+      global $DB;
+      $person = $this->person('Balise');
+      $DB->update('glpi_users', ['realname' => '<b>Balise</b>'], ['id' => $person->getID()]);
+      $elsewhere = $this->createTestEntity(0, 'PHPUnit Ailleurs ' . random_int(1, mt_getrandmax()));
+      $profile = $this->profile([], ['entities_id' => $elsewhere, 'is_recursive' => 0]);
+
+      $results = (new MassiveAction([
+         'items'             => [User::class => [$person->getID() => $person->getID()]],
+         'action'            => EquipmentAllocation::ACTION,
+         'processor'         => EquipmentAllocation::class,
+         'action_name'       => EquipmentAllocation::ACTION,
+         'equipment_profile' => (string) $profile->getID(),
+      ], [], 'process'))->process();
+
+      $this->assertSame(1, $results['ko']);
+      $this->assertStringContainsString('&lt;b&gt;Balise', $results['messages'][0]);
+      $this->assertStringNotContainsString('<b>', $results['messages'][0]);
    }
 
    public function testTheChoiceDisappearsWithThePersonTheLocationOrTheProfile(): void {
