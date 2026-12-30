@@ -153,6 +153,10 @@ class Config extends Compat\Base\ConfigBase
         'return_reminder_delays'              => '2,7',
         'return_escalation_days'              => 14,
         'return_manager_id'                   => 0,
+        // Issue #372 : approbation avant une fiche de sortie (DisposalRequest) : aucun type par defaut.
+        'disposal_approval_types'             => '[]',
+        'disposal_approver_id'                => 0,
+        'disposal_approver_group_id'          => 0,
         'enable_residual_value'               => 1,
         'residual_value_duration_months'      => 60,
         'enable_decision_aid'                 => 1,
@@ -498,6 +502,9 @@ class Config extends Compat\Base\ConfigBase
            'wipe_mode_labels'    => WipeRequirement::getModeLabels(),
            'wipe_type_labels'    => WipeRequirement::getTypeLabels(),
            'wipe_required_types' => WipeRequirement::normalizeTypes($config->fields['wipe_required_types'] ?? '[]'),
+           // Issue #372 : types de sortie a faire approuver.
+           'disposal_type_labels'    => DisposalRequest::getExitLabels(),
+           'disposal_approval_types' => DisposalRequest::normalizeTypes($config->fields['disposal_approval_types'] ?? '[]'),
            // Issue #510 : duree de conservation des fiches terminees et apercu des fiches concernees.
            'retention_modes'   => Retention::getModeLabels(),
            'retention_preview' => Retention::preview($entities_id),
@@ -888,6 +895,8 @@ class Config extends Compat\Base\ConfigBase
        $data = StockThreshold::checkRecipients($entities_id, $data);
        // Issue #323 : responsable du parc et modele d'adresse de suivi refuses avec un message.
        $data = self::checkReturnSettings($entities_id, $data, $input);
+       // Issue #372 : approbateur sans droit, ou approbation sans approbateur, refuses avec un message.
+       $data = DisposalRequest::checkSettings($entities_id, $data);
 
        // Issue #231 : adresse du webhook chiffree ; un champ vide conserve l'adresse enregistree.
        $chatUrl = trim((string) ($input['chat_webhook_url'] ?? ''));
@@ -1157,6 +1166,10 @@ class Config extends Compat\Base\ConfigBase
            'return_reminder_delays' => implode(',', ReturnShipmentLogic::delays((string) ($input['return_reminder_delays'] ?? '2,7'))),
            'return_escalation_days' => max(0, min(365, (int) ($input['return_escalation_days'] ?? 14))),
            'return_manager_id'      => max(0, (int) ($input['return_manager_id'] ?? 0)),
+           // Issue #372 : approbation avant une fiche de sortie.
+           'disposal_approval_types'    => json_encode(DisposalRequest::normalizeTypes($input['disposal_approval_types'] ?? [])),
+           'disposal_approver_id'       => max(0, (int) ($input['disposal_approver_id'] ?? 0)),
+           'disposal_approver_group_id' => max(0, (int) ($input['disposal_approver_group_id'] ?? 0)),
            'enable_residual_value' => (int) ($input['enable_residual_value'] ?? 0),
            // "Duree personnalisable" (cf. ROADMAP.md, issue #77) : minimum 1 mois,
            // jamais 0 - PassportEvent::getResidualValue() s'en sert comme diviseur.
@@ -1657,6 +1670,9 @@ class Config extends Compat\Base\ConfigBase
                 `return_reminder_delays` varchar(255) NOT NULL DEFAULT '2,7',
                 `return_escalation_days` int unsigned NOT NULL DEFAULT 14,
                 `return_manager_id` int unsigned NOT NULL DEFAULT 0,
+                `disposal_approval_types` varchar(255) NOT NULL DEFAULT '[]',
+                `disposal_approver_id` int unsigned NOT NULL DEFAULT 0,
+                `disposal_approver_group_id` int unsigned NOT NULL DEFAULT 0,
                 `date_creation` timestamp NULL DEFAULT NULL,
                 `date_mod` timestamp NULL DEFAULT NULL,
                 PRIMARY KEY (`id`),
@@ -2134,6 +2150,13 @@ class Config extends Compat\Base\ConfigBase
              $migration->addField($table, 'return_reminder_delays', "varchar(255) NOT NULL DEFAULT '2,7'");
              $migration->addField($table, 'return_escalation_days', 'int unsigned NOT NULL DEFAULT 14');
              $migration->addField($table, 'return_manager_id', 'int unsigned NOT NULL DEFAULT 0');
+             $migration->migrationOneTable($table);
+         }
+         // Issue #372 : approbation avant une fiche de sortie, desactivee par defaut (rien ne change).
+         if (!$DB->fieldExists($table, 'disposal_approval_types')) {
+             $migration->addField($table, 'disposal_approval_types', "varchar(255) NOT NULL DEFAULT '[]'");
+             $migration->addField($table, 'disposal_approver_id', 'int unsigned NOT NULL DEFAULT 0');
+             $migration->addField($table, 'disposal_approver_group_id', 'int unsigned NOT NULL DEFAULT 0');
              $migration->migrationOneTable($table);
          }
          // Issue #449 : types des colonnes ajoutees par les migrations alignes sur l'installation neuve.

@@ -50,7 +50,8 @@ final class MenuSection
            'wipe' => [
                'label' => __('Sortie et saisie', 'assetsign'),
                'icon'  => WipeAttestation::getIcon(),
-               'pages' => [WipeAttestation::class, CustodyCase::class],
+               // Issue #372 : demandes de sortie du parc (page masquee tant que l'approbation n'est pas activee).
+               'pages' => [WipeAttestation::class, DisposalRequest::class, CustodyCase::class],
            ],
            'maintenance' => [
                'label' => Maintenance::getTypeName(2),
@@ -110,6 +111,11 @@ final class MenuSection
                'page'     => 'charters',
                'purpose'  => __('Les chartes informatiques que les personnes signent (responsabilité du matériel, usage de l\'IA, confidentialité...), avec leur responsable et leur prochaine révision.', 'assetsign'),
                'expected' => __('Ajoutez une charte, choisissez son responsable et la date de sa prochaine révision : il est prévenu à l\'approche de cette date, puis quand elle est dépassée. Le texte n\'est jamais modifié automatiquement.', 'assetsign'),
+           ],
+           DisposalRequest::class => [
+               'page'     => 'disposalrequests',
+               'purpose'  => __('Les sorties du parc proposées (don, vente, destruction, réforme) : qui les a demandées, qui les a approuvées ou refusées, quand et pourquoi.', 'assetsign'),
+               'expected' => __('L\'approbateur répond dans le ticket de la demande. Après son accord, ouvrez le matériel et créez la fiche de sortie. Une sortie se propose depuis l\'onglet Attributions du matériel.', 'assetsign'),
            ],
            WipeAttestation::class => [
                'page'     => 'wipe',

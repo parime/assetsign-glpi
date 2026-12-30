@@ -53,6 +53,8 @@
   <li class="nav-item" role="presentation"><button class="nav-link text-body" data-bs-toggle="tab" data-bs-target="#tab-destruction" type="button" role="tab" data-assetsign-preview-type="5">{{ __('Destruction', 'assetsign') }}</button></li>
   <li class="nav-item" role="presentation"><button class="nav-link text-body" data-bs-toggle="tab" data-bs-target="#tab-reforme" type="button" role="tab" data-assetsign-preview-type="0">{{ __('Réforme', 'assetsign') }}</button></li>
   <li class="nav-item" role="presentation"><button class="nav-link text-body" data-bs-toggle="tab" data-bs-target="#tab-wipe" type="button" role="tab" data-assetsign-preview-type="0">{{ __('Effacement des données', 'assetsign') }}</button></li>
+  {# Issue #372 #}
+  <li class="nav-item" role="presentation"><button class="nav-link text-body" data-bs-toggle="tab" data-bs-target="#tab-disposal" type="button" role="tab" data-assetsign-preview-type="0">{{ __('Approbation', 'assetsign') }}</button></li>
 </template>
 <template data-assetsign-config-pages="operations">
   <li class="nav-item" role="presentation"><button class="nav-link text-body" data-bs-toggle="tab" data-bs-target="#tab-maintenance" type="button" role="tab" data-assetsign-preview-type="0">{{ __('Maintenance', 'assetsign') }}</button></li>
@@ -1059,6 +1061,11 @@
           </div>
           {# Issue #392 : pas de lien vers l'exploitation dans la configuration ; la phrase indique le menu. #}
           <p class="form-text"><i class="ti ti-info-circle me-1"></i>{{ __('Au quotidien, cette liste se trouve dans %s.', 'assetsign')|format(__('Assets') ~ ' > AssetSign > ' ~ call('GlpiPlugin\\Assetsign\\WipeAttestation::getTypeName', [2])) }}</p>
+        </div>
+
+        {# ---------------------------------------------------------------- Approbation des sorties (issue #372) #}
+        <div class="tab-pane fade" id="tab-disposal" role="tabpanel">
+          {{ include('@assetsign/_disposal_settings.html.twig', {config: config, entity_id: entity_id, type_labels: disposal_type_labels, required_types: disposal_approval_types}, with_context = false) }}
         </div>
 
         {# ---------------------------------------------------------------- Maintenance #}

@@ -85,6 +85,8 @@ final class ConfigTransfer
       'stock_alert_users', 'stock_alert_groups',
       // Issue #323 : personne prévenue des colis jamais reçus.
       'return_manager_id',
+      // Issue #372 : approbation des sorties, inséparable de son approbateur propre à cette instance.
+      'disposal_approval_types', 'disposal_approver_id', 'disposal_approver_group_id',
    ];
 
    /** Secrets : jamais exportés, ignorés (et signalés) s'ils figurent dans un fichier importé. */

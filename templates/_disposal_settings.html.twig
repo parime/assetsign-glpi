@@ -1,0 +1,40 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #372 : approbation avant une sortie du parc, onglet Approbation de la configuration.
+   Variables : config, entity_id, type_labels, required_types. #}
+<p class="text-muted">{{ __('Le technicien propose la sortie depuis le matériel, avec son motif. GLPI crée un ticket et demande sa validation à l\'approbateur. La fiche de sortie ne peut être créée qu\'après son accord. La personne qui demande ne peut pas approuver sa propre demande.', 'assetsign') }}</p>
+<div class="mb-3">
+  <div class="form-label">{{ __('Sorties à faire approuver', 'assetsign') }}</div>
+  <input type="hidden" name="disposal_approval_types[]" value="-1">
+  {% for value, label in type_labels %}
+    <div class="form-check">
+      <input type="checkbox" name="disposal_approval_types[]" value="{{ value }}" class="form-check-input" id="disposal_approval_type_{{ value }}" {{ value in required_types ? 'checked' : '' }}>
+      <label class="form-check-label" for="disposal_approval_type_{{ value }}">{{ label }}</label>
+    </div>
+  {% endfor %}
+  <div class="form-text">{{ __('Aucune case cochée : les fiches se créent sans approbation. Pour la réforme, il n\'y a pas de fiche : la date de réforme de l\'onglet Gestion n\'est posée qu\'après l\'accord.', 'assetsign') }}</div>
+</div>
+<div class="row g-3 mb-3" style="max-width: 900px;">
+  <div class="col-md-6">
+    <div class="form-label"><i class="ti ti-user-check me-1"></i>{{ __('Personne qui approuve', 'assetsign') }}</div>
+    {% do call('User::dropdown', [{'name': 'disposal_approver_id', 'value': config.disposal_approver_id|default(0), 'right': 'validate_request', 'entity': entity_id, 'width': '100%'}]) %}
+  </div>
+  <div class="col-md-6">
+    <div class="form-label"><i class="ti ti-users me-1"></i>{{ __('Ou groupe qui approuve', 'assetsign') }}</div>
+    {% do call('Group::dropdown', [{'name': 'disposal_approver_group_id', 'value': config.disposal_approver_group_id|default(0), 'entity': entity_id, 'width': '100%'}]) %}
+  </div>
+  <div class="col-12 form-text mt-1">{{ __('Le groupe n\'est utilisé que si aucune personne n\'est choisie ; la réponse d\'un seul de ses membres suffit. L\'approbateur a besoin du droit de valider les demandes dans son profil GLPI. Les messages sont ceux de la validation des tickets (Configuration > Notifications).', 'assetsign') }}</div>
+</div>
+<p class="form-text"><i class="ti ti-info-circle me-1"></i>{{ __('Au quotidien, cette liste se trouve dans %s.', 'assetsign')|format(__('Assets') ~ ' > AssetSign > ' ~ call('GlpiPlugin\\Assetsign\\DisposalRequest::getTypeName', [2])) }}</p>
