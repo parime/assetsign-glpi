@@ -192,7 +192,7 @@
         <summary class="card-header text-danger"><i class="ti ti-trash me-2"></i>{{ __('Supprimer cette campagne', 'assetsign') }}</summary>
         <div class="card-body">
           {% if deletion_impact.answers > 0 %}
-            <div class="alert alert-danger">
+            <div class="alert alert-danger d-block">
               <div><i class="ti ti-alert-triangle me-1"></i><strong>{{ __('Cette campagne contient des preuves : %1$d réponse(s) signée(s) et %2$d écart(s) signalé(s).', 'assetsign')|format(deletion_impact.signed, deletion_impact.discrepancy) }}</strong></div>
               <ul class="mb-0 mt-2">
                 <li>{{ __('Le suivi, les réponses et les exports de la campagne disparaissent définitivement. Exportez-la d\'abord en PDF si vous en avez besoin.', 'assetsign') }}</li>

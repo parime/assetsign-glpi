@@ -9,6 +9,134 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+msgid "Responsable de la campagne enregistré."
+msgstr "Responsable de la campagne enregistré."
+
+msgid "Campagne supprimée."
+msgstr "Campagne supprimée."
+
+msgid "Cette campagne contient des réponses : cochez la case de confirmation pour la supprimer."
+msgstr "Cette campagne contient des réponses : cochez la case de confirmation pour la supprimer."
+
+#, php-format
+msgid "Campagne « %1$s » supprimée le %2$s. Empreinte SHA-256 du PDF signé : %3$s"
+msgstr "Campagne « %1$s » supprimée le %2$s. Empreinte SHA-256 du PDF signé : %3$s"
+
+msgid "Ouvertes"
+msgstr "Ouvertes"
+
+msgid "Ouvertes, date limite dépassée"
+msgstr "Ouvertes, date limite dépassée"
+
+msgid "Clôturées"
+msgstr "Clôturées"
+
+msgid "Type de campagne"
+msgstr "Type de campagne"
+
+msgid "Incluses"
+msgstr "Incluses"
+
+msgid "Non incluses"
+msgstr "Non incluses"
+
+msgid "Sous-entités"
+msgstr "Sous-entités"
+
+msgid "Tous les groupes"
+msgstr "Tous les groupes"
+
+msgid "Profil"
+msgstr "Profil"
+
+msgid "Tous les profils"
+msgstr "Tous les profils"
+
+msgid "Aucune"
+msgstr "Aucune"
+
+msgid "Lancée par"
+msgstr "Lancée par"
+
+msgid "Tâche automatique"
+msgstr "Tâche automatique"
+
+msgid "Cette personne ne peut pas être responsable : son compte doit être actif et habilité dans l'entité de la campagne."
+msgstr "Cette personne ne peut pas être responsable : son compte doit être actif et habilité dans l'entité de la campagne."
+
+msgid "Le responsable de cette campagne ne peut plus être modifié."
+msgstr "Le responsable de cette campagne ne peut plus être modifié."
+
+msgid "Vous pourrez clôturer cette campagne quand tout le monde aura répondu ou quand la date limite sera passée."
+msgstr "Vous pourrez clôturer cette campagne quand tout le monde aura répondu ou quand la date limite sera passée."
+
+msgid "Suppression des campagnes d'attestation"
+msgstr "Suppression des campagnes d'attestation"
+
+msgid "Campagnes dont vous êtes responsable"
+msgstr "Campagnes dont vous êtes responsable"
+
+msgid "Suivez les réponses des personnes invitées. Vous pouvez clôturer une campagne quand tout le monde a répondu ou quand sa date limite est passée."
+msgstr "Suivez les réponses des personnes invitées. Vous pouvez clôturer une campagne quand tout le monde a répondu ou quand sa date limite est passée."
+
+msgid "Voir l'état"
+msgstr "Voir l'état"
+
+#, php-format
+msgid "Cette campagne contient des preuves : %1$d réponse(s) signée(s) et %2$d écart(s) signalé(s)."
+msgstr "Cette campagne contient des preuves : %1$d réponse(s) signée(s) et %2$d écart(s) signalé(s)."
+
+msgid "Cette personne suit l'avancement de la campagne depuis « Mon matériel et mes documents », même sans droit sur AssetSign."
+msgstr "Cette personne suit l'avancement de la campagne depuis « Mon matériel et mes documents », même sans droit sur AssetSign."
+
+msgid "Configuration de la campagne"
+msgstr "Configuration de la campagne"
+
+msgid "Enregistrer le responsable"
+msgstr "Enregistrer le responsable"
+
+msgid "J'ai compris : supprimer la campagne et ses réponses."
+msgstr "J'ai compris : supprimer la campagne et ses réponses."
+
+msgid "Le suivi, les réponses et les exports de la campagne disparaissent définitivement. Exportez-la d'abord en PDF si vous en avez besoin."
+msgstr "Le suivi, les réponses et les exports de la campagne disparaissent définitivement. Exportez-la d'abord en PDF si vous en avez besoin."
+
+msgid "Les PDF signés ne sont pas détruits : ils restent dans l'onglet Documents de la fiche de chaque personne, avec leur empreinte en commentaire. Ils n'apparaissent plus dans AssetSign ni dans « Mes documents signés »."
+msgstr "Les PDF signés ne sont pas détruits : ils restent dans l'onglet Documents de la fiche de chaque personne, avec leur empreinte en commentaire. Ils n'apparaissent plus dans AssetSign ni dans « Mes documents signés »."
+
+msgid "Les personnes qui ont signé la charte dans cette campagne seront considérées comme ne l'ayant pas signée."
+msgstr "Les personnes qui ont signé la charte dans cette campagne seront considérées comme ne l'ayant pas signée."
+
+msgid "Les tickets déjà ouverts sont conservés."
+msgstr "Les tickets déjà ouverts sont conservés."
+
+msgid "Personne n'a encore répondu : la campagne et ses invitations sont supprimées définitivement, aucune preuve n'est perdue."
+msgstr "Personne n'a encore répondu : la campagne et ses invitations sont supprimées définitivement, aucune preuve n'est perdue."
+
+msgid "Responsable"
+msgstr "Responsable"
+
+msgid "Responsable de la campagne (facultatif)"
+msgstr "Responsable de la campagne (facultatif)"
+
+msgid "Supprimer cette campagne"
+msgstr "Supprimer cette campagne"
+
+msgid "Supprimer définitivement"
+msgstr "Supprimer définitivement"
+
+msgid "Supprimer définitivement cette campagne ?"
+msgstr "Supprimer définitivement cette campagne ?"
+
+msgid "Aucune campagne ne correspond à ces filtres"
+msgstr "Aucune campagne ne correspond à ces filtres"
+
+msgid "Tous les responsables"
+msgstr "Tous les responsables"
+
+msgid "Aucune personne n'a été invitée."
+msgstr "Aucune personne n'a été invitée."
+
 #: templates/sign_page.html.twig front/sign.php:130
 msgid "Signature d'attribution de matériel"
 msgstr "Signature d'attribution de matériel"

@@ -37,7 +37,7 @@
             <td>{{ c.date_deadline ? c.date_deadline|formatted_date : '-' }}</td>
             <td>{{ c.stats.response_rate }} % ({{ c.stats.responded }} / {{ c.stats.total }})</td>
             <td><span class="badge {{ c.is_open ? 'bg-primary-subtle text-primary-emphasis' : 'bg-secondary-subtle text-secondary-emphasis' }}">{{ c.is_open ? __('Ouverte', 'assetsign') : __('Clôturée', 'assetsign') }}</span></td>
-            <td><a href="{{ action }}?campaign={{ c.id }}" class="btn btn-outline-primary btn-sm text-nowrap"><i class="ti ti-chart-bar me-1"></i>{{ __('Voir l\'état', 'assetsign') }}</a></td>
+            <td><a href="{{ action }}?campaign={{ c.id }}" class="btn btn-outline-secondary btn-sm text-nowrap"><i class="ti ti-chart-bar me-1"></i>{{ __('Voir l\'état', 'assetsign') }}</a></td>
           </tr>
         {% endfor %}
       </tbody>

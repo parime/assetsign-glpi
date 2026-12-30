@@ -18,6 +18,198 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
+#: templates/my_campaign.html.twig
+msgid "Aucune personne n'a été invitée."
+msgstr ""
+
+#: templates/campaign_list.html.twig
+msgid "Tous les responsables"
+msgstr ""
+
+#: templates/campaign_list.html.twig
+msgid "Aucune campagne ne correspond à ces filtres"
+msgstr ""
+
+#: templates/campaign_form.html.twig
+msgid "Supprimer définitivement cette campagne ?"
+msgstr ""
+
+#: templates/campaign_form.html.twig
+msgid "Supprimer définitivement"
+msgstr ""
+
+#: templates/campaign_form.html.twig
+msgid "Supprimer cette campagne"
+msgstr ""
+
+#: templates/campaign_form.html.twig
+msgid "Responsable de la campagne (facultatif)"
+msgstr ""
+
+#: templates/campaign_form.html.twig templates/campaign_list.html.twig
+msgid "Responsable"
+msgstr ""
+
+#: templates/campaign_form.html.twig
+msgid ""
+"Personne n'a encore répondu : la campagne et ses invitations sont supprimées"
+" définitivement, aucune preuve n'est perdue."
+msgstr ""
+
+#: templates/campaign_form.html.twig
+msgid "Les tickets déjà ouverts sont conservés."
+msgstr ""
+
+#: templates/campaign_form.html.twig
+msgid ""
+"Les personnes qui ont signé la charte dans cette campagne seront considérées"
+" comme ne l'ayant pas signée."
+msgstr ""
+
+#: templates/campaign_form.html.twig
+msgid ""
+"Les PDF signés ne sont pas détruits : ils restent dans l'onglet Documents de"
+" la fiche de chaque personne, avec leur empreinte en commentaire. Ils "
+"n'apparaissent plus dans AssetSign ni dans « Mes documents signés »."
+msgstr ""
+
+#: templates/campaign_form.html.twig
+msgid ""
+"Le suivi, les réponses et les exports de la campagne disparaissent "
+"définitivement. Exportez-la d'abord en PDF si vous en avez besoin."
+msgstr ""
+
+#: templates/campaign_form.html.twig
+msgid "J'ai compris : supprimer la campagne et ses réponses."
+msgstr ""
+
+#: templates/campaign_form.html.twig
+msgid "Enregistrer le responsable"
+msgstr ""
+
+#: templates/campaign_form.html.twig
+msgid "Configuration de la campagne"
+msgstr ""
+
+#: templates/campaign_form.html.twig
+msgid ""
+"Cette personne suit l'avancement de la campagne depuis « Mon matériel et mes"
+" documents », même sans droit sur AssetSign."
+msgstr ""
+
+#: templates/campaign_form.html.twig
+#, php-format
+msgid ""
+"Cette campagne contient des preuves : %1$d réponse(s) signée(s) et %2$d "
+"écart(s) signalé(s)."
+msgstr ""
+
+#: templates/_my_campaigns.html.twig
+msgid "Voir l'état"
+msgstr ""
+
+#: templates/_my_campaigns.html.twig
+msgid ""
+"Suivez les réponses des personnes invitées. Vous pouvez clôturer une "
+"campagne quand tout le monde a répondu ou quand sa date limite est passée."
+msgstr ""
+
+#: templates/_my_campaigns.html.twig
+msgid "Campagnes dont vous êtes responsable"
+msgstr ""
+
+#: src/Profile.php:208
+msgid "Suppression des campagnes d'attestation"
+msgstr ""
+
+#: src/Campaign.php:345 templates/my_campaign.html.twig
+msgid ""
+"Vous pourrez clôturer cette campagne quand tout le monde aura répondu ou "
+"quand la date limite sera passée."
+msgstr ""
+
+#: src/Campaign.php:291
+msgid "Le responsable de cette campagne ne peut plus être modifié."
+msgstr ""
+
+#: src/Campaign.php:280
+msgid ""
+"Cette personne ne peut pas être responsable : son compte doit être actif et "
+"habilité dans l'entité de la campagne."
+msgstr ""
+
+#: src/Campaign.php:240
+msgid "Tâche automatique"
+msgstr ""
+
+#: src/Campaign.php:240
+msgid "Lancée par"
+msgstr ""
+
+#: src/Campaign.php:238
+msgid "Aucune"
+msgstr ""
+
+#: src/Campaign.php:237
+msgid "Tous les profils"
+msgstr ""
+
+#: src/Campaign.php:237
+msgid "Profil"
+msgstr ""
+
+#: src/Campaign.php:236
+msgid "Tous les groupes"
+msgstr ""
+
+#: src/Campaign.php:235
+msgid "Sous-entités"
+msgstr ""
+
+#: src/Campaign.php:235
+msgid "Non incluses"
+msgstr ""
+
+#: src/Campaign.php:235
+msgid "Incluses"
+msgstr ""
+
+#: src/Campaign.php:233
+msgid "Type de campagne"
+msgstr ""
+
+#: src/Campaign.php:167
+msgid "Clôturées"
+msgstr ""
+
+#: src/Campaign.php:166
+msgid "Ouvertes, date limite dépassée"
+msgstr ""
+
+#: src/Campaign.php:165
+msgid "Ouvertes"
+msgstr ""
+
+#: src/Campaign.php:135
+#, php-format
+msgid ""
+"Campagne « %1$s » supprimée le %2$s. Empreinte SHA-256 du PDF signé : %3$s"
+msgstr ""
+
+#: src/Campaign.php:118
+msgid ""
+"Cette campagne contient des réponses : cochez la case de confirmation pour "
+"la supprimer."
+msgstr ""
+
+#: front/campaign.form.php:154
+msgid "Campagne supprimée."
+msgstr ""
+
+#: front/campaign.form.php:140
+msgid "Responsable de la campagne enregistré."
+msgstr ""
+
 #: templates/_my_equipment.html.twig
 msgid "Mon matériel"
 msgstr ""

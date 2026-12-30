@@ -9,6 +9,134 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+msgid "Responsable de la campagne enregistré."
+msgstr "Campaign manager saved."
+
+msgid "Campagne supprimée."
+msgstr "Campaign deleted."
+
+msgid "Cette campagne contient des réponses : cochez la case de confirmation pour la supprimer."
+msgstr "This campaign contains answers: tick the confirmation box to delete it."
+
+#, php-format
+msgid "Campagne « %1$s » supprimée le %2$s. Empreinte SHA-256 du PDF signé : %3$s"
+msgstr "Campaign “%1$s” deleted on %2$s. SHA-256 hash of the signed PDF: %3$s"
+
+msgid "Ouvertes"
+msgstr "Open"
+
+msgid "Ouvertes, date limite dépassée"
+msgstr "Open, past the deadline"
+
+msgid "Clôturées"
+msgstr "Closed"
+
+msgid "Type de campagne"
+msgstr "Campaign type"
+
+msgid "Incluses"
+msgstr "Included"
+
+msgid "Non incluses"
+msgstr "Not included"
+
+msgid "Sous-entités"
+msgstr "Sub-entities"
+
+msgid "Tous les groupes"
+msgstr "All groups"
+
+msgid "Profil"
+msgstr "Profile"
+
+msgid "Tous les profils"
+msgstr "All profiles"
+
+msgid "Aucune"
+msgstr "None"
+
+msgid "Lancée par"
+msgstr "Launched by"
+
+msgid "Tâche automatique"
+msgstr "Automatic action"
+
+msgid "Cette personne ne peut pas être responsable : son compte doit être actif et habilité dans l'entité de la campagne."
+msgstr "This person cannot be the manager: their account must be active and authorized in the campaign entity."
+
+msgid "Le responsable de cette campagne ne peut plus être modifié."
+msgstr "The manager of this campaign can no longer be changed."
+
+msgid "Vous pourrez clôturer cette campagne quand tout le monde aura répondu ou quand la date limite sera passée."
+msgstr "You will be able to close this campaign once everyone has answered or the deadline has passed."
+
+msgid "Suppression des campagnes d'attestation"
+msgstr "Deletion of attestation campaigns"
+
+msgid "Campagnes dont vous êtes responsable"
+msgstr "Campaigns you manage"
+
+msgid "Suivez les réponses des personnes invitées. Vous pouvez clôturer une campagne quand tout le monde a répondu ou quand sa date limite est passée."
+msgstr "Follow the answers of the people invited. You can close a campaign once everyone has answered or its deadline has passed."
+
+msgid "Voir l'état"
+msgstr "View status"
+
+#, php-format
+msgid "Cette campagne contient des preuves : %1$d réponse(s) signée(s) et %2$d écart(s) signalé(s)."
+msgstr "This campaign contains evidence: %1$d signed answer(s) and %2$d reported discrepancy(ies)."
+
+msgid "Cette personne suit l'avancement de la campagne depuis « Mon matériel et mes documents », même sans droit sur AssetSign."
+msgstr "This person follows the campaign progress from “My equipment and documents”, even without any AssetSign right."
+
+msgid "Configuration de la campagne"
+msgstr "Campaign settings"
+
+msgid "Enregistrer le responsable"
+msgstr "Save the manager"
+
+msgid "J'ai compris : supprimer la campagne et ses réponses."
+msgstr "I understand: delete the campaign and its answers."
+
+msgid "Le suivi, les réponses et les exports de la campagne disparaissent définitivement. Exportez-la d'abord en PDF si vous en avez besoin."
+msgstr "The tracking, answers and exports of the campaign disappear permanently. Export it to PDF first if you need it."
+
+msgid "Les PDF signés ne sont pas détruits : ils restent dans l'onglet Documents de la fiche de chaque personne, avec leur empreinte en commentaire. Ils n'apparaissent plus dans AssetSign ni dans « Mes documents signés »."
+msgstr "Signed PDFs are not destroyed: they stay in the Documents tab of each person's record, with their hash in the comment. They no longer appear in AssetSign or in “My signed documents”."
+
+msgid "Les personnes qui ont signé la charte dans cette campagne seront considérées comme ne l'ayant pas signée."
+msgstr "People who signed the charter in this campaign will be considered as not having signed it."
+
+msgid "Les tickets déjà ouverts sont conservés."
+msgstr "Tickets already opened are kept."
+
+msgid "Personne n'a encore répondu : la campagne et ses invitations sont supprimées définitivement, aucune preuve n'est perdue."
+msgstr "Nobody has answered yet: the campaign and its invitations are permanently deleted, no evidence is lost."
+
+msgid "Responsable"
+msgstr "Manager"
+
+msgid "Responsable de la campagne (facultatif)"
+msgstr "Campaign manager (optional)"
+
+msgid "Supprimer cette campagne"
+msgstr "Delete this campaign"
+
+msgid "Supprimer définitivement"
+msgstr "Delete permanently"
+
+msgid "Supprimer définitivement cette campagne ?"
+msgstr "Permanently delete this campaign?"
+
+msgid "Aucune campagne ne correspond à ces filtres"
+msgstr "No campaign matches these filters"
+
+msgid "Tous les responsables"
+msgstr "All managers"
+
+msgid "Aucune personne n'a été invitée."
+msgstr "Nobody was invited."
+
 #: templates/sign_page.html.twig front/sign.php:130
 msgid "Signature d'attribution de matériel"
 msgstr "Equipment handover signature"

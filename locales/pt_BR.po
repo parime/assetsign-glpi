@@ -10,6 +10,134 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+msgid "Responsable de la campagne enregistré."
+msgstr "Responsável pela campanha salvo."
+
+msgid "Campagne supprimée."
+msgstr "Campanha excluída."
+
+msgid "Cette campagne contient des réponses : cochez la case de confirmation pour la supprimer."
+msgstr "Esta campanha contém respostas: marque a caixa de confirmação para excluí-la."
+
+#, php-format
+msgid "Campagne « %1$s » supprimée le %2$s. Empreinte SHA-256 du PDF signé : %3$s"
+msgstr "Campanha “%1$s” excluída em %2$s. Hash SHA-256 do PDF assinado: %3$s"
+
+msgid "Ouvertes"
+msgstr "Abertas"
+
+msgid "Ouvertes, date limite dépassée"
+msgstr "Abertas, prazo vencido"
+
+msgid "Clôturées"
+msgstr "Encerradas"
+
+msgid "Type de campagne"
+msgstr "Tipo de campanha"
+
+msgid "Incluses"
+msgstr "Incluídas"
+
+msgid "Non incluses"
+msgstr "Não incluídas"
+
+msgid "Sous-entités"
+msgstr "Subentidades"
+
+msgid "Tous les groupes"
+msgstr "Todos os grupos"
+
+msgid "Profil"
+msgstr "Perfil"
+
+msgid "Tous les profils"
+msgstr "Todos os perfis"
+
+msgid "Aucune"
+msgstr "Nenhuma"
+
+msgid "Lancée par"
+msgstr "Lançada por"
+
+msgid "Tâche automatique"
+msgstr "Tarefa automática"
+
+msgid "Cette personne ne peut pas être responsable : son compte doit être actif et habilité dans l'entité de la campagne."
+msgstr "Esta pessoa não pode ser responsável: sua conta deve estar ativa e autorizada na entidade da campanha."
+
+msgid "Le responsable de cette campagne ne peut plus être modifié."
+msgstr "O responsável por esta campanha não pode mais ser alterado."
+
+msgid "Vous pourrez clôturer cette campagne quand tout le monde aura répondu ou quand la date limite sera passée."
+msgstr "Você poderá encerrar esta campanha quando todos tiverem respondido ou quando o prazo tiver passado."
+
+msgid "Suppression des campagnes d'attestation"
+msgstr "Exclusão de campanhas de declaração"
+
+msgid "Campagnes dont vous êtes responsable"
+msgstr "Campanhas pelas quais você é responsável"
+
+msgid "Suivez les réponses des personnes invitées. Vous pouvez clôturer une campagne quand tout le monde a répondu ou quand sa date limite est passée."
+msgstr "Acompanhe as respostas das pessoas convidadas. Você pode encerrar uma campanha quando todos tiverem respondido ou quando o prazo tiver passado."
+
+msgid "Voir l'état"
+msgstr "Ver a situação"
+
+#, php-format
+msgid "Cette campagne contient des preuves : %1$d réponse(s) signée(s) et %2$d écart(s) signalé(s)."
+msgstr "Esta campanha contém provas: %1$d resposta(s) assinada(s) e %2$d divergência(s) relatada(s)."
+
+msgid "Cette personne suit l'avancement de la campagne depuis « Mon matériel et mes documents », même sans droit sur AssetSign."
+msgstr "Esta pessoa acompanha o andamento da campanha em “Meus equipamentos e documentos”, mesmo sem direitos no AssetSign."
+
+msgid "Configuration de la campagne"
+msgstr "Configuração da campanha"
+
+msgid "Enregistrer le responsable"
+msgstr "Salvar o responsável"
+
+msgid "J'ai compris : supprimer la campagne et ses réponses."
+msgstr "Entendi: excluir a campanha e suas respostas."
+
+msgid "Le suivi, les réponses et les exports de la campagne disparaissent définitivement. Exportez-la d'abord en PDF si vous en avez besoin."
+msgstr "O acompanhamento, as respostas e as exportações da campanha desaparecem definitivamente. Exporte-a antes em PDF se precisar."
+
+msgid "Les PDF signés ne sont pas détruits : ils restent dans l'onglet Documents de la fiche de chaque personne, avec leur empreinte en commentaire. Ils n'apparaissent plus dans AssetSign ni dans « Mes documents signés »."
+msgstr "Os PDFs assinados não são destruídos: permanecem na aba Documentos da ficha de cada pessoa, com o hash no comentário. Eles não aparecem mais no AssetSign nem em “Meus documentos assinados”."
+
+msgid "Les personnes qui ont signé la charte dans cette campagne seront considérées comme ne l'ayant pas signée."
+msgstr "As pessoas que assinaram a política nesta campanha serão consideradas como não tendo assinado."
+
+msgid "Les tickets déjà ouverts sont conservés."
+msgstr "Os chamados já abertos são mantidos."
+
+msgid "Personne n'a encore répondu : la campagne et ses invitations sont supprimées définitivement, aucune preuve n'est perdue."
+msgstr "Ninguém respondeu ainda: a campanha e seus convites são excluídos definitivamente, nenhuma prova é perdida."
+
+msgid "Responsable"
+msgstr "Responsável"
+
+msgid "Responsable de la campagne (facultatif)"
+msgstr "Responsável pela campanha (opcional)"
+
+msgid "Supprimer cette campagne"
+msgstr "Excluir esta campanha"
+
+msgid "Supprimer définitivement"
+msgstr "Excluir definitivamente"
+
+msgid "Supprimer définitivement cette campagne ?"
+msgstr "Excluir definitivamente esta campanha?"
+
+msgid "Aucune campagne ne correspond à ces filtres"
+msgstr "Nenhuma campanha corresponde a estes filtros"
+
+msgid "Tous les responsables"
+msgstr "Todos os responsáveis"
+
+msgid "Aucune personne n'a été invitée."
+msgstr "Nenhuma pessoa foi convidada."
+
 #: templates/sign_page.html.twig front/sign.php:130
 msgid "Signature d'attribution de matériel"
 msgstr "Assinatura de entrega de equipamento"
