@@ -54,8 +54,8 @@
     </div>
     {% if can_edit and seal.certificate %}
       <div class="card-footer">
-        <form method="post" action="{{ action }}">
-          <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+        {# En GET : un téléchargement ne recharge pas la page, un envoi en POST y laisserait un jeton CSRF déjà consommé. #}
+        <form method="get" action="{{ action }}">
           <input type="hidden" name="entities_id" value="{{ entity_id }}">
           <button type="submit" name="test" value="1" class="btn btn-outline-primary"><i class="ti ti-file-download me-1"></i>{{ __('Télécharger un PDF d\'essai scellé', 'assetsign') }}</button>
           {% if seal.timestamp_url %}<span class="form-text ms-2">{{ __('L\'essai appelle aussi le service d\'horodatage.', 'assetsign') }}</span>{% endif %}

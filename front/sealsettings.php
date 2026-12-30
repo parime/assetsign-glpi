@@ -19,6 +19,7 @@
  * Issue #375 : réglages du scellement des PDF signés (Configuration > Plugins > AssetSign > Général).
  * Lecture : droit de lecture de la configuration ; tout le reste : droit de modification. L'entité
  * doit être accessible. Le CSRF est contrôlé par GLPI de manière centrale pour toute requête POST.
+ * Le PDF d'essai est servi en GET : il n'écrit rien en base et ne contient que des données fictives.
  */
 
 use Glpi\Application\View\TemplateRenderer;
@@ -38,10 +39,10 @@ if (!Session::haveAccessToEntity($entities_id)) {
    throw new \Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException();
 }
 
-if (isset($_POST['update']) || isset($_POST['reset']) || isset($_POST['test'])) {
+if (isset($_POST['update']) || isset($_POST['reset']) || isset($_GET['test'])) {
    Session::checkRight(Config::$rightname, UPDATE);
 
-   if (isset($_POST['test'])) {
+   if (isset($_GET['test'])) {
       $result = SealSample::run($entities_id);
       if ($result['pdf'] !== '') {
          header('Content-Type: application/pdf');
