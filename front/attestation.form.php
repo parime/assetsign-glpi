@@ -70,9 +70,11 @@ if ($isHolder && (isset($_POST['confirm']) || isset($_POST['report']))) {
               'ip'         => $_SERVER['REMOTE_ADDR'] ?? '',
               'user_agent' => $_SERVER['HTTP_USER_AGENT'] ?? '',
           ]);
-          Session::addMessageAfterRedirect($attestation->isCharter()
-              ? __('Charte informatique signée. Merci !', 'assetsign')
-              : __('Attestation signée. Merci !', 'assetsign'));
+          Session::addMessageAfterRedirect(match (true) {
+              $attestation->getCampaign()?->isTerms() ?? false => __('Conditions particulières signées. Merci !', 'assetsign'),
+              $attestation->isCharter()                       => __('Charte informatique signée. Merci !', 'assetsign'),
+              default                                         => __('Attestation signée. Merci !', 'assetsign'),
+          });
       } else {
           $attestation->reportDiscrepancy(
               CampaignLogic::sanitizeGaps($_POST['gaps'] ?? []),
@@ -87,7 +89,13 @@ if ($isHolder && (isset($_POST['confirm']) || isset($_POST['report']))) {
 }
 
 $isCharter = $attestation->isCharter();
-$title = $isCharter ? __('Charte informatique', 'assetsign') : Attestation::getTypeName(1);
+// Issue #558 : nouvelle version de conditions particulières, même page que les chartes.
+$isTerms = $attestation->getCampaign()?->isTerms() ?? false;
+$title = match (true) {
+    $isTerms   => __('Conditions particulières', 'assetsign'),
+    $isCharter => __('Charte informatique', 'assetsign'),
+    default    => Attestation::getTypeName(1),
+};
 $isHelpdesk = Session::getCurrentInterface() === 'helpdesk';
 if ($isHelpdesk) {
     Html::helpHeader($title);
@@ -103,6 +111,7 @@ TemplateRenderer::getInstance()->display('@assetsign/attestation_form.html.twig'
     'attestation'   => $attestation->fields,
     // Issue #204 : charte figée au lancement, assainie à nouveau à l'affichage.
     'is_charter'        => $isCharter,
+    'is_terms'          => $isTerms,
     'charter_safe_html' => $charterDisplay['safe_html'],
     'charter_read_url'  => $charterDisplay['read_url'],
     'charter_can_view'  => $charterDisplay['can_view'],

@@ -269,7 +269,11 @@ foreach (PendingSignatures::pendingAttestationsForUser($usersId) as $attestation
     $isCharter = $campaign?->isCharter() ?? false;
     $rows[] = [
         'id'            => 0,
-        'type'          => $isCharter ? __('Charte informatique', 'assetsign') : _n('Attestation de détention', 'Attestations de détention', 1, 'assetsign'),
+        'type'          => match (true) {
+            $campaign?->isTerms() ?? false => __('Conditions particulières', 'assetsign'),
+            $isCharter                     => __('Charte informatique', 'assetsign'),
+            default                        => _n('Attestation de détention', 'Attestations de détention', 1, 'assetsign'),
+        },
         'item'          => $isCharter ? (string) $campaign->fields['name'] : sprintf(_n('%d matériel', '%d matériels', count($items), 'assetsign'), count($items)),
         'serial'        => implode(', ', array_column($items, 'name')),
         'date_sent'     => $attestation->fields['date_creation'],

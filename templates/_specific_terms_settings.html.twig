@@ -1,0 +1,50 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #558 : conditions particulières par type de matériel, sous le gabarit d'attribution. #}
+<div class="mb-4" id="assetsign-specific-terms">
+  <div class="d-flex align-items-center gap-2 mb-2">
+    <h4 class="mb-0"><i class="ti ti-file-description me-1"></i>{{ __('Conditions particulières par type de matériel', 'assetsign') }}</h4>
+    {% if can_edit %}
+      <a href="{{ form_url }}?specific_terms=1&amp;entities_id={{ entity_id }}" class="btn btn-outline-primary btn-sm ms-auto"><i class="ti ti-plus me-1"></i>{{ __('Ajouter des conditions', 'assetsign') }}</a>
+    {% endif %}
+  </div>
+  <p class="text-muted">{{ __('Un véhicule, un téléphone ou un badge peut demander des engagements propres. Ils s\'ajoutent sous les conditions générales de la fiche de remise, une seule fois par type. Sans réglage, les fiches ne changent pas.', 'assetsign') }}</p>
+  {% if terms is not empty %}
+    <div class="table-responsive">
+      <table class="table table-vcenter card-table border">
+        <thead>
+          <tr>
+            <th>{{ __('Matériel concerné', 'assetsign') }}</th>
+            <th>{{ __('Titre sur la fiche', 'assetsign') }}</th>
+            <th>{{ __('Révision', 'assetsign') }}</th>
+            <th>{{ __('Signataires de la révision', 'assetsign') }}</th>
+            <th>{{ __('Statut') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for t in terms %}
+            <tr>
+              <td>{{ t.target }}<div class="text-muted small">{{ t.entity }}{% if t.is_recursive %} ({{ __('et sous-entités', 'assetsign') }}){% endif %}</div></td>
+              <td><a href="{{ form_url }}?id={{ t.id }}">{{ t.name }}</a>{% if not t.configured %} <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-alert-triangle me-1"></i>{{ __('Sans contenu', 'assetsign') }}</span>{% endif %}</td>
+              <td>{{ t.revision }}{% if t.revision_date %}<div class="text-muted small">{{ t.revision_date|formatted_date }}</div>{% endif %}</td>
+              <td>{{ t.signers }}</td>
+              <td>{% if t.is_active %}<span class="badge bg-success-subtle text-success-emphasis">{{ __('Actif') }}</span>{% else %}<span class="badge bg-secondary-subtle text-secondary-emphasis">{{ __('Inactif') }}</span>{% endif %}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% endif %}
+</div>

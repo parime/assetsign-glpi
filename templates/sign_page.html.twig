@@ -185,10 +185,28 @@
       </div>
     {% endif %}
 
+    {# Issue #558 : conditions particulières du matériel remis, texte figé identique à celui du PDF. #}
+    {% if specific_terms|default([]) is not empty %}
+      <div class="card" id="specific-terms-card">
+        <h2>{{ __('Conditions particulières', 'assetsign') }}</h2>
+        <p class="hint">{{ __('Elles s\'ajoutent aux conditions générales pour le matériel qui vous est remis et figurent aussi dans le document ci-dessus.', 'assetsign') }}</p>
+        {% for terms in specific_terms %}
+          <details open>
+            <summary><strong>{{ terms.name }}</strong> ({{ __('Révision %s', 'assetsign')|format(terms.revision) }})</summary>
+            {# Assaini par SpecificTerms::forSheet() (RichText::getSafeHtml). #}
+            {% set terms_safe_html = terms.safe_html %}
+            <div>{{ terms_safe_html|raw }}</div>
+          </details>
+        {% endfor %}
+      </div>
+    {% endif %}
+
     <div class="card sign-zone" id="sign-zone-card">
       <label class="consent">
         <input type="checkbox" id="consent-checkbox">
-        <span>{{ __('J\'ai lu et j\'accepte les conditions générales et la charte informatique présentées dans le document ci-dessus.', 'assetsign') }}</span>
+        <span>{{ specific_terms|default([]) is not empty
+          ? __('J\'ai lu et j\'accepte les conditions générales, les conditions particulières et la charte informatique présentées dans le document ci-dessus.', 'assetsign')
+          : __('J\'ai lu et j\'accepte les conditions générales et la charte informatique présentées dans le document ci-dessus.', 'assetsign') }}</span>
       </label>
 
       {# Issue #275 : signer en tapant son nom, si l'entité l'autorise. #}

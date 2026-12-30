@@ -2993,6 +2993,9 @@ class Assetsign extends Compat\Base\AssetsignBase
        // Messages techniques du coeur a la creation du PDF (« Creation du repertoire », « Document
        // copie avec succes ») : ecartes, comme dans regenerateUnsignedPdf().
        $messagesBefore = $_SESSION['MESSAGE_AFTER_REDIRECT'] ?? [];
+       // Issue #558 : texte des conditions particulières figé avant le premier PDF ; tous les PDF
+       // suivants de la fiche, signés compris, reprennent cette copie.
+       SpecificTerms::freeze($this);
        $builder = new Pdf\HandoverPdfBuilder();
        $document = $builder->build($this);
 
@@ -4362,6 +4365,8 @@ class Assetsign extends Compat\Base\AssetsignBase
 
        // Issue #166 : n° de serie/modele relus dans GLPI tant que la fiche n'est pas signee.
        AssetsignItem::refreshSnapshots($this->getID());
+       // Issue #558 : un matériel ajouté ou retiré ajoute ou retire ses conditions particulières.
+       SpecificTerms::syncItems($this);
 
        // Le remplacement du PDF ajoute des messages techniques du coeur GLPI (« Document copié avec
        // succès », « Fichier PDF/xx/... supprimé ») qui noieraient le message utile de l'action :

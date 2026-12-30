@@ -75,6 +75,22 @@
       {% endif %}
     {% endif %}
 
+    {% if plan.specific_terms is not empty %}
+      <h4>{{ __('Conditions particulières', 'assetsign') }}</h4>
+      <ul>
+        {% for terms in plan.specific_terms %}
+          <li>
+            {{ terms.label }} :
+            {% if terms.action == 'create' %}{{ __('nouvelles conditions dans cette entité', 'assetsign') }}
+            {% elseif terms.action == 'update' %}{{ __('modifié (%s)', 'assetsign')|format(terms.changed|join(', ')) }}
+            {% elseif terms.action == 'denied' %}{{ __('ignoré (droit insuffisant)', 'assetsign') }}
+            {% else %}{{ __('inchangé', 'assetsign') }}{% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+      <p class="text-muted">{{ __('Les fiches déjà envoyées ou signées gardent leur texte, et aucune signature n\'est demandée.', 'assetsign') }}</p>
+    {% endif %}
+
     {% if options.logo %}
       <h4>{{ __('Logo', 'assetsign') }}</h4>
       <p>

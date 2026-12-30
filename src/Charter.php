@@ -36,6 +36,10 @@ use Session;
  *   saisie, et la visibilité de GLPI s'applique à chaque lecteur (canViewItem(), canViewFile()) ;
  * - la charte historique (charte du gabarit d'attribution par défaut et lien de la Configuration,
  *   #204), dont la migration fait la première charte, signatures existantes comprises.
+ *
+ * Issue #558 : une charte qui vise un type de matériel (target_itemtype) porte des conditions
+ * particulières. Elles s'ajoutent aux fiches de remise (SpecificTerms) et n'apparaissent jamais parmi
+ * les chartes informatiques : ni liste, ni renouvellement, ni nouvelle signature automatiques.
  */
 class Charter extends Compat\Base\CharterBase
 {
@@ -97,21 +101,67 @@ class Charter extends Compat\Base\CharterBase
        return $this->getSource() === self::SOURCE_HANDOVER_TEMPLATE;
    }
 
+   /** Issue #558 : conditions particulières d'un type de matériel, et non charte informatique. */
+   public function isSpecificTerms(): bool {
+       return (string) ($this->fields['target_itemtype'] ?? '') !== '';
+   }
+
    public function prepareInputForAdd($input) {
        $input = self::normalizeInput($input);
+       $isTerms = array_key_exists('target', $input) || (string) ($input['target_itemtype'] ?? '') !== '';
       if (trim((string) ($input['name'] ?? '')) === '') {
-         Session::addMessageAfterRedirect(__('Donnez un nom à la charte.', 'assetsign'), false, ERROR);
+         Session::addMessageAfterRedirect($isTerms ? __('Donnez un nom à ces conditions.', 'assetsign') : __('Donnez un nom à la charte.', 'assetsign'), false, ERROR);
          return false;
+      }
+      if ($isTerms) {
+          $input = self::prepareTarget($input);
+         if ($input === null) {
+             return false;
+         }
       }
        $input['revision'] = (string) ($input['revision'] ?? '') !== '' ? $input['revision'] : '1';
        $input['revision_date'] ??= date('Y-m-d');
        return $this->checkSourceTarget($input) ? $input : false;
    }
 
+   /**
+    * Issue #558 : type de matériel visé, contrôlé par liste blanche. Un seul jeu de conditions par
+    * cible et par entité : au-delà, le choix du texte de la fiche serait arbitraire.
+    *
+    * @param array<string, mixed> $input
+    * @return array<string, mixed>|null null si la cible est refusée
+    */
+   private static function prepareTarget(array $input): ?array {
+       $target = array_key_exists('target', $input)
+           ? SpecificTerms::decodeTarget((string) $input['target'])
+           : SpecificTerms::checkTarget((string) $input['target_itemtype'], (int) ($input['target_types_id'] ?? 0));
+       unset($input['target']);
+      if ($target === null) {
+          Session::addMessageAfterRedirect(__('Choisissez le type de matériel concerné.', 'assetsign'), false, ERROR);
+          return null;
+      }
+       $criteria = [
+           'entities_id'     => (int) ($input['entities_id'] ?? 0),
+           'target_itemtype' => $target['itemtype'],
+           'target_types_id' => $target['types_id'],
+       ];
+       if (countElementsInTable(self::getTable(), $criteria) > 0) {
+          Session::addMessageAfterRedirect(__('Cette entité a déjà des conditions pour ce type de matériel : modifiez-les.', 'assetsign'), false, ERROR);
+          return null;
+       }
+       // Le texte complet doit figurer sur la fiche : toujours saisi ici, jamais un lien.
+       return $criteria + ['content_source' => self::SOURCE_TEXT] + $input;
+   }
+
    public function prepareInputForUpdate($input) {
        $input = self::normalizeInput($input);
+       // La cible ne change pas : les fiches signées et leur suivi s'y rapportent.
+       unset($input['target'], $input['target_itemtype'], $input['target_types_id']);
+      if ($this->isSpecificTerms()) {
+          unset($input['content_source']);
+      }
       if (array_key_exists('name', $input) && trim((string) $input['name']) === '') {
-         Session::addMessageAfterRedirect(__('Donnez un nom à la charte.', 'assetsign'), false, ERROR);
+         Session::addMessageAfterRedirect($this->isSpecificTerms() ? __('Donnez un nom à ces conditions.', 'assetsign') : __('Donnez un nom à la charte.', 'assetsign'), false, ERROR);
          return false;
       }
       if (array_key_exists('revision', $input) && $input['revision'] === '') {
@@ -178,6 +228,10 @@ class Charter extends Compat\Base\CharterBase
     * désactive.
     */
    public function pre_deleteItem() {
+      if ($this->isSpecificTerms() && SpecificTerms::isUsed($this->getID())) {
+          Session::addMessageAfterRedirect(__('Des fiches portent déjà ces conditions : désactivez-les plutôt que de les supprimer.', 'assetsign'), false, ERROR);
+          return false;
+      }
       if (countElementsInTable(Campaign::getTable(), ['plugin_assetsign_charters_id' => $this->getID()]) > 0) {
           Session::addMessageAfterRedirect(__('Cette charte a déjà été diffusée : désactivez-la plutôt que de la supprimer, ses signatures restent des preuves.', 'assetsign'), false, ERROR);
           return false;
@@ -315,6 +369,25 @@ class Charter extends Compat\Base\CharterBase
    }
 
    /**
+    * Issue #558 : conditions particulières actives qui concernent une entité, avec le même héritage
+    * que les chartes.
+    *
+    * @return list<self>
+    */
+   public static function termsForEntity(int $entitiesId): array {
+       return self::findActive(getEntitiesRestrictCriteria(self::getTable(), '', [$entitiesId], true), true);
+   }
+
+   /**
+    * Critère qui sépare les chartes informatiques des conditions particulières (issue #558).
+    *
+    * @return array<string, mixed>
+    */
+   private static function kindCriteria(bool $specificTerms): array {
+       return ['target_itemtype' => $specificTerms ? ['<>', ''] : ''];
+   }
+
+   /**
     * Chartes actives qui concernent une personne : celles des entités de ses habilitations.
     *
     * @return list<self>
@@ -331,13 +404,13 @@ class Charter extends Compat\Base\CharterBase
     * @param array<int|string, mixed> $entityCriteria
     * @return list<self>
     */
-   private static function findActive(array $entityCriteria): array {
+   private static function findActive(array $entityCriteria, bool $specificTerms = false): array {
        global $DB;
 
        $charters = [];
       foreach ($DB->request([
               'FROM'  => self::getTable(),
-              'WHERE' => ['is_active' => 1] + $entityCriteria,
+              'WHERE' => ['is_active' => 1] + self::kindCriteria($specificTerms) + $entityCriteria,
               'ORDER' => ['name ASC', 'id ASC'],
           ]) as $row
       ) {
@@ -458,16 +531,18 @@ class Charter extends Compat\Base\CharterBase
     * réglée et de ses sous-entités, et celles des entités parentes qui la concernent, avec leur
     * nombre de signataires de la révision en vigueur.
     *
-    * @return list<array{id: int, name: string, source: string, revision: string, revision_date: string, is_active: bool, is_recursive: bool, entity: string, configured: bool, signers: int}>
+    * Issue #558 : avec $specificTerms, les conditions particulières, avec leur type de matériel.
+    *
+    * @return list<array{id: int, name: string, target: string, source: string, revision: string, revision_date: string, is_active: bool, is_recursive: bool, entity: string, configured: bool, signers: int}>
     */
-   public static function listForConfig(int $entitiesId): array {
+   public static function listForConfig(int $entitiesId, bool $specificTerms = false): array {
        global $DB;
 
        $rows = [];
       foreach ($DB->request([
               'FROM'  => self::getTable(),
               // Chartes de l'entité, de ses sous-entités, et des entités parentes qui la concernent.
-              'WHERE' => [
+              'WHERE' => self::kindCriteria($specificTerms) + [
                   ['OR' => [
                       [self::getTable() . '.entities_id' => array_values(array_map('intval', getSonsOf('glpi_entities', $entitiesId)))],
                       getEntitiesRestrictCriteria(self::getTable(), '', [$entitiesId], true),
@@ -483,6 +558,7 @@ class Charter extends Compat\Base\CharterBase
           $rows[] = [
               'id'            => (int) $row['id'],
               'name'          => (string) $row['name'],
+              'target'        => $specificTerms ? SpecificTerms::targetLabel((string) $row['target_itemtype'], (int) $row['target_types_id']) : '',
               'source'        => self::getSources()[$charter->getSource()],
               'revision'      => (string) $row['revision'],
               'revision_date' => (string) ($row['revision_date'] ?? ''),
@@ -513,10 +589,25 @@ class Charter extends Compat\Base\CharterBase
           $this->fields['revision'] = '1';
           $this->fields['revision_date'] = date('Y-m-d');
       }
+       $isTerms = $isNew ? !empty($options['specific_terms']) : $this->isSpecificTerms();
+       $example = $isNew && $isTerms ? (string) ($options['example'] ?? '') : '';
+      if ($example !== '') {
+          $this->fields['name'] = SpecificTerms::getExamples()[$example] ?? '';
+          $this->fields['content'] = SpecificTerms::getExampleHtml($example);
+      }
        $entitiesId = (int) $this->fields['entities_id'];
        $configured = !$isNew && $this->isConfigured($entitiesId);
-       TemplateRenderer::getInstance()->display('@assetsign/charter_form.html.twig', [
+       $formUrl = $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/charter.form.php';
+       TemplateRenderer::getInstance()->display($isTerms ? '@assetsign/specific_terms_form.html.twig' : '@assetsign/charter_form.html.twig', [
            'item'              => $this->fields,
+           // Issue #558 : conditions particulières d'un type de matériel.
+           'target_choices'    => $isTerms && $isNew ? SpecificTerms::getTargetChoices() : [],
+           'target_label'      => $isTerms && !$isNew
+               ? SpecificTerms::targetLabel((string) $this->fields['target_itemtype'], (int) $this->fields['target_types_id'])
+               : '',
+           'examples'          => $isTerms && $isNew ? SpecificTerms::getExamples() : [],
+           'example'           => $example,
+           'example_url'       => $formUrl . '?specific_terms=1&entities_id=' . $entitiesId . '&example=',
            'is_new'            => $isNew,
            'sources'           => self::getSources(),
            'source'            => $this->getSource(),
@@ -539,8 +630,8 @@ class Charter extends Compat\Base\CharterBase
            'outdated_signers'  => $configured ? count(Campaign::outdatedSignerIds($entitiesId, $this)) : 0,
            // L'historique se consulte depuis la page des campagnes (exploitation), pas depuis les réglages.
            'campaigns_label'   => Campaign::getTypeName(2),
-           'config_url'        => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/config.php?entities_id=' . $entitiesId . '#tab-charters',
-           'action'            => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/charter.form.php',
+           'config_url'        => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/config.php?entities_id=' . $entitiesId . ($isTerms ? '#tab-handover' : '#tab-charters'),
+           'action'            => $formUrl,
        ]);
        return true;
    }
@@ -550,6 +641,13 @@ class Charter extends Compat\Base\CharterBase
 
        $table = self::getTable();
       if ($DB->tableExists($table)) {
+          // Issue #558 : conditions particulières ; les chartes existantes ne visent aucun matériel.
+         if (!$DB->fieldExists($table, 'target_itemtype')) {
+             $migration->addField($table, 'target_itemtype', "varchar(255) NOT NULL DEFAULT ''", ['after' => 'is_active']);
+             $migration->addField($table, 'target_types_id', 'fkey', ['after' => 'target_itemtype']);
+             $migration->addKey($table, 'target_itemtype');
+             $migration->migrationOneTable($table);
+         }
           return;
       }
        $migration->displayMessage('Création de la table ' . $table);
@@ -559,6 +657,8 @@ class Charter extends Compat\Base\CharterBase
              `entities_id` int unsigned NOT NULL DEFAULT 0,
              `is_recursive` tinyint NOT NULL DEFAULT 1,
              `is_active` tinyint NOT NULL DEFAULT 1,
+             `target_itemtype` varchar(255) NOT NULL DEFAULT '',
+             `target_types_id` int unsigned NOT NULL DEFAULT 0,
              `content_source` tinyint NOT NULL DEFAULT 0,
              `content` longtext,
              `knowbaseitems_id` int unsigned NOT NULL DEFAULT 0,
@@ -570,6 +670,7 @@ class Charter extends Compat\Base\CharterBase
              PRIMARY KEY (`id`),
              KEY `entities_id` (`entities_id`),
              KEY `is_active` (`is_active`),
+             KEY `target_itemtype` (`target_itemtype`),
              KEY `knowbaseitems_id` (`knowbaseitems_id`),
              KEY `documents_id` (`documents_id`)
          ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;");

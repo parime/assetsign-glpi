@@ -67,7 +67,7 @@ for url in \
   "custodycase.form.php?id=$(id custody_A)" custodycase.php \
   "template.form.php?id=$(id templates_A)" "kit.form.php?id=$(id kits_A)" "accessory.form.php?id=$(id accessories_A)" \
   "checklistitem.form.php?id=$(id checklistitems_A)" "maintenancechecklistitem.form.php?id=$(id maintenancechecklistitems_A)" \
-  "setup.php?entities_id=$(id a)" "config.php?entities_id=$(id a)" "charter.form.php?id=$(id charter_A)" "charterversions.php?charters_id=$(id charter_A)" "qrlabel.php?itemtype=Computer&items_id=$(id computer_A)" \
+  "setup.php?entities_id=$(id a)" "config.php?entities_id=$(id a)" "charter.form.php?id=$(id charter_A)" "charterversions.php?charters_id=$(id charter_A)" "charter.form.php?id=$(id terms_A)" "charterversions.php?charters_id=$(id terms_A)" "charter.form.php?specific_terms=1&entities_id=$(id a)&example=phone" "charter.form.php?specific_terms=1&entities_id=$(id a)&example=%3Csvg%2Fonload%3Dalert(1)%3E" "qrlabel.php?itemtype=Computer&items_id=$(id computer_A)" \
   assetsign.php maintenance.php movement.php departure.php campaign.php template.php kit.php accessory.php \
   checklistitem.php maintenancechecklistitem.php csr.php integrity.php physicalinventory.php recovery.php deadline.php proofexport.php stock.php "stock.php?models=1&by=entity" "stock.php?list=stock&itemtype=Computer&types_id=$(id stock_type_A)" \
   "physicalinventory.form.php?id=$(id physicalinventory_A)" \
@@ -86,6 +86,12 @@ done
 # Cote beneficiaire : page de signature et « Mon materiel ».
 login securite-partant-a 'Secrev#2026'
 check "front/sign.php (beneficiaire)" "$P/sign.php?t=$(id token_A)"
+# Issue #558 : le texte fige des conditions particulieres est bien affiche (sinon rien n'est prouve).
+if curl -s -c "$JAR" -b "$JAR" "$P/sign.php?t=$(id token_A)" | grep -q 'Conditions figees'; then
+  echo "OK  front/sign.php : conditions particulieres affichees et assainies"
+else
+  echo "::error::front/sign.php : conditions particulieres absentes, le controle XSS ne prouve rien"; FAIL=1
+fi
 check "front/mysignatures.php (beneficiaire)" "$P/mysignatures.php"
 # Issue #573 : campagne dont le beneficiaire est responsable.
 check "front/mysignatures.php (responsable de campagne)" "$P/mysignatures.php?campaign=$(id campaign_A)"

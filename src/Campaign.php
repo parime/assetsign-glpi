@@ -230,7 +230,11 @@ class Campaign extends Compat\Base\CampaignBase
        $profilesId = (int) $fields['profiles_id'];
        $launchedBy = (int) $fields['users_id'];
        return [
-           ['label' => __('Type de campagne', 'assetsign'), 'value' => $this->isCharter() ? __('Signature de la charte informatique', 'assetsign') : __('Attestation de détention du matériel', 'assetsign')],
+           ['label' => __('Type de campagne', 'assetsign'), 'value' => match (true) {
+               $this->isTerms()   => __('Signature de conditions particulières', 'assetsign'),
+               $this->isCharter() => __('Signature de la charte informatique', 'assetsign'),
+               default            => __('Attestation de détention du matériel', 'assetsign'),
+           }],
            ['label' => __('Entité', 'assetsign'), 'value' => (string) \Dropdown::getDropdownName('glpi_entities', (int) $fields['entities_id'])],
            ['label' => __('Sous-entités', 'assetsign'), 'value' => !empty($fields['is_recursive']) ? __('Incluses', 'assetsign') : __('Non incluses', 'assetsign')],
            ['label' => __('Groupe', 'assetsign'), 'value' => $groupsId > 0 ? (string) \Dropdown::getDropdownName('glpi_groups', $groupsId) : __('Tous les groupes', 'assetsign')],
@@ -356,12 +360,15 @@ class Campaign extends Compat\Base\CampaignBase
     * elle, la charte historique de l'entité, comme avant. La révision et l'empreinte du contenu
     * sont figées avec le texte.
     *
+    * Issue #558 : si `charters_id` désigne des conditions particulières, la campagne se limite
+    * toujours aux détenteurs actuels qui ont signé une version précédente.
+    *
     * @param array{name: string, entities_id: int, is_recursive: bool, groups_id: int, profiles_id: int, date_deadline: string, type?: int, only_outdated?: bool, charters_id?: int, users_id_manager?: int} $input
     * @throws \RuntimeException campagne de charte sans charte configurée pour l'entité, ou responsable
     *   hors du périmètre (issue #573)
     */
    public static function launch(array $input): ?self {
-       $type = (int) ($input['type'] ?? CampaignLogic::TYPE_HOLDING) === CampaignLogic::TYPE_CHARTER
+       $type = in_array((int) ($input['type'] ?? CampaignLogic::TYPE_HOLDING), CampaignLogic::TEXT_TYPES, true)
            ? CampaignLogic::TYPE_CHARTER
            : CampaignLogic::TYPE_HOLDING;
        $managerId = max(0, (int) ($input['users_id_manager'] ?? 0));
@@ -388,13 +395,16 @@ class Campaign extends Compat\Base\CampaignBase
              ));
          }
       }
+       $isTerms = $charterItem?->isSpecificTerms() ?? false;
        // Issue #224 : re-signature d'une nouvelle version, limitee aux personnes dont la derniere
        // signature porte sur une ancienne version.
        $restrictTo = null;
-      if ($type === CampaignLogic::TYPE_CHARTER && !empty($input['only_outdated'])) {
+      if ($type === CampaignLogic::TYPE_CHARTER && ($isTerms || !empty($input['only_outdated']))) {
           $restrictTo = array_flip(self::outdatedSignerIds((int) $input['entities_id'], $charterItem));
          if ($restrictTo === []) {
-             throw new \RuntimeException(__('Personne n\'a signé une ancienne version de la charte : aucune re-signature à lancer.', 'assetsign'));
+             throw $isTerms
+                 ? new \RuntimeException(__('Aucun détenteur actuel n\'a signé une ancienne version de ces conditions : aucune nouvelle signature à demander.', 'assetsign'))
+                 : new \RuntimeException(__('Personne n\'a signé une ancienne version de la charte : aucune re-signature à lancer.', 'assetsign'));
          }
       }
        $defaultName = $type === CampaignLogic::TYPE_CHARTER && $charterItem !== null && !$charterItem->isHandoverTemplateSource()
@@ -409,7 +419,7 @@ class Campaign extends Compat\Base\CampaignBase
        $campaign = new self();
        $id = $campaign->add([
            'name'            => trim($input['name']) !== '' ? trim($input['name']) : $defaultName,
-           'type'            => $type,
+           'type'            => $isTerms ? CampaignLogic::TYPE_TERMS : $type,
            'charter_content' => $charter,
            'charter_hash'    => CampaignLogic::charterHash($charter),
            'plugin_assetsign_charters_id' => $charterItem?->getID() ?? 0,
@@ -447,7 +457,7 @@ class Campaign extends Compat\Base\CampaignBase
           ]);
          if ($attestationId) {
              $attestation->getFromDB($attestationId);
-             NotificationEvent::raiseEvent($campaign->isCharter() ? 'charter_invitation' : 'attestation_invitation', $attestation);
+             NotificationEvent::raiseEvent($campaign->getEventPrefix() . '_invitation', $attestation);
          }
       }
 
@@ -466,7 +476,7 @@ class Campaign extends Compat\Base\CampaignBase
            'SELECT' => ['name'],
            'FROM'   => self::getTable(),
            'WHERE'  => [
-               'type'        => CampaignLogic::TYPE_CHARTER,
+               'type'        => CampaignLogic::TEXT_TYPES,
                // Issue #517 : une campagne par charte ; la signature à la demande n'en est pas une.
                'plugin_assetsign_charters_id' => $charter?->getID() ?? 0,
                'is_on_demand' => 0,
@@ -482,8 +492,23 @@ class Campaign extends Compat\Base\CampaignBase
        return $row !== null ? (string) $row['name'] : null;
    }
 
+   /** La campagne fait signer un texte figé : charte informatique ou conditions particulières. */
    public function isCharter(): bool {
-       return (int) ($this->fields['type'] ?? CampaignLogic::TYPE_HOLDING) === CampaignLogic::TYPE_CHARTER;
+       return in_array((int) ($this->fields['type'] ?? CampaignLogic::TYPE_HOLDING), CampaignLogic::TEXT_TYPES, true);
+   }
+
+   /** Issue #558 : nouvelle version de conditions particulières. */
+   public function isTerms(): bool {
+       return (int) ($this->fields['type'] ?? CampaignLogic::TYPE_HOLDING) === CampaignLogic::TYPE_TERMS;
+   }
+
+   /** Préfixe des évènements de notification de la campagne (NotificationTargetAttestation). */
+   public function getEventPrefix(): string {
+       return match (true) {
+           $this->isTerms()   => 'terms',
+           $this->isCharter() => 'charter',
+           default            => 'attestation',
+       };
    }
 
    /** Issue #517 : charte diffusée par la campagne, null pour une attestation de détention. */
@@ -508,7 +533,7 @@ class Campaign extends Compat\Base\CampaignBase
       if ($chartersId <= 0) {
           return Charter::defaultForEntity($entitiesId);
       }
-      foreach (Charter::forEntity($entitiesId) as $charter) {
+      foreach ([...Charter::forEntity($entitiesId), ...Charter::termsForEntity($entitiesId)] as $charter) {
          if ($charter->getID() === $chartersId) {
              return $charter;
          }
@@ -535,7 +560,7 @@ class Campaign extends Compat\Base\CampaignBase
     */
    private static function charterCriteria(int $entitiesId, ?Charter $charter): array {
        $criteria = [
-           self::getTable() . '.type'                         => CampaignLogic::TYPE_CHARTER,
+           self::getTable() . '.type'                         => CampaignLogic::TEXT_TYPES,
            self::getTable() . '.plugin_assetsign_charters_id' => $charter?->getID() ?? 0,
        ];
        if ($charter === null || $charter->isHandoverTemplateSource()) {
@@ -702,7 +727,7 @@ class Campaign extends Compat\Base\CampaignBase
        $count = 0;
       foreach ($DB->request([
               'FROM'  => self::getTable(),
-              'WHERE' => ['status' => CampaignLogic::CAMPAIGN_OPEN, 'type' => CampaignLogic::TYPE_CHARTER, 'tickets_id' => 0, 'is_on_demand' => 0],
+              'WHERE' => ['status' => CampaignLogic::CAMPAIGN_OPEN, 'type' => CampaignLogic::TEXT_TYPES, 'tickets_id' => 0, 'is_on_demand' => 0],
           ]) as $row
       ) {
           $campaign = new self();
@@ -721,7 +746,9 @@ class Campaign extends Compat\Base\CampaignBase
           $entitiesId = TicketEntity::resolve((int) $campaign->fields['entities_id']);
           $content = TwigBlocks::content([
               TwigBlocks::p(sprintf(
-                  __('La charte informatique de la campagne « %1$s » n\'a pas été signée avant le %2$s par :', 'assetsign'),
+                  $campaign->isTerms()
+                      ? __('Les conditions particulières de la campagne « %1$s » n\'ont pas été signées avant le %2$s par :', 'assetsign')
+                      : __('La charte informatique de la campagne « %1$s » n\'a pas été signée avant le %2$s par :', 'assetsign'),
                   $campaign->fields['name'],
                   Html::convDate($campaign->fields['date_deadline'])
               )),
@@ -732,7 +759,13 @@ class Campaign extends Compat\Base\CampaignBase
               ...TicketEntity::missingActorBlocks($entitiesId, [TicketEntity::ROLE_REQUESTER => (int) $campaign->fields['users_id']]),
           ]);
           $ticketInput = [
-              'name'        => sprintf(__('Charte informatique non signée : %1$d personne(s) (%2$s)', 'assetsign'), count($pending), $campaign->fields['name']),
+              'name'        => sprintf(
+                  $campaign->isTerms()
+                      ? __('Conditions particulières non signées : %1$d personne(s) (%2$s)', 'assetsign')
+                      : __('Charte informatique non signée : %1$d personne(s) (%2$s)', 'assetsign'),
+                  count($pending),
+                  $campaign->fields['name']
+              ),
               'content'     => $content,
               'entities_id' => $entitiesId,
               'type'        => Ticket::DEMAND_TYPE,
@@ -872,6 +905,10 @@ class Campaign extends Compat\Base\CampaignBase
        global $DB;
 
        $charter ??= Charter::defaultForEntity($entitiesId);
+      if ($charter?->isSpecificTerms()) {
+          // Issue #558 : signées sur les fiches de remise, par les détenteurs actuels.
+          return SpecificTerms::lastSignedKeyByHolder($charter, $entitiesId);
+      }
        $campaigns = self::getTable();
        $attestations = Attestation::getTable();
        $map = [];
@@ -934,7 +971,7 @@ class Campaign extends Compat\Base\CampaignBase
                $campaigns => ['FKEY' => [$attestations => 'plugin_assetsign_campaigns_id', $campaigns => 'id']],
            ],
            'WHERE'      => [
-               "$campaigns.type"                         => CampaignLogic::TYPE_CHARTER,
+               "$campaigns.type"                         => CampaignLogic::TEXT_TYPES,
                "$campaigns.plugin_assetsign_charters_id" => $chartersId,
                "$attestations.users_id"                  => $usersId,
                "$attestations.status"                    => CampaignLogic::ATTESTATION_CONFIRMED,
@@ -967,7 +1004,7 @@ class Campaign extends Compat\Base\CampaignBase
                   $campaigns => ['FKEY' => [$attestations => 'plugin_assetsign_campaigns_id', $campaigns => 'id']],
               ],
               'WHERE'      => [
-                  "$campaigns.type"                         => CampaignLogic::TYPE_CHARTER,
+                  "$campaigns.type"                         => CampaignLogic::TEXT_TYPES,
                   "$campaigns.plugin_assetsign_charters_id" => $chartersId,
                   "$campaigns.status"                       => CampaignLogic::CAMPAIGN_OPEN,
                   "$attestations.users_id"                  => $usersId,
@@ -1065,9 +1102,21 @@ class Campaign extends Compat\Base\CampaignBase
           $versions[$key]['campaigns'][] = (string) $row['name'];
           $versions[$key]['ids'][] = (int) $row['id'];
       }
+       $sheetSigners = [];
+      if ($charter?->isSpecificTerms()) {
+          // Issue #558 : versions signées sur les fiches de remise.
+         foreach (SpecificTerms::signedVersions($charter) as $key => $signed) {
+             $sheetSigners[$key] = $signed['users'];
+             unset($signed['users']);
+             $versions[$key] ??= $signed + ['campaigns' => [], 'ids' => [], 'is_current' => $key === $current];
+             $versions[$key]['first_date'] = min($versions[$key]['first_date'], $signed['first_date']);
+             array_unshift($versions[$key]['campaigns'], __('Fiches de remise', 'assetsign'));
+         }
+          uasort($versions, static fn (array $a, array $b): int => $a['first_date'] <=> $b['first_date']);
+      }
        $result = [];
-      foreach ($versions as $version) {
-          $signers = $DB->request([
+      foreach ($versions as $key => $version) {
+          $signers = $version['ids'] === [] ? [] : array_column(iterator_to_array($DB->request([
               'SELECT'   => ['users_id'],
               'DISTINCT' => true,
               'FROM'     => Attestation::getTable(),
@@ -1075,9 +1124,9 @@ class Campaign extends Compat\Base\CampaignBase
                   'plugin_assetsign_campaigns_id' => $version['ids'],
                   'status'                        => CampaignLogic::ATTESTATION_CONFIRMED,
               ],
-          ])->count();
+          ]), false), 'users_id');
           unset($version['ids']);
-          $result[] = $version + ['signers' => $signers];
+          $result[] = $version + ['signers' => count(array_unique(array_map('intval', array_merge($signers, $sheetSigners[$key] ?? []))))];
       }
        return array_reverse($result);
    }
@@ -1110,6 +1159,9 @@ class Campaign extends Compat\Base\CampaignBase
    public static function contentChangedSinceRevision(Charter $charter, int $entitiesId): bool {
        global $DB;
 
+      if ($charter->isSpecificTerms() && SpecificTerms::contentChangedSinceRevision($charter, $entitiesId)) {
+          return true;
+      }
        $where = self::charterCriteria($entitiesId, $charter) + ['charter_revision' => (string) $charter->fields['revision']];
        $distributed = $DB->request(['FROM' => self::getTable(), 'WHERE' => $where])->count() > 0;
        return $distributed && $DB->request([

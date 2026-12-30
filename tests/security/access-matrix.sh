@@ -100,6 +100,11 @@ expect "front/config.php : configuration de B"                $DENY "$(code "$P/
 expect "front/charter.form.php : charte de A"                 200   "$(code "$P/charter.form.php?id=$(id charter_A)")"
 expect "front/charter.form.php : charte de B"                 $DENY "$(code "$P/charter.form.php?id=$(id charter_B)")"
 expect "front/charterversions.php : historique de la charte de B" $NF "$(code "$P/charterversions.php?charters_id=$(id charter_B)")"
+# Issue #558 : conditions particulieres par type de materiel.
+expect "front/charter.form.php : conditions particulieres de A" 200   "$(code "$P/charter.form.php?id=$(id terms_A)")"
+expect "front/charter.form.php : conditions particulieres de B" $DENY "$(code "$P/charter.form.php?id=$(id terms_B)")"
+expect "front/charter.form.php : nouvelles conditions pour B" $DENY   "$(code "$P/charter.form.php?specific_terms=1&entities_id=$(id b)")"
+expect "front/charterversions.php : historique des conditions de B" $NF "$(code "$P/charterversions.php?charters_id=$(id terms_B)")"
 expect "front/mysignatures.php : lecture d'une charte inexistante" 404 "$(code "$P/mysignatures.php?charter=999999999")"
 # Ni technicien ni super-admin ne sont beneficiaires : le PDF d'une feuille d'autrui n'est jamais servi.
 expect "front/mysignatures.php : PDF de la feuille d'autrui"  404   "$(code "$P/mysignatures.php?pdf=$(id assetsign_B)")"
@@ -187,6 +192,12 @@ expect "front/proofexport.php : archive inconnue"             404   "$(post proo
 # Issue #517 : modifier une charte de B, en créer une dans B, la signer sans être concerné.
 expect "front/charter.form.php : modifier la charte de B"    $DENY_POST "$(post charter.form.php "update=1&id=$(id charter_B)&name=securite")"
 expect "front/charter.form.php : créer une charte dans B"    $DENY_POST "$(post charter.form.php "add=1&entities_id=$(id b)&name=securite&content_source=0&content=securite")"
+# Issue #558 : modifier, supprimer ou creer des conditions particulieres de B ; identifiant 0 refuse.
+expect "front/charter.form.php : modifier les conditions de B"  $DENY_POST "$(post charter.form.php "update=1&id=$(id terms_B)&name=securite")"
+expect "front/charter.form.php : supprimer les conditions de B" $DENY_POST "$(post charter.form.php "purge=1&id=$(id terms_B)")"
+expect "front/charter.form.php : creer des conditions dans B"   $DENY_POST "$(post charter.form.php "add=1&entities_id=$(id b)&name=securite&target=Monitor%7C0&content=securite")"
+expect "front/charter.form.php : modifier l'identifiant 0"      404 "$(post charter.form.php "update=1&id=0&entities_id=$(id b)&name=securite")"
+expect "front/charter.form.php : supprimer l'identifiant 0"     404 "$(post charter.form.php "purge=1&id=0")"
 # Issue #224 : re-signature de la charte de B.
 expect "front/campaign.form.php : re-signature de la charte de B" $DENY_POST "$(post campaign.form.php "launch_resign=1&entities_id=$(id b)")"
 # Issue #368 : scan (saisie manuelle) et cloture d'un inventaire de B.

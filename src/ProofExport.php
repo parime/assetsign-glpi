@@ -225,7 +225,7 @@ class ProofExport extends CommonGLPI
           $charters = new \Glpi\DBAL\QuerySubQuery([
               'SELECT' => 'id',
               'FROM'   => Campaign::getTable(),
-              'WHERE'  => ['type' => CampaignLogic::TYPE_CHARTER],
+              'WHERE'  => ['type' => CampaignLogic::TEXT_TYPES],
           ]);
           $and[] = $kind === self::KIND_CHARTER
               ? ['plugin_assetsign_campaigns_id' => $charters]
@@ -439,7 +439,11 @@ class ProofExport extends CommonGLPI
 
           return [
               'reference'    => 'ATT-' . $id,
-              'type'         => $record->isCharter() ? __('Charte informatique', 'assetsign') : __('Attestation de détention', 'assetsign'),
+              'type'         => match (true) {
+                  $campaign?->isTerms() ?? false => __('Conditions particulières', 'assetsign'),
+                  $record->isCharter()           => __('Charte informatique', 'assetsign'),
+                  default                        => __('Attestation de détention', 'assetsign'),
+              },
               'person'       => $personName((int) $fields['users_id']),
               'object'       => (string) ($campaign?->fields['name'] ?? ''),
               'date'         => (string) $fields['date_answered'],

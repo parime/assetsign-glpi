@@ -5760,9 +5760,6 @@ msgstr "Exporter ou importer la configuration"
 msgid "Exporter la configuration"
 msgstr "Exporter la configuration"
 
-msgid "Inclure les gabarits par défaut"
-msgstr "Inclure les gabarits par défaut"
-
 msgid "Inclure le logo"
 msgstr "Inclure le logo"
 
@@ -5783,9 +5780,6 @@ msgstr "%d Mo au maximum."
 
 msgid "Entité cible"
 msgstr "Entité cible"
-
-msgid "Importer les gabarits par défaut"
-msgstr "Importer les gabarits par défaut"
 
 msgid "Importer le logo"
 msgstr "Importer le logo"
@@ -11233,3 +11227,227 @@ msgstr "Un départ est déjà en cours pour cette personne."
 
 msgid "Aucun matériel suivi n'est à restituer pour cette personne : le départ n'a pas été enregistré. Prévenez directement le service informatique."
 msgstr "Aucun matériel suivi n'est à restituer pour cette personne : le départ n'a pas été enregistré. Prévenez directement le service informatique."
+
+msgid "Conditions particulières signées. Merci !"
+msgstr "Conditions particulières signées. Merci !"
+
+msgid "Conditions particulières"
+msgstr "Conditions particulières"
+
+#, php-format
+msgid "Campagne lancée : %d personne(s) invitée(s) à signer les nouvelles conditions particulières."
+msgstr "Campagne lancée : %d personne(s) invitée(s) à signer les nouvelles conditions particulières."
+
+msgid "Historique des conditions particulières"
+msgstr "Historique des conditions particulières"
+
+#, php-format
+msgid "Conditions particulières signées - %s"
+msgstr "Conditions particulières signées - %s"
+
+msgid "Signature de conditions particulières"
+msgstr "Signature de conditions particulières"
+
+msgid "Aucun détenteur actuel n'a signé une ancienne version de ces conditions : aucune nouvelle signature à demander."
+msgstr "Aucun détenteur actuel n'a signé une ancienne version de ces conditions : aucune nouvelle signature à demander."
+
+#, php-format
+msgid "Les conditions particulières de la campagne « %1$s » n'ont pas été signées avant le %2$s par :"
+msgstr "Les conditions particulières de la campagne « %1$s » n'ont pas été signées avant le %2$s par :"
+
+#, php-format
+msgid "Conditions particulières non signées : %1$d personne(s) (%2$s)"
+msgstr "Conditions particulières non signées : %1$d personne(s) (%2$s)"
+
+msgid "Fiches de remise"
+msgstr "Fiches de remise"
+
+msgid "Donnez un nom à ces conditions."
+msgstr "Donnez un nom à ces conditions."
+
+msgid "Choisissez le type de matériel concerné."
+msgstr "Choisissez le type de matériel concerné."
+
+msgid "Cette entité a déjà des conditions pour ce type de matériel : modifiez-les."
+msgstr "Cette entité a déjà des conditions pour ce type de matériel : modifiez-les."
+
+msgid "Des fiches portent déjà ces conditions : désactivez-les plutôt que de les supprimer."
+msgstr "Des fiches portent déjà ces conditions : désactivez-les plutôt que de les supprimer."
+
+msgid "Conditions particulières à signer"
+msgstr "Conditions particulières à signer"
+
+msgid "Conditions particulières : relance"
+msgstr "Conditions particulières : relance"
+
+msgid "Véhicule"
+msgstr "Véhicule"
+
+msgid "Téléphone mobile"
+msgstr "Téléphone mobile"
+
+msgid "Ordinateur en télétravail"
+msgstr "Ordinateur en télétravail"
+
+msgid "Badge d'accès"
+msgstr "Badge d'accès"
+
+msgid "Matériel coûteux"
+msgstr "Matériel coûteux"
+
+#, php-format
+msgid "Conditions particulières « %1$s » ignorées : le type de matériel « %2$s » n'existe pas sur cette instance."
+msgstr "Conditions particulières « %1$s » ignorées : le type de matériel « %2$s » n'existe pas sur cette instance."
+
+#, php-format
+msgid "Conditions particulières « %s » ignorées : droit insuffisant."
+msgstr "Conditions particulières « %s » ignorées : droit insuffisant."
+
+msgid "Ajouter des conditions"
+msgstr "Ajouter des conditions"
+
+msgid "Conditions particulières par type de matériel"
+msgstr "Conditions particulières par type de matériel"
+
+msgid "Matériel concerné"
+msgstr "Matériel concerné"
+
+msgid "Titre sur la fiche"
+msgstr "Titre sur la fiche"
+
+msgid "Un véhicule, un téléphone ou un badge peut demander des engagements propres. Ils s'ajoutent sous les conditions générales de la fiche de remise, une seule fois par type. Sans réglage, les fiches ne changent pas."
+msgstr "Un véhicule, un téléphone ou un badge peut demander des engagements propres. Ils s'ajoutent sous les conditions générales de la fiche de remise, une seule fois par type. Sans réglage, les fiches ne changent pas."
+
+#, php-format
+msgid "Conditions particulières de %s"
+msgstr "Conditions particulières de %s"
+
+#, php-format
+msgid "Conditions signées le %s."
+msgstr "Conditions signées le %s."
+
+msgid "J'ai lu les conditions : je signe"
+msgstr "J'ai lu les conditions : je signe"
+
+msgid "J'ai pris connaissance des conditions particulières ci-dessus et je m'engage à les respecter."
+msgstr "J'ai pris connaissance des conditions particulières ci-dessus et je m'engage à les respecter."
+
+#, php-format
+msgid "Conditions : %1$s, révision %2$s"
+msgstr "Conditions : %1$s, révision %2$s"
+
+#, php-format
+msgid "Ces conditions particulières ont changé : %d détenteur(s) actuel(s) ont signé une ancienne version."
+msgstr "Ces conditions particulières ont changé : %d détenteur(s) actuel(s) ont signé une ancienne version."
+
+msgid "Aucune fiche signée ne porte encore ces conditions"
+msgstr "Aucune fiche signée ne porte encore ces conditions"
+
+msgid "Importer les gabarits par défaut et les conditions particulières"
+msgstr "Importer les gabarits par défaut et les conditions particulières"
+
+msgid "Inclure les gabarits par défaut et les conditions particulières"
+msgstr "Inclure les gabarits par défaut et les conditions particulières"
+
+msgid "Les fiches déjà envoyées ou signées gardent leur texte, et aucune signature n'est demandée."
+msgstr "Les fiches déjà envoyées ou signées gardent leur texte, et aucune signature n'est demandée."
+
+msgid "nouvelles conditions dans cette entité"
+msgstr "nouvelles conditions dans cette entité"
+
+#, php-format
+msgid "Conditions particulières - %s"
+msgstr "Conditions particulières - %s"
+
+#, php-format
+msgid "Je soussigné(e) %s déclare avoir pris connaissance des conditions particulières ci-dessous et m'engage à les respecter."
+msgstr "Je soussigné(e) %s déclare avoir pris connaissance des conditions particulières ci-dessous et m'engage à les respecter."
+
+#, php-format
+msgid "Conditions particulières : %s"
+msgstr "Conditions particulières : %s"
+
+msgid "Elles s'ajoutent aux conditions générales pour le matériel qui vous est remis et figurent aussi dans le document ci-dessus."
+msgstr "Elles s'ajoutent aux conditions générales pour le matériel qui vous est remis et figurent aussi dans le document ci-dessus."
+
+msgid "J'ai lu et j'accepte les conditions générales, les conditions particulières et la charte informatique présentées dans le document ci-dessus."
+msgstr "J'ai lu et j'accepte les conditions générales, les conditions particulières et la charte informatique présentées dans le document ci-dessus."
+
+msgid "Il n'est ni prêté ni sorti des locaux sans accord écrit du service responsable."
+msgstr "Il n'est ni prêté ni sorti des locaux sans accord écrit du service responsable."
+
+msgid "L'ordinateur est transporté dans un sac adapté et n'est jamais laissé visible dans un véhicule."
+msgstr "L'ordinateur est transporté dans un sac adapté et n'est jamais laissé visible dans un véhicule."
+
+msgid "L'usage personnel reste occasionnel et ne dépasse pas le forfait prévu."
+msgstr "L'usage personnel reste occasionnel et ne dépasse pas le forfait prévu."
+
+msgid "La carte carburant sert uniquement à ce véhicule. Son code n'est ni communiqué ni conservé avec elle."
+msgstr "La carte carburant sert uniquement à ce véhicule. Son code n'est ni communiqué ni conservé avec elle."
+
+msgid "La personne vérifie que son logement est assuré et signale tout dommage au service informatique."
+msgstr "La personne vérifie que son logement est assuré et signale tout dommage au service informatique."
+
+msgid "La perte ou le vol est signalé sans délai au service informatique, pour bloquer la ligne et l'appareil."
+msgstr "La perte ou le vol est signalé sans délai au service informatique, pour bloquer la ligne et l'appareil."
+
+msgid "La perte ou le vol est signalé sans délai, pour désactiver le badge."
+msgstr "La perte ou le vol est signalé sans délai, pour désactiver le badge."
+
+msgid "Le badge est personnel : il n'est ni prêté ni copié."
+msgstr "Le badge est personnel : il n'est ni prêté ni copié."
+
+msgid "Le badge est rendu au plus tard le dernier jour de présence."
+msgstr "Le badge est rendu au plus tard le dernier jour de présence."
+
+msgid "Le matériel est rangé dans un lieu fermé à clé quand il n'est pas utilisé."
+msgstr "Le matériel est rangé dans un lieu fermé à clé quand il n'est pas utilisé."
+
+msgid "Le téléphone est verrouillé par un code et ses mises à jour sont installées."
+msgstr "Le téléphone est verrouillé par un code et ses mises à jour sont installées."
+
+msgid "Le véhicule est conduit uniquement par la personne désignée sur cette fiche, titulaire d'un permis valide. Toute suspension du permis est signalée sans délai."
+msgstr "Le véhicule est conduit uniquement par la personne désignée sur cette fiche, titulaire d'un permis valide. Toute suspension du permis est signalée sans délai."
+
+msgid "Tout accident, vol ou dommage est déclaré au service responsable le jour même, avec les documents utiles."
+msgstr "Tout accident, vol ou dommage est déclaré au service responsable le jour même, avec les documents utiles."
+
+msgid "Une caution éventuelle, son montant et ses conditions de restitution sont à préciser ici : [à compléter]."
+msgstr "Une caution éventuelle, son montant et ses conditions de restitution sont à préciser ici : [à compléter]."
+
+msgid "À domicile, il est utilisé par la seule personne désignée et verrouillé en son absence."
+msgstr "À domicile, il est utilisé par la seule personne désignée et verrouillé en son absence."
+
+#, php-format
+msgid "%d détenteur(s) actuel(s) ont signé une version précédente. Rien ne leur est envoyé : vous pouvez leur proposer de signer celle-ci depuis la page des campagnes."
+msgstr "%d détenteur(s) actuel(s) ont signé une version précédente. Rien ne leur est envoyé : vous pouvez leur proposer de signer celle-ci depuis la page des campagnes."
+
+msgid "Ajoutées aux nouvelles fiches"
+msgstr "Ajoutées aux nouvelles fiches"
+
+msgid "Choisissez le matériel, écrivez le texte et indiquez une nouvelle révision à chaque changement. Les fiches déjà envoyées ou signées gardent leur texte ; aucune nouvelle signature n'est demandée sans vous."
+msgstr "Choisissez le matériel, écrivez le texte et indiquez une nouvelle révision à chaque changement. Les fiches déjà envoyées ou signées gardent leur texte ; aucune nouvelle signature n'est demandée sans vous."
+
+msgid "Des conditions propres à un type de matériel (véhicule, téléphone, badge...), ajoutées sous les conditions générales des fiches de remise."
+msgstr "Des conditions propres à un type de matériel (véhicule, téléphone, badge...), ajoutées sous les conditions générales des fiches de remise."
+
+msgid "Exemples à adapter, à faire valider par votre service juridique : ce ne sont pas des conseils juridiques."
+msgstr "Exemples à adapter, à faire valider par votre service juridique : ce ne sont pas des conseils juridiques."
+
+msgid "Le texte a changé alors que des fiches portent déjà cette révision : indiquez une nouvelle révision."
+msgstr "Le texte a changé alors que des fiches portent déjà cette révision : indiquez une nouvelle révision."
+
+msgid "Les conditions d'un type précis remplacent celles de « tous les types », et celles d'une sous-entité remplacent celles de son entité parente."
+msgstr "Les conditions d'un type précis remplacent celles de « tous les types », et celles d'une sous-entité remplacent celles de son entité parente."
+
+msgid "Nouvelles conditions particulières"
+msgstr "Nouvelles conditions particulières"
+
+msgid "Partir d'un exemple (facultatif)"
+msgstr "Partir d'un exemple (facultatif)"
+
+msgid "Supprimer définitivement ces conditions ?"
+msgstr "Supprimer définitivement ces conditions ?"
+
+msgid "Texte des conditions"
+msgstr "Texte des conditions"

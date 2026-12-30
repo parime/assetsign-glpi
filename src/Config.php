@@ -343,6 +343,8 @@ class Config extends Compat\Base\ConfigBase
            'config'          => $config->fields,
            // Issue #517 : chartes informatiques de l'entité réglée (onglet Chartes informatiques).
            'charters'          => Charter::listForConfig($entities_id),
+           // Issue #558 : conditions particulières par type de matériel (Fiches signées > Attribution).
+           'specific_terms'    => Charter::listForConfig($entities_id, true),
            'can_edit_charters' => Charter::canCreate(),
            'charter_form_url'  => Charter::getFormURL(),
            // Issue #221 : liste effective des taches d'arrivee (la liste par defaut si vide).

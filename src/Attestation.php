@@ -134,6 +134,7 @@ class Attestation extends Compat\Base\AttestationBase
            'html_lang'       => PdfLanguage::htmlLang(),
            // Issue #204 : charte figée au lancement de la campagne, déjà assainie (getCharterContent()).
            'is_charter'        => $campaign?->isCharter() ?? false,
+           'is_terms'          => $campaign?->isTerms() ?? false,
            'charter_safe_html' => RichText::getSafeHtml((string) ($campaign?->fields['charter_content'] ?? '')),
            // Issue #517 : nom et révision de la charte signée.
            'charter_name'      => (string) ($charterItem?->fields['name'] ?? ''),
@@ -154,11 +155,15 @@ class Attestation extends Compat\Base\AttestationBase
            'doc_header'      => Pdf\DocumentControlHeader::forEntity((int) $this->fields['entities_id']),
        ]));
        $binary = $this->renderPdf($html, (bool) ($config->fields['protect_pdf'] ?? false), Pdf\PdfMetadata::build(
-           ($campaign?->isCharter() ?? false) ? 'Charte informatique' : 'Attestation de détention de matériel',
+           match (true) {
+               $campaign?->isTerms() ?? false   => 'Conditions particulières',
+               $campaign?->isCharter() ?? false => 'Charte informatique',
+               default                          => 'Attestation de détention de matériel',
+           },
            (int) $this->fields['entities_id'],
            Pdf\PdfMetadata::personName($user->fields)
        ));
-       $documentsId = $this->storePdf($binary, $user, $campaign?->isCharter() ?? false);
+       $documentsId = $this->storePdf($binary, $user, $campaign);
 
        $this->update([
            'id'             => $this->getID(),
@@ -238,7 +243,7 @@ class Attestation extends Compat\Base\AttestationBase
            'reminder_count'     => (int) $this->fields['reminder_count'] + 1,
            'date_last_reminder' => date('Y-m-d H:i:s'),
        ]);
-       NotificationEvent::raiseEvent($this->isCharter() ? 'charter_reminder' : 'attestation_reminder', $this);
+       NotificationEvent::raiseEvent(($this->getCampaign()?->getEventPrefix() ?? 'attestation') . '_reminder', $this);
    }
 
    /** Issue #204 : attestation d'une campagne de charte informatique. */
@@ -246,7 +251,7 @@ class Attestation extends Compat\Base\AttestationBase
        return $this->getCampaign()?->isCharter() ?? false;
    }
 
-   private function storePdf(string $binary, User $user, bool $isCharter = false): int {
+   private function storePdf(string $binary, User $user, ?Campaign $campaign): int {
        $tmpName = 'assetsign_attestation_' . bin2hex(random_bytes(16)) . '.pdf';
       if (file_put_contents(GLPI_TMP_DIR . '/' . $tmpName, $binary) === false) {
           return 0;
@@ -255,7 +260,11 @@ class Attestation extends Compat\Base\AttestationBase
        $document = new Document();
        $documentsId = (int) $document->add([
            'name'          => sprintf(
-               $isCharter ? __('Charte informatique signée - %s', 'assetsign') : __('Attestation de détention - %s', 'assetsign'),
+               match (true) {
+                   $campaign?->isTerms() ?? false   => __('Conditions particulières signées - %s', 'assetsign'),
+                   $campaign?->isCharter() ?? false => __('Charte informatique signée - %s', 'assetsign'),
+                   default                          => __('Attestation de détention - %s', 'assetsign'),
+               },
                $user->getFriendlyName()
            ),
            'entities_id'   => $this->fields['entities_id'],

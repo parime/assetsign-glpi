@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Conditions particulières par type de matériel** (#558). Véhicule, téléphone, badge, ordinateur de
+  télétravail... : un texte propre à un type de matériel s'ajoute sous les conditions générales de la
+  fiche de remise, une seule fois par type, sur la page de signature, dans le PDF et sur la version
+  papier. Réglage par entité, avec héritage et révision, dans la page du plugin (Fiches signées,
+  Attribution) ; cinq exemples à adapter et à faire valider. Le texte est figé à l'envoi : le modifier
+  ensuite ne change ni les fiches envoyées, ni les fiches signées, ni leur PDF. Une nouvelle version
+  est proposée à la signature des détenteurs actuels depuis la page des campagnes, jamais envoyée
+  automatiquement. Export et import avec les gabarits. Sans réglage, les fiches ne changent pas.
+
 ## [2.45.0] - 2026-12-30
 
 - Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).

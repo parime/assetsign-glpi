@@ -16,7 +16,9 @@
    personne qui atteste (issue #208, cf. Pdf\PdfLanguage), quelle que soit la session.
    Issue #204 : même PDF pour la signature de la charte informatique (is_charter), la charte
    figée au lancement de la campagne remplaçant la liste du matériel. #}
-{% set doc_title = is_charter|default(false) ? __('Charte informatique - %s', 'assetsign') : __('Attestation de détention - %s', 'assetsign') %}
+{# Issue #558 : ou les conditions particulières d'un type de matériel (is_terms). #}
+{% set text_heading = is_terms|default(false) ? __('Conditions particulières', 'assetsign') : __('Charte informatique', 'assetsign') %}
+{% set doc_title = is_terms|default(false) ? __('Conditions particulières - %s', 'assetsign') : is_charter|default(false) ? __('Charte informatique - %s', 'assetsign') : __('Attestation de détention - %s', 'assetsign') %}
 <!DOCTYPE html>
 <html lang="{{ html_lang|default('fr') }}">
 <head>
@@ -26,7 +28,7 @@
 </head>
 <body>
 {# Issue #274 : en-tête de maîtrise documentaire, sur chaque page (si activé). #}
-{% include '@assetsign/pdf/_doc_header.html.twig' with {doc_header_title: is_charter|default(false) ? __('Charte informatique', 'assetsign') : __('Attestation de détention de matériel', 'assetsign')} %}
+{% include '@assetsign/pdf/_doc_header.html.twig' with {doc_header_title: is_charter|default(false) ? text_heading : __('Attestation de détention de matériel', 'assetsign')} %}
 
 {# Issue #481 : logo de l'entité, comme sur les autres PDF (data URI, cf. getLogoDataUri()). #}
 {% if logo_data_uri|default(null) or company_name %}
@@ -37,12 +39,14 @@
 {% endif %}
 
 {% if is_charter|default(false) %}
-<h1>{{ __('Charte informatique', 'assetsign') }}</h1>
+<h1>{{ text_heading }}</h1>
 <p class="meta">{{ __('%1$s : signée le %2$s', 'assetsign')|format(campaign_name, signed_at) }}</p>
 {# Issue #517 : charte et révision signées. #}
 {% if charter_name|default('') %}<p class="meta">{{ __('%1$s, révision %2$s', 'assetsign')|format(charter_name, charter_revision) }}</p>{% endif %}
 
-<p>{{ __('Je soussigné(e) %s déclare avoir pris connaissance de la charte informatique ci-dessous et m\'engage à la respecter.', 'assetsign')|format(user_name) }}</p>
+<p>{{ (is_terms|default(false)
+  ? __('Je soussigné(e) %s déclare avoir pris connaissance des conditions particulières ci-dessous et m\'engage à les respecter.', 'assetsign')
+  : __('Je soussigné(e) %s déclare avoir pris connaissance de la charte informatique ci-dessous et m\'engage à la respecter.', 'assetsign'))|format(user_name) }}</p>
 
 <div class="legal-text">{{ charter_safe_html|raw }}</div>
 {% else %}
