@@ -66,10 +66,10 @@ class Template extends Compat\Base\TemplateBase
    public function rawSearchOptions(): array {
        return [
            ['id' => 'common', 'name' => self::getTypeName(1)],
-           ['id' => 1, 'table' => self::getTable(), 'field' => 'name', 'name' => __('Nom'), 'datatype' => 'itemlink'],
+           ['id' => 1, 'table' => self::getTable(), 'field' => 'name', 'name' => __('Name'), 'datatype' => 'itemlink'],
            ['id' => 2, 'table' => self::getTable(), 'field' => 'type', 'name' => __('Type d\'attribution', 'assetsign'), 'datatype' => 'specific'],
            ['id' => 3, 'table' => self::getTable(), 'field' => 'is_default', 'name' => __('Par défaut', 'assetsign'), 'datatype' => 'bool'],
-           ['id' => 4, 'table' => self::getTable(), 'field' => 'is_active', 'name' => __('Actif'), 'datatype' => 'bool'],
+           ['id' => 4, 'table' => self::getTable(), 'field' => 'is_active', 'name' => __('Active'), 'datatype' => 'bool'],
            // Issue #607 : mêmes numéros, libellés et règles que les intitulés du cœur (CommonDropdown).
            [
                'id'            => 80,
@@ -182,9 +182,9 @@ class Template extends Compat\Base\TemplateBase
            'type', 'content', 'charter_content', 'include_content', 'include_charter',
            'doc_code', 'doc_revision', 'doc_revision_date', 'is_recursive',
        ];
-      foreach ($copied as $field) {
+       foreach ($copied as $field) {
           $this->fields[$field] = $source->fields[$field];
-      }
+       }
        $this->fields['name'] = sprintf(__('%s (copy)'), $source->fields['name']);
        $this->fields['is_default'] = 0;
        $this->fields['is_active'] = 1;
