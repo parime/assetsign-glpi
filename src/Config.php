@@ -2142,8 +2142,8 @@ class Config extends Compat\Base\ConfigBase
              $migration->addField($table, 'return_reminder_delays', "varchar(255) NOT NULL DEFAULT '2,7'");
              $migration->addField($table, 'return_escalation_days', 'int unsigned NOT NULL DEFAULT 14');
              $migration->addField($table, 'return_manager_id', 'int unsigned NOT NULL DEFAULT 0');
-              $migration->migrationOneTable($table);
-          }
+             $migration->migrationOneTable($table);
+         }
          // Issue #373 : fiches de prêt depuis les réservations, désactivées par défaut (rien ne change).
          if (!$DB->fieldExists($table, 'enable_reserved_loans')) {
              $migration->addField($table, 'enable_reserved_loans', 'bool', ['value' => 0]);
