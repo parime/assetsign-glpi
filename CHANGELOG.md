@@ -9,12 +9,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Profils de dotation : matériel attendu d'une personne ou d'un lieu** (#611). Un profil (Configuration >
+  Intitulés > Profils de dotation) liste les types de matériel attendus et leur quantité, actifs personnalisés
+  compris. Il se choisit dans l'onglet « Dotation » d'un utilisateur ou d'un lieu, ou pour plusieurs à la fois
+  depuis la liste. Parc > AssetSign > Dotations montre alors qui est conforme, ce qui manque et ce qui est en
+  trop, avec filtres et export CSV ; « Attribuer » ouvre une nouvelle attribution avec le matériel en stock.
+  La page écrit ce qui compte, et rien n'est compté deux fois. Une personne sans profil est comptée à part.
+  Rien ne s'affiche tant qu'aucun profil n'existe, et rien n'est modifié automatiquement.
 - **Gabarit d'attribution : charte choisie dans la liste** (#622). Le gabarit propose les chartes informatiques
   actives. Le PDF porte un lien direct vers l'article de la base de connaissances ou le document GLPI, ou le texte
   de la charte, avec son nom, sa révision et son empreinte ; si la charte change entre l'envoi et la signature, le
   PDF signé le dit. Les textes déjà saisis dans les gabarits sont conservés et restent imprimés tant qu'aucune
   charte n'est choisie. Un bouton « Insérer une variable », utilisable au clavier, remplace la longue aide des
   gabarits, du format de référence et des étiquettes QR.
+
+### Changed
+
+- L'onglet « Fiches de maintenance » de Parc > AssetSign s'appelle « Maintenance », pour que toutes les
+  rubriques tiennent sur une ligne (#611).
 
 ### Fixed
 

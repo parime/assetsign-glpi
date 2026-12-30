@@ -14356,33 +14356,6 @@ msgstr "Codice comunicato dal tecnico (condizione)"
 msgid "Lien externe avec code"
 msgstr "Link esterno con codice"
 
-#~ msgid "Configuration assetsign & signature"
-#~ msgstr "Configurazione consegna e firma"
-
-#~ msgid "+ Nouveau gabarit"
-#~ msgstr "+ Nuovo modello"
-
-#~ msgid "Accessoires d'attribution"
-#~ msgstr "Accessori di attribuzione"
-
-#~ msgid ""
-#~ "Ce matériel n'a pas d'utilisateur assigné : créez manuellement une fiche "
-#~ "de %s depuis l'onglet \"Assetsigns\" ci-dessous (bénéficiaire interne ou "
-#~ "externe)."
-#~ msgstr ""
-#~ "Questo dispositivo non ha un utente assegnato: creare manualmente una "
-#~ "scheda di %s dalla scheda \"Consegne\" qui sotto (beneficiario interno o "
-#~ "esterno)."
-
-#~ msgid "Fiches de maintenance"
-#~ msgstr "Schede di manutenzione"
-
-#~ msgid "Gabarits d'attribution"
-#~ msgstr "Modelli di attribuzione"
-
-#~ msgid "Points de contrôle de maintenance"
-#~ msgstr "Punti di controllo di manutenzione"
-
 #, php-format
 msgid ""
 "Cette charte est choisie dans des gabarits d'attribution : %s. Choisissez-y "
@@ -14423,8 +14396,8 @@ msgid ""
 "Choisissez la période, puis cochez les matériels à remplacer pour en faire "
 "un ticket de changement, ou exportez toute la liste en CSV."
 msgstr ""
-"Scegliere il periodo, poi spuntare i dispositivi da sostituire per creare un"
-" cambiamento, oppure esportare l'intero elenco in CSV."
+"Scegliere il periodo, poi spuntare i dispositivi da sostituire per creare un "
+"cambiamento, oppure esportare l'intero elenco in CSV."
 
 msgid "Cochez au moins un matériel à mettre dans le changement."
 msgstr "Spuntare almeno un dispositivo da inserire nel cambiamento."
@@ -14469,8 +14442,8 @@ msgid "Date de la fiche"
 msgstr "Data della scheda"
 
 msgid ""
-"Une ligne de ce texte = une ligne sur l'étiquette. Une ligne dont toutes les"
-" variables sont vides n'est pas imprimée."
+"Une ligne de ce texte = une ligne sur l'étiquette. Une ligne dont toutes les "
+"variables sont vides n'est pas imprimée."
 msgstr ""
 "Una riga di questo testo = una riga sull'etichetta. Una riga con tutte le "
 "variabili vuote non viene stampata."
@@ -14479,9 +14452,9 @@ msgid "Insérer une variable"
 msgstr "Inserisci una variabile"
 
 msgid ""
-"Les champs renseignés des blocs cochés s'ajoutent au tableau du matériel sur"
-" la fiche. Une fois ces blocs enregistrés, le bouton « Insérer une variable "
-"» des gabarits propose leurs champs."
+"Les champs renseignés des blocs cochés s'ajoutent au tableau du matériel sur "
+"la fiche. Une fois ces blocs enregistrés, le bouton « Insérer une variable » "
+"des gabarits propose leurs champs."
 msgstr ""
 "I campi compilati dei blocchi spuntati si aggiungono alla tabella del "
 "dispositivo sulla scheda. Una volta salvati questi blocchi, il pulsante "
@@ -14493,13 +14466,13 @@ msgstr "Numero massimo di dispositivi per cambiamento"
 msgid ""
 "Vaut pour les matériels cochés dans la page Renouvellement du parc et pour "
 "le changement mensuel, qui prend les fins d'amortissement les plus "
-"anciennes. GLPI rattache les matériels un par un : plus le nombre est grand,"
-" plus la création est longue."
+"anciennes. GLPI rattache les matériels un par un : plus le nombre est grand, "
+"plus la création est longue."
 msgstr ""
 "Vale per i dispositivi spuntati nella pagina Rinnovo del parco e per il "
 "cambiamento mensile, che prende le fini di ammortamento più vecchie. GLPI "
-"collega i dispositivi uno alla volta: più il numero è alto, più la creazione"
-" è lunga."
+"collega i dispositivi uno alla volta: più il numero è alto, più la creazione "
+"è lunga."
 
 #, php-format
 msgid "Charte informatique : %s"
@@ -14528,8 +14501,7 @@ msgid "Empreinte %1$s de la charte : %2$s"
 msgstr "Impronta %1$s del regolamento: %2$s"
 
 msgid "La charte n'était plus disponible dans GLPI au moment de la signature."
-msgstr ""
-"Il regolamento non era più disponibile in GLPI al momento della firma."
+msgstr "Il regolamento non era più disponibile in GLPI al momento della firma."
 
 #, php-format
 msgid "%1$d matériel(s) coché(s) sur %2$d au maximum"
@@ -14602,8 +14574,8 @@ msgstr "Tutti gli anni"
 #, php-format
 msgid ""
 "%1$d autre(s) matériel(s) à renouveler ne figurent pas dans ce changement, "
-"limité à %2$d matériels (réglage de la Configuration). La liste complète est"
-" dans Parc > AssetSign > Renouvellement du parc."
+"limité à %2$d matériels (réglage de la Configuration). La liste complète est "
+"dans Parc > AssetSign > Renouvellement du parc."
 msgstr ""
 "%1$d altro/i dispositivo/i da rinnovare non figurano in questo cambiamento, "
 "limitato a %2$d dispositivi (impostazione della Configurazione). L'elenco "
@@ -14637,11 +14609,311 @@ msgstr ""
 
 msgid ""
 "Un article de la base de connaissances ou un document GLPI apparaît par son "
-"lien : vérifiez que les bénéficiaires peuvent l'ouvrir. Un texte est recopié"
-" en entier. Le PDF porte toujours le nom, la révision et l'empreinte de la "
+"lien : vérifiez que les bénéficiaires peuvent l'ouvrir. Un texte est recopié "
+"en entier. Le PDF porte toujours le nom, la révision et l'empreinte de la "
 "charte."
 msgstr ""
 "Un articolo della base di conoscenza o un documento GLPI appare come "
 "collegamento: verificare che i beneficiari possano aprirlo. Un testo viene "
 "copiato per intero. Il PDF riporta sempre nome, revisione e impronta del "
 "regolamento."
+
+msgid "Ce profil ne peut pas être choisi ici."
+msgstr "Questo profilo non può essere scelto qui."
+
+msgid "Profil de dotation enregistré."
+msgstr "Profilo di dotazione salvato."
+
+msgid "Dotations"
+msgstr "Dotazioni"
+
+#, php-format
+msgid "Profil de dotation : %1$s, avant : %2$s"
+msgstr "Profilo di dotazione: %1$s, prima: %2$s"
+
+msgid "Dotation"
+msgstr "Dotazione"
+
+msgid "Choisir le profil de dotation"
+msgstr "Scegliere il profilo di dotazione"
+
+#, php-format
+msgid "Ce profil ne vaut pas pour l'entité de %s."
+msgstr "Questo profilo non vale per l'entità di %s."
+
+#, php-format
+msgid "AssetSign, dotations : %1$s exporte %2$d ligne(s)"
+msgstr "AssetSign, dotazioni: %1$s esporta %2$d riga/righe"
+
+msgid "Non conforme"
+msgstr "Non conforme"
+
+msgid "Il manque du matériel"
+msgstr "Mancano dispositivi"
+
+msgid "Il y a du matériel en trop"
+msgstr "Ci sono dispositivi in eccesso"
+
+msgid "Il manque du matériel, et il y en a en trop"
+msgstr "Mancano dispositivi e altri sono in eccesso"
+
+msgid "Sans profil"
+msgstr "Senza profilo"
+
+msgid "Profil d'une entité que vous ne voyez pas"
+msgstr "Profilo di un'entità che non può vedere"
+
+#, php-format
+msgid "Profil désactivé : %s"
+msgstr "Profilo disattivato: %s"
+
+msgid "Il manque"
+msgstr "Manca"
+
+msgid "Matériels comptés que vous ne pouvez pas voir"
+msgstr "Dispositivi conteggiati che non può vedere"
+
+#, php-format
+msgid "%d matériel que vous ne pouvez pas voir"
+msgid_plural "%d matériels que vous ne pouvez pas voir"
+msgstr[0] "%d dispositivo che non può vedere"
+msgstr[1] "%d dispositivi che non può vedere"
+
+msgid "Profil de dotation"
+msgid_plural "Profils de dotation"
+msgstr[0] "Profilo di dotazione"
+msgstr[1] "Profili di dotazione"
+
+msgid "Type de matériel désactivé ou supprimé"
+msgstr "Tipo di dispositivo disattivato o eliminato"
+
+#, php-format
+msgid "type supprimé (n° %d)"
+msgstr "tipo eliminato (n. %d)"
+
+msgid "Ce profil décrit"
+msgstr "Questo profilo descrive"
+
+msgid "Matériel attendu"
+msgstr "Dispositivi previsti"
+
+msgid ""
+"Ce profil est déjà attribué : créez un autre profil pour changer ce qu'il "
+"décrit."
+msgstr ""
+"Questo profilo è già assegnato: crei un altro profilo per cambiare ciò che "
+"descrive."
+
+msgid ""
+"Compare le matériel de chaque personne ou de chaque lieu à ce que son profil "
+"de dotation prévoit : ce qui manque et ce qui est en trop."
+msgstr ""
+"Confronta i dispositivi di ogni persona o ubicazione con quanto prevede il "
+"profilo di dotazione: ciò che manca e ciò che è in eccesso."
+
+msgid ""
+"Ouvrez un profil pour voir les personnes ou les lieux non conformes, puis "
+"attribuez ce qui manque ou reprenez ce qui est en trop. Rien n'est modifié "
+"depuis cette page."
+msgstr ""
+"Apra un profilo per vedere le persone o le ubicazioni non conformi, poi "
+"assegni ciò che manca o ritiri ciò che è in eccesso. Nulla viene modificato "
+"da questa pagina."
+
+msgid "Aucun (retirer le profil)"
+msgstr "Nessuno (rimuovere il profilo)"
+
+msgid "Choisir un profil"
+msgstr "Scegliere un profilo"
+
+msgid "Ajouter une ligne"
+msgstr "Aggiungere una riga"
+
+#, php-format
+msgid "Ce profil est déjà attribué (%d fois) : ce choix ne change plus."
+msgstr ""
+"Questo profilo è già assegnato (%d volte): questa scelta non cambia più."
+
+msgid ""
+"Choisissez « tous les types », ou un type précis (Portable, Écran 24 "
+"pouces...). Chaque matériel ne répond qu'à une ligne, celle de son type "
+"précis d'abord. Sans aucune ligne, le profil signifie : aucun matériel "
+"attendu."
+msgstr ""
+"Scelga «tutti i tipi» o un tipo preciso (Portatile, Schermo 24 pollici...). "
+"Ogni dispositivo risponde a una sola riga, prima a quella del suo tipo "
+"preciso. Senza righe, il profilo significa: nessun dispositivo previsto."
+
+msgid "Compter aussi le matériel du lieu qui a un utilisateur"
+msgstr "Contare anche i dispositivi dell'ubicazione che hanno un utente"
+
+msgid "Retirer cette ligne"
+msgstr "Rimuovere questa riga"
+
+#, php-format
+msgid "Résultat calculé avec %s."
+msgstr "Risultato calcolato con %s."
+
+msgid "parmi"
+msgstr "tra"
+
+msgid ""
+"Le reste est en trop, pour les types attendus par le profil et ceux "
+"qu'AssetSign gère dans l'entité du matériel."
+msgstr ""
+"Il resto è in eccesso, per i tipi previsti dal profilo e quelli che "
+"AssetSign gestisce nell'entità del dispositivo."
+
+msgid ""
+"Matériel de la personne : celui dont elle est l'utilisateur dans GLPI (champ "
+"« Utilisateur »), prêts compris."
+msgstr ""
+"Dispositivi della persona: quelli di cui è l'utente in GLPI (campo "
+"«Utente»), prestiti compresi."
+
+msgid ""
+"Matériel du lieu : celui qui est placé exactement dans ce lieu (pas dans un "
+"sous-lieu) et qui n'a pas d'utilisateur, sauf si le profil demande de le "
+"compter aussi."
+msgstr ""
+"Dispositivi dell'ubicazione: quelli posti esattamente in questa ubicazione "
+"(non in una sotto-ubicazione) e senza utente, salvo se il profilo chiede di "
+"contare anche quelli."
+
+msgid ""
+"Matériel du lieu : celui qui est placé exactement dans ce lieu (pas dans un "
+"sous-lieu) et qui n'a pas d'utilisateur."
+msgstr ""
+"Dispositivi dell'ubicazione: quelli posti esattamente in questa ubicazione "
+"(non in una sotto-ubicazione) e senza utente."
+
+msgid ""
+"Matériel du lieu : celui qui est placé exactement dans ce lieu (pas dans un "
+"sous-lieu), avec ou sans utilisateur, comme le demande ce profil."
+msgstr ""
+"Dispositivi dell'ubicazione: quelli posti esattamente in questa ubicazione "
+"(non in una sotto-ubicazione), con o senza utente, come chiede questo "
+"profilo."
+
+msgid ""
+"Ne comptent pas : la corbeille, les gabarits et les statuts réglés comme "
+"sortis du parc. Un matériel en réparation compte."
+msgstr ""
+"Non contano: il cestino, i modelli e gli stati impostati come usciti dal "
+"parco. Un dispositivo in riparazione conta."
+
+msgid ""
+"Un matériel n'est compté qu'une fois : il répond d'abord à la ligne de son "
+"type précis, puis à celle de tous les types."
+msgstr ""
+"Un dispositivo è contato una sola volta: risponde prima alla riga del suo "
+"tipo preciso, poi a quella di tutti i tipi."
+
+#, php-format
+msgid "Attribution pour %s"
+msgstr "Consegna per %s"
+
+msgid "Aucun matériel de ces types en stock : recherchez-le ci-dessus."
+msgstr "Nessun dispositivo di questi tipi in magazzino: lo cerchi qui sopra."
+
+msgid "En stock, parmi ce qui manque"
+msgstr "In magazzino, tra ciò che manca"
+
+msgid "Il manque, d'après son profil de dotation :"
+msgstr "Manca, secondo il suo profilo di dotazione:"
+
+msgid "Attribuer"
+msgstr "Assegnare"
+
+msgid "Aucun profil n'est encore attribué"
+msgstr "Nessun profilo è ancora assegnato"
+
+msgid "Aucun résultat"
+msgstr "Nessun risultato"
+
+msgid "Comment le résultat est calculé"
+msgstr "Come viene calcolato il risultato"
+
+msgid "Comptés à part, jamais « non conforme »."
+msgstr "Contati a parte, mai «non conforme»."
+
+msgid ""
+"Créez un profil dans Configuration > Intitulés > Profils de dotation, puis "
+"choisissez-le dans l'onglet Dotation de chaque fiche, ou pour plusieurs à la "
+"fois avec les actions de la liste."
+msgstr ""
+"Crei un profilo in Configurazione > Menu a tendina > Profili di dotazione, "
+"poi lo scelga nella scheda Dotazione di ogni elemento, o per più elementi "
+"insieme con le azioni dell'elenco."
+
+msgid "Exporter la liste filtrée en CSV"
+msgstr "Esportare l'elenco filtrato in CSV"
+
+msgid "Lieux"
+msgstr "Ubicazioni"
+
+msgid "Liste des lieux"
+msgstr "Elenco delle ubicazioni"
+
+msgid "Liste des utilisateurs"
+msgstr "Elenco degli utenti"
+
+msgid "Profils de dotation"
+msgstr "Profili di dotazione"
+
+msgid "Préparer une attribution avec ce qui manque"
+msgstr "Preparare una consegna con ciò che manca"
+
+msgid "Résultat par profil"
+msgstr "Risultato per profilo"
+
+msgid "Voir qui est conforme"
+msgstr "Vedere chi è conforme"
+
+msgid "Attendu"
+msgstr "Previsto"
+
+msgid "Aucun profil"
+msgstr "Nessun profilo"
+
+msgid "Ce profil n'attend aucun matériel."
+msgstr "Questo profilo non prevede dispositivi."
+
+msgid "Matériel attendu dans ce lieu"
+msgstr "Dispositivi previsti in questa ubicazione"
+
+msgid "Matériel attendu pour cette personne"
+msgstr "Dispositivi previsti per questa persona"
+
+msgid "Matériel compté"
+msgstr "Dispositivi contati"
+
+msgid "Toutes les dotations"
+msgstr "Tutte le dotazioni"
+
+#~ msgid "Configuration assetsign & signature"
+#~ msgstr "Configurazione consegna e firma"
+
+#~ msgid "+ Nouveau gabarit"
+#~ msgstr "+ Nuovo modello"
+
+#~ msgid "Accessoires d'attribution"
+#~ msgstr "Accessori di attribuzione"
+
+#~ msgid ""
+#~ "Ce matériel n'a pas d'utilisateur assigné : créez manuellement une fiche "
+#~ "de %s depuis l'onglet \"Assetsigns\" ci-dessous (bénéficiaire interne ou "
+#~ "externe)."
+#~ msgstr ""
+#~ "Questo dispositivo non ha un utente assegnato: creare manualmente una "
+#~ "scheda di %s dalla scheda \"Consegne\" qui sotto (beneficiario interno o "
+#~ "esterno)."
+
+#~ msgid "Fiches de maintenance"
+#~ msgstr "Schede di manutenzione"
+
+#~ msgid "Gabarits d'attribution"
+#~ msgstr "Modelli di attribuzione"
+
+#~ msgid "Points de contrôle de maintenance"
+#~ msgstr "Punti di controllo di manutenzione"

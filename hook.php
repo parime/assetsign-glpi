@@ -42,6 +42,8 @@ use GlpiPlugin\Assetsign\DestructionDetails;
 use GlpiPlugin\Assetsign\DocumentReference;
 use GlpiPlugin\Assetsign\DonDetails;
 use GlpiPlugin\Assetsign\EnvironmentalData;
+use GlpiPlugin\Assetsign\EquipmentAllocation;
+use GlpiPlugin\Assetsign\EquipmentProfile;
 use GlpiPlugin\Assetsign\Install\Backup;
 use GlpiPlugin\Assetsign\Kit;
 use GlpiPlugin\Assetsign\Loan;
@@ -161,12 +163,22 @@ function plugin_assetsign_item_assignment(CommonDBTM $item): void {
 }
 
 /**
- * Issue #278 : action de masse « Imprimer les étiquettes QR » sur les listes de matériel gérées.
+ * Actions de masse : « Imprimer les étiquettes QR » sur les listes de matériel gérées (issue #278),
+ * « Choisir le profil de dotation » sur les listes d'utilisateurs et de lieux (issue #611).
  *
  * @return array<string, string>
  */
 function plugin_assetsign_MassiveActions(string $itemtype): array {
-   return \GlpiPlugin\Assetsign\QrLabelBatch::massiveActionsFor($itemtype);
+   return \GlpiPlugin\Assetsign\QrLabelBatch::massiveActionsFor($itemtype) + EquipmentAllocation::massiveActionsFor($itemtype);
+}
+
+/**
+ * Issue #611 : colonne « Profil de dotation » des listes d'utilisateurs et de lieux.
+ *
+ * @return list<array<string, mixed>>
+ */
+function plugin_assetsign_getAddSearchOptionsNew(string $itemtype): array {
+   return EquipmentAllocation::searchOptionsFor($itemtype);
 }
 
 /**
@@ -438,6 +450,8 @@ function plugin_assetsign_getDropdown(): array {
         Template::class                 => Template::getTypeName(2),
         Accessory::class                => Accessory::getTypeName(2),
         Kit::class                      => Kit::getTypeName(2),
+        // Issue #611 : matériel attendu d'une personne ou d'un lieu.
+        EquipmentProfile::class         => EquipmentProfile::getTypeName(2),
         MaintenanceChecklistItem::class => MaintenanceChecklistItem::getTypeName(2),
         ChecklistItem::class            => ChecklistItem::getTypeName(2),
     ];
@@ -581,6 +595,9 @@ function plugin_assetsign_install(): bool {
     \GlpiPlugin\Assetsign\ProofExport::install($migration);
     // Issue #554 : seuils de stock bas par type de materiel.
     StockThreshold::install($migration);
+    // Issue #611 : profils de dotation et personnes ou lieux qui en ont un.
+    EquipmentProfile::install($migration);
+    EquipmentAllocation::install($migration);
     Profile::install($migration);
 
     $migration->executeMigration();

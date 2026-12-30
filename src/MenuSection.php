@@ -23,8 +23,9 @@ use Session;
 /**
  * Issue #330 : organisation des sous-pages de l'unique entrée Parc > AssetSign (Menu).
  *
- * Cinq rubriques, chacune avec ses pages : Attributions (attributions, mouvements, départs,
- * retours en attente, campagnes d'attestation, refacturation), Chartes (droit propre), Attestations d'effacement, Fiches de maintenance (droit propre,
+ * Six rubriques, chacune avec ses pages : Attributions (attributions, mouvements, départs,
+ * retours en attente, campagnes d'attestation, refacturation), Dotations (issue #611, affichée une fois un profil créé),
+ * Chartes (droit propre), Attestations d'effacement, Fiches de maintenance (droit propre,
  * Profile::RIGHT_MAINTENANCE) et Pilotage du parc (tableau de bord RSE, quantités, renouvellement, contrôle
  * d'intégrité, export des documents signés, inventaire physique, échéances). Chaque
  * page déclare elle-même son entrée et son droit (getMenuContent()) : une page, et une rubrique
@@ -47,6 +48,12 @@ final class MenuSection
                // est à côté du contrôle d'intégrité.
                'pages' => [Assetsign::class, Movement::class, Departure::class, ReturnShipment::class, Recovery::class, Campaign::class, UsageReport::class],
            ],
+           // Issue #611 : matériel attendu et trouvé, par personne ou par lieu.
+           'equipment' => [
+               'label' => EquipmentAllocation::getTypeName(),
+               'icon'  => EquipmentAllocation::getIcon(),
+               'pages' => [EquipmentAllocation::class],
+           ],
            // Issue #606 : chartes atteintes d'un clic depuis toutes les pages d'AssetSign.
            'charters' => [
                'label' => Charter::shortTypeName(2),
@@ -61,7 +68,8 @@ final class MenuSection
                'pages' => [WipeAttestation::class, DisposalRequest::class, CustodyCase::class],
            ],
            'maintenance' => [
-               'label' => Maintenance::getTypeName(2),
+               // Issue #611 : libellé court, pour que les six rubriques tiennent sur une ligne.
+               'label' => __('Maintenance', 'assetsign'),
                'icon'  => Maintenance::getIcon(),
                'pages' => [Maintenance::class],
            ],
@@ -118,6 +126,11 @@ final class MenuSection
                'page'     => 'usagereport',
                'purpose'  => __('Combien de jours chaque matériel a été utilisé par chaque service sur une période, pour préparer une refacturation interne.', 'assetsign'),
                'expected' => __('Choisissez la période et l\'entité, vérifiez les lignes signalées, puis exportez en CSV pour appliquer vos tarifs. Rien n\'est modifié depuis cette page.', 'assetsign'),
+           ],
+           EquipmentAllocation::class => [
+               'page'     => 'equipment',
+               'purpose'  => __('Compare le matériel de chaque personne ou de chaque lieu à ce que son profil de dotation prévoit : ce qui manque et ce qui est en trop.', 'assetsign'),
+               'expected' => __('Ouvrez un profil pour voir les personnes ou les lieux non conformes, puis attribuez ce qui manque ou reprenez ce qui est en trop. Rien n\'est modifié depuis cette page.', 'assetsign'),
            ],
            Charter::class => [
                'page'     => 'charters',

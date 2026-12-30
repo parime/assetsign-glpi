@@ -1471,8 +1471,10 @@ class Assetsign extends Compat\Base\AssetsignBase
      * materiel, puis bandeau recapitulatif et choix de l'action en cartes (remise, restitution,
      * don, vente, destruction). L'appelant a verifie le droit de modification des attributions ;
      * $item, deja choisi, vient de resolveReadableItem() (lisible par l'utilisateur).
+     * Issue #611 : $forUser, lisible lui aussi, est le destinataire propose ; sans recherche, la page
+     * liste le materiel en stock des types qui manquent a son profil de dotation.
      */
-   public static function showNewAttribution(string $search, ?CommonDBTM $item = null): void {
+   public static function showNewAttribution(string $search, ?CommonDBTM $item = null, ?\User $forUser = null): void {
        $search = trim($search);
        $params = [
            'form_url'   => self::getFormURL(),
@@ -1481,7 +1483,16 @@ class Assetsign extends Compat\Base\AssetsignBase
            'results'    => $search !== '' ? self::searchItems($search) : [],
            'csrf_token' => Session::getNewCSRFToken(),
            'bulk_transfer_url' => Session::haveRight(self::$rightname, UPDATE) ? BulkTransfer::getFormURL() : '',
+           'for_user'   => $forUser?->getID() ?? 0,
+           'for_user_name' => (string) $forUser?->getFriendlyName(),
+           'missing'    => [],
        ];
+       if ($forUser !== null && $item === null) {
+          $params['missing'] = EquipmentCompliance::forTarget($forUser)['missing'] ?? [];
+          if ($search === '') {
+             $params['results'] = EquipmentCompliance::availableFor($params['missing']);
+          }
+       }
 
        if ($item !== null) {
           $params +=self::actionCards($item) + [

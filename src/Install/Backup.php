@@ -112,6 +112,8 @@ final class Backup
         'glpi_plugin_assetsign_events',
         'glpi_plugin_assetsign_proofexports',
         'glpi_plugin_assetsign_stockthresholds',
+        'glpi_plugin_assetsign_equipmentprofiles',
+        'glpi_plugin_assetsign_equipmentallocations',
     ];
 
     /** Contextes de configuration du cœur propres au plugin (Compat\Http::CONFIG_CONTEXT). */

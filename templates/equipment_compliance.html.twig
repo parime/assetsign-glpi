@@ -1,0 +1,135 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #611 : page Dotations (front/equipmentcompliance.php) : résultat par profil, puis liste des
+   personnes ou des lieux avec ce qui manque et ce qui est en trop. #}
+{% set base = self_url ~ '?target=' ~ target %}
+<div class="container-xl my-3">
+  <div class="card mb-3">
+    <div class="card-header d-flex flex-wrap align-items-center gap-2">
+      {% if target_labels|length > 1 %}
+        <div class="btn-group">
+          {% for value, label in target_labels %}<a class="btn {{ value == target ? 'btn-primary' : 'btn-outline-secondary' }}" href="{{ self_url }}?target={{ value }}" {{ value == target ? 'aria-current="page"' : '' }}>{{ label }}</a>{% endfor %}
+        </div>
+      {% else %}
+        <h3 class="card-title mb-0"><i class="ti ti-list-check me-2"></i>{{ __('Résultat par profil', 'assetsign') }}</h3>
+      {% endif %}
+      {% if profiles_url %}<a class="btn btn-outline-secondary ms-auto" href="{{ profiles_url }}"><i class="ti ti-pencil me-1"></i>{{ __('Profils de dotation', 'assetsign') }}</a>{% endif %}
+    </div>
+    {% if stats.profiles is empty %}
+      <div class="card-body"><div class="empty">
+        <p class="empty-title">{{ __('Aucun profil n\'est encore attribué', 'assetsign') }}</p>
+        <p class="empty-subtitle text-secondary">{{ __('Créez un profil dans Configuration > Intitulés > Profils de dotation, puis choisissez-le dans l\'onglet Dotation de chaque fiche, ou pour plusieurs à la fois avec les actions de la liste.', 'assetsign') }}</p>
+        <a class="btn btn-outline-secondary" href="{{ search_url }}"><i class="ti {{ is_user ? 'ti-users' : 'ti-map-pin' }} me-1"></i>{{ is_user ? __('Liste des utilisateurs', 'assetsign') : __('Liste des lieux', 'assetsign') }}</a>
+      </div></div>
+    {% else %}
+      <div class="table-responsive">
+        <table class="table table-vcenter card-table">
+          <thead><tr>
+            <th>{{ __('Profil de dotation', 'assetsign') }}</th><th>{{ is_user ? __('Personnes', 'assetsign') : __('Lieux', 'assetsign') }}</th>
+            <th>{{ __('Conforme', 'assetsign') }}</th><th>{{ __('Il manque du matériel', 'assetsign') }}</th><th>{{ __('Il y a du matériel en trop', 'assetsign') }}</th>
+          </tr></thead>
+          <tbody>
+            {% for profile in stats.profiles %}
+              {% set link = base ~ '&profile=' ~ profile.id %}
+              <tr data-equipment-profile="{{ profile.id }}">
+                <td><a class="text-decoration-underline" href="{{ link }}">{{ profile.name }}</a></td>
+                <td>{{ profile.total }}</td>
+                <td><a class="text-decoration-underline" href="{{ link }}&status=ok">{{ profile.ok }}</a> ({{ profile.rate }} %)</td>
+                <td>{% if profile.missing %}<a class="text-decoration-underline" href="{{ link }}&status=missing">{{ profile.missing }}</a>{% else %}0{% endif %}</td>
+                <td>{% if profile.surplus %}<a class="text-decoration-underline" href="{{ link }}&status=surplus">{{ profile.surplus }}</a>{% else %}0{% endif %}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endif %}
+    {% if stats.none > 0 %}
+      <div class="card-body border-top"><i class="ti ti-circle-dashed me-1"></i><a class="text-decoration-underline" href="{{ base }}&status=none">{{ __('Sans profil', 'assetsign') }} ({{ stats.none }})</a>
+        <span class="text-secondary">{{ __('Comptés à part, jamais « non conforme ».', 'assetsign') }}</span></div>
+    {% endif %}
+    <details class="card-body border-top" {{ stats.profiles is empty ? '' : 'open' }}>
+      <summary class="mb-2"><i class="ti ti-ruler-2 me-1"></i>{{ __('Comment le résultat est calculé', 'assetsign') }}</summary>
+      {{ include('@assetsign/_equipment_rules.html.twig', {is_user: is_user}, with_context = false) }}
+    </details>
+  </div>
+
+  <div class="card">
+    <div class="card-body border-bottom">
+      <form method="get" action="{{ self_url }}" class="row g-2 align-items-end">
+        <input type="hidden" name="target" value="{{ target }}">
+        <div class="col-md-2">
+          <label class="form-label" for="assetsign-equipment-name">{{ __('Nom', 'assetsign') }}</label>
+          <input type="search" class="form-control" id="assetsign-equipment-name" name="name" maxlength="255" value="{{ filters.name }}">
+        </div>
+        <div class="col-md-2">
+          <label class="form-label" for="assetsign-equipment-profile">{{ __('Profil de dotation', 'assetsign') }}</label>
+          <select class="form-select" id="assetsign-equipment-profile" name="profile">
+            <option value="0">{{ __('All') }}</option>
+            {% for profile in stats.profiles %}<option value="{{ profile.id }}" {{ profile.id == filters.profile ? 'selected' : '' }}>{{ profile.name }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label" for="assetsign-equipment-status">{{ __('Résultat', 'assetsign') }}</label>
+          <select class="form-select" id="assetsign-equipment-status" name="status">
+            <option value="">{{ __('All') }}</option>
+            {% for key, label in status_labels|filter((label, key) => key != 'both') %}<option value="{{ key }}" {{ filters.status == key ? 'selected' : '' }}>{{ label }}</option>{% endfor %}
+          </select>
+        </div>
+        {% if is_user %}
+          <div class="col-md-3">
+            <label class="form-label" for="dropdown_groups_id611">{{ __('Groupe (sous-groupes compris)', 'assetsign') }}</label>
+            {{ group_dropdown_safe_html|raw }}
+          </div>
+        {% endif %}
+        <div class="col-md-2 d-flex gap-2">
+          <button type="submit" class="btn btn-outline-secondary"><i class="ti ti-filter me-1"></i>{{ __('Filtrer', 'assetsign') }}</button>
+          <button type="submit" name="export" value="csv" class="btn btn-outline-secondary" title="{{ __('Exporter la liste filtrée en CSV', 'assetsign') }}"><i class="ti ti-download me-1"></i>CSV</button>
+        </div>
+      </form>
+    </div>
+    {% if rows is empty %}
+      <div class="card-body"><div class="empty"><p class="empty-title">{{ __('Aucun résultat', 'assetsign') }}</p></div></div>
+    {% else %}
+      <div class="table-responsive">
+        <table class="table table-vcenter card-table">
+          <thead><tr>
+            <th>{{ is_user ? __('Personne', 'assetsign') : __('Lieu', 'assetsign') }}</th><th>{{ __('Profil de dotation', 'assetsign') }}</th>
+            <th>{{ __('Résultat', 'assetsign') }}</th><th>{{ __('Il manque', 'assetsign') }}</th><th>{{ __('En trop', 'assetsign') }}</th><th class="w-1"></th>
+          </tr></thead>
+          <tbody>
+            {% for row in rows %}
+              <tr data-equipment-row="{{ row.id }}" data-equipment-status="{{ row.status }}">
+                <td><a class="text-decoration-underline" href="{{ row.url }}">{{ row.name }}</a></td>
+                <td>{% if row.profile %}{{ row.profile }}{% else %}<span class="text-secondary">{{ row.note ?: '-' }}</span>{% endif %}</td>
+                <td>{{ include('@assetsign/_equipment_result.html.twig', {row: row, part: 'status'}, with_context = false) }}</td>
+                <td>{{ include('@assetsign/_equipment_result.html.twig', {row: row, part: 'missing'}, with_context = false) }}</td>
+                <td>{{ include('@assetsign/_equipment_result.html.twig', {row: row, part: 'surplus'}, with_context = false) }}</td>
+                <td>{% if row.prepare_url %}<a class="btn btn-sm btn-outline-secondary text-nowrap" href="{{ row.prepare_url }}" title="{{ __('Préparer une attribution avec ce qui manque', 'assetsign') }}"><i class="ti ti-file-plus me-1"></i>{{ __('Attribuer', 'assetsign') }}</a>{% endif %}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% if count > limit %}
+        <div class="card-footer">
+          {% include 'components/pager.html.twig' with {
+            'start': start, 'count': count, 'limit': limit, 'href': self_url,
+            'additional_params': {'target': target}|merge(filters)|url_encode, 'no_limit_display': true
+          } %}
+        </div>
+      {% endif %}
+    {% endif %}
+  </div>
+</div>

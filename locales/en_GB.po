@@ -14097,32 +14097,6 @@ msgstr "Code given by the technician (condition)"
 msgid "Lien externe avec code"
 msgstr "External link with a code"
 
-#~ msgid "Configuration assetsign & signature"
-#~ msgstr "Handover & signature configuration"
-
-#~ msgid "+ Nouveau gabarit"
-#~ msgstr "+ New template"
-
-#~ msgid "Accessoires d'attribution"
-#~ msgstr "Attribution accessories"
-
-#~ msgid ""
-#~ "Ce matériel n'a pas d'utilisateur assigné : créez manuellement une fiche "
-#~ "de %s depuis l'onglet \"Assetsigns\" ci-dessous (bénéficiaire interne ou "
-#~ "externe)."
-#~ msgstr ""
-#~ "This asset has no user assigned: manually create a %s record from the "
-#~ "\"Handovers\" tab below (internal or external beneficiary)."
-
-#~ msgid "Fiches de maintenance"
-#~ msgstr "Maintenance records"
-
-#~ msgid "Gabarits d'attribution"
-#~ msgstr "Attribution templates"
-
-#~ msgid "Points de contrôle de maintenance"
-#~ msgstr "Maintenance checklist items"
-
 #, php-format
 msgid ""
 "Cette charte est choisie dans des gabarits d'attribution : %s. Choisissez-y "
@@ -14175,8 +14149,8 @@ msgid ""
 "changement n'a été créé. Décochez-en, ou augmentez le maximum dans la "
 "Configuration."
 msgstr ""
-"%1$d devices ticked for a maximum of %2$d per change: no change was created."
-" Untick some, or raise the maximum in the Configuration."
+"%1$d devices ticked for a maximum of %2$d per change: no change was created. "
+"Untick some, or raise the maximum in the Configuration."
 
 #, php-format
 msgid ""
@@ -14208,8 +14182,8 @@ msgid "Date de la fiche"
 msgstr "Date of the form"
 
 msgid ""
-"Une ligne de ce texte = une ligne sur l'étiquette. Une ligne dont toutes les"
-" variables sont vides n'est pas imprimée."
+"Une ligne de ce texte = une ligne sur l'étiquette. Une ligne dont toutes les "
+"variables sont vides n'est pas imprimée."
 msgstr ""
 "One line of this text = one line on the label. A line whose variables are "
 "all empty is not printed."
@@ -14218,9 +14192,9 @@ msgid "Insérer une variable"
 msgstr "Insert a variable"
 
 msgid ""
-"Les champs renseignés des blocs cochés s'ajoutent au tableau du matériel sur"
-" la fiche. Une fois ces blocs enregistrés, le bouton « Insérer une variable "
-"» des gabarits propose leurs champs."
+"Les champs renseignés des blocs cochés s'ajoutent au tableau du matériel sur "
+"la fiche. Une fois ces blocs enregistrés, le bouton « Insérer une variable » "
+"des gabarits propose leurs champs."
 msgstr ""
 "The filled-in fields of the ticked blocks are added to the equipment table "
 "on the form. Once these blocks are saved, the \"Insert a variable\" button "
@@ -14232,12 +14206,12 @@ msgstr "Maximum number of devices per change"
 msgid ""
 "Vaut pour les matériels cochés dans la page Renouvellement du parc et pour "
 "le changement mensuel, qui prend les fins d'amortissement les plus "
-"anciennes. GLPI rattache les matériels un par un : plus le nombre est grand,"
-" plus la création est longue."
+"anciennes. GLPI rattache les matériels un par un : plus le nombre est grand, "
+"plus la création est longue."
 msgstr ""
 "Applies to the devices ticked on the Fleet renewal page and to the monthly "
-"change, which takes the oldest depreciation end dates. GLPI attaches devices"
-" one by one: the higher the number, the longer the creation takes."
+"change, which takes the oldest depreciation end dates. GLPI attaches devices "
+"one by one: the higher the number, the longer the creation takes."
 
 #, php-format
 msgid "Charte informatique : %s"
@@ -14338,8 +14312,8 @@ msgstr "All years"
 #, php-format
 msgid ""
 "%1$d autre(s) matériel(s) à renouveler ne figurent pas dans ce changement, "
-"limité à %2$d matériels (réglage de la Configuration). La liste complète est"
-" dans Parc > AssetSign > Renouvellement du parc."
+"limité à %2$d matériels (réglage de la Configuration). La liste complète est "
+"dans Parc > AssetSign > Renouvellement du parc."
 msgstr ""
 "%1$d other device(s) to renew are not in this change, limited to %2$d "
 "devices (Configuration setting). The full list is in Assets > AssetSign > "
@@ -14371,10 +14345,308 @@ msgstr ""
 
 msgid ""
 "Un article de la base de connaissances ou un document GLPI apparaît par son "
-"lien : vérifiez que les bénéficiaires peuvent l'ouvrir. Un texte est recopié"
-" en entier. Le PDF porte toujours le nom, la révision et l'empreinte de la "
+"lien : vérifiez que les bénéficiaires peuvent l'ouvrir. Un texte est recopié "
+"en entier. Le PDF porte toujours le nom, la révision et l'empreinte de la "
 "charte."
 msgstr ""
 "A knowledge base article or a GLPI document appears as a link: check that "
 "beneficiaries can open it. A text is copied in full. The PDF always shows "
 "the name, revision and fingerprint of the charter."
+
+msgid "Ce profil ne peut pas être choisi ici."
+msgstr "This profile cannot be chosen here."
+
+msgid "Profil de dotation enregistré."
+msgstr "Equipment profile saved."
+
+msgid "Dotations"
+msgstr "Expected equipment"
+
+#, php-format
+msgid "Profil de dotation : %1$s, avant : %2$s"
+msgstr "Equipment profile: %1$s, before: %2$s"
+
+msgid "Dotation"
+msgstr "Expected equipment"
+
+msgid "Choisir le profil de dotation"
+msgstr "Choose the equipment profile"
+
+#, php-format
+msgid "Ce profil ne vaut pas pour l'entité de %s."
+msgstr "This profile does not apply to the entity of %s."
+
+#, php-format
+msgid "AssetSign, dotations : %1$s exporte %2$d ligne(s)"
+msgstr "AssetSign, expected equipment: %1$s exports %2$d line(s)"
+
+msgid "Non conforme"
+msgstr "Not compliant"
+
+msgid "Il manque du matériel"
+msgstr "Equipment is missing"
+
+msgid "Il y a du matériel en trop"
+msgstr "There is extra equipment"
+
+msgid "Il manque du matériel, et il y en a en trop"
+msgstr "Equipment is missing, and some is extra"
+
+msgid "Sans profil"
+msgstr "No profile"
+
+msgid "Profil d'une entité que vous ne voyez pas"
+msgstr "Profile of an entity you cannot see"
+
+#, php-format
+msgid "Profil désactivé : %s"
+msgstr "Disabled profile: %s"
+
+msgid "Il manque"
+msgstr "Missing"
+
+msgid "Matériels comptés que vous ne pouvez pas voir"
+msgstr "Counted assets you cannot see"
+
+#, php-format
+msgid "%d matériel que vous ne pouvez pas voir"
+msgid_plural "%d matériels que vous ne pouvez pas voir"
+msgstr[0] "%d asset you cannot see"
+msgstr[1] "%d assets you cannot see"
+
+msgid "Profil de dotation"
+msgid_plural "Profils de dotation"
+msgstr[0] "Equipment profile"
+msgstr[1] "Equipment profiles"
+
+msgid "Type de matériel désactivé ou supprimé"
+msgstr "Disabled or deleted asset type"
+
+#, php-format
+msgid "type supprimé (n° %d)"
+msgstr "deleted type (no. %d)"
+
+msgid "Ce profil décrit"
+msgstr "This profile describes"
+
+msgid "Matériel attendu"
+msgstr "Expected equipment"
+
+msgid ""
+"Ce profil est déjà attribué : créez un autre profil pour changer ce qu'il "
+"décrit."
+msgstr ""
+"This profile is already assigned: create another profile to change what it "
+"describes."
+
+msgid ""
+"Compare le matériel de chaque personne ou de chaque lieu à ce que son profil "
+"de dotation prévoit : ce qui manque et ce qui est en trop."
+msgstr ""
+"Compares the equipment of each person or location with what their equipment "
+"profile plans: what is missing and what is extra."
+
+msgid ""
+"Ouvrez un profil pour voir les personnes ou les lieux non conformes, puis "
+"attribuez ce qui manque ou reprenez ce qui est en trop. Rien n'est modifié "
+"depuis cette page."
+msgstr ""
+"Open a profile to see the people or locations that are not compliant, then "
+"assign what is missing or take back what is extra. Nothing is changed from "
+"this page."
+
+msgid "Aucun (retirer le profil)"
+msgstr "None (remove the profile)"
+
+msgid "Choisir un profil"
+msgstr "Choose a profile"
+
+msgid "Ajouter une ligne"
+msgstr "Add a line"
+
+#, php-format
+msgid "Ce profil est déjà attribué (%d fois) : ce choix ne change plus."
+msgstr ""
+"This profile is already assigned (%d times): this choice no longer changes."
+
+msgid ""
+"Choisissez « tous les types », ou un type précis (Portable, Écran 24 "
+"pouces...). Chaque matériel ne répond qu'à une ligne, celle de son type "
+"précis d'abord. Sans aucune ligne, le profil signifie : aucun matériel "
+"attendu."
+msgstr ""
+"Choose \"all types\", or a specific type (Laptop, 24-inch screen...). Each "
+"asset meets only one line, the one of its specific type first. Without any "
+"line, the profile means: no equipment expected."
+
+msgid "Compter aussi le matériel du lieu qui a un utilisateur"
+msgstr "Also count the equipment of the location that has a user"
+
+msgid "Retirer cette ligne"
+msgstr "Remove this line"
+
+#, php-format
+msgid "Résultat calculé avec %s."
+msgstr "Result computed with %s."
+
+msgid "parmi"
+msgstr "among"
+
+msgid ""
+"Le reste est en trop, pour les types attendus par le profil et ceux "
+"qu'AssetSign gère dans l'entité du matériel."
+msgstr ""
+"The rest is extra, for the types expected by the profile and those AssetSign "
+"manages in the entity of the asset."
+
+msgid ""
+"Matériel de la personne : celui dont elle est l'utilisateur dans GLPI (champ "
+"« Utilisateur »), prêts compris."
+msgstr ""
+"Equipment of the person: the assets whose user in GLPI is this person "
+"(\"User\" field), loans included."
+
+msgid ""
+"Matériel du lieu : celui qui est placé exactement dans ce lieu (pas dans un "
+"sous-lieu) et qui n'a pas d'utilisateur, sauf si le profil demande de le "
+"compter aussi."
+msgstr ""
+"Equipment of the location: the assets placed exactly in this location (not "
+"in a sub-location) and without a user, unless the profile asks to count them "
+"too."
+
+msgid ""
+"Matériel du lieu : celui qui est placé exactement dans ce lieu (pas dans un "
+"sous-lieu) et qui n'a pas d'utilisateur."
+msgstr ""
+"Equipment of the location: the assets placed exactly in this location (not "
+"in a sub-location) and without a user."
+
+msgid ""
+"Matériel du lieu : celui qui est placé exactement dans ce lieu (pas dans un "
+"sous-lieu), avec ou sans utilisateur, comme le demande ce profil."
+msgstr ""
+"Equipment of the location: the assets placed exactly in this location (not "
+"in a sub-location), with or without a user, as this profile asks."
+
+msgid ""
+"Ne comptent pas : la corbeille, les gabarits et les statuts réglés comme "
+"sortis du parc. Un matériel en réparation compte."
+msgstr ""
+"Not counted: the trash bin, templates and the statuses set as out of the "
+"fleet. An asset under repair counts."
+
+msgid ""
+"Un matériel n'est compté qu'une fois : il répond d'abord à la ligne de son "
+"type précis, puis à celle de tous les types."
+msgstr ""
+"An asset is counted only once: it first meets the line of its specific type, "
+"then the line of all types."
+
+#, php-format
+msgid "Attribution pour %s"
+msgstr "Handover for %s"
+
+msgid "Aucun matériel de ces types en stock : recherchez-le ci-dessus."
+msgstr "No asset of these types in stock: search for it above."
+
+msgid "En stock, parmi ce qui manque"
+msgstr "In stock, among what is missing"
+
+msgid "Il manque, d'après son profil de dotation :"
+msgstr "Missing, according to their equipment profile:"
+
+msgid "Attribuer"
+msgstr "Assign"
+
+msgid "Aucun profil n'est encore attribué"
+msgstr "No profile is assigned yet"
+
+msgid "Aucun résultat"
+msgstr "No result"
+
+msgid "Comment le résultat est calculé"
+msgstr "How the result is computed"
+
+msgid "Comptés à part, jamais « non conforme »."
+msgstr "Counted separately, never \"not compliant\"."
+
+msgid ""
+"Créez un profil dans Configuration > Intitulés > Profils de dotation, puis "
+"choisissez-le dans l'onglet Dotation de chaque fiche, ou pour plusieurs à la "
+"fois avec les actions de la liste."
+msgstr ""
+"Create a profile in Setup > Dropdowns > Equipment profiles, then choose it "
+"in the Expected equipment tab of each record, or for several at once with "
+"the actions of the list."
+
+msgid "Exporter la liste filtrée en CSV"
+msgstr "Export the filtered list to CSV"
+
+msgid "Lieux"
+msgstr "Locations"
+
+msgid "Liste des lieux"
+msgstr "List of locations"
+
+msgid "Liste des utilisateurs"
+msgstr "List of users"
+
+msgid "Profils de dotation"
+msgstr "Equipment profiles"
+
+msgid "Préparer une attribution avec ce qui manque"
+msgstr "Prepare a handover with what is missing"
+
+msgid "Résultat par profil"
+msgstr "Result by profile"
+
+msgid "Voir qui est conforme"
+msgstr "See who is compliant"
+
+msgid "Attendu"
+msgstr "Expected"
+
+msgid "Aucun profil"
+msgstr "No profile"
+
+msgid "Ce profil n'attend aucun matériel."
+msgstr "This profile expects no equipment."
+
+msgid "Matériel attendu dans ce lieu"
+msgstr "Equipment expected in this location"
+
+msgid "Matériel attendu pour cette personne"
+msgstr "Equipment expected for this person"
+
+msgid "Matériel compté"
+msgstr "Counted equipment"
+
+msgid "Toutes les dotations"
+msgstr "All expected equipment"
+
+#~ msgid "Configuration assetsign & signature"
+#~ msgstr "Handover & signature configuration"
+
+#~ msgid "+ Nouveau gabarit"
+#~ msgstr "+ New template"
+
+#~ msgid "Accessoires d'attribution"
+#~ msgstr "Attribution accessories"
+
+#~ msgid ""
+#~ "Ce matériel n'a pas d'utilisateur assigné : créez manuellement une fiche "
+#~ "de %s depuis l'onglet \"Assetsigns\" ci-dessous (bénéficiaire interne ou "
+#~ "externe)."
+#~ msgstr ""
+#~ "This asset has no user assigned: manually create a %s record from the "
+#~ "\"Handovers\" tab below (internal or external beneficiary)."
+
+#~ msgid "Fiches de maintenance"
+#~ msgstr "Maintenance records"
+
+#~ msgid "Gabarits d'attribution"
+#~ msgstr "Attribution templates"
+
+#~ msgid "Points de contrôle de maintenance"
+#~ msgstr "Maintenance checklist items"

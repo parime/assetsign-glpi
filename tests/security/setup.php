@@ -193,6 +193,10 @@ if (($argv[1] ?? '') === 'xss') {
     $DB->update('glpi_computertypes', ['name' => $canary], ['id' => $ids['stock_type_A']]);
     $DB->update('glpi_locations', ['name' => $canary, 'completename' => $canary], ['name' => 'Lieu quantites stock A']);
     $DB->update('glpi_computers', ['name' => $canary, 'serial' => $canary], ['computertypes_id' => $ids['stock_type_A']]);
+    // Issue #611 : profils de dotation, lieu et nom de la personne qui ont un profil.
+    $set('equipmentprofiles', ['name' => $canary, 'comment' => $canary], ['id' => [$ids['equipment_user_A'], $ids['equipment_location_A']]]);
+    // Un nom de lieu est unique dans son entite : un mot de plus que le lieu ci-dessus.
+    $DB->update('glpi_locations', ['name' => $canary . ' dotation', 'completename' => $canary . ' dotation'], ['id' => $ids['equipment_place_A']]);
     // Issue #507 : personne au compte desactive et PC a recuperer (vue « Materiel a recuperer »).
     $DB->update('glpi_users', ['realname' => $canary, 'firstname' => $canary], ['id' => $ids['inactif_A']]);
     $DB->update('glpi_computers', ['name' => $canary], ['id' => $ids['recovery_pc_A']]);
@@ -272,6 +276,9 @@ if (($argv[1] ?? '') === 'snapshot') {
     $snapshot['campaigns_A.status'] = array_column(iterator_to_array($DB->request(['SELECT' => ['status'], 'FROM' => 'glpi_plugin_assetsign_campaigns', 'WHERE' => ['entities_id' => $a], 'ORDER' => 'id']), false), 'status');
     // Issue #554 : seuils de stock bas de l'entite B.
     $snapshot['stockthresholds_B'] = hash('sha256', (string) json_encode(iterator_to_array($DB->request(['FROM' => 'glpi_plugin_assetsign_stockthresholds', 'WHERE' => ['entities_id' => $b]]))));
+    // Issue #611 : profils de dotation de B et choix faits pour ses personnes et ses lieux.
+    $snapshot['equipmentprofiles_B'] = array_values(iterator_to_array($DB->request(['SELECT' => ['id', 'name', 'item_lines', 'is_active'], 'FROM' => 'glpi_plugin_assetsign_equipmentprofiles', 'WHERE' => ['entities_id' => $b], 'ORDER' => 'id'])));
+    $snapshot['equipmentallocations_B'] = array_values(iterator_to_array($DB->request(['SELECT' => ['itemtype', 'items_id'], 'FROM' => 'glpi_plugin_assetsign_equipmentallocations', 'WHERE' => ['plugin_assetsign_equipmentprofiles_id' => array_merge([0], array_column($snapshot['equipmentprofiles_B'], 'id'))], 'ORDER' => 'id'])));
     // Issue #456 : entite des tickets de signalement de A, que le technicien de A tente de regler
     // sur B (refuse : B n'est pas dans ses entites).
     $snapshot['config_A.report_ticket_entity'] = (int) ($DB->request(['SELECT' => ['report_ticket_entity'], 'FROM' => 'glpi_plugin_assetsign_configs', 'WHERE' => ['entities_id' => $a]])->current()['report_ticket_entity'] ?? -1);
@@ -327,6 +334,8 @@ ProfileRight::updateProfileRights($profileId, [
     'computer'                     => ALLSTANDARDRIGHT,
     'ticket'                       => ALLSTANDARDRIGHT,
     'user'                         => READ,
+    // Issue #611 : dotation d'un lieu.
+    'location'                     => ALLSTANDARDRIGHT,
     // Issue #374 : fins de garantie du calendrier des echeances (gestion financiere du materiel).
     'infocom'                      => READ,
     // Issue #373 : réservations de GLPI (fiche de prêt au retrait).
@@ -648,6 +657,29 @@ foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
         'type' => Assetsign::TYPE_HANDOVER, 'status' => Assetsign::STATUS_DRAFT,
         'beneficiary_type' => Assetsign::BENEFICIARY_NEWCOMER, 'external_beneficiary_name' => 'Arrivant Securite' . $suffix,
     ]);
+}
+
+// Issue #611 : dans chaque entite, un profil de dotation pour les personnes et un pour les lieux, deja
+// choisis. Le script est lance plusieurs fois : tout est repris s'il existe.
+foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
+    $place = new Location();
+    if (!$place->getFromDBByCrit(['entities_id' => $entity, 'comment' => 'dotation-securite'])) {
+        $place->getFromDB((int) $place->add(['name' => 'Lieu dotation securite ' . $suffix, 'entities_id' => $entity, 'comment' => 'dotation-securite']));
+    }
+    $ids['equipment_place_' . $suffix] = (int) $place->getID();
+    foreach (['user' => ['User', $ids['equipier_' . $suffix]], 'location' => ['Location', $ids['equipment_place_' . $suffix]]] as $key => [$targetType, $targetId]) {
+        $found = $DB->request([
+            'SELECT' => ['id'], 'FROM' => 'glpi_plugin_assetsign_equipmentprofiles', 'WHERE' => ['entities_id' => $entity, 'target_itemtype' => $targetType],
+        ])->current();
+        $equipmentProfile = (int) ($found['id'] ?? 0) ?: $insert('glpi_plugin_assetsign_equipmentprofiles', [
+            'entities_id' => $entity, 'is_recursive' => 0, 'is_active' => 1, 'name' => 'Dotation ' . $key . ' securite ' . $suffix,
+            'target_itemtype' => $targetType, 'item_lines' => json_encode([['itemtype' => 'Computer', 'types_id' => 0, 'quantity' => 2]]),
+        ]);
+        $ids['equipment_' . $key . '_' . $suffix] = $equipmentProfile;
+        $DB->updateOrInsert('glpi_plugin_assetsign_equipmentallocations', [
+            'itemtype' => $targetType, 'items_id' => $targetId, 'plugin_assetsign_equipmentprofiles_id' => $equipmentProfile,
+        ], ['itemtype' => $targetType, 'items_id' => $targetId]);
+    }
 }
 
 // Issue #371 : un controle d'integrite enregistre, pour la page front/integrity.php.
