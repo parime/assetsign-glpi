@@ -63,6 +63,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [2.47.0] - 2026-12-30
 
+- Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).
+
 ### Changed
 
 - **Conditions générales figées à l'envoi** (#589). Le texte du gabarit (conditions générales, charte
@@ -73,6 +75,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   changent pas.
 
 ## [2.46.0] - 2026-12-30
+
+- Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).
 
 ### Added
 

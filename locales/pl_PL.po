@@ -12011,9 +12011,11 @@ msgstr ""
 "Wiadomości e-mail ustawia się w GLPI w Konfiguracja > Powiadomienia: "
 "zdarzenia, szablony i powiadomienia zaczynają się tam od „AssetSign - ”."
 
+#: templates/config_form.html.twig
 msgid "Renseigner la date de mise en service à la première attribution signée"
 msgstr "Uzupełniaj datę uruchomienia przy pierwszym podpisanym przydziale"
 
+#: templates/config_form.html.twig
 msgid ""
 "Champ « Date de mise en service » de l'onglet Gestion du matériel. Une date "
 "déjà saisie n'est jamais remplacée."
@@ -12021,6 +12023,7 @@ msgstr ""
 "Pole „Data rozpoczęcia” na karcie Zarządzanie sprzętu. Wprowadzona już data "
 "nigdy nie jest zastępowana."
 
+#: templates/config_form.html.twig
 msgid ""
 "Renseigner la date du dernier inventaire physique à l'attribution signée, à "
 "la restitution signée et au scan"
@@ -12028,6 +12031,7 @@ msgstr ""
 "Uzupełniaj datę ostatniej inwentaryzacji fizycznej przy podpisanym "
 "przydziale, podpisanym zwrocie i skanowaniu"
 
+#: templates/config_form.html.twig
 msgid ""
 "La date ne fait qu'avancer ; rien n'est écrit pour un élément déclaré "
 "manquant au retour. Pour ces deux dates, le technicien de la fiche (ou la "
@@ -12039,33 +12043,46 @@ msgstr ""
 "technik arkusza (lub osoba skanująca) musi mieć prawo do modyfikacji sprzętu "
 "i jego informacji finansowych: w przeciwnym razie nic nie jest zapisywane."
 
+#: templates/departure_form.html.twig templates/pdf/departure_summary.html.twig
+#: templates/pdf/handover.html.twig
 msgid "Licences logicielles"
 msgstr "Licencje oprogramowania"
 
+#: templates/_sheet_supplies.html.twig templates/pdf/handover.html.twig
 msgid "Licences logicielles et consommables"
 msgstr "Licencje oprogramowania i materiały eksploatacyjne"
 
+#: templates/pdf/departure_summary.html.twig templates/pdf/handover.html.twig
 msgid "Logiciel ou référence"
 msgstr "Oprogramowanie lub numer referencyjny"
 
+#: templates/_sheet_supplies.html.twig
+#: templates/pdf/departure_summary.html.twig templates/pdf/handover.html.twig
 msgid "Rendue"
 msgstr "Zwrócona"
 
+#: templates/_supply_return_badge.html.twig
+#: templates/pdf/departure_summary.html.twig templates/pdf/handover.html.twig
 msgid "Non rendue"
 msgstr "Niezwrócona"
 
+#: templates/_supply_return_badge.html.twig
 msgid "Rendue et libérée"
 msgstr "Zwrócona i zwolniona"
 
+#: templates/_supply_return_badge.html.twig
 msgid "Rendue, libérée à la signature"
 msgstr "Zwrócona, zwolnienie po podpisie"
 
+#: templates/_supply_return_badge.html.twig
 msgid "Rendue, à retirer dans GLPI"
 msgstr "Zwrócona, do usunięcia w GLPI"
 
+#: templates/departure_form.html.twig templates/departure_list.html.twig
 msgid "Incomplet"
 msgstr "Niekompletne"
 
+#: templates/departure_form.html.twig
 #, php-format
 msgid ""
 "Départ incomplet : %d licence est encore affectée à cette personne dans GLPI."
@@ -12080,6 +12097,7 @@ msgstr[2] ""
 "Odejście niekompletne: %d licencji jest nadal przypisanych do tej osoby w "
 "GLPI."
 
+#: templates/departure_form.html.twig
 msgid ""
 "Ouvrez une fiche de restitution non signée de ce départ, ajoutez la licence "
 "et cochez « Rendue » : elle sera libérée à la signature. Si tout est déjà "
@@ -12089,6 +12107,7 @@ msgstr ""
 "„Zwrócona”: zostanie zwolniona po podpisie. Jeśli wszystko jest już "
 "podpisane, usuń licencję z jej karty w GLPI."
 
+#: templates/departure_list.html.twig
 #, php-format
 msgid "%d licence encore affectée"
 msgid_plural "%d licences encore affectées"
@@ -12096,9 +12115,11 @@ msgstr[0] "%d licencja nadal przypisana"
 msgstr[1] "%d licencje nadal przypisane"
 msgstr[2] "%d licencji nadal przypisanych"
 
+#: templates/_sheet_supplies.html.twig
 msgid "Licences logicielles rendues"
 msgstr "Zwrócone licencje oprogramowania"
 
+#: templates/_sheet_supplies.html.twig
 msgid ""
 "Cochez les licences que la personne rend, puis enregistrez : elles sont "
 "libérées dans GLPI à la signature, pas avant. Les consommables remis ne se "
@@ -12107,6 +12128,7 @@ msgstr ""
 "Zaznacz licencje, które osoba zwraca, i zapisz: zostaną zwolnione w GLPI po "
 "podpisie, nie wcześniej. Wydanych materiałów eksploatacyjnych się nie zwraca."
 
+#: templates/_sheet_supplies.html.twig
 msgid ""
 "À l'envoi de la fiche, GLPI affecte la licence à la personne et sort les "
 "consommables du stock. La clé de licence n'apparaît jamais sur le document."
@@ -12114,39 +12136,51 @@ msgstr ""
 "Po wysłaniu formularza GLPI przypisuje licencję osobie i pobiera materiały "
 "eksploatacyjne z zapasu. Klucz licencji nigdy nie pojawia się na dokumencie."
 
+#: templates/_sheet_supplies.html.twig
 msgid "Dans GLPI"
 msgstr "W GLPI"
 
+#: templates/_sheet_supplies.html.twig
 msgid "Affectée à la personne"
 msgstr "Przypisana do osoby"
 
+#: templates/_sheet_supplies.html.twig
 msgid "Sorti du stock"
 msgstr "Pobrano z zapasu"
 
+#: templates/_sheet_supplies.html.twig
 msgid "Non affecté : droit manquant"
 msgstr "Nieprzypisane: brak uprawnienia"
 
+#: templates/_sheet_supplies.html.twig
 msgid "Non affecté : stock insuffisant"
 msgstr "Nieprzypisane: za mały zapas"
 
+#: templates/_sheet_supplies.html.twig
 msgid "À l'envoi de la fiche"
 msgstr "Po wysłaniu formularza"
 
+#: templates/_sheet_supplies.html.twig
 msgid "Non affecté"
 msgstr "Nieprzypisane"
 
+#: templates/_sheet_supplies.html.twig
 msgid "Enregistrer les licences rendues"
 msgstr "Zapisz zwrócone licencje"
 
+#: templates/_sheet_supplies.html.twig
 msgid "Réessayer l'affectation dans GLPI"
 msgstr "Ponów przypisanie w GLPI"
 
+#: templates/_sheet_supplies.html.twig
 msgid "Aucune licence sur cette restitution."
 msgstr "Brak licencji w tym zwrocie."
 
+#: templates/_sheet_supplies.html.twig
 msgid "Aucune licence ni aucun consommable ajouté pour le moment."
 msgstr "Nie dodano jeszcze żadnej licencji ani materiału eksploatacyjnego."
 
+#: templates/_sheet_supplies.html.twig
 #, php-format
 msgid ""
 "Votre profil n'a pas le droit de voir ces éléments dans GLPI, vous ne pouvez "
@@ -12155,12 +12189,15 @@ msgstr ""
 "Twój profil nie ma prawa wyświetlać tych elementów w GLPI, nie możesz ich "
 "dodać: %s."
 
+#: templates/_sheet_supplies.html.twig
 msgid "Ajouter une licence affectée à cette personne"
 msgstr "Dodaj licencję przypisaną do tej osoby"
 
+#: templates/_sheet_supplies.html.twig
 msgid "Ajouter une licence ou un consommable"
 msgstr "Dodaj licencję lub materiał eksploatacyjny"
 
+#: templates/_sheet_supplies.html.twig
 #, php-format
 msgid "%d disponible"
 msgid_plural "%d disponibles"
@@ -12168,23 +12205,28 @@ msgstr[0] "%d dostępna"
 msgstr[1] "%d dostępne"
 msgstr[2] "%d dostępnych"
 
+#: templates/_sheet_supplies.html.twig
 msgid "Quantité (consommables)"
 msgstr "Ilość (materiały eksploatacyjne)"
 
+#: templates/_sheet_supplies.html.twig
 msgid "Cette personne n'a pas d'autre licence dans GLPI."
 msgstr "Ta osoba nie ma innych licencji w GLPI."
 
+#: templates/_sheet_supplies.html.twig
 msgid ""
 "Aucune licence ni aucun consommable disponible pour l'entité de cette fiche."
 msgstr ""
 "Brak dostępnych licencji i materiałów eksploatacyjnych dla jednostki tego "
 "formularza."
 
+#: templates/config_form.html.twig
 msgid ""
 "Signaler un départ incomplet tant qu'une licence reste affectée à la personne"
 msgstr ""
 "Oznaczaj odejście jako niekompletne, dopóki licencja jest przypisana do osoby"
 
+#: templates/config_form.html.twig
 msgid ""
 "Le dossier de départ et la liste des départs indiquent « Incomplet » tant "
 "que la personne a une licence logicielle dans GLPI. La signature du matériel "
@@ -12193,9 +12235,11 @@ msgstr ""
 "Karta odejścia i lista odejść pokazują „Niekompletne”, dopóki osoba ma "
 "licencję oprogramowania w GLPI. Podpisanie zwrotu sprzętu nie jest blokowane."
 
+#: templates/config_form.html.twig
 msgid "Ajouter des licences logicielles aux fiches de remise et de restitution"
 msgstr "Dodawaj licencje oprogramowania do formularzy wydania i zwrotu"
 
+#: templates/config_form.html.twig
 msgid ""
 "À l'envoi de la remise, la licence est affectée à la personne dans GLPI si "
 "le technicien a le droit de modifier les licences et s'il en reste. À la "
@@ -12207,9 +12251,11 @@ msgstr ""
 "potwierdza zwrócone licencje: są zwalniane po podpisie. Klucz nigdy nie "
 "pojawia się na dokumentach."
 
+#: templates/config_form.html.twig
 msgid "Ajouter des consommables aux fiches de remise"
 msgstr "Dodawaj materiały eksploatacyjne do formularzy wydania"
 
+#: templates/config_form.html.twig
 msgid ""
 "À l'envoi de la remise, les unités sortent du stock de GLPI au nom de la "
 "personne, si le technicien a le droit de modifier les consommables. Un "
@@ -12219,12 +12265,15 @@ msgstr ""
 "jeśli technik ma prawo modyfikować materiały eksploatacyjne. Wydanego "
 "materiału się nie zwraca."
 
+#: src/Api/AssetsignFormController.php:347
 msgid "Élément retiré de la fiche."
 msgstr "Element usunięty z formularza."
 
+#: src/Api/AssetsignFormController.php:357
 msgid "Licences et consommables affectés dans GLPI."
 msgstr "Licencje i materiały eksploatacyjne przypisane w GLPI."
 
+#: src/Api/AssetsignFormController.php:366
 #, php-format
 msgid ""
 "Votre profil n'a pas le droit de retirer ces licences dans GLPI, elles "
@@ -12233,24 +12282,31 @@ msgstr ""
 "Twój profil nie ma prawa usuwać tych licencji w GLPI, po podpisie pozostaną "
 "przypisane do osoby: %s"
 
+#: src/Api/AssetsignFormController.php:371
 msgid "Licences rendues enregistrées : elles seront libérées à la signature."
 msgstr "Zwrócone licencje zapisane: zostaną zwolnione po podpisie."
 
+#: src/SheetSupply.php:100
 msgid "Licence logicielle"
 msgstr "Licencja oprogramowania"
 
+#: src/SheetSupply.php:100
 msgid "Consommable"
 msgstr "Materiał eksploatacyjny"
 
+#: src/SheetSupply.php:112
 msgid "Cette fiche est déjà signée : sa liste ne peut plus changer."
 msgstr "Ten formularz jest już podpisany: jego listy nie można już zmienić."
 
+#: src/SheetSupply.php:115
 msgid "Ce type d'élément ne peut pas être ajouté à cette fiche."
 msgstr "Tego typu elementu nie można dodać do tego formularza."
 
+#: src/SheetSupply.php:130
 msgid "Cette licence n'est pas affectée à cette personne dans GLPI."
 msgstr "Ta licencja nie jest przypisana do tej osoby w GLPI."
 
+#: src/SheetSupply.php:131
 msgid ""
 "Cet élément n'est plus disponible pour l'entité de cette fiche (stock "
 "épuisé, licence expirée ou réservée à une autre entité)."
@@ -12258,10 +12314,12 @@ msgstr ""
 "Ten element nie jest już dostępny dla jednostki tego formularza (brak "
 "zapasu, licencja wygasła lub zastrzeżona dla innej jednostki)."
 
+#: src/SheetSupply.php:135
 #, php-format
 msgid "Stock insuffisant : %1$d demandé(s), %2$d disponible(s)."
 msgstr "Za mały zapas: żądano %1$d, dostępne %2$d."
 
+#: src/SheetSupply.php:205
 #, php-format
 msgid ""
 "« %s » figure sur la fiche, mais n'a pas été affecté dans GLPI : votre "
@@ -12270,6 +12328,7 @@ msgstr ""
 "„%s” jest na formularzu, ale nie przypisano go w GLPI: Twój profil nie ma "
 "prawa modyfikować licencji lub materiałów eksploatacyjnych."
 
+#: src/SheetSupply.php:206
 #, php-format
 msgid ""
 "« %s » figure sur la fiche, mais n'a pas été affecté dans GLPI : il n'y en a "
@@ -12278,10 +12337,12 @@ msgstr ""
 "„%s” jest na formularzu, ale nie przypisano go w GLPI: zapas jest już za "
 "mały."
 
+#: src/SheetSupply.php:207
 #, php-format
 msgid "« %s » figure sur la fiche, mais n'a pas encore été affecté dans GLPI."
 msgstr "„%s” jest na formularzu, ale nie przypisano go jeszcze w GLPI."
 
+#: src/SheetSupply.php:217
 msgid ""
 "Une licence ou un consommable de cette fiche reste affecté à la personne "
 "dans GLPI : votre profil n'a pas le droit de le retirer."
@@ -12289,6 +12350,7 @@ msgstr ""
 "Licencja lub materiał eksploatacyjny z tego formularza pozostaje przypisany "
 "do osoby w GLPI: Twój profil nie ma prawa go usunąć."
 
+#: src/SheetSupply.php:311
 #, php-format
 msgid ""
 "Restitution n° %1$s signée : licence « %2$s » libérée (retour confirmé par "
