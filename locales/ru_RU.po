@@ -23,11 +23,16 @@ msgstr "Ответственный за кампанию сохранён."
 msgid "Campagne supprimée."
 msgstr "Кампания удалена."
 
-msgid "Cette campagne contient des réponses : cochez la case de confirmation pour la supprimer."
-msgstr "В этой кампании есть ответы: установите флажок подтверждения, чтобы удалить её."
+msgid ""
+"Cette campagne contient des réponses : cochez la case de confirmation pour "
+"la supprimer."
+msgstr ""
+"В этой кампании есть ответы: установите флажок подтверждения, чтобы удалить "
+"её."
 
 #, php-format
-msgid "Campagne « %1$s » supprimée le %2$s. Empreinte SHA-256 du PDF signé : %3$s"
+msgid ""
+"Campagne « %1$s » supprimée le %2$s. Empreinte SHA-256 du PDF signé : %3$s"
 msgstr "Кампания «%1$s» удалена %2$s. Хеш SHA-256 подписанного PDF: %3$s"
 
 msgid "Ouvertes"
@@ -69,14 +74,21 @@ msgstr "Кем запущена"
 msgid "Tâche automatique"
 msgstr "Автоматическое действие"
 
-msgid "Cette personne ne peut pas être responsable : son compte doit être actif et habilité dans l'entité de la campagne."
-msgstr "Этот человек не может быть ответственным: его учётная запись должна быть активна и иметь права в организации кампании."
+msgid ""
+"Cette personne ne peut pas être responsable : son compte doit être actif et "
+"habilité dans l'entité de la campagne."
+msgstr ""
+"Этот человек не может быть ответственным: его учётная запись должна быть "
+"активна и иметь права в организации кампании."
 
 msgid "Le responsable de cette campagne ne peut plus être modifié."
 msgstr "Ответственного за эту кампанию больше нельзя изменить."
 
-msgid "Vous pourrez clôturer cette campagne quand tout le monde aura répondu ou quand la date limite sera passée."
-msgstr "Вы сможете закрыть эту кампанию, когда ответят все или когда истечёт срок."
+msgid ""
+"Vous pourrez clôturer cette campagne quand tout le monde aura répondu ou "
+"quand la date limite sera passée."
+msgstr ""
+"Вы сможете закрыть эту кампанию, когда ответят все или когда истечёт срок."
 
 msgid "Suppression des campagnes d'attestation"
 msgstr "Удаление кампаний подтверждения"
@@ -84,18 +96,30 @@ msgstr "Удаление кампаний подтверждения"
 msgid "Campagnes dont vous êtes responsable"
 msgstr "Кампании, за которые вы отвечаете"
 
-msgid "Suivez les réponses des personnes invitées. Vous pouvez clôturer une campagne quand tout le monde a répondu ou quand sa date limite est passée."
-msgstr "Следите за ответами приглашённых. Кампанию можно закрыть, когда ответят все или когда истечёт её срок."
+msgid ""
+"Suivez les réponses des personnes invitées. Vous pouvez clôturer une "
+"campagne quand tout le monde a répondu ou quand sa date limite est passée."
+msgstr ""
+"Следите за ответами приглашённых. Кампанию можно закрыть, когда ответят все "
+"или когда истечёт её срок."
 
 msgid "Voir l'état"
 msgstr "Посмотреть состояние"
 
 #, php-format
-msgid "Cette campagne contient des preuves : %1$d réponse(s) signée(s) et %2$d écart(s) signalé(s)."
-msgstr "Эта кампания содержит доказательства: подписанных ответов: %1$d, сообщённых расхождений: %2$d."
+msgid ""
+"Cette campagne contient des preuves : %1$d réponse(s) signée(s) et %2$d "
+"écart(s) signalé(s)."
+msgstr ""
+"Эта кампания содержит доказательства: подписанных ответов: %1$d, сообщённых "
+"расхождений: %2$d."
 
-msgid "Cette personne suit l'avancement de la campagne depuis « Mon matériel et mes documents », même sans droit sur AssetSign."
-msgstr "Этот человек следит за ходом кампании на странице «Моё оборудование и документы», даже без прав в AssetSign."
+msgid ""
+"Cette personne suit l'avancement de la campagne depuis « Mon matériel et mes "
+"documents », même sans droit sur AssetSign."
+msgstr ""
+"Этот человек следит за ходом кампании на странице «Моё оборудование и "
+"документы», даже без прав в AssetSign."
 
 msgid "Configuration de la campagne"
 msgstr "Параметры кампании"
@@ -106,20 +130,38 @@ msgstr "Сохранить ответственного"
 msgid "J'ai compris : supprimer la campagne et ses réponses."
 msgstr "Мне понятно: удалить кампанию и её ответы."
 
-msgid "Le suivi, les réponses et les exports de la campagne disparaissent définitivement. Exportez-la d'abord en PDF si vous en avez besoin."
-msgstr "Отслеживание, ответы и выгрузки кампании исчезают безвозвратно. При необходимости сначала выгрузите её в PDF."
+msgid ""
+"Le suivi, les réponses et les exports de la campagne disparaissent "
+"définitivement. Exportez-la d'abord en PDF si vous en avez besoin."
+msgstr ""
+"Отслеживание, ответы и выгрузки кампании исчезают безвозвратно. При "
+"необходимости сначала выгрузите её в PDF."
 
-msgid "Les PDF signés ne sont pas détruits : ils restent dans l'onglet Documents de la fiche de chaque personne, avec leur empreinte en commentaire. Ils n'apparaissent plus dans AssetSign ni dans « Mes documents signés »."
-msgstr "Подписанные PDF не уничтожаются: они остаются на вкладке «Документы» карточки каждого человека, их хеш указан в комментарии. В AssetSign и в разделе «Мои подписанные документы» они больше не отображаются."
+msgid ""
+"Les PDF signés ne sont pas détruits : ils restent dans l'onglet Documents de "
+"la fiche de chaque personne, avec leur empreinte en commentaire. Ils "
+"n'apparaissent plus dans AssetSign ni dans « Mes documents signés »."
+msgstr ""
+"Подписанные PDF не уничтожаются: они остаются на вкладке «Документы» "
+"карточки каждого человека, их хеш указан в комментарии. В AssetSign и в "
+"разделе «Мои подписанные документы» они больше не отображаются."
 
-msgid "Les personnes qui ont signé la charte dans cette campagne seront considérées comme ne l'ayant pas signée."
-msgstr "Люди, подписавшие регламент в этой кампании, будут считаться не подписавшими его."
+msgid ""
+"Les personnes qui ont signé la charte dans cette campagne seront considérées "
+"comme ne l'ayant pas signée."
+msgstr ""
+"Люди, подписавшие регламент в этой кампании, будут считаться не подписавшими "
+"его."
 
 msgid "Les tickets déjà ouverts sont conservés."
 msgstr "Уже открытые заявки сохраняются."
 
-msgid "Personne n'a encore répondu : la campagne et ses invitations sont supprimées définitivement, aucune preuve n'est perdue."
-msgstr "Пока никто не ответил: кампания и её приглашения удаляются безвозвратно, доказательства не теряются."
+msgid ""
+"Personne n'a encore répondu : la campagne et ses invitations sont supprimées "
+"définitivement, aucune preuve n'est perdue."
+msgstr ""
+"Пока никто не ответил: кампания и её приглашения удаляются безвозвратно, "
+"доказательства не теряются."
 
 msgid "Responsable de la campagne (facultatif)"
 msgstr "Ответственный за кампанию (необязательно)"
@@ -12511,14 +12553,29 @@ msgstr "За этим сотрудником не закреплено обор�
 msgid "Aucun document signé pour cette personne."
 msgstr "У этого сотрудника нет подписанных документов."
 
-msgid "Seuls le matériel et les documents des entités auxquelles vous avez accès sont affichés."
-msgstr "Показаны только оборудование и документы организаций, к которым у вас есть доступ."
+msgid ""
+"Seuls le matériel et les documents des entités auxquelles vous avez accès "
+"sont affichés."
+msgstr ""
+"Показаны только оборудование и документы организаций, к которым у вас есть "
+"доступ."
 
-msgid "Le service informatique s'occupe de la restitution du matériel. En cas d'erreur, contactez-le : lui seul peut annuler le départ."
-msgstr "ИТ-служба занимается возвратом оборудования. При ошибке обратитесь к ней: только она может отменить уход."
+msgid ""
+"Le service informatique s'occupe de la restitution du matériel. En cas "
+"d'erreur, contactez-le : lui seul peut annuler le départ."
+msgstr ""
+"ИТ-служба занимается возвратом оборудования. При ошибке обратитесь к ней: "
+"только она может отменить уход."
 
-msgid "Déclarer un départ ouvre un dossier que le service informatique suit et peut annuler. La personne est aussitôt invitée à signer la restitution de son matériel : prévenez-la avant. Son compte et son matériel ne changent pas automatiquement."
-msgstr "Заявление об уходе открывает дело, которое ведёт и может отменить ИТ-служба. Сотруднику сразу предлагается подписать возврат оборудования: предупредите его заранее. Его учётная запись и оборудование автоматически не меняются."
+msgid ""
+"Déclarer un départ ouvre un dossier que le service informatique suit et peut "
+"annuler. La personne est aussitôt invitée à signer la restitution de son "
+"matériel : prévenez-la avant. Son compte et son matériel ne changent pas "
+"automatiquement."
+msgstr ""
+"Заявление об уходе открывает дело, которое ведёт и может отменить ИТ-служба. "
+"Сотруднику сразу предлагается подписать возврат оборудования: предупредите "
+"его заранее. Его учётная запись и оборудование автоматически не меняются."
 
 msgid "Déclarer le départ"
 msgstr "Заявить об уходе"
@@ -12526,10 +12583,28 @@ msgstr "Заявить об уходе"
 msgid "Ouvrir « Mon équipe » aux responsables"
 msgstr "Открыть «Мою команду» для руководителей"
 
-msgid "Dans « Mon matériel et mes documents », libre-service compris, un responsable voit les personnes actives dont il est le responsable direct (champ « Superviseur » de leur fiche GLPI) : nom, prénom, matricule, courriel, matériel actuel et documents signés. Il peut aussi déclarer leur départ. Cette fonction montre des données de personnes : vérifiez que les superviseurs sont à jour et informez les personnes concernées avant de l'activer. Réglage de l'entité des personnes, repris par ses sous-entités sans réglage propre."
-msgstr "В разделе «Моё оборудование и документы», включая портал самообслуживания, руководитель видит активных сотрудников, непосредственным руководителем которых он является (поле «Контролёр» в их карточке GLPI): фамилию, имя, табельный номер, электронную почту, текущее оборудование и подписанные документы. Он также может заявить об их уходе. Эта функция показывает персональные данные: перед включением проверьте, что руководители указаны верно, и предупредите сотрудников. Настройка организации сотрудников, действует и для дочерних организаций без собственной настройки."
+msgid ""
+"Dans « Mon matériel et mes documents », libre-service compris, un "
+"responsable voit les personnes actives dont il est le responsable direct "
+"(champ « Superviseur » de leur fiche GLPI) : nom, prénom, matricule, "
+"courriel, matériel actuel et documents signés. Il peut aussi déclarer leur "
+"départ. Cette fonction montre des données de personnes : vérifiez que les "
+"superviseurs sont à jour et informez les personnes concernées avant de "
+"l'activer. Réglage de l'entité des personnes, repris par ses sous-entités "
+"sans réglage propre."
+msgstr ""
+"В разделе «Моё оборудование и документы», включая портал самообслуживания, "
+"руководитель видит активных сотрудников, непосредственным руководителем "
+"которых он является (поле «Контролёр» в их карточке GLPI): фамилию, имя, "
+"табельный номер, электронную почту, текущее оборудование и подписанные "
+"документы. Он также может заявить об их уходе. Эта функция показывает "
+"персональные данные: перед включением проверьте, что руководители указаны "
+"верно, и предупредите сотрудников. Настройка организации сотрудников, "
+"действует и для дочерних организаций без собственной настройки."
 
-msgid "Le matériel et les documents signés des personnes dont vous êtes le responsable."
+msgid ""
+"Le matériel et les documents signés des personnes dont vous êtes le "
+"responsable."
 msgstr "Оборудование и подписанные документы ваших подчинённых."
 
 msgid "Voir mon équipe"
@@ -12538,14 +12613,25 @@ msgstr "Открыть мою команду"
 msgid "Personne à afficher"
 msgstr "Некого показать"
 
-msgid "Vous n'êtes le responsable d'aucune personne active dans GLPI, ou cet espace n'est pas ouvert pour son entité. Le responsable est le « Superviseur » indiqué sur la fiche de chaque utilisateur : en cas d'erreur, contactez le service informatique."
-msgstr "В GLPI нет активных сотрудников, руководителем которых вы являетесь, или этот раздел не открыт для их организации. Руководитель указан в поле «Контролёр» карточки пользователя: при ошибке обратитесь в ИТ-службу."
+msgid ""
+"Vous n'êtes le responsable d'aucune personne active dans GLPI, ou cet espace "
+"n'est pas ouvert pour son entité. Le responsable est le « Superviseur » "
+"indiqué sur la fiche de chaque utilisateur : en cas d'erreur, contactez le "
+"service informatique."
+msgstr ""
+"В GLPI нет активных сотрудников, руководителем которых вы являетесь, или "
+"этот раздел не открыт для их организации. Руководитель указан в поле "
+"«Контролёр» карточки пользователя: при ошибке обратитесь в ИТ-службу."
 
 msgid "Matériel et documents"
 msgstr "Оборудование и документы"
 
-msgid "Départ déclaré. Le service informatique le suit et la personne est invitée à signer la restitution de son matériel."
-msgstr "Уход заявлен. ИТ-служба занимается им, а сотруднику предложено подписать возврат оборудования."
+msgid ""
+"Départ déclaré. Le service informatique le suit et la personne est invitée à "
+"signer la restitution de son matériel."
+msgstr ""
+"Уход заявлен. ИТ-служба занимается им, а сотруднику предложено подписать "
+"возврат оборудования."
 
 msgid "Déclaré par le responsable"
 msgstr "Заявлено руководителем"
@@ -12554,11 +12640,21 @@ msgstr "Заявлено руководителем"
 msgid "Départ déclaré par %s, responsable de cette personne."
 msgstr "Уход заявлен: %s, руководитель этого сотрудника."
 
-msgid "Les personnes dont vous êtes le responsable direct dans GLPI, avec leur matériel actuel et leurs documents signés."
-msgstr "Сотрудники, непосредственным руководителем которых вы являетесь в GLPI, их текущее оборудование и подписанные документы."
+msgid ""
+"Les personnes dont vous êtes le responsable direct dans GLPI, avec leur "
+"matériel actuel et leurs documents signés."
+msgstr ""
+"Сотрудники, непосредственным руководителем которых вы являетесь в GLPI, их "
+"текущее оборудование и подписанные документы."
 
-msgid "Ouvrez une personne pour voir ce qui lui est confié. Si elle quitte l'organisation, déclarez son départ : le service informatique organise la restitution du matériel."
-msgstr "Откройте карточку сотрудника, чтобы увидеть, что ему выдано. Если он покидает организацию, заявите о его уходе: ИТ-служба организует возврат оборудования."
+msgid ""
+"Ouvrez une personne pour voir ce qui lui est confié. Si elle quitte "
+"l'organisation, déclarez son départ : le service informatique organise la "
+"restitution du matériel."
+msgstr ""
+"Откройте карточку сотрудника, чтобы увидеть, что ему выдано. Если он "
+"покидает организацию, заявите о его уходе: ИТ-служба организует возврат "
+"оборудования."
 
 msgid "Indiquez une date de départ valide."
 msgstr "Укажите правильную дату ухода."
@@ -12566,8 +12662,12 @@ msgstr "Укажите правильную дату ухода."
 msgid "Un départ est déjà en cours pour cette personne."
 msgstr "Для этого сотрудника уже оформляется уход."
 
-msgid "Aucun matériel suivi n'est à restituer pour cette personne : le départ n'a pas été enregistré. Prévenez directement le service informatique."
-msgstr "У этого сотрудника нет учтённого оборудования к возврату: уход не записан. Сообщите напрямую в ИТ-службу."
+msgid ""
+"Aucun matériel suivi n'est à restituer pour cette personne : le départ n'a "
+"pas été enregistré. Prévenez directement le service informatique."
+msgstr ""
+"У этого сотрудника нет учтённого оборудования к возврату: уход не записан. "
+"Сообщите напрямую в ИТ-службу."
 
 msgid "Conditions particulières signées. Merci !"
 msgstr "Особые условия подписаны. Спасибо!"
@@ -12576,7 +12676,9 @@ msgid "Conditions particulières"
 msgstr "Особые условия"
 
 #, php-format
-msgid "Campagne lancée : %d personne(s) invitée(s) à signer les nouvelles conditions particulières."
+msgid ""
+"Campagne lancée : %d personne(s) invitée(s) à signer les nouvelles "
+"conditions particulières."
 msgstr "Кампания запущена: %d чел. приглашены подписать новые особые условия."
 
 msgid "Historique des conditions particulières"
@@ -12589,11 +12691,17 @@ msgstr "Подписанные особые условия - %s"
 msgid "Signature de conditions particulières"
 msgstr "Подписание особых условий"
 
-msgid "Aucun détenteur actuel n'a signé une ancienne version de ces conditions : aucune nouvelle signature à demander."
-msgstr "Никто из текущих владельцев не подписывал прежнюю версию этих условий: новая подпись не требуется."
+msgid ""
+"Aucun détenteur actuel n'a signé une ancienne version de ces conditions : "
+"aucune nouvelle signature à demander."
+msgstr ""
+"Никто из текущих владельцев не подписывал прежнюю версию этих условий: новая "
+"подпись не требуется."
 
 #, php-format
-msgid "Les conditions particulières de la campagne « %1$s » n'ont pas été signées avant le %2$s par :"
+msgid ""
+"Les conditions particulières de la campagne « %1$s » n'ont pas été signées "
+"avant le %2$s par :"
 msgstr "Особые условия кампании «%1$s» не подписали до %2$s:"
 
 #, php-format
@@ -12609,10 +12717,14 @@ msgstr "Укажите название этих условий."
 msgid "Choisissez le type de matériel concerné."
 msgstr "Выберите тип оборудования."
 
-msgid "Cette entité a déjà des conditions pour ce type de matériel : modifiez-les."
-msgstr "У этой организации уже есть условия для этого типа оборудования: измените их."
+msgid ""
+"Cette entité a déjà des conditions pour ce type de matériel : modifiez-les."
+msgstr ""
+"У этой организации уже есть условия для этого типа оборудования: измените их."
 
-msgid "Des fiches portent déjà ces conditions : désactivez-les plutôt que de les supprimer."
+msgid ""
+"Des fiches portent déjà ces conditions : désactivez-les plutôt que de les "
+"supprimer."
 msgstr "Эти условия уже включены в акты: отключите их, а не удаляйте."
 
 msgid "Conditions particulières à signer"
@@ -12637,8 +12749,11 @@ msgid "Matériel coûteux"
 msgstr "Дорогостоящее оборудование"
 
 #, php-format
-msgid "Conditions particulières « %1$s » ignorées : le type de matériel « %2$s » n'existe pas sur cette instance."
-msgstr "Особые условия «%1$s» пропущены: типа оборудования «%2$s» нет в этой системе."
+msgid ""
+"Conditions particulières « %1$s » ignorées : le type de matériel « %2$s » "
+"n'existe pas sur cette instance."
+msgstr ""
+"Особые условия «%1$s» пропущены: типа оборудования «%2$s» нет в этой системе."
 
 #, php-format
 msgid "Conditions particulières « %s » ignorées : droit insuffisant."
@@ -12656,8 +12771,14 @@ msgstr "Оборудование"
 msgid "Titre sur la fiche"
 msgstr "Заголовок в акте"
 
-msgid "Un véhicule, un téléphone ou un badge peut demander des engagements propres. Ils s'ajoutent sous les conditions générales de la fiche de remise, une seule fois par type. Sans réglage, les fiches ne changent pas."
-msgstr "Для автомобиля, телефона или пропуска могут требоваться отдельные обязательства. Они добавляются под общими условиями акта выдачи, один раз для каждого типа. Без настройки акты не меняются."
+msgid ""
+"Un véhicule, un téléphone ou un badge peut demander des engagements propres. "
+"Ils s'ajoutent sous les conditions générales de la fiche de remise, une "
+"seule fois par type. Sans réglage, les fiches ne changent pas."
+msgstr ""
+"Для автомобиля, телефона или пропуска могут требоваться отдельные "
+"обязательства. Они добавляются под общими условиями акта выдачи, один раз "
+"для каждого типа. Без настройки акты не меняются."
 
 #, php-format
 msgid "Conditions particulières de %s"
@@ -12670,16 +12791,24 @@ msgstr "Условия подписаны %s."
 msgid "J'ai lu les conditions : je signe"
 msgstr "Я прочитал(а) условия: подписываю"
 
-msgid "J'ai pris connaissance des conditions particulières ci-dessus et je m'engage à les respecter."
-msgstr "Я ознакомился(-ась) с приведёнными выше особыми условиями и обязуюсь их соблюдать."
+msgid ""
+"J'ai pris connaissance des conditions particulières ci-dessus et je m'engage "
+"à les respecter."
+msgstr ""
+"Я ознакомился(-ась) с приведёнными выше особыми условиями и обязуюсь их "
+"соблюдать."
 
 #, php-format
 msgid "Conditions : %1$s, révision %2$s"
 msgstr "Условия: %1$s, редакция %2$s"
 
 #, php-format
-msgid "Ces conditions particulières ont changé : %d détenteur(s) actuel(s) ont signé une ancienne version."
-msgstr "Эти особые условия изменились: прежнюю версию подписали %d текущих владельцев."
+msgid ""
+"Ces conditions particulières ont changé : %d détenteur(s) actuel(s) ont "
+"signé une ancienne version."
+msgstr ""
+"Эти особые условия изменились: прежнюю версию подписали %d текущих "
+"владельцев."
 
 msgid "Aucune fiche signée ne porte encore ces conditions"
 msgstr "Ни один подписанный акт пока не содержит этих условий"
@@ -12690,8 +12819,12 @@ msgstr "Импортировать шаблоны по умолчанию и о�
 msgid "Inclure les gabarits par défaut et les conditions particulières"
 msgstr "Включить шаблоны по умолчанию и особые условия"
 
-msgid "Les fiches déjà envoyées ou signées gardent leur texte, et aucune signature n'est demandée."
-msgstr "Уже отправленные или подписанные акты сохраняют свой текст, подпись не запрашивается."
+msgid ""
+"Les fiches déjà envoyées ou signées gardent leur texte, et aucune signature "
+"n'est demandée."
+msgstr ""
+"Уже отправленные или подписанные акты сохраняют свой текст, подпись не "
+"запрашивается."
 
 msgid "nouvelles conditions dans cette entité"
 msgstr "новые условия в этой организации"
@@ -12701,36 +12834,70 @@ msgid "Conditions particulières - %s"
 msgstr "Особые условия - %s"
 
 #, php-format
-msgid "Je soussigné(e) %s déclare avoir pris connaissance des conditions particulières ci-dessous et m'engage à les respecter."
-msgstr "Я, нижеподписавшийся(-аяся) %s, заявляю, что ознакомился(-ась) с приведёнными ниже особыми условиями и обязуюсь их соблюдать."
+msgid ""
+"Je soussigné(e) %s déclare avoir pris connaissance des conditions "
+"particulières ci-dessous et m'engage à les respecter."
+msgstr ""
+"Я, нижеподписавшийся(-аяся) %s, заявляю, что ознакомился(-ась) с "
+"приведёнными ниже особыми условиями и обязуюсь их соблюдать."
 
 #, php-format
 msgid "Conditions particulières : %s"
 msgstr "Особые условия: %s"
 
-msgid "Elles s'ajoutent aux conditions générales pour le matériel qui vous est remis et figurent aussi dans le document ci-dessus."
-msgstr "Они дополняют общие условия для выдаваемого вам оборудования и также приведены в документе выше."
+msgid ""
+"Elles s'ajoutent aux conditions générales pour le matériel qui vous est "
+"remis et figurent aussi dans le document ci-dessus."
+msgstr ""
+"Они дополняют общие условия для выдаваемого вам оборудования и также "
+"приведены в документе выше."
 
-msgid "J'ai lu et j'accepte les conditions générales, les conditions particulières et la charte informatique présentées dans le document ci-dessus."
-msgstr "Я прочитал(а) и принимаю общие условия, особые условия и правила использования ИТ, приведённые в документе выше."
+msgid ""
+"J'ai lu et j'accepte les conditions générales, les conditions particulières "
+"et la charte informatique présentées dans le document ci-dessus."
+msgstr ""
+"Я прочитал(а) и принимаю общие условия, особые условия и правила "
+"использования ИТ, приведённые в документе выше."
 
-msgid "Il n'est ni prêté ni sorti des locaux sans accord écrit du service responsable."
-msgstr "Оборудование не передаётся другим лицам и не выносится из помещений без письменного согласия ответственной службы."
+msgid ""
+"Il n'est ni prêté ni sorti des locaux sans accord écrit du service "
+"responsable."
+msgstr ""
+"Оборудование не передаётся другим лицам и не выносится из помещений без "
+"письменного согласия ответственной службы."
 
-msgid "L'ordinateur est transporté dans un sac adapté et n'est jamais laissé visible dans un véhicule."
-msgstr "Компьютер переносят в подходящей сумке и никогда не оставляют на виду в автомобиле."
+msgid ""
+"L'ordinateur est transporté dans un sac adapté et n'est jamais laissé "
+"visible dans un véhicule."
+msgstr ""
+"Компьютер переносят в подходящей сумке и никогда не оставляют на виду в "
+"автомобиле."
 
 msgid "L'usage personnel reste occasionnel et ne dépasse pas le forfait prévu."
-msgstr "Личное использование остаётся эпизодическим и не превышает предусмотренный тариф."
+msgstr ""
+"Личное использование остаётся эпизодическим и не превышает предусмотренный "
+"тариф."
 
-msgid "La carte carburant sert uniquement à ce véhicule. Son code n'est ni communiqué ni conservé avec elle."
-msgstr "Топливная карта используется только для этого автомобиля. Её код никому не сообщают и не хранят вместе с ней."
+msgid ""
+"La carte carburant sert uniquement à ce véhicule. Son code n'est ni "
+"communiqué ni conservé avec elle."
+msgstr ""
+"Топливная карта используется только для этого автомобиля. Её код никому не "
+"сообщают и не хранят вместе с ней."
 
-msgid "La personne vérifie que son logement est assuré et signale tout dommage au service informatique."
-msgstr "Сотрудник проверяет, что его жильё застраховано, и сообщает ИТ-службе о любом повреждении."
+msgid ""
+"La personne vérifie que son logement est assuré et signale tout dommage au "
+"service informatique."
+msgstr ""
+"Сотрудник проверяет, что его жильё застраховано, и сообщает ИТ-службе о "
+"любом повреждении."
 
-msgid "La perte ou le vol est signalé sans délai au service informatique, pour bloquer la ligne et l'appareil."
-msgstr "О потере или краже немедленно сообщают ИТ-службе, чтобы заблокировать номер и устройство."
+msgid ""
+"La perte ou le vol est signalé sans délai au service informatique, pour "
+"bloquer la ligne et l'appareil."
+msgstr ""
+"О потере или краже немедленно сообщают ИТ-службе, чтобы заблокировать номер "
+"и устройство."
 
 msgid "La perte ou le vol est signalé sans délai, pour désactiver le badge."
 msgstr "О потере или краже сообщают немедленно, чтобы отключить пропуск."
@@ -12741,45 +12908,89 @@ msgstr "Пропуск личный: его не передают и не коп
 msgid "Le badge est rendu au plus tard le dernier jour de présence."
 msgstr "Пропуск возвращают не позднее последнего рабочего дня."
 
-msgid "Le matériel est rangé dans un lieu fermé à clé quand il n'est pas utilisé."
+msgid ""
+"Le matériel est rangé dans un lieu fermé à clé quand il n'est pas utilisé."
 msgstr "Когда оборудование не используется, его хранят в запираемом месте."
 
-msgid "Le téléphone est verrouillé par un code et ses mises à jour sont installées."
+msgid ""
+"Le téléphone est verrouillé par un code et ses mises à jour sont installées."
 msgstr "Телефон защищён кодом, обновления устанавливаются."
 
-msgid "Le véhicule est conduit uniquement par la personne désignée sur cette fiche, titulaire d'un permis valide. Toute suspension du permis est signalée sans délai."
-msgstr "Автомобилем управляет только лицо, указанное в этом акте и имеющее действующие права. О приостановлении прав сообщают немедленно."
+msgid ""
+"Le véhicule est conduit uniquement par la personne désignée sur cette fiche, "
+"titulaire d'un permis valide. Toute suspension du permis est signalée sans "
+"délai."
+msgstr ""
+"Автомобилем управляет только лицо, указанное в этом акте и имеющее "
+"действующие права. О приостановлении прав сообщают немедленно."
 
-msgid "Tout accident, vol ou dommage est déclaré au service responsable le jour même, avec les documents utiles."
-msgstr "О любой аварии, краже или повреждении сообщают ответственной службе в тот же день и передают нужные документы."
+msgid ""
+"Tout accident, vol ou dommage est déclaré au service responsable le jour "
+"même, avec les documents utiles."
+msgstr ""
+"О любой аварии, краже или повреждении сообщают ответственной службе в тот же "
+"день и передают нужные документы."
 
-msgid "Une caution éventuelle, son montant et ses conditions de restitution sont à préciser ici : [à compléter]."
-msgstr "Возможный залог, его размер и условия возврата укажите здесь: [заполнить]."
+msgid ""
+"Une caution éventuelle, son montant et ses conditions de restitution sont à "
+"préciser ici : [à compléter]."
+msgstr ""
+"Возможный залог, его размер и условия возврата укажите здесь: [заполнить]."
 
-msgid "À domicile, il est utilisé par la seule personne désignée et verrouillé en son absence."
-msgstr "Дома компьютером пользуется только указанное лицо; в его отсутствие компьютер заблокирован."
+msgid ""
+"À domicile, il est utilisé par la seule personne désignée et verrouillé en "
+"son absence."
+msgstr ""
+"Дома компьютером пользуется только указанное лицо; в его отсутствие "
+"компьютер заблокирован."
 
 #, php-format
-msgid "%d détenteur(s) actuel(s) ont signé une version précédente. Rien ne leur est envoyé : vous pouvez leur proposer de signer celle-ci depuis la page des campagnes."
-msgstr "Прежнюю версию подписали %d текущих владельцев. Им ничего не отправляется: предложить подписать новую версию можно на странице кампаний."
+msgid ""
+"%d détenteur(s) actuel(s) ont signé une version précédente. Rien ne leur est "
+"envoyé : vous pouvez leur proposer de signer celle-ci depuis la page des "
+"campagnes."
+msgstr ""
+"Прежнюю версию подписали %d текущих владельцев. Им ничего не отправляется: "
+"предложить подписать новую версию можно на странице кампаний."
 
 msgid "Ajoutées aux nouvelles fiches"
 msgstr "Добавляются в новые акты"
 
-msgid "Choisissez le matériel, écrivez le texte et indiquez une nouvelle révision à chaque changement. Les fiches déjà envoyées ou signées gardent leur texte ; aucune nouvelle signature n'est demandée sans vous."
-msgstr "Выберите оборудование, введите текст и указывайте новую редакцию при каждом изменении. Уже отправленные или подписанные акты сохраняют свой текст; без вас новая подпись не запрашивается."
+msgid ""
+"Choisissez le matériel, écrivez le texte et indiquez une nouvelle révision à "
+"chaque changement. Les fiches déjà envoyées ou signées gardent leur texte ; "
+"aucune nouvelle signature n'est demandée sans vous."
+msgstr ""
+"Выберите оборудование, введите текст и указывайте новую редакцию при каждом "
+"изменении. Уже отправленные или подписанные акты сохраняют свой текст; без "
+"вас новая подпись не запрашивается."
 
-msgid "Des conditions propres à un type de matériel (véhicule, téléphone, badge...), ajoutées sous les conditions générales des fiches de remise."
-msgstr "Условия для определённого типа оборудования (автомобиль, телефон, пропуск...), добавляемые под общими условиями актов выдачи."
+msgid ""
+"Des conditions propres à un type de matériel (véhicule, téléphone, "
+"badge...), ajoutées sous les conditions générales des fiches de remise."
+msgstr ""
+"Условия для определённого типа оборудования (автомобиль, телефон, "
+"пропуск...), добавляемые под общими условиями актов выдачи."
 
-msgid "Exemples à adapter, à faire valider par votre service juridique : ce ne sont pas des conseils juridiques."
-msgstr "Примеры нужно адаптировать и согласовать с юридической службой: это не юридическая консультация."
+msgid ""
+"Exemples à adapter, à faire valider par votre service juridique : ce ne sont "
+"pas des conseils juridiques."
+msgstr ""
+"Примеры нужно адаптировать и согласовать с юридической службой: это не "
+"юридическая консультация."
 
-msgid "Le texte a changé alors que des fiches portent déjà cette révision : indiquez une nouvelle révision."
-msgstr "Текст изменился, хотя акты уже содержат эту редакцию: укажите новую редакцию."
+msgid ""
+"Le texte a changé alors que des fiches portent déjà cette révision : "
+"indiquez une nouvelle révision."
+msgstr ""
+"Текст изменился, хотя акты уже содержат эту редакцию: укажите новую редакцию."
 
-msgid "Les conditions d'un type précis remplacent celles de « tous les types », et celles d'une sous-entité remplacent celles de son entité parente."
-msgstr "Условия конкретного типа заменяют условия для «всех типов», а условия дочерней организации заменяют условия родительской."
+msgid ""
+"Les conditions d'un type précis remplacent celles de « tous les types », et "
+"celles d'une sous-entité remplacent celles de son entité parente."
+msgstr ""
+"Условия конкретного типа заменяют условия для «всех типов», а условия "
+"дочерней организации заменяют условия родительской."
 
 msgid "Nouvelles conditions particulières"
 msgstr "Новые особые условия"
@@ -12792,3 +13003,393 @@ msgstr "Удалить эти условия окончательно?"
 
 msgid "Texte des conditions"
 msgstr "Текст условий"
+
+msgid "Chartes"
+msgstr "Регламенты"
+
+msgid ""
+"Cette personne ne peut pas être responsable : son compte doit être actif et "
+"habilité dans l'entité de la charte."
+msgstr ""
+"Этот человек не может быть ответственным: его учётная запись должна быть "
+"активна и иметь права в организации регламента."
+
+msgid ""
+"Prévient le responsable d'une charte à l'approche de sa prochaine révision, "
+"puis quand la date est dépassée"
+msgstr ""
+"Уведомляет ответственного за регламент о приближении следующего пересмотра, "
+"а затем о пропуске даты"
+
+msgid ""
+"Les chartes informatiques que les personnes signent (responsabilité du "
+"matériel, usage de l'IA, confidentialité...), avec leur responsable et leur "
+"prochaine révision."
+msgstr ""
+"ИТ-регламенты, которые подписывают люди (ответственность за оборудование, "
+"использование ИИ, конфиденциальность...), с ответственным и датой следующего "
+"пересмотра."
+
+msgid ""
+"Ajoutez une charte, choisissez son responsable et la date de sa prochaine "
+"révision : il est prévenu à l'approche de cette date, puis quand elle est "
+"dépassée. Le texte n'est jamais modifié automatiquement."
+msgstr ""
+"Добавьте регламент, выберите ответственного и дату следующего пересмотра: он "
+"получит уведомление, когда дата приблизится и когда она пройдёт. Текст "
+"никогда не меняется автоматически."
+
+msgid "Charte à réviser bientôt"
+msgstr "Скоро пересмотр регламента"
+
+msgid "Révision de la charte en retard"
+msgstr "Пересмотр регламента просрочен"
+
+msgid "Responsable de la charte"
+msgstr "Ответственный за регламент"
+
+msgid "Prochaine révision"
+msgstr "Следующий пересмотр"
+
+msgid "Lien vers la charte"
+msgstr "Ссылка на регламент"
+
+msgid "Chartes informatiques et conditions particulières"
+msgstr "ИТ-регламенты и особые условия"
+
+msgid "Révision en retard"
+msgstr "Пересмотр просрочен"
+
+msgid "À réviser bientôt"
+msgstr "Скоро пересмотр"
+
+msgid ""
+"Cette personne n'a pas d'adresse e-mail dans GLPI : elle ne reçoit pas les "
+"rappels."
+msgstr ""
+"У этого человека нет адреса электронной почты в GLPI: он не получает "
+"напоминания."
+
+msgid ""
+"Cette personne n'a plus de compte actif dans l'entité : choisissez un autre "
+"responsable, sinon personne ne reçoit les rappels."
+msgstr ""
+"У этого человека больше нет активной учётной записи в организации: выберите "
+"другого ответственного, иначе напоминания никто не получит."
+
+msgid "Date de la prochaine révision"
+msgstr "Дата следующего пересмотра"
+
+#, php-format
+msgid ""
+"Facultatif. Le responsable reçoit un e-mail %d jours avant cette date, puis "
+"un autre si elle est dépassée. Une fois la charte relue, indiquez une "
+"nouvelle date."
+msgstr ""
+"Необязательно. Ответственный получает письмо за %d дней до этой даты, а "
+"затем ещё одно, если она прошла. После пересмотра регламента укажите новую "
+"дату."
+
+msgid "Faire signer périodiquement"
+msgstr "Периодическое подписание"
+
+msgid ""
+"Le réglage général se trouve dans la configuration du plugin. Avec une "
+"période choisie ici, la première campagne de signature part au prochain "
+"passage de la tâche planifiée, si aucune n'a eu lieu pendant cette période."
+msgstr ""
+"Общая настройка находится в конфигурации плагина. Если период выбран здесь, "
+"первая кампания подписания начнётся при следующем запуске запланированной "
+"задачи, если за этот период кампаний не было."
+
+msgid "Nouvelle signature automatique quand la charte change"
+msgstr "Автоматическое повторное подписание при изменении регламента"
+
+msgid "Oui, à la période choisie ici"
+msgstr "Да, с выбранным здесь периодом"
+
+msgid "Responsable et prochaine révision"
+msgstr "Ответственный и следующий пересмотр"
+
+msgid "Retour aux chartes"
+msgstr "Назад к регламентам"
+
+#, php-format
+msgid "Réglage général (%d)"
+msgstr "Общая настройка (%d)"
+
+msgid "Réglage général (non)"
+msgstr "Общая настройка (нет)"
+
+msgid "Réglage général (oui)"
+msgstr "Общая настройка (да)"
+
+#, php-format
+msgid "Réglage général (tous les %d mois)"
+msgstr "Общая настройка (каждые %d мес.)"
+
+msgid "Vide : réglage général."
+msgstr "Пусто: общая настройка."
+
+msgid "Historique des versions"
+msgstr "История версий"
+
+msgid "Réglages généraux"
+msgstr "Общие настройки"
+
+msgid "À remplacer"
+msgstr "Нужна замена"
+
+msgid ""
+"Les chartes, leur responsable et leur prochaine révision se gèrent dans Parc "
+"> AssetSign > Chartes, avec le droit « Chartes informatiques et conditions "
+"particulières » du profil."
+msgstr ""
+"Регламенты, ответственные и следующий пересмотр управляются в разделе Активы "
+"> AssetSign > Регламенты, с правом профиля «ИТ-регламенты и особые условия»."
+
+msgid ""
+"Réglage général de l'entité : chaque charte le suit, sauf si elle a son "
+"propre réglage."
+msgstr ""
+"Общая настройка организации: каждый регламент следует ей, если у него нет "
+"собственной настройки."
+
+msgid "Ajouter une personne"
+msgstr "Добавить сотрудника"
+
+msgid "Ajouter à la campagne"
+msgstr "Добавить в кампанию"
+
+msgid "Ajoutée"
+msgstr "Добавлен"
+
+msgid "Aperçu de la synchronisation"
+msgstr "Предпросмотр синхронизации"
+
+msgid "Appliquer les changements"
+msgstr "Применить изменения"
+
+msgid ""
+"Ces personnes ne sont plus relancées, ne peuvent plus signer et ne comptent "
+"pas dans le taux de réponse."
+msgstr ""
+"Эти сотрудники больше не получают напоминаний, не могут подписать и не "
+"учитываются в доле ответов."
+
+msgid ""
+"Cette campagne a été lancée avec une version précédente d'AssetSign : si "
+"elle ne visait que les signataires d'une ancienne version de la charte, "
+"vérifiez les ajouts proposés."
+msgstr ""
+"Эта кампания запущена в предыдущей версии AssetSign: если она касалась "
+"только подписавших старую версию регламента, проверьте предлагаемые "
+"добавления."
+
+msgid "Cette demande ne vous concerne plus : aucune signature n'est attendue."
+msgstr "Этот запрос вас больше не касается: подпись не требуется."
+
+msgid ""
+"Cette personne a déjà répondu ou est déjà ignorée : sa réponse est conservée."
+msgstr "Этот сотрудник уже ответил или уже исключён: его ответ сохраняется."
+
+msgid ""
+"Cette personne a été ignorée : utilisez « Réintégrer » dans la liste des "
+"personnes ignorées."
+msgstr ""
+"Этот сотрудник исключён: нажмите «Вернуть» в списке исключённых сотрудников."
+
+msgid "Cette personne fait déjà partie de la campagne."
+msgstr "Этот сотрудник уже участвует в кампании."
+
+msgid "Cette personne n'est pas ignorée."
+msgstr "Этот сотрудник не исключён."
+
+msgid ""
+"Cette personne ne détient aucun matériel géré : elle n'a rien à attester."
+msgstr "У этого сотрудника нет учитываемого оборудования: подтверждать нечего."
+
+msgid "Cette personne ne fait pas partie de la campagne."
+msgstr "Этот сотрудник не участвует в кампании."
+
+msgid ""
+"Choisissez une personne dont le compte est actif et habilité dans l'entité "
+"de la campagne."
+msgstr ""
+"Выберите сотрудника с активной учётной записью и правами в организации "
+"кампании."
+
+msgid ""
+"Compare la liste au périmètre choisi au lancement : arrivées, départs, "
+"changements de groupe ou de profil. Vous voyez les changements avant de les "
+"appliquer."
+msgstr ""
+"Сравнивает список с охватом, выбранным при запуске: приём, увольнение, смена "
+"группы или профиля. Изменения видны до их применения."
+
+msgid "Confirmer"
+msgstr "Подтвердить"
+
+msgid "Conservées : ajoutées à la main"
+msgstr "Сохраняются: добавлены вручную"
+
+msgid ""
+"Elle reçoit la même demande que les autres. Son compte doit être actif et "
+"habilité dans l'entité de la campagne."
+msgstr ""
+"Он получает тот же запрос, что и остальные. Его учётная запись должна быть "
+"активна и иметь права в организации кампании."
+
+msgid "Fermer"
+msgstr "Закрыть"
+
+msgid "Historique de la liste"
+msgstr "История списка"
+
+msgid "Ignorer"
+msgstr "Исключить"
+
+#, php-format
+msgid "Ignorer %s"
+msgstr "Исключить: %s"
+
+msgid "Ignorée"
+msgstr "Исключён"
+
+msgid "Ignorées (hors taux)"
+msgstr "Исключены (вне доли)"
+
+msgid "Indiquez un justificatif."
+msgstr "Укажите обоснование."
+
+msgid "Justificatif"
+msgstr "Обоснование"
+
+msgid "Justificatif (obligatoire)"
+msgstr "Обоснование (обязательно)"
+
+msgid ""
+"La liste a changé depuis l'aperçu : vérifiez le nouvel aperçu avant "
+"d'appliquer."
+msgstr ""
+"Список изменился после предпросмотра: проверьте новый предпросмотр перед "
+"применением."
+
+msgid "La liste des personnes ne se modifie que sur une campagne ouverte."
+msgstr "Список сотрудников можно менять только в открытой кампании."
+
+msgid "La liste est à jour : rien à changer."
+msgstr "Список актуален: менять нечего."
+
+#, php-format
+msgid "Le justificatif est limité à %d caractères."
+msgstr "Длина обоснования ограничена: %d символов."
+
+msgid ""
+"Le périmètre d'origine n'existe plus (groupe, profil ou texte supprimé) : "
+"ajoutez ou ignorez les personnes une par une."
+msgstr ""
+"Исходный охват больше не существует (группа, профиль или текст удалены): "
+"добавляйте или исключайте сотрудников по одному."
+
+#, php-format
+msgid ""
+"Liste synchronisée : %1$d ajout(s), %2$d réintégration(s), %3$d retrait(s)."
+msgstr "Список синхронизирован: добавлено %1$d, возвращено %2$d, убрано %3$d."
+
+msgid "Modification"
+msgstr "Изменение"
+
+msgid "Modification de la liste"
+msgstr "Изменение списка"
+
+msgid "Modifications de la liste"
+msgstr "Изменения списка"
+
+msgid "Modifier la liste des personnes"
+msgstr "Изменить список сотрудников"
+
+msgid "Modifié le"
+msgstr "Дата изменения"
+
+msgid "Modifié par"
+msgstr "Кем изменено"
+
+msgid "Non demandée"
+msgstr "Не требуется"
+
+msgid "Par"
+msgstr "Кем"
+
+#, php-format
+msgid "Personne ajoutée : %1$s. Justificatif : %2$s"
+msgstr "Сотрудник добавлен: %1$s. Обоснование: %2$s"
+
+msgid "Personne ajoutée : elle reçoit la même demande que les autres."
+msgstr "Сотрудник добавлен: он получает тот же запрос, что и остальные."
+
+#, php-format
+msgid "Personne ignorée : %1$s. Justificatif : %2$s"
+msgstr "Сотрудник исключён: %1$s. Обоснование: %2$s"
+
+msgid "Personne ignorée : elle n'est plus relancée et ne peut plus signer."
+msgstr ""
+"Сотрудник исключён: он больше не получает напоминаний и не может подписать."
+
+#, php-format
+msgid "Personne réintégrée : %1$s. Justificatif : %2$s"
+msgstr "Сотрудник возвращён: %1$s. Обоснование: %2$s"
+
+#, php-format
+msgid "Personne réintégrée : %s"
+msgstr "Сотрудник возвращён: %s"
+
+msgid "Personne réintégrée : elle peut de nouveau répondre."
+msgstr "Сотрудник возвращён: он снова может ответить."
+
+msgid "Personnes ignorées"
+msgstr "Исключённые сотрудники"
+
+msgid ""
+"Rien n'est encore modifié. Les personnes qui ont déjà répondu gardent leur "
+"réponse."
+msgstr ""
+"Пока ничего не изменено. Ответы уже ответивших сотрудников сохраняются."
+
+msgid "Réintégrer"
+msgstr "Вернуть"
+
+#, php-format
+msgid "Réintégrer %s"
+msgstr "Вернуть: %s"
+
+msgid "Réintégrée"
+msgstr "Возвращён"
+
+msgid "Synchronisation"
+msgstr "Синхронизация"
+
+msgid "Synchroniser la liste"
+msgstr "Синхронизировать список"
+
+msgid "Toujours ignorées : décision prise à la main"
+msgstr "По-прежнему исключены: решение принято вручную"
+
+msgid "Voir les changements"
+msgstr "Посмотреть изменения"
+
+msgid "À ajouter (elles recevront la demande)"
+msgstr "Добавить (получат запрос)"
+
+msgid "À retirer (elles passent dans les personnes ignorées)"
+msgstr "Убрать (перейдут в исключённые)"
+
+msgid "À réintégrer (de retour dans le périmètre)"
+msgstr "Вернуть (снова в охвате)"
+
+msgid ""
+"Les e-mails se règlent dans Configuration > Notifications de GLPI : "
+"évènements, modèles et notifications y commencent par « AssetSign - »."
+msgstr ""
+"Электронные письма настраиваются в GLPI в разделе Настройки > Уведомления: "
+"события, шаблоны и уведомления там начинаются с «AssetSign - »."

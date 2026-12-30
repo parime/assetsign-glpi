@@ -12,9 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
-{# Contenu par défaut de la notification « Attribution : document sur le point d'expirer » (semé à l'installation, cf.
+{# Contenu par défaut de la notification « AssetSign - Document sur le point d'expirer » (semé à l'installation, cf.
    Notification\DefaultNotificationContent). Texte figé, balises ##…## de GLPI. #}
-{%- block name %}{% verbatim %}Attribution : document sur le point d'expirer{% endverbatim %}{% endblock -%}
+{%- block name %}{% verbatim %}Document sur le point d'expirer{% endverbatim %}{% endblock -%}
 {%- block fr_FR_subject %}{% verbatim %}Document de ##assetsign.type## bientôt expiré sans signature{% endverbatim %}{% endblock -%}
 {%- block fr_FR_html %}{% verbatim %}<p>Le document de ##assetsign.type## pour <strong>##assetsign.item.name##</strong> (##assetsign.user.name##) n'est toujours pas signé et expirera le ##assetsign.deadline##.</p><p>Pensez à relancer le bénéficiaire autrement (appel, passage sur place) avant l'expiration du lien.</p>{% endverbatim %}{% endblock -%}
 {%- block en_GB_subject %}{% verbatim %}##assetsign.type## document soon to expire without signature{% endverbatim %}{% endblock -%}

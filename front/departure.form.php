@@ -142,7 +142,7 @@ if (isset($_POST['remind']) || isset($_POST['cancel'])) {
    Html::redirect($selfUrl . '?id=' . $id);
 }
 
-$title = Departure::getTypeName(1);
+$title = Departure::shortTypeName(1);
 $isHelpdesk = Session::getCurrentInterface() === 'helpdesk';
 if ($isHelpdesk) {
    Html::helpHeader($title);

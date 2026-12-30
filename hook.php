@@ -50,6 +50,7 @@ use GlpiPlugin\Assetsign\MaintenanceChecklistItem;
 use GlpiPlugin\Assetsign\Movement;
 use GlpiPlugin\Assetsign\NotificationTargetAssetsign;
 use GlpiPlugin\Assetsign\NotificationTargetAttestation;
+use GlpiPlugin\Assetsign\NotificationTargetCharter;
 use GlpiPlugin\Assetsign\NotificationTargetDeparture;
 use GlpiPlugin\Assetsign\NotificationTargetStockThreshold;
 use GlpiPlugin\Assetsign\PassportEvent;
@@ -569,6 +570,7 @@ function plugin_assetsign_install(): bool {
     NotificationTargetDeparture::install();
     NotificationTargetAttestation::install();
     NotificationTargetStockThreshold::install();
+    NotificationTargetCharter::install();
 
     plugin_assetsign_register_crontasks();
 
@@ -671,6 +673,16 @@ function plugin_assetsign_register_crontasks(): void {
         DAY_TIMESTAMP,
         [
             'comment' => 'Relance les attestations de detention en attente jusqu\'a la date limite de leur campagne',
+            'mode'    => CronTask::MODE_EXTERNAL,
+        ]
+    );
+    // Issue #590 : rappels de revision des chartes a leur responsable.
+    CronTask::register(
+        Charter::class,
+        'assetsignCharterReviews',
+        DAY_TIMESTAMP,
+        [
+            'comment' => 'Previent le responsable d\'une charte a l\'approche de sa prochaine revision, puis quand la date est depassee',
             'mode'    => CronTask::MODE_EXTERNAL,
         ]
     );
@@ -816,6 +828,7 @@ function plugin_assetsign_uninstall(): bool {
     NotificationTargetDeparture::uninstall();
     NotificationTargetAttestation::uninstall();
     NotificationTargetStockThreshold::uninstall();
+    NotificationTargetCharter::uninstall();
 
     // Retire toutes les taches planifiees enregistrees par ce plugin
     CronTask::Unregister('assetsign');

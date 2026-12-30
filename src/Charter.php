@@ -17,6 +17,7 @@
 
 namespace GlpiPlugin\Assetsign;
 
+use CronTask;
 use Document;
 use Glpi\Application\View\TemplateRenderer;
 use Glpi\RichText\RichText;
@@ -40,10 +41,15 @@ use Session;
  * Issue #558 : une charte qui vise un type de matériel (target_itemtype) porte des conditions
  * particulières. Elles s'ajoutent aux fiches de remise (SpecificTerms) et n'apparaissent jamais parmi
  * les chartes informatiques : ni liste, ni renouvellement, ni nouvelle signature automatiques.
+ *
+ * Issue #590 : chaque charte a un responsable et une date de prochaine révision (CharterReview), et
+ * peut avoir ses propres réglages de signature (CharterSchedule).
  */
 class Charter extends Compat\Base\CharterBase
 {
-   public const RIGHTNAME = Profile::RIGHT_CONFIG;
+   use Notification\NotifiedItemtype;
+   // Issue #590 : droit propre aux chartes, conditions particulières comprises.
+   public const RIGHTNAME = Profile::RIGHT_CHARTER;
 
    public const SOURCE_TEXT             = 0;
    public const SOURCE_KNOWBASE         = 1;
@@ -58,7 +64,7 @@ class Charter extends Compat\Base\CharterBase
 
    public const REVISION_MAX_LENGTH = 50;
 
-   public static function getTypeName($nb = 0): string {
+   public static function shortTypeName(int $nb = 0): string {
        // Pas de _n() : « Charte informatique » est déjà une chaîne simple du plugin, et une forme
        // plurielle sur la même chaîne changerait sa traduction partout.
        return $nb > 1 ? __('Chartes informatiques', 'assetsign') : __('Charte informatique', 'assetsign');
@@ -68,18 +74,20 @@ class Charter extends Compat\Base\CharterBase
        return 'ti ti-file-certificate';
    }
 
-   // Le droit de configuration du plugin n'a que lecture et modification : créer ou supprimer une
-   // charte relève de la modification de la configuration.
-   public static function canCreate(): bool {
-       return (bool) Session::haveRight(static::$rightname, UPDATE);
-   }
-
-   public static function canPurge(): bool {
-       return (bool) Session::haveRight(static::$rightname, UPDATE);
-   }
-
-   public static function canDelete(): bool {
-       return (bool) Session::haveRight(static::$rightname, UPDATE);
+   /**
+    * Issue #590 : page « Chartes » de l'entrée AssetSign (MenuSection).
+    *
+    * @return array{title: string, page: string, icon: string}|false
+    */
+   public static function getMenuContent() {
+      if (!self::canView()) {
+          return false;
+      }
+       return [
+           'title' => __('Chartes', 'assetsign'),
+           'page'  => self::getSearchURL(false),
+           'icon'  => self::getIcon(),
+       ];
    }
 
    /** @return array<int, string> */
@@ -121,7 +129,7 @@ class Charter extends Compat\Base\CharterBase
       }
        $input['revision'] = (string) ($input['revision'] ?? '') !== '' ? $input['revision'] : '1';
        $input['revision_date'] ??= date('Y-m-d');
-       return $this->checkSourceTarget($input) ? $input : false;
+       return $this->checkSourceTarget($input) && self::checkManager($input, 0) ? $input : false;
    }
 
    /**
@@ -150,7 +158,35 @@ class Charter extends Compat\Base\CharterBase
           return null;
        }
        // Le texte complet doit figurer sur la fiche : toujours saisi ici, jamais un lien.
-       return $criteria + ['content_source' => self::SOURCE_TEXT] + $input;
+       return $criteria + ['content_source' => self::SOURCE_TEXT] + self::withoutFollowUp($input);
+   }
+
+   /**
+    * Issue #590 : le suivi (responsable, prochaine révision, réglages de signature) est celui des
+    * chartes informatiques, jamais des conditions particulières.
+    *
+    * @param array<string, mixed> $input
+    * @return array<string, mixed>
+    */
+   private static function withoutFollowUp(array $input): array {
+       return array_diff_key($input, array_flip([...CharterReview::FIELDS, ...CharterSchedule::FIELDS]));
+   }
+
+   /**
+    * Issue #590 : le responsable choisi a un compte actif et habilité dans l'entité de la charte. Celui
+    * déjà enregistré est gardé, même s'il ne l'est plus : l'écran le signale.
+    *
+    * @param array<string, mixed> $input
+    */
+   private static function checkManager(array $input, int $current): bool {
+       $usersId = (int) ($input['users_id_manager'] ?? 0);
+      if ($usersId <= 0 || $usersId === $current
+           || Campaign::isEligibleManager($usersId, (int) ($input['entities_id'] ?? 0), !empty($input['is_recursive']))
+       ) {
+          return true;
+      }
+       Session::addMessageAfterRedirect(__('Cette personne ne peut pas être responsable : son compte doit être actif et habilité dans l\'entité de la charte.', 'assetsign'), false, ERROR);
+       return false;
    }
 
    public function prepareInputForUpdate($input) {
@@ -159,6 +195,7 @@ class Charter extends Compat\Base\CharterBase
        unset($input['target'], $input['target_itemtype'], $input['target_types_id']);
       if ($this->isSpecificTerms()) {
           unset($input['content_source']);
+          $input = self::withoutFollowUp($input);
       }
       if (array_key_exists('name', $input) && trim((string) $input['name']) === '') {
          Session::addMessageAfterRedirect($this->isSpecificTerms() ? __('Donnez un nom à ces conditions.', 'assetsign') : __('Donnez un nom à la charte.', 'assetsign'), false, ERROR);
@@ -167,7 +204,15 @@ class Charter extends Compat\Base\CharterBase
       if (array_key_exists('revision', $input) && $input['revision'] === '') {
          unset($input['revision']);
       }
-       return $this->checkSourceTarget($input + $this->fields) ? $input : false;
+      if (!$this->checkSourceTarget($input + $this->fields)
+           || !self::checkManager($input + $this->fields, (int) ($this->fields['users_id_manager'] ?? 0))
+       ) {
+          return false;
+      }
+      if (CharterReview::mustRearm($input, $this->fields)) {
+          $input['review_alert'] = 0;
+      }
+       return $input;
    }
 
    /**
@@ -177,6 +222,7 @@ class Charter extends Compat\Base\CharterBase
     * @return array<string, mixed>
     */
    public static function normalizeInput(array $input): array {
+       $input = CharterSchedule::normalizeInput(CharterReview::normalizeInput($input));
       if (array_key_exists('name', $input)) {
           $input['name'] = mb_substr(trim((string) $input['name']), 0, 255);
       }
@@ -527,13 +573,12 @@ class Charter extends Compat\Base\CharterBase
    }
 
    /**
-    * Chartes de l'onglet « Chartes informatiques » de la configuration : celles de l'entité
-    * réglée et de ses sous-entités, et celles des entités parentes qui la concernent, avec leur
-    * nombre de signataires de la révision en vigueur.
+    * Chartes de la page « Chartes » : celles de l'entité et de ses sous-entités, et celles des
+    * entités parentes qui la concernent, avec leur nombre de signataires de la révision en vigueur.
     *
     * Issue #558 : avec $specificTerms, les conditions particulières, avec leur type de matériel.
     *
-    * @return list<array{id: int, name: string, target: string, source: string, revision: string, revision_date: string, is_active: bool, is_recursive: bool, entity: string, configured: bool, signers: int}>
+    * @return list<array{id: int, name: string, target: string, source: string, revision: string, revision_date: string, is_active: bool, is_recursive: bool, entity: string, configured: bool, signers: int, review: array{manager: string, manager_state: string, date: string, state: string}}>
     */
    public static function listForConfig(int $entitiesId, bool $specificTerms = false): array {
        global $DB;
@@ -567,13 +612,15 @@ class Charter extends Compat\Base\CharterBase
               'entity'        => (string) \Dropdown::getDropdownName('glpi_entities', (int) $row['entities_id']),
               'configured'    => $charter->isConfigured((int) $row['entities_id']),
               'signers'       => Campaign::countCurrentSigners($charter),
+              'review'        => CharterReview::display($row),
           ];
       }
        return $rows;
    }
 
    /**
-    * Formulaire d'une charte (page du plugin, ouverte depuis l'onglet de la configuration).
+    * Formulaire d'une charte (ouvert depuis la page « Chartes ») ou de conditions particulières
+    * (ouvert depuis la configuration).
     *
     * @param array<string, mixed> $options
     */
@@ -612,6 +659,21 @@ class Charter extends Compat\Base\CharterBase
            'sources'           => self::getSources(),
            'source'            => $this->getSource(),
            'can_edit'          => $isNew ? self::canCreate() : $this->can($ID, UPDATE),
+           'can_purge'         => !$isNew && $this->can($ID, PURGE),
+           // Issue #590 : responsable, prochaine révision et réglages propres à la charte.
+           'review'            => CharterReview::display($this->fields),
+           'review_soon_days'  => CharterReview::SOON_DAYS,
+           'schedule'          => CharterSchedule::formData($this),
+           'manager_dropdown_safe_html' => $isTerms ? '' : (string) \User::dropdown([
+               'name'        => 'users_id_manager',
+               'value'       => (int) ($this->fields['users_id_manager'] ?? 0),
+               'right'       => 'all',
+               'entity'      => $entitiesId,
+               'entity_sons' => !empty($this->fields['is_recursive']),
+               'width'       => '100%',
+               'rand'        => 590,
+               'display'     => false,
+           ]),
            'entity_name'       => \Dropdown::getDropdownName('glpi_entities', $entitiesId),
            'knowbase_dropdown' => KnowbaseItem::dropdown([
                'name'    => 'knowbaseitems_id',
@@ -630,10 +692,33 @@ class Charter extends Compat\Base\CharterBase
            'outdated_signers'  => $configured ? count(Campaign::outdatedSignerIds($entitiesId, $this)) : 0,
            // L'historique se consulte depuis la page des campagnes (exploitation), pas depuis les réglages.
            'campaigns_label'   => Campaign::getTypeName(2),
-           'config_url'        => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/config.php?entities_id=' . $entitiesId . ($isTerms ? '#tab-handover' : '#tab-charters'),
+           'back_url'          => self::getListUrl($isTerms, $entitiesId),
            'action'            => $formUrl,
        ]);
        return true;
+   }
+
+   /** Page d'où s'ouvre la fiche : la page « Chartes », ou la configuration pour des conditions particulières. */
+   public static function getListUrl(bool $specificTerms, int $entitiesId): string {
+       global $CFG_GLPI;
+
+       return $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/'
+           . ($specificTerms ? 'config.php?entities_id=' . $entitiesId . '#tab-handover' : 'charter.php');
+   }
+
+   /**
+    * @return array{description: string}|array{}
+    */
+   public static function cronInfo(string $name): array {
+       return $name === 'assetsignCharterReviews'
+           ? ['description' => __('Prévient le responsable d\'une charte à l\'approche de sa prochaine révision, puis quand la date est dépassée', 'assetsign')]
+           : [];
+   }
+
+   public static function cronAssetsignCharterReviews(CronTask $task): int {
+       $count = CharterReview::sendReminders();
+       $task->addVolume($count);
+       return $count > 0 ? 1 : 0;
    }
 
    public static function install(Migration $migration): void {
@@ -646,6 +731,17 @@ class Charter extends Compat\Base\CharterBase
              $migration->addField($table, 'target_itemtype', "varchar(255) NOT NULL DEFAULT ''", ['after' => 'is_active']);
              $migration->addField($table, 'target_types_id', 'fkey', ['after' => 'target_itemtype']);
              $migration->addKey($table, 'target_itemtype');
+             $migration->migrationOneTable($table);
+         }
+          // Issue #590 : -1 = réglage général, les chartes existantes ne changent pas.
+         if (!$DB->fieldExists($table, 'users_id_manager')) {
+             $migration->addField($table, 'users_id_manager', 'fkey', ['after' => 'revision_date']);
+             $migration->addField($table, 'next_review_date', 'date', ['after' => 'users_id_manager']);
+             $migration->addField($table, 'review_alert', 'tinyint NOT NULL DEFAULT 0', ['after' => 'next_review_date']);
+             $migration->addField($table, 'renewal_months', 'smallint NOT NULL DEFAULT -1', ['after' => 'review_alert']);
+             $migration->addField($table, 'deadline_days', 'smallint NOT NULL DEFAULT -1', ['after' => 'renewal_months']);
+             $migration->addField($table, 'resign_on_change', 'tinyint NOT NULL DEFAULT -1', ['after' => 'deadline_days']);
+             $migration->addKey($table, 'users_id_manager');
              $migration->migrationOneTable($table);
          }
           return;
@@ -665,14 +761,21 @@ class Charter extends Compat\Base\CharterBase
              `documents_id` int unsigned NOT NULL DEFAULT 0,
              `revision` varchar(50) NOT NULL DEFAULT '1',
              `revision_date` date DEFAULT NULL,
+             `users_id_manager` int unsigned NOT NULL DEFAULT 0,
+             `next_review_date` date DEFAULT NULL,
+             `review_alert` tinyint NOT NULL DEFAULT 0,
+             `renewal_months` smallint NOT NULL DEFAULT -1,
+             `deadline_days` smallint NOT NULL DEFAULT -1,
+             `resign_on_change` tinyint NOT NULL DEFAULT -1,
              `date_creation` timestamp NULL DEFAULT NULL,
              `date_mod` timestamp NULL DEFAULT NULL,
              PRIMARY KEY (`id`),
              KEY `entities_id` (`entities_id`),
              KEY `is_active` (`is_active`),
-             KEY `target_itemtype` (`target_itemtype`),
              KEY `knowbaseitems_id` (`knowbaseitems_id`),
-             KEY `documents_id` (`documents_id`)
+             KEY `documents_id` (`documents_id`),
+             KEY `target_itemtype` (`target_itemtype`),
+             KEY `users_id_manager` (`users_id_manager`)
          ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;");
 
        self::migrateHistoricalCharters($migration);

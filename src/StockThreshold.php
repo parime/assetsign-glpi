@@ -40,13 +40,14 @@ use User;
  */
 class StockThreshold extends Compat\Base\StockThresholdBase
 {
+   use Notification\NotifiedItemtype;
    public const RIGHTNAME = Profile::RIGHT_CONFIG;
 
    /** Nombre de seuils par entité et valeur maximale d'un seuil. */
    public const MAX_ROWS = 200;
    public const MAX_THRESHOLD = 99999;
 
-   public static function getTypeName($nb = 0): string {
+   public static function shortTypeName(int $nb = 0): string {
       return _n('Seuil de stock bas', 'Seuils de stock bas', $nb, 'assetsign');
    }
 

@@ -22,6 +22,7 @@ use GlpiPlugin\Assetsign\Assetsign;
 use GlpiPlugin\Assetsign\AssetsignItem;
 use GlpiPlugin\Assetsign\Campaign;
 use GlpiPlugin\Assetsign\CampaignLogic;
+use GlpiPlugin\Assetsign\CampaignPeople;
 use GlpiPlugin\Assetsign\Charter;
 use GlpiPlugin\Assetsign\Config;
 use GlpiPlugin\Assetsign\ConfigTransfer;
@@ -444,6 +445,12 @@ final class SpecificTermsTest extends AssetsignTestCase
       ]);
       $this->assertTrue($campaign->isTerms());
       $this->assertSame([$holder], array_map('intval', array_column($campaign->getAttestations(), 'users_id')));
+      // Issue #587 : la synchronisation suit les détenteurs actuels.
+      $people = new CampaignPeople($campaign);
+      $this->assertSame([[], []], [$people->plan()['add'], $people->plan()['ignore']]);
+      $kept->update(['id' => $kept->getID(), 'users_id' => 0]);
+      $this->assertSame([$holder], $people->plan()['ignore']);
+      $kept->update(['id' => $kept->getID(), 'users_id' => $holder]);
       $attestation = new \GlpiPlugin\Assetsign\Attestation();
       $attestation->getFromDB((int) $campaign->getAttestations()[0]['id']);
       $attestation->confirm(self::signaturePng(), ['ip' => '192.0.2.10']);

@@ -123,6 +123,7 @@ final class Backup
         'plugin_assetsign_custody',
         'plugin_assetsign_intervention',
         'plugin_assetsign_campaign',
+        'plugin_assetsign_charter',
     ];
 
     /**

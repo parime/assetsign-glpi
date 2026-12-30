@@ -94,7 +94,7 @@ $isTerms = $attestation->getCampaign()?->isTerms() ?? false;
 $title = match (true) {
     $isTerms   => __('Conditions particulières', 'assetsign'),
     $isCharter => __('Charte informatique', 'assetsign'),
-    default    => Attestation::getTypeName(1),
+    default    => Attestation::shortTypeName(1),
 };
 $isHelpdesk = Session::getCurrentInterface() === 'helpdesk';
 if ($isHelpdesk) {
@@ -122,7 +122,11 @@ TemplateRenderer::getInstance()->display('@assetsign/attestation_form.html.twig'
     'campaign_name' => $campaign !== null ? (string) $campaign->fields['name'] : '',
     'deadline'      => $campaign !== null ? $campaign->fields['date_deadline'] : null,
     'items'         => $attestation->getItems(),
-    'status_label'  => Attestation::getStatusLabels()[(int) $attestation->fields['status']] ?? '',
+    // Issue #587 : la personne ignorée ne voit ni le motif ni l'auteur, seulement qu'on n'attend rien d'elle.
+    'is_ignored'    => (int) $attestation->fields['status'] === CampaignLogic::ATTESTATION_IGNORED,
+    'status_label'  => $isHolder && (int) $attestation->fields['status'] === CampaignLogic::ATTESTATION_IGNORED
+        ? __('Non demandée', 'assetsign')
+        : (Attestation::getStatusLabels()[(int) $attestation->fields['status']] ?? ''),
     'gap_labels'    => Attestation::getGapLabels(),
     'gaps'          => CampaignLogic::sanitizeGaps(json_decode((string) ($attestation->fields['gaps'] ?? ''), true)),
     'can_answer'    => $isHolder && $attestation->isAnswerable() && $charterDisplay['can_view'],

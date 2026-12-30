@@ -29,6 +29,11 @@ use GlpiPlugin\Assetsign\Config;
  * canal est partage) : seulement un lien vers « Mes signatures », qui exige la connexion du
  * beneficiaire. L'URL du webhook, qui vaut mot de passe, est chiffree en base (GLPIKey).
  * Un echec d'envoi est journalise et n'interrompt jamais l'envoi de la fiche ni la relance.
+ *
+ * Issue #591 : les webhooks natifs de GLPI (Configuration > Webhooks) ne peuvent pas remplacer cet
+ * avis, en GLPI 11 (11.0.13) comme en GLPI 12 (12.0.0). Les types d'elements (Webhook::getAPIItemtypeData())
+ * et les evenements (Webhook::getDefaultEventsList() : ajout, modification, suppression) sont des listes
+ * ecrites dans le coeur, sans point d'extension, et Webhook::raise() ignore tout autre type.
  */
 final class ChatWebhook
 {

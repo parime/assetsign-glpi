@@ -24,6 +24,7 @@ use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Assetsign\Attestation;
 use GlpiPlugin\Assetsign\Campaign;
 use GlpiPlugin\Assetsign\CampaignLogic;
+use GlpiPlugin\Assetsign\CampaignPeople;
 use GlpiPlugin\Assetsign\Profile;
 use GlpiPlugin\Assetsign\Security\CsvCell;
 
@@ -40,8 +41,10 @@ if (isset($_POST['launch_resign'])) {
    if (!Session::haveAccessToEntity($launchEntityId)) {
       throw new \Glpi\Exception\Http\AccessDeniedHttpException();
    }
-   $deadlineDays = max(1, (int) (\GlpiPlugin\Assetsign\Config::getForEntity($launchEntityId)->fields['charter_deadline_days'] ?? 30));
    try {
+      // Issue #590 : délai propre à la charte, sinon celui de la configuration.
+      $resignCharter = Campaign::resolveCharter($launchEntityId, (int) ($_POST['charters_id'] ?? 0));
+      $deadlineDays = \GlpiPlugin\Assetsign\CharterSchedule::deadlineDays($resignCharter, $launchEntityId);
       $campaign = Campaign::launch([
          'name'          => '',
          'type'          => CampaignLogic::TYPE_CHARTER,
@@ -146,6 +149,20 @@ if ($id > 0 && isset($_POST['set_manager'])) {
    Html::redirect($selfUrl . '?id=' . $id);
 }
 
+// Issue #587 : ajouter, ignorer, réintégrer une personne, synchroniser la liste. Droit vérifié par
+// handle() : modification sur cette campagne, entité comprise, ou responsable de la campagne.
+$people = new CampaignPeople($campaign);
+if ($id > 0 && isset($_POST['people_action'])) {
+   try {
+      Session::addMessageAfterRedirect(htmlescape($people->handle($_POST)));
+   } catch (\Glpi\Exception\Http\AccessDeniedHttpException $e) {
+      throw $e;
+   } catch (\RuntimeException $e) {
+      Session::addMessageAfterRedirect(htmlescape($e->getMessage()), false, ERROR);
+   }
+   Html::redirect($selfUrl . '?id=' . $id);
+}
+
 // Issue #573 : suppression, réservée au droit dédié (can() vérifie aussi l'entité) ; une campagne qui
 // a des réponses exige la case de confirmation (Campaign::pre_deleteItem()).
 if ($id > 0 && isset($_POST['purge'])) {
@@ -171,6 +188,8 @@ if ($id > 0 && ($_GET['export'] ?? '') === 'csv') {
    fputcsv($out, CsvCell::neutralizeRow([
       __('Personne', 'assetsign'), __('Statut'), __('Matériels', 'assetsign'), __('Date de réponse', 'assetsign'),
       __('Écart', 'assetsign'), __('Commentaire', 'assetsign'), __('Ticket', 'assetsign'), __('Relances', 'assetsign'),
+      // Issue #587 : personnes ajoutées, ignorées ou réintégrées après le lancement.
+      __('Modification de la liste', 'assetsign'), __('Justificatif', 'assetsign'), __('Modifié par', 'assetsign'), __('Modifié le', 'assetsign'),
    ]), ';');
    // Toutes les cellules passent par CsvCell (injection de formule) : commentaire libre de la
    // personne attestee, noms de materiels, mais aussi libelles et en-tetes.
@@ -184,6 +203,10 @@ if ($id > 0 && ($_GET['export'] ?? '') === 'csv') {
          (string) $line['comment'],
          $line['tickets_id'] > 0 ? $line['tickets_id'] : '',
          $line['reminders'],
+         $line['scope_action'],
+         $line['scope_reason'],
+         $line['scope_author'],
+         $line['scope_date'] ?? '',
       ]), ';');
    }
    fclose($out);
@@ -250,6 +273,8 @@ TemplateRenderer::getInstance()->display('@assetsign/campaign_form.html.twig', [
    'configuration'    => $id > 0 ? $campaign->getConfigurationSummary() : [],
    'manager_name'     => $id > 0 && (int) $campaign->fields['users_id_manager'] > 0 ? getUserName((int) $campaign->fields['users_id_manager']) : '',
    'manager_dropdown' => $managerDropdown,
+   'people'           => $id > 0 ? $people->viewData(isset($_GET['sync'])) : null,
+   'history'          => $id > 0 ? $people->history() : [],
    'can_purge'        => $id > 0 && (bool) $campaign->can($id, PURGE),
    'deletion_impact'  => $id > 0 ? $campaign->getDeletionImpact() : null,
    'entity_id'        => Session::getActiveEntity(),

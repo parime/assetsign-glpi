@@ -21,11 +21,7 @@ use Entity;
 use GlpiPlugin\Assetsign\Notification\NotificationTexts;
 use GlpiPlugin\Assetsign\Notification\PluginNotifications;
 use Group_User;
-use Notification;
-use Notification_NotificationTemplate;
 use NotificationTarget;
-use NotificationTemplate;
-use NotificationTemplateTranslation;
 use User;
 use UserEmail;
 
@@ -46,7 +42,7 @@ class NotificationTargetStockThreshold extends NotificationTarget
    private const LANGUAGES = ['en_GB', 'es_ES', 'de_DE', 'it_IT', 'ru_RU'];
 
    public function getEvents() {
-      return [self::EVENT_LOW => __('Stock bas de matériel', 'assetsign')];
+      return PluginNotifications::labels([self::EVENT_LOW => __('Stock bas de matériel', 'assetsign')]);
    }
 
    public function addAdditionalTargets($event = '') {
@@ -90,7 +86,7 @@ class NotificationTargetStockThreshold extends NotificationTarget
       global $CFG_GLPI;
 
       $rows = (array) ($options['stock_rows'] ?? []);
-      $this->data['##stock.action##'] = $this->getAllEvents()[$event] ?? '';
+      $this->data['##stock.action##'] = PluginNotifications::shortLabel($this->getAllEvents()[$event] ?? '');
       $this->data['##stock.entity##'] = (string) \Dropdown::getDropdownName(Entity::getTable(), (int) $this->obj->fields['entities_id']);
       $this->data['##stock.count##']  = (string) count($rows);
       $this->data['##stock.url##']    = $CFG_GLPI['url_base'] . StockOverview::PAGE;
@@ -143,21 +139,6 @@ class NotificationTargetStockThreshold extends NotificationTarget
    }
 
    public static function uninstall(): void {
-      global $DB;
-
-      $ids = static fn (string $table): array => array_map('intval', array_column(iterator_to_array($DB->request([
-         'SELECT' => ['id'], 'FROM' => $table, 'WHERE' => ['itemtype' => StockThreshold::class],
-      ]), false), 'id'));
-      $notifIds = $ids(Notification::getTable());
-      $templateIds = $ids(NotificationTemplate::getTable());
-      if ($notifIds !== []) {
-         $DB->delete(NotificationTarget::getTable(), ['notifications_id' => $notifIds]);
-         $DB->delete(Notification_NotificationTemplate::getTable(), ['notifications_id' => $notifIds]);
-         $DB->delete(Notification::getTable(), ['id' => $notifIds]);
-      }
-      if ($templateIds !== []) {
-         $DB->delete(NotificationTemplateTranslation::getTable(), ['notificationtemplates_id' => $templateIds]);
-         $DB->delete(NotificationTemplate::getTable(), ['id' => $templateIds]);
-      }
+      PluginNotifications::uninstall(StockThreshold::class);
    }
 }

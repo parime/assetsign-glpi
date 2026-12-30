@@ -272,6 +272,7 @@
              webhook n'est jamais reaffichee (elle vaut mot de passe) : seule sa presence est connue. #}
           <h4 class="mt-4"><i class="ti ti-message-chatbot me-1"></i>{{ __('Avis dans un outil de messagerie', 'assetsign') }}</h4>
           <div class="form-text mb-2">{{ __('Un message est publié dans un canal Teams, Slack ou Mattermost (webhook entrant) quand une fiche est envoyée et à chaque relance. Il ne contient jamais le lien de signature personnel : seulement un lien vers « Mes signatures », qui demande la connexion du bénéficiaire.', 'assetsign') }}</div>
+          <div class="form-text mb-2">{{ __('Les e-mails se règlent dans Configuration > Notifications de GLPI : évènements, modèles et notifications y commencent par « AssetSign - ».', 'assetsign') }}</div>
           <div class="mb-3">
             <label class="form-label" for="chat_webhook_format">{{ __('Outil', 'assetsign') }}</label>
             <select name="chat_webhook_format" id="chat_webhook_format" class="form-select">
@@ -523,40 +524,12 @@
         <div class="tab-pane fade" id="tab-charters" role="tabpanel">
           <div class="d-flex align-items-center gap-2 mb-2">
             <h3 class="mb-0"><i class="ti ti-file-certificate me-2"></i>{{ __('Chartes informatiques', 'assetsign') }}</h3>
-            {% if can_edit_charters %}
-              <a href="{{ charter_form_url }}?entities_id={{ entity_id }}" class="btn btn-primary btn-sm ms-auto"><i class="ti ti-plus me-1"></i>{{ __('Ajouter une charte', 'assetsign') }}</a>
-            {% endif %}
           </div>
+          {# Issue #590 : les chartes ont leur page (Parc > AssetSign > Chartes) ; ici, les réglages généraux. #}
           <p class="text-muted">{{ __('Chaque charte (responsabilité du matériel, usage de l\'IA, confidentialité...) a sa révision et ses signatures. Une nouvelle révision demande une nouvelle signature ; les personnes retrouvent leurs chartes dans « Mon matériel et mes documents ».', 'assetsign') }}</p>
-          {% if charters is empty %}
-            <div class="empty py-3"><p class="empty-title">{{ __('Aucune charte pour cette entité', 'assetsign') }}</p></div>
-          {% else %}
-            <div class="table-responsive mb-3">
-              <table class="table table-vcenter card-table border">
-                <thead>
-                  <tr>
-                    <th>{{ __('Charte informatique', 'assetsign') }}</th>
-                    <th>{{ __('Révision', 'assetsign') }}</th>
-                    <th>{{ __('Contenu', 'assetsign') }}</th>
-                    <th>{{ __('Signataires de la révision', 'assetsign') }}</th>
-                    <th>{{ __('Statut') }}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {% for c in charters %}
-                    <tr>
-                      <td><a href="{{ charter_form_url }}?id={{ c.id }}">{{ c.name }}</a><div class="text-muted small">{{ c.entity }}{% if c.is_recursive %} ({{ __('et sous-entités', 'assetsign') }}){% endif %}</div></td>
-                      <td>{{ c.revision }}{% if c.revision_date %}<div class="text-muted small">{{ c.revision_date|formatted_date }}</div>{% endif %}</td>
-                      <td>{{ c.source }}{% if not c.configured %} <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-alert-triangle me-1"></i>{{ __('Sans contenu', 'assetsign') }}</span>{% endif %}</td>
-                      <td>{{ c.signers }}</td>
-                      <td>{% if c.is_active %}<span class="badge bg-success-subtle text-success-emphasis">{{ __('Active', 'assetsign') }}</span>{% else %}<span class="badge bg-secondary-subtle text-secondary-emphasis">{{ __('Inactive', 'assetsign') }}</span>{% endif %}</td>
-                    </tr>
-                  {% endfor %}
-                </tbody>
-              </table>
-            </div>
-          {% endif %}
+          <p class="text-muted">{{ __('Les chartes, leur responsable et leur prochaine révision se gèrent dans Parc > AssetSign > Chartes, avec le droit « Chartes informatiques et conditions particulières » du profil.', 'assetsign') }}</p>
           <h4 class="mt-3">{{ __('Signature et renouvellement', 'assetsign') }}</h4>
+          <p class="text-muted">{{ __('Réglage général de l\'entité : chaque charte le suit, sauf si elle a son propre réglage.', 'assetsign') }}</p>
           <div class="mb-3">
             <label class="form-label" for="assetsign-config-form-charter-url">{{ __('Lien vers la charte informatique complète', 'assetsign') }}</label>
             <input id="assetsign-config-form-charter-url" type="url" name="charter_url" class="form-control" placeholder="https://intranet.exemple.fr/charte-informatique.pdf" value="{{ config.charter_url|default('') }}">
@@ -1081,7 +1054,7 @@
             <label class="form-check-label" for="enable_movement_signature">{{ __('Faire signer le mouvement (pavé de signature)', 'assetsign') }}</label>
             <div class="form-text">{{ __('Si activé, un pavé de signature (identique à celui de la fiche de maintenance) apparaît sur le formulaire de création : le mouvement ne peut pas être créé sans signature. La personne présente est déjà connectée, aucun e-mail ni page séparée n\'est utilisé.', 'assetsign') }}</div>
           </div>
-          <p class="form-text"><i class="ti ti-info-circle me-1"></i>{{ __('Au quotidien, cette liste se trouve dans %s.', 'assetsign')|format(__('Assets') ~ ' > AssetSign > ' ~ call('GlpiPlugin\\Assetsign\\Assetsign::getTypeName', [2]) ~ ' > ' ~ call('GlpiPlugin\\Assetsign\\Movement::getTypeName', [2])) }}</p>
+          <p class="form-text"><i class="ti ti-info-circle me-1"></i>{{ __('Au quotidien, cette liste se trouve dans %s.', 'assetsign')|format(__('Assets') ~ ' > AssetSign > ' ~ call('GlpiPlugin\\Assetsign\\Assetsign::shortTypeName', [2]) ~ ' > ' ~ call('GlpiPlugin\\Assetsign\\Movement::getTypeName', [2])) }}</p>
         </div>
 
         {# ---------------------------------------------------------------- Délégation de signature #}

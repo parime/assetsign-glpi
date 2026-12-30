@@ -43,11 +43,11 @@ class NotificationTargetDeparture extends NotificationTarget
    private const LANGUAGES = ['en_GB', 'es_ES', 'de_DE', 'it_IT', 'ru_RU'];
 
    public function getEvents() {
-      return [
+      return PluginNotifications::labels([
          'departure_created'  => __('Départ : restitution du matériel à signer', 'assetsign'),
          'departure_reminder' => __('Départ : relance de signature', 'assetsign'),
          'departure_signed'   => __('Départ : restitution signée', 'assetsign'),
-      ];
+      ]);
    }
 
    public function addAdditionalTargets($event = '') {
@@ -86,7 +86,7 @@ class NotificationTargetDeparture extends NotificationTarget
       $events = $this->getAllEvents();
       $lines = $departure->getItemLines();
 
-      $this->data['##departure.action##']   = $events[$event] ?? '';
+      $this->data['##departure.action##']   = PluginNotifications::shortLabel($events[$event] ?? '');
       $this->data['##departure.user##']     = getUserName((int) $departure->fields['users_id']);
       $this->data['##departure.tech##']     = getUserName((int) $departure->fields['users_id_tech']);
       $this->data['##departure.date##']     = Html::convDate($departure->fields['date_departure'] ?? null);

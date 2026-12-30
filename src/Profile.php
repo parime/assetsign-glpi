@@ -49,7 +49,11 @@ class Profile extends \CommonGLPI
     // refuse par defaut hors profils administrateurs : le lancement et le suivi restent au droit des fiches.
    public const RIGHT_CAMPAIGN = 'plugin_assetsign_campaign';
 
-   private const ALL_RIGHTS = [self::RIGHT_ASSETSIGN, self::RIGHT_CONFIG, self::RIGHT_TEMPLATE, self::RIGHT_MAINTENANCE, self::RIGHT_CUSTODY, self::RIGHT_INTERVENTION, self::RIGHT_CAMPAIGN];
+    // Issue #590 : chartes informatiques et conditions particulieres. Droit dedie : leur responsable
+    // n'a pas besoin de la configuration du plugin.
+   public const RIGHT_CHARTER = 'plugin_assetsign_charter';
+
+   private const ALL_RIGHTS = [self::RIGHT_ASSETSIGN, self::RIGHT_CONFIG, self::RIGHT_TEMPLATE, self::RIGHT_MAINTENANCE, self::RIGHT_CUSTODY, self::RIGHT_INTERVENTION, self::RIGHT_CAMPAIGN, self::RIGHT_CHARTER];
 
     /**
      * Droits operationnels (utilisation quotidienne : consulter/creer/modifier
@@ -85,8 +89,11 @@ class Profile extends \CommonGLPI
        // profil cree apres la premiere installation.
        $existing = [];
       foreach ($DB->request(['FROM' => \ProfileRight::getTable(), 'WHERE' => ['name' => self::ALL_RIGHTS]]) as $row) {
-          $existing[$row['profiles_id'] . '|' . $row['name']] = true;
+          $existing[$row['profiles_id'] . '|' . $row['name']] = (int) $row['rights'];
       }
+       // Issue #590 : a la mise a niveau, les profils qui reglaient deja les chartes (configuration du
+       // plugin en modification) recoivent tout le droit des chartes ; les autres, rien.
+       $charterProfiles = [];
 
        $operationalProfileNames = [];
       foreach ($DB->request(['FROM' => \Profile::getTable(), 'WHERE' => ['name' => self::DEFAULT_OPERATIONAL_PROFILES]]) as $profile) {
@@ -108,8 +115,16 @@ class Profile extends \CommonGLPI
                   'name'        => $right,
                   'rights'      => $isOperational ? (READ | CREATE | UPDATE) : 0,
                ]);
+               if ($right === self::RIGHT_CHARTER && (($existing[$profile['id'] . '|' . self::RIGHT_CONFIG] ?? 0) & UPDATE) !== 0) {
+                  $charterProfiles[] = (int) $profile['id'];
+               }
             }
          }
+      }
+
+       // Par le coeur : les sessions ouvertes de ces profils relisent leurs droits.
+      foreach ($charterProfiles as $profileId) {
+          \ProfileRight::updateProfileRights($profileId, [self::RIGHT_CHARTER => ALLSTANDARDRIGHT]);
       }
 
        // Octroie tous les droits standards aux profils administrateurs,
@@ -198,7 +213,7 @@ class Profile extends \CommonGLPI
      */
    public static function getRightsMatrix(): array {
        return [
-           ['itemtype' => Assetsign::class, 'label' => Assetsign::getTypeName(\Session::getPluralNumber()), 'field' => self::RIGHT_ASSETSIGN],
+           ['itemtype' => Assetsign::class, 'label' => Assetsign::shortTypeName(\Session::getPluralNumber()), 'field' => self::RIGHT_ASSETSIGN],
            ['itemtype' => Maintenance::class, 'label' => Maintenance::getTypeName(\Session::getPluralNumber()), 'field' => self::RIGHT_MAINTENANCE],
            // Issue #536 : lire (onglet du ticket), créer (rédiger et envoyer), modifier (faire signer sur place).
            ['rights' => [READ => __('Read'), CREATE => __('Create'), UPDATE => __('Update')], 'label' => InterventionReport::getTypeName(\Session::getPluralNumber()), 'field' => self::RIGHT_INTERVENTION],
@@ -206,6 +221,8 @@ class Profile extends \CommonGLPI
            ['itemtype' => CustodyCase::class, 'label' => CustodyCase::getTypeName(\Session::getPluralNumber()), 'field' => self::RIGHT_CUSTODY],
            // Issue #573 : seule la suppression définitive est contrôlée par ce droit.
            ['rights' => [PURGE => _x('button', 'Delete permanently')], 'label' => __('Suppression des campagnes d\'attestation', 'assetsign'), 'field' => self::RIGHT_CAMPAIGN],
+           // Issue #590 : lecture, ajout, modification et suppression des chartes.
+           ['itemtype' => Charter::class, 'label' => __('Chartes informatiques et conditions particulières', 'assetsign'), 'field' => self::RIGHT_CHARTER],
            // Seule la modification du parametrage est controlee (Config::RIGHTNAME, UPDATE).
            ['rights' => [READ => __('Read'), UPDATE => __('Update')], 'label' => __('Setup'), 'field' => self::RIGHT_CONFIG],
        ];

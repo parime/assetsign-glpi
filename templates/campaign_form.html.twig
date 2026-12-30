@@ -150,6 +150,9 @@
       </div>
     </div>
 
+    {{ include('@assetsign/_campaign_people.html.twig', {people: people|default(null), campaign_id: campaign.id, id_field: 'id', action: action, csrf_token: csrf_token}, with_context = false) }}
+
+    {% set can_change_people = people.can_manage|default(false) %}
     <div class="card">
       <div class="table-responsive">
         <table class="table table-vcenter card-table">
@@ -161,13 +164,14 @@
               <th>{{ __('Date de réponse', 'assetsign') }}</th>
               <th>{{ __('Écart', 'assetsign') }}</th>
               <th>{{ __('Relances', 'assetsign') }}</th>
+              {% if can_change_people %}<th class="w-1"></th>{% endif %}
             </tr>
           </thead>
           <tbody>
-            {% for line in lines %}
+            {% for line in lines|filter(l => not l.is_ignored) %}
               {% set status_class = {0: 'bg-secondary-subtle text-secondary-emphasis', 1: 'bg-success-subtle text-success-emphasis', 2: 'bg-warning-subtle text-warning-emphasis'}[line.status]|default('bg-secondary-subtle text-secondary-emphasis') %}
               <tr>
-                <td><a href="{{ attestation_url ~ line.id }}">{{ line.user }}</a></td>
+                <td><a href="{{ attestation_url ~ line.id }}">{{ line.user }}</a>{{ include('@assetsign/_campaign_person_note.html.twig', {line: line}, with_context = false) }}</td>
                 <td>{{ line.items }}</td>
                 <td><span class="badge {{ status_class }}">{{ status_labels[line.status] }}</span></td>
                 <td>{{ line.date_answered ? line.date_answered|formatted_datetime : '-' }}</td>
@@ -177,14 +181,32 @@
                   {% if line.tickets_id > 0 %}<a href="{{ ticket_url ~ line.tickets_id }}" class="small"><i class="ti ti-ticket me-1"></i>{{ __('Ticket n°%d', 'assetsign')|format(line.tickets_id) }}</a>{% endif %}
                 </td>
                 <td>{{ line.reminders }}</td>
+                {% if can_change_people %}<td>{% if line.status == 0 %}{{ include('@assetsign/_campaign_ignore.html.twig', {line: line, people: people, campaign_id: campaign.id, id_field: 'id', action: action, csrf_token: csrf_token}, with_context = false) }}{% endif %}</td>{% endif %}
               </tr>
             {% else %}
-              <tr><td colspan="6" class="text-muted">{{ __('Aucune personne du périmètre ne détient de matériel géré.', 'assetsign') }}</td></tr>
+              <tr><td colspan="7" class="text-muted">{{ __('Aucune personne du périmètre ne détient de matériel géré.', 'assetsign') }}</td></tr>
             {% endfor %}
           </tbody>
         </table>
       </div>
     </div>
+
+    {{ include('@assetsign/_campaign_ignored.html.twig', {lines: lines, people: people|default(null), campaign_id: campaign.id, id_field: 'id', action: action, csrf_token: csrf_token}, with_context = false) }}
+
+    {# Issue #587 : historique GLPI des changements de la liste. #}
+    {% if history|default([])|length > 0 %}
+      <details class="card mt-3" id="assetsign-campaign-history">
+        <summary class="card-header"><i class="ti ti-history me-2"></i>{{ __('Historique de la liste', 'assetsign') }}</summary>
+        <div class="table-responsive">
+          <table class="table table-vcenter card-table">
+            <thead><tr><th>{{ __('Date', 'assetsign') }}</th><th>{{ __('Par', 'assetsign') }}</th><th>{{ __('Modification', 'assetsign') }}</th></tr></thead>
+            <tbody>
+              {% for entry in history %}<tr><td class="text-nowrap">{{ entry.date|formatted_datetime }}</td><td>{{ entry.user }}</td><td>{{ entry.message }}</td></tr>{% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </details>
+    {% endif %}
 
     {# Issue #573 : suppression, réservée au droit « Suppression des campagnes d'attestation ». #}
     {% if can_purge %}

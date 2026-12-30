@@ -45,11 +45,12 @@ use User;
  */
 class Attestation extends Compat\Base\AttestationBase
 {
+   use Notification\NotifiedItemtype;
    use PdfRenderingHelpers;
 
    public const RIGHTNAME = Profile::RIGHT_ASSETSIGN;
 
-   public static function getTypeName($nb = 0): string {
+   public static function shortTypeName(int $nb = 0): string {
        return _n('Attestation de détention', 'Attestations de détention', $nb, 'assetsign');
    }
 
@@ -61,6 +62,7 @@ class Attestation extends Compat\Base\AttestationBase
            CampaignLogic::ATTESTATION_PENDING     => __('En attente', 'assetsign'),
            CampaignLogic::ATTESTATION_CONFIRMED   => __('Confirmée', 'assetsign'),
            CampaignLogic::ATTESTATION_DISCREPANCY => __('Écart signalé', 'assetsign'),
+           CampaignLogic::ATTESTATION_IGNORED     => __('Ignorée', 'assetsign'),
        ];
    }
 
@@ -293,6 +295,13 @@ class Attestation extends Compat\Base\AttestationBase
                 `users_id` int unsigned NOT NULL DEFAULT 0,
                 `entities_id` int unsigned NOT NULL DEFAULT 0,
                 `status` tinyint NOT NULL DEFAULT 0,
+                `origin` tinyint NOT NULL DEFAULT 0,
+                `added_reason` varchar(255) NOT NULL DEFAULT '',
+                `users_id_added` int unsigned NOT NULL DEFAULT 0,
+                `is_ignored_by_sync` tinyint NOT NULL DEFAULT 0,
+                `ignored_reason` varchar(255) NOT NULL DEFAULT '',
+                `users_id_ignored` int unsigned NOT NULL DEFAULT 0,
+                `date_ignored` timestamp NULL DEFAULT NULL,
                 `items` longtext,
                 `gaps` text,
                 `comment` text,
@@ -310,6 +319,17 @@ class Attestation extends Compat\Base\AttestationBase
                 KEY `users_id` (`users_id`),
                 KEY `status` (`status`)
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;");
+      }
+       // Issue #587 : personnes ajoutées ou ignorées après le lancement.
+      if (!$DB->fieldExists($table, 'origin')) {
+          $migration->addField($table, 'origin', "tinyint NOT NULL DEFAULT '0'", ['after' => 'status']);
+          $migration->addField($table, 'added_reason', "varchar(255) NOT NULL DEFAULT ''", ['after' => 'origin']);
+          $migration->addField($table, 'users_id_added', 'fkey', ['after' => 'added_reason']);
+          $migration->addField($table, 'is_ignored_by_sync', "tinyint NOT NULL DEFAULT '0'", ['after' => 'users_id_added']);
+          $migration->addField($table, 'ignored_reason', "varchar(255) NOT NULL DEFAULT ''", ['after' => 'is_ignored_by_sync']);
+          $migration->addField($table, 'users_id_ignored', 'fkey', ['after' => 'ignored_reason']);
+          $migration->addField($table, 'date_ignored', 'timestamp', ['after' => 'users_id_ignored']);
+          $migration->migrationOneTable($table);
       }
    }
 }

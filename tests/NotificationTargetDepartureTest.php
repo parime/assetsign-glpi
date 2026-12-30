@@ -118,7 +118,7 @@ final class NotificationTargetDepartureTest extends AssetsignTestCase
        $target = new NotificationTargetDeparture(0, 'departure_created', $departure);
        $target->addDataForTemplate('departure_created');
 
-       $this->assertSame($target->getEvents()['departure_created'], $target->data['##departure.action##']);
+       $this->assertSame(\GlpiPlugin\Assetsign\Notification\PluginNotifications::shortLabel($target->getEvents()['departure_created']), $target->data['##departure.action##']);
        $this->assertStringContainsString('Depart', $target->data['##departure.user##']);
        $this->assertStringContainsString('Kerbrat', $target->data['##departure.tech##']);
        $this->assertSame(\Html::convDate('2030-06-30'), $target->data['##departure.date##']);

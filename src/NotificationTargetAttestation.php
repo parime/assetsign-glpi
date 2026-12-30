@@ -42,7 +42,7 @@ class NotificationTargetAttestation extends NotificationTarget
    private const LANGUAGES = ['en_GB', 'es_ES', 'de_DE', 'it_IT', 'ru_RU'];
 
    public function getEvents() {
-       return [
+       return PluginNotifications::labels([
            'attestation_invitation'  => __('Attestation de détention à signer', 'assetsign'),
            'attestation_reminder'    => __('Attestation de détention : relance', 'assetsign'),
            'attestation_discrepancy' => __('Attestation de détention : écart signalé', 'assetsign'),
@@ -52,7 +52,7 @@ class NotificationTargetAttestation extends NotificationTarget
            // Issue #558
            'terms_invitation'        => __('Conditions particulières à signer', 'assetsign'),
            'terms_reminder'          => __('Conditions particulières : relance', 'assetsign'),
-       ];
+       ]);
    }
 
    public function addAdditionalTargets($event = '') {
@@ -90,7 +90,7 @@ class NotificationTargetAttestation extends NotificationTarget
        $events = $this->getAllEvents();
        $items = $attestation->getItems();
 
-       $this->data['##attestation.action##']   = $events[$event] ?? '';
+       $this->data['##attestation.action##']   = PluginNotifications::shortLabel($events[$event] ?? '');
        $this->data['##attestation.user##']     = getUserName((int) $attestation->fields['users_id']);
        $this->data['##attestation.campaign##'] = $campaign !== null ? (string) $campaign->fields['name'] : '';
        $this->data['##attestation.deadline##'] = $campaign !== null ? (string) Html::convDate($campaign->fields['date_deadline']) : '';

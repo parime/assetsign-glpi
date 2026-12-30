@@ -1,0 +1,55 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #587 : personnes ignorées, comptées à part. Paramètres : lines, people, campaign_id, id_field, action, csrf_token. #}
+{% set ignored = lines|filter(l => l.is_ignored) %}
+{% if ignored|length > 0 %}
+  <div class="card mt-3" id="assetsign-campaign-ignored">
+    <div class="card-header"><h4 class="card-title mb-0"><i class="ti ti-user-off me-2"></i>{{ __('Personnes ignorées', 'assetsign') }} <span class="badge bg-secondary-subtle text-secondary-emphasis ms-2">{{ ignored|length }}</span></h4></div>
+    <div class="card-body pb-0"><p class="text-muted">{{ __('Ces personnes ne sont plus relancées, ne peuvent plus signer et ne comptent pas dans le taux de réponse.', 'assetsign') }}</p></div>
+    <div class="table-responsive">
+      <table class="table table-vcenter card-table">
+        <thead>
+          <tr>
+            <th>{{ __('Personne', 'assetsign') }}</th>
+            <th>{{ __('Justificatif', 'assetsign') }}</th>
+            <th>{{ __('Par', 'assetsign') }}</th>
+            <th>{{ __('Date', 'assetsign') }}</th>
+            {% if people.can_manage|default(false) %}<th class="w-1"></th>{% endif %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for line in ignored %}
+            <tr>
+              <td>{{ line.user }}</td>
+              <td>{{ line.scope_reason }}</td>
+              <td>{{ line.scope_author ?: '-' }}</td>
+              <td>{{ line.scope_date ? line.scope_date|formatted_datetime : '-' }}</td>
+              {% if people.can_manage|default(false) %}
+                <td>
+                  <form method="post" action="{{ action }}">
+                    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+                    <input type="hidden" name="{{ id_field }}" value="{{ campaign_id }}">
+                    <input type="hidden" name="attestations_id" value="{{ line.id }}">
+                    <button type="submit" name="people_action" value="restore" class="btn btn-outline-secondary btn-sm text-nowrap" aria-label="{{ __('Réintégrer %s', 'assetsign')|format(line.user) }}"><i class="ti ti-user-check me-1"></i>{{ __('Réintégrer', 'assetsign') }}</button>
+                  </form>
+                </td>
+              {% endif %}
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endif %}

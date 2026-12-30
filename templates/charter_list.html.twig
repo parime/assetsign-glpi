@@ -1,0 +1,57 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #590 : page « Chartes » de Parc > AssetSign (front/charter.php). #}
+<div class="card">
+  <div class="card-header d-flex align-items-center gap-2 flex-wrap">
+    <h3 class="card-title mb-0"><i class="ti ti-file-certificate me-2"></i>{{ __('Chartes informatiques', 'assetsign') }}</h3>
+    <div class="ms-auto d-flex gap-2 flex-wrap">
+      {% if versions_url %}<a href="{{ versions_url }}" class="btn btn-outline-secondary"><i class="ti ti-history me-1"></i>{{ __('Historique des versions', 'assetsign') }}</a>{% endif %}
+      {% if config_url %}<a href="{{ config_url }}" class="btn btn-outline-secondary"><i class="ti ti-settings me-1"></i>{{ __('Réglages généraux', 'assetsign') }}</a>{% endif %}
+      {% if can_create %}<a href="{{ form_url }}?entities_id={{ entity_id }}" class="btn btn-primary"><i class="ti ti-plus me-1"></i>{{ __('Ajouter une charte', 'assetsign') }}</a>{% endif %}
+    </div>
+  </div>
+  {% if charters is empty %}
+    <div class="empty py-4"><p class="empty-title">{{ __('Aucune charte pour cette entité', 'assetsign') }}</p></div>
+  {% else %}
+    <div class="table-responsive">
+      <table class="table table-vcenter card-table">
+        <thead>
+          <tr>
+            <th>{{ __('Charte informatique', 'assetsign') }}</th>
+            <th>{{ __('Révision', 'assetsign') }}</th>
+            <th>{{ __('Contenu', 'assetsign') }}</th>
+            <th>{{ __('Responsable de la charte', 'assetsign') }}</th>
+            <th>{{ __('Prochaine révision', 'assetsign') }}</th>
+            <th>{{ __('Signataires de la révision', 'assetsign') }}</th>
+            <th>{{ __('Statut') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for c in charters %}
+            <tr>
+              <td><a href="{{ form_url }}?id={{ c.id }}" class="text-decoration-underline">{{ c.name }}</a><div class="text-muted small">{{ c.entity }}{% if c.is_recursive %} ({{ __('et sous-entités', 'assetsign') }}){% endif %}</div></td>
+              <td>{{ c.revision }}{% if c.revision_date %}<div class="text-muted small">{{ c.revision_date|formatted_date }}</div>{% endif %}</td>
+              <td>{{ c.source }}{% if not c.configured %} <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-alert-triangle me-1"></i>{{ __('Sans contenu', 'assetsign') }}</span>{% endif %}</td>
+              <td>{% if c.review.manager %}{{ c.review.manager }}{% if c.review.manager_state == 'no_access' %}<div><span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-user-off me-1"></i>{{ __('À remplacer', 'assetsign') }}</span></div>{% endif %}{% else %}<span class="text-muted">{{ __('Aucun', 'assetsign') }}</span>{% endif %}</td>
+              <td>{% if c.review.date %}{{ c.review.date|formatted_date }}{% if c.is_active %}<div>{{ include('@assetsign/_charter_review_badge.html.twig', {'review': c.review}, with_context = false) }}</div>{% endif %}{% else %}<span class="text-muted">{{ __('Aucune', 'assetsign') }}</span>{% endif %}</td>
+              <td>{{ c.signers }}</td>
+              <td>{% if c.is_active %}<span class="badge bg-success-subtle text-success-emphasis">{{ __('Active', 'assetsign') }}</span>{% else %}<span class="badge bg-secondary-subtle text-secondary-emphasis">{{ __('Inactive', 'assetsign') }}</span>{% endif %}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% endif %}
+</div>

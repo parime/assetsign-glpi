@@ -31,6 +31,7 @@ use GlpiPlugin\Assetsign\Assetsign;
 use GlpiPlugin\Assetsign\Attestation;
 use GlpiPlugin\Assetsign\Campaign;
 use GlpiPlugin\Assetsign\CampaignLogic;
+use GlpiPlugin\Assetsign\CampaignPeople;
 use GlpiPlugin\Assetsign\Charter;
 use GlpiPlugin\Assetsign\HelpdeskMenu;
 use GlpiPlugin\Assetsign\MenuSection;
@@ -138,8 +139,8 @@ if (isset($_GET['charter'])) {
 // Issue #573 : suivi d'une campagne par son responsable, sans droit sur AssetSign. Une campagne dont
 // la personne n'est pas (ou plus) responsable, ou hors de ses entités, est introuvable.
 $managedCampaign = null;
-if (isset($_GET['campaign']) || isset($_POST['close_campaign'])) {
-    $campaignId = (int) ($_POST['close_campaign'] ?? $_GET['campaign']);
+if (isset($_GET['campaign']) || isset($_POST['campaign']) || isset($_POST['close_campaign'])) {
+    $campaignId = (int) ($_POST['close_campaign'] ?? $_POST['campaign'] ?? $_GET['campaign']);
     $managedCampaign = new Campaign();
    if (!$managedCampaign->getFromDB($campaignId) || !$managedCampaign->canBeFollowedBy($usersId)) {
        throw new \Glpi\Exception\Http\NotFoundHttpException();
@@ -148,6 +149,17 @@ if (isset($_GET['campaign']) || isset($_POST['close_campaign'])) {
       try {
           $managedCampaign->closeAsManager($usersId);
           Session::addMessageAfterRedirect(htmlescape(__('Campagne clôturée : les attestations ne peuvent plus être modifiées.', 'assetsign')));
+      } catch (\RuntimeException $e) {
+          Session::addMessageAfterRedirect(htmlescape($e->getMessage()), false, ERROR);
+      }
+       Html::redirect($selfUrl . '?campaign=' . $campaignId);
+   }
+   // Issue #587 : ajouter, ignorer, réintégrer une personne, synchroniser la liste.
+   if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['people_action'])) {
+      try {
+          Session::addMessageAfterRedirect(htmlescape((new CampaignPeople($managedCampaign))->handle($_POST)));
+      } catch (\Glpi\Exception\Http\AccessDeniedHttpException $e) {
+         throw $e;
       } catch (\RuntimeException $e) {
           Session::addMessageAfterRedirect(htmlescape($e->getMessage()), false, ERROR);
       }
@@ -194,6 +206,7 @@ if ($managedCampaign !== null) {
         'stats'            => $managedCampaign->getStats(),
         'lines'            => $managedCampaign->getReportLines(),
         'status_labels'    => Attestation::getStatusLabels(),
+        'people'           => (new CampaignPeople($managedCampaign))->viewData(isset($_GET['sync'])),
         'back_url'         => $selfUrl . '#assetsign-my-campaigns',
         'action'           => $selfUrl,
         'csrf_token'       => Session::getNewCSRFToken(),

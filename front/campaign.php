@@ -68,7 +68,7 @@ foreach ([...($followed !== [] ? $followed : [null]), ...Charter::termsForEntity
    if ($outdated > 0) {
        $outdatedCharters[] = [
            'id'       => $charter?->getID() ?? 0,
-           'name'     => $charter !== null ? (string) $charter->fields['name'] : Charter::getTypeName(1),
+           'name'     => $charter !== null ? (string) $charter->fields['name'] : Charter::shortTypeName(1),
            'revision' => (string) ($charter?->fields['revision'] ?? ''),
            'signers'  => $outdated,
            'is_terms' => $charter?->isSpecificTerms() ?? false,

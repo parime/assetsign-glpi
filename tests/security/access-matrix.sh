@@ -392,6 +392,18 @@ else
 fi
 expect "front/mysignatures.php : campagne de B"                  404 "$(code "$P/mysignatures.php?campaign=$(id campaign_B)")"
 expect "front/mysignatures.php : cloturer la campagne de B"       404 "$(post mysignatures.php "close_campaign=$(id campaign_B)")"
+# Issue #587 : personnes d'une campagne ouverte. Rien ne change en B (instantane verifie par la CI) : le
+# technicien de A est refuse ; pour le super-admin, justificatif absent ou apercu perime.
+expect "front/campaign.form.php : ignorer une personne de B"      $DENY_POST "$(post campaign.form.php "people_action=ignore&reason=&id=$(id campaign_B)&attestations_id=$(id attestation_B)")"
+expect "front/campaign.form.php : ajouter une personne en B"      $DENY_POST "$(post campaign.form.php "people_action=add&reason=&id=$(id campaign_B)&users_id_person=$(id technician)")"
+expect "front/campaign.form.php : synchroniser une campagne de B" $DENY_POST "$(post campaign.form.php "people_action=sync&fingerprint=x&id=$(id campaign_B)")"
+expect "front/campaign.form.php : personne de B par la campagne de A" 302 "$(post campaign.form.php "people_action=ignore&reason=test&id=$(id campaign_A)&attestations_id=$(id attestation_B)")"
+expect "front/campaign.form.php : ignorer sans jeton CSRF"        403 "$(code -d "people_action=ignore&reason=test&id=$(id campaign_A)&attestations_id=$(id attestation_A)" "$P/campaign.form.php")"
+expect "front/mysignatures.php : ignorer une personne de B"       404 "$(post mysignatures.php "people_action=ignore&reason=test&campaign=$(id campaign_B)&attestations_id=$(id attestation_B)")"
+shows  "front/campaign.form.php : modifier la liste de A"         "assetsign-campaign-people" oui "$(page "$P/campaign.form.php?id=$(id campaign_A)")"
+if [ "$ROLE" = limited ]; then
+  shows "front/mysignatures.php : apercu de la synchronisation de A" 'name="fingerprint"' oui "$(page "$P/mysignatures.php?campaign=$(id campaign_A)&sync=1")"
+fi
 
 # Issue #569 : « Mon équipe ». Ni le technicien ni le super-admin ne sont responsables de l'équipier de A :
 # leurs droits sur le plugin n'ouvrent rien ici. Puis un responsable en libre-service : son équipe de A,
@@ -432,6 +444,36 @@ if [ "$ROLE" = limited ]; then
   expect "front/myteam.php : départ de son équipier"            302   "$(post myteam.php "declare_departure=1&user=$(id equipier_A)&date_departure=$(date +%F)")"
   shows  "front/myteam.php : départ en cours, plus de bouton"   "name=\"declare_departure\"" non "$(page "$P/myteam.php?user=$(id equipier_A)")"
   expect "front/departure.php : liste des départs"              403   "$(code "$P/departure.php")"
+fi
+
+# Issue #590 : page « Chartes » et droit propre aux chartes. Le technicien (droit complet, entité A) ne
+# voit et ne modifie que ses chartes ; un compte qui règle le plugin sans ce droit n'ouvre et ne
+# modifie aucune charte, même par une requête directe.
+if [ "$ROLE" = admin ]; then
+  charters=$(page "$P/charter.php")
+  expect "front/charter.php : la liste s'affiche"               200   "$(code "$P/charter.php")"
+  shows  "front/charter.php : charte de B"                      "charter.form.php?id=$(id charter_B)\"" oui "$charters"
+else
+  for login in "$LOGIN" securite-sans-charte; do
+    rm -f "$JAR"
+    token=$(curl -s -c "$JAR" -b "$JAR" "$BASE/" | grep -o 'name="_glpi_csrf_token" value="[^"]*"' | sed 's/.*value="//;s/"//')
+    curl -s -o /dev/null -c "$JAR" -b "$JAR" --data-urlencode "login_name=$login" --data-urlencode "login_password=$PASSWORD" \
+      --data-urlencode "_glpi_csrf_token=$token" -d noAUTO=1 "$BASE/front/login.php"
+    csrf() { curl -s -c "$JAR" -b "$JAR" "$BASE/front/preference.php" | grep -o 'glpi:csrf_token" content="[^"]*"' | sed 's/.*content="//;s/"//'; }
+    if [ "$login" = securite-sans-charte ]; then ALLOWED=403; else ALLOWED=200; fi
+    charters=$(page "$P/charter.php")
+    expect "front/charter.php ($login) : la liste"              $ALLOWED "$(code "$P/charter.php")"
+    shows  "front/charter.php ($login) : charte de B"           "charter.form.php?id=$(id charter_B)\"" non "$charters"
+    if [ "$login" = "$LOGIN" ]; then shows "front/charter.php ($login) : charte de A" "charter.form.php?id=$(id charter_A)\"" oui "$charters"; fi
+    expect "front/charter.form.php ($login) : charte de A"      $ALLOWED "$(code "$P/charter.form.php?id=$(id charter_A)")"
+    expect "front/charter.form.php ($login) : responsable et date de la charte de B" 403 "$(post charter.form.php "update=1&id=$(id charter_B)&users_id_manager=$(id technician)&next_review_date=2030-01-01")"
+  done
+  shows  "front/charter.php : sans le droit, aucune charte de A" "charter.form.php?id=$(id charter_A)\"" non "$charters"
+  expect "front/charter.form.php : ajouter sans le droit"       403   "$(post charter.form.php "add=1&entities_id=$(id a)&name=securite&content_source=0&content=securite")"
+  expect "front/charter.form.php : modifier sans le droit"      403   "$(post charter.form.php "update=1&id=$(id charter_A)&name=securite")"
+  expect "front/charter.form.php : supprimer sans le droit"     403   "$(post charter.form.php "purge=1&id=$(id charter_A)")"
+  expect "front/charter.form.php : conditions sans le droit"    403   "$(code "$P/charter.form.php?id=$(id terms_A)")"
+  code "$P/setup.php" >/dev/null; expect "front/config.php : réglages généraux sans ce droit"   200   "$(code "$P/config.php?entities_id=$(id a)")"
 fi
 
 rm -f "$JAR"

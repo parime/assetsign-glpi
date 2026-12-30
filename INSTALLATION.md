@@ -83,7 +83,7 @@ Depuis ce formulaire, réglez notamment :
 
 Si les deux mécanismes sont configurés et se déclenchent en même temps, une seule assetsign est créée : le déclenchement par affectation est prioritaire.
 
-Vérifiez aussi que les notifications GLPI sont actives (**Configuration > Notifications**, mode "Email"), et que le serveur SMTP est configuré.
+Vérifiez aussi que les notifications GLPI sont actives (**Configuration > Notifications**, mode "Email"), et que le serveur SMTP est configuré. Les notifications et les modèles d'e-mails du plugin y portent tous un nom qui commence par « AssetSign - » (par exemple « AssetSign - Relance de signature ») : filtrez la liste sur « AssetSign » pour les retrouver.
 
 ## Vérifier que ça fonctionne
 
