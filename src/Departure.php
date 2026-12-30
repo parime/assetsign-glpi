@@ -70,6 +70,7 @@ class Departure extends Compat\Base\DepartureBase
          DepartureLogic::TRIGGER_MANUAL       => __('Manuel', 'assetsign'),
          DepartureLogic::TRIGGER_DEACTIVATION => __('Désactivation du compte', 'assetsign'),
          DepartureLogic::TRIGGER_END_DATE     => __('Date de fin du compte', 'assetsign'),
+         DepartureLogic::TRIGGER_SUPERVISOR   => __('Déclaré par le responsable', 'assetsign'),
       ];
    }
 
@@ -87,9 +88,13 @@ class Departure extends Compat\Base\DepartureBase
    /**
     * Prépare (ou complète) le dossier de départ de $usersId.
     *
+    * Issue #569 : départ déclaré par le responsable de la personne ($declaredBy) à la date
+    * $declaredDate. Le responsable n'est pas technicien : il est noté comme déclarant, et ni le
+    * dossier ni ses fiches ne lui sont attribués.
+    *
     * @return self|null le dossier ouvert, null si la personne n'a aucun matériel affecté
     */
-   public static function prepareFor(int $usersId, int $trigger): ?self {
+   public static function prepareFor(int $usersId, int $trigger, int $declaredBy = 0, ?string $declaredDate = null): ?self {
       $user = new User();
       if ($usersId <= 0 || !$user->getFromDB($usersId)) {
          return null;
@@ -107,10 +112,11 @@ class Departure extends Compat\Base\DepartureBase
          $id = $departure->add([
             'entities_id'    => $entitiesId,
             'users_id'       => $usersId,
-            'users_id_tech'  => Session::getLoginUserID() ?: 0,
+            'users_id_tech'  => $declaredBy > 0 ? 0 : (Session::getLoginUserID() ?: 0),
+            'users_id_requester' => $declaredBy,
             'trigger_type'   => $trigger,
             'status'         => DepartureLogic::STATUS_OPEN,
-            'date_departure' => !empty($user->fields['end_date']) ? substr((string) $user->fields['end_date'], 0, 10) : null,
+            'date_departure' => $declaredDate ?? (!empty($user->fields['end_date']) ? substr((string) $user->fields['end_date'], 0, 10) : null),
          ]);
          if (!$id) {
             return null;
@@ -122,7 +128,7 @@ class Departure extends Compat\Base\DepartureBase
       }
 
       foreach ($items as $item) {
-         $departure->attachItem($item);
+         $departure->attachItem($item, $declaredBy <= 0);
       }
 
       if ($isNew) {
@@ -187,7 +193,7 @@ class Departure extends Compat\Base\DepartureBase
     * Rattache une restitution pour ce matériel : la fiche de restitution déjà en attente si elle
     * existe (pas de doublon), sinon une nouvelle fiche sans e-mail individuel.
     */
-   private function attachItem(CommonDBTM $item): void {
+   private function attachItem(CommonDBTM $item, bool $sessionIsTechnician): void {
       global $DB;
 
       $pending = $DB->request([
@@ -214,7 +220,7 @@ class Departure extends Compat\Base\DepartureBase
          return;
       }
 
-      Assetsign::createForDeparture($item, (int) $this->fields['users_id'], $this->getID());
+      Assetsign::createForDeparture($item, (int) $this->fields['users_id'], $this->getID(), $sessionIsTechnician);
    }
 
    /**
@@ -541,6 +547,7 @@ class Departure extends Compat\Base\DepartureBase
                `entities_id` int unsigned NOT NULL DEFAULT 0,
                `users_id` int unsigned NOT NULL DEFAULT 0,
                `users_id_tech` int unsigned NOT NULL DEFAULT 0,
+               `users_id_requester` int unsigned NOT NULL DEFAULT 0,
                `trigger_type` tinyint NOT NULL DEFAULT 0,
                `status` tinyint NOT NULL DEFAULT 0,
                `date_departure` date DEFAULT NULL,
@@ -564,6 +571,11 @@ class Departure extends Compat\Base\DepartureBase
          $migration->addField($table, 'tickets_id', 'fkey');
          $migration->addField($table, 'date_departure_followup', 'timestamp', ['null' => true]);
          $migration->addKey($table, 'tickets_id');
+         $migration->migrationOneTable($table);
+      }
+      // Issue #569 : responsable qui a declare le depart (0 : prepare par l'equipe ou automatique).
+      if (!$DB->fieldExists($table, 'users_id_requester')) {
+         $migration->addField($table, 'users_id_requester', 'fkey', ['after' => 'users_id_tech']);
          $migration->migrationOneTable($table);
       }
    }

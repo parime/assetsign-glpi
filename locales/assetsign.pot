@@ -10567,7 +10567,6 @@ msgstr ""
 msgid "Remplacer"
 msgstr ""
 
-
 #: templates/deadline_calendar.html.twig src/Deadline.php:46
 msgid "Échéances"
 msgstr ""
@@ -10710,7 +10709,6 @@ msgid ""
 "ouvrez chaque fiche pour agir. Rien n'est modifié depuis cette page."
 msgstr ""
 
-
 #, php-format
 msgid "%1$d étape(s) faite(s) sur %2$d"
 msgstr ""
@@ -10844,7 +10842,6 @@ msgstr ""
 
 msgid "Action inconnue."
 msgstr ""
-
 
 #: hook.php:410
 #, php-format
@@ -11595,7 +11592,6 @@ msgstr ""
 msgid "Tous"
 msgstr ""
 
-
 #: src/Assetsign.php:1200 templates/attributions_home.html.twig
 msgid "Toutes les attributions"
 msgstr ""
@@ -11740,3 +11736,140 @@ msgstr ""
 msgid "Partie qui reprend"
 msgstr ""
 
+#: templates/_section_nav.html.twig templates/my_team_member.html.twig
+#: templates/my_signatures.html.twig templates/my_team.html.twig
+#: front/myteam.php:65
+msgid "Mon équipe"
+msgstr ""
+
+#: templates/my_team_member.html.twig templates/my_team.html.twig
+msgid "Prénom"
+msgstr ""
+
+#: templates/my_team_member.html.twig templates/my_team.html.twig
+msgid "Matricule"
+msgstr ""
+
+#: templates/my_team_member.html.twig templates/my_team.html.twig
+msgid "Courriel"
+msgstr ""
+
+#: templates/my_team_member.html.twig
+msgid "Matériel actuel"
+msgstr ""
+
+#: templates/my_team_member.html.twig
+msgid "Aucun matériel n'est affecté à cette personne."
+msgstr ""
+
+#: templates/my_team_member.html.twig
+msgid "Aucun document signé pour cette personne."
+msgstr ""
+
+#: templates/my_team_member.html.twig
+msgid ""
+"Seuls le matériel et les documents des entités auxquelles vous avez accès "
+"sont affichés."
+msgstr ""
+
+#: templates/my_team_member.html.twig
+msgid ""
+"Le service informatique s'occupe de la restitution du matériel. En cas "
+"d'erreur, contactez-le : lui seul peut annuler le départ."
+msgstr ""
+
+#: templates/my_team_member.html.twig
+msgid ""
+"Déclarer un départ ouvre un dossier que le service informatique suit et peut "
+"annuler. La personne est aussitôt invitée à signer la restitution de son "
+"matériel : prévenez-la avant. Son compte et son matériel ne changent pas "
+"automatiquement."
+msgstr ""
+
+#: templates/my_team_member.html.twig
+msgid "Déclarer le départ"
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid "Ouvrir « Mon équipe » aux responsables"
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"Dans « Mon matériel et mes documents », libre-service compris, un "
+"responsable voit les personnes actives dont il est le responsable direct "
+"(champ « Superviseur » de leur fiche GLPI) : nom, prénom, matricule, "
+"courriel, matériel actuel et documents signés. Il peut aussi déclarer leur "
+"départ. Cette fonction montre des données de personnes : vérifiez que les "
+"superviseurs sont à jour et informez les personnes concernées avant de "
+"l'activer. Réglage de l'entité des personnes, repris par ses sous-entités "
+"sans réglage propre."
+msgstr ""
+
+#: templates/my_signatures.html.twig
+msgid ""
+"Le matériel et les documents signés des personnes dont vous êtes le "
+"responsable."
+msgstr ""
+
+#: templates/my_signatures.html.twig
+msgid "Voir mon équipe"
+msgstr ""
+
+#: templates/my_team.html.twig
+msgid "Personne à afficher"
+msgstr ""
+
+#: templates/my_team.html.twig
+msgid ""
+"Vous n'êtes le responsable d'aucune personne active dans GLPI, ou cet espace "
+"n'est pas ouvert pour son entité. Le responsable est le « Superviseur » "
+"indiqué sur la fiche de chaque utilisateur : en cas d'erreur, contactez le "
+"service informatique."
+msgstr ""
+
+#: templates/my_team.html.twig
+msgid "Matériel et documents"
+msgstr ""
+
+#: front/myteam.php:47
+msgid ""
+"Départ déclaré. Le service informatique le suit et la personne est invitée à "
+"signer la restitution de son matériel."
+msgstr ""
+
+#: src/Departure.php:73
+msgid "Déclaré par le responsable"
+msgstr ""
+
+#: src/DepartureTicket.php:72
+#, php-format
+msgid "Départ déclaré par %s, responsable de cette personne."
+msgstr ""
+
+#: src/MenuSection.php:176
+msgid ""
+"Les personnes dont vous êtes le responsable direct dans GLPI, avec leur "
+"matériel actuel et leurs documents signés."
+msgstr ""
+
+#: src/MenuSection.php:177
+msgid ""
+"Ouvrez une personne pour voir ce qui lui est confié. Si elle quitte "
+"l'organisation, déclarez son départ : le service informatique organise la "
+"restitution du matériel."
+msgstr ""
+
+#: src/TeamSpace.php:131
+msgid "Indiquez une date de départ valide."
+msgstr ""
+
+#: src/TeamSpace.php:134
+msgid "Un départ est déjà en cours pour cette personne."
+msgstr ""
+
+#: src/TeamSpace.php:141
+msgid ""
+"Aucun matériel suivi n'est à restituer pour cette personne : le départ n'a "
+"pas été enregistré. Prévenez directement le service informatique."
+msgstr ""

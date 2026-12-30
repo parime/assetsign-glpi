@@ -11098,3 +11098,82 @@ msgstr "Excluída por"
 
 msgid "Tous"
 msgstr "Todos"
+
+msgid "Mon équipe"
+msgstr "Minha equipe"
+
+msgid "Prénom"
+msgstr "Primeiro nome"
+
+msgid "Matricule"
+msgstr "Número administrativo"
+
+msgid "Courriel"
+msgstr "E-mail"
+
+msgid "Matériel actuel"
+msgstr "Equipamentos atuais"
+
+msgid "Aucun matériel n'est affecté à cette personne."
+msgstr "Nenhum equipamento está atribuído a esta pessoa."
+
+msgid "Aucun document signé pour cette personne."
+msgstr "Nenhum documento assinado para esta pessoa."
+
+msgid "Seuls le matériel et les documents des entités auxquelles vous avez accès sont affichés."
+msgstr "São exibidos apenas os equipamentos e documentos das entidades às quais você tem acesso."
+
+msgid "Le service informatique s'occupe de la restitution du matériel. En cas d'erreur, contactez-le : lui seul peut annuler le départ."
+msgstr "A equipe de TI cuida da devolução dos equipamentos. Em caso de erro, contate-a: só ela pode cancelar a saída."
+
+msgid "Déclarer un départ ouvre un dossier que le service informatique suit et peut annuler. La personne est aussitôt invitée à signer la restitution de son matériel : prévenez-la avant. Son compte et son matériel ne changent pas automatiquement."
+msgstr "Declarar uma saída abre um processo que a equipe de TI acompanha e pode cancelar. A pessoa é imediatamente convidada a assinar a devolução de seus equipamentos: avise-a antes. A conta e os equipamentos dela não mudam automaticamente."
+
+msgid "Déclarer le départ"
+msgstr "Declarar a saída"
+
+msgid "Ouvrir « Mon équipe » aux responsables"
+msgstr "Abrir \"Minha equipe\" aos responsáveis"
+
+msgid "Dans « Mon matériel et mes documents », libre-service compris, un responsable voit les personnes actives dont il est le responsable direct (champ « Superviseur » de leur fiche GLPI) : nom, prénom, matricule, courriel, matériel actuel et documents signés. Il peut aussi déclarer leur départ. Cette fonction montre des données de personnes : vérifiez que les superviseurs sont à jour et informez les personnes concernées avant de l'activer. Réglage de l'entité des personnes, repris par ses sous-entités sans réglage propre."
+msgstr "Em \"Meus equipamentos e documentos\", inclusive no autoatendimento, um responsável vê as pessoas ativas das quais é o responsável direto (campo \"Supervisor\" da ficha GLPI delas): sobrenome, nome, número administrativo, e-mail, equipamentos atuais e documentos assinados. Ele também pode declarar a saída delas. Esta função mostra dados pessoais: verifique se os supervisores estão atualizados e informe as pessoas envolvidas antes de ativá-la. Configuração da entidade das pessoas, herdada pelas subentidades sem configuração própria."
+
+msgid "Le matériel et les documents signés des personnes dont vous êtes le responsable."
+msgstr "Os equipamentos e documentos assinados das pessoas sob sua responsabilidade."
+
+msgid "Voir mon équipe"
+msgstr "Ver minha equipe"
+
+msgid "Personne à afficher"
+msgstr "Ninguém a exibir"
+
+msgid "Vous n'êtes le responsable d'aucune personne active dans GLPI, ou cet espace n'est pas ouvert pour son entité. Le responsable est le « Superviseur » indiqué sur la fiche de chaque utilisateur : en cas d'erreur, contactez le service informatique."
+msgstr "Você não é responsável por nenhuma pessoa ativa no GLPI, ou este espaço não está aberto para a entidade dela. O responsável é o \"Supervisor\" indicado na ficha de cada usuário: em caso de erro, contate a equipe de TI."
+
+msgid "Matériel et documents"
+msgstr "Equipamentos e documentos"
+
+msgid "Départ déclaré. Le service informatique le suit et la personne est invitée à signer la restitution de son matériel."
+msgstr "Saída declarada. A equipe de TI acompanha o caso e a pessoa é convidada a assinar a devolução de seus equipamentos."
+
+msgid "Déclaré par le responsable"
+msgstr "Declarada pelo responsável"
+
+#, php-format
+msgid "Départ déclaré par %s, responsable de cette personne."
+msgstr "Saída declarada por %s, responsável por esta pessoa."
+
+msgid "Les personnes dont vous êtes le responsable direct dans GLPI, avec leur matériel actuel et leurs documents signés."
+msgstr "As pessoas das quais você é o responsável direto no GLPI, com seus equipamentos atuais e documentos assinados."
+
+msgid "Ouvrez une personne pour voir ce qui lui est confié. Si elle quitte l'organisation, déclarez son départ : le service informatique organise la restitution du matériel."
+msgstr "Abra uma pessoa para ver o que lhe foi confiado. Se ela deixar a organização, declare sua saída: a equipe de TI organiza a devolução dos equipamentos."
+
+msgid "Indiquez une date de départ valide."
+msgstr "Informe uma data de saída válida."
+
+msgid "Un départ est déjà en cours pour cette personne."
+msgstr "Já existe uma saída em andamento para esta pessoa."
+
+msgid "Aucun matériel suivi n'est à restituer pour cette personne : le départ n'a pas été enregistré. Prévenez directement le service informatique."
+msgstr "Esta pessoa não tem equipamento registrado a devolver: a saída não foi salva. Avise diretamente a equipe de TI."

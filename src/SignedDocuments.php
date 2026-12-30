@@ -49,15 +49,17 @@ final class SignedDocuments
    /**
     * Documents signés de $usersId, du plus récent au plus ancien.
     *
-    * @param bool $restrictToActiveEntities vrai côté technicien : seulement les entités qu'il voit
+    * @param bool $restrictToActiveEntities vrai côté technicien ou responsable : seulement les entités qu'il voit
+    * @param bool $withInterventions faux côté responsable (#569) : un compte rendu d'intervention
+    *                                raconte un ticket, que le responsable n'a pas le droit de lire
     * @return list<array{kind: string, id: int, label: string, detail: string, date: string, on_paper: bool}>
     */
-   public static function forUser(int $usersId, bool $restrictToActiveEntities = false): array {
+   public static function forUser(int $usersId, bool $restrictToActiveEntities = false, bool $withInterventions = true): array {
       if ($usersId <= 0) {
          return [];
       }
       $rows = array_merge(
-         self::sheets($usersId, $restrictToActiveEntities),
+         self::sheets($usersId, $restrictToActiveEntities, $withInterventions),
          self::attestations($usersId, $restrictToActiveEntities),
          self::departures($usersId, $restrictToActiveEntities)
       );
@@ -86,9 +88,26 @@ final class SignedDocuments
       if (!$isOwner && !$isAllowedTechnician) {
          return null;
       }
+
+      return self::load($record['documents_id']);
+   }
+
+   /**
+    * Document GLPI signé de $ownerId, sans contrôle de lecture : l'appelant a déjà vérifié que ce
+    * document figure dans la liste que le compte connecté peut voir (TeamSpace, #569).
+    */
+   public static function documentOwnedBy(string $kind, int $id, int $ownerId): ?Document {
+      $record = self::signedRecord($kind, $id);
+
+      return $record !== null && $ownerId > 0 && $record['users_id'] === $ownerId && $record['internal']
+         ? self::load($record['documents_id'])
+         : null;
+   }
+
+   private static function load(int $documentsId): ?Document {
       $document = new Document();
 
-      return $record['documents_id'] > 0 && $document->getFromDB($record['documents_id']) ? $document : null;
+      return $documentsId > 0 && $document->getFromDB($documentsId) ? $document : null;
    }
 
    /** Envoie le document au navigateur, sinon « introuvable » (jamais « interdit » : rien ne fuit). */
@@ -154,7 +173,7 @@ final class SignedDocuments
    }
 
    /** @return list<array{kind: string, id: int, label: string, detail: string, date: string, on_paper: bool}> */
-   private static function sheets(int $usersId, bool $restrict): array {
+   private static function sheets(int $usersId, bool $restrict, bool $withInterventions): array {
       global $DB;
 
       $table = Assetsign::getTable();
@@ -170,6 +189,9 @@ final class SignedDocuments
             ['OR' => ['document_id_signed' => ['>', 0], 'document_id_paper_scan' => ['>', 0]]],
          ] + self::entityCriteria($table, $restrict, true),
       ]) as $row) {
+         if (!$withInterventions && (int) $row['type'] === Assetsign::TYPE_INTERVENTION) {
+            continue;
+         }
          $onPaper = (int) $row['status'] === Assetsign::STATUS_SIGNED_ON_PAPER;
          if (($onPaper ? (int) $row['document_id_paper_scan'] : TechnicianSignature::signedDocumentId($row)) <= 0) {
             continue;

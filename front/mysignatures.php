@@ -38,6 +38,7 @@ use GlpiPlugin\Assetsign\MyEquipment;
 use GlpiPlugin\Assetsign\PendingSignatures;
 use GlpiPlugin\Assetsign\ReportRouting;
 use GlpiPlugin\Assetsign\SignedDocuments;
+use GlpiPlugin\Assetsign\TeamSpace;
 
 global $CFG_GLPI;
 
@@ -285,6 +286,9 @@ TemplateRenderer::getInstance()->display('@assetsign/my_signatures.html.twig', [
     // Issue #336 : encadré « À quoi sert cette page ? ».
     'help'       => MenuSection::myEquipmentHelp(),
     'rows'       => $rows,
+    // Issue #569 : « Mon équipe », si le compte connecté est le responsable de quelqu'un.
+    'team_count' => count(TeamSpace::members($usersId)),
+    'team_url'   => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/myteam.php',
     // Issue #194
     'equipment'     => MyEquipment::forUser($usersId),
     'problem_types' => MyEquipment::getProblemTypes(),

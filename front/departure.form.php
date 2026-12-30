@@ -155,6 +155,8 @@ TemplateRenderer::getInstance()->display('@assetsign/departure_form.html.twig', 
    'departure'          => $departure->fields,
    'user_name'          => getUserName((int) $departure->fields['users_id']),
    'tech_name'          => getUserName((int) $departure->fields['users_id_tech']),
+   // Issue #569 : responsable qui a déclaré le départ.
+   'declared_by'        => (int) ($departure->fields['users_id_requester'] ?? 0) > 0 ? getUserName((int) $departure->fields['users_id_requester']) : '',
    'trigger_label'      => Departure::getTriggerLabels()[(int) $departure->fields['trigger_type']] ?? '',
    'status_label'       => Departure::getStatusLabels()[(int) $departure->fields['status']] ?? '',
    'is_open'            => $departure->isOpen(),

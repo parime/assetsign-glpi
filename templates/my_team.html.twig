@@ -1,0 +1,68 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #569 : « Mon équipe », liste des personnes dont le compte connecté est le responsable (front/myteam.php). #}
+<div class="container-lg my-3 assetsign-my-team">
+  {{ include('@assetsign/_page_help.html.twig', help) }}
+  <div class="card">
+    <div class="card-header d-flex align-items-center">
+      <h3 class="card-title">
+        <i class="ti ti-users-group me-2"></i>{{ __('Mon équipe', 'assetsign') }}
+        {% if members|length > 0 %}<span class="badge bg-primary-subtle text-primary-emphasis ms-2">{{ members|length }}</span>{% endif %}
+      </h3>
+      <a href="{{ back_url }}" class="btn btn-sm btn-outline-secondary ms-auto"><i class="ti ti-arrow-left me-1"></i>{{ __('Mon matériel et mes documents', 'assetsign') }}</a>
+    </div>
+    {% if members is empty %}
+      <div class="card-body">
+        <div class="empty">
+          <div class="empty-icon"><i class="ti ti-users-group text-muted fs-1"></i></div>
+          <p class="empty-title">{{ __('Personne à afficher', 'assetsign') }}</p>
+          <p class="empty-subtitle text-muted">{{ __('Vous n\'êtes le responsable d\'aucune personne active dans GLPI, ou cet espace n\'est pas ouvert pour son entité. Le responsable est le « Superviseur » indiqué sur la fiche de chaque utilisateur : en cas d\'erreur, contactez le service informatique.', 'assetsign') }}</p>
+        </div>
+      </div>
+    {% else %}
+      <div class="table-responsive">
+        <table class="table table-vcenter card-table">
+          <thead>
+            <tr>
+              <th>{{ __('Nom', 'assetsign') }}</th>
+              <th>{{ __('Prénom', 'assetsign') }}</th>
+              <th>{{ __('Matricule', 'assetsign') }}</th>
+              <th>{{ __('Courriel', 'assetsign') }}</th>
+              <th class="w-1"></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for m in members %}
+              <tr>
+                <td>
+                  <a href="{{ action }}?user={{ m.id }}"><strong>{{ m.realname ?: m.login }}</strong></a>
+                  {% if m.departure is not null %}
+                    <span class="badge bg-warning-subtle text-warning-emphasis ms-1"><i class="ti ti-door-exit me-1"></i>{{ __('Départ en cours', 'assetsign') }}</span>
+                  {% endif %}
+                </td>
+                <td>{{ m.firstname }}</td>
+                <td>{{ m.registration_number }}</td>
+                <td>{{ m.email }}</td>
+                <td>
+                  <a class="btn btn-sm btn-outline-secondary text-nowrap" href="{{ action }}?user={{ m.id }}"><i class="ti ti-devices me-1"></i>{{ __('Matériel et documents', 'assetsign') }}</a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endif %}
+  </div>
+</div>

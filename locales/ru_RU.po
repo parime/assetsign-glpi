@@ -12497,3 +12497,82 @@ msgstr "Кем удалено"
 
 msgid "Tous"
 msgstr "Все"
+
+msgid "Mon équipe"
+msgstr "Моя команда"
+
+msgid "Prénom"
+msgstr "Имя"
+
+msgid "Matricule"
+msgstr "Табельный номер"
+
+msgid "Courriel"
+msgstr "Электронная почта"
+
+msgid "Matériel actuel"
+msgstr "Текущее оборудование"
+
+msgid "Aucun matériel n'est affecté à cette personne."
+msgstr "За этим сотрудником не закреплено оборудование."
+
+msgid "Aucun document signé pour cette personne."
+msgstr "У этого сотрудника нет подписанных документов."
+
+msgid "Seuls le matériel et les documents des entités auxquelles vous avez accès sont affichés."
+msgstr "Показаны только оборудование и документы организаций, к которым у вас есть доступ."
+
+msgid "Le service informatique s'occupe de la restitution du matériel. En cas d'erreur, contactez-le : lui seul peut annuler le départ."
+msgstr "ИТ-служба занимается возвратом оборудования. При ошибке обратитесь к ней: только она может отменить уход."
+
+msgid "Déclarer un départ ouvre un dossier que le service informatique suit et peut annuler. La personne est aussitôt invitée à signer la restitution de son matériel : prévenez-la avant. Son compte et son matériel ne changent pas automatiquement."
+msgstr "Заявление об уходе открывает дело, которое ведёт и может отменить ИТ-служба. Сотруднику сразу предлагается подписать возврат оборудования: предупредите его заранее. Его учётная запись и оборудование автоматически не меняются."
+
+msgid "Déclarer le départ"
+msgstr "Заявить об уходе"
+
+msgid "Ouvrir « Mon équipe » aux responsables"
+msgstr "Открыть «Мою команду» для руководителей"
+
+msgid "Dans « Mon matériel et mes documents », libre-service compris, un responsable voit les personnes actives dont il est le responsable direct (champ « Superviseur » de leur fiche GLPI) : nom, prénom, matricule, courriel, matériel actuel et documents signés. Il peut aussi déclarer leur départ. Cette fonction montre des données de personnes : vérifiez que les superviseurs sont à jour et informez les personnes concernées avant de l'activer. Réglage de l'entité des personnes, repris par ses sous-entités sans réglage propre."
+msgstr "В разделе «Моё оборудование и документы», включая портал самообслуживания, руководитель видит активных сотрудников, непосредственным руководителем которых он является (поле «Контролёр» в их карточке GLPI): фамилию, имя, табельный номер, электронную почту, текущее оборудование и подписанные документы. Он также может заявить об их уходе. Эта функция показывает персональные данные: перед включением проверьте, что руководители указаны верно, и предупредите сотрудников. Настройка организации сотрудников, действует и для дочерних организаций без собственной настройки."
+
+msgid "Le matériel et les documents signés des personnes dont vous êtes le responsable."
+msgstr "Оборудование и подписанные документы ваших подчинённых."
+
+msgid "Voir mon équipe"
+msgstr "Открыть мою команду"
+
+msgid "Personne à afficher"
+msgstr "Некого показать"
+
+msgid "Vous n'êtes le responsable d'aucune personne active dans GLPI, ou cet espace n'est pas ouvert pour son entité. Le responsable est le « Superviseur » indiqué sur la fiche de chaque utilisateur : en cas d'erreur, contactez le service informatique."
+msgstr "В GLPI нет активных сотрудников, руководителем которых вы являетесь, или этот раздел не открыт для их организации. Руководитель указан в поле «Контролёр» карточки пользователя: при ошибке обратитесь в ИТ-службу."
+
+msgid "Matériel et documents"
+msgstr "Оборудование и документы"
+
+msgid "Départ déclaré. Le service informatique le suit et la personne est invitée à signer la restitution de son matériel."
+msgstr "Уход заявлен. ИТ-служба занимается им, а сотруднику предложено подписать возврат оборудования."
+
+msgid "Déclaré par le responsable"
+msgstr "Заявлено руководителем"
+
+#, php-format
+msgid "Départ déclaré par %s, responsable de cette personne."
+msgstr "Уход заявлен: %s, руководитель этого сотрудника."
+
+msgid "Les personnes dont vous êtes le responsable direct dans GLPI, avec leur matériel actuel et leurs documents signés."
+msgstr "Сотрудники, непосредственным руководителем которых вы являетесь в GLPI, их текущее оборудование и подписанные документы."
+
+msgid "Ouvrez une personne pour voir ce qui lui est confié. Si elle quitte l'organisation, déclarez son départ : le service informatique organise la restitution du matériel."
+msgstr "Откройте карточку сотрудника, чтобы увидеть, что ему выдано. Если он покидает организацию, заявите о его уходе: ИТ-служба организует возврат оборудования."
+
+msgid "Indiquez une date de départ valide."
+msgstr "Укажите правильную дату ухода."
+
+msgid "Un départ est déjà en cours pour cette personne."
+msgstr "Для этого сотрудника уже оформляется уход."
+
+msgid "Aucun matériel suivi n'est à restituer pour cette personne : le départ n'a pas été enregistré. Prévenez directement le service informatique."
+msgstr "У этого сотрудника нет учтённого оборудования к возврату: уход не записан. Сообщите напрямую в ИТ-службу."

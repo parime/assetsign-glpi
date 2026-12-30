@@ -11106,3 +11106,82 @@ msgstr "Usunięte przez"
 
 msgid "Tous"
 msgstr "Wszystkie"
+
+msgid "Mon équipe"
+msgstr "Mój zespół"
+
+msgid "Prénom"
+msgstr "Imię"
+
+msgid "Matricule"
+msgstr "Numer administracyjny"
+
+msgid "Courriel"
+msgstr "E-mail"
+
+msgid "Matériel actuel"
+msgstr "Obecny sprzęt"
+
+msgid "Aucun matériel n'est affecté à cette personne."
+msgstr "Tej osobie nie przypisano sprzętu."
+
+msgid "Aucun document signé pour cette personne."
+msgstr "Brak podpisanych dokumentów tej osoby."
+
+msgid "Seuls le matériel et les documents des entités auxquelles vous avez accès sont affichés."
+msgstr "Wyświetlane są tylko sprzęt i dokumenty jednostek, do których masz dostęp."
+
+msgid "Le service informatique s'occupe de la restitution du matériel. En cas d'erreur, contactez-le : lui seul peut annuler le départ."
+msgstr "Dział IT zajmuje się zwrotem sprzętu. W razie pomyłki skontaktuj się z nim: tylko on może anulować odejście."
+
+msgid "Déclarer un départ ouvre un dossier que le service informatique suit et peut annuler. La personne est aussitôt invitée à signer la restitution de son matériel : prévenez-la avant. Son compte et son matériel ne changent pas automatiquement."
+msgstr "Zgłoszenie odejścia otwiera sprawę, którą dział IT prowadzi i może anulować. Osoba od razu otrzymuje prośbę o podpisanie zwrotu sprzętu: uprzedź ją wcześniej. Jej konto i sprzęt nie zmieniają się automatycznie."
+
+msgid "Déclarer le départ"
+msgstr "Zgłoś odejście"
+
+msgid "Ouvrir « Mon équipe » aux responsables"
+msgstr "Udostępnij „Mój zespół” przełożonym"
+
+msgid "Dans « Mon matériel et mes documents », libre-service compris, un responsable voit les personnes actives dont il est le responsable direct (champ « Superviseur » de leur fiche GLPI) : nom, prénom, matricule, courriel, matériel actuel et documents signés. Il peut aussi déclarer leur départ. Cette fonction montre des données de personnes : vérifiez que les superviseurs sont à jour et informez les personnes concernées avant de l'activer. Réglage de l'entité des personnes, repris par ses sous-entités sans réglage propre."
+msgstr "W sekcji „Mój sprzęt i dokumenty”, także w samoobsłudze, przełożony widzi aktywne osoby, których jest bezpośrednim przełożonym (pole „Przełożony” w ich karcie GLPI): nazwisko, imię, numer administracyjny, e-mail, obecny sprzęt i podpisane dokumenty. Może też zgłosić ich odejście. Ta funkcja pokazuje dane osobowe: przed włączeniem sprawdź, czy przełożeni są aktualni, i poinformuj osoby, których to dotyczy. Ustawienie jednostki tych osób, przejmowane przez podjednostki bez własnego ustawienia."
+
+msgid "Le matériel et les documents signés des personnes dont vous êtes le responsable."
+msgstr "Sprzęt i podpisane dokumenty osób, których jesteś przełożonym."
+
+msgid "Voir mon équipe"
+msgstr "Zobacz mój zespół"
+
+msgid "Personne à afficher"
+msgstr "Brak osób do wyświetlenia"
+
+msgid "Vous n'êtes le responsable d'aucune personne active dans GLPI, ou cet espace n'est pas ouvert pour son entité. Le responsable est le « Superviseur » indiqué sur la fiche de chaque utilisateur : en cas d'erreur, contactez le service informatique."
+msgstr "Nie jesteś przełożonym żadnej aktywnej osoby w GLPI albo ta sekcja nie jest dostępna dla jej jednostki. Decyduje pole „Przełożony” w karcie użytkownika: w razie błędu skontaktuj się z działem IT."
+
+msgid "Matériel et documents"
+msgstr "Sprzęt i dokumenty"
+
+msgid "Départ déclaré. Le service informatique le suit et la personne est invitée à signer la restitution de son matériel."
+msgstr "Odejście zgłoszone. Dział IT je prowadzi, a pracownik otrzymuje prośbę o podpisanie zwrotu sprzętu."
+
+msgid "Déclaré par le responsable"
+msgstr "Zgłoszone przez przełożonego"
+
+#, php-format
+msgid "Départ déclaré par %s, responsable de cette personne."
+msgstr "Odejście zgłoszone przez: %s (przełożony tej osoby)."
+
+msgid "Les personnes dont vous êtes le responsable direct dans GLPI, avec leur matériel actuel et leurs documents signés."
+msgstr "Osoby, których jesteś bezpośrednim przełożonym w GLPI, z ich obecnym sprzętem i podpisanymi dokumentami."
+
+msgid "Ouvrez une personne pour voir ce qui lui est confié. Si elle quitte l'organisation, déclarez son départ : le service informatique organise la restitution du matériel."
+msgstr "Otwórz osobę, aby zobaczyć, co jej powierzono. Jeśli odchodzi z organizacji, zgłoś jej odejście: dział IT zorganizuje zwrot sprzętu."
+
+msgid "Indiquez une date de départ valide."
+msgstr "Podaj prawidłową datę odejścia."
+
+msgid "Un départ est déjà en cours pour cette personne."
+msgstr "Dla tej osoby trwa już procedura odejścia."
+
+msgid "Aucun matériel suivi n'est à restituer pour cette personne : le départ n'a pas été enregistré. Prévenez directement le service informatique."
+msgstr "Ta osoba nie ma ewidencjonowanego sprzętu do zwrotu: odejście nie zostało zapisane. Powiadom bezpośrednio dział IT."

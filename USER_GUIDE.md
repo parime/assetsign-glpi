@@ -217,6 +217,16 @@ Vue symétrique du Passeport matériel : une frise chronologique de tout ce qu'u
 
 Voir aussi [ROADMAP.md](ROADMAP.md) pour ce qui est envisagé.
 
+### « Mon équipe » : l'espace du responsable
+
+**Désactivé par défaut, car il montre des données de personnes** (identité, matériel, documents signés) à leur responsable. Avant de l'activer, vérifiez que le champ « Superviseur » des fiches utilisateur est à jour et informez les personnes concernées, selon les règles de votre organisation.
+
+- **Activer** : Configuration > Plugins > AssetSign, onglet Général, « Ouvrir « Mon équipe » aux responsables ». C'est le réglage de l'entité **des personnes** qui compte, repris par les sous-entités sans réglage propre.
+- **Où** : page « Mon matériel et mes documents » (libre-service ou interface standard), encadré « Mon équipe », et à droite des onglets d'AssetSign pour qui y a accès. Il n'apparaît que si quelqu'un est à afficher. Aucun droit AssetSign n'est nécessaire.
+- **Ce que voit le responsable** : nom, prénom, matricule et courriel des personnes actives dont il est le responsable **direct** ; pour chacune, le matériel actuel et les documents signés (PDF). Les comptes rendus d'intervention n'y figurent pas : ils racontent un ticket. Les PDF sont les documents d'origine, signatures comprises.
+- **Ce qu'il ne voit pas** : les équipes de ses subordonnés, les comptes désactivés ou hors de leurs dates de validité, les personnes, le matériel et les documents des entités auxquelles son profil n'a pas accès. Tout est vérifié à chaque page et à chaque téléchargement.
+- **Déclarer un départ** : le responsable indique la date. Le dossier de départ habituel est ouvert, marqué « Déclaré par le responsable » avec son nom, et le ticket « Récupération du matériel » si l'option est active. Il n'y a pas d'étape de validation : **la personne est aussitôt invitée à signer la restitution**. L'équipe peut annuler le dossier (Parc > AssetSign > Attributions > Départs). Le compte n'est pas désactivé et le matériel n'est pas désaffecté. Une personne sans matériel suivi n'a rien à restituer : le responsable est invité à prévenir directement le service informatique.
+
 ### Photos de l'état des lieux
 
 Sur une fiche de **remise** ou de **restitution**, le bloc **Photos de l'état des lieux** sert à
@@ -674,6 +684,16 @@ A view symmetrical to the Asset Passport: a timeline of everything a person has 
 - Automated test coverage: deliberately partial today, to be extended as the plugin evolves (see [ARCHITECTURE.md](ARCHITECTURE.md#tests-automatisés)).
 
 See also [ROADMAP.md](ROADMAP.md) for what's under consideration.
+
+### "My team": the manager's space
+
+**Disabled by default, because it shows personal data** (identity, equipment, signed documents) to people's manager. Before enabling it, check that the "Supervisor" field of user records is up to date and inform the people concerned, according to your organisation's rules.
+
+- **Enable it**: Configuration > Plugins > AssetSign, General tab, "Open "My team" to managers". The setting that counts is the one of **the people's** entity, also used by child entities without their own setting.
+- **Where**: "My equipment and documents" page (self-service or standard interface), "My team" box, and to the right of the AssetSign tabs for those who can open them. It only appears if there is somebody to show. No AssetSign right is needed.
+- **What the manager sees**: last name, first name, administrative number and email of the active people whose **direct** manager they are; for each one, the current equipment and the signed documents (PDF). Intervention reports are left out: they describe a ticket. The PDFs are the original documents, signatures included.
+- **What they do not see**: their reports' own teams, accounts that are disabled or outside their validity dates, and the people, equipment and documents of entities their profile cannot access. Everything is checked on every page and every download.
+- **Declare a departure**: the manager gives the date. The usual departure file is opened, marked "Declared by the manager" with their name, along with the "Equipment recovery" ticket if that option is on. There is no approval step: **the person is immediately invited to sign the return**. The team can cancel the file (Assets > AssetSign > Assignments > Departures). The account is not disabled and the equipment is not unassigned. A person without tracked equipment has nothing to return: the manager is told to contact IT directly.
 
 ### Condition report photos
 

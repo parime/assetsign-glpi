@@ -56,7 +56,7 @@
               <td>{{ d.detail }}</td>
               <td>
                 <a class="btn btn-sm btn-outline-primary text-nowrap" target="_blank" rel="noopener"
-                   href="{{ download_url }}?{{ {'doc': d.kind, 'id': d.id}|url_encode }}">
+                   href="{{ download_url }}?{{ {'doc': d.kind, 'id': d.id}|merge(download_params|default({}))|url_encode }}">
                   <i class="ti ti-file-type-pdf me-1"></i>{{ __('PDF', 'assetsign') }}
                 </a>
               </td>

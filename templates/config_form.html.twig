@@ -448,6 +448,14 @@
             <div class="form-text">{{ __('Un bandeau prévient l\'utilisateur connecté qu\'un document attend sa signature, avec un lien vers la page « Mes documents à signer » : indispensable pour les utilisateurs sans adresse e-mail, qui ne reçoivent jamais le lien de signature.', 'assetsign') }}</div>
           </div>
 
+          {# Issue #569 : espace « Mon équipe » du responsable, désactivé par défaut (données de personnes). #}
+          <div class="mb-3 form-check">
+            <input type="hidden" name="enable_team_space" value="0">
+            <input type="checkbox" name="enable_team_space" value="1" class="form-check-input" id="enable_team_space" {{ config.enable_team_space|default(0) ? 'checked' : '' }}>
+            <label class="form-check-label" for="enable_team_space"><i class="ti ti-users-group me-1"></i>{{ __('Ouvrir « Mon équipe » aux responsables', 'assetsign') }}</label>
+            <div class="form-text">{{ __('Dans « Mon matériel et mes documents », libre-service compris, un responsable voit les personnes actives dont il est le responsable direct (champ « Superviseur » de leur fiche GLPI) : nom, prénom, matricule, courriel, matériel actuel et documents signés. Il peut aussi déclarer leur départ. Cette fonction montre des données de personnes : vérifiez que les superviseurs sont à jour et informez les personnes concernées avant de l\'activer. Réglage de l\'entité des personnes, repris par ses sous-entités sans réglage propre.', 'assetsign') }}</div>
+          </div>
+
           <div class="mb-3 form-check">
             <input type="hidden" name="enable_in_person_signature" value="0">
             <input type="checkbox" name="enable_in_person_signature" value="1" class="form-check-input" id="enable_in_person_signature" {{ config.enable_in_person_signature|default(0) ? 'checked' : '' }}>

@@ -67,6 +67,10 @@ final class DepartureTicket
             __('Le départ de %s est préparé : le matériel ci-dessous est à récupérer. La personne a reçu la fiche de restitution à signer.', 'assetsign'),
             $name
          )),
+         // Issue #569
+         (int) ($departure->fields['users_id_requester'] ?? 0) > 0
+            ? TwigBlocks::p(sprintf(__('Départ déclaré par %s, responsable de cette personne.', 'assetsign'), self::personName((int) $departure->fields['users_id_requester'])))
+            : null,
          self::itemList($departure->getItemLines()),
          self::departureLink($departure),
       ]);

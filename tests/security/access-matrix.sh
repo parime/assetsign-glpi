@@ -382,5 +382,46 @@ fi
 expect "front/mysignatures.php : campagne de B"                  404 "$(code "$P/mysignatures.php?campaign=$(id campaign_B)")"
 expect "front/mysignatures.php : cloturer la campagne de B"       404 "$(post mysignatures.php "close_campaign=$(id campaign_B)")"
 
+# Issue #569 : « Mon équipe ». Ni le technicien ni le super-admin ne sont responsables de l'équipier de A :
+# leurs droits sur le plugin n'ouvrent rien ici. Puis un responsable en libre-service : son équipe de A,
+# mais ni une personne d'un autre responsable, ni une personne de B dont il est pourtant le responsable
+# (entité qu'il ne voit pas), en changeant l'identifiant de la personne ou du document.
+expect "front/myteam.php : page « Mon équipe »"                 200   "$(code "$P/myteam.php")"
+expect "front/myteam.php : personne de l'équipe d'un autre"     404   "$(code "$P/myteam.php?user=$(id equipier_A)")"
+expect "front/myteam.php : son document signé"                  404   "$(code "$P/myteam.php?user=$(id equipier_A)&doc=sheet&id=$(id feuille_equipier_A)")"
+expect "front/myteam.php : son départ"                          404   "$(post myteam.php "declare_departure=1&user=$(id equipier_A)&date_departure=$(date +%F)")"
+if [ "$ROLE" = limited ]; then
+  expect "front/myteam.php : visiteur non connecté"             302   "$(curl -s -o /dev/null -w '%{http_code}' "$P/myteam.php")"
+  rm -f "$JAR"
+  token=$(curl -s -c "$JAR" -b "$JAR" "$BASE/" | grep -o 'name="_glpi_csrf_token" value="[^"]*"' | sed 's/.*value="//;s/"//')
+  curl -s -o /dev/null -c "$JAR" -b "$JAR" --data-urlencode "login_name=securite-responsable" --data-urlencode "login_password=$PASSWORD" \
+    --data-urlencode "_glpi_csrf_token=$token" -d noAUTO=1 "$BASE/front/login.php"
+  # central.php est refusé au libre-service : jeton pris sur la page des préférences.
+  csrf() { curl -s -c "$JAR" -b "$JAR" "$BASE/front/preference.php" | grep -o 'glpi:csrf_token" content="[^"]*"' | sed 's/.*content="//;s/"//'; }
+  team=$(page "$P/myteam.php")
+  shows  "front/myteam.php : son équipe"                        "myteam.php?user=$(id equipier_A)\"" oui "$team"
+  shows  "front/myteam.php : équipe d'un autre responsable"     "myteam.php?user=$(id autre_A)\"" non "$team"
+  shows  "front/myteam.php : personne de B"                     "myteam.php?user=$(id equipier_B)\"" non "$team"
+  shows  "front/mysignatures.php : lien vers son équipe"        "/front/myteam.php" oui "$(page "$P/mysignatures.php")"
+  shows  "front/myteam.php : matériel de son équipier"          "PC equipe securite equipier_A" oui "$(page "$P/myteam.php?user=$(id equipier_A)")"
+  expect "front/myteam.php : document de son équipier"          200   "$(code "$P/myteam.php?user=$(id equipier_A)&doc=sheet&id=$(id feuille_equipier_A)")"
+  expect "front/mysignatures.php : même document, autre page"   404   "$(code "$P/mysignatures.php?doc=sheet&id=$(id feuille_equipier_A)")"
+  expect "front/myteam.php : document d'un autre, sous le nom de son équipier" 404 "$(code "$P/myteam.php?user=$(id equipier_A)&doc=sheet&id=$(id feuille_autre_A)")"
+  expect "front/myteam.php : document de B, sous le nom de son équipier" 404 "$(code "$P/myteam.php?user=$(id equipier_A)&doc=sheet&id=$(id feuille_equipier_B)")"
+  expect "front/myteam.php : nature de document forgée"         404   "$(code "$P/myteam.php?user=$(id equipier_A)&doc=..%2Fsheet&id=$(id feuille_equipier_A)")"
+  for other in autre_A equipier_B responsable technician; do
+    expect "front/myteam.php : fiche de $other"                 404   "$(code "$P/myteam.php?user=$(id $other)")"
+    expect "front/myteam.php : départ de $other"                404   "$(post myteam.php "declare_departure=1&user=$(id $other)&date_departure=$(date +%F)")"
+  done
+  for other in autre_A equipier_B; do
+    expect "front/myteam.php : document de $other"              404   "$(code "$P/myteam.php?user=$(id $other)&doc=sheet&id=$(id feuille_$other)")"
+  done
+  expect "front/myteam.php : départ sans jeton CSRF"            403   "$(code -d "declare_departure=1&user=$(id equipier_A)&date_departure=$(date +%F)" "$P/myteam.php")"
+  shows  "front/myteam.php : aucun départ après ces refus"      "name=\"declare_departure\"" oui "$(page "$P/myteam.php?user=$(id equipier_A)")"
+  expect "front/myteam.php : départ de son équipier"            302   "$(post myteam.php "declare_departure=1&user=$(id equipier_A)&date_departure=$(date +%F)")"
+  shows  "front/myteam.php : départ en cours, plus de bouton"   "name=\"declare_departure\"" non "$(page "$P/myteam.php?user=$(id equipier_A)")"
+  expect "front/departure.php : liste des départs"              403   "$(code "$P/departure.php")"
+fi
+
 rm -f "$JAR"
 exit $FAIL

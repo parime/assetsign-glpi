@@ -169,6 +169,9 @@ class Config extends Compat\Base\ConfigBase
         // par defaut - change le modele de securite (l'identite du signataire est
         // attestee par le technicien temoin, plus prouvee par sa propre connexion).
         'enable_in_person_signature'          => 0,
+        // Issue #569 : espace « Mon équipe » du responsable (TeamSpace). Il montre des données de
+        // personnes : désactivé par défaut.
+        'enable_team_space'                   => 0,
         // Issue #275 : signer en tapant son nom (signature electronique simple, comme le trace).
         'allow_typed_signature'               => 1,
         // Depart d'un salarie (issue #157) : declencheurs automatiques du dossier de
@@ -1167,6 +1170,10 @@ class Config extends Compat\Base\ConfigBase
              $data[$listField] = StockThreshold::encodeIds($input[$listField]);
           }
        }
+       // Issue #569 : absent de l'appel, le réglage enregistré ne change pas (le formulaire l'envoie toujours).
+       if (array_key_exists('enable_team_space', $input)) {
+          $data['enable_team_space'] = (int) !empty($input['enable_team_space']);
+       }
        if (array_key_exists('currency_before', $input)) {
           $data['currency_before'] = (int) $input['currency_before'] === 1 ? 1 : 0;
        }
@@ -1572,6 +1579,7 @@ class Config extends Compat\Base\ConfigBase
                 `sheet_retention_mode` tinyint NOT NULL DEFAULT 0,
                 `sheet_retention_years` int unsigned NOT NULL DEFAULT 5,
                 `sheet_retention_delete_pdf` tinyint NOT NULL DEFAULT 0,
+                `enable_team_space` tinyint NOT NULL DEFAULT 0,
                 `date_creation` timestamp NULL DEFAULT NULL,
                 `date_mod` timestamp NULL DEFAULT NULL,
                 PRIMARY KEY (`id`),
@@ -2012,6 +2020,11 @@ class Config extends Compat\Base\ConfigBase
              $migration->addField($table, 'sheet_retention_mode', 'bool', ['value' => 0]);
              $migration->addField($table, 'sheet_retention_years', 'integer', ['value' => 5]);
              $migration->addField($table, 'sheet_retention_delete_pdf', 'bool', ['value' => 0]);
+             $migration->migrationOneTable($table);
+         }
+         // Issue #569 : espace du responsable, desactive par defaut (donnees de personnes).
+         if (!$DB->fieldExists($table, 'enable_team_space')) {
+             $migration->addField($table, 'enable_team_space', 'bool', ['value' => 0]);
              $migration->migrationOneTable($table);
          }
          // Issue #554 : quantites du parc et alerte de stock bas.
