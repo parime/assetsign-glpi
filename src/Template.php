@@ -270,7 +270,7 @@ class Template extends Compat\Base\TemplateBase
 
    private function explainLastDefault(): void {
        \Session::addMessageAfterRedirect(htmlescape(sprintf(
-           __('Le gabarit « %1$s » est le seul gabarit par défaut de la catégorie « %2$s » à l\'entité racine : il ne peut pas être supprimé, désactivé, déplacé ni perdre son statut par défaut. Choisissez d\'abord un autre gabarit par défaut pour cette catégorie.', 'assetsign'),
+           __('Le gabarit « %1$s » est le seul gabarit par défaut du type « %2$s » à l\'entité racine : il ne peut pas être supprimé, désactivé, déplacé ni perdre son statut par défaut. Choisissez d\'abord un autre gabarit par défaut pour ce type.', 'assetsign'),
            (string) $this->fields['name'],
            (string) Assetsign::getTypes()[(int) $this->fields['type']],
        )), false, ERROR);
@@ -300,7 +300,7 @@ class Template extends Compat\Base\TemplateBase
           $other = new self();
          if ($other->can((int) $row['id'], UPDATE) && $other->update(['id' => (int) $row['id'], 'is_default' => 0])) {
              \Session::addMessageAfterRedirect(htmlescape(sprintf(
-                 __('Le gabarit « %s » n\'est plus le gabarit par défaut de cette catégorie.', 'assetsign'),
+                 __('Le gabarit « %s » n\'est plus le gabarit par défaut de ce type.', 'assetsign'),
                  (string) $row['name'],
              )), false, INFO);
          }

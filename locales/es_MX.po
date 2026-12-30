@@ -1438,22 +1438,6 @@ msgstr ""
 "vista previa se actualiza automáticamente en cuanto modifica un ajuste o "
 "cambia de pestaña, incluso antes de guardar."
 
-#: templates/config_form.html.twig
-msgid ""
-"Ce gabarit est hérité d'une entité parente : l'enregistrer ici le modifie "
-"pour toutes les entités qui en héritent, pas seulement celle-ci."
-msgstr ""
-"Esta plantilla se hereda de una entidad superior: guardarla aquí la modifica "
-"para todas las entidades que heredan de ella, no solo esta."
-
-#: templates/config_form.html.twig
-msgid "Enregistrer le gabarit"
-msgstr "Guardar la plantilla"
-
-#: templates/config_form.html.twig
-msgid "Gérer tous les gabarits de ce type"
-msgstr "Gestionar todas las plantillas de este tipo"
-
 #: templates/maintenance_tab.html.twig
 msgid "Aucune fiche de maintenance enregistrée pour ce matériel."
 msgstr "Ninguna ficha de mantenimiento registrada para este equipo."
@@ -12996,14 +12980,66 @@ msgstr "Reserva no encontrada."
 msgid "La date de la réservation ne peut pas être reprise sur cette fiche."
 msgstr "La fecha de la reserva no se puede usar en esta ficha."
 
+#: src/SetupWizard.php:121 templates/_template_link.html.twig
+msgid "Configuration > Intitulés"
+msgstr "Configuración > Desplegables"
+
+#: src/Template.php:273
+#, php-format
+msgid "Le gabarit « %1$s » est le seul gabarit par défaut du type « %2$s » à l'entité racine : il ne peut pas être supprimé, désactivé, déplacé ni perdre son statut par défaut. Choisissez d'abord un autre gabarit par défaut pour ce type."
+msgstr "La plantilla «%1$s» es la única plantilla predeterminada del tipo «%2$s» en la entidad raíz: no se puede eliminar, desactivar, mover ni quitarle el estado predeterminado. Elija primero otra plantilla predeterminada para este tipo."
+
+#: src/Template.php:303
+#, php-format
+msgid "Le gabarit « %s » n'est plus le gabarit par défaut de ce type."
+msgstr "La plantilla «%s» ya no es la plantilla predeterminada de este tipo."
+
+#: templates/_template_link.html.twig
+msgid "Aucun gabarit par défaut : la fiche n'a pas de texte."
+msgstr "Sin plantilla predeterminada: la ficha no tiene texto."
+
+#: templates/_template_link.html.twig
+msgid "Gérer les gabarits de ce type"
+msgstr "Gestionar las plantillas de este tipo"
+
+#: templates/_template_link.html.twig
+#, php-format
+msgid "Texte de la fiche (conditions générales, charte) : gabarit « %s »."
+msgstr "Texto de la ficha (condiciones generales, normativa): plantilla «%s»."
+
+#: templates/config_form.html.twig
+msgid "Gérer les chartes"
+msgstr "Gestionar las normativas"
+
+#: templates/template_form.html.twig
+msgid "Copie d'un gabarit existant : modifiez-la, puis cliquez sur « Créer ». Le gabarit d'origine ne change pas."
+msgstr "Copia de una plantilla existente: modifíquela y haga clic en «Crear». La plantilla original no cambia."
+
+#: templates/template_form.html.twig
+msgid "Dupliquer"
+msgstr "Duplicar"
+
+#: templates/template_form.html.twig
+msgid "Il remplace le gabarit par défaut actuel de ce type dans la même entité."
+msgstr "Sustituye a la plantilla predeterminada actual de este tipo en la misma entidad."
+
+#: templates/template_form.html.twig
+msgid "Lecture seule : votre profil ou votre entité ne permet pas de modifier ce gabarit."
+msgstr "Solo lectura: su perfil o su entidad no permite modificar esta plantilla."
+
+#: templates/template_form.html.twig
+msgid "Seul gabarit par défaut de ce type à l'entité racine : il ne peut être ni supprimé, ni désactivé. Pour le remplacer, cochez cette case sur un autre gabarit du même type."
+msgstr "Única plantilla predeterminada de este tipo en la entidad raíz: no se puede eliminar ni desactivar. Para sustituirla, marque esta casilla en otra plantilla del mismo tipo."
+
+#: templates/template_form.html.twig
+msgid "Une entité sans gabarit par défaut utilise celui de l'entité parente la plus proche qui a coché « Sous-entités », puis celui de l'entité racine, qui sert toujours à toutes les entités."
+msgstr "Una entidad sin plantilla predeterminada utiliza la de la entidad superior más cercana que haya marcado «Entidades hijas» y, después, la de la entidad raíz, que siempre sirve para todas las entidades."
+
 #~ msgid "Configuration assetsign & signature"
 #~ msgstr "Configuración de entrega y firma"
 
 #~ msgid "+ Nouveau gabarit"
 #~ msgstr "+ Nueva plantilla"
-
-#~ msgid "Gérer les gabarits de ce type"
-#~ msgstr "Gestionar las plantillas de este tipo"
 
 #~ msgid "Accessoires d'attribution"
 #~ msgstr "Accesorios de atribución"
