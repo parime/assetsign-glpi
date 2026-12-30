@@ -85,7 +85,7 @@
         <p class="text-muted">{{ __('Aucune correspondance pour le moment : aucun budget de service ne sera posé.', 'assetsign') }}</p>
       {% else %}
         <div class="table-responsive">
-          <table class="table table-sm">
+          <table class="table table-sm align-middle">
             <thead><tr><th>{{ __('Service', 'assetsign') }}</th><th>{{ __('Budget', 'assetsign') }}</th><th></th></tr></thead>
             <tbody>
               {% for row in budget.mappings %}
