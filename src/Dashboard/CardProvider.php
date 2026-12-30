@@ -138,7 +138,7 @@ final class CardProvider
    }
 
    private static function countByStatus(array $statuses, string $label, array $params): array {
-       global $DB, $CFG_GLPI;
+       global $DB;
 
        // Restreint aux entites actives de la session, exactement comme le fait
        // Glpi\Dashboard\Provider::bigNumberItem() pour tout itemtype "entity
@@ -158,7 +158,9 @@ final class CardProvider
 
        return [
            'number' => $count,
-           'url'    => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/assetsign.php',
+           // Issue #571 : la liste filtrée sur les fiches comptées (sans filtre, elle s'ouvre sur
+           // les attributions en attente).
+           'url'    => Assetsign::getListURL($statuses),
            'label'  => __($label, 'assetsign'),
            'icon'   => Assetsign::getIcon(),
        ];

@@ -12,8 +12,25 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
-{# Issue #282 : en-tête de la liste des attributions (compteurs cliquables, nouvelle attribution,
-   fiches en attente de signature). Compteurs et fiches limités aux entités actives. #}
+{# Issue #282 : en-tête de la liste des attributions (compteurs cliquables, nouvelle attribution).
+   Issue #571 : les actions des fiches en attente sont sur les lignes de la liste, dont les boutons
+   envoient le formulaire ci-dessous (attribut HTML form). Compteurs limités aux entités actives. #}
+{% if can_create %}
+  <form method="post" action="{{ new_url }}" id="assetsign-row-actions">
+    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+  </form>
+{% endif %}
+{# Issue #277 : lien créé à l'instant, affiché une seule fois (le jeton n'est pas relisible). #}
+{% for s in shared_links %}
+  <div class="alert alert-success d-block assetsign-shared-link-card" role="status">
+    <div class="fw-bold"><i class="ti ti-link me-1"></i>{{ __('Nouveau lien de signature', 'assetsign') }} · {{ s.item }}{% if s.beneficiary %} · {{ s.beneficiary }}{% endif %}</div>
+    <div class="small mb-1">{{ __('Envoyez-le par Teams, chat ou SMS. Il remplace le lien envoyé précédemment, qui ne fonctionne plus. Il ne sera plus affiché après avoir quitté cette page.', 'assetsign') }}</div>
+    <div class="input-group input-group-sm">
+      <input type="text" class="form-control assetsign-shared-link" value="{{ s.link }}" readonly aria-label="{{ __('Nouveau lien de signature', 'assetsign') }}">
+      <button type="button" class="btn btn-primary assetsign-copy-link-btn"><i class="ti ti-copy me-1"></i>{{ __('Copier', 'assetsign') }}</button>
+    </div>
+  </div>
+{% endfor %}
 {% if can_create %}
   <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
     <a href="{{ new_url }}" class="btn btn-primary"><i class="ti ti-file-plus me-1"></i>{{ __('Nouvelle attribution', 'assetsign') }}</a>
@@ -23,8 +40,8 @@
 
 <div class="row row-cards mb-3">
   {% for c in counters %}
-    <div class="col-6 col-lg-3">
-      <a href="{{ c.url }}" class="card card-sm card-link text-decoration-none h-100">
+    <div class="col-6 col-lg">
+      <a href="{{ c.url }}" class="card card-sm card-link text-decoration-none h-100{% if c.active %} border-primary bg-primary-subtle{% endif %}"{% if c.active %} aria-current="true"{% endif %}>
         <div class="card-body d-flex align-items-center gap-3">
           <span class="avatar {{ c.color }}"><i class="{{ c.icon }} fs-2"></i></span>
           <div>
@@ -37,56 +54,19 @@
   {% endfor %}
 </div>
 
-{% if pending|length %}
-  <div class="card mb-3" id="assetsign-pending-sheets">
-    <div class="card-header">
-      <h3 class="card-title"><i class="ti ti-clock me-2"></i>{{ __('Attributions en attente de signature', 'assetsign') }}</h3>
-      {% if pending|length >= pending_limit %}
-        <div class="card-actions"><a href="{{ pending_url }}">{{ __('Voir toute la liste', 'assetsign') }}</a></div>
-      {% endif %}
-    </div>
-    <div class="list-group list-group-flush">
-      {% for p in pending %}
-        <div class="list-group-item">
-          <div class="d-flex flex-wrap align-items-center gap-2">
-            <span class="avatar avatar-sm bg-secondary-subtle text-secondary-emphasis"><i class="{{ type_icons[p.type]|default('ti ti-file') }}"></i></span>
-            <div class="flex-fill" style="min-width: 12rem;">
-              <a href="{{ new_url }}?id={{ p.id }}" class="fw-bold">{{ p.item }}</a>
-              <div class="small text-secondary">
-                {{ types[p.type]|default('') }}{% if p.beneficiary %} · {{ p.beneficiary }}{% endif %}{% if p.date_sent %} · {{ __('Envoyé le', 'assetsign') }} {{ p.date_sent|formatted_datetime }}{% endif %}
-              </div>
-            </div>
-            <span class="badge {{ status_badges[p.status]|default('bg-secondary-subtle text-secondary-emphasis') }}">{{ statuses[p.status] }}</span>
-            {% if can_update %}
-              <div class="d-flex flex-wrap gap-1">
-                <form method="post" action="{{ new_url }}" class="d-inline">
-                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
-                  <input type="hidden" name="id" value="{{ p.id }}">
-                  <button type="submit" name="copy_link" class="btn btn-sm btn-outline-secondary" title="{{ __('Sans e-mail : crée un nouveau lien à envoyer vous-même (Teams, chat, SMS). L\'ancien lien cesse de fonctionner.', 'assetsign') }}"><i class="ti ti-link me-1"></i>{{ __('Copier un nouveau lien', 'assetsign') }}</button>
-                  <button type="submit" name="relance" class="btn btn-sm btn-outline-secondary"><i class="ti ti-bell-ringing me-1"></i>{{ __('Relancer', 'assetsign') }}</button>
-                  {% if p.can_cancel %}
-                    <button type="submit" name="cancel_request" class="btn btn-sm btn-outline-danger" onclick="return confirm('{{ __('Annuler cette demande de signature ?', 'assetsign')|e('js') }}');"><i class="ti ti-x me-1"></i>{{ __('Annuler', 'assetsign') }}</button>
-                  {% endif %}
-                </form>
-              </div>
-            {% endif %}
-          </div>
-          {# Issue #277 : lien créé à l'instant, affiché une seule fois (le jeton n'est pas relisible). #}
-          {% if p.shared_link %}
-            <div class="mt-2">
-              <div class="small text-secondary mb-1">{{ __('Envoyez-le par Teams, chat ou SMS. Il remplace le lien envoyé précédemment, qui ne fonctionne plus. Il ne sera plus affiché après avoir quitté cette page.', 'assetsign') }}</div>
-              <div class="input-group input-group-sm">
-                <input type="text" class="form-control assetsign-shared-link" value="{{ p.shared_link }}" readonly aria-label="{{ __('Nouveau lien de signature', 'assetsign') }}">
-                <button type="button" class="btn btn-primary assetsign-copy-link-btn"><i class="ti ti-copy me-1"></i>{{ __('Copier', 'assetsign') }}</button>
-              </div>
-            </div>
-          {% endif %}
-        </div>
-      {% endfor %}
-    </div>
+{% if none_pending %}
+  <div class="alert alert-info d-flex flex-wrap align-items-center gap-2" id="assetsign-none-pending" role="status">
+    <i class="ti ti-circle-check fs-2"></i>
+    <span class="flex-fill">{{ shows_all ? __('Aucune attribution en attente de signature. Toutes les attributions sont affichées ci-dessous.', 'assetsign') : __('Aucune attribution en attente de signature.', 'assetsign') }}</span>
+    {% if not shows_all %}
+      <a href="{{ all_url }}" class="btn btn-sm btn-primary"><i class="ti ti-list me-1"></i>{{ __('Toutes les attributions', 'assetsign') }}</a>
+    {% endif %}
   </div>
+{% endif %}
+
+{% if shared_links|length %}
   <script>
-    document.querySelectorAll('#assetsign-pending-sheets .assetsign-copy-link-btn').forEach(function (btn) {
+    document.querySelectorAll('.assetsign-shared-link-card .assetsign-copy-link-btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var field = btn.parentNode.querySelector('.assetsign-shared-link');
         var done = function () { btn.innerHTML = '<i class="ti ti-check me-1"></i>{{ __('Copié', 'assetsign')|e('js') }}'; };
