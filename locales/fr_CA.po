@@ -13554,3 +13554,389 @@ msgstr "Groupes : %s (sous-groupes compris)"
 #, php-format
 msgid "Groupes : %s (sans les sous-groupes)"
 msgstr "Groupes : %s (sans les sous-groupes)"
+
+msgid ""
+"La fiche est préparée au nom saisi. Quand le compte GLPI existe, vous "
+"confirmez son rattachement : la personne peut alors signer. Le matériel "
+"reste non attribué dans GLPI jusque-là."
+msgstr ""
+"La fiche est préparée au nom saisi. Quand le compte GLPI existe, vous "
+"confirmez son rattachement : la personne peut alors signer. Le matériel "
+"reste non attribué dans GLPI jusque-là."
+
+msgid "En attente de rattachement"
+msgstr "En attente de rattachement"
+
+#, php-format
+msgid ""
+"Période refusée : la date de début doit précéder la date de fin, sur %d ans "
+"au plus. Le mois précédent est affiché."
+msgstr ""
+"Période refusée : la date de début doit précéder la date de fin, sur %d ans "
+"au plus. Le mois précédent est affiché."
+
+#, php-format
+msgid "Jours d'usage du %1$s au %2$s"
+msgstr "Jours d'usage du %1$s au %2$s"
+
+msgid "Période"
+msgstr "Période"
+
+msgid "Du"
+msgstr "Du"
+
+msgid "Au (compris)"
+msgstr "Au (compris)"
+
+msgid "Ajouter le nom du bénéficiaire"
+msgstr "Ajouter le nom du bénéficiaire"
+
+msgid "Calculer"
+msgstr "Calculer"
+
+msgid "Exporter les totaux (CSV)"
+msgstr "Exporter les totaux (CSV)"
+
+msgid "Exporter le détail (CSV)"
+msgstr "Exporter le détail (CSV)"
+
+msgid ""
+"Même calcul qu'à l'écran. Chaque export est noté dans les journaux de GLPI."
+msgstr ""
+"Même calcul qu'à l'écran. Chaque export est noté dans les journaux de GLPI."
+
+msgid "Règle de calcul"
+msgstr "Règle de calcul"
+
+msgid ""
+"Seules les fiches signées comptent, à leur date de signature : remise, "
+"restitution, remplacement, don, vente, destruction. Le matériel remis avec "
+"compte aussi, une ligne par matériel."
+msgstr ""
+"Seules les fiches signées comptent, à leur date de signature : remise, "
+"restitution, remplacement, don, vente, destruction. Le matériel remis avec "
+"compte aussi, une ligne par matériel."
+
+msgid ""
+"Le jour de remise compte, le jour de retour ne compte pas. Un matériel rendu"
+" puis remis le même jour n'est donc compté qu'une fois."
+msgstr ""
+"Le jour de remise compte, le jour de retour ne compte pas. Un matériel rendu"
+" puis remis le même jour n'est donc compté qu'une fois."
+
+msgid ""
+"Une attribution en cours compte jusqu'à la fin de la période. Si la période "
+"n'est pas terminée, elle compte jusqu'à aujourd'hui compris."
+msgstr ""
+"Une attribution en cours compte jusqu'à la fin de la période. Si la période "
+"n'est pas terminée, elle compte jusqu'à aujourd'hui compris."
+
+msgid ""
+"Le service est le groupe par défaut de la personne dans GLPI ou, si elle "
+"n'en a pas, son groupe quand il est unique."
+msgstr ""
+"Le service est le groupe par défaut de la personne dans GLPI ou, si elle "
+"n'en a pas, son groupe quand il est unique."
+
+msgid ""
+"Changement de service pendant la période : les jours sont partagés d'après "
+"l'historique de la fiche utilisateur, le jour du changement comptant pour le"
+" nouveau service. Si cet historique a été purgé, tout est compté au service "
+"actuel."
+msgstr ""
+"Changement de service pendant la période : les jours sont partagés d'après "
+"l'historique de la fiche utilisateur, le jour du changement comptant pour le"
+" nouveau service. Si cet historique a été purgé, tout est compté au service "
+"actuel."
+
+msgid ""
+"Sans service connu (personne sans groupe, avec plusieurs groupes sans groupe"
+" par défaut, ou fiche anonymisée), les jours sont totalisés dans « Sans "
+"service », jamais répartis."
+msgstr ""
+"Sans service connu (personne sans groupe, avec plusieurs groupes sans groupe"
+" par défaut, ou fiche anonymisée), les jours sont totalisés dans « Sans "
+"service », jamais répartis."
+
+msgid ""
+"Un matériel repris sans restitution signée continue de compter : il est "
+"signalé « À vérifier » s'il n'est plus affecté à cette personne dans GLPI. "
+"Les fiches à la corbeille et celles d'un matériel supprimé définitivement ne"
+" comptent pas."
+msgstr ""
+"Un matériel repris sans restitution signée continue de compter : il est "
+"signalé « À vérifier » s'il n'est plus affecté à cette personne dans GLPI. "
+"Les fiches à la corbeille et celles d'un matériel supprimé définitivement ne"
+" comptent pas."
+
+msgid ""
+"La page compte des jours, sans montant : appliquez vos tarifs dans le "
+"fichier exporté."
+msgstr ""
+"La page compte des jours, sans montant : appliquez vos tarifs dans le "
+"fichier exporté."
+
+#, php-format
+msgid "Période non terminée : les jours sont comptés jusqu'au %s compris."
+msgstr "Période non terminée : les jours sont comptés jusqu'au %s compris."
+
+#, php-format
+msgid ""
+"%d ligne à vérifier : le matériel n'est plus affecté à cette personne dans "
+"GLPI, mais aucune restitution n'est signée."
+msgid_plural ""
+"%d lignes à vérifier : le matériel n'est plus affecté à ces personnes dans "
+"GLPI, mais aucune restitution n'est signée."
+msgstr[0] ""
+"%d ligne à vérifier : le matériel n'est plus affecté à cette personne dans "
+"GLPI, mais aucune restitution n'est signée."
+msgstr[1] ""
+"%d lignes à vérifier : le matériel n'est plus affecté à ces personnes dans "
+"GLPI, mais aucune restitution n'est signée."
+
+msgid "Aucun jour d'usage sur cette période."
+msgstr "Aucun jour d'usage sur cette période."
+
+msgid "Aucune attribution signée n'était en cours dans les entités choisies."
+msgstr "Aucune attribution signée n'était en cours dans les entités choisies."
+
+msgid "Total par service"
+msgstr "Total par service"
+
+msgid "Service"
+msgstr "Service"
+
+msgid "Jours d'usage"
+msgstr "Jours d'usage"
+
+msgid "Détail par matériel"
+msgstr "Détail par matériel"
+
+#, php-format
+msgid ""
+"%1$d premières lignes sur %2$d : l'export contient tout, et les totaux "
+"portent sur toutes les lignes."
+msgstr ""
+"%1$d premières lignes sur %2$d : l'export contient tout, et les totaux "
+"portent sur toutes les lignes."
+
+msgid "Premier jour compté"
+msgstr "Premier jour compté"
+
+msgid "Dernier jour compté"
+msgstr "Dernier jour compté"
+
+msgid "Ouvrir la fiche de remise"
+msgstr "Ouvrir la fiche de remise"
+
+msgid "À vérifier"
+msgstr "À vérifier"
+
+msgid "Préparer la fiche d'un arrivant avant la création de son compte GLPI"
+msgstr "Préparer la fiche d'un arrivant avant la création de son compte GLPI"
+
+msgid ""
+"Ajoute l'action « Arrivant sans compte » à « Nouvelle attribution » : la "
+"fiche est préparée au nom saisi. Rien n'est envoyé ni signé avant qu'un "
+"technicien l'ait rattachée au compte de la personne. Si l'arrivée est "
+"annulée, le nom saisi est effacé."
+msgstr ""
+"Ajoute l'action « Arrivant sans compte » à « Nouvelle attribution » : la "
+"fiche est préparée au nom saisi. Rien n'est envoyé ni signé avant qu'un "
+"technicien l'ait rattachée au compte de la personne. Si l'arrivée est "
+"annulée, le nom saisi est effacé."
+
+msgid ""
+"En attente de rattachement au compte GLPI de la personne : ce document ne "
+"peut pas encore être signé."
+msgstr ""
+"En attente de rattachement au compte GLPI de la personne : ce document ne "
+"peut pas encore être signé."
+
+#, php-format
+msgid "Arrivant sans compte : %s"
+msgstr "Arrivant sans compte : %s"
+
+msgid ""
+"Cette fiche ne peut être ni envoyée ni signée avant d'être rattachée au "
+"compte GLPI de la personne. Le rattachement attribue le matériel à ce compte"
+" dans GLPI et efface le nom saisi."
+msgstr ""
+"Cette fiche ne peut être ni envoyée ni signée avant d'être rattachée au "
+"compte GLPI de la personne. Le rattachement attribue le matériel à ce compte"
+" dans GLPI et efface le nom saisi."
+
+msgid "Comptes au nom proche"
+msgstr "Comptes au nom proche"
+
+msgid ""
+"Aucun compte actif de l'entité ne porte un nom proche. Le compte n'est peut-"
+"être pas encore créé, ou n'a pas encore de profil dans cette entité."
+msgstr ""
+"Aucun compte actif de l'entité ne porte un nom proche. Le compte n'est peut-"
+"être pas encore créé, ou n'a pas encore de profil dans cette entité."
+
+#, php-format
+msgid "identifiant : %s"
+msgstr "identifiant : %s"
+
+msgid "Un autre compte :"
+msgstr "Un autre compte :"
+
+msgid ""
+"J'ai vérifié que ce compte est bien celui de la personne qui a reçu le "
+"matériel."
+msgstr ""
+"J'ai vérifié que ce compte est bien celui de la personne qui a reçu le "
+"matériel."
+
+msgid "Rattacher à ce compte"
+msgstr "Rattacher à ce compte"
+
+msgid ""
+"La personne n'arrive plus ? La fiche part à la corbeille et le nom saisi est"
+" effacé."
+msgstr ""
+"La personne n'arrive plus ? La fiche part à la corbeille et le nom saisi est"
+" effacé."
+
+msgid "Arrivée annulée"
+msgstr "Arrivée annulée"
+
+msgid "Trimestre précédent"
+msgstr "Trimestre précédent"
+
+msgid ""
+"Fiche préparée au nom de l'arrivant. Rattachez-la à son compte dès qu'il "
+"existe : elle pourra alors être envoyée pour signature."
+msgstr ""
+"Fiche préparée au nom de l'arrivant. Rattachez-la à son compte dès qu'il "
+"existe : elle pourra alors être envoyée pour signature."
+
+msgid "Rattachement au compte"
+msgstr "Rattachement au compte"
+
+msgid "Arrivant à rattacher"
+msgstr "Arrivant à rattacher"
+
+msgid "Compte GLPI"
+msgstr "Compte GLPI"
+
+msgid "Arrivants à rattacher à un compte"
+msgstr "Arrivants à rattacher à un compte"
+
+msgid "Arrivant sans compte"
+msgstr "Arrivant sans compte"
+
+msgid ""
+"Le compte GLPI de la personne n'existe pas encore : préparez la fiche à son "
+"nom, elle sera signée une fois rattachée à son compte."
+msgstr ""
+"Le compte GLPI de la personne n'existe pas encore : préparez la fiche à son "
+"nom, elle sera signée une fois rattachée à son compte."
+
+msgid ""
+"Cette fiche attend son rattachement à un compte GLPI : rien ne peut être "
+"envoyé ni signé avant."
+msgstr ""
+"Cette fiche attend son rattachement à un compte GLPI : rien ne peut être "
+"envoyé ni signé avant."
+
+msgid "Ce matériel est déjà attribué à une personne."
+msgstr "Ce matériel est déjà attribué à une personne."
+
+msgid "Le prénom et le nom de l'arrivant sont obligatoires."
+msgstr "Le prénom et le nom de l'arrivant sont obligatoires."
+
+msgid "Mêmes nom et prénom"
+msgstr "Mêmes nom et prénom"
+
+msgid "Même nom de famille"
+msgstr "Même nom de famille"
+
+msgid "Nom proche"
+msgstr "Nom proche"
+
+msgid "Cette fiche n'attend pas de rattachement à un compte."
+msgstr "Cette fiche n'attend pas de rattachement à un compte."
+
+msgid "Choisissez le compte GLPI de la personne."
+msgstr "Choisissez le compte GLPI de la personne."
+
+msgid "Cochez la confirmation : le rattachement engage la personne choisie."
+msgstr "Cochez la confirmation : le rattachement engage la personne choisie."
+
+msgid ""
+"Ce matériel a été attribué entre-temps à une autre personne dans GLPI : "
+"annulez cette fiche ou corrigez le matériel."
+msgstr ""
+"Ce matériel a été attribué entre-temps à une autre personne dans GLPI : "
+"annulez cette fiche ou corrigez le matériel."
+
+msgid "Le matériel n'a pas pu être affecté à cette personne dans GLPI."
+msgstr "Le matériel n'a pas pu être affecté à cette personne dans GLPI."
+
+#, php-format
+msgid "Fiche n° %1$s de l'arrivant « %2$s » rattachée au compte %3$s"
+msgstr "Fiche n° %1$s de l'arrivant « %2$s » rattachée au compte %3$s"
+
+msgid "En attente de rattachement depuis aujourd'hui"
+msgstr "En attente de rattachement depuis aujourd'hui"
+
+#, php-format
+msgid "En attente de rattachement depuis %d jour"
+msgid_plural "En attente de rattachement depuis %d jours"
+msgstr[0] "En attente de rattachement depuis %d jour"
+msgstr[1] "En attente de rattachement depuis %d jours"
+
+msgid ""
+"Combien de jours chaque matériel a été utilisé par chaque service sur une "
+"période, pour préparer une refacturation interne."
+msgstr ""
+"Combien de jours chaque matériel a été utilisé par chaque service sur une "
+"période, pour préparer une refacturation interne."
+
+msgid ""
+"Choisissez la période et l'entité, vérifiez les lignes signalées, puis "
+"exportez en CSV pour appliquer vos tarifs. Rien n'est modifié depuis cette "
+"page."
+msgstr ""
+"Choisissez la période et l'entité, vérifiez les lignes signalées, puis "
+"exportez en CSV pour appliquer vos tarifs. Rien n'est modifié depuis cette "
+"page."
+
+msgid ""
+"Fiche rattachée au compte et matériel attribué dans GLPI. Relisez la fiche, "
+"puis envoyez-la pour signature."
+msgstr ""
+"Fiche rattachée au compte et matériel attribué dans GLPI. Relisez la fiche, "
+"puis envoyez-la pour signature."
+
+msgid "Refacturation"
+msgstr "Refacturation"
+
+#, php-format
+msgid "Service supprimé (n° %d)"
+msgstr "Service supprimé (n° %d)"
+
+msgid "Sans service"
+msgstr "Sans service"
+
+msgid "À vérifier : plus affecté à cette personne dans GLPI"
+msgstr "À vérifier : plus affecté à cette personne dans GLPI"
+
+#, php-format
+msgid ""
+"AssetSign, refacturation : %1$s exporte %2$d ligne(s) du %3$s au %4$s, avec "
+"le nom des bénéficiaires"
+msgstr ""
+"AssetSign, refacturation : %1$s exporte %2$d ligne(s) du %3$s au %4$s, avec "
+"le nom des bénéficiaires"
+
+#, php-format
+msgid ""
+"AssetSign, refacturation : %1$s exporte %2$d ligne(s) du %3$s au %4$s, sans "
+"le nom des bénéficiaires"
+msgstr ""
+"AssetSign, refacturation : %1$s exporte %2$d ligne(s) du %3$s au %4$s, sans "
+"le nom des bénéficiaires"

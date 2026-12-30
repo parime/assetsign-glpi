@@ -348,6 +348,36 @@ Les réservations restent celles de GLPI (Outils > Réservations). Le plugin les
 
 La page montre tous les prêts en cours, réservés ou non, et ceux **en retard**. Le rappel par e-mail et le ticket de retard sont ceux des prêts temporaires (onglet **Général**).
 
+### Remettre du matériel à un arrivant sans compte
+
+Pour préparer la fiche d'une personne qui arrive avant que son compte GLPI soit créé. À activer par entité dans Configuration > AssetSign, onglet **Général**, case **Préparer la fiche d'un arrivant avant la création de son compte GLPI** (désactivée par défaut).
+
+1. **Préparer** : Parc > AssetSign > Attributions > **Nouvelle attribution**, choisissez le matériel, puis **Arrivant sans compte**. Saisissez le prénom et le nom, et cliquez sur **Préparer la feuille**. Le matériel doit être libre.
+2. **Attendre le compte** : la fiche porte la pastille **En attente de rattachement**, avec le nombre de jours écoulés. Un compteur en haut de la liste des attributions ouvre toutes ces fiches. Elle ne peut être ni envoyée ni signée, même sur papier.
+3. **Rattacher** : une fois le compte créé, ouvrez la fiche. Les comptes au nom proche sont proposés, aucun n'est choisi d'avance ; vous pouvez aussi en chercher un autre. Vérifiez qu'il s'agit bien de la personne, cochez la confirmation et cliquez sur **Rattacher à ce compte**. Le matériel lui est attribué dans GLPI et le nom saisi est effacé.
+4. **Envoyer** : relisez la fiche, puis envoyez-la pour signature comme les autres.
+
+- **La personne n'arrive plus** : le bouton **Arrivée annulée** met la fiche à la corbeille et efface le nom saisi.
+- **Deux personnes du même nom** : rien n'est jamais rattaché automatiquement, le choix vous revient. L'identifiant de chaque compte est affiché.
+- **Compte absent de la liste** : il doit être actif, avoir commencé sa période de validité et avoir un profil dans l'entité de la fiche.
+
+### Refacturer l'usage du matériel aux services
+
+Parc > AssetSign > Attributions > **Refacturation** compte les jours pendant lesquels chaque matériel a été utilisé, service par service, d'après les fiches signées. Il faut le droit de lire les attributions, et seules vos entités sont comptées.
+
+1. Choisissez la période (le mois précédent est proposé) et, si besoin, une entité, puis cliquez sur **Calculer**.
+2. Regardez les lignes **À vérifier** : le matériel n'est plus affecté à la personne dans GLPI, mais aucune restitution n'est signée. Il continue donc de compter.
+3. **Exporter les totaux** ou **Exporter le détail** (CSV) : même calcul qu'à l'écran. Appliquez vos tarifs dans le fichier ; le plugin n'en connaît aucun.
+
+Comment les jours sont comptés :
+
+- **Remise et retour** : le jour de remise compte, le jour de retour ne compte pas. Remis le 5 et rendu le 8 : 3 jours.
+- **Attribution en cours** : elle compte jusqu'à la fin de la période, ou jusqu'à aujourd'hui compris si la période n'est pas terminée.
+- **Service** : le groupe par défaut de la personne, sinon son groupe quand il est unique. Sinon, les jours vont dans **Sans service**, sans être répartis.
+- **Changement de service** : les jours sont partagés d'après l'historique de la fiche utilisateur ; le jour du changement compte pour le nouveau service. Si cet historique a été purgé, tout est compté au service actuel.
+
+Le nom des bénéficiaires n'apparaît que si vous cochez **Ajouter le nom du bénéficiaire**. Chaque export est noté dans les journaux de GLPI (Administration > Journaux).
+
 ### Faire approuver une sortie du parc
 
 Pour qu'un responsable donne son accord avant un don, une vente, une destruction ou une réforme. À activer par entité dans Configuration > AssetSign > **Sortie du parc**, onglet **Approbation** (désactivé par défaut) : cochez les sorties concernées, puis choisissez la personne ou le groupe qui approuve. L'approbateur doit avoir le droit de valider les demandes dans son profil GLPI.
@@ -888,6 +918,36 @@ Reservations stay in GLPI (Tools > Reservations). The plugin reads them, and nev
 - **On return**: on the planned day (or a few days before, configurable), a **Prepare the return** button appears on the form and in the list of loans. Nothing is created or closed without your click. "Signature on return" (**Return** tab) is also needed.
 
 The page shows all current loans, reserved or not, and the **overdue** ones. The reminder e-mail and the overdue ticket are those of temporary loans (**General** tab).
+
+### Handing over equipment to a newcomer without an account
+
+To prepare the form of someone who arrives before their GLPI account exists. Enable it per entity in Setup > AssetSign, **General** tab, **Prepare a newcomer's form before their GLPI account is created** (disabled by default).
+
+1. **Prepare**: Assets > AssetSign > Handovers > **New handover**, choose the item, then **Newcomer without an account**. Enter the first and last name and click **Prepare the form**. The item must be free.
+2. **Wait for the account**: the form shows the **Waiting to be linked** badge with the number of days elapsed. A counter at the top of the list opens all these forms. It can be neither sent nor signed, not even on paper.
+3. **Link**: once the account exists, open the form. Accounts with a similar name are suggested, none is chosen in advance; you can also search for another one. Check that it is the right person, tick the confirmation and click **Link to this account**. The item is assigned to them in GLPI and the name you typed is erased.
+4. **Send**: read the form again, then send it for signature like any other.
+
+- **The person is no longer coming**: the **Arrival cancelled** button moves the record to the trash bin and erases the name you typed.
+- **Two people with the same name**: nothing is ever linked automatically, the choice is yours. The login of each account is shown.
+- **Account missing from the list**: it must be active, within its validity dates and have a profile in the entity of the form.
+
+### Charging equipment usage back to departments
+
+Assets > AssetSign > Handovers > **Chargeback** counts the days each item was used, department by department, from the signed forms. You need the right to read handovers, and only your entities are counted.
+
+1. Choose the period (the previous month is suggested) and an entity if needed, then click **Calculate**.
+2. Look at the **To check** rows: the item is no longer assigned to the person in GLPI, but no return has been signed. It therefore keeps counting.
+3. **Export the totals** or **Export the details** (CSV): same calculation as on screen. Apply your rates in the file; the plugin knows none.
+
+How days are counted:
+
+- **Handover and return**: the handover day counts, the return day does not. Handed over on the 5th and returned on the 8th: 3 days.
+- **Current handover**: it counts until the end of the period, or up to and including today if the period is not over.
+- **Department**: the person's default group, or their only group if they have a single one. Otherwise the days go to **No department** and are not shared out.
+- **Change of department**: days are split using the history of the user record; the day of the change counts for the new department. If that history has been purged, everything is counted for the current department.
+
+Beneficiary names only appear if you tick **Add the beneficiary's name**. Each export is recorded in the GLPI logs (Administration > Logs).
 
 ### Having a disposal approved
 

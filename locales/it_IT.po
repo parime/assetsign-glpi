@@ -13592,3 +13592,394 @@ msgstr "Gruppi: %s (sottogruppi inclusi)"
 #, php-format
 msgid "Groupes : %s (sans les sous-groupes)"
 msgstr "Gruppi: %s (sottogruppi esclusi)"
+
+msgid ""
+"La fiche est préparée au nom saisi. Quand le compte GLPI existe, vous "
+"confirmez son rattachement : la personne peut alors signer. Le matériel "
+"reste non attribué dans GLPI jusque-là."
+msgstr ""
+"La scheda viene preparata con il nome inserito. Quando l'account GLPI "
+"esiste, si conferma il collegamento: la persona può allora firmare. Fino a "
+"quel momento il dispositivo resta non assegnato in GLPI."
+
+msgid "En attente de rattachement"
+msgstr "In attesa di collegamento"
+
+#, php-format
+msgid ""
+"Période refusée : la date de début doit précéder la date de fin, sur %d ans "
+"au plus. Le mois précédent est affiché."
+msgstr ""
+"Periodo rifiutato: la data di inizio deve precedere la data di fine, per %d "
+"anni al massimo. Viene mostrato il mese precedente."
+
+#, php-format
+msgid "Jours d'usage du %1$s au %2$s"
+msgstr "Giorni di utilizzo dal %1$s al %2$s"
+
+msgid "Période"
+msgstr "Periodo"
+
+msgid "Du"
+msgstr "Dal"
+
+msgid "Au (compris)"
+msgstr "Al (compreso)"
+
+msgid "Ajouter le nom du bénéficiaire"
+msgstr "Aggiungi il nome del beneficiario"
+
+msgid "Calculer"
+msgstr "Calcola"
+
+msgid "Exporter les totaux (CSV)"
+msgstr "Esporta i totali (CSV)"
+
+msgid "Exporter le détail (CSV)"
+msgstr "Esporta il dettaglio (CSV)"
+
+msgid ""
+"Même calcul qu'à l'écran. Chaque export est noté dans les journaux de GLPI."
+msgstr ""
+"Stesso calcolo della schermata. Ogni esportazione è annotata nei registri di"
+" GLPI."
+
+msgid "Règle de calcul"
+msgstr "Regola di calcolo"
+
+msgid ""
+"Seules les fiches signées comptent, à leur date de signature : remise, "
+"restitution, remplacement, don, vente, destruction. Le matériel remis avec "
+"compte aussi, une ligne par matériel."
+msgstr ""
+"Contano solo le schede firmate, alla data di firma: consegna, restituzione, "
+"sostituzione, donazione, vendita, distruzione. Conta anche il materiale "
+"consegnato insieme, una riga per dispositivo."
+
+msgid ""
+"Le jour de remise compte, le jour de retour ne compte pas. Un matériel rendu"
+" puis remis le même jour n'est donc compté qu'une fois."
+msgstr ""
+"Il giorno di consegna conta, il giorno di restituzione no. Un dispositivo "
+"reso e riconsegnato lo stesso giorno viene quindi contato una sola volta."
+
+msgid ""
+"Une attribution en cours compte jusqu'à la fin de la période. Si la période "
+"n'est pas terminée, elle compte jusqu'à aujourd'hui compris."
+msgstr ""
+"Una consegna in corso conta fino alla fine del periodo. Se il periodo non è "
+"terminato, conta fino a oggi compreso."
+
+msgid ""
+"Le service est le groupe par défaut de la personne dans GLPI ou, si elle "
+"n'en a pas, son groupe quand il est unique."
+msgstr ""
+"Il servizio è il gruppo predefinito della persona in GLPI o, se non ne ha, "
+"il suo gruppo quando è unico."
+
+msgid ""
+"Changement de service pendant la période : les jours sont partagés d'après "
+"l'historique de la fiche utilisateur, le jour du changement comptant pour le"
+" nouveau service. Si cet historique a été purgé, tout est compté au service "
+"actuel."
+msgstr ""
+"Cambio di servizio durante il periodo: i giorni sono ripartiti in base allo "
+"storico della scheda utente e il giorno del cambio conta per il nuovo "
+"servizio. Se lo storico è stato eliminato, tutto è contato nel servizio "
+"attuale."
+
+msgid ""
+"Sans service connu (personne sans groupe, avec plusieurs groupes sans groupe"
+" par défaut, ou fiche anonymisée), les jours sont totalisés dans « Sans "
+"service », jamais répartis."
+msgstr ""
+"Senza un servizio noto (persona senza gruppo, con più gruppi senza gruppo "
+"predefinito, o scheda anonimizzata), i giorni sono sommati in «Senza "
+"servizio» e mai ripartiti."
+
+msgid ""
+"Un matériel repris sans restitution signée continue de compter : il est "
+"signalé « À vérifier » s'il n'est plus affecté à cette personne dans GLPI. "
+"Les fiches à la corbeille et celles d'un matériel supprimé définitivement ne"
+" comptent pas."
+msgstr ""
+"Un dispositivo ripreso senza restituzione firmata continua a contare: è "
+"segnalato «Da verificare» se non è più assegnato a quella persona in GLPI. "
+"Le schede nel cestino e quelle di un dispositivo eliminato definitivamente "
+"non contano."
+
+msgid ""
+"La page compte des jours, sans montant : appliquez vos tarifs dans le "
+"fichier exporté."
+msgstr ""
+"La pagina conta i giorni, senza importi: applicare le proprie tariffe nel "
+"file esportato."
+
+#, php-format
+msgid "Période non terminée : les jours sont comptés jusqu'au %s compris."
+msgstr "Periodo non terminato: i giorni sono contati fino al %s compreso."
+
+#, php-format
+msgid ""
+"%d ligne à vérifier : le matériel n'est plus affecté à cette personne dans "
+"GLPI, mais aucune restitution n'est signée."
+msgid_plural ""
+"%d lignes à vérifier : le matériel n'est plus affecté à ces personnes dans "
+"GLPI, mais aucune restitution n'est signée."
+msgstr[0] ""
+"%d riga da verificare: il dispositivo non è più assegnato a questa persona "
+"in GLPI, ma nessuna restituzione è firmata."
+msgstr[1] ""
+"%d righe da verificare: i dispositivi non sono più assegnati a queste "
+"persone in GLPI, ma nessuna restituzione è firmata."
+
+msgid "Aucun jour d'usage sur cette période."
+msgstr "Nessun giorno di utilizzo in questo periodo."
+
+msgid "Aucune attribution signée n'était en cours dans les entités choisies."
+msgstr "Nessuna consegna firmata era in corso negli enti scelti."
+
+msgid "Total par service"
+msgstr "Totale per servizio"
+
+msgid "Service"
+msgstr "Servizio"
+
+msgid "Jours d'usage"
+msgstr "Giorni di utilizzo"
+
+msgid "Détail par matériel"
+msgstr "Dettaglio per dispositivo"
+
+#, php-format
+msgid ""
+"%1$d premières lignes sur %2$d : l'export contient tout, et les totaux "
+"portent sur toutes les lignes."
+msgstr ""
+"Prime %1$d righe su %2$d: l'esportazione contiene tutto e i totali "
+"riguardano tutte le righe."
+
+msgid "Premier jour compté"
+msgstr "Primo giorno contato"
+
+msgid "Dernier jour compté"
+msgstr "Ultimo giorno contato"
+
+msgid "Ouvrir la fiche de remise"
+msgstr "Apri la scheda di consegna"
+
+msgid "À vérifier"
+msgstr "Da verificare"
+
+msgid "Préparer la fiche d'un arrivant avant la création de son compte GLPI"
+msgstr ""
+"Preparare la scheda di una persona in arrivo prima della creazione del suo "
+"account GLPI"
+
+msgid ""
+"Ajoute l'action « Arrivant sans compte » à « Nouvelle attribution » : la "
+"fiche est préparée au nom saisi. Rien n'est envoyé ni signé avant qu'un "
+"technicien l'ait rattachée au compte de la personne. Si l'arrivée est "
+"annulée, le nom saisi est effacé."
+msgstr ""
+"Aggiunge l'azione «Nuovo arrivato senza account» a «Nuova consegna»: la "
+"scheda è preparata con il nome inserito. Nulla viene inviato o firmato prima"
+" che un tecnico l'abbia collegata all'account della persona. Se l'arrivo è "
+"annullato, il nome inserito viene cancellato."
+
+msgid ""
+"En attente de rattachement au compte GLPI de la personne : ce document ne "
+"peut pas encore être signé."
+msgstr ""
+"In attesa di collegamento all'account GLPI della persona: questo documento "
+"non può ancora essere firmato."
+
+#, php-format
+msgid "Arrivant sans compte : %s"
+msgstr "Nuovo arrivato senza account: %s"
+
+msgid ""
+"Cette fiche ne peut être ni envoyée ni signée avant d'être rattachée au "
+"compte GLPI de la personne. Le rattachement attribue le matériel à ce compte"
+" dans GLPI et efface le nom saisi."
+msgstr ""
+"Questa scheda non può essere né inviata né firmata prima di essere collegata"
+" all'account GLPI della persona. Il collegamento assegna il dispositivo a "
+"questo account in GLPI e cancella il nome inserito."
+
+msgid "Comptes au nom proche"
+msgstr "Account con un nome simile"
+
+msgid ""
+"Aucun compte actif de l'entité ne porte un nom proche. Le compte n'est peut-"
+"être pas encore créé, ou n'a pas encore de profil dans cette entité."
+msgstr ""
+"Nessun account attivo dell'ente ha un nome simile. Forse l'account non è "
+"ancora stato creato o non ha ancora un profilo in questo ente."
+
+#, php-format
+msgid "identifiant : %s"
+msgstr "identificativo: %s"
+
+msgid "Un autre compte :"
+msgstr "Un altro account:"
+
+msgid ""
+"J'ai vérifié que ce compte est bien celui de la personne qui a reçu le "
+"matériel."
+msgstr ""
+"Ho verificato che questo account sia proprio quello della persona che ha "
+"ricevuto il dispositivo."
+
+msgid "Rattacher à ce compte"
+msgstr "Collega a questo account"
+
+msgid ""
+"La personne n'arrive plus ? La fiche part à la corbeille et le nom saisi est"
+" effacé."
+msgstr ""
+"La persona non arriva più? La scheda va nel cestino e il nome inserito viene"
+" cancellato."
+
+msgid "Arrivée annulée"
+msgstr "Arrivo annullato"
+
+msgid "Trimestre précédent"
+msgstr "Trimestre precedente"
+
+msgid ""
+"Fiche préparée au nom de l'arrivant. Rattachez-la à son compte dès qu'il "
+"existe : elle pourra alors être envoyée pour signature."
+msgstr ""
+"Scheda preparata a nome della persona in arrivo. Collegarla al suo account "
+"appena esiste: potrà allora essere inviata per la firma."
+
+msgid "Rattachement au compte"
+msgstr "Collegamento all'account"
+
+msgid "Arrivant à rattacher"
+msgstr "Nuovo arrivato da collegare"
+
+msgid "Compte GLPI"
+msgstr "Account GLPI"
+
+msgid "Arrivants à rattacher à un compte"
+msgstr "Nuovi arrivati da collegare a un account"
+
+msgid "Arrivant sans compte"
+msgstr "Nuovo arrivato senza account"
+
+msgid ""
+"Le compte GLPI de la personne n'existe pas encore : préparez la fiche à son "
+"nom, elle sera signée une fois rattachée à son compte."
+msgstr ""
+"L'account GLPI della persona non esiste ancora: preparare la scheda a suo "
+"nome, sarà firmata una volta collegata al suo account."
+
+msgid ""
+"Cette fiche attend son rattachement à un compte GLPI : rien ne peut être "
+"envoyé ni signé avant."
+msgstr ""
+"Questa scheda attende il collegamento a un account GLPI: prima non può "
+"essere inviato né firmato nulla."
+
+msgid "Ce matériel est déjà attribué à une personne."
+msgstr "Questo dispositivo è già assegnato a una persona."
+
+msgid "Le prénom et le nom de l'arrivant sont obligatoires."
+msgstr "Il nome e il cognome della persona in arrivo sono obbligatori."
+
+msgid "Mêmes nom et prénom"
+msgstr "Stesso nome e cognome"
+
+msgid "Même nom de famille"
+msgstr "Stesso cognome"
+
+msgid "Nom proche"
+msgstr "Nome simile"
+
+msgid "Cette fiche n'attend pas de rattachement à un compte."
+msgstr "Questa scheda non attende il collegamento a un account."
+
+msgid "Choisissez le compte GLPI de la personne."
+msgstr "Scegliere l'account GLPI della persona."
+
+msgid "Cochez la confirmation : le rattachement engage la personne choisie."
+msgstr "Spuntare la conferma: il collegamento impegna la persona scelta."
+
+msgid ""
+"Ce matériel a été attribué entre-temps à une autre personne dans GLPI : "
+"annulez cette fiche ou corrigez le matériel."
+msgstr ""
+"Nel frattempo questo dispositivo è stato assegnato a un'altra persona in "
+"GLPI: annullare questa scheda o correggere il dispositivo."
+
+msgid "Le matériel n'a pas pu être affecté à cette personne dans GLPI."
+msgstr ""
+"Non è stato possibile assegnare il dispositivo a questa persona in GLPI."
+
+#, php-format
+msgid "Fiche n° %1$s de l'arrivant « %2$s » rattachée au compte %3$s"
+msgstr ""
+"Scheda n. %1$s della persona in arrivo «%2$s» collegata all'account %3$s"
+
+msgid "En attente de rattachement depuis aujourd'hui"
+msgstr "In attesa di collegamento da oggi"
+
+#, php-format
+msgid "En attente de rattachement depuis %d jour"
+msgid_plural "En attente de rattachement depuis %d jours"
+msgstr[0] "In attesa di collegamento da %d giorno"
+msgstr[1] "In attesa di collegamento da %d giorni"
+
+msgid ""
+"Combien de jours chaque matériel a été utilisé par chaque service sur une "
+"période, pour préparer une refacturation interne."
+msgstr ""
+"Per quanti giorni ogni dispositivo è stato usato da ogni servizio in un "
+"periodo, per preparare un riaddebito interno."
+
+msgid ""
+"Choisissez la période et l'entité, vérifiez les lignes signalées, puis "
+"exportez en CSV pour appliquer vos tarifs. Rien n'est modifié depuis cette "
+"page."
+msgstr ""
+"Scegliere il periodo e l'ente, verificare le righe segnalate, poi esportare "
+"in CSV per applicare le proprie tariffe. Da questa pagina non viene "
+"modificato nulla."
+
+msgid ""
+"Fiche rattachée au compte et matériel attribué dans GLPI. Relisez la fiche, "
+"puis envoyez-la pour signature."
+msgstr ""
+"Scheda collegata all'account e dispositivo assegnato in GLPI. Rileggere la "
+"scheda, poi inviarla per la firma."
+
+msgid "Refacturation"
+msgstr "Riaddebito"
+
+#, php-format
+msgid "Service supprimé (n° %d)"
+msgstr "Servizio eliminato (n. %d)"
+
+msgid "Sans service"
+msgstr "Senza servizio"
+
+msgid "À vérifier : plus affecté à cette personne dans GLPI"
+msgstr "Da verificare: non più assegnato a questa persona in GLPI"
+
+#, php-format
+msgid ""
+"AssetSign, refacturation : %1$s exporte %2$d ligne(s) du %3$s au %4$s, avec "
+"le nom des bénéficiaires"
+msgstr ""
+"AssetSign, riaddebito: %1$s esporta %2$d riga/righe dal %3$s al %4$s, con il"
+" nome dei beneficiari"
+
+#, php-format
+msgid ""
+"AssetSign, refacturation : %1$s exporte %2$d ligne(s) du %3$s au %4$s, sans "
+"le nom des bénéficiaires"
+msgstr ""
+"AssetSign, riaddebito: %1$s esporta %2$d riga/righe dal %3$s al %4$s, senza "
+"il nome dei beneficiari"

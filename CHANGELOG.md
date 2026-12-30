@@ -9,6 +9,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Fiche d'un arrivant sans compte GLPI, puis rattachement confirmé** (#513). Une case par entité,
+  désactivée par défaut (Configuration > AssetSign > onglet Général). « Nouvelle attribution » propose
+  alors « Arrivant sans compte » : le technicien saisit le prénom et le nom, et la fiche est préparée.
+  Elle porte la pastille « En attente de rattachement », avec son ancienneté, et ne peut être ni envoyée
+  ni signée. Quand le compte existe, la fiche propose les comptes au nom proche ; une personne choisit et
+  confirme, rien n'est rattaché automatiquement. Le matériel est alors attribué au compte dans GLPI et le
+  nom saisi est effacé. Il l'est aussi si l'arrivée est annulée.
+- **Refacturation : jours d'usage du matériel par service** (#514). Parc > AssetSign > Attributions >
+  Refacturation donne, sur une période (le mois précédent par défaut) et une entité, le nombre de jours
+  d'usage de chaque matériel et le total par service, d'après les fiches signées. La règle de calcul est
+  écrite dans la page. Export CSV des totaux ou du détail, avec le même calcul qu'à l'écran ; le nom du
+  bénéficiaire n'y figure que sur demande et chaque export est noté dans les journaux de GLPI. La page
+  compte des jours, sans montant.
 - **Gabarits : colonnes « Entité » et « Sous-entités », duplication** (#606, #607). La liste des gabarits
   (Configuration > Intitulés) montre l'entité de chaque gabarit et s'il sert aux sous-entités. À la
   création, l'entité se choisit dans le formulaire ; « Dupliquer » ouvre un nouveau gabarit prérempli.
