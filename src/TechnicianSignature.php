@@ -147,6 +147,7 @@ final class TechnicianSignature
            'signer_title'     => PdfMetadata::signerTitle($assetsign->getExpectedSigner()),
            'witness_name'     => $beneficiaryProof['witness_name'] ?? null,
            'signature_method' => (string) ($beneficiaryProof['signature_method'] ?? Signature::METHOD_DRAWN),
+           'identity_check'   => (string) ($beneficiaryProof['identity_check'] ?? ''),
        ];
 
        $cosignerSigner = null;

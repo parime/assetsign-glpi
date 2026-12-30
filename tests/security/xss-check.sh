@@ -74,6 +74,7 @@ for url in \
   "assetsign.form.php?itemtype=Computer&items_id=$(id computer_A)" "assetsign.form.php?q=onload" \
   "bulktransfer.php?from=$(id partant_A)&to=$(id technician)" \
   loan.php "loan.form.php?reservations_id=$(id reservation_A)" "assetsign.form.php?id=$(id loan_sheet_A)" \
+  "assetsign.form.php?id=$(id newcomer_A)" "usagereport.php?from=$(date +%F)&to=$(date +%F)&with_person=1" \
   "replacement.php?itemtype=Computer&items_id=$(id computer_A)"; do
   check "front/$url" "$P/$url"
 done

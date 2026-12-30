@@ -13601,3 +13601,697 @@ msgstr "Grupy: %s (wraz z podgrupami)"
 #, php-format
 msgid "Groupes : %s (sans les sous-groupes)"
 msgstr "Grupy: %s (bez podgrup)"
+
+msgid ""
+"La fiche est préparée au nom saisi. Quand le compte GLPI existe, vous "
+"confirmez son rattachement : la personne peut alors signer. Le matériel "
+"reste non attribué dans GLPI jusque-là."
+msgstr ""
+"Formularz jest przygotowywany na wpisane nazwisko. Gdy konto GLPI już "
+"istnieje, potwierdzasz powiązanie: osoba może wtedy podpisać. Do tego czasu "
+"zasób pozostaje w GLPI nieprzypisany."
+
+msgid "En attente de rattachement"
+msgstr "Oczekuje na powiązanie"
+
+#, php-format
+msgid ""
+"Période refusée : la date de début doit précéder la date de fin, sur %d ans "
+"au plus. Le mois précédent est affiché."
+msgstr ""
+"Okres odrzucony: data początkowa musi poprzedzać datę końcową, a okres może "
+"trwać najwyżej tyle lat: %d. Wyświetlono poprzedni miesiąc."
+
+#, php-format
+msgid "Jours d'usage du %1$s au %2$s"
+msgstr "Dni użytkowania od %1$s do %2$s"
+
+msgid "Période"
+msgstr "Okres"
+
+msgid "Du"
+msgstr "Od"
+
+msgid "Au (compris)"
+msgstr "Do (włącznie)"
+
+msgid "Ajouter le nom du bénéficiaire"
+msgstr "Dodaj nazwisko odbiorcy"
+
+msgid "Calculer"
+msgstr "Oblicz"
+
+msgid "Exporter les totaux (CSV)"
+msgstr "Eksportuj sumy (CSV)"
+
+msgid "Exporter le détail (CSV)"
+msgstr "Eksportuj szczegóły (CSV)"
+
+msgid ""
+"Même calcul qu'à l'écran. Chaque export est noté dans les journaux de GLPI."
+msgstr ""
+"Takie samo obliczenie jak na ekranie. Każdy eksport jest zapisywany w "
+"dziennikach GLPI."
+
+msgid "Règle de calcul"
+msgstr "Zasada obliczania"
+
+msgid ""
+"Seules les fiches signées comptent, à leur date de signature : remise, "
+"restitution, remplacement, don, vente, destruction. Le matériel remis avec "
+"compte aussi, une ligne par matériel."
+msgstr ""
+"Liczą się tylko podpisane formularze, według daty podpisu: wydanie, zwrot, "
+"wymiana, darowizna, sprzedaż, zniszczenie. Liczy się także sprzęt wydany "
+"razem z zasobem, jeden wiersz na element."
+
+msgid ""
+"Le jour de remise compte, le jour de retour ne compte pas. Un matériel rendu "
+"puis remis le même jour n'est donc compté qu'une fois."
+msgstr ""
+"Dzień wydania się liczy, dzień zwrotu nie. Zasób zwrócony i ponownie wydany "
+"tego samego dnia jest więc liczony tylko raz."
+
+msgid ""
+"Une attribution en cours compte jusqu'à la fin de la période. Si la période "
+"n'est pas terminée, elle compte jusqu'à aujourd'hui compris."
+msgstr ""
+"Trwające przekazanie liczy się do końca okresu. Jeśli okres się nie "
+"skończył, liczy się do dziś włącznie."
+
+msgid ""
+"Le service est le groupe par défaut de la personne dans GLPI ou, si elle "
+"n'en a pas, son groupe quand il est unique."
+msgstr ""
+"Dział to domyślna grupa osoby w GLPI lub, jeśli jej brak, jej grupa, gdy "
+"jest tylko jedna."
+
+msgid ""
+"Changement de service pendant la période : les jours sont partagés d'après "
+"l'historique de la fiche utilisateur, le jour du changement comptant pour le "
+"nouveau service. Si cet historique a été purgé, tout est compté au service "
+"actuel."
+msgstr ""
+"Zmiana działu w trakcie okresu: dni są dzielone na podstawie historii "
+"użytkownika, a dzień zmiany liczy się dla nowego działu. Jeśli historia "
+"została usunięta, wszystko jest liczone dla obecnego działu."
+
+msgid ""
+"Sans service connu (personne sans groupe, avec plusieurs groupes sans groupe "
+"par défaut, ou fiche anonymisée), les jours sont totalisés dans « Sans "
+"service », jamais répartis."
+msgstr ""
+"Gdy dział jest nieznany (osoba bez grupy, z kilkoma grupami bez domyślnej "
+"lub zanonimizowany formularz), dni są sumowane w pozycji „Bez działu” i "
+"nigdy nie są rozdzielane."
+
+msgid ""
+"Un matériel repris sans restitution signée continue de compter : il est "
+"signalé « À vérifier » s'il n'est plus affecté à cette personne dans GLPI. "
+"Les fiches à la corbeille et celles d'un matériel supprimé définitivement ne "
+"comptent pas."
+msgstr ""
+"Zasób odebrany bez podpisanego zwrotu nadal się liczy: jest oznaczony „Do "
+"sprawdzenia”, jeśli nie jest już przypisany do tej osoby w GLPI. Formularze "
+"w koszu oraz formularze trwale usuniętego zasobu się nie liczą."
+
+msgid ""
+"La page compte des jours, sans montant : appliquez vos tarifs dans le "
+"fichier exporté."
+msgstr ""
+"Strona liczy dni, bez kwot: zastosuj swoje stawki w wyeksportowanym pliku."
+
+#, php-format
+msgid "Période non terminée : les jours sont comptés jusqu'au %s compris."
+msgstr "Okres niezakończony: dni są liczone do %s włącznie."
+
+#, php-format
+msgid ""
+"%d ligne à vérifier : le matériel n'est plus affecté à cette personne dans "
+"GLPI, mais aucune restitution n'est signée."
+msgid_plural ""
+"%d lignes à vérifier : le matériel n'est plus affecté à ces personnes dans "
+"GLPI, mais aucune restitution n'est signée."
+msgstr[0] ""
+"%d wiersz do sprawdzenia: zasób nie jest już przypisany do tej osoby w GLPI, "
+"ale żaden zwrot nie został podpisany."
+msgstr[1] ""
+"%d wiersze do sprawdzenia: zasoby nie są już przypisane do tych osób w GLPI, "
+"ale żaden zwrot nie został podpisany."
+msgstr[2] ""
+"%d wierszy do sprawdzenia: zasoby nie są już przypisane do tych osób w GLPI, "
+"ale żaden zwrot nie został podpisany."
+
+msgid "Aucun jour d'usage sur cette période."
+msgstr "Brak dni użytkowania w tym okresie."
+
+msgid "Aucune attribution signée n'était en cours dans les entités choisies."
+msgstr "W wybranych jednostkach nie trwało żadne podpisane przekazanie."
+
+msgid "Total par service"
+msgstr "Suma na dział"
+
+msgid "Service"
+msgstr "Dział"
+
+msgid "Jours d'usage"
+msgstr "Dni użytkowania"
+
+msgid "Détail par matériel"
+msgstr "Szczegóły według zasobu"
+
+#, php-format
+msgid ""
+"%1$d premières lignes sur %2$d : l'export contient tout, et les totaux "
+"portent sur toutes les lignes."
+msgstr ""
+"Pierwsze wiersze: %1$d z %2$d. Eksport zawiera wszystko, a sumy obejmują "
+"wszystkie wiersze."
+
+msgid "Premier jour compté"
+msgstr "Pierwszy liczony dzień"
+
+msgid "Dernier jour compté"
+msgstr "Ostatni liczony dzień"
+
+msgid "Ouvrir la fiche de remise"
+msgstr "Otwórz formularz wydania"
+
+msgid "À vérifier"
+msgstr "Do sprawdzenia"
+
+msgid "Préparer la fiche d'un arrivant avant la création de son compte GLPI"
+msgstr "Przygotuj formularz nowej osoby przed utworzeniem jej konta GLPI"
+
+msgid ""
+"Ajoute l'action « Arrivant sans compte » à « Nouvelle attribution » : la "
+"fiche est préparée au nom saisi. Rien n'est envoyé ni signé avant qu'un "
+"technicien l'ait rattachée au compte de la personne. Si l'arrivée est "
+"annulée, le nom saisi est effacé."
+msgstr ""
+"Dodaje działanie „Nowa osoba bez konta” do „Nowe przekazanie”: formularz "
+"jest przygotowywany na wpisane nazwisko. Nic nie jest wysyłane ani "
+"podpisywane, dopóki technik nie powiąże go z kontem osoby. Jeśli przyjście "
+"zostanie odwołane, wpisane nazwisko jest usuwane."
+
+msgid ""
+"En attente de rattachement au compte GLPI de la personne : ce document ne "
+"peut pas encore être signé."
+msgstr ""
+"Oczekuje na powiązanie z kontem GLPI osoby: tego dokumentu nie można jeszcze "
+"podpisać."
+
+#, php-format
+msgid "Arrivant sans compte : %s"
+msgstr "Nowa osoba bez konta: %s"
+
+msgid ""
+"Cette fiche ne peut être ni envoyée ni signée avant d'être rattachée au "
+"compte GLPI de la personne. Le rattachement attribue le matériel à ce compte "
+"dans GLPI et efface le nom saisi."
+msgstr ""
+"Tego formularza nie można wysłać ani podpisać przed powiązaniem z kontem "
+"GLPI osoby. Powiązanie przypisuje zasób do tego konta w GLPI i usuwa wpisane "
+"nazwisko."
+
+msgid "Comptes au nom proche"
+msgstr "Konta o podobnym nazwisku"
+
+msgid ""
+"Aucun compte actif de l'entité ne porte un nom proche. Le compte n'est peut-"
+"être pas encore créé, ou n'a pas encore de profil dans cette entité."
+msgstr ""
+"Żadne aktywne konto w jednostce nie ma podobnego nazwiska. Konto mogło nie "
+"zostać jeszcze utworzone lub nie ma jeszcze profilu w tej jednostce."
+
+#, php-format
+msgid "identifiant : %s"
+msgstr "login: %s"
+
+msgid "Un autre compte :"
+msgstr "Inne konto:"
+
+msgid ""
+"J'ai vérifié que ce compte est bien celui de la personne qui a reçu le "
+"matériel."
+msgstr "Potwierdzam, że to konto należy do osoby, która otrzymała zasób."
+
+msgid "Rattacher à ce compte"
+msgstr "Powiąż z tym kontem"
+
+msgid ""
+"La personne n'arrive plus ? La fiche part à la corbeille et le nom saisi est "
+"effacé."
+msgstr ""
+"Osoba jednak nie przyjdzie? Formularz trafia do kosza, a wpisane nazwisko "
+"jest usuwane."
+
+msgid "Arrivée annulée"
+msgstr "Przyjście odwołane"
+
+msgid "Trimestre précédent"
+msgstr "Poprzedni kwartał"
+
+msgid ""
+"Fiche préparée au nom de l'arrivant. Rattachez-la à son compte dès qu'il "
+"existe : elle pourra alors être envoyée pour signature."
+msgstr ""
+"Formularz przygotowany na nazwisko nowej osoby. Powiąż go z jej kontem, gdy "
+"tylko powstanie: będzie go można wtedy wysłać do podpisu."
+
+msgid "Rattachement au compte"
+msgstr "Powiązanie z kontem"
+
+msgid "Arrivant à rattacher"
+msgstr "Nowa osoba do powiązania"
+
+msgid "Compte GLPI"
+msgstr "Konto GLPI"
+
+msgid "Arrivants à rattacher à un compte"
+msgstr "Nowe osoby do powiązania z kontem"
+
+msgid "Arrivant sans compte"
+msgstr "Nowa osoba bez konta"
+
+msgid ""
+"Le compte GLPI de la personne n'existe pas encore : préparez la fiche à son "
+"nom, elle sera signée une fois rattachée à son compte."
+msgstr ""
+"Konto GLPI osoby jeszcze nie istnieje: przygotuj formularz na jej nazwisko, "
+"zostanie podpisany po powiązaniu z jej kontem."
+
+msgid ""
+"Cette fiche attend son rattachement à un compte GLPI : rien ne peut être "
+"envoyé ni signé avant."
+msgstr ""
+"Ten formularz oczekuje na powiązanie z kontem GLPI: wcześniej niczego nie "
+"można wysłać ani podpisać."
+
+msgid "Ce matériel est déjà attribué à une personne."
+msgstr "Ten zasób jest już przypisany do osoby."
+
+msgid "Le prénom et le nom de l'arrivant sont obligatoires."
+msgstr "Imię i nazwisko nowej osoby są wymagane."
+
+msgid "Mêmes nom et prénom"
+msgstr "To samo imię i nazwisko"
+
+msgid "Même nom de famille"
+msgstr "To samo nazwisko"
+
+msgid "Nom proche"
+msgstr "Podobne nazwisko"
+
+msgid "Cette fiche n'attend pas de rattachement à un compte."
+msgstr "Ten formularz nie oczekuje na powiązanie z kontem."
+
+msgid "Choisissez le compte GLPI de la personne."
+msgstr "Wybierz konto GLPI osoby."
+
+msgid "Cochez la confirmation : le rattachement engage la personne choisie."
+msgstr "Zaznacz potwierdzenie: powiązanie zobowiązuje wybraną osobę."
+
+msgid ""
+"Ce matériel a été attribué entre-temps à une autre personne dans GLPI : "
+"annulez cette fiche ou corrigez le matériel."
+msgstr ""
+"W międzyczasie ten zasób został w GLPI przypisany do innej osoby: anuluj ten "
+"formularz lub popraw zasób."
+
+msgid "Le matériel n'a pas pu être affecté à cette personne dans GLPI."
+msgstr "Nie udało się przypisać zasobu do tej osoby w GLPI."
+
+#, php-format
+msgid "Fiche n° %1$s de l'arrivant « %2$s » rattachée au compte %3$s"
+msgstr "Formularz nr %1$s nowej osoby „%2$s” powiązany z kontem %3$s"
+
+msgid "En attente de rattachement depuis aujourd'hui"
+msgstr "Oczekuje na powiązanie od dzisiaj"
+
+#, php-format
+msgid "En attente de rattachement depuis %d jour"
+msgid_plural "En attente de rattachement depuis %d jours"
+msgstr[0] "Oczekuje na powiązanie od %d dnia"
+msgstr[1] "Oczekuje na powiązanie od %d dni"
+msgstr[2] "Oczekuje na powiązanie od %d dni"
+
+msgid ""
+"Combien de jours chaque matériel a été utilisé par chaque service sur une "
+"période, pour préparer une refacturation interne."
+msgstr ""
+"Ile dni każdy zasób był używany przez każdy dział w danym okresie, aby "
+"przygotować wewnętrzne rozliczenie kosztów."
+
+msgid ""
+"Choisissez la période et l'entité, vérifiez les lignes signalées, puis "
+"exportez en CSV pour appliquer vos tarifs. Rien n'est modifié depuis cette "
+"page."
+msgstr ""
+"Wybierz okres i jednostkę, sprawdź oznaczone wiersze, a następnie "
+"wyeksportuj do CSV, aby zastosować swoje stawki. Z tej strony nic nie jest "
+"zmieniane."
+
+msgid ""
+"Fiche rattachée au compte et matériel attribué dans GLPI. Relisez la fiche, "
+"puis envoyez-la pour signature."
+msgstr ""
+"Formularz powiązany z kontem, a zasób przypisany w GLPI. Sprawdź formularz, "
+"a następnie wyślij go do podpisu."
+
+msgid "Refacturation"
+msgstr "Rozliczenie kosztów"
+
+#, php-format
+msgid "Service supprimé (n° %d)"
+msgstr "Usunięty dział (nr %d)"
+
+msgid "Sans service"
+msgstr "Bez działu"
+
+msgid "À vérifier : plus affecté à cette personne dans GLPI"
+msgstr "Do sprawdzenia: nie jest już przypisany do tej osoby w GLPI"
+
+#, php-format
+msgid ""
+"AssetSign, refacturation : %1$s exporte %2$d ligne(s) du %3$s au %4$s, avec "
+"le nom des bénéficiaires"
+msgstr ""
+"AssetSign, rozliczenie kosztów: %1$s eksportuje wiersze (%2$d) od %3$s do "
+"%4$s, z nazwiskami odbiorców"
+
+#, php-format
+msgid ""
+"AssetSign, refacturation : %1$s exporte %2$d ligne(s) du %3$s au %4$s, sans "
+"le nom des bénéficiaires"
+msgstr ""
+"AssetSign, rozliczenie kosztów: %1$s eksportuje wiersze (%2$d) od %3$s do "
+"%4$s, bez nazwisk odbiorców"
+
+msgid "Signature d'un document"
+msgstr "Podpisanie dokumentu"
+
+msgid ""
+"Merci, votre signature a bien été enregistrée. Vous pouvez fermer cette page."
+msgstr "Dziękujemy, Twój podpis został zapisany. Możesz zamknąć tę stronę."
+
+msgid ""
+"Si ce lien est valable et si l'envoi par e-mail est prévu, un code vient de "
+"partir à l'adresse qui a reçu le lien. Attendez une minute avant d'en "
+"redemander un."
+msgstr ""
+"Jeśli ten link jest ważny i przewidziano wysyłkę e-mailem, kod został "
+"właśnie wysłany na adres, który otrzymał link. Odczekaj minutę, zanim "
+"poprosisz o kolejny."
+
+msgid "Le lien est incomplet : ouvrez-le depuis l'e-mail reçu."
+msgstr "Link jest niekompletny: otwórz go z otrzymanej wiadomości e-mail."
+
+msgid "Activez JavaScript dans votre navigateur pour signer."
+msgstr "Włącz JavaScript w przeglądarce, aby podpisać."
+
+msgid "Saisissez votre code"
+msgstr "Wpisz swój kod"
+
+msgid ""
+"Ce code à 8 chiffres protège le document. Il vous est donné par la personne "
+"qui vous a contacté, ou envoyé par e-mail."
+msgstr ""
+"Ten 8-cyfrowy kod chroni dokument. Podaje go osoba, która się z Tobą "
+"skontaktowała, lub przychodzi e-mailem."
+
+msgid "Code"
+msgstr "Kod"
+
+msgid "Voir le document"
+msgstr "Pokaż dokument"
+
+msgid "Recevoir le code par e-mail"
+msgstr "Otrzymaj kod e-mailem"
+
+msgid "Après 5 codes erronés, le lien est bloqué : demandez-en un nouveau."
+msgstr "Po 5 błędnych kodach link zostaje zablokowany: poproś o nowy."
+
+msgid "Document à signer"
+msgstr "Dokument do podpisu"
+
+msgid "J'ai lu le document ci-dessus et j'accepte son contenu."
+msgstr "Przeczytałem(-am) powyższy dokument i akceptuję jego treść."
+
+msgid ""
+"Signature à distance sans compte GLPI : lien à usage unique et code envoyés "
+"à l'adresse e-mail du signataire"
+msgstr ""
+"Podpis zdalny bez konta GLPI: jednorazowy link i kod wysłane na adres e-mail "
+"podpisującego"
+
+msgid ""
+"Signature à distance sans compte GLPI : lien à usage unique envoyé par e-"
+"mail et code donné séparément par le technicien"
+msgstr ""
+"Podpis zdalny bez konta GLPI: jednorazowy link wysłany e-mailem, kod "
+"przekazany osobno przez technika"
+
+msgid "Vérification de l'identité"
+msgstr "Weryfikacja tożsamości"
+
+msgid "Signature à distance sans compte GLPI"
+msgstr "Podpis zdalny bez konta GLPI"
+
+msgid "Code à donner de vive voix"
+msgstr "Kod do przekazania ustnie"
+
+#, php-format
+msgid ""
+"Appelez la personne à un numéro que vous connaissez et vérifiez à qui vous "
+"parlez. Ce code est valable %d minutes, ne sert qu'une fois et ne sera plus "
+"affiché."
+msgstr ""
+"Zadzwoń do tej osoby pod znany Ci numer i sprawdź, z kim rozmawiasz. Kod "
+"jest ważny %d minut, działa tylko raz i nie zostanie ponownie wyświetlony."
+
+#, php-format
+msgid "Dernier lien envoyé à %1$s (%2$s)."
+msgstr "Ostatni link wysłano do: %1$s (%2$s)."
+
+#, php-format
+msgid "Il est valable jusqu'au %s."
+msgstr "Jest ważny do %s."
+
+msgid ""
+"Pour une personne qui ne peut pas se connecter à GLPI : elle reçoit un lien "
+"par e-mail, saisit le code que vous lui donnez, relit le document et signe."
+msgstr ""
+"Dla osoby, która nie może zalogować się do GLPI: otrzymuje link e-mailem, "
+"wpisuje podany przez Ciebie kod, czyta dokument i podpisuje."
+
+msgid "Afficher un code à donner"
+msgstr "Pokaż kod do przekazania"
+
+msgid "Adresse e-mail"
+msgstr "Adres e-mail"
+
+msgid "Envoyer un nouveau lien"
+msgstr "Wyślij nowy link"
+
+#, php-format
+msgid "Envoyer le lien à %s"
+msgstr "Wyślij link do: %s"
+
+msgid "Révoquer le lien"
+msgstr "Unieważnij link"
+
+msgid "Journal du lien"
+msgstr "Dziennik linku"
+
+msgid "Action"
+msgstr "Działanie"
+
+msgid ""
+"Pour une personne qui n'a pas de compte GLPI ou ne peut plus s'y connecter : "
+"elle reçoit un lien à usage unique, saisit un code, relit le document et "
+"signe. Les autres bénéficiaires continuent de se connecter."
+msgstr ""
+"Dla osoby, która nie ma konta GLPI lub nie może się już zalogować: otrzymuje "
+"jednorazowy link, wpisuje kod, czyta dokument i podpisuje. Pozostali "
+"odbiorcy nadal się logują."
+
+msgid ""
+"Aucune case cochée : option désactivée, aucune page n'est ouverte sans "
+"connexion."
+msgstr ""
+"Żadne pole niezaznaczone: opcja wyłączona, żadna strona nie jest dostępna "
+"bez logowania."
+
+msgid "Envoyer le code par e-mail"
+msgstr "Wysyłaj kod e-mailem"
+
+msgid ""
+"Décoché (plus sûr) : le technicien donne le code au téléphone. Coché : le "
+"code part à la même adresse que le lien, ce qui prouve seulement l'accès à "
+"cette messagerie."
+msgstr ""
+"Niezaznaczone (bezpieczniej): technik podaje kod przez telefon. Zaznaczone: "
+"kod trafia na ten sam adres co link, co potwierdza jedynie dostęp do tej "
+"skrzynki."
+
+msgid "Validité du lien (jours)"
+msgstr "Ważność linku (dni)"
+
+#, php-format
+msgid "Lien de signature envoyé à %s."
+msgstr "Link do podpisu wysłano do: %s."
+
+msgid "Le lien de signature ne fonctionne plus."
+msgstr "Link do podpisu już nie działa."
+
+msgid ""
+"Lien ou code non valable. Vérifiez le code, ou demandez un nouveau lien à "
+"votre interlocuteur."
+msgstr ""
+"Nieprawidłowy link lub kod. Sprawdź kod albo poproś osobę kontaktową o nowy "
+"link."
+
+msgid ""
+"Le document a changé depuis son affichage : rechargez la page et relisez-le "
+"avant de signer."
+msgstr ""
+"Dokument zmienił się od chwili wyświetlenia: odśwież stronę i przeczytaj go "
+"ponownie przed podpisaniem."
+
+msgid "Cochez la case d'acceptation avant de signer."
+msgstr "Zaznacz pole akceptacji przed podpisaniem."
+
+msgid ""
+"La signature n'a pas pu être enregistrée. Réessayez, ou prévenez votre "
+"interlocuteur."
+msgstr ""
+"Nie udało się zapisać podpisu. Spróbuj ponownie lub powiadom osobę "
+"kontaktową."
+
+#, php-format
+msgid "Signé à distance sans compte GLPI par %s"
+msgstr "Podpisano zdalnie bez konta GLPI przez: %s"
+
+msgid "Signature sans compte GLPI"
+msgid_plural "Signatures sans compte GLPI"
+msgstr[0] "Podpis bez konta GLPI"
+msgstr[1] "Podpisy bez konta GLPI"
+msgstr[2] "Podpisów bez konta GLPI"
+
+msgid "Lien envoyé par e-mail"
+msgstr "Link wysłany e-mailem"
+
+msgid "Code affiché au technicien"
+msgstr "Kod wyświetlony technikowi"
+
+msgid "Code envoyé par e-mail"
+msgstr "Kod wysłany e-mailem"
+
+msgid "Code accepté"
+msgstr "Kod przyjęty"
+
+msgid "Code refusé"
+msgstr "Kod odrzucony"
+
+msgid "Document affiché"
+msgstr "Dokument wyświetlony"
+
+msgid "Lien révoqué par l'équipe"
+msgstr "Link unieważniony przez zespół"
+
+msgid "Lien fermé : la fiche a changé"
+msgstr "Link zamknięty: karta uległa zmianie"
+
+msgid "Lien bloqué après trop d'essais"
+msgstr "Link zablokowany po zbyt wielu próbach"
+
+msgid "Lien expiré"
+msgstr "Link wygasł"
+
+msgid "Signature en cours"
+msgstr "Podpisywanie w toku"
+
+msgid "Révoqué"
+msgstr "Unieważniony"
+
+msgid "Bloqué"
+msgstr "Zablokowany"
+
+msgid "Cette fiche ne peut pas être signée à distance sans compte GLPI."
+msgstr "Tej karty nie można podpisać zdalnie bez konta GLPI."
+
+msgid ""
+"Aucune adresse e-mail valable pour cette personne : complétez son compte "
+"GLPI ou, pour une personne externe, le contact de la fiche."
+msgstr ""
+"Brak prawidłowego adresu e-mail tej osoby: uzupełnij jej konto GLPI lub, dla "
+"osoby zewnętrznej, kontakt na karcie."
+
+msgid ""
+"Les notifications par e-mail de GLPI sont désactivées : le lien ne peut pas "
+"être envoyé."
+msgstr "Powiadomienia e-mail GLPI są wyłączone: nie można wysłać linku."
+
+msgid ""
+"L'adresse de GLPI (Configuration > Générale) doit commencer par https:// "
+"pour envoyer ce lien."
+msgstr ""
+"Adres GLPI (Konfiguracja > Ogólne) musi zaczynać się od https:// przed "
+"wysłaniem tego linku."
+
+msgid "Choisissez une adresse e-mail enregistrée pour cette personne."
+msgstr "Wybierz adres e-mail zapisany dla tej osoby."
+
+msgid "Le lien n'a pas pu être créé."
+msgstr "Nie udało się utworzyć linku."
+
+msgid ""
+"Le lien n'a pas pu être envoyé : vérifiez la notification « AssetSign - "
+"Signature sans compte GLPI : lien » (Configuration > Notifications)."
+msgstr ""
+"Nie udało się wysłać linku: sprawdź powiadomienie „AssetSign - Signature "
+"sans compte GLPI : lien” (Konfiguracja > Powiadomienia)."
+
+#, php-format
+msgid "Lien de signature sans compte GLPI envoyé à %s"
+msgstr "Link do podpisu bez konta GLPI wysłano do: %s"
+
+msgid "Aucun lien en attente d'un code pour cette fiche."
+msgstr "Żaden link tej karty nie oczekuje na kod."
+
+msgid "Aucun lien en attente pour cette fiche."
+msgstr "Brak oczekującego linku dla tej karty."
+
+msgid "Lien de signature sans compte GLPI révoqué"
+msgstr "Link do podpisu bez konta GLPI unieważniony"
+
+msgid "La clé de sécurité de GLPI est introuvable."
+msgstr "Nie znaleziono klucza bezpieczeństwa GLPI."
+
+msgid "Signature sans compte GLPI : lien"
+msgstr "Podpis bez konta GLPI: link"
+
+msgid "Signature sans compte GLPI : code"
+msgstr "Podpis bez konta GLPI: kod"
+
+msgid "Signataire sans compte GLPI"
+msgstr "Podpisujący bez konta GLPI"
+
+msgid "Entité de la fiche"
+msgstr "Jednostka karty"
+
+msgid "Code à usage unique"
+msgstr "Kod jednorazowy"
+
+msgid "Durée de validité du code (minutes)"
+msgstr "Ważność kodu (minuty)"
+
+msgid "Code demandé par e-mail (condition)"
+msgstr "Kod żądany e-mailem (warunek)"
+
+msgid "Code donné par le technicien (condition)"
+msgstr "Kod podany przez technika (warunek)"
+
+msgid "Lien externe avec code"
+msgstr "Link zewnętrzny z kodem"

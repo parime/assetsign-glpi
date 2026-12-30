@@ -1,5 +1,6 @@
 # Points d'entree autorises sans Session::checkRight()/checkLoginUser()/->check(), lus par
 # checks/check-entrypoints-auth.sh de parime/glpi-plugin-security (job security). Format : chemin : justification (obligatoire).
 front/sign.php : lien de signature, autorise par jeton a usage unique + identite du compte connecte (SignController::loadAuthorizedAssetsign)
+front/externalsign.php : page sans connexion de la signature sans compte GLPI (#553) : 404 tant que l'option est désactivée, puis jeton à usage unique, code haché à essais limités et accès de 30 minutes (Api\ExternalSignController)
 front/preview.php : Session::haveRight() Config OU Template puis exception, entite controlee par Session::haveAccessToEntity()
 front/opcache_reset.php : appele par le script de deploiement, jeton partage compare par hash_equals(), 403 sinon

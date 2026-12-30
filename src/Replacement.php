@@ -126,7 +126,7 @@ final class Replacement {
    }
 
    /** Vrai si une fiche de ce materiel (materiel principal) attend encore une signature. */
-   private static function hasOpenSheet(CommonDBTM $item): bool {
+   public static function hasOpenSheet(CommonDBTM $item): bool {
       global $DB;
 
       return (int) $DB->request([

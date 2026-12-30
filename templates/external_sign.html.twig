@@ -1,0 +1,95 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #553 : page de signature sans compte GLPI (front/externalsign.php), sans session. La page est la
+   même pour tout le monde : elle ne sait pas si le lien est valable et ne nomme personne avant le code.
+   Politique de contenu stricte : aucun script ni style dans la page, tout vient de public/. #}
+{% set base = config('root_doc') ~ '/plugins/assetsign' %}
+{% set version = constant('PLUGIN_ASSETSIGN_VERSION') %}
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{{ __('Signature d\'un document', 'assetsign') }}</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="{{ base }}/css/external-sign.css?v={{ version }}">
+</head>
+<body>
+<main class="wrap" id="external-sign" data-config="{{ {
+    root: config('root_doc'),
+    version: version,
+    form_token: form_token,
+    i18n: {
+      loadError: __('Impossible de charger le document', 'assetsign'),
+      sending: __('Envoi en cours…', 'assetsign'),
+      errorPrefix: __('Erreur', 'assetsign'),
+      signedOk: __('Merci, votre signature a bien été enregistrée. Vous pouvez fermer cette page.', 'assetsign'),
+      networkError: __('Erreur réseau, merci de réessayer.', 'assetsign'),
+      backToHome: '',
+      codeRequested: __('Si ce lien est valable et si l\'envoi par e-mail est prévu, un code vient de partir à l\'adresse qui a reçu le lien. Attendez une minute avant d\'en redemander un.', 'assetsign'),
+      incomplete: __('Le lien est incomplet : ouvrez-le depuis l\'e-mail reçu.', 'assetsign')
+    }
+  }|json_encode }}">
+  <h1>{{ __('Signature d\'un document', 'assetsign') }}</h1>
+  <noscript><p class="card error">{{ __('Activez JavaScript dans votre navigateur pour signer.', 'assetsign') }}</p></noscript>
+
+  <section class="card" id="code-step">
+    <h2>{{ __('Saisissez votre code', 'assetsign') }}</h2>
+    <p class="hint">{{ __('Ce code à 8 chiffres protège le document. Il vous est donné par la personne qui vous a contacté, ou envoyé par e-mail.', 'assetsign') }}</p>
+    <form id="code-form">
+      <label for="code">{{ __('Code', 'assetsign') }}</label>
+      <input type="text" id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required>
+      <div class="actions">
+        <button type="submit" class="primary" id="btn-verify">{{ __('Voir le document', 'assetsign') }}</button>
+        <button type="button" id="btn-request">{{ __('Recevoir le code par e-mail', 'assetsign') }}</button>
+      </div>
+    </form>
+    <p id="code-status" role="status" aria-live="polite"></p>
+    <p class="hint">{{ __('Après 5 codes erronés, le lien est bloqué : demandez-en un nouveau.', 'assetsign') }}</p>
+  </section>
+
+  <div id="document-step" hidden>
+    <p>{{ __('Signataire', 'assetsign') }} : <strong id="signer-name"></strong></p>
+    <div class="card"><div id="pdf-container" tabindex="0" role="region" aria-label="{{ __('Document à signer', 'assetsign') }}"></div></div>
+    <section class="card">
+      <label class="consent">
+        <input type="checkbox" id="consent-checkbox">
+        <span>{{ __('J\'ai lu le document ci-dessus et j\'accepte son contenu.', 'assetsign') }}</span>
+      </label>
+      <div class="sig-modes" role="group" aria-label="{{ __('Méthode de signature', 'assetsign') }}" id="sig-modes" hidden>
+        <button type="button" id="sig-mode-draw" aria-pressed="true">{{ __('Dessiner', 'assetsign') }}</button>
+        <button type="button" id="sig-mode-type" aria-pressed="false">{{ __('Taper mon nom', 'assetsign') }}</button>
+      </div>
+      <div id="draw-zone">
+        <p>{{ __('Signez ci-dessous à la souris, au doigt ou au stylet :', 'assetsign') }}</p>
+        <canvas id="signature-pad"></canvas>
+      </div>
+      <div id="typed-zone" hidden>
+        <label for="typed-name">{{ __('Tapez votre nom complet :', 'assetsign') }}</label>
+        <input type="text" id="typed-name" autocomplete="name" maxlength="80">
+        <canvas id="typed-canvas" aria-hidden="true"></canvas>
+      </div>
+      <div class="actions">
+        <button type="button" id="btn-clear">{{ __('Effacer', 'assetsign') }}</button>
+        <button type="button" id="btn-submit" class="primary" disabled>{{ __('Valider ma signature', 'assetsign') }}</button>
+      </div>
+      <p id="status-msg" role="status" aria-live="polite"></p>
+    </section>
+  </div>
+</main>
+<script src="{{ base }}/js/sign/external-sign.js?v={{ version }}"></script>
+</body>
+</html>

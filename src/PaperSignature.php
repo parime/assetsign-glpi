@@ -64,6 +64,8 @@ final class PaperSignature
 
    public static function isAvailableFor(Assetsign $assetsign): bool {
        return empty($assetsign->fields['is_deleted'])
+           // Issue #513 : rien a signer tant que l'arrivant n'est pas rattache a son compte.
+           && (int) ($assetsign->fields['beneficiary_type'] ?? 0) !== Assetsign::BENEFICIARY_NEWCOMER
            && in_array((int) ($assetsign->fields['status'] ?? -1), self::STATUSES, true);
    }
 

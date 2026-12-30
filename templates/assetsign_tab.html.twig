@@ -63,7 +63,10 @@
             <td>
               <a href="{{ config('root_doc') }}/plugins/assetsign/front/assetsign.form.php?id={{ r.id }}" class="btn btn-sm btn-outline-secondary"><i class="ti ti-eye me-1"></i>{{ __('Voir', 'assetsign') }}</a>
               {# Issues #170 et #163 : brouillon pas encore envoye (tous types de fiche) #}
-              {% if r.status == 0 and can_send_drafts|default(false) %}
+              {# Issue #513 : arrivant pas encore rattaché à un compte : rien à envoyer. #}
+              {% if r.beneficiary_type|default(0) == 2 and r.status == 0 %}
+                <span class="badge bg-warning-subtle text-warning-emphasis ms-2"><i class="ti ti-user-question me-1"></i>{{ __('En attente de rattachement', 'assetsign') }}</span>
+              {% elseif r.status == 0 and can_send_drafts|default(false) %}
                 <form method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/assetsign.form.php" class="d-inline ms-2">
                   <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
                   <input type="hidden" name="id" value="{{ r.id }}">

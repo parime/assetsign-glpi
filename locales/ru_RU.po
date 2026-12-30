@@ -14980,3 +14980,700 @@ msgstr "Группы: %s (включая подгруппы)"
 #, php-format
 msgid "Groupes : %s (sans les sous-groupes)"
 msgstr "Группы: %s (без подгрупп)"
+
+msgid ""
+"La fiche est préparée au nom saisi. Quand le compte GLPI existe, vous "
+"confirmez son rattachement : la personne peut alors signer. Le matériel "
+"reste non attribué dans GLPI jusque-là."
+msgstr ""
+"Акт готовится на введённое имя. Когда учётная запись GLPI появится, вы "
+"подтверждаете привязку, и сотрудник сможет подписать. До этого оборудование "
+"остаётся в GLPI незакреплённым."
+
+msgid "En attente de rattachement"
+msgstr "Ожидает привязки"
+
+#, php-format
+msgid ""
+"Période refusée : la date de début doit précéder la date de fin, sur %d ans "
+"au plus. Le mois précédent est affiché."
+msgstr ""
+"Период отклонён: дата начала должна предшествовать дате окончания, "
+"максимальная длительность в годах: %d. Показан предыдущий месяц."
+
+#, php-format
+msgid "Jours d'usage du %1$s au %2$s"
+msgstr "Дни использования с %1$s по %2$s"
+
+msgid "Période"
+msgstr "Период"
+
+msgid "Du"
+msgstr "С"
+
+msgid "Au (compris)"
+msgstr "По (включительно)"
+
+msgid "Ajouter le nom du bénéficiaire"
+msgstr "Добавить имя получателя"
+
+msgid "Calculer"
+msgstr "Рассчитать"
+
+msgid "Exporter les totaux (CSV)"
+msgstr "Экспортировать итоги (CSV)"
+
+msgid "Exporter le détail (CSV)"
+msgstr "Экспортировать подробности (CSV)"
+
+msgid ""
+"Même calcul qu'à l'écran. Chaque export est noté dans les journaux de GLPI."
+msgstr ""
+"Тот же расчёт, что и на экране. Каждый экспорт записывается в журналы GLPI."
+
+msgid "Règle de calcul"
+msgstr "Правило расчёта"
+
+msgid ""
+"Seules les fiches signées comptent, à leur date de signature : remise, "
+"restitution, remplacement, don, vente, destruction. Le matériel remis avec "
+"compte aussi, une ligne par matériel."
+msgstr ""
+"Учитываются только подписанные акты, по дате подписи: выдача, возврат, "
+"замена, дарение, продажа, уничтожение. Выданное вместе оборудование тоже "
+"учитывается, по строке на каждую единицу."
+
+msgid ""
+"Le jour de remise compte, le jour de retour ne compte pas. Un matériel rendu "
+"puis remis le même jour n'est donc compté qu'une fois."
+msgstr ""
+"День выдачи учитывается, день возврата нет. Поэтому оборудование, "
+"возвращённое и выданное в один день, считается только один раз."
+
+msgid ""
+"Une attribution en cours compte jusqu'à la fin de la période. Si la période "
+"n'est pas terminée, elle compte jusqu'à aujourd'hui compris."
+msgstr ""
+"Текущая выдача учитывается до конца периода. Если период не завершён, она "
+"учитывается по сегодняшний день включительно."
+
+msgid ""
+"Le service est le groupe par défaut de la personne dans GLPI ou, si elle "
+"n'en a pas, son groupe quand il est unique."
+msgstr ""
+"Подразделение: группа сотрудника по умолчанию в GLPI или, если её нет, его "
+"единственная группа."
+
+msgid ""
+"Changement de service pendant la période : les jours sont partagés d'après "
+"l'historique de la fiche utilisateur, le jour du changement comptant pour le "
+"nouveau service. Si cet historique a été purgé, tout est compté au service "
+"actuel."
+msgstr ""
+"Смена подразделения в течение периода: дни делятся по истории карточки "
+"пользователя, день смены учитывается для нового подразделения. Если эта "
+"история очищена, всё учитывается за текущим подразделением."
+
+msgid ""
+"Sans service connu (personne sans groupe, avec plusieurs groupes sans groupe "
+"par défaut, ou fiche anonymisée), les jours sont totalisés dans « Sans "
+"service », jamais répartis."
+msgstr ""
+"Если подразделение неизвестно (сотрудник без группы, с несколькими группами "
+"без группы по умолчанию или обезличенный акт), дни суммируются в строке «Без "
+"подразделения» и никогда не распределяются."
+
+msgid ""
+"Un matériel repris sans restitution signée continue de compter : il est "
+"signalé « À vérifier » s'il n'est plus affecté à cette personne dans GLPI. "
+"Les fiches à la corbeille et celles d'un matériel supprimé définitivement ne "
+"comptent pas."
+msgstr ""
+"Оборудование, забранное без подписанного возврата, продолжает учитываться: "
+"оно помечается «Проверить», если больше не закреплено за этим сотрудником в "
+"GLPI. Акты в корзине и акты окончательно удалённого оборудования не "
+"учитываются."
+
+msgid ""
+"La page compte des jours, sans montant : appliquez vos tarifs dans le "
+"fichier exporté."
+msgstr ""
+"Страница считает дни, без сумм: примените свои тарифы в экспортированном "
+"файле."
+
+#, php-format
+msgid "Période non terminée : les jours sont comptés jusqu'au %s compris."
+msgstr "Период не завершён: дни учитываются по %s включительно."
+
+#, php-format
+msgid ""
+"%d ligne à vérifier : le matériel n'est plus affecté à cette personne dans "
+"GLPI, mais aucune restitution n'est signée."
+msgid_plural ""
+"%d lignes à vérifier : le matériel n'est plus affecté à ces personnes dans "
+"GLPI, mais aucune restitution n'est signée."
+msgstr[0] ""
+"%d строка для проверки: оборудование больше не закреплено за этим "
+"сотрудником в GLPI, но возврат не подписан."
+msgstr[1] ""
+"%d строки для проверки: оборудование больше не закреплено за этими "
+"сотрудниками в GLPI, но возврат не подписан."
+msgstr[2] ""
+"%d строк для проверки: оборудование больше не закреплено за этими "
+"сотрудниками в GLPI, но возврат не подписан."
+
+msgid "Aucun jour d'usage sur cette période."
+msgstr "За этот период нет дней использования."
+
+msgid "Aucune attribution signée n'était en cours dans les entités choisies."
+msgstr "В выбранных организациях не было действующих подписанных выдач."
+
+msgid "Total par service"
+msgstr "Итого по подразделениям"
+
+msgid "Service"
+msgstr "Подразделение"
+
+msgid "Jours d'usage"
+msgstr "Дни использования"
+
+msgid "Détail par matériel"
+msgstr "Подробности по оборудованию"
+
+#, php-format
+msgid ""
+"%1$d premières lignes sur %2$d : l'export contient tout, et les totaux "
+"portent sur toutes les lignes."
+msgstr ""
+"Первые строки: %1$d из %2$d. Экспорт содержит всё, а итоги охватывают все "
+"строки."
+
+msgid "Premier jour compté"
+msgstr "Первый учтённый день"
+
+msgid "Dernier jour compté"
+msgstr "Последний учтённый день"
+
+msgid "Ouvrir la fiche de remise"
+msgstr "Открыть акт выдачи"
+
+msgid "À vérifier"
+msgstr "Проверить"
+
+msgid "Préparer la fiche d'un arrivant avant la création de son compte GLPI"
+msgstr "Готовить акт нового сотрудника до создания его учётной записи GLPI"
+
+msgid ""
+"Ajoute l'action « Arrivant sans compte » à « Nouvelle attribution » : la "
+"fiche est préparée au nom saisi. Rien n'est envoyé ni signé avant qu'un "
+"technicien l'ait rattachée au compte de la personne. Si l'arrivée est "
+"annulée, le nom saisi est effacé."
+msgstr ""
+"Добавляет действие «Новый сотрудник без учётной записи» в «Новая выдача»: "
+"акт готовится на введённое имя. Ничего не отправляется и не подписывается, "
+"пока техник не привяжет его к учётной записи сотрудника. Если приход "
+"отменён, введённое имя стирается."
+
+msgid ""
+"En attente de rattachement au compte GLPI de la personne : ce document ne "
+"peut pas encore être signé."
+msgstr ""
+"Ожидает привязки к учётной записи GLPI сотрудника: этот документ пока нельзя "
+"подписать."
+
+#, php-format
+msgid "Arrivant sans compte : %s"
+msgstr "Новый сотрудник без учётной записи: %s"
+
+msgid ""
+"Cette fiche ne peut être ni envoyée ni signée avant d'être rattachée au "
+"compte GLPI de la personne. Le rattachement attribue le matériel à ce compte "
+"dans GLPI et efface le nom saisi."
+msgstr ""
+"Этот акт нельзя ни отправить, ни подписать до привязки к учётной записи GLPI "
+"сотрудника. Привязка закрепляет оборудование за этой учётной записью в GLPI "
+"и стирает введённое имя."
+
+msgid "Comptes au nom proche"
+msgstr "Учётные записи с похожим именем"
+
+msgid ""
+"Aucun compte actif de l'entité ne porte un nom proche. Le compte n'est peut-"
+"être pas encore créé, ou n'a pas encore de profil dans cette entité."
+msgstr ""
+"В организации нет активной учётной записи с похожим именем. Возможно, она "
+"ещё не создана или ещё не имеет профиля в этой организации."
+
+#, php-format
+msgid "identifiant : %s"
+msgstr "логин: %s"
+
+msgid "Un autre compte :"
+msgstr "Другая учётная запись:"
+
+msgid ""
+"J'ai vérifié que ce compte est bien celui de la personne qui a reçu le "
+"matériel."
+msgstr ""
+"Проверено: эта учётная запись действительно принадлежит сотруднику, "
+"получившему оборудование."
+
+msgid "Rattacher à ce compte"
+msgstr "Привязать к этой учётной записи"
+
+msgid ""
+"La personne n'arrive plus ? La fiche part à la corbeille et le nom saisi est "
+"effacé."
+msgstr ""
+"Сотрудник уже не придёт? Акт переместится в корзину, а введённое имя будет "
+"стёрто."
+
+msgid "Arrivée annulée"
+msgstr "Приход отменён"
+
+msgid "Trimestre précédent"
+msgstr "Предыдущий квартал"
+
+msgid ""
+"Fiche préparée au nom de l'arrivant. Rattachez-la à son compte dès qu'il "
+"existe : elle pourra alors être envoyée pour signature."
+msgstr ""
+"Акт подготовлен на имя нового сотрудника. Привяжите его к учётной записи, "
+"как только она появится: тогда его можно будет отправить на подпись."
+
+msgid "Rattachement au compte"
+msgstr "Привязка к учётной записи"
+
+msgid "Arrivant à rattacher"
+msgstr "Новый сотрудник для привязки"
+
+msgid "Compte GLPI"
+msgstr "Учётная запись GLPI"
+
+msgid "Arrivants à rattacher à un compte"
+msgstr "Новые сотрудники для привязки к учётной записи"
+
+msgid "Arrivant sans compte"
+msgstr "Новый сотрудник без учётной записи"
+
+msgid ""
+"Le compte GLPI de la personne n'existe pas encore : préparez la fiche à son "
+"nom, elle sera signée une fois rattachée à son compte."
+msgstr ""
+"Учётная запись GLPI сотрудника ещё не создана: подготовьте акт на его имя, "
+"он будет подписан после привязки к учётной записи."
+
+msgid ""
+"Cette fiche attend son rattachement à un compte GLPI : rien ne peut être "
+"envoyé ni signé avant."
+msgstr ""
+"Этот акт ожидает привязки к учётной записи GLPI: до этого ничего нельзя "
+"отправить или подписать."
+
+msgid "Ce matériel est déjà attribué à une personne."
+msgstr "Это оборудование уже закреплено за сотрудником."
+
+msgid "Le prénom et le nom de l'arrivant sont obligatoires."
+msgstr "Имя и фамилия нового сотрудника обязательны."
+
+msgid "Mêmes nom et prénom"
+msgstr "Совпадают имя и фамилия"
+
+msgid "Même nom de famille"
+msgstr "Совпадает фамилия"
+
+msgid "Nom proche"
+msgstr "Похожее имя"
+
+msgid "Cette fiche n'attend pas de rattachement à un compte."
+msgstr "Этот акт не ожидает привязки к учётной записи."
+
+msgid "Choisissez le compte GLPI de la personne."
+msgstr "Выберите учётную запись GLPI сотрудника."
+
+msgid "Cochez la confirmation : le rattachement engage la personne choisie."
+msgstr ""
+"Отметьте подтверждение: привязка создаёт обязательства для выбранного "
+"сотрудника."
+
+msgid ""
+"Ce matériel a été attribué entre-temps à une autre personne dans GLPI : "
+"annulez cette fiche ou corrigez le matériel."
+msgstr ""
+"Тем временем это оборудование закрепили в GLPI за другим сотрудником: "
+"отмените этот акт или исправьте карточку оборудования."
+
+msgid "Le matériel n'a pas pu être affecté à cette personne dans GLPI."
+msgstr "Не удалось закрепить оборудование за этим сотрудником в GLPI."
+
+#, php-format
+msgid "Fiche n° %1$s de l'arrivant « %2$s » rattachée au compte %3$s"
+msgstr "Акт № %1$s нового сотрудника «%2$s» привязан к учётной записи %3$s"
+
+msgid "En attente de rattachement depuis aujourd'hui"
+msgstr "Ожидает привязки с сегодняшнего дня"
+
+#, php-format
+msgid "En attente de rattachement depuis %d jour"
+msgid_plural "En attente de rattachement depuis %d jours"
+msgstr[0] "Ожидает привязки %d день"
+msgstr[1] "Ожидает привязки %d дня"
+msgstr[2] "Ожидает привязки %d дней"
+
+msgid ""
+"Combien de jours chaque matériel a été utilisé par chaque service sur une "
+"période, pour préparer une refacturation interne."
+msgstr ""
+"Сколько дней каждое подразделение использовало каждую единицу оборудования "
+"за период, чтобы подготовить внутренний перерасчёт затрат."
+
+msgid ""
+"Choisissez la période et l'entité, vérifiez les lignes signalées, puis "
+"exportez en CSV pour appliquer vos tarifs. Rien n'est modifié depuis cette "
+"page."
+msgstr ""
+"Выберите период и организацию, проверьте отмеченные строки, затем "
+"экспортируйте в CSV, чтобы применить свои тарифы. С этой страницы ничего не "
+"изменяется."
+
+msgid ""
+"Fiche rattachée au compte et matériel attribué dans GLPI. Relisez la fiche, "
+"puis envoyez-la pour signature."
+msgstr ""
+"Акт привязан к учётной записи, оборудование закреплено в GLPI. Перечитайте "
+"акт, затем отправьте его на подпись."
+
+msgid "Refacturation"
+msgstr "Перерасчёт затрат"
+
+#, php-format
+msgid "Service supprimé (n° %d)"
+msgstr "Удалённое подразделение (№ %d)"
+
+msgid "Sans service"
+msgstr "Без подразделения"
+
+msgid "À vérifier : plus affecté à cette personne dans GLPI"
+msgstr "Проверить: больше не закреплено за этим сотрудником в GLPI"
+
+#, php-format
+msgid ""
+"AssetSign, refacturation : %1$s exporte %2$d ligne(s) du %3$s au %4$s, avec "
+"le nom des bénéficiaires"
+msgstr ""
+"AssetSign, перерасчёт затрат: %1$s экспортирует строки (%2$d) с %3$s по "
+"%4$s, с именами получателей"
+
+#, php-format
+msgid ""
+"AssetSign, refacturation : %1$s exporte %2$d ligne(s) du %3$s au %4$s, sans "
+"le nom des bénéficiaires"
+msgstr ""
+"AssetSign, перерасчёт затрат: %1$s экспортирует строки (%2$d) с %3$s по "
+"%4$s, без имён получателей"
+
+msgid "Signature d'un document"
+msgstr "Подписание документа"
+
+msgid ""
+"Merci, votre signature a bien été enregistrée. Vous pouvez fermer cette page."
+msgstr "Спасибо, ваша подпись сохранена. Эту страницу можно закрыть."
+
+msgid ""
+"Si ce lien est valable et si l'envoi par e-mail est prévu, un code vient de "
+"partir à l'adresse qui a reçu le lien. Attendez une minute avant d'en "
+"redemander un."
+msgstr ""
+"Если ссылка действительна и предусмотрена отправка по электронной почте, код "
+"только что отправлен на адрес, получивший ссылку. Подождите минуту, прежде "
+"чем запрашивать новый."
+
+msgid "Le lien est incomplet : ouvrez-le depuis l'e-mail reçu."
+msgstr "Ссылка неполная: откройте её из полученного письма."
+
+msgid "Activez JavaScript dans votre navigateur pour signer."
+msgstr "Чтобы подписать, включите JavaScript в браузере."
+
+msgid "Saisissez votre code"
+msgstr "Введите код"
+
+msgid ""
+"Ce code à 8 chiffres protège le document. Il vous est donné par la personne "
+"qui vous a contacté, ou envoyé par e-mail."
+msgstr ""
+"Этот код из 8 цифр защищает документ. Его сообщает человек, который с вами "
+"связался, или он приходит по электронной почте."
+
+msgid "Code"
+msgstr "Код"
+
+msgid "Voir le document"
+msgstr "Показать документ"
+
+msgid "Recevoir le code par e-mail"
+msgstr "Получить код по электронной почте"
+
+msgid "Après 5 codes erronés, le lien est bloqué : demandez-en un nouveau."
+msgstr "После 5 неверных кодов ссылка блокируется: запросите новую."
+
+msgid "Document à signer"
+msgstr "Документ на подпись"
+
+msgid "J'ai lu le document ci-dessus et j'accepte son contenu."
+msgstr "Я прочитал(а) документ выше и согласен(на) с его содержанием."
+
+msgid ""
+"Signature à distance sans compte GLPI : lien à usage unique et code envoyés "
+"à l'adresse e-mail du signataire"
+msgstr ""
+"Удалённая подпись без учётной записи GLPI: одноразовая ссылка и код "
+"отправлены на электронный адрес подписанта"
+
+msgid ""
+"Signature à distance sans compte GLPI : lien à usage unique envoyé par e-"
+"mail et code donné séparément par le technicien"
+msgstr ""
+"Удалённая подпись без учётной записи GLPI: одноразовая ссылка отправлена по "
+"почте, код отдельно сообщён техником"
+
+msgid "Vérification de l'identité"
+msgstr "Проверка личности"
+
+msgid "Signature à distance sans compte GLPI"
+msgstr "Удалённая подпись без учётной записи GLPI"
+
+msgid "Code à donner de vive voix"
+msgstr "Код для устной передачи"
+
+#, php-format
+msgid ""
+"Appelez la personne à un numéro que vous connaissez et vérifiez à qui vous "
+"parlez. Ce code est valable %d minutes, ne sert qu'une fois et ne sera plus "
+"affiché."
+msgstr ""
+"Позвоните человеку по известному вам номеру и убедитесь, с кем говорите. Код "
+"действует %d минут, только один раз, и больше не будет показан."
+
+#, php-format
+msgid "Dernier lien envoyé à %1$s (%2$s)."
+msgstr "Последняя ссылка отправлена: %1$s (%2$s)."
+
+#, php-format
+msgid "Il est valable jusqu'au %s."
+msgstr "Она действует до %s."
+
+msgid ""
+"Pour une personne qui ne peut pas se connecter à GLPI : elle reçoit un lien "
+"par e-mail, saisit le code que vous lui donnez, relit le document et signe."
+msgstr ""
+"Для человека, который не может войти в GLPI: он получает ссылку по почте, "
+"вводит сообщённый вами код, читает документ и подписывает."
+
+msgid "Afficher un code à donner"
+msgstr "Показать код для передачи"
+
+msgid "Adresse e-mail"
+msgstr "Адрес электронной почты"
+
+msgid "Envoyer un nouveau lien"
+msgstr "Отправить новую ссылку"
+
+#, php-format
+msgid "Envoyer le lien à %s"
+msgstr "Отправить ссылку: %s"
+
+msgid "Révoquer le lien"
+msgstr "Отозвать ссылку"
+
+msgid "Journal du lien"
+msgstr "Журнал ссылки"
+
+msgid "Action"
+msgstr "Действие"
+
+msgid ""
+"Pour une personne qui n'a pas de compte GLPI ou ne peut plus s'y connecter : "
+"elle reçoit un lien à usage unique, saisit un code, relit le document et "
+"signe. Les autres bénéficiaires continuent de se connecter."
+msgstr ""
+"Для человека без учётной записи GLPI или без возможности войти: он получает "
+"одноразовую ссылку, вводит код, читает документ и подписывает. Остальные "
+"получатели по-прежнему входят в систему."
+
+msgid ""
+"Aucune case cochée : option désactivée, aucune page n'est ouverte sans "
+"connexion."
+msgstr ""
+"Ничего не отмечено: функция отключена, ни одна страница не открыта без входа."
+
+msgid "Envoyer le code par e-mail"
+msgstr "Отправлять код по электронной почте"
+
+msgid ""
+"Décoché (plus sûr) : le technicien donne le code au téléphone. Coché : le "
+"code part à la même adresse que le lien, ce qui prouve seulement l'accès à "
+"cette messagerie."
+msgstr ""
+"Не отмечено (надёжнее): техник сообщает код по телефону. Отмечено: код "
+"уходит на тот же адрес, что и ссылка, и подтверждает только доступ к этому "
+"ящику."
+
+msgid "Validité du lien (jours)"
+msgstr "Срок действия ссылки (дни)"
+
+#, php-format
+msgid "Lien de signature envoyé à %s."
+msgstr "Ссылка для подписи отправлена: %s."
+
+msgid "Le lien de signature ne fonctionne plus."
+msgstr "Ссылка для подписи больше не действует."
+
+msgid ""
+"Lien ou code non valable. Vérifiez le code, ou demandez un nouveau lien à "
+"votre interlocuteur."
+msgstr ""
+"Недействительная ссылка или код. Проверьте код или попросите новую ссылку."
+
+msgid ""
+"Le document a changé depuis son affichage : rechargez la page et relisez-le "
+"avant de signer."
+msgstr ""
+"Документ изменился после показа: обновите страницу и перечитайте его перед "
+"подписанием."
+
+msgid "Cochez la case d'acceptation avant de signer."
+msgstr "Перед подписанием отметьте согласие."
+
+msgid ""
+"La signature n'a pas pu être enregistrée. Réessayez, ou prévenez votre "
+"interlocuteur."
+msgstr ""
+"Не удалось сохранить подпись. Повторите попытку или сообщите вашему "
+"контактному лицу."
+
+#, php-format
+msgid "Signé à distance sans compte GLPI par %s"
+msgstr "Подписано удалённо без учётной записи GLPI: %s"
+
+msgid "Signature sans compte GLPI"
+msgid_plural "Signatures sans compte GLPI"
+msgstr[0] "Подпись без учётной записи GLPI"
+msgstr[1] "Подписи без учётной записи GLPI"
+msgstr[2] "Подписей без учётной записи GLPI"
+
+msgid "Lien envoyé par e-mail"
+msgstr "Ссылка отправлена по электронной почте"
+
+msgid "Code affiché au technicien"
+msgstr "Код показан технику"
+
+msgid "Code envoyé par e-mail"
+msgstr "Код отправлен по электронной почте"
+
+msgid "Code accepté"
+msgstr "Код принят"
+
+msgid "Code refusé"
+msgstr "Код отклонён"
+
+msgid "Document affiché"
+msgstr "Документ показан"
+
+msgid "Lien révoqué par l'équipe"
+msgstr "Ссылка отозвана командой"
+
+msgid "Lien fermé : la fiche a changé"
+msgstr "Ссылка закрыта: карточка изменилась"
+
+msgid "Lien bloqué après trop d'essais"
+msgstr "Ссылка заблокирована: слишком много попыток"
+
+msgid "Lien expiré"
+msgstr "Срок действия ссылки истёк"
+
+msgid "Signature en cours"
+msgstr "Идёт подписание"
+
+msgid "Révoqué"
+msgstr "Отозвана"
+
+msgid "Bloqué"
+msgstr "Заблокирована"
+
+msgid "Cette fiche ne peut pas être signée à distance sans compte GLPI."
+msgstr "Эту карточку нельзя подписать удалённо без учётной записи GLPI."
+
+msgid ""
+"Aucune adresse e-mail valable pour cette personne : complétez son compte "
+"GLPI ou, pour une personne externe, le contact de la fiche."
+msgstr ""
+"Нет действительного адреса электронной почты: дополните учётную запись GLPI "
+"или, для внешнего лица, контакт в карточке."
+
+msgid ""
+"Les notifications par e-mail de GLPI sont désactivées : le lien ne peut pas "
+"être envoyé."
+msgstr "Почтовые уведомления GLPI отключены: ссылку нельзя отправить."
+
+msgid ""
+"L'adresse de GLPI (Configuration > Générale) doit commencer par https:// "
+"pour envoyer ce lien."
+msgstr ""
+"Адрес GLPI (Настройки > Общие) должен начинаться с https:// для отправки "
+"этой ссылки."
+
+msgid "Choisissez une adresse e-mail enregistrée pour cette personne."
+msgstr "Выберите адрес, записанный для этого человека."
+
+msgid "Le lien n'a pas pu être créé."
+msgstr "Не удалось создать ссылку."
+
+msgid ""
+"Le lien n'a pas pu être envoyé : vérifiez la notification « AssetSign - "
+"Signature sans compte GLPI : lien » (Configuration > Notifications)."
+msgstr ""
+"Не удалось отправить ссылку: проверьте уведомление «AssetSign - Signature "
+"sans compte GLPI : lien» (Настройки > Уведомления)."
+
+#, php-format
+msgid "Lien de signature sans compte GLPI envoyé à %s"
+msgstr "Ссылка для подписи без учётной записи GLPI отправлена: %s"
+
+msgid "Aucun lien en attente d'un code pour cette fiche."
+msgstr "Для этой карточки нет ссылки, ожидающей кода."
+
+msgid "Aucun lien en attente pour cette fiche."
+msgstr "Для этой карточки нет действующей ссылки."
+
+msgid "Lien de signature sans compte GLPI révoqué"
+msgstr "Ссылка для подписи без учётной записи GLPI отозвана"
+
+msgid "La clé de sécurité de GLPI est introuvable."
+msgstr "Ключ безопасности GLPI не найден."
+
+msgid "Signature sans compte GLPI : lien"
+msgstr "Подпись без учётной записи GLPI: ссылка"
+
+msgid "Signature sans compte GLPI : code"
+msgstr "Подпись без учётной записи GLPI: код"
+
+msgid "Signataire sans compte GLPI"
+msgstr "Подписант без учётной записи GLPI"
+
+msgid "Entité de la fiche"
+msgstr "Организация карточки"
+
+msgid "Code à usage unique"
+msgstr "Одноразовый код"
+
+msgid "Durée de validité du code (minutes)"
+msgstr "Срок действия кода (минуты)"
+
+msgid "Code demandé par e-mail (condition)"
+msgstr "Код запрашивается по почте (условие)"
+
+msgid "Code donné par le technicien (condition)"
+msgstr "Код сообщает техник (условие)"
+
+msgid "Lien externe avec code"
+msgstr "Внешняя ссылка с кодом"

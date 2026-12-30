@@ -538,5 +538,83 @@ done
 expect "front/disposalrequest.form.php : sans jeton CSRF"       403   "$(code -d "propose=1&itemtype=Computer&items_id=$(id computer_A)&exit_type=5&reason=FICTIF" "$P/disposalrequest.form.php")"
 expect "front/config.php : approbation des sorties de B"        $DENY_W "$(post config.php "update=1&entities_id=$(id b)&recovery_end_date_days=30&disposal_approval_types%5B%5D=5&disposal_approver_id=$(id technician)")"
 
+# Issue #513 : fiche d'un arrivant sans compte GLPI, puis rattachement a son compte.
+expect "front/assetsign.form.php : fiche d'un arrivant de A"    200   "$(code "$P/assetsign.form.php?id=$(id newcomer_A)")"
+expect "front/assetsign.form.php : fiche d'un arrivant de B"    $NF   "$(code "$P/assetsign.form.php?id=$(id newcomer_B)")"
+newcomers=$(page -G --data-urlencode "criteria[0][field]=22" --data-urlencode "criteria[0][searchtype]=equals" --data-urlencode "criteria[0][value]=2" "$P/assetsign.php")
+shows  "front/assetsign.php : arrivant de A dans la liste"      "Arrivant SecuriteA" oui "$newcomers"
+shows  "front/assetsign.php : arrivant de B dans la liste"      "Arrivant SecuriteB" "$SEE_B" "$newcomers"
+# Message puis retour a la page, sans fiche creee (instantane des fiches de B verifie par la CI).
+expect "front/assetsign.form.php : arrivant pour un PC de B"    302   "$(post assetsign.form.php "create_newcomer=1&itemtype=Computer&items_id=$(id computer_B)&newcomer_firstname=Test&newcomer_realname=FICTIF")"
+if [ "$ROLE" = limited ]; then
+  expect "front/assetsign.form.php : rattacher l'arrivant de B" 404   "$(post assetsign.form.php "attach_newcomer=1&id=$(id newcomer_B)&newcomer_choice=$(id technician)&confirm_attach=1")"
+fi
+# Sans la case de confirmation, rien n'est rattache : la fiche reste en attente.
+expect "front/assetsign.form.php : rattacher sans confirmer"    302   "$(post assetsign.form.php "attach_newcomer=1&id=$(id newcomer_A)&newcomer_choice=$(id partant_A)")"
+shows  "front/assetsign.form.php : fiche toujours en attente"   'name="attach_newcomer"' oui "$(page "$P/assetsign.form.php?id=$(id newcomer_A)")"
+expect "front/assetsign.form.php : rattacher sans jeton CSRF"   403   "$(code -d "attach_newcomer=1&id=$(id newcomer_A)&newcomer_choice=$(id partant_A)&confirm_attach=1" "$P/assetsign.form.php")"
+expect "front/config.php : arrivants sans compte de B"          $DENY_W "$(post config.php "update=1&entities_id=$(id b)&recovery_end_date_days=30&enable_newcomer_sheets=1")"
+
+# Issue #553 : signature sans compte GLPI. Seule page ouverte sans connexion : introuvable tant que
+# l'option est désactivée, puis identique pour tous, sans session, et muette sur le lien et la fiche.
+for action in external_send external_code external_revoke; do
+  expect "front/assetsign.form.php : $action sur la feuille de B" $NF_POST "$(post assetsign.form.php "$action=1&id=$(id assetsign_B)")"
+  expect "front/assetsign.form.php : $action sans jeton CSRF"  403   "$(code -d "$action=1&id=$(id assetsign_A)" "$P/assetsign.form.php")"
+done
+expect "front/config.php : signature sans compte de B"         $DENY_W "$(post config.php "update=1&entities_id=$(id b)&recovery_end_date_days=30&enable_passport=1&enable_reserved_loans=1&external_sign_validity_days=2")"
+expect "front/config.php : signature sans compte, option coupée" 302 "$(post config.php "update=1&entities_id=$(id a)&recovery_end_date_days=30&enable_passport=1&enable_reserved_loans=1")"
+XJAR=$(mktemp); XP=$P/externalsign.php; FORGED=$(printf 'A%.0s' $(seq 1 43))
+anon() { curl -s -c "$XJAR" -b "$XJAR" "$@"; }
+expect "front/externalsign.php : option désactivée"            404   "$(anon -o /dev/null -w '%{http_code}' "$XP")"
+expect "front/externalsign.php : envoi, option désactivée"     404   "$(anon -o /dev/null -w '%{http_code}' -d "action=open" "$XP")"
+expect "front/config.php : signature sans compte, option active" 302 "$(post config.php "update=1&entities_id=$(id a)&recovery_end_date_days=30&enable_passport=1&enable_reserved_loans=1&external_sign_types%5B%5D=0")"
+xpage=$(anon -D "$XJAR.h" "$XP"); xheaders=$(tr -d '\r' < "$XJAR.h")
+shows  "front/externalsign.php : page affichée sans connexion" 'id="code-form"' oui "$xpage"
+shows  "front/externalsign.php : rien des fiches"              "securite" non "$xpage"
+for header in "Referrer-Policy: no-referrer" "no-store" "X-Robots-Tag: noindex" "X-Frame-Options: DENY" "default-src 'none'"; do
+  shows "front/externalsign.php : en-tête $header"             "$header" oui "$xheaders"
+done
+expect "front/externalsign.php : un seul cookie, celui de la page" "assetsign_external" "$(grep -i '^set-cookie:' <<< "$xheaders" | sed 's/^[^:]*: *//;s/=.*//' | sort -u | paste -sd, -)"
+shows  "front/externalsign.php : cookie illisible par un script" "httponly" oui "$(grep -i '^set-cookie:' <<< "$xheaders" | tr 'A-Z' 'a-z')"
+XFORM=$(grep -o 'form_token[^,]*' <<< "$xpage" | head -1 | grep -o '[0-9]*\.[0-9a-f]\{64\}')
+anonpost() { anon -w ' %{http_code}' -H "Origin: ${BASE%%/plugins*}" -d "$1&form_token=$XFORM" "$XP"; }
+refusal=$(anonpost "action=verify&t=$FORGED&code=12345678")
+shows  "front/externalsign.php : lien inventé refusé"          '"refused":true' oui "$refusal"
+expect "front/externalsign.php : lien inventé, code HTTP"      403   "${refusal##* }"
+for action in open pdf sign autre; do
+  expect "front/externalsign.php : $action, même refus"        "$refusal" "$(anonpost "action=$action&t=$FORGED&access=$FORGED")"
+done
+expect "front/externalsign.php : lien d'un compte GLPI"        "$refusal" "$(anonpost "action=open&t=$(id token_A)")"
+expect "front/externalsign.php : code demandé, lien inventé"   '{"success":true} 200' "$(anonpost "action=request_code&t=$FORGED")"
+expect "front/externalsign.php : sans jeton de formulaire"     403   "$(anon -o /dev/null -w '%{http_code}' -d "action=request_code&t=$FORGED" "$XP")"
+expect "front/externalsign.php : depuis un autre site"         403   "$(anon -o /dev/null -w '%{http_code}' -H 'Sec-Fetch-Site: cross-site' -d "action=request_code&t=$FORGED&form_token=$XFORM" "$XP")"
+expect "front/externalsign.php : n'ouvre pas GLPI"             non   "$([ "$(anon -o /dev/null -w '%{http_code}' "$P/assetsign.php")" = 200 ] && echo oui || echo non)"
+expect "front/config.php : signature sans compte, option coupée" 302 "$(post config.php "update=1&entities_id=$(id a)&recovery_end_date_days=30&enable_passport=1&enable_reserved_loans=1")"
+rm -f "$XJAR" "$XJAR.h"
+
+# Issue #514 : jours d'usage par service (ecran et exports) : le materiel de B n'est ni liste ni compte
+# pour le technicien de A, et l'entite de B demandee dans l'adresse est refusee.
+usage="from=$(date +%F)&to=$(date +%F)"
+report=$(page "$P/usagereport.php?$usage")
+expect "front/usagereport.php : le rapport s'affiche"           200   "$(code "$P/usagereport.php")"
+shows  "front/usagereport.php : encadré d'aide"                 "assetsign-page-help" oui "$report"
+shows  "front/usagereport.php : materiel de A"                  "PC equipe securite equipier_A" oui "$report"
+shows  "front/usagereport.php : materiel de B"                  "PC equipe securite equipier_B" "$SEE_B" "$report"
+export=$(page "$P/usagereport.php?$usage&export=detail&with_person=1")
+shows  "front/usagereport.php : export, materiel de A"          "PC equipe securite equipier_A" oui "$export"
+shows  "front/usagereport.php : export, materiel de B"          "PC equipe securite equipier_B" "$SEE_B" "$export"
+expect "front/usagereport.php : export des totaux"              200   "$(code "$P/usagereport.php?$usage&export=totals")"
+expect "front/usagereport.php : entité de B"                    $DENY "$(code "$P/usagereport.php?$usage&entities_id=$(id b)")"
+expect "front/usagereport.php : export de l'entité de B"        $DENY "$(code "$P/usagereport.php?$usage&entities_id=$(id b)&export=detail")"
+expect "front/usagereport.php : paramètres forgés"              200   "$(code "$P/usagereport.php?from=2026-13-45%27&to%5B%5D=x&entities_id=abc&with_person%5B%5D=1&export=..%2Fx")"
+if [ "$ROLE" = limited ]; then
+  rm -f "$JAR"
+  token=$(curl -s -c "$JAR" -b "$JAR" "$BASE/" | grep -o 'name="_glpi_csrf_token" value="[^"]*"' | sed 's/.*value="//;s/"//')
+  curl -s -o /dev/null -c "$JAR" -b "$JAR" --data-urlencode "login_name=securite-responsable" --data-urlencode "login_password=$PASSWORD" \
+    --data-urlencode "_glpi_csrf_token=$token" -d noAUTO=1 "$BASE/front/login.php"
+  expect "front/usagereport.php : sans le droit sur les attributions" 403 "$(code "$P/usagereport.php")"
+  expect "front/usagereport.php : export sans ce droit"         403   "$(code "$P/usagereport.php?$usage&export=detail")"
+fi
+
 rm -f "$JAR"
 exit $FAIL

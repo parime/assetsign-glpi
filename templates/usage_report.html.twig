@@ -1,0 +1,153 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #514 : jours d'usage du matériel par service sur une période, et règle de calcul. #}
+<div class="container-xl my-3">
+  {% if not period.valid %}
+    <div class="alert alert-warning" role="alert"><i class="ti ti-alert-triangle me-1"></i>{{ __('Période refusée : la date de début doit précéder la date de fin, sur %d ans au plus. Le mois précédent est affiché.', 'assetsign')|format(max_years) }}</div>
+  {% endif %}
+
+  <div class="card mb-3">
+    <div class="card-header d-flex flex-wrap align-items-center gap-2">
+      <h3 class="card-title mb-0"><i class="ti ti-calendar-dollar me-2"></i>{{ __('Jours d\'usage du %1$s au %2$s', 'assetsign')|format(period.from|formatted_date, period.to|formatted_date) }}</h3>
+      <div class="btn-group ms-auto" role="group" aria-label="{{ __('Période', 'assetsign') }}">
+        {% for p in presets %}
+          <a class="btn btn-sm {{ p.active ? 'btn-primary' : 'btn-outline-secondary' }}" href="{{ p.url }}"{% if p.active %} aria-current="true"{% endif %}>{{ p.label }}</a>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="card-body">
+      <form method="get" action="{{ self_url }}" class="row g-3 align-items-end">
+        <div class="col-6 col-md-auto">
+          <label class="form-label" for="usage-from">{{ __('Du', 'assetsign') }}</label>
+          <input type="date" class="form-control" id="usage-from" name="from" value="{{ period.from }}" required>
+        </div>
+        <div class="col-6 col-md-auto">
+          <label class="form-label" for="usage-to">{{ __('Au (compris)', 'assetsign') }}</label>
+          <input type="date" class="form-control" id="usage-to" name="to" value="{{ period.to }}" required>
+        </div>
+        {% if entity_choices is not empty %}
+          <div class="col-12 col-md-auto">
+            <label class="form-label" for="usage-entity">{{ __('Entité', 'assetsign') }}</label>
+            <select class="form-select" id="usage-entity" name="entities_id">
+              <option value="-1">{{ __('Toutes mes entités', 'assetsign') }}</option>
+              {% for id, name in entity_choices %}
+                <option value="{{ id }}"{% if id == entities_id %} selected{% endif %}>{{ name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+        {% endif %}
+        <div class="col-12 col-md-auto">
+          <div class="form-check mb-2">
+            <input type="checkbox" class="form-check-input" id="usage-person" name="with_person" value="1"{% if with_person %} checked{% endif %}>
+            <label class="form-check-label" for="usage-person">{{ __('Ajouter le nom du bénéficiaire', 'assetsign') }}</label>
+          </div>
+        </div>
+        <div class="col-12 col-md-auto">
+          <button type="submit" class="btn btn-primary"><i class="ti ti-calculator me-1"></i>{{ __('Calculer', 'assetsign') }}</button>
+        </div>
+      </form>
+    </div>
+    <div class="card-footer d-flex flex-wrap align-items-center gap-2">
+      <a class="btn btn-outline-secondary" href="{{ self_url }}?{{ export_query }}&export=totals"><i class="ti ti-file-spreadsheet me-1"></i>{{ __('Exporter les totaux (CSV)', 'assetsign') }}</a>
+      <a class="btn btn-outline-secondary" href="{{ self_url }}?{{ export_query }}&export=detail"><i class="ti ti-file-spreadsheet me-1"></i>{{ __('Exporter le détail (CSV)', 'assetsign') }}</a>
+      <span class="text-secondary small">{{ __('Même calcul qu\'à l\'écran. Chaque export est noté dans les journaux de GLPI.', 'assetsign') }}</span>
+    </div>
+  </div>
+
+  <div class="card mb-3" id="usage-rules">
+    <div class="card-header"><h3 class="card-title"><i class="ti ti-ruler-2 me-1"></i>{{ __('Règle de calcul', 'assetsign') }}</h3></div>
+    <div class="card-body">
+      <ul class="mb-0">
+        <li>{{ __('Seules les fiches signées comptent, à leur date de signature : remise, restitution, remplacement, don, vente, destruction. Le matériel remis avec compte aussi, une ligne par matériel.', 'assetsign') }}</li>
+        <li>{{ __('Le jour de remise compte, le jour de retour ne compte pas. Un matériel rendu puis remis le même jour n\'est donc compté qu\'une fois.', 'assetsign') }}</li>
+        <li>{{ __('Une attribution en cours compte jusqu\'à la fin de la période. Si la période n\'est pas terminée, elle compte jusqu\'à aujourd\'hui compris.', 'assetsign') }}</li>
+        <li>{{ __('Le service est le groupe par défaut de la personne dans GLPI ou, si elle n\'en a pas, son groupe quand il est unique.', 'assetsign') }}</li>
+        <li>{{ __('Changement de service pendant la période : les jours sont partagés d\'après l\'historique de la fiche utilisateur, le jour du changement comptant pour le nouveau service. Si cet historique a été purgé, tout est compté au service actuel.', 'assetsign') }}</li>
+        <li>{{ __('Sans service connu (personne sans groupe, avec plusieurs groupes sans groupe par défaut, ou fiche anonymisée), les jours sont totalisés dans « Sans service », jamais répartis.', 'assetsign') }}</li>
+        <li>{{ __('Un matériel repris sans restitution signée continue de compter : il est signalé « À vérifier » s\'il n\'est plus affecté à cette personne dans GLPI. Les fiches à la corbeille et celles d\'un matériel supprimé définitivement ne comptent pas.', 'assetsign') }}</li>
+        <li>{{ __('La page compte des jours, sans montant : appliquez vos tarifs dans le fichier exporté.', 'assetsign') }}</li>
+      </ul>
+    </div>
+  </div>
+
+  {% if open_period %}
+    <div class="alert alert-info" role="status"><i class="ti ti-hourglass me-1"></i>{{ __('Période non terminée : les jours sont comptés jusqu\'au %s compris.', 'assetsign')|format(today|formatted_date) }}</div>
+  {% endif %}
+  {% if check_count > 0 %}
+    <div class="alert alert-warning" role="status"><i class="ti ti-alert-triangle me-1"></i>{{ _n('%d ligne à vérifier : le matériel n\'est plus affecté à cette personne dans GLPI, mais aucune restitution n\'est signée.', '%d lignes à vérifier : le matériel n\'est plus affecté à ces personnes dans GLPI, mais aucune restitution n\'est signée.', check_count, 'assetsign')|format(check_count) }}</div>
+  {% endif %}
+
+  {% if rows is empty %}
+    <div class="card"><div class="card-body"><div class="empty">
+      <div class="empty-icon"><i class="ti ti-calendar-off fs-1 text-secondary"></i></div>
+      <p class="empty-title">{{ __('Aucun jour d\'usage sur cette période.', 'assetsign') }}</p>
+      <p class="empty-subtitle text-secondary">{{ __('Aucune attribution signée n\'était en cours dans les entités choisies.', 'assetsign') }}</p>
+    </div></div></div>
+  {% else %}
+    <div class="card mb-3">
+      <div class="card-header"><h3 class="card-title"><i class="ti ti-users-group me-1"></i>{{ __('Total par service', 'assetsign') }}</h3></div>
+      <div class="table-responsive">
+        <table class="table table-vcenter card-table" id="usage-totals">
+          <thead><tr><th>{{ __('Service', 'assetsign') }}</th><th class="text-end">{{ __('Matériels', 'assetsign') }}</th><th class="text-end">{{ __('Jours d\'usage', 'assetsign') }}</th></tr></thead>
+          <tbody>
+            {% for t in totals %}
+              <tr>
+                <td>{% if t.group == 0 %}<span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-help me-1"></i>{{ t.service }}</span>{% else %}{{ t.service }}{% endif %}</td>
+                <td class="text-end">{{ t.items }}</td>
+                <td class="text-end">{{ t.days }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+          <tfoot><tr class="fw-bold"><td>{{ __('Total', 'assetsign') }}</td><td></td><td class="text-end">{{ total_days }}</td></tr></tfoot>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><h3 class="card-title"><i class="ti ti-list-details me-1"></i>{{ __('Détail par matériel', 'assetsign') }}</h3></div>
+      {% if row_count > rows|length %}
+        <div class="card-body py-2 text-secondary">{{ __('%1$d premières lignes sur %2$d : l\'export contient tout, et les totaux portent sur toutes les lignes.', 'assetsign')|format(rows|length, row_count) }}</div>
+      {% endif %}
+      <div class="table-responsive">
+        <table class="table table-vcenter card-table" id="usage-detail">
+          <thead><tr>
+            <th>{{ __('Service', 'assetsign') }}</th>
+            <th>{{ __('Matériel', 'assetsign') }}</th>
+            {% if entity_choices is not empty %}<th>{{ __('Entité', 'assetsign') }}</th>{% endif %}
+            {% if with_person %}<th>{{ __('Bénéficiaire', 'assetsign') }}</th>{% endif %}
+            <th>{{ __('Premier jour compté', 'assetsign') }}</th>
+            <th>{{ __('Dernier jour compté', 'assetsign') }}</th>
+            <th class="text-end">{{ __('Jours d\'usage', 'assetsign') }}</th>
+          </tr></thead>
+          <tbody>
+            {% for r in rows %}
+              <tr>
+                <td>{{ r.service }}</td>
+                <td><span class="text-secondary small">{{ r.type }}</span><br><a class="text-decoration-underline" href="{{ r.url }}" title="{{ __('Ouvrir la fiche de remise', 'assetsign') }}">{{ r.name }}</a></td>
+                {% if entity_choices is not empty %}<td class="small">{{ r.entity }}</td>{% endif %}
+                {% if with_person %}<td>{{ r.person }}</td>{% endif %}
+                <td>{{ r.start|formatted_date }}</td>
+                <td>{{ r.last|formatted_date }}
+                  {% if r.check %}<span class="badge bg-warning-subtle text-warning-emphasis ms-1" title="{{ check_label }}"><i class="ti ti-alert-triangle me-1"></i>{{ __('À vérifier', 'assetsign') }}</span>
+                  {% elseif r.ongoing %}<span class="badge bg-info-subtle text-info-emphasis ms-1">{{ __('En cours', 'assetsign') }}</span>{% endif %}</td>
+                <td class="text-end">{{ r.days }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  {% endif %}
+</div>
