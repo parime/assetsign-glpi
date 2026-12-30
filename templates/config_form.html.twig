@@ -1086,7 +1086,7 @@
             <div class="form-text">{{ __('Si activé, un pavé de signature (identique à celui d\'une vente) apparaît sur le formulaire de création : la fiche ne peut pas être créée sans signature. Le technicien est déjà connecté, aucun e-mail ni page séparée n\'est utilisé.', 'assetsign') }}</div>
           </div>
           <a href="{{ config('root_doc') }}/front/dropdown.php?itemtype=GlpiPlugin%5CAssetsign%5CMaintenanceChecklistItem" class="btn btn-outline-secondary">{{ __('Gérer les points de contrôle', 'assetsign') }}</a>
-          <p class="form-text mt-2"><i class="ti ti-info-circle me-1"></i>{{ __('Au quotidien, cette liste se trouve dans %s.', 'assetsign')|format(__('Assets') ~ ' > AssetSign > ' ~ call('GlpiPlugin\\Assetsign\\Maintenance::getTypeName', [2])) }}</p>
+          <p class="form-text mt-2"><i class="ti ti-info-circle me-1"></i>{{ __('Au quotidien, cette liste se trouve dans %s.', 'assetsign')|format(__('Assets') ~ ' > AssetSign > ' ~ __('Maintenance', 'assetsign')) }}</p>
         </div>
 
         {# ---------------------------------------------------------------- Mouvements #}
