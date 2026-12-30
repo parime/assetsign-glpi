@@ -44,13 +44,14 @@
     <tr><th>{{ __('Attestations confirmées', 'assetsign') }}</th><td>{{ stats.confirmed }}</td></tr>
     <tr><th>{{ __('Écarts signalés', 'assetsign') }}</th><td>{{ stats.discrepancy }}</td></tr>
     <tr><th>{{ __('Sans réponse', 'assetsign') }}</th><td>{{ stats.pending }}</td></tr>
+    {% if stats.ignored > 0 %}<tr><th>{{ __('Ignorées (hors taux)', 'assetsign') }}</th><td>{{ stats.ignored }}</td></tr>{% endif %}
     <tr><th>{{ __('Taux de réponse', 'assetsign') }}</th><td>{{ stats.response_rate }} %</td></tr>
 </table>
 
 <h2>{{ __('Détail', 'assetsign') }}</h2>
 <table class="info-table">
     <tr><th>{{ __('Personne', 'assetsign') }}</th><th>{{ __('Matériels', 'assetsign') }}</th><th>{{ __('Statut', 'assetsign') }}</th><th>{{ __('Réponse', 'assetsign') }}</th><th>{{ __('Écart', 'assetsign') }}</th></tr>
-    {% for line in lines %}
+    {% for line in lines|filter(l => not l.is_ignored) %}
     <tr>
         <td>{{ line.user }}</td>
         <td>{{ line.items }}</td>
@@ -60,6 +61,24 @@
     </tr>
     {% endfor %}
 </table>
+
+{# Issue #587 : personnes ajoutées, ignorées ou réintégrées après le lancement, avec le motif. #}
+{% set changes = lines|filter(l => l.scope_action != '') %}
+{% if changes|length > 0 %}
+<h2>{{ __('Modifications de la liste', 'assetsign') }}</h2>
+<table class="info-table">
+    <tr><th>{{ __('Personne', 'assetsign') }}</th><th>{{ __('Modification', 'assetsign') }}</th><th>{{ __('Justificatif', 'assetsign') }}</th><th>{{ __('Par', 'assetsign') }}</th><th>{{ __('Date', 'assetsign') }}</th></tr>
+    {% for line in changes %}
+    <tr>
+        <td>{{ line.user }}</td>
+        <td>{{ line.scope_action }}</td>
+        <td>{{ line.scope_reason ?: '-' }}</td>
+        <td>{{ line.scope_author ?: '-' }}</td>
+        <td>{{ line.scope_date ? line.scope_date|date('d/m/Y H:i') : '-' }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endif %}
 
 </body>
 </html>
