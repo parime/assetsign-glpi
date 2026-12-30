@@ -538,5 +538,45 @@ done
 expect "front/disposalrequest.form.php : sans jeton CSRF"       403   "$(code -d "propose=1&itemtype=Computer&items_id=$(id computer_A)&exit_type=5&reason=FICTIF" "$P/disposalrequest.form.php")"
 expect "front/config.php : approbation des sorties de B"        $DENY_W "$(post config.php "update=1&entities_id=$(id b)&recovery_end_date_days=30&disposal_approval_types%5B%5D=5&disposal_approver_id=$(id technician)")"
 
+# Issue #513 : fiche d'un arrivant sans compte GLPI, puis rattachement a son compte.
+expect "front/assetsign.form.php : fiche d'un arrivant de A"    200   "$(code "$P/assetsign.form.php?id=$(id newcomer_A)")"
+expect "front/assetsign.form.php : fiche d'un arrivant de B"    $NF   "$(code "$P/assetsign.form.php?id=$(id newcomer_B)")"
+newcomers=$(page "$P/assetsign.php?all=1")
+shows  "front/assetsign.php : arrivant de A dans la liste"      "Arrivant SecuriteA" oui "$newcomers"
+shows  "front/assetsign.php : arrivant de B dans la liste"      "Arrivant SecuriteB" "$SEE_B" "$newcomers"
+expect "front/assetsign.form.php : arrivant pour un PC de B"    $NF_POST "$(post assetsign.form.php "create_newcomer=1&itemtype=Computer&items_id=$(id computer_B)&newcomer_firstname=Test&newcomer_realname=FICTIF")"
+if [ "$ROLE" = limited ]; then
+  expect "front/assetsign.form.php : rattacher l'arrivant de B" 404   "$(post assetsign.form.php "attach_newcomer=1&id=$(id newcomer_B)&newcomer_choice=$(id technician)&confirm_attach=1")"
+fi
+# Sans la case de confirmation, rien n'est rattache : la fiche reste en attente.
+expect "front/assetsign.form.php : rattacher sans confirmer"    302   "$(post assetsign.form.php "attach_newcomer=1&id=$(id newcomer_A)&newcomer_choice=$(id partant_A)")"
+shows  "front/assetsign.form.php : fiche toujours en attente"   'name="attach_newcomer"' oui "$(page "$P/assetsign.form.php?id=$(id newcomer_A)")"
+expect "front/assetsign.form.php : rattacher sans jeton CSRF"   403   "$(code -d "attach_newcomer=1&id=$(id newcomer_A)&newcomer_choice=$(id partant_A)&confirm_attach=1" "$P/assetsign.form.php")"
+expect "front/config.php : arrivants sans compte de B"          $DENY_W "$(post config.php "update=1&entities_id=$(id b)&recovery_end_date_days=30&enable_newcomer_sheets=1")"
+
+# Issue #514 : jours d'usage par service (ecran et exports) : le materiel de B n'est ni liste ni compte
+# pour le technicien de A, et l'entite de B demandee dans l'adresse est refusee.
+usage="from=$(date +%F)&to=$(date +%F)"
+report=$(page "$P/usagereport.php?$usage")
+expect "front/usagereport.php : le rapport s'affiche"           200   "$(code "$P/usagereport.php")"
+shows  "front/usagereport.php : encadré d'aide"                 "assetsign-page-help" oui "$report"
+shows  "front/usagereport.php : materiel de A"                  "PC equipe securite equipier_A" oui "$report"
+shows  "front/usagereport.php : materiel de B"                  "PC equipe securite equipier_B" "$SEE_B" "$report"
+export=$(page "$P/usagereport.php?$usage&export=detail&with_person=1")
+shows  "front/usagereport.php : export, materiel de A"          "PC equipe securite equipier_A" oui "$export"
+shows  "front/usagereport.php : export, materiel de B"          "PC equipe securite equipier_B" "$SEE_B" "$export"
+expect "front/usagereport.php : export des totaux"              200   "$(code "$P/usagereport.php?$usage&export=totals")"
+expect "front/usagereport.php : entité de B"                    $DENY "$(code "$P/usagereport.php?$usage&entities_id=$(id b)")"
+expect "front/usagereport.php : export de l'entité de B"        $DENY "$(code "$P/usagereport.php?$usage&entities_id=$(id b)&export=detail")"
+expect "front/usagereport.php : paramètres forgés"              200   "$(code "$P/usagereport.php?from=2026-13-45%27&to%5B%5D=x&entities_id=abc&with_person%5B%5D=1&export=..%2Fx")"
+if [ "$ROLE" = limited ]; then
+  rm -f "$JAR"
+  token=$(curl -s -c "$JAR" -b "$JAR" "$BASE/" | grep -o 'name="_glpi_csrf_token" value="[^"]*"' | sed 's/.*value="//;s/"//')
+  curl -s -o /dev/null -c "$JAR" -b "$JAR" --data-urlencode "login_name=securite-responsable" --data-urlencode "login_password=$PASSWORD" \
+    --data-urlencode "_glpi_csrf_token=$token" -d noAUTO=1 "$BASE/front/login.php"
+  expect "front/usagereport.php : sans le droit sur les attributions" 403 "$(code "$P/usagereport.php")"
+  expect "front/usagereport.php : export sans ce droit"         403   "$(code "$P/usagereport.php?$usage&export=detail")"
+fi
+
 rm -f "$JAR"
 exit $FAIL
