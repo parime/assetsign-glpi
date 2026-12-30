@@ -70,6 +70,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   droit de modifier le matériel et ses informations financières : celui de la personne qui scanne ou,
   à la signature, du technicien de la fiche. Elle est tracée dans l'historique du matériel.
 
+### Changed
+
+- **Gabarits gérés dans les intitulés seulement** (#606). La page de configuration n'édite plus les
+  gabarits : chaque onglet de fiche indique le gabarit utilisé et mène à la liste. L'onglet « Compte
+  rendu d'intervention », qui ne contenait que son gabarit, disparaît.
+- **Un seul gabarit par défaut par type et par entité** (#607). Le dernier choisi remplace le précédent.
+  À l'entité racine, le seul gabarit par défaut d'un type ne peut plus être supprimé, désactivé, déplacé
+  ni perdre son statut, dans l'interface, par action massive ou par l'API ; un message explique pourquoi.
+- **« Signaler un problème » : réglage allégé** (#609). Les quatre listes de formulaires du catalogue ne
+  s'affichent que si le renvoi vers un formulaire est choisi. Leur valeur est gardée quand elles sont
+  masquées.
+
 ### Fixed
 
 - **Liste des attributions** : les filtres de statut (liste ouverte par défaut, compteurs, tableau de
@@ -86,7 +98,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   puis un autre si la date est dépassée, une seule fois à chaque étape. Le texte n'est jamais modifié
   automatiquement. Chaque charte peut aussi avoir sa période de signature, son délai pour signer et sa
   nouvelle signature automatique ; sans choix, elle suit le réglage général, comme avant. Les chartes
-  se gèrent maintenant dans Parc > AssetSign > Chartes informatiques, et la configuration garde le
+  se gèrent maintenant dans Parc > AssetSign > Attributions > Chartes, et la configuration garde le
   réglage général. Un nouveau droit « Chartes informatiques et conditions particulières »
   s'ajoute à l'onglet AssetSign des profils : à la mise à niveau, seuls les profils qui pouvaient
   modifier la configuration du plugin le reçoivent.
@@ -103,15 +115,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **Gabarits gérés dans les intitulés seulement** (#606). La page de configuration n'édite plus les
-  gabarits : chaque onglet de fiche indique le gabarit utilisé et mène à la liste. L'onglet « Compte
-  rendu d'intervention », qui ne contenait que son gabarit, disparaît.
-- **Un seul gabarit par défaut par type et par entité** (#607). Le dernier choisi remplace le précédent.
-  À l'entité racine, le seul gabarit par défaut d'un type ne peut plus être supprimé, désactivé, déplacé
-  ni perdre son statut, dans l'interface, par action massive ou par l'API ; un message explique pourquoi.
-- **« Signaler un problème » : réglage allégé** (#609). Les quatre listes de formulaires du catalogue ne
-  s'affichent que si le renvoi vers un formulaire est choisi. Leur valeur est gardée quand elles sont
-  masquées.
 - La page « Export des documents signés » est maintenant dans Parc > AssetSign > Pilotage du parc, à côté
   du contrôle d'intégrité (#323).
 - **Notifications du plugin faciles à trouver** (#591). Dans Configuration > Notifications, les types
