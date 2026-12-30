@@ -27,6 +27,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   droit de modifier le matériel et ses informations financières : celui de la personne qui scanne ou,
   à la signature, du technicien de la fiche. Elle est tracée dans l'historique du matériel.
 
+### Fixed
+
+- **Liste des attributions** : les filtres de statut (liste ouverte par défaut, compteurs, tableau de
+  bord) se combinent en bloc avec les autres filtres de la liste.
+
 ## [2.48.0] - 2026-12-30
 
 - Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).
