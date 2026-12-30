@@ -231,9 +231,9 @@ final class CampaignPeople
            'can_notify' => $this->canNotify(),
            'error' => '', 'reason_max' => self::REASON_MAX, 'person_dropdown_safe_html' => '',
        ];
-      if (!$data['can_manage']) {
+       if (!$data['can_manage']) {
           return $data;
-      }
+       }
        $data['person_dropdown_safe_html'] = (string) \User::dropdown([
            'name'        => 'users_id_person',
            'right'       => 'all',

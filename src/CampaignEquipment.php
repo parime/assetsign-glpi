@@ -55,7 +55,7 @@ final class CampaignEquipment
            static fn (array $row): bool => (int) $row['status'] === CampaignLogic::ATTESTATION_PENDING
        );
        $current = AssignedItems::snapshotsByUser(
-           array_values(array_map('intval', array_column($pending, 'users_id'))),
+           array_map('intval', array_column($pending, 'users_id')),
            (int) $this->campaign->fields['entities_id']
        );
        $plan = [];
@@ -97,24 +97,24 @@ final class CampaignEquipment
            'more'        => max(0, count($plan) - self::PREVIEW_MAX),
            'fingerprint' => self::fingerprint($plan),
        ];
-      foreach ($plan as $index => $person) {
+       foreach ($plan as $index => $person) {
           $line = ['user' => (string) getUserName($person['users_id']), 'added' => [], 'removed' => [], 'changed' => [], 'hidden' => 0, 'is_empty' => $person['items'] === []];
-         foreach ($person['diff'] as $kind => $items) {
+          foreach ($person['diff'] as $kind => $items) {
              $preview[$kind] += count($items);
-            foreach ($index < self::PREVIEW_MAX ? $items : [] as $item) {
+             foreach ($index < self::PREVIEW_MAX ? $items : [] as $item) {
                 $label = $withNames ? self::readableLabel($item) : '';
-               if ($label === '') {
+                if ($label === '') {
                    $line['hidden']++;
-               } else {
+                } else {
                    $line[$kind][] = $label;
-               }
-            }
-         }
+                }
+             }
+          }
           $preview['without'] += $line['is_empty'] ? 1 : 0;
-         if ($index < self::PREVIEW_MAX) {
+          if ($index < self::PREVIEW_MAX) {
              $preview['people'][] = $line;
-         }
-      }
+          }
+       }
        usort($preview['people'], static fn (array $a, array $b): int => strnatcasecmp($a['user'], $b['user']));
        return $preview;
    }

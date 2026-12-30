@@ -484,19 +484,19 @@ class Campaign extends Compat\Base\CampaignBase
        // Issue #633 : la campagne et la liste des personnes à inviter sont écrites ensemble ; les
        // invitations partent ensuite par lots, le premier tout de suite.
        $DB->beginTransaction();
-      try {
+       try {
           $id = (int) $campaign->add($campaignInput);
-         if ($id > 0 && $campaign->getFromDB($id)) {
+          if ($id > 0 && $campaign->getFromDB($id)) {
              CampaignQueue::add($id, CampaignQueue::KIND_INVITE, $campaign->peopleToInvite($selected, $restrictTo));
-         }
+          }
           $DB->commit();
-      } catch (\Throwable $e) {
+       } catch (\Throwable $e) {
           $DB->rollBack();
           throw $e;
-      }
-      if ($id <= 0) {
+       }
+       if ($id <= 0) {
           return null;
-      }
+       }
        CampaignQueue::run(CampaignQueue::SECONDS_REQUEST, $id);
 
        return $campaign;

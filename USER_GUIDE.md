@@ -231,12 +231,18 @@ Vue symétrique du Passeport matériel : une frise chronologique de tout ce qu'u
   - **Retrouver une campagne** : la liste se filtre par statut (ouvertes, ouvertes avec date limite dépassée, clôturées), nom et responsable. Ouvrez une campagne pour voir sa configuration, en lecture seule : type, entité, sous-entités, groupe, profil, date limite, date et auteur du lancement.
   - **Responsable de campagne** (facultatif) : choisi au lancement, ou changé sur la page de la campagne tant qu'elle est ouverte. Son compte doit être actif et habilité dans l'entité de la campagne (ou une sous-entité si elles sont incluses). Dans « Mon matériel et mes documents », y compris en libre-service, il voit le taux de réponse et qui a répondu, pas les commentaires. Il ne peut clôturer la campagne que si tout le monde a répondu, ou après le jour de la date limite. Les personnes qui ont le droit de modification AssetSign peuvent toujours la clôturer à tout moment.
   - **Envoi par lots** : les premières invitations partent au clic, les autres en tâche de fond, par lots (action automatique « assetsignCampaignQueue », chaque minute). La page de la campagne montre l'avancement et peut être quittée. Après une coupure, l'envoi reprend où il en était, sans doublon. Un envoi qui échoue trois fois est mis de côté : « Réessayer les envois en échec » le relance. La relance groupée fonctionne de la même façon. Si l'action automatique ne tourne pas, la page le signale : gardez-la ouverte, elle fait avancer les envois.
+
+    ![Avancement des invitations sur la page de la campagne](docs/screenshots/campagne-avancement.png)
+
   - **Renommer** : bouton « Renommer » de la page de la campagne, avec le droit de modification, même si elle est clôturée. Les PDF déjà signés gardent l'ancien nom.
   - **Synchroniser le matériel** d'une campagne de détention ouverte, quand le parc a changé depuis le lancement : « Synchroniser le matériel des personnes en attente » montre d'abord combien de personnes sont concernées et ce qui est ajouté, retiré ou corrigé. Rien ne change avant « Mettre à jour le matériel ».
     - Seules les personnes sans réponse sont mises à jour : une attestation signée ou un écart signalé ne change jamais.
     - L'invitation déjà reçue reste valable : son lien ouvre la liste à jour, avec la date de mise à jour. Une case, décochée par défaut, envoie aussi une relance à ces personnes.
     - Une page de signature restée ouverte sur l'ancienne liste refuse la signature et demande de relire : la personne signe toujours la liste qu'elle a sous les yeux.
     - Une personne qui n'a plus aucun matériel passe dans « Personnes ignorées », d'où elle peut être réintégrée.
+
+    ![Aperçu avant de synchroniser le matériel](docs/screenshots/campagne-synchroniser-materiel.png)
+
   - **Valeur d'achat du matériel** (option par entité, désactivée par défaut : Configuration > AssetSign > Général, « Montrer à chaque personne la valeur d'achat de son matériel ») : la valeur de l'onglet Gestion s'affiche dans « Mes équipements » et sur la page de signature de la campagne. Sans valeur renseignée, rien ne s'affiche. Le montant est dans la devise de l'entité du matériel. Il figure dans le PDF signé, avec la mention « pour information », car la personne l'a vu en signant ; il n'est ni dans les e-mails, ni dans les exports de la campagne.
   - **Modifier la liste des personnes** d'une campagne ouverte, depuis sa page ou, pour la personne responsable, depuis « Mon matériel et mes documents » :
     - *Ajouter une personne* : choisissez-la et indiquez un justificatif. Elle reçoit la même demande que les autres. Son compte doit être actif et habilité dans l'entité de la campagne ; pour une attestation de détention, elle doit détenir du matériel géré.
@@ -914,12 +920,18 @@ A view symmetrical to the Asset Passport: a timeline of everything a person has 
   - **Find a campaign**: filter the list by status (open, open past the deadline, closed), name and manager. Open a campaign to see its settings, read-only: type, entity, sub-entities, group, profile, deadline, launch date and author.
   - **Campaign manager** (optional): chosen at launch, or changed on the campaign page while it is open. Their account must be active and authorized in the campaign entity (or a sub-entity when included). In "My equipment and documents", including the self-service portal, they see the response rate and who answered, not the comments. They can close the campaign only once everyone has answered or after the deadline day. People with the AssetSign update right can still close it at any time.
   - **Sending in batches**: the first invitations go out when you click, the others in the background, in batches (automatic action "assetsignCampaignQueue", every minute). The campaign page shows the progress and can be closed. After an interruption, sending resumes where it stopped, without duplicates. A message that fails three times is set aside: "Retry the failed messages" sends it again. The group reminder works the same way. If the automatic action is not running, the page says so: keep it open, it moves the sending forward.
+
+    ![Progress of the invitations on the campaign page](docs/screenshots/campagne-avancement.png)
+
   - **Rename**: "Rename" button on the campaign page, with the update right, even once closed. PDFs already signed keep the old name.
   - **Synchronise the equipment** of an open holding campaign, when the inventory has changed since the launch: "Synchronise the equipment of pending people" first shows how many people are concerned and what is added, removed or corrected. Nothing changes before "Update the equipment".
     - Only people who have not answered are updated: a signed attestation or a reported discrepancy never changes.
     - The invitation already received remains valid: its link opens the up-to-date list, with the date of the update. A box, unticked by default, also sends these people a reminder.
     - A signing page left open on the old list refuses the signature and asks the person to read it again: people always sign the list they are looking at.
     - A person who no longer holds any equipment moves to "Ignored people", from where they can be reinstated.
+
+    ![Preview before synchronising the equipment](docs/screenshots/campagne-synchroniser-materiel.png)
+
   - **Purchase value of the equipment** (option per entity, disabled by default: Setup > AssetSign > General, "Show each person the purchase value of their equipment"): the value of the Management tab is shown in "My equipment" and on the signing page of the campaign. When no value is entered, nothing is shown. The amount uses the currency of the item's entity. It appears in the signed PDF, marked "for information", because the person saw it when signing; it is neither in the emails nor in the campaign exports.
   - **Change the list of people** of an open campaign, from its page or, for the campaign manager, from "My equipment and documents":
     - *Add a person*: choose them and enter a reason. They receive the same request as the others. Their account must be active and authorised in the campaign entity; for a holding attestation, they must hold managed equipment.
