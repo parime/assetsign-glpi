@@ -121,6 +121,7 @@ final class Backup
         'plugin_assetsign_maintenance',
         'plugin_assetsign_custody',
         'plugin_assetsign_intervention',
+        'plugin_assetsign_campaign',
     ];
 
     /**

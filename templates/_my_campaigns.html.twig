@@ -1,0 +1,46 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #573 : campagnes dont la personne connectée est responsable. Paramètres : campaigns, action. #}
+<div class="card mt-3" id="assetsign-my-campaigns">
+  <div class="card-header">
+    <h3 class="card-title"><i class="ti ti-clipboard-check me-2"></i>{{ __('Campagnes dont vous êtes responsable', 'assetsign') }}
+      <span class="badge bg-primary-subtle text-primary-emphasis ms-2">{{ campaigns|length }}</span></h3>
+  </div>
+  <div class="card-body pb-0"><p class="text-muted">{{ __('Suivez les réponses des personnes invitées. Vous pouvez clôturer une campagne quand tout le monde a répondu ou quand sa date limite est passée.', 'assetsign') }}</p></div>
+  <div class="table-responsive">
+    <table class="table table-vcenter card-table">
+      <thead>
+        <tr>
+          <th>{{ __('Campagne', 'assetsign') }}</th>
+          <th>{{ __('Date limite', 'assetsign') }}</th>
+          <th>{{ __('Taux de réponse', 'assetsign') }}</th>
+          <th>{{ __('Statut') }}</th>
+          <th class="w-1"></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in campaigns %}
+          <tr>
+            <td>{{ c.name }}</td>
+            <td>{{ c.date_deadline ? c.date_deadline|formatted_date : '-' }}</td>
+            <td>{{ c.stats.response_rate }} % ({{ c.stats.responded }} / {{ c.stats.total }})</td>
+            <td><span class="badge {{ c.is_open ? 'bg-primary-subtle text-primary-emphasis' : 'bg-secondary-subtle text-secondary-emphasis' }}">{{ c.is_open ? __('Ouverte', 'assetsign') : __('Clôturée', 'assetsign') }}</span></td>
+            <td><a href="{{ action }}?campaign={{ c.id }}" class="btn btn-outline-secondary btn-sm text-nowrap"><i class="ti ti-chart-bar me-1"></i>{{ __('Voir l\'état', 'assetsign') }}</a></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>

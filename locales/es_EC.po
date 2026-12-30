@@ -9,6 +9,134 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+msgid "Responsable de la campagne"
+msgstr "Responsable de la campaña"
+
+msgid "Responsable de la campagne enregistré."
+msgstr "Responsable de la campaña guardado."
+
+msgid "Campagne supprimée."
+msgstr "Campaña eliminada."
+
+msgid "Cette campagne contient des réponses : cochez la case de confirmation pour la supprimer."
+msgstr "Esta campaña contiene respuestas: marque la casilla de confirmación para eliminarla."
+
+#, php-format
+msgid "Campagne « %1$s » supprimée le %2$s. Empreinte SHA-256 du PDF signé : %3$s"
+msgstr "Campaña «%1$s» eliminada el %2$s. Huella SHA-256 del PDF firmado: %3$s"
+
+msgid "Ouvertes"
+msgstr "Abiertas"
+
+msgid "Ouvertes, date limite dépassée"
+msgstr "Abiertas, fecha límite superada"
+
+msgid "Clôturées"
+msgstr "Cerradas"
+
+msgid "Type de campagne"
+msgstr "Tipo de campaña"
+
+msgid "Incluses"
+msgstr "Incluidas"
+
+msgid "Non incluses"
+msgstr "No incluidas"
+
+msgid "Sous-entités"
+msgstr "Subentidades"
+
+msgid "Tous les groupes"
+msgstr "Todos los grupos"
+
+msgid "Profil"
+msgstr "Perfil"
+
+msgid "Tous les profils"
+msgstr "Todos los perfiles"
+
+msgid "Aucune"
+msgstr "Ninguna"
+
+msgid "Lancée par"
+msgstr "Iniciada por"
+
+msgid "Tâche automatique"
+msgstr "Acción automática"
+
+msgid "Cette personne ne peut pas être responsable : son compte doit être actif et habilité dans l'entité de la campagne."
+msgstr "Esta persona no puede ser responsable: su cuenta debe estar activa y autorizada en la entidad de la campaña."
+
+msgid "Le responsable de cette campagne ne peut plus être modifié."
+msgstr "El responsable de esta campaña ya no se puede modificar."
+
+msgid "Vous pourrez clôturer cette campagne quand tout le monde aura répondu ou quand la date limite sera passée."
+msgstr "Podrá cerrar esta campaña cuando todos hayan respondido o cuando haya pasado la fecha límite."
+
+msgid "Suppression des campagnes d'attestation"
+msgstr "Eliminación de campañas de certificación"
+
+msgid "Campagnes dont vous êtes responsable"
+msgstr "Campañas de las que es responsable"
+
+msgid "Suivez les réponses des personnes invitées. Vous pouvez clôturer une campagne quand tout le monde a répondu ou quand sa date limite est passée."
+msgstr "Siga las respuestas de las personas invitadas. Puede cerrar una campaña cuando todos hayan respondido o cuando haya pasado su fecha límite."
+
+msgid "Voir l'état"
+msgstr "Ver el estado"
+
+#, php-format
+msgid "Cette campagne contient des preuves : %1$d réponse(s) signée(s) et %2$d écart(s) signalé(s)."
+msgstr "Esta campaña contiene pruebas: %1$d respuesta(s) firmada(s) y %2$d discrepancia(s) señalada(s)."
+
+msgid "Cette personne suit l'avancement de la campagne depuis « Mon matériel et mes documents », même sans droit sur AssetSign."
+msgstr "Esta persona sigue el avance de la campaña desde «Mi material y mis documentos», incluso sin derechos en AssetSign."
+
+msgid "Configuration de la campagne"
+msgstr "Configuración de la campaña"
+
+msgid "Enregistrer le responsable"
+msgstr "Guardar el responsable"
+
+msgid "J'ai compris : supprimer la campagne et ses réponses."
+msgstr "He comprendido: eliminar la campaña y sus respuestas."
+
+msgid "Le suivi, les réponses et les exports de la campagne disparaissent définitivement. Exportez-la d'abord en PDF si vous en avez besoin."
+msgstr "El seguimiento, las respuestas y las exportaciones de la campaña desaparecen definitivamente. Expórtela antes en PDF si la necesita."
+
+msgid "Les PDF signés ne sont pas détruits : ils restent dans l'onglet Documents de la fiche de chaque personne, avec leur empreinte en commentaire. Ils n'apparaissent plus dans AssetSign ni dans « Mes documents signés »."
+msgstr "Los PDF firmados no se destruyen: permanecen en la pestaña Documentos de la ficha de cada persona, con su huella en el comentario. Ya no aparecen en AssetSign ni en «Mis documentos firmados»."
+
+msgid "Les personnes qui ont signé la charte dans cette campagne seront considérées comme ne l'ayant pas signée."
+msgstr "Las personas que firmaron la normativa en esta campaña se considerarán como no firmantes."
+
+msgid "Les tickets déjà ouverts sont conservés."
+msgstr "Los tickets ya abiertos se conservan."
+
+msgid "Personne n'a encore répondu : la campagne et ses invitations sont supprimées définitivement, aucune preuve n'est perdue."
+msgstr "Nadie ha respondido todavía: la campaña y sus invitaciones se eliminan definitivamente, no se pierde ninguna prueba."
+
+msgid "Responsable de la campagne (facultatif)"
+msgstr "Responsable de la campaña (opcional)"
+
+msgid "Supprimer cette campagne"
+msgstr "Eliminar esta campaña"
+
+msgid "Supprimer définitivement"
+msgstr "Eliminar definitivamente"
+
+msgid "Supprimer définitivement cette campagne ?"
+msgstr "¿Eliminar definitivamente esta campaña?"
+
+msgid "Aucune campagne ne correspond à ces filtres"
+msgstr "Ninguna campaña coincide con estos filtros"
+
+msgid "Tous les responsables"
+msgstr "Todos los responsables"
+
+msgid "Aucune personne n'a été invitée."
+msgstr "No se ha invitado a nadie."
+
 #: templates/sign_page.html.twig front/sign.php:130
 msgid "Signature d'attribution de matériel"
 msgstr "Firma de atribución de equipo"
@@ -5439,9 +5567,6 @@ msgstr ""
 msgid "Vendre le matériel, avec son prix et sa date de vente."
 msgstr "Vender el equipo, con su precio y su fecha de venta."
 
-msgid "Voir toute la liste"
-msgstr "Ver toda la lista"
-
 msgid "Vous n'avez pas le droit de modifier ce matériel."
 msgstr "No tiene permiso para modificar este equipo."
 
@@ -10286,40 +10411,13 @@ msgstr ""
 msgid "Action inconnue."
 msgstr "Acción desconocida."
 
-#~ msgid "Configuration assetsign & signature"
-#~ msgstr "Configuración de entrega y firma"
-
-#~ msgid "+ Nouveau gabarit"
-#~ msgstr "+ Nueva plantilla"
-
-#~ msgid "Gérer les gabarits de ce type"
-#~ msgstr "Gestionar las plantillas de este tipo"
-
-#~ msgid "Accessoires d'attribution"
-#~ msgstr "Accesorios de atribución"
-
-#~ msgid ""
-#~ "Ce matériel n'a pas d'utilisateur assigné : créez manuellement une fiche "
-#~ "de %s depuis l'onglet \"Assetsigns\" ci-dessous (bénéficiaire interne ou "
-#~ "externe)."
-#~ msgstr ""
-#~ "Este equipo no tiene usuario asignado: cree manualmente una ficha de %s "
-#~ "desde la pestaña \"Entregas\" de abajo (beneficiario interno o externo)."
-
-#~ msgid "Fiches de maintenance"
-#~ msgstr "Fichas de mantenimiento"
-
-#~ msgid "Gabarits d'attribution"
-#~ msgstr "Plantillas de atribución"
-
-#~ msgid "Points de contrôle de maintenance"
-#~ msgstr "Puntos de control de mantenimiento"
-
 msgid "Export des documents signés"
 msgstr "Exportación de documentos firmados"
 
 msgid "Fiches signées (remises, restitutions, dons, ventes, destructions...)"
-msgstr "Fichas firmadas (entregas, devoluciones, donaciones, ventas, destrucciones...)"
+msgstr ""
+"Fichas firmadas (entregas, devoluciones, donaciones, ventas, "
+"destrucciones...)"
 
 msgid "Attestations de détention"
 msgstr "Certificaciones de tenencia"
@@ -10333,8 +10431,10 @@ msgstr "Certificados de borrado"
 msgid "Aucune fiche signée dans la sélection."
 msgstr "Ninguna ficha firmada en la selección."
 
-msgid "Archive demandée : la télécharger depuis « Export des documents signés »"
-msgstr "Archivo solicitado: descárguelo en «Exportación de documentos firmados»"
+msgid ""
+"Archive demandée : la télécharger depuis « Export des documents signés »"
+msgstr ""
+"Archivo solicitado: descárguelo en «Exportación de documentos firmados»"
 
 msgid "Signature à l'écran"
 msgstr "Firma en pantalla"
@@ -10352,8 +10452,12 @@ msgid "Attestation d'effacement"
 msgstr "Certificado de borrado"
 
 #, php-format
-msgid "Export trop volumineux : %1$d documents et %2$d Mo au plus. Resserrez la période ou les filtres, et faites plusieurs exports."
-msgstr "Exportación demasiado grande: %1$d documentos y %2$d MB como máximo. Reduzca el periodo o los filtros y haga varias exportaciones."
+msgid ""
+"Export trop volumineux : %1$d documents et %2$d Mo au plus. Resserrez la "
+"période ou les filtres, et faites plusieurs exports."
+msgstr ""
+"Exportación demasiado grande: %1$d documentos y %2$d MB como máximo. Reduzca "
+"el periodo o los filtros y haga varias exportaciones."
 
 msgid "L'extension PHP zip est absente du serveur."
 msgstr "Falta la extensión PHP zip en el servidor."
@@ -10386,14 +10490,26 @@ msgid "Conforme"
 msgstr "Conforme"
 
 #, php-format
-msgid "Vous avez déjà %d archives en attente ou prêtes : téléchargez-en ou supprimez-en une avant d'en demander une autre."
-msgstr "Ya tiene %d archivos pendientes o listos: descargue o elimine uno antes de pedir otro."
+msgid ""
+"Vous avez déjà %d archives en attente ou prêtes : téléchargez-en ou "
+"supprimez-en une avant d'en demander une autre."
+msgstr ""
+"Ya tiene %d archivos pendientes o listos: descargue o elimine uno antes de "
+"pedir otro."
 
-msgid "Vous n'avez plus accès à tous les documents de cette archive. Revenez sur les mêmes entités, ou refaites un export."
-msgstr "Ya no tiene acceso a todos los documentos de este archivo. Vuelva a las mismas entidades o haga una nueva exportación."
+msgid ""
+"Vous n'avez plus accès à tous les documents de cette archive. Revenez sur "
+"les mêmes entités, ou refaites un export."
+msgstr ""
+"Ya no tiene acceso a todos los documentos de este archivo. Vuelva a las "
+"mismas entidades o haga una nueva exportación."
 
-msgid "Prépare les archives de documents signés demandées et supprime les archives expirées"
-msgstr "Prepara los archivos de documentos firmados solicitados y elimina los archivos caducados"
+msgid ""
+"Prépare les archives de documents signés demandées et supprime les archives "
+"expirées"
+msgstr ""
+"Prepara los archivos de documentos firmados solicitados y elimina los "
+"archivos caducados"
 
 msgid "Cochez au moins un type de document."
 msgstr "Marque al menos un tipo de documento."
@@ -10402,8 +10518,12 @@ msgid "Aucun document signé ne correspond à ces filtres."
 msgstr "Ningún documento firmado corresponde a estos filtros."
 
 #, php-format
-msgid "%d documents : l'archive est préparée en arrière-plan. Elle apparaîtra ci-dessous, prête à télécharger."
-msgstr "%d documentos: el archivo se prepara en segundo plano. Aparecerá debajo, listo para descargar."
+msgid ""
+"%d documents : l'archive est préparée en arrière-plan. Elle apparaîtra ci-"
+"dessous, prête à télécharger."
+msgstr ""
+"%d documentos: el archivo se prepara en segundo plano. Aparecerá debajo, "
+"listo para descargar."
 
 msgid "Types de document"
 msgstr "Tipos de documento"
@@ -10447,12 +10567,24 @@ msgstr "Todo el material"
 msgid "Matériel (nom, numéro de série ou d'inventaire)"
 msgstr "Material (nombre, número de serie o de inventario)"
 
-msgid "Le type de fiche et la signature sur papier ne concernent que les fiches signées ; le matériel, les fiches signées et les effacements. Les autres documents sont alors écartés."
-msgstr "El tipo de ficha y la firma en papel solo se aplican a las fichas firmadas; el material, a las fichas firmadas y los borrados. Los demás documentos quedan excluidos."
+msgid ""
+"Le type de fiche et la signature sur papier ne concernent que les fiches "
+"signées ; le matériel, les fiches signées et les effacements. Les autres "
+"documents sont alors écartés."
+msgstr ""
+"El tipo de ficha y la firma en papel solo se aplican a las fichas firmadas; "
+"el material, a las fichas firmadas y los borrados. Los demás documentos "
+"quedan excluidos."
 
 #, php-format
-msgid "Jusqu'à %1$d documents et %2$d Mo, l'archive est téléchargée aussitôt. Au-delà, elle est préparée en arrière-plan. Un export contient au plus %3$d documents et %4$d Mo."
-msgstr "Hasta %1$d documentos y %2$d MB, el archivo se descarga de inmediato. Por encima, se prepara en segundo plano. Una exportación contiene como máximo %3$d documentos y %4$d MB."
+msgid ""
+"Jusqu'à %1$d documents et %2$d Mo, l'archive est téléchargée aussitôt. Au-"
+"delà, elle est préparée en arrière-plan. Un export contient au plus %3$d "
+"documents et %4$d Mo."
+msgstr ""
+"Hasta %1$d documentos y %2$d MB, el archivo se descarga de inmediato. Por "
+"encima, se prepara en segundo plano. Una exportación contiene como máximo "
+"%3$d documentos y %4$d MB."
 
 msgid "Exporter"
 msgstr "Exportar"
@@ -10483,26 +10615,48 @@ msgstr "Error: elimínelo y vuelva a empezar"
 msgid "En préparation"
 msgstr "En preparación"
 
-msgid "Préparation : Configuration > Actions automatiques (assetsignProofExport)"
-msgstr "Preparación: Configuración > Acciones automáticas (assetsignProofExport)"
+msgid ""
+"Préparation : Configuration > Actions automatiques (assetsignProofExport)"
+msgstr ""
+"Preparación: Configuración > Acciones automáticas (assetsignProofExport)"
 
 msgid "Supprimer les archives préparées après (jours)"
 msgstr "Eliminar los archivos preparados después de (días)"
 
-msgid "Délai compté depuis la demande. Ce réglage vaut pour toutes les entités."
-msgstr "Plazo contado desde la solicitud. Este ajuste vale para todas las entidades."
+msgid ""
+"Délai compté depuis la demande. Ce réglage vaut pour toutes les entités."
+msgstr ""
+"Plazo contado desde la solicitud. Este ajuste vale para todas las entidades."
 
-msgid "Remettre d'un coup les documents signés d'une période (fiches, attestations, chartes, départs, effacements) dans une archive ZIP, avec un index des preuves de chacun."
-msgstr "Entregar de una vez los documentos firmados de un periodo (fichas, certificaciones, normas, bajas, borrados) en un archivo ZIP, con un índice de las pruebas de cada uno."
+msgid ""
+"Remettre d'un coup les documents signés d'une période (fiches, attestations, "
+"chartes, départs, effacements) dans une archive ZIP, avec un index des "
+"preuves de chacun."
+msgstr ""
+"Entregar de una vez los documentos firmados de un periodo (fichas, "
+"certificaciones, normas, bajas, borrados) en un archivo ZIP, con un índice "
+"de las pruebas de cada uno."
 
-msgid "Choisissez la période et les types de document, puis exportez. Les PDF signés sont copiés tels quels et l'index indique pour chacun son empreinte et le résultat du contrôle d'intégrité. Conservez l'archive comme un document confidentiel : elle contient des données personnelles."
-msgstr "Elija el periodo y los tipos de documento y exporte. Los PDF firmados se copian tal cual y el índice indica para cada uno su huella y el resultado del control de integridad. Conserve el archivo como un documento confidencial: contiene datos personales."
+msgid ""
+"Choisissez la période et les types de document, puis exportez. Les PDF "
+"signés sont copiés tels quels et l'index indique pour chacun son empreinte "
+"et le résultat du contrôle d'intégrité. Conservez l'archive comme un "
+"document confidentiel : elle contient des données personnelles."
+msgstr ""
+"Elija el periodo y los tipos de documento y exporte. Los PDF firmados se "
+"copian tal cual y el índice indica para cada uno su huella y el resultado "
+"del control de integridad. Conserve el archivo como un documento "
+"confidencial: contiene datos personales."
 
 msgid "Exporter les fiches signées (ZIP)"
 msgstr "Exportar las fichas firmadas (ZIP)"
 
-msgid "Préparer une archive ZIP des fiches signées sélectionnées, avec l'index des preuves ? Les fiches non signées sont ignorées."
-msgstr "¿Preparar un archivo ZIP de las fichas firmadas seleccionadas, con el índice de pruebas? Las fichas sin firmar se ignoran."
+msgid ""
+"Préparer une archive ZIP des fiches signées sélectionnées, avec l'index des "
+"preuves ? Les fiches non signées sont ignorées."
+msgstr ""
+"¿Preparar un archivo ZIP de las fichas firmadas seleccionadas, con el índice "
+"de pruebas? Las fichas sin firmar se ignoran."
 
 msgid "Matériels en stock"
 msgstr "Equipos en stock"
@@ -10519,11 +10673,23 @@ msgstr "Equipos en préstamo, devolución atrasada"
 msgid "Types de matériel en stock bas"
 msgstr "Tipos de equipo con stock bajo"
 
-msgid "Combien de matériels sont en stock, attribués, en prêt ou en réparation, par type et par lieu ou entité, et ceux qui vont manquer."
-msgstr "Cuántos equipos están en stock, asignados, en préstamo o en reparación, por tipo y por ubicación o entidad, y cuáles van a faltar."
+msgid ""
+"Combien de matériels sont en stock, attribués, en prêt ou en réparation, par "
+"type et par lieu ou entité, et ceux qui vont manquer."
+msgstr ""
+"Cuántos equipos están en stock, asignados, en préstamo o en reparación, por "
+"tipo y por ubicación o entidad, y cuáles van a faltar."
 
-msgid "Cliquez sur un nombre pour voir les matériels concernés. Réglez les seuils de stock bas et les personnes à prévenir dans la configuration du plugin, onglet Compléments. Un ticket de réapprovisionnement peut être préparé depuis cette page : il n'est créé que si vous l'enregistrez."
-msgstr "Haga clic en un número para ver los equipos correspondientes. Defina los umbrales de stock bajo y las personas a avisar en la configuración del plugin, pestaña Complementos. Desde esta página se puede preparar un ticket de reposición: solo se crea si usted lo guarda."
+msgid ""
+"Cliquez sur un nombre pour voir les matériels concernés. Réglez les seuils "
+"de stock bas et les personnes à prévenir dans la configuration du plugin, "
+"onglet Compléments. Un ticket de réapprovisionnement peut être préparé "
+"depuis cette page : il n'est créé que si vous l'enregistrez."
+msgstr ""
+"Haga clic en un número para ver los equipos correspondientes. Defina los "
+"umbrales de stock bajo y las personas a avisar en la configuración del "
+"plugin, pestaña Complementos. Desde esta página se puede preparar un ticket "
+"de reposición: solo se crea si usted lo guarda."
 
 msgid "Stock bas de matériel"
 msgstr "Stock bajo de equipos"
@@ -10587,23 +10753,35 @@ msgid_plural "Seuils de stock bas"
 msgstr[0] "Umbral de stock bajo"
 msgstr[1] "Umbrales de stock bajo"
 
-msgid "Alerte de stock bas : une personne ou un groupe sans accès à cette entité n'a pas été ajouté aux destinataires."
-msgstr "Alerta de stock bajo: una persona o un grupo sin acceso a esta entidad no se ha añadido a los destinatarios."
+msgid ""
+"Alerte de stock bas : une personne ou un groupe sans accès à cette entité "
+"n'a pas été ajouté aux destinataires."
+msgstr ""
+"Alerta de stock bajo: una persona o un grupo sin acceso a esta entidad no se "
+"ha añadido a los destinatarios."
 
 #, php-format
 msgid "%s : tous les types"
 msgstr "%s: todos los tipos"
 
-msgid "Prévient quand le stock d'un type de matériel atteint son seuil bas (une seule fois par baisse)"
-msgstr "Avisa cuando el stock de un tipo de equipo alcanza su umbral bajo (una sola vez por bajada)"
+msgid ""
+"Prévient quand le stock d'un type de matériel atteint son seuil bas (une "
+"seule fois par baisse)"
+msgstr ""
+"Avisa cuando el stock de un tipo de equipo alcanza su umbral bajo (una sola "
+"vez por bajada)"
 
 #, php-format
 msgid "Réapprovisionnement : %s"
 msgstr "Reposición: %s"
 
 #, php-format
-msgid "Stock bas pour « %1$s » dans l'entité %2$s : il en reste %3$d, le seuil d'alerte est de %4$d."
-msgstr "Stock bajo de «%1$s» en la entidad %2$s: quedan %3$d, el umbral de alerta es %4$d."
+msgid ""
+"Stock bas pour « %1$s » dans l'entité %2$s : il en reste %3$d, le seuil "
+"d'alerte est de %4$d."
+msgstr ""
+"Stock bajo de «%1$s» en la entidad %2$s: quedan %3$d, el umbral de alerta es "
+"%4$d."
 
 msgid "Quantité à commander :"
 msgstr "Cantidad a pedir:"
@@ -10617,11 +10795,23 @@ msgstr "Elegir un tipo de equipo"
 msgid "Groupes à prévenir"
 msgstr "Grupos a avisar"
 
-msgid "Le matériel dans l'un de ces statuts est compté à part dans la page « Quantités et stock ». Les statuts « en stock » se choisissent plus bas, sur cette page."
-msgstr "Los equipos en uno de estos estados se cuentan aparte en la página «Cantidades y stock». Los estados «en stock» se eligen más abajo, en esta página."
+msgid ""
+"Le matériel dans l'un de ces statuts est compté à part dans la page "
+"« Quantités et stock ». Les statuts « en stock » se choisissent plus bas, "
+"sur cette page."
+msgstr ""
+"Los equipos en uno de estos estados se cuentan aparte en la página "
+"«Cantidades y stock». Los estados «en stock» se eligen más abajo, en esta "
+"página."
 
-msgid "Le stock compté est celui de cette entité et de toutes ses sous-entités. Ces seuils ne valent que pour l'entité réglée ici. Videz la quantité ou retirez la ligne pour supprimer un seuil."
-msgstr "El stock contado es el de esta entidad y todas sus subentidades. Estos umbrales solo valen para la entidad configurada aquí. Vacíe la cantidad o quite la línea para eliminar un umbral."
+msgid ""
+"Le stock compté est celui de cette entité et de toutes ses sous-entités. Ces "
+"seuils ne valent que pour l'entité réglée ici. Videz la quantité ou retirez "
+"la ligne pour supprimer un seuil."
+msgstr ""
+"El stock contado es el de esta entidad y todas sus subentidades. Estos "
+"umbrales solo valen para la entidad configurada aquí. Vacíe la cantidad o "
+"quite la línea para eliminar un umbral."
 
 msgid "Personnes à prévenir"
 msgstr "Personas a avisar"
@@ -10638,8 +10828,16 @@ msgstr "Umbrales de stock bajo"
 msgid "Statuts considérés comme « en réparation »"
 msgstr "Estados considerados «en reparación»"
 
-msgid "Un e-mail part une seule fois quand un type atteint son seuil, puis de nouveau seulement si son stock est remonté entre-temps. La personne doit avoir une adresse e-mail et un accès à cette entité. Le texte se modifie dans Configuration > Notifications."
-msgstr "Se envía un correo una sola vez cuando un tipo alcanza su umbral, y de nuevo solo si su stock ha subido entretanto. La persona debe tener una dirección de correo y acceso a esta entidad. El texto se modifica en Configuración > Notificaciones."
+msgid ""
+"Un e-mail part une seule fois quand un type atteint son seuil, puis de "
+"nouveau seulement si son stock est remonté entre-temps. La personne doit "
+"avoir une adresse e-mail et un accès à cette entité. Le texte se modifie "
+"dans Configuration > Notifications."
+msgstr ""
+"Se envía un correo una sola vez cuando un tipo alcanza su umbral, y de nuevo "
+"solo si su stock ha subido entretanto. La persona debe tener una dirección "
+"de correo y acceso a esta entidad. El texto se modifica en Configuración > "
+"Notificaciones."
 
 msgid "ou moins"
 msgstr "o menos"
@@ -10668,11 +10866,23 @@ msgstr "Ningún accesorio entregado en las fichas de sus entidades activas."
 msgid "Aucun matériel à compter dans vos entités actives."
 msgstr "Ningún equipo que contar en sus entidades activas."
 
-msgid "Chaque matériel est compté dans une seule colonne, sauf « Prêt en retard », déjà compris dans « En prêt ». « Autre » : matériel sans utilisateur dont le statut n'est ni « en stock » ni « en réparation ». La corbeille, les gabarits et les matériels retirés du parc ne sont pas comptés."
-msgstr "Cada equipo se cuenta en una sola columna, salvo «Préstamo atrasado», ya incluido en «En préstamo». «Otro»: equipo sin usuario cuyo estado no es ni «en stock» ni «en reparación». La papelera, las plantillas y los equipos retirados del parque no se cuentan."
+msgid ""
+"Chaque matériel est compté dans une seule colonne, sauf « Prêt en retard », "
+"déjà compris dans « En prêt ». « Autre » : matériel sans utilisateur dont le "
+"statut n'est ni « en stock » ni « en réparation ». La corbeille, les "
+"gabarits et les matériels retirés du parc ne sont pas comptés."
+msgstr ""
+"Cada equipo se cuenta en una sola columna, salvo «Préstamo atrasado», ya "
+"incluido en «En préstamo». «Otro»: equipo sin usuario cuyo estado no es ni "
+"«en stock» ni «en reparación». La papelera, las plantillas y los equipos "
+"retirados del parque no se cuentan."
 
-msgid "D'après les fiches d'attribution et de restitution. Ces accessoires n'ont pas de fiche dans GLPI : leur stock n'est pas connu."
-msgstr "Según las fichas de atribución y de devolución. Estos accesorios no tienen ficha en GLPI: su stock no se conoce."
+msgid ""
+"D'après les fiches d'attribution et de restitution. Ces accessoires n'ont "
+"pas de fiche dans GLPI : leur stock n'est pas connu."
+msgstr ""
+"Según las fichas de atribución y de devolución. Estos accesorios no tienen "
+"ficha en GLPI: su stock no se conoce."
 
 msgid "Détailler par modèle"
 msgstr "Detallar por modelo"
@@ -10698,8 +10908,12 @@ msgstr "Cantidades por tipo de equipo"
 msgid "Regrouper"
 msgstr "Agrupar"
 
-msgid "Seuls les types de matériel gérés par AssetSign, et que vous avez le droit de voir, sont comptés."
-msgstr "Solo se cuentan los tipos de equipo gestionados por AssetSign que usted tiene derecho a ver."
+msgid ""
+"Seuls les types de matériel gérés par AssetSign, et que vous avez le droit "
+"de voir, sont comptés."
+msgstr ""
+"Solo se cuentan los tipos de equipo gestionados por AssetSign que usted "
+"tiene derecho a ver."
 
 msgid "Statuts, seuils de stock bas et personnes à prévenir : Configuration"
 msgstr "Estados, umbrales de stock bajo y personas a avisar: Configuración"
@@ -10716,11 +10930,267 @@ msgstr "Todos los equipos"
 msgid "Voir ces matériels"
 msgstr "Ver estos equipos"
 
-msgid "Départ déclaré. Le service informatique le suit et la personne est invitée à signer la restitution de son matériel."
-msgstr "Salida declarada. El servicio de informática la gestiona y se invita a la persona a firmar la devolución de su material."
+msgid "Toutes les attributions"
+msgstr "Todas las atribuciones"
+
+msgid "Aucune attribution en attente de signature."
+msgstr "Ninguna atribución pendiente de firma."
+
+msgid ""
+"Aucune attribution en attente de signature. Toutes les attributions sont "
+"affichées ci-dessous."
+msgstr ""
+"Ninguna atribución pendiente de firma. Todas las atribuciones se muestran a "
+"continuación."
+
+msgid "Cette fiche se relance et s'annule depuis le dossier de départ."
+msgstr ""
+"Los recordatorios y la anulación de esta ficha se gestionan desde el "
+"expediente de salida."
+
+msgid "Dossier de départ"
+msgstr "Expediente de salida"
+
+msgid "Personne qui remet le matériel enregistrée."
+msgstr "Persona que entrega el equipo guardada."
+
+msgid "Utilisateur précédent"
+msgstr "Usuario anterior"
+
+msgid "Groupe précédent"
+msgstr "Grupo anterior"
+
+msgid "Remis en main propre par"
+msgstr "Entregado en mano por"
+
+msgid ""
+"Cette fiche ne peut plus être modifiée (déjà signée, expirée ou annulée)."
+msgstr "Esta ficha ya no se puede modificar (ya firmada, caducada o anulada)."
+
+msgid "Personne introuvable, inactive ou sans accès à l'entité de cette fiche."
+msgstr ""
+"Persona no encontrada, inactiva o sin acceso a la entidad de esta ficha."
+
+#, php-format
+msgid "Remis en main propre par : %1$s (avant : %2$s)"
+msgstr "Entregado en mano por: %1$s (antes: %2$s)"
+
+msgid "Non renseigné"
+msgstr "No indicado"
+
+msgid "Affecté avant la remise à"
+msgstr "Asignado antes de la entrega a"
+
+msgid "Affecté avant la reprise à"
+msgstr "Asignado antes de la recogida a"
+
+msgid "Création automatique"
+msgstr "Creación automática"
+
+#, php-format
+msgid "Groupe : %s"
+msgstr "Grupo: %s"
+
+msgid "Non enregistré (fiche créée avant cette fonction)"
+msgstr "No registrado (ficha creada antes de esta función)"
+
+msgid ""
+"Par défaut, la personne qui prépare la fiche. Modifiable jusqu'à la "
+"signature."
+msgstr ""
+"Por defecto, la persona que prepara la ficha. Se puede cambiar hasta la "
+"firma."
+
+msgid "Personne (matériel non affecté)"
+msgstr "Nadie (equipo sin asignar)"
+
+msgid "Préparation et remise"
+msgstr "Preparación y entrega"
+
+msgid "Repris en main propre par"
+msgstr "Recogido en mano por"
+
+msgid "Avec un emplacement de signature sur le document à signer à la main."
+msgstr "Con un espacio de firma en el documento que se firma a mano."
+
+msgid ""
+"Ces quatre réglages s'appliquent aux prochains documents ; un PDF déjà signé "
+"n'est jamais modifié."
+msgstr ""
+"Estos cuatro ajustes se aplican a los próximos documentos; un PDF ya firmado "
+"nunca se modifica."
+
+msgid "PDF : afficher les adresses e-mail"
+msgstr "PDF: mostrar las direcciones de correo"
+
+msgid "PDF : afficher qui a préparé le document"
+msgstr "PDF: mostrar quién preparó el documento"
+
+msgid "PDF : afficher qui remet le matériel en main propre"
+msgstr "PDF: mostrar quién entrega el equipo en mano"
+
+msgid "PDF : afficher à qui le matériel était affecté avant la remise"
+msgstr "PDF: mostrar a quién estaba asignado el equipo antes de la entrega"
+
+msgid ""
+"Utilisateur et groupe. Le bénéficiaire lit ce document : décochez si le nom "
+"du détenteur précédent ne doit pas lui être communiqué."
+msgstr ""
+"Usuario y grupo. El beneficiario lee este documento: desmarque si no debe "
+"conocer el nombre del titular anterior."
+
+msgid "Document préparé par"
+msgstr "Documento preparado por"
+
+msgid "Partie qui remet"
+msgstr "Parte que entrega"
+
+msgid "Partie qui reprend"
+msgstr "Parte que recoge"
+
+msgid "Voir toute la liste"
+msgstr "Ver toda la lista"
+
+#, php-format
+msgid "« %s » : ligne supprimée du rapport."
+msgstr "«%s»: línea eliminada del informe."
+
+msgid ""
+"Cette ligne n'a pas pu être supprimée : elle l'est déjà, ou la campagne est "
+"clôturée."
+msgstr ""
+"No se pudo eliminar esta línea: ya está eliminada o la campaña está cerrada."
+
+msgid ""
+"Ce lieu ne fait pas partie de la campagne : choisissez-en un dans la liste."
+msgstr "Esta ubicación no forma parte de la campaña: elija una de la lista."
+
+msgid "Lieu du scan"
+msgstr "Ubicación del escaneo"
+
+msgid ""
+"Le lieu choisi est enregistré avec chaque scan, caméra comprise. Un matériel "
+"que GLPI range ailleurs que dans ce lieu ou ses sous-lieux est signalé « À "
+"un autre emplacement »."
+msgstr ""
+"La ubicación elegida se guarda con cada escaneo, incluida la cámara. Un "
+"equipo que GLPI sitúa fuera de esta ubicación y de sus sububicaciones se "
+"señala como «En otra ubicación»."
+
+msgid "Lieu où vous vous trouvez"
+msgstr "Ubicación en la que se encuentra"
+
+msgid "Supprimer cette ligne du rapport ?"
+msgstr "¿Eliminar esta línea del informe?"
+
+msgid "Effacer les filtres"
+msgstr "Borrar los filtros"
+
+#, php-format
+msgid "Filtrer : %s"
+msgstr "Filtrar: %s"
+
+msgid "Lignes affichées :"
+msgstr "Líneas mostradas:"
+
+#, php-format
+msgid "Lignes supprimées du rapport : %d"
+msgstr "Líneas eliminadas del informe: %d"
+
+msgid "Supprimer cette ligne"
+msgstr "Eliminar esta línea"
+
+msgid "Supprimée par"
+msgstr "Eliminada por"
+
+msgid "Tous"
+msgstr "Todos"
+
+#~ msgid "Configuration assetsign & signature"
+#~ msgstr "Configuración de entrega y firma"
+
+#~ msgid "+ Nouveau gabarit"
+#~ msgstr "+ Nueva plantilla"
+
+#~ msgid "Gérer les gabarits de ce type"
+#~ msgstr "Gestionar las plantillas de este tipo"
+
+#~ msgid "Accessoires d'attribution"
+#~ msgstr "Accesorios de atribución"
+
+#~ msgid ""
+#~ "Ce matériel n'a pas d'utilisateur assigné : créez manuellement une fiche "
+#~ "de %s depuis l'onglet \"Assetsigns\" ci-dessous (bénéficiaire interne ou "
+#~ "externe)."
+#~ msgstr ""
+#~ "Este equipo no tiene usuario asignado: cree manualmente una ficha de %s "
+#~ "desde la pestaña \"Entregas\" de abajo (beneficiario interno o externo)."
+
+#~ msgid "Fiches de maintenance"
+#~ msgstr "Fichas de mantenimiento"
+
+#~ msgid "Gabarits d'attribution"
+#~ msgstr "Plantillas de atribución"
+
+#~ msgid "Points de contrôle de maintenance"
+#~ msgstr "Puntos de control de mantenimiento"
 
 msgid "Mon équipe"
 msgstr "Mi equipo"
+
+msgid "Prénom"
+msgstr "Nombre de pila"
+
+msgid "Matricule"
+msgstr "Número administrativo"
+
+msgid "Courriel"
+msgstr "Correo electrónico"
+
+msgid "Matériel actuel"
+msgstr "Material actual"
+
+msgid "Aucun matériel n'est affecté à cette personne."
+msgstr "Esta persona no tiene material asignado."
+
+msgid "Aucun document signé pour cette personne."
+msgstr "Ningún documento firmado para esta persona."
+
+msgid "Seuls le matériel et les documents des entités auxquelles vous avez accès sont affichés."
+msgstr "Solo se muestran el material y los documentos de las entidades a las que tiene acceso."
+
+msgid "Le service informatique s'occupe de la restitution du matériel. En cas d'erreur, contactez-le : lui seul peut annuler le départ."
+msgstr "El servicio de informática se ocupa de la devolución del material. En caso de error, contacte con él: solo él puede anular la salida."
+
+msgid "Déclarer un départ ouvre un dossier que le service informatique suit et peut annuler. La personne est aussitôt invitée à signer la restitution de son matériel : prévenez-la avant. Son compte et son matériel ne changent pas automatiquement."
+msgstr "Declarar una salida abre un expediente que el servicio de informática gestiona y puede anular. Se invita de inmediato a la persona a firmar la devolución de su material: avísela antes. Su cuenta y su material no cambian automáticamente."
+
+msgid "Déclarer le départ"
+msgstr "Declarar la salida"
+
+msgid "Ouvrir « Mon équipe » aux responsables"
+msgstr "Abrir «Mi equipo» a los responsables"
+
+msgid "Dans « Mon matériel et mes documents », libre-service compris, un responsable voit les personnes actives dont il est le responsable direct (champ « Superviseur » de leur fiche GLPI) : nom, prénom, matricule, courriel, matériel actuel et documents signés. Il peut aussi déclarer leur départ. Cette fonction montre des données de personnes : vérifiez que les superviseurs sont à jour et informez les personnes concernées avant de l'activer. Réglage de l'entité des personnes, repris par ses sous-entités sans réglage propre."
+msgstr "En «Mi material y mis documentos», incluido el autoservicio, un responsable ve a las personas activas de las que es responsable directo (campo «Supervisor» de su ficha GLPI): apellido, nombre, número administrativo, correo, material actual y documentos firmados. También puede declarar su salida. Esta función muestra datos personales: compruebe que los supervisores están al día e informe a las personas afectadas antes de activarla. Ajuste de la entidad de las personas, heredado por sus subentidades sin ajuste propio."
+
+msgid "Le matériel et les documents signés des personnes dont vous êtes le responsable."
+msgstr "El material y los documentos firmados de las personas de las que es responsable."
+
+msgid "Voir mon équipe"
+msgstr "Ver mi equipo"
+
+msgid "Personne à afficher"
+msgstr "Nadie que mostrar"
+
+msgid "Vous n'êtes le responsable d'aucune personne active dans GLPI, ou cet espace n'est pas ouvert pour son entité. Le responsable est le « Superviseur » indiqué sur la fiche de chaque utilisateur : en cas d'erreur, contactez le service informatique."
+msgstr "Usted no es responsable de ninguna persona activa en GLPI, o este espacio no está abierto para su entidad. El responsable es el «Supervisor» indicado en la ficha de cada usuario: en caso de error, contacte con el servicio de informática."
+
+msgid "Matériel et documents"
+msgstr "Material y documentos"
+
+msgid "Départ déclaré. Le service informatique le suit et la personne est invitée à signer la restitution de son matériel."
+msgstr "Salida declarada. El servicio de informática la gestiona y se invita a la persona a firmar la devolución de su material."
 
 msgid "Déclaré par le responsable"
 msgstr "Declarada por el responsable"
@@ -10743,54 +11213,3 @@ msgstr "Ya hay una salida en curso para esta persona."
 
 msgid "Aucun matériel suivi n'est à restituer pour cette personne : le départ n'a pas été enregistré. Prévenez directement le service informatique."
 msgstr "Esta persona no tiene material registrado que devolver: la salida no se ha guardado. Avise directamente al servicio de informática."
-
-msgid "Dans « Mon matériel et mes documents », libre-service compris, un responsable voit les personnes actives dont il est le responsable direct (champ « Superviseur » de leur fiche GLPI) : nom, prénom, matricule, courriel, matériel actuel et documents signés. Il peut aussi déclarer leur départ. Cette fonction montre des données de personnes : vérifiez que les superviseurs sont à jour et informez les personnes concernées avant de l'activer. Réglage de l'entité des personnes, repris par ses sous-entités sans réglage propre."
-msgstr "En «Mi material y mis documentos», incluido el autoservicio, un responsable ve a las personas activas de las que es responsable directo (campo «Supervisor» de su ficha GLPI): apellido, nombre, número administrativo, correo, material actual y documentos firmados. También puede declarar su salida. Esta función muestra datos personales: compruebe que los supervisores están al día e informe a las personas afectadas antes de activarla. Ajuste de la entidad de las personas, heredado por sus subentidades sin ajuste propio."
-
-msgid "Ouvrir « Mon équipe » aux responsables"
-msgstr "Abrir «Mi equipo» a los responsables"
-
-msgid "Le matériel et les documents signés des personnes dont vous êtes le responsable."
-msgstr "El material y los documentos firmados de las personas de las que es responsable."
-
-msgid "Voir mon équipe"
-msgstr "Ver mi equipo"
-
-msgid "Courriel"
-msgstr "Correo electrónico"
-
-msgid "Matricule"
-msgstr "Número administrativo"
-
-msgid "Matériel et documents"
-msgstr "Material y documentos"
-
-msgid "Personne à afficher"
-msgstr "Nadie que mostrar"
-
-msgid "Prénom"
-msgstr "Nombre de pila"
-
-msgid "Vous n'êtes le responsable d'aucune personne active dans GLPI, ou cet espace n'est pas ouvert pour son entité. Le responsable est le « Superviseur » indiqué sur la fiche de chaque utilisateur : en cas d'erreur, contactez le service informatique."
-msgstr "Usted no es responsable de ninguna persona activa en GLPI, o este espacio no está abierto para su entidad. El responsable es el «Supervisor» indicado en la ficha de cada usuario: en caso de error, contacte con el servicio de informática."
-
-msgid "Aucun document signé pour cette personne."
-msgstr "Ningún documento firmado para esta persona."
-
-msgid "Aucun matériel n'est affecté à cette personne."
-msgstr "Esta persona no tiene material asignado."
-
-msgid "Déclarer le départ"
-msgstr "Declarar la salida"
-
-msgid "Déclarer un départ ouvre un dossier que le service informatique suit et peut annuler. La personne est aussitôt invitée à signer la restitution de son matériel : prévenez-la avant. Son compte et son matériel ne changent pas automatiquement."
-msgstr "Declarar una salida abre un expediente que el servicio de informática gestiona y puede anular. Se invita de inmediato a la persona a firmar la devolución de su material: avísela antes. Su cuenta y su material no cambian automáticamente."
-
-msgid "Le service informatique s'occupe de la restitution du matériel. En cas d'erreur, contactez-le : lui seul peut annuler le départ."
-msgstr "El servicio de informática se ocupa de la devolución del material. En caso de error, contacte con él: solo él puede anular la salida."
-
-msgid "Matériel actuel"
-msgstr "Material actual"
-
-msgid "Seuls le matériel et les documents des entités auxquelles vous avez accès sont affichés."
-msgstr "Solo se muestran el material y los documentos de las entidades a las que tiene acceso."

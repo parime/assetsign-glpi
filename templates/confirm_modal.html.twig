@@ -67,6 +67,11 @@
               {% for a in accessories %}<li>{{ a.name }} × {{ a.quantity }}</li>{% endfor %}
             </ul>
           {% endif %}
+          {# Issue #572 : personne qui remet le matériel, reprise sur le document #}
+          <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+            <span><i class="ti ti-users me-1"></i>{{ __('Remis en main propre par', 'assetsign') }}</span>
+            {% do call('User::dropdown', [{'name': 'users_id_handedover', 'value': item.fields.users_id_handedover|default(0), 'right': 'all', 'entity': item.fields.entities_id, 'entity_sons': true}]) %}
+          </div>
           {# Issue #193 : pret temporaire, date de retour reprise sur le document #}
           {% if item.fields.type|default(0) == 0 %}
             <div class="d-flex flex-wrap align-items-center gap-2 mb-1">

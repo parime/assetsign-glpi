@@ -109,6 +109,10 @@
       </div>
     </div>
   {% endif %}
+  {# Issue #573 #}
+  {% if campaigns|default([]) is not empty %}
+    {{ include('@assetsign/_my_campaigns.html.twig', {campaigns: campaigns, action: action}, with_context = false) }}
+  {% endif %}
   {# Issue #194 #}
   {{ include('@assetsign/_my_equipment.html.twig') }}
   {# Issue #517 #}

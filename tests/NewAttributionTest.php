@@ -17,13 +17,12 @@
 
 namespace GlpiPlugin\Assetsign\Tests;
 
-use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Assetsign\Assetsign;
 use GlpiPlugin\Assetsign\Config;
 
 /**
  * Issue #282 : nouvelle attribution depuis la liste (recherche du materiel, choix de l'action en
- * cartes), fiches en attente de signature en tete de la liste. Chaque test verifie aussi que rien
+ * cartes). La liste elle-meme : AttributionListTest. Chaque test verifie aussi que rien
  * n'est montre hors des droits GLPI (droit du type, entites actives, droit du plugin).
  */
 class NewAttributionTest extends AssetsignTestCase
@@ -154,23 +153,6 @@ class NewAttributionTest extends AssetsignTestCase
        $this->assertNotSame('', $cards[Assetsign::TYPE_RETURN]['reason']);
    }
 
-   public function testPendingSheetsAreLimitedToActiveEntitiesAndAwaitingStatuses(): void {
-       $this->clearAwaitingSignatureAssetsigns();
-       $visible = $this->createTestEntity(0, 'PHPUnit NewAttribution attente visible');
-       $hidden = $this->createTestEntity(0, 'PHPUnit NewAttribution attente cachee');
-       $sent = $this->createBareAssetsign($visible, Assetsign::TYPE_HANDOVER, Assetsign::STATUS_SENT);
-       $this->createBareAssetsign($visible, Assetsign::TYPE_HANDOVER, Assetsign::STATUS_SIGNED);
-       $this->createBareAssetsign($visible, Assetsign::TYPE_HANDOVER, Assetsign::STATUS_DRAFT);
-       $other = $this->createBareAssetsign($hidden, Assetsign::TYPE_HANDOVER, Assetsign::STATUS_SENT);
-       $this->leaveEntity($hidden);
-
-       $ids = array_map(static fn (Assetsign $s): int => (int) $s->getID(), Assetsign::getPendingSheets());
-
-       $this->assertContains((int) $sent->getID(), $ids);
-       $this->assertNotContains((int) $other->getID(), $ids);
-       $this->assertCount(1, $ids);
-   }
-
    public function testLatestIdForDesignatesTheSheetJustCreated(): void {
        $entity = $this->createTestEntity(0, 'PHPUnit NewAttribution derniere fiche');
        $computer = $this->createTestComputer($entity, 'PHPUnit PC derniere fiche');
@@ -186,11 +168,7 @@ class NewAttributionTest extends AssetsignTestCase
        $this->assertSame($id, Assetsign::latestIdFor('Computer', $computer->getID()));
    }
 
-   public function testHomeShowsNewButtonAndActionsOnlyWithTheRightToUpdate(): void {
-       $this->clearAwaitingSignatureAssetsigns();
-       $entity = $this->createTestEntity(0, 'PHPUnit NewAttribution accueil');
-       $this->createBareAssetsign($entity, Assetsign::TYPE_HANDOVER, Assetsign::STATUS_SENT);
-
+   public function testHomeShowsTheNewButtonOnlyWithTheRightToUpdate(): void {
        ob_start();
        Assetsign::showHome();
        $withRight = (string) ob_get_clean();
@@ -200,13 +178,10 @@ class NewAttributionTest extends AssetsignTestCase
        Assetsign::showHome();
        $readOnly = (string) ob_get_clean();
 
-       $this->assertStringContainsString('assetsign-pending-sheets', $withRight);
-       $this->assertStringContainsString('name="copy_link"', $withRight);
        $this->assertStringContainsString('ti-file-plus', $withRight);
-       $this->assertStringContainsString('assetsign-pending-sheets', $readOnly, 'La liste reste lisible avec le droit de lecture.');
-       $this->assertStringNotContainsString('name="copy_link"', $readOnly);
-       $this->assertStringNotContainsString('name="relance"', $readOnly);
+       $this->assertStringContainsString('id="assetsign-row-actions"', $withRight);
        $this->assertStringNotContainsString('ti-file-plus', $readOnly);
+       $this->assertStringNotContainsString('id="assetsign-row-actions"', $readOnly);
    }
 
    public function testNewAttributionPageRendersSummaryAndCards(): void {
@@ -253,23 +228,5 @@ class NewAttributionTest extends AssetsignTestCase
 
        $_SESSION['glpiactiveprofile']['computer'] = 0;
        $this->assertNull($sheet->getReadableTargetSummary());
-   }
-
-   public function testHomeTemplateEscapesPendingRows(): void {
-       $html = TemplateRenderer::getInstance()->render('@assetsign/attributions_home.html.twig', [
-           'counters' => [], 'can_create' => false, 'new_url' => '/f', 'pending_limit' => 20, 'pending_url' => '/l',
-           'can_update' => true, 'statuses' => Assetsign::getStatuses(), 'types' => Assetsign::getTypes(),
-           'type_icons' => Assetsign::getTypeIcons(), 'status_badges' => Assetsign::getStatusBadgeClasses(),
-           'csrf_token' => 'phpunit-token',
-           'pending' => [[
-               'id' => 1, 'type' => Assetsign::TYPE_HANDOVER, 'status' => Assetsign::STATUS_SENT,
-               'item' => '<script>x</script>', 'beneficiary' => '<img src=x>', 'date_sent' => '',
-               'can_cancel' => false, 'shared_link' => '',
-           ]],
-       ]);
-
-       $this->assertStringNotContainsString('<script>x</script>', $html);
-       $this->assertStringNotContainsString('<img src=x>', $html);
-       $this->assertStringNotContainsString('name="cancel_request"', $html);
    }
 }

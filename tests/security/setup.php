@@ -116,7 +116,7 @@ if (($argv[1] ?? '') === 'xss') {
     // Issue #569 : personne de l'équipe du responsable (identité et matériel).
     $DB->update('glpi_users', ['realname' => $canary, 'firstname' => $canary, 'registration_number' => $canary], ['id' => $ids['equipier_A']]);
     $DB->update('glpi_computers', ['name' => $canary, 'serial' => $canary, 'otherserial' => $canary], ['users_id' => $ids['equipier_A']]);
-    $set('campaigns', ['name' => $canary], ['id' => $ids['campaign_A']]);
+    $set('campaigns', ['name' => $canary, 'users_id_manager' => $ids['partant_A']], ['id' => $ids['campaign_A']]);
     // Issue #517 : nom, revision et texte d'une charte.
     $set('charters', ['name' => $canary, 'revision' => $canary, 'content' => $canary], ['id' => $ids['charter_A']]);
     // Issue #368 : campagne d'inventaire physique (nom, commentaire, code scanne inconnu).
@@ -124,6 +124,12 @@ if (($argv[1] ?? '') === 'xss') {
     $DB->insert('glpi_plugin_assetsign_physicalinventoryscans', [
         'physicalinventories_id' => $ids['physicalinventory_A'], 'code' => $canary, 'itemtype' => '', 'items_id' => 0,
         'users_id' => $ids['partant_A'], 'date_scan' => date('Y-m-d H:i:s'),
+    ]);
+    // Issue #570 : ligne supprimee, listee sous le rapport avec le nom de son auteur.
+    $DB->insert('glpi_plugin_assetsign_physicalinventoryscans', [
+        'physicalinventories_id' => $ids['physicalinventory_A'], 'code' => $canary, 'itemtype' => '', 'items_id' => 0,
+        'users_id' => $ids['partant_A'], 'date_scan' => date('Y-m-d H:i:s'),
+        'is_deleted' => 1, 'users_id_deleted' => $ids['partant_A'], 'date_deleted' => date('Y-m-d H:i:s'),
     ]);
     $set('attestations', ['comment' => $canary, 'items' => json_encode([['name' => $canary]])], ['id' => $ids['attestation_A']]);
     $set('maintenances', ['comment' => $canary], ['id' => $ids['maintenance_A']]);
@@ -225,10 +231,17 @@ if (($argv[1] ?? '') === 'snapshot') {
     $snapshot['physicalinventoryscans_B'] = countElementsInTable('glpi_plugin_assetsign_physicalinventoryscans', [
         'physicalinventories_id' => array_merge([0], array_column(iterator_to_array($DB->request(['SELECT' => ['id'], 'FROM' => 'glpi_plugin_assetsign_physicalinventories', 'WHERE' => ['entities_id' => $b]])), 'id')),
     ]);
+    // Issue #570 : aucune ligne de B marquee supprimee, aucun scan rattache au lieu de B par le technicien de A.
+    $snapshot['physicalinventoryscans_B.deleted'] = countElementsInTable('glpi_plugin_assetsign_physicalinventoryscans', ['is_deleted' => 1]);
+    $snapshot['physicalinventoryscans.hors_campagne'] = countElementsInTable('glpi_plugin_assetsign_physicalinventoryscans', ['code' => 'securite-lieu-b']);
     // Issue #517 : chartes et attestations de l'entite B (aucune modification, aucune signature).
     $snapshot['charters_B'] = hash('sha256', (string) json_encode(iterator_to_array($DB->request(['FROM' => 'glpi_plugin_assetsign_charters', 'WHERE' => ['entities_id' => $b]]))));
     $snapshot['attestations_B'] = countElementsInTable('glpi_plugin_assetsign_attestations', ['entities_id' => $b]);
     $snapshot['config_B'] = hash('sha256', (string) json_encode(iterator_to_array($DB->request(['FROM' => 'glpi_plugin_assetsign_configs', 'WHERE' => ['entities_id' => $b]]))));
+    // Issue #573 : campagnes de B intactes (ni supprimees, ni cloturees, ni changees de responsable) ;
+    // celle de A reste ouverte : son responsable ne peut pas la cloturer avant l'echeance.
+    $snapshot['campaigns_B'] = array_values(iterator_to_array($DB->request(['SELECT' => ['id', 'status', 'users_id_manager'], 'FROM' => 'glpi_plugin_assetsign_campaigns', 'WHERE' => ['entities_id' => $b], 'ORDER' => 'id'])));
+    $snapshot['campaigns_A.status'] = array_column(iterator_to_array($DB->request(['SELECT' => ['status'], 'FROM' => 'glpi_plugin_assetsign_campaigns', 'WHERE' => ['entities_id' => $a], 'ORDER' => 'id']), false), 'status');
     // Issue #554 : seuils de stock bas de l'entite B.
     $snapshot['stockthresholds_B'] = hash('sha256', (string) json_encode(iterator_to_array($DB->request(['FROM' => 'glpi_plugin_assetsign_stockthresholds', 'WHERE' => ['entities_id' => $b]]))));
     // Issue #456 : entite des tickets de signalement de A, que le technicien de A tente de regler
@@ -360,6 +373,8 @@ foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
     ]);
     $ids['campaign_' . $suffix] = $insert('glpi_plugin_assetsign_campaigns', [
         'entities_id' => $entity, 'name' => 'Campagne securite ' . $suffix,
+        // Issue #573 : le technicien (habilite sur A seulement) est nomme responsable des deux.
+        'users_id_manager' => $technician,
     ]);
     // Issue #517 : charte informatique propre a l'entite (sans les sous-entites).
     $ids['charter_' . $suffix] = $insert('glpi_plugin_assetsign_charters', [
@@ -374,10 +389,12 @@ foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
     $ids['physicalinventory_' . $suffix] = $insert('glpi_plugin_assetsign_physicalinventories', [
         'entities_id' => $entity, 'name' => 'Inventaire securite ' . $suffix, 'locations_id' => $locationId, 'users_id' => $leaving,
     ]);
+    $ids['location_' . $suffix] = $locationId;
     $DB->insert('glpi_plugin_assetsign_physicalinventoryscans', [
         'physicalinventories_id' => $ids['physicalinventory_' . $suffix], 'code' => 'SN-SECURITE-' . $suffix,
         'itemtype' => 'Computer', 'items_id' => $ids['computer_' . $suffix], 'users_id' => $leaving, 'date_scan' => date('Y-m-d H:i:s'),
     ]);
+    $ids['physicalinventoryscan_' . $suffix] = (int) $DB->insertId();
     $ids['attestation_' . $suffix] = $insert('glpi_plugin_assetsign_attestations', [
         'entities_id' => $entity, 'users_id' => $leaving, 'plugin_assetsign_campaigns_id' => $ids['campaign_' . $suffix],
     ]);

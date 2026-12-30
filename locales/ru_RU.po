@@ -14,6 +14,134 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Responsable de la campagne"
+msgstr "Ответственный за кампанию"
+
+msgid "Responsable de la campagne enregistré."
+msgstr "Ответственный за кампанию сохранён."
+
+msgid "Campagne supprimée."
+msgstr "Кампания удалена."
+
+msgid "Cette campagne contient des réponses : cochez la case de confirmation pour la supprimer."
+msgstr "В этой кампании есть ответы: установите флажок подтверждения, чтобы удалить её."
+
+#, php-format
+msgid "Campagne « %1$s » supprimée le %2$s. Empreinte SHA-256 du PDF signé : %3$s"
+msgstr "Кампания «%1$s» удалена %2$s. Хеш SHA-256 подписанного PDF: %3$s"
+
+msgid "Ouvertes"
+msgstr "Открытые"
+
+msgid "Ouvertes, date limite dépassée"
+msgstr "Открытые, срок истёк"
+
+msgid "Clôturées"
+msgstr "Закрытые"
+
+msgid "Type de campagne"
+msgstr "Тип кампании"
+
+msgid "Incluses"
+msgstr "Включены"
+
+msgid "Non incluses"
+msgstr "Не включены"
+
+msgid "Sous-entités"
+msgstr "Дочерние организации"
+
+msgid "Tous les groupes"
+msgstr "Все группы"
+
+msgid "Profil"
+msgstr "Профиль"
+
+msgid "Tous les profils"
+msgstr "Все профили"
+
+msgid "Aucune"
+msgstr "Нет"
+
+msgid "Lancée par"
+msgstr "Кем запущена"
+
+msgid "Tâche automatique"
+msgstr "Автоматическое действие"
+
+msgid "Cette personne ne peut pas être responsable : son compte doit être actif et habilité dans l'entité de la campagne."
+msgstr "Этот человек не может быть ответственным: его учётная запись должна быть активна и иметь права в организации кампании."
+
+msgid "Le responsable de cette campagne ne peut plus être modifié."
+msgstr "Ответственного за эту кампанию больше нельзя изменить."
+
+msgid "Vous pourrez clôturer cette campagne quand tout le monde aura répondu ou quand la date limite sera passée."
+msgstr "Вы сможете закрыть эту кампанию, когда ответят все или когда истечёт срок."
+
+msgid "Suppression des campagnes d'attestation"
+msgstr "Удаление кампаний подтверждения"
+
+msgid "Campagnes dont vous êtes responsable"
+msgstr "Кампании, за которые вы отвечаете"
+
+msgid "Suivez les réponses des personnes invitées. Vous pouvez clôturer une campagne quand tout le monde a répondu ou quand sa date limite est passée."
+msgstr "Следите за ответами приглашённых. Кампанию можно закрыть, когда ответят все или когда истечёт её срок."
+
+msgid "Voir l'état"
+msgstr "Посмотреть состояние"
+
+#, php-format
+msgid "Cette campagne contient des preuves : %1$d réponse(s) signée(s) et %2$d écart(s) signalé(s)."
+msgstr "Эта кампания содержит доказательства: подписанных ответов: %1$d, сообщённых расхождений: %2$d."
+
+msgid "Cette personne suit l'avancement de la campagne depuis « Mon matériel et mes documents », même sans droit sur AssetSign."
+msgstr "Этот человек следит за ходом кампании на странице «Моё оборудование и документы», даже без прав в AssetSign."
+
+msgid "Configuration de la campagne"
+msgstr "Параметры кампании"
+
+msgid "Enregistrer le responsable"
+msgstr "Сохранить ответственного"
+
+msgid "J'ai compris : supprimer la campagne et ses réponses."
+msgstr "Мне понятно: удалить кампанию и её ответы."
+
+msgid "Le suivi, les réponses et les exports de la campagne disparaissent définitivement. Exportez-la d'abord en PDF si vous en avez besoin."
+msgstr "Отслеживание, ответы и выгрузки кампании исчезают безвозвратно. При необходимости сначала выгрузите её в PDF."
+
+msgid "Les PDF signés ne sont pas détruits : ils restent dans l'onglet Documents de la fiche de chaque personne, avec leur empreinte en commentaire. Ils n'apparaissent plus dans AssetSign ni dans « Mes documents signés »."
+msgstr "Подписанные PDF не уничтожаются: они остаются на вкладке «Документы» карточки каждого человека, их хеш указан в комментарии. В AssetSign и в разделе «Мои подписанные документы» они больше не отображаются."
+
+msgid "Les personnes qui ont signé la charte dans cette campagne seront considérées comme ne l'ayant pas signée."
+msgstr "Люди, подписавшие регламент в этой кампании, будут считаться не подписавшими его."
+
+msgid "Les tickets déjà ouverts sont conservés."
+msgstr "Уже открытые заявки сохраняются."
+
+msgid "Personne n'a encore répondu : la campagne et ses invitations sont supprimées définitivement, aucune preuve n'est perdue."
+msgstr "Пока никто не ответил: кампания и её приглашения удаляются безвозвратно, доказательства не теряются."
+
+msgid "Responsable de la campagne (facultatif)"
+msgstr "Ответственный за кампанию (необязательно)"
+
+msgid "Supprimer cette campagne"
+msgstr "Удалить эту кампанию"
+
+msgid "Supprimer définitivement"
+msgstr "Удалить безвозвратно"
+
+msgid "Supprimer définitivement cette campagne ?"
+msgstr "Удалить эту кампанию безвозвратно?"
+
+msgid "Aucune campagne ne correspond à ces filtres"
+msgstr "Нет кампаний, соответствующих этим фильтрам"
+
+msgid "Tous les responsables"
+msgstr "Все ответственные"
+
+msgid "Aucune personne n'a été invitée."
+msgstr "Никто не был приглашён."
+
 #: templates/_my_equipment.html.twig
 msgid "Mon matériel"
 msgstr "Моё оборудование"
@@ -5370,10 +5498,6 @@ msgstr ""
 #: templates/attributions_home.html.twig hook.php:226 src/Assetsign.php:937
 msgid "Attributions en attente de signature"
 msgstr "Выдачи, ожидающие подписи"
-
-#: templates/attributions_home.html.twig
-msgid "Voir toute la liste"
-msgstr "Весь список"
 
 #: templates/attributions_home.html.twig
 msgid "Relancer"
@@ -11702,8 +11826,10 @@ msgstr "Акты удаления данных"
 msgid "Aucune fiche signée dans la sélection."
 msgstr "В выбранном нет подписанных актов."
 
-msgid "Archive demandée : la télécharger depuis « Export des documents signés »"
-msgstr "Архив запрошен: скачайте его на странице «Экспорт подписанных документов»"
+msgid ""
+"Archive demandée : la télécharger depuis « Export des documents signés »"
+msgstr ""
+"Архив запрошен: скачайте его на странице «Экспорт подписанных документов»"
 
 msgid "Signature à l'écran"
 msgstr "Подпись на экране"
@@ -11721,8 +11847,12 @@ msgid "Attestation d'effacement"
 msgstr "Акт удаления данных"
 
 #, php-format
-msgid "Export trop volumineux : %1$d documents et %2$d Mo au plus. Resserrez la période ou les filtres, et faites plusieurs exports."
-msgstr "Слишком большой экспорт: не более %1$d документов и %2$d МБ. Сузьте период или фильтры и выполните несколько экспортов."
+msgid ""
+"Export trop volumineux : %1$d documents et %2$d Mo au plus. Resserrez la "
+"période ou les filtres, et faites plusieurs exports."
+msgstr ""
+"Слишком большой экспорт: не более %1$d документов и %2$d МБ. Сузьте период "
+"или фильтры и выполните несколько экспортов."
 
 msgid "L'extension PHP zip est absente du serveur."
 msgstr "На сервере отсутствует расширение PHP zip."
@@ -11755,14 +11885,26 @@ msgid "Conforme"
 msgstr "Соответствует"
 
 #, php-format
-msgid "Vous avez déjà %d archives en attente ou prêtes : téléchargez-en ou supprimez-en une avant d'en demander une autre."
-msgstr "У вас уже есть %d архивов в ожидании или готовых: скачайте или удалите один из них, прежде чем запрашивать новый."
+msgid ""
+"Vous avez déjà %d archives en attente ou prêtes : téléchargez-en ou "
+"supprimez-en une avant d'en demander une autre."
+msgstr ""
+"У вас уже есть %d архивов в ожидании или готовых: скачайте или удалите один "
+"из них, прежде чем запрашивать новый."
 
-msgid "Vous n'avez plus accès à tous les documents de cette archive. Revenez sur les mêmes entités, ou refaites un export."
-msgstr "У вас больше нет доступа ко всем документам этого архива. Вернитесь к тем же организациям или выполните новый экспорт."
+msgid ""
+"Vous n'avez plus accès à tous les documents de cette archive. Revenez sur "
+"les mêmes entités, ou refaites un export."
+msgstr ""
+"У вас больше нет доступа ко всем документам этого архива. Вернитесь к тем же "
+"организациям или выполните новый экспорт."
 
-msgid "Prépare les archives de documents signés demandées et supprime les archives expirées"
-msgstr "Готовит запрошенные архивы подписанных документов и удаляет просроченные архивы"
+msgid ""
+"Prépare les archives de documents signés demandées et supprime les archives "
+"expirées"
+msgstr ""
+"Готовит запрошенные архивы подписанных документов и удаляет просроченные "
+"архивы"
 
 msgid "Cochez au moins un type de document."
 msgstr "Отметьте хотя бы один тип документа."
@@ -11771,8 +11913,12 @@ msgid "Aucun document signé ne correspond à ces filtres."
 msgstr "Этим фильтрам не соответствует ни один подписанный документ."
 
 #, php-format
-msgid "%d documents : l'archive est préparée en arrière-plan. Elle apparaîtra ci-dessous, prête à télécharger."
-msgstr "Документов: %d. Архив готовится в фоновом режиме. Он появится ниже, когда будет готов к скачиванию."
+msgid ""
+"%d documents : l'archive est préparée en arrière-plan. Elle apparaîtra ci-"
+"dessous, prête à télécharger."
+msgstr ""
+"Документов: %d. Архив готовится в фоновом режиме. Он появится ниже, когда "
+"будет готов к скачиванию."
 
 msgid "Types de document"
 msgstr "Типы документов"
@@ -11816,12 +11962,24 @@ msgstr "Всё оборудование"
 msgid "Matériel (nom, numéro de série ou d'inventaire)"
 msgstr "Оборудование (имя, серийный или инвентарный номер)"
 
-msgid "Le type de fiche et la signature sur papier ne concernent que les fiches signées ; le matériel, les fiches signées et les effacements. Les autres documents sont alors écartés."
-msgstr "Тип акта и подпись на бумаге относятся только к подписанным актам; оборудование - к подписанным актам и удалениям данных. Остальные документы в этом случае не включаются."
+msgid ""
+"Le type de fiche et la signature sur papier ne concernent que les fiches "
+"signées ; le matériel, les fiches signées et les effacements. Les autres "
+"documents sont alors écartés."
+msgstr ""
+"Тип акта и подпись на бумаге относятся только к подписанным актам; "
+"оборудование - к подписанным актам и удалениям данных. Остальные документы в "
+"этом случае не включаются."
 
 #, php-format
-msgid "Jusqu'à %1$d documents et %2$d Mo, l'archive est téléchargée aussitôt. Au-delà, elle est préparée en arrière-plan. Un export contient au plus %3$d documents et %4$d Mo."
-msgstr "До %1$d документов и %2$d МБ архив скачивается сразу. Если больше, он готовится в фоновом режиме. Один экспорт содержит не более %3$d документов и %4$d МБ."
+msgid ""
+"Jusqu'à %1$d documents et %2$d Mo, l'archive est téléchargée aussitôt. Au-"
+"delà, elle est préparée en arrière-plan. Un export contient au plus %3$d "
+"documents et %4$d Mo."
+msgstr ""
+"До %1$d документов и %2$d МБ архив скачивается сразу. Если больше, он "
+"готовится в фоновом режиме. Один экспорт содержит не более %3$d документов и "
+"%4$d МБ."
 
 msgid "Exporter"
 msgstr "Экспортировать"
@@ -11852,26 +12010,47 @@ msgstr "Ошибка: удалите и начните заново"
 msgid "En préparation"
 msgstr "Готовится"
 
-msgid "Préparation : Configuration > Actions automatiques (assetsignProofExport)"
+msgid ""
+"Préparation : Configuration > Actions automatiques (assetsignProofExport)"
 msgstr "Подготовка: Настройки > Автоматические действия (assetsignProofExport)"
 
 msgid "Supprimer les archives préparées après (jours)"
 msgstr "Удалять подготовленные архивы через (дней)"
 
-msgid "Délai compté depuis la demande. Ce réglage vaut pour toutes les entités."
-msgstr "Срок считается с момента запроса. Настройка действует для всех организаций."
+msgid ""
+"Délai compté depuis la demande. Ce réglage vaut pour toutes les entités."
+msgstr ""
+"Срок считается с момента запроса. Настройка действует для всех организаций."
 
-msgid "Remettre d'un coup les documents signés d'une période (fiches, attestations, chartes, départs, effacements) dans une archive ZIP, avec un index des preuves de chacun."
-msgstr "Передать сразу все подписанные документы за период (акты, подтверждения, регламенты, увольнения, удаления данных) в архиве ZIP с индексом доказательств по каждому."
+msgid ""
+"Remettre d'un coup les documents signés d'une période (fiches, attestations, "
+"chartes, départs, effacements) dans une archive ZIP, avec un index des "
+"preuves de chacun."
+msgstr ""
+"Передать сразу все подписанные документы за период (акты, подтверждения, "
+"регламенты, увольнения, удаления данных) в архиве ZIP с индексом "
+"доказательств по каждому."
 
-msgid "Choisissez la période et les types de document, puis exportez. Les PDF signés sont copiés tels quels et l'index indique pour chacun son empreinte et le résultat du contrôle d'intégrité. Conservez l'archive comme un document confidentiel : elle contient des données personnelles."
-msgstr "Выберите период и типы документов и выполните экспорт. Подписанные PDF копируются без изменений, а индекс содержит для каждого хеш и результат проверки целостности. Храните архив как конфиденциальный документ: он содержит персональные данные."
+msgid ""
+"Choisissez la période et les types de document, puis exportez. Les PDF "
+"signés sont copiés tels quels et l'index indique pour chacun son empreinte "
+"et le résultat du contrôle d'intégrité. Conservez l'archive comme un "
+"document confidentiel : elle contient des données personnelles."
+msgstr ""
+"Выберите период и типы документов и выполните экспорт. Подписанные PDF "
+"копируются без изменений, а индекс содержит для каждого хеш и результат "
+"проверки целостности. Храните архив как конфиденциальный документ: он "
+"содержит персональные данные."
 
 msgid "Exporter les fiches signées (ZIP)"
 msgstr "Экспортировать подписанные акты (ZIP)"
 
-msgid "Préparer une archive ZIP des fiches signées sélectionnées, avec l'index des preuves ? Les fiches non signées sont ignorées."
-msgstr "Подготовить архив ZIP выбранных подписанных актов с индексом доказательств? Неподписанные акты пропускаются."
+msgid ""
+"Préparer une archive ZIP des fiches signées sélectionnées, avec l'index des "
+"preuves ? Les fiches non signées sont ignorées."
+msgstr ""
+"Подготовить архив ZIP выбранных подписанных актов с индексом доказательств? "
+"Неподписанные акты пропускаются."
 
 msgid "Matériels en stock"
 msgstr "Оборудование на складе"
@@ -11888,11 +12067,23 @@ msgstr "Оборудование во временной выдаче, возв�
 msgid "Types de matériel en stock bas"
 msgstr "Типы оборудования с низким запасом"
 
-msgid "Combien de matériels sont en stock, attribués, en prêt ou en réparation, par type et par lieu ou entité, et ceux qui vont manquer."
-msgstr "Сколько оборудования на складе, выдано, во временной выдаче или в ремонте, по типу и по местоположению или организации, и чего скоро не хватит."
+msgid ""
+"Combien de matériels sont en stock, attribués, en prêt ou en réparation, par "
+"type et par lieu ou entité, et ceux qui vont manquer."
+msgstr ""
+"Сколько оборудования на складе, выдано, во временной выдаче или в ремонте, "
+"по типу и по местоположению или организации, и чего скоро не хватит."
 
-msgid "Cliquez sur un nombre pour voir les matériels concernés. Réglez les seuils de stock bas et les personnes à prévenir dans la configuration du plugin, onglet Compléments. Un ticket de réapprovisionnement peut être préparé depuis cette page : il n'est créé que si vous l'enregistrez."
-msgstr "Нажмите на число, чтобы увидеть соответствующее оборудование. Пороги низкого запаса и получатели уведомлений задаются в настройках плагина, на вкладке «Дополнительно». На этой странице можно подготовить заявку на пополнение: она создаётся, только если вы её сохраните."
+msgid ""
+"Cliquez sur un nombre pour voir les matériels concernés. Réglez les seuils "
+"de stock bas et les personnes à prévenir dans la configuration du plugin, "
+"onglet Compléments. Un ticket de réapprovisionnement peut être préparé "
+"depuis cette page : il n'est créé que si vous l'enregistrez."
+msgstr ""
+"Нажмите на число, чтобы увидеть соответствующее оборудование. Пороги низкого "
+"запаса и получатели уведомлений задаются в настройках плагина, на вкладке "
+"«Дополнительно». На этой странице можно подготовить заявку на пополнение: "
+"она создаётся, только если вы её сохраните."
 
 msgid "Stock bas de matériel"
 msgstr "Низкий запас оборудования"
@@ -11957,23 +12148,34 @@ msgstr[0] "Порог низкого запаса"
 msgstr[1] "Пороги низкого запаса"
 msgstr[2] "Порогов низкого запаса"
 
-msgid "Alerte de stock bas : une personne ou un groupe sans accès à cette entité n'a pas été ajouté aux destinataires."
-msgstr "Оповещение о низком запасе: пользователь или группа без доступа к этой организации не добавлены в получатели."
+msgid ""
+"Alerte de stock bas : une personne ou un groupe sans accès à cette entité "
+"n'a pas été ajouté aux destinataires."
+msgstr ""
+"Оповещение о низком запасе: пользователь или группа без доступа к этой "
+"организации не добавлены в получатели."
 
 #, php-format
 msgid "%s : tous les types"
 msgstr "%s: все типы"
 
-msgid "Prévient quand le stock d'un type de matériel atteint son seuil bas (une seule fois par baisse)"
-msgstr "Уведомляет, когда запас типа оборудования достигает нижнего порога (один раз за каждое снижение)"
+msgid ""
+"Prévient quand le stock d'un type de matériel atteint son seuil bas (une "
+"seule fois par baisse)"
+msgstr ""
+"Уведомляет, когда запас типа оборудования достигает нижнего порога (один раз "
+"за каждое снижение)"
 
 #, php-format
 msgid "Réapprovisionnement : %s"
 msgstr "Пополнение запаса: %s"
 
 #, php-format
-msgid "Stock bas pour « %1$s » dans l'entité %2$s : il en reste %3$d, le seuil d'alerte est de %4$d."
-msgstr "Низкий запас «%1$s» в организации %2$s: осталось %3$d, порог оповещения %4$d."
+msgid ""
+"Stock bas pour « %1$s » dans l'entité %2$s : il en reste %3$d, le seuil "
+"d'alerte est de %4$d."
+msgstr ""
+"Низкий запас «%1$s» в организации %2$s: осталось %3$d, порог оповещения %4$d."
 
 msgid "Quantité à commander :"
 msgstr "Количество для заказа:"
@@ -11987,11 +12189,22 @@ msgstr "Выберите тип оборудования"
 msgid "Groupes à prévenir"
 msgstr "Группы для уведомления"
 
-msgid "Le matériel dans l'un de ces statuts est compté à part dans la page « Quantités et stock ». Les statuts « en stock » se choisissent plus bas, sur cette page."
-msgstr "Оборудование в одном из этих статусов учитывается отдельно на странице «Количество и запасы». Статусы «на складе» выбираются ниже на этой странице."
+msgid ""
+"Le matériel dans l'un de ces statuts est compté à part dans la page "
+"« Quantités et stock ». Les statuts « en stock » se choisissent plus bas, "
+"sur cette page."
+msgstr ""
+"Оборудование в одном из этих статусов учитывается отдельно на странице "
+"«Количество и запасы». Статусы «на складе» выбираются ниже на этой странице."
 
-msgid "Le stock compté est celui de cette entité et de toutes ses sous-entités. Ces seuils ne valent que pour l'entité réglée ici. Videz la quantité ou retirez la ligne pour supprimer un seuil."
-msgstr "Учитывается запас этой организации и всех её дочерних организаций. Эти пороги действуют только для настраиваемой здесь организации. Чтобы удалить порог, очистите количество или уберите строку."
+msgid ""
+"Le stock compté est celui de cette entité et de toutes ses sous-entités. Ces "
+"seuils ne valent que pour l'entité réglée ici. Videz la quantité ou retirez "
+"la ligne pour supprimer un seuil."
+msgstr ""
+"Учитывается запас этой организации и всех её дочерних организаций. Эти "
+"пороги действуют только для настраиваемой здесь организации. Чтобы удалить "
+"порог, очистите количество или уберите строку."
 
 msgid "Personnes à prévenir"
 msgstr "Пользователи для уведомления"
@@ -12008,8 +12221,16 @@ msgstr "Пороги низкого запаса"
 msgid "Statuts considérés comme « en réparation »"
 msgstr "Статусы, считающиеся «в ремонте»"
 
-msgid "Un e-mail part une seule fois quand un type atteint son seuil, puis de nouveau seulement si son stock est remonté entre-temps. La personne doit avoir une adresse e-mail et un accès à cette entité. Le texte se modifie dans Configuration > Notifications."
-msgstr "Письмо отправляется один раз, когда тип достигает порога, и повторно, только если запас за это время вырос. У пользователя должны быть адрес электронной почты и доступ к этой организации. Текст меняется в разделе «Настройки > Уведомления»."
+msgid ""
+"Un e-mail part une seule fois quand un type atteint son seuil, puis de "
+"nouveau seulement si son stock est remonté entre-temps. La personne doit "
+"avoir une adresse e-mail et un accès à cette entité. Le texte se modifie "
+"dans Configuration > Notifications."
+msgstr ""
+"Письмо отправляется один раз, когда тип достигает порога, и повторно, только "
+"если запас за это время вырос. У пользователя должны быть адрес электронной "
+"почты и доступ к этой организации. Текст меняется в разделе «Настройки > "
+"Уведомления»."
 
 msgid "ou moins"
 msgstr "или меньше"
@@ -12038,11 +12259,23 @@ msgstr "Нет принадлежностей, выданных по актам 
 msgid "Aucun matériel à compter dans vos entités actives."
 msgstr "Нет оборудования для подсчёта в ваших активных организациях."
 
-msgid "Chaque matériel est compté dans une seule colonne, sauf « Prêt en retard », déjà compris dans « En prêt ». « Autre » : matériel sans utilisateur dont le statut n'est ni « en stock » ni « en réparation ». La corbeille, les gabarits et les matériels retirés du parc ne sont pas comptés."
-msgstr "Каждая единица оборудования учитывается только в одном столбце, кроме «Возврат просрочен», который уже входит в «Во временной выдаче». «Другое»: оборудование без пользователя, статус которого не «на складе» и не «в ремонте». Корзина, шаблоны и списанное оборудование не учитываются."
+msgid ""
+"Chaque matériel est compté dans une seule colonne, sauf « Prêt en retard », "
+"déjà compris dans « En prêt ». « Autre » : matériel sans utilisateur dont le "
+"statut n'est ni « en stock » ni « en réparation ». La corbeille, les "
+"gabarits et les matériels retirés du parc ne sont pas comptés."
+msgstr ""
+"Каждая единица оборудования учитывается только в одном столбце, кроме "
+"«Возврат просрочен», который уже входит в «Во временной выдаче». «Другое»: "
+"оборудование без пользователя, статус которого не «на складе» и не «в "
+"ремонте». Корзина, шаблоны и списанное оборудование не учитываются."
 
-msgid "D'après les fiches d'attribution et de restitution. Ces accessoires n'ont pas de fiche dans GLPI : leur stock n'est pas connu."
-msgstr "По актам выдачи и возврата. У этих принадлежностей нет карточки в GLPI: их запас неизвестен."
+msgid ""
+"D'après les fiches d'attribution et de restitution. Ces accessoires n'ont "
+"pas de fiche dans GLPI : leur stock n'est pas connu."
+msgstr ""
+"По актам выдачи и возврата. У этих принадлежностей нет карточки в GLPI: их "
+"запас неизвестен."
 
 msgid "Détailler par modèle"
 msgstr "Подробно по моделям"
@@ -12051,7 +12284,9 @@ msgid "Entité et ses sous-entités"
 msgstr "Организация и её дочерние организации"
 
 msgid "Ouvre un nouveau ticket prérempli, à relire avant de l'enregistrer"
-msgstr "Открывает новую предзаполненную заявку, которую нужно проверить перед сохранением"
+msgstr ""
+"Открывает новую предзаполненную заявку, которую нужно проверить перед "
+"сохранением"
 
 msgid "Par entité"
 msgstr "По организации"
@@ -12068,8 +12303,12 @@ msgstr "Количество по типам оборудования"
 msgid "Regrouper"
 msgstr "Группировать"
 
-msgid "Seuls les types de matériel gérés par AssetSign, et que vous avez le droit de voir, sont comptés."
-msgstr "Учитываются только типы оборудования, управляемые AssetSign, которые вам разрешено просматривать."
+msgid ""
+"Seuls les types de matériel gérés par AssetSign, et que vous avez le droit "
+"de voir, sont comptés."
+msgstr ""
+"Учитываются только типы оборудования, управляемые AssetSign, которые вам "
+"разрешено просматривать."
 
 msgid "Statuts, seuils de stock bas et personnes à prévenir : Configuration"
 msgstr "Статусы, пороги низкого запаса и получатели уведомлений: Настройки"
@@ -12086,11 +12325,235 @@ msgstr "Всё оборудование"
 msgid "Voir ces matériels"
 msgstr "Показать это оборудование"
 
-msgid "Départ déclaré. Le service informatique le suit et la personne est invitée à signer la restitution de son matériel."
-msgstr "Уход заявлен. ИТ-служба занимается им, а сотруднику предложено подписать возврат оборудования."
+msgid "Toutes les attributions"
+msgstr "Все выдачи"
+
+msgid "Aucune attribution en attente de signature."
+msgstr "Нет выдач, ожидающих подписи."
+
+msgid ""
+"Aucune attribution en attente de signature. Toutes les attributions sont "
+"affichées ci-dessous."
+msgstr "Нет выдач, ожидающих подписи. Ниже показаны все выдачи."
+
+msgid "Cette fiche se relance et s'annule depuis le dossier de départ."
+msgstr ""
+"Напоминания и отмена этого документа выполняются из дела об увольнении."
+
+msgid "Dossier de départ"
+msgstr "Дело об увольнении"
+
+msgid "Personne qui remet le matériel enregistrée."
+msgstr "Сотрудник, передающий оборудование, сохранён."
+
+msgid "Utilisateur précédent"
+msgstr "Предыдущий пользователь"
+
+msgid "Groupe précédent"
+msgstr "Предыдущая группа"
+
+msgid "Remis en main propre par"
+msgstr "Передал лично"
+
+msgid ""
+"Cette fiche ne peut plus être modifiée (déjà signée, expirée ou annulée)."
+msgstr ""
+"Этот документ больше нельзя изменить (уже подписан, истёк или отменён)."
+
+msgid "Personne introuvable, inactive ou sans accès à l'entité de cette fiche."
+msgstr ""
+"Сотрудник не найден, неактивен или не имеет доступа к организации этого "
+"документа."
+
+#, php-format
+msgid "Remis en main propre par : %1$s (avant : %2$s)"
+msgstr "Передал лично: %1$s (ранее: %2$s)"
+
+msgid "Non renseigné"
+msgstr "Не указано"
+
+msgid "Affecté avant la remise à"
+msgstr "До передачи закреплено за"
+
+msgid "Affecté avant la reprise à"
+msgstr "До возврата закреплено за"
+
+msgid "Création automatique"
+msgstr "Создано автоматически"
+
+#, php-format
+msgid "Groupe : %s"
+msgstr "Группа: %s"
+
+msgid "Non enregistré (fiche créée avant cette fonction)"
+msgstr "Не записано (документ создан до появления этой функции)"
+
+msgid ""
+"Par défaut, la personne qui prépare la fiche. Modifiable jusqu'à la "
+"signature."
+msgstr "По умолчанию тот, кто готовит документ. Можно изменить до подписания."
+
+msgid "Personne (matériel non affecté)"
+msgstr "Никто (оборудование не закреплено)"
+
+msgid "Préparation et remise"
+msgstr "Подготовка и передача"
+
+msgid "Repris en main propre par"
+msgstr "Принял обратно лично"
+
+msgid "Avec un emplacement de signature sur le document à signer à la main."
+msgstr "С местом для подписи в документе, подписываемом от руки."
+
+msgid ""
+"Ces quatre réglages s'appliquent aux prochains documents ; un PDF déjà signé "
+"n'est jamais modifié."
+msgstr ""
+"Эти четыре настройки действуют для будущих документов; уже подписанный PDF "
+"никогда не изменяется."
+
+msgid "PDF : afficher les adresses e-mail"
+msgstr "PDF: показывать адреса электронной почты"
+
+msgid "PDF : afficher qui a préparé le document"
+msgstr "PDF: показывать, кто подготовил документ"
+
+msgid "PDF : afficher qui remet le matériel en main propre"
+msgstr "PDF: показывать, кто лично передаёт оборудование"
+
+msgid "PDF : afficher à qui le matériel était affecté avant la remise"
+msgstr "PDF: показывать, за кем было закреплено оборудование до передачи"
+
+msgid ""
+"Utilisateur et groupe. Le bénéficiaire lit ce document : décochez si le nom "
+"du détenteur précédent ne doit pas lui être communiqué."
+msgstr ""
+"Пользователь и группа. Получатель читает этот документ: снимите флажок, если "
+"ему нельзя сообщать имя предыдущего владельца."
+
+msgid "Document préparé par"
+msgstr "Документ подготовил"
+
+msgid "Partie qui remet"
+msgstr "Передающая сторона"
+
+msgid "Partie qui reprend"
+msgstr "Принимающая сторона"
+
+#: templates/attributions_home.html.twig
+msgid "Voir toute la liste"
+msgstr "Весь список"
+
+#, php-format
+msgid "« %s » : ligne supprimée du rapport."
+msgstr "«%s»: строка удалена из отчёта."
+
+msgid ""
+"Cette ligne n'a pas pu être supprimée : elle l'est déjà, ou la campagne est "
+"clôturée."
+msgstr "Не удалось удалить строку: она уже удалена или кампания закрыта."
+
+msgid ""
+"Ce lieu ne fait pas partie de la campagne : choisissez-en un dans la liste."
+msgstr "Это местоположение не входит в кампанию: выберите одно из списка."
+
+msgid "Lieu du scan"
+msgstr "Место сканирования"
+
+msgid ""
+"Le lieu choisi est enregistré avec chaque scan, caméra comprise. Un matériel "
+"que GLPI range ailleurs que dans ce lieu ou ses sous-lieux est signalé « À "
+"un autre emplacement »."
+msgstr ""
+"Выбранное местоположение сохраняется при каждом сканировании, в том числе "
+"камерой. Оборудование, которое в GLPI числится вне этого местоположения и "
+"вложенных в него, отмечается как «В другом месте»."
+
+msgid "Lieu où vous vous trouvez"
+msgstr "Где вы находитесь"
+
+msgid "Supprimer cette ligne du rapport ?"
+msgstr "Удалить эту строку из отчёта?"
+
+msgid "Effacer les filtres"
+msgstr "Сбросить фильтры"
+
+#, php-format
+msgid "Filtrer : %s"
+msgstr "Фильтр: %s"
+
+msgid "Lignes affichées :"
+msgstr "Показано строк:"
+
+#, php-format
+msgid "Lignes supprimées du rapport : %d"
+msgstr "Удалено строк из отчёта: %d"
+
+msgid "Supprimer cette ligne"
+msgstr "Удалить эту строку"
+
+msgid "Supprimée par"
+msgstr "Кем удалено"
+
+msgid "Tous"
+msgstr "Все"
 
 msgid "Mon équipe"
 msgstr "Моя команда"
+
+msgid "Prénom"
+msgstr "Имя"
+
+msgid "Matricule"
+msgstr "Табельный номер"
+
+msgid "Courriel"
+msgstr "Электронная почта"
+
+msgid "Matériel actuel"
+msgstr "Текущее оборудование"
+
+msgid "Aucun matériel n'est affecté à cette personne."
+msgstr "За этим сотрудником не закреплено оборудование."
+
+msgid "Aucun document signé pour cette personne."
+msgstr "У этого сотрудника нет подписанных документов."
+
+msgid "Seuls le matériel et les documents des entités auxquelles vous avez accès sont affichés."
+msgstr "Показаны только оборудование и документы организаций, к которым у вас есть доступ."
+
+msgid "Le service informatique s'occupe de la restitution du matériel. En cas d'erreur, contactez-le : lui seul peut annuler le départ."
+msgstr "ИТ-служба занимается возвратом оборудования. При ошибке обратитесь к ней: только она может отменить уход."
+
+msgid "Déclarer un départ ouvre un dossier que le service informatique suit et peut annuler. La personne est aussitôt invitée à signer la restitution de son matériel : prévenez-la avant. Son compte et son matériel ne changent pas automatiquement."
+msgstr "Заявление об уходе открывает дело, которое ведёт и может отменить ИТ-служба. Сотруднику сразу предлагается подписать возврат оборудования: предупредите его заранее. Его учётная запись и оборудование автоматически не меняются."
+
+msgid "Déclarer le départ"
+msgstr "Заявить об уходе"
+
+msgid "Ouvrir « Mon équipe » aux responsables"
+msgstr "Открыть «Мою команду» для руководителей"
+
+msgid "Dans « Mon matériel et mes documents », libre-service compris, un responsable voit les personnes actives dont il est le responsable direct (champ « Superviseur » de leur fiche GLPI) : nom, prénom, matricule, courriel, matériel actuel et documents signés. Il peut aussi déclarer leur départ. Cette fonction montre des données de personnes : vérifiez que les superviseurs sont à jour et informez les personnes concernées avant de l'activer. Réglage de l'entité des personnes, repris par ses sous-entités sans réglage propre."
+msgstr "В разделе «Моё оборудование и документы», включая портал самообслуживания, руководитель видит активных сотрудников, непосредственным руководителем которых он является (поле «Контролёр» в их карточке GLPI): фамилию, имя, табельный номер, электронную почту, текущее оборудование и подписанные документы. Он также может заявить об их уходе. Эта функция показывает персональные данные: перед включением проверьте, что руководители указаны верно, и предупредите сотрудников. Настройка организации сотрудников, действует и для дочерних организаций без собственной настройки."
+
+msgid "Le matériel et les documents signés des personnes dont vous êtes le responsable."
+msgstr "Оборудование и подписанные документы ваших подчинённых."
+
+msgid "Voir mon équipe"
+msgstr "Открыть мою команду"
+
+msgid "Personne à afficher"
+msgstr "Некого показать"
+
+msgid "Vous n'êtes le responsable d'aucune personne active dans GLPI, ou cet espace n'est pas ouvert pour son entité. Le responsable est le « Superviseur » indiqué sur la fiche de chaque utilisateur : en cas d'erreur, contactez le service informatique."
+msgstr "В GLPI нет активных сотрудников, руководителем которых вы являетесь, или этот раздел не открыт для их организации. Руководитель указан в поле «Контролёр» карточки пользователя: при ошибке обратитесь в ИТ-службу."
+
+msgid "Matériel et documents"
+msgstr "Оборудование и документы"
+
+msgid "Départ déclaré. Le service informatique le suit et la personne est invitée à signer la restitution de son matériel."
+msgstr "Уход заявлен. ИТ-служба занимается им, а сотруднику предложено подписать возврат оборудования."
 
 msgid "Déclaré par le responsable"
 msgstr "Заявлено руководителем"
@@ -12113,54 +12576,3 @@ msgstr "Для этого сотрудника уже оформляется у�
 
 msgid "Aucun matériel suivi n'est à restituer pour cette personne : le départ n'a pas été enregistré. Prévenez directement le service informatique."
 msgstr "У этого сотрудника нет учтённого оборудования к возврату: уход не записан. Сообщите напрямую в ИТ-службу."
-
-msgid "Dans « Mon matériel et mes documents », libre-service compris, un responsable voit les personnes actives dont il est le responsable direct (champ « Superviseur » de leur fiche GLPI) : nom, prénom, matricule, courriel, matériel actuel et documents signés. Il peut aussi déclarer leur départ. Cette fonction montre des données de personnes : vérifiez que les superviseurs sont à jour et informez les personnes concernées avant de l'activer. Réglage de l'entité des personnes, repris par ses sous-entités sans réglage propre."
-msgstr "В разделе «Моё оборудование и документы», включая портал самообслуживания, руководитель видит активных сотрудников, непосредственным руководителем которых он является (поле «Контролёр» в их карточке GLPI): фамилию, имя, табельный номер, электронную почту, текущее оборудование и подписанные документы. Он также может заявить об их уходе. Эта функция показывает персональные данные: перед включением проверьте, что руководители указаны верно, и предупредите сотрудников. Настройка организации сотрудников, действует и для дочерних организаций без собственной настройки."
-
-msgid "Ouvrir « Mon équipe » aux responsables"
-msgstr "Открыть «Мою команду» для руководителей"
-
-msgid "Le matériel et les documents signés des personnes dont vous êtes le responsable."
-msgstr "Оборудование и подписанные документы ваших подчинённых."
-
-msgid "Voir mon équipe"
-msgstr "Открыть мою команду"
-
-msgid "Courriel"
-msgstr "Электронная почта"
-
-msgid "Matricule"
-msgstr "Табельный номер"
-
-msgid "Matériel et documents"
-msgstr "Оборудование и документы"
-
-msgid "Personne à afficher"
-msgstr "Некого показать"
-
-msgid "Prénom"
-msgstr "Имя"
-
-msgid "Vous n'êtes le responsable d'aucune personne active dans GLPI, ou cet espace n'est pas ouvert pour son entité. Le responsable est le « Superviseur » indiqué sur la fiche de chaque utilisateur : en cas d'erreur, contactez le service informatique."
-msgstr "В GLPI нет активных сотрудников, руководителем которых вы являетесь, или этот раздел не открыт для их организации. Руководитель указан в поле «Контролёр» карточки пользователя: при ошибке обратитесь в ИТ-службу."
-
-msgid "Aucun document signé pour cette personne."
-msgstr "У этого сотрудника нет подписанных документов."
-
-msgid "Aucun matériel n'est affecté à cette personne."
-msgstr "За этим сотрудником не закреплено оборудование."
-
-msgid "Déclarer le départ"
-msgstr "Заявить об уходе"
-
-msgid "Déclarer un départ ouvre un dossier que le service informatique suit et peut annuler. La personne est aussitôt invitée à signer la restitution de son matériel : prévenez-la avant. Son compte et son matériel ne changent pas automatiquement."
-msgstr "Заявление об уходе открывает дело, которое ведёт и может отменить ИТ-служба. Сотруднику сразу предлагается подписать возврат оборудования: предупредите его заранее. Его учётная запись и оборудование автоматически не меняются."
-
-msgid "Le service informatique s'occupe de la restitution du matériel. En cas d'erreur, contactez-le : lui seul peut annuler le départ."
-msgstr "ИТ-служба занимается возвратом оборудования. При ошибке обратитесь к ней: только она может отменить уход."
-
-msgid "Matériel actuel"
-msgstr "Текущее оборудование"
-
-msgid "Seuls le matériel et les documents des entités auxquelles vous avez accès sont affichés."
-msgstr "Показаны только оборудование и документы организаций, к которым у вас есть доступ."

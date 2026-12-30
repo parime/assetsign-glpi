@@ -18,6 +18,198 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
+#: templates/campaign_form.html.twig templates/campaign_list.html.twig
+msgid "Responsable de la campagne"
+msgstr ""
+
+#: templates/my_campaign.html.twig
+msgid "Aucune personne n'a été invitée."
+msgstr ""
+
+#: templates/campaign_list.html.twig
+msgid "Tous les responsables"
+msgstr ""
+
+#: templates/campaign_list.html.twig
+msgid "Aucune campagne ne correspond à ces filtres"
+msgstr ""
+
+#: templates/campaign_form.html.twig
+msgid "Supprimer définitivement cette campagne ?"
+msgstr ""
+
+#: templates/campaign_form.html.twig
+msgid "Supprimer définitivement"
+msgstr ""
+
+#: templates/campaign_form.html.twig
+msgid "Supprimer cette campagne"
+msgstr ""
+
+#: templates/campaign_form.html.twig
+msgid "Responsable de la campagne (facultatif)"
+msgstr ""
+
+#: templates/campaign_form.html.twig
+msgid ""
+"Personne n'a encore répondu : la campagne et ses invitations sont supprimées"
+" définitivement, aucune preuve n'est perdue."
+msgstr ""
+
+#: templates/campaign_form.html.twig
+msgid "Les tickets déjà ouverts sont conservés."
+msgstr ""
+
+#: templates/campaign_form.html.twig
+msgid ""
+"Les personnes qui ont signé la charte dans cette campagne seront considérées"
+" comme ne l'ayant pas signée."
+msgstr ""
+
+#: templates/campaign_form.html.twig
+msgid ""
+"Les PDF signés ne sont pas détruits : ils restent dans l'onglet Documents de"
+" la fiche de chaque personne, avec leur empreinte en commentaire. Ils "
+"n'apparaissent plus dans AssetSign ni dans « Mes documents signés »."
+msgstr ""
+
+#: templates/campaign_form.html.twig
+msgid ""
+"Le suivi, les réponses et les exports de la campagne disparaissent "
+"définitivement. Exportez-la d'abord en PDF si vous en avez besoin."
+msgstr ""
+
+#: templates/campaign_form.html.twig
+msgid "J'ai compris : supprimer la campagne et ses réponses."
+msgstr ""
+
+#: templates/campaign_form.html.twig
+msgid "Enregistrer le responsable"
+msgstr ""
+
+#: templates/campaign_form.html.twig
+msgid "Configuration de la campagne"
+msgstr ""
+
+#: templates/campaign_form.html.twig
+msgid ""
+"Cette personne suit l'avancement de la campagne depuis « Mon matériel et mes"
+" documents », même sans droit sur AssetSign."
+msgstr ""
+
+#: templates/campaign_form.html.twig
+#, php-format
+msgid ""
+"Cette campagne contient des preuves : %1$d réponse(s) signée(s) et %2$d "
+"écart(s) signalé(s)."
+msgstr ""
+
+#: templates/_my_campaigns.html.twig
+msgid "Voir l'état"
+msgstr ""
+
+#: templates/_my_campaigns.html.twig
+msgid ""
+"Suivez les réponses des personnes invitées. Vous pouvez clôturer une "
+"campagne quand tout le monde a répondu ou quand sa date limite est passée."
+msgstr ""
+
+#: templates/_my_campaigns.html.twig
+msgid "Campagnes dont vous êtes responsable"
+msgstr ""
+
+#: src/Profile.php:208
+msgid "Suppression des campagnes d'attestation"
+msgstr ""
+
+#: src/Campaign.php:345 templates/my_campaign.html.twig
+msgid ""
+"Vous pourrez clôturer cette campagne quand tout le monde aura répondu ou "
+"quand la date limite sera passée."
+msgstr ""
+
+#: src/Campaign.php:291
+msgid "Le responsable de cette campagne ne peut plus être modifié."
+msgstr ""
+
+#: src/Campaign.php:280
+msgid ""
+"Cette personne ne peut pas être responsable : son compte doit être actif et "
+"habilité dans l'entité de la campagne."
+msgstr ""
+
+#: src/Campaign.php:240
+msgid "Tâche automatique"
+msgstr ""
+
+#: src/Campaign.php:240
+msgid "Lancée par"
+msgstr ""
+
+#: src/Campaign.php:238
+msgid "Aucune"
+msgstr ""
+
+#: src/Campaign.php:237
+msgid "Tous les profils"
+msgstr ""
+
+#: src/Campaign.php:237
+msgid "Profil"
+msgstr ""
+
+#: src/Campaign.php:236
+msgid "Tous les groupes"
+msgstr ""
+
+#: src/Campaign.php:235
+msgid "Sous-entités"
+msgstr ""
+
+#: src/Campaign.php:235
+msgid "Non incluses"
+msgstr ""
+
+#: src/Campaign.php:235
+msgid "Incluses"
+msgstr ""
+
+#: src/Campaign.php:233
+msgid "Type de campagne"
+msgstr ""
+
+#: src/Campaign.php:167
+msgid "Clôturées"
+msgstr ""
+
+#: src/Campaign.php:166
+msgid "Ouvertes, date limite dépassée"
+msgstr ""
+
+#: src/Campaign.php:165
+msgid "Ouvertes"
+msgstr ""
+
+#: src/Campaign.php:135
+#, php-format
+msgid ""
+"Campagne « %1$s » supprimée le %2$s. Empreinte SHA-256 du PDF signé : %3$s"
+msgstr ""
+
+#: src/Campaign.php:118
+msgid ""
+"Cette campagne contient des réponses : cochez la case de confirmation pour "
+"la supprimer."
+msgstr ""
+
+#: front/campaign.form.php:154
+msgid "Campagne supprimée."
+msgstr ""
+
+#: front/campaign.form.php:140
+msgid "Responsable de la campagne enregistré."
+msgstr ""
+
 #: templates/_my_equipment.html.twig
 msgid "Mon matériel"
 msgstr ""
@@ -4815,10 +5007,6 @@ msgstr ""
 
 #: templates/attributions_home.html.twig hook.php:226 src/Assetsign.php:937
 msgid "Attributions en attente de signature"
-msgstr ""
-
-#: templates/attributions_home.html.twig
-msgid "Voir toute la liste"
 msgstr ""
 
 #: templates/attributions_home.html.twig
@@ -11339,15 +11527,315 @@ msgstr ""
 msgid "Voir ces matériels"
 msgstr ""
 
+#: front/physicalinventory.form.php:50
+#, php-format
+msgid "« %s » : ligne supprimée du rapport."
+msgstr ""
+
+#: front/physicalinventory.form.php:51
+msgid ""
+"Cette ligne n'a pas pu être supprimée : elle l'est déjà, ou la campagne est "
+"clôturée."
+msgstr ""
+
+#: src/PhysicalInventory.php:358
+msgid ""
+"Ce lieu ne fait pas partie de la campagne : choisissez-en un dans la liste."
+msgstr ""
+
+#: src/PhysicalInventory.php:642 templates/physicalinventory_report.html.twig
+msgid "Lieu du scan"
+msgstr ""
+
+#: templates/physicalinventory_form.html.twig
+msgid ""
+"Le lieu choisi est enregistré avec chaque scan, caméra comprise. Un matériel"
+" que GLPI range ailleurs que dans ce lieu ou ses sous-lieux est signalé « À "
+"un autre emplacement »."
+msgstr ""
+
+#: templates/physicalinventory_form.html.twig
+msgid "Lieu où vous vous trouvez"
+msgstr ""
+
+#: templates/physicalinventory_form.html.twig
+msgid "Supprimer cette ligne du rapport ?"
+msgstr ""
+
+#: templates/physicalinventory_report.html.twig
+msgid "Effacer les filtres"
+msgstr ""
+
+#: templates/physicalinventory_report.html.twig
+#, php-format
+msgid "Filtrer : %s"
+msgstr ""
+
+#: templates/physicalinventory_report.html.twig
+msgid "Lignes affichées :"
+msgstr ""
+
+#: templates/physicalinventory_report.html.twig
+#, php-format
+msgid "Lignes supprimées du rapport : %d"
+msgstr ""
+
+#: templates/physicalinventory_report.html.twig
+msgid "Supprimer cette ligne"
+msgstr ""
+
+#: templates/physicalinventory_report.html.twig
+msgid "Supprimée par"
+msgstr ""
+
+#: templates/physicalinventory_report.html.twig
+msgid "Tous"
+msgstr ""
+
+#: src/Assetsign.php:1200 templates/attributions_home.html.twig
+msgid "Toutes les attributions"
+msgstr ""
+
+#: templates/attributions_home.html.twig
+msgid "Aucune attribution en attente de signature."
+msgstr ""
+
+#: templates/attributions_home.html.twig
+msgid ""
+"Aucune attribution en attente de signature. Toutes les attributions sont "
+"affichées ci-dessous."
+msgstr ""
+
+#: templates/components/sheet_row_actions.html.twig
+msgid "Cette fiche se relance et s'annule depuis le dossier de départ."
+msgstr ""
+
+#: templates/components/sheet_row_actions.html.twig
+msgid "Dossier de départ"
+msgstr ""
+
+#: src/Api/AssetsignFormController.php:280
+msgid "Personne qui remet le matériel enregistrée."
+msgstr ""
+
+#: src/HandoverParties.php:48
+msgid "Utilisateur précédent"
+msgstr ""
+
+#: src/HandoverParties.php:50
+msgid "Groupe précédent"
+msgstr ""
+
+#: src/HandoverParties.php:53 templates/_handover_parties.html.twig
+#: templates/confirm_modal.html.twig templates/pdf/_paper_signatures.html.twig
+#: templates/pdf/_parties.html.twig templates/pdf/handover.html.twig
+msgid "Remis en main propre par"
+msgstr ""
+
+#: src/HandoverParties.php:137
+msgid ""
+"Cette fiche ne peut plus être modifiée (déjà signée, expirée ou annulée)."
+msgstr ""
+
+#: src/HandoverParties.php:143
+msgid "Personne introuvable, inactive ou sans accès à l'entité de cette fiche."
+msgstr ""
+
+#: src/HandoverParties.php:152
+#, php-format
+msgid "Remis en main propre par : %1$s (avant : %2$s)"
+msgstr ""
+
+#: src/HandoverParties.php:153 src/HandoverParties.php:154
+#: templates/_handover_parties.html.twig templates/pdf/_parties.html.twig
+msgid "Non renseigné"
+msgstr ""
+
+#: templates/_handover_parties.html.twig templates/pdf/_parties.html.twig
+msgid "Affecté avant la remise à"
+msgstr ""
+
+#: templates/_handover_parties.html.twig templates/pdf/_parties.html.twig
+msgid "Affecté avant la reprise à"
+msgstr ""
+
+#: templates/_handover_parties.html.twig templates/pdf/_parties.html.twig
+msgid "Création automatique"
+msgstr ""
+
+#: templates/_handover_parties.html.twig templates/pdf/_parties.html.twig
+#, php-format
+msgid "Groupe : %s"
+msgstr ""
+
+#: templates/_handover_parties.html.twig
+msgid "Non enregistré (fiche créée avant cette fonction)"
+msgstr ""
+
+#: templates/_handover_parties.html.twig
+msgid ""
+"Par défaut, la personne qui prépare la fiche. Modifiable jusqu'à la "
+"signature."
+msgstr ""
+
+#: templates/_handover_parties.html.twig templates/pdf/_parties.html.twig
+msgid "Personne (matériel non affecté)"
+msgstr ""
+
+#: templates/_handover_parties.html.twig
+msgid "Préparation et remise"
+msgstr ""
+
+#: templates/_handover_parties.html.twig
+#: templates/pdf/_paper_signatures.html.twig templates/pdf/_parties.html.twig
+#: templates/pdf/handover.html.twig
+msgid "Repris en main propre par"
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid "Avec un emplacement de signature sur le document à signer à la main."
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"Ces quatre réglages s'appliquent aux prochains documents ; un PDF déjà signé "
+"n'est jamais modifié."
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid "PDF : afficher les adresses e-mail"
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid "PDF : afficher qui a préparé le document"
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid "PDF : afficher qui remet le matériel en main propre"
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid "PDF : afficher à qui le matériel était affecté avant la remise"
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"Utilisateur et groupe. Le bénéficiaire lit ce document : décochez si le nom "
+"du détenteur précédent ne doit pas lui être communiqué."
+msgstr ""
+
+#: templates/pdf/_parties.html.twig
+msgid "Document préparé par"
+msgstr ""
+
+#: templates/pdf/_parties.html.twig
+msgid "Partie qui remet"
+msgstr ""
+
+#: templates/pdf/_parties.html.twig
+msgid "Partie qui reprend"
+msgstr ""
+
+#: templates/_section_nav.html.twig templates/my_team_member.html.twig
+#: templates/my_signatures.html.twig templates/my_team.html.twig
+#: front/myteam.php:65
+msgid "Mon équipe"
+msgstr ""
+
+#: templates/my_team_member.html.twig templates/my_team.html.twig
+msgid "Prénom"
+msgstr ""
+
+#: templates/my_team_member.html.twig templates/my_team.html.twig
+msgid "Matricule"
+msgstr ""
+
+#: templates/my_team_member.html.twig templates/my_team.html.twig
+msgid "Courriel"
+msgstr ""
+
+#: templates/my_team_member.html.twig
+msgid "Matériel actuel"
+msgstr ""
+
+#: templates/my_team_member.html.twig
+msgid "Aucun matériel n'est affecté à cette personne."
+msgstr ""
+
+#: templates/my_team_member.html.twig
+msgid "Aucun document signé pour cette personne."
+msgstr ""
+
+#: templates/my_team_member.html.twig
+msgid ""
+"Seuls le matériel et les documents des entités auxquelles vous avez accès "
+"sont affichés."
+msgstr ""
+
+#: templates/my_team_member.html.twig
+msgid ""
+"Le service informatique s'occupe de la restitution du matériel. En cas "
+"d'erreur, contactez-le : lui seul peut annuler le départ."
+msgstr ""
+
+#: templates/my_team_member.html.twig
+msgid ""
+"Déclarer un départ ouvre un dossier que le service informatique suit et peut "
+"annuler. La personne est aussitôt invitée à signer la restitution de son "
+"matériel : prévenez-la avant. Son compte et son matériel ne changent pas "
+"automatiquement."
+msgstr ""
+
+#: templates/my_team_member.html.twig
+msgid "Déclarer le départ"
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid "Ouvrir « Mon équipe » aux responsables"
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"Dans « Mon matériel et mes documents », libre-service compris, un "
+"responsable voit les personnes actives dont il est le responsable direct "
+"(champ « Superviseur » de leur fiche GLPI) : nom, prénom, matricule, "
+"courriel, matériel actuel et documents signés. Il peut aussi déclarer leur "
+"départ. Cette fonction montre des données de personnes : vérifiez que les "
+"superviseurs sont à jour et informez les personnes concernées avant de "
+"l'activer. Réglage de l'entité des personnes, repris par ses sous-entités "
+"sans réglage propre."
+msgstr ""
+
+#: templates/my_signatures.html.twig
+msgid ""
+"Le matériel et les documents signés des personnes dont vous êtes le "
+"responsable."
+msgstr ""
+
+#: templates/my_signatures.html.twig
+msgid "Voir mon équipe"
+msgstr ""
+
+#: templates/my_team.html.twig
+msgid "Personne à afficher"
+msgstr ""
+
+#: templates/my_team.html.twig
+msgid ""
+"Vous n'êtes le responsable d'aucune personne active dans GLPI, ou cet espace "
+"n'est pas ouvert pour son entité. Le responsable est le « Superviseur » "
+"indiqué sur la fiche de chaque utilisateur : en cas d'erreur, contactez le "
+"service informatique."
+msgstr ""
+
+#: templates/my_team.html.twig
+msgid "Matériel et documents"
+msgstr ""
+
 #: front/myteam.php:47
 msgid ""
 "Départ déclaré. Le service informatique le suit et la personne est invitée à "
 "signer la restitution de son matériel."
-msgstr ""
-
-#: front/myteam.php:65 templates/my_signatures.html.twig
-#: templates/my_team.html.twig templates/my_team_member.html.twig
-msgid "Mon équipe"
 msgstr ""
 
 #: src/Departure.php:73
@@ -11359,13 +11847,13 @@ msgstr ""
 msgid "Départ déclaré par %s, responsable de cette personne."
 msgstr ""
 
-#: src/MenuSection.php:175
+#: src/MenuSection.php:176
 msgid ""
 "Les personnes dont vous êtes le responsable direct dans GLPI, avec leur "
 "matériel actuel et leurs documents signés."
 msgstr ""
 
-#: src/MenuSection.php:176
+#: src/MenuSection.php:177
 msgid ""
 "Ouvrez une personne pour voir ce qui lui est confié. Si elle quitte "
 "l'organisation, déclarez son départ : le service informatique organise la "
@@ -11384,94 +11872,4 @@ msgstr ""
 msgid ""
 "Aucun matériel suivi n'est à restituer pour cette personne : le départ n'a "
 "pas été enregistré. Prévenez directement le service informatique."
-msgstr ""
-
-#: templates/config_form.html.twig
-msgid ""
-"Dans « Mon matériel et mes documents », libre-service compris, un "
-"responsable voit les personnes actives dont il est le responsable direct "
-"(champ « Superviseur » de leur fiche GLPI) : nom, prénom, matricule, "
-"courriel, matériel actuel et documents signés. Il peut aussi déclarer leur "
-"départ. Cette fonction montre des données de personnes : vérifiez que les "
-"superviseurs sont à jour et informez les personnes concernées avant de "
-"l'activer. Réglage de l'entité des personnes, repris par ses sous-entités "
-"sans réglage propre."
-msgstr ""
-
-#: templates/config_form.html.twig
-msgid "Ouvrir « Mon équipe » aux responsables"
-msgstr ""
-
-#: templates/my_signatures.html.twig
-msgid ""
-"Le matériel et les documents signés des personnes dont vous êtes le "
-"responsable."
-msgstr ""
-
-#: templates/my_signatures.html.twig
-msgid "Voir mon équipe"
-msgstr ""
-
-#: templates/my_team.html.twig templates/my_team_member.html.twig
-msgid "Courriel"
-msgstr ""
-
-#: templates/my_team.html.twig templates/my_team_member.html.twig
-msgid "Matricule"
-msgstr ""
-
-#: templates/my_team.html.twig
-msgid "Matériel et documents"
-msgstr ""
-
-#: templates/my_team.html.twig
-msgid "Personne à afficher"
-msgstr ""
-
-#: templates/my_team.html.twig templates/my_team_member.html.twig
-msgid "Prénom"
-msgstr ""
-
-#: templates/my_team.html.twig
-msgid ""
-"Vous n'êtes le responsable d'aucune personne active dans GLPI, ou cet espace "
-"n'est pas ouvert pour son entité. Le responsable est le « Superviseur » "
-"indiqué sur la fiche de chaque utilisateur : en cas d'erreur, contactez le "
-"service informatique."
-msgstr ""
-
-#: templates/my_team_member.html.twig
-msgid "Aucun document signé pour cette personne."
-msgstr ""
-
-#: templates/my_team_member.html.twig
-msgid "Aucun matériel n'est affecté à cette personne."
-msgstr ""
-
-#: templates/my_team_member.html.twig
-msgid "Déclarer le départ"
-msgstr ""
-
-#: templates/my_team_member.html.twig
-msgid ""
-"Déclarer un départ ouvre un dossier que le service informatique suit et peut "
-"annuler. La personne est aussitôt invitée à signer la restitution de son "
-"matériel : prévenez-la avant. Son compte et son matériel ne changent pas "
-"automatiquement."
-msgstr ""
-
-#: templates/my_team_member.html.twig
-msgid ""
-"Le service informatique s'occupe de la restitution du matériel. En cas "
-"d'erreur, contactez-le : lui seul peut annuler le départ."
-msgstr ""
-
-#: templates/my_team_member.html.twig
-msgid "Matériel actuel"
-msgstr ""
-
-#: templates/my_team_member.html.twig
-msgid ""
-"Seuls le matériel et les documents des entités auxquelles vous avez accès "
-"sont affichés."
 msgstr ""

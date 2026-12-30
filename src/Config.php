@@ -109,6 +109,11 @@ class Config extends Compat\Base\ConfigBase
         'enable_self_service_delegation'      => 0,
         'show_qr_code'                        => 0,
         'enable_qr_label'                     => 1,
+        // Issue #572 : informations de remise et adresses e-mail sur le PDF des fiches.
+        'pdf_show_prepared_by'                => 1,
+        'pdf_show_previous_assignee'          => 1,
+        'pdf_show_handed_over_by'             => 1,
+        'pdf_show_emails'                     => 1,
         'currency_symbol'                     => '€',
         'preview_watermark_text'              => 'APERÇU',
         'preview_watermark_opacity'           => 25,
@@ -1066,6 +1071,10 @@ class Config extends Compat\Base\ConfigBase
                : 0,
            'show_qr_code'         => (int) ($input['show_qr_code'] ?? 0),
            'enable_qr_label'      => (int) ($input['enable_qr_label'] ?? 0),
+           'pdf_show_prepared_by' => (int) ($input['pdf_show_prepared_by'] ?? 1),
+           'pdf_show_previous_assignee' => (int) ($input['pdf_show_previous_assignee'] ?? 1),
+           'pdf_show_handed_over_by' => (int) ($input['pdf_show_handed_over_by'] ?? 1),
+           'pdf_show_emails' => (int) ($input['pdf_show_emails'] ?? 1),
            'currency_symbol'      => trim($input['currency_symbol'] ?? '') ?: '€',
            'preview_watermark_text'    => trim($input['preview_watermark_text'] ?? '') ?: 'APERÇU',
            'preview_watermark_opacity' => max(5, min(100, (int) ($input['preview_watermark_opacity'] ?? 25))),
@@ -1482,6 +1491,10 @@ class Config extends Compat\Base\ConfigBase
                 `enable_self_service_delegation` tinyint NOT NULL DEFAULT 0,
                 `show_qr_code` tinyint NOT NULL DEFAULT 0,
                 `enable_qr_label` tinyint NOT NULL DEFAULT 1,
+                `pdf_show_prepared_by` tinyint NOT NULL DEFAULT 1,
+                `pdf_show_previous_assignee` tinyint NOT NULL DEFAULT 1,
+                `pdf_show_handed_over_by` tinyint NOT NULL DEFAULT 1,
+                `pdf_show_emails` tinyint NOT NULL DEFAULT 1,
                 `currency_symbol` varchar(255) NOT NULL DEFAULT '€',
                 `preview_watermark_text` varchar(255) NOT NULL DEFAULT 'APERÇU',
                 `preview_watermark_opacity` int unsigned NOT NULL DEFAULT 25,
@@ -1974,6 +1987,13 @@ class Config extends Compat\Base\ConfigBase
          }
          if (!$DB->fieldExists($table, 'health_weight_energy')) {
              $migration->addField($table, 'health_weight_energy', 'integer', ['value' => 0, 'after' => 'health_weight_movements']);
+             $migration->migrationOneTable($table);
+         }
+          // Issue #572 : informations de remise et e-mails sur le PDF.
+         if (!$DB->fieldExists($table, 'pdf_show_emails')) {
+            foreach (['pdf_show_prepared_by', 'pdf_show_previous_assignee', 'pdf_show_handed_over_by', 'pdf_show_emails'] as $pdfField) {
+                $migration->addField($table, $pdfField, 'bool', ['value' => 1]);
+            }
              $migration->migrationOneTable($table);
          }
           // Issue #369 : photos de l'etat des lieux dans le PDF signe (desactive par defaut).

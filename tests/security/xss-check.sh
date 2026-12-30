@@ -87,6 +87,8 @@ done
 login securite-partant-a 'Secrev#2026'
 check "front/sign.php (beneficiaire)" "$P/sign.php?t=$(id token_A)"
 check "front/mysignatures.php (beneficiaire)" "$P/mysignatures.php"
+# Issue #573 : campagne dont le beneficiaire est responsable.
+check "front/mysignatures.php (responsable de campagne)" "$P/mysignatures.php?campaign=$(id campaign_A)"
 # Issue #507 : « Matériel à récupérer » exige la lecture des attributions et des utilisateurs : refusée
 # au bénéficiaire (profil Self-Service, sans ces droits).
 recovery_code=$(curl -s -o /dev/null -w '%{http_code}' -c "$JAR" -b "$JAR" "$P/recovery.php")
