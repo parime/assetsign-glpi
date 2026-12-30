@@ -27,6 +27,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   par e-mail, saisit un code à 8 chiffres donné par le technicien (ou envoyé par e-mail si l'entité
   l'accepte), relit le PDF et signe. Le lien expire, se bloque après 5 codes erronés et peut être révoqué ;
   la fiche en garde le journal, et le PDF signé dit comment l'identité a été vérifiée.
+- **Gabarit d'attribution : charte choisie dans la liste** (#622). Le gabarit propose les chartes informatiques
+  actives. Le PDF porte un lien direct vers l'article de la base de connaissances ou le document GLPI, ou le texte
+  de la charte, avec son nom, sa révision et son empreinte ; si la charte change entre l'envoi et la signature, le
+  PDF signé le dit. Les textes déjà saisis dans les gabarits sont conservés et restent imprimés tant qu'aucune
+  charte n'est choisie. Un bouton « Insérer une variable », utilisable au clavier, remplace la longue aide des
+  gabarits, du format de référence et des étiquettes QR.
 
 ### Fixed
 

@@ -138,7 +138,9 @@ final class TemplateCharterTest extends AssetsignTestCase
       try {
          $CFG_GLPI['url_base'] = 'https://glpi.exemple.invalid/';
          $template = $this->template($this->charter('Charte article', ['content_source' => Charter::SOURCE_KNOWBASE, 'knowbaseitems_id' => $article])->getID());
-         $html = self::html($this->draft($template));
+         $sheet = $this->draft($template);
+         $this->assertStringEndsWith('?id=' . $article, (string) GeneralTerms::charterLink($sheet)['url'], 'Lien aussi sur la page de signature.');
+         $html = self::html($sheet);
          $this->assertStringContainsString('href="https&#x3A;&#x2F;&#x2F;glpi.exemple.invalid&#x2F;front&#x2F;knowbaseitem.form.php&#x3F;id&#x3D;' . $article . '"', $html);
          $this->assertStringNotContainsString('Corps de l', $html);
 
@@ -148,6 +150,7 @@ final class TemplateCharterTest extends AssetsignTestCase
             'external_beneficiary_name' => 'Prestataire fictif',
          ]));
          $this->assertStringContainsString('Corps de l', $external);
+         $this->assertNull(GeneralTerms::charterLink($this->draft($this->template(0))));
          $this->assertStringNotContainsString('knowbaseitem.form.php', $external);
 
          $charter = $this->charter('Charte document', ['content_source' => Charter::SOURCE_DOCUMENT, 'documents_id' => $document]);

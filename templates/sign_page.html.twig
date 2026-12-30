@@ -185,6 +185,14 @@
       </div>
     {% endif %}
 
+    {# Issue #622 : le document ci-dessus est affiché en image, son lien vers la charte n'y est pas cliquable. #}
+    {% if charter_link|default(null) %}
+      <div class="card" id="charter-card">
+        <h2>{{ __('Charte informatique : %s', 'assetsign')|format(charter_link.name) }}</h2>
+        <p>{{ __('Ouvrez et lisez la charte avant de signer :', 'assetsign') }} <a class="text-decoration-underline" href="{{ charter_link.url }}" target="_blank" rel="noopener">{{ charter_link.filename ?: charter_link.name }}</a></p>
+      </div>
+    {% endif %}
+
     {# Issue #558 : conditions particulières du matériel remis, texte figé identique à celui du PDF. #}
     {% if specific_terms|default([]) is not empty %}
       <div class="card" id="specific-terms-card">

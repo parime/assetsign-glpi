@@ -156,6 +156,15 @@ final class GeneralTerms
       $sheet->fields[self::COLUMN] = $json;
    }
 
+   /** @return array{name: string, url: string, filename: string}|null Charte à ouvrir depuis la page de signature. */
+   public static function charterLink(Assetsign $sheet): ?array {
+      $terms = self::forSheet($sheet);
+      $charter = $terms['charter'] ?? null;
+      return $terms['include_charter'] && !empty($charter['url'])
+         ? ['name' => $charter['name'], 'url' => $charter['url'], 'filename' => $charter['filename']]
+         : null;
+   }
+
    private static function frozen(Assetsign $sheet): ?array {
       $copy = json_decode((string) ($sheet->fields[self::COLUMN] ?? ''), true);
       return is_array($copy) ? $copy : null;
