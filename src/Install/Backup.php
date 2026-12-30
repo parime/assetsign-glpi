@@ -96,6 +96,7 @@ final class Backup
         'glpi_plugin_assetsign_ventedetails',
         'glpi_plugin_assetsign_assetsignitems',
         'glpi_plugin_assetsign_assetsignaccessories',
+        'glpi_plugin_assetsign_sheetsupplies',
         'glpi_plugin_assetsign_tokens',
         'glpi_plugin_assetsign_custodycases',
         'glpi_plugin_assetsign_custodyevents',

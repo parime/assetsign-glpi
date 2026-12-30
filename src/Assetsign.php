@@ -445,6 +445,12 @@ class Assetsign extends Compat\Base\AssetsignBase
          }
           // Issue #508 : mise en service et dernier inventaire physique (onglet Gestion).
           AssetDates::onSigned($this);
+          // Issue #557 : licences dont le retour a ete confirme.
+         try {
+             SheetSupply::onSigned($this);
+         } catch (\Throwable $e) {
+             \Toolbox::logInFile('assetsign', sprintf("Licences de la restitution #%d : %s\n", $this->getID(), $e->getMessage()), true);
+         }
       }
    }
 
@@ -650,6 +656,8 @@ class Assetsign extends Compat\Base\AssetsignBase
            'inventoried_items'    => $this->isNewID($ID) ? [] : $this->getInventoriedItems(),
            'suggested_items'      => $this->isNewID($ID) || !$this->isStillEditable() ? [] : $this->getSuggestedConnectedItems(),
            'inventoried_itemtypes' => AssetsignItem::getAllowedItemtypes(),
+           // Issue #557 : licences logicielles et consommables.
+           'supplies'             => $this->isNewID($ID) ? null : SheetSupply::getDisplayData($this),
            // Issue #178 : controle du retour (feuilles de restitution).
            'is_return'            => (int) ($this->fields['type'] ?? -1) === self::TYPE_RETURN,
            'return_states'        => AssetsignItem::getReturnStates(),
@@ -2162,6 +2170,7 @@ class Assetsign extends Compat\Base\AssetsignBase
        $messagesBefore = $_SESSION['MESSAGE_AFTER_REDIRECT'] ?? [];
        $this->launchWorkflow();
        $_SESSION['MESSAGE_AFTER_REDIRECT'] = $messagesBefore;
+       SheetSupply::showWarnings($this);
       if ($wipeMode === WipeRequirement::MODE_WARN) {
           Session::addMessageAfterRedirect(WipeRequirement::message($wipeMode, (int) $this->fields['type']), false, WARNING);
       }
@@ -2318,6 +2327,7 @@ class Assetsign extends Compat\Base\AssetsignBase
            // Issue #181 : kit de la feuille (lignes « type GLPI ») et choix du kit.
            'kit'                   => $this->getKit(),
            'kit_item_lines'        => $this->getKitItemLines(),
+           'supplies'              => SheetSupply::getDisplayData($this),
            'csrf_token'            => Session::getNewCSRFToken(),
            'assign_in_glpi'        => (int) (Config::getForEntity((int) $this->fields['entities_id'])->fields['assign_handed_items'] ?? 1) === 1,
        ]);
@@ -2827,6 +2837,10 @@ class Assetsign extends Compat\Base\AssetsignBase
           throw new \RuntimeException(__('Cette demande ne peut plus être annulée (déjà signée, expirée ou déjà annulée).', 'assetsign'));
       }
 
+       // Issue #557 : licences et consommables affectes par cette remise jamais signee.
+      if (!SheetSupply::undoAll($this)) {
+          Session::addMessageAfterRedirect(SheetSupply::getUndoRefusedMessage(), false, WARNING);
+      }
        $this->update(['id' => $this->getID(), 'status' => self::STATUS_CANCELLED]);
        Token::invalidateForAssetsign($this->getID());
    }
@@ -2997,6 +3011,8 @@ class Assetsign extends Compat\Base\AssetsignBase
        PassportEvent::recordForAssetsign($this);
        // Issue #174 : le materiel remis avec est attribue dans GLPI au beneficiaire des l'envoi.
        $this->assignHandedItemsInGlpi($config);
+       // Issue #557 : de meme pour les licences et les consommables, selon les droits et le stock.
+       SheetSupply::assign($this);
        // Issue #182 : et il apparait dans son propre passeport (« remis avec ... »).
        PassportEvent::recordHandedItems($this);
 
@@ -3621,6 +3637,8 @@ class Assetsign extends Compat\Base\AssetsignBase
       }
        // Issue #431 : et les accessoires remis a la meme personne, coches « rendus ».
        AssetsignAccessory::copyFromHandover($this, $handoverId);
+       // Issue #557 : et les licences que la personne a toujours.
+       SheetSupply::copyFromHandover($this, $handoverId);
        return $copied;
    }
 
@@ -4078,6 +4096,38 @@ class Assetsign extends Compat\Base\AssetsignBase
        $notReturned = AssetsignAccessory::setReturned($this->getID(), array_values(array_map('intval', $returnedLineIds)));
        $this->regenerateUnsignedPdf();
        return $notReturned;
+   }
+
+    /**
+     * Issue #557 : ajoute une licence ou un consommable, puis regenere le PDF non signe.
+     *
+     * @return string|null null si ajoute, sinon un message d'erreur traduit
+     */
+   public function addSupply(string $itemtype, int $items_id, int $quantity): ?string {
+       $error = SheetSupply::add($this, $itemtype, $items_id, $quantity);
+      if ($error === null) {
+          $this->regenerateUnsignedPdf();
+      }
+       return $error;
+   }
+
+    /** Issue #557 : @return bool false si GLPI garde l'affectation de la ligne retiree, faute de droit */
+   public function removeSupply(int $lineId): bool {
+       $undone = SheetSupply::remove($this, $lineId);
+       $this->regenerateUnsignedPdf();
+       return $undone;
+   }
+
+    /**
+     * Issue #557 : licences rendues, liberees a la signature.
+     *
+     * @param list<int> $returnedIds
+     * @return list<string> licences qui ne seront pas liberees, faute de droit
+     */
+   public function saveSupplyReturn(array $returnedIds): array {
+       $refused = SheetSupply::confirmReturn($this, $returnedIds);
+       $this->regenerateUnsignedPdf();
+       return $refused;
    }
 
     /** Retire un accessoire de cette remise et regenere le PDF non signe. */

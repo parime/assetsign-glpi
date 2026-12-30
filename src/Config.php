@@ -139,6 +139,10 @@ class Config extends Compat\Base\ConfigBase
         // Issue #508 : dates de l'onglet Gestion posees a la signature et au scan (AssetDates).
         'fill_use_date'                       => 0,
         'fill_inventory_date'                 => 0,
+        // Issue #557 : licences et consommables sur les fiches (SheetSupply).
+        'enable_license_lines'                => 0,
+        'enable_consumable_lines'             => 0,
+        'departure_check_licenses'            => 0,
         'enable_residual_value'               => 1,
         'residual_value_duration_months'      => 60,
         'enable_decision_aid'                 => 1,
@@ -1099,6 +1103,9 @@ class Config extends Compat\Base\ConfigBase
            'reforme_states'       => json_encode(array_map('intval', $input['reforme_states'] ?? [])),
            'fill_use_date'        => (int) ($input['fill_use_date'] ?? 0),
            'fill_inventory_date'  => (int) ($input['fill_inventory_date'] ?? 0),
+           'enable_license_lines' => (int) ($input['enable_license_lines'] ?? 0),
+           'enable_consumable_lines' => (int) ($input['enable_consumable_lines'] ?? 0),
+           'departure_check_licenses' => (int) ($input['departure_check_licenses'] ?? 0),
            'enable_residual_value' => (int) ($input['enable_residual_value'] ?? 0),
            // "Duree personnalisable" (cf. ROADMAP.md, issue #77) : minimum 1 mois,
            // jamais 0 - PassportEvent::getResidualValue() s'en sert comme diviseur.
@@ -1588,6 +1595,9 @@ class Config extends Compat\Base\ConfigBase
                 `enable_team_space` tinyint NOT NULL DEFAULT 0,
                 `fill_use_date` tinyint NOT NULL DEFAULT 0,
                 `fill_inventory_date` tinyint NOT NULL DEFAULT 0,
+                `enable_license_lines` tinyint NOT NULL DEFAULT 0,
+                `enable_consumable_lines` tinyint NOT NULL DEFAULT 0,
+                `departure_check_licenses` tinyint NOT NULL DEFAULT 0,
                 `date_creation` timestamp NULL DEFAULT NULL,
                 `date_mod` timestamp NULL DEFAULT NULL,
                 PRIMARY KEY (`id`),
@@ -2046,6 +2056,13 @@ class Config extends Compat\Base\ConfigBase
          if (!$DB->fieldExists($table, 'fill_use_date')) {
              $migration->addField($table, 'fill_use_date', 'bool', ['value' => 0]);
              $migration->addField($table, 'fill_inventory_date', 'bool', ['value' => 0]);
+             $migration->migrationOneTable($table);
+         }
+         // Issue #557 : licences et consommables sur les fiches, desactives par defaut (rien ne change).
+         if (!$DB->fieldExists($table, 'enable_license_lines')) {
+             $migration->addField($table, 'enable_license_lines', 'bool', ['value' => 0]);
+             $migration->addField($table, 'enable_consumable_lines', 'bool', ['value' => 0]);
+             $migration->addField($table, 'departure_check_licenses', 'bool', ['value' => 0]);
              $migration->migrationOneTable($table);
          }
          // Issue #449 : types des colonnes ajoutees par les migrations alignes sur l'installation neuve.

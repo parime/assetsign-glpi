@@ -57,6 +57,15 @@
     </tr>
     {% endfor %}
 </table>
+{% if licenses|default([])|length %}
+<h2>{{ __('Licences logicielles', 'assetsign') }}</h2>
+<table class="info-table">
+    <tr><th>{{ __('Désignation', 'assetsign') }}</th><th>{{ __('Logiciel ou référence', 'assetsign') }}</th><th>{{ __('État au retour', 'assetsign') }}</th><th>{{ __('Fiche n°', 'assetsign') }}</th></tr>
+    {% for s in licenses %}
+    <tr><td>{{ s.name }}</td><td>{{ s.details|default('-') }}</td><td>{{ s.is_returned ? __('Rendue', 'assetsign') : __('Non rendue', 'assetsign') }}</td><td>{{ s.plugin_assetsign_assetsigns_id }}</td></tr>
+    {% endfor %}
+</table>
+{% endif %}
 <p style="font-size: 8px;">{{ __('Chaque matériel dispose de sa propre fiche de restitution signée (PDF joint à la fiche). Empreintes SHA-256 de ces PDF :', 'assetsign') }}
 {% for line in lines %}<br>{{ __('Fiche n°%1$d : %2$s', 'assetsign')|format(line.assetsign_id, hashes[line.assetsign_id]|default('-')) }}{% endfor %}</p>
 

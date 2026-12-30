@@ -353,6 +353,8 @@ class Departure extends Compat\Base\DepartureBase
          'user_name'       => trim(\formatUserName(0, $user->fields['name'] ?? '', $user->fields['realname'] ?? '', $user->fields['firstname'] ?? '')),
          'departure_date'  => Html::convDate($this->fields['date_departure'] ?? null),
          'lines'           => $this->getItemLines(),
+         // Issue #557 : licences des fiches du dossier.
+         'licenses'        => SheetSupply::getForDeparture($this)['lines'],
          'hashes'          => $hashes,
          'signature_image' => $signaturePng,
          'signed_at'       => Html::convDateTime($signedAt),

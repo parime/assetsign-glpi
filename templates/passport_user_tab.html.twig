@@ -70,6 +70,11 @@
                 </span>
               </div>
             {% endif %}
+            {% if event.supplies|default([])|length %}
+              <div class="mt-1 text-muted small" data-assetsign-badge="supplies">
+                {% for s in event.supplies %}{{ include('@assetsign/_supply_label.html.twig', {'s': s}) }}{{ loop.last ? '' : ', ' }}{% endfor %}
+              </div>
+            {% endif %}
             {% if event.kit_summary is defined %}
               <div class="mt-1">
                 <span data-assetsign-badge="kit" class="badge {{ badge_colors.classes(event.kit_summary.color) }}" title="{{ event.kit_summary.kit_name }}">

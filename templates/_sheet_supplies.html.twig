@@ -1,0 +1,129 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #557 : licences logicielles et consommables d'une fiche. Inclus dans la fiche et dans la fenêtre
+   d'attribution (reopen : la fenêtre se rouvre après l'action). #}
+{% if supplies.enabled|default(false) %}
+  {% set is_supply_return = item.fields.type == 1 %}
+  {% set action = config('root_doc') ~ '/plugins/assetsign/front/assetsign.form.php' %}
+  {% set prefix = reopen ? 'assetsign-modal-supply' : 'assetsign-supply' %}
+  {% set hidden_fields %}
+    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+    <input type="hidden" name="id" value="{{ item.fields.id }}">
+    {% if reopen %}<input type="hidden" name="reopen_confirmation" value="1">{% endif %}
+  {% endset %}
+  <h3 class="mt-4" id="{{ prefix }}"><i class="ti ti-key me-1"></i>{{ is_supply_return ? __('Licences logicielles rendues', 'assetsign') : __('Licences logicielles et consommables', 'assetsign') }}</h3>
+  <p class="text-muted small">
+    {% if is_supply_return %}
+      {{ __('Cochez les licences que la personne rend, puis enregistrez : elles sont libérées dans GLPI à la signature, pas avant. Les consommables remis ne se restituent pas.', 'assetsign') }}
+    {% else %}
+      {{ __('À l\'envoi de la fiche, GLPI affecte la licence à la personne et sort les consommables du stock. La clé de licence n\'apparaît jamais sur le document.', 'assetsign') }}
+    {% endif %}
+  </p>
+  {% if supplies.lines|length %}
+    <table class="table table-sm table-vcenter">
+      <thead>
+        <tr>
+          {% if is_supply_return %}<th>{{ __('Rendue', 'assetsign') }}</th>{% endif %}
+          <th>{{ __('Type', 'assetsign') }}</th>
+          <th>{{ __('Désignation', 'assetsign') }}</th>
+          <th>{{ __('Dans GLPI', 'assetsign') }}</th>
+          {% if can_edit %}<th></th>{% endif %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in supplies.lines %}
+          <tr>
+            {% if is_supply_return %}
+              <td><input type="checkbox" class="form-check-input" form="{{ prefix }}-return-form" name="returned_supplies[]" value="{{ s.id }}" id="{{ prefix }}-returned-{{ s.id }}" aria-label="{{ __('Rendue', 'assetsign') }} : {{ s.name }}" {{ s.is_returned ? 'checked' : '' }} {{ can_edit ? '' : 'disabled' }}></td>
+            {% endif %}
+            <td>{{ s.type_label }}</td>
+            <td>{{ include('@assetsign/_supply_label.html.twig') }}</td>
+            <td>
+              {% if is_supply_return %}
+                {{ include('@assetsign/_supply_return_badge.html.twig') }}
+              {% elseif s.assign_state == 1 %}
+                <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-circle-check me-1"></i>{{ s.itemtype == 'SoftwareLicense' ? __('Affectée à la personne', 'assetsign') : __('Sorti du stock', 'assetsign') }}</span>
+              {% elseif s.assign_state == 2 %}
+                <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-lock me-1"></i>{{ __('Non affecté : droit manquant', 'assetsign') }}</span>
+              {% elseif s.assign_state == 3 %}
+                <span class="badge bg-danger-subtle text-danger-emphasis"><i class="ti ti-alert-triangle me-1"></i>{{ __('Non affecté : stock insuffisant', 'assetsign') }}</span>
+              {% elseif item.fields.status == 0 %}
+                <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-clock me-1"></i>{{ __('À l\'envoi de la fiche', 'assetsign') }}</span>
+              {% else %}
+                <span class="badge bg-secondary-subtle text-secondary-emphasis">{{ __('Non affecté', 'assetsign') }}</span>
+              {% endif %}
+            </td>
+            {% if can_edit %}
+              <td>
+                <form method="post" action="{{ action }}" class="d-inline">
+                  {{ hidden_fields }}
+                  <input type="hidden" name="supply_id" value="{{ s.id }}">
+                  <button type="submit" name="remove_supply" value="1" class="btn btn-sm btn-outline-danger">{{ __('Retirer', 'assetsign') }}</button>
+                </form>
+              </td>
+            {% endif %}
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% if can_edit and is_supply_return %}
+      <form method="post" action="{{ action }}" id="{{ prefix }}-return-form" class="mb-3">
+        {{ hidden_fields }}
+        <button type="submit" name="save_supply_return" value="1" class="btn btn-primary btn-sm"><i class="ti ti-device-floppy me-1"></i>{{ __('Enregistrer les licences rendues', 'assetsign') }}</button>
+      </form>
+    {% elseif can_edit and supplies.can_assign %}
+      <form method="post" action="{{ action }}" class="mb-3">
+        {{ hidden_fields }}
+        <button type="submit" name="assign_supplies" value="1" class="btn btn-secondary btn-sm"><i class="ti ti-refresh me-1"></i>{{ __('Réessayer l\'affectation dans GLPI', 'assetsign') }}</button>
+      </form>
+    {% endif %}
+  {% else %}
+    <p class="text-muted">{{ is_supply_return ? __('Aucune licence sur cette restitution.', 'assetsign') : __('Aucune licence ni aucun consommable ajouté pour le moment.', 'assetsign') }}</p>
+  {% endif %}
+  {% if can_edit and supplies.can_add %}
+    {% if supplies.hidden_types|length %}
+      <div class="alert alert-info">{{ __('Votre profil n\'a pas le droit de voir ces éléments dans GLPI, vous ne pouvez pas les ajouter : %s.', 'assetsign')|format(supplies.hidden_types|join(', ')) }}</div>
+    {% endif %}
+    {% if supplies.candidates|length %}
+      <form method="post" action="{{ action }}" class="row g-2 align-items-end mb-3">
+        {{ hidden_fields }}
+        <div class="col-12 col-lg-auto">
+          <label class="form-label" for="{{ prefix }}-choice">{{ is_supply_return ? __('Ajouter une licence affectée à cette personne', 'assetsign') : __('Ajouter une licence ou un consommable', 'assetsign') }}</label>
+          <select name="supply" id="{{ prefix }}-choice" class="form-select" style="min-width: 320px;" required>
+            <option value="">-----</option>
+            {% for group, rows in supplies.candidates %}
+              <optgroup label="{{ group }}">
+                {% for c in rows %}
+                  <option value="{{ c.itemtype }}:{{ c.items_id }}">{{ c.name }}{% if c.details %} ({{ c.details }}){% endif %}{% if c.available is not null %} - {{ _n('%d disponible', '%d disponibles', c.available, 'assetsign')|format(c.available) }}{% endif %}</option>
+                {% endfor %}
+              </optgroup>
+            {% endfor %}
+          </select>
+        </div>
+        {% if supplies.has_quantity %}
+          <div class="col-auto">
+            <label class="form-label" for="{{ prefix }}-quantity">{{ __('Quantité (consommables)', 'assetsign') }}</label>
+            <input type="number" name="supply_quantity" id="{{ prefix }}-quantity" class="form-control" min="1" value="1" style="width: 120px;">
+          </div>
+        {% endif %}
+        <div class="col-auto">
+          <button type="submit" name="add_supply" value="1" class="btn btn-secondary">{{ __('Ajouter', 'assetsign') }}</button>
+        </div>
+      </form>
+    {% elseif supplies.hidden_types is empty %}
+      <p class="text-muted small">{{ is_supply_return ? __('Cette personne n\'a pas d\'autre licence dans GLPI.', 'assetsign') : __('Aucune licence ni aucun consommable disponible pour l\'entité de cette fiche.', 'assetsign') }}</p>
+    {% endif %}
+  {% endif %}
+{% endif %}
