@@ -167,9 +167,9 @@ final class BeneficiaryService
       if ($DB->fieldExists($table, 'service_source')) {
          return;
       }
-      $migration->addField($table, 'service_source', 'string', ['value' => '']);
-      $migration->addField($table, 'service_id', 'fkey');
-      $migration->addField($table, 'service_label', 'string', ['value' => '']);
+      $migration->addField($table, 'service_source', 'string', ['value' => '', 'after' => 'parties_recorded']);
+      $migration->addField($table, 'service_id', 'fkey', ['after' => 'service_source']);
+      $migration->addField($table, 'service_label', 'string', ['value' => '', 'after' => 'service_id']);
       $migration->migrationOneTable($table);
    }
 }
