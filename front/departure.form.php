@@ -164,6 +164,8 @@ TemplateRenderer::getInstance()->display('@assetsign/departure_form.html.twig', 
    // Issue #557 : licences rendues ; celles qui restent affectées, pour l'équipe seulement.
    'licenses'           => \GlpiPlugin\Assetsign\SheetSupply::getForDeparture($departure),
    'can_see_licenses'   => $canManage && SoftwareLicense::canView(),
+   // Issue #323 : retour à distance de tout le dossier.
+   'return_shipment'    => \GlpiPlugin\Assetsign\ReturnShipment::getDisplayData($departure),
    'signed_count'       => count(array_filter($lines, static fn (array $l): bool => in_array($l['status'], \GlpiPlugin\Assetsign\Assetsign::STATUSES_SIGNED, true))),
    'is_leaving_user'    => $isLeavingUser,
    'can_manage'         => $canManage,

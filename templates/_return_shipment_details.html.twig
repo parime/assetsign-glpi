@@ -1,0 +1,37 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #323 : consignes, adresse et suivi du colis, communs au technicien et à la personne.
+   Variable : shipment (ReturnShipment::toView()). Aucun transporteur n'est appelé : simple lien. #}
+{% if shipment.is_parcel and (shipment.address or shipment.instructions) %}
+  <div class="row g-3 mb-3">
+    {% if shipment.address %}
+      <div class="col-md-6"><div class="text-muted small">{{ __('Adresse de retour', 'assetsign') }}</div>{{ shipment.address|nl2br }}</div>
+    {% endif %}
+    {% if shipment.instructions %}
+      <div class="col-md-6"><div class="text-muted small">{{ __('Consignes d\'emballage', 'assetsign') }}</div>{{ shipment.instructions|nl2br }}</div>
+    {% endif %}
+  </div>
+{% endif %}
+{% if shipment.tracking_number %}
+  <p class="mb-3" data-return-tracking="{{ shipment.tracking_number }}">
+    <span class="text-muted">{{ __('Colis envoyé le', 'assetsign') }}</span> {{ shipment.date_shipped|formatted_date }}{% if shipment.carrier %}, {{ shipment.carrier }}{% endif %},
+    <span class="text-muted">{{ __('Numéro de suivi', 'assetsign') }}</span>
+    {% if shipment.tracking_url %}
+      <a class="text-decoration-underline" href="{{ shipment.tracking_url }}" target="_blank" rel="noopener noreferrer">{{ shipment.tracking_number }}<i class="ti ti-external-link ms-1" aria-hidden="true"></i></a>
+    {% else %}
+      {{ shipment.tracking_number }}
+    {% endif %}
+  </p>
+{% endif %}

@@ -24,9 +24,9 @@ use Session;
  * Issue #330 : organisation des sous-pages de l'unique entrée Parc > AssetSign (Menu).
  *
  * Quatre rubriques, chacune avec ses pages : Attributions (attributions, mouvements, départs,
- * campagnes d'attestation, chartes), Attestations d'effacement, Fiches de maintenance (droit propre,
+ * retours en attente, campagnes d'attestation, chartes), Attestations d'effacement, Fiches de maintenance (droit propre,
  * Profile::RIGHT_MAINTENANCE) et Pilotage du parc (tableau de bord RSE, quantités, renouvellement, contrôle
- * d'intégrité, inventaire physique, échéances). Chaque
+ * d'intégrité, export des documents signés, inventaire physique, échéances). Chaque
  * page déclare elle-même son entrée et son droit (getMenuContent()) : une page, et une rubrique
  * sans page visible, n'apparaissent pas pour qui n'a pas le droit.
  */
@@ -41,7 +41,10 @@ final class MenuSection
                'label' => Assetsign::shortTypeName(2),
                'icon'  => Assetsign::getIcon(),
                // Issue #507 : matériel à récupérer, à côté des départs.
-               'pages' => [Assetsign::class, Movement::class, Departure::class, Recovery::class, Campaign::class, Charter::class, ProofExport::class],
+               // Issue #323 : retours en attente, avant le matériel à récupérer (page masquée tant que
+               // le suivi des retours n'est pas activé). 7 pages au plus : l'export des documents signés
+               // est à côté du contrôle d'intégrité.
+               'pages' => [Assetsign::class, Movement::class, Departure::class, ReturnShipment::class, Recovery::class, Campaign::class, Charter::class],
            ],
            // Issue #326 : sortie du parc (effacement) et saisie d'un materiel (chaine de possession).
            'wipe' => [
@@ -59,7 +62,7 @@ final class MenuSection
                'icon'  => 'ti ti-chart-pie',
                // Issue #374 : calendrier des échéances, lu avec le pilotage du parc.
                // Issue #554 : quantités et stock.
-               'pages' => [CsrDashboard::class, StockOverview::class, Renewal::class, IntegrityCheck::class, PhysicalInventory::class, Deadline::class],
+               'pages' => [CsrDashboard::class, StockOverview::class, Renewal::class, IntegrityCheck::class, ProofExport::class, PhysicalInventory::class, Deadline::class],
            ],
        ];
    }
@@ -87,6 +90,11 @@ final class MenuSection
                'page'     => 'departures',
                'purpose'  => __('Les dossiers de départ des salariés : tout le matériel à restituer par une même personne, signé en une seule fois.', 'assetsign'),
                'expected' => __('Suivez l\'avancement des signatures et relancez si besoin. Un départ se prépare depuis l\'onglet AssetSign du compte de la personne.', 'assetsign'),
+           ],
+           ReturnShipment::class => [
+               'page'     => 'returnshipments',
+               'purpose'  => __('Le matériel dont le retour est demandé et pas encore contrôlé, du plus ancien au plus récent : en main propre, par colis ou déposé sur site.', 'assetsign'),
+               'expected' => __('Ouvrez un retour pour enregistrer sa réception, contrôler chaque élément et terminer le contrôle. Un retour se demande depuis une fiche de restitution ou un dossier de départ.', 'assetsign'),
            ],
            Recovery::class => [
                'page'     => 'recovery',

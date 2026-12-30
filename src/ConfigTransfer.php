@@ -83,6 +83,8 @@ final class ConfigTransfer
       'report_form_breakdown', 'report_form_damage', 'report_form_loss', 'report_form_theft',
       // Issue #554 : utilisateurs et groupes prévenus d'un stock bas, propres à cette instance.
       'stock_alert_users', 'stock_alert_groups',
+      // Issue #323 : personne prévenue des colis jamais reçus.
+      'return_manager_id',
    ];
 
    /** Secrets : jamais exportés, ignorés (et signalés) s'ils figurent dans un fichier importé. */
@@ -182,6 +184,14 @@ final class ConfigTransfer
       'enable_license_lines'                 => ['bool'],
       'enable_consumable_lines'              => ['bool'],
       'departure_check_licenses'             => ['bool'],
+      // Issue #323 : retour à distance.
+      'enable_return_tracking'               => ['bool'],
+      'return_instructions'                  => ['string', 5000],
+      'return_address'                       => ['string', 1000],
+      'return_tracking_url'                  => ['tracking_url'],
+      'return_shipping_days'                 => ['int', 0, 90],
+      'return_reminder_delays'               => ['string', 255, '/^\d{1,3}(,\d{1,3}){0,9}$/'],
+      'return_escalation_days'               => ['int', 0, 365],
       'retired_states'                       => ['states'],
       'enable_residual_value'                => ['bool'],
       'residual_value_duration_months'       => ['int', 1, 600],
@@ -507,6 +517,11 @@ final class ConfigTransfer
             break;
          case 'url':
             if (is_string($value) && strlen($value) <= 255 && Config::sanitizeCharterUrl($value) === trim($value)) {
+               return trim($value);
+            }
+            break;
+         case 'tracking_url':
+            if (is_string($value) && ReturnShipmentLogic::sanitizeUrlTemplate($value) === trim($value)) {
                return trim($value);
             }
             break;

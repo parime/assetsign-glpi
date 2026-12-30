@@ -1,0 +1,19 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #323 : état d'un retour. Variable : shipment. États : 0 demandé, 1 expédié, 2 reçu, 3 contrôlé. #}
+{% set classes = ['bg-warning-subtle text-warning-emphasis', 'bg-info-subtle text-info-emphasis', 'bg-primary-subtle text-primary-emphasis', 'bg-success-subtle text-success-emphasis'] %}
+{% set icons = ['ti-clock', 'ti-truck-delivery', 'ti-package', 'ti-circle-check'] %}
+<span class="badge {{ classes[shipment.status] }}" data-return-status="{{ shipment.status }}"><i class="ti {{ icons[shipment.status] }} me-1"></i>{{ shipment.status_label }}</span>
+{% if shipment.is_late %}<span class="badge bg-danger-subtle text-danger-emphasis"><i class="ti ti-alert-triangle me-1"></i>{{ __('En retard', 'assetsign') }}</span>{% endif %}

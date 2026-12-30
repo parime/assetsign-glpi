@@ -143,6 +143,16 @@ class Config extends Compat\Base\ConfigBase
         'enable_license_lines'                => 0,
         'enable_consumable_lines'             => 0,
         'departure_check_licenses'            => 0,
+        // Issue #323 : retour a distance (ReturnShipment) : desactive par defaut, aucun transporteur
+        // n'est appele. Delais en jours apres la date d'envoi attendue ; 0 ou vide = aucun message.
+        'enable_return_tracking'              => 0,
+        'return_instructions'                 => '',
+        'return_address'                      => '',
+        'return_tracking_url'                 => '',
+        'return_shipping_days'                => 7,
+        'return_reminder_delays'              => '2,7',
+        'return_escalation_days'              => 14,
+        'return_manager_id'                   => 0,
         'enable_residual_value'               => 1,
         'residual_value_duration_months'      => 60,
         'enable_decision_aid'                 => 1,
@@ -876,6 +886,8 @@ class Config extends Compat\Base\ConfigBase
        $data = self::checkReportTicketEntity($entities_id, self::buildRow($input));
        $data = self::checkRetentionPdfDeletion($entities_id, $data, $input);
        $data = StockThreshold::checkRecipients($entities_id, $data);
+       // Issue #323 : responsable du parc et modele d'adresse de suivi refuses avec un message.
+       $data = self::checkReturnSettings($entities_id, $data, $input);
 
        // Issue #231 : adresse du webhook chiffree ; un champ vide conserve l'adresse enregistree.
        $chatUrl = trim((string) ($input['chat_webhook_url'] ?? ''));
@@ -984,6 +996,36 @@ class Config extends Compat\Base\ConfigBase
            false,
            ERROR
        );
+       return $data;
+   }
+
+   /**
+    * Issue #323 : un modele d'adresse de suivi refuse, ou un responsable du parc sans acces a l'entite,
+    * ne remplace pas le reglage precedent.
+    *
+    * @param array<string, mixed> $data ligne produite par buildRow()
+    * @param array<string, mixed> $input
+    * @return array<string, mixed>
+    */
+   private static function checkReturnSettings(int $entities_id, array $data, array $input): array {
+       $current = self::getForEntity($entities_id)->fields;
+      if ($data['return_tracking_url'] === '' && trim((string) ($input['return_tracking_url'] ?? '')) !== '') {
+          $data['return_tracking_url'] = (string) ($current['return_tracking_url'] ?? '');
+          \Session::addMessageAfterRedirect(
+              htmlescape(__('Modèle d\'adresse de suivi refusé : il doit commencer par https:// et contenir {tracking} après le nom du site. Le réglage précédent est conservé.', 'assetsign')),
+              false,
+              ERROR
+          );
+      }
+       $manager = (int) $data['return_manager_id'];
+      if ($manager > 0 && $manager !== (int) ($current['return_manager_id'] ?? 0) && !\User::isValidUserForEntity($manager, $entities_id)) {
+          $data['return_manager_id'] = (int) ($current['return_manager_id'] ?? 0);
+          \Session::addMessageAfterRedirect(
+              htmlescape(__('Responsable du parc refusé : choisissez une personne active qui a accès à cette entité. Le réglage précédent est conservé.', 'assetsign')),
+              false,
+              ERROR
+          );
+      }
        return $data;
    }
 
@@ -1106,6 +1148,15 @@ class Config extends Compat\Base\ConfigBase
            'enable_license_lines' => (int) ($input['enable_license_lines'] ?? 0),
            'enable_consumable_lines' => (int) ($input['enable_consumable_lines'] ?? 0),
            'departure_check_licenses' => (int) ($input['departure_check_licenses'] ?? 0),
+           // Issue #323 : retour a distance.
+           'enable_return_tracking' => (int) !empty($input['enable_return_tracking']),
+           'return_instructions'    => mb_substr(trim((string) ($input['return_instructions'] ?? '')), 0, 5000),
+           'return_address'         => mb_substr(trim((string) ($input['return_address'] ?? '')), 0, 1000),
+           'return_tracking_url'    => ReturnShipmentLogic::sanitizeUrlTemplate((string) ($input['return_tracking_url'] ?? '')),
+           'return_shipping_days'   => max(0, min(90, (int) ($input['return_shipping_days'] ?? 7))),
+           'return_reminder_delays' => implode(',', ReturnShipmentLogic::delays((string) ($input['return_reminder_delays'] ?? '2,7'))),
+           'return_escalation_days' => max(0, min(365, (int) ($input['return_escalation_days'] ?? 14))),
+           'return_manager_id'      => max(0, (int) ($input['return_manager_id'] ?? 0)),
            'enable_residual_value' => (int) ($input['enable_residual_value'] ?? 0),
            // "Duree personnalisable" (cf. ROADMAP.md, issue #77) : minimum 1 mois,
            // jamais 0 - PassportEvent::getResidualValue() s'en sert comme diviseur.
@@ -1598,6 +1649,14 @@ class Config extends Compat\Base\ConfigBase
                 `enable_license_lines` tinyint NOT NULL DEFAULT 0,
                 `enable_consumable_lines` tinyint NOT NULL DEFAULT 0,
                 `departure_check_licenses` tinyint NOT NULL DEFAULT 0,
+                `enable_return_tracking` tinyint NOT NULL DEFAULT 0,
+                `return_instructions` text,
+                `return_address` text,
+                `return_tracking_url` varchar(255) NOT NULL DEFAULT '',
+                `return_shipping_days` int unsigned NOT NULL DEFAULT 7,
+                `return_reminder_delays` varchar(255) NOT NULL DEFAULT '2,7',
+                `return_escalation_days` int unsigned NOT NULL DEFAULT 14,
+                `return_manager_id` int unsigned NOT NULL DEFAULT 0,
                 `date_creation` timestamp NULL DEFAULT NULL,
                 `date_mod` timestamp NULL DEFAULT NULL,
                 PRIMARY KEY (`id`),
@@ -2063,6 +2122,18 @@ class Config extends Compat\Base\ConfigBase
              $migration->addField($table, 'enable_license_lines', 'bool', ['value' => 0]);
              $migration->addField($table, 'enable_consumable_lines', 'bool', ['value' => 0]);
              $migration->addField($table, 'departure_check_licenses', 'bool', ['value' => 0]);
+             $migration->migrationOneTable($table);
+         }
+         // Issue #323 : retour a distance, desactive par defaut (types de l'installation neuve).
+         if (!$DB->fieldExists($table, 'enable_return_tracking')) {
+             $migration->addField($table, 'enable_return_tracking', 'bool', ['value' => 0]);
+             $migration->addField($table, 'return_instructions', 'text', []);
+             $migration->addField($table, 'return_address', 'text', []);
+             $migration->addField($table, 'return_tracking_url', "varchar(255) NOT NULL DEFAULT ''");
+             $migration->addField($table, 'return_shipping_days', 'int unsigned NOT NULL DEFAULT 7');
+             $migration->addField($table, 'return_reminder_delays', "varchar(255) NOT NULL DEFAULT '2,7'");
+             $migration->addField($table, 'return_escalation_days', 'int unsigned NOT NULL DEFAULT 14');
+             $migration->addField($table, 'return_manager_id', 'int unsigned NOT NULL DEFAULT 0');
              $migration->migrationOneTable($table);
          }
          // Issue #449 : types des colonnes ajoutees par les migrations alignes sur l'installation neuve.

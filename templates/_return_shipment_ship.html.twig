@@ -1,0 +1,34 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #323 : envoi du colis, saisi par la personne ou par un technicien. Variables : shipment, action. #}
+<form method="post" action="{{ action }}" class="row g-2 align-items-end mb-3">
+  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="id" value="{{ shipment.id }}">
+  <div class="col-md-3">
+    <label class="form-label" for="return-carrier-{{ shipment.id }}">{{ __('Transporteur', 'assetsign') }}</label>
+    <input type="text" class="form-control" id="return-carrier-{{ shipment.id }}" name="carrier" maxlength="100" value="{{ shipment.carrier }}">
+  </div>
+  <div class="col-md-4">
+    <label class="form-label" for="return-number-{{ shipment.id }}">{{ __('Numéro de suivi', 'assetsign') }}</label>
+    <input type="text" class="form-control" id="return-number-{{ shipment.id }}" name="tracking_number" maxlength="100" required value="{{ shipment.tracking_number }}">
+  </div>
+  <div class="col-md-2">
+    <label class="form-label" for="return-date-{{ shipment.id }}">{{ __('Date d\'envoi', 'assetsign') }}</label>
+    <input type="date" class="form-control" id="return-date-{{ shipment.id }}" name="date_shipped" max="{{ 'now'|date('Y-m-d') }}" value="{{ shipment.date_shipped ?: 'now'|date('Y-m-d') }}">
+  </div>
+  <div class="col-md-3">
+    <button type="submit" name="ship" value="1" class="btn btn-primary"><i class="ti ti-truck-delivery me-1"></i>{{ shipment.status == 0 ? __('Le colis est parti', 'assetsign') : __('Corriger l\'envoi', 'assetsign') }}</button>
+  </div>
+</form>

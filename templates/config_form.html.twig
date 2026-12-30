@@ -679,6 +679,9 @@
             <label class="form-check-label" for="departure_check_licenses"><i class="ti ti-key me-1"></i>{{ __('Signaler un départ incomplet tant qu\'une licence reste affectée à la personne', 'assetsign') }}</label>
             <div class="form-text">{{ __('Le dossier de départ et la liste des départs indiquent « Incomplet » tant que la personne a une licence logicielle dans GLPI. La signature du matériel n\'est pas bloquée.', 'assetsign') }}</div>
           </div>
+
+          {# Issue #323 : retour à distance #}
+          {{ include('@assetsign/_return_tracking_settings.html.twig', {config: config, entity_id: entity_id}, with_context = false) }}
         </div>
 
         {# ---------------------------------------------------------------- Don #}

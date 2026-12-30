@@ -1,0 +1,60 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #323 : retour à distance, onglet Restitution de la configuration. Variables : config, entity_id. #}
+<h4 class="mt-4"><i class="ti ti-truck-return me-1"></i>{{ __('Retour à distance', 'assetsign') }}</h4>
+<p class="text-muted">{{ __('Suivi du matériel depuis la demande de retour jusqu\'à son contrôle : en main propre, par colis ou déposé sur site. Le plugin n\'appelle aucun transporteur : il affiche seulement un lien vers sa page de suivi.', 'assetsign') }}</p>
+<div class="mb-3 form-check">
+  <input type="hidden" name="enable_return_tracking" value="0">
+  <input type="checkbox" name="enable_return_tracking" value="1" class="form-check-input" id="enable_return_tracking" {{ config.enable_return_tracking|default(0) ? 'checked' : '' }}>
+  <label class="form-check-label" for="enable_return_tracking">{{ __('Suivre le retour du matériel', 'assetsign') }}</label>
+  <div class="form-text">{{ __('Ajoute le bloc « Retour du matériel » sur les fiches de restitution et les dossiers de départ, et la page « Retours en attente ».', 'assetsign') }}</div>
+</div>
+<div class="row g-3 mb-3">
+  <div class="col-md-6">
+    <label class="form-label" for="return_address">{{ __('Adresse de retour', 'assetsign') }}</label>
+    <textarea name="return_address" id="return_address" class="form-control" rows="4" maxlength="1000">{{ config.return_address|default('') }}</textarea>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label" for="return_instructions">{{ __('Consignes d\'emballage', 'assetsign') }}</label>
+    <textarea name="return_instructions" id="return_instructions" class="form-control" rows="4" maxlength="5000">{{ config.return_instructions|default('') }}</textarea>
+  </div>
+</div>
+<div class="mb-3">
+  <label class="form-label" for="return_tracking_url">{{ __('Modèle d\'adresse de suivi', 'assetsign') }}</label>
+  <input type="text" name="return_tracking_url" id="return_tracking_url" class="form-control" maxlength="255" value="{{ config.return_tracking_url|default('') }}" placeholder="https://transporteur.example/suivi?numero={tracking}">
+  <div class="form-text">{{ __('Adresse https:// de la page de suivi de votre transporteur ; le numéro du colis remplace {tracking}. Vide : le numéro est affiché sans lien.', 'assetsign') }}</div>
+</div>
+<div class="row g-3 mb-3">
+  <div class="col-md-4">
+    <label class="form-label" for="return_shipping_days">{{ __('Délai pour renvoyer le matériel (jours)', 'assetsign') }}</label>
+    <input type="number" min="0" max="90" name="return_shipping_days" id="return_shipping_days" class="form-control" value="{{ config.return_shipping_days|default(7) }}">
+    <div class="form-text">{{ __('Date attendue proposée à la demande, modifiable sur chaque retour.', 'assetsign') }}</div>
+  </div>
+  <div class="col-md-4">
+    <label class="form-label" for="return_reminder_delays">{{ __('Relances (jours après la date attendue)', 'assetsign') }}</label>
+    <input type="text" name="return_reminder_delays" id="return_reminder_delays" class="form-control" maxlength="255" value="{{ config.return_reminder_delays|default('2,7') }}">
+    <div class="form-text">{{ __('Nombres séparés par des virgules, par exemple 2,7. Colis seulement, tant qu\'aucun numéro de suivi n\'est indiqué. Vide : aucune relance.', 'assetsign') }}</div>
+  </div>
+  <div class="col-md-4">
+    <label class="form-label" for="return_escalation_days">{{ __('Alerte au responsable du parc (jours)', 'assetsign') }}</label>
+    <input type="number" min="0" max="365" name="return_escalation_days" id="return_escalation_days" class="form-control" value="{{ config.return_escalation_days|default(14) }}">
+    <div class="form-text">{{ __('Colis pas encore reçu : jours après la date attendue, ou après l\'envoi s\'il est parti. 0 : aucune alerte.', 'assetsign') }}</div>
+  </div>
+</div>
+<div class="mb-3" style="max-width: 420px;">
+  <label class="form-label">{{ __('Responsable du parc', 'assetsign') }}</label>
+  <div>{% do call('User::dropdown', [{'name': 'return_manager_id', 'value': config.return_manager_id|default(0), 'right': 'all', 'entity': entity_id, 'width': '100%'}]) %}</div>
+  <div class="form-text">{{ __('Prévenu, avec le technicien de la fiche, quand un colis n\'arrive pas. Les messages se modifient dans Configuration > Notifications ; ils partent avec l\'action automatique « assetsignReminders ».', 'assetsign') }}</div>
+</div>

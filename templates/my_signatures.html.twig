@@ -95,6 +95,10 @@
       </div>
     {% endif %}
   </div>
+  {# Issue #323 #}
+  {% if returns|default([]) is not empty %}
+    {{ include('@assetsign/_my_returns.html.twig', {returns: returns, action: returns_action}, with_context = false) }}
+  {% endif %}
   {# Issue #569 : espace du responsable, seulement s'il a une équipe et si l'entité l'a activé. #}
   {% if team_count|default(0) > 0 %}
     <div class="card mt-3 assetsign-my-team-link">

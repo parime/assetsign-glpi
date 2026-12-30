@@ -511,6 +511,8 @@ function plugin_assetsign_install(): bool {
     AssetsignItem::install($migration);
     // Issue #557 : licences logicielles et consommables des fiches.
     \GlpiPlugin\Assetsign\SheetSupply::install($migration);
+    // Issue #323 : retours a distance (fiches de restitution et dossiers de depart).
+    \GlpiPlugin\Assetsign\ReturnShipment::install($migration);
     VenteDetails::install($migration);
     // Meme motif 1-vers-1 que VenteDetails ci-dessus (issue #78, "fin de vie
     // structuree") : Don et Destruction ont chacun leur propre table dediee.
@@ -573,6 +575,7 @@ function plugin_assetsign_install(): bool {
     NotificationTargetAttestation::install();
     NotificationTargetStockThreshold::install();
     NotificationTargetCharter::install();
+    \GlpiPlugin\Assetsign\NotificationTargetReturnShipment::install();
 
     plugin_assetsign_register_crontasks();
 
@@ -831,6 +834,7 @@ function plugin_assetsign_uninstall(): bool {
     NotificationTargetAttestation::uninstall();
     NotificationTargetStockThreshold::uninstall();
     NotificationTargetCharter::uninstall();
+    \GlpiPlugin\Assetsign\NotificationTargetReturnShipment::uninstall();
 
     // Retire toutes les taches planifiees enregistrees par ce plugin
     CronTask::Unregister('assetsign');

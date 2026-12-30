@@ -167,6 +167,8 @@ function plugin_init_assetsign(): void {
     // Issue #157 : dossiers de depart, porteurs de leurs propres notifications.
     Plugin::registerClass(\GlpiPlugin\Assetsign\Departure::class);
     Plugin::registerClass(\GlpiPlugin\Assetsign\Arrival::class);
+    // Issue #323 : retours a distance, porteurs de leurs propres notifications.
+    Plugin::registerClass(\GlpiPlugin\Assetsign\ReturnShipment::class);
     // Issue #158 : campagnes d'attestation et attestations (porteuses de leurs notifications).
     Plugin::registerClass(\GlpiPlugin\Assetsign\Campaign::class);
     // Issue #374 : échéances publiées dans le planning de GLPI (filtre « Échéances »).
@@ -241,6 +243,7 @@ function plugin_init_assetsign(): void {
        \GlpiPlugin\Assetsign\Attestation::class,
        \GlpiPlugin\Assetsign\Charter::class,
        \GlpiPlugin\Assetsign\Departure::class,
+       \GlpiPlugin\Assetsign\ReturnShipment::class,
        \GlpiPlugin\Assetsign\StockThreshold::class,
    ] as $notifiedItemtype) {
        Plugin::registerClass($notifiedItemtype, ['notificationtemplates_types' => true]);

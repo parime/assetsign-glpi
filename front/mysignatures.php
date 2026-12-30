@@ -303,6 +303,9 @@ TemplateRenderer::getInstance()->display('@assetsign/my_signatures.html.twig', [
     // Issue #336 : encadré « À quoi sert cette page ? ».
     'help'       => MenuSection::myEquipmentHelp(),
     'rows'       => $rows,
+    // Issue #323 : matériel à renvoyer (colis, dépôt, main propre).
+    'returns'        => \GlpiPlugin\Assetsign\ReturnShipment::forBeneficiary($usersId),
+    'returns_action' => \GlpiPlugin\Assetsign\ReturnShipment::actionUrl(),
     // Issue #569 : « Mon équipe », si le compte connecté est le responsable de quelqu'un.
     'team_count' => count(TeamSpace::members($usersId)),
     'team_url'   => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/myteam.php',

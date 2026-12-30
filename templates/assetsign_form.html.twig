@@ -136,6 +136,11 @@
       {% include '@assetsign/_handover_parties.html.twig' %}
     {% endif %}
 
+    {# Issue #323 : retour à distance #}
+    {% if return_shipment|default(null) %}
+      {{ include('@assetsign/_return_shipment.html.twig', return_shipment, with_context = false) }}
+    {% endif %}
+
     {# Issue #193 : pret temporaire - une date de retour prevue fait de l'attribution un pret #}
     {% set loan_until = item.fields.loan_until|default(null) %}
     {% if loan_until or can_edit_loan|default(false) %}
@@ -768,6 +773,8 @@
     {% endif %}
 
     {# Issue #431 : sur une restitution, accessoires repris de l'attribution, rendus ou non #}
+    {# Issue #323 : contrôle encore possible à la réception d'un colis, même après la signature. #}
+    {% set can_check = can_check_return|default(can_edit_accessories) %}
     {% set accessory_return = is_return|default(false) %}
     <h3 class="mt-4"><i class="ti ti-{{ accessory_return ? 'arrow-back-up' : 'paperclip' }} me-1"></i>{{ accessory_return ? __('Accessoires rendus', 'assetsign') : __('Accessoires remis', 'assetsign') }}</h3>
     {% if accessory_return and accessories|length %}
@@ -795,7 +802,7 @@
             <tr>
               {% if accessory_return %}
                 <td>
-                  {% if can_edit_accessories %}
+                  {% if can_check %}
                     <input type="checkbox" class="form-check-input" form="assetsign-accessory-return-form"
                            name="returned_accessories[]" value="{{ a.line_id }}" id="assetsign-accessory-returned-{{ a.line_id }}"
                            aria-label="{{ __('Rendu', 'assetsign') }} : {{ a.name }}" {{ a.is_returned|default(1) ? 'checked' : '' }}>
@@ -807,7 +814,7 @@
                 </td>
               {% endif %}
               <td>
-                {% if accessory_return and can_edit_accessories %}
+                {% if accessory_return and can_check %}
                   <label for="assetsign-accessory-returned-{{ a.line_id }}" class="mb-0">{{ a.name }}</label>
                   {% if not a.is_returned|default(1) %}
                     <span class="badge bg-danger-subtle text-danger-emphasis ms-1"><i class="ti ti-x me-1"></i>{{ __('Non rendu', 'assetsign') }}</span>
@@ -835,7 +842,7 @@
           {% endfor %}
         </tbody>
       </table>
-      {% if accessory_return and can_edit_accessories %}
+      {% if accessory_return and can_check %}
         <button type="submit" form="assetsign-accessory-return-form" name="save_accessory_return" class="btn btn-primary btn-sm mb-3"><i class="ti ti-device-floppy me-1"></i>{{ __('Enregistrer les accessoires rendus', 'assetsign') }}</button>
       {% endif %}
     {% else %}
@@ -936,7 +943,7 @@
                   <tr>
                     <td>{{ i.type_label }} - {{ i.name|default('#' ~ i.items_id) }}{% if i.serial %} <span class="text-muted small">({{ i.serial }})</span>{% endif %}</td>
                     <td>
-                      {% if can_edit_accessories %}
+                      {% if can_check %}
                         <select name="return_state[{{ i.id }}]" class="form-select form-select-sm">
                           {% for value, label in return_states|default({}) %}
                             <option value="{{ value }}" {{ i.return_state|default(0) == value ? 'selected' : '' }}>{{ label }}</option>
@@ -947,7 +954,7 @@
                       {% endif %}
                     </td>
                     <td>
-                      {% if can_edit_accessories %}
+                      {% if can_check %}
                         <input type="text" name="return_comment[{{ i.id }}]" class="form-control form-control-sm" value="{{ i.return_comment|default('') }}" maxlength="255">
                       {% else %}
                         {{ i.return_comment|default('') }}
@@ -957,7 +964,7 @@
                 {% endfor %}
               </tbody>
             </table>
-            {% if can_edit_accessories %}
+            {% if can_check %}
               <button type="submit" name="save_return_check" class="btn btn-primary btn-sm"><i class="ti ti-device-floppy me-1"></i>{{ __('Enregistrer le contrôle du retour', 'assetsign') }}</button>
             {% endif %}
           </form>

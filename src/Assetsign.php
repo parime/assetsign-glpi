@@ -661,6 +661,10 @@ class Assetsign extends Compat\Base\AssetsignBase
            // Issue #178 : controle du retour (feuilles de restitution).
            'is_return'            => (int) ($this->fields['type'] ?? -1) === self::TYPE_RETURN,
            'return_states'        => AssetsignItem::getReturnStates(),
+           // Issue #323 : retour a distance ; controle encore possible a la reception d'un colis.
+           'return_shipment'      => $this->isNewID($ID) || (int) $this->fields['type'] !== self::TYPE_RETURN ? null : ReturnShipment::getDisplayData($this),
+           'can_check_return'     => !$this->isNewID($ID) && $this->can($ID, UPDATE)
+               && ($this->isStillEditable() || ReturnShipment::allowsLateCheck($this)),
            // Issue #180 : materiel disponible propose en premier.
            'available_items'      => $this->isNewID($ID) || !$this->isStillEditable() ? [] : AssetsignItem::getAvailableItems($this),
            // Issue #163 : brouillon modifiable avant l'envoi (beneficiaire, modele, apercu).
@@ -3675,7 +3679,9 @@ class Assetsign extends Compat\Base\AssetsignBase
    public function saveReturnCheck(array $states, array $comments = []): array {
        global $DB;
 
-      if ((int) $this->fields['type'] !== self::TYPE_RETURN || !$this->isStillEditable()) {
+      // Issue #323 : colis reçu après la signature du bénéficiaire : le contrôle reste possible, le PDF
+      // déjà signé ne change pas.
+      if ((int) $this->fields['type'] !== self::TYPE_RETURN || (!$this->isStillEditable() && !ReturnShipment::allowsLateCheck($this))) {
           throw new \RuntimeException(__('Le contrôle du retour n\'est plus modifiable sur cette feuille.', 'assetsign'));
       }
        $config = Config::getForEntity((int) $this->fields['entities_id']);
@@ -3704,7 +3710,9 @@ class Assetsign extends Compat\Base\AssetsignBase
              $summary['tickets'] += (int) ($this->openMissingItemTicket($row, $comment) > 0);
          }
       }
-       $this->regenerateUnsignedPdf();
+      if ($this->isStillEditable()) {
+          $this->regenerateUnsignedPdf();
+      }
        return $summary;
    }
 
@@ -3716,6 +3724,13 @@ class Assetsign extends Compat\Base\AssetsignBase
       }
        $item = new $itemtype();
       if (!$item->getFromDB((int) $row['items_id'])) {
+          return false;
+      }
+      // Issue #323 : controle fait apres la signature : un element attribue depuis a une autre personne
+      // n'est pas touche.
+      if (!$this->isStillEditable() && $item->isField('users_id')
+         && !in_array((int) $item->fields['users_id'], [0, (int) $this->fields['users_id']], true)
+      ) {
           return false;
       }
        $input = [];
@@ -4090,11 +4105,15 @@ class Assetsign extends Compat\Base\AssetsignBase
      * @return int nombre d'accessoires non rendus
      */
    public function saveAccessoryReturn(array $returnedLineIds): int {
-      if ((int) $this->fields['type'] !== self::TYPE_RETURN || !$this->isStillEditable()) {
+      // Issue #323 : colis reçu après la signature du bénéficiaire : le contrôle reste possible, le PDF
+      // déjà signé ne change pas.
+      if ((int) $this->fields['type'] !== self::TYPE_RETURN || (!$this->isStillEditable() && !ReturnShipment::allowsLateCheck($this))) {
           throw new \RuntimeException(__('Le contrôle du retour n\'est plus modifiable sur cette feuille.', 'assetsign'));
       }
        $notReturned = AssetsignAccessory::setReturned($this->getID(), array_values(array_map('intval', $returnedLineIds)));
-       $this->regenerateUnsignedPdf();
+      if ($this->isStillEditable()) {
+          $this->regenerateUnsignedPdf();
+      }
        return $notReturned;
    }
 
@@ -4981,7 +5000,8 @@ class Assetsign extends Compat\Base\AssetsignBase
    }
 
    public static function cronAssetsignReminders(CronTask $task): int {
-       $count = self::runReminders();
+       // Issue #323 : et les colis de retour pas encore envoyes ou recus.
+       $count = self::runReminders() + ReturnShipment::runReminders();
        $task->addVolume($count);
        return $count > 0 ? 1 : 0;
    }
