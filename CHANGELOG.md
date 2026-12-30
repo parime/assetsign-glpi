@@ -58,7 +58,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   par la mise à jour) et la page de la campagne montre l'avancement. Après une coupure, l'envoi reprend sans
   doublon. Destinataires et contenu des messages inchangés.
 - L'onglet « Fiches de maintenance » de Parc > AssetSign s'appelle « Maintenance », pour que toutes les
-  rubriques tiennent sur une ligne (#611).
+  rubriques tiennent sur une ligne (#611). Les liens « Mon équipe » et « Configuration » sont juste dessous.
 
 ### Fixed
 
