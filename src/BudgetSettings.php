@@ -119,7 +119,7 @@ final class BudgetSettings
       $itemtype = BeneficiaryService::getItemtype($source);
       $code = $itemtype === null ? mb_substr(trim((string) ($input['code'] ?? '')), 0, 255) : '';
       $serviceId = $itemtype === null ? 0 : (int) ($input['service_id'] ?? 0);
-      if ($itemtype === null ? $code === '' : !self::canRead($itemtype, $serviceId)) {
+      if ($itemtype === null ? $code === '' : !self::canPickService($itemtype, $serviceId)) {
          return __('Choisissez un service.', 'assetsign');
       }
       $budgetsId = (int) ($input['budgets_id'] ?? 0);
@@ -222,6 +222,17 @@ final class BudgetSettings
       return __('Choisissez un budget de cette entité que vous avez le droit de lire.', 'assetsign');
    }
 
+   /**
+    * Droit et entité de lecture d'un groupe, d'une catégorie ou d'un titre. Pas can() : depuis GLPI 12,
+    * il répond non sur un groupe tant que la personne n'a pas ressaisi son mot de passe, demandé pour
+    * gérer les groupes. Ici, seul le nom est lu, comme dans la liste déroulante de GLPI.
+    */
+   private static function canPickService(string $itemtype, int $id): bool {
+      $item = getItemForItemtype($itemtype);
+
+      return $item instanceof CommonDBTM && $id > 0 && $item::canView() && $item->getFromDB($id) && $item->canViewItem();
+   }
+
    private static function canRead(string $itemtype, int $id): bool {
       $item = getItemForItemtype($itemtype);
 
@@ -304,7 +315,7 @@ final class BudgetSettings
          $service = $itemtype === null ? (string) $row['code'] : BeneficiaryService::objectName($source, $id);
          if ($service === '') {
             $service = sprintf(__('Service supprimé (n° %d)', 'assetsign'), $id);
-         } else if ($itemtype !== null && !self::canRead($itemtype, $id)) {
+         } else if ($itemtype !== null && !self::canPickService($itemtype, $id)) {
             $service = sprintf(__('Service n° %d, non visible avec vos droits', 'assetsign'), $id);
          }
          $budget = Budget::getById((int) $row['budgets_id']);
