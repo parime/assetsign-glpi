@@ -288,9 +288,26 @@ final class QrLabelLayout
            'preset_labels'    => self::presetLabels(),
            'preset_sizes'     => self::presetSizes(),
            'position_labels'  => self::positionLabels(),
-           'placeholders'     => array_map(static fn (string $p): string => '{' . $p . '}', self::PLACEHOLDERS),
+           'variables'        => self::getVariables(),
            'bounds'           => self::BOUNDS,
        ];
+   }
+
+   /**
+    * Issue #622 : marqueurs proposés par le bouton « Insérer une variable ».
+    *
+    * @return list<array{value: string, label: string}>
+    */
+   public static function getVariables(): array {
+       $labels = [
+           'name'             => __('Name'),
+           'serial'           => __('Serial number'),
+           'otherserial'      => __('Inventory number'),
+           'manufacturers_id' => \Manufacturer::getTypeName(1),
+           'entity'           => \Entity::getTypeName(1),
+           'type'             => __('Type', 'assetsign'),
+       ];
+       return array_map(static fn (string $key): array => ['value' => '{' . $key . '}', 'label' => $labels[$key]], self::PLACEHOLDERS);
    }
 
    private static function formatMm(float $value): string {

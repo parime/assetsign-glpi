@@ -16,6 +16,7 @@
  */
 
 use GlpiPlugin\Assetsign\Assetsign;
+use GlpiPlugin\Assetsign\Charter;
 use GlpiPlugin\Assetsign\Config;
 use GlpiPlugin\Assetsign\Pdf\HandoverPdfBuilder;
 use GlpiPlugin\Assetsign\Template;
@@ -57,6 +58,16 @@ foreach (['content', 'charter_content', 'charter_url', 'company_name', 'currency
    if (isset($_POST[$textField])) {
        $overrides[$textField] = (string) $_POST[$textField];
    }
+}
+
+// Issue #622 : charte en cours de choix, lisible par l'utilisateur ou déjà enregistrée dans ce gabarit.
+if (isset($_POST['plugin_assetsign_charters_id'])) {
+   $chartersId = (int) $_POST['plugin_assetsign_charters_id'];
+   $charter = new Charter();
+   $template = new Template();
+   $isKept = $chartersId > 0 && $template->can((int) ($_POST['id'] ?? 0), READ)
+      && (int) $template->fields['plugin_assetsign_charters_id'] === $chartersId;
+   $overrides['charter'] = $chartersId > 0 && ($charter->can($chartersId, READ) || ($isKept && $charter->getFromDB($chartersId))) ? $charter : null;
 }
 
 echo (new HandoverPdfBuilder())->renderPreview($entities_id, $type, $overrides);

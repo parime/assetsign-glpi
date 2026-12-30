@@ -805,6 +805,8 @@
             <div class="col-md-6">
               <label class="form-label" for="reference_format">{{ __('Format de la référence', 'assetsign') }}</label>
               <input type="text" name="reference_format" id="reference_format" class="form-control" maxlength="64" value="{{ config.reference_format|default('') }}" placeholder="{prefixe}-{annee}-{seq}" autocomplete="off" spellcheck="false">
+              {# Issue #622 #}
+              {% include '@assetsign/_variables.html.twig' with {for: 'reference_format', variables: reference_variables} only %}
             </div>
             <div class="col-md-3">
               <label class="form-label" for="reference_prefix">{{ __('Préfixe', 'assetsign') }}</label>
@@ -835,7 +837,6 @@
             <strong class="reference-example-text">{{ reference_preview.example is empty ? __('Format vide : la référence est l\'identifiant interne de la fiche (comportement actuel).', 'assetsign') : __('Exemple : %s', 'assetsign')|format(reference_preview.example) }}</strong>
           </div>
           <div class="form-text mb-3" style="max-width: 900px;">
-            {{ __('Marqueurs :', 'assetsign') }} <code>{prefixe}</code>, <code>{annee}</code>, <code>{mois}</code>, <code>{jour}</code>, <code>{seq}</code> {{ __('(numéro séquentiel)', 'assetsign') }}, <code>{type}</code> ({% for code in reference_type_codes %}{{ code }}{{ not loop.last ? ', ' : '' }}{% endfor %}), <code>{aleatoire}</code> {{ __('(6 caractères au hasard)', 'assetsign') }}.
             {{ __('La référence est attribuée à la création de la fiche et ne change plus : elle figure sur le PDF, dans le commentaire du document GLPI, dans l\'historique du matériel et dans la liste des attributions. Les fiches existantes gardent leur référence actuelle. Un numéro déjà attribué n\'est jamais réattribué, même si le prochain numéro est abaissé : il est sauté.', 'assetsign') }}
           </div>
           <div class="mb-3 form-check">
@@ -859,12 +860,12 @@
                   <label class="form-check-label" for="fields_container_{{ c.id }}">{{ c.label }} <span class="text-muted small">({{ c.itemtype_labels|join(', ') }})</span></label>
                   {% if c.fields is not empty %}
                     <div class="small text-muted">
-                      {% for f in c.fields %}{{ f.label }} : <code>{{ f.placeholder }}</code>{{ not loop.last ? ' · ' : '' }}{% endfor %}
+                      {{ c.fields|column('label')|join(' · ') }}
                     </div>
                   {% endif %}
                 </div>
               {% endfor %}
-              <div class="form-text">{{ __('Les champs renseignés des blocs cochés s\'ajoutent au tableau du matériel sur la fiche. Dans le texte du gabarit, un champ s\'insère avec {champ:nom_du_champ} (nom système du champ dans Fields).', 'assetsign') }}</div>
+              <div class="form-text">{{ __('Les champs renseignés des blocs cochés s\'ajoutent au tableau du matériel sur la fiche. Une fois ces blocs enregistrés, le bouton « Insérer une variable » des gabarits propose leurs champs.', 'assetsign') }}</div>
             {% endif %}
           </div>
           {# Issues #170 et #163 : envoi des feuilles declenchees automatiquement #}
@@ -1537,4 +1538,5 @@
   window.ASSETSIGN_PREVIEW_CSRF_TOKEN = {{ preview_csrf_token|json_encode|raw }};
 </script>
 <script src="{{ config('root_doc') }}/plugins/assetsign/js/sign/csrf-queue.js?v={{ constant('PLUGIN_ASSETSIGN_VERSION') }}"></script>
+<script src="{{ config('root_doc') }}/plugins/assetsign/js/variables.js?v={{ constant('PLUGIN_ASSETSIGN_VERSION') }}"></script>
 <script src="{{ config('root_doc') }}/plugins/assetsign/js/sign/live-preview.js?v={{ constant('PLUGIN_ASSETSIGN_VERSION') }}"></script>

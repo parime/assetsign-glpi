@@ -82,11 +82,7 @@
         {% if is_new and not is_copy %}
           <div class="form-text">{{ __('Texte de départ pré-rempli à titre d\'exemple : modifiez-le ou effacez-le librement.', 'assetsign') }}</div>
         {% endif %}
-        <div class="form-text">{{ __('Variables disponibles, remplacées automatiquement sur le PDF :', 'assetsign') }}
-          <code>{beneficiaire}</code>, <code>{technicien}</code>, <code>{materiel}</code>, <code>{date}</code>,
-          <code>{entite}</code>, <code>{lieu}</code> {{ __('(lieu du matériel)', 'assetsign') }},
-          <code>{lieu_beneficiaire}</code> {{ __('(lieu du bénéficiaire)', 'assetsign') }}, <code>{champ:nom}</code>
-          {{ __('(champ du plugin Fields, si son bloc est retenu dans la configuration)', 'assetsign') }}.</div>
+        {% include '@assetsign/_variables.html.twig' with {for: 'content', variables: variables, is_rich: true} only %}
       </div>
 
       <div class="mb-3 form-check">
@@ -95,15 +91,30 @@
         <label class="form-check-label" for="include_charter">{{ __('Inclure la charte informatique dans le PDF', 'assetsign') }}</label>
         <div class="form-text">{{ __('Décochez pour ne jamais afficher cette section, y compris le lien vers la charte complète configuré au niveau de l\'entité.', 'assetsign') }}</div>
       </div>
+      {# Issue #622 : charte de la liste. Le texte saisi avant cette liste reste proposé, et modifiable. #}
+      {% set own_charter_text = default_content.charter_content|default('') %}
+      {% set charters_id = item.fields.plugin_assetsign_charters_id|default(0) %}
       <div class="mb-3">
-        {{ fields.textareaField('charter_content', item.fields.charter_content|default(default_content.charter_content), __('Charte informatique', 'assetsign'), {'enable_richtext': true, 'enable_images': false, 'rows': 8, 'readonly': not can_save, 'full_width': true, 'is_horizontal': false}) }}
-        <div class="form-text">{{ __('Utilisez le bouton "lien" de la barre d\'outils pour renvoyer vers un document existant (ex: la charte informatique complète), plutôt que de tout retaper ici.', 'assetsign') }}</div>
-        <div class="form-text">{{ __('Variables disponibles, remplacées automatiquement sur le PDF :', 'assetsign') }}
-          <code>{beneficiaire}</code>, <code>{technicien}</code>, <code>{materiel}</code>, <code>{date}</code>,
-          <code>{entite}</code>, <code>{lieu}</code> {{ __('(lieu du matériel)', 'assetsign') }},
-          <code>{lieu_beneficiaire}</code> {{ __('(lieu du bénéficiaire)', 'assetsign') }}, <code>{champ:nom}</code>
-          {{ __('(champ du plugin Fields, si son bloc est retenu dans la configuration)', 'assetsign') }}.</div>
+        <label class="form-label" for="assetsign-template-charter">{{ __('Charte informatique', 'assetsign') }}</label>
+        <select class="form-select" id="assetsign-template-charter" name="plugin_assetsign_charters_id" aria-describedby="assetsign-template-charter-help">
+          <option value="0" {{ charters_id == 0 ? 'selected' : '' }}>{{ own_charter_text ? __('Texte propre à ce gabarit', 'assetsign') : __('Aucune charte de la liste', 'assetsign') }}</option>
+          {% for id, charter in charters %}
+            <option value="{{ id }}" {{ charters_id == id ? 'selected' : '' }}>{{ __('%1$s, révision %2$s (%3$s)', 'assetsign')|format(charter.name, charter.revision, charter.source) }}</option>
+          {% endfor %}
+        </select>
+        {% if charter_missing %}
+          <div class="alert alert-warning py-2 px-3 mt-2 mb-0" role="status"><i class="ti ti-alert-triangle me-1"></i>{{ __('Le contenu de cette charte est introuvable : choisissez une autre charte.', 'assetsign') }}</div>
+        {% endif %}
+        <div class="form-text" id="assetsign-template-charter-help">{{ __('Un article de la base de connaissances ou un document GLPI apparaît par son lien : vérifiez que les bénéficiaires peuvent l\'ouvrir. Un texte est recopié en entier. Le PDF porte toujours le nom, la révision et l\'empreinte de la charte.', 'assetsign') }}
+          {% if charters_url %}<a class="text-decoration-underline" href="{{ charters_url }}">{{ __('Gérer les chartes', 'assetsign') }}</a>{% endif %}</div>
       </div>
+      {% if own_charter_text %}
+        <div class="mb-3" data-assetsign-own-charter>
+          {{ fields.textareaField('charter_content', own_charter_text, __('Texte propre à ce gabarit', 'assetsign'), {'enable_richtext': true, 'enable_images': false, 'rows': 8, 'readonly': not can_save, 'full_width': true, 'is_horizontal': false}) }}
+          {% include '@assetsign/_variables.html.twig' with {for: 'charter_content', variables: variables, is_rich: true} only %}
+          <div class="form-text">{{ __('Texte saisi avant la liste des chartes. Il reste enregistré si vous choisissez une charte, et revient si vous reprenez ce choix.', 'assetsign') }}</div>
+        </div>
+      {% endif %}
 
       {# Issue #274 : maîtrise documentaire du modèle (en-tête ISO des PDF, si activé). #}
       {% include '@assetsign/_template_doc_control_fields.html.twig' with {tpl: item.fields} %}
@@ -154,11 +165,21 @@
 </div>
 
 <script>
+  (function () {
+    var charter = document.getElementById('assetsign-template-charter');
+    var ownText = document.querySelector('[data-assetsign-own-charter]');
+    function toggle() { ownText.classList.toggle('d-none', charter.value !== '0'); }
+    if (ownText) {
+      charter.addEventListener('change', toggle);
+      toggle();
+    }
+  })();
   window.ASSETSIGN_ROOT_DOC = {{ config('root_doc')|json_encode|raw }};
   // Jeton DEDIE au canal d'apercu en direct, jamais partage avec celui du
   // formulaire (champ _glpi_csrf_token, reserve au vrai bouton Enregistrer) -
   // cf. commentaire de Config::showConfigForm().
   window.ASSETSIGN_PREVIEW_CSRF_TOKEN = {{ preview_csrf_token|json_encode|raw }};
 </script>
+<script src="{{ config('root_doc') }}/plugins/assetsign/js/variables.js?v={{ constant('PLUGIN_ASSETSIGN_VERSION') }}"></script>
 <script src="{{ config('root_doc') }}/plugins/assetsign/js/sign/csrf-queue.js?v={{ constant('PLUGIN_ASSETSIGN_VERSION') }}"></script>
 <script src="{{ config('root_doc') }}/plugins/assetsign/js/sign/live-preview.js?v={{ constant('PLUGIN_ASSETSIGN_VERSION') }}"></script>

@@ -69,11 +69,9 @@
   <div class="mb-3">
     <label class="form-label" for="qr_label_text">{{ __('Texte de l\'étiquette', 'assetsign') }}</label>
     <textarea name="qr_label_text" id="qr_label_text" class="form-control" rows="4" maxlength="500" spellcheck="false" style="max-width: 480px;">{{ form.text }}</textarea>
-    <div class="form-text">
-      {{ __('Une ligne de ce texte = une ligne sur l\'étiquette. Marqueurs remplacés par la valeur du matériel :', 'assetsign') }}
-      {% for placeholder in form.placeholders %}<code>{{ placeholder }}</code>{{ not loop.last ? ', ' : '.' }}{% endfor %}
-      {{ __('{manufacturers_id} donne le nom du fabricant, {entity} celui de l\'entité. Une ligne dont tous les marqueurs sont vides n\'est pas imprimée.', 'assetsign') }}
-    </div>
+    {# Issue #622 #}
+    {% include '@assetsign/_variables.html.twig' with {for: 'qr_label_text', variables: form.variables} only %}
+    <div class="form-text">{{ __('Une ligne de ce texte = une ligne sur l\'étiquette. Une ligne dont toutes les variables sont vides n\'est pas imprimée.', 'assetsign') }}</div>
   </div>
 </div>
 <script>
@@ -94,3 +92,4 @@
   });
 })();
 </script>
+<script src="{{ config('root_doc') }}/plugins/assetsign/js/variables.js?v={{ constant('PLUGIN_ASSETSIGN_VERSION') }}"></script>

@@ -210,13 +210,28 @@
 <div class="legal-text specific-terms">{{ terms_safe_html|raw }}</div>
 {%- endfor %}
 
-{% if include_charter and (charter_safe_html or charter_url) %}
-<h2>{{ __('Charte informatique', 'assetsign') }}</h2>
+{# Issue #622 : charte de la liste, désignée par son nom, sa révision et son empreinte. #}
+{% set charter = charter|default(null) %}
+{% if include_charter and (charter_safe_html or charter_url or charter) %}
+<h2>{{ charter ? __('Charte informatique : %s', 'assetsign')|format(charter.name) : __('Charte informatique', 'assetsign') }}</h2>
+{% if charter and charter.revision %}
+<p class="proof">{{ __('Révision %s', 'assetsign')|format(charter.revision) }}{% if charter.revision_date %} ({{ charter.revision_date|date('d/m/Y') }}){% endif %}</p>
+{% endif %}
 {% if charter_safe_html %}
 <div class="legal-text">{{ charter_safe_html|raw }}</div>
 {% endif %}
 {% if charter_url %}
 <p class="legal-text">{{ __('Charte informatique complète :', 'assetsign') }} <a href="{{ charter_url|e('html_attr') }}">{{ charter_url }}</a></p>
+{% endif %}
+{% if charter %}
+{% if charter.filename %}<p class="legal-text">{{ __('Document : %s', 'assetsign')|format(charter.filename) }}</p>{% endif %}
+{% if charter.url %}
+<p class="legal-text">{{ __('Charte à lire dans GLPI :', 'assetsign') }} <a href="{{ charter.url|e('html_attr') }}">{{ charter.url }}</a></p>
+{% endif %}
+<p class="proof">{% if charter.hash %}{{ __('Empreinte %1$s de la charte : %2$s', 'assetsign')|format(charter.algorithm, charter.hash) }}{% else %}{{ __('Contenu de la charte introuvable dans GLPI.', 'assetsign') }}{% endif %}</p>
+{% if charter.at_signature is defined %}
+<p class="proof">{% if charter.at_signature.hash %}{{ __('Charte modifiée entre l\'envoi et la signature. Version à la signature : révision %1$s, empreinte %2$s %3$s', 'assetsign')|format(charter.at_signature.revision, charter.at_signature.algorithm, charter.at_signature.hash) }}{% else %}{{ __('La charte n\'était plus disponible dans GLPI au moment de la signature.', 'assetsign') }}{% endif %}</p>
+{% endif %}
 {% endif %}
 {% endif %}
 

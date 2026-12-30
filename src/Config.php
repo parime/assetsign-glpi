@@ -397,7 +397,7 @@ class Config extends Compat\Base\ConfigBase
                ? Compat\Http::getErrorMessage(Compat\Http::ERROR_GLPI_CONTEXT) : '',
            // Issue #273 : prochain numero et exemple de reference.
            'reference_preview'    => $config->getReferencePreview(),
-           'reference_type_codes' => array_values(array_unique(DocumentReferenceFormat::TYPE_CODES)),
+           'reference_variables' => DocumentReferenceFormat::getVariables(),
            // Issue #278 : mise en page des etiquettes QR.
            'qr_label_form'        => QrLabelLayout::formData(QrLabelLayout::normalize($config->fields)),
            'entity_id'       => $entities_id,

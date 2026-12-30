@@ -49,6 +49,7 @@ final class SignatureStamper
        // delegue signe a la place du beneficiaire d'origine.
        $signer ??= $assetsign->getActualSigner();
 
+       \GlpiPlugin\Assetsign\GeneralTerms::noteCharterAtSignature($assetsign); // issue #622
        $html = $this->builder->renderHtml($assetsign, [
            'signature_image' => $signaturePngDataUrl,
            'signed_at'       => $signedAt,

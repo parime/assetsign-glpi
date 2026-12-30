@@ -28,6 +28,9 @@ use Migration;
  * - fiche envoyée : la copie, pour la page de signature, le PDF et la version papier ;
  * - fiche envoyée avant l'installation de cette fonction (pas de copie) : texte en vigueur.
  *
+ * Issue #622 : quand le gabarit désigne une charte de la liste, la copie en garde le nom, la révision et
+ * l'empreinte. Un article ou un document GLPI est désigné par son lien, un texte est recopié.
+ *
  * Le texte est copié avant remplacement des champs ({beneficiaire}, {date}...) : aucun ne dépend de
  * la signature, ils restent calculés à chaque production du document, comme le reste de la fiche.
  */
@@ -38,7 +41,7 @@ final class GeneralTerms
 
    /**
     * @return array{content: string, charter_content: string, include_content: bool, include_charter: bool,
-    *               charter_url: string,
+    *               charter_url: string, charter?: array<string, mixed>|null,
     *               doc_code: string, doc_revision: string, doc_revision_date: string, date_creation: string}
     */
    public static function forSheet(Assetsign $sheet): array {
@@ -86,19 +89,92 @@ final class GeneralTerms
          : '';
    }
 
+   /**
+    * Issue #622 : ce que la fiche dit de la charte.
+    *
+    * - aucune charte choisie : le texte du gabarit et l'adresse de la configuration, comme avant ;
+    * - charte historique (gabarit par défaut de l'entité) : les mêmes, avec son nom et sa révision ;
+    * - texte : le texte de la charte ;
+    * - article ou document GLPI : le lien. Une personne externe n'a pas de compte pour l'ouvrir : le texte
+    *   de l'article est alors recopié, et un document est désigné par son nom et son empreinte.
+    *
+    * @return array{charter_content: string, charter_url: string, charter: array<string, mixed>|null}
+    */
+   public static function charterParts(?Charter $charter, string $templateText, string $configUrl, int $entitiesId, bool $isExternal = false): array {
+      if ($charter === null) {
+         return ['charter_content' => $templateText, 'charter_url' => $configUrl, 'charter' => null];
+      }
+      $source = $charter->getSource();
+      if ($charter->isHandoverTemplateSource()) {
+         $default = Template::getDefaultFor(Assetsign::TYPE_HANDOVER, $entitiesId);
+         $text = (string) ($default?->fields['charter_content'] ?? '');
+      } else {
+         $configUrl = '';
+         $isCopied = $source === Charter::SOURCE_TEXT || ($source === Charter::SOURCE_KNOWBASE && $isExternal);
+         $text = $isCopied ? $charter->getContentHtml($entitiesId) : '';
+      }
+      return [
+         'charter_content' => $text,
+         'charter_url'     => $configUrl,
+         'charter'         => [
+            'id'            => $charter->getID(),
+            'name'          => (string) $charter->fields['name'],
+            'revision'      => (string) $charter->fields['revision'],
+            'revision_date' => (string) ($charter->fields['revision_date'] ?? ''),
+            'source'        => $source,
+            'url'           => $isExternal ? '' : $charter->getAbsoluteUrl(),
+            'filename'      => $charter->getFilename(),
+         ] + $charter->getFingerprint($entitiesId),
+      ];
+   }
+
+   /**
+    * Issue #622 : un article ou un document peut changer entre l'envoi et la signature, alors que la
+    * personne l'ouvre par son lien. La version lue à la signature est alors notée sur la fiche, à côté de
+    * celle de l'envoi. Appelé juste avant de produire le premier PDF signé.
+    */
+   public static function noteCharterAtSignature(Assetsign $sheet): void {
+      global $DB;
+
+      $copy = self::frozen($sheet);
+      $frozen = $copy['charter'] ?? null;
+      if (!is_array($frozen) || isset($frozen['at_signature'])
+         || !in_array($frozen['source'] ?? null, [Charter::SOURCE_KNOWBASE, Charter::SOURCE_DOCUMENT], true)
+      ) {
+         return;
+      }
+      $charter = new Charter();
+      $current = $charter->getFromDB((int) $frozen['id'])
+         ? ['revision' => (string) $charter->fields['revision']] + $charter->getFingerprint((int) $sheet->fields['entities_id'])
+         : ['revision' => '', 'algorithm' => (string) $frozen['algorithm'], 'hash' => ''];
+      if ($current['hash'] === $frozen['hash'] && $current['revision'] === $frozen['revision']) {
+         return;
+      }
+      $copy['charter']['at_signature'] = $current;
+      $json = json_encode($copy, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
+      $DB->update(Assetsign::getTable(), [self::COLUMN => $json], ['id' => $sheet->getID()]);
+      $sheet->fields[self::COLUMN] = $json;
+   }
+
    private static function frozen(Assetsign $sheet): ?array {
       $copy = json_decode((string) ($sheet->fields[self::COLUMN] ?? ''), true);
       return is_array($copy) ? $copy : null;
    }
 
    private static function current(Assetsign $sheet): array {
-      $fields = $sheet->getTemplate()->fields ?? [];
-      return [
+      $template = $sheet->getTemplate();
+      $fields = $template->fields ?? [];
+      $entitiesId = (int) $sheet->fields['entities_id'];
+      return self::charterParts(
+         $template?->getCharter(),
+         (string) ($fields['charter_content'] ?? ''),
+         (string) (Config::getForEntity($entitiesId)->fields['charter_url'] ?? ''),
+         $entitiesId,
+         (int) ($sheet->fields['beneficiary_type'] ?? 0) === Assetsign::BENEFICIARY_EXTERNAL
+      ) + [
          'content'           => (string) ($fields['content'] ?? ''),
-         'charter_content'   => (string) ($fields['charter_content'] ?? ''),
          'include_content'   => (bool) ($fields['include_content'] ?? true),
          'include_charter'   => (bool) ($fields['include_charter'] ?? true),
-         'charter_url'       => (string) (Config::getForEntity((int) $sheet->fields['entities_id'])->fields['charter_url'] ?? ''),
          'doc_code'          => (string) ($fields['doc_code'] ?? ''),
          'doc_revision'      => (string) ($fields['doc_revision'] ?? ''),
          'doc_revision_date' => (string) ($fields['doc_revision_date'] ?? ''),

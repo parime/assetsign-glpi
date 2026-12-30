@@ -65,6 +65,8 @@ final class ConfigTransfer
    private const TEMPLATE_KEYS = [
       'type', 'name', 'content', 'charter_content', 'include_content', 'include_charter',
       'doc_code', 'doc_revision', 'doc_revision_date',
+      // Issue #622 : présente seulement si le gabarit désigne une charte de la liste.
+      'charter_name',
    ];
 
    /**
@@ -72,6 +74,12 @@ final class ConfigTransfer
     * ajout ne les contient pas, et l'import laisse alors ceux du gabarit en place.
     */
    private const TEMPLATE_DOC_KEYS = ['doc_code', 'doc_revision', 'doc_revision_date'];
+
+   /**
+    * Colonnes écrites seulement si le fichier les contient. Issue #622 : la charte est désignée par son
+    * nom dans le fichier et retrouvée dans l'entité à l'import (resolveCharter()).
+    */
+   private const TEMPLATE_OPTIONAL_COLUMNS = [...self::TEMPLATE_DOC_KEYS, 'plugin_assetsign_charters_id'];
 
    /** Colonnes propres à cette instance ou à cette ligne : jamais exportées ni importées. */
    public const INSTANCE_FIELDS = [
@@ -360,7 +368,7 @@ final class ConfigTransfer
             'doc_code'        => (string) ($template->fields['doc_code'] ?? ''),
             'doc_revision'    => (string) ($template->fields['doc_revision'] ?? ''),
             'doc_revision_date' => (string) ($template->fields['doc_revision_date'] ?? ''),
-         ];
+         ] + self::exportedCharter($template);
       }
       return $templates;
    }
@@ -619,6 +627,9 @@ final class ConfigTransfer
                $row[$key] = self::validateValue('templates.' . $key, ['string', Pdf\DocumentControlHeader::MAX_LENGTH], $template[$key]);
             }
          }
+         if (array_key_exists('charter_name', $template)) {
+            $row['charter_name'] = self::validateValue('templates.charter_name', ['string', 255], $template['charter_name']);
+         }
          if (array_key_exists('doc_revision_date', $template)) {
             $date = $template['doc_revision_date'];
             if (!is_string($date) || ($date !== '' && Template::normalizeDocControlInput(['doc_revision_date' => $date])['doc_revision_date'] !== $date)) {
@@ -805,7 +816,15 @@ final class ConfigTransfer
       $row = reset($existing);
       $item = new Template();
       $fields = ['name', 'content', 'charter_content', 'include_content', 'include_charter'];
-      foreach (self::TEMPLATE_DOC_KEYS as $key) {
+      if (isset($template['charter_name'])) {
+         $chartersId = self::resolveCharter($template['charter_name'], $entities_id);
+         if ($chartersId > 0) {
+            $template['plugin_assetsign_charters_id'] = $chartersId;
+         } else {
+            $report[] = sprintf(__('Gabarit « %1$s » : aucune charte active « %2$s » dans cette entité, choisissez-la dans le gabarit.', 'assetsign'), $label, $template['charter_name']);
+         }
+      }
+      foreach (self::TEMPLATE_OPTIONAL_COLUMNS as $key) {
          if (array_key_exists($key, $template)) {
             $fields[] = $key;
          }
@@ -833,6 +852,22 @@ final class ConfigTransfer
          $action = 'denied';
       }
       return ['type' => $template['type'], 'label' => $label, 'action' => $action, 'id' => 0, 'changed' => $fields, 'data' => $template];
+   }
+
+   /** @return array{}|array{charter_name: string} */
+   private static function exportedCharter(Template $template): array {
+      $charter = $template->getCharter();
+      return $charter === null ? [] : ['charter_name' => (string) $charter->fields['name']];
+   }
+
+   /** Issue #622 : charte de ce nom parmi celles qu'un gabarit de l'entité peut désigner, 0 si aucune. */
+   private static function resolveCharter(string $name, int $entities_id): int {
+      foreach (Template::selectableCharters($entities_id) as $id => $charter) {
+         if ((string) $charter->fields['name'] === $name) {
+            return $id;
+         }
+      }
+      return 0;
    }
 
    /**
@@ -880,7 +915,7 @@ final class ConfigTransfer
             'include_content' => $data['include_content'],
             'include_charter' => $data['include_charter'],
          ];
-         foreach (self::TEMPLATE_DOC_KEYS as $key) {
+         foreach (self::TEMPLATE_OPTIONAL_COLUMNS as $key) {
             if (array_key_exists($key, $data)) {
                $values[$key] = $data[$key];
             }

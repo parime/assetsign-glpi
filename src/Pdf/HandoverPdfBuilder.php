@@ -257,6 +257,7 @@ final class HandoverPdfBuilder
            'charter_safe_html'   => RichText::getSafeHtml($this->resolvePlaceholders($terms['charter_content'], $placeholders)),
            'include_charter'     => $terms['include_charter'],
            'charter_url'         => $terms['charter_url'] ?: null,
+           'charter'             => $terms['charter'] ?? null, // issue #622
            'enable_observations' => (bool) $config->fields['enable_observations'],
            'observations'        => $assetsign->fields['observations'] ?? '',
            // Issue #193 : pret temporaire, date de retour prevue (format du document, comme 'date').
@@ -371,7 +372,8 @@ final class HandoverPdfBuilder
      *                          saisie dans un formulaire), qui remplacent
      *                          ponctuellement ce qui serait lu en base :
      *                          'content', 'include_content', 'charter_content',
-     *                          'include_charter' (page de gabarit) ;
+     *                          'include_charter', 'charter' (page de gabarit ;
+     *                          'charter' : ?Charter deja controlee par l'appelant) ;
      *                          'charter_url', 'enable_observations',
      *                          'enable_damage_annotation' (page de configuration).
      *                          Sans override, le comportement est identique a
@@ -392,6 +394,13 @@ final class HandoverPdfBuilder
        $charterUrl = array_key_exists('charter_url', $overrides)
            ? (Config::sanitizeCharterUrl((string) $overrides['charter_url']) ?: null)
            : ($config->fields['charter_url'] ?: null);
+       // Issue #622 : charte choisie dans le gabarit, ou en cours de choix dans son formulaire.
+       $charterParts = GeneralTerms::charterParts(
+           array_key_exists('charter', $overrides) ? $overrides['charter'] : $template?->getCharter(),
+           array_key_exists('charter_content', $overrides) ? (string) $overrides['charter_content'] : (string) ($template?->fields['charter_content'] ?? ''),
+           (string) $charterUrl,
+           $entities_id
+       );
        $companyName = array_key_exists('company_name', $overrides)
            ? (trim((string) $overrides['company_name']) ?: null)
            : ($config->fields['company_name'] ?: null);
@@ -472,9 +481,10 @@ final class HandoverPdfBuilder
            // dans le navigateur AVANT tout enregistrement.
            'contract_safe_html'  => RichText::getSafeHtml($this->resolvePlaceholders(array_key_exists('content', $overrides) ? (string) $overrides['content'] : ($template?->fields['content'] ?? ''), $placeholders)),
            'include_content'     => $includeContent,
-           'charter_safe_html'   => RichText::getSafeHtml($this->resolvePlaceholders(array_key_exists('charter_content', $overrides) ? (string) $overrides['charter_content'] : ($template?->fields['charter_content'] ?? ''), $placeholders)),
+           'charter_safe_html'   => RichText::getSafeHtml($this->resolvePlaceholders($charterParts['charter_content'], $placeholders)),
            'include_charter'     => $includeCharter,
-           'charter_url'         => $charterUrl,
+           'charter_url'         => $charterParts['charter_url'] ?: null,
+           'charter'             => $charterParts['charter'],
            'enable_observations' => $observationsEnabled,
            'observations'        => $observationsEnabled ? __('Exemple : petite rayure sur le capot, sans gravité.', 'assetsign') : '',
            'vente_price'         => $type === Assetsign::TYPE_VENTE ? 199.00 : null,

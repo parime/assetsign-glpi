@@ -58,6 +58,24 @@ final class DocumentReferenceFormat
        Assetsign::TYPE_INTERVENTION => 'CRI',
    ];
 
+   /**
+    * Issue #622 : marqueurs proposés par le bouton « Insérer une variable ».
+    *
+    * @return list<array{value: string, label: string}>
+    */
+   public static function getVariables(): array {
+       $labels = [
+           'prefixe'   => __('Préfixe', 'assetsign'),
+           'annee'     => __('Année', 'assetsign'),
+           'mois'      => __('Mois', 'assetsign'),
+           'jour'      => __('Jour', 'assetsign'),
+           'seq'       => __('Numéro séquentiel', 'assetsign'),
+           'type'      => sprintf(__('Type de fiche (%s)', 'assetsign'), implode(', ', array_unique(self::TYPE_CODES))),
+           'aleatoire' => sprintf(__('%d caractères au hasard', 'assetsign'), self::RANDOM_LENGTH),
+       ];
+       return array_map(static fn (string $key): array => ['value' => '{' . $key . '}', 'label' => $labels[$key]], self::MARKERS);
+   }
+
    /** Format vide : comportement historique, la reference est l'identifiant interne de la fiche. */
    public static function isDefault(string $format): bool {
        return trim($format) === '';

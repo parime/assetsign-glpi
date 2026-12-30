@@ -1,0 +1,29 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #622 : bouton « Insérer une variable » d'un champ, à la place d'un long texte d'aide.
+   for : nom du champ ; variables : [{value, label}] ; is_rich : champ riche, le bouton est alors dans la
+   barre de l'éditeur (js/variables.js). #}
+{% if is_rich|default(false) %}
+  <div class="d-none" data-assetsign-variables="{{ variables|json_encode|e('html_attr') }}" data-for="{{ for }}" data-label="{{ __('Insérer une variable', 'assetsign') }}"></div>
+{% else %}
+  <div class="dropdown mt-1">
+    <button type="button" class="btn btn-sm btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false"><i class="ti ti-variable me-1"></i>{{ __('Insérer une variable', 'assetsign') }}</button>
+    <ul class="dropdown-menu">
+      {% for variable in variables %}
+        <li><button type="button" class="dropdown-item" data-assetsign-insert="{{ variable.value }}" data-for="{{ for }}">{{ variable.label }}<code class="ms-2">{{ variable.value }}</code></button></li>
+      {% endfor %}
+    </ul>
+  </div>
+{% endif %}
