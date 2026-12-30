@@ -24,6 +24,7 @@ use GlpiPlugin\Assetsign\GeneralTerms;
 use GlpiPlugin\Assetsign\PaperSignature;
 use GlpiPlugin\Assetsign\Pdf\HandoverPdfBuilder;
 use GlpiPlugin\Assetsign\Signature;
+use GlpiPlugin\Assetsign\SpecificTerms;
 use GlpiPlugin\Assetsign\Template;
 use GlpiPlugin\Assetsign\Token;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -284,6 +285,26 @@ final class GeneralTermsTest extends AssetsignTestCase
    }
 
    /** Le texte figé est assaini à l'affichage, comme celui du gabarit. */
+   /** Les textes figés ne se saisissent pas : ni à la création, ni à la modification. */
+   public function testTheFrozenColumnsAreIgnoredInTheInput(): void {
+      $template = $this->template($this->entity('saisie'), 'Avant');
+      $entityId = (int) $template->fields['entities_id'];
+      $values = [GeneralTerms::COLUMN => '{"content":"x"}', SpecificTerms::MAP_COLUMN => '{"x":1}'];
+      $sheet = new Assetsign();
+      $id = (int) $sheet->add([
+         'entities_id' => $entityId, 'type' => Assetsign::TYPE_HANDOVER, 'status' => Assetsign::STATUS_DRAFT,
+         'itemtype' => 'Computer', 'items_id' => $this->createTestComputer($entityId, 'PC589')->getID(),
+         'users_id' => $this->createTestUser('Dora', 'Destinatairefictive'),
+         'plugin_assetsign_templates_id' => $template->getID(),
+      ] + $values);
+      $this->assertGreaterThan(0, $id);
+      $this->assertTrue($sheet->update(['id' => $id, 'observations' => 'Vu'] + $values));
+      $saved = $this->reload($sheet);
+      $this->assertSame('Vu', $saved->fields['observations']);
+      $this->assertEmpty($saved->fields[GeneralTerms::COLUMN]);
+      $this->assertEmpty($saved->fields[SpecificTerms::MAP_COLUMN]);
+   }
+
    public function testTheFrozenTextIsSanitized(): void {
       $entityId = $this->entity('Assaini');
       $template = $this->template($entityId, 'Avant');

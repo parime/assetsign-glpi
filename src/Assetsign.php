@@ -497,6 +497,8 @@ class Assetsign extends Compat\Base\AssetsignBase
 
     /** Issue #572 : préparateur, affectation précédente et personne qui remet, figés dès la création. */
    public function prepareInputForAdd($input) {
+       // Textes figés : écrits seulement par SpecificTerms et GeneralTerms.
+       unset($input[GeneralTerms::COLUMN], $input[SpecificTerms::MAP_COLUMN]);
        $input = parent::prepareInputForAdd($input);
        return is_array($input) ? HandoverParties::completeInput($input) : $input;
    }
@@ -506,7 +508,8 @@ class Assetsign extends Compat\Base\AssetsignBase
      * meme pour le préparateur et l'affectation précédente (issue #572).
      */
    public function prepareInputForUpdate($input) {
-       unset($input['reference'], $input['users_id_prepared'], $input['users_id_previous'], $input['previous_groups'], $input['parties_recorded'], $input[GeneralTerms::COLUMN]);
+       unset($input['reference'], $input['users_id_prepared'], $input['users_id_previous'], $input['previous_groups'], $input['parties_recorded']);
+       unset($input[GeneralTerms::COLUMN], $input[SpecificTerms::MAP_COLUMN]);
        return parent::prepareInputForUpdate($input);
    }
 
