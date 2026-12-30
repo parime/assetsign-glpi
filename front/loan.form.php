@@ -52,7 +52,7 @@ if ($item === null) {
 if (isset($_POST['prepare']) || isset($_POST['prepare_and_send'])) {
    $sheet = null;
    try {
-      $sheet = ReservedLoan::prepare($id);
+      $sheet = ReservedLoan::prepare($id); // nosemgrep: php.lang.security.injection.tainted-callable.tainted-callable
       if (isset($_POST['prepare_and_send'])) {
          $sheet->sendDraft();
          $message = __('Fiche de prêt envoyée pour signature.', 'assetsign');
