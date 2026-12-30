@@ -40,7 +40,7 @@
         {% if row.missing|default('') %}<option value="{{ row.choice }}" selected>{{ row.missing }}</option>{% endif %}
         {% for group in choices %}
           <optgroup label="{{ group.label }}">
-            {% for value, label in group.choices %}<option value="{{ value }}" {{ value == row.choice|default('') ? 'selected' : '' }}>{{ label }}</option>{% endfor %}
+            {% for value, label in group.choices %}<option value="{{ value }}" {{ value == row.choice|default('') ? 'selected' : '' }}>{{ value ends with ':0' ? label : group.label ~ ' : ' ~ label }}</option>{% endfor %}
           </optgroup>
         {% endfor %}
       </select>

@@ -68,7 +68,8 @@ final class MenuSection
                'pages' => [WipeAttestation::class, DisposalRequest::class, CustodyCase::class],
            ],
            'maintenance' => [
-               'label' => Maintenance::getTypeName(2),
+               // Issue #611 : libellé court, pour que les six rubriques tiennent sur une ligne.
+               'label' => __('Maintenance', 'assetsign'),
                'icon'  => Maintenance::getIcon(),
                'pages' => [Maintenance::class],
            ],
