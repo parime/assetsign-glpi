@@ -437,27 +437,24 @@ class ExternalSignature extends Compat\Base\ExternalSignatureBase
     * @return string accès au document pour ce navigateur, vide si le code est refusé
     */
    public function tryCode(string $code, string $nonce, string $ip): string {
-      global $DB;
-
-      $DB->update(self::getTable(), ['code_attempts' => new QueryExpression('`code_attempts` + 1')], [
+      $counted = self::writeOnce(['code_attempts' => new QueryExpression('`code_attempts` + 1')], [
          'id'            => $this->getID(),
          'status'        => self::STATUS_OPEN,
          'code_attempts' => ['<', self::MAX_CODE_ATTEMPTS],
          'NOT'           => ['code_hash' => null],
          self::notPast('code_expiration'),
       ]);
-      $counted = $DB->affectedRows() === 1;
       $expected = ExternalSignatureLogic::codeHash($code, (string) $this->fields['token_hash'], ExternalSignatureLogic::key());
       if ($counted && $code !== '' && hash_equals((string) $this->fields['code_hash'], $expected)) {
          $access = ExternalSignatureLogic::randomToken();
-         $DB->update(self::getTable(), [
+         $opened = self::writeOnce([
             'code_hash'         => null,
             'access_hash'       => ExternalSignatureLogic::accessHash($access, $nonce),
             'access_expiration' => self::inFuture(self::ACCESS_MINUTES),
             'date_verified'     => date('Y-m-d H:i:s'),
             'documents_id'      => 0,
          ], ['id' => $this->getID(), 'status' => self::STATUS_OPEN, 'code_hash' => $expected]);
-         if ($DB->affectedRows() === 1) {
+         if ($opened) {
             $this->log(self::EVENT_CODE_ACCEPTED, $ip);
 
             return $access;
@@ -477,13 +474,11 @@ class ExternalSignature extends Compat\Base\ExternalSignatureBase
     * faits restent comptés. Rien n'est renvoyé : la page répond toujours la même chose.
     */
    public function sendCode(string $ip): void {
-      global $DB;
-
       if ($this->fields['code_channel'] !== self::CHANNEL_EMAIL) {
          return;
       }
       $code = ExternalSignatureLogic::randomCode();
-      $DB->update(self::getTable(), [
+      $renewed = self::writeOnce([
          'code_hash'       => ExternalSignatureLogic::codeHash($code, (string) $this->fields['token_hash'], ExternalSignatureLogic::key()),
          'code_expiration' => self::inFuture(self::EMAIL_CODE_MINUTES),
          'codes_sent'      => new QueryExpression('`codes_sent` + 1'),
@@ -497,7 +492,7 @@ class ExternalSignature extends Compat\Base\ExternalSignatureBase
             new QueryExpression('`date_code_sent` < DATE_SUB(NOW(), INTERVAL ' . self::CODE_RESEND_SECONDS . ' SECOND)'),
          ]],
       ]);
-      if ($DB->affectedRows() !== 1) {
+      if (!$renewed) {
          return;
       }
       $this->_current_code = $code;
@@ -516,15 +511,11 @@ class ExternalSignature extends Compat\Base\ExternalSignatureBase
 
    /** Réserve le lien pour une seule signature ; faux si une autre requête l'a déjà fait. */
    public function claim(): bool {
-      global $DB;
-
-      $DB->update(self::getTable(), ['status' => self::STATUS_SIGNING], [
+      return self::writeOnce(['status' => self::STATUS_SIGNING], [
          'id'          => $this->getID(),
          'status'      => self::STATUS_OPEN,
          'access_hash' => (string) $this->fields['access_hash'],
       ]);
-
-      return $DB->affectedRows() === 1;
    }
 
    /** La signature a échoué avant d'être enregistrée : le lien redevient utilisable. */
@@ -536,15 +527,13 @@ class ExternalSignature extends Compat\Base\ExternalSignatureBase
 
    /** Ferme le lien et efface ses secrets. Faux s'il était déjà fermé. */
    public function close(int $status, string $event, string $ip = ''): bool {
-      global $DB;
-
-      $DB->update(self::getTable(), [
+      $closed = self::writeOnce([
          'status'      => $status,
          'code_hash'   => null,
          'access_hash' => null,
          'date_closed' => date('Y-m-d H:i:s'),
       ], ['id' => $this->getID(), 'status' => [self::STATUS_OPEN, self::STATUS_SIGNING]]);
-      if ($DB->affectedRows() !== 1) {
+      if (!$closed) {
          return false;
       }
       $this->log($event, $ip);
@@ -719,6 +708,21 @@ class ExternalSignature extends Compat\Base\ExternalSignatureBase
 
    private static function inFuture(int $count, string $unit = 'MINUTE'): QueryExpression {
       return new QueryExpression("DATE_ADD(NOW(), INTERVAL $count $unit)");
+   }
+
+   /**
+    * Transition d'un lien : la condition et l'écriture tiennent dans une seule requête.
+    *
+    * @param array<string, mixed> $values
+    * @param array<int|string, mixed> $criteria
+    * @return bool faux si le lien n'était plus dans l'état attendu
+    */
+   private static function writeOnce(array $values, array $criteria): bool {
+      global $DB;
+
+      $DB->update(self::getTable(), $values, $criteria);
+
+      return $DB->affectedRows() === 1;
    }
 
    /** @param array<string, mixed> $values */
