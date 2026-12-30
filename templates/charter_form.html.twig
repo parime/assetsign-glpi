@@ -109,8 +109,9 @@
           </div>
           <div class="col-md-7" data-assetsign-scope-panel="2">
             <input type="hidden" name="signer_groups" value="">
-            {{ fields.dropdownArrayField('signer_groups', '', scope.groups, __('Groupes', 'assetsign'), {'multiple': true, 'values': scope.mode == 2 ? scope.ids : [], 'full_width': true, 'is_horizontal': false, 'mb': 'mb-2'}) }}
-            <label class="form-check">
+            <label class="form-label" for="dropdown_signer_groups605">{{ __('Groupes', 'assetsign') }}</label>
+            {% do call('Dropdown::showFromArray', ['signer_groups', scope.groups, {'multiple': true, 'values': scope.mode == 2 ? scope.ids : [], 'width': '100%', 'rand': 605}]) %}
+            <label class="form-check mt-2">
               <input type="hidden" name="signer_subgroups" value="0">
               <input type="checkbox" class="form-check-input" name="signer_subgroups" value="1" {{ scope.subgroups ? 'checked' : '' }}>
               <span class="form-check-label">{{ __('Compter aussi les membres des sous-groupes', 'assetsign') }}</span>
@@ -118,7 +119,8 @@
           </div>
           <div class="col-md-7" data-assetsign-scope-panel="3">
             <input type="hidden" name="signer_profiles" value="">
-            {{ fields.dropdownArrayField('signer_profiles', '', scope.profiles, __('Profils', 'assetsign'), {'multiple': true, 'values': scope.mode == 3 ? scope.ids : [], 'full_width': true, 'is_horizontal': false, 'mb': 'mb-2'}) }}
+            <label class="form-label" for="dropdown_signer_profiles605">{{ __('Profils', 'assetsign') }}</label>
+            {% do call('Dropdown::showFromArray', ['signer_profiles', scope.profiles, {'multiple': true, 'values': scope.mode == 3 ? scope.ids : [], 'width': '100%', 'rand': 605}]) %}
           </div>
         </div>
         <div class="form-text">{{ __('Sert à suivre la conformité globale : combien de ces personnes ont signé la version en vigueur, toutes campagnes confondues. Rien n\'est envoyé et les campagnes ne changent pas. Seuls comptent les comptes actifs habilités dans l\'entité de la charte (et ses sous-entités si elle les concerne).', 'assetsign') }}</div>

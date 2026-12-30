@@ -88,7 +88,7 @@
             <label class="form-label" for="dropdown_groups_id605">{{ __('Groupe (sous-groupes compris)', 'assetsign') }}</label>
             {{ group_dropdown_safe_html|raw }}
           </div>
-          <div class="col-md-2"><button type="submit" class="btn btn-outline-primary w-100"><i class="ti ti-filter me-1"></i>{{ __('Filtrer', 'assetsign') }}</button></div>
+          <div class="col-md-2"><button type="submit" class="btn btn-outline-secondary w-100"><i class="ti ti-filter me-1"></i>{{ __('Filtrer', 'assetsign') }}</button></div>
         </form>
       </div>
       {% if can_launch and obstacle %}<div class="card-body border-bottom"><div class="alert alert-warning mb-0"><i class="ti ti-alert-triangle me-1"></i>{{ obstacle }}</div></div>{% endif %}
@@ -101,8 +101,8 @@
           {% for key, value in filters %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}
           {% if can_pick %}
             <div class="card-body border-bottom d-flex flex-wrap align-items-center gap-2">
-              <button type="submit" name="prepare" value="picked" class="btn btn-primary" data-assetsign-pick-submit disabled><i class="ti ti-clipboard-check me-1"></i>{{ __('Préparer une campagne avec les personnes cochées', 'assetsign') }} (<span data-assetsign-pick-count>0</span>)</button>
-              {% if bulk_count > 0 %}<button type="submit" name="prepare" value="all" class="btn btn-outline-primary"><i class="ti ti-users me-1"></i>{{ __('Avec toutes celles de la liste à qui rien n\'est demandé (%d)', 'assetsign')|format(bulk_count) }}</button>{% endif %}
+              <button type="submit" name="prepare" value="picked" class="btn btn-primary" data-assetsign-pick-submit disabled><i class="ti ti-clipboard-check me-1"></i><span>{{ __('Préparer une campagne avec les personnes cochées', 'assetsign') }} (<span data-assetsign-pick-count>0</span>)</span></button>
+              {% if bulk_count > 0 %}<button type="submit" name="prepare" value="all" class="btn btn-outline-secondary"><i class="ti ti-users me-1"></i>{{ __('Avec toutes les personnes non conformes de la liste, sans demande en cours (%d)', 'assetsign')|format(bulk_count) }}</button>{% endif %}
               <span class="text-muted small">{{ __('Rien n\'est envoyé à cette étape.', 'assetsign') }}</span>
             </div>
           {% endif %}

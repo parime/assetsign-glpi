@@ -13955,3 +13955,280 @@ msgid ""
 "Enregistrez d'abord la réception du colis et terminez le contrôle du retour."
 msgstr ""
 
+#: templates/_charter_compliance_rate.html.twig
+msgid "Personne dans le périmètre"
+msgstr ""
+
+#: templates/_charter_compliance_rate.html.twig
+#: templates/charter_compliance.html.twig
+#, php-format
+msgid "%1$d sur %2$d en règle"
+msgstr ""
+
+#: templates/_charter_compliance_rate.html.twig
+#: templates/charter_compliance.html.twig templates/charter_list.html.twig
+#: front/chartercompliance.php:126
+msgid "Conformité globale"
+msgstr ""
+
+#: templates/_charter_compliance_rate.html.twig
+msgid "Voir les personnes"
+msgstr ""
+
+#: templates/_charter_compliance_rate.html.twig
+msgid "Dans les entités que vous voyez"
+msgstr ""
+
+#: templates/charter_compliance_campaign.html.twig
+#, php-format
+msgid "Nouvelle campagne : %1$s, révision %2$s"
+msgstr ""
+
+#: templates/charter_compliance_campaign.html.twig
+msgid ""
+"Rien n'est encore envoyé. En lançant la campagne, chaque personne ci-dessous "
+"reçoit une demande de signature."
+msgstr ""
+
+#: templates/charter_compliance_campaign.html.twig
+msgid ""
+"GRC Manager affiche le taux de la dernière campagne de l'entité : après le "
+"lancement, ce sera celui de cette campagne, et non la conformité globale."
+msgstr ""
+
+#: templates/charter_compliance_campaign.html.twig
+#, php-format
+msgid "Personnes invitées : %d"
+msgstr ""
+
+#: templates/charter_compliance.html.twig
+msgid ""
+"Qui a signé la version en vigueur de cette charte, parmi toutes les "
+"personnes qui doivent la signer, quelle que soit la campagne."
+msgstr ""
+
+#: templates/charter_compliance.html.twig
+msgid ""
+"Cliquez sur un état pour filtrer la liste, cochez les personnes à qui "
+"demander une signature, puis préparez la campagne. Rien n'est envoyé avant "
+"que vous la lanciez."
+msgstr ""
+
+#: templates/charter_compliance.html.twig
+#, php-format
+msgid "Conformité globale : %1$s, révision %2$s"
+msgstr ""
+
+#: templates/charter_compliance.html.twig
+msgid "Fiche de la charte"
+msgstr ""
+
+#: templates/charter_compliance.html.twig
+msgid "Les personnes qui doivent signer ne sont pas définies"
+msgstr ""
+
+#: templates/charter_compliance.html.twig
+msgid ""
+"Choisissez-les dans la fiche de la charte : tous les utilisateurs actifs, "
+"des groupes ou des profils."
+msgstr ""
+
+#: templates/charter_compliance.html.twig templates/charter_form.html.twig
+msgid "Personnes qui doivent signer"
+msgstr ""
+
+#: templates/charter_compliance.html.twig
+#, php-format
+msgid ""
+"Ces chiffres portent seulement sur les entités que vous voyez : %1$d sur les "
+"%2$d de la charte."
+msgstr ""
+
+#: templates/charter_compliance.html.twig
+msgid ""
+"Ces chiffres portent sur les entités que vous voyez, soit toutes celles de "
+"la charte."
+msgstr ""
+
+#: templates/charter_compliance.html.twig
+msgid "Toutes"
+msgstr ""
+
+#: templates/charter_compliance.html.twig
+msgid ""
+"Une personne ignorée dans une campagne de cette version est comptée à part, "
+"hors du taux, comme dans la campagne."
+msgstr ""
+
+#: templates/charter_compliance.html.twig
+msgid ""
+"Une fiche de remise signée compte aussi, si la charte qu'elle porte est "
+"celle en vigueur."
+msgstr ""
+
+#: templates/charter_compliance.html.twig
+msgid "Tous les états"
+msgstr ""
+
+#: templates/charter_compliance.html.twig
+msgid "Groupe (sous-groupes compris)"
+msgstr ""
+
+#: templates/charter_compliance.html.twig
+msgid "Aucune personne ne correspond"
+msgstr ""
+
+#: templates/charter_compliance.html.twig
+msgid "Préparer une campagne avec les personnes cochées"
+msgstr ""
+
+#: templates/charter_compliance.html.twig
+#, php-format
+msgid ""
+"Avec toutes les personnes non conformes de la liste, sans demande en cours "
+"(%d)"
+msgstr ""
+
+#: templates/charter_compliance.html.twig
+msgid "Rien n'est envoyé à cette étape."
+msgstr ""
+
+#: templates/charter_compliance.html.twig
+msgid "Cocher les personnes non conformes de la page"
+msgstr ""
+
+#: templates/charter_compliance.html.twig
+msgid "Campagne ou fiche"
+msgstr ""
+
+#: templates/charter_compliance.html.twig
+#, php-format
+msgid "Choisir %s"
+msgstr ""
+
+#: templates/charter_compliance.html.twig
+#, php-format
+msgid "Fiche de remise %s"
+msgstr ""
+
+#: templates/charter_compliance.html.twig
+msgid "Dans une autre entité"
+msgstr ""
+
+#: templates/charter_form.html.twig
+msgid "Périmètre"
+msgstr ""
+
+#: templates/charter_form.html.twig
+msgid "Groupes"
+msgstr ""
+
+#: templates/charter_form.html.twig
+msgid "Compter aussi les membres des sous-groupes"
+msgstr ""
+
+#: templates/charter_form.html.twig
+msgid "Profils"
+msgstr ""
+
+#: templates/charter_form.html.twig
+msgid ""
+"Sert à suivre la conformité globale : combien de ces personnes ont signé la "
+"version en vigueur, toutes campagnes confondues. Rien n'est envoyé et les "
+"campagnes ne changent pas. Seuls comptent les comptes actifs habilités dans "
+"l'entité de la charte (et ses sous-entités si elle les concerne)."
+msgstr ""
+
+#: templates/charter_list.html.twig
+msgid "Périmètre non défini"
+msgstr ""
+
+#: front/chartercompliance.php:88
+msgid "Cochez au moins une personne qui n'est pas en règle."
+msgstr ""
+
+#: src/Campaign.php:234
+msgid "Personnes"
+msgstr ""
+
+#: src/Campaign.php:234
+msgid "Choisies dans la conformité de la charte"
+msgstr ""
+
+#: src/Campaign.php:408
+msgid ""
+"Aucune personne à inviter : celles que vous avez choisies sont en règle, ont "
+"déjà une demande en cours ou ne sont plus dans le périmètre."
+msgstr ""
+
+#: src/Charter.php:187
+msgid ""
+"Choisissez au moins un groupe ou un profil parmi les personnes qui doivent "
+"signer."
+msgstr ""
+
+#: src/CharterCompliance.php:69
+msgid "En règle"
+msgstr ""
+
+#: src/CharterCompliance.php:70
+msgid "Jamais signée"
+msgstr ""
+
+#: src/CharterCompliance.php:71
+msgid "Ancienne version signée"
+msgstr ""
+
+#: src/CharterCompliance.php:72
+msgid "Demande en cours"
+msgstr ""
+
+#: src/CharterCompliance.php:417
+msgid "Cette charte est inactive : activez-la pour la faire signer."
+msgstr ""
+
+#: src/CharterCompliance.php:418
+msgid ""
+"Choisissez l'entité de la charte ou une de ses sous-entités dans le "
+"sélecteur d'entité de GLPI pour préparer une campagne."
+msgstr ""
+
+#: src/CharterCompliance.php:419
+msgid "Cette charte n'a pas de contenu : complétez-la pour la faire signer."
+msgstr ""
+
+#: src/CharterScope.php:48
+msgid "Non défini (pas de suivi global)"
+msgstr ""
+
+#: src/CharterScope.php:49
+msgid "Tous les utilisateurs actifs"
+msgstr ""
+
+#: src/CharterScope.php:50
+msgid "Les membres d'un ou plusieurs groupes"
+msgstr ""
+
+#: src/CharterScope.php:51
+msgid "Les personnes qui ont un ou plusieurs profils"
+msgstr ""
+
+#: src/CharterScope.php:211
+#, php-format
+msgid "Groupe supprimé ou d'une autre entité (n° %d)"
+msgstr ""
+
+#: src/CharterScope.php:227
+#, php-format
+msgid "Profils : %s"
+msgstr ""
+
+#: src/CharterScope.php:228
+#, php-format
+msgid "Groupes : %s (sous-groupes compris)"
+msgstr ""
+
+#: src/CharterScope.php:229
+#, php-format
+msgid "Groupes : %s (sans les sous-groupes)"
+msgstr ""

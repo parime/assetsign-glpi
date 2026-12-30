@@ -18,5 +18,5 @@
 {% set rate_text = compliance.total == 0 ? __('Personne dans le périmètre', 'assetsign') : __('%1$d sur %2$d en règle', 'assetsign')|format(compliance.signed, compliance.total) %}
 {% if with_label|default(false) %}<strong>{{ __('Conformité globale', 'assetsign') }} :</strong>{% endif %}
 {% if compliance.url %}<a href="{{ compliance.url }}" class="text-decoration-underline" title="{{ __('Voir les personnes', 'assetsign') }}">{{ rate_text }}</a>{% else %}{{ rate_text }}{% endif %}
-{% if compliance.total > 0 %}<span class="badge {{ rate_class }}">{{ compliance.rate }} %</span>{% endif %}
+{% if compliance.total > 0 %}<span class="badge ms-1 {{ rate_class }}">{{ compliance.rate }} %</span>{% endif %}
 {% if compliance.is_partial %}<div class="text-muted small"><i class="ti ti-eye me-1"></i>{{ __('Dans les entités que vous voyez', 'assetsign') }}</div>{% endif %}

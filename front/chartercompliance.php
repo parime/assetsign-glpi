@@ -146,6 +146,7 @@ TemplateRenderer::getInstance()->display('@assetsign/charter_compliance.html.twi
       'name'    => 'groups_id',
       'value'   => $filters['groups_id'],
       'entity'  => $compliance->scope()->visibleEntities(),
+      'addicon' => false,
       'width'   => '100%',
       'rand'    => 605,
       'display' => false,
