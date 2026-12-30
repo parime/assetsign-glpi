@@ -567,19 +567,19 @@ class PhysicalInventory extends Compat\Base\PhysicalInventoryBase
               'scanned_by'    => (int) $scan['users_id'] > 0 ? getUserName((int) $scan['users_id']) : '',
               'scan_location' => self::locationName($scanLocation),
           ];
-         if (!empty($scan['is_deleted'])) {
+          if (!empty($scan['is_deleted'])) {
              $deleted[] = $scanData + [
                  'name'         => $item !== null ? (string) $item->getName() : '',
                  'date_deleted' => (string) $scan['date_deleted'],
                  'deleted_by'   => (int) $scan['users_id_deleted'] > 0 ? getUserName((int) $scan['users_id_deleted']) : '',
              ];
              continue;
-         }
+          }
           $status = !empty($scan['is_duplicate']) ? self::STATUS_EXTRA_DUPLICATE : self::STATUS_EXTRA;
-         if ($item !== null) {
+          if ($item !== null) {
              $scanned[$scan['itemtype'] . ':' . $scan['items_id']] = true;
              $status = in_array((int) ($item->fields['locations_id'] ?? 0), $this->getExpectedLocationIds($scanLocation), true) ? self::STATUS_FOUND : self::STATUS_MOVED;
-         }
+          }
           $rows[] = self::row($status, $item, $labels, $colors) + $scanData + ['scan_id' => (int) $scan['id']];
       }
 

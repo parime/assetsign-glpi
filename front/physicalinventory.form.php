@@ -43,7 +43,7 @@ if (isset($_POST['scan']) || isset($_POST['close']) || isset($_POST['delete_scan
    if (isset($_POST['close'])) {
       $campaign->close();
       Session::addMessageAfterRedirect(htmlescape(__('Campagne clôturée : le rapport est figé.', 'assetsign')));
-   } elseif (isset($_POST['delete_scan'])) {
+   } else if (isset($_POST['delete_scan'])) {
       // Issue #570 : la ligne doit appartenir a cette campagne, ouverte, et etre visible de l'utilisateur.
       $deleted = $campaign->deleteScan((int) $_POST['delete_scan'], (int) Session::getLoginUserID(), $entities);
       Session::addMessageAfterRedirect(htmlescape($deleted !== null
