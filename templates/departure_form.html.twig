@@ -89,9 +89,11 @@
       {% if remaining_licenses|length %}
         <div class="card-body">
           <div class="alert alert-warning mb-0" role="status">
-            <strong>{{ _n('Départ incomplet : %d licence est encore affectée à cette personne dans GLPI.', 'Départ incomplet : %d licences sont encore affectées à cette personne dans GLPI.', remaining_licenses|length, 'assetsign')|format(remaining_licenses|length) }}</strong>
-            {% if can_see_licenses %}<ul class="mb-1">{% for name in remaining_licenses %}<li>{{ name }}</li>{% endfor %}</ul>{% endif %}
-            <div>{{ __('Ouvrez une fiche de restitution non signée de ce départ, ajoutez la licence et cochez « Rendue » : elle sera libérée à la signature. Si tout est déjà signé, retirez la licence depuis sa fiche dans GLPI.', 'assetsign') }}</div>
+            <div>
+              <strong>{{ _n('Départ incomplet : %d licence est encore affectée à cette personne dans GLPI.', 'Départ incomplet : %d licences sont encore affectées à cette personne dans GLPI.', remaining_licenses|length, 'assetsign')|format(remaining_licenses|length) }}</strong>
+              {% if can_see_licenses %}<ul class="mb-1">{% for name in remaining_licenses %}<li>{{ name }}</li>{% endfor %}</ul>{% endif %}
+              <div>{{ __('Ouvrez une fiche de restitution non signée de ce départ, ajoutez la licence et cochez « Rendue » : elle sera libérée à la signature. Si tout est déjà signé, retirez la licence depuis sa fiche dans GLPI.', 'assetsign') }}</div>
+            </div>
           </div>
         </div>
       {% endif %}

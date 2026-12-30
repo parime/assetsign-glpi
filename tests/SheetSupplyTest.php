@@ -335,7 +335,7 @@ final class SheetSupplyTest extends AssetsignTestCase
        PassportEvent::recordForAssetsign($sheet);
        $user = new \User();
        $user->getFromDB($this->person);
-      foreach ([static fn () => PassportEvent::showForItem($this->computer), static fn () => PassportEvent::showForUser($user)] as $show) {
+      foreach ([fn () => PassportEvent::showForItem($this->computer), static fn () => PassportEvent::showForUser($user)] as $show) {
           $page = $this->render($show);
           $this->assertStringContainsString('PHPUnit licence CAO', $page);
           $this->assertStringNotContainsString(self::KEY, $page);
