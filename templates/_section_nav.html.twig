@@ -15,8 +15,7 @@
 {# Issue #330 : onglets de l'entrée Parc > AssetSign (GlpiPlugin\Assetsign\MenuSection::show()) :
    les rubriques, puis les pages de la rubrique affichée quand elle en a plusieurs. #}
 <nav class="mb-3" aria-label="AssetSign">
-   <div class="d-flex align-items-center gap-2">
-   <ul class="nav nav-tabs flex-fill" role="tablist">
+   <ul class="nav nav-tabs" role="tablist">
       {% for group in groups %}
          <li class="nav-item" role="presentation">
             <a class="nav-link text-body{{ group.active ? ' active fw-bold' : '' }}" href="{{ group.url }}" role="tab" aria-selected="{{ group.active ? 'true' : 'false' }}" data-assetsign-section="{{ group.key }}"{% if group.active %} aria-current="true"{% endif %}>
@@ -25,23 +24,30 @@
          </li>
       {% endfor %}
    </ul>
-      {# Issue #569 : espace du responsable, seulement pour un compte qui a une équipe. Simple lien, hors
-         de la barre d'onglets. #}
-      {% if team_url|default('') is not empty %}
-         <a class="btn btn-sm btn-outline-secondary text-nowrap" href="{{ team_url }}" data-assetsign-team><i class="ti ti-users-group me-1" aria-hidden="true"></i>{{ __('Mon équipe', 'assetsign') }}</a>
-      {% endif %}
-      {# Issue #606 : réglages du plugin, sans repasser par la liste des plugins. #}
-      {% if config_url|default('') is not empty %}
-         <a class="btn btn-sm btn-outline-secondary text-nowrap" href="{{ config_url }}" data-assetsign-config><i class="ti ti-settings me-1" aria-hidden="true"></i>{{ __('Configuration', 'assetsign') }}</a>
-      {% endif %}
-   </div>
-   {% if pages is not empty %}
-      <div class="d-flex flex-wrap gap-2 mt-2 assetsign-section-pages">
+   {% set has_team = team_url|default('') is not empty %}
+   {% set has_config = config_url|default('') is not empty %}
+   {% if pages is not empty or has_team or has_config %}
+      <div class="d-flex align-items-start gap-2 mt-2">
+      {% if pages is not empty %}
+      <div class="d-flex flex-wrap gap-2 assetsign-section-pages">
          {% for page in pages %}
             <a class="btn btn-sm {{ page.active ? 'btn-primary' : 'btn-outline-secondary' }}" href="{{ page.url }}"{% if page.active %} aria-current="page"{% endif %}>
                {% if page.icon %}<i class="{{ page.icon }} me-1"></i>{% endif %}{{ page.label }}
             </a>
          {% endfor %}
+      </div>
+      {% endif %}
+         {# Issue #611 : ces deux liens sont sous la barre, pour que les six rubriques tiennent sur une ligne. #}
+         <div class="d-flex gap-2 ms-auto">
+            {# Issue #569 : espace du responsable, seulement pour un compte qui a une équipe. #}
+            {% if has_team %}
+               <a class="btn btn-sm btn-ghost-secondary text-nowrap" href="{{ team_url }}" data-assetsign-team><i class="ti ti-users-group me-1" aria-hidden="true"></i>{{ __('Mon équipe', 'assetsign') }}</a>
+            {% endif %}
+            {# Issue #606 : réglages du plugin, sans repasser par la liste des plugins. #}
+            {% if has_config %}
+               <a class="btn btn-sm btn-ghost-secondary text-nowrap" href="{{ config_url }}" data-assetsign-config><i class="ti ti-settings me-1" aria-hidden="true"></i>{{ __('Configuration', 'assetsign') }}</a>
+            {% endif %}
+         </div>
       </div>
    {% endif %}
 </nav>

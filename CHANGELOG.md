@@ -43,7 +43,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - L'onglet « Fiches de maintenance » de Parc > AssetSign s'appelle « Maintenance », pour que toutes les
-  rubriques tiennent sur une ligne (#611).
+  rubriques tiennent sur une ligne (#611). Les liens « Mon équipe » et « Configuration » sont juste dessous.
 
 ### Fixed
 

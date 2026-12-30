@@ -1,0 +1,45 @@
+<?php
+
+/**
+ * -------------------------------------------------------------------------
+ * AssetSign for GLPI
+ * Copyright (C) 2026 Vincent GUILLOTTE
+ * https://github.com/parime/assetsign-glpi
+ * -------------------------------------------------------------------------
+ * LICENSE
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version. See LICENSE for the full text.
+ * -------------------------------------------------------------------------
+ */
+
+namespace GlpiPlugin\Assetsign\Compat;
+
+use User;
+
+/**
+ * GLPI 12 demande de ressaisir le mot de passe avant d'ouvrir une fiche utilisateur ; en attendant, User::can()
+ * répond non. GLPI 11 n'a pas cette méthode : rien ne change.
+ */
+final class ReAuthentication {
+   /**
+    * La personne connectée a-t-elle le droit de lire ce compte ? Mêmes règles que User::can() : droit du
+    * profil, puis entités. Sert à afficher un nom ou un lien ; la fiche du compte garde sa propre demande.
+    */
+   public static function canReadUser(User $user, int $id): bool {
+      if ($id <= 0) {
+         return false;
+      }
+
+      return $user->can($id, READ)
+         || (self::isNeeded() && User::canView() && $user->getFromDB($id) && $user->canViewItem());
+   }
+
+   private static function isNeeded(): bool {
+      $method = [User::class, 'isUserReauthenticationNeeded'];
+
+      return is_callable($method) && $method() === true;
+   }
+}

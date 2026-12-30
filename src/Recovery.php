@@ -292,7 +292,7 @@ class Recovery extends CommonGLPI
          }
           $rows[] = $person + [
               'state_label'   => $labels[$person['state']] ?? '',
-              'user_url'      => $exists && $user->can((int) $person['users_id'], READ) ? User::getFormURLWithID((int) $person['users_id']) : null,
+              'user_url'      => $exists && \GlpiPlugin\Assetsign\Compat\ReAuthentication::canReadUser($user, (int) $person['users_id']) ? User::getFormURLWithID((int) $person['users_id']) : null,
               'departure_url' => $departureId > 0 && (new Departure())->can($departureId, READ) ? $departureUrl . $departureId : null,
               'can_prepare'   => $canUpdate && $departureId === 0 && $denial === null,
               'denial'        => $denial,

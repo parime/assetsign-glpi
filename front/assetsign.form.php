@@ -91,7 +91,7 @@ if ($id <= 0 && $_POST === [] && Session::haveRight(Assetsign::$rightname, UPDAT
     $forUser = null;
    if (isset($_GET['for_user'])) {
        $forUser = new User();
-      if (!is_scalar($_GET['for_user']) || !$forUser->can((int) $_GET['for_user'], READ)) {
+      if (!is_scalar($_GET['for_user']) || !\GlpiPlugin\Assetsign\Compat\ReAuthentication::canReadUser($forUser, (int) $_GET['for_user'])) {
           throw new \Glpi\Exception\Http\NotFoundHttpException();
       }
    }
