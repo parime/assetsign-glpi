@@ -65,6 +65,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   page liste les retraits à préparer, les prêts en cours et en retard ; à l'échéance, ou quelques jours
   avant (réglable), la restitution est proposée, jamais créée ni clôturée automatiquement. Le rappel et
   le ticket de retard restent ceux des prêts temporaires.
+
+### Changed
+
+- La page « Export des documents signés » est maintenant dans Parc > AssetSign > Pilotage du parc, à côté
+  du contrôle d'intégrité (#323).
+- **Gabarits gérés dans les intitulés seulement** (#606). La page de configuration n'édite plus les
+  gabarits : chaque onglet de fiche indique le gabarit utilisé et mène à la liste. L'onglet « Compte
+  rendu d'intervention », qui ne contenait que son gabarit, disparaît.
+- **Un seul gabarit par défaut par type et par entité** (#607). Le dernier choisi remplace le précédent.
+  À l'entité racine, le seul gabarit par défaut d'un type ne peut plus être supprimé, désactivé, déplacé
+  ni perdre son statut, dans l'interface, par action massive ou par l'API ; un message explique pourquoi.
+- **« Signaler un problème » : réglage allégé** (#609). Les quatre listes de formulaires du catalogue ne
+  s'affichent que si le renvoi vers un formulaire est choisi. Leur valeur est gardée quand elles sont
+  masquées.
+
+## [2.49.0] - 2026-12-30
+
+### Added
+
 - **Licences logicielles et consommables sur les fiches de remise et de restitution** (#557). Deux cases
   par entité, désactivées par défaut (Configuration > AssetSign > Compléments). À l'envoi de la remise,
   la licence est affectée à la personne et les consommables sortent du stock avec les affectations de
@@ -82,20 +101,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   fait qu'avancer. Rien n'est posé pour un élément déclaré manquant au retour. L'écriture demande le
   droit de modifier le matériel et ses informations financières : celui de la personne qui scanne ou,
   à la signature, du technicien de la fiche. Elle est tracée dans l'historique du matériel.
-
-### Changed
-
-- La page « Export des documents signés » est maintenant dans Parc > AssetSign > Pilotage du parc, à côté
-  du contrôle d'intégrité (#323).
-- **Gabarits gérés dans les intitulés seulement** (#606). La page de configuration n'édite plus les
-  gabarits : chaque onglet de fiche indique le gabarit utilisé et mène à la liste. L'onglet « Compte
-  rendu d'intervention », qui ne contenait que son gabarit, disparaît.
-- **Un seul gabarit par défaut par type et par entité** (#607). Le dernier choisi remplace le précédent.
-  À l'entité racine, le seul gabarit par défaut d'un type ne peut plus être supprimé, désactivé, déplacé
-  ni perdre son statut, dans l'interface, par action massive ou par l'API ; un message explique pourquoi.
-- **« Signaler un problème » : réglage allégé** (#609). Les quatre listes de formulaires du catalogue ne
-  s'affichent que si le renvoi vers un formulaire est choisi. Leur valeur est gardée quand elles sont
-  masquées.
 
 ### Fixed
 
