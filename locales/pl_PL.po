@@ -10690,3 +10690,48 @@ msgstr "Wszystkie zasoby"
 
 msgid "Voir ces matériels"
 msgstr "Zobacz te zasoby"
+
+#, php-format
+msgid "« %s » : ligne supprimée du rapport."
+msgstr "„%s”: wiersz usunięty z raportu."
+
+msgid "Cette ligne n'a pas pu être supprimée : elle l'est déjà, ou la campagne est clôturée."
+msgstr "Nie udało się usunąć tego wiersza: jest już usunięty albo kampania jest zamknięta."
+
+msgid "Ce lieu ne fait pas partie de la campagne : choisissez-en un dans la liste."
+msgstr "Ta lokalizacja nie należy do kampanii: wybierz jedną z listy."
+
+msgid "Lieu du scan"
+msgstr "Lokalizacja skanowania"
+
+msgid "Le lieu choisi est enregistré avec chaque scan, caméra comprise. Un matériel que GLPI range ailleurs que dans ce lieu ou ses sous-lieux est signalé « À un autre emplacement »."
+msgstr "Wybrana lokalizacja jest zapisywana przy każdym skanowaniu, także kamerą. Sprzęt, który według GLPI znajduje się poza tą lokalizacją i jej podlokalizacjami, jest oznaczany jako „W innej lokalizacji”."
+
+msgid "Lieu où vous vous trouvez"
+msgstr "Miejsce, w którym jesteś"
+
+msgid "Supprimer cette ligne du rapport ?"
+msgstr "Usunąć ten wiersz z raportu?"
+
+msgid "Effacer les filtres"
+msgstr "Wyczyść filtry"
+
+#, php-format
+msgid "Filtrer : %s"
+msgstr "Filtruj: %s"
+
+msgid "Lignes affichées :"
+msgstr "Wyświetlane wiersze:"
+
+#, php-format
+msgid "Lignes supprimées du rapport : %d"
+msgstr "Wiersze usunięte z raportu: %d"
+
+msgid "Supprimer cette ligne"
+msgstr "Usuń ten wiersz"
+
+msgid "Supprimée par"
+msgstr "Usunięte przez"
+
+msgid "Tous"
+msgstr "Wszystkie"

@@ -12085,3 +12085,48 @@ msgstr "Всё оборудование"
 
 msgid "Voir ces matériels"
 msgstr "Показать это оборудование"
+
+#, php-format
+msgid "« %s » : ligne supprimée du rapport."
+msgstr "«%s»: строка удалена из отчёта."
+
+msgid "Cette ligne n'a pas pu être supprimée : elle l'est déjà, ou la campagne est clôturée."
+msgstr "Не удалось удалить строку: она уже удалена или кампания закрыта."
+
+msgid "Ce lieu ne fait pas partie de la campagne : choisissez-en un dans la liste."
+msgstr "Это местоположение не входит в кампанию: выберите одно из списка."
+
+msgid "Lieu du scan"
+msgstr "Место сканирования"
+
+msgid "Le lieu choisi est enregistré avec chaque scan, caméra comprise. Un matériel que GLPI range ailleurs que dans ce lieu ou ses sous-lieux est signalé « À un autre emplacement »."
+msgstr "Выбранное местоположение сохраняется при каждом сканировании, в том числе камерой. Оборудование, которое в GLPI числится вне этого местоположения и вложенных в него, отмечается как «В другом месте»."
+
+msgid "Lieu où vous vous trouvez"
+msgstr "Где вы находитесь"
+
+msgid "Supprimer cette ligne du rapport ?"
+msgstr "Удалить эту строку из отчёта?"
+
+msgid "Effacer les filtres"
+msgstr "Сбросить фильтры"
+
+#, php-format
+msgid "Filtrer : %s"
+msgstr "Фильтр: %s"
+
+msgid "Lignes affichées :"
+msgstr "Показано строк:"
+
+#, php-format
+msgid "Lignes supprimées du rapport : %d"
+msgstr "Удалено строк из отчёта: %d"
+
+msgid "Supprimer cette ligne"
+msgstr "Удалить эту строку"
+
+msgid "Supprimée par"
+msgstr "Кем удалено"
+
+msgid "Tous"
+msgstr "Все"

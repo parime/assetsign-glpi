@@ -288,6 +288,12 @@ Chaque matériel reconnu s'ajoute aussitôt à la liste ; un matériel sans éti
 main (numéro de série, numéro d'inventaire ou nom). La caméra exige une connexion HTTPS ; le
 décodage se fait dans le navigateur, rien n'est envoyé ailleurs qu'à GLPI.
 
+Avant de scanner, indiquez le **lieu où vous vous trouvez** : la liste propose le lieu de la campagne
+et, si elle les inclut, ses sous-lieux. Il est enregistré avec chaque scan (caméra comprise) et reste
+choisi jusqu'à ce que vous le changiez. Un matériel que GLPI range ailleurs que dans ce lieu ou ses
+sous-lieux est classé *À un autre emplacement*, même s'il reste dans le périmètre de la campagne.
+Si vous gardez le lieu de la campagne, tout son périmètre convient.
+
 Le **rapport de rapprochement** classe chaque matériel : *Trouvé* (scanné, rangé dans ce lieu dans
 GLPI), *À un autre emplacement* (scanné ici, mais GLPI le place ailleurs), *Absent* (attendu dans
 ce lieu, pas scanné), *En trop* (code qui ne correspond à aucun matériel de vos entités). L'export
@@ -295,6 +301,15 @@ CSV sert de preuve d'inventaire ; **Clôturer la campagne** fige le rapport. Le 
 jamais le parc : corrigez les écarts depuis la fiche du matériel. Il faut le droit de lecture
 AssetSign pour consulter, et le droit de modification pour créer une campagne et scanner ; seul le
 matériel de vos entités est pris en compte.
+
+- **Filtrer le rapport** : un filtre par colonne (résultat, matériel, numéro de série, emplacement
+  dans GLPI, lieu du scan, scan), sans tenir compte des accents ni des majuscules. Les filtres
+  restent en place pendant les scans. L'export CSV contient toujours toutes les lignes.
+- **Supprimer une ligne** (erreur de saisie) : la corbeille au bout de la ligne, avec confirmation,
+  tant que la campagne est ouverte et avec le droit de modification. Un matériel attendu redevient
+  *Absent* et peut être scanné de nouveau. La ligne reste visible sous le rapport, dans « Lignes
+  supprimées du rapport », avec le nom de la personne et la date. Un matériel *Absent* n'a pas de
+  corbeille : il n'a pas été scanné.
 
 ### Calendrier des échéances
 
@@ -721,12 +736,26 @@ item is added to the list at once; an item without a label can be typed in (seri
 inventory number or name). The camera requires an HTTPS connection; decoding happens in the
 browser, nothing is sent anywhere but GLPI.
 
+Before scanning, choose **where you are**: the list offers the campaign location and, when the
+campaign includes them, its sub-locations. It is saved with every scan (camera included) and stays
+selected until you change it. An item that GLPI places outside this location and its sub-locations
+is classified *At another location*, even if it is still within the campaign scope. If you keep the
+campaign location, its whole scope is accepted.
+
 The **reconciliation report** classifies each item: *Found* (scanned, stored in this location in
 GLPI), *At another location* (scanned here, but GLPI places it elsewhere), *Missing* (expected in
 this location, not scanned), *Extra* (a code matching no item of your entities). The CSV export is
 the inventory evidence; **Close the campaign** freezes the report. The plugin never changes the
 fleet: fix the gaps from the item's form. Viewing requires the AssetSign read right; creating a
 campaign and scanning require the update right; only items of your entities are taken into account.
+
+- **Filter the report**: one filter per column (result, item, serial number, location in GLPI, scan
+  location, scan), ignoring accents and case. Filters stay in place while you scan. The CSV export
+  always contains every row.
+- **Delete a row** (typing mistake): the bin at the end of the row, with a confirmation, while the
+  campaign is open and with the update right. An expected item becomes *Missing* again and can be
+  scanned again. The row stays visible below the report, under "Rows deleted from the report", with
+  the person's name and the date. A *Missing* item has no bin: it was not scanned.
 
 ### Chain of custody of a seized item
 

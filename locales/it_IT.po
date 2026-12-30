@@ -10761,3 +10761,48 @@ msgstr "Tutti i dispositivi"
 
 msgid "Voir ces matériels"
 msgstr "Vedi questi dispositivi"
+
+#, php-format
+msgid "« %s » : ligne supprimée du rapport."
+msgstr "«%s»: riga eliminata dal rapporto."
+
+msgid "Cette ligne n'a pas pu être supprimée : elle l'est déjà, ou la campagne est clôturée."
+msgstr "Impossibile eliminare questa riga: è già eliminata oppure la campagna è chiusa."
+
+msgid "Ce lieu ne fait pas partie de la campagne : choisissez-en un dans la liste."
+msgstr "Questa ubicazione non fa parte della campagna: sceglierne una dall'elenco."
+
+msgid "Lieu du scan"
+msgstr "Ubicazione della scansione"
+
+msgid "Le lieu choisi est enregistré avec chaque scan, caméra comprise. Un matériel que GLPI range ailleurs que dans ce lieu ou ses sous-lieux est signalé « À un autre emplacement »."
+msgstr "L'ubicazione scelta viene registrata a ogni scansione, fotocamera compresa. Un dispositivo che GLPI colloca fuori da questa ubicazione e dalle sue sottoubicazioni è segnalato come «In un'altra ubicazione»."
+
+msgid "Lieu où vous vous trouvez"
+msgstr "Ubicazione in cui ti trovi"
+
+msgid "Supprimer cette ligne du rapport ?"
+msgstr "Eliminare questa riga dal rapporto?"
+
+msgid "Effacer les filtres"
+msgstr "Cancella i filtri"
+
+#, php-format
+msgid "Filtrer : %s"
+msgstr "Filtra: %s"
+
+msgid "Lignes affichées :"
+msgstr "Righe visualizzate:"
+
+#, php-format
+msgid "Lignes supprimées du rapport : %d"
+msgstr "Righe eliminate dal rapporto: %d"
+
+msgid "Supprimer cette ligne"
+msgstr "Elimina questa riga"
+
+msgid "Supprimée par"
+msgstr "Eliminata da"
+
+msgid "Tous"
+msgstr "Tutti"

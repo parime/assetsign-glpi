@@ -20,10 +20,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   ouvre un ticket de réapprovisionnement prérempli, jamais créé d'office. Cinq cartes pour le tableau
   de bord de GLPI. Tout est limité aux entités actives et aux types de matériel que l'utilisateur
   peut lire.
+- **Inventaire physique : lieu du technicien, correction et filtres** (#570). En saisie manuelle comme
+  à la caméra, le technicien choisit le lieu où il se trouve, parmi le lieu de la campagne et ses
+  sous-lieux si elle les inclut ; il est enregistré avec chaque scan, affiché dans le rapport et ajouté
+  à l'export CSV. Un matériel que GLPI range hors de ce lieu est classé « À un autre emplacement ».
+  Une ligne saisie par erreur se supprime du rapport, avec confirmation, tant que la campagne est
+  ouverte (droit de modification AssetSign) ; elle reste listée sous le rapport avec son auteur et la
+  date. Un filtre par colonne aide à retrouver un matériel dans un grand rapport.
 
 ### Changed
 
 - Affichage des éléments liés (matériels, personnes, tickets) aligné sur les droits de GLPI.
+
+### Fixed
+
+- Inventaire physique : la clôture d'une campagne demande de nouveau confirmation (#570).
 
 ## [2.43.0] - 2026-12-29
 

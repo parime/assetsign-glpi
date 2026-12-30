@@ -10582,3 +10582,48 @@ msgstr "All assets"
 
 msgid "Voir ces matériels"
 msgstr "See these assets"
+
+#, php-format
+msgid "« %s » : ligne supprimée du rapport."
+msgstr "“%s”: row deleted from the report."
+
+msgid "Cette ligne n'a pas pu être supprimée : elle l'est déjà, ou la campagne est clôturée."
+msgstr "This row could not be deleted: it already is, or the campaign is closed."
+
+msgid "Ce lieu ne fait pas partie de la campagne : choisissez-en un dans la liste."
+msgstr "This location is not part of the campaign: choose one from the list."
+
+msgid "Lieu du scan"
+msgstr "Scan location"
+
+msgid "Le lieu choisi est enregistré avec chaque scan, caméra comprise. Un matériel que GLPI range ailleurs que dans ce lieu ou ses sous-lieux est signalé « À un autre emplacement »."
+msgstr "The chosen location is saved with every scan, camera included. An item that GLPI places outside this location and its sub-locations is reported as “At another location”."
+
+msgid "Lieu où vous vous trouvez"
+msgstr "Where you are"
+
+msgid "Supprimer cette ligne du rapport ?"
+msgstr "Delete this row from the report?"
+
+msgid "Effacer les filtres"
+msgstr "Clear filters"
+
+#, php-format
+msgid "Filtrer : %s"
+msgstr "Filter: %s"
+
+msgid "Lignes affichées :"
+msgstr "Rows shown:"
+
+#, php-format
+msgid "Lignes supprimées du rapport : %d"
+msgstr "Rows deleted from the report: %d"
+
+msgid "Supprimer cette ligne"
+msgstr "Delete this row"
+
+msgid "Supprimée par"
+msgstr "Deleted by"
+
+msgid "Tous"
+msgstr "All"

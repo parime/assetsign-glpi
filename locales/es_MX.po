@@ -10715,3 +10715,48 @@ msgstr "Todos los equipos"
 
 msgid "Voir ces matériels"
 msgstr "Ver estos equipos"
+
+#, php-format
+msgid "« %s » : ligne supprimée du rapport."
+msgstr "«%s»: línea eliminada del informe."
+
+msgid "Cette ligne n'a pas pu être supprimée : elle l'est déjà, ou la campagne est clôturée."
+msgstr "No se pudo eliminar esta línea: ya está eliminada o la campaña está cerrada."
+
+msgid "Ce lieu ne fait pas partie de la campagne : choisissez-en un dans la liste."
+msgstr "Esta ubicación no forma parte de la campaña: elija una de la lista."
+
+msgid "Lieu du scan"
+msgstr "Ubicación del escaneo"
+
+msgid "Le lieu choisi est enregistré avec chaque scan, caméra comprise. Un matériel que GLPI range ailleurs que dans ce lieu ou ses sous-lieux est signalé « À un autre emplacement »."
+msgstr "La ubicación elegida se guarda con cada escaneo, incluida la cámara. Un equipo que GLPI sitúa fuera de esta ubicación y de sus sububicaciones se señala como «En otra ubicación»."
+
+msgid "Lieu où vous vous trouvez"
+msgstr "Ubicación en la que se encuentra"
+
+msgid "Supprimer cette ligne du rapport ?"
+msgstr "¿Eliminar esta línea del informe?"
+
+msgid "Effacer les filtres"
+msgstr "Borrar los filtros"
+
+#, php-format
+msgid "Filtrer : %s"
+msgstr "Filtrar: %s"
+
+msgid "Lignes affichées :"
+msgstr "Líneas mostradas:"
+
+#, php-format
+msgid "Lignes supprimées du rapport : %d"
+msgstr "Líneas eliminadas del informe: %d"
+
+msgid "Supprimer cette ligne"
+msgstr "Eliminar esta línea"
+
+msgid "Supprimée par"
+msgstr "Eliminada por"
+
+msgid "Tous"
+msgstr "Todos"
