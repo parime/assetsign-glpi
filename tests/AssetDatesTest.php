@@ -121,7 +121,7 @@ final class AssetDatesTest extends AssetsignTestCase
        $this->assertSame([$today, $today], $this->dates($computer));
        $this->assertSame([$today, $today], $this->dates($monitor));
        $logged = $DB->request(['FROM' => 'glpi_logs', 'WHERE' => [
-           'itemtype' => 'Computer', 'items_id' => $computer->getID(), 'itemtype_link' => 'Infocom', 'new_value' => ['LIKE', $today . '%'],
+           'itemtype' => 'Computer', 'items_id' => $computer->getID(), 'new_value' => $today,
        ]]);
        $this->assertCount(2, $logged, 'une ligne d\'historique par date');
 
