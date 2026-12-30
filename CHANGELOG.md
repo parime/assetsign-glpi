@@ -7,8 +7,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [2.51.0] - 2026-12-30
-
 ### Added
 
 - **Budget du service sur le matériel, à la signature** (#509). Option par entité, désactivée par défaut
@@ -28,6 +26,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   configuration ; le mot de passe du fichier n'est pas enregistré. Un échec ne perd jamais la signature :
   la fiche l'affiche avec sa cause. Le contrôle d'intégrité vérifie aussi le scellement, et la page
   d'accueil des administrateurs prévient avant l'expiration du certificat.
+
+## [2.51.0] - 2026-12-30
+
+### Added
+
 - **Fiche d'un arrivant sans compte GLPI, puis rattachement confirmé** (#513). Une case par entité,
   désactivée par défaut (Configuration > AssetSign > onglet Général). « Nouvelle attribution » propose
   alors « Arrivant sans compte » : le technicien saisit le prénom et le nom, et la fiche est préparée.
