@@ -256,6 +256,12 @@ final class DocumentSealTest extends AssetsignTestCase
 
       $entityId = $this->createTestEntity(0, 'PHPUnit Scellement périmé');
       $this->enable($entityId, ['alert_days' => 365]);
+      // Bien en deçà des 365 jours d'alerte : le résultat ne dépend pas de la seconde de création.
+      $soon = SealFixtures::certificate(['days' => 300]);
+      $DB->update(SealSettings::TABLE, [
+         'certificate' => $soon['cert'],
+         'private_key' => (new \GLPIKey())->encrypt($soon['key']),
+      ], ['entities_id' => $entityId]);
       $this->assertSame('expiring', SealSettings::display($entityId)['state']);
       $alerts = SealSettings::expiring([$entityId]);
       $this->assertSame([$entityId], array_column($alerts, 'entities_id'));
