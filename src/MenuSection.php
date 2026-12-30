@@ -112,15 +112,15 @@ final class MenuSection
                'purpose'  => __('Les chartes informatiques que les personnes signent (responsabilité du matériel, usage de l\'IA, confidentialité...), avec leur responsable et leur prochaine révision.', 'assetsign'),
                'expected' => __('Ajoutez une charte, choisissez son responsable et la date de sa prochaine révision : il est prévenu à l\'approche de cette date, puis quand elle est dépassée. Le texte n\'est jamais modifié automatiquement.', 'assetsign'),
            ],
-           DisposalRequest::class => [
-               'page'     => 'disposalrequests',
-               'purpose'  => __('Les sorties du parc proposées (don, vente, destruction, réforme) : qui les a demandées, qui les a approuvées ou refusées, quand et pourquoi.', 'assetsign'),
-               'expected' => __('L\'approbateur répond dans le ticket de la demande. Après son accord, ouvrez le matériel et créez la fiche de sortie. Une sortie se propose depuis l\'onglet Attributions du matériel.', 'assetsign'),
-           ],
            WipeAttestation::class => [
                'page'     => 'wipe',
                'purpose'  => __('Les preuves d\'effacement des données d\'un matériel avant un don, une vente ou une destruction.', 'assetsign'),
                'expected' => __('Enregistrez une attestation pour chaque matériel qui quitte le parc. La liste du haut montre les matériels déjà sortis sans attestation, à rattraper.', 'assetsign'),
+           ],
+           DisposalRequest::class => [
+               'page'     => 'disposalrequests',
+               'purpose'  => __('Les sorties du parc proposées (don, vente, destruction, réforme) : qui les a demandées, qui les a approuvées ou refusées, quand et pourquoi.', 'assetsign'),
+               'expected' => __('L\'approbateur répond dans le ticket de la demande. Après son accord, ouvrez le matériel et créez la fiche de sortie. Une sortie se propose depuis l\'onglet Attributions du matériel.', 'assetsign'),
            ],
            CustodyCase::class => [
                'page'     => 'custody',

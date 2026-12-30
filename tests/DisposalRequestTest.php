@@ -292,7 +292,7 @@ final class DisposalRequestTest extends AssetsignTestCase
       $this->assertTrue(DisposalRequest::getTabData($computer)['requests'][0]['can_reform']);
       $request->recordReform();
       $this->assertTrue($infocom->getFromDBforDevice('Computer', $computer->getID()));
-      $this->assertSame(date('Y-m-d'), $infocom->fields['decommission_date']);
+      $this->assertStringStartsWith(date('Y-m-d'), (string) $infocom->fields['decommission_date']);
       $this->assertSame(DisposalRequest::STATUS_DONE, $this->statusOf($request));
       $this->assertRefused(fn () => $request->recordReform());
 

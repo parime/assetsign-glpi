@@ -13700,3 +13700,317 @@ msgstr ""
 msgid ""
 "Enregistrez d'abord la réception du colis et terminez le contrôle du retour."
 msgstr ""
+
+#: templates/_disposal_request_decision.html.twig
+#, php-format
+msgid "Réponse de %1$s le %2$s"
+msgstr ""
+
+#: templates/_disposal_settings.html.twig
+msgid ""
+"Le technicien propose la sortie depuis le matériel, avec son motif. GLPI "
+"crée un ticket et demande sa validation à l'approbateur. La fiche de sortie "
+"ne peut être créée qu'après son accord. La personne qui demande ne peut pas "
+"approuver sa propre demande."
+msgstr ""
+
+#: templates/_disposal_settings.html.twig
+msgid "Sorties à faire approuver"
+msgstr ""
+
+#: templates/_disposal_settings.html.twig
+msgid ""
+"Aucune case cochée : les fiches se créent sans approbation. Pour la réforme, "
+"il n'y a pas de fiche : la date de réforme de l'onglet Gestion n'est posée "
+"qu'après l'accord."
+msgstr ""
+
+#: templates/_disposal_settings.html.twig
+msgid "Personne qui approuve"
+msgstr ""
+
+#: templates/_disposal_settings.html.twig
+msgid "Ou groupe qui approuve"
+msgstr ""
+
+#: templates/_disposal_settings.html.twig
+msgid ""
+"Le groupe n'est utilisé que si aucune personne n'est choisie ; la réponse "
+"d'un seul de ses membres suffit. L'approbateur a besoin du droit de valider "
+"les demandes dans son profil GLPI. Les messages sont ceux de la validation "
+"des tickets (Configuration > Notifications)."
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid "Approbation"
+msgstr ""
+
+#: templates/disposalrequest_list.html.twig
+msgid "Toutes"
+msgstr ""
+
+#: templates/disposalrequest_list.html.twig
+msgid "Aucune demande de sortie"
+msgstr ""
+
+#: templates/disposalrequest_list.html.twig
+msgid "Aucune demande de sortie en cours"
+msgstr ""
+
+#: templates/disposalrequest_list.html.twig front/disposalrequest.form.php:31
+msgid "Une sortie se propose depuis l'onglet Attributions du matériel."
+msgstr ""
+
+#: templates/disposalrequest_list.html.twig
+#: templates/_disposal_requests.html.twig
+msgid "Demande"
+msgstr ""
+
+#: templates/disposalrequest_list.html.twig
+#: templates/_disposal_requests.html.twig
+#, php-format
+msgid "Par %1$s le %2$s"
+msgstr ""
+
+#: templates/_disposal_request_actions.html.twig
+msgid "Répondre dans le ticket"
+msgstr ""
+
+#: templates/_disposal_request_actions.html.twig
+msgid "Fiche de sortie"
+msgstr ""
+
+#: templates/_disposal_request_actions.html.twig
+msgid "Enregistrer la date de réforme"
+msgstr ""
+
+#: templates/_disposal_requests.html.twig
+msgid "Sortie du parc à faire approuver"
+msgstr ""
+
+#: templates/_disposal_requests.html.twig
+msgid ""
+"Cette entité fait approuver la sortie d'un matériel avant de créer sa fiche."
+msgstr ""
+
+#: templates/_disposal_requests.html.twig
+#, php-format
+msgid "La demande sera envoyée à : %s."
+msgstr ""
+
+#: templates/_disposal_requests.html.twig
+msgid "Sortie proposée"
+msgstr ""
+
+#: templates/_disposal_requests.html.twig
+msgid "Choisir"
+msgstr ""
+
+#: templates/_disposal_requests.html.twig
+msgid "Exemple : écran cassé, réparation plus chère que le remplacement"
+msgstr ""
+
+#: templates/_disposal_requests.html.twig
+msgid "Proposer la sortie"
+msgstr ""
+
+#: templates/components/disposal_blocked_message.html.twig
+msgid "Ouvrir l'onglet Attributions du matériel"
+msgstr ""
+
+#: front/disposalrequest.form.php:49
+msgid ""
+"Sortie proposée. La fiche pourra être créée après l'accord de l'approbateur."
+msgstr ""
+
+#: front/disposalrequest.form.php:52 src/DisposalRequest.php:515
+msgid "Demande de sortie annulée."
+msgstr ""
+
+#: front/disposalrequest.form.php:55
+msgid "Réforme enregistrée."
+msgstr ""
+
+#: src/DisposalRequest.php:62
+msgid "Demande de sortie"
+msgid_plural "Demandes de sortie"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/DisposalRequest.php:100
+msgid "En attente d'approbation"
+msgstr ""
+
+#: src/DisposalRequest.php:101
+msgid "Approuvée, sortie à faire"
+msgstr ""
+
+#: src/DisposalRequest.php:102
+msgid "Refusée"
+msgstr ""
+
+#: src/DisposalRequest.php:104
+msgid "Sortie enregistrée"
+msgstr ""
+
+#: src/DisposalRequest.php:148
+msgid ""
+"Approbateur refusé : cette personne n'a pas le droit d'approuver une demande "
+"dans cette entité (droit « Validation » des tickets de son profil). Le "
+"réglage précédent est conservé."
+msgstr ""
+
+#: src/DisposalRequest.php:150
+msgid ""
+"Groupe d'approbateurs refusé : aucun de ses membres n'a le droit d'approuver "
+"une demande dans cette entité. Le réglage précédent est conservé."
+msgstr ""
+
+#: src/DisposalRequest.php:152
+msgid ""
+"Approbation des sorties non enregistrée : choisissez d'abord la personne ou "
+"le groupe qui approuve. Le réglage précédent est conservé."
+msgstr ""
+
+#: src/DisposalRequest.php:257
+msgid "Cette sortie attend encore son approbation : rien n'a été créé."
+msgstr ""
+
+#: src/DisposalRequest.php:258
+msgid ""
+"Cette sortie doit d'abord être approuvée : proposez-la depuis l'onglet "
+"Attributions du matériel."
+msgstr ""
+
+#: src/DisposalRequest.php:323
+#, php-format
+msgid "Sortie approuvée enregistrée : %s"
+msgstr ""
+
+#: src/DisposalRequest.php:384
+msgid "Cette sortie ne peut pas être proposée pour ce matériel."
+msgstr ""
+
+#: src/DisposalRequest.php:388
+msgid ""
+"Indiquez le motif de la sortie : l'approbateur en a besoin pour décider."
+msgstr ""
+
+#: src/DisposalRequest.php:391
+msgid "Une demande de sortie est déjà en cours pour ce matériel."
+msgstr ""
+
+#: src/DisposalRequest.php:401
+#, php-format
+msgid "Sortie du parc à approuver : %1$s (%2$s)"
+msgstr ""
+
+#: src/DisposalRequest.php:408
+msgid ""
+"Le ticket de la demande n'a pas pu être créé : un champ obligatoire du "
+"gabarit de ticket n'est sans doute pas renseigné."
+msgstr ""
+
+#: src/DisposalRequest.php:434
+msgid "La demande de sortie n'a pas pu être enregistrée."
+msgstr ""
+
+#: src/DisposalRequest.php:436
+#, php-format
+msgid "Sortie proposée (%1$s), approbation demandée à %2$s, ticket n° %3$d"
+msgstr ""
+
+#: src/DisposalRequest.php:455
+msgid ""
+"Votre profil GLPI ne permet pas de créer un ticket et de demander son "
+"approbation."
+msgstr ""
+
+#: src/DisposalRequest.php:464
+msgid ""
+"Aucun approbateur valable pour cette entité : demandez à un administrateur "
+"de vérifier l'onglet Approbation de la configuration du plugin."
+msgstr ""
+
+#: src/DisposalRequest.php:467
+msgid ""
+"Vous êtes l'approbateur de cette entité : une autre personne doit proposer "
+"cette sortie."
+msgstr ""
+
+#: src/DisposalRequest.php:478
+#, php-format
+msgid "Sortie proposée : %s"
+msgstr ""
+
+#: src/DisposalRequest.php:479
+#, php-format
+msgid "Matériel : %1$s « %2$s »"
+msgstr ""
+
+#: src/DisposalRequest.php:480
+#, php-format
+msgid "Modèle : %s"
+msgstr ""
+
+#: src/DisposalRequest.php:483
+#, php-format
+msgid "Utilisateur actuel : %s"
+msgstr ""
+
+#: src/DisposalRequest.php:488
+msgid "Motif :"
+msgstr ""
+
+#: src/DisposalRequest.php:510
+msgid "Cette demande ne peut plus être annulée."
+msgstr ""
+
+#: src/DisposalRequest.php:530
+#, php-format
+msgid "Demande de sortie annulée : %s"
+msgstr ""
+
+#: src/DisposalRequest.php:544
+msgid "Cette réforme n'est pas approuvée ou est déjà enregistrée."
+msgstr ""
+
+#: src/DisposalRequest.php:551
+msgid ""
+"Votre profil GLPI ne permet pas de modifier les informations de gestion de "
+"ce matériel."
+msgstr ""
+
+#: src/DisposalRequest.php:595
+msgid ""
+"Vous avez proposé cette sortie du parc : une autre personne doit l'approuver "
+"ou la refuser."
+msgstr ""
+
+#: src/DisposalRequest.php:632
+#, php-format
+msgid "Sortie approuvée (%1$s) par %2$s"
+msgstr ""
+
+#: src/DisposalRequest.php:633
+#, php-format
+msgid "Sortie refusée (%1$s) par %2$s : %3$s"
+msgstr ""
+
+#: src/DisposalRequest.php:634
+#, php-format
+msgid "Sortie de nouveau en attente d'approbation : %s"
+msgstr ""
+
+#: src/MenuSection.php:122
+msgid ""
+"Les sorties du parc proposées (don, vente, destruction, réforme) : qui les a "
+"demandées, qui les a approuvées ou refusées, quand et pourquoi."
+msgstr ""
+
+#: src/MenuSection.php:123
+msgid ""
+"L'approbateur répond dans le ticket de la demande. Après son accord, ouvrez "
+"le matériel et créez la fiche de sortie. Une sortie se propose depuis "
+"l'onglet Attributions du matériel."
+msgstr ""

@@ -497,5 +497,16 @@ done
 expect "front/returnshipment.form.php : sans jeton CSRF"        403   "$(code -d "request=1&parent_type=sheet&parent_id=$(id assetsign_A)&return_mode=1" "$P/returnshipment.form.php")"
 expect "front/config.php : retour à distance de B"              $DENY_W "$(post config.php "update=1&entities_id=$(id b)&recovery_end_date_days=30&enable_return_tracking=1&return_tracking_url=https%3A%2F%2Fsuivi.example%2F%7Btracking%7D")"
 
+# Issue #372 : sortie du parc à faire approuver. Matériel de B et demande inexistante : rien n'est écrit.
+expect "front/disposalrequest.php : la liste s'affiche"         200   "$(code "$P/disposalrequest.php")"
+expect "front/disposalrequest.php : paramètre forgé"            200   "$(code "$P/disposalrequest.php?history=1&start=-1%27")"
+expect "front/disposalrequest.form.php : sortie du matériel de B" $NF_POST "$(post disposalrequest.form.php "propose=1&itemtype=Computer&items_id=$(id computer_B)&exit_type=5&reason=FICTIF")"
+expect "front/disposalrequest.form.php : type d'élément forgé"  404   "$(post disposalrequest.form.php "propose=1&itemtype=User&items_id=2&exit_type=5&reason=FICTIF")"
+for action in cancel reform; do
+  expect "front/disposalrequest.form.php : $action sur une demande inexistante" 404 "$(post disposalrequest.form.php "$action=1&id=0")"
+done
+expect "front/disposalrequest.form.php : sans jeton CSRF"       403   "$(code -d "propose=1&itemtype=Computer&items_id=$(id computer_A)&exit_type=5&reason=FICTIF" "$P/disposalrequest.form.php")"
+expect "front/config.php : approbation des sorties de B"        $DENY_W "$(post config.php "update=1&entities_id=$(id b)&recovery_end_date_days=30&disposal_approval_types%5B%5D=5&disposal_approver_id=$(id technician)")"
+
 rm -f "$JAR"
 exit $FAIL

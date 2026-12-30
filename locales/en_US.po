@@ -12503,3 +12503,211 @@ msgstr "This return is cancelled or cannot be found."
 
 msgid "Enregistrez d'abord la réception du colis et terminez le contrôle du retour."
 msgstr "First record the receipt of the parcel and finish the return check."
+
+#, php-format
+msgid "Réponse de %1$s le %2$s"
+msgstr "Answer from %1$s on %2$s"
+
+msgid "Le technicien propose la sortie depuis le matériel, avec son motif. GLPI crée un ticket et demande sa validation à l'approbateur. La fiche de sortie ne peut être créée qu'après son accord. La personne qui demande ne peut pas approuver sa propre demande."
+msgstr "The technician proposes the disposal from the equipment record, with a reason. GLPI creates a ticket and requests its approval from the approver. The disposal record can only be created once it is approved. The person who makes the request cannot approve it."
+
+msgid "Sorties à faire approuver"
+msgstr "Disposals that need approval"
+
+msgid "Aucune case cochée : les fiches se créent sans approbation. Pour la réforme, il n'y a pas de fiche : la date de réforme de l'onglet Gestion n'est posée qu'après l'accord."
+msgstr "No box ticked: records are created without approval. Decommissioning has no record: the decommission date of the Management tab is only set after approval."
+
+msgid "Personne qui approuve"
+msgstr "Person who approves"
+
+msgid "Ou groupe qui approuve"
+msgstr "Or group that approves"
+
+msgid "Le groupe n'est utilisé que si aucune personne n'est choisie ; la réponse d'un seul de ses membres suffit. L'approbateur a besoin du droit de valider les demandes dans son profil GLPI. Les messages sont ceux de la validation des tickets (Configuration > Notifications)."
+msgstr "The group is only used if no person is chosen; the answer of one of its members is enough. The approver needs the right to approve requests in their GLPI profile. The messages are those of ticket approvals (Setup > Notifications)."
+
+msgid "Approbation"
+msgstr "Approval"
+
+msgid "Toutes"
+msgstr "All"
+
+msgid "Aucune demande de sortie"
+msgstr "No disposal request"
+
+msgid "Aucune demande de sortie en cours"
+msgstr "No disposal request in progress"
+
+msgid "Une sortie se propose depuis l'onglet Attributions du matériel."
+msgstr "A disposal is proposed from the Handovers tab of the equipment."
+
+msgid "Demande"
+msgstr "Request"
+
+#, php-format
+msgid "Par %1$s le %2$s"
+msgstr "By %1$s on %2$s"
+
+msgid "Répondre dans le ticket"
+msgstr "Answer in the ticket"
+
+msgid "Fiche de sortie"
+msgstr "Disposal record"
+
+msgid "Enregistrer la date de réforme"
+msgstr "Save the decommission date"
+
+msgid "Sortie du parc à faire approuver"
+msgstr "Disposal to be approved"
+
+msgid "Cette entité fait approuver la sortie d'un matériel avant de créer sa fiche."
+msgstr "This entity has disposals approved before their record is created."
+
+#, php-format
+msgid "La demande sera envoyée à : %s."
+msgstr "The request will be sent to: %s."
+
+msgid "Sortie proposée"
+msgstr "Proposed disposal"
+
+msgid "Choisir"
+msgstr "Choose"
+
+msgid "Exemple : écran cassé, réparation plus chère que le remplacement"
+msgstr "Example: broken screen, repair more expensive than replacement"
+
+msgid "Proposer la sortie"
+msgstr "Propose the disposal"
+
+msgid "Ouvrir l'onglet Attributions du matériel"
+msgstr "Open the Handovers tab of the equipment"
+
+msgid "Sortie proposée. La fiche pourra être créée après l'accord de l'approbateur."
+msgstr "Disposal proposed. The record can be created once the approver agrees."
+
+msgid "Demande de sortie annulée."
+msgstr "Disposal request cancelled."
+
+msgid "Réforme enregistrée."
+msgstr "Decommissioning saved."
+
+msgid "Demande de sortie"
+msgid_plural "Demandes de sortie"
+msgstr[0] "Disposal request"
+msgstr[1] "Disposal requests"
+
+msgid "En attente d'approbation"
+msgstr "Awaiting approval"
+
+msgid "Approuvée, sortie à faire"
+msgstr "Approved, disposal to be done"
+
+msgid "Refusée"
+msgstr "Refused"
+
+msgid "Sortie enregistrée"
+msgstr "Disposal recorded"
+
+msgid "Approbateur refusé : cette personne n'a pas le droit d'approuver une demande dans cette entité (droit « Validation » des tickets de son profil). Le réglage précédent est conservé."
+msgstr "Approver refused: this person does not have the right to approve a request in this entity (ticket \"Approval\" right of their profile). The previous setting is kept."
+
+msgid "Groupe d'approbateurs refusé : aucun de ses membres n'a le droit d'approuver une demande dans cette entité. Le réglage précédent est conservé."
+msgstr "Approver group refused: none of its members has the right to approve a request in this entity. The previous setting is kept."
+
+msgid "Approbation des sorties non enregistrée : choisissez d'abord la personne ou le groupe qui approuve. Le réglage précédent est conservé."
+msgstr "Disposal approval not saved: first choose the person or group who approves. The previous setting is kept."
+
+msgid "Cette sortie attend encore son approbation : rien n'a été créé."
+msgstr "This disposal is still awaiting approval: nothing was created."
+
+msgid "Cette sortie doit d'abord être approuvée : proposez-la depuis l'onglet Attributions du matériel."
+msgstr "This disposal must first be approved: propose it from the Handovers tab of the equipment."
+
+#, php-format
+msgid "Sortie approuvée enregistrée : %s"
+msgstr "Approved disposal recorded: %s"
+
+msgid "Cette sortie ne peut pas être proposée pour ce matériel."
+msgstr "This disposal cannot be proposed for this equipment."
+
+msgid "Indiquez le motif de la sortie : l'approbateur en a besoin pour décider."
+msgstr "Enter the reason for the disposal: the approver needs it to decide."
+
+msgid "Une demande de sortie est déjà en cours pour ce matériel."
+msgstr "A disposal request is already in progress for this equipment."
+
+#, php-format
+msgid "Sortie du parc à approuver : %1$s (%2$s)"
+msgstr "Disposal to be approved: %1$s (%2$s)"
+
+msgid "Le ticket de la demande n'a pas pu être créé : un champ obligatoire du gabarit de ticket n'est sans doute pas renseigné."
+msgstr "The ticket of the request could not be created: a mandatory field of the ticket template is probably empty."
+
+msgid "La demande de sortie n'a pas pu être enregistrée."
+msgstr "The disposal request could not be saved."
+
+#, php-format
+msgid "Sortie proposée (%1$s), approbation demandée à %2$s, ticket n° %3$d"
+msgstr "Disposal proposed (%1$s), approval requested from %2$s, ticket no. %3$d"
+
+msgid "Votre profil GLPI ne permet pas de créer un ticket et de demander son approbation."
+msgstr "Your GLPI profile does not allow you to create a ticket and request its approval."
+
+msgid "Aucun approbateur valable pour cette entité : demandez à un administrateur de vérifier l'onglet Approbation de la configuration du plugin."
+msgstr "No valid approver for this entity: ask an administrator to check the Approval tab of the plugin configuration."
+
+msgid "Vous êtes l'approbateur de cette entité : une autre personne doit proposer cette sortie."
+msgstr "You are the approver of this entity: someone else must propose this disposal."
+
+#, php-format
+msgid "Sortie proposée : %s"
+msgstr "Proposed disposal: %s"
+
+#, php-format
+msgid "Matériel : %1$s « %2$s »"
+msgstr "Equipment: %1$s \"%2$s\""
+
+#, php-format
+msgid "Modèle : %s"
+msgstr "Model: %s"
+
+#, php-format
+msgid "Utilisateur actuel : %s"
+msgstr "Current user: %s"
+
+msgid "Motif :"
+msgstr "Reason:"
+
+msgid "Cette demande ne peut plus être annulée."
+msgstr "This request can no longer be cancelled."
+
+#, php-format
+msgid "Demande de sortie annulée : %s"
+msgstr "Disposal request cancelled: %s"
+
+msgid "Cette réforme n'est pas approuvée ou est déjà enregistrée."
+msgstr "This decommissioning is not approved or has already been saved."
+
+msgid "Votre profil GLPI ne permet pas de modifier les informations de gestion de ce matériel."
+msgstr "Your GLPI profile does not allow you to change the management information of this equipment."
+
+msgid "Vous avez proposé cette sortie du parc : une autre personne doit l'approuver ou la refuser."
+msgstr "You proposed this disposal: someone else must approve or refuse it."
+
+#, php-format
+msgid "Sortie approuvée (%1$s) par %2$s"
+msgstr "Disposal approved (%1$s) by %2$s"
+
+#, php-format
+msgid "Sortie refusée (%1$s) par %2$s : %3$s"
+msgstr "Disposal refused (%1$s) by %2$s: %3$s"
+
+#, php-format
+msgid "Sortie de nouveau en attente d'approbation : %s"
+msgstr "Disposal awaiting approval again: %s"
+
+msgid "Les sorties du parc proposées (don, vente, destruction, réforme) : qui les a demandées, qui les a approuvées ou refusées, quand et pourquoi."
+msgstr "Proposed disposals (donation, sale, destruction, decommissioning): who requested them, who approved or refused them, when and why."
+
+msgid "L'approbateur répond dans le ticket de la demande. Après son accord, ouvrez le matériel et créez la fiche de sortie. Une sortie se propose depuis l'onglet Attributions du matériel."
+msgstr "The approver answers in the ticket of the request. Once approved, open the equipment and create the disposal record. A disposal is proposed from the Handovers tab of the equipment."

@@ -69,7 +69,7 @@ for url in \
   "checklistitem.form.php?id=$(id checklistitems_A)" "maintenancechecklistitem.form.php?id=$(id maintenancechecklistitems_A)" \
   "setup.php?entities_id=$(id a)" "config.php?entities_id=$(id a)" "charter.form.php?id=$(id charter_A)" "charterversions.php?charters_id=$(id charter_A)" "charter.form.php?id=$(id terms_A)" "charterversions.php?charters_id=$(id terms_A)" "charter.form.php?specific_terms=1&entities_id=$(id a)&example=phone" "charter.form.php?specific_terms=1&entities_id=$(id a)&example=%3Csvg%2Fonload%3Dalert(1)%3E" "qrlabel.php?itemtype=Computer&items_id=$(id computer_A)" \
   assetsign.php maintenance.php movement.php departure.php campaign.php charter.php template.php kit.php accessory.php \
-  checklistitem.php maintenancechecklistitem.php csr.php integrity.php physicalinventory.php recovery.php returnshipment.php deadline.php proofexport.php stock.php "stock.php?models=1&by=entity" "stock.php?list=stock&itemtype=Computer&types_id=$(id stock_type_A)" \
+  checklistitem.php maintenancechecklistitem.php csr.php integrity.php physicalinventory.php recovery.php returnshipment.php disposalrequest.php deadline.php proofexport.php stock.php "stock.php?models=1&by=entity" "stock.php?list=stock&itemtype=Computer&types_id=$(id stock_type_A)" \
   "physicalinventory.form.php?id=$(id physicalinventory_A)" \
   "assetsign.form.php?itemtype=Computer&items_id=$(id computer_A)" "assetsign.form.php?q=onload" \
   "bulktransfer.php?from=$(id partant_A)&to=$(id technician)" \

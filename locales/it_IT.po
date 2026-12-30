@@ -12723,3 +12723,211 @@ msgstr "Questa restituzione è annullata o introvabile."
 
 msgid "Enregistrez d'abord la réception du colis et terminez le contrôle du retour."
 msgstr "Registri prima la ricezione del pacco e termini il controllo del reso."
+
+#, php-format
+msgid "Réponse de %1$s le %2$s"
+msgstr "Risposta di %1$s il %2$s"
+
+msgid "Le technicien propose la sortie depuis le matériel, avec son motif. GLPI crée un ticket et demande sa validation à l'approbateur. La fiche de sortie ne peut être créée qu'après son accord. La personne qui demande ne peut pas approuver sa propre demande."
+msgstr "Il tecnico propone l'uscita dal dispositivo, con il motivo. GLPI crea un ticket e ne chiede l'approvazione all'approvatore. La scheda di uscita può essere creata solo dopo il suo consenso. Chi fa la richiesta non può approvarla."
+
+msgid "Sorties à faire approuver"
+msgstr "Uscite da far approvare"
+
+msgid "Aucune case cochée : les fiches se créent sans approbation. Pour la réforme, il n'y a pas de fiche : la date de réforme de l'onglet Gestion n'est posée qu'après l'accord."
+msgstr "Nessuna casella selezionata: le schede si creano senza approvazione. La dismissione non ha una scheda: la data di dismissione della scheda Gestione viene impostata solo dopo il consenso."
+
+msgid "Personne qui approuve"
+msgstr "Persona che approva"
+
+msgid "Ou groupe qui approuve"
+msgstr "O gruppo che approva"
+
+msgid "Le groupe n'est utilisé que si aucune personne n'est choisie ; la réponse d'un seul de ses membres suffit. L'approbateur a besoin du droit de valider les demandes dans son profil GLPI. Les messages sont ceux de la validation des tickets (Configuration > Notifications)."
+msgstr "Il gruppo è usato solo se non è scelta alcuna persona; basta la risposta di uno dei suoi membri. L'approvatore ha bisogno del diritto di approvare le richieste nel suo profilo GLPI. I messaggi sono quelli dell'approvazione dei ticket (Configurazione > Notifiche)."
+
+msgid "Approbation"
+msgstr "Approvazione"
+
+msgid "Toutes"
+msgstr "Tutte"
+
+msgid "Aucune demande de sortie"
+msgstr "Nessuna richiesta di uscita"
+
+msgid "Aucune demande de sortie en cours"
+msgstr "Nessuna richiesta di uscita in corso"
+
+msgid "Une sortie se propose depuis l'onglet Attributions du matériel."
+msgstr "Un'uscita si propone dalla scheda Attribuzioni del dispositivo."
+
+msgid "Demande"
+msgstr "Richiesta"
+
+#, php-format
+msgid "Par %1$s le %2$s"
+msgstr "Da %1$s il %2$s"
+
+msgid "Répondre dans le ticket"
+msgstr "Rispondere nel ticket"
+
+msgid "Fiche de sortie"
+msgstr "Scheda di uscita"
+
+msgid "Enregistrer la date de réforme"
+msgstr "Registra la data di dismissione"
+
+msgid "Sortie du parc à faire approuver"
+msgstr "Uscita dal parco da far approvare"
+
+msgid "Cette entité fait approuver la sortie d'un matériel avant de créer sa fiche."
+msgstr "Questa entità fa approvare l'uscita di un dispositivo prima di creare la scheda."
+
+#, php-format
+msgid "La demande sera envoyée à : %s."
+msgstr "La richiesta sarà inviata a: %s."
+
+msgid "Sortie proposée"
+msgstr "Uscita proposta"
+
+msgid "Choisir"
+msgstr "Scegliere"
+
+msgid "Exemple : écran cassé, réparation plus chère que le remplacement"
+msgstr "Esempio: schermo rotto, riparazione più cara della sostituzione"
+
+msgid "Proposer la sortie"
+msgstr "Proporre l'uscita"
+
+msgid "Ouvrir l'onglet Attributions du matériel"
+msgstr "Aprire la scheda Attribuzioni del dispositivo"
+
+msgid "Sortie proposée. La fiche pourra être créée après l'accord de l'approbateur."
+msgstr "Uscita proposta. La scheda potrà essere creata dopo il consenso dell'approvatore."
+
+msgid "Demande de sortie annulée."
+msgstr "Richiesta di uscita annullata."
+
+msgid "Réforme enregistrée."
+msgstr "Dismissione registrata."
+
+msgid "Demande de sortie"
+msgid_plural "Demandes de sortie"
+msgstr[0] "Richiesta di uscita"
+msgstr[1] "Richieste di uscita"
+
+msgid "En attente d'approbation"
+msgstr "In attesa di approvazione"
+
+msgid "Approuvée, sortie à faire"
+msgstr "Approvata, uscita da fare"
+
+msgid "Refusée"
+msgstr "Rifiutata"
+
+msgid "Sortie enregistrée"
+msgstr "Uscita registrata"
+
+msgid "Approbateur refusé : cette personne n'a pas le droit d'approuver une demande dans cette entité (droit « Validation » des tickets de son profil). Le réglage précédent est conservé."
+msgstr "Approvatore rifiutato: questa persona non ha il diritto di approvare una richiesta in questa entità (diritto «Approvazione» dei ticket del suo profilo). L'impostazione precedente è mantenuta."
+
+msgid "Groupe d'approbateurs refusé : aucun de ses membres n'a le droit d'approuver une demande dans cette entité. Le réglage précédent est conservé."
+msgstr "Gruppo di approvatori rifiutato: nessuno dei suoi membri ha il diritto di approvare una richiesta in questa entità. L'impostazione precedente è mantenuta."
+
+msgid "Approbation des sorties non enregistrée : choisissez d'abord la personne ou le groupe qui approuve. Le réglage précédent est conservé."
+msgstr "Approvazione delle uscite non salvata: scegliere prima la persona o il gruppo che approva. L'impostazione precedente è mantenuta."
+
+msgid "Cette sortie attend encore son approbation : rien n'a été créé."
+msgstr "Questa uscita è ancora in attesa di approvazione: non è stato creato nulla."
+
+msgid "Cette sortie doit d'abord être approuvée : proposez-la depuis l'onglet Attributions du matériel."
+msgstr "Questa uscita deve prima essere approvata: proporla dalla scheda Attribuzioni del dispositivo."
+
+#, php-format
+msgid "Sortie approuvée enregistrée : %s"
+msgstr "Uscita approvata registrata: %s"
+
+msgid "Cette sortie ne peut pas être proposée pour ce matériel."
+msgstr "Questa uscita non può essere proposta per questo dispositivo."
+
+msgid "Indiquez le motif de la sortie : l'approbateur en a besoin pour décider."
+msgstr "Indicare il motivo dell'uscita: l'approvatore ne ha bisogno per decidere."
+
+msgid "Une demande de sortie est déjà en cours pour ce matériel."
+msgstr "Una richiesta di uscita è già in corso per questo dispositivo."
+
+#, php-format
+msgid "Sortie du parc à approuver : %1$s (%2$s)"
+msgstr "Uscita dal parco da approvare: %1$s (%2$s)"
+
+msgid "Le ticket de la demande n'a pas pu être créé : un champ obligatoire du gabarit de ticket n'est sans doute pas renseigné."
+msgstr "Impossibile creare il ticket della richiesta: probabilmente un campo obbligatorio del modello di ticket non è compilato."
+
+msgid "La demande de sortie n'a pas pu être enregistrée."
+msgstr "Impossibile salvare la richiesta di uscita."
+
+#, php-format
+msgid "Sortie proposée (%1$s), approbation demandée à %2$s, ticket n° %3$d"
+msgstr "Uscita proposta (%1$s), approvazione richiesta a %2$s, ticket n. %3$d"
+
+msgid "Votre profil GLPI ne permet pas de créer un ticket et de demander son approbation."
+msgstr "Il suo profilo GLPI non permette di creare un ticket e chiederne l'approvazione."
+
+msgid "Aucun approbateur valable pour cette entité : demandez à un administrateur de vérifier l'onglet Approbation de la configuration du plugin."
+msgstr "Nessun approvatore valido per questa entità: chiedere a un amministratore di verificare la scheda Approvazione della configurazione del plugin."
+
+msgid "Vous êtes l'approbateur de cette entité : une autre personne doit proposer cette sortie."
+msgstr "Lei è l'approvatore di questa entità: un'altra persona deve proporre questa uscita."
+
+#, php-format
+msgid "Sortie proposée : %s"
+msgstr "Uscita proposta: %s"
+
+#, php-format
+msgid "Matériel : %1$s « %2$s »"
+msgstr "Dispositivo: %1$s «%2$s»"
+
+#, php-format
+msgid "Modèle : %s"
+msgstr "Modello: %s"
+
+#, php-format
+msgid "Utilisateur actuel : %s"
+msgstr "Utente attuale: %s"
+
+msgid "Motif :"
+msgstr "Motivo:"
+
+msgid "Cette demande ne peut plus être annulée."
+msgstr "Questa richiesta non può più essere annullata."
+
+#, php-format
+msgid "Demande de sortie annulée : %s"
+msgstr "Richiesta di uscita annullata: %s"
+
+msgid "Cette réforme n'est pas approuvée ou est déjà enregistrée."
+msgstr "Questa dismissione non è approvata o è già registrata."
+
+msgid "Votre profil GLPI ne permet pas de modifier les informations de gestion de ce matériel."
+msgstr "Il suo profilo GLPI non permette di modificare le informazioni di gestione di questo dispositivo."
+
+msgid "Vous avez proposé cette sortie du parc : une autre personne doit l'approuver ou la refuser."
+msgstr "Lei ha proposto questa uscita: un'altra persona deve approvarla o rifiutarla."
+
+#, php-format
+msgid "Sortie approuvée (%1$s) par %2$s"
+msgstr "Uscita approvata (%1$s) da %2$s"
+
+#, php-format
+msgid "Sortie refusée (%1$s) par %2$s : %3$s"
+msgstr "Uscita rifiutata (%1$s) da %2$s: %3$s"
+
+#, php-format
+msgid "Sortie de nouveau en attente d'approbation : %s"
+msgstr "Uscita di nuovo in attesa di approvazione: %s"
+
+msgid "Les sorties du parc proposées (don, vente, destruction, réforme) : qui les a demandées, qui les a approuvées ou refusées, quand et pourquoi."
+msgstr "Le uscite proposte (donazione, vendita, distruzione, dismissione): chi le ha richieste, chi le ha approvate o rifiutate, quando e perché."
+
+msgid "L'approbateur répond dans le ticket de la demande. Après son accord, ouvrez le matériel et créez la fiche de sortie. Une sortie se propose depuis l'onglet Attributions du matériel."
+msgstr "L'approvatore risponde nel ticket della richiesta. Dopo il suo consenso, aprire il dispositivo e creare la scheda di uscita. Un'uscita si propone dalla scheda Attribuzioni del dispositivo."
