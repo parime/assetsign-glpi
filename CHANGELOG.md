@@ -21,6 +21,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   de bord de GLPI. Tout est limité aux entités actives et aux types de matériel que l'utilisateur
   peut lire.
 
+### Changed
+
+- Affichage des éléments liés (matériels, personnes, tickets) aligné sur les droits de GLPI.
+
 ## [2.43.0] - 2026-12-29
 
 - Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).

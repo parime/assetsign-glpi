@@ -522,7 +522,7 @@ final class Replacement {
          'name'        => $old !== null ? self::itemName($old) : '#' . (int) $row['old_items_id'],
          'serial'      => (string) ($old?->fields['serial'] ?? ''),
          'otherserial' => (string) ($old?->fields['otherserial'] ?? ''),
-         'url'         => $old !== null && $old->canViewItem() ? $old->getLinkURL() : '',
+         'url'         => $old !== null && $old->can($old->getID(), READ) ? $old->getLinkURL() : '',
          'reason'      => self::getReasons()[(int) $row['reason']] ?? '',
          'state'       => (int) $row['old_states_id'] > 0 ? (string) \Dropdown::getDropdownName('glpi_states', (int) $row['old_states_id']) : '',
          'condition'   => (string) $row['old_condition'],
