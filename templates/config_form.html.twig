@@ -152,6 +152,7 @@
               <i class="ti ti-file-export me-1"></i>{{ __('Exporter ou importer la configuration', 'assetsign') }}
             </a>
           </div>
+          {% include '@assetsign/_seal_summary.html.twig' with {seal: seal, entity_id: entity_id} only %}
           {# Issue #474 : accessoires et kit d'exemple encore sous leur nom livre (en francais). #}
           {% if sample_rename %}
             <div class="alert alert-info py-2 px-3 mb-3" style="max-width: 900px;">

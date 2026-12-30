@@ -413,6 +413,8 @@ class Config extends Compat\Base\ConfigBase
                'display' => false,
            ]),
            'sample_rename'   => SampleNames::formData(),
+           // Issue #375 : état du scellement des PDF signés (page dédiée SealSettings::PAGE).
+           'seal'            => SealSettings::display($entities_id),
            // Issue #479 : signalement depuis « Mon matériel ».
            'report_modes'          => ReportRouting::getModes(),
            'report_form_dropdowns' => self::reportFormDropdowns($config->fields),

@@ -738,6 +738,8 @@ class Assetsign extends Compat\Base\AssetsignBase
            'signature_proofs' => (!$this->isNewID($ID) && in_array((int) $this->fields['status'], [...self::STATUSES_SIGNED, self::STATUS_AWAITING_COSIGNATURE, self::STATUS_AWAITING_TECHNICIAN], true))
                ? Signature::getAllForAssetsign((int) $ID)
                : [],
+           // Issue #375 : scellement de chaque PDF signé, par empreinte de document.
+           'document_seals'   => $this->isNewID($ID) ? [] : DocumentSeal::getForSheet((int) $ID),
            'cosigner'         => $this->isNewID($ID) ? null : $this->getCosigner(),
            'cosigner_pending' => !$this->isNewID($ID) && (int) $this->fields['status'] === self::STATUS_AWAITING_COSIGNATURE,
            // Issue #506 : signature du technicien de la fiche (attente, pave de signature, signee).

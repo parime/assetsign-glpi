@@ -1,0 +1,26 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #375 : badge du scellement d'un PDF signé ; rien si le scellement n'était pas activé. #}
+{% if seal %}
+  {% if seal.failed %}
+    {% include '@assetsign/_badge.html.twig' with {kind: 'danger', label: __('PDF non scellé', 'assetsign')} only %}
+  {% elseif seal.partial %}
+    {% include '@assetsign/_badge.html.twig' with {kind: 'warning', label: __('PDF scellé, sans horodatage', 'assetsign')} only %}
+  {% elseif seal.date_timestamp %}
+    {% include '@assetsign/_badge.html.twig' with {kind: 'ok', label: __('PDF scellé et horodaté', 'assetsign')} only %}
+  {% else %}
+    {% include '@assetsign/_badge.html.twig' with {kind: 'ok', label: __('PDF scellé', 'assetsign')} only %}
+  {% endif %}
+{% endif %}

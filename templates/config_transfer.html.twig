@@ -39,6 +39,7 @@
           <div class="form-text mb-3">
             {{ __('Jamais exportés (secrets, à ressaisir sur l\'instance de destination) :', 'assetsign') }}
             {{ secret_fields|join(', ') }}
+            <br>{{ __('Les réglages du scellement des PDF signés (certificat, clé privée, horodatage) ne sont pas dans le fichier non plus.', 'assetsign') }}
           </div>
           <button type="submit" name="export" value="1" class="btn btn-primary"><i class="ti ti-download me-1"></i>{{ __('Télécharger le fichier JSON', 'assetsign') }}</button>
         </form>

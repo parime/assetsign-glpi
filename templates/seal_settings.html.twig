@@ -1,0 +1,118 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #375 : réglages du scellement des PDF signés (cf. front/sealsettings.php). #}
+{% set field = seal.own ? seal : {is_active: false, timestamp_url: '', alert_days: seal.alert_days, certificate: null} %}
+<div class="container-lg my-3">
+  <a href="{{ config_url }}?entities_id={{ entity_id }}" class="btn btn-sm btn-outline-secondary mb-3"><i class="ti ti-arrow-left me-1"></i>{{ __('Retour à la configuration', 'assetsign') }}</a>
+
+  <div class="alert alert-info" role="note">
+    <div>
+      <div class="fw-bold"><i class="ti ti-info-circle me-1"></i>{{ __('À quoi sert cette page ?', 'assetsign') }}</div>
+      <p class="mb-1">{{ __('Chaque PDF signé d\'une fiche peut être scellé avec le certificat de votre organisation : un lecteur PDF montre alors si le fichier a été modifié depuis. Tout se fait sur ce serveur, sans prestataire.', 'assetsign') }}</p>
+      <ul class="mb-0">
+        <li>{{ __('Format : PAdES de base, niveau B-B (norme ETSI EN 319 142-1), ou B-T avec un horodatage.', 'assetsign') }}</li>
+        <li>{{ __('Le scellement engage l\'organisation. Il ne remplace pas la signature de la personne et ne la rend pas « qualifiée ».', 'assetsign') }}</li>
+        <li>{{ __('Avec un certificat interne, un lecteur PDF peut afficher « identité inconnue » tant que votre autorité n\'y est pas déclarée. La détection des modifications fonctionne quand même.', 'assetsign') }}</li>
+        <li>{{ __('Sont scellés : les PDF signés à l\'écran des fiches (attribution, restitution, don, vente, destruction, compte rendu d\'intervention). Les papiers numérisés et les autres documents ne le sont pas.', 'assetsign') }}</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card mb-3">
+    <div class="card-header d-flex flex-wrap align-items-center gap-2">
+      <h3 class="card-title mb-0"><i class="ti ti-certificate me-2"></i>{{ __('Scellement des PDF signés', 'assetsign') }}</h3>
+      {% include '@assetsign/_seal_state.html.twig' with {seal: seal} only %}
+    </div>
+    <div class="card-body">
+      <p class="mb-2"><i class="ti ti-building me-1"></i>{{ __('Entité : %s', 'assetsign')|format(entity_name) }}</p>
+      {% if seal.inherited_from %}
+        <p class="text-muted">{{ __('Cette entité n\'a pas de réglages propres : ceux de « %s » s\'appliquent. Enregistrez ce formulaire pour lui en donner.', 'assetsign')|format(seal.inherited_from) }}</p>
+      {% endif %}
+      {% if seal.certificate %}
+        <table class="table table-sm mb-0">
+          <tr><th class="w-25">{{ __('Certificat au nom de', 'assetsign') }}</th><td>{{ seal.certificate.subject }}</td></tr>
+          <tr><th>{{ __('Délivré par', 'assetsign') }}</th><td>{{ seal.certificate.issuer }}{% if seal.certificate.self_signed %} ({{ __('autosigné', 'assetsign') }}){% endif %}</td></tr>
+          <tr><th>{{ __('Valable jusqu\'au', 'assetsign') }}</th><td>{{ seal.certificate.valid_to|formatted_datetime }}</td></tr>
+          <tr><th>{{ __('Empreinte (SHA-256)', 'assetsign') }}</th><td><code class="text-break">{{ seal.certificate.fingerprint }}</code></td></tr>
+          <tr><th>{{ __('Horodatage', 'assetsign') }}</th><td>{{ seal.timestamp_url ? __('Oui', 'assetsign') : __('Non', 'assetsign') }}</td></tr>
+        </table>
+      {% else %}
+        <p class="mb-0 text-muted">{{ __('Aucun certificat enregistré.', 'assetsign') }}</p>
+      {% endif %}
+    </div>
+    {% if can_edit and seal.certificate %}
+      <div class="card-footer">
+        <form method="post" action="{{ action }}">
+          <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+          <input type="hidden" name="entities_id" value="{{ entity_id }}">
+          <button type="submit" name="test" value="1" class="btn btn-outline-primary"><i class="ti ti-file-download me-1"></i>{{ __('Télécharger un PDF d\'essai scellé', 'assetsign') }}</button>
+          {% if seal.timestamp_url %}<span class="form-text ms-2">{{ __('L\'essai appelle aussi le service d\'horodatage.', 'assetsign') }}</span>{% endif %}
+        </form>
+      </div>
+    {% endif %}
+  </div>
+
+  {% if can_edit %}
+    <form method="post" action="{{ action }}" enctype="multipart/form-data" class="card" autocomplete="off">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="entities_id" value="{{ entity_id }}">
+      <div class="card-header"><h3 class="card-title"><i class="ti ti-settings me-2"></i>{{ __('Réglages de l\'entité', 'assetsign') }}</h3></div>
+      <div class="card-body">
+        <div class="form-check form-switch mb-3">
+          <input type="checkbox" name="is_active" value="1" class="form-check-input" id="assetsign-seal-active" {{ field.is_active ? 'checked' : '' }}>
+          <label class="form-check-label" for="assetsign-seal-active">{{ __('Sceller chaque PDF signé', 'assetsign') }}</label>
+        </div>
+
+        <h4>{{ __('Certificat de l\'organisation', 'assetsign') }}</h4>
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <label class="form-label" for="assetsign-seal-file">{{ field.certificate ? __('Remplacer le certificat (.p12 ou .pfx)', 'assetsign') : __('Fichier du certificat et de sa clé (.p12 ou .pfx)', 'assetsign') }}</label>
+            <input type="file" name="certificate_file" id="assetsign-seal-file" class="form-control" accept=".p12,.pfx,application/x-pkcs12">
+            <div class="form-text">{{ __('Clé RSA de 2048 bits au moins, ou à courbe elliptique. La clé privée est chiffrée avec la clé de GLPI : elle n\'est jamais réaffichée ni exportée.', 'assetsign') }}</div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="assetsign-seal-password">{{ __('Mot de passe du fichier', 'assetsign') }}</label>
+            <input type="password" name="certificate_password" id="assetsign-seal-password" class="form-control" autocomplete="new-password">
+            <div class="form-text">{{ __('Il sert seulement à ouvrir le fichier maintenant : il n\'est pas enregistré.', 'assetsign') }}</div>
+          </div>
+          {% if field.certificate %}
+            <div class="col-12">
+              <div class="form-check">
+                <input type="checkbox" name="remove_certificate" value="1" class="form-check-input" id="assetsign-seal-remove">
+                <label class="form-check-label" for="assetsign-seal-remove">{{ __('Supprimer le certificat enregistré (décochez aussi le scellement)', 'assetsign') }}</label>
+              </div>
+            </div>
+          {% endif %}
+          <div class="col-md-6">
+            <label class="form-label" for="assetsign-seal-alert">{{ __('Prévenir avant l\'expiration du certificat (jours)', 'assetsign') }}</label>
+            <input type="number" name="alert_days" id="assetsign-seal-alert" class="form-control" min="1" max="{{ max_alert_days }}" value="{{ field.alert_days }}">
+            <div class="form-text">{{ __('L\'avertissement s\'affiche sur la page d\'accueil des personnes qui peuvent modifier ces réglages.', 'assetsign') }}</div>
+          </div>
+        </div>
+
+        <h4>{{ __('Horodatage (facultatif)', 'assetsign') }}</h4>
+        <label class="form-label" for="assetsign-seal-tsa">{{ __('Adresse du service d\'horodatage (RFC 3161)', 'assetsign') }}</label>
+        <input type="url" name="timestamp_url" id="assetsign-seal-tsa" class="form-control" maxlength="255" value="{{ field.timestamp_url }}">
+        <div class="form-text">{{ __('Laissez vide pour ne rien appeler. Sinon, à chaque signature, GLPI envoie à ce service une empreinte (SHA-256), jamais le document ni un nom. Le service atteste la date, sans dépendre de l\'horloge du serveur. S\'il ne répond pas, le PDF est scellé sans horodatage et la fiche le dit.', 'assetsign') }}</div>
+      </div>
+      <div class="card-footer d-flex flex-wrap gap-2">
+        <button type="submit" name="update" value="1" class="btn btn-primary"><i class="ti ti-device-floppy me-1"></i>{{ _x('button', 'Save') }}</button>
+        {% if seal.own and entity_id > 0 %}
+          <button type="submit" name="reset" value="1" formnovalidate class="btn btn-outline-danger ms-auto"><i class="ti ti-arrow-back-up me-1"></i>{{ __('Revenir aux réglages de l\'entité parente', 'assetsign') }}</button>
+        {% endif %}
+      </div>
+    </form>
+  {% endif %}
+</div>

@@ -1,0 +1,39 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #375 : page d'accueil des administrateurs du plugin, cf. plugin_assetsign_display_central(). #}
+<div class="alert alert-warning my-2" role="alert" id="assetsign-seal-alerts">
+  <div class="d-flex align-items-start gap-2">
+    <i class="ti ti-certificate fs-2"></i>
+    <div>
+      <strong>{{ __('Scellement des PDF signés', 'assetsign') }}</strong>
+      {% for alert in expiring %}
+        <div>
+          <a class="text-decoration-underline" href="{{ settings_url }}?entities_id={{ alert.entities_id }}">{{ alert.entity }}</a> :
+          {% if alert.state == 'expired' %}
+            {{ __('certificat périmé depuis le %s, les PDF ne sont plus scellés.', 'assetsign')|format(alert.valid_to|formatted_date) }}
+          {% else %}
+            {{ __('certificat valable jusqu\'au %s, à renouveler.', 'assetsign')|format(alert.valid_to|formatted_date) }}
+          {% endif %}
+        </div>
+      {% endfor %}
+      {% if failures > 0 %}
+        <div>
+          {{ _n('%1$d PDF signé n\'a pas pu être scellé ces %2$d derniers jours.', '%1$d PDF signés n\'ont pas pu être scellés ces %2$d derniers jours.', failures, 'assetsign')|format(failures, days) }}
+          <a class="text-decoration-underline" href="{{ integrity_url }}">{{ __('Voir le contrôle d\'intégrité', 'assetsign') }}</a>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>

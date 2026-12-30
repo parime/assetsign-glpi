@@ -18,6 +18,7 @@
 namespace GlpiPlugin\Assetsign\Pdf;
 
 use GlpiPlugin\Assetsign\Config;
+use GlpiPlugin\Assetsign\DocumentSeal;
 
 /**
  * Produit le PDF final signe : plutot que de superposer une image sur un PDF
@@ -62,6 +63,8 @@ final class SignatureStamper
 
        $protect = (bool) Config::getForEntity((int) $assetsign->fields['entities_id'])->fields['protect_pdf'];
        $binary = $this->builder->renderPdf($html, $protect, $this->builder->metadataFor($assetsign, PdfMetadata::personName($signer)));
+       // Issue #375 : scellement en dernier, juste avant l'empreinte de la preuve.
+       $binary = DocumentSeal::sealSheet($assetsign, $binary, $this->builder->stringCipher());
        $hash = hash('sha256', $binary);
 
        $path = GLPI_TMP_DIR . '/assetsign_signed_' . bin2hex(random_bytes(16)) . '.pdf';
@@ -93,6 +96,8 @@ final class SignatureStamper
        // Issue #280 : sujet = les deux signataires.
        $signers = implode(', ', array_filter([$beneficiarySigner['signer_name'], $cosignerSigner['signer_name']]));
        $binary = $this->builder->renderPdf($html, $protect, $this->builder->metadataFor($assetsign, $signers));
+       // Issue #375 : scellement en dernier, juste avant l'empreinte de la preuve.
+       $binary = DocumentSeal::sealSheet($assetsign, $binary, $this->builder->stringCipher());
        $hash = hash('sha256', $binary);
 
        $path = GLPI_TMP_DIR . '/assetsign_cosigned_' . bin2hex(random_bytes(16)) . '.pdf';
@@ -133,6 +138,8 @@ final class SignatureStamper
            $technicianSigner['signer_name'],
        ]));
        $binary = $this->builder->renderPdf($html, $protect, $this->builder->metadataFor($assetsign, $signers));
+       // Issue #375 : scellement en dernier, juste avant l'empreinte de la preuve.
+       $binary = DocumentSeal::sealSheet($assetsign, $binary, $this->builder->stringCipher());
        $hash = hash('sha256', $binary);
 
        $path = GLPI_TMP_DIR . '/assetsign_techsigned_' . bin2hex(random_bytes(16)) . '.pdf';

@@ -390,6 +390,26 @@ function plugin_assetsign_display_central(): void {
        \Toolbox::logInFile('assetsign', sprintf("Feuilles a envoyer : %s\n", $e->getMessage()), true);
    }
 
+    // Issue #375 : certificat de scellement bientôt périmé, scellements en échec (administrateurs du plugin).
+   try {
+      if (Session::haveRight(Config::$rightname, UPDATE)) {
+          $entities = array_map('intval', array_values($_SESSION['glpiactiveentities'] ?? []));
+          $expiring = \GlpiPlugin\Assetsign\SealSettings::expiring($entities);
+          $failures = \GlpiPlugin\Assetsign\DocumentSeal::countRecentFailures($entities);
+         if ($expiring !== [] || $failures > 0) {
+             plugin_assetsign_central_row('@assetsign/seal_alerts.html.twig', [
+                 'expiring'      => $expiring,
+                 'failures'      => $failures,
+                 'days'          => \GlpiPlugin\Assetsign\DocumentSeal::FAILURE_ALERT_DAYS,
+                 'settings_url'  => $CFG_GLPI['root_doc'] . \GlpiPlugin\Assetsign\SealSettings::PAGE,
+                 'integrity_url' => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/integrity.php',
+             ]);
+         }
+      }
+   } catch (\Throwable $e) {
+       \Toolbox::logInFile('assetsign', sprintf("Alertes de scellement : %s\n", $e->getMessage()), true);
+   }
+
     // Issue #193 : prets en cours, echeance la plus proche en premier.
    try {
        $loans = Loan::getActiveLoans(200);
@@ -563,6 +583,9 @@ function plugin_assetsign_install(): bool {
     // et ChecklistItem/Assetsign plus haut.
     Movement::install($migration);
     Signature::install($migration);
+    // Issue #375 : scellement des PDF signés (cle etrangere vers glpi_plugin_assetsign_assetsigns).
+    \GlpiPlugin\Assetsign\SealSettings::install($migration);
+    \GlpiPlugin\Assetsign\DocumentSeal::install($migration);
     \GlpiPlugin\Assetsign\IntegrityCheck::install($migration);
     // Issue #510 : registre des fiches anonymisees (cle etrangere vers glpi_plugin_assetsign_assetsigns).
     \GlpiPlugin\Assetsign\Retention::install($migration);

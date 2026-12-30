@@ -1,0 +1,24 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #375 : PDF d'essai du scellement, sans aucune donnée de GLPI. #}
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head><meta charset="UTF-8"><title>{{ __('Essai de scellement', 'assetsign') }}</title></head>
+<body style="font-family: 'DejaVu Sans', sans-serif; font-size: 12pt;">
+  <h1>{{ __('Essai de scellement', 'assetsign') }}</h1>
+  <p>{{ __('Ce document sert seulement à vérifier le scellement avec un lecteur PDF. Il n\'a aucune valeur.', 'assetsign') }}</p>
+  <p>{{ date }}</p>
+</body>
+</html>

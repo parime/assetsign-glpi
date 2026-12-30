@@ -269,6 +269,10 @@
           {% elseif item.fields.document_id_signed %}
             <a href="{{ config('root_doc') }}/front/document.send.php?docid={{ item.fields.document_id_signed }}" target="_blank">{{ __('Télécharger (signé)', 'assetsign') }}{{ cosigner_pending ? ' ' ~ __('(bénéficiaire uniquement)', 'assetsign') : '' }}</a>
           {% endif %}
+          {# Issue #375 : le dernier PDF signé est celui de la dernière preuve. #}
+          {% if signature_proofs|length %}
+            {% include '@assetsign/_seal_badge.html.twig' with {seal: document_seals[(signature_proofs|last).document_hash|default('')] ?? null} only %}
+          {% endif %}
           {% if item.fields.document_id_unsigned %}
             {% if item.fields.document_id_signed or item.fields.document_id_cosigned or item.fields.document_id_paper_scan|default(0) %} - {% endif %}
             <a href="{{ config('root_doc') }}/front/document.send.php?docid={{ item.fields.document_id_unsigned }}" target="_blank">{{ __('Télécharger (non signé)', 'assetsign') }}</a>
@@ -546,6 +550,7 @@
             <th>{{ proof_on_paper ? __('Empreinte du scan (SHA-256)', 'assetsign') : __('Empreinte du document (SHA-256)', 'assetsign') }}</th>
             <td><code>{{ proof.document_hash|default('') }}</code></td>
           </tr>
+          {% include '@assetsign/_seal_row.html.twig' with {seal: document_seals[proof.document_hash|default('')] ?? null} only %}
           <tr>
             <th>{{ proof_on_paper ? __('Scan joint le', 'assetsign') : __('Horodatage', 'assetsign') }}</th>
             <td>{{ proof.signed_at|default('') }}</td>
