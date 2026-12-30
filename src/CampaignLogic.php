@@ -110,7 +110,7 @@ final class CampaignLogic
            'kept_added'   => [],
            'kept_ignored' => [],
        ];
-      foreach ($people as $usersId => $person) {
+       foreach ($people as $usersId => $person) {
           $key = match (true) {
               $person['status'] === self::ATTESTATION_IGNORED && !$person['by_sync'] => 'kept_ignored',
               $person['status'] === self::ATTESTATION_IGNORED                        => isset($inScope[$usersId]) ? 'restore' : null,
@@ -118,10 +118,10 @@ final class CampaignLogic
               $person['status'] === self::ATTESTATION_PENDING                        => isset($inScope[$usersId]) ? null : 'ignore',
               default                                                               => null,
           };
-         if ($key !== null) {
-             $plan[$key][] = $usersId;
-         }
-      }
+            if ($key !== null) {
+                $plan[$key][] = $usersId;
+            }
+       }
        return $plan;
    }
 

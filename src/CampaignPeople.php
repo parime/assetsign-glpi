@@ -17,7 +17,6 @@
 
 namespace GlpiPlugin\Assetsign;
 
-use Glpi\Exception\Http\AccessDeniedHttpException;
 use Group;
 use Log;
 use Session;
@@ -61,7 +60,7 @@ final class CampaignPeople
     */
    public function handle(array $post): string {
       if (!$this->isAllowed()) {
-          throw new AccessDeniedHttpException();
+          throw new \Glpi\Exception\Http\AccessDeniedHttpException();
       }
        $reason = is_string($post['reason'] ?? null) ? $post['reason'] : '';
        $attestationId = (int) ($post['attestations_id'] ?? 0);
