@@ -389,6 +389,8 @@ final class DisposalRequestTest extends AssetsignTestCase
       $ticket = new Ticket();
       $ticket->getFromDB((int) $request->fields['tickets_id']);
       $this->assertStringNotContainsString('<script>', (string) $ticket->fields['content']);
+      // Les boutons Approuver et Refuser sont dans le fil du ticket, pas dans l’onglet Validations.
+      $this->assertStringContainsString('forcetab=Ticket%24main', $tab);
 
       $found = DisposalRequest::search(false, 0, 50);
       $list = $twig->render('@assetsign/disposalrequest_list.html.twig', [

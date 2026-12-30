@@ -749,7 +749,7 @@ class DisposalRequest extends Compat\Base\DisposalRequestBase
          'item_url'       => $item !== null ? self::itemUrl($item) : '',
          'tickets_id'     => $ticketsId,
          'ticket_url'     => $ticketsId > 0 && $ticket->can($ticketsId, READ)
-            ? Ticket::getFormURLWithID($ticketsId) . '&forcetab=' . rawurlencode(TicketValidation::class . '$1')
+            ? Ticket::getFormURLWithID($ticketsId) . '&forcetab=' . rawurlencode(Ticket::class . '$main')
             : '',
          'can_answer'     => $status === self::STATUS_WAITING && !$isRequester
             && $validation->getFromDB((int) $this->fields['ticketvalidations_id']) && $validation->canAnswer(),

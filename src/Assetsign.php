@@ -1902,10 +1902,10 @@ class Assetsign extends Compat\Base\AssetsignBase
           $isDon = in_array($newState, $config->getDonationStates(), true);
           $isVente = !$isDon && in_array($newState, $config->getVenteStates(), true);
            $targetType = $isDon ? self::TYPE_DON : ($isVente ? self::TYPE_VENTE : self::TYPE_DESTRUCTION);
-          if (DisposalRequest::blocks($item, $targetType)) {
+         if (DisposalRequest::blocks($item, $targetType)) {
               DisposalRequest::warnBlocked($item); // issue #372
               return;
-          }
+         }
            $targetLabel = $isDon ? __('don', 'assetsign') : ($isVente ? __('vente', 'assetsign') : __('destruction', 'assetsign'));
            $link = $item::getFormURLWithID($item->getID())
                . '&forcetab=' . urlencode(self::class . '$1')
