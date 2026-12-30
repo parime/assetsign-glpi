@@ -9,6 +9,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Gabarit d'attribution : charte choisie dans la liste** (#622). Le gabarit propose les chartes informatiques
+  actives. Le PDF porte un lien direct vers l'article de la base de connaissances ou le document GLPI, ou le texte
+  de la charte, avec son nom, sa révision et son empreinte ; si la charte change entre l'envoi et la signature, le
+  PDF signé le dit. Les textes déjà saisis dans les gabarits sont conservés et restent imprimés tant qu'aucune
+  charte n'est choisie. Un bouton « Insérer une variable », utilisable au clavier, remplace la longue aide des
+  gabarits, du format de référence et des étiquettes QR.
+
+### Fixed
+
+- **Renouvellement du parc : création du changement avec un grand parc** (#615). Le bouton prenait tous les
+  matériels de la liste et GLPI les rattache un par un : avec 1 500 matériels, la page dépassait 8 minutes et le
+  changement restait incomplet. Les matériels se cochent maintenant dans la liste, filtrée et affichée page par
+  page, avec un maximum par changement réglable par entité (10 par défaut), contrôlé aussi par le serveur. Un
+  matériel déjà dans un changement en cours est signalé. Le changement mensuel suit le même maximum : il prend
+  les plus anciens et dit combien de matériels restent.
+
+## [2.51.0] - 2026-12-30
+
+### Added
+
 - **Fiche d'un arrivant sans compte GLPI, puis rattachement confirmé** (#513). Une case par entité,
   désactivée par défaut (Configuration > AssetSign > onglet Général). « Nouvelle attribution » propose
   alors « Arrivant sans compte » : le technicien saisit le prénom et le nom, et la fiche est préparée.
@@ -27,23 +47,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   par e-mail, saisit un code à 8 chiffres donné par le technicien (ou envoyé par e-mail si l'entité
   l'accepte), relit le PDF et signe. Le lien expire, se bloque après 5 codes erronés et peut être révoqué ;
   la fiche en garde le journal, et le PDF signé dit comment l'identité a été vérifiée.
-- **Gabarit d'attribution : charte choisie dans la liste** (#622). Le gabarit propose les chartes informatiques
-  actives. Le PDF porte un lien direct vers l'article de la base de connaissances ou le document GLPI, ou le texte
-  de la charte, avec son nom, sa révision et son empreinte ; si la charte change entre l'envoi et la signature, le
-  PDF signé le dit. Les textes déjà saisis dans les gabarits sont conservés et restent imprimés tant qu'aucune
-  charte n'est choisie. Un bouton « Insérer une variable », utilisable au clavier, remplace la longue aide des
-  gabarits, du format de référence et des étiquettes QR.
-
-### Fixed
-
-- **Renouvellement du parc : création du changement avec un grand parc** (#615). Le bouton prenait tous les
-  matériels de la liste et GLPI les rattache un par un : avec 1 500 matériels, la page dépassait 8 minutes et le
-  changement restait incomplet. Les matériels se cochent maintenant dans la liste, filtrée et affichée page par
-  page, avec un maximum par changement réglable par entité (10 par défaut), contrôlé aussi par le serveur. Un
-  matériel déjà dans un changement en cours est signalé. Le changement mensuel suit le même maximum : il prend
-  les plus anciens et dit combien de matériels restent.
 
 ## [2.50.0] - 2026-12-30
+
+- Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).
 
 ### Added
 
