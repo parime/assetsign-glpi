@@ -122,6 +122,12 @@ if (($argv[1] ?? '') === 'xss') {
         'physicalinventories_id' => $ids['physicalinventory_A'], 'code' => $canary, 'itemtype' => '', 'items_id' => 0,
         'users_id' => $ids['partant_A'], 'date_scan' => date('Y-m-d H:i:s'),
     ]);
+    // Issue #570 : ligne supprimee, listee sous le rapport avec le nom de son auteur.
+    $DB->insert('glpi_plugin_assetsign_physicalinventoryscans', [
+        'physicalinventories_id' => $ids['physicalinventory_A'], 'code' => $canary, 'itemtype' => '', 'items_id' => 0,
+        'users_id' => $ids['partant_A'], 'date_scan' => date('Y-m-d H:i:s'),
+        'is_deleted' => 1, 'users_id_deleted' => $ids['partant_A'], 'date_deleted' => date('Y-m-d H:i:s'),
+    ]);
     $set('attestations', ['comment' => $canary, 'items' => json_encode([['name' => $canary]])], ['id' => $ids['attestation_A']]);
     $set('maintenances', ['comment' => $canary], ['id' => $ids['maintenance_A']]);
     $set('movements', ['comment' => $canary], ['id' => $ids['movement_A']]);
@@ -222,6 +228,9 @@ if (($argv[1] ?? '') === 'snapshot') {
     $snapshot['physicalinventoryscans_B'] = countElementsInTable('glpi_plugin_assetsign_physicalinventoryscans', [
         'physicalinventories_id' => array_merge([0], array_column(iterator_to_array($DB->request(['SELECT' => ['id'], 'FROM' => 'glpi_plugin_assetsign_physicalinventories', 'WHERE' => ['entities_id' => $b]])), 'id')),
     ]);
+    // Issue #570 : aucune ligne de B marquee supprimee, aucun scan rattache au lieu de B par le technicien de A.
+    $snapshot['physicalinventoryscans_B.deleted'] = countElementsInTable('glpi_plugin_assetsign_physicalinventoryscans', ['is_deleted' => 1]);
+    $snapshot['physicalinventoryscans.hors_campagne'] = countElementsInTable('glpi_plugin_assetsign_physicalinventoryscans', ['code' => 'securite-lieu-b']);
     // Issue #517 : chartes et attestations de l'entite B (aucune modification, aucune signature).
     $snapshot['charters_B'] = hash('sha256', (string) json_encode(iterator_to_array($DB->request(['FROM' => 'glpi_plugin_assetsign_charters', 'WHERE' => ['entities_id' => $b]]))));
     $snapshot['attestations_B'] = countElementsInTable('glpi_plugin_assetsign_attestations', ['entities_id' => $b]);
@@ -371,10 +380,12 @@ foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
     $ids['physicalinventory_' . $suffix] = $insert('glpi_plugin_assetsign_physicalinventories', [
         'entities_id' => $entity, 'name' => 'Inventaire securite ' . $suffix, 'locations_id' => $locationId, 'users_id' => $leaving,
     ]);
+    $ids['location_' . $suffix] = $locationId;
     $DB->insert('glpi_plugin_assetsign_physicalinventoryscans', [
         'physicalinventories_id' => $ids['physicalinventory_' . $suffix], 'code' => 'SN-SECURITE-' . $suffix,
         'itemtype' => 'Computer', 'items_id' => $ids['computer_' . $suffix], 'users_id' => $leaving, 'date_scan' => date('Y-m-d H:i:s'),
     ]);
+    $ids['physicalinventoryscan_' . $suffix] = (int) $DB->insertId();
     $ids['attestation_' . $suffix] = $insert('glpi_plugin_assetsign_attestations', [
         'entities_id' => $entity, 'users_id' => $leaving, 'plugin_assetsign_campaigns_id' => $ids['campaign_' . $suffix],
     ]);

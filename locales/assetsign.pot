@@ -11338,6 +11338,72 @@ msgstr ""
 msgid "Voir ces matériels"
 msgstr ""
 
+#: front/physicalinventory.form.php:50
+#, php-format
+msgid "« %s » : ligne supprimée du rapport."
+msgstr ""
+
+#: front/physicalinventory.form.php:51
+msgid ""
+"Cette ligne n'a pas pu être supprimée : elle l'est déjà, ou la campagne est "
+"clôturée."
+msgstr ""
+
+#: src/PhysicalInventory.php:358
+msgid ""
+"Ce lieu ne fait pas partie de la campagne : choisissez-en un dans la liste."
+msgstr ""
+
+#: src/PhysicalInventory.php:642 templates/physicalinventory_report.html.twig
+msgid "Lieu du scan"
+msgstr ""
+
+#: templates/physicalinventory_form.html.twig
+msgid ""
+"Le lieu choisi est enregistré avec chaque scan, caméra comprise. Un matériel"
+" que GLPI range ailleurs que dans ce lieu ou ses sous-lieux est signalé « À "
+"un autre emplacement »."
+msgstr ""
+
+#: templates/physicalinventory_form.html.twig
+msgid "Lieu où vous vous trouvez"
+msgstr ""
+
+#: templates/physicalinventory_form.html.twig
+msgid "Supprimer cette ligne du rapport ?"
+msgstr ""
+
+#: templates/physicalinventory_report.html.twig
+msgid "Effacer les filtres"
+msgstr ""
+
+#: templates/physicalinventory_report.html.twig
+#, php-format
+msgid "Filtrer : %s"
+msgstr ""
+
+#: templates/physicalinventory_report.html.twig
+msgid "Lignes affichées :"
+msgstr ""
+
+#: templates/physicalinventory_report.html.twig
+#, php-format
+msgid "Lignes supprimées du rapport : %d"
+msgstr ""
+
+#: templates/physicalinventory_report.html.twig
+msgid "Supprimer cette ligne"
+msgstr ""
+
+#: templates/physicalinventory_report.html.twig
+msgid "Supprimée par"
+msgstr ""
+
+#: templates/physicalinventory_report.html.twig
+msgid "Tous"
+msgstr ""
+
+
 #: src/Assetsign.php:1200 templates/attributions_home.html.twig
 msgid "Toutes les attributions"
 msgstr ""
@@ -11481,3 +11547,4 @@ msgstr ""
 #: templates/pdf/_parties.html.twig
 msgid "Partie qui reprend"
 msgstr ""
+

@@ -36,21 +36,30 @@ if (!$campaign->can($id, READ)) {
    throw new \Glpi\Exception\Http\AccessDeniedHttpException();
 }
 
-if (isset($_POST['scan']) || isset($_POST['close'])) {
+if (isset($_POST['scan']) || isset($_POST['close']) || isset($_POST['delete_scan'])) {
    if (!$campaign->can($id, UPDATE)) {
       throw new \Glpi\Exception\Http\AccessDeniedHttpException();
    }
    if (isset($_POST['close'])) {
       $campaign->close();
       Session::addMessageAfterRedirect(htmlescape(__('Campagne clôturée : le rapport est figé.', 'assetsign')));
+   } else if (isset($_POST['delete_scan'])) {
+      // Issue #570 : la ligne doit appartenir a cette campagne, ouverte, et etre visible de l'utilisateur.
+      $deleted = $campaign->deleteScan((int) $_POST['delete_scan'], (int) Session::getLoginUserID(), $entities);
+      Session::addMessageAfterRedirect(htmlescape($deleted !== null
+         ? sprintf(__('« %s » : ligne supprimée du rapport.', 'assetsign'), $deleted)
+         : __('Cette ligne n\'a pas pu être supprimée : elle l\'est déjà, ou la campagne est clôturée.', 'assetsign')), false, $deleted !== null ? INFO : WARNING);
    } else {
-      $result = $campaign->recordScan((string) ($_POST['code'] ?? ''), (int) Session::getLoginUserID(), $entities);
+      $scanLocation = (int) ($_POST['locations_id'] ?? 0);
+      $result = $campaign->recordScan((string) ($_POST['code'] ?? ''), (int) Session::getLoginUserID(), $entities, $scanLocation);
+      PhysicalInventory::rememberScanLocation($id, $scanLocation);
       Session::addMessageAfterRedirect(htmlescape($result['message']), false, $result['result'] === 'recorded' ? INFO : WARNING);
    }
    Html::redirect($selfUrl);
 }
 
 $report = $campaign->getReport($entities);
+$canScan = $campaign->isOpen() && (bool) $campaign->can($id, UPDATE);
 
 if (($_GET['export'] ?? '') === 'csv') {
    header('Content-Type: text/csv; charset=UTF-8');
@@ -67,6 +76,7 @@ if (($_GET['fragment'] ?? '') === 'report') {
        'labels'   => PhysicalInventory::getStatusLabels(),
        'colors'   => PhysicalInventory::getStatusColors(),
        'self_url' => $selfUrl,
+       'can_scan' => $canScan,
    ]);
    return;
 }
@@ -88,7 +98,9 @@ TemplateRenderer::getInstance()->display('@assetsign/physicalinventory_form.html
    'report'      => $report,
    'labels'      => PhysicalInventory::getStatusLabels(),
    'colors'      => PhysicalInventory::getStatusColors(),
-   'can_scan'    => $campaign->isOpen() && (bool) $campaign->can($id, UPDATE),
+   'can_scan'    => $canScan,
+   'scan_locations' => $canScan ? $campaign->getScanLocations() : [],
+   'scan_location'  => PhysicalInventory::getRememberedScanLocation($id),
    'self_url'    => $selfUrl,
    'list_url'    => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/physicalinventory.php',
    'scan_url'    => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/physicalinventoryscan.php',

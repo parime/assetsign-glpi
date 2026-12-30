@@ -192,6 +192,11 @@ expect "front/campaign.form.php : re-signature de la charte de B" $DENY_POST "$(
 # Issue #368 : scan (saisie manuelle) et cloture d'un inventaire de B.
 expect "front/physicalinventory.form.php : scan dans l'inventaire de B" $DENY_POST "$(post physicalinventory.form.php "scan=1&id=$(id physicalinventory_B)&code=securite")"
 expect "front/physicalinventory.form.php : cloturer l'inventaire de B" $DENY_POST "$(post physicalinventory.form.php "close=1&id=$(id physicalinventory_B)")"
+# Issue #570 : supprimer une ligne du rapport de B, directement puis en passant par la campagne de A ;
+# declarer un scan de A dans un lieu de B (etat en base verifie par la CI : rien ne change).
+expect "front/physicalinventory.form.php : supprimer une ligne de l'inventaire de B" $DENY_POST "$(post physicalinventory.form.php "delete_scan=$(id physicalinventoryscan_B)&id=$(id physicalinventory_B)")"
+expect "front/physicalinventory.form.php : supprimer une ligne de B depuis l'inventaire de A" 302 "$(post physicalinventory.form.php "delete_scan=$(id physicalinventoryscan_B)&id=$(id physicalinventory_A)")"
+expect "front/physicalinventory.form.php : scan de A dans un lieu de B" 302 "$(post physicalinventory.form.php "scan=1&id=$(id physicalinventory_A)&code=securite-lieu-b&locations_id=$(id location_B)")"
 expect "front/departure.form.php : depart d'une personne de B" $DENY_POST "$(post departure.form.php "prepare=1&users_id=$(id partant_B)")"
 # Issue #221 : preparer l'arrivee d'une personne de B (ticket cree dans son entite).
 expect "front/arrival.form.php : arrivee d'une personne de B" $DENY_POST "$(post arrival.form.php "prepare=1&users_id=$(id partant_B)")"
