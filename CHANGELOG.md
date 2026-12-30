@@ -21,12 +21,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Notifications du plugin faciles à trouver** (#591). Dans Configuration > Notifications, les types
+  d'éléments, les évènements, les modèles et les notifications du plugin commencent par
+  « AssetSign - », par exemple « AssetSign - Relance de signature », et ces types sont proposés dans
+  les filtres et à la création d'une notification ou d'un modèle. La mise à jour ne renomme que les
+  noms d'origine : un nom modifié par l'administrateur est gardé, comme l'activation, les
+  destinataires et les textes. L'avis dans un outil de messagerie (Teams, Slack, Mattermost) ne
+  change pas : les webhooks de GLPI 11 et 12 n'acceptent pas les types d'éléments d'un plugin.
 - **Conditions générales figées à l'envoi** (#589). Le texte du gabarit (conditions générales, charte
   informatique, cases d'affichage, adresse de la charte, code et révision du formulaire) est copié sur
   la fiche à l'envoi à la signature, ou à l'impression de la version papier d'un brouillon : la
   personne signe le texte qui lui a été envoyé, même si le gabarit change entre-temps. Les brouillons
   suivent le gabarit en vigueur ; les fiches envoyées avant la mise à jour et les fiches signées ne
   changent pas.
+
+### Fixed
+
+- **Mise à jour bloquée par une notification ajoutée** (#591). Une deuxième notification créée par
+  l'administrateur sur un évènement du plugin faisait échouer la mise à jour suivante.
 
 ## [2.46.0] - 2026-12-30
 

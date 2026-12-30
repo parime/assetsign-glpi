@@ -38,7 +38,7 @@ final class MenuSection
    public static function groups(): array {
        return [
            'attributions' => [
-               'label' => Assetsign::getTypeName(2),
+               'label' => Assetsign::shortTypeName(2),
                'icon'  => Assetsign::getIcon(),
                // Issue #507 : matériel à récupérer, à côté des départs.
                'pages' => [Assetsign::class, Movement::class, Departure::class, Recovery::class, Campaign::class, Charter::class, ProofExport::class],

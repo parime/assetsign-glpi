@@ -45,11 +45,12 @@ use User;
  */
 class Attestation extends Compat\Base\AttestationBase
 {
+   use Notification\NotifiedItemtype;
    use PdfRenderingHelpers;
 
    public const RIGHTNAME = Profile::RIGHT_ASSETSIGN;
 
-   public static function getTypeName($nb = 0): string {
+   public static function shortTypeName(int $nb = 0): string {
        return _n('Attestation de détention', 'Attestations de détention', $nb, 'assetsign');
    }
 

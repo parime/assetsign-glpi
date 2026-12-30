@@ -11505,3 +11505,6 @@ msgstr "Regulaminami, osobami odpowiedzialnymi i następnym przeglądem zarządz
 
 msgid "Réglage général de l'entité : chaque charte le suit, sauf si elle a son propre réglage."
 msgstr "Ustawienie ogólne jednostki: każdy regulamin je stosuje, chyba że ma własne ustawienie."
+
+msgid "Les e-mails se règlent dans Configuration > Notifications de GLPI : évènements, modèles et notifications y commencent par « AssetSign - »."
+msgstr "Wiadomości e-mail ustawia się w GLPI w Konfiguracja > Powiadomienia: zdarzenia, szablony i powiadomienia zaczynają się tam od „AssetSign - ”."

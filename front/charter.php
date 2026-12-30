@@ -33,7 +33,7 @@ Session::checkRight(Charter::$rightname, READ);
 
 $entitiesId = Session::getActiveEntity();
 
-Html::header(Charter::getTypeName(2), $_SERVER['PHP_SELF'], 'assets', Menu::class, Charter::class);
+Html::header(Charter::shortTypeName(2), $_SERVER['PHP_SELF'], 'assets', Menu::class, Charter::class);
 MenuSection::show(Charter::class);
 
 $pluginUrl = $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/';

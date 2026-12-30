@@ -11389,3 +11389,6 @@ msgstr "Charters, their owner and their next review are managed in Assets > Asse
 
 msgid "Réglage général de l'entité : chaque charte le suit, sauf si elle a son propre réglage."
 msgstr "General setting of the entity: every charter follows it, unless it has its own setting."
+
+msgid "Les e-mails se règlent dans Configuration > Notifications de GLPI : évènements, modèles et notifications y commencent par « AssetSign - »."
+msgstr "E-mails are set in Setup > Notifications in GLPI: events, templates and notifications there start with \"AssetSign - \"."

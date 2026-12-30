@@ -11497,3 +11497,6 @@ msgstr "As políticas, seu responsável e sua próxima revisão são gerenciados
 
 msgid "Réglage général de l'entité : chaque charte le suit, sauf si elle a son propre réglage."
 msgstr "Configuração geral da entidade: cada política a segue, exceto se tiver sua própria configuração."
+
+msgid "Les e-mails se règlent dans Configuration > Notifications de GLPI : évènements, modèles et notifications y commencent par « AssetSign - »."
+msgstr "Os e-mails são configurados em Configurar > Notificações do GLPI: eventos, modelos e notificações começam ali com \"AssetSign - \"."

@@ -11533,3 +11533,6 @@ msgstr "Las normativas, su responsable y su próxima revisión se gestionan en A
 
 msgid "Réglage général de l'entité : chaque charte le suit, sauf si elle a son propre réglage."
 msgstr "Ajuste general de la entidad: cada normativa lo sigue, salvo si tiene su propio ajuste."
+
+msgid "Les e-mails se règlent dans Configuration > Notifications de GLPI : évènements, modèles et notifications y commencent par « AssetSign - »."
+msgstr "Los correos se ajustan en Configuración > Notificaciones de GLPI: los eventos, las plantillas y las notificaciones empiezan ahí por «AssetSign - »."

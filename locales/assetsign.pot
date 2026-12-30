@@ -12706,3 +12706,6 @@ msgid ""
 "Une attestation en échec est conservée mais ne permet pas la sortie du "
 "matériel."
 msgstr ""
+
+msgid "Les e-mails se règlent dans Configuration > Notifications de GLPI : évènements, modèles et notifications y commencent par « AssetSign - »."
+msgstr ""

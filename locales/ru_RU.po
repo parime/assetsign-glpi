@@ -12894,3 +12894,6 @@ msgstr "Регламенты, ответственные и следующий �
 
 msgid "Réglage général de l'entité : chaque charte le suit, sauf si elle a son propre réglage."
 msgstr "Общая настройка организации: каждый регламент следует ей, если у него нет собственной настройки."
+
+msgid "Les e-mails se règlent dans Configuration > Notifications de GLPI : évènements, modèles et notifications y commencent par « AssetSign - »."
+msgstr "Электронные письма настраиваются в GLPI в разделе Настройки > Уведомления: события, шаблоны и уведомления там начинаются с «AssetSign - »."

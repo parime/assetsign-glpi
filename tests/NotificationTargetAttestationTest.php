@@ -123,7 +123,7 @@ final class NotificationTargetAttestationTest extends AssetsignTestCase
        $target = new NotificationTargetAttestation(0, 'attestation_discrepancy', $attestation);
        $target->addDataForTemplate('attestation_discrepancy');
 
-       $this->assertSame($target->getEvents()['attestation_discrepancy'], $target->data['##attestation.action##']);
+       $this->assertSame(\GlpiPlugin\Assetsign\Notification\PluginNotifications::shortLabel($target->getEvents()['attestation_discrepancy']), $target->data['##attestation.action##']);
        $this->assertSame('PHPUnit campagne notif', $target->data['##attestation.campaign##']);
        $this->assertSame(\Html::convDate('2031-03-15'), $target->data['##attestation.deadline##']);
        $this->assertSame('2', $target->data['##attestation.count##']);

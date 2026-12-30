@@ -12,9 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
-{# Contenu par défaut de la notification « Attribution : contre-signature requise » (semé à l'installation, cf.
+{# Contenu par défaut de la notification « AssetSign - Contre-signature requise » (semé à l'installation, cf.
    Notification\DefaultNotificationContent). Texte figé, balises ##…## de GLPI. #}
-{%- block name %}{% verbatim %}Attribution : contre-signature requise{% endverbatim %}{% endblock -%}
+{%- block name %}{% verbatim %}Contre-signature requise{% endverbatim %}{% endblock -%}
 {%- block fr_FR_subject %}{% verbatim %}Votre contre-signature est requise pour un document de ##assetsign.type##{% endverbatim %}{% endblock -%}
 {%- block fr_FR_html %}{% verbatim %}<p>Bonjour ##assetsign.cosigner.name##,</p><p>##assetsign.user.name## a signé le document de ##assetsign.type## pour le matériel <strong>##assetsign.item.name##</strong>. Votre contre-signature, en tant que responsable hiérarchique, est désormais requise pour finaliser cette attribution.</p><p><a href="##assetsign.sign_url##">Consulter et contre-signer le document</a></p><p>Ce lien est valable jusqu'au ##assetsign.deadline##.</p>{% endverbatim %}{% endblock -%}
 {%- block en_GB_subject %}{% verbatim %}Your countersignature is required for a ##assetsign.type## document{% endverbatim %}{% endblock -%}

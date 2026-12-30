@@ -42,10 +42,10 @@ class NotificationTargetCharter extends NotificationTarget
    private const LANGUAGES = ['en_GB', 'es_ES', 'de_DE', 'it_IT', 'ru_RU'];
 
    public function getEvents() {
-      return [
+      return PluginNotifications::labels([
          self::EVENT_SOON => __('Charte à réviser bientôt', 'assetsign'),
          self::EVENT_LATE => __('Révision de la charte en retard', 'assetsign'),
-      ];
+      ]);
    }
 
    public function addAdditionalTargets($event = '') {
@@ -70,7 +70,7 @@ class NotificationTargetCharter extends NotificationTarget
 
    public function addDataForTemplate($event, $options = []) {
       $fields = $this->obj->fields;
-      $this->data['##charter.action##']     = $this->getAllEvents()[$event] ?? '';
+      $this->data['##charter.action##']     = PluginNotifications::shortLabel($this->getAllEvents()[$event] ?? '');
       $this->data['##charter.name##']       = (string) $fields['name'];
       $this->data['##charter.entity##']     = (string) \Dropdown::getDropdownName(Entity::getTable(), (int) $fields['entities_id']);
       $this->data['##charter.revision##']   = (string) $fields['revision'];

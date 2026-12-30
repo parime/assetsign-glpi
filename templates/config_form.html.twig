@@ -272,6 +272,7 @@
              webhook n'est jamais reaffichee (elle vaut mot de passe) : seule sa presence est connue. #}
           <h4 class="mt-4"><i class="ti ti-message-chatbot me-1"></i>{{ __('Avis dans un outil de messagerie', 'assetsign') }}</h4>
           <div class="form-text mb-2">{{ __('Un message est publié dans un canal Teams, Slack ou Mattermost (webhook entrant) quand une fiche est envoyée et à chaque relance. Il ne contient jamais le lien de signature personnel : seulement un lien vers « Mes signatures », qui demande la connexion du bénéficiaire.', 'assetsign') }}</div>
+          <div class="form-text mb-2">{{ __('Les e-mails se règlent dans Configuration > Notifications de GLPI : évènements, modèles et notifications y commencent par « AssetSign - ».', 'assetsign') }}</div>
           <div class="mb-3">
             <label class="form-label" for="chat_webhook_format">{{ __('Outil', 'assetsign') }}</label>
             <select name="chat_webhook_format" id="chat_webhook_format" class="form-select">

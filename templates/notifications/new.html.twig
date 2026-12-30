@@ -12,9 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
-{# Contenu par défaut de la notification « Attribution : nouveau document à signer » (semé à l'installation, cf.
+{# Contenu par défaut de la notification « AssetSign - Nouveau document à signer » (semé à l'installation, cf.
    Notification\DefaultNotificationContent). Texte figé, balises ##…## de GLPI. #}
-{%- block name %}{% verbatim %}Attribution : nouveau document à signer{% endverbatim %}{% endblock -%}
+{%- block name %}{% verbatim %}Nouveau document à signer{% endverbatim %}{% endblock -%}
 {%- block fr_FR_subject %}{% verbatim %}Un document de ##assetsign.type## vous attend pour signature{% endverbatim %}{% endblock -%}
 {%- block fr_FR_html %}{% verbatim %}<p>Bonjour ##assetsign.user.name##,</p><p>Un document de ##assetsign.type## pour le matériel <strong>##assetsign.item.name##</strong> vous attend.</p><p><a href="##assetsign.sign_url##">Consulter et signer le document</a></p><p>Ce lien est valable jusqu'au ##assetsign.deadline##.</p>{% endverbatim %}{% endblock -%}
 {%- block en_GB_subject %}{% verbatim %}##assetsign.type## document awaiting your signature{% endverbatim %}{% endblock -%}

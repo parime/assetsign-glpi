@@ -234,6 +234,18 @@ function plugin_init_assetsign(): void {
     // GLPI resout automatiquement la classe cible par convention de nom
     // (NotificationTarget::getInstanceClass) vers GlpiPlugin\Assetsign\NotificationTargetAssetsign.
 
+    // Issue #591 : types proposés dans les listes de Configuration > Notifications (filtre de
+    // recherche, nouvelle notification, nouveau modèle).
+   foreach ([
+       \GlpiPlugin\Assetsign\Assetsign::class,
+       \GlpiPlugin\Assetsign\Attestation::class,
+       \GlpiPlugin\Assetsign\Charter::class,
+       \GlpiPlugin\Assetsign\Departure::class,
+       \GlpiPlugin\Assetsign\StockThreshold::class,
+   ] as $notifiedItemtype) {
+       Plugin::registerClass($notifiedItemtype, ['notificationtemplates_types' => true]);
+   }
+
     // --- Widgets de tableau de bord --------------------------------------------------
     $PLUGIN_HOOKS[Hooks::DASHBOARD_CARDS]['assetsign'] = 'plugin_assetsign_dashboard_cards';
 

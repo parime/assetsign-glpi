@@ -94,7 +94,7 @@ $isTerms = $attestation->getCampaign()?->isTerms() ?? false;
 $title = match (true) {
     $isTerms   => __('Conditions particulières', 'assetsign'),
     $isCharter => __('Charte informatique', 'assetsign'),
-    default    => Attestation::getTypeName(1),
+    default    => Attestation::shortTypeName(1),
 };
 $isHelpdesk = Session::getCurrentInterface() === 'helpdesk';
 if ($isHelpdesk) {
