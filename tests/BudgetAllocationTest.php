@@ -24,6 +24,7 @@ use GlpiPlugin\Assetsign\BeneficiaryService;
 use GlpiPlugin\Assetsign\BudgetAllocation;
 use GlpiPlugin\Assetsign\BudgetSettings;
 use GlpiPlugin\Assetsign\Config;
+use GlpiPlugin\Assetsign\PaperSignature;
 use GlpiPlugin\Assetsign\Replacement;
 use GlpiPlugin\Assetsign\Retention;
 use GlpiPlugin\Assetsign\ReturnShipment;
@@ -286,6 +287,36 @@ final class BudgetAllocationTest extends AssetsignTestCase
       $this->sign($sheet);
       $this->assertSame(BudgetAllocation::NOT_CHECKED, $this->resultOf($sheet, $computer));
       $this->assertSame(0, $this->budgetOf($computer));
+   }
+
+   /** Brouillon jamais envoyé, signé sur papier : la personne qui joint le scan émet la fiche. */
+   public function testPaperSignatureOfADraftUsesTheRightsOfWhoeverAttachesTheScan(): void {
+      global $DB;
+      $computer = $this->createTestComputer($this->entity, 'PHPUNIT-BUDGET-7B');
+      $sheet = new Assetsign();
+      $this->assertTrue($sheet->getFromDB((int) $sheet->add([
+         'entities_id' => $this->entity, 'itemtype' => 'Computer', 'items_id' => $computer->getID(),
+         'users_id' => $this->person, 'type' => Assetsign::TYPE_HANDOVER, 'status' => Assetsign::STATUS_DRAFT,
+      ])));
+      $yesterday = date('Y-m-d', strtotime('-1 day'));
+      $DB->update(Assetsign::getTable(), ['date_creation' => $yesterday . ' 08:00:00'], ['id' => $sheet->getID()]);
+      $sheet->getFromDB($sheet->getID());
+      // Changement de service aujourd'hui, signature portée sur le papier hier : l'ancien service compte.
+      $new = $this->group('PHPUnit Nouveau service');
+      $DB->update('glpi_users', ['groups_id' => $new], ['id' => $this->person]);
+      $DB->insert('glpi_logs', [
+         'itemtype' => 'User', 'items_id' => $this->person, 'id_search_option' => 13, 'linked_action' => 0,
+         'date_mod' => date('Y-m-d H:i:s'), 'old_id' => $this->group, 'new_id' => $new,
+      ]);
+      $scan = (string) tempnam(sys_get_temp_dir(), 'budget509');
+      file_put_contents($scan, "%PDF-1.4\n% papier\n%%EOF\n");
+      try {
+         PaperSignature::attachScan($sheet, $scan, 'scan.pdf', 2, $yesterday);
+      } finally {
+         @unlink($scan);
+      }
+      $this->assertSame('PHPUnit Ventes', $sheet->fields['service_label']);
+      $this->assertSame($this->budget, $this->budgetOf($computer));
    }
 
    public function testItemAddedAfterSendingIsCheckedForThePersonWhoAddsIt(): void {
