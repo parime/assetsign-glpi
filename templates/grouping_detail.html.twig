@@ -1,0 +1,63 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #673 : un regroupement : lieux, personnes, puis matériel et valeur par type. #}
+{% set row = rows|first %}
+<div class="container-xl my-3" id="assetsign-grouping-detail">
+  <div class="card mb-3">
+    <div class="card-header d-flex flex-wrap align-items-center gap-2">
+      <h3 class="card-title mb-0"><i class="ti ti-sitemap me-2"></i>{{ row.path }}</h3>
+      <div class="ms-auto d-flex flex-wrap gap-2">
+        {% if can_open_form %}<a class="btn btn-sm btn-outline-secondary" href="{{ form_url }}"><i class="ti ti-edit me-1"></i>{{ __('Ouvrir l\'intitulé', 'assetsign') }}</a>{% endif %}
+        <a class="btn btn-sm btn-outline-secondary" href="{{ self_url }}?{{ query|url_encode }}"><i class="ti ti-arrow-left me-1"></i>{{ __('Tous les regroupements', 'assetsign') }}</a>
+      </div>
+    </div>
+    {% if row.manager or row.comment %}
+      <div class="card-body border-bottom">
+        {% if row.manager %}<div><i class="ti ti-user me-1" aria-hidden="true"></i>{{ __('Responsable : %s', 'assetsign')|format(row.manager) }}</div>{% endif %}
+        {% if row.comment %}<div class="text-secondary" style="white-space: pre-line;">{{ row.comment }}</div>{% endif %}
+      </div>
+    {% endif %}
+    <div class="table-responsive">
+      <table class="table table-vcenter card-table">
+        <thead><tr><th>{{ __('Ensemble', 'assetsign') }}</th>{{ include('@assetsign/_grouping_head.html.twig', {shows: shows, with_places: true}, with_context = false) }}</tr></thead>
+        <tbody><tr>
+          <td>{{ query.itemtype ? itemtypes[query.itemtype] : __('Tous les types', 'assetsign') }}</td>
+          {{ include('@assetsign/_grouping_numbers.html.twig', {row: row, itemtype: query.itemtype, self_url: self_url, query: query, shows: shows, with_places: true}, with_context = false) }}
+        </tr></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="card mb-3">
+    <div class="card-header"><h3 class="card-title mb-0"><i class="ti ti-devices me-2"></i>{{ __('Matériel par type', 'assetsign') }}</h3></div>
+    {% if row.types is empty %}
+      <div class="card-body text-secondary">{{ __('Aucun matériel.', 'assetsign') }}</div>
+    {% else %}
+      <div class="table-responsive">
+        <table class="table table-vcenter card-table">
+          <thead><tr><th>{{ __('Type de matériel', 'assetsign') }}</th>{{ include('@assetsign/_grouping_head.html.twig', {shows: shows, with_places: false}, with_context = false) }}</tr></thead>
+          <tbody>
+            {% for type in row.types %}
+              <tr>
+                <td>{{ type.label }}</td>
+                {{ include('@assetsign/_grouping_numbers.html.twig', {row: {id: row.id, has_children: row.has_children, own: type.own, total: type.total}, itemtype: type.itemtype, self_url: self_url, query: query, shows: shows, with_places: false}, with_context = false) }}
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endif %}
+  </div>
+  {{ include('@assetsign/_grouping_rules.html.twig', {shows: shows}, with_context = false) }}
+</div>

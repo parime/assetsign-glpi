@@ -1,0 +1,20 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #673 : en-têtes des colonnes de _grouping_numbers.html.twig. #}
+{% if with_places and shows.locations %}<th class="text-end">{{ __('Lieux', 'assetsign') }}</th>{% endif %}
+{% if with_places and shows.people %}<th class="text-end">{{ __('Personnes', 'assetsign') }}</th>{% endif %}
+<th class="text-end">{{ __('Matériels', 'assetsign') }}</th>
+{% if shows.value %}<th class="text-end">{{ __('Valeur d\'achat', 'assetsign') }}</th>{% endif %}
+{% if shows.residual %}<th class="text-end">{{ __('Valeur résiduelle', 'assetsign') }}</th>{% endif %}

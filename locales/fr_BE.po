@@ -17745,3 +17745,188 @@ msgstr "Campagne de confirmation du bureau"
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Points de contrôle de maintenance"
+
+msgid "Regroupement"
+msgid_plural "Regroupements"
+msgstr[0] "Regroupement"
+msgstr[1] "Regroupements"
+
+msgid "Choisir un regroupement"
+msgstr "Choisir un regroupement"
+
+msgid "Aucun (retirer le regroupement)"
+msgstr "Aucun (retirer le regroupement)"
+
+msgid "Ouvrir l'intitulé"
+msgstr "Ouvrir l'intitulé"
+
+msgid "Tous les regroupements"
+msgstr "Tous les regroupements"
+
+#, php-format
+msgid "Responsable : %s"
+msgstr "Responsable : %s"
+
+msgid "Ensemble"
+msgstr "Ensemble"
+
+msgid "Matériel par type"
+msgstr "Matériel par type"
+
+msgid "Voir les statistiques"
+msgstr "Voir les statistiques"
+
+msgid "Regroupement d'une entité que vous n'affichez pas"
+msgstr "Regroupement d'une entité que vous n'affichez pas"
+
+msgid "Hérité"
+msgstr "Hérité"
+
+#, php-format
+msgid "Sans choix ici, ce lieu appartient à « %1$s », choisi pour « %2$s »."
+msgstr "Sans choix ici, ce lieu appartient à « %1$s », choisi pour « %2$s »."
+
+msgid "Vaut aussi pour les lieux contenus dans celui-ci, sauf ceux qui ont leur propre regroupement."
+msgstr "Vaut aussi pour les lieux contenus dans celui-ci, sauf ceux qui ont leur propre regroupement."
+
+msgid "avec les enfants :"
+msgstr "avec les enfants :"
+
+#, php-format
+msgid "%d sans prix"
+msgstr "%d sans prix"
+
+#, php-format
+msgid "%d sans valeur connue"
+msgstr "%d sans valeur connue"
+
+msgid "Regrouper les lieux et les personnes par direction ou par service"
+msgstr "Regrouper les lieux et les personnes par direction ou par service"
+
+msgid "Ajoute l'intitulé « Regroupements », à plusieurs niveaux et avec un responsable, son choix dans la fiche des lieux et des utilisateurs de cette entité, et une page de statistiques : lieux, personnes, nombre et valeur des matériels."
+msgstr "Ajoute l'intitulé « Regroupements », à plusieurs niveaux et avec un responsable, son choix dans la fiche des lieux et des utilisateurs de cette entité, et une page de statistiques : lieux, personnes, nombre et valeur des matériels."
+
+msgid "Créer et organiser les regroupements"
+msgstr "Créer et organiser les regroupements"
+
+msgid "Avec les regroupements enfants"
+msgstr "Avec les regroupements enfants"
+
+msgid "Aucun élément."
+msgstr "Aucun élément."
+
+#, php-format
+msgid "hérité de « %s »"
+msgstr "hérité de « %s »"
+
+msgid "Sans prix"
+msgstr "Sans prix"
+
+msgid "Inconnue"
+msgstr "Inconnue"
+
+msgid "Les regroupements ne sont activés dans aucune de vos entités. Ils s'activent dans la configuration du plugin, onglet Général."
+msgstr "Les regroupements ne sont activés dans aucune de vos entités. Ils s'activent dans la configuration du plugin, onglet Général."
+
+msgid "Statistiques par regroupement"
+msgstr "Statistiques par regroupement"
+
+#, php-format
+msgid "%d entité affichée n'utilise pas les regroupements : elle n'est pas comptée."
+msgid_plural "%d entités affichées n'utilisent pas les regroupements : elles ne sont pas comptées."
+msgstr[0] "%d entité affichée n'utilise pas les regroupements : elle n'est pas comptée."
+msgstr[1] "%d entités affichées n'utilisent pas les regroupements : elles ne sont pas comptées."
+
+msgid "Aucun regroupement pour le moment."
+msgstr "Aucun regroupement pour le moment."
+
+msgid "Créez par exemple « Informatique », puis « Projets » et « Opérations » à l'intérieur, et choisissez-les dans la fiche des lieux et des personnes."
+msgstr "Créez par exemple « Informatique », puis « Projets » et « Opérations » à l'intérieur, et choisissez-les dans la fiche des lieux et des personnes."
+
+msgid "Créer un regroupement"
+msgstr "Créer un regroupement"
+
+msgid "Ce qui est compté"
+msgstr "Ce qui est compté"
+
+msgid "Un matériel compte une seule fois : dans le regroupement de son utilisateur, à défaut dans celui de son lieu."
+msgstr "Un matériel compte une seule fois : dans le regroupement de son utilisateur, à défaut dans celui de son lieu."
+
+msgid "Un lieu sans regroupement prend celui du lieu qui le contient. Une personne n'hérite de rien : son regroupement se choisit dans sa fiche."
+msgstr "Un lieu sans regroupement prend celui du lieu qui le contient. Une personne n'hérite de rien : son regroupement se choisit dans sa fiche."
+
+msgid "Personnes : comptes actifs de vos entités. Le matériel d'un compte désactivé reste compté dans son regroupement."
+msgstr "Personnes : comptes actifs de vos entités. Le matériel d'un compte désactivé reste compté dans son regroupement."
+
+msgid "Matériels : les types gérés par AssetSign, hors corbeille, gabarits et matériel retiré du parc, comme dans « Quantités et stock »."
+msgstr "Matériels : les types gérés par AssetSign, hors corbeille, gabarits et matériel retiré du parc, comme dans « Quantités et stock »."
+
+msgid "Valeur d'achat : celle de l'onglet Gestion du matériel, dans la devise de son entité. Un matériel sans prix n'est pas compté à zéro : il est signalé à part."
+msgstr "Valeur d'achat : celle de l'onglet Gestion du matériel, dans la devise de son entité. Un matériel sans prix n'est pas compté à zéro : il est signalé à part."
+
+msgid "Vous ne voyez que ce que vos droits et vos entités permettent : une autre personne peut lire d'autres nombres."
+msgstr "Vous ne voyez que ce que vos droits et vos entités permettent : une autre personne peut lire d'autres nombres."
+
+msgid "Responsable du regroupement"
+msgstr "Responsable du regroupement"
+
+#, php-format
+msgid "Regroupement : %1$s, avant : %2$s"
+msgstr "Regroupement : %1$s, avant : %2$s"
+
+msgid "Choisissez un regroupement, ou « Aucun » pour le retirer."
+msgstr "Choisissez un regroupement, ou « Aucun » pour le retirer."
+
+#, php-format
+msgid "Vous ne pouvez pas changer le regroupement de %s."
+msgstr "Vous ne pouvez pas changer le regroupement de %s."
+
+#, php-format
+msgid "Ce regroupement ne vaut pas pour l'entité de %s."
+msgstr "Ce regroupement ne vaut pas pour l'entité de %s."
+
+#, php-format
+msgid "%s, avec les enfants"
+msgstr "%s, avec les enfants"
+
+#, php-format
+msgid "Valeur d'achat (%s)"
+msgstr "Valeur d'achat (%s)"
+
+#, php-format
+msgid "Valeur résiduelle (%s)"
+msgstr "Valeur résiduelle (%s)"
+
+msgid "Sans prix d'achat"
+msgstr "Sans prix d'achat"
+
+msgid "Sans valeur résiduelle"
+msgstr "Sans valeur résiduelle"
+
+#, php-format
+msgid "AssetSign, regroupements : %1$s exporte %2$d ligne(s)"
+msgstr "AssetSign, regroupements : %1$s exporte %2$d ligne(s)"
+
+msgid "Sans regroupement"
+msgstr "Sans regroupement"
+
+msgid "Matériels sans prix d'achat"
+msgstr "Matériels sans prix d'achat"
+
+msgid "Matériels sans valeur résiduelle connue"
+msgstr "Matériels sans valeur résiduelle connue"
+
+msgid "par son utilisateur"
+msgstr "par son utilisateur"
+
+msgid "par son lieu"
+msgstr "par son lieu"
+
+msgid "Organisation"
+msgstr "Organisation"
+
+msgid "Combien de lieux, de personnes et de matériels a chaque regroupement (direction, service, projet), et ce que vaut ce matériel."
+msgstr "Combien de lieux, de personnes et de matériels a chaque regroupement (direction, service, projet), et ce que vaut ce matériel."
+
+msgid "Créez vos regroupements dans les intitulés, puis choisissez celui de chaque lieu et de chaque personne, dans leur fiche ou pour plusieurs à la fois avec « Actions ». Cliquez sur un nombre pour voir ce qu'il compte. Rien n'est modifié depuis cette page."
+msgstr "Créez vos regroupements dans les intitulés, puis choisissez celui de chaque lieu et de chaque personne, dans leur fiche ou pour plusieurs à la fois avec « Actions ». Cliquez sur un nombre pour voir ce qu'il compte. Rien n'est modifié depuis cette page."

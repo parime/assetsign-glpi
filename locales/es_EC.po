@@ -17702,3 +17702,188 @@ msgstr "Campaña de confirmación de la oficina"
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Puntos de control de mantenimiento"
+
+msgid "Regroupement"
+msgid_plural "Regroupements"
+msgstr[0] "Agrupación"
+msgstr[1] "Agrupaciones"
+
+msgid "Choisir un regroupement"
+msgstr "Elegir una agrupación"
+
+msgid "Aucun (retirer le regroupement)"
+msgstr "Ninguna (quitar la agrupación)"
+
+msgid "Ouvrir l'intitulé"
+msgstr "Abrir el desplegable"
+
+msgid "Tous les regroupements"
+msgstr "Todas las agrupaciones"
+
+#, php-format
+msgid "Responsable : %s"
+msgstr "Responsable: %s"
+
+msgid "Ensemble"
+msgstr "Conjunto"
+
+msgid "Matériel par type"
+msgstr "Equipos por tipo"
+
+msgid "Voir les statistiques"
+msgstr "Ver las estadísticas"
+
+msgid "Regroupement d'une entité que vous n'affichez pas"
+msgstr "Agrupación de una entidad que no está mostrando"
+
+msgid "Hérité"
+msgstr "Heredado"
+
+#, php-format
+msgid "Sans choix ici, ce lieu appartient à « %1$s », choisi pour « %2$s »."
+msgstr "Sin elección aquí, esta ubicación pertenece a «%1$s», elegida para «%2$s»."
+
+msgid "Vaut aussi pour les lieux contenus dans celui-ci, sauf ceux qui ont leur propre regroupement."
+msgstr "Vale también para las ubicaciones contenidas en esta, salvo las que tienen su propia agrupación."
+
+msgid "avec les enfants :"
+msgstr "con las agrupaciones hijas:"
+
+#, php-format
+msgid "%d sans prix"
+msgstr "%d sin precio"
+
+#, php-format
+msgid "%d sans valeur connue"
+msgstr "%d sin valor conocido"
+
+msgid "Regrouper les lieux et les personnes par direction ou par service"
+msgstr "Agrupar las ubicaciones y las personas por dirección o servicio"
+
+msgid "Ajoute l'intitulé « Regroupements », à plusieurs niveaux et avec un responsable, son choix dans la fiche des lieux et des utilisateurs de cette entité, et une page de statistiques : lieux, personnes, nombre et valeur des matériels."
+msgstr "Añade el desplegable «Agrupaciones», con varios niveles y un responsable, su elección en la ficha de las ubicaciones y los usuarios de esta entidad, y una página de estadísticas: ubicaciones, personas, número y valor de los equipos."
+
+msgid "Créer et organiser les regroupements"
+msgstr "Crear y organizar las agrupaciones"
+
+msgid "Avec les regroupements enfants"
+msgstr "Con las agrupaciones hijas"
+
+msgid "Aucun élément."
+msgstr "Ningún elemento."
+
+#, php-format
+msgid "hérité de « %s »"
+msgstr "heredado de «%s»"
+
+msgid "Sans prix"
+msgstr "Sin precio"
+
+msgid "Inconnue"
+msgstr "Desconocido"
+
+msgid "Les regroupements ne sont activés dans aucune de vos entités. Ils s'activent dans la configuration du plugin, onglet Général."
+msgstr "Las agrupaciones no están activadas en ninguna de sus entidades. Se activan en la configuración del plugin, pestaña General."
+
+msgid "Statistiques par regroupement"
+msgstr "Estadísticas por agrupación"
+
+#, php-format
+msgid "%d entité affichée n'utilise pas les regroupements : elle n'est pas comptée."
+msgid_plural "%d entités affichées n'utilisent pas les regroupements : elles ne sont pas comptées."
+msgstr[0] "%d entidad mostrada no usa las agrupaciones: no se cuenta."
+msgstr[1] "%d entidades mostradas no usan las agrupaciones: no se cuentan."
+
+msgid "Aucun regroupement pour le moment."
+msgstr "Ninguna agrupación por el momento."
+
+msgid "Créez par exemple « Informatique », puis « Projets » et « Opérations » à l'intérieur, et choisissez-les dans la fiche des lieux et des personnes."
+msgstr "Cree por ejemplo «Informática», luego «Proyectos» y «Operaciones» dentro, y elíjalas en la ficha de las ubicaciones y de las personas."
+
+msgid "Créer un regroupement"
+msgstr "Crear una agrupación"
+
+msgid "Ce qui est compté"
+msgstr "Qué se cuenta"
+
+msgid "Un matériel compte une seule fois : dans le regroupement de son utilisateur, à défaut dans celui de son lieu."
+msgstr "Un equipo cuenta una sola vez: en la agrupación de su usuario o, en su defecto, en la de su ubicación."
+
+msgid "Un lieu sans regroupement prend celui du lieu qui le contient. Une personne n'hérite de rien : son regroupement se choisit dans sa fiche."
+msgstr "Una ubicación sin agrupación toma la de la ubicación que la contiene. Una persona no hereda nada: su agrupación se elige en su ficha."
+
+msgid "Personnes : comptes actifs de vos entités. Le matériel d'un compte désactivé reste compté dans son regroupement."
+msgstr "Personas: cuentas activas de sus entidades. Los equipos de una cuenta desactivada siguen contando en su agrupación."
+
+msgid "Matériels : les types gérés par AssetSign, hors corbeille, gabarits et matériel retiré du parc, comme dans « Quantités et stock »."
+msgstr "Equipos: los tipos gestionados por AssetSign, sin la papelera, las plantillas ni los equipos retirados, como en «Cantidades y stock»."
+
+msgid "Valeur d'achat : celle de l'onglet Gestion du matériel, dans la devise de son entité. Un matériel sans prix n'est pas compté à zéro : il est signalé à part."
+msgstr "Valor de compra: el de la pestaña Gestión del equipo, en la moneda de su entidad. Un equipo sin precio no cuenta como cero: se indica aparte."
+
+msgid "Vous ne voyez que ce que vos droits et vos entités permettent : une autre personne peut lire d'autres nombres."
+msgstr "Solo ve lo que permiten sus derechos y sus entidades: otra persona puede leer otros números."
+
+msgid "Responsable du regroupement"
+msgstr "Responsable de la agrupación"
+
+#, php-format
+msgid "Regroupement : %1$s, avant : %2$s"
+msgstr "Agrupación: %1$s, antes: %2$s"
+
+msgid "Choisissez un regroupement, ou « Aucun » pour le retirer."
+msgstr "Elija una agrupación, o «Ninguna» para quitarla."
+
+#, php-format
+msgid "Vous ne pouvez pas changer le regroupement de %s."
+msgstr "No puede cambiar la agrupación de %s."
+
+#, php-format
+msgid "Ce regroupement ne vaut pas pour l'entité de %s."
+msgstr "Esta agrupación no vale para la entidad de %s."
+
+#, php-format
+msgid "%s, avec les enfants"
+msgstr "%s, con las agrupaciones hijas"
+
+#, php-format
+msgid "Valeur d'achat (%s)"
+msgstr "Valor de compra (%s)"
+
+#, php-format
+msgid "Valeur résiduelle (%s)"
+msgstr "Valor residual (%s)"
+
+msgid "Sans prix d'achat"
+msgstr "Sin precio de compra"
+
+msgid "Sans valeur résiduelle"
+msgstr "Sin valor residual"
+
+#, php-format
+msgid "AssetSign, regroupements : %1$s exporte %2$d ligne(s)"
+msgstr "AssetSign, agrupaciones: %1$s exporta %2$d línea(s)"
+
+msgid "Sans regroupement"
+msgstr "Sin agrupación"
+
+msgid "Matériels sans prix d'achat"
+msgstr "Equipos sin precio de compra"
+
+msgid "Matériels sans valeur résiduelle connue"
+msgstr "Equipos sin valor residual conocido"
+
+msgid "par son utilisateur"
+msgstr "por su usuario"
+
+msgid "par son lieu"
+msgstr "por su ubicación"
+
+msgid "Organisation"
+msgstr "Organización"
+
+msgid "Combien de lieux, de personnes et de matériels a chaque regroupement (direction, service, projet), et ce que vaut ce matériel."
+msgstr "Cuántas ubicaciones, personas y equipos tiene cada agrupación (dirección, servicio, proyecto) y cuánto valen esos equipos."
+
+msgid "Créez vos regroupements dans les intitulés, puis choisissez celui de chaque lieu et de chaque personne, dans leur fiche ou pour plusieurs à la fois avec « Actions ». Cliquez sur un nombre pour voir ce qu'il compte. Rien n'est modifié depuis cette page."
+msgstr "Cree sus agrupaciones en los desplegables y elija la de cada ubicación y cada persona, en su ficha o para varias a la vez con «Acciones». Haga clic en un número para ver qué cuenta. Nada se modifica desde esta página."

@@ -45,6 +45,8 @@ use GlpiPlugin\Assetsign\EnvironmentalData;
 use GlpiPlugin\Assetsign\EquipmentAllocation;
 use GlpiPlugin\Assetsign\EquipmentProfile;
 use GlpiPlugin\Assetsign\FloorPlan;
+use GlpiPlugin\Assetsign\Grouping;
+use GlpiPlugin\Assetsign\GroupingAllocation;
 use GlpiPlugin\Assetsign\Install\Backup;
 use GlpiPlugin\Assetsign\Kit;
 use GlpiPlugin\Assetsign\Loan;
@@ -173,21 +175,22 @@ function plugin_assetsign_MassiveActions(string $itemtype): array {
 }
 
 /**
- * Issue #650 : champ « Profil de dotation » de l'action « Modifier » des listes d'utilisateurs et de lieux.
+ * Issues #650 et #673 : champs « Profil de dotation » et « Regroupement » de l'action « Modifier » des listes d'utilisateurs et de lieux.
  *
  * @param array{itemtype: string, options: array<string, mixed>} $params
  */
 function plugin_assetsign_MassiveActionsFieldsDisplay(array $params): bool {
-   return EquipmentAllocation::showMassiveUpdateField($params['itemtype'], $params['options']);
+   return EquipmentAllocation::showMassiveUpdateField($params['itemtype'], $params['options'])
+      || GroupingAllocation::showMassiveUpdateField($params['options']);
 }
 
 /**
- * Issue #611 : colonne « Profil de dotation » des listes d'utilisateurs et de lieux.
+ * Issues #611 et #673 : colonnes « Profil de dotation » et « Regroupement » des listes d'utilisateurs et de lieux.
  *
  * @return list<array<string, mixed>>
  */
 function plugin_assetsign_getAddSearchOptionsNew(string $itemtype): array {
-   return EquipmentAllocation::searchOptionsFor($itemtype);
+   return [...EquipmentAllocation::searchOptionsFor($itemtype), ...GroupingAllocation::searchOptionsFor($itemtype)];
 }
 
 /**
@@ -217,6 +220,17 @@ function plugin_assetsign_post_item_form(array $params): void {
           \Toolbox::logInFile('assetsign', sprintf("Lien vers le plan : %s\n", $e->getMessage()), true);
       }
    }
+   // Issue #673 : regroupement d'un utilisateur ou d'un lieu ; une erreur ne casse jamais le formulaire.
+   if ($item instanceof User || $item instanceof Location) {
+      try {
+          $grouping = GroupingAllocation::formField($item);
+         if ($grouping !== null) {
+             TemplateRenderer::getInstance()->display('@assetsign/_grouping_field.html.twig', $grouping);
+         }
+      } catch (\Throwable $e) {
+          \Toolbox::logInFile('assetsign', sprintf("Regroupement de la fiche : %s\n", $e->getMessage()), true);
+      }
+   }
    // Issue #268 : accès du badge et rappel « à désactiver » ; une erreur ne casse jamais le formulaire.
    if ($item instanceof CommonDBTM) {
       try {
@@ -239,9 +253,24 @@ function plugin_assetsign_post_item_form(array $params): void {
         . '); bootstrap.Modal.getOrCreateInstance(document.getElementById("assetsign-confirm-modal")).show(); });</script>';
 }
 
-/** Suppression définitive d'un lieu : profil de dotation (issue #611), plan (issue #270) et contours (issue #657). */
+/** Suppression définitive d'un utilisateur ou d'un lieu : profil de dotation (issue #611) et regroupement (issue #673). */
+function plugin_assetsign_target_purge(CommonDBTM $target): void {
+   EquipmentAllocation::onTargetPurge($target);
+   GroupingAllocation::onTargetPurge($target);
+   if ($target instanceof User) {
+       Grouping::onManagerPurge($target);
+   }
+}
+
+/** Modification d'un utilisateur ou d'un lieu : profil de dotation (issue #650) et regroupement (issue #673). */
+function plugin_assetsign_target_update(CommonDBTM $target): void {
+   EquipmentAllocation::onTargetUpdate($target);
+   GroupingAllocation::onTargetUpdate($target);
+}
+
+/** Suppression définitive d'un lieu : ce qui précède, plan (issue #270) et contours (issue #657). */
 function plugin_assetsign_location_purge(Location $location): void {
-   EquipmentAllocation::onTargetPurge($location);
+   plugin_assetsign_target_purge($location);
    FloorPlan::onLocationPurge($location);
 }
 
@@ -515,7 +544,9 @@ function plugin_assetsign_getDropdown(): array {
     ] + (\GlpiPlugin\Assetsign\Badge::isUsedAnywhere()
         // Issue #268 : profils d'accès, seulement si une entité suit ses badges.
         ? [\GlpiPlugin\Assetsign\AccessProfile::class => \GlpiPlugin\Assetsign\AccessProfile::getTypeName(2)]
-        : []);
+        : [])
+        // Issue #673 : regroupements, seulement si une entité les utilise.
+        + (Grouping::isUsedAnywhere() ? [Grouping::class => Grouping::getTypeName(2)] : []);
 }
 
 // ----------------------------------------------------------------------------------
@@ -677,6 +708,9 @@ function plugin_assetsign_install(): bool {
     \GlpiPlugin\Assetsign\AccessProfile::install($migration);
     \GlpiPlugin\Assetsign\BadgeRemoval::install($migration);
     \GlpiPlugin\Assetsign\BadgeAccess::install($migration);
+    // Issue #673 : regroupements, et personnes ou lieux qui en ont un.
+    Grouping::install($migration);
+    GroupingAllocation::install($migration);
     Profile::install($migration);
 
     $migration->executeMigration();

@@ -695,23 +695,17 @@ class PassportEvent extends Compat\Base\PassportEventBase
           return null;
       }
        $infocom = new \Infocom();
-      if (!$infocom->getFromDBforDevice($item->getType(), $item->getID())
-          || empty($infocom->fields['buy_date'])
-          || (float) $infocom->fields['value'] <= 0) {
+      if (!$infocom->getFromDBforDevice($item->getType(), $item->getID())) {
           return null;
       }
+       $value = ResidualValue::compute(
+           null,
+           $infocom->fields['buy_date'],
+           (float) $infocom->fields['value'],
+           (int) $config->fields['residual_value_duration_months']
+       );
 
-       $durationMonths = (int) $config->fields['residual_value_duration_months'];
-      if ($durationMonths <= 0) {
-          return null; // Duree mal configuree (0 ou negative) : rien de calculable plutot qu'une division par zero.
-      }
-
-       $ageDays = max(0, (int) floor((time() - strtotime($infocom->fields['buy_date'])) / DAY_TIMESTAMP));
-       $durationDays = $durationMonths * 30.44;
-       $fraction = max(0.0, 1 - $ageDays / $durationDays);
-       $value = round((float) $infocom->fields['value'] * $fraction, 2);
-
-       return ['value' => $value, 'is_manual' => false];
+       return $value === null ? null : ['value' => $value, 'is_manual' => false];
    }
 
     /**

@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Regroupements de lieux et de personnes, avec leurs statistiques** (#673). Un intitulé « Regroupements », à
+  plusieurs niveaux et avec un responsable, représente une direction, un service ou un projet. Chaque lieu et chaque
+  personne en a un seul, choisi dans sa fiche ou pour plusieurs à la fois avec « Actions > Modifier ». Un lieu sans
+  regroupement prend celui du lieu qui le contient, et sa fiche dit d'où il vient. La page « Regroupements » donne,
+  pour chacun, les lieux, les personnes, le nombre et la valeur des matériels par type, seul et avec ses enfants ;
+  chaque nombre ouvre sa liste, et le tableau s'exporte en CSV. Un matériel compte une seule fois : dans le
+  regroupement de son utilisateur, à défaut dans celui de son lieu. Un matériel sans prix est signalé à part, jamais
+  compté à zéro. Option par entité, désactivée par défaut (Configuration > Général).
 - **Campagne « Confirmation du bureau d'appartenance »** (#670). Chaque personne voit le lieu de sa fiche GLPI,
   entouré sur le plan de l'étage quand son contour est dessiné, puis répond « C'est bien mon bureau » ou « Ce n'est
   pas mon bureau » en proposant le bon. Aucune signature. La fiche GLPI ne change pas toute seule : un gestionnaire
@@ -16,29 +24,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   confirmés, à corriger, corrigés, sans réponse et sans contour, et signalent un lieu changé depuis la réponse.
   Envois, relances, choix et synchronisation des personnes sont ceux des autres campagnes. Proposée quand l'option
   « Placer le matériel sur le plan des locaux » est active (désactivée par défaut).
-- **Plan d'un étage visible dans ses bureaux, et contour de chaque lieu** (#657). Un lieu sans plan montre celui
-  du plus proche lieu qui le contient, avec un lien vers ce lieu ; un plan déposé sur le lieu passe devant, et le
-  retirer fait revenir le plan hérité. Depuis un bureau ou un secteur, son contour se dessine sur le plan à la
-  souris, au doigt ou au clavier. Les contours sont semi-transparents et ouvrent la fiche du lieu ; leur nom
-  s'affiche en option, et une liste texte les reprend. Chacun ne voit que les lieux auxquels il a accès dans GLPI.
-  Depuis la fiche de l'étage, la liste « Lieux à dessiner », avec recherche, montre d'abord les lieux sans contour ;
-  « Enregistrer et dessiner le suivant » passe au lieu suivant sans recharger la page.
-  Suit l'option « Placer le matériel sur le plan des locaux », désactivée par défaut.
 - **Localiser un matériel ou le bureau d'une personne sur le plan** (#668). Boutons « Localiser le matériel » et
   « Localiser le bureau de la personne » dans l'onglet AssetSign du matériel et sur la fiche de l'utilisateur, et
   « Localiser » dans « Mon équipe ». Le plan s'ouvre sur le lieu cherché : contour épais, épingle avec son nom, et
   mention « Lieu recherché » dans la liste. Un bouton n'apparaît que si le lieu a un contour sur un plan que l'on
   peut voir. En libre-service, le responsable ne voit que l'image du plan et le bureau de la personne, sans le
   matériel ni les autres lieux. Suit les options des plans et de « Mon équipe », désactivées par défaut.
-- **Application mobile, utilisable sans réseau** (#377). Nouvelle page Parc > AssetSign > Mobile, désactivée par
-  défaut (Configuration > Plugins > AssetSign > Général) : le technicien installe AssetSign sur son appareil,
-  emporte les inventaires physiques et les fiches pas encore signées qu'il choisit, puis saisit sans réseau : scan
-  des étiquettes, observations, points de contrôle, repères de défaut et photos. De retour, il envoie ses saisies ;
-  GLPI refait ses contrôles pour chacune, n'enregistre pas deux fois une saisie renvoyée après une coupure et
-  montre les deux versions quand la fiche a changé entre-temps. La date officielle est celle du serveur ; l'heure
-  de l'appareil est notée à côté, « non certifiée ». Les données de l'appareil sont effacées après la durée
-  réglée (7 jours par défaut), à la déconnexion, au changement de compte ou d'un clic. HTTPS nécessaire. La
-  signature reste à faire avec le réseau.
 - **Badges d'accès** (#268), désactivé par défaut (Configuration > Général). Un badge est un actif personnalisé de
   GLPI, à choisir ou à créer d'un clic : il se remet et se rend contre signature comme tout matériel. S'y ajoutent
   ses profils d'accès (nouvel intitulé, date de fin facultative), repris sur la feuille de remise et le PDF signé ;
@@ -59,6 +50,35 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   actives sur l'instance.
 - Import de configuration : sur une installation où les types d'événements du Passeport n'avaient jamais été réglés,
   l'import ne masque plus tout l'historique.
+
+## [2.59.0] - 2026-12-31
+
+### Added
+
+- **Plan d'un étage visible dans ses bureaux, et contour de chaque lieu** (#657). Un lieu sans plan montre celui
+  du plus proche lieu qui le contient, avec un lien vers ce lieu ; un plan déposé sur le lieu passe devant, et le
+  retirer fait revenir le plan hérité. Depuis un bureau ou un secteur, son contour se dessine sur le plan à la
+  souris, au doigt ou au clavier. Les contours sont semi-transparents et ouvrent la fiche du lieu ; leur nom
+  s'affiche en option, et une liste texte les reprend. Chacun ne voit que les lieux auxquels il a accès dans GLPI.
+  Depuis la fiche de l'étage, la liste « Lieux à dessiner », avec recherche, montre d'abord les lieux sans contour ;
+  « Enregistrer et dessiner le suivant » passe au lieu suivant sans recharger la page.
+  Suit l'option « Placer le matériel sur le plan des locaux », désactivée par défaut.
+
+## [2.58.0] - 2026-12-31
+
+- Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).
+
+### Added
+
+- **Application mobile, utilisable sans réseau** (#377). Nouvelle page Parc > AssetSign > Mobile, désactivée par
+  défaut (Configuration > Plugins > AssetSign > Général) : le technicien installe AssetSign sur son appareil,
+  emporte les inventaires physiques et les fiches pas encore signées qu'il choisit, puis saisit sans réseau : scan
+  des étiquettes, observations, points de contrôle, repères de défaut et photos. De retour, il envoie ses saisies ;
+  GLPI refait ses contrôles pour chacune, n'enregistre pas deux fois une saisie renvoyée après une coupure et
+  montre les deux versions quand la fiche a changé entre-temps. La date officielle est celle du serveur ; l'heure
+  de l'appareil est notée à côté, « non certifiée ». Les données de l'appareil sont effacées après la durée
+  réglée (7 jours par défaut), à la déconnexion, au changement de compte ou d'un clic. HTTPS nécessaire. La
+  signature reste à faire avec le réseau.
 
 ## [2.57.0] - 2026-12-31
 

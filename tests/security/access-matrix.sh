@@ -804,6 +804,39 @@ expect "front/equipmentexemption.form.php : retirer celle du lieu de B" $DENY_PO
 expect "front/equipmentexemption.form.php : retirer une dérogation inconnue" 404 "$(post equipmentexemption.form.php "withdraw=1&id=999999999&reason=x")"
 expect "front/equipmentexemption.form.php : envoi forgé"        403   "$(forged equipmentexemption.form.php "withdraw=1&id=$(id exemption_A)&reason=x")"
 
+# Issue #673 : regroupements. Lieu, personne, PC et regroupement de B absents de la page, des listes et de l'export.
+G=$P/groupingstats.php
+body=$(page "$G")
+expect "front/groupingstats.php : la page s'affiche"            200   "$(code "$G")"
+shows  "front/groupingstats.php : encadré d'aide"               "assetsign-page-help" oui "$body"
+for view in "" "?export=csv" "?itemtype=Computer"; do
+  body=$(page "$G$view")
+  shows "front/groupingstats.php$view : regroupement de A"      "Direction controle A" oui "$body"
+  shows "front/groupingstats.php$view : regroupement de B"      "Direction controle B" "$SEE_B" "$body"
+done
+for list in "locations|Lieu regroupement A|Lieu regroupement B" "people|equipier-a|equipier-b" "assets|PC regroupement A|PC regroupement B" "unpriced|PC regroupement A|PC regroupement B"; do
+  IFS='|' read -r kind mine theirs <<< "$list"
+  expect "front/groupingstats.php : liste $kind"                200   "$(code "$G?list=$kind")"
+  shows  "front/groupingstats.php : liste $kind, B"             "$theirs" "$SEE_B" "$(page "$G?list=$kind&itemtype=Computer&grouping=$(id grouping_B)")"
+  body=$(page "$G?list=$kind&itemtype=Computer&grouping=$(id grouping_A)")
+  shows  "front/groupingstats.php : liste $kind de A"           "$mine" oui "$body"
+  shows  "front/groupingstats.php : liste $kind de A, sans B"   "$theirs" non "$body"
+done
+expect "front/groupingstats.php : regroupement de A"            200   "$(code "$G?grouping=$(id grouping_A)")"
+expect "front/groupingstats.php : regroupement de B"            $NF   "$(code "$G?grouping=$(id grouping_B)")"
+expect "front/groupingstats.php : liste du regroupement de B"   $NF   "$(code "$G?grouping=$(id grouping_B)&list=assets")"
+expect "front/groupingstats.php : liste inconnue"               404   "$(code "$G?list=configs")"
+expect "front/groupingstats.php : regroupement inconnu"         404   "$(code "$G?grouping=999999999")"
+expect "front/groupingstats.php : paramètres forgés"            200   "$(code "$G?entities_id%5B%5D=x&itemtype=%27&grouping%5B%5D=1&start=-5&export=..%2Fx")"
+expect "front/grouping.php : la liste s'affiche"                200   "$(code "$P/grouping.php?all=1")"
+shows  "front/grouping.php : regroupement de B"                 "Direction controle B" "$SEE_B" "$(page "$P/grouping.php?all=1")"
+expect "fiche du regroupement de A"                             200   "$(code "$P/grouping.form.php?id=$(id grouping_A)")"
+expect "fiche du regroupement de B"                             $DENY "$(code "$P/grouping.form.php?id=$(id grouping_B)")"
+expect "fiche du regroupement de B : modification"              $DENY_POST "$(post grouping.form.php "update=1&id=$(id grouping_B)&comment=regroupement-controle")"
+# Un regroupement de B ne vaut pas pour un lieu de A : refusé pour tous (vérifié en base).
+post ../../../front/location.form.php "update=1&id=$(id grouping_place_A)&plugin_assetsign_groupings_id=$(id grouping_B)" >/dev/null
+shows  "lieu de A, regroupement de B : choix inchangé"          "Lieu regroupement A" oui "$(page "$G?list=locations&grouping=$(id grouping_A)")"
+
 # Issue #270 : plan d'un lieu. Image, lien et positions de B refuses ; les ecritures sur B ne visent que ce
 # qui est refuse pour tous (materiel de A sur le plan de B), pour garder les memes donnees apres le super-admin.
 expect "front/floorplan.form.php : image du plan de A"          200   "$(code "$P/floorplan.form.php?id=$(id plan_A)&image=1")"

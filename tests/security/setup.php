@@ -210,6 +210,11 @@ if (($argv[1] ?? '') === 'xss') {
     $set('equipmentexemptions', ['justification' => $canary], ['id' => $ids['exemption_A']]);
     // Un nom de lieu est unique dans son entite : un mot de plus que le lieu ci-dessus.
     $DB->update('glpi_locations', ['name' => $canary . ' dotation', 'completename' => $canary . ' dotation'], ['id' => $ids['equipment_place_A']]);
+    // Issue #673 : regroupement, son responsable et son materiel.
+    $set('groupings', ['name' => $canary, 'completename' => $canary, 'comment' => $canary], ['id' => $ids['grouping_A']]);
+    $DB->update('glpi_users', ['realname' => $canary, 'firstname' => $canary], ['id' => $ids['equipier_A']]);
+    $DB->update('glpi_computers', ['name' => $canary, 'serial' => $canary], ['id' => $ids['grouping_pc_A']]);
+    $DB->update('glpi_locations', ['name' => $canary . ' regroupement', 'completename' => $canary . ' regroupement'], ['id' => $ids['grouping_place_A']]);
     // Issue #270 : materiel et lieu du plan.
     $DB->update('glpi_locations', ['name' => $canary . ' plan', 'completename' => $canary . ' plan'], ['id' => $ids['plan_place_A']]);
     $DB->update('glpi_computers', ['name' => $canary, 'serial' => $canary], ['id' => $ids['plan_pc_A']]);
@@ -313,6 +318,9 @@ if (($argv[1] ?? '') === 'snapshot') {
     }
     // Issue #456 : entite des tickets de signalement de A, que le technicien de A tente de regler
     // sur B (refuse : B n'est pas dans ses entites).
+    // Issue #673 : regroupements de B, et tous les choix (aucun envoi refuse ne doit en changer un).
+    $snapshot['groupings_B'] = array_values(iterator_to_array($DB->request(['SELECT' => ['id', 'name', 'comment', 'users_id'], 'FROM' => 'glpi_plugin_assetsign_groupings', 'WHERE' => ['entities_id' => $b], 'ORDER' => 'id'])));
+    $snapshot['groupingallocations'] = array_values(iterator_to_array($DB->request(['SELECT' => ['itemtype', 'items_id', 'plugin_assetsign_groupings_id'], 'FROM' => 'glpi_plugin_assetsign_groupingallocations', 'ORDER' => 'id'])));
     $snapshot['config_A.report_ticket_entity'] = (int) ($DB->request(['SELECT' => ['report_ticket_entity'], 'FROM' => 'glpi_plugin_assetsign_configs', 'WHERE' => ['entities_id' => $a]])->current()['report_ticket_entity'] ?? -1);
     ksort($snapshot);
     echo json_encode($snapshot), "\n";
@@ -756,6 +764,31 @@ foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
     $ids['exemption_' . $suffix] = (int) $DB->request([
         'SELECT' => ['id'], 'FROM' => 'glpi_plugin_assetsign_equipmentexemptions', 'WHERE' => ['itemtype' => 'Location', 'items_id' => $ids['equipment_place_' . $suffix]],
     ])->current()['id'];
+}
+
+// Issue #673 : dans chaque entite, un regroupement choisi pour un lieu et une personne, et un PC avec un prix.
+foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
+    $DB->updateOrInsert('glpi_plugin_assetsign_configs', ['entities_id' => $entity, 'enable_groupings' => 1], ['entities_id' => $entity]);
+    $grouping = new \GlpiPlugin\Assetsign\Grouping();
+    if (!$grouping->getFromDBByCrit(['entities_id' => $entity, 'comment' => 'regroupement-controle'])) {
+        $grouping->getFromDB((int) $grouping->add(['name' => 'Direction controle ' . $suffix, 'entities_id' => $entity, 'comment' => 'regroupement-controle', 'users_id' => $ids['equipier_' . $suffix]]));
+    }
+    $ids['grouping_' . $suffix] = $grouping->getID();
+    $groupedPlace = new Location();
+    if (!$groupedPlace->getFromDBByCrit(['entities_id' => $entity, 'comment' => 'regroupement-controle'])) {
+        $groupedPlace->getFromDB((int) $groupedPlace->add(['name' => 'Lieu regroupement ' . $suffix, 'entities_id' => $entity, 'comment' => 'regroupement-controle']));
+    }
+    $ids['grouping_place_' . $suffix] = $groupedPlace->getID();
+    $groupedPc = new Computer();
+    if (!$groupedPc->getFromDBByCrit(['entities_id' => $entity, 'otherserial' => 'regroupement-controle'])) {
+        $groupedPc->getFromDB((int) $groupedPc->add(['name' => 'PC regroupement ' . $suffix, 'entities_id' => $entity, 'otherserial' => 'regroupement-controle', 'locations_id' => $ids['grouping_place_' . $suffix]]));
+    }
+    $ids['grouping_pc_' . $suffix] = $groupedPc->getID();
+    foreach (['User' => $ids['equipier_' . $suffix], 'Location' => $ids['grouping_place_' . $suffix]] as $targetType => $targetId) {
+        $DB->updateOrInsert(\GlpiPlugin\Assetsign\GroupingAllocation::TABLE, [
+            'itemtype' => $targetType, 'items_id' => $targetId, \GlpiPlugin\Assetsign\GroupingAllocation::FIELD => $ids['grouping_' . $suffix],
+        ], ['itemtype' => $targetType, 'items_id' => $targetId]);
+    }
 }
 
 // Issue #270 : dans chaque entite, un lieu avec son plan et un PC place dessus.

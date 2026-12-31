@@ -1,0 +1,23 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #673 : champ « Regroupement » de l'action groupée « Modifier » (utilisateurs ou lieux). GLPI ajoute le bouton. #}
+<div class="my-2">
+  <label class="form-label" for="assetsign-grouping">{{ _n('Regroupement', 'Regroupements', 1, 'assetsign') }}</label>
+  <select class="form-select" name="{{ field }}" id="assetsign-grouping" required>
+    <option value="">{{ __('Choisir un regroupement', 'assetsign') }}</option>
+    {% for id, name in choices %}<option value="{{ id }}">{{ name }}</option>{% endfor %}
+    <option value="0">{{ __('Aucun (retirer le regroupement)', 'assetsign') }}</option>
+  </select>
+</div>

@@ -50,6 +50,8 @@ final class StockCount
    public const OVERDUE  = 'overdue';
    public const REPAIR   = 'repair';
    public const OTHER    = 'other';
+   /** Issue #673 : tout le matériel compté, quelle que soit sa colonne. */
+   public const ANY      = 'any';
 
    /** Colonnes exclusives : leur somme est le total. OVERDUE est une part de LOAN. */
    public const CATEGORIES = [self::STOCK, self::ASSIGNED, self::LOAN, self::REPAIR, self::OTHER];
@@ -104,6 +106,16 @@ final class StockCount
       }
 
       return $groups;
+   }
+
+   /** @return array<int, Config> configuration de chaque entité du périmètre */
+   public function configs(): array {
+      $configs = [];
+      foreach ($this->groups as $group) {
+         $configs += array_fill_keys($group['entities'], $group['config']);
+      }
+
+      return $configs;
    }
 
    /**
@@ -184,6 +196,9 @@ final class StockCount
       $retired = $hasState ? $config->getRetiredStates() : [];
 
       $criteria = $retired !== [] ? [['NOT' => ["$table.states_id" => $retired]]] : [];
+      if ($category === self::ANY) {
+         return $criteria;
+      }
       if ($category === self::REPAIR) {
          return $repair === [] ? null : [...$criteria, ["$table.states_id" => $repair]];
       }

@@ -31,7 +31,7 @@ if (is_readable(__DIR__ . '/vendor/autoload.php')) {
     require_once __DIR__ . '/vendor/autoload.php';
 }
 
-define('PLUGIN_ASSETSIGN_VERSION', '2.58.0');
+define('PLUGIN_ASSETSIGN_VERSION', '2.59.0');
 define('PLUGIN_ASSETSIGN_MIN_GLPI', '11.0.0');
 // GLPI 11 ET 12 depuis un seul code source (cf. src/Compat/).
 define('PLUGIN_ASSETSIGN_MAX_GLPI', '12.99.99');
@@ -119,9 +119,10 @@ function plugin_init_assetsign(): void {
     $PLUGIN_HOOKS[Hooks::ITEM_PURGE]['assetsign'][TicketValidation::class] = [\GlpiPlugin\Assetsign\DisposalRequest::class, 'onValidationPurge'];
     // Issue #611 : le profil de dotation suit la vie du compte, du lieu et des types de matériel.
    foreach (\GlpiPlugin\Assetsign\EquipmentProfile::TARGETS as $equipmentTarget) {
-       $PLUGIN_HOOKS[Hooks::ITEM_PURGE]['assetsign'][$equipmentTarget] = [\GlpiPlugin\Assetsign\EquipmentAllocation::class, 'onTargetPurge'];
-       // Issue #650 : profil choisi par l'action groupée « Modifier » de GLPI.
-       $PLUGIN_HOOKS[Hooks::POST_PREPAREUPDATE]['assetsign'][$equipmentTarget] = [\GlpiPlugin\Assetsign\EquipmentAllocation::class, 'onTargetUpdate'];
+       // Issue #673 : le regroupement aussi.
+       $PLUGIN_HOOKS[Hooks::ITEM_PURGE]['assetsign'][$equipmentTarget] = 'plugin_assetsign_target_purge';
+       // Issues #650 et #673 : profil et regroupement choisis par l'action groupée « Modifier » de GLPI.
+       $PLUGIN_HOOKS[Hooks::POST_PREPAREUPDATE]['assetsign'][$equipmentTarget] = 'plugin_assetsign_target_update';
    }
    foreach ($manageableItemtypes as $manageableItemtype) {
        $PLUGIN_HOOKS[Hooks::ITEM_PURGE]['assetsign'][$manageableItemtype . 'Type'] = [\GlpiPlugin\Assetsign\EquipmentProfile::class, 'onTypePurge'];
@@ -234,6 +235,8 @@ function plugin_init_assetsign(): void {
     ]);
     // Issue #268 : profils d'accès des badges.
     Plugin::registerClass(\GlpiPlugin\Assetsign\AccessProfile::class);
+    // Issue #673 : regroupements de lieux et de personnes.
+    Plugin::registerClass(\GlpiPlugin\Assetsign\Grouping::class);
     // Issue #270 : onglet « Plan » des lieux ; l'image est un document lié au plan.
     Plugin::registerClass(\GlpiPlugin\Assetsign\FloorPlan::class, ['addtabon' => [Location::class]]);
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Assetsign\FloorPlan::class;

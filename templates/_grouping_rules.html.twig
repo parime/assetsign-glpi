@@ -1,0 +1,28 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #673 : ce qui est compté. #}
+<div class="card">
+  <div class="card-header"><h3 class="card-title mb-0"><i class="ti ti-ruler-2 me-2"></i>{{ __('Ce qui est compté', 'assetsign') }}</h3></div>
+  <div class="card-body">
+    <ul class="mb-0">
+      <li>{{ __('Un matériel compte une seule fois : dans le regroupement de son utilisateur, à défaut dans celui de son lieu.', 'assetsign') }}</li>
+      <li>{{ __('Un lieu sans regroupement prend celui du lieu qui le contient. Une personne n\'hérite de rien : son regroupement se choisit dans sa fiche.', 'assetsign') }}</li>
+      <li>{{ __('Personnes : comptes actifs de vos entités. Le matériel d\'un compte désactivé reste compté dans son regroupement.', 'assetsign') }}</li>
+      <li>{{ __('Matériels : les types gérés par AssetSign, hors corbeille, gabarits et matériel retiré du parc, comme dans « Quantités et stock ».', 'assetsign') }}</li>
+      {% if shows.value %}<li>{{ __('Valeur d\'achat : celle de l\'onglet Gestion du matériel, dans la devise de son entité. Un matériel sans prix n\'est pas compté à zéro : il est signalé à part.', 'assetsign') }}</li>{% endif %}
+      <li>{{ __('Vous ne voyez que ce que vos droits et vos entités permettent : une autre personne peut lire d\'autres nombres.', 'assetsign') }}</li>
+    </ul>
+  </div>
+</div>

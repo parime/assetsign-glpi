@@ -17787,3 +17787,188 @@ msgstr "Campagna di conferma dell'ufficio"
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Punti di controllo di manutenzione"
+
+msgid "Regroupement"
+msgid_plural "Regroupements"
+msgstr[0] "Raggruppamento"
+msgstr[1] "Raggruppamenti"
+
+msgid "Choisir un regroupement"
+msgstr "Scegliere un raggruppamento"
+
+msgid "Aucun (retirer le regroupement)"
+msgstr "Nessuno (rimuovere il raggruppamento)"
+
+msgid "Ouvrir l'intitulé"
+msgstr "Aprire la voce"
+
+msgid "Tous les regroupements"
+msgstr "Tutti i raggruppamenti"
+
+#, php-format
+msgid "Responsable : %s"
+msgstr "Responsabile: %s"
+
+msgid "Ensemble"
+msgstr "Insieme"
+
+msgid "Matériel par type"
+msgstr "Dispositivi per tipo"
+
+msgid "Voir les statistiques"
+msgstr "Vedere le statistiche"
+
+msgid "Regroupement d'une entité que vous n'affichez pas"
+msgstr "Raggruppamento di un'entità che non state visualizzando"
+
+msgid "Hérité"
+msgstr "Ereditato"
+
+#, php-format
+msgid "Sans choix ici, ce lieu appartient à « %1$s », choisi pour « %2$s »."
+msgstr "Senza una scelta qui, questa ubicazione appartiene a «%1$s», scelto per «%2$s»."
+
+msgid "Vaut aussi pour les lieux contenus dans celui-ci, sauf ceux qui ont leur propre regroupement."
+msgstr "Vale anche per le ubicazioni contenute in questa, tranne quelle con un proprio raggruppamento."
+
+msgid "avec les enfants :"
+msgstr "con i figli:"
+
+#, php-format
+msgid "%d sans prix"
+msgstr "%d senza prezzo"
+
+#, php-format
+msgid "%d sans valeur connue"
+msgstr "%d senza valore noto"
+
+msgid "Regrouper les lieux et les personnes par direction ou par service"
+msgstr "Raggruppare le ubicazioni e le persone per direzione o servizio"
+
+msgid "Ajoute l'intitulé « Regroupements », à plusieurs niveaux et avec un responsable, son choix dans la fiche des lieux et des utilisateurs de cette entité, et une page de statistiques : lieux, personnes, nombre et valeur des matériels."
+msgstr "Aggiunge la voce «Raggruppamenti», a più livelli e con un responsabile, la sua scelta nella scheda delle ubicazioni e degli utenti di questa entità, e una pagina di statistiche: ubicazioni, persone, numero e valore dei dispositivi."
+
+msgid "Créer et organiser les regroupements"
+msgstr "Creare e organizzare i raggruppamenti"
+
+msgid "Avec les regroupements enfants"
+msgstr "Con i raggruppamenti figli"
+
+msgid "Aucun élément."
+msgstr "Nessun elemento."
+
+#, php-format
+msgid "hérité de « %s »"
+msgstr "ereditato da «%s»"
+
+msgid "Sans prix"
+msgstr "Senza prezzo"
+
+msgid "Inconnue"
+msgstr "Sconosciuto"
+
+msgid "Les regroupements ne sont activés dans aucune de vos entités. Ils s'activent dans la configuration du plugin, onglet Général."
+msgstr "I raggruppamenti non sono attivi in nessuna delle vostre entità. Si attivano nella configurazione del plugin, scheda Generale."
+
+msgid "Statistiques par regroupement"
+msgstr "Statistiche per raggruppamento"
+
+#, php-format
+msgid "%d entité affichée n'utilise pas les regroupements : elle n'est pas comptée."
+msgid_plural "%d entités affichées n'utilisent pas les regroupements : elles ne sont pas comptées."
+msgstr[0] "%d entità visualizzata non usa i raggruppamenti: non è conteggiata."
+msgstr[1] "%d entità visualizzate non usano i raggruppamenti: non sono conteggiate."
+
+msgid "Aucun regroupement pour le moment."
+msgstr "Nessun raggruppamento per il momento."
+
+msgid "Créez par exemple « Informatique », puis « Projets » et « Opérations » à l'intérieur, et choisissez-les dans la fiche des lieux et des personnes."
+msgstr "Create ad esempio «Informatica», poi «Progetti» e «Operazioni» al suo interno, e sceglieteli nella scheda delle ubicazioni e delle persone."
+
+msgid "Créer un regroupement"
+msgstr "Creare un raggruppamento"
+
+msgid "Ce qui est compté"
+msgstr "Che cosa viene conteggiato"
+
+msgid "Un matériel compte une seule fois : dans le regroupement de son utilisateur, à défaut dans celui de son lieu."
+msgstr "Un dispositivo conta una sola volta: nel raggruppamento del suo utente, altrimenti in quello della sua ubicazione."
+
+msgid "Un lieu sans regroupement prend celui du lieu qui le contient. Une personne n'hérite de rien : son regroupement se choisit dans sa fiche."
+msgstr "Un'ubicazione senza raggruppamento prende quello dell'ubicazione che la contiene. Una persona non eredita nulla: il suo raggruppamento si sceglie nella sua scheda."
+
+msgid "Personnes : comptes actifs de vos entités. Le matériel d'un compte désactivé reste compté dans son regroupement."
+msgstr "Persone: account attivi delle vostre entità. I dispositivi di un account disattivato restano conteggiati nel suo raggruppamento."
+
+msgid "Matériels : les types gérés par AssetSign, hors corbeille, gabarits et matériel retiré du parc, comme dans « Quantités et stock »."
+msgstr "Dispositivi: i tipi gestiti da AssetSign, esclusi cestino, modelli e dispositivi dismessi, come in «Quantità e scorte»."
+
+msgid "Valeur d'achat : celle de l'onglet Gestion du matériel, dans la devise de son entité. Un matériel sans prix n'est pas compté à zéro : il est signalé à part."
+msgstr "Valore di acquisto: quello della scheda Gestione del dispositivo, nella valuta della sua entità. Un dispositivo senza prezzo non conta come zero: è segnalato a parte."
+
+msgid "Vous ne voyez que ce que vos droits et vos entités permettent : une autre personne peut lire d'autres nombres."
+msgstr "Vedete solo ciò che i vostri diritti e le vostre entità consentono: un'altra persona può leggere numeri diversi."
+
+msgid "Responsable du regroupement"
+msgstr "Responsabile del raggruppamento"
+
+#, php-format
+msgid "Regroupement : %1$s, avant : %2$s"
+msgstr "Raggruppamento: %1$s, prima: %2$s"
+
+msgid "Choisissez un regroupement, ou « Aucun » pour le retirer."
+msgstr "Scegliete un raggruppamento, o «Nessuno» per rimuoverlo."
+
+#, php-format
+msgid "Vous ne pouvez pas changer le regroupement de %s."
+msgstr "Non potete cambiare il raggruppamento di %s."
+
+#, php-format
+msgid "Ce regroupement ne vaut pas pour l'entité de %s."
+msgstr "Questo raggruppamento non vale per l'entità di %s."
+
+#, php-format
+msgid "%s, avec les enfants"
+msgstr "%s, con i figli"
+
+#, php-format
+msgid "Valeur d'achat (%s)"
+msgstr "Valore di acquisto (%s)"
+
+#, php-format
+msgid "Valeur résiduelle (%s)"
+msgstr "Valore residuo (%s)"
+
+msgid "Sans prix d'achat"
+msgstr "Senza prezzo di acquisto"
+
+msgid "Sans valeur résiduelle"
+msgstr "Senza valore residuo"
+
+#, php-format
+msgid "AssetSign, regroupements : %1$s exporte %2$d ligne(s)"
+msgstr "AssetSign, raggruppamenti: %1$s esporta %2$d riga/righe"
+
+msgid "Sans regroupement"
+msgstr "Senza raggruppamento"
+
+msgid "Matériels sans prix d'achat"
+msgstr "Dispositivi senza prezzo di acquisto"
+
+msgid "Matériels sans valeur résiduelle connue"
+msgstr "Dispositivi senza valore residuo noto"
+
+msgid "par son utilisateur"
+msgstr "tramite il suo utente"
+
+msgid "par son lieu"
+msgstr "tramite la sua ubicazione"
+
+msgid "Organisation"
+msgstr "Organizzazione"
+
+msgid "Combien de lieux, de personnes et de matériels a chaque regroupement (direction, service, projet), et ce que vaut ce matériel."
+msgstr "Quante ubicazioni, persone e dispositivi ha ogni raggruppamento (direzione, servizio, progetto) e quanto valgono questi dispositivi."
+
+msgid "Créez vos regroupements dans les intitulés, puis choisissez celui de chaque lieu et de chaque personne, dans leur fiche ou pour plusieurs à la fois avec « Actions ». Cliquez sur un nombre pour voir ce qu'il compte. Rien n'est modifié depuis cette page."
+msgstr "Create i raggruppamenti nelle voci a discesa, poi scegliete quello di ogni ubicazione e di ogni persona, nella loro scheda o per più elementi insieme con «Azioni». Fate clic su un numero per vedere che cosa conta. Da questa pagina non si modifica nulla."

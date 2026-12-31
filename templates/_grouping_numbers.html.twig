@@ -1,0 +1,55 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #673 : cases d'une ligne : nombres (liens vers leur liste) et montants, propres puis avec les enfants.
+   Paramètres : row (id, has_children, own, total), itemtype, self_url, query, shows, with_places. #}
+{% macro number(kind, value, children, id, itemtype, self_url, query, class) %}
+  {%- if value > 0 -%}
+    <a class="{{ class|default('text-decoration-underline') }}" href="{{ self_url }}?{{ query|merge({list: kind, grouping: id, children: children ? 1 : 0, itemtype: itemtype})|url_encode }}">{{ value }}</a>
+  {%- else -%}
+    <span class="text-secondary">0</span>
+  {%- endif -%}
+{% endmacro %}
+{% macro money(labels, assets) %}
+  {%- for label in labels %}<div class="text-nowrap">{{ label }}</div>{% endfor -%}
+  {%- if labels is empty and assets == 0 %}<span class="text-secondary">{{ constant('Dropdown::EMPTY_VALUE') }}</span>{% endif -%}
+{% endmacro %}
+{% macro unknown(kind, value, text, children, id, itemtype, self_url, query) %}
+  {%- if value > 0 -%}
+    <a class="badge bg-warning-subtle text-warning-emphasis" href="{{ self_url }}?{{ query|merge({list: kind, grouping: id, children: children ? 1 : 0, itemtype: itemtype})|url_encode }}">{{ text|format(value) }}</a>
+  {%- endif -%}
+{% endmacro %}
+{% set parts = row.has_children ? {own: row.own, total: row.total} : {own: row.own} %}
+{% set counts = (with_places and shows.locations ? ['locations'] : [])|merge(with_places and shows.people ? ['people'] : [])|merge(['assets']) %}
+{% for kind in counts %}
+  <td class="text-end">
+    {% for part, cell in parts %}
+      <div class="{{ part == 'total' ? 'small mt-1 text-nowrap' : 'text-nowrap' }}">
+        {% if part == 'total' %}<span class="text-secondary">{{ __('avec les enfants :', 'assetsign') }}</span>{% endif %}
+        {{ _self.number(kind, cell[kind], part == 'total', row.id, kind == 'assets' ? itemtype : query.itemtype, self_url, query) }}
+      </div>
+    {% endfor %}
+  </td>
+{% endfor %}
+{% for column in (shows.value ? [{sum: 'amounts', missing: 'unpriced', text: __('%d sans prix', 'assetsign')}] : [])|merge(shows.residual ? [{sum: 'residuals', missing: 'unvalued', text: __('%d sans valeur connue', 'assetsign')}] : []) %}
+  <td class="text-end">
+    {% for part, cell in parts %}
+      <div class="{{ part == 'total' ? 'small mt-1 text-nowrap' : 'text-nowrap' }}">
+        {% if part == 'total' %}<span class="text-secondary">{{ __('avec les enfants :', 'assetsign') }}</span>{% endif %}
+        {{ _self.money(cell[column.sum], cell.assets) }}
+        {{ _self.unknown(column.missing, cell[column.missing], column.text, part == 'total', row.id, itemtype, self_url, query) }}
+      </div>
+    {% endfor %}
+  </td>
+{% endfor %}

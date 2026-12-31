@@ -85,6 +85,7 @@ for url in \
   "assetsign.form.php?id=$(id newcomer_A)" "usagereport.php?from=$(date +%F)&to=$(date +%F)&with_person=1" \
   "replacement.php?itemtype=Computer&items_id=$(id computer_A)" \
   equipmentprofile.php "equipmentprofile.form.php?id=$(id equipment_user_A)" equipmentcompliance.php "equipmentcompliance.php?target=Location" "equipmentexemption.form.php?itemtype=Location&items_id=$(id equipment_place_A)" \
+  grouping.php "grouping.form.php?id=$(id grouping_A)" groupingstats.php "groupingstats.php?grouping=$(id grouping_A)" "groupingstats.php?list=locations&grouping=$(id grouping_A)" "groupingstats.php?list=people&grouping=$(id grouping_A)" "groupingstats.php?list=assets&grouping=$(id grouping_A)" \
   accessprofile.php "accessprofile.form.php?id=$(id access_profile_A)" "recovery.php?view=badges" \
   "assetsign.form.php?for_user=$(id equipier_A)"; do
   check "front/$url" "$P/$url"
@@ -114,6 +115,11 @@ if [ "$MAJOR" = 12 ]; then
 fi
 for t in 'GlpiPlugin\Assetsign\Assetsign' 'GlpiPlugin\Assetsign\PassportEvent'; do
   check "onglet $t (utilisateur)" "$(tab User "$t" "$(id partant_A)")"
+done
+
+# Issue #673 : regroupement choisi dans la fiche d'un lieu et d'une personne.
+for card in "Location $(id grouping_place_A)" "User $(id equipier_A)"; do
+  check "fiche avec un regroupement (${card% *})" "$BASE/ajax/common.tabs.php?_target=%2Ffront%2Fx.php&_itemtype=${card% *}&_glpi_tab=${card% *}%24main&id=${card#* }"
 done
 
 # Issue #611 : onglet « Dotation » d'une personne et d'un lieu.
