@@ -112,6 +112,7 @@ Règles communes à tous les plugins de parime, à lire avant de contribuer : [c
 | **[CONTRIBUTING.md](CONTRIBUTING.md)** | Workflow de contribution, vérifications avant de pousser, comment publier une release. |
 | **[ROADMAP.md](ROADMAP.md)** | Ce qui est envisagé, pas encore engagé sur une date précise. |
 | **[SECURITY.md](SECURITY.md)** | Comment signaler une vulnérabilité. |
+| **[docs/ACCESSIBILITE.md](docs/ACCESSIBILITE.md)** | Constats de l'examen d'accessibilité et limites connues. |
 | **[CHANGELOG.md](CHANGELOG.md)** | Historique des versions publiées. |
 
 ## Traductions

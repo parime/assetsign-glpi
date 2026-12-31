@@ -14778,6 +14778,15 @@ msgstr ""
 "Compares the equipment of each person or location with what their equipment "
 "profile plans: what is missing and what is extra."
 
+msgid ""
+"Ouvrez un profil pour voir les personnes ou les lieux non conformes, puis "
+"attribuez ce qui manque ou reprenez ce qui est en trop. Rien n'est modifié "
+"depuis cette page."
+msgstr ""
+"Open a profile to see the people or locations that are not compliant, then "
+"assign what is missing or take back what is extra. Nothing is changed from "
+"this page."
+
 msgid "Aucun (retirer le profil)"
 msgstr "None (remove the profile)"
 
@@ -15885,6 +15894,64 @@ msgstr "View users"
 msgid "Voir les lieux"
 msgstr "View locations"
 
+#: templates/template_form.html.twig
+msgid ""
+"La charte historique des campagnes reprend le texte propre à ce gabarit, "
+"même case décochée : cochez la case pour le modifier."
+msgstr ""
+"The historic charter of campaigns uses the text specific to this template, "
+"even when the box is unticked: tick the box to edit it."
+
+msgid "Ouvrir le document (PDF)"
+msgstr "Open the document (PDF)"
+
+msgid "Sans souris ni écran tactile, choisissez « Taper mon nom »."
+msgstr "Without a mouse or a touch screen, choose “Type my name”."
+
+msgid "Zone de signature à dessiner"
+msgstr "Area to draw your signature"
+
+msgid ""
+"Le bouton de validation s'active quand la case est cochée et la signature "
+"faite."
+msgstr ""
+"The confirmation button becomes active once the box is ticked and the "
+"signature is done."
+
+msgid "Votre signature"
+msgstr "Your signature"
+
+msgid "Ajouter un repère"
+msgstr "Add a marker"
+
+msgid "Dommage mineur"
+msgstr "Minor damage"
+
+msgid "Dommage majeur"
+msgstr "Major damage"
+
+msgid "sans description"
+msgstr "no description"
+
+msgid "Repère ajouté. Les flèches le déplacent, Entrée ouvre sa description."
+msgstr "Marker added. Arrow keys move it, Enter opens its description."
+
+msgid "Repère déplacé."
+msgstr "Marker moved."
+
+msgid "Repère enregistré."
+msgstr "Marker saved."
+
+msgid "Repère supprimé."
+msgstr "Marker deleted."
+
+msgid ""
+"Au clavier : bouton « Ajouter un repère », puis flèches pour le déplacer et "
+"Entrée pour le décrire. Rond : dommage mineur ; carré : dommage majeur."
+msgstr ""
+"With the keyboard: “Add a marker” button, then arrow keys to move it and "
+"Enter to describe it. Round: minor damage; square: major damage."
+
 msgid "Conforme (avec exception)"
 msgstr "Compliant (with exception)"
 
@@ -16041,23 +16108,6 @@ msgstr "Compliant, exceptions included"
 
 msgid "Taux de conformité"
 msgstr "Compliance rate"
-
-msgid ""
-"Ouvrez un profil pour voir les personnes ou les lieux non conformes, puis "
-"attribuez ce qui manque ou reprenez ce qui est en trop. Rien n'est modifié "
-"depuis cette page."
-msgstr ""
-"Open a profile to see the people or locations that are not compliant, then "
-"assign what is missing or take back what is extra. Nothing is changed from "
-"this page."
-
-#: templates/template_form.html.twig
-msgid ""
-"La charte historique des campagnes reprend le texte propre à ce gabarit, "
-"même case décochée : cochez la case pour le modifier."
-msgstr ""
-"The historic charter of campaigns uses the text specific to this template, "
-"even when the box is unticked: tick the box to edit it."
 
 #~ msgid "Configuration assetsign & signature"
 #~ msgstr "Handover & signature configuration"

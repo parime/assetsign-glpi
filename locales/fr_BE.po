@@ -15010,6 +15010,15 @@ msgstr ""
 "Compare le matériel de chaque personne ou de chaque lieu à ce que son profil "
 "de dotation prévoit : ce qui manque et ce qui est en trop."
 
+msgid ""
+"Ouvrez un profil pour voir les personnes ou les lieux non conformes, puis "
+"attribuez ce qui manque ou reprenez ce qui est en trop. Rien n'est modifié "
+"depuis cette page."
+msgstr ""
+"Ouvrez un profil pour voir les personnes ou les lieux non conformes, puis "
+"attribuez ce qui manque ou reprenez ce qui est en trop. Rien n'est modifié "
+"depuis cette page."
+
 msgid "Aucun (retirer le profil)"
 msgstr "Aucun (retirer le profil)"
 
@@ -16130,6 +16139,64 @@ msgstr "Voir les utilisateurs"
 msgid "Voir les lieux"
 msgstr "Voir les lieux"
 
+#: templates/template_form.html.twig
+msgid ""
+"La charte historique des campagnes reprend le texte propre à ce gabarit, "
+"même case décochée : cochez la case pour le modifier."
+msgstr ""
+"La charte historique des campagnes reprend le texte propre à ce gabarit, "
+"même case décochée : cochez la case pour le modifier."
+
+msgid "Ouvrir le document (PDF)"
+msgstr "Ouvrir le document (PDF)"
+
+msgid "Sans souris ni écran tactile, choisissez « Taper mon nom »."
+msgstr "Sans souris ni écran tactile, choisissez « Taper mon nom »."
+
+msgid "Zone de signature à dessiner"
+msgstr "Zone de signature à dessiner"
+
+msgid ""
+"Le bouton de validation s'active quand la case est cochée et la signature "
+"faite."
+msgstr ""
+"Le bouton de validation s'active quand la case est cochée et la signature "
+"faite."
+
+msgid "Votre signature"
+msgstr "Votre signature"
+
+msgid "Ajouter un repère"
+msgstr "Ajouter un repère"
+
+msgid "Dommage mineur"
+msgstr "Dommage mineur"
+
+msgid "Dommage majeur"
+msgstr "Dommage majeur"
+
+msgid "sans description"
+msgstr "sans description"
+
+msgid "Repère ajouté. Les flèches le déplacent, Entrée ouvre sa description."
+msgstr "Repère ajouté. Les flèches le déplacent, Entrée ouvre sa description."
+
+msgid "Repère déplacé."
+msgstr "Repère déplacé."
+
+msgid "Repère enregistré."
+msgstr "Repère enregistré."
+
+msgid "Repère supprimé."
+msgstr "Repère supprimé."
+
+msgid ""
+"Au clavier : bouton « Ajouter un repère », puis flèches pour le déplacer et "
+"Entrée pour le décrire. Rond : dommage mineur ; carré : dommage majeur."
+msgstr ""
+"Au clavier : bouton « Ajouter un repère », puis flèches pour le déplacer et "
+"Entrée pour le décrire. Rond : dommage mineur ; carré : dommage majeur."
+
 msgid "Conforme (avec exception)"
 msgstr "Conforme (avec exception)"
 
@@ -16288,23 +16355,6 @@ msgstr "Conformes, exceptions comprises"
 
 msgid "Taux de conformité"
 msgstr "Taux de conformité"
-
-msgid ""
-"Ouvrez un profil pour voir les personnes ou les lieux non conformes, puis "
-"attribuez ce qui manque ou reprenez ce qui est en trop. Rien n'est modifié "
-"depuis cette page."
-msgstr ""
-"Ouvrez un profil pour voir les personnes ou les lieux non conformes, puis "
-"attribuez ce qui manque ou reprenez ce qui est en trop. Rien n'est modifié "
-"depuis cette page."
-
-#: templates/template_form.html.twig
-msgid ""
-"La charte historique des campagnes reprend le texte propre à ce gabarit, "
-"même case décochée : cochez la case pour le modifier."
-msgstr ""
-"La charte historique des campagnes reprend le texte propre à ce gabarit, "
-"même case décochée : cochez la case pour le modifier."
 
 #~ msgid "Configuration assetsign & signature"
 #~ msgstr "Configuration assetsign & signature"

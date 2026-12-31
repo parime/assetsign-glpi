@@ -100,7 +100,11 @@
             document.getElementById('document-step').hidden = false;
             document.getElementById('signer-name').textContent = data.signer;
             document.getElementById('sig-modes').hidden = !data.allow_typed;
-            document.getElementById('pdf-container').dataset.pdfUrl = URL.createObjectURL(pdf);
+            var pdfUrl = URL.createObjectURL(pdf);
+            document.getElementById('pdf-container').dataset.pdfUrl = pdfUrl;
+            document.getElementById('pdf-link').href = pdfUrl;
+            document.getElementById('typed-help').hidden = !data.allow_typed;
+            document.getElementById('document-title').focus();
 
             window.ASSETSIGN_ROOT_DOC = config.root;
             window.ASSETSIGN_PLUGIN_VERSION = config.version;
@@ -140,10 +144,16 @@
         sendJson({ action: 'verify', code: codeInput.value }).then(function (data) {
             if (!data.success) {
                 codeStatus.textContent = data.error;
+                codeInput.setAttribute('aria-invalid', 'true');
+                codeInput.setAttribute('aria-describedby', 'code-status code-hint');
+                // Le bouton désactivé a perdu le focus : il revient sur le champ à corriger.
+                codeInput.focus();
                 codeInput.select();
                 return null;
             }
             codeStatus.textContent = '';
+            codeInput.removeAttribute('aria-invalid');
+            codeInput.setAttribute('aria-describedby', 'code-hint');
             remember(data.access);
             return open();
         }).catch(function () {
@@ -154,11 +164,15 @@
     document.getElementById('btn-request').addEventListener('click', function () {
         setBusy(true);
         codeStatus.textContent = i18n.sending;
+        var requestButton = this;
         sendJson({ action: 'request_code' }).then(function (data) {
             codeStatus.textContent = data.success ? i18n.codeRequested : data.error;
         }).catch(function () {
             codeStatus.textContent = i18n.networkError;
-        }).finally(function () { setBusy(false); });
+        }).finally(function () {
+            setBusy(false);
+            requestButton.focus();
+        });
     });
 
     window.addEventListener('hashchange', function () { window.location.reload(); });

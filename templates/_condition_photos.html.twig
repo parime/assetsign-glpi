@@ -40,9 +40,9 @@
 {% import _self as cp %}
 
 <div class="card mt-4" id="assetsign-photos">
-  <div class="card-header">
+  <div class="card-header flex-wrap gap-2">
     <h3 class="card-title"><i class="ti ti-camera me-1"></i>{{ __('Photos de l\'état des lieux', 'assetsign') }}</h3>
-    <div class="card-actions d-flex gap-1">
+    <div class="card-actions d-flex flex-wrap gap-1">
       <span class="badge bg-primary-subtle text-primary-emphasis">{{ _n('%d photo', '%d photos', photos.photos|length, 'assetsign')|format(photos.photos|length) }}</span>
       {% if photos.in_pdf %}
         <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-file-type-pdf me-1"></i>{{ __('Reproduites dans le PDF', 'assetsign') }}</span>
