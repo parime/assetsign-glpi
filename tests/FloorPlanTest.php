@@ -205,7 +205,7 @@ final class FloorPlanTest extends AssetsignTestCase
          self::assertNotNull(FloorPlan::forLocation($this->office->getID()));
          return;
       }
-      $this->expectExceptionMessage(SafeImageException::noWebpMessage());
+      $this->expectExceptionMessage(SafeImage::noWebpMessage());
       FloorPlan::store($this->office, $webp);
    }
 

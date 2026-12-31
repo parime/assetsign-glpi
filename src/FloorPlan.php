@@ -296,7 +296,7 @@ class FloorPlan extends CommonDBTM
          SafeImage::EMPTY,
          SafeImage::CONTENT => __('Ce fichier n\'est pas une image valide.', 'assetsign'),
          SafeImage::PIXELS  => sprintf(__('Le plan est trop grand : %d millions de pixels au plus. Réduisez l\'image avant de la déposer.', 'assetsign'), self::MAX_PIXELS / 1_000_000),
-         SafeImage::NO_WEBP => \GlpiPlugin\Assetsign\Image\SafeImageException::noWebpMessage(),
+         SafeImage::NO_WEBP => SafeImage::noWebpMessage(),
          default                     => self::failedMessage(),
       };
    }

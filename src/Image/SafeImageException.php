@@ -22,7 +22,4 @@ namespace GlpiPlugin\Assetsign\Image;
  */
 final class SafeImageException extends \RuntimeException
 {
-   public static function noWebpMessage(): string {
-      return __('Ce serveur ne sait pas lire le format WebP : utilisez un fichier PNG ou JPEG.', 'assetsign');
-   }
 }

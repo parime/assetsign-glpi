@@ -85,8 +85,12 @@ final class SafeImage
       return self::flatten(self::downscale($image, $maxSide));
    }
 
-   private static function refusal(int $reason): SafeImageException {
-      return new SafeImageException('Image refused (' . $reason . ').', $reason);
+   private static function refusal(int $reason): \GlpiPlugin\Assetsign\Image\SafeImageException {
+      return new \GlpiPlugin\Assetsign\Image\SafeImageException('Image refused (' . $reason . ').', $reason);
+   }
+
+   public static function noWebpMessage(): string {
+      return __('Ce serveur ne sait pas lire le format WebP : utilisez un fichier PNG ou JPEG.', 'assetsign');
    }
 
    public static function readsWebp(): bool {
