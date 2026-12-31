@@ -7,8 +7,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [2.59.0] - 2026-12-31
-
 ### Added
 
 - **Regroupements de lieux et de personnes, avec leurs statistiques** (#673). Un intitulé « Regroupements », à
@@ -26,6 +24,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   confirmés, à corriger, corrigés, sans réponse et sans contour, et signalent un lieu changé depuis la réponse.
   Envois, relances, choix et synchronisation des personnes sont ceux des autres campagnes. Proposée quand l'option
   « Placer le matériel sur le plan des locaux » est active (désactivée par défaut).
+- **Localiser un matériel ou le bureau d'une personne sur le plan** (#668). Boutons « Localiser le matériel » et
+  « Localiser le bureau de la personne » dans l'onglet AssetSign du matériel et sur la fiche de l'utilisateur, et
+  « Localiser » dans « Mon équipe ». Le plan s'ouvre sur le lieu cherché : contour épais, épingle avec son nom, et
+  mention « Lieu recherché » dans la liste. Un bouton n'apparaît que si le lieu a un contour sur un plan que l'on
+  peut voir. En libre-service, le responsable ne voit que l'image du plan et le bureau de la personne, sans le
+  matériel ni les autres lieux. Suit les options des plans et de « Mon équipe », désactivées par défaut.
+- **Badges d'accès** (#268), désactivé par défaut (Configuration > Général). Un badge est un actif personnalisé de
+  GLPI, à choisir ou à créer d'un clic : il se remet et se rend contre signature comme tout matériel. S'y ajoutent
+  ses profils d'accès (nouvel intitulé, date de fin facultative), repris sur la feuille de remise et le PDF signé ;
+  au départ d'une personne, la liste de ses badges et des accès à retirer, avec une case confirmée par une
+  personne (qui, quand) ; le même rappel en cas de perte ou de vol ; et la liste des badges à désactiver, dans
+  « Matériel à récupérer », avec export CSV pour l'équipe du contrôle d'accès. Rien n'est envoyé à ce système.
+  Le numéro du badge n'apparaît en clair que pour les personnes qui peuvent lire le badge ou qui le détiennent.
+
+### Fixed
+
+- Import de configuration : sur une installation où les types d'événements du Passeport n'avaient jamais été réglés,
+  l'import ne masque plus tout l'historique.
+
+## [2.59.0] - 2026-12-31
+
+### Added
+
 - **Plan d'un étage visible dans ses bureaux, et contour de chaque lieu** (#657). Un lieu sans plan montre celui
   du plus proche lieu qui le contient, avec un lien vers ce lieu ; un plan déposé sur le lieu passe devant, et le
   retirer fait revenir le plan hérité. Depuis un bureau ou un secteur, son contour se dessine sur le plan à la
@@ -34,12 +55,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Depuis la fiche de l'étage, la liste « Lieux à dessiner », avec recherche, montre d'abord les lieux sans contour ;
   « Enregistrer et dessiner le suivant » passe au lieu suivant sans recharger la page.
   Suit l'option « Placer le matériel sur le plan des locaux », désactivée par défaut.
-- **Localiser un matériel ou le bureau d'une personne sur le plan** (#668). Boutons « Localiser le matériel » et
-  « Localiser le bureau de la personne » dans l'onglet AssetSign du matériel et sur la fiche de l'utilisateur, et
-  « Localiser » dans « Mon équipe ». Le plan s'ouvre sur le lieu cherché : contour épais, épingle avec son nom, et
-  mention « Lieu recherché » dans la liste. Un bouton n'apparaît que si le lieu a un contour sur un plan que l'on
-  peut voir. En libre-service, le responsable ne voit que l'image du plan et le bureau de la personne, sans le
-  matériel ni les autres lieux. Suit les options des plans et de « Mon équipe », désactivées par défaut.
 
 ## [2.58.0] - 2026-12-31
 
@@ -56,18 +71,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   de l'appareil est notée à côté, « non certifiée ». Les données de l'appareil sont effacées après la durée
   réglée (7 jours par défaut), à la déconnexion, au changement de compte ou d'un clic. HTTPS nécessaire. La
   signature reste à faire avec le réseau.
-- **Badges d'accès** (#268), désactivé par défaut (Configuration > Général). Un badge est un actif personnalisé de
-  GLPI, à choisir ou à créer d'un clic : il se remet et se rend contre signature comme tout matériel. S'y ajoutent
-  ses profils d'accès (nouvel intitulé, date de fin facultative), repris sur la feuille de remise et le PDF signé ;
-  au départ d'une personne, la liste de ses badges et des accès à retirer, avec une case confirmée par une
-  personne (qui, quand) ; le même rappel en cas de perte ou de vol ; et la liste des badges à désactiver, dans
-  « Matériel à récupérer », avec export CSV pour l'équipe du contrôle d'accès. Rien n'est envoyé à ce système.
-  Le numéro du badge n'apparaît en clair que pour les personnes qui peuvent lire le badge ou qui le détiennent.
-
-### Fixed
-
-- Import de configuration : sur une installation où les types d'événements du Passeport n'avaient jamais été réglés,
-  l'import ne masque plus tout l'historique.
 
 ## [2.57.0] - 2026-12-31
 
