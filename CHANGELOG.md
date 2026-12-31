@@ -51,14 +51,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   six pages : Essentiel, Envoi et relances, Signature et PDF, Espace des utilisateurs, Renouvellement et prêts,
   Fonctions facultatives. Aucun réglage ne change. Après « Enregistrer », la page se rouvre au même endroit.
 - **L'étape suivante est indiquée.** Une fois les plans activés, un lien mène aux lieux pour y déposer une image. Après une remise ou une restitution, le message dit si la fiche est en brouillon ou déjà envoyée. Un
-  matériel sans fiche propose « Nouvelle attribution », une action désactivée mène à son réglage, et une demande
+  matériel sans fiche propose « Nouvelle remise », une action désactivée mène à son réglage, et une demande
   ouverte ou signée ramène à « Mon matériel et mes documents ».
 - **Mêmes mots partout.** L'entrée du menu en libre-service s'appelle par défaut « Mon matériel et mes documents »,
   comme la page qu'elle ouvre ; un intitulé personnalisé est conservé. La page des campagnes parle aussi des chartes
   et des bureaux, et prévient que les demandes partent dès le lancement.
+- **Un mot par notion.** « Remise » est le fait de donner un matériel, « fiche » le document à signer, et
+  « attribution » ce que GLPI enregistre : qui a le matériel. Les écrans, les courriels livrés avec le plugin et le
+  guide suivent cette règle. Les textes que vous avez adaptés et les documents déjà signés ne changent pas.
+- **Fiche deux fois plus courte.** L'essentiel est en haut : état, actions, matériel et accessoires remis. Le reste
+  est dans des blocs repliés qui disent ce qu'ils contiennent. Après une action, même refusée, la page revient sur
+  le bloc concerné, ouvert.
+- **Brouillon : une seule façon de renoncer.** « Ne pas faire signer » met la fiche à la corbeille sans rien
+  envoyer. « Annuler la demande » n'apparaît que sur une fiche déjà envoyée, et prévient que le lien cesse de
+  fonctionner.
+- **Campagnes.** Avant le lancement, la page affiche combien de personnes seront invitées, avec le calcul du
+  lancement. Dans le suivi, ce qui est à corriger vient en premier.
+- **La suite est indiquée** après la création d'un profil de dotation, et la page hors ligne propose de revenir à
+  GLPI quand le réseau est là.
 
 ### Fixed
 
+- **Phrase acceptée à la signature** : elle citait la charte informatique même quand le document n'en contient pas,
+  par exemple à une restitution. Elle cite maintenant seulement ce que le document contient. Le PDF, son empreinte
+  et les documents déjà signés ne changent pas.
+- **« Localiser » sur le plan** : l'épingle avec le nom du lieu ne recouvre plus le repère du matériel.
+- **Onglet « Plan » d'un lieu** : il affichait une erreur quand tous les lieux de l'étage avaient déjà leur contour.
+- **Message d'envoi** : il parlait d'une fiche de remise même pour une restitution, un don ou une vente.
 - **Remise sans destinataire** : le message annonçait à tort « Matériel repris à son utilisateur ». Rien n'est
   enregistré, et le message demande de choisir la personne.
 - **Petits écrans (320 px)** : « Mes documents signés », « Mon équipe », les campagnes et leur suivi, les départs et le

@@ -20,7 +20,7 @@ parcourus au clavier.
 | Pages de signature | 1.4.11, 2.5.8 | Bordures de champs peu visibles, case et listes trop petites | Corrigé |
 | État des lieux visuel | 2.1.1, 2.4.3 | Repères posés, déplacés et décrits à la souris seulement | Corrigé |
 | État des lieux visuel et PDF | 1.4.1 | Gravité donnée par la couleur seule | Corrigé (rond ou carré) |
-| Fiches d'attribution et de maintenance, palette sombre | 1.4.3 | Légendes des vues illisibles | Corrigé |
+| Fiches de remise et de maintenance, palette sombre | 1.4.3 | Légendes des vues illisibles | Corrigé |
 | Listes et onglets | 1.3.1 | Colonnes d'actions sans en-tête, signature d'un mouvement donnée par une icône seule | Corrigé |
 | Configuration, Pilotage du parc | 4.1.2 | Couleurs et seuils du score santé sans nom | Corrigé |
 | Fiche, stock, échéances à 320 px | 1.4.10 | Débordement horizontal | Corrigé en grande partie |
