@@ -19697,9 +19697,7 @@ msgid "Prêts, renouvellement du parc, budget et monnaie des montants."
 msgstr ""
 
 #: templates/config_form.html.twig
-msgid ""
-"Fonctions facultatives, désactivées par défaut. Cochez celle qu'il vous "
-"faut, enregistrez, puis suivez le lien affiché sous son texte."
+msgid "Fonctions facultatives, désactivées par défaut. Cochez celle qu'il vous faut, puis enregistrez : son texte dit où la retrouver."
 msgstr ""
 
 #: templates/config_form.html.twig
@@ -19710,10 +19708,6 @@ msgstr ""
 
 #: templates/config_form.html.twig
 msgid "Ouvrir les lieux pour déposer un plan"
-msgstr ""
-
-#: templates/config_form.html.twig
-msgid "Ouvrir la page Mobile"
 msgstr ""
 
 #: templates/config_form.html.twig

@@ -19541,17 +19541,14 @@ msgstr "Стоимость берётся из вкладки «Управлен
 msgid "Prêts, renouvellement du parc, budget et monnaie des montants."
 msgstr "Выдача на время, обновление парка, бюджет и валюта сумм."
 
-msgid "Fonctions facultatives, désactivées par défaut. Cochez celle qu'il vous faut, enregistrez, puis suivez le lien affiché sous son texte."
-msgstr "Дополнительные функции, по умолчанию отключены. Отметьте нужную, сохраните и перейдите по ссылке под её описанием."
+msgid "Fonctions facultatives, désactivées par défaut. Cochez celle qu'il vous faut, puis enregistrez : son texte dit où la retrouver."
+msgstr "Дополнительные функции, по умолчанию отключены. Отметьте нужную и сохраните: в описании указано, где её найти."
 
 msgid "Pour ouvrir un plan, le profil doit avoir le droit GLPI « Lieux » en lecture ; pour déposer l'image et tracer les bureaux, en modification."
 msgstr "Чтобы открыть план, профилю нужно право GLPI «Местоположения» на чтение; чтобы загрузить изображение и обвести кабинеты, на изменение."
 
 msgid "Ouvrir les lieux pour déposer un plan"
 msgstr "Открыть местоположения, чтобы загрузить план"
-
-msgid "Ouvrir la page Mobile"
-msgstr "Открыть страницу «Мобильное»"
 
 msgid "Devise du prix : elle se règle dans Général > Renouvellement et prêts."
 msgstr "Валюта цены: настраивается в «Общие» > «Обновление и выдача на время»."

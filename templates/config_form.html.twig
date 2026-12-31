@@ -522,7 +522,7 @@
         </div>
 
         <div class="tab-pane fade" id="tab-options" role="tabpanel">
-          <p class="text-muted">{{ __('Fonctions facultatives, désactivées par défaut. Cochez celle qu\'il vous faut, enregistrez, puis suivez le lien affiché sous son texte.', 'assetsign') }}</p>
+          <p class="text-muted">{{ __('Fonctions facultatives, désactivées par défaut. Cochez celle qu\'il vous faut, puis enregistrez : son texte dit où la retrouver.', 'assetsign') }}</p>
           {# Issue #270 : plans des locaux, désactivés par défaut. #}
           <div class="mb-3 form-check">
             <input type="hidden" name="enable_floor_plans" value="0">
@@ -530,7 +530,7 @@
             <label class="form-check-label" for="enable_floor_plans"><i class="ti ti-map-2 me-1"></i>{{ __('Placer le matériel sur le plan des locaux', 'assetsign') }}</label>
             <div class="form-text">{{ __('Ajoute un onglet « Plan » aux lieux de cette entité, et un lien « Situer sur le plan » sur la fiche du matériel. Chacun n\'y voit que le matériel et les tickets qu\'il peut déjà ouvrir.', 'assetsign') }}</div>
             <div class="form-text"><i class="ti ti-lock-open me-1" aria-hidden="true"></i>{{ __('Pour ouvrir un plan, le profil doit avoir le droit GLPI « Lieux » en lecture ; pour déposer l\'image et tracer les bureaux, en modification.', 'assetsign') }}</div>
-            {% if option_links.locations|default('') %}<div class="mt-1"><a class="text-decoration-underline" href="{{ option_links.locations }}">{{ __('Ouvrir les lieux pour déposer un plan', 'assetsign') }}</a></div>{% endif %}
+            {% if locations_url|default('') %}<div class="mt-1"><a class="text-decoration-underline" href="{{ locations_url }}">{{ __('Ouvrir les lieux pour déposer un plan', 'assetsign') }}</a></div>{% endif %}
             {{ include('@assetsign/components/itemtypes_choice.html.twig', {
               name: 'floor_plan_itemtypes', label: __('Matériel affiché sur les plans', 'assetsign'),
               choices: floor_plan_labels, values: floor_plan_chosen, can_edit: can_edit,
@@ -543,7 +543,6 @@
             <input type="checkbox" name="enable_offline_app" value="1" class="form-check-input" id="enable_offline_app" {{ config.enable_offline_app|default(0) ? 'checked' : '' }}>
             <label class="form-check-label" for="enable_offline_app"><i class="ti ti-device-mobile-down me-1"></i>{{ __('Proposer l\'application mobile, utilisable sans réseau', 'assetsign') }}</label>
             <div class="form-text">{{ __('Ajoute la page Parc > AssetSign > Mobile. Le technicien installe AssetSign sur son téléphone, emporte les inventaires et les fiches qu\'il choisit, saisit sans réseau, puis envoie ses saisies à GLPI, qui vérifie alors ses droits. L\'adresse de GLPI doit commencer par https://. Rien n\'est envoyé à un service extérieur.', 'assetsign') }}</div>
-            {% if option_links.mobile|default('') %}<div class="mt-1"><a class="text-decoration-underline" href="{{ option_links.mobile }}">{{ __('Ouvrir la page Mobile', 'assetsign') }}</a></div>{% endif %}
             <div class="mt-2">
               <label class="form-label" for="offline_retention_days">{{ __('Durée de conservation sur l\'appareil (jours)', 'assetsign') }}</label>
               <input type="number" name="offline_retention_days" id="offline_retention_days" class="form-control" style="max-width: 8rem;" min="1" max="{{ offline_max_days }}" value="{{ config.offline_retention_days|default(7) }}">

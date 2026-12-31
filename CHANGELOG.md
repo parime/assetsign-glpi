@@ -50,8 +50,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Réglages généraux plus faciles à trouver.** L'onglet Général de la configuration, devenu très long, est rangé en
   six pages : Essentiel, Envoi et relances, Signature et PDF, Espace des utilisateurs, Renouvellement et prêts,
   Fonctions facultatives. Aucun réglage ne change. Après « Enregistrer », la page se rouvre au même endroit.
-- **L'étape suivante est indiquée.** Une fonction facultative activée affiche un lien vers sa page (plans, application
-  mobile). Après une remise ou une restitution, le message dit si la fiche est en brouillon ou déjà envoyée. Un
+- **L'étape suivante est indiquée.** Une fois les plans activés, un lien mène aux lieux pour y déposer une image. Après une remise ou une restitution, le message dit si la fiche est en brouillon ou déjà envoyée. Un
   matériel sans fiche propose « Nouvelle attribution », une action désactivée mène à son réglage, et une demande
   ouverte ou signée ramène à « Mon matériel et mes documents ».
 - **Mêmes mots partout.** L'entrée du menu en libre-service s'appelle par défaut « Mon matériel et mes documents »,

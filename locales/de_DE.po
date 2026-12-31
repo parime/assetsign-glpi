@@ -18464,17 +18464,14 @@ msgstr "Der Wert stammt aus dem Reiter „Verwaltung“ des Geräts. Er wird unt
 msgid "Prêts, renouvellement du parc, budget et monnaie des montants."
 msgstr "Ausleihen, Erneuerung des Bestands, Budget und Währung der Beträge."
 
-msgid "Fonctions facultatives, désactivées par défaut. Cochez celle qu'il vous faut, enregistrez, puis suivez le lien affiché sous son texte."
-msgstr "Optionale Funktionen, standardmäßig deaktiviert. Kreuzen Sie die gewünschte an, speichern Sie und folgen Sie dann dem Link unter dem Text."
+msgid "Fonctions facultatives, désactivées par défaut. Cochez celle qu'il vous faut, puis enregistrez : son texte dit où la retrouver."
+msgstr "Optionale Funktionen, standardmäßig deaktiviert. Kreuzen Sie die gewünschte an und speichern Sie: Ihr Text sagt, wo Sie sie finden."
 
 msgid "Pour ouvrir un plan, le profil doit avoir le droit GLPI « Lieux » en lecture ; pour déposer l'image et tracer les bureaux, en modification."
 msgstr "Um einen Lageplan zu öffnen, benötigt das Profil das GLPI-Recht „Standorte“ zum Lesen; um das Bild hochzuladen und die Büros einzuzeichnen, zum Ändern."
 
 msgid "Ouvrir les lieux pour déposer un plan"
 msgstr "Standorte öffnen, um einen Lageplan hochzuladen"
-
-msgid "Ouvrir la page Mobile"
-msgstr "Seite Mobil öffnen"
 
 msgid "Devise du prix : elle se règle dans Général > Renouvellement et prêts."
 msgstr "Währung des Preises: einstellbar unter Allgemein > Erneuerung und Ausleihe."

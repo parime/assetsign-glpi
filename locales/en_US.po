@@ -17958,17 +17958,14 @@ msgstr "The value comes from the Management tab of the item. It is shown in \"My
 msgid "Prêts, renouvellement du parc, budget et monnaie des montants."
 msgstr "Loans, fleet renewal, budget and currency of the amounts."
 
-msgid "Fonctions facultatives, désactivées par défaut. Cochez celle qu'il vous faut, enregistrez, puis suivez le lien affiché sous son texte."
-msgstr "Optional features, disabled by default. Tick the one you need, save, then follow the link shown below its text."
+msgid "Fonctions facultatives, désactivées par défaut. Cochez celle qu'il vous faut, puis enregistrez : son texte dit où la retrouver."
+msgstr "Optional features, disabled by default. Tick the one you need, then save: its text says where to find it."
 
 msgid "Pour ouvrir un plan, le profil doit avoir le droit GLPI « Lieux » en lecture ; pour déposer l'image et tracer les bureaux, en modification."
 msgstr "To open a floor plan, the profile needs the GLPI \"Locations\" right to read; to upload the image and outline the offices, to update."
 
 msgid "Ouvrir les lieux pour déposer un plan"
 msgstr "Open the locations to upload a floor plan"
-
-msgid "Ouvrir la page Mobile"
-msgstr "Open the Mobile page"
 
 msgid "Devise du prix : elle se règle dans Général > Renouvellement et prêts."
 msgstr "Price currency: set in General > Renewal and loans."

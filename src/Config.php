@@ -379,20 +379,11 @@ class Config extends Compat\Base\ConfigBase
    }
 
     /**
-     * Où continuer une fois une fonction facultative active : liens affichés sous sa case, seulement pour
-     * les pages que le lecteur peut ouvrir ('' sinon).
-     *
-     * @return array{locations: string, mobile: string}
+     * Où déposer un plan une fois les plans activés : les lieux de GLPI, seulement pour qui peut les ouvrir
+     * ('' sinon).
      */
-   public static function optionLinks(self $config): array {
-       global $CFG_GLPI;
-
-       return [
-           'locations' => !empty($config->fields['enable_floor_plans']) && \Location::canView() ? \Location::getSearchURL() : '',
-           'mobile'    => !empty($config->fields['enable_offline_app']) && OfflineApp::getMenuContent() !== false
-               ? $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/mobile.php'
-               : '',
-       ];
+   public static function floorPlanLocationsUrl(self $config): string {
+       return !empty($config->fields['enable_floor_plans']) && \Location::canView() ? \Location::getSearchURL() : '';
    }
 
    public static function showConfigForm(int $entities_id): void {
@@ -512,7 +503,7 @@ class Config extends Compat\Base\ConfigBase
            'badges'            => Badge::settings($config),
            // Issue #673 : liens vers les regroupements, une fois l'option active.
            'grouping_links'    => Grouping::configLinks($config),
-           'option_links'      => self::optionLinks($config),
+           'locations_url'     => self::floorPlanLocationsUrl($config),
            'all_states'      => self::getAllStates(),
            'state_lists'     => $config->stateListsForm($entities_id),
            'can_edit'        => (bool) \Session::haveRight(self::$rightname, UPDATE),

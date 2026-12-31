@@ -18243,17 +18243,14 @@ msgstr "La valeur vient de l'onglet Gestion du matériel. Elle s'affiche dans «
 msgid "Prêts, renouvellement du parc, budget et monnaie des montants."
 msgstr "Prêts, renouvellement du parc, budget et monnaie des montants."
 
-msgid "Fonctions facultatives, désactivées par défaut. Cochez celle qu'il vous faut, enregistrez, puis suivez le lien affiché sous son texte."
-msgstr "Fonctions facultatives, désactivées par défaut. Cochez celle qu'il vous faut, enregistrez, puis suivez le lien affiché sous son texte."
+msgid "Fonctions facultatives, désactivées par défaut. Cochez celle qu'il vous faut, puis enregistrez : son texte dit où la retrouver."
+msgstr "Fonctions facultatives, désactivées par défaut. Cochez celle qu'il vous faut, puis enregistrez : son texte dit où la retrouver."
 
 msgid "Pour ouvrir un plan, le profil doit avoir le droit GLPI « Lieux » en lecture ; pour déposer l'image et tracer les bureaux, en modification."
 msgstr "Pour ouvrir un plan, le profil doit avoir le droit GLPI « Lieux » en lecture ; pour déposer l'image et tracer les bureaux, en modification."
 
 msgid "Ouvrir les lieux pour déposer un plan"
 msgstr "Ouvrir les lieux pour déposer un plan"
-
-msgid "Ouvrir la page Mobile"
-msgstr "Ouvrir la page Mobile"
 
 msgid "Devise du prix : elle se règle dans Général > Renouvellement et prêts."
 msgstr "Devise du prix : elle se règle dans Général > Renouvellement et prêts."

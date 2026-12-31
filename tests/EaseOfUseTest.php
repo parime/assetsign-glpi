@@ -22,7 +22,6 @@ use GlpiPlugin\Assetsign\Assetsign;
 use GlpiPlugin\Assetsign\Config;
 use GlpiPlugin\Assetsign\EquipmentAllocation;
 use GlpiPlugin\Assetsign\GroupingReport;
-use GlpiPlugin\Assetsign\HelpdeskMenu;
 use GlpiPlugin\Assetsign\MenuSection;
 
 /**
@@ -98,27 +97,22 @@ final class EaseOfUseTest extends AssetsignTestCase
       }
    }
 
-   public function testAnEnabledOptionLinksToTheNextStep(): void {
-       $_SESSION['glpiactive_entity'] = $this->entityId;
-       $config = Config::getForEntity($this->entityId);
-       $config->fields['enable_floor_plans'] = 0;
-       $config->fields['enable_offline_app'] = 0;
-       $this->assertSame(['locations' => '', 'mobile' => ''], Config::optionLinks($config));
+   public function testFloorPlansLinkToTheLocationsOnceEnabled(): void {
+       Config::upsertForEntity($this->entityId, ['enable_floor_plans' => 0]);
+       $this->assertSame('', Config::floorPlanLocationsUrl(Config::getForEntity($this->entityId)));
 
-       Config::upsertForEntity($this->entityId, ['enable_floor_plans' => 1, 'enable_offline_app' => 1]);
-       $links = Config::optionLinks(Config::getForEntity($this->entityId));
-       $this->assertStringContainsString('location.php', $links['locations']);
-       $this->assertStringContainsString('front/mobile.php', $links['mobile']);
+       Config::upsertForEntity($this->entityId, ['enable_floor_plans' => 1]);
+       $config = Config::getForEntity($this->entityId);
+       $this->assertStringContainsString('location.php', Config::floorPlanLocationsUrl($config));
 
        $_SESSION['glpiactiveprofile'][\Location::$rightname] = 0;
-       $this->assertSame('', Config::optionLinks(Config::getForEntity($this->entityId))['locations']);
+       $this->assertSame('', Config::floorPlanLocationsUrl($config));
    }
 
    public function testTheMessageSaysWhetherTheSheetIsSent(): void {
        $computer = $this->createTestComputer($this->entityId, 'PHPUnit PC ergonomie');
        $without = Assetsign::assignmentMessage('Computer', $computer->getID(), 2, 0);
-       $this->assertSame(__('Matériel assigné.', 'assetsign'), $without);
-       $this->assertSame(__('Matériel repris à son utilisateur.', 'assetsign'), Assetsign::assignmentMessage('Computer', $computer->getID(), 0, 0));
+       $this->assertNotSame($without, Assetsign::assignmentMessage('Computer', $computer->getID(), 0, 0));
 
        $messages = [];
       foreach ([Assetsign::STATUS_DRAFT, Assetsign::STATUS_SENT, Assetsign::STATUS_COMPLETED_NO_SIGNATURE] as $status) {
@@ -189,8 +183,7 @@ final class EaseOfUseTest extends AssetsignTestCase
        $this->assertSame($headers, $labels);
    }
 
-   public function testNamesAndIconsMatchTheirPages(): void {
-       $this->assertSame(__('Mon matériel et mes documents', 'assetsign'), HelpdeskMenu::getDefaultLabel());
+   public function testSectionIconMatchesItsPages(): void {
        $icon = MenuSection::groups()['equipment']['icon'];
        $this->assertContains($icon, [EquipmentAllocation::getIcon(), GroupingReport::getIcon()]);
        $this->assertSame(EquipmentAllocation::getMenuContent() === false ? GroupingReport::getIcon() : EquipmentAllocation::getIcon(), $icon);

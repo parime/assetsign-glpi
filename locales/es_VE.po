@@ -18193,17 +18193,14 @@ msgstr "El valor procede de la pestaña Gestión del material. Se muestra en «M
 msgid "Prêts, renouvellement du parc, budget et monnaie des montants."
 msgstr "Préstamos, renovación del parque, presupuesto y moneda de los importes."
 
-msgid "Fonctions facultatives, désactivées par défaut. Cochez celle qu'il vous faut, enregistrez, puis suivez le lien affiché sous son texte."
-msgstr "Funciones opcionales, desactivadas por defecto. Marque la que necesite, guarde y siga el enlace que aparece bajo su texto."
+msgid "Fonctions facultatives, désactivées par défaut. Cochez celle qu'il vous faut, puis enregistrez : son texte dit où la retrouver."
+msgstr "Funciones opcionales, desactivadas por defecto. Marque la que necesite y guarde: su texto indica dónde encontrarla."
 
 msgid "Pour ouvrir un plan, le profil doit avoir le droit GLPI « Lieux » en lecture ; pour déposer l'image et tracer les bureaux, en modification."
 msgstr "Para abrir un plano, el perfil necesita el permiso de GLPI «Ubicaciones» en lectura; para subir la imagen y trazar los despachos, en modificación."
 
 msgid "Ouvrir les lieux pour déposer un plan"
 msgstr "Abrir las ubicaciones para subir un plano"
-
-msgid "Ouvrir la page Mobile"
-msgstr "Abrir la página Móvil"
 
 msgid "Devise du prix : elle se règle dans Général > Renouvellement et prêts."
 msgstr "Moneda del precio: se ajusta en General > Renovación y préstamos."

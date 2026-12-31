@@ -18282,17 +18282,14 @@ msgstr "Il valore proviene dalla scheda Gestione dell'apparecchiatura. È mostra
 msgid "Prêts, renouvellement du parc, budget et monnaie des montants."
 msgstr "Prestiti, rinnovo del parco, budget e valuta degli importi."
 
-msgid "Fonctions facultatives, désactivées par défaut. Cochez celle qu'il vous faut, enregistrez, puis suivez le lien affiché sous son texte."
-msgstr "Funzioni facoltative, disattivate per impostazione predefinita. Selezioni quella che le serve, salvi, poi segua il link mostrato sotto il testo."
+msgid "Fonctions facultatives, désactivées par défaut. Cochez celle qu'il vous faut, puis enregistrez : son texte dit où la retrouver."
+msgstr "Funzioni facoltative, disattivate per impostazione predefinita. Selezioni quella che le serve, poi salvi: il testo indica dove trovarla."
 
 msgid "Pour ouvrir un plan, le profil doit avoir le droit GLPI « Lieux » en lecture ; pour déposer l'image et tracer les bureaux, en modification."
 msgstr "Per aprire una planimetria, il profilo deve avere il diritto GLPI «Luoghi» in lettura; per caricare l'immagine e tracciare gli uffici, in modifica."
 
 msgid "Ouvrir les lieux pour déposer un plan"
 msgstr "Apri i luoghi per caricare una planimetria"
-
-msgid "Ouvrir la page Mobile"
-msgstr "Apri la pagina Mobile"
 
 msgid "Devise du prix : elle se règle dans Général > Renouvellement et prêts."
 msgstr "Valuta del prezzo: si imposta in Generale > Rinnovo e prestiti."
