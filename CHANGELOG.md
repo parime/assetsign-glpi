@@ -9,22 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- **Campagnes : plusieurs groupes et profils, à inclure et à exclure** (#636). Les listes à choix multiple de
-  GLPI remplacent les deux listes simples du formulaire de lancement. Une personne présente dans plusieurs
-  groupes ne reçoit qu'une demande, et un seul groupe ou profil exclu suffit pour ne pas être invité. La
-  synchronisation suit ces choix ; une réponse déjà donnée, une personne ajoutée ou ignorée à la main ne
-  changent jamais. La sélection figure sur la page de la campagne et dans son rapport PDF. Les campagnes
-  existantes gardent leur groupe et leur profil, avec le même résultat. Si un groupe ou un profil choisi est
-  supprimé de GLPI, la synchronisation le signale et ne change rien. Une liste n'est proposée qu'avec le
-  droit de lecture GLPI correspondant (« Groupes », « Profils »). Par l'API de GLPI, `people_scope` remplace
-  `groups_id` et `profiles_id`, encore acceptés à la création.
 - **Onglets des tickets et des équipements choisis profil par profil** (#645). Administration > Profils, onglet
   AssetSign : une ligne « Lecture » par onglet, sous son nom exact, pour les tickets (remise de matériel,
   préparation de poste, chaîne de possession, compte rendu d'intervention) et pour les équipements
   (attributions, maintenance, passeport matériel, mouvements, effacement des données, chaîne de possession).
   Un onglet masqué emporte ses formulaires ; les pages du menu AssetSign et celles de chaque personne ne
   changent pas. À la mise à jour, chaque profil garde les onglets qu'il avait.
-
 - **Liste des profils de dotation plus complète** (#647) : ce que le profil décrit (utilisateur ou lieu), s'il
   est actif, et un bouton qui ouvre la liste des utilisateurs ou des lieux qui ont ce profil. Les colonnes
   s'ajoutent une fois aux vues déjà réglées ; elles se retirent comme les autres colonnes de GLPI.
@@ -41,14 +31,35 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   informatique dans le PDF », ni la liste des chartes ni le texte propre au gabarit. Rien n'est effacé : la
   saisie revient en recochant la case. Sur le gabarit d'attribution par défaut, une phrase rappelle que la
   charte historique des campagnes reprend son texte, case cochée ou non.
+- **Contrôles d'accès, affichage des saisies libres (XSS) et téléversements vérifiés aussi sur GLPI 12** par
+  l'intégration continue, avec les mêmes exigences que sur GLPI 11. Aucun changement à l'écran.
+
+## [2.54.0] - 2026-12-31
+
+- Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).
+
+### Added
+
+- **Campagnes : plusieurs groupes et profils, à inclure et à exclure** (#636). Les listes à choix multiple de
+  GLPI remplacent les deux listes simples du formulaire de lancement. Une personne présente dans plusieurs
+  groupes ne reçoit qu'une demande, et un seul groupe ou profil exclu suffit pour ne pas être invité. La
+  synchronisation suit ces choix ; une réponse déjà donnée, une personne ajoutée ou ignorée à la main ne
+  changent jamais. La sélection figure sur la page de la campagne et dans son rapport PDF. Les campagnes
+  existantes gardent leur groupe et leur profil, avec le même résultat. Si un groupe ou un profil choisi est
+  supprimé de GLPI, la synchronisation le signale et ne change rien. Une liste n'est proposée qu'avec le
+  droit de lecture GLPI correspondant (« Groupes », « Profils »). Par l'API de GLPI, `people_scope` remplace
+  `groups_id` et `profiles_id`, encore acceptés à la création.
+
+### Changed
+
 - **Réglages plus courts : des listes à choix multiple à la place des séries de cases** (#641). Les États du
   matériel (attribution, restitution, don, vente, destruction, réforme, « en réparation », « en stock »,
   matériel retiré), les types de matériel gérés ou affichés sur les plans et les accessoires d'un kit se
   choisissent dans la liste de GLPI, avec recherche. Les choix enregistrés sont repris tels quels. Un choix
   supprimé de GLPI, désactivé ou non visible s'affiche sous la liste et reste enregistré tant qu'on ne le décoche pas. Sans
   droit de modification, les listes sont grisées et le bouton « Enregistrer » n'est plus proposé.
-- **Contrôles d'accès, affichage des saisies libres (XSS) et téléversements vérifiés aussi sur GLPI 12** par
-  l'intégration continue, avec les mêmes exigences que sur GLPI 11. Aucun changement à l'écran.
+- **Contrôles d'accès vérifiés aussi sur GLPI 12** par l'intégration continue, avec les mêmes exigences que sur
+  GLPI 11. Aucun changement à l'écran.
 
 ### Fixed
 
