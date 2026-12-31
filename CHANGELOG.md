@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.53.0] - 2026-12-31
+
 ### Added
 
 - **Campagnes : plusieurs groupes et profils, à inclure et à exclure** (#636). Les listes à choix multiple de
