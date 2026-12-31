@@ -80,6 +80,14 @@ final class OfflineSyncTest extends AssetsignTestCase
        $_SESSION['glpiactiveentities_string'] = (string) $entity;
    }
 
+    /** Entite ou l'option est active mais que la personne n'a pas dans son perimetre. */
+   private function foreignEntity(string $name): int {
+       $entity = $this->createTestEntity(0, $name);
+       $this->enable($entity);
+       $this->enter($this->entity);
+       return $entity;
+   }
+
    private static function uuid(): string {
        $hex = bin2hex(random_bytes(16));
        return implode('-', [substr($hex, 0, 8), substr($hex, 8, 4), substr($hex, 12, 4), substr($hex, 16, 4), substr($hex, 20)]);
@@ -109,7 +117,7 @@ final class OfflineSyncTest extends AssetsignTestCase
        $campaign = new PhysicalInventory();
        $campaign->getFromDB((int) $campaign->add([
            'name' => 'PHPUnit cave', 'entities_id' => $entity ?? $this->entity, 'users_id' => self::USER,
-           'locations_id' => $this->createTestLocation('PHPUnit cave'), 'include_sublocations' => 0,
+           'locations_id' => $this->createTestLocation('PHPUnit cave ' . bin2hex(random_bytes(4))), 'include_sublocations' => 0,
        ]));
        return $campaign;
    }
@@ -130,7 +138,7 @@ final class OfflineSyncTest extends AssetsignTestCase
    }
 
    public function testOffByDefaultAndRetentionIsBounded(): void {
-       $this->assertSame(0, Config::DEFAULTS['enable_offline_app']);
+       $this->assertSame(0, (new \ReflectionClassConstant(Config::class, 'DEFAULTS'))->getValue()['enable_offline_app']);
        $this->assertSame(1, OfflineApp::clampRetentionDays(-4));
        $this->assertSame(OfflineApp::MAX_RETENTION_DAYS, OfflineApp::clampRetentionDays(4000));
        $this->assertSame(5, (int) Config::getForEntity($this->entity)->fields['offline_retention_days']);
@@ -176,8 +184,7 @@ final class OfflineSyncTest extends AssetsignTestCase
    }
 
    public function testPreparedDataIsMinimalAndLimitedToWhatThePersonCanEdit(): void {
-       $other = $this->createTestEntity(0, 'PHPUnit hors ligne, autre');
-       $this->enable($other);
+       $other = $this->foreignEntity('PHPUnit hors ligne, autre');
        $beneficiary = $this->createTestUser('Prenomrare', 'Nomrare');
        $mine = $this->createBareAssetsign($this->entity, Assetsign::TYPE_HANDOVER, Assetsign::STATUS_SENT, $beneficiary);
        $signed = $this->sheet(null, Assetsign::STATUS_SIGNED);
@@ -247,8 +254,7 @@ final class OfflineSyncTest extends AssetsignTestCase
    }
 
    public function testScanIsRefusedOutOfReachAndCanBeSentAgainLater(): void {
-       $other = $this->createTestEntity(0, 'PHPUnit hors ligne, voisine');
-       $this->enable($other);
+       $other = $this->foreignEntity('PHPUnit hors ligne, voisine');
        $foreign = $this->campaign($other);
        $campaign = $this->campaign();
        $payload = ['code' => 'REFUS-1', 'locations_id' => '0'];
@@ -357,8 +363,7 @@ final class OfflineSyncTest extends AssetsignTestCase
    }
 
    public function testSheetOutOfReachOrSignedIsRefused(): void {
-       $other = $this->createTestEntity(0, 'PHPUnit hors ligne, tierce');
-       $this->enable($other);
+       $other = $this->foreignEntity('PHPUnit hors ligne, tierce');
        $payload = ['base' => '', 'observations' => 'Interdit'];
       foreach ([$this->sheet($other), $this->sheet(null, Assetsign::STATUS_SIGNED), $this->createBareAssetsign($this->entity, Assetsign::TYPE_DON)] as $sheet) {
           $this->assertSame(OfflineSync::RESULT_REFUSED, $this->push($this->entry(OfflineSync::KIND_CONDITION, $sheet->getID(), $payload))['result']);

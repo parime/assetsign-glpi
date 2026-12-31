@@ -77,18 +77,7 @@ final class OfflineSync
            'items_id'    => max(0, (int) self::text($input, 'items_id')),
            'date_device' => self::parseDeviceTime(self::text($input, 'device_time')),
        ];
-       // Les tests s'executent deja dans une transaction.
-       $ownTransaction = !$DB->inTransaction();
-       $undo = static function () use ($DB, $ownTransaction, $uuid): void {
-         if ($ownTransaction) {
-             $DB->rollBack();
-         } else {
-             $DB->delete(self::TABLE, ['uuid' => $uuid]);
-         }
-       };
-      if ($ownTransaction) {
-          $DB->beginTransaction();
-      }
+       $DB->beginTransaction();
       try {
           // D'abord l'identifiant : un second envoi simultane attend ici, puis echoue sur la cle unique.
           $DB->insert(self::TABLE, $entry + ['uuid' => $uuid, 'users_id' => $usersId, 'date_creation' => self::now()]);
@@ -99,17 +88,15 @@ final class OfflineSync
               default              => self::refused(__('Saisie illisible : elle n\'a pas été enregistrée.', 'assetsign')),
           };
          if ($result['result'] !== self::RESULT_DONE) {
-             $undo();
+             $DB->rollBack();
              return $result;
          }
           $DB->update(self::TABLE, ['message' => mb_substr($result['message'], 0, 255)], ['uuid' => $uuid]);
           $DB->delete(self::TABLE, ['date_creation' => ['<', date('Y-m-d H:i:s', strtotime(self::now()) - self::REGISTER_DAYS * DAY_TIMESTAMP)]]);
-         if ($ownTransaction) {
-             $DB->commit();
-         }
+          $DB->commit();
           return $result;
       } catch (\Throwable $e) {
-          $undo();
+          $DB->rollBack();
           $known = self::findKnown($uuid, $usersId);
          if ($known !== null) {
              return $known;
