@@ -82,6 +82,7 @@ class ConditionPhoto extends CommonDBTM
            SafeImageException::TYPE    => __('Type de fichier refusé : joignez une photo au format JPEG, PNG ou WebP.', 'assetsign'),
            SafeImageException::CONTENT => __('Le contenu du fichier n\'est pas une photo valide.', 'assetsign'),
            SafeImageException::PIXELS  => sprintf(__('La photo est trop grande (%d mégapixels au plus).', 'assetsign'), self::MAX_PIXELS / 1_000_000),
+           SafeImageException::NO_WEBP => SafeImageException::noWebpMessage(),
            default                     => __('Échec de l\'envoi de la photo.', 'assetsign'),
        };
    }

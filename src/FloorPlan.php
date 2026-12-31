@@ -293,10 +293,11 @@ class FloorPlan extends CommonDBTM
    private static function refusalMessage(SafeImageException $refusal): string {
       return match ($refusal->getCode()) {
          SafeImageException::SIZE    => self::tooHeavyMessage(),
-         SafeImageException::TYPE    => __('Type de fichier refusé : déposez le plan au format PNG, JPEG ou WebP. Un plan SVG ou PDF doit d\'abord être exporté en PNG.', 'assetsign'),
+         SafeImageException::TYPE    => __('Type de fichier refusé : déposez le plan au format PNG ou JPEG. Un plan SVG ou PDF doit d\'abord être exporté en PNG.', 'assetsign'),
          SafeImageException::EMPTY,
          SafeImageException::CONTENT => __('Ce fichier n\'est pas une image valide.', 'assetsign'),
          SafeImageException::PIXELS  => sprintf(__('Le plan est trop grand : %d millions de pixels au plus. Réduisez l\'image avant de la déposer.', 'assetsign'), self::MAX_PIXELS / 1_000_000),
+         SafeImageException::NO_WEBP => SafeImageException::noWebpMessage(),
          default                     => self::failedMessage(),
       };
    }
@@ -493,6 +494,8 @@ class FloorPlan extends CommonDBTM
          'image_url'     => $plan !== null ? self::getUrl() . '?id=' . $plan->getID() . '&image=' . substr((string) $plan->fields['sha256'], 0, 12) : '',
          'form_url'      => self::getUrl(),
          'can_manage'    => self::canManage($location),
+         'accept'        => implode(',', SafeImage::readableTypes()),
+         'formats'       => SafeImage::readsWebp() ? 'PNG, JPEG, WebP' : 'PNG, JPEG',
          'max_size'      => Toolbox::getSize(self::maxUploadBytes()),
          'max_pixels'    => self::MAX_PIXELS / 1_000_000,
          'parent'        => $parent !== null ? [

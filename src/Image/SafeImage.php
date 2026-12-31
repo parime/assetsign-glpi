@@ -52,6 +52,9 @@ final class SafeImage
       if (!in_array($mime, self::MIME_TYPES, true)) {
          throw SafeImageException::because(SafeImageException::TYPE);
       }
+      if ($mime === 'image/webp' && !self::readsWebp()) {
+         throw SafeImageException::because(SafeImageException::NO_WEBP);
+      }
       $info = @getimagesize($path);
       if ($info === false || $info['mime'] !== $mime || (int) $info[0] <= 0 || (int) $info[1] <= 0) {
          throw SafeImageException::because(SafeImageException::CONTENT);
@@ -68,6 +71,15 @@ final class SafeImage
       }
 
       return self::flatten(self::downscale($image, $maxSide));
+   }
+
+   public static function readsWebp(): bool {
+      return function_exists('imagecreatefromwebp');
+   }
+
+   /** @return list<string> types que ce serveur sait lire */
+   public static function readableTypes(): array {
+      return array_values(array_filter(self::MIME_TYPES, static fn (string $type): bool => $type !== 'image/webp' || self::readsWebp()));
    }
 
    public static function mimeOf(string $path): string {

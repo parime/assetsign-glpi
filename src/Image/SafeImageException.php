@@ -30,6 +30,13 @@ final class SafeImageException extends \RuntimeException
    public const PIXELS  = 6;
    public const WRITE   = 7;
 
+   /** Image WebP sur un serveur dont PHP ne sait pas la lire (image Docker officielle de GLPI). */
+   public const NO_WEBP = 8;
+
+   public static function noWebpMessage(): string {
+      return __('Ce serveur ne sait pas lire le format WebP : utilisez un fichier PNG ou JPEG.', 'assetsign');
+   }
+
    public static function because(int $reason): self {
       return new self('Image refused (' . $reason . ').', $reason);
    }

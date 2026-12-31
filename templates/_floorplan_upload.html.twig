@@ -21,8 +21,8 @@
   {% endif %}
   <div class="col-12 col-md-7">
     <label class="form-label" for="assetsign-plan-file">{{ __('Image du plan', 'assetsign') }}</label>
-    <input type="file" class="form-control" name="plan" id="assetsign-plan-file" accept="image/png,image/jpeg,image/webp" aria-describedby="assetsign-plan-file-help" required>
+    <input type="file" class="form-control" name="plan" id="assetsign-plan-file" accept="{{ accept }}" aria-describedby="assetsign-plan-file-help" required>
   </div>
   <div class="col-auto"><button type="submit" name="upload" value="1" class="btn btn-primary"><i class="ti ti-upload me-1"></i>{{ replace ? __('Remplacer le plan', 'assetsign') : __('Déposer le plan', 'assetsign') }}</button></div>
-  <div class="col-12 form-text" id="assetsign-plan-file-help">{{ __('PNG, JPEG ou WebP, %1$s et %2$d millions de pixels au plus. Un plan SVG ou PDF doit d\'abord être exporté en PNG.', 'assetsign')|format(max_size, max_pixels) }}</div>
+  <div class="col-12 form-text" id="assetsign-plan-file-help">{{ __('Formats : %1$s. Au plus %2$s et %3$d millions de pixels. Un plan SVG ou PDF doit d\'abord être exporté en PNG.', 'assetsign')|format(formats, max_size, max_pixels) }}</div>
 </form>
