@@ -348,6 +348,14 @@ final class FloorPlanOutlinesTest extends AssetsignTestCase
       self::assertSame([], FloorPlanOutlines::toDraw($plan, [])['places']);
    }
 
+   public function testPlanOpensWhenEveryPlaceIsDrawn(): void {
+      $plan = $this->plan($this->area);
+      FloorPlanOutlines::save($plan, $this->office, [[10, 10], [30, 10], [30, 30]]);
+
+      self::assertSame(['places' => [], 'truncated' => false], FloorPlanOutlines::toDraw($plan, FloorPlanOutlines::load($plan)));
+      self::assertStringContainsString('assetsign-plan-stage', self::html($this->area));
+   }
+
    public function testPlacesToDrawStayInTheEntityAndAreLimited(): void {
       global $DB;
       $other = $this->newEntity();
