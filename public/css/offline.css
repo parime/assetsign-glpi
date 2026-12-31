@@ -76,6 +76,8 @@ h3 { font-size: 1rem; margin: 0 0 .5rem; }
 
 main { max-width: 44rem; margin: 0 auto; padding: 1rem; }
 
+main a:not(.button) { color: var(--primary); }
+
 .card {
     background: var(--card);
     border: 1px solid var(--line);
@@ -98,6 +100,7 @@ main { max-width: 44rem; margin: 0 auto; padding: 1rem; }
 
 .error { color: var(--danger); }
 
+.saved.warning,
 .warning { background: var(--warn-bg); color: var(--warn-text); padding: .75rem; border-radius: .5rem; }
 
 label { display: block; margin-bottom: .25rem; font-weight: 600; }
@@ -147,6 +150,10 @@ button,
 
 .row > :first-child { flex: 1; min-width: 0; }
 
+.wrap { flex-wrap: wrap; }
+
+.wrap > :first-child { flex: 1 1 12rem; }
+
 .check { display: flex; gap: .6rem; align-items: center; min-height: 2.75rem; margin: 0; font-weight: 400; }
 
 .field { margin-bottom: .75rem; }
@@ -195,6 +202,15 @@ button,
 }
 
 .dot.major { background: #b02a2a; }
+
+/* Repère déjà dans GLPI : carré, distinct de ceux posés sur place. */
+.dot.known { border-radius: .2rem; border-color: #182433; background: #fff; color: #182433; }
+
+.dot.known.major { border-color: #b02a2a; color: #b02a2a; }
+
+.list .known-line { border-left-width: .4rem; }
+
+legend { padding: 0; margin-bottom: .25rem; font-weight: 600; }
 
 .photos li { display: flex; gap: .75rem; align-items: center; }
 

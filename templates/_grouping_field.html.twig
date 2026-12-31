@@ -1,0 +1,38 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #673 : champ « Regroupement » du formulaire d'un utilisateur ou d'un lieu, enregistré avec la fiche. #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+<div class="col-12 px-3 pb-3" data-assetsign-grouping>
+  <div class="row">
+    {% if can_edit %}
+      {{ fields.dropdownArrayField(field, current, choices, _n('Regroupement', 'Regroupements', 1, 'assetsign'), {full_width: false, aria_label: _n('Regroupement', 'Regroupements', 1, 'assetsign')}) }}
+    {% else %}
+      <div class="form-field col-12 col-sm-6 mb-2"><span class="fw-bold me-2">{{ _n('Regroupement', 'Regroupements', 1, 'assetsign') }}</span>
+        {%- if is_hidden %}<span class="text-secondary">{{ __('Regroupement d\'une entité que vous n\'affichez pas', 'assetsign') }}</span>{% else %}{{ name ?: __('Aucun', 'assetsign') }}{% endif -%}
+      </div>
+    {% endif %}
+    <div class="col-12 col-sm-6 small text-secondary align-self-center mb-2">
+      {% if is_location %}
+        {% if inherited %}
+          <span class="badge bg-info-subtle text-info-emphasis"><i class="ti ti-arrow-down-right me-1"></i>{{ __('Hérité', 'assetsign') }}</span>
+          {{ __('Sans choix ici, ce lieu appartient à « %1$s », choisi pour « %2$s ».', 'assetsign')|format(inherited, origin) }}
+        {% else %}
+          {{ __('Vaut aussi pour les lieux contenus dans celui-ci, sauf ceux qui ont leur propre regroupement.', 'assetsign') }}
+        {% endif %}
+      {% endif %}
+      {% if stats_url %}<a class="text-decoration-underline" href="{{ stats_url }}">{{ __('Voir les statistiques', 'assetsign') }}</a>{% endif %}
+    </div>
+  </div>
+</div>

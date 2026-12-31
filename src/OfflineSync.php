@@ -17,6 +17,7 @@
 
 namespace GlpiPlugin\Assetsign;
 
+use GlpiPlugin\Assetsign\Api\AssetsignFormController;
 use Migration;
 
 /**
@@ -37,6 +38,10 @@ final class OfflineSync
    public const KIND_SCAN      = 'scan';
    public const KIND_CONDITION = 'condition';
    public const KIND_PHOTO     = 'photo';
+    /** Accessoires et materiels rendus, sur une restitution. */
+   public const KIND_RETURN    = 'return';
+    /** Fiche a creer ; `items_id` est celui du materiel, puis au registre celui de la fiche creee. */
+   public const KIND_SHEET     = 'sheet';
 
     /** Enregistree (ou deja enregistree) : l'appareil peut l'oublier. */
    public const RESULT_DONE     = 'done';
@@ -54,7 +59,7 @@ final class OfflineSync
      * @param array<mixed> $input uuid, account, kind, items_id, device_time, payload (JSON)
      * @param string|null $photoPath fichier televerse, deja verifie par l'appelant
      * @param list<int> $activeEntities
-     * @return array{result: string, message: string, replayed?: bool, server?: array<string, mixed>}
+     * @return array{result: string, message: string, replayed?: bool, server?: array<string, mixed>, url?: string}
      */
    public static function push(array $input, ?string $photoPath, int $usersId, array $activeEntities): array {
        global $DB;
@@ -85,16 +90,24 @@ final class OfflineSync
               self::KIND_SCAN      => self::applyScan($entry, $payload, $usersId, $activeEntities),
               self::KIND_CONDITION => self::applyCondition($entry, $payload),
               self::KIND_PHOTO     => self::applyPhoto($entry, $photoPath, $usersId),
+              self::KIND_RETURN    => self::applyReturn($entry, $payload),
+              self::KIND_SHEET     => OfflineCreation::apply($entry['items_id'], $payload, $entry['date_device']),
               default              => self::refused(__('Saisie illisible : elle n\'a pas été enregistrée.', 'assetsign')),
           };
             if ($result['result'] !== self::RESULT_DONE) {
                 $DB->rollBack();
                 return $result;
             }
-            $DB->update(self::TABLE, ['message' => mb_substr($result['message'], 0, 255)], ['uuid' => $uuid]);
+            $sheetId = (int) ($result['sheet'] ?? 0);
+            unset($result['sheet']);
+            $DB->update(
+                self::TABLE,
+                ['message' => mb_substr($result['message'], 0, 255)] + ($sheetId > 0 ? ['items_id' => $sheetId] : []),
+                ['uuid' => $uuid]
+            );
             $DB->delete(self::TABLE, ['date_creation' => ['<', date('Y-m-d H:i:s', strtotime(self::now()) - self::REGISTER_DAYS * DAY_TIMESTAMP)]]);
             $DB->commit();
-            return $result;
+            return $result + self::sheetUrl($entry['kind'], $sheetId);
        } catch (\Throwable $e) {
           $DB->rollBack();
           $known = self::findKnown($uuid, $usersId);
@@ -107,7 +120,7 @@ final class OfflineSync
    }
 
     /** @param array<mixed> $input */
-   private static function text(array $input, string $key): string {
+   public static function text(array $input, string $key): string {
        $value = $input[$key] ?? '';
        return is_scalar($value) ? (string) $value : '';
    }
@@ -117,25 +130,35 @@ final class OfflineSync
    }
 
     /** @return array{result: string, message: string} */
-   private static function refused(string $message): array {
+   public static function refused(string $message): array {
        return ['result' => self::RESULT_REFUSED, 'message' => $message];
    }
 
     /**
      * Saisie deja recue : meme reponse que la premiere fois, rien n'est ecrit.
      *
-     * @return array{result: string, message: string, replayed?: bool}|null
+     * @return array{result: string, message: string, replayed?: bool, url?: string}|null
      */
    private static function findKnown(string $uuid, int $usersId): ?array {
        global $DB;
 
-       $row = $DB->request(['SELECT' => ['users_id', 'message'], 'FROM' => self::TABLE, 'WHERE' => ['uuid' => $uuid]])->current();
+       $row = $DB->request(['SELECT' => ['users_id', 'message', 'kind', 'items_id'], 'FROM' => self::TABLE, 'WHERE' => ['uuid' => $uuid]])->current();
       if (!is_array($row)) {
           return null;
       }
        return (int) $row['users_id'] === $usersId
-           ? ['result' => self::RESULT_DONE, 'message' => (string) $row['message'], 'replayed' => true]
+           ? ['result' => self::RESULT_DONE, 'message' => (string) $row['message'], 'replayed' => true] + self::sheetUrl((string) $row['kind'], (int) $row['items_id'])
            : self::refused(__('Saisie illisible : elle n\'a pas été enregistrée.', 'assetsign'));
+   }
+
+    /**
+     * Adresse de la fiche creee, pour l'ouvrir juste apres l'envoi.
+     *
+     * @return array{url?: string}
+     */
+   private static function sheetUrl(string $kind, int $sheetId): array {
+       $sheet = new Assetsign();
+       return $kind === self::KIND_SHEET && $sheetId > 0 && $sheet->can($sheetId, READ) ? ['url' => $sheet->getLinkURL()] : [];
    }
 
     /** Heure annoncee par l'appareil (ISO 8601, UTC), dans le fuseau de GLPI ; null si elle est illisible. */
@@ -255,6 +278,78 @@ final class OfflineSync
    }
 
     /**
+     * Controle du retour d'une restitution : memes enregistrements que les deux formulaires de la fiche.
+     *
+     * @param array{kind: string, items_id: int, date_device: ?string} $entry
+     * @param array<mixed> $payload base, items (id de ligne => state, comment), accessories (id de ligne => 0 ou 1)
+     * @return array{result: string, message: string, server?: array<string, mixed>}
+     */
+   private static function applyReturn(array $entry, array $payload): array {
+       $sheet = self::sheetOrRefusal($entry);
+      if (is_string($sheet)) {
+          return self::refused($sheet);
+      }
+       $device = OfflineApp::sheetForDevice($sheet);
+      if ($device['returns'] === null) {
+          return self::refused(__('Le contrôle du retour n\'est plus modifiable sur cette feuille.', 'assetsign'));
+      }
+      if (self::text($payload, 'base') !== $device['returns']['base']) {
+          return [
+              'result'  => self::RESULT_CONFLICT,
+              'message' => __('Le contrôle du retour de cette fiche a été modifié dans GLPI depuis que vous l\'avez emportée. Rien n\'a été remplacé : choisissez la version à garder.', 'assetsign'),
+              'server'  => $device,
+          ];
+      }
+
+       $controller = new AssetsignFormController();
+       $messages = [];
+       $items = self::returnedLines($device['returns']['items'], $payload['items'] ?? null);
+      if ($items !== []) {
+          $messages[] = $controller->saveReturnCheck($sheet, [
+              'return_state'   => array_map(static fn (array $line): int => (int) self::text($line, 'state'), $items),
+              'return_comment' => array_map(static fn (array $line): string => self::text($line, 'comment'), $items),
+          ]);
+      }
+       $accessories = is_array($payload['accessories'] ?? null) ? $payload['accessories'] : [];
+      if (array_intersect(array_column($device['returns']['accessories'], 'id'), array_keys($accessories)) !== []) {
+          // Le formulaire attend toutes les lignes rendues : celles non touchees sans reseau gardent leur valeur.
+          $returned = array_filter(
+              $device['returns']['accessories'],
+              static fn (array $line): bool => array_key_exists($line['id'], $accessories)
+                  ? self::text($accessories, (string) $line['id']) === '1'
+                  : $line['returned']
+          );
+          $messages[] = $controller->saveAccessoryReturn($sheet, ['returned_accessories' => array_column($returned, 'id')]);
+      }
+       self::trace($sheet, $entry['date_device'], __('Contrôle du retour saisi sans réseau.', 'assetsign'));
+
+       return [
+           'result'  => self::RESULT_DONE,
+           'message' => sprintf(__('Fiche %1$s : %2$s', 'assetsign'), Assetsign::displayReference($sheet->fields), implode(' ', $messages)),
+       ];
+   }
+
+    /**
+     * Seulement les lignes encore sur la fiche, chacune avec un etat et un commentaire complets.
+     *
+     * @param list<array{id: int, name: string, serial: string, state: int, comment: string}> $lines
+     * @return array<int, array{state: string, comment: string}>
+     */
+   private static function returnedLines(array $lines, mixed $values): array {
+       $kept = [];
+      foreach ($lines as $line) {
+          $value = is_array($values) ? ($values[$line['id']] ?? null) : null;
+         if (is_array($value)) {
+             $kept[$line['id']] = [
+                 'state'   => self::text($value + ['state' => $line['state']], 'state'),
+                 'comment' => self::text($value + ['comment' => $line['comment']], 'comment'),
+             ];
+         }
+      }
+       return $kept;
+   }
+
+    /**
      * @param array{kind: string, items_id: int, date_device: ?string} $entry
      * @return array{result: string, message: string}
      */
@@ -278,7 +373,7 @@ final class OfflineSync
    }
 
     /** Historique de la fiche : sa date est celle du serveur, l'heure de l'appareil est citee a cote. */
-   private static function trace(Assetsign $sheet, ?string $deviceDate, string $what): void {
+   public static function trace(Assetsign $sheet, ?string $deviceDate, string $what): void {
        $sheet->logMessage($what . ' ' . ($deviceDate !== null
            ? sprintf(__('Heure de l\'appareil : %s (non certifiée).', 'assetsign'), \Html::convDateTime($deviceDate))
            : __('Heure de l\'appareil inconnue.', 'assetsign')));

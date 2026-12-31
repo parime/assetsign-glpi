@@ -28,6 +28,7 @@
         'css/offline.css',
         'js/offline/guard.js',
         'js/offline/store.js',
+        'js/offline/sync.js',
         'js/offline/offline.js',
         'js/inventory/camera.js',
         'lib/scan/jsQR.js',

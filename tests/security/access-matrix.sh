@@ -211,7 +211,7 @@ done
 rm -f "$JAR"; JAR=$MAIN_JAR
 
 # Issue #645 : onglets du plugin, avec le droit de lecture de chacun ; ceux d'un élément de B selon l'entité.
-post config.php "update=1&entities_id=$(id a)&enable_qr_label=1&enable_passport=1&enable_movements=1&enable_team_space=1&enable_reserved_loans=1" >/dev/null
+post config.php "update=1&entities_id=$(id a)&enable_qr_label=1&enable_passport=1&enable_movements=1&enable_team_space=1&enable_reserved_loans=1&sign_on_assignment=1" >/dev/null
 item_tabs A oui
 item_tabs B "$SEE_B"
 
@@ -252,6 +252,18 @@ if [ "$ROLE" = limited ]; then
   taken=$(page "$P/offlinesync.php?prepare=1&campaigns%5B%5D=$(id physicalinventory_A)&campaigns%5B%5D=$(id physicalinventory_B)&sheets%5B%5D=$(id assetsign_B)")
   shows "front/offlinesync.php : inventaire de A emporte" "Inventaire securite A" oui "$taken"
   shows "front/offlinesync.php : rien de B n'est emporte" "securite B" non "$taken"
+  # Second lot : controle du retour, fiche a creer, materiel et personnes a emporter, recherche.
+  shows "front/offlinesync.php : controle du retour de la feuille de B refuse" '"result":"refused"' oui "$(offline return "$(id assetsign_B)" "$account" 5)"
+  create=$(curl -s -c "$JAR" -b "$JAR" --data-urlencode "payload={\"itemtype\":\"Computer\",\"type\":0,\"base\":\"\",\"users_id\":$(id partant_A)}" \
+    -d "uuid=00000000-0000-4000-8000-000000000006&account=$account&kind=sheet&items_id=$(id computer_B)&_glpi_csrf_token=$(csrf)" "$P/offlinesync.php")
+  shows "front/offlinesync.php : fiche pour un PC de B refusee" '"result":"refused"' oui "$create"
+  # PC sans fiche en cours et personnes habilitees dans leur entite : seule l'entite explique le refus.
+  taken=$(page "$P/offlinesync.php?prepare=1&items%5B%5D=Computer:$(id plan_pc_A)&items%5B%5D=Computer:$(id plan_pc_B)&people%5B%5D=$(id equipier_A)&people%5B%5D=$(id equipier_B)")
+  shows "front/offlinesync.php : PC de A emporte" "\"itemtype\":\"Computer\",\"id\":$(id plan_pc_A)," oui "$taken"
+  shows "front/offlinesync.php : PC de B non emporte" "\"itemtype\":\"Computer\",\"id\":$(id plan_pc_B)," non "$taken"
+  shows "front/offlinesync.php : personne de A emportee" "{\"id\":$(id equipier_A),\"name\"" oui "$taken"
+  shows "front/offlinesync.php : personne de B non emportee" "{\"id\":$(id equipier_B),\"name\"" non "$taken"
+  shows "front/offlinesync.php : recherche sans materiel de B" "Computer:$(id plan_pc_B)\"" non "$(page "$P/offlinesync.php?search=securite")"
 fi
 expect "front/ticket_handover.php : ticket de B"             $NF_POST "$(post ticket_handover.php "handover=1&tickets_id=$(id ticket_B)&available_item=Computer:$(id computer_B)&users_id=$(id partant_B)")"
 expect "front/preview.php : apercu avec la configuration de B" $DENY "$(post preview.php "entities_id=$(id b)&type=0")"
@@ -803,6 +815,39 @@ expect "front/equipmentexemption.form.php : accorder à une personne de B" $DENY
 expect "front/equipmentexemption.form.php : retirer celle du lieu de B" $DENY_POST "$(post equipmentexemption.form.php "withdraw=1&id=$(id exemption_B)&reason=")"
 expect "front/equipmentexemption.form.php : retirer une dérogation inconnue" 404 "$(post equipmentexemption.form.php "withdraw=1&id=999999999&reason=x")"
 expect "front/equipmentexemption.form.php : envoi forgé"        403   "$(forged equipmentexemption.form.php "withdraw=1&id=$(id exemption_A)&reason=x")"
+
+# Issue #673 : regroupements. Lieu, personne, PC et regroupement de B absents de la page, des listes et de l'export.
+G=$P/groupingstats.php
+body=$(page "$G")
+expect "front/groupingstats.php : la page s'affiche"            200   "$(code "$G")"
+shows  "front/groupingstats.php : encadré d'aide"               "assetsign-page-help" oui "$body"
+for view in "" "?export=csv" "?itemtype=Computer"; do
+  body=$(page "$G$view")
+  shows "front/groupingstats.php$view : regroupement de A"      "Direction controle A" oui "$body"
+  shows "front/groupingstats.php$view : regroupement de B"      "Direction controle B" "$SEE_B" "$body"
+done
+for list in "locations|Lieu regroupement A|Lieu regroupement B" "people|equipier-a|equipier-b" "assets|PC regroupement A|PC regroupement B" "unpriced|PC regroupement A|PC regroupement B"; do
+  IFS='|' read -r kind mine theirs <<< "$list"
+  expect "front/groupingstats.php : liste $kind"                200   "$(code "$G?list=$kind")"
+  shows  "front/groupingstats.php : liste $kind, B"             "$theirs" "$SEE_B" "$(page "$G?list=$kind&itemtype=Computer&grouping=$(id grouping_B)")"
+  body=$(page "$G?list=$kind&itemtype=Computer&grouping=$(id grouping_A)")
+  shows  "front/groupingstats.php : liste $kind de A"           "$mine" oui "$body"
+  shows  "front/groupingstats.php : liste $kind de A, sans B"   "$theirs" non "$body"
+done
+expect "front/groupingstats.php : regroupement de A"            200   "$(code "$G?grouping=$(id grouping_A)")"
+expect "front/groupingstats.php : regroupement de B"            $NF   "$(code "$G?grouping=$(id grouping_B)")"
+expect "front/groupingstats.php : liste du regroupement de B"   $NF   "$(code "$G?grouping=$(id grouping_B)&list=assets")"
+expect "front/groupingstats.php : liste inconnue"               404   "$(code "$G?list=configs")"
+expect "front/groupingstats.php : regroupement inconnu"         404   "$(code "$G?grouping=999999999")"
+expect "front/groupingstats.php : paramètres forgés"            200   "$(code "$G?entities_id%5B%5D=x&itemtype=%27&grouping%5B%5D=1&start=-5&export=..%2Fx")"
+expect "front/grouping.php : la liste s'affiche"                200   "$(code "$P/grouping.php?all=1")"
+shows  "front/grouping.php : regroupement de B"                 "Direction controle B" "$SEE_B" "$(page "$P/grouping.php?all=1")"
+expect "fiche du regroupement de A"                             200   "$(code "$P/grouping.form.php?id=$(id grouping_A)")"
+expect "fiche du regroupement de B"                             $DENY "$(code "$P/grouping.form.php?id=$(id grouping_B)")"
+expect "fiche du regroupement de B : modification"              $DENY_POST "$(post grouping.form.php "update=1&id=$(id grouping_B)&comment=regroupement-controle")"
+# Un regroupement de B ne vaut pas pour un lieu de A : refusé pour tous (vérifié en base).
+post ../../../front/location.form.php "update=1&id=$(id grouping_place_A)&plugin_assetsign_groupings_id=$(id grouping_B)" >/dev/null
+shows  "lieu de A, regroupement de B : choix inchangé"          "Lieu regroupement A" oui "$(page "$G?list=locations&grouping=$(id grouping_A)")"
 
 # Issue #270 : plan d'un lieu. Image, lien et positions de B refuses ; les ecritures sur B ne visent que ce
 # qui est refuse pour tous (materiel de A sur le plan de B), pour garder les memes donnees apres le super-admin.

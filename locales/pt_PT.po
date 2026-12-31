@@ -17647,3 +17647,506 @@ msgstr ""
 
 msgid "Campagne de confirmation du bureau"
 msgstr "Campanha de confirmação da sala"
+
+msgid "Regroupement"
+msgid_plural "Regroupements"
+msgstr[0] "Agrupamento"
+msgstr[1] "Agrupamentos"
+
+msgid "Choisir un regroupement"
+msgstr "Escolher um agrupamento"
+
+msgid "Aucun (retirer le regroupement)"
+msgstr "Nenhum (remover o agrupamento)"
+
+msgid "Ouvrir l'intitulé"
+msgstr "Abrir a lista suspensa"
+
+msgid "Tous les regroupements"
+msgstr "Todos os agrupamentos"
+
+#, php-format
+msgid "Responsable : %s"
+msgstr "Responsável: %s"
+
+msgid "Ensemble"
+msgstr "Conjunto"
+
+msgid "Matériel par type"
+msgstr "Ativos por tipo"
+
+msgid "Voir les statistiques"
+msgstr "Ver as estatísticas"
+
+msgid "Regroupement d'une entité que vous n'affichez pas"
+msgstr "Agrupamento de uma entidade que você não está exibindo"
+
+msgid "Hérité"
+msgstr "Herdado"
+
+#, php-format
+msgid "Sans choix ici, ce lieu appartient à « %1$s », choisi pour « %2$s »."
+msgstr ""
+"Sem escolha aqui, este local pertence a \"%1$s\", escolhido para \"%2$s\"."
+
+msgid ""
+"Vaut aussi pour les lieux contenus dans celui-ci, sauf ceux qui ont leur "
+"propre regroupement."
+msgstr ""
+"Vale também para os locais contidos neste, exceto os que têm seu próprio "
+"agrupamento."
+
+msgid "avec les enfants :"
+msgstr "com os filhos:"
+
+#, php-format
+msgid "%d sans prix"
+msgstr "%d sem preço"
+
+#, php-format
+msgid "%d sans valeur connue"
+msgstr "%d sem valor conhecido"
+
+msgid "Regrouper les lieux et les personnes par direction ou par service"
+msgstr "Agrupar os locais e as pessoas por diretoria ou departamento"
+
+msgid ""
+"Ajoute l'intitulé « Regroupements », à plusieurs niveaux et avec un "
+"responsable, son choix dans la fiche des lieux et des utilisateurs de cette "
+"entité, et une page de statistiques : lieux, personnes, nombre et valeur des "
+"matériels."
+msgstr ""
+"Adiciona a lista suspensa \"Agrupamentos\", com vários níveis e um "
+"responsável, sua escolha na ficha dos locais e dos usuários desta entidade, "
+"e uma página de estatísticas: locais, pessoas, quantidade e valor dos ativos."
+
+msgid "Créer et organiser les regroupements"
+msgstr "Criar e organizar os agrupamentos"
+
+msgid "Avec les regroupements enfants"
+msgstr "Com os agrupamentos filhos"
+
+msgid "Aucun élément."
+msgstr "Nenhum elemento."
+
+#, php-format
+msgid "hérité de « %s »"
+msgstr "herdado de \"%s\""
+
+msgid "Sans prix"
+msgstr "Sem preço"
+
+msgid "Inconnue"
+msgstr "Desconhecido"
+
+msgid ""
+"Les regroupements ne sont activés dans aucune de vos entités. Ils s'activent "
+"dans la configuration du plugin, onglet Général."
+msgstr ""
+"Os agrupamentos não estão ativados em nenhuma das suas entidades. Eles são "
+"ativados na configuração do plugin, aba Geral."
+
+msgid "Statistiques par regroupement"
+msgstr "Estatísticas por agrupamento"
+
+#, php-format
+msgid ""
+"%d entité affichée n'utilise pas les regroupements : elle n'est pas comptée."
+msgid_plural ""
+"%d entités affichées n'utilisent pas les regroupements : elles ne sont pas "
+"comptées."
+msgstr[0] "%d entidade exibida não usa os agrupamentos: ela não é contada."
+msgstr[1] ""
+"%d entidades exibidas não usam os agrupamentos: elas não são contadas."
+
+msgid "Aucun regroupement pour le moment."
+msgstr "Nenhum agrupamento por enquanto."
+
+msgid ""
+"Créez par exemple « Informatique », puis « Projets » et « Opérations » à "
+"l'intérieur, et choisissez-les dans la fiche des lieux et des personnes."
+msgstr ""
+"Crie por exemplo \"Informática\", depois \"Projetos\" e \"Operações\" dentro "
+"dela, e escolha-os na ficha dos locais e das pessoas."
+
+msgid "Créer un regroupement"
+msgstr "Criar um agrupamento"
+
+msgid "Ce qui est compté"
+msgstr "O que é contado"
+
+msgid ""
+"Un matériel compte une seule fois : dans le regroupement de son utilisateur, "
+"à défaut dans celui de son lieu."
+msgstr ""
+"Um ativo conta uma única vez: no agrupamento do seu usuário ou, na falta "
+"dele, no do seu local."
+
+msgid ""
+"Un lieu sans regroupement prend celui du lieu qui le contient. Une personne "
+"n'hérite de rien : son regroupement se choisit dans sa fiche."
+msgstr ""
+"Um local sem agrupamento recebe o do local que o contém. Uma pessoa não "
+"herda nada: seu agrupamento é escolhido na sua ficha."
+
+msgid ""
+"Personnes : comptes actifs de vos entités. Le matériel d'un compte désactivé "
+"reste compté dans son regroupement."
+msgstr ""
+"Pessoas: contas ativas das suas entidades. Os ativos de uma conta desativada "
+"continuam contados no seu agrupamento."
+
+msgid ""
+"Matériels : les types gérés par AssetSign, hors corbeille, gabarits et "
+"matériel retiré du parc, comme dans « Quantités et stock »."
+msgstr ""
+"Ativos: os tipos gerenciados pelo AssetSign, exceto lixeira, modelos e "
+"ativos retirados, como em \"Quantidades e estoque\"."
+
+msgid ""
+"Valeur d'achat : celle de l'onglet Gestion du matériel, dans la devise de "
+"son entité. Un matériel sans prix n'est pas compté à zéro : il est signalé à "
+"part."
+msgstr ""
+"Valor de compra: o da aba Gestão do ativo, na moeda da sua entidade. Um "
+"ativo sem preço não é contado como zero: é indicado à parte."
+
+msgid ""
+"Vous ne voyez que ce que vos droits et vos entités permettent : une autre "
+"personne peut lire d'autres nombres."
+msgstr ""
+"Você só vê o que seus direitos e suas entidades permitem: outra pessoa pode "
+"ler outros números."
+
+msgid "Responsable du regroupement"
+msgstr "Responsável pelo agrupamento"
+
+#, php-format
+msgid "Regroupement : %1$s, avant : %2$s"
+msgstr "Agrupamento: %1$s, antes: %2$s"
+
+msgid "Choisissez un regroupement, ou « Aucun » pour le retirer."
+msgstr "Escolha um agrupamento, ou \"Nenhum\" para removê-lo."
+
+#, php-format
+msgid "Vous ne pouvez pas changer le regroupement de %s."
+msgstr "Você não pode alterar o agrupamento de %s."
+
+#, php-format
+msgid "Ce regroupement ne vaut pas pour l'entité de %s."
+msgstr "Este agrupamento não vale para a entidade de %s."
+
+#, php-format
+msgid "%s, avec les enfants"
+msgstr "%s, com os filhos"
+
+#, php-format
+msgid "Valeur d'achat (%s)"
+msgstr "Valor de compra (%s)"
+
+#, php-format
+msgid "Valeur résiduelle (%s)"
+msgstr "Valor residual (%s)"
+
+msgid "Sans prix d'achat"
+msgstr "Sem preço de compra"
+
+msgid "Sans valeur résiduelle"
+msgstr "Sem valor residual"
+
+#, php-format
+msgid "AssetSign, regroupements : %1$s exporte %2$d ligne(s)"
+msgstr "AssetSign, agrupamentos: %1$s exporta %2$d linha(s)"
+
+msgid "Sans regroupement"
+msgstr "Sem agrupamento"
+
+msgid "Matériels sans prix d'achat"
+msgstr "Ativos sem preço de compra"
+
+msgid "Matériels sans valeur résiduelle connue"
+msgstr "Ativos sem valor residual conhecido"
+
+msgid "par son utilisateur"
+msgstr "pelo seu usuário"
+
+msgid "par son lieu"
+msgstr "pelo seu local"
+
+msgid "Organisation"
+msgstr "Organização"
+
+msgid ""
+"Combien de lieux, de personnes et de matériels a chaque regroupement "
+"(direction, service, projet), et ce que vaut ce matériel."
+msgstr ""
+"Quantos locais, pessoas e ativos cada agrupamento tem (diretoria, "
+"departamento, projeto) e quanto valem esses ativos."
+
+msgid ""
+"Créez vos regroupements dans les intitulés, puis choisissez celui de chaque "
+"lieu et de chaque personne, dans leur fiche ou pour plusieurs à la fois avec "
+"« Actions ». Cliquez sur un nombre pour voir ce qu'il compte. Rien n'est "
+"modifié depuis cette page."
+msgstr ""
+"Crie seus agrupamentos nas listas suspensas e escolha o de cada local e de "
+"cada pessoa, na ficha ou para vários de uma vez com \"Ações\". Clique em um "
+"número para ver o que ele conta. Nada é alterado nesta página."
+
+msgid ""
+"Avec le réseau, choisissez les inventaires, les fiches et le matériel à "
+"emporter. Sans réseau, ouvrez l'application et saisissez. De retour, ouvrez "
+"cette page et envoyez vos saisies à GLPI."
+msgstr ""
+"Com rede, escolha os inventários, os termos e o equipamento a levar. Sem "
+"rede, abra o aplicativo e registre os dados. Na volta, abra esta página e "
+"envie seus registros ao GLPI."
+
+msgid "Voir mes saisies dans GLPI"
+msgstr "Ver meus registros no GLPI"
+
+msgid "Touchez l'image à l'endroit du défaut."
+msgstr "Toque na imagem no local do defeito."
+
+msgid ""
+"Repères carrés : déjà dans GLPI, à lire seulement. Les vôtres sont ronds."
+msgstr "Marcas quadradas: já no GLPI, somente leitura. As suas são redondas."
+
+#, php-format
+msgid "Déjà dans GLPI, repère n° %d"
+msgstr "Já no GLPI, marca nº %d"
+
+msgid ""
+"Notez ce qui est rendu, manquant ou abîmé. GLPI met le matériel à jour à "
+"l'envoi, comme depuis la fiche."
+msgstr ""
+"Anote o que foi devolvido, está faltando ou danificado. O GLPI atualiza o "
+"equipamento no envio, como no termo."
+
+msgid "Préparer une fiche"
+msgstr "Preparar um termo"
+
+msgid "Remise ou restitution, avec le matériel et les personnes emportés"
+msgstr "Entrega ou devolução, com o equipamento e as pessoas levados"
+
+#, php-format
+msgid "Dans GLPI, à votre départ : attribué à %s"
+msgstr "No GLPI, na sua saída: atribuído a %s"
+
+msgid "Dans GLPI, à votre départ : libre"
+msgstr "No GLPI, na sua saída: livre"
+
+msgid ""
+"Aucune personne emportée à qui remettre ce matériel. Avec le réseau, ajoutez-"
+"la dans Parc > AssetSign > Mobile."
+msgstr ""
+"Nenhuma pessoa levada a quem entregar este equipamento. Com rede, adicione-a "
+"em Ativos > AssetSign > Celular."
+
+msgid "Chaque matériel emporté a déjà sa fiche ci-dessous."
+msgstr "Cada equipamento levado já tem seu termo abaixo."
+
+msgid "Garder cette fiche"
+msgstr "Guardar este termo"
+
+msgid ""
+"Fiche gardée sur cet appareil. À l'envoi, GLPI la crée en brouillon : rien "
+"ne part à la personne."
+msgstr ""
+"Termo guardado neste dispositivo. No envio, o GLPI o cria como rascunho: "
+"nada é enviado à pessoa."
+
+msgid "Fiches à créer dans GLPI"
+msgstr "Termos a criar no GLPI"
+
+#, php-format
+msgid "Le réseau est revenu. Saisies à envoyer : %d"
+msgstr "A rede voltou. Registros a enviar: %d"
+
+msgid "Envoyer maintenant"
+msgstr "Enviar agora"
+
+msgid "Vos saisies partiront toutes seules quand le réseau sera revenu."
+msgstr "Seus registros serão enviados sozinhos quando a rede voltar."
+
+msgid "Envoi en cours..."
+msgstr "Enviando..."
+
+msgid ""
+"Votre session GLPI est terminée. Vos saisies sont intactes : connectez-vous "
+"pour les envoyer."
+msgstr ""
+"Sua sessão do GLPI terminou. Seus registros estão intactos: entre para enviá-"
+"los."
+
+msgid ""
+"Pas de réponse de GLPI. Vos saisies sont intactes et ne seront pas "
+"enregistrées deux fois."
+msgstr ""
+"Sem resposta do GLPI. Seus registros estão intactos e não serão gravados "
+"duas vezes."
+
+msgid ""
+"Un autre compte GLPI est connecté : les données de cet appareil ont été "
+"effacées."
+msgstr ""
+"Outra conta do GLPI está conectada: os dados deste dispositivo foram "
+"apagados."
+
+msgid ""
+"Ce matériel fait partie d'un dossier de départ ouvert : sa restitution s'y "
+"trouve déjà."
+msgstr ""
+"Este equipamento faz parte de um dossiê de saída aberto: sua devolução já "
+"está nele."
+
+msgid "une autre personne"
+msgstr "outra pessoa"
+
+msgid ""
+"Hors de portée : vous ne pouvez pas modifier ce matériel, ou son entité "
+"n'utilise pas l'application mobile."
+msgstr ""
+"Fora do alcance: você não pode modificar este equipamento, ou a entidade "
+"dele não usa o aplicativo móvel."
+
+msgid ""
+"Matériel introuvable, ou hors de portée avec votre profil et votre entité "
+"actuels."
+msgstr ""
+"Equipamento não encontrado, ou fora do alcance com seu perfil e entidade "
+"atuais."
+
+msgid ""
+"Ce matériel a changé d'utilisateur ou de fiche dans GLPI depuis que vous "
+"l'avez emporté. Rien n'a été créé : à vous de choisir."
+msgstr ""
+"O usuário ou o termo deste equipamento mudou no GLPI desde que você o levou. "
+"Nada foi criado: a escolha é sua."
+
+msgid ""
+"GLPI n'a pas créé de fiche pour ce matériel : rien n'a changé. Préparez-la "
+"depuis Parc > AssetSign, avec le réseau."
+msgstr ""
+"O GLPI não criou termo para este equipamento: nada mudou. Prepare-o em "
+"Ativos > AssetSign, com rede."
+
+msgid "Fiche préparée sans réseau."
+msgstr "Termo preparado sem rede."
+
+#, php-format
+msgid ""
+"Fiche %1$s préparée en brouillon pour %2$s : relisez-la, puis envoyez-la."
+msgstr ""
+"Termo %1$s preparado como rascunho para %2$s: revise-o e depois envie-o."
+
+msgid ""
+"Personne introuvable, désactivée, ou hors de portée avec votre profil et "
+"votre entité actuels."
+msgstr ""
+"Pessoa não encontrada, desativada ou fora do alcance com seu perfil e "
+"entidade atuais."
+
+msgid "Cette personne n'a pas accès à l'entité de ce matériel dans GLPI."
+msgstr "Esta pessoa não tem acesso no GLPI à entidade deste equipamento."
+
+msgid ""
+"Le contrôle du retour de cette fiche a été modifié dans GLPI depuis que vous "
+"l'avez emportée. Rien n'a été remplacé : choisissez la version à garder."
+msgstr ""
+"A conferência de devolução deste termo foi alterada no GLPI desde que você o "
+"levou. Nada foi substituído: escolha a versão a manter."
+
+msgid "Contrôle du retour saisi sans réseau."
+msgstr "Conferência de devolução registrada sem rede."
+
+#, php-format
+msgid "Fiche %1$s : %2$s"
+msgstr "Termo %1$s: %2$s"
+
+msgid "(aucun)"
+msgstr "(nenhum)"
+
+msgid ""
+"Ajoutez le matériel que vous allez remettre ou reprendre, et les personnes à "
+"qui le remettre. À l'envoi, GLPI crée chaque fiche en brouillon."
+msgstr ""
+"Adicione o equipamento que vai entregar ou recolher, e as pessoas a quem "
+"entregá-lo. No envio, o GLPI cria cado termo como rascunho."
+
+#, php-format
+msgid "Attribué à %s"
+msgstr "Atribuído a %s"
+
+msgid ""
+"Choisissez au moins un inventaire, une fiche, un matériel ou une personne."
+msgstr ""
+"Escolha pelo menos um inventário, um termo, um equipamento ou uma pessoa."
+
+msgid "Créer la fiche quand même"
+msgstr "Criar o termo mesmo assim"
+
+msgid "Dernière fiche"
+msgstr "Último termo"
+
+#, php-format
+msgid "Emportez au plus %d éléments de chaque sorte."
+msgstr "Leve no máximo %d elementos de cada tipo."
+
+msgid "Fiche à créer"
+msgstr "Termo a criar"
+
+msgid "Fiches créées en brouillon"
+msgstr "Termos criados como rascunho"
+
+msgid ""
+"Fiches emportées : numéro, nom et numéro de série du matériel, observations, "
+"points de contrôle, repères de défaut et contrôle du retour. Pas le nom de "
+"la personne qui reçoit le matériel."
+msgstr ""
+"Termos levados: número, nome e número de série do equipamento, observações, "
+"pontos de controle, marcas de defeito e conferência de devolução. Não o nome "
+"da pessoa que recebe o equipamento."
+
+msgid ""
+"L'application doit être ouverte à l'écran. Sans ce choix, un message vous "
+"propose l'envoi. Le choix s'efface à la déconnexion, avec le reste."
+msgstr ""
+"O aplicativo precisa estar aberto na tela. Sem esta opção, uma mensagem "
+"propõe o envio. A opção é apagada ao sair, com todo o resto."
+
+msgid "Ne pas créer la fiche"
+msgstr "Não criar o termo"
+
+msgid ""
+"Pour les fiches à préparer : nom, numéro de série et utilisateur actuel du "
+"matériel ajouté, et nom des personnes ajoutées."
+msgstr ""
+"Para os termos a preparar: nome, número de série e usuário atual do "
+"equipamento adicionado, e nome das pessoas adicionadas."
+
+msgid "Pour préparer de nouvelles fiches sans réseau"
+msgstr "Para preparar novos termos sem rede"
+
+msgid "Rechercher un matériel"
+msgstr "Buscar um equipamento"
+
+msgid ""
+"Sur cet appareil, envoyer mes saisies toutes seules quand le réseau revient"
+msgstr "Neste dispositivo, enviar meus registros sozinhos quando a rede voltar"
+
+msgid ""
+"Une saisie attend déjà pour un élément choisi : envoyez-la avant de "
+"l'emporter de nouveau."
+msgstr ""
+"Um registro já está em espera para um item escolhido: envie-o antes de levá-"
+"lo de novo."
+
+msgid "Utilisateur du matériel"
+msgstr "Usuário do equipamento"
+
+msgid "À emporter pour ces fiches"
+msgstr "A levar para estos termos"
+
+msgid "À mon départ"
+msgstr "Na minha saída"

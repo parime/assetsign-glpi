@@ -316,6 +316,8 @@ class Config extends Compat\Base\ConfigBase
         // Issue #268 : badges d'acces et actif personnalise qui les represente (Badge), desactives par defaut.
         'enable_badges'                       => 0,
         'badge_itemtype'                      => '',
+        // Issue #673 : regroupements de lieux et de personnes (Grouping), desactives par defaut.
+        'enable_groupings'                    => 0,
     ];
 
    public static function getTypeName($nb = 0): string {
@@ -491,6 +493,8 @@ class Config extends Compat\Base\ConfigBase
            'offline_max_days' => OfflineApp::MAX_RETENTION_DAYS,
            // Issue #268 : badges d'accès.
            'badges'            => Badge::settings($config),
+           // Issue #673 : liens vers les regroupements, une fois l'option active.
+           'grouping_links'    => Grouping::configLinks($config),
            'all_states'      => self::getAllStates(),
            'state_lists'     => $config->stateListsForm($entities_id),
            'can_edit'        => (bool) \Session::haveRight(self::$rightname, UPDATE),
@@ -1369,6 +1373,11 @@ class Config extends Compat\Base\ConfigBase
        if (array_key_exists('offline_retention_days', $input)) {
           $data['offline_retention_days'] = OfflineApp::clampRetentionDays((int) $input['offline_retention_days']);
        }
+       // Issue #673 : regroupements ; leur page apparaît ou disparaît aussitôt du menu.
+       if (array_key_exists('enable_groupings', $input)) {
+          $data['enable_groupings'] = (int) !empty($input['enable_groupings']);
+          unset($_SESSION['glpimenu']);
+       }
        // Issue #268 : badges d'accès. Le type choisi doit être géré : sans feuille, ni remise ni départ signés.
        if (array_key_exists('enable_badges', $input)) {
           $data['enable_badges'] = (int) !empty($input['enable_badges']);
@@ -1594,9 +1603,13 @@ class Config extends Compat\Base\ConfigBase
     */
    public function formatAmount(float $amount, int $decimals = 2): string {
        $number = \Html::formatNumber($amount, false, $decimals);
-       $symbol = trim((string) ($this->fields['currency_symbol'] ?? '')) ?: (string) self::DEFAULTS['currency_symbol'];
+       $symbol = $this->getCurrencySymbol();
 
        return (int) ($this->fields['currency_before'] ?? 0) === 1 ? $symbol . ' ' . $number : $number . ' ' . $symbol;
+   }
+
+   public function getCurrencySymbol(): string {
+       return trim((string) ($this->fields['currency_symbol'] ?? '')) ?: (string) self::DEFAULTS['currency_symbol'];
    }
 
     /** Types d'evenement (PassportEvent::TYPE_*) a afficher dans la frise du Passeport materiel. */
@@ -1780,6 +1793,7 @@ class Config extends Compat\Base\ConfigBase
                 `offline_retention_days` int unsigned NOT NULL DEFAULT 7,
                 `enable_badges` tinyint NOT NULL DEFAULT 0,
                 `badge_itemtype` varchar(255) NOT NULL DEFAULT '',
+                `enable_groupings` tinyint NOT NULL DEFAULT 0,
                 `sheet_retention_mode` tinyint NOT NULL DEFAULT 0,
                 `sheet_retention_years` int unsigned NOT NULL DEFAULT 5,
                 `sheet_retention_delete_pdf` tinyint NOT NULL DEFAULT 0,
@@ -2272,6 +2286,11 @@ class Config extends Compat\Base\ConfigBase
          if (!$DB->fieldExists($table, 'enable_badges')) {
              $migration->addField($table, 'enable_badges', 'bool', ['value' => 0, 'after' => 'offline_retention_days']);
              $migration->addField($table, 'badge_itemtype', 'string', ['value' => '', 'after' => 'enable_badges']);
+             $migration->migrationOneTable($table);
+         }
+         // Issue #673 : regroupements, desactives (rien ne change).
+         if (!$DB->fieldExists($table, 'enable_groupings')) {
+             $migration->addField($table, 'enable_groupings', 'bool', ['value' => 0, 'after' => 'badge_itemtype']);
              $migration->migrationOneTable($table);
          }
          // Issue #510 : duree de conservation des fiches terminees, desactivee (rien ne change).

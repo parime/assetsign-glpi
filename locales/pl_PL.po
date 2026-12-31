@@ -17682,3 +17682,504 @@ msgstr "Odpowiedź jest zapisywana z dzisiejszą datą. Podpis nie jest wymagany
 
 msgid "Campagne de confirmation du bureau"
 msgstr "Kampania potwierdzania biura"
+
+msgid "Regroupement"
+msgid_plural "Regroupements"
+msgstr[0] "Zgrupowanie"
+msgstr[1] "Zgrupowania"
+msgstr[2] "Zgrupowań"
+
+msgid "Choisir un regroupement"
+msgstr "Wybierz zgrupowanie"
+
+msgid "Aucun (retirer le regroupement)"
+msgstr "Brak (usuń zgrupowanie)"
+
+msgid "Ouvrir l'intitulé"
+msgstr "Otwórz pozycję listy"
+
+msgid "Tous les regroupements"
+msgstr "Wszystkie zgrupowania"
+
+#, php-format
+msgid "Responsable : %s"
+msgstr "Osoba odpowiedzialna: %s"
+
+msgid "Ensemble"
+msgstr "Ogółem"
+
+msgid "Matériel par type"
+msgstr "Zasoby według typu"
+
+msgid "Voir les statistiques"
+msgstr "Zobacz statystyki"
+
+msgid "Regroupement d'une entité que vous n'affichez pas"
+msgstr "Zgrupowanie jednostki, której nie wyświetlasz"
+
+msgid "Hérité"
+msgstr "Odziedziczone"
+
+#, php-format
+msgid "Sans choix ici, ce lieu appartient à « %1$s », choisi pour « %2$s »."
+msgstr ""
+"Bez wyboru w tym miejscu ta lokalizacja należy do „%1$s”, wybranego dla "
+"„%2$s”."
+
+msgid ""
+"Vaut aussi pour les lieux contenus dans celui-ci, sauf ceux qui ont leur "
+"propre regroupement."
+msgstr ""
+"Dotyczy także lokalizacji zawartych w tej, z wyjątkiem tych z własnym "
+"zgrupowaniem."
+
+msgid "avec les enfants :"
+msgstr "z podrzędnymi:"
+
+#, php-format
+msgid "%d sans prix"
+msgstr "%d bez ceny"
+
+#, php-format
+msgid "%d sans valeur connue"
+msgstr "%d bez znanej wartości"
+
+msgid "Regrouper les lieux et les personnes par direction ou par service"
+msgstr "Grupuj lokalizacje i osoby według pionu lub działu"
+
+msgid ""
+"Ajoute l'intitulé « Regroupements », à plusieurs niveaux et avec un "
+"responsable, son choix dans la fiche des lieux et des utilisateurs de cette "
+"entité, et une page de statistiques : lieux, personnes, nombre et valeur des "
+"matériels."
+msgstr ""
+"Dodaje listę „Zgrupowania”, wielopoziomową i z osobą odpowiedzialną, jej "
+"wybór w karcie lokalizacji i użytkowników tej jednostki oraz stronę "
+"statystyk: lokalizacje, osoby, liczba i wartość zasobów."
+
+msgid "Créer et organiser les regroupements"
+msgstr "Twórz i porządkuj zgrupowania"
+
+msgid "Avec les regroupements enfants"
+msgstr "Ze zgrupowaniami podrzędnymi"
+
+msgid "Aucun élément."
+msgstr "Brak elementów."
+
+#, php-format
+msgid "hérité de « %s »"
+msgstr "odziedziczone po „%s”"
+
+msgid "Sans prix"
+msgstr "Bez ceny"
+
+msgid "Inconnue"
+msgstr "Nieznana"
+
+msgid ""
+"Les regroupements ne sont activés dans aucune de vos entités. Ils s'activent "
+"dans la configuration du plugin, onglet Général."
+msgstr ""
+"Zgrupowania nie są włączone w żadnej z Twoich jednostek. Włącza się je w "
+"konfiguracji wtyczki, karta Ogólne."
+
+msgid "Statistiques par regroupement"
+msgstr "Statystyki według zgrupowań"
+
+#, php-format
+msgid ""
+"%d entité affichée n'utilise pas les regroupements : elle n'est pas comptée."
+msgid_plural ""
+"%d entités affichées n'utilisent pas les regroupements : elles ne sont pas "
+"comptées."
+msgstr[0] "%d wyświetlana jednostka nie używa zgrupowań: nie jest liczona."
+msgstr[1] "%d wyświetlane jednostki nie używają zgrupowań: nie są liczone."
+msgstr[2] "%d wyświetlanych jednostek nie używa zgrupowań: nie są liczone."
+
+msgid "Aucun regroupement pour le moment."
+msgstr "Na razie brak zgrupowań."
+
+msgid ""
+"Créez par exemple « Informatique », puis « Projets » et « Opérations » à "
+"l'intérieur, et choisissez-les dans la fiche des lieux et des personnes."
+msgstr ""
+"Utwórz na przykład „Informatyka”, a w niej „Projekty” i „Operacje”, i "
+"wybierz je w karcie lokalizacji i osób."
+
+msgid "Créer un regroupement"
+msgstr "Utwórz zgrupowanie"
+
+msgid "Ce qui est compté"
+msgstr "Co jest liczone"
+
+msgid ""
+"Un matériel compte une seule fois : dans le regroupement de son utilisateur, "
+"à défaut dans celui de son lieu."
+msgstr ""
+"Zasób liczy się tylko raz: w zgrupowaniu swojego użytkownika, a w razie "
+"braku w zgrupowaniu swojej lokalizacji."
+
+msgid ""
+"Un lieu sans regroupement prend celui du lieu qui le contient. Une personne "
+"n'hérite de rien : son regroupement se choisit dans sa fiche."
+msgstr ""
+"Lokalizacja bez zgrupowania przejmuje zgrupowanie lokalizacji nadrzędnej. "
+"Osoba niczego nie dziedziczy: jej zgrupowanie wybiera się w jej karcie."
+
+msgid ""
+"Personnes : comptes actifs de vos entités. Le matériel d'un compte désactivé "
+"reste compté dans son regroupement."
+msgstr ""
+"Osoby: aktywne konta w Twoich jednostkach. Zasoby wyłączonego konta nadal "
+"liczą się w jego zgrupowaniu."
+
+msgid ""
+"Matériels : les types gérés par AssetSign, hors corbeille, gabarits et "
+"matériel retiré du parc, comme dans « Quantités et stock »."
+msgstr ""
+"Zasoby: typy obsługiwane przez AssetSign, bez kosza, szablonów i zasobów "
+"wycofanych, jak w „Ilości i stan magazynu”."
+
+msgid ""
+"Valeur d'achat : celle de l'onglet Gestion du matériel, dans la devise de "
+"son entité. Un matériel sans prix n'est pas compté à zéro : il est signalé à "
+"part."
+msgstr ""
+"Wartość zakupu: z karty Zarządzanie zasobu, w walucie jego jednostki. Zasób "
+"bez ceny nie liczy się jako zero: jest wykazany osobno."
+
+msgid ""
+"Vous ne voyez que ce que vos droits et vos entités permettent : une autre "
+"personne peut lire d'autres nombres."
+msgstr ""
+"Widzisz tylko to, na co pozwalają Twoje uprawnienia i jednostki: inna osoba "
+"może zobaczyć inne liczby."
+
+msgid "Responsable du regroupement"
+msgstr "Osoba odpowiedzialna za zgrupowanie"
+
+#, php-format
+msgid "Regroupement : %1$s, avant : %2$s"
+msgstr "Zgrupowanie: %1$s, wcześniej: %2$s"
+
+msgid "Choisissez un regroupement, ou « Aucun » pour le retirer."
+msgstr "Wybierz zgrupowanie lub „Brak”, aby je usunąć."
+
+#, php-format
+msgid "Vous ne pouvez pas changer le regroupement de %s."
+msgstr "Nie możesz zmienić zgrupowania: %s."
+
+#, php-format
+msgid "Ce regroupement ne vaut pas pour l'entité de %s."
+msgstr "To zgrupowanie nie dotyczy jednostki elementu: %s."
+
+#, php-format
+msgid "%s, avec les enfants"
+msgstr "%s, z podrzędnymi"
+
+#, php-format
+msgid "Valeur d'achat (%s)"
+msgstr "Wartość zakupu (%s)"
+
+#, php-format
+msgid "Valeur résiduelle (%s)"
+msgstr "Wartość rezydualna (%s)"
+
+msgid "Sans prix d'achat"
+msgstr "Bez ceny zakupu"
+
+msgid "Sans valeur résiduelle"
+msgstr "Bez wartości rezydualnej"
+
+#, php-format
+msgid "AssetSign, regroupements : %1$s exporte %2$d ligne(s)"
+msgstr "AssetSign, zgrupowania: %1$s eksportuje wiersze (%2$d)"
+
+msgid "Sans regroupement"
+msgstr "Bez zgrupowania"
+
+msgid "Matériels sans prix d'achat"
+msgstr "Zasoby bez ceny zakupu"
+
+msgid "Matériels sans valeur résiduelle connue"
+msgstr "Zasoby bez znanej wartości rezydualnej"
+
+msgid "par son utilisateur"
+msgstr "przez użytkownika"
+
+msgid "par son lieu"
+msgstr "przez lokalizację"
+
+msgid "Organisation"
+msgstr "Organizacja"
+
+msgid ""
+"Combien de lieux, de personnes et de matériels a chaque regroupement "
+"(direction, service, projet), et ce que vaut ce matériel."
+msgstr ""
+"Ile lokalizacji, osób i zasobów ma każde zgrupowanie (pion, dział, projekt) "
+"i ile te zasoby są warte."
+
+msgid ""
+"Créez vos regroupements dans les intitulés, puis choisissez celui de chaque "
+"lieu et de chaque personne, dans leur fiche ou pour plusieurs à la fois avec "
+"« Actions ». Cliquez sur un nombre pour voir ce qu'il compte. Rien n'est "
+"modifié depuis cette page."
+msgstr ""
+"Utwórz zgrupowania na listach rozwijanych, a potem wybierz je dla każdej "
+"lokalizacji i osoby, w ich karcie lub dla wielu naraz przez „Akcje”. Kliknij "
+"liczbę, aby zobaczyć, co obejmuje. Ta strona niczego nie zmienia."
+
+msgid ""
+"Avec le réseau, choisissez les inventaires, les fiches et le matériel à "
+"emporter. Sans réseau, ouvrez l'application et saisissez. De retour, ouvrez "
+"cette page et envoyez vos saisies à GLPI."
+msgstr ""
+"Mając sieć, wybierz inwentaryzacje, formularze i sprzęt, które zabierasz. "
+"Bez sieci otwórz aplikację i wprowadzaj dane. Po powrocie otwórz tę stronę i "
+"wyślij wpisy do GLPI."
+
+msgid "Voir mes saisies dans GLPI"
+msgstr "Zobacz moje wpisy w GLPI"
+
+msgid "Touchez l'image à l'endroit du défaut."
+msgstr "Dotknij obrazu w miejscu usterki."
+
+msgid ""
+"Repères carrés : déjà dans GLPI, à lire seulement. Les vôtres sont ronds."
+msgstr "Znaczniki kwadratowe: już w GLPI, tylko do odczytu. Twoje są okrągłe."
+
+#, php-format
+msgid "Déjà dans GLPI, repère n° %d"
+msgstr "Już w GLPI, znacznik nr %d"
+
+msgid ""
+"Notez ce qui est rendu, manquant ou abîmé. GLPI met le matériel à jour à "
+"l'envoi, comme depuis la fiche."
+msgstr ""
+"Zanotuj, co zwrócono, czego brakuje, a co jest uszkodzone. GLPI aktualizuje "
+"sprzęt przy wysyłaniu, tak jak z formularza."
+
+msgid "Préparer une fiche"
+msgstr "Przygotuj formularz"
+
+msgid "Remise ou restitution, avec le matériel et les personnes emportés"
+msgstr "Wydanie lub zwrot, z zabranym sprzętem i osobami"
+
+#, php-format
+msgid "Dans GLPI, à votre départ : attribué à %s"
+msgstr "W GLPI w chwili wyjścia: przypisane do %s"
+
+msgid "Dans GLPI, à votre départ : libre"
+msgstr "W GLPI w chwili wyjścia: wolne"
+
+msgid ""
+"Aucune personne emportée à qui remettre ce matériel. Avec le réseau, ajoutez-"
+"la dans Parc > AssetSign > Mobile."
+msgstr ""
+"Nie zabrano osoby, której można wydać ten sprzęt. Mając sieć, dodaj ją w "
+"Zasoby > AssetSign > Mobilne."
+
+msgid "Chaque matériel emporté a déjà sa fiche ci-dessous."
+msgstr "Każdy zabrany sprzęt ma już swój formularz poniżej."
+
+msgid "Garder cette fiche"
+msgstr "Zachowaj ten formularz"
+
+msgid ""
+"Fiche gardée sur cet appareil. À l'envoi, GLPI la crée en brouillon : rien "
+"ne part à la personne."
+msgstr ""
+"Formularz zachowany na tym urządzeniu. Przy wysyłaniu GLPI utworzy go jako "
+"szkic: nic nie trafi do tej osoby."
+
+msgid "Fiches à créer dans GLPI"
+msgstr "Formularze do utworzenia w GLPI"
+
+#, php-format
+msgid "Le réseau est revenu. Saisies à envoyer : %d"
+msgstr "Sieć wróciła. Wpisy do wysłania: %d"
+
+msgid "Envoyer maintenant"
+msgstr "Wyślij teraz"
+
+msgid "Vos saisies partiront toutes seules quand le réseau sera revenu."
+msgstr "Twoje wpisy zostaną wysłane same, gdy sieć wróci."
+
+msgid "Envoi en cours..."
+msgstr "Wysyłanie..."
+
+msgid ""
+"Votre session GLPI est terminée. Vos saisies sont intactes : connectez-vous "
+"pour les envoyer."
+msgstr ""
+"Sesja GLPI wygasła. Twoje wpisy są nienaruszone: zaloguj się, aby je wysłać."
+
+msgid ""
+"Pas de réponse de GLPI. Vos saisies sont intactes et ne seront pas "
+"enregistrées deux fois."
+msgstr ""
+"Brak odpowiedzi z GLPI. Twoje wpisy są nienaruszone i nie zostaną zapisane "
+"dwa razy."
+
+msgid ""
+"Un autre compte GLPI est connecté : les données de cet appareil ont été "
+"effacées."
+msgstr "Zalogowano inne konto GLPI: dane na tym urządzeniu zostały usunięte."
+
+msgid ""
+"Ce matériel fait partie d'un dossier de départ ouvert : sa restitution s'y "
+"trouve déjà."
+msgstr ""
+"Ten sprzęt należy do otwartej sprawy odejścia: jego zwrot już się w niej "
+"znajduje."
+
+msgid "une autre personne"
+msgstr "inna osoba"
+
+msgid ""
+"Hors de portée : vous ne pouvez pas modifier ce matériel, ou son entité "
+"n'utilise pas l'application mobile."
+msgstr ""
+"Poza zasięgiem: nie możesz zmienić tego sprzętu albo jego jednostka nie "
+"korzysta z aplikacji mobilnej."
+
+msgid ""
+"Matériel introuvable, ou hors de portée avec votre profil et votre entité "
+"actuels."
+msgstr ""
+"Nie znaleziono sprzętu albo jest poza zasięgiem bieżącego profilu i "
+"jednostki."
+
+msgid ""
+"Ce matériel a changé d'utilisateur ou de fiche dans GLPI depuis que vous "
+"l'avez emporté. Rien n'a été créé : à vous de choisir."
+msgstr ""
+"Użytkownik lub formularz tego sprzętu zmieniły się w GLPI od chwili "
+"zabrania. Nic nie utworzono: decyzja należy do Ciebie."
+
+msgid ""
+"GLPI n'a pas créé de fiche pour ce matériel : rien n'a changé. Préparez-la "
+"depuis Parc > AssetSign, avec le réseau."
+msgstr ""
+"GLPI nie utworzył formularza dla tego sprzętu: nic się nie zmieniło. "
+"Przygotuj go w Zasoby > AssetSign, mając sieć."
+
+msgid "Fiche préparée sans réseau."
+msgstr "Formularz przygotowany bez sieci."
+
+#, php-format
+msgid ""
+"Fiche %1$s préparée en brouillon pour %2$s : relisez-la, puis envoyez-la."
+msgstr ""
+"Formularz %1$s przygotowany jako szkic dla %2$s: sprawdź go, a potem wyślij."
+
+msgid ""
+"Personne introuvable, désactivée, ou hors de portée avec votre profil et "
+"votre entité actuels."
+msgstr ""
+"Nie znaleziono osoby, jest wyłączona albo poza zasięgiem bieżącego profilu i "
+"jednostki."
+
+msgid "Cette personne n'a pas accès à l'entité de ce matériel dans GLPI."
+msgstr "Ta osoba nie ma w GLPI dostępu do jednostki tego sprzętu."
+
+msgid ""
+"Le contrôle du retour de cette fiche a été modifié dans GLPI depuis que vous "
+"l'avez emportée. Rien n'a été remplacé : choisissez la version à garder."
+msgstr ""
+"Kontrola zwrotu na tym formularzu została zmieniona w GLPI od chwili "
+"zabrania. Niczego nie zastąpiono: wybierz wersję do zachowania."
+
+msgid "Contrôle du retour saisi sans réseau."
+msgstr "Kontrola zwrotu wprowadzona bez sieci."
+
+#, php-format
+msgid "Fiche %1$s : %2$s"
+msgstr "Formularz %1$s: %2$s"
+
+msgid "(aucun)"
+msgstr "(brak)"
+
+msgid ""
+"Ajoutez le matériel que vous allez remettre ou reprendre, et les personnes à "
+"qui le remettre. À l'envoi, GLPI crée chaque fiche en brouillon."
+msgstr ""
+"Dodaj sprzęt, który wydasz lub odbierzesz, oraz osoby, którym go wydasz. "
+"Przy wysyłaniu GLPI utworzy każdy formularz jako szkic."
+
+#, php-format
+msgid "Attribué à %s"
+msgstr "Przypisane do %s"
+
+msgid ""
+"Choisissez au moins un inventaire, une fiche, un matériel ou une personne."
+msgstr "Wybierz co najmniej jedną inwentaryzację, formularz, sprzęt lub osobę."
+
+msgid "Créer la fiche quand même"
+msgstr "Utwórz formularz mimo to"
+
+msgid "Dernière fiche"
+msgstr "Ostatni formularz"
+
+#, php-format
+msgid "Emportez au plus %d éléments de chaque sorte."
+msgstr "Zabierz najwyżej %d elementów każdego rodzaju."
+
+msgid "Fiche à créer"
+msgstr "Formularz do utworzenia"
+
+msgid "Fiches créées en brouillon"
+msgstr "Formularze utworzone jako szkice"
+
+msgid ""
+"Fiches emportées : numéro, nom et numéro de série du matériel, observations, "
+"points de contrôle, repères de défaut et contrôle du retour. Pas le nom de "
+"la personne qui reçoit le matériel."
+msgstr ""
+"Zabrane formularze: numer, nazwa i numer seryjny sprzętu, uwagi, punkty "
+"kontrolne, znaczniki usterek i kontrola zwrotu. Bez nazwiska osoby "
+"otrzymującej sprzęt."
+
+msgid ""
+"L'application doit être ouverte à l'écran. Sans ce choix, un message vous "
+"propose l'envoi. Le choix s'efface à la déconnexion, avec le reste."
+msgstr ""
+"Aplikacja musi być otwarta na ekranie. Bez tego wyboru komunikat zaproponuje "
+"wysłanie. Wybór jest usuwany przy wylogowaniu, razem z resztą."
+
+msgid "Ne pas créer la fiche"
+msgstr "Nie twórz formularza"
+
+msgid ""
+"Pour les fiches à préparer : nom, numéro de série et utilisateur actuel du "
+"matériel ajouté, et nom des personnes ajoutées."
+msgstr ""
+"Do przygotowywanych formularzy: nazwa, numer seryjny i obecny użytkownik "
+"dodanego sprzętu oraz nazwiska dodanych osób."
+
+msgid "Pour préparer de nouvelles fiches sans réseau"
+msgstr "Aby przygotować nowe formularze bez sieci"
+
+msgid "Rechercher un matériel"
+msgstr "Wyszukaj sprzęt"
+
+msgid ""
+"Sur cet appareil, envoyer mes saisies toutes seules quand le réseau revient"
+msgstr "Na tym urządzeniu wysyłaj moje wpisy samoczynnie, gdy sieć wróci"
+
+msgid ""
+"Une saisie attend déjà pour un élément choisi : envoyez-la avant de "
+"l'emporter de nouveau."
+msgstr ""
+"Dla wybranego elementu czeka już wpis: wyślij go, zanim zabierzesz ten "
+"element ponownie."
+
+msgid "Utilisateur du matériel"
+msgstr "Użytkownik sprzętu"
+
+msgid "À emporter pour ces fiches"
+msgstr "Do zabrania na te formularze"
+
+msgid "À mon départ"
+msgstr "W chwili mojego wyjścia"

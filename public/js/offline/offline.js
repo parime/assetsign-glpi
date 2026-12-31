@@ -15,12 +15,14 @@
 
 
 // Issue #377 : saisie sans réseau (offline.html). Lit ce qui a été emporté et garde chaque saisie dans la base
-// locale au fur et à mesure ; n'envoie rien lui-même : l'envoi se fait depuis front/mobile.php, connecté.
+// locale au fur et à mesure. Le réseau revenu, propose l'envoi (sync.js), ou le fait si la personne l'a choisi sur
+// cet appareil ; seulement depuis la liste, jamais pendant qu'une saisie est ouverte.
 (function () {
     'use strict';
 
     var app = window.assetsignOffline;
     var store = app && app.store;
+    var sync = app && app.sync;
     var texts = null;
     var camera = null;
     var current = null;
@@ -38,14 +40,20 @@
     }
 
     function show(name) {
-        ['empty', 'home', 'scan', 'sheet'].forEach(function (section) {
+        ['empty', 'home', 'scan', 'sheet', 'create'].forEach(function (section) {
             part(section).hidden = section !== name;
         });
+        showOffer();
         window.scrollTo(0, 0);
     }
 
     function fail() {
-        var place = current && current.sheet ? part('saved') : part('scan-message');
+        var place = part('scan-message');
+        if (current && current.sheet) {
+            place = part('saved');
+        } else if (current && current.create) {
+            place = part('create-message');
+        }
         place.classList.add('error');
         place.textContent = texts.save_failed;
     }
@@ -58,8 +66,80 @@
         pill.textContent = texts ? (reachable ? texts.online : texts.offline) : '';
         pill.hidden = !texts;
         pill.className = 'pill ' + (reachable ? 'on' : 'off');
-        part('when-online').hidden = !reachable;
-        part('when-offline').hidden = reachable;
+        if (texts) {
+            part('when-online').hidden = !reachable;
+            part('pending-text').hidden = reachable;
+            part('pending-text').textContent = sync.isAutomatic() && texts.send_auto ? texts.send_auto : texts.send_later;
+            showOffer();
+        }
+    }
+
+    // --- Envoi au retour du réseau ------------------------------------------------------------------------
+    var sending = false;
+    // Session terminée : ne pas réessayer seul toutes les quinze secondes.
+    var paused = false;
+
+    // Pendant une saisie : un message propose l'envoi. Sur la liste, le bouton y est déjà.
+    function showOffer() {
+        var count = Number(app.read('pending') || 0);
+        var visible = !!(texts && texts.network_back && reachable && current && count && !sending);
+        part('back-online').hidden = !visible;
+        part('back-online-text').textContent = visible ? texts.network_back.replace('%d', count) : '';
+    }
+
+    function showResult(message, isError, count) {
+        part('result').hidden = message === '';
+        part('result-text').textContent = message;
+        part('result-text').className = isError ? 'error' : 'saved';
+        part('result-text').classList.toggle('warning', !!(count && count.left));
+        part('result-link').hidden = !isError && !(count && count.left);
+        var list = part('created');
+        list.textContent = '';
+        (count ? count.created : []).forEach(function (sheet) {
+            var item = make('li');
+            var link = make('a', '', sheet.message);
+            link.href = sheet.url;
+            item.appendChild(link);
+            list.appendChild(item);
+        });
+    }
+
+    function sendEntries(automatic) {
+        if (sending || current) {
+            return Promise.resolve();
+        }
+        sending = true;
+        paused = false;
+        part('home').querySelectorAll('button').forEach(function (button) { button.disabled = true; });
+        showResult(texts.sending || '', false);
+        return sync.send(automatic).then(function (count) {
+            var message = (texts.sent || '%d').replace('%d', count.done);
+            showResult(message + (count.left && texts.sent_left ? '. ' + texts.sent_left.replace('%d', count.left) : ''), false, count);
+        }, function (error) {
+            var kind = error && ['session', 'network', 'account'].indexOf(error.message) !== -1 ? error.message : 'storage';
+            if (kind === 'network') {
+                reachable = false;
+                showNetwork();
+            }
+            paused = kind !== 'network';
+            showResult(texts['send_' + kind] || '', true);
+            if (kind === 'account') {
+                part('empty-texts').textContent = texts.send_account;
+            }
+        }).then(function () {
+            sending = false;
+            return home();
+        });
+    }
+
+    function sendIfAutomatic() {
+        if (!sync.isAutomatic() || !reachable || current || sending || paused) {
+            return Promise.resolve();
+        }
+        return store.all('entries').then(function (entries) {
+            var waiting = entries.some(function (entry) { return sync.isSendable(entry, true); });
+            return waiting && !current && !sending ? sendEntries(true) : null;
+        });
     }
 
     function network() {
@@ -67,6 +147,7 @@
         return probe.then(function (res) { return res.ok; }, function () { return false; }).then(function (answer) {
             reachable = answer;
             showNetwork();
+            return texts && !part('home').hidden ? sendIfAutomatic() : null;
         });
     }
 
@@ -90,15 +171,22 @@
             camera.stop();
         }
         current = null;
-        return Promise.all([store.all('campaigns'), store.all('sheets'), store.all('entries')]).then(function (data) {
+        return Promise.all([store.all('campaigns'), store.all('sheets'), store.all('entries'), store.taken('item')]).then(function (data) {
             var entries = data[2];
-            if (!data[0].length && !data[1].length && !entries.length) {
+            if (!data[0].length && !data[1].length && !entries.length && !data[3].length && part('result').hidden) {
                 show('empty');
                 return;
             }
+            var planned = entries.filter(function (entry) { return entry.kind === 'sheet'; }).length;
             var pendingFor = function (isScan, id) {
-                return entries.filter(function (entry) { return (entry.kind === 'scan') === isScan && entry.items_id === id; }).length;
+                return entries.filter(function (entry) { return entry.kind !== 'sheet' && (entry.kind === 'scan') === isScan && entry.items_id === id; }).length;
             };
+            part('create-block').textContent = '';
+            part('create-block').hidden = !data[3].length && !planned;
+            part('create-block').appendChild(openButton(texts.create, texts.create_detail, planned, openCreate));
+            // Textes gardés par une version plus ancienne : seul le lien vers GLPI a un nom.
+            part('send').hidden = !texts.send_now;
+            part('send').disabled = !entries.some(function (entry) { return sync.isSendable(entry, false); });
             var expires = function (row) {
                 return texts.expires.replace('%s', new Date(store.expiryOf(row)).toLocaleDateString(texts.lang));
             };
@@ -179,6 +267,7 @@
     }
 
     function openCampaign(campaign) {
+        showResult('', false);
         current = { campaign: campaign };
         part('name', part('scan')).textContent = campaign.name;
         part('scan-message').textContent = '';
@@ -215,29 +304,53 @@
         return Object.keys(payload).length > 1 ? payload : null;
     }
 
+    // Accessoires et matériels rendus : seulement les lignes changées.
+    function readReturn() {
+        var returns = current.sheet.returns;
+        var items = {};
+        var accessories = {};
+        if (!returns) {
+            return null;
+        }
+        returns.items.forEach(function (item) {
+            var state = Number(document.getElementById('return-' + item.id).value);
+            var comment = document.getElementById('return-comment-' + item.id).value.trim();
+            if (state !== item.state || comment !== item.comment) {
+                items[item.id] = { state: state, comment: comment };
+            }
+        });
+        returns.accessories.forEach(function (accessory) {
+            var isReturned = document.getElementById('accessory-' + accessory.id).checked;
+            if (isReturned !== accessory.returned) {
+                accessories[accessory.id] = isReturned ? '1' : '0';
+            }
+        });
+        return Object.keys(items).length + Object.keys(accessories).length ? { base: returns.base, items: items, accessories: accessories } : null;
+    }
+
     var saving = Promise.resolve();
 
-    function saveCondition() {
+    // Une saisie par fiche et par sorte (« condition », « return »), réécrite à chaque changement.
+    function saveSheetEntry(kind, payload) {
         var state = current;
-        var payload = readCondition();
         saving = saving.then(function () {
-            return state.entry ? store.get('entries', state.entry.uuid) : null;
+            return state.entries[kind] ? store.get('entries', state.entries[kind].uuid) : null;
         }).then(function (stored) {
+            var old = state.entries[kind];
             // Envoyée depuis un autre onglet entre-temps : GLPI l'a peut-être déjà, ne pas la réécrire.
-            if (state.entry && (!stored || stored.sent)) {
+            if (old && (!stored || stored.sent)) {
                 throw new Error('sent');
             }
             if (!payload) {
-                var old = state.entry;
-                state.entry = null;
+                state.entries[kind] = null;
                 return old ? store.remove('entries', old.uuid) : null;
             }
-            var fresh = store.newEntry('condition', state.sheet.id, payload);
+            var fresh = store.newEntry(kind, state.sheet.id, payload);
             fresh.title = state.sheet.item + ' (' + state.sheet.reference + ')';
-            if (state.entry) {
-                fresh.uuid = state.entry.uuid;
+            if (old) {
+                fresh.uuid = old.uuid;
             }
-            state.entry = fresh;
+            state.entries[kind] = fresh;
             return store.put('entries', fresh);
         }).then(function () {
             saidSaved();
@@ -245,11 +358,64 @@
         return saving;
     }
 
+    function saveCondition() {
+        return saveSheetEntry('condition', readCondition());
+    }
+
+    function saveReturn() {
+        return saveSheetEntry('return', readReturn());
+    }
+
     function saidSaved() {
         var place = part('saved');
         place.classList.remove('error');
         place.textContent = texts.saved_at.replace('%s', new Date().toLocaleTimeString(texts.lang));
-        part('discard').hidden = !(current && current.entry);
+        part('discard').hidden = !(current && current.entries && (current.entries.condition || current.entries['return']));
+        showOffer();
+    }
+
+    function renderReturns(payload) {
+        var returns = current.sheet.returns;
+        var hasLines = !!returns && returns.items.length + returns.accessories.length > 0;
+        part('returns-block').hidden = !hasLines;
+        part('return-items').textContent = '';
+        part('accessories').textContent = '';
+        if (!hasLines) {
+            return;
+        }
+        returns.items.forEach(function (item) {
+            var typed = (payload.items || {})[item.id] || item;
+            var name = item.name + (item.serial ? ' (' + item.serial + ')' : '');
+            var wrapper = make('div', 'field');
+            var label = make('label', '', name + ' - ' + texts.return_state);
+            var select = make('select');
+            select.id = 'return-' + item.id;
+            label.htmlFor = select.id;
+            Object.keys(returns.states).forEach(function (state) { select.appendChild(new Option(returns.states[state], state)); });
+            select.value = String(typed.state);
+            var commentLabel = make('label', 'note', texts.comment);
+            var comment = make('input');
+            comment.type = 'text';
+            comment.maxLength = 255;
+            comment.id = 'return-comment-' + item.id;
+            comment.value = typed.comment;
+            comment.setAttribute('aria-label', name + ' - ' + texts.comment);
+            commentLabel.htmlFor = comment.id;
+            [label, select, commentLabel, comment].forEach(function (element) { wrapper.appendChild(element); });
+            part('return-items').appendChild(wrapper);
+        });
+        part('accessories-block').hidden = !returns.accessories.length;
+        returns.accessories.forEach(function (accessory) {
+            var typed = (payload.accessories || {})[accessory.id];
+            var label = make('label', 'check');
+            var box = make('input');
+            box.type = 'checkbox';
+            box.id = 'accessory-' + accessory.id;
+            box.checked = typed === undefined ? accessory.returned : typed === '1';
+            label.appendChild(box);
+            label.appendChild(make('span', '', accessory.name + (accessory.quantity > 1 ? ' \u00d7 ' + accessory.quantity : '')));
+            part('accessories').appendChild(label);
+        });
     }
 
     function renderChecklist(values) {
@@ -290,20 +456,43 @@
         });
     }
 
+    function placeDot(marker, number, className) {
+        var dot = make('span', 'dot' + className + (marker.severity ? ' major' : ''), String(number));
+        dot.style.left = marker.x + '%';
+        dot.style.top = marker.y + '%';
+        var view = document.querySelector('[data-view="' + marker.view_index + '"]');
+        if (view) {
+            view.appendChild(dot);
+        }
+        return dot;
+    }
+
+    // Repères déjà dans GLPI : à lire seulement. Ceux posés sur place prennent les numéros suivants.
+    function renderKnownMarkers() {
+        var known = current.sheet.markers || [];
+        var list = part('known');
+        list.textContent = '';
+        part('known-help').hidden = !known.length;
+        known.forEach(function (marker, index) {
+            placeDot(marker, index + 1, ' known');
+            var view = current.sheet.views.filter(function (row) { return row.index === marker.view_index; })[0];
+            var item = make('li', 'known-line', texts.marker_known.replace('%d', index + 1));
+            item.appendChild(make('div', '', marker.description || texts.marker_empty));
+            item.appendChild(make('div', 'note', [view && view.label, marker.severity ? texts.damage_major : ''].filter(Boolean).join(' - ')));
+            list.appendChild(item);
+        });
+        return known.length;
+    }
+
     function renderMarkers() {
         document.querySelectorAll('.dot').forEach(function (dot) { dot.remove(); });
+        var first = renderKnownMarkers() + 1;
         var list = part('markers');
         list.textContent = '';
         current.markers.forEach(function (marker, index) {
-            var number = index + 1;
+            var number = first + index;
             var title = texts.marker.replace('%d', number);
-            var dot = make('span', 'dot' + (marker.severity ? ' major' : ''), String(number));
-            dot.style.left = marker.x + '%';
-            dot.style.top = marker.y + '%';
-            var view = document.querySelector('[data-view="' + marker.view_index + '"]');
-            if (view) {
-                view.appendChild(dot);
-            }
+            var dot = placeDot(marker, number, '');
             var item = make('li');
             var label = make('label', '', title + ' - ' + texts.damage_text);
             var input = make('input');
@@ -453,28 +642,147 @@
 
     function openSheet(sheet) {
         return store.all('entries').then(function (entries) {
-            var entry = entries.filter(function (row) { return row.kind === 'condition' && row.items_id === sheet.id; })[0] || null;
-            var payload = entry ? entry.payload : {};
-            current = { sheet: sheet, entry: entry, markers: (payload.markers || []).slice() };
+            var find = function (kind) {
+                return entries.filter(function (row) { return row.kind === kind && row.items_id === sheet.id; })[0] || null;
+            };
+            var mine = { condition: find('condition'), 'return': find('return') };
+            var both = [mine.condition, mine['return']].filter(Boolean);
+            var isSent = both.some(function (entry) { return entry.sent; });
+            var payload = mine.condition ? mine.condition.payload : {};
+            current = { sheet: sheet, entries: mine, markers: (payload.markers || []).slice() };
+            showResult('', false);
             part('name', part('sheet')).textContent = sheet.item;
-            part('sheet-detail').textContent = [sheet.type + ' ' + sheet.reference, sheet.serial, entry && entry.message].filter(Boolean).join(' - ');
+            part('sheet-detail').textContent = [sheet.type + ' ' + sheet.reference, sheet.serial].concat(both.map(function (entry) { return entry.message; })).filter(Boolean).join(' - ');
             part('saved').classList.remove('error');
             part('saved').textContent = texts.autosave;
             part('observations-block').hidden = !sheet.observations_enabled;
             part('checklist-block').hidden = !sheet.checklist.length;
             part('damage-block').hidden = !sheet.views.length;
             part('observations').value = payload.observations !== undefined ? payload.observations : sheet.observations;
-            part('locked').hidden = !(entry && entry.sent);
-            part('fields').disabled = !!(entry && entry.sent);
-            part('discard').hidden = !entry || entry.sent;
+            part('locked').hidden = !isSent;
+            part('fields').disabled = isSent;
+            part('discard').hidden = !both.length || isSent;
             renderChecklist(payload.checklist || {});
             renderViews();
             renderMarkers();
+            renderReturns(mine['return'] ? mine['return'].payload : {});
             return renderPhotos();
         }).then(function () { show('sheet'); }).catch(fail);
     }
 
+    // --- Préparer une fiche -------------------------------------------------------------------------------
+    function chosenItem() {
+        return current.items.filter(function (item) { return item.key === part('item').value; })[0];
+    }
+
+    function renderCreateType() {
+        var isHandover = part('type').value === '0';
+        var item = chosenItem();
+        var people = current.people.filter(function (person) { return person.id !== item.holder_id; });
+        part('person').textContent = '';
+        people.forEach(function (person) { part('person').appendChild(new Option(person.name, person.id)); });
+        part('person-block').hidden = !isHandover || !people.length;
+        part('no-person').hidden = !isHandover || people.length > 0;
+        part('create-keep').disabled = isHandover && !people.length;
+    }
+
+    function renderCreateItem() {
+        var item = chosenItem();
+        var select = part('type');
+        part('item-detail').textContent = [item.serial, item.holder ? texts.create_holder.replace('%s', item.holder) : texts.create_no_holder].filter(Boolean).join(' - ');
+        select.textContent = '';
+        if (item.handover) {
+            select.appendChild(new Option(texts.handover, '0'));
+        }
+        if (item['return']) {
+            select.appendChild(new Option(texts['return'], '1'));
+        }
+        part('create-observations-block').hidden = !item.observations_enabled;
+        renderCreateType();
+    }
+
+    function renderCreate() {
+        return Promise.all([store.taken('item'), store.taken('person'), store.all('entries')]).then(function (data) {
+            var planned = data[2].filter(function (entry) { return entry.kind === 'sheet'; });
+            // Une seule fiche par matériel et par sortie : la suivante dépendrait d'une fiche pas encore créée.
+            current.items = data[0].filter(function (item) {
+                return !planned.some(function (entry) { return store.itemKey(entry.payload.itemtype, entry.items_id) === item.key; });
+            });
+            current.people = data[1];
+            part('item').textContent = '';
+            current.items.forEach(function (item) { part('item').appendChild(new Option(item.name, item.key)); });
+            part('create-form').hidden = !current.items.length;
+            part('create-none').hidden = current.items.length > 0;
+            part('create-observations').value = '';
+            if (current.items.length) {
+                renderCreateItem();
+            }
+            var list = part('planned');
+            list.textContent = '';
+            part('planned-block').hidden = !planned.length;
+            planned.sort(function (a, b) { return b.saved - a.saved; }).forEach(function (entry) {
+                var item = make('li', 'row');
+                var label = make('div', '', entry.title);
+                var note = [entry.payload.observations, entry.message, entry.sent ? texts.sent_unknown : ''].filter(Boolean).join(' - ');
+                label.appendChild(make('div', 'note', note));
+                item.appendChild(label);
+                if (!entry.sent) {
+                    var button = make('button', 'danger', texts.remove);
+                    button.type = 'button';
+                    button.setAttribute('aria-label', texts.remove + ' ' + entry.title);
+                    button.addEventListener('click', function () {
+                        if (window.confirm(texts.discard_confirm)) {
+                            store.remove('entries', entry.uuid).then(renderCreate).catch(fail);
+                        }
+                    });
+                    item.appendChild(button);
+                }
+                list.appendChild(item);
+            });
+        });
+    }
+
+    function openCreate() {
+        current = { create: true, items: [], people: [] };
+        showResult('', false);
+        part('create-message').textContent = '';
+        part('create-message').classList.remove('error');
+        return renderCreate().then(function () { show('create'); }).catch(fail);
+    }
+
+    function keepCreation() {
+        var item = chosenItem();
+        var type = Number(part('type').value);
+        var person = part('person');
+        var payload = { itemtype: item.itemtype, type: type, base: item.base };
+        var name = item.holder;
+        if (type === 0) {
+            payload.users_id = Number(person.value);
+            name = person.options[person.selectedIndex].text;
+        }
+        var observations = part('create-observations').value.trim();
+        if (item.observations_enabled && observations) {
+            payload.observations = observations;
+        }
+        var entry = store.newEntry('sheet', item.id, payload);
+        entry.title = (type === 0 ? texts.handover : texts['return']) + ' - ' + item.name + ' - ' + name;
+        entry.holder = item.holder;
+        part('create-keep').disabled = true;
+        return store.put('entries', entry).then(function () {
+            part('create-message').classList.remove('error');
+            part('create-message').textContent = texts.create_saved;
+            return renderCreate();
+        }).then(showOffer).catch(fail);
+    }
+
     // --- Démarrage --------------------------------------------------------------------------------------
+    function keepTyping() {
+        if (current && current.sheet && !part('fields').disabled) {
+            saveCondition();
+            saveReturn();
+        }
+    }
+
     function start() {
         document.documentElement.lang = texts.lang;
         document.title = texts.title;
@@ -484,7 +792,18 @@
         part('empty-texts').textContent = '';
         part('empty-texts').appendChild(make('p', '', texts.nothing));
         document.querySelectorAll('[data-o-back]').forEach(function (button) {
-            button.addEventListener('click', function () { saving.then(home); });
+            button.addEventListener('click', function () { saving.then(home).then(sendIfAutomatic); });
+        });
+        part('send').addEventListener('click', function () { sendEntries(false); });
+        part('back-online-send').addEventListener('click', function () {
+            keepTyping();
+            saving.then(home).then(function () { return sendEntries(false); });
+        });
+        part('item').addEventListener('change', renderCreateItem);
+        part('type').addEventListener('change', renderCreateType);
+        part('create-form').addEventListener('submit', function (event) {
+            event.preventDefault();
+            keepCreation();
         });
         camera = window.assetsignQrCamera({
             start: part('camera-start'),
@@ -503,10 +822,11 @@
         });
         part('observations').addEventListener('change', saveCondition);
         part('checklist').addEventListener('change', saveCondition);
+        part('returns-block').addEventListener('change', saveReturn);
         // Le téléphone peut fermer l'application sans prévenir : garder aussi le texte en cours de frappe.
         document.addEventListener('visibilitychange', function () {
-            if (document.visibilityState === 'hidden' && current && current.sheet && !part('fields').disabled) {
-                saveCondition();
+            if (document.visibilityState === 'hidden') {
+                keepTyping();
             }
         });
         part('photo').addEventListener('change', function () { addPhoto(this); });
@@ -515,10 +835,12 @@
                 return;
             }
             saving.then(function () {
-                return current.entry ? store.remove('entries', current.entry.uuid) : null;
+                return Promise.all([current.entries.condition, current.entries['return']].filter(Boolean).map(function (entry) {
+                    return store.remove('entries', entry.uuid);
+                }));
             }).then(function () { return openSheet(current.sheet); }).catch(fail);
         });
-        return home();
+        return home().then(sendIfAutomatic);
     }
 
     var theme = app && app.read('theme');

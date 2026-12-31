@@ -1567,34 +1567,18 @@ class Assetsign extends Compat\Base\AssetsignBase
      */
    public static function actionCards(CommonDBTM $item): array {
        $config = Config::getForEntity((int) $item->fields['entities_id']);
-       $hasUser = (int) ($item->fields['users_id'] ?? 0) > 0;
-       $canUpdateItem = $item->can($item->getID(), UPDATE);
        $manualTypes = self::manualTypesFor($item, true);
        $toApprove = self::exitTypesToApprove($item);
-       $noRight = __('Vous n\'avez pas le droit de modifier ce matériel.', 'assetsign');
        $disabled = __('Désactivé dans la configuration de l\'entité.', 'assetsign');
        $icons = self::getTypeIcons();
        $types = self::getTypes();
 
-       $handoverReason = '';
-      if (!$canUpdateItem) {
-          $handoverReason = $noRight;
-      } else if (empty($config->fields[$hasUser ? 'sign_on_reassignment' : 'sign_on_assignment'])) {
-          $handoverReason = $disabled;
-      }
-       $returnReason = '';
-      if (!$hasUser) {
-          $returnReason = __('Aucun utilisateur n\'a ce matériel.', 'assetsign');
-      } else if (!$canUpdateItem) {
-          $returnReason = $noRight;
-      } else if (empty($config->fields['sign_on_return'])) {
-          $returnReason = $disabled;
-      }
+       $reasons = self::assignmentReasons($item);
 
        $cards = [
-           ['action' => 'handover', 'type' => self::TYPE_HANDOVER, 'reason' => $handoverReason,
+           ['action' => 'handover', 'type' => self::TYPE_HANDOVER, 'reason' => $reasons['handover'],
                'help' => __('Remettre le matériel à un utilisateur : il le signe à réception.', 'assetsign')],
-           ['action' => 'return', 'type' => self::TYPE_RETURN, 'reason' => $returnReason,
+           ['action' => 'return', 'type' => self::TYPE_RETURN, 'reason' => $reasons['return'],
                'help' => __('Reprendre le matériel à son utilisateur actuel : il signe la restitution.', 'assetsign')],
        ];
        // Issue #513 : arrivant dont le compte n'existe pas encore (rien d'affiche si le reglage est desactive).
@@ -1634,6 +1618,37 @@ class Assetsign extends Compat\Base\AssetsignBase
        unset($card);
 
        return ['cards' => $cards];
+   }
+
+    /**
+     * Pourquoi une remise ou une restitution n'est pas possible pour ce materiel ('' : possible), selon
+     * le droit de modification et les reglages de l'entite. Aussi pour la saisie sans reseau (issue #377).
+     *
+     * @return array{handover: string, return: string}
+     */
+   public static function assignmentReasons(CommonDBTM $item): array {
+       $config = Config::getForEntity((int) $item->fields['entities_id']);
+       $hasUser = (int) ($item->fields['users_id'] ?? 0) > 0;
+       $canUpdateItem = $item->can($item->getID(), UPDATE);
+       $noRight = __('Vous n\'avez pas le droit de modifier ce matériel.', 'assetsign');
+       $disabled = __('Désactivé dans la configuration de l\'entité.', 'assetsign');
+
+       $handoverReason = '';
+      if (!$canUpdateItem) {
+          $handoverReason = $noRight;
+      } else if (empty($config->fields[$hasUser ? 'sign_on_reassignment' : 'sign_on_assignment'])) {
+          $handoverReason = $disabled;
+      }
+       $returnReason = '';
+      if (!$hasUser) {
+          $returnReason = __('Aucun utilisateur n\'a ce matériel.', 'assetsign');
+      } else if (!$canUpdateItem) {
+          $returnReason = $noRight;
+      } else if (empty($config->fields['sign_on_return'])) {
+          $returnReason = $disabled;
+      }
+
+       return ['handover' => $handoverReason, 'return' => $returnReason];
    }
 
     /**
@@ -2224,7 +2239,9 @@ class Assetsign extends Compat\Base\AssetsignBase
        // Issue #183 : remise demandee depuis un ticket -> toujours un brouillon, que le technicien
        // complete puis envoie depuis la fiche (il y est redirige).
        $tickets_id = (int) ($item->input['_assetsign_tickets_id'] ?? 0);
+       // Issue #377 : fiche preparee sans reseau -> toujours un brouillon, a relire avant l'envoi.
        $asDraft = $tickets_id > 0
+           || !empty($item->input['_assetsign_offline'])
            || $mode === Config::SENDING_MANUAL
            || ($mode === Config::SENDING_CONFIRM && $type === self::TYPE_HANDOVER && $technicianWaiting);
        $askConfirmation = $tickets_id === 0 && $asDraft && $type === self::TYPE_HANDOVER && $technicianWaiting;

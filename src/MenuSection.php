@@ -49,10 +49,11 @@ final class MenuSection
                'pages' => [Assetsign::class, Movement::class, Departure::class, ReturnShipment::class, Recovery::class, Campaign::class, UsageReport::class],
            ],
            // Issue #611 : matériel attendu et trouvé, par personne ou par lieu.
+           // Issue #673 : regroupements de ces personnes et de ces lieux (Pilotage du parc a déjà ses 7 pages).
            'equipment' => [
-               'label' => EquipmentAllocation::getTypeName(),
+               'label' => self::equipmentLabel(),
                'icon'  => EquipmentAllocation::getIcon(),
-               'pages' => [EquipmentAllocation::class],
+               'pages' => [EquipmentAllocation::class, GroupingReport::class],
            ],
            // Issue #606 : chartes atteintes d'un clic depuis toutes les pages d'AssetSign.
            'charters' => [
@@ -87,6 +88,17 @@ final class MenuSection
                'pages' => [OfflineApp::class],
            ],
        ];
+   }
+
+   /** La rubrique porte le nom des pages qu'elle contient vraiment : chacune dépend de son réglage. */
+   private static function equipmentLabel(): string {
+      if (self::menuOf(GroupingReport::class) === null) {
+          return EquipmentAllocation::getTypeName();
+      }
+
+       return self::menuOf(EquipmentAllocation::class) === null
+           ? GroupingReport::getTypeName()
+           : __('Organisation', 'assetsign');
    }
 
     /**
@@ -137,6 +149,11 @@ final class MenuSection
                'page'     => 'equipment',
                'purpose'  => __('Compare le matériel de chaque personne ou de chaque lieu à ce que son profil de dotation prévoit : ce qui manque et ce qui est en trop.', 'assetsign'),
                'expected' => __('Ouvrez un profil pour voir les personnes ou les lieux non conformes, puis attribuez ce qui manque, reprenez ce qui est en trop ou accordez une dérogation limitée dans le temps.', 'assetsign'),
+           ],
+           GroupingReport::class => [
+               'page'     => 'groupings',
+               'purpose'  => __('Combien de lieux, de personnes et de matériels a chaque regroupement (direction, service, projet), et ce que vaut ce matériel.', 'assetsign'),
+               'expected' => __('Créez vos regroupements dans les intitulés, puis choisissez celui de chaque lieu et de chaque personne, dans leur fiche ou pour plusieurs à la fois avec « Actions ». Cliquez sur un nombre pour voir ce qu\'il compte. Rien n\'est modifié depuis cette page.', 'assetsign'),
            ],
            Charter::class => [
                'page'     => 'charters',
@@ -201,7 +218,7 @@ final class MenuSection
            OfflineApp::class => [
                'page'     => 'mobile',
                'purpose'  => __('Installer AssetSign sur votre téléphone ou votre tablette, et continuer à travailler là où il n\'y a pas de réseau : sous-sol, atelier, site isolé.', 'assetsign'),
-               'expected' => __('Avec le réseau, choisissez les inventaires et les fiches à emporter. Sans réseau, ouvrez l\'application et saisissez. De retour, ouvrez cette page et envoyez vos saisies à GLPI.', 'assetsign'),
+               'expected' => __('Avec le réseau, choisissez les inventaires, les fiches et le matériel à emporter. Sans réseau, ouvrez l\'application et saisissez. De retour, ouvrez cette page et envoyez vos saisies à GLPI.', 'assetsign'),
            ],
        ];
    }
