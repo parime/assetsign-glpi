@@ -33,7 +33,10 @@ use RuntimeException;
  */
 class Token extends Compat\Base\TokenBase
 {
+   use ConfidentialFields;
+
    public const RIGHTNAME = Profile::RIGHT_ASSETSIGN;
+   public const CONFIDENTIAL_FIELDS = ['token_hash'];
 
     /** Au-dela de ce nombre de tentatives d'acces, le jeton est desactive par securite. */
    private const MAX_ATTEMPTS = 20;
