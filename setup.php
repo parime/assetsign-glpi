@@ -120,6 +120,8 @@ function plugin_init_assetsign(): void {
     // Issue #611 : le profil de dotation suit la vie du compte, du lieu et des types de matériel.
    foreach (\GlpiPlugin\Assetsign\EquipmentProfile::TARGETS as $equipmentTarget) {
        $PLUGIN_HOOKS[Hooks::ITEM_PURGE]['assetsign'][$equipmentTarget] = [\GlpiPlugin\Assetsign\EquipmentAllocation::class, 'onTargetPurge'];
+       // Issue #650 : profil choisi par l'action groupée « Modifier » de GLPI.
+       $PLUGIN_HOOKS[Hooks::POST_PREPAREUPDATE]['assetsign'][$equipmentTarget] = [\GlpiPlugin\Assetsign\EquipmentAllocation::class, 'onTargetUpdate'];
    }
    foreach ($manageableItemtypes as $manageableItemtype) {
        $PLUGIN_HOOKS[Hooks::ITEM_PURGE]['assetsign'][$manageableItemtype . 'Type'] = [\GlpiPlugin\Assetsign\EquipmentProfile::class, 'onTypePurge'];

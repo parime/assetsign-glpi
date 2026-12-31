@@ -14933,9 +14933,6 @@ msgstr "Profil de dotation : %1$s, avant : %2$s"
 msgid "Dotation"
 msgstr "Dotation"
 
-msgid "Choisir le profil de dotation"
-msgstr "Choisir le profil de dotation"
-
 #, php-format
 msgid "Ce profil ne vaut pas pour l'entité de %s."
 msgstr "Ce profil ne vaut pas pour l'entité de %s."
@@ -15860,3 +15857,19 @@ msgstr "Un État qui n'existe pas ou n'est pas visible dans cette entité n'a pa
 
 msgid "Un accessoire qui n'existe pas, est désactivé ou n'est pas visible n'a pas été ajouté au kit."
 msgstr "Un accessoire qui n'existe pas, est désactivé ou n'est pas visible n'a pas été ajouté au kit."
+
+msgid "Choisissez un profil, ou « Aucun » pour le retirer."
+msgstr "Choisissez un profil, ou « Aucun » pour le retirer."
+
+#, php-format
+msgid "Vous ne pouvez pas changer le profil de dotation de %s."
+msgstr "Vous ne pouvez pas changer le profil de dotation de %s."
+
+msgid "Qui a ce profil"
+msgstr "Qui a ce profil"
+
+msgid "Voir les utilisateurs"
+msgstr "Voir les utilisateurs"
+
+msgid "Voir les lieux"
+msgstr "Voir les lieux"

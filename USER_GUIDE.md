@@ -490,9 +490,11 @@ Un **profil de dotation** dit quel matériel une personne ou un lieu doit avoir 
 ![Page Dotations : personnes comparées à leur profil](docs/screenshots/dotations.png)
 
 1. **Créer le profil** : Configuration > Intitulés > AssetSign > **Profils de dotation**. Choisissez l'entité, « Utilisateur » ou « Lieu », puis ajoutez une ligne par matériel attendu : le type (« tous les types » d'ordinateur, ou « Portable » seulement) et la quantité. Les actifs personnalisés de GLPI sont proposés aussi. Un profil sans ligne signifie : aucun matériel attendu.
-2. **Le choisir** : onglet **Dotation** de la fiche d'un utilisateur ou d'un lieu. Pour plusieurs à la fois, cochez-les dans la liste des utilisateurs ou des lieux, puis Actions > **Choisir le profil de dotation**.
+2. **Le choisir** : onglet **Dotation** de la fiche d'un utilisateur ou d'un lieu. Pour plusieurs à la fois, cochez-les dans la liste des utilisateurs ou des lieux, puis Actions > **Modifier** > **Profil de dotation** ; « Aucun » retire le profil. La liste des profils indique ce que chacun décrit, s'il est actif, et ouvre d'un clic les utilisateurs ou les lieux qui l'ont.
 3. **Suivre** : Parc > AssetSign > **Dotations**. Pour chaque profil, combien sont conformes, à combien il manque du matériel, combien en ont trop. Cliquez sur un nombre pour voir la liste, filtrez par nom, profil, résultat ou groupe, puis exportez en CSV.
 4. **Corriger** : **Attribuer** ouvre « Nouvelle attribution » pour cette personne, avec le matériel en stock parmi ce qui manque. Rien n'est attribué automatiquement.
+
+Chaque personne qui a un profil le voit dans « Mon matériel », à côté du nombre de matériels, avec une icône : conforme ou non conforme.
 
 Ce qui compte :
 
@@ -1253,9 +1255,11 @@ An **equipment profile** says what equipment a person or a location should have:
 ![Expected equipment page: people compared with their profile](docs/screenshots/dotations.png)
 
 1. **Create the profile**: Setup > Dropdowns > AssetSign > **Equipment profiles**. Choose the entity, "User" or "Location", then add one line per expected item: the type ("all types" of computer, or "Laptop" only) and the quantity. GLPI custom assets are offered too. A profile without any line means: no equipment expected.
-2. **Choose it**: **Expected equipment** tab of a user or a location. For several at once, tick them in the list of users or locations, then Actions > **Choose the equipment profile**.
+2. **Choose it**: **Expected equipment** tab of a user or a location. For several at once, tick them in the list of users or locations, then Actions > **Update** > **Equipment profile**; "None" removes the profile. The list of profiles shows what each one describes, whether it is active, and opens the users or locations that have it in one click.
 3. **Follow up**: Assets > AssetSign > **Expected equipment**. For each profile, how many are compliant, how many are missing equipment, how many have too much. Click a number to see the list, filter by name, profile, result or group, then export to CSV.
 4. **Correct**: **Assign** opens "New handover" for this person, with the assets in stock among what is missing. Nothing is assigned automatically.
+
+Everyone who has a profile sees it in "My equipment", next to the number of assets, with an icon: compliant or not compliant.
 
 What counts:
 

@@ -15940,9 +15940,6 @@ msgstr "Профиль оснащения: %1$s, ранее: %2$s"
 msgid "Dotation"
 msgstr "Оснащение"
 
-msgid "Choisir le profil de dotation"
-msgstr "Выбрать профиль оснащения"
-
 #, php-format
 msgid "Ce profil ne vaut pas pour l'entité de %s."
 msgstr "Этот профиль не действует для организации: %s."
@@ -17267,3 +17264,19 @@ msgstr "Статус, который не существует или не ви�
 
 msgid "Un accessoire qui n'existe pas, est désactivé ou n'est pas visible n'a pas été ajouté au kit."
 msgstr "Аксессуар, который не существует, отключен или не виден, не добавлен в комплект."
+
+msgid "Choisissez un profil, ou « Aucun » pour le retirer."
+msgstr "Выберите профиль или «Нет», чтобы убрать его."
+
+#, php-format
+msgid "Vous ne pouvez pas changer le profil de dotation de %s."
+msgstr "Вы не можете изменить профиль оснащения: %s."
+
+msgid "Qui a ce profil"
+msgstr "У кого этот профиль"
+
+msgid "Voir les utilisateurs"
+msgstr "Показать пользователей"
+
+msgid "Voir les lieux"
+msgstr "Показать местоположения"

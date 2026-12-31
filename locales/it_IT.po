@@ -14973,9 +14973,6 @@ msgstr "Profilo di dotazione: %1$s, prima: %2$s"
 msgid "Dotation"
 msgstr "Dotazione"
 
-msgid "Choisir le profil de dotation"
-msgstr "Scegliere il profilo di dotazione"
-
 #, php-format
 msgid "Ce profil ne vaut pas pour l'entité de %s."
 msgstr "Questo profilo non vale per l'entità di %s."
@@ -15901,3 +15898,19 @@ msgstr "Uno stato inesistente o non visibile in questa entità non è stato salv
 
 msgid "Un accessoire qui n'existe pas, est désactivé ou n'est pas visible n'a pas été ajouté au kit."
 msgstr "Un accessorio inesistente, disattivato o non visibile non è stato aggiunto al kit."
+
+msgid "Choisissez un profil, ou « Aucun » pour le retirer."
+msgstr "Scegliere un profilo, oppure «Nessuno» per rimuoverlo."
+
+#, php-format
+msgid "Vous ne pouvez pas changer le profil de dotation de %s."
+msgstr "Non è possibile modificare il profilo di dotazione di %s."
+
+msgid "Qui a ce profil"
+msgstr "Chi ha questo profilo"
+
+msgid "Voir les utilisateurs"
+msgstr "Vedi gli utenti"
+
+msgid "Voir les lieux"
+msgstr "Vedi le ubicazioni"

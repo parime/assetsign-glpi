@@ -32,7 +32,7 @@ use User;
  *
  * Lignes attendues en JSON (`item_lines`) : [{itemtype, types_id, quantity}], `types_id` à 0 pour tous
  * les types de ce matériel. Le choix du profil est dans EquipmentAllocation, le calcul dans
- * EquipmentCompliance. Sans profil actif, ni page, ni onglet, ni action de masse.
+ * EquipmentCompliance. Sans profil actif, ni page, ni onglet, ni colonne dans les listes.
  */
 class EquipmentProfile extends CommonDropdown
 {
@@ -41,6 +41,12 @@ class EquipmentProfile extends CommonDropdown
 
    public const MAX_LINES = 50;
    public const MAX_QUANTITY = 999;
+
+   /** Colonnes de la liste (issue #647) : ce que le profil décrit, actif, et le lien vers qui l'a. */
+   private const LIST_COLUMNS = [612, 611, 613];
+
+   /** Réglage noté une fois ces colonnes proposées : une colonne retirée ensuite n'est jamais remise. */
+   public const COLUMNS_KEY = 'equipment_profile_columns';
 
    public static function getTypeName($nb = 0): string {
       return _n('Profil de dotation', 'Profils de dotation', $nb, 'assetsign');
@@ -251,6 +257,11 @@ class EquipmentProfile extends CommonDropdown
             'id' => '612', 'table' => self::getTable(), 'field' => 'target_itemtype', 'name' => __('Ce profil décrit', 'assetsign'),
             'datatype' => 'specific', 'searchtype' => ['equals', 'notequals'], 'massiveaction' => false,
          ],
+         [
+            'id' => '613', 'table' => self::getTable(), 'field' => 'id', 'name' => __('Qui a ce profil', 'assetsign'),
+            'datatype' => 'specific', 'additionalfields' => ['target_itemtype', 'is_active'],
+            'nosearch' => true, 'nosort' => true, 'massiveaction' => false,
+         ],
       ]);
    }
 
@@ -259,6 +270,14 @@ class EquipmentProfile extends CommonDropdown
          $value = is_array($values) ? ($values[$field] ?? '') : $values;
 
          return htmlescape(self::targetLabels()[$value] ?? '');
+      }
+      if ($field === 'id' && is_array($values) && isset($values['target_itemtype'])) {
+         $target = (string) $values['target_itemtype'];
+
+         return TemplateRenderer::getInstance()->render('@assetsign/_equipment_profile_targets.html.twig', [
+            'is_user' => $target === User::class,
+            'url'     => EquipmentAllocation::targetsUrl($target, (int) $values['id'], !empty($values['is_active'])),
+         ]);
       }
 
       return parent::getSpecificValueToDisplay($field, $values, $options);
@@ -276,7 +295,7 @@ class EquipmentProfile extends CommonDropdown
 
    // ----------------------------------------------------------------------------------- Choix
 
-   /** Un profil actif de ce type est visible : la page, l'onglet et l'action de masse s'affichent. */
+   /** Un profil actif de ce type est visible : la page, l'onglet et la colonne des listes s'affichent. */
    public static function isAvailableFor(string $target): bool {
       return countElementsInTable(self::getTable(), self::visibleCriteria($target)) > 0;
    }
@@ -367,5 +386,29 @@ class EquipmentProfile extends CommonDropdown
                 KEY `name` (`name`)
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;");
       }
+      self::addListColumns();
+   }
+
+   /** Issue #647 : colonnes ajoutées une seule fois à la vue commune et aux vues personnelles de la liste. */
+   private static function addListColumns(): void {
+      global $DB;
+
+      if (!empty(\Config::getConfigurationValues(Compat\Http::CONFIG_CONTEXT, [self::COLUMNS_KEY])[self::COLUMNS_KEY])) {
+         return;
+      }
+      $views = ['0|central' => []];
+      foreach ($DB->request(['FROM' => 'glpi_displaypreferences', 'WHERE' => ['itemtype' => self::class]]) as $row) {
+         $views[$row['users_id'] . '|' . $row['interface']][(int) $row['num']] = (int) $row['rank'];
+      }
+      foreach ($views as $view => $ranks) {
+         [$usersId, $interface] = explode('|', $view, 2);
+         $rank = $ranks === [] ? 0 : max($ranks);
+         foreach (array_diff(self::LIST_COLUMNS, array_keys($ranks)) as $num) {
+            $DB->insert('glpi_displaypreferences', [
+               'itemtype' => self::class, 'num' => $num, 'rank' => ++$rank, 'users_id' => (int) $usersId, 'interface' => $interface,
+            ]);
+         }
+      }
+      \Config::setConfigurationValues(Compat\Http::CONFIG_CONTEXT, [self::COLUMNS_KEY => '1']);
    }
 }

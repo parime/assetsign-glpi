@@ -14701,9 +14701,6 @@ msgstr "Equipment profile: %1$s, before: %2$s"
 msgid "Dotation"
 msgstr "Expected equipment"
 
-msgid "Choisir le profil de dotation"
-msgstr "Choose the equipment profile"
-
 #, php-format
 msgid "Ce profil ne vaut pas pour l'entité de %s."
 msgstr "This profile does not apply to the entity of %s."
@@ -15627,3 +15624,19 @@ msgstr "A status that does not exist or is not visible in this entity was not sa
 
 msgid "Un accessoire qui n'existe pas, est désactivé ou n'est pas visible n'a pas été ajouté au kit."
 msgstr "An accessory that does not exist, is disabled or is not visible was not added to the kit."
+
+msgid "Choisissez un profil, ou « Aucun » pour le retirer."
+msgstr "Choose a profile, or \"None\" to remove it."
+
+#, php-format
+msgid "Vous ne pouvez pas changer le profil de dotation de %s."
+msgstr "You cannot change the equipment profile of %s."
+
+msgid "Qui a ce profil"
+msgstr "Who has this profile"
+
+msgid "Voir les utilisateurs"
+msgstr "View users"
+
+msgid "Voir les lieux"
+msgstr "View locations"

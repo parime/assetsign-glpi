@@ -23,6 +23,7 @@ use GlpiPlugin\Assetsign\ChecklistItem;
 use GlpiPlugin\Assetsign\Compat\Http;
 use GlpiPlugin\Assetsign\CustodyCase;
 use GlpiPlugin\Assetsign\Departure;
+use GlpiPlugin\Assetsign\EquipmentProfile;
 use GlpiPlugin\Assetsign\Kit;
 use GlpiPlugin\Assetsign\Maintenance;
 use GlpiPlugin\Assetsign\MaintenanceChecklistItem;
@@ -132,6 +133,25 @@ class UpgradeSeedingTest extends AssetsignTestCase
         $this->assertSame([1, 2, 3, 4], $this->columns(Template::class), 'une colonne retirée reste retirée');
     }
 
+    /** Issue #647 : liste des profils de dotation, colonnes ajoutées une fois, jamais remises après un retrait. */
+    public function testEquipmentProfileColumnsAreAddedOnce(): void
+    {
+        global $DB;
+        $where = ['itemtype' => EquipmentProfile::class];
+        $DB->delete('glpi_displaypreferences', $where);
+        $DB->insert('glpi_displaypreferences', $where + ['num' => 16, 'rank' => 1, 'users_id' => 2, 'interface' => 'central']);
+        \Config::setConfigurationValues(Http::CONFIG_CONTEXT, [EquipmentProfile::COLUMNS_KEY => '']);
+
+        $this->reinstall();
+
+        $this->assertSame(3, countElementsInTable('glpi_displaypreferences', $where + ['users_id' => 0]));
+        $this->assertSame(4, countElementsInTable('glpi_displaypreferences', $where + ['users_id' => 2]));
+
+        $DB->delete('glpi_displaypreferences', $where + ['num' => 613]);
+        $this->reinstall();
+        $this->assertSame(0, countElementsInTable('glpi_displaypreferences', $where + ['num' => 613]), 'une colonne retirée reste retirée');
+    }
+
     /** Issue #607 : un gabarit de la racine sert à toutes les entités, la colonne le dit après la mise à jour. */
     public function testRootTemplatesAreMarkedRecursive(): void
     {
@@ -157,6 +177,7 @@ class UpgradeSeedingTest extends AssetsignTestCase
             Maintenance::install($migration);
             Movement::install($migration);
             CustodyCase::install($migration);
+            EquipmentProfile::install($migration);
         } finally {
             ob_end_clean();
         }

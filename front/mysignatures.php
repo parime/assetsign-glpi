@@ -313,6 +313,8 @@ TemplateRenderer::getInstance()->display('@assetsign/my_signatures.html.twig', [
     'team_url'   => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/myteam.php',
     // Issue #194
     'equipment'     => MyEquipment::forSelfService($usersId),
+    // Issue #649
+    'equipment_profile' => MyEquipment::equipmentProfile($usersId),
     'problem_types' => MyEquipment::getProblemTypes(),
     'can_report'    => match ($reportMode) {
         ReportRouting::MODE_DISABLED => false,

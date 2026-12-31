@@ -15116,9 +15116,6 @@ msgstr "Ausstattungsprofil: %1$s, vorher: %2$s"
 msgid "Dotation"
 msgstr "Ausstattung"
 
-msgid "Choisir le profil de dotation"
-msgstr "Ausstattungsprofil wählen"
-
 #, php-format
 msgid "Ce profil ne vaut pas pour l'entité de %s."
 msgstr "Dieses Profil gilt nicht für die Entität von %s."
@@ -16044,3 +16041,19 @@ msgstr "Ein Status, der nicht existiert oder in dieser Entität nicht sichtbar i
 
 msgid "Un accessoire qui n'existe pas, est désactivé ou n'est pas visible n'a pas été ajouté au kit."
 msgstr "Ein Zubehör, das nicht existiert, deaktiviert oder nicht sichtbar ist, wurde dem Kit nicht hinzugefügt."
+
+msgid "Choisissez un profil, ou « Aucun » pour le retirer."
+msgstr "Wählen Sie ein Profil oder „Keines“, um es zu entfernen."
+
+#, php-format
+msgid "Vous ne pouvez pas changer le profil de dotation de %s."
+msgstr "Sie können das Ausstattungsprofil von %s nicht ändern."
+
+msgid "Qui a ce profil"
+msgstr "Wer dieses Profil hat"
+
+msgid "Voir les utilisateurs"
+msgstr "Benutzer anzeigen"
+
+msgid "Voir les lieux"
+msgstr "Standorte anzeigen"
