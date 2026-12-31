@@ -193,6 +193,7 @@ final class BadgeTest extends AssetsignTestCase
    // --------------------------------------------------------------------------------- Réglage
 
    public function testNothingIsTrackedUntilEnabled(): void {
+      global $DB;
       $badge = $this->badge('PHPUNIT-BADGE', $this->holderId);
       self::assertTrue(Badge::isBadge($badge));
       self::assertNotNull(Badge::tabData($badge));
@@ -206,7 +207,8 @@ final class BadgeTest extends AssetsignTestCase
       self::assertNull(Badge::editable($this->itemtype, $badge->getID()));
       self::assertNotContains('PHPUNIT-BADGE', $this->listed());
       self::assertNotContains($this->itemtype, Badge::activeItemtypes());
-      self::assertSame(0, (int) Config::getForEntity($this->createTestEntity(0, 'PHPUnit neuve'))->fields['enable_badges']);
+      // Valeur d'une installation neuve, quel que soit le réglage de l'instance de test.
+      self::assertSame(0, (int) $DB->listFields(Config::getTable())['enable_badges']['Default']);
    }
 
    public function testOnlyCustomAssetsCanBeBadges(): void {
@@ -233,6 +235,19 @@ final class BadgeTest extends AssetsignTestCase
       $input = ConfigTransfer::buildFormInput($fields, []);
       self::assertSame($this->itemtype, $input['badge_itemtype']);
       self::assertSame(1, (int) $input['enable_badges']);
+   }
+
+   public function testActivationKeepsThePassportHistoryVisible(): void {
+      // Installation neuve : la colonne vaut NULL, lue comme « tous les types ».
+      $all = [0, 1, 2, 3, 4, 5, 6, 7];
+      $input = ConfigTransfer::buildFormInput(['passport_visible_types' => null], []);
+      self::assertSame($all, $input['passport_visible_types']);
+      // Une liste vidée volontairement le reste.
+      self::assertSame([], ConfigTransfer::buildFormInput(['passport_visible_types' => '[]'], [])['passport_visible_types']);
+
+      $this->settings(['enable_badges' => 0, 'badge_itemtype' => '', 'passport_visible_types' => null]);
+      $this->load(Badge::createType($this->entityId));
+      self::assertSame($all, Config::getForEntity($this->entityId)->getPassportVisibleTypes());
    }
 
    public function testCreateTypeOnDemand(): void {
@@ -281,7 +296,8 @@ final class BadgeTest extends AssetsignTestCase
       $office = $this->profile('Bureaux');
       $foreign = $this->profile('Ailleurs', $this->createTestEntity(0, 'PHPUnit ailleurs'));
 
-      self::assertSame([$office => 'Bureaux', $zone => 'Zone technique'], BadgeAccess::choicesFor($badge));
+      // L'instance peut avoir ses propres profils : seuls ceux du test comptent.
+      self::assertSame([$office => 'Bureaux', $zone => 'Zone technique'], array_intersect_key(BadgeAccess::choicesFor($badge), [$zone => 1, $office => 1]));
       self::assertArrayNotHasKey($foreign, BadgeAccess::choicesFor($badge));
       BadgeAccess::add($badge, $zone, '');
       BadgeAccess::add($badge, $office, '2099-12-31');

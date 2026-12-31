@@ -984,6 +984,9 @@ final class ConfigTransfer
     * @return array<string, mixed>
     */
    public static function buildFormInput(array $current, array $overrides): array {
+      // NULL = jamais réglé, lu partout comme « tous les types » : le réécrire en liste vide
+      // masquerait tout l'historique du Passeport.
+      $current['passport_visible_types'] ??= '[0,1,2,3,4,5,6,7]';
       $input = $current;
       // Jamais transmis : un champ vide conserve l'adresse du webhook enregistrée.
       unset($input['chat_webhook_url'], $input['provider_config']);
