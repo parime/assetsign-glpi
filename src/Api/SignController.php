@@ -61,7 +61,7 @@ final class SignController
 
        $assetsign = new Assetsign();
       if (!$assetsign->getFromDB((int) $token->fields['plugin_assetsign_assetsigns_id'])) {
-          throw new \RuntimeException(__('Attribution introuvable.', 'assetsign'));
+          throw new \RuntimeException(__('Fiche introuvable.', 'assetsign'));
       }
 
        $this->assertCurrentUserIsAuthorizedSigner($assetsign, $token);

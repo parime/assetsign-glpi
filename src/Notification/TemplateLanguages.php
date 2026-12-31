@@ -36,6 +36,9 @@ final class TemplateLanguages
    /** Langues GLPI servies par les textes français. */
    public const FRENCH = ['fr_FR', 'fr_BE', 'fr_CA'];
 
+   /** Tournures des textes livrés par les versions précédentes : un texte resté tel quel est reconnu. */
+   private const FORMER_WORDING = ['finaliser cette attribution' => 'finaliser cette remise'];
+
    /**
     * Traductions à semer : langue GLPI ('' pour la traduction par défaut) => langue du texte.
     *
@@ -69,6 +72,7 @@ final class TemplateLanguages
 
    private static function normalize(string $text): string {
        $text = html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+       $text = str_replace(array_keys(self::FORMER_WORDING), self::FORMER_WORDING, $text);
        return trim((string) preg_replace('/\s+/u', ' ', $text));
    }
 

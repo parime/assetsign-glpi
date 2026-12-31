@@ -45,7 +45,7 @@ final class ArrivalLogic
    public const DEFAULT_TASKS = "Commander ou préparer le poste de travail\n"
       . "Attribuer les licences logicielles\n"
       . "Créer les accès (badge, comptes applicatifs, messagerie)\n"
-      . "Remettre le matériel et faire signer la fiche d'attribution";
+      . "Remettre le matériel et faire signer la fiche de remise";
 
     /**
      * Réactivation d'un compte : `is_active` passe de 0 à 1 lors de cette mise à jour.

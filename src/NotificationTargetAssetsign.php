@@ -76,7 +76,7 @@ class NotificationTargetAssetsign extends NotificationTarget
 
    public function getEvents(): array {
        return PluginNotifications::labels([
-           'new'           => __('Nouvelle attribution de matériel', 'assetsign'),
+           'new'           => __('Nouveau document à signer', 'assetsign'),
            'reminder'      => __('Relance de signature', 'assetsign'),
            'signed'        => __('Document signé', 'assetsign'),
            'expired'       => __('Document expiré', 'assetsign'),
@@ -90,7 +90,7 @@ class NotificationTargetAssetsign extends NotificationTarget
            // responsable hierarchique.
            'cosignature_requested' => __('Contre-signature requise', 'assetsign'),
            // Issue #179 : feuille restee en brouillon (rappel au technicien).
-           'draft_pending' => __('Feuille restée en brouillon', 'assetsign'),
+           'draft_pending' => __('Fiche restée en brouillon', 'assetsign'),
            // Issue #193 : pret temporaire arrivant a echeance.
            'loan_due' => __('Prêt arrivant à échéance', 'assetsign'),
        ]);
@@ -262,7 +262,7 @@ class NotificationTargetAssetsign extends NotificationTarget
        $tags = [
            'assetsign.action'    => __('Événement', 'assetsign'),
            'assetsign.id'        => __('Identifiant', 'assetsign'),
-           'assetsign.type'      => __('Type d\'attribution', 'assetsign'),
+           'assetsign.type'      => __('Type de fiche', 'assetsign'),
            'assetsign.item.name' => __('Matériel', 'assetsign'),
            'assetsign.user.name' => __('Bénéficiaire', 'assetsign'),
            'assetsign.location'  => __('Lieu du matériel', 'assetsign'),

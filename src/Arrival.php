@@ -80,7 +80,7 @@ class Arrival extends Compat\Base\ArrivalBase
          __('Commander ou préparer le poste de travail', 'assetsign'),
          __('Attribuer les licences logicielles', 'assetsign'),
          __('Créer les accès (badge, comptes applicatifs, messagerie)', 'assetsign'),
-         __('Remettre le matériel et faire signer la fiche d\'attribution', 'assetsign'),
+         __('Remettre le matériel et faire signer la fiche de remise', 'assetsign'),
       ]);
    }
 
@@ -210,7 +210,7 @@ class Arrival extends Compat\Base\ArrivalBase
             ? sprintf(__('Arrivée de %1$s le %2$s : préparez son poste, ses accès et son matériel.', 'assetsign'), $name, $date)
             : sprintf(__('Arrivée de %s : préparez son poste, ses accès et son matériel.', 'assetsign'), $name)),
          TwigBlocks::list($templateTask !== '' ? [] : $tasks),
-         TwigBlocks::p(__('Le matériel se remet depuis l\'onglet « Remise de matériel » de ce ticket : la fiche d\'attribution est envoyée à la personne pour signature.', 'assetsign')),
+         TwigBlocks::p(__('Le matériel se remet depuis l\'onglet « Remise de matériel » de ce ticket : la fiche de remise est envoyée à la personne pour signature.', 'assetsign')),
          // Issue #456 : la personne arrivante a son nom dans le titre et un suivi la concerne plus bas.
          ...TicketEntity::missingActorBlocks($entitiesId, [TicketEntity::ROLE_TECHNICIAN => $tech !== $usersId ? $tech : 0]),
       ]);

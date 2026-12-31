@@ -20,7 +20,7 @@
       {# Issue #536 : compte rendu d'intervention rattaché à un ticket. #}
       <h2><i class="ti ti-clipboard-check me-1"></i>{{ types[item.fields.type] }} #{{ item.fields.id }}</h2>
     {% else %}
-      <h2>{{ _n('Attribution', 'Attributions', 1, 'assetsign') }} #{{ item.fields.id }} - {{ types[item.fields.type] }}</h2>
+      <h2>{{ __('Fiche n° %s', 'assetsign')|format(item.fields.id) }} - {{ types[item.fields.type] }}</h2>
     {% endif %}
     {# Issue #273 : reference de document, quand elle differe de l'identifiant interne #}
     {% if item.fields.reference|default('') is not empty and item.fields.reference != item.fields.id ~ '' %}
@@ -100,7 +100,7 @@
       {% if not newcomer|default(null) %}
       <div class="alert alert-warning d-flex flex-wrap align-items-center gap-2">
         <i class="ti ti-mail-pause"></i>
-        <div class="flex-fill">{{ __('Brouillon : cette feuille n\'a pas encore été envoyée au bénéficiaire. Complétez-la si besoin, puis envoyez-la.', 'assetsign') }}</div>
+        <div class="flex-fill">{{ __('Brouillon : cette fiche n\'a pas encore été envoyée au bénéficiaire. Complétez-la si besoin, puis envoyez-la.', 'assetsign') }}</div>
         <form method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/assetsign.form.php" class="d-inline">
           <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
           <input type="hidden" name="id" value="{{ item.fields.id }}">
@@ -112,7 +112,7 @@
 
       {# Issue #163 : modifier la feuille avant l'envoi #}
       <div class="card mb-3">
-        <div class="card-header"><h3 class="card-title"><i class="ti ti-pencil me-1"></i>{{ __('Préparer la feuille avant l\'envoi', 'assetsign') }}</h3></div>
+        <div class="card-header"><h3 class="card-title"><i class="ti ti-pencil me-1"></i>{{ __('Préparer la fiche avant l\'envoi', 'assetsign') }}</h3></div>
         <div class="card-body">
           <form method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/assetsign.form.php" class="row g-3 align-items-end">
             <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
@@ -171,7 +171,7 @@
               <a class="ms-2" href="{{ 'Ticket'|itemtype_form_path(item.fields.loan_tickets_id) }}"><i class="ti ti-ticket me-1"></i>{{ __('Ticket n° %d', 'assetsign')|format(item.fields.loan_tickets_id) }}</a>
             {% endif %}
           {% else %}
-            {{ __('Attribution définitive. Indiquez une date de retour pour en faire un prêt temporaire : rappel avant l\'échéance, puis ticket en cas de retard.', 'assetsign') }}
+            {{ __('Remise définitive. Indiquez une date de retour pour en faire un prêt temporaire : rappel avant l\'échéance, puis ticket en cas de retard.', 'assetsign') }}
           {% endif %}
         </div>
         {% if can_edit_loan|default(false) %}
@@ -801,7 +801,7 @@
     {% set accessory_return = is_return|default(false) %}
     <h3 class="mt-4"><i class="ti ti-{{ accessory_return ? 'arrow-back-up' : 'paperclip' }} me-1"></i>{{ accessory_return ? __('Accessoires rendus', 'assetsign') : __('Accessoires remis', 'assetsign') }}</h3>
     {% if accessory_return and accessories|length %}
-      <p class="text-muted small">{{ __('Les accessoires remis avec ce matériel lors de l\'attribution sont repris automatiquement. Décochez un accessoire que la personne n\'a pas rendu, puis enregistrez : le document indiquera « Non rendu ».', 'assetsign') }}</p>
+      <p class="text-muted small">{{ __('Les accessoires remis avec ce matériel sont repris automatiquement. Décochez un accessoire que la personne n\'a pas rendu, puis enregistrez : le document indiquera « Non rendu ».', 'assetsign') }}</p>
       {% if can_edit_accessories %}
         <form method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/assetsign.form.php" id="assetsign-accessory-return-form">
           <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
@@ -846,7 +846,7 @@
                   {{ a.name }}
                 {% endif %}
                 {% if accessory_return and a.source_assetsigns_id|default(0) %}
-                  <span class="badge bg-primary-subtle text-primary-emphasis ms-1" title="{{ __('Repris automatiquement de l\'attribution de ce matériel', 'assetsign') }}"><i class="ti ti-history"></i> {{ __('Repris de l\'attribution', 'assetsign') }}</span>
+                  <span class="badge bg-primary-subtle text-primary-emphasis ms-1" title="{{ __('Repris automatiquement de la remise de ce matériel', 'assetsign') }}"><i class="ti ti-history"></i> {{ __('Repris de la remise', 'assetsign') }}</span>
                 {% endif %}
               </td>
               <td>{{ a.quantity }}</td>

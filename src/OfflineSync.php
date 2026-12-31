@@ -291,7 +291,7 @@ final class OfflineSync
       }
        $device = OfflineApp::sheetForDevice($sheet);
       if ($device['returns'] === null) {
-          return self::refused(__('Le contrôle du retour n\'est plus modifiable sur cette feuille.', 'assetsign'));
+          return self::refused(__('Le contrôle du retour n\'est plus modifiable sur cette fiche.', 'assetsign'));
       }
       if (self::text($payload, 'base') !== $device['returns']['base']) {
           return [

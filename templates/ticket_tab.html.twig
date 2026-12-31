@@ -37,7 +37,7 @@
         </tbody>
       </table>
     {% else %}
-      <p class="text-muted">{{ __('Aucune feuille de remise rattachée à ce ticket.', 'assetsign') }}</p>
+      <p class="text-muted">{{ __('Aucune fiche de remise rattachée à ce ticket.', 'assetsign') }}</p>
     {% endif %}
 
     {% if can_create %}
@@ -65,12 +65,12 @@
             </select>
           </div>
           <div class="col-auto">
-            <button type="submit" name="handover" class="btn btn-primary"><i class="ti ti-arrow-right me-1"></i>{{ __('Préparer la feuille', 'assetsign') }}</button>
+            <button type="submit" name="handover" class="btn btn-primary"><i class="ti ti-arrow-right me-1"></i>{{ __('Préparer la fiche', 'assetsign') }}</button>
           </div>
         </form>
-        <p class="form-text mt-2">{{ __('Le matériel est attribué au bénéficiaire dans GLPI et lié au ticket ; la feuille est préparée en brouillon : vous la complétez (écran, accessoires…) puis l\'envoyez. À la signature, un suivi avec le document signé est ajouté au ticket.', 'assetsign') }}</p>
+        <p class="form-text mt-2">{{ __('Le matériel est attribué au bénéficiaire dans GLPI et lié au ticket ; la fiche est préparée en brouillon : vous la complétez (écran, accessoires…) puis l\'envoyez. À la signature, un suivi avec le document signé est ajouté au ticket.', 'assetsign') }}</p>
       {% else %}
-        <p class="text-muted">{{ __('Aucun matériel disponible (sans utilisateur ou « en stock ») dans les types qui déclenchent une feuille.', 'assetsign') }}</p>
+        <p class="text-muted">{{ __('Aucun matériel disponible (sans utilisateur ou « en stock ») dans les types qui déclenchent une fiche.', 'assetsign') }}</p>
       {% endif %}
     {% endif %}
   </div>

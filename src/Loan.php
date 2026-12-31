@@ -251,10 +251,10 @@ final class Loan
             $name,
             $dueDate
          )),
-         TwigBlocks::p(__('Récupérez le matériel puis faites signer la restitution, ou prolongez le prêt depuis la feuille.', 'assetsign')),
+         TwigBlocks::p(__('Récupérez le matériel puis faites signer la restitution, ou prolongez le prêt depuis la fiche.', 'assetsign')),
          TwigBlocks::link(
             Assetsign::getFormURLWithID((int) $row['id']),
-            sprintf(__('Feuille de prêt n° %d', 'assetsign'), (int) $row['id'])
+            sprintf(__('Fiche de prêt n° %d', 'assetsign'), (int) $row['id'])
          ),
          ...TicketEntity::missingActorBlocks($entitiesId, [TicketEntity::ROLE_TECHNICIAN => $tech]),
       ]);

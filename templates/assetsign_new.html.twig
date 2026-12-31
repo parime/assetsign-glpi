@@ -17,13 +17,13 @@
    cartes, puis le formulaire de l'action choisie. Seuls les matériels lisibles par l'utilisateur
    sont proposés (cf. Assetsign::searchItems()). #}
 <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
-  <h2 class="mb-0 me-auto"><i class="ti ti-file-plus me-2"></i>{{ __('Nouvelle attribution', 'assetsign') }}</h2>
+  <h2 class="mb-0 me-auto"><i class="ti ti-file-plus me-2"></i>{{ __('Nouvelle remise', 'assetsign') }}</h2>
   <a href="{{ list_url }}" class="btn btn-outline-secondary"><i class="ti ti-list me-1"></i>{{ __('Retour à la liste', 'assetsign') }}</a>
 </div>
 
 {% if for_user %}
   <div class="alert alert-info">
-    <div><i class="ti ti-user me-1"></i>{{ __('Attribution pour %s', 'assetsign')|format(for_user_name) }}</div>
+    <div><i class="ti ti-user me-1"></i>{{ __('Remise pour %s', 'assetsign')|format(for_user_name) }}</div>
     {% if missing is not empty %}
       <div>{{ __('Il manque, d\'après son profil de dotation :', 'assetsign') }}
         {% for line in missing %}<span class="badge bg-warning-subtle text-warning-emphasis me-1">{{ line.quantity }} × {{ line.label }}</span>{% endfor %}</div>
@@ -131,7 +131,7 @@
           {% do call('User::dropdown', [{'name': 'users_id', 'value': for_user ?: '', 'right': 'all', 'entity': item.fields.entities_id, 'display_emptychoice': false}]) %}
         </div>
         <div class="col-12 col-md-auto">
-          <button type="submit" name="assign" class="btn btn-primary w-100"><i class="ti ti-user-check me-1"></i>{{ __('Préparer la feuille', 'assetsign') }}</button>
+          <button type="submit" name="assign" class="btn btn-primary w-100"><i class="ti ti-user-check me-1"></i>{{ __('Préparer la fiche', 'assetsign') }}</button>
         </div>
       </form>
 
@@ -156,7 +156,7 @@
           <input type="text" name="newcomer_realname" id="assetsign-newcomer-realname" class="form-control" maxlength="100" autocomplete="off" required>
         </div>
         <div class="col-12 col-md-auto">
-          <button type="submit" name="create_newcomer" value="1" class="btn btn-primary w-100"><i class="ti ti-user-question me-1"></i>{{ __('Préparer la feuille', 'assetsign') }}</button>
+          <button type="submit" name="create_newcomer" value="1" class="btn btn-primary w-100"><i class="ti ti-user-question me-1"></i>{{ __('Préparer la fiche', 'assetsign') }}</button>
         </div>
       </form>
       {% endif %}
@@ -171,7 +171,7 @@
         {% if summary.user %}
           <p class="mb-2">{{ __('Le matériel est retiré à %s, qui signera la restitution.', 'assetsign')|format(summary.user) }}</p>
         {% endif %}
-        <button type="submit" name="assign" class="btn btn-primary"><i class="ti ti-arrow-back-up me-1"></i>{{ __('Préparer la feuille', 'assetsign') }}</button>
+        <button type="submit" name="assign" class="btn btn-primary"><i class="ti ti-arrow-back-up me-1"></i>{{ __('Préparer la fiche', 'assetsign') }}</button>
       </form>
 
       {# Issue #370 : passation directe. Deux fiches (restitution du détenteur actuel, remise à
@@ -222,7 +222,7 @@
         <input type="hidden" name="type" id="assetsign-manual-type" value="">
         {% include '@assetsign/_manual_sheet_fields.html.twig' with {entities_id: item.fields.entities_id} %}
         <div class="col-12 col-md-auto">
-          <button type="submit" class="btn btn-primary w-100"><i class="ti ti-check me-1"></i>{{ __('Préparer la feuille', 'assetsign') }}</button>
+          <button type="submit" class="btn btn-primary w-100"><i class="ti ti-check me-1"></i>{{ __('Préparer la fiche', 'assetsign') }}</button>
         </div>
       </form>
     </div>

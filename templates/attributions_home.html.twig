@@ -33,7 +33,7 @@
 {% endfor %}
 {% if can_create %}
   <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
-    <a href="{{ new_url }}" class="btn btn-primary"><i class="ti ti-file-plus me-1"></i>{{ __('Nouvelle attribution', 'assetsign') }}</a>
+    <a href="{{ new_url }}" class="btn btn-primary"><i class="ti ti-file-plus me-1"></i>{{ __('Nouvelle remise', 'assetsign') }}</a>
     <span class="text-secondary small">{{ __('Choisissez le matériel, puis l\'action : remise, restitution, don, vente ou destruction.', 'assetsign') }}</span>
   </div>
 {% endif %}
@@ -57,9 +57,9 @@
 {% if none_pending %}
   <div class="alert alert-info d-flex flex-wrap align-items-center gap-2" id="assetsign-none-pending" role="status">
     <i class="ti ti-circle-check fs-2"></i>
-    <span class="flex-fill">{{ shows_all ? __('Aucune attribution en attente de signature. Toutes les attributions sont affichées ci-dessous.', 'assetsign') : __('Aucune attribution en attente de signature.', 'assetsign') }}</span>
+    <span class="flex-fill">{{ shows_all ? __('Aucune fiche en attente de signature. Toutes les fiches sont affichées ci-dessous.', 'assetsign') : __('Aucune fiche en attente de signature.', 'assetsign') }}</span>
     {% if not shows_all %}
-      <a href="{{ all_url }}" class="btn btn-sm btn-primary"><i class="ti ti-list me-1"></i>{{ __('Toutes les attributions', 'assetsign') }}</a>
+      <a href="{{ all_url }}" class="btn btn-sm btn-primary"><i class="ti ti-list me-1"></i>{{ __('Toutes les fiches', 'assetsign') }}</a>
     {% endif %}
   </div>
 {% endif %}

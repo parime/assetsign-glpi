@@ -37,7 +37,7 @@
 <ul class="nav nav-tabs assetsign-tabs mb-3" role="tablist" id="assetsign-config-pages">{{ include('@assetsign/_config_general_pages.html.twig', {active: true}, with_context = false) }}</ul>
 <template data-assetsign-config-pages="general">{{ include('@assetsign/_config_general_pages.html.twig', {active: false}, with_context = false) }}</template>
 <template data-assetsign-config-pages="documents">
-  <li class="nav-item" role="presentation"><button class="nav-link text-body" data-bs-toggle="tab" data-bs-target="#tab-handover" type="button" role="tab" data-assetsign-preview-type="0">{{ __('Attribution', 'assetsign') }}</button></li>
+  <li class="nav-item" role="presentation"><button class="nav-link text-body" data-bs-toggle="tab" data-bs-target="#tab-handover" type="button" role="tab" data-assetsign-preview-type="0">{{ __('Remise', 'assetsign') }}</button></li>
   <li class="nav-item" role="presentation"><button class="nav-link text-body" data-bs-toggle="tab" data-bs-target="#tab-return" type="button" role="tab" data-assetsign-preview-type="1">{{ __('Restitution', 'assetsign') }}</button></li>
   <li class="nav-item" role="presentation"><button class="nav-link text-body" data-bs-toggle="tab" data-bs-target="#tab-complements" type="button" role="tab" data-assetsign-preview-type="0">{{ __('Compléments', 'assetsign') }}</button></li>
   <li class="nav-item" role="presentation"><button class="nav-link text-body" data-bs-toggle="tab" data-bs-target="#tab-delegation" type="button" role="tab" data-assetsign-preview-type="0">{{ __('Délégation de signature', 'assetsign') }}</button></li>
@@ -242,13 +242,13 @@
           <div class="mb-3">
             <label class="form-label" for="assetsign-config-form-expiry-warning-days">{{ __('Alerter le technicien avant expiration (jours avant, 0 = désactivé)', 'assetsign') }}</label>
             <input id="assetsign-config-form-expiry-warning-days" type="number" name="expiry_warning_days" class="form-control" value="{{ config.expiry_warning_days|default(3) }}" min="0">
-            <div class="form-text">{{ __('Le technicien à l\'origine de l\'attribution reçoit un e-mail quand il reste ce nombre de jours avant l\'expiration du lien, pour pouvoir relancer le bénéficiaire autrement (appel, passage sur place) avant qu\'il ne soit trop tard.', 'assetsign') }}</div>
+            <div class="form-text">{{ __('Le technicien à l\'origine de la remise reçoit un e-mail quand il reste ce nombre de jours avant l\'expiration du lien, pour pouvoir relancer le bénéficiaire autrement (appel, passage sur place) avant qu\'il ne soit trop tard.', 'assetsign') }}</div>
           </div>
           {# Issue #179 #}
           <div class="mb-3">
-            <label class="form-label" for="assetsign-config-form-draft-reminder-days">{{ __('Rappeler au technicien une feuille restée en brouillon après (jours, 0 = désactivé)', 'assetsign') }}</label>
+            <label class="form-label" for="assetsign-config-form-draft-reminder-days">{{ __('Rappeler au technicien une fiche restée en brouillon après (jours, 0 = désactivé)', 'assetsign') }}</label>
             <input id="assetsign-config-form-draft-reminder-days" type="number" name="draft_reminder_days" class="form-control" value="{{ config.draft_reminder_days|default(3) }}" min="0">
-            <div class="form-text">{{ __('Une feuille préparée mais jamais envoyée (bouton « Plus tard », mode d\'envoi manuel) est rappelée par e-mail au technicien, puis chaque semaine tant qu\'elle reste en brouillon. Les brouillons apparaissent aussi sur la page d\'accueil.', 'assetsign') }}</div>
+            <div class="form-text">{{ __('Une fiche préparée mais jamais envoyée (bouton « Plus tard », mode d\'envoi manuel) est rappelée par e-mail au technicien, puis chaque semaine tant qu\'elle reste en brouillon. Les brouillons apparaissent aussi sur la page d\'accueil.', 'assetsign') }}</div>
           </div>
 
           {# Issue #231 : avis dans Teams, Slack ou Mattermost, en plus des e-mails. L'adresse du
@@ -379,7 +379,7 @@
               <input type="hidden" name="doc_header_enabled" value="0">
               <input type="checkbox" name="doc_header_enabled" value="1" class="form-check-input" id="doc_header_enabled" {{ config.doc_header_enabled|default(0) ? 'checked' : '' }}>
               <label class="form-check-label" for="doc_header_enabled">{{ __('Afficher un en-tête de maîtrise documentaire sur chaque page des PDF', 'assetsign') }}</label>
-              <div class="form-text">{{ __('Cartouche attendu par les organisations certifiées : entreprise, type et titre du document, code du formulaire, révision, date de création du modèle et « Page X sur Y ». Le code et la révision se règlent dans chaque gabarit (onglets Attribution, Restitution...), pas à chaque fiche. Les documents déjà générés ne changent pas.', 'assetsign') }}</div>
+              <div class="form-text">{{ __('Cartouche attendu par les organisations certifiées : entreprise, type et titre du document, code du formulaire, révision, date de création du modèle et « Page X sur Y ». Le code et la révision se règlent dans chaque gabarit (onglets Remise, Restitution...), pas à chaque fiche. Les documents déjà générés ne changent pas.', 'assetsign') }}</div>
             </div>
             <div class="mb-1">
               <label class="form-label" for="doc_header_doc_type">{{ __('Type de document', 'assetsign') }}</label>
@@ -460,7 +460,7 @@
           <div class="mb-3">
             <label class="form-label" for="assetsign-config-form-loan-reminder-days"><i class="ti ti-clock-share me-1"></i>{{ __('Prêt temporaire : rappeler le retour prévu (jours avant, 0 = désactivé)', 'assetsign') }}</label>
             <input id="assetsign-config-form-loan-reminder-days" type="number" name="loan_reminder_days" class="form-control" value="{{ config.loan_reminder_days|default(3) }}" min="0" max="60">
-            <div class="form-text">{{ __('Une attribution avec une date de retour prévue est un prêt. Le bénéficiaire et le technicien reçoivent un e-mail ce nombre de jours avant l\'échéance.', 'assetsign') }}</div>
+            <div class="form-text">{{ __('Une remise avec une date de retour prévue est un prêt. Le bénéficiaire et le technicien reçoivent un e-mail ce nombre de jours avant l\'échéance.', 'assetsign') }}</div>
           </div>
           <div class="mb-3 form-check">
             <input type="hidden" name="loan_overdue_ticket" value="0">
@@ -581,7 +581,7 @@
             <input type="hidden" name="enable_newcomer_sheets" value="0">
             <input type="checkbox" name="enable_newcomer_sheets" value="1" class="form-check-input" id="enable_newcomer_sheets" {{ config.enable_newcomer_sheets|default(0) ? 'checked' : '' }}>
             <label class="form-check-label" for="enable_newcomer_sheets">{{ __('Préparer la fiche d\'un arrivant avant la création de son compte GLPI', 'assetsign') }}</label>
-            <div class="form-text">{{ __('Ajoute l\'action « Arrivant sans compte » à « Nouvelle attribution » : la fiche est préparée au nom saisi. Rien n\'est envoyé ni signé avant qu\'un technicien l\'ait rattachée au compte de la personne. Si l\'arrivée est annulée, le nom saisi est effacé.', 'assetsign') }}</div>
+            <div class="form-text">{{ __('Ajoute l\'action « Arrivant sans compte » à « Nouvelle remise » : la fiche est préparée au nom saisi. Rien n\'est envoyé ni signé avant qu\'un technicien l\'ait rattachée au compte de la personne. Si l\'arrivée est annulée, le nom saisi est effacé.', 'assetsign') }}</div>
           </div>
         </div>
 
@@ -766,7 +766,7 @@
             <input type="hidden" name="enable_don" value="0">
             <input type="checkbox" name="enable_don" value="1" class="form-check-input" id="enable_don" {{ config.enable_don|default(0) ? 'checked' : '' }}>
             <label class="form-check-label" for="enable_don">{{ __('Autoriser la création de fiches de don de matériel', 'assetsign') }}</label>
-            <div class="form-text">{{ __('Ajoute un bouton « Créer une fiche de don » sur l\'onglet Attribution de chaque matériel géré par le plugin.', 'assetsign') }}</div>
+            <div class="form-text">{{ __('Ajoute un bouton « Créer une fiche de don » sur l\'onglet Attributions de chaque matériel géré par le plugin.', 'assetsign') }}</div>
           </div>
 
           <h4 class="mt-4">{{ __('Déclenchement par État du matériel (optionnel)', 'assetsign') }}</h4>
@@ -780,7 +780,7 @@
             <input type="hidden" name="enable_vente" value="0">
             <input type="checkbox" name="enable_vente" value="1" class="form-check-input" id="enable_vente" {{ config.enable_vente|default(0) ? 'checked' : '' }}>
             <label class="form-check-label" for="enable_vente">{{ __('Autoriser la création de fiches de vente de matériel', 'assetsign') }}</label>
-            <div class="form-text">{{ __('Ajoute un bouton « Créer une fiche de vente » (avec prix et date) sur l\'onglet Attribution de chaque matériel géré par le plugin.', 'assetsign') }}</div>
+            <div class="form-text">{{ __('Ajoute un bouton « Créer une fiche de vente » (avec prix et date) sur l\'onglet Attributions de chaque matériel géré par le plugin.', 'assetsign') }}</div>
           </div>
 
           {# Issue #498 : devise réglée une seule fois, onglet Général. #}
@@ -798,7 +798,7 @@
             <input type="hidden" name="enable_destruction" value="0">
             <input type="checkbox" name="enable_destruction" value="1" class="form-check-input" id="enable_destruction" {{ config.enable_destruction|default(0) ? 'checked' : '' }}>
             <label class="form-check-label" for="enable_destruction">{{ __('Autoriser la création de fiches de destruction de matériel', 'assetsign') }}</label>
-            <div class="form-text">{{ __('Ajoute un bouton « Créer une fiche de destruction » (avec prestataire et certificat) sur l\'onglet Attribution de chaque matériel géré par le plugin.', 'assetsign') }}</div>
+            <div class="form-text">{{ __('Ajoute un bouton « Créer une fiche de destruction » (avec prestataire et certificat) sur l\'onglet Attributions de chaque matériel géré par le plugin.', 'assetsign') }}</div>
           </div>
 
           <h4 class="mt-4">{{ __('Déclenchement par État du matériel (optionnel)', 'assetsign') }}</h4>
@@ -808,7 +808,7 @@
 
         {# ---------------------------------------------------------------- Réforme #}
         <div class="tab-pane fade" id="tab-reforme" role="tabpanel">
-          <p class="text-muted">{{ __('Aucune fiche Attribution n\'est créée ici : ce réglage ne fait qu\'écrire automatiquement la date de réforme (champ natif GLPI « Réforme » de l\'onglet Infocom) quand le matériel passe dans l\'un des États ci-dessous, au lieu de la saisir à la main.', 'assetsign') }}</p>
+          <p class="text-muted">{{ __('Aucune fiche de remise n\'est créée ici : ce réglage ne fait qu\'écrire automatiquement la date de réforme (champ natif GLPI « Réforme » de l\'onglet Infocom) quand le matériel passe dans l\'un des États ci-dessous, au lieu de la saisir à la main.', 'assetsign') }}</p>
           <p class="text-muted small">{{ __('Une date de réforme déjà renseignée (saisie manuelle ou déclenchement précédent) n\'est jamais écrasée.', 'assetsign') }}</p>
 
           <h4 class="mt-4">{{ __('Déclenchement par État du matériel', 'assetsign') }}</h4>
@@ -868,13 +868,13 @@
             <strong class="reference-example-text">{{ reference_preview.example is empty ? __('Format vide : la référence est l\'identifiant interne de la fiche (comportement actuel).', 'assetsign') : __('Exemple : %s', 'assetsign')|format(reference_preview.example) }}</strong>
           </div>
           <div class="form-text mb-3" style="max-width: 900px;">
-            {{ __('La référence est attribuée à la création de la fiche et ne change plus : elle figure sur le PDF, dans le commentaire du document GLPI, dans l\'historique du matériel et dans la liste des attributions. Les fiches existantes gardent leur référence actuelle. Un numéro déjà attribué n\'est jamais réattribué, même si le prochain numéro est abaissé : il est sauté.', 'assetsign') }}
+            {{ __('La référence est attribuée à la création de la fiche et ne change plus : elle figure sur le PDF, dans le commentaire du document GLPI, dans l\'historique du matériel et dans la liste des fiches. Les fiches existantes gardent leur référence actuelle. Un numéro déjà attribué n\'est jamais réattribué, même si le prochain numéro est abaissé : il est sauté.', 'assetsign') }}
           </div>
           <div class="mb-3 form-check">
             <input type="hidden" name="enable_observations" value="0">
             <input type="checkbox" name="enable_observations" value="1" class="form-check-input" id="enable_observations" {{ config.enable_observations|default(0) ? 'checked' : '' }}>
             <label class="form-check-label" for="enable_observations">{{ __('Champ « Observations » libre sur chaque fiche', 'assetsign') }}</label>
-            <div class="form-text">{{ __('Si activé, un champ de texte libre devient disponible sur chaque fiche d\'attribution (ex: état constaté du matériel) et apparaît sur le PDF tant que la fiche n\'est pas encore signée.', 'assetsign') }}</div>
+            <div class="form-text">{{ __('Si activé, un champ de texte libre devient disponible sur chaque fiche de remise (ex: état constaté du matériel) et apparaît sur le PDF tant que la fiche n\'est pas encore signée.', 'assetsign') }}</div>
           </div>
           {# Issue #229 : champs du plugin Fields sur la fiche PDF #}
           <div class="mb-3">
@@ -902,22 +902,22 @@
           {# Issues #170 et #163 : envoi des feuilles declenchees automatiquement #}
           {% set sending_mode = config.confirm_before_sending|default(1) %}
           <div class="mb-3">
-            <label class="form-label" for="confirm_before_sending"><i class="ti ti-send me-1"></i>{{ __('Envoi des feuilles déclenchées automatiquement', 'assetsign') }}</label>
+            <label class="form-label" for="confirm_before_sending"><i class="ti ti-send me-1"></i>{{ __('Envoi des fiches déclenchées automatiquement', 'assetsign') }}</label>
             <select name="confirm_before_sending" id="confirm_before_sending" class="form-select" style="max-width: 640px;">
               <option value="1" {{ sending_mode == 1 ? 'selected' : '' }}>{{ __('Demander confirmation à l\'attribution (recommandé)', 'assetsign') }}</option>
               <option value="2" {{ sending_mode == 2 ? 'selected' : '' }}>{{ __('Manuel : préparer en brouillon, envoi par bouton', 'assetsign') }}</option>
               <option value="0" {{ sending_mode == 0 ? 'selected' : '' }}>{{ __('Immédiat : envoyer sans rien demander', 'assetsign') }}</option>
             </select>
             <div class="form-text">
-              {{ __('Confirmation : attribuer un matériel depuis sa fiche ouvre une fenêtre pour compléter la feuille (écrans, périphériques, téléphones…) et choisir de l\'envoyer maintenant, plus tard ou pas du tout ; sans technicien devant l\'écran (inventaire automatique, actions massives), elle part directement.', 'assetsign') }}
-              {{ __('Manuel : aucune feuille ne part toute seule ; elles attendent en brouillon, avec un bouton « Envoyer pour signature » dans l\'onglet Attributions du matériel.', 'assetsign') }}
+              {{ __('Confirmation : attribuer un matériel depuis sa fiche ouvre une fenêtre pour compléter la fiche (écrans, périphériques, téléphones…) et choisir de l\'envoyer maintenant, plus tard ou pas du tout ; sans technicien devant l\'écran (inventaire automatique, actions massives), elle part directement.', 'assetsign') }}
+              {{ __('Manuel : aucune fiche ne part toute seule ; elles attendent en brouillon, avec un bouton « Envoyer pour signature » dans l\'onglet Attributions du matériel.', 'assetsign') }}
             </div>
           </div>
           <div class="mb-3 form-check">
             <input type="hidden" name="ignore_inventory_changes" value="0">
             <input type="checkbox" name="ignore_inventory_changes" value="1" class="form-check-input" id="ignore_inventory_changes" {{ config.ignore_inventory_changes|default(0) ? 'checked' : '' }}>
             <label class="form-check-label" for="ignore_inventory_changes"><i class="ti ti-robot me-1"></i>{{ __('Ignorer les changements faits par l\'inventaire automatique', 'assetsign') }}</label>
-            <div class="form-text">{{ __('Si activé, quand l\'inventaire automatique vide ou change le champ Utilisateur d\'un matériel (agent qui ne remonte plus l\'utilisateur, mouvement interne…), aucune feuille n\'est créée ni envoyée. Seules les attributions faites par une personne déclenchent une feuille.', 'assetsign') }}</div>
+            <div class="form-text">{{ __('Si activé, quand l\'inventaire automatique vide ou change le champ Utilisateur d\'un matériel (agent qui ne remonte plus l\'utilisateur, mouvement interne…), aucune fiche n\'est créée ni envoyée. Seules les attributions faites par une personne déclenchent une fiche.', 'assetsign') }}</div>
           </div>
           <div class="mb-3 form-check">
             <input type="hidden" name="auto_attach_connected_items" value="0">
@@ -930,7 +930,7 @@
             {{ include('@assetsign/components/multiple_choice.html.twig', {
               choice: state_lists.stock_states, name: 'stock_states', can_edit: can_edit,
               label: __('Statuts considérés comme « en stock »', 'assetsign'),
-              help: __('Le matériel dans l\'un de ces statuts est proposé en premier quand on ajoute un élément à une feuille. Si aucun statut n\'est choisi, c\'est le matériel sans utilisateur qui est proposé.', 'assetsign'),
+              help: __('Le matériel dans l\'un de ces statuts est proposé en premier quand on ajoute un élément à une fiche. Si aucun statut n\'est choisi, c\'est le matériel sans utilisateur qui est proposé.', 'assetsign'),
             }, with_context = false) }}
           </div>
           {# Issue #178 : controle du retour du materiel remis avec #}
@@ -953,7 +953,7 @@
                 {% endfor %}
               </select>
             </div>
-            <div class="col-12 form-text mt-1">{{ __('À la restitution, le matériel remis avec le poste est repris sur la feuille : un élément rendu ou abîmé n\'a plus d\'utilisateur dans GLPI et prend le statut choisi ci-dessus.', 'assetsign') }}</div>
+            <div class="col-12 form-text mt-1">{{ __('À la restitution, le matériel remis avec le poste est repris sur la fiche : un élément rendu ou abîmé n\'a plus d\'utilisateur dans GLPI et prend le statut choisi ci-dessus.', 'assetsign') }}</div>
           </div>
           <div class="mb-3 form-check">
             <input type="hidden" name="return_missing_ticket" value="0">
@@ -963,20 +963,20 @@
           <div class="mb-3 form-check">
             <input type="hidden" name="resolve_ticket_on_signature" value="0">
             <input type="checkbox" name="resolve_ticket_on_signature" value="1" class="form-check-input" id="resolve_ticket_on_signature" {{ config.resolve_ticket_on_signature|default(1) ? 'checked' : '' }}>
-            <label class="form-check-label" for="resolve_ticket_on_signature"><i class="ti ti-ticket me-1"></i>{{ __('Résoudre le ticket lié quand la feuille est signée', 'assetsign') }}</label>
-            <div class="form-text">{{ __('Une feuille préparée depuis un ticket (onglet « Remise de matériel ») ajoute toujours un suivi au ticket avec le document signé ; si cette case est cochée, le ticket est aussi résolu.', 'assetsign') }}</div>
+            <label class="form-check-label" for="resolve_ticket_on_signature"><i class="ti ti-ticket me-1"></i>{{ __('Résoudre le ticket lié quand la fiche est signée', 'assetsign') }}</label>
+            <div class="form-text">{{ __('Une fiche préparée depuis un ticket (onglet « Remise de matériel ») ajoute toujours un suivi au ticket avec le document signé ; si cette case est cochée, le ticket est aussi résolu.', 'assetsign') }}</div>
           </div>
           {# Issue #508 : dates natives de l'onglet Gestion, désactivées par défaut #}
           <div class="mb-3 form-check">
             <input type="hidden" name="fill_use_date" value="0">
             <input type="checkbox" name="fill_use_date" value="1" class="form-check-input" id="fill_use_date" {{ config.fill_use_date|default(0) ? 'checked' : '' }}>
-            <label class="form-check-label" for="fill_use_date"><i class="ti ti-calendar-check me-1"></i>{{ __('Renseigner la date de mise en service à la première attribution signée', 'assetsign') }}</label>
+            <label class="form-check-label" for="fill_use_date"><i class="ti ti-calendar-check me-1"></i>{{ __('Renseigner la date de mise en service à la première remise signée', 'assetsign') }}</label>
             <div class="form-text">{{ __('Champ « Date de mise en service » de l\'onglet Gestion du matériel. Une date déjà saisie n\'est jamais remplacée.', 'assetsign') }}</div>
           </div>
           <div class="mb-3 form-check">
             <input type="hidden" name="fill_inventory_date" value="0">
             <input type="checkbox" name="fill_inventory_date" value="1" class="form-check-input" id="fill_inventory_date" {{ config.fill_inventory_date|default(0) ? 'checked' : '' }}>
-            <label class="form-check-label" for="fill_inventory_date"><i class="ti ti-scan me-1"></i>{{ __('Renseigner la date du dernier inventaire physique à l\'attribution signée, à la restitution signée et au scan', 'assetsign') }}</label>
+            <label class="form-check-label" for="fill_inventory_date"><i class="ti ti-scan me-1"></i>{{ __('Renseigner la date du dernier inventaire physique à la remise signée, à la restitution signée et au scan', 'assetsign') }}</label>
             <div class="form-text">{{ __('La date ne fait qu\'avancer ; rien n\'est écrit pour un élément déclaré manquant au retour. Pour ces deux dates, le technicien de la fiche (ou la personne qui scanne) doit avoir le droit de modifier le matériel et ses informations financières : sinon, rien n\'est écrit.', 'assetsign') }}</div>
           </div>
           {# Issue #557 : licences logicielles et consommables de GLPI sur les fiches #}
@@ -997,7 +997,7 @@
             <input type="hidden" name="assign_handed_items" value="0">
             <input type="checkbox" name="assign_handed_items" value="1" class="form-check-input" id="assign_handed_items" {{ config.assign_handed_items|default(1) ? 'checked' : '' }}>
             <label class="form-check-label" for="assign_handed_items"><i class="ti ti-user-check me-1"></i>{{ __('Attribuer aussi dans GLPI le matériel remis avec', 'assetsign') }}</label>
-            <div class="form-text">{{ __('Si activé, chaque écran, périphérique, téléphone… ajouté à une feuille d\'attribution est attribué au bénéficiaire dans GLPI (champ Utilisateur et statut ci-dessous) : à l\'envoi de la feuille, ou dès l\'ajout si elle est déjà envoyée. Un élément déjà attribué au bénéficiaire n\'est pas modifié.', 'assetsign') }}</div>
+            <div class="form-text">{{ __('Si activé, chaque écran, périphérique, téléphone… ajouté à une fiche de remise est attribué au bénéficiaire dans GLPI (champ Utilisateur et statut ci-dessous) : à l\'envoi de la fiche, ou dès l\'ajout si elle est déjà envoyée. Un élément déjà attribué au bénéficiaire n\'est pas modifié.', 'assetsign') }}</div>
           </div>
           <div class="mb-3">
             <label class="form-label" for="handed_items_state">{{ __('Statut à donner au matériel remis avec', 'assetsign') }}</label>
@@ -1111,7 +1111,7 @@
 
         {# ---------------------------------------------------------------- Maintenance #}
         <div class="tab-pane fade" id="tab-maintenance" role="tabpanel">
-          <p class="text-muted">{{ __('La fiche de maintenance est un sous-système séparé de celui des fiches signées (pas de bénéficiaire, pas de jeton, pas d\'e-mail) : elle génère toujours un PDF (même mise en page que les fiches attribution/don/vente, avec le logo), et peut en plus faire signer le technicien directement sur le formulaire de création si l\'option ci-dessous est activée. L\'accès se gère par le droit dédié (Administration > Profils).', 'assetsign') }}</p>
+          <p class="text-muted">{{ __('La fiche de maintenance est un sous-système séparé de celui des fiches signées (pas de bénéficiaire, pas de jeton, pas d\'e-mail) : elle génère toujours un PDF (même mise en page que les fiches de remise/don/vente, avec le logo), et peut en plus faire signer le technicien directement sur le formulaire de création si l\'option ci-dessous est activée. L\'accès se gère par le droit dédié (Administration > Profils).', 'assetsign') }}</p>
           <div class="mb-3 form-check">
             <input type="hidden" name="enable_maintenance_signature" value="0">
             <input type="checkbox" name="enable_maintenance_signature" value="1" class="form-check-input" id="enable_maintenance_signature" {{ config.enable_maintenance_signature|default(0) ? 'checked' : '' }}>
@@ -1160,12 +1160,12 @@
         {# ---------------------------------------------------------------- Contre-signature (signatures multiples) #}
         <div class="tab-pane fade" id="tab-cosignature" role="tabpanel">
           <h4>{{ __('Contre-signature', 'assetsign') }}</h4>
-          <p class="text-muted">{{ __('Exige, en plus de la signature du bénéficiaire, celle de son responsable hiérarchique (renseigné dans sa fiche utilisateur) pour une Attribution. Le bénéficiaire signe d\'abord ; le document lui est ensuite transmis au responsable pour contre-signature avant d\'être considéré comme définitivement signé. Sans responsable renseigné pour le bénéficiaire, l\'attribution reste mono-signataire, comme aujourd\'hui.', 'assetsign') }}</p>
+          <p class="text-muted">{{ __('Exige, en plus de la signature du bénéficiaire, celle de son responsable hiérarchique (renseigné dans sa fiche utilisateur) pour une remise. Le bénéficiaire signe d\'abord ; le document lui est ensuite transmis au responsable pour contre-signature avant d\'être considéré comme définitivement signé. Sans responsable renseigné pour le bénéficiaire, la remise reste mono-signataire, comme aujourd\'hui.', 'assetsign') }}</p>
           <div class="mb-3 form-check">
             <input type="hidden" name="enable_co_signature" value="0">
             <input type="checkbox" name="enable_co_signature" value="1" class="form-check-input" id="enable_co_signature" {{ config.enable_co_signature|default(0) ? 'checked' : '' }}>
             <label class="form-check-label" for="enable_co_signature">{{ __('Exiger la contre-signature du responsable hiérarchique', 'assetsign') }}</label>
-            <div class="form-text">{{ __('Limité aux Attributions (pas aux restitutions, dons, ventes, destructions, maintenances ou mouvements).', 'assetsign') }}</div>
+            <div class="form-text">{{ __('Limité aux remises (pas aux restitutions, dons, ventes, destructions, maintenances ou mouvements).', 'assetsign') }}</div>
           </div>
 
           {# Issue #506 : signature du technicien de la fiche, en plus de celle du bénéficiaire. #}
@@ -1174,7 +1174,7 @@
           <div class="mb-3 form-check">
             <input type="hidden" name="technician_signature_handover" value="0">
             <input type="checkbox" name="technician_signature_handover" value="1" class="form-check-input" id="technician_signature_handover" {{ config.technician_signature_handover|default(0) ? 'checked' : '' }}>
-            <label class="form-check-label" for="technician_signature_handover">{{ __('Faire signer le technicien sur les fiches d\'attribution', 'assetsign') }}</label>
+            <label class="form-check-label" for="technician_signature_handover">{{ __('Faire signer le technicien sur les fiches de remise', 'assetsign') }}</label>
           </div>
           <div class="mb-3 form-check">
             <input type="hidden" name="technician_signature_return" value="0">
@@ -1266,7 +1266,7 @@
 
         {# ---------------------------------------------------------------- Passeport matériel #}
         <div class="tab-pane fade" id="tab-passport" role="tabpanel">
-          <p class="text-muted">{{ __('Le Passeport matériel agrège en lecture seule les événements des onglets Attribution/Restitution/Don/Vente/Maintenance ci-dessus, sur un nouvel onglet du matériel concerné.', 'assetsign') }}</p>
+          <p class="text-muted">{{ __('Le Passeport matériel agrège en lecture seule les événements des onglets Remise/Restitution/Don/Vente/Maintenance ci-dessus, sur un nouvel onglet du matériel concerné.', 'assetsign') }}</p>
 
           <div class="mb-3 form-check">
             <input type="hidden" name="enable_passport" value="0">
@@ -1278,7 +1278,7 @@
           <div class="mb-3">
             <label class="form-label" for="assetsign-config-form-passport-retention-years">{{ __('Anonymiser l\'identité des bénéficiaires après (années, 0 = jamais)', 'assetsign') }}</label>
             <input id="assetsign-config-form-passport-retention-years" type="number" name="passport_retention_years" class="form-control" style="width: 140px;" value="{{ config.passport_retention_years|default(3) }}" min="0">
-            <div class="form-text">{{ __('Passé ce délai, le nom et l\'e-mail du bénéficiaire sont retirés des événements du Passeport matériel (l\'événement et sa date restent visibles). N\'affecte jamais les fiches d\'attribution/restitution elles-mêmes.', 'assetsign') }}</div>
+            <div class="form-text">{{ __('Passé ce délai, le nom et l\'e-mail du bénéficiaire sont retirés des événements du Passeport matériel (l\'événement et sa date restent visibles). N\'affecte jamais les fiches de remise/restitution elles-mêmes.', 'assetsign') }}</div>
           </div>
 
           <div class="mb-3">

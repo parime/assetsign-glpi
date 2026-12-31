@@ -47,22 +47,22 @@ final class PdfLanguageTest extends AssetsignTestCase
    }
 
    public function testHandoverPdfIsRenderedInTheBeneficiaryLanguage(): void {
-       $sessionLabel = __('Fiche d\'attribution de matériel', 'assetsign');
+       $sessionLabel = __('Fiche de remise de matériel', 'assetsign');
 
        $german = $this->createHandover($this->createTestUser('Hans', 'Muller', ['language' => 'de_DE']));
        $html = (new HandoverPdfBuilder())->renderHtml($german);
        $this->assertStringContainsString('<html lang="de">', $html);
        $this->assertStringContainsString('Formular zur Zuweisung von Ausstattung', $html);
        $this->assertStringContainsString('Computer', $html, 'Type de materiel traduit lui aussi.');
-       $this->assertStringNotContainsString('Fiche d&#039;attribution', $html);
+       $this->assertStringNotContainsString('Fiche de remise', $html);
 
        $french = $this->createHandover($this->createTestUser('Jeanne', 'Martin', ['language' => 'fr_FR']));
        $html = (new HandoverPdfBuilder())->renderHtml($french);
        $this->assertStringContainsString('<html lang="fr">', $html);
-       $this->assertStringContainsString('Fiche d&#039;attribution de matériel', $html);
+       $this->assertStringContainsString('Fiche de remise de matériel', $html);
        $this->assertStringContainsString('Ordinateur', $html);
 
-       $this->assertSame($sessionLabel, __('Fiche d\'attribution de matériel', 'assetsign'), 'La session doit retrouver sa langue apres le rendu.');
+       $this->assertSame($sessionLabel, __('Fiche de remise de matériel', 'assetsign'), 'La session doit retrouver sa langue apres le rendu.');
    }
 
    public function testBeneficiaryWithoutPreferenceGetsTheDefaultLanguage(): void {

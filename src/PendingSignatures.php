@@ -213,7 +213,7 @@ final class PendingSignatures
    public static function createSigningToken(int $assetsignsId, int $usersId): string {
        $assetsign = new Assetsign();
       if (!$assetsign->getFromDB($assetsignsId)) {
-          throw new \RuntimeException(__('Attribution introuvable.', 'assetsign'));
+          throw new \RuntimeException(__('Fiche introuvable.', 'assetsign'));
       }
 
        $role = self::roleOf($assetsign, $usersId);

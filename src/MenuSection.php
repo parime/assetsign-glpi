@@ -112,8 +112,8 @@ final class MenuSection
        return [
            Assetsign::class => [
                'page'     => 'attributions',
-               'purpose'  => __('Toutes les fiches d\'attribution du parc (remise, restitution, don, vente, destruction) et leur état de signature. Le plugin crée la fiche quand un matériel est affecté ou repris dans GLPI.', 'assetsign'),
-               'expected' => __('Suivez les fiches en attente de signature : copiez un nouveau lien, relancez ou annulez au besoin. « Nouvelle attribution » crée une fiche à la main pour un matériel.', 'assetsign'),
+               'purpose'  => __('Toutes les fiches du parc (remise, restitution, don, vente, destruction) et leur état de signature. Le plugin crée la fiche quand un matériel est affecté ou repris dans GLPI.', 'assetsign'),
+               'expected' => __('Suivez les fiches en attente de signature : copiez un nouveau lien, relancez ou annulez au besoin. « Nouvelle remise » crée une fiche à la main pour un matériel.', 'assetsign'),
            ],
            Movement::class => [
                'page'     => 'movements',

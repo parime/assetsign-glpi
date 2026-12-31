@@ -69,7 +69,7 @@
         {% for item in row.items|filter(i => i.visible) %}<a class="text-decoration-underline me-3" href="{{ item.url }}">{{ item.name }}</a>{% endfor %}
         {% if row.hidden > 0 %}<span class="text-secondary">{{ row.hidden_text }}</span>{% elseif row.items is empty %}<span class="text-secondary">{{ __('Aucun matériel.', 'assetsign') }}</span>{% endif %}
       </div>
-      {% if row.prepare_url %}<a class="btn btn-primary mb-3" href="{{ row.prepare_url }}"><i class="ti ti-file-plus me-1"></i>{{ __('Préparer une attribution avec ce qui manque', 'assetsign') }}</a>{% endif %}
+      {% if row.prepare_url %}<a class="btn btn-primary mb-3" href="{{ row.prepare_url }}"><i class="ti ti-file-plus me-1"></i>{{ __('Préparer une remise avec ce qui manque', 'assetsign') }}</a>{% endif %}
       {{ include('@assetsign/_equipment_rules.html.twig', {is_user: is_user, count_assigned: count_assigned}, with_context = false) }}
     </div>
   {% endif %}

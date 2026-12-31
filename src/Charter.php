@@ -98,7 +98,7 @@ class Charter extends Compat\Base\CharterBase
            self::SOURCE_TEXT              => __('Texte saisi ici', 'assetsign'),
            self::SOURCE_KNOWBASE          => __('Article de la base de connaissances', 'assetsign'),
            self::SOURCE_DOCUMENT          => __('Document GLPI', 'assetsign'),
-           self::SOURCE_HANDOVER_TEMPLATE => __('Charte du gabarit d\'attribution par défaut (historique)', 'assetsign'),
+           self::SOURCE_HANDOVER_TEMPLATE => __('Charte du gabarit de remise par défaut (historique)', 'assetsign'),
        ];
    }
 
@@ -316,7 +316,7 @@ class Charter extends Compat\Base\CharterBase
           return false;
       }
        Session::addMessageAfterRedirect(htmlescape(sprintf(
-           __('Cette charte est choisie dans des gabarits d\'attribution : %s. Choisissez-y d\'abord une autre charte.', 'assetsign'),
+           __('Cette charte est choisie dans des gabarits de remise : %s. Choisissez-y d\'abord une autre charte.', 'assetsign'),
            implode(', ', $names)
        )), false, ERROR);
        return true;

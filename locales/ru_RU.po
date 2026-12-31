@@ -259,7 +259,7 @@ msgid "Ce qui est attendu :"
 msgstr "Что требуется:"
 
 #: templates/sign_page.html.twig front/sign.php:200
-msgid "Signature d'attribution de matériel"
+msgid "Signature de remise de matériel"
 msgstr "Подпись акта выдачи оборудования"
 
 #: templates/sign_page.html.twig templates/pdf/wipe_attestation.html.twig
@@ -307,7 +307,7 @@ msgstr "дата:"
 #: templates/sign_page.html.twig
 msgid ""
 "Votre signature, en tant que responsable hiérarchique, est requise pour "
-"finaliser cette attribution."
+"finaliser cette remise."
 msgstr ""
 "Как непосредственному руководителю, вам необходимо подписать документ, чтобы "
 "завершить выдачу."
@@ -620,7 +620,7 @@ msgstr "Серийный номер"
 #: templates/_available_item_picker.html.twig
 msgid ""
 "Au statut « en stock » configuré (à défaut, sans utilisateur), pas déjà sur "
-"une autre feuille en attente."
+"une autre fiche en attente."
 msgstr ""
 "В настроенном состоянии «на складе» (иначе - без пользователя), ещё не "
 "включено в другой ожидающий акт."
@@ -1187,8 +1187,8 @@ msgstr "Непосредственный руководитель: %s"
 
 #: templates/pdf/handover.html.twig
 #, php-format
-msgid "Attribution #%d : Document généré par GLPI (plugin assetsign)"
-msgstr "Выдача № %d: документ сформирован GLPI (плагин assetsign)"
+msgid "Fiche n° %d : Document généré par GLPI (plugin assetsign)"
+msgstr "Акт № %d: документ сформирован GLPI (плагин assetsign)"
 
 #: templates/pdf/_paper_footer.html.twig
 #, php-format
@@ -1959,20 +1959,20 @@ msgstr "Зарегистрировать акт затирания"
 
 #: templates/drafts_to_send.html.twig
 #, php-format
-msgid "%d feuille à envoyer"
-msgid_plural "%d feuilles à envoyer"
+msgid "%d fiche à envoyer"
+msgid_plural "%d fiches à envoyer"
 msgstr[0] "%d акт к отправке"
 msgstr[1] "%d акта к отправке"
 msgstr[2] "%d актов к отправке"
 
 #: templates/drafts_to_send.html.twig
-msgid "Voir toutes les feuilles à envoyer"
+msgid "Voir toutes les fiches à envoyer"
 msgstr "Все акты к отправке"
 
 #: templates/drafts_to_send.html.twig
 msgid ""
-"Ces feuilles sont prêtes mais n'ont pas été envoyées : le bénéficiaire ne "
-"les a pas reçues."
+"Ces fiches sont prêtes mais n'ont pas été envoyées : le bénéficiaire ne les a"
+" pas reçues."
 msgstr "Эти акты готовы, но не отправлены: получатель их не получил."
 
 #: templates/drafts_to_send.html.twig
@@ -1984,7 +1984,7 @@ msgid "Automatique"
 msgstr "Автоматически"
 
 #: templates/drafts_to_send.html.twig templates/confirm_modal.html.twig
-msgid "Modifier la feuille"
+msgid "Modifier la fiche"
 msgstr "Редактировать акт"
 
 #: templates/drafts_to_send.html.twig templates/assetsign_form.html.twig
@@ -2078,15 +2078,6 @@ msgstr "Например: ООО «Пример»..."
 msgid "Certificat de destruction (facultatif)"
 msgstr "Акт об уничтожении (необязательно)"
 
-#: templates/assetsign_form.html.twig templates/config_form.html.twig
-#: src/Assetsign.php:153 src/PassportEvent.php:74
-#: src/Workflow/HandoverType.php:30
-msgid "Attribution"
-msgid_plural "Attributions"
-msgstr[0] "Выдача"
-msgstr[1] "Выдачи"
-msgstr[2] "Выдачи"
-
 #: templates/assetsign_form.html.twig
 #, php-format
 msgid "Référence : %s"
@@ -2137,7 +2128,7 @@ msgstr "Этот акт"
 
 #: templates/assetsign_form.html.twig
 msgid ""
-"Brouillon : cette feuille n'a pas encore été envoyée au bénéficiaire. "
+"Brouillon : cette fiche n'a pas encore été envoyée au bénéficiaire. "
 "Complétez-la si besoin, puis envoyez-la."
 msgstr ""
 "Черновик: этот акт ещё не отправлен получателю. При необходимости дополните "
@@ -2148,7 +2139,7 @@ msgid "Ne pas faire signer"
 msgstr "Не запрашивать подпись"
 
 #: templates/assetsign_form.html.twig
-msgid "Préparer la feuille avant l'envoi"
+msgid "Préparer la fiche avant l'envoi"
 msgstr "Подготовить акт перед отправкой"
 
 #: templates/assetsign_form.html.twig
@@ -2185,7 +2176,7 @@ msgstr "Заявка № %d"
 
 #: templates/assetsign_form.html.twig
 msgid ""
-"Attribution définitive. Indiquez une date de retour pour en faire un prêt "
+"Remise définitive. Indiquez une date de retour pour en faire un prêt "
 "temporaire : rappel avant l'échéance, puis ticket en cas de retard."
 msgstr ""
 "Постоянная выдача. Укажите дату возврата, чтобы сделать её временной: "
@@ -2691,8 +2682,8 @@ msgid "Nom du gabarit"
 msgstr "Название шаблона"
 
 #: templates/template_form.html.twig
-msgid "Type d'attribution concerné"
-msgstr "Тип выдачи"
+msgid "Type de fiche concerné"
+msgstr "Тип акта"
 
 #: templates/template_form.html.twig templates/config_form.html.twig
 msgid "Inclure les conditions générales dans le PDF"
@@ -3024,8 +3015,8 @@ msgstr "Предупреждать техника до истечения (за 
 
 #: templates/config_form.html.twig
 msgid ""
-"Le technicien à l'origine de l'attribution reçoit un e-mail quand il reste "
-"ce nombre de jours avant l'expiration du lien, pour pouvoir relancer le "
+"Le technicien à l'origine de la remise reçoit un e-mail quand il reste ce "
+"nombre de jours avant l'expiration du lien, pour pouvoir relancer le "
 "bénéficiaire autrement (appel, passage sur place) avant qu'il ne soit trop "
 "tard."
 msgstr ""
@@ -3035,7 +3026,7 @@ msgstr ""
 
 #: templates/config_form.html.twig
 msgid ""
-"Rappeler au technicien une feuille restée en brouillon après (jours, 0 = "
+"Rappeler au technicien une fiche restée en brouillon après (jours, 0 = "
 "désactivé)"
 msgstr ""
 "Напоминать технику об акте, оставшемся черновиком, через (дней, 0 - "
@@ -3043,7 +3034,7 @@ msgstr ""
 
 #: templates/config_form.html.twig
 msgid ""
-"Une feuille préparée mais jamais envoyée (bouton « Plus tard », mode d'envoi "
+"Une fiche préparée mais jamais envoyée (bouton « Plus tard », mode d'envoi "
 "manuel) est rappelée par e-mail au technicien, puis chaque semaine tant "
 "qu'elle reste en brouillon. Les brouillons apparaissent aussi sur la page "
 "d'accueil."
@@ -3171,8 +3162,8 @@ msgstr ""
 
 #: templates/config_form.html.twig
 msgid ""
-"Une attribution avec une date de retour prévue est un prêt. Le bénéficiaire "
-"et le technicien reçoivent un e-mail ce nombre de jours avant l'échéance."
+"Une remise avec une date de retour prévue est un prêt. Le bénéficiaire et le "
+"technicien reçoivent un e-mail ce nombre de jours avant l'échéance."
 msgstr ""
 "Выдача с ожидаемой датой возврата считается временной. Получатель и техник "
 "получают письмо за указанное число дней до срока."
@@ -3285,8 +3276,8 @@ msgid ""
 "Cartouche attendu par les organisations certifiées : entreprise, type et "
 "titre du document, code du formulaire, révision, date de création du modèle "
 "et « Page X sur Y ». Le code et la révision se règlent dans chaque gabarit "
-"(onglets Attribution, Restitution...), pas à chaque fiche. Les documents "
-"déjà générés ne changent pas."
+"(onglets Remise, Restitution...), pas à chaque fiche. Les documents déjà "
+"générés ne changent pas."
 msgstr ""
 "Штамп, ожидаемый сертифицированными организациями: компания, тип и название "
 "документа, код формы, редакция, дата создания шаблона и «Страница X из Y». "
@@ -3473,10 +3464,10 @@ msgstr "Разрешить создание актов передачи обор
 
 #: templates/config_form.html.twig
 msgid ""
-"Ajoute un bouton « Créer une fiche de don » sur l'onglet Attribution de "
+"Ajoute un bouton « Créer une fiche de don » sur l'onglet Attributions de "
 "chaque matériel géré par le plugin."
 msgstr ""
-"Добавляет кнопку «Создать акт передачи в дар» на вкладку «Выдача» каждого "
+"Добавляет кнопку «Создать акт передачи в дар» на вкладку «Выдачи» каждого "
 "актива, обрабатываемого плагином."
 
 #: templates/config_form.html.twig
@@ -3486,9 +3477,9 @@ msgstr "Разрешить создание актов продажи обору
 #: templates/config_form.html.twig
 msgid ""
 "Ajoute un bouton « Créer une fiche de vente » (avec prix et date) sur "
-"l'onglet Attribution de chaque matériel géré par le plugin."
+"l'onglet Attributions de chaque matériel géré par le plugin."
 msgstr ""
-"Добавляет кнопку «Создать акт продажи» (с ценой и датой) на вкладку «Выдача» "
+"Добавляет кнопку «Создать акт продажи» (с ценой и датой) на вкладку «Выдачи» "
 "каждого актива, обрабатываемого плагином."
 
 #: templates/config_form.html.twig
@@ -3510,10 +3501,10 @@ msgstr "Разрешить создание актов уничтожения о
 #: templates/config_form.html.twig
 msgid ""
 "Ajoute un bouton « Créer une fiche de destruction » (avec prestataire et "
-"certificat) sur l'onglet Attribution de chaque matériel géré par le plugin."
+"certificat) sur l'onglet Attributions de chaque matériel géré par le plugin."
 msgstr ""
-"Добавляет кнопку «Создать акт уничтожения» (с подрядчиком и актом) на "
-"вкладку «Выдача» каждого актива, обрабатываемого плагином."
+"Добавляет кнопку «Создать акт уничтожения» (с подрядчиком и актом) на вкладку"
+" «Выдачи» каждого актива, обрабатываемого плагином."
 
 #: templates/config_form.html.twig
 msgid ""
@@ -3525,7 +3516,7 @@ msgstr ""
 
 #: templates/config_form.html.twig
 msgid ""
-"Aucune fiche Attribution n'est créée ici : ce réglage ne fait qu'écrire "
+"Aucune fiche de remise n'est créée ici : ce réglage ne fait qu'écrire "
 "automatiquement la date de réforme (champ natif GLPI « Réforme » de l'onglet "
 "Infocom) quand le matériel passe dans l'un des États ci-dessous, au lieu de "
 "la saisir à la main."
@@ -3610,14 +3601,14 @@ msgstr "(6 случайных символов)"
 
 #: templates/config_form.html.twig
 msgid ""
-"La référence est attribuée à la création de la fiche et ne change plus : "
-"elle figure sur le PDF, dans le commentaire du document GLPI, dans "
-"l'historique du matériel et dans la liste des attributions. Les fiches "
-"existantes gardent leur référence actuelle. Un numéro déjà attribué n'est "
-"jamais réattribué, même si le prochain numéro est abaissé : il est sauté."
+"La référence est attribuée à la création de la fiche et ne change plus : elle"
+" figure sur le PDF, dans le commentaire du document GLPI, dans l'historique "
+"du matériel et dans la liste des fiches. Les fiches existantes gardent leur "
+"référence actuelle. Un numéro déjà attribué n'est jamais réattribué, même si "
+"le prochain numéro est abaissé : il est sauté."
 msgstr ""
-"Номер присваивается при создании акта и никогда не меняется: он указывается "
-"в PDF, в комментарии документа GLPI, в истории актива и в списке назначений. "
+"Номер присваивается при создании акта и никогда не меняется: он указывается в"
+" PDF, в комментарии документа GLPI, в истории актива и в списке актов. "
 "Существующие акты сохраняют текущий номер. Уже присвоенный номер никогда не "
 "присваивается повторно, даже если следующий номер уменьшен: он пропускается."
 
@@ -3627,9 +3618,9 @@ msgstr "Свободное поле «Замечания» в каждом ак�
 
 #: templates/config_form.html.twig
 msgid ""
-"Si activé, un champ de texte libre devient disponible sur chaque fiche "
-"d'attribution (ex: état constaté du matériel) et apparaît sur le PDF tant "
-"que la fiche n'est pas encore signée."
+"Si activé, un champ de texte libre devient disponible sur chaque fiche de "
+"remise (ex: état constaté du matériel) et apparaît sur le PDF tant que la "
+"fiche n'est pas encore signée."
 msgstr ""
 "Если включено, в каждом акте выдачи доступно свободное поле (например, "
 "наблюдаемое состояние оборудования), которое выводится в PDF, пока акт не "
@@ -3656,7 +3647,7 @@ msgstr ""
 "информацию (цена закупки, код затрат…)."
 
 #: templates/config_form.html.twig
-msgid "Envoi des feuilles déclenchées automatiquement"
+msgid "Envoi des fiches déclenchées automatiquement"
 msgstr "Отправка автоматически созданных актов"
 
 #: templates/config_form.html.twig
@@ -3674,7 +3665,7 @@ msgstr "Сразу: отправлять без запроса"
 #: templates/config_form.html.twig
 msgid ""
 "Confirmation : attribuer un matériel depuis sa fiche ouvre une fenêtre pour "
-"compléter la feuille (écrans, périphériques, téléphones…) et choisir de "
+"compléter la fiche (écrans, périphériques, téléphones…) et choisir de "
 "l'envoyer maintenant, plus tard ou pas du tout ; sans technicien devant "
 "l'écran (inventaire automatique, actions massives), elle part directement."
 msgstr ""
@@ -3685,7 +3676,7 @@ msgstr ""
 
 #: templates/config_form.html.twig
 msgid ""
-"Manuel : aucune feuille ne part toute seule ; elles attendent en brouillon, "
+"Manuel : aucune fiche ne part toute seule ; elles attendent en brouillon, "
 "avec un bouton « Envoyer pour signature » dans l'onglet Attributions du "
 "matériel."
 msgstr ""
@@ -3698,10 +3689,10 @@ msgstr "Игнорировать изменения, внесённые авто
 
 #: templates/config_form.html.twig
 msgid ""
-"Si activé, quand l'inventaire automatique vide ou change le champ "
-"Utilisateur d'un matériel (agent qui ne remonte plus l'utilisateur, "
-"mouvement interne…), aucune feuille n'est créée ni envoyée. Seules les "
-"attributions faites par une personne déclenchent une feuille."
+"Si activé, quand l'inventaire automatique vide ou change le champ Utilisateur"
+" d'un matériel (agent qui ne remonte plus l'utilisateur, mouvement interne…),"
+" aucune fiche n'est créée ni envoyée. Seules les attributions faites par une "
+"personne déclenchent une fiche."
 msgstr ""
 "Если включено, когда автоматическая инвентаризация очищает или меняет поле "
 "«Пользователь» (агент больше не сообщает пользователя, внутреннее "
@@ -3731,8 +3722,8 @@ msgstr "Статусы, считающиеся «на складе»"
 #: templates/config_form.html.twig
 msgid ""
 "Le matériel dans l'un de ces statuts est proposé en premier quand on ajoute "
-"un élément à une feuille. Si aucun statut n'est choisi, c'est le matériel "
-"sans utilisateur qui est proposé."
+"un élément à une fiche. Si aucun statut n'est choisi, c'est le matériel sans "
+"utilisateur qui est proposé."
 msgstr ""
 "Оборудование в одном из этих статусов предлагается первым при добавлении "
 "позиции в акт. Если статус не выбран, предлагается оборудование без "
@@ -3752,25 +3743,25 @@ msgstr "Статус позиции, возвращённой с поврежд�
 
 #: templates/config_form.html.twig
 msgid ""
-"À la restitution, le matériel remis avec le poste est repris sur la "
-"feuille : un élément rendu ou abîmé n'a plus d'utilisateur dans GLPI et "
-"prend le statut choisi ci-dessus."
+"À la restitution, le matériel remis avec le poste est repris sur la fiche : "
+"un élément rendu ou abîmé n'a plus d'utilisateur dans GLPI et prend le statut"
+" choisi ci-dessus."
 msgstr ""
 "При возврате оборудование, выданное вместе с компьютером, принимается по "
-"акту: у возвращённой или повреждённой позиции в GLPI больше нет "
-"пользователя, и она получает выбранный выше статус."
+"акту: у возвращённой или повреждённой позиции в GLPI больше нет пользователя,"
+" и она получает выбранный выше статус."
 
 #: templates/config_form.html.twig
 msgid "Ouvrir un ticket pour un élément manquant au retour"
 msgstr "Открывать заявку на позицию, отсутствующую при возврате"
 
 #: templates/config_form.html.twig
-msgid "Résoudre le ticket lié quand la feuille est signée"
+msgid "Résoudre le ticket lié quand la fiche est signée"
 msgstr "Решать связанную заявку при подписании акта"
 
 #: templates/config_form.html.twig
 msgid ""
-"Une feuille préparée depuis un ticket (onglet « Remise de matériel ») ajoute "
+"Une fiche préparée depuis un ticket (onglet « Remise de matériel ») ajoute "
 "toujours un suivi au ticket avec le document signé ; si cette case est "
 "cochée, le ticket est aussi résolu."
 msgstr ""
@@ -3784,14 +3775,14 @@ msgstr "Также назначать в GLPI оборудование, выда
 
 #: templates/config_form.html.twig
 msgid ""
-"Si activé, chaque écran, périphérique, téléphone… ajouté à une feuille "
-"d'attribution est attribué au bénéficiaire dans GLPI (champ Utilisateur et "
-"statut ci-dessous) : à l'envoi de la feuille, ou dès l'ajout si elle est "
-"déjà envoyée. Un élément déjà attribué au bénéficiaire n'est pas modifié."
+"Si activé, chaque écran, périphérique, téléphone… ajouté à une fiche de "
+"remise est attribué au bénéficiaire dans GLPI (champ Utilisateur et statut "
+"ci-dessous) : à l'envoi de la fiche, ou dès l'ajout si elle est déjà envoyée."
+" Un élément déjà attribué au bénéficiaire n'est pas modifié."
 msgstr ""
 "Если включено, каждый монитор, устройство, телефон…, добавленный в акт "
-"назначения, назначается получателю в GLPI (поле «Пользователь» и статус "
-"ниже): при отправке акта или сразу после добавления, если акт уже отправлен. "
+"выдачи, назначается получателю в GLPI (поле «Пользователь» и статус ниже): "
+"при отправке акта или сразу после добавления, если акт уже отправлен. "
 "Позиция, уже назначенная получателю, не изменяется."
 
 #: templates/config_form.html.twig
@@ -3929,14 +3920,14 @@ msgstr "Затронутые акты"
 msgid ""
 "La fiche de maintenance est un sous-système séparé de celui des fiches "
 "signées (pas de bénéficiaire, pas de jeton, pas d'e-mail) : elle génère "
-"toujours un PDF (même mise en page que les fiches attribution/don/vente, "
-"avec le logo), et peut en plus faire signer le technicien directement sur le "
+"toujours un PDF (même mise en page que les fiches de remise/don/vente, avec "
+"le logo), et peut en plus faire signer le technicien directement sur le "
 "formulaire de création si l'option ci-dessous est activée. L'accès se gère "
 "par le droit dédié (Administration > Profils)."
 msgstr ""
 "Акт обслуживания - подсистема, отдельная от подписываемых актов (без "
-"получателя, токена и эл. почты): он всегда формирует PDF (тот же макет, что "
-"у актов выдачи/дарения/продажи, с логотипом) и может дополнительно "
+"получателя, токена и эл. почты): он всегда формирует PDF (тот же макет, что у"
+" актов выдачи/дарения/продажи, с логотипом) и может дополнительно "
 "подписываться техником прямо в форме создания, если включена опция ниже. "
 "Доступ регулируется отдельным правом (Администрирование > Профили)."
 
@@ -4049,11 +4040,11 @@ msgstr ""
 #: templates/config_form.html.twig
 msgid ""
 "Exige, en plus de la signature du bénéficiaire, celle de son responsable "
-"hiérarchique (renseigné dans sa fiche utilisateur) pour une Attribution. Le "
+"hiérarchique (renseigné dans sa fiche utilisateur) pour une remise. Le "
 "bénéficiaire signe d'abord ; le document lui est ensuite transmis au "
-"responsable pour contre-signature avant d'être considéré comme "
-"définitivement signé. Sans responsable renseigné pour le bénéficiaire, "
-"l'attribution reste mono-signataire, comme aujourd'hui."
+"responsable pour contre-signature avant d'être considéré comme définitivement"
+" signé. Sans responsable renseigné pour le bénéficiaire, la remise reste "
+"mono-signataire, comme aujourd'hui."
 msgstr ""
 "Требует для выдачи, помимо подписи получателя, подпись его непосредственного "
 "руководителя (указанного в карточке пользователя). Получатель подписывает "
@@ -4067,7 +4058,7 @@ msgstr "Требовать контрподпись непосредственн
 
 #: templates/config_form.html.twig
 msgid ""
-"Limité aux Attributions (pas aux restitutions, dons, ventes, destructions, "
+"Limité aux remises (pas aux restitutions, dons, ventes, destructions, "
 "maintenances ou mouvements)."
 msgstr ""
 "Только для выдач (не для возвратов, передачи в дар, продаж, уничтожения, "
@@ -4289,12 +4280,12 @@ msgstr ""
 #: templates/config_form.html.twig
 msgid ""
 "Le Passeport matériel agrège en lecture seule les événements des onglets "
-"Attribution/Restitution/Don/Vente/Maintenance ci-dessus, sur un nouvel "
-"onglet du matériel concerné."
+"Remise/Restitution/Don/Vente/Maintenance ci-dessus, sur un nouvel onglet du "
+"matériel concerné."
 msgstr ""
-"Паспорт оборудования собирает (только для чтения) события с вкладок "
-"«Выдача», «Возврат», «Передача в дар», «Продажа», «Обслуживание» на новой "
-"вкладке соответствующего оборудования."
+"Паспорт оборудования собирает (только для чтения) события с вкладок «Выдача»,"
+" «Возврат», «Передача в дар», «Продажа», «Обслуживание» на новой вкладке "
+"соответствующего оборудования."
 
 #: templates/config_form.html.twig
 msgid "Activer le Passeport matériel"
@@ -4317,11 +4308,11 @@ msgstr "Обезличивать получателей через (лет, 0 - 
 msgid ""
 "Passé ce délai, le nom et l'e-mail du bénéficiaire sont retirés des "
 "événements du Passeport matériel (l'événement et sa date restent visibles). "
-"N'affecte jamais les fiches d'attribution/restitution elles-mêmes."
+"N'affecte jamais les fiches de remise/restitution elles-mêmes."
 msgstr ""
 "После этого срока имя и эл. почта получателя удаляются из событий паспорта "
-"оборудования (событие и его дата остаются видимыми). Сами акты выдачи/"
-"возврата не затрагиваются."
+"оборудования (событие и его дата остаются видимыми). Сами акты "
+"выдачи/возврата не затрагиваются."
 
 #: templates/config_form.html.twig
 msgid "Types d'événement affichés dans la frise"
@@ -4622,7 +4613,7 @@ msgid "Compléter et envoyer"
 msgstr "Заполнить и отправить"
 
 #: templates/ticket_tab.html.twig
-msgid "Aucune feuille de remise rattachée à ce ticket."
+msgid "Aucune fiche de remise rattachée à ce ticket."
 msgstr "С этой заявкой не связан ни один акт выдачи."
 
 #: templates/ticket_tab.html.twig
@@ -4630,15 +4621,15 @@ msgid "Remettre du matériel au demandeur"
 msgstr "Выдать оборудование заявителю"
 
 #: templates/ticket_tab.html.twig templates/assetsign_new.html.twig
-msgid "Préparer la feuille"
+msgid "Préparer la fiche"
 msgstr "Подготовить акт"
 
 #: templates/ticket_tab.html.twig
 msgid ""
 "Le matériel est attribué au bénéficiaire dans GLPI et lié au ticket ; la "
-"feuille est préparée en brouillon : vous la complétez (écran, accessoires…) "
-"puis l'envoyez. À la signature, un suivi avec le document signé est ajouté "
-"au ticket."
+"fiche est préparée en brouillon : vous la complétez (écran, accessoires…) "
+"puis l'envoyez. À la signature, un suivi avec le document signé est ajouté au"
+" ticket."
 msgstr ""
 "Оборудование назначается получателю в GLPI и связывается с заявкой; акт "
 "готовится как черновик: вы его дополняете (монитор, принадлежности…) и "
@@ -4648,7 +4639,7 @@ msgstr ""
 #: templates/ticket_tab.html.twig
 msgid ""
 "Aucun matériel disponible (sans utilisateur ou « en stock ») dans les types "
-"qui déclenchent une feuille."
+"qui déclenchent une fiche."
 msgstr ""
 "Нет доступного оборудования (без пользователя или «на складе») среди типов, "
 "запускающих акт."
@@ -4756,19 +4747,18 @@ msgstr "Подпись ИТ-регламента"
 #: templates/campaign_form.html.twig
 msgid ""
 "Chaque personne du périmètre signe la charte informatique (charte du gabarit "
-"d'attribution par défaut et lien vers la charte complète, figés au "
-"lancement). À la date limite, un ticket liste les personnes qui ne l'ont pas "
-"signée."
+"de remise par défaut et lien vers la charte complète, figés au lancement). À "
+"la date limite, un ticket liste les personnes qui ne l'ont pas signée."
 msgstr ""
-"Все в области охвата подписывают ИТ-регламент (регламент из шаблона выдачи "
-"по умолчанию и ссылка на полный регламент, зафиксированные при запуске). По "
+"Все в области охвата подписывают ИТ-регламент (регламент из шаблона выдачи по"
+" умолчанию и ссылка на полный регламент, зафиксированные при запуске). По "
 "истечении срока создаётся заявка со списком тех, кто не подписал."
 
 #: templates/campaign_form.html.twig src/Campaign.php:99
 msgid ""
-"Aucune charte informatique n'est configurée pour cette entité : renseignez "
-"la charte du gabarit d'attribution par défaut ou le lien vers la charte dans "
-"la Configuration."
+"Aucune charte informatique n'est configurée pour cette entité : renseignez la"
+" charte du gabarit de remise par défaut ou le lien vers la charte dans la "
+"Configuration."
 msgstr ""
 "Для этой организации ИТ-регламент не настроен: заполните регламент в шаблоне "
 "выдачи по умолчанию или ссылку на регламент в конфигурации."
@@ -4937,8 +4927,8 @@ msgid "Merci de signer avant de créer la fiche."
 msgstr "Пожалуйста, распишитесь перед созданием акта."
 
 #: templates/confirm_modal.html.twig
-msgid "Feuille d'attribution à envoyer"
-msgstr "Акт назначения к отправке"
+msgid "Fiche de remise à envoyer"
+msgstr "Акт выдачи к отправке"
 
 #: templates/confirm_modal.html.twig
 msgid "Plus tard"
@@ -4950,7 +4940,7 @@ msgid "%1$s « %2$s » vient d'être attribué à %3$s."
 msgstr "%1$s «%2$s» только что назначен: %3$s."
 
 #: templates/confirm_modal.html.twig
-msgid "Vérifiez ce qui est remis avec, puis envoyez la feuille pour signature."
+msgid "Vérifiez ce qui est remis avec, puis envoyez la fiche pour signature."
 msgstr "Проверьте, что выдаётся вместе с ним, затем отправьте акт на подпись."
 
 #: templates/confirm_modal.html.twig
@@ -4958,7 +4948,7 @@ msgid "Remis avec le matériel"
 msgstr "Выдаётся вместе с оборудованием"
 
 #: templates/confirm_modal.html.twig
-msgid "Décochez un élément pour le retirer de la feuille."
+msgid "Décochez un élément pour le retirer de la fiche."
 msgstr "Снимите флажок, чтобы убрать позицию из акта."
 
 #: templates/confirm_modal.html.twig
@@ -4973,8 +4963,8 @@ msgstr "Временная выдача: вернуть до"
 
 #: templates/confirm_modal.html.twig
 msgid ""
-"Laissez vide pour une attribution définitive. Avec une date, la feuille "
-"devient un prêt : rappel avant l'échéance, puis ticket en cas de retard."
+"Laissez vide pour une remise définitive. Avec une date, la fiche devient un "
+"prêt : rappel avant l'échéance, puis ticket en cas de retard."
 msgstr ""
 "Оставьте пустым для постоянной выдачи. С датой акт становится временной "
 "выдачей: напоминание до срока, затем заявка при просрочке."
@@ -4996,7 +4986,7 @@ msgid "Accessoire non inventorié (catalogue)"
 msgstr "Неинвентаризованная принадлежность (каталог)"
 
 #: templates/confirm_modal.html.twig
-msgid "Aucune feuille ne sera envoyée pour cette attribution. Continuer ?"
+msgid "Aucune fiche ne sera envoyée pour cette attribution. Continuer ?"
 msgstr "Для этого назначения акт отправлен не будет. Продолжить?"
 
 #: templates/csr_dashboard.html.twig
@@ -5118,10 +5108,6 @@ msgstr "Все временные выдачи"
 #: templates/loans_in_progress.html.twig
 msgid "Emprunteur"
 msgstr "Заёмщик"
-
-#: templates/loans_in_progress.html.twig
-msgid "Ouvrir la feuille"
-msgstr "Открыть акт"
 
 #: templates/passport_tab.html.twig src/QrLabelLayout.php:132
 msgid "N° série"
@@ -5307,8 +5293,8 @@ msgid "aujourd'hui"
 msgstr "сегодня"
 
 #: templates/passport_tab.html.twig
-msgid "Aucune attribution enregistrée pour le moment."
-msgstr "Выдачи ещё не зарегистрированы."
+msgid "Aucune fiche enregistrée pour le moment."
+msgstr "Акты ещё не зарегистрированы."
 
 #: templates/passport_tab.html.twig templates/passport_user_tab.html.twig
 msgid "Historique"
@@ -5467,7 +5453,7 @@ msgid "matériel supprimé"
 msgstr "оборудование удалено"
 
 #: templates/attributions_home.html.twig templates/assetsign_new.html.twig
-msgid "Nouvelle attribution"
+msgid "Nouvelle remise"
 msgstr "Новая выдача"
 
 #: templates/attributions_home.html.twig
@@ -5479,8 +5465,8 @@ msgstr ""
 "продажа или уничтожение."
 
 #: templates/attributions_home.html.twig hook.php:226 src/Assetsign.php:937
-msgid "Attributions en attente de signature"
-msgstr "Выдачи, ожидающие подписи"
+msgid "Fiches en attente de signature"
+msgstr "Акты, ожидающие подписи"
 
 #: templates/attributions_home.html.twig
 msgid "Relancer"
@@ -5562,8 +5548,8 @@ msgstr ""
 "одной записи."
 
 #: templates/assetsign_tab.html.twig
-msgid "Aucune attribution enregistrée pour ce matériel."
-msgstr "Для этого актива выдачи не зарегистрированы."
+msgid "Aucune fiche enregistrée pour ce matériel."
+msgstr "Для этого актива акты не зарегистрированы."
 
 #: templates/assetsign_tab.html.twig
 msgid ""
@@ -5592,10 +5578,10 @@ msgstr "Назначить актив этому пользователю"
 
 #: templates/assetsign_tab.html.twig
 msgid ""
-"L'affectation déclenche automatiquement la création d'une attribution, comme "
-"depuis la fiche du matériel."
+"L'affectation déclenche automatiquement la création d'une fiche de remise, "
+"comme depuis la fiche du matériel."
 msgstr ""
-"Назначение автоматически создаёт выдачу, как и со страницы самого актива."
+"Назначение автоматически создаёт акт выдачи, как и со страницы самого актива."
 
 #: templates/assetsign_tab.html.twig
 msgid "Assigner"
@@ -5824,8 +5810,8 @@ msgstr ""
 
 #: front/assetsign.form.php:81
 msgid ""
-"Une feuille se crée depuis le matériel : en lui attribuant un utilisateur, "
-"ou depuis son onglet Attributions (don, vente, destruction)."
+"Une fiche se crée depuis le matériel : en lui attribuant un utilisateur, ou "
+"depuis son onglet Attributions (don, vente, destruction)."
 msgstr ""
 "Акт создаётся из оборудования: при назначении ему пользователя или с его "
 "вкладки «Назначения» (передача в дар, продажа, уничтожение)."
@@ -6060,7 +6046,7 @@ msgid "Signature manquante."
 msgstr "Отсутствует подпись."
 
 #: front/sign.php:197
-msgid "Contre-signature d'attribution de matériel"
+msgid "Contre-signature de remise de matériel"
 msgstr "Контрподпись акта выдачи оборудования"
 
 #: front/sign.php:199
@@ -6069,7 +6055,7 @@ msgstr "Подпись акта возврата оборудования"
 
 #: front/ticket_handover.php:38
 msgid ""
-"Feuille préparée en brouillon et rattachée au ticket : complétez-la puis "
+"Fiche préparée en brouillon et rattachée au ticket : complétez-la puis "
 "envoyez-la."
 msgstr ""
 "Акт подготовлен как черновик и связан с заявкой: дополните его и отправьте."
@@ -6094,13 +6080,9 @@ msgstr "Акт отменён: он больше не учитывается п�
 msgid "Assetsign & signature"
 msgstr "Выдача и подпись"
 
-#: hook.php:233 src/Assetsign.php:938
-msgid "Attributions signées"
-msgstr "Подписанные выдачи"
-
 #: hook.php:240 src/Assetsign.php:939
-msgid "Attributions expirées"
-msgstr "Просроченные выдачи"
+msgid "Fiches expirées"
+msgstr "Просроченные акты"
 
 #: hook.php:247 src/Dashboard/CardProvider.php:74
 msgid "Échecs de création (30 derniers jours)"
@@ -6131,8 +6113,8 @@ msgid "Aucune verification de configuration bloquante."
 msgstr "Блокирующих проблем конфигурации нет."
 
 #: src/Accessory.php:32
-msgid "Accessoire d'attribution"
-msgid_plural "Accessoires d'attribution"
+msgid "Accessoire de remise"
+msgid_plural "Accessoires de remise"
 msgstr[0] "Принадлежность выдачи"
 msgstr[1] "Принадлежности выдачи"
 msgstr[2] "Принадлежности выдачи"
@@ -6206,11 +6188,11 @@ msgid "Élément ajouté : il apparaît sur le document."
 msgstr "Позиция добавлена: она отображается в документе."
 
 #: src/Api/AssetsignFormController.php:227
-msgid "Feuille d'attribution envoyée pour signature."
-msgstr "Акт назначения отправлен на подпись."
+msgid "Fiche de remise envoyée pour signature."
+msgstr "Акт выдачи отправлен на подпись."
 
 #: src/Api/AssetsignFormController.php:236
-msgid "Attribution définitive : aucune date de retour."
+msgid "Remise définitive : aucune date de retour."
 msgstr "Постоянная выдача: без даты возврата."
 
 #: src/Api/AssetsignFormController.php:237
@@ -6219,7 +6201,7 @@ msgid "Prêt : retour prévu le %s."
 msgstr "Временная выдача: вернуть до %s."
 
 #: src/Api/AssetsignFormController.php:246
-msgid "Feuille modifiée."
+msgid "Fiche modifiée."
 msgstr "Акт обновлён."
 
 #: src/Api/AssetsignFormController.php:253
@@ -6243,15 +6225,15 @@ msgstr[1] "Открыто %d заявки по отсутствующим поз
 msgstr[2] "Открыто %d заявок по отсутствующим позициям."
 
 #: src/Api/AssetsignFormController.php:267
-msgid "Feuille rattachée au ticket."
+msgid "Fiche rattachée au ticket."
 msgstr "Акт связан с заявкой."
 
 #: src/Api/AssetsignFormController.php:268
-msgid "Feuille détachée du ticket."
+msgid "Fiche détachée du ticket."
 msgstr "Акт отвязан от заявки."
 
 #: src/Api/AssetsignFormController.php:282
-msgid "Aucune feuille ne sera envoyée pour cette attribution."
+msgid "Aucune fiche ne sera envoyée pour cette attribution."
 msgstr "Для этого назначения акт отправлен не будет."
 
 #: src/Api/AssetsignFormController.php:295
@@ -6328,8 +6310,8 @@ msgid "Valeur résiduelle manuelle enregistrée."
 msgstr "Остаточная стоимость вручную сохранена."
 
 #: src/Api/SignController.php:62 src/PendingSignatures.php:180
-msgid "Attribution introuvable."
-msgstr "Выдача не найдена."
+msgid "Fiche introuvable."
+msgstr "Акт не найден."
 
 #: src/Api/SignController.php:181
 msgid "La signature en tapant son nom n'est pas autorisée pour cette fiche."
@@ -6405,7 +6387,7 @@ msgid "Créer les accès (badge, comptes applicatifs, messagerie)"
 msgstr "Создать доступы (пропуск, учётные записи приложений, эл. почта)"
 
 #: src/Arrival.php:83
-msgid "Remettre le matériel et faire signer la fiche d'attribution"
+msgid "Remettre le matériel et faire signer la fiche de remise"
 msgstr "Выдать оборудование и получить подпись акта выдачи"
 
 #: src/Arrival.php:195
@@ -6431,8 +6413,8 @@ msgstr ""
 
 #: src/Arrival.php:209
 msgid ""
-"Le matériel se remet depuis l'onglet « Remise de matériel » de ce ticket : "
-"la fiche d'attribution est envoyée à la personne pour signature."
+"Le matériel se remet depuis l'onglet « Remise de matériel » de ce ticket : la"
+" fiche de remise est envoyée à la personne pour signature."
 msgstr ""
 "Выдайте оборудование с вкладки этой заявки «Выдача оборудования»: акт выдачи "
 "отправляется сотруднику на подпись."
@@ -6474,11 +6456,6 @@ msgstr ""
 msgid "Prépare les arrivées à l'approche de la date de début du compte"
 msgstr "Готовит приём при приближении даты начала действия учётной записи"
 
-#: src/Assetsign.php:255 src/NotificationTargetAssetsign.php:261
-#: src/Template.php:64
-msgid "Type d'attribution"
-msgstr "Тип выдачи"
-
 #: src/Assetsign.php:263
 msgid "Date d'envoi"
 msgstr "Дата отправки"
@@ -6508,8 +6485,8 @@ msgid "Scan signé sur papier"
 msgstr "Скан, подписанный на бумаге"
 
 #: src/Assetsign.php:638
-msgid "Envoyer une relance de signature aux attributions sélectionnées ?"
-msgstr "Отправить напоминание о подписи по выбранным выдачам?"
+msgid "Envoyer une relance de signature aux fiches sélectionnées ?"
+msgstr "Отправить напоминание о подписи по выбранным актам?"
 
 #: src/Assetsign.php:643
 msgid ""
@@ -6588,7 +6565,6 @@ msgstr "Продать оборудование с указанием цены �
 msgid "Faire détruire le matériel par un prestataire."
 msgstr "Передать оборудование подрядчику на уничтожение."
 
-#: src/Assetsign.php:1198
 msgid "Remise"
 msgstr "Выдача"
 
@@ -6692,32 +6668,32 @@ msgstr "уничтожение"
 
 #: src/Assetsign.php:1599
 msgid ""
-"Ce matériel n'a pas d'utilisateur assigné : ce changement d'État ne peut "
-"donc pas générer de fiche d'attribution ou de restitution. Assignez un "
-"utilisateur sur la fiche du matériel si une signature est attendue."
+"Ce matériel n'a pas d'utilisateur assigné : ce changement d'État ne peut donc"
+" pas générer de fiche de remise ou de restitution. Assignez un utilisateur "
+"sur la fiche du matériel si une signature est attendue."
 msgstr ""
 "У этого актива нет назначенного пользователя, поэтому изменение статуса не "
-"может сформировать акт выдачи или возврата. Назначьте пользователя в "
-"карточке актива, если нужна подпись."
+"может сформировать акт выдачи или возврата. Назначьте пользователя в карточке"
+" актива, если нужна подпись."
 
 #: src/Assetsign.php:1782
 msgid ""
-"Feuille préparée en brouillon : rien n'a été envoyé. Envoyez-la depuis "
-"l'onglet Attributions du matériel quand vous le souhaitez."
+"Fiche préparée en brouillon : rien n'a été envoyé. Envoyez-la depuis l'onglet"
+" Attributions du matériel quand vous le souhaitez."
 msgstr ""
 "Акт подготовлен как черновик: ничего не отправлено. Отправьте его с вкладки "
 "«Назначения» оборудования, когда сочтёте нужным."
 
 #: src/Assetsign.php:1844 src/Assetsign.php:1922
-msgid "Cette feuille a déjà été envoyée."
+msgid "Cette fiche a déjà été envoyée."
 msgstr "Этот акт уже отправлен."
 
 #: src/Assetsign.php:1886
-msgid "Seule une attribution peut être un prêt."
+msgid "Seule une remise peut être un prêt."
 msgstr "Временной может быть только выдача."
 
 #: src/Assetsign.php:1889
-msgid "Cette feuille est annulée ou expirée."
+msgid "Cette fiche est annulée ou expirée."
 msgstr "Этот акт отменён или истёк."
 
 #: src/Assetsign.php:1895
@@ -6887,14 +6863,14 @@ msgid "Cet élément figure déjà sur une autre fiche en attente de signature."
 msgstr "Эта позиция уже есть в другом акте, ожидающем подписи."
 
 #: src/Assetsign.php:3278
-msgid "Le contrôle du retour n'est plus modifiable sur cette feuille."
+msgid "Le contrôle du retour n'est plus modifiable sur cette fiche."
 msgstr "Проверку при возврате в этом акте больше нельзя изменить."
 
 #: src/Assetsign.php:3340
 #, php-format
 msgid ""
-"%1$s « %2$s » n'a pas été rendu avec %3$s par %4$s (feuille de restitution "
-"n° %5$d)."
+"%1$s « %2$s » n'a pas été rendu avec %3$s par %4$s (fiche de restitution n° "
+"%5$d)."
 msgstr ""
 "%1$s «%2$s» не возвращён(а) вместе с %3$s пользователем %4$s (акт возврата № "
 "%5$d)."
@@ -6906,10 +6882,9 @@ msgstr "Оборудование не возвращено: %s"
 
 #: src/Assetsign.php:3472
 msgid ""
-"Ce type de matériel ne déclenche pas de feuille d'attribution (Configuration "
-"> Général)."
-msgstr ""
-"Этот тип оборудования не запускает акт назначения (Конфигурация > Общие)."
+"Ce type de matériel ne déclenche pas de fiche de remise (Configuration > "
+"Général)."
+msgstr "Этот тип оборудования не запускает акт выдачи (Конфигурация > Общие)."
 
 #: src/Assetsign.php:3476 src/Assetsign.php:3517
 msgid "Le bénéficiaire doit être un demandeur du ticket."
@@ -6921,8 +6896,8 @@ msgstr "Это оборудование уже назначено этому с�
 
 #: src/Assetsign.php:3490
 msgid ""
-"La feuille n'a pas pu être créée : vérifiez que l'attribution déclenche une "
-"feuille pour cette entité (Configuration > Général)."
+"La fiche n'a pas pu être créée : vérifiez que l'attribution déclenche une "
+"fiche pour cette entité (Configuration > Général)."
 msgstr ""
 "Не удалось создать акт: проверьте, что назначение запускает акт для этой "
 "организации (Конфигурация > Общие)."
@@ -6930,8 +6905,8 @@ msgstr ""
 #: src/Assetsign.php:3568
 #, php-format
 msgid ""
-"La feuille n° %1$d (%2$s) pour %3$s « %4$s » a été signée sur papier. Le "
-"scan du document signé est joint au ticket."
+"La fiche n° %1$d (%2$s) pour %3$s « %4$s » a été signée sur papier. Le scan "
+"du document signé est joint au ticket."
 msgstr ""
 "Акт № %1$d (%2$s) на %3$s «%4$s» подписан на бумаге. Скан подписанного "
 "документа прикреплён к заявке."
@@ -6939,7 +6914,7 @@ msgstr ""
 #: src/Assetsign.php:3569
 #, php-format
 msgid ""
-"La feuille n° %1$d (%2$s) pour %3$s « %4$s » a été signée. Le document signé "
+"La fiche n° %1$d (%2$s) pour %3$s « %4$s » a été signée. Le document signé "
 "est joint au ticket."
 msgstr ""
 "Акт № %1$d (%2$s) на %3$s «%4$s» подписан. Подписанный документ прикреплён к "
@@ -6959,20 +6934,20 @@ msgid "Envoie les relances de signature dues"
 msgstr "Отправляет напоминания о подписи по сроку"
 
 #: src/Assetsign.php:4232
-msgid "Marque comme expirées les attributions hors délai"
-msgstr "Помечает выдачи с истёкшим сроком как просроченные"
+msgid "Marque comme expirées les fiches hors délai"
+msgstr "Помечает акты с истёкшим сроком как просроченные"
 
 #: src/Assetsign.php:4233
-msgid "Alerte le technicien des attributions sur le point d'expirer"
-msgstr "Предупреждает техника о выдачах, срок которых скоро истечёт"
+msgid "Alerte le technicien des fiches sur le point d'expirer"
+msgstr "Предупреждает техника об актах, срок которых скоро истечёт"
 
 #: src/Assetsign.php:4234
-msgid "Rappelle au technicien les feuilles restées en brouillon"
+msgid "Rappelle au technicien les fiches restées en brouillon"
 msgstr "Напоминает технику об актах, оставшихся черновиками"
 
 #: src/Assetsign.php:4248 src/Assetsign.php:4287
-msgid "Cette attribution ne peut plus être relancée (déjà signée ou expirée)."
-msgstr "Напомнить по этой выдаче больше нельзя (уже подписана или истекла)."
+msgid "Cette fiche ne peut plus être relancée (déjà signée ou expirée)."
+msgstr "Напомнить по этому акту больше нельзя (уже подписан или истёк)."
 
 #: src/Attestation.php:62
 msgid "Confirmée"
@@ -7554,15 +7529,15 @@ msgstr ""
 
 #: src/Loan.php:230
 msgid ""
-"Récupérez le matériel puis faites signer la restitution, ou prolongez le "
-"prêt depuis la feuille."
+"Récupérez le matériel puis faites signer la restitution, ou prolongez le prêt"
+" depuis la fiche."
 msgstr ""
-"Заберите оборудование и получите подпись акта возврата или продлите "
-"временную выдачу в акте."
+"Заберите оборудование и получите подпись акта возврата или продлите временную"
+" выдачу в акте."
 
 #: src/Loan.php:233
 #, php-format
-msgid "Feuille de prêt n° %d"
+msgid "Fiche de prêt n° %d"
 msgstr "Акт временной выдачи № %d"
 
 #: src/Loan.php:238
@@ -7609,23 +7584,23 @@ msgstr "Управление парком"
 
 #: src/MenuSection.php:72
 msgid ""
-"Toutes les fiches d'attribution du parc (remise, restitution, don, vente, "
-"destruction) et leur état de signature. Le plugin crée la fiche quand un "
-"matériel est affecté ou repris dans GLPI."
+"Toutes les fiches du parc (remise, restitution, don, vente, destruction) et "
+"leur état de signature. Le plugin crée la fiche quand un matériel est affecté"
+" ou repris dans GLPI."
 msgstr ""
-"Все записи о назначении оборудования парка (выдача, возврат, передача в дар, "
-"продажа, уничтожение) и их статус подписи. Плагин создаёт запись, когда "
-"позиция назначается или забирается в GLPI."
+"Все акты по оборудованию парка (выдача, возврат, передача в дар, продажа, "
+"уничтожение) и их статус подписи. Плагин создаёт запись, когда позиция "
+"назначается или забирается в GLPI."
 
 #: src/MenuSection.php:73
 msgid ""
 "Suivez les fiches en attente de signature : copiez un nouveau lien, relancez "
-"ou annulez au besoin. « Nouvelle attribution » crée une fiche à la main pour "
-"un matériel."
+"ou annulez au besoin. « Nouvelle remise » crée une fiche à la main pour un "
+"matériel."
 msgstr ""
 "Отслеживайте записи, ожидающие подписи: при необходимости скопируйте новую "
-"ссылку, отправьте напоминание или отмените. «Новая выдача» создаёт запись "
-"для позиции вручную."
+"ссылку, отправьте напоминание или отмените. «Новая выдача» создаёт запись для"
+" позиции вручную."
 
 #: src/MenuSection.php:77
 msgid ""
@@ -7878,8 +7853,8 @@ msgid "Ouvrir mes signatures"
 msgstr "Открыть мои подписи"
 
 #: src/NotificationTargetAssetsign.php:79
-msgid "Nouvelle attribution de matériel"
-msgstr "Новая выдача оборудования"
+msgid "Nouveau document à signer"
+msgstr "Новый документ на подпись"
 
 #: src/NotificationTargetAssetsign.php:80
 msgid "Relance de signature"
@@ -7906,7 +7881,7 @@ msgid "Contre-signature requise"
 msgstr "Требуется контрподпись"
 
 #: src/NotificationTargetAssetsign.php:93
-msgid "Feuille restée en brouillon"
+msgid "Fiche restée en brouillon"
 msgstr "Акт оставлен черновиком"
 
 #: src/NotificationTargetAssetsign.php:95
@@ -8257,8 +8232,8 @@ msgstr ""
 "заканчивающейся амортизацией (если включено)"
 
 #: src/Template.php:46
-msgid "Gabarit d'attribution"
-msgid_plural "Gabarits d'attribution"
+msgid "Gabarit de remise"
+msgid_plural "Gabarits de remise"
 msgstr[0] "Шаблон выдачи"
 msgstr[1] "Шаблоны выдачи"
 msgstr[2] "Шаблоны выдачи"
@@ -8546,12 +8521,8 @@ msgid "Matériel donné"
 msgstr "Оборудование передано в дар"
 
 #: src/Workflow/HandoverType.php:39
-msgid "Fiche d'attribution de matériel"
+msgid "Fiche de remise de matériel"
 msgstr "Акт выдачи оборудования"
-
-#: src/Workflow/HandoverType.php:40
-msgid "Matériel attribué"
-msgstr "Оборудование выдано"
 
 #: src/Workflow/ReturnType.php:39
 msgid "Fiche de restitution de matériel"
@@ -9439,25 +9410,22 @@ msgid "Non rendu"
 msgstr "Не возвращено"
 
 msgid ""
-"Les accessoires remis avec ce matériel lors de l'attribution sont repris "
-"automatiquement. Décochez un accessoire que la personne n'a pas rendu, puis "
-"enregistrez : le document indiquera « Non rendu »."
+"Les accessoires remis avec ce matériel sont repris automatiquement. Décochez "
+"un accessoire que la personne n'a pas rendu, puis enregistrez : le document "
+"indiquera « Non rendu »."
 msgstr ""
 "Аксессуары, выданные вместе с этим оборудованием при назначении, переносятся "
 "автоматически. Снимите отметку с аксессуара, который человек не вернул, и "
 "сохраните: в документе будет указано «Не возвращено»."
 
-msgid "Repris automatiquement de l'attribution de ce matériel"
-msgstr "Автоматически перенесено из назначения этого оборудования"
+msgid "Repris automatiquement de la remise de ce matériel"
+msgstr "Автоматически перенесено из выдачи этого оборудования"
 
-msgid "Repris de l'attribution"
-msgstr "Из назначения"
+msgid "Repris de la remise"
+msgstr "Из выдачи"
 
 msgid "Enregistrer les accessoires rendus"
 msgstr "Сохранить возвращённые аксессуары"
-
-msgid "Vous n'avez pas le droit de modifier cette feuille."
-msgstr "У вас нет права изменять этот лист."
 
 msgid "Accessoires rendus enregistrés."
 msgstr "Возвращённые аксессуары сохранены."
@@ -9891,7 +9859,7 @@ msgid "Documents signés"
 msgstr "Подписанные документы"
 
 msgid ""
-"Documents signés par cette personne : feuilles, attestations, chartes et "
+"Documents signés par cette personne : fiches, attestations, chartes et "
 "récapitulatifs de départ."
 msgstr ""
 "Документы, подписанные этим человеком: акты, подтверждения, регламенты и "
@@ -10066,15 +10034,15 @@ msgid "Charte : %1$s, révision %2$s"
 msgstr "Регламент: %1$s, редакция %2$s"
 
 msgid ""
-"Charte d'avant les chartes multiples : texte de la charte du gabarit "
-"d'attribution par défaut de chaque entité, suivi du lien vers la charte "
-"complète de la rubrique Chartes informatiques."
+"Charte d'avant les chartes multiples : texte de la charte du gabarit de "
+"remise par défaut de chaque entité, suivi du lien vers la charte complète de "
+"la rubrique Chartes informatiques."
 msgstr ""
 "Регламент до появления нескольких регламентов: текст регламента из шаблона "
 "выдачи по умолчанию каждой организации, затем ссылка на полный регламент из "
 "раздела «ИТ-регламенты»."
 
-msgid "Charte du gabarit d'attribution par défaut (historique)"
+msgid "Charte du gabarit de remise par défaut (historique)"
 msgstr "Регламент из шаблона выдачи по умолчанию (прежний)"
 
 msgid "Chartes informatiques"
@@ -10394,7 +10362,7 @@ msgstr "Состояние учётной записи"
 msgid "Date de fin"
 msgstr "Дата окончания"
 
-msgid "Dernière attribution signée"
+msgid "Dernière remise signée"
 msgstr "Последняя подписанная выдача"
 
 msgid "Départ en cours"
@@ -10691,7 +10659,7 @@ msgstr ""
 "подписанной только после его подписи; PDF содержит каждую подпись с её "
 "доказательством."
 
-msgid "Faire signer le technicien sur les fiches d'attribution"
+msgid "Faire signer le technicien sur les fiches de remise"
 msgstr "Требовать подпись техника на карточках выдачи"
 
 msgid "Faire signer le technicien sur les fiches de restitution"
@@ -11504,7 +11472,7 @@ msgstr "Дело об увольнении № %d, возврат на подп�
 msgid "Détail des échéances du mois"
 msgstr "Подробности сроков месяца"
 
-msgid "Feuille n° %d en attente de signature"
+msgid "Fiche n° %d en attente de signature"
 msgstr "Лист № %d ожидает подписи"
 
 msgid "Filtrer"
@@ -11671,9 +11639,9 @@ msgstr ""
 "отправки (SMTP), затем отправьте тестовое письмо."
 
 msgid ""
-"Le modèle donne le texte de la fiche d'attribution et de la fiche de "
-"restitution. Des modèles sont livrés : relisez-les et adaptez-les à votre "
-"organisation avant le premier envoi."
+"Le modèle donne le texte de la fiche de remise et de la fiche de restitution."
+" Des modèles sont livrés : relisez-les et adaptez-les à votre organisation "
+"avant le premier envoi."
 msgstr ""
 "Шаблон задаёт текст формы выдачи и формы возврата. Шаблоны поставляются: "
 "проверьте их и адаптируйте к вашей организации перед первой отправкой."
@@ -12233,8 +12201,8 @@ msgstr ""
 "ремонте». Корзина, шаблоны и списанное оборудование не учитываются."
 
 msgid ""
-"D'après les fiches d'attribution et de restitution. Ces accessoires n'ont "
-"pas de fiche dans GLPI : leur stock n'est pas connu."
+"D'après les fiches de remise et de restitution. Ces accessoires n'ont pas de "
+"fiche dans GLPI : leur stock n'est pas connu."
 msgstr ""
 "По актам выдачи и возврата. У этих принадлежностей нет карточки в GLPI: их "
 "запас неизвестен."
@@ -12287,16 +12255,16 @@ msgstr "Всё оборудование"
 msgid "Voir ces matériels"
 msgstr "Показать это оборудование"
 
-msgid "Toutes les attributions"
-msgstr "Все выдачи"
+msgid "Toutes les fiches"
+msgstr "Все акты"
 
-msgid "Aucune attribution en attente de signature."
-msgstr "Нет выдач, ожидающих подписи."
+msgid "Aucune fiche en attente de signature."
+msgstr "Нет актов, ожидающих подписи."
 
 msgid ""
-"Aucune attribution en attente de signature. Toutes les attributions sont "
-"affichées ci-dessous."
-msgstr "Нет выдач, ожидающих подписи. Ниже показаны все выдачи."
+"Aucune fiche en attente de signature. Toutes les fiches sont affichées ci-"
+"dessous."
+msgstr "Нет актов, ожидающих подписи. Ниже показаны все акты."
 
 msgid "Cette fiche se relance et s'annule depuis le dossier de départ."
 msgstr ""
@@ -13320,7 +13288,7 @@ msgstr ""
 "события, шаблоны и уведомления там начинаются с «AssetSign - »."
 
 #: templates/config_form.html.twig
-msgid "Renseigner la date de mise en service à la première attribution signée"
+msgid "Renseigner la date de mise en service à la première remise signée"
 msgstr "Заполнять дату ввода в эксплуатацию при первой подписанной выдаче"
 
 #: templates/config_form.html.twig
@@ -13333,8 +13301,8 @@ msgstr ""
 
 #: templates/config_form.html.twig
 msgid ""
-"Renseigner la date du dernier inventaire physique à l'attribution signée, à "
-"la restitution signée et au scan"
+"Renseigner la date du dernier inventaire physique à la remise signée, à la "
+"restitution signée et au scan"
 msgstr ""
 "Заполнять дату последней физической инвентаризации при подписанной выдаче, "
 "подписанном возврате и сканировании"
@@ -14010,8 +13978,8 @@ msgid "Prêts de matériel"
 msgstr "Выдача оборудования во временное пользование"
 
 #: templates/loan_list.html.twig
-msgid "Retour aux attributions"
-msgstr "Назад к выдачам"
+msgid "Retour aux fiches"
+msgstr "Назад к актам"
 
 #: templates/loan_list.html.twig
 msgid ""
@@ -14026,8 +13994,8 @@ msgstr ""
 #: templates/loan_list.html.twig
 msgid ""
 "Les fiches de prêt depuis une réservation ne sont pas activées pour vos "
-"entités (configuration du plugin, onglet Attribution). Les prêts déjà en "
-"cours restent affichés."
+"entités (configuration du plugin, onglet Remise). Les prêts déjà en cours "
+"restent affichés."
 msgstr ""
 "Акты временной выдачи по бронированию не включены для ваших организаций "
 "(настройки плагина, вкладка «Выдача»). Текущие выдачи по-прежнему "
@@ -14993,8 +14961,8 @@ msgstr ""
 "возвращённое и выданное в один день, считается только один раз."
 
 msgid ""
-"Une attribution en cours compte jusqu'à la fin de la période. Si la période "
-"n'est pas terminée, elle compte jusqu'à aujourd'hui compris."
+"Une remise en cours compte jusqu'à la fin de la période. Si la période n'est "
+"pas terminée, elle compte jusqu'à aujourd'hui compris."
 msgstr ""
 "Текущая выдача учитывается до конца периода. Если период не завершён, она "
 "учитывается по сегодняшний день включительно."
@@ -15067,7 +15035,7 @@ msgstr[2] ""
 msgid "Aucun jour d'usage sur cette période."
 msgstr "За этот период нет дней использования."
 
-msgid "Aucune attribution signée n'était en cours dans les entités choisies."
+msgid "Aucune remise signée n'était en cours dans les entités choisies."
 msgstr "В выбранных организациях не было действующих подписанных выдач."
 
 msgid "Total par service"
@@ -15106,15 +15074,15 @@ msgid "Préparer la fiche d'un arrivant avant la création de son compte GLPI"
 msgstr "Готовить акт нового сотрудника до создания его учётной записи GLPI"
 
 msgid ""
-"Ajoute l'action « Arrivant sans compte » à « Nouvelle attribution » : la "
-"fiche est préparée au nom saisi. Rien n'est envoyé ni signé avant qu'un "
-"technicien l'ait rattachée au compte de la personne. Si l'arrivée est "
-"annulée, le nom saisi est effacé."
+"Ajoute l'action « Arrivant sans compte » à « Nouvelle remise » : la fiche est"
+" préparée au nom saisi. Rien n'est envoyé ni signé avant qu'un technicien "
+"l'ait rattachée au compte de la personne. Si l'arrivée est annulée, le nom "
+"saisi est effacé."
 msgstr ""
-"Добавляет действие «Новый сотрудник без учётной записи» в «Новая выдача»: "
-"акт готовится на введённое имя. Ничего не отправляется и не подписывается, "
-"пока техник не привяжет его к учётной записи сотрудника. Если приход "
-"отменён, введённое имя стирается."
+"Добавляет действие «Новый сотрудник без учётной записи» в «Новая выдача»: акт"
+" готовится на введённое имя. Ничего не отправляется и не подписывается, пока "
+"техник не привяжет его к учётной записи сотрудника. Если приход отменён, "
+"введённое имя стирается."
 
 msgid ""
 "En attente de rattachement au compte GLPI de la personne : ce document ne "
@@ -15622,7 +15590,7 @@ msgstr "Внешняя ссылка с кодом"
 
 #, php-format
 msgid ""
-"Cette charte est choisie dans des gabarits d'attribution : %s. Choisissez-y "
+"Cette charte est choisie dans des gabarits de remise : %s. Choisissez-y "
 "d'abord une autre charte."
 msgstr ""
 "Этот регламент выбран в шаблонах выдачи: %s. Сначала выберите в них другой "
@@ -16072,7 +16040,7 @@ msgstr ""
 "затем в строке всех типов."
 
 #, php-format
-msgid "Attribution pour %s"
+msgid "Remise pour %s"
 msgstr "Выдача для: %s"
 
 msgid "Aucun matériel de ces types en stock : recherchez-le ci-dessus."
@@ -16123,7 +16091,7 @@ msgstr "Список пользователей"
 msgid "Profils de dotation"
 msgstr "Профили оснащения"
 
-msgid "Préparer une attribution avec ce qui manque"
+msgid "Préparer une remise avec ce qui manque"
 msgstr "Подготовить выдачу недостающего"
 
 msgid "Résultat par profil"
@@ -16268,9 +16236,9 @@ msgstr ""
 "равно обнаруживаются."
 
 msgid ""
-"Sont scellés : les PDF signés à l'écran des fiches (attribution, "
-"restitution, don, vente, destruction, compte rendu d'intervention). Les "
-"papiers numérisés et les autres documents ne le sont pas."
+"Sont scellés : les PDF signés à l'écran des fiches (remise, restitution, don,"
+" vente, destruction, compte rendu d'intervention). Les papiers numérisés et "
+"les autres documents ne le sont pas."
 msgstr ""
 "Опечатываются PDF листов, подписанные на экране (выдача, возврат, дарение, "
 "продажа, уничтожение, отчёт о работах). Сканы бумаг и другие документы не "
@@ -16510,8 +16478,8 @@ msgstr ""
 "который им пользуется."
 
 msgid ""
-"Attribution signée : le matériel, et celui remis avec, passent sur le budget "
-"du service."
+"Remise signée : le matériel, et celui remis avec, passent sur le budget du "
+"service."
 msgstr ""
 "Подписанная выдача: оборудование и переданное с ним переходят в бюджет "
 "отдела."
@@ -17724,9 +17692,9 @@ msgid "jusqu'au %s"
 msgstr "до %s"
 
 msgid ""
-"Ce que ce badge ouvre. Ces profils figurent sur la feuille de remise et sur "
-"le PDF signé. AssetSign n'envoie rien au système de contrôle d'accès : "
-"faites-y le changement, puis notez-le ici."
+"Ce que ce badge ouvre. Ces profils figurent sur la fiche de remise et sur le "
+"PDF signé. AssetSign n'envoie rien au système de contrôle d'accès : faites-y "
+"le changement, puis notez-le ici."
 msgstr ""
 "Что открывает этот пропуск. Эти профили указаны в листе выдачи и в "
 "подписанном PDF. AssetSign ничего не отправляет в систему контроля доступа: "
@@ -19562,8 +19530,8 @@ msgstr "Запросил"
 msgid "Au lancement, chaque personne du périmètre reçoit aussitôt sa demande par e-mail. Elle la retrouve aussi dans « Mon matériel et mes documents »."
 msgstr "При запуске каждый человек из охвата сразу получает запрос по электронной почте. Он также найдёт его в разделе «Моё оборудование и документы»."
 
-msgid "Aucune attribution enregistrée pour cette personne."
-msgstr "Для этого человека нет зарегистрированных выдач."
+msgid "Aucune fiche enregistrée pour cette personne."
+msgstr "Для этого человека акты не зарегистрированы."
 
 msgid "La création automatique des fiches de remise et de restitution n'est pas activée pour cette entité."
 msgstr "Автоматическое создание актов выдачи и возврата не включено для этой организации."
@@ -19591,3 +19559,6 @@ msgstr "План сохранён. Включите «Изменить поло�
 
 msgid "Les campagnes demandent la même chose à plusieurs personnes à la fois : confirmer le matériel qu'elles détiennent, signer une charte ou confirmer leur bureau."
 msgstr "Кампании просят нескольких человек об одном и том же: подтвердить оборудование, которым они владеют, подписать правила или подтвердить свой кабинет."
+
+msgid "Matériel remis"
+msgstr "Выданное оборудование"

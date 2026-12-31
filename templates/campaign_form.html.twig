@@ -43,7 +43,7 @@
                     </select>
                   </span>
                 {% endif %}
-                {% if not charter_ready %}<span class="d-block text-warning">{{ __('Aucune charte informatique n\'est configurée pour cette entité : renseignez la charte du gabarit d\'attribution par défaut ou le lien vers la charte dans la Configuration.', 'assetsign') }}</span>{% endif %}</span>
+                {% if not charter_ready %}<span class="d-block text-warning">{{ __('Aucune charte informatique n\'est configurée pour cette entité : renseignez la charte du gabarit de remise par défaut ou le lien vers la charte dans la Configuration.', 'assetsign') }}</span>{% endif %}</span>
             </label>
             {# Issue #670 #}
             {% if office_ready|default(false) %}

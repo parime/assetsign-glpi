@@ -19,13 +19,13 @@
   <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="assetsign-confirm-title"><i class="ti ti-signature me-2"></i>{{ __('Feuille d\'attribution à envoyer', 'assetsign') }}</h5>
+        <h5 class="modal-title" id="assetsign-confirm-title"><i class="ti ti-signature me-2"></i>{{ __('Fiche de remise à envoyer', 'assetsign') }}</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('Plus tard', 'assetsign') }}"></button>
       </div>
       <div class="modal-body">
         <p>
           {{ __('%1$s « %2$s » vient d\'être attribué à %3$s.', 'assetsign')|format(target_type, target_item.name|default('#' ~ item.fields.items_id), beneficiary_name) }}
-          {{ __('Vérifiez ce qui est remis avec, puis envoyez la feuille pour signature.', 'assetsign') }}
+          {{ __('Vérifiez ce qui est remis avec, puis envoyez la fiche pour signature.', 'assetsign') }}
         </p>
 
         <form method="post" action="{{ form_action }}" id="assetsign-confirm-form">
@@ -55,7 +55,7 @@
               {% endfor %}
             </div>
             <p class="form-text mt-n2">
-              {{ __('Décochez un élément pour le retirer de la feuille.', 'assetsign') }}
+              {{ __('Décochez un élément pour le retirer de la fiche.', 'assetsign') }}
               {% if assign_in_glpi|default(false) %}{{ __('À l\'envoi, les éléments cochés sont aussi attribués à %s dans GLPI.', 'assetsign')|format(beneficiary_name) }}{% endif %}
             </p>
           {% else %}
@@ -78,7 +78,7 @@
               <label class="form-label mb-0" for="assetsign-confirm-loan-until"><i class="ti ti-clock-share me-1"></i>{{ __('Prêt temporaire : retour prévu le', 'assetsign') }}</label>
               <input type="date" name="loan_until" id="assetsign-confirm-loan-until" class="form-control form-control-sm" style="width: 160px;" value="{{ item.fields.loan_until|default('') }}" min="{{ 'now'|date('Y-m-d') }}">
             </div>
-            <p class="form-text mt-0">{{ __('Laissez vide pour une attribution définitive. Avec une date, la feuille devient un prêt : rappel avant l\'échéance, puis ticket en cas de retard.', 'assetsign') }}</p>
+            <p class="form-text mt-0">{{ __('Laissez vide pour une remise définitive. Avec une date, la fiche devient un prêt : rappel avant l\'échéance, puis ticket en cas de retard.', 'assetsign') }}</p>
           {% endif %}
         </form>
 
@@ -129,10 +129,10 @@
       </div>
       <div class="modal-footer">
         <button type="submit" form="assetsign-confirm-form" name="discard_draft" class="btn btn-outline-danger me-auto"
-                onclick="return confirm('{{ __('Aucune feuille ne sera envoyée pour cette attribution. Continuer ?', 'assetsign')|e('js') }}');">
+                onclick="return confirm('{{ __('Aucune fiche ne sera envoyée pour cette attribution. Continuer ?', 'assetsign')|e('js') }}');">
           {{ __('Ne pas faire signer', 'assetsign') }}
         </button>
-        <a class="btn btn-outline-secondary" href="{{ config('root_doc') }}/plugins/assetsign/front/assetsign.form.php?id={{ item.fields.id }}"><i class="ti ti-pencil me-1"></i>{{ __('Modifier la feuille', 'assetsign') }}</a>
+        <a class="btn btn-outline-secondary" href="{{ config('root_doc') }}/plugins/assetsign/front/assetsign.form.php?id={{ item.fields.id }}"><i class="ti ti-pencil me-1"></i>{{ __('Modifier la fiche', 'assetsign') }}</a>
         <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">{{ __('Plus tard', 'assetsign') }}</button>
         <button type="submit" form="assetsign-confirm-form" name="send_draft" class="btn btn-primary">
           <i class="ti ti-send me-1"></i>{{ __('Envoyer pour signature', 'assetsign') }}

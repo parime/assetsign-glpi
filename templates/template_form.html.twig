@@ -37,7 +37,7 @@
       </div>
 
       <div class="mb-3">
-        <label class="form-label" for="assetsign-template-form-type">{{ __('Type d\'attribution concerné', 'assetsign') }}</label>
+        <label class="form-label" for="assetsign-template-form-type">{{ __('Type de fiche concerné', 'assetsign') }}</label>
         <select id="assetsign-template-form-type" name="type" class="form-select"{{ is_last_default ? ' disabled' : '' }}>
           {% for value, label in types %}
             <option value="{{ value }}" {{ item.fields.type is defined and item.fields.type == value ? 'selected' : '' }}>{{ label }}</option>

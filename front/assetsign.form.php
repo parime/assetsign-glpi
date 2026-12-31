@@ -102,7 +102,7 @@ if ($id <= 0 && $_POST === [] && Session::haveRight(Assetsign::$rightname, UPDAT
 }
 
 if ($id <= 0 && $_POST === []) {
-    Assetsign::redirectToListWithHint(Assetsign::class, __('Une feuille se crée depuis le matériel : en lui attribuant un utilisateur, ou depuis son onglet Attributions (don, vente, destruction).', 'assetsign'));
+    Assetsign::redirectToListWithHint(Assetsign::class, __('Une fiche se crée depuis le matériel : en lui attribuant un utilisateur, ou depuis son onglet Attributions (don, vente, destruction).', 'assetsign'));
 }
 
 if (!$assetsign->getFromDB($id) || !$assetsign->can($id, READ)) {

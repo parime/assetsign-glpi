@@ -106,12 +106,12 @@ final class SetupWizard
                __('Une fiche part quand un matériel est affecté à un utilisateur, quand il est rendu, ou quand son état change. Sans aucun déclencheur, aucune fiche ne part seule : il faut alors la créer à la main.', 'assetsign'),
                static fn (): string => self::hasTrigger($config) ? self::STATE_DONE : self::STATE_TODO,
                $configUrl . '#tab-handover',
-               $menu . ' > ' . __('Fiches signées', 'assetsign') . ' > ' . __('Attribution', 'assetsign'),
+               $menu . ' > ' . __('Fiches signées', 'assetsign') . ' > ' . __('Remise', 'assetsign'),
            )
            ->addStep(
                'templates',
                __('Relire les modèles de fiche', 'assetsign'),
-               __('Le modèle donne le texte de la fiche d\'attribution et de la fiche de restitution. Des modèles sont livrés : relisez-les et adaptez-les à votre organisation avant le premier envoi.', 'assetsign'),
+               __('Le modèle donne le texte de la fiche de remise et de la fiche de restitution. Des modèles sont livrés : relisez-les et adaptez-les à votre organisation avant le premier envoi.', 'assetsign'),
                static fn (): string => Template::getDefaultFor(Assetsign::TYPE_HANDOVER, $entitiesId) !== null
                    && Template::getDefaultFor(Assetsign::TYPE_RETURN, $entitiesId) !== null
                    ? self::STATE_DONE

@@ -46,7 +46,7 @@
               {% if l.tickets_id > 0 %}
                 <a class="btn btn-sm btn-outline-secondary" href="{{ 'Ticket'|itemtype_form_path(l.tickets_id) }}"><i class="ti ti-ticket me-1"></i>{{ __('Ticket n° %d', 'assetsign')|format(l.tickets_id) }}</a>
               {% endif %}
-              <a class="btn btn-sm btn-outline-secondary" href="{{ form_url }}?id={{ l.id }}"><i class="ti ti-file-text me-1"></i>{{ __('Ouvrir la feuille', 'assetsign') }}</a>
+              <a class="btn btn-sm btn-outline-secondary" href="{{ form_url }}?id={{ l.id }}"><i class="ti ti-file-text me-1"></i>{{ __('Ouvrir la fiche', 'assetsign') }}</a>
             </td>
           </tr>
         {% endfor %}

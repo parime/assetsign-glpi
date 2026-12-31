@@ -489,7 +489,7 @@ class Campaign extends Compat\Base\CampaignBase
          if ($charter === '') {
              throw new \RuntimeException($charterItem !== null && !$charterItem->isHandoverTemplateSource()
                  ? sprintf(__('La charte « %s » n\'a pas de contenu : complétez-la dans la Configuration, onglet Chartes informatiques.', 'assetsign'), $charterItem->fields['name'])
-                 : __('Aucune charte informatique n\'est configurée pour cette entité : renseignez la charte du gabarit d\'attribution par défaut ou le lien vers la charte dans la Configuration.', 'assetsign'));
+                 : __('Aucune charte informatique n\'est configurée pour cette entité : renseignez la charte du gabarit de remise par défaut ou le lien vers la charte dans la Configuration.', 'assetsign'));
          }
           // Deux campagnes de charte en cours sur la même entité : chacun devrait signer deux fois,
           // et le taux de signature (repris par grcmanager) ne suivrait que la plus récente.
