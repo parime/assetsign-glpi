@@ -384,7 +384,7 @@ final class FloorPlanTest extends AssetsignTestCase
 
    public function testLinkFromTheAssetAndFromThePerson(): void {
       $user = new User();
-      $user->getFromDB($this->createTestUser('Claire', 'Plan', ['entities_id' => $this->entityId]));
+      $user->getFromDB($this->createTestUser('Claire', 'Etagere', ['entities_id' => $this->entityId]));
       $pc = $this->asset(Computer::class, 'PC lien', ['users_id' => $user->getID()]);
       self::assertNull(FloorPlan::linkFor($pc));
       $plan = $this->plan();
@@ -407,7 +407,7 @@ final class FloorPlanTest extends AssetsignTestCase
 
       FloorPlan::setFocus($plan, $user);
       self::assertSame('', FloorPlan::tabData($this->office)['focus']['search']);
-      self::assertStringContainsString('Plan', FloorPlan::tabData($this->floor)['focus']['search']);
+      self::assertStringContainsString('Etagere', FloorPlan::tabData($this->floor)['focus']['search']);
       self::assertSame('', FloorPlan::tabData($this->floor)['focus']['search']);
       FloorPlan::setFocus($plan, $pc);
       self::assertSame(FloorPlanAssets::key(Computer::class, $pc->getID()), FloorPlan::tabData($this->floor)['focus']['key']);

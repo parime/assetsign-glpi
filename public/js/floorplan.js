@@ -11,6 +11,7 @@
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version. See LICENSE for the full text.
  * -------------------------------------------------------------------------
+ */
 
 /**
  * Issue #270 : onglet « Plan » d'un lieu. Recherche, choix d'un matériel, placement à la souris (glisser depuis
