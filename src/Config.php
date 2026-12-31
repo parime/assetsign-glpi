@@ -378,6 +378,14 @@ class Config extends Compat\Base\ConfigBase
        return $dropdowns;
    }
 
+    /**
+     * Où déposer un plan une fois les plans activés : les lieux de GLPI, seulement pour qui peut les ouvrir
+     * ('' sinon).
+     */
+   public static function floorPlanLocationsUrl(self $config): string {
+       return !empty($config->fields['enable_floor_plans']) && \Location::canView() ? \Location::getSearchURL() : '';
+   }
+
    public static function showConfigForm(int $entities_id): void {
        $config = self::getForEntity($entities_id);
 
@@ -495,6 +503,7 @@ class Config extends Compat\Base\ConfigBase
            'badges'            => Badge::settings($config),
            // Issue #673 : liens vers les regroupements, une fois l'option active.
            'grouping_links'    => Grouping::configLinks($config),
+           'locations_url'     => self::floorPlanLocationsUrl($config),
            'all_states'      => self::getAllStates(),
            'state_lists'     => $config->stateListsForm($entities_id),
            'can_edit'        => (bool) \Session::haveRight(self::$rightname, UPDATE),

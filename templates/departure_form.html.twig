@@ -14,6 +14,7 @@
  #}
 {# Issue #157 : dossier de départ : restitution groupée de tout le matériel, signée en une fois. #}
 <div class="container-lg my-3">
+  {% if is_leaving_user %}{{ include('@assetsign/_back_to_mine.html.twig', with_context = false) }}{% endif %}
   <div class="card mb-3">
     <div class="card-header d-flex align-items-center gap-2">
       <h3 class="card-title mb-0"><i class="ti ti-door-exit me-2"></i>{{ __('Départ de %s', 'assetsign')|format(user_name) }}</h3>

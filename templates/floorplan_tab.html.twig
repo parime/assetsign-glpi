@@ -129,6 +129,7 @@
           <h4 class="mb-1">{{ __('Sur le plan', 'assetsign') }} (<span data-plan-count="placed">{{ placed|length }}</span>)</h4>
           <ul class="list-group mb-3" data-plan-list="placed">{% for asset in placed %}{{ ui.row(asset) }}{% endfor %}</ul>
           <h4 class="mb-1">{{ __('À placer', 'assetsign') }} (<span data-plan-count="waiting">{{ waiting|length }}</span>)</h4>
+          {% if can_place and waiting is not empty %}<p class="form-text mt-0">{{ __('Pour placer ce matériel, activez « Modifier les positions » au-dessus du plan.', 'assetsign') }}</p>{% endif %}
           <ul class="list-group mb-3" data-plan-list="waiting">{% for asset in waiting %}{{ ui.row(asset) }}{% endfor %}</ul>
           {% if assets is empty %}<p class="text-secondary">{{ __('Aucun matériel que vous pouvez ouvrir dans ce lieu. Le matériel apparaît ici quand son champ « Lieu » désigne ce lieu ou un lieu qu\'il contient.', 'assetsign') }}</p>{% endif %}
         </div>

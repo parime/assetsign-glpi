@@ -171,10 +171,6 @@ msgstr ""
 msgid "Certificat absent ou illisible"
 msgstr ""
 
-#: templates/sign_page.html.twig front/sign.php:207
-msgid "Signature d'attribution de matériel"
-msgstr ""
-
 #: templates/sign_page.html.twig templates/pdf/_intervention.html.twig
 #: templates/_intervention_summary.html.twig
 #: templates/maintenance_tab.html.twig src/PassportEvent.php:1104
@@ -246,12 +242,6 @@ msgstr ""
 
 #: templates/sign_page.html.twig templates/assetsign_form.html.twig
 msgid "le"
-msgstr ""
-
-#: templates/sign_page.html.twig
-msgid ""
-"Votre signature, en tant que responsable hiérarchique, est requise pour "
-"finaliser cette attribution."
 msgstr ""
 
 #: templates/sign_page.html.twig
@@ -577,10 +567,6 @@ msgstr ""
 msgid "Réponse de %1$s le %2$s"
 msgstr ""
 
-#: templates/campaign_list.html.twig
-msgid "Campagnes d'attestation de détention"
-msgstr ""
-
 #: templates/campaign_list.html.twig templates/campaign_form.html.twig
 #: front/chartercompliance.php:90
 msgid "Nouvelle campagne"
@@ -799,12 +785,6 @@ msgstr ""
 #: src/NotificationTargetDeparture.php:126
 #: src/NotificationTargetAttestation.php:132
 msgid "N° de série"
-msgstr ""
-
-#: templates/_available_item_picker.html.twig
-msgid ""
-"Au statut « en stock » configuré (à défaut, sans utilisateur), pas déjà sur "
-"une autre feuille en attente."
 msgstr ""
 
 #: templates/_available_item_picker.html.twig
@@ -1942,11 +1922,6 @@ msgid ""
 "Compte rendu d'intervention #%d : Document généré par GLPI (plugin assetsign)"
 msgstr ""
 
-#: templates/pdf/handover.html.twig
-#, php-format
-msgid "Attribution #%d : Document généré par GLPI (plugin assetsign)"
-msgstr ""
-
 #: templates/pdf/_paper_footer.html.twig
 #, php-format
 msgid ""
@@ -2393,12 +2368,6 @@ msgid "Non rendus"
 msgstr ""
 
 #: templates/stock_overview.html.twig
-msgid ""
-"D'après les fiches d'attribution et de restitution. Ces accessoires n'ont "
-"pas de fiche dans GLPI : leur stock n'est pas connu."
-msgstr ""
-
-#: templates/stock_overview.html.twig
 msgid "Voir ces matériels"
 msgstr ""
 
@@ -2449,10 +2418,6 @@ msgstr ""
 
 #: templates/recovery_list.html.twig
 msgid "Date de fin"
-msgstr ""
-
-#: templates/recovery_list.html.twig
-msgid "Dernière attribution signée"
 msgstr ""
 
 #: templates/recovery_list.html.twig templates/my_team_member.html.twig
@@ -2541,21 +2506,10 @@ msgid "Prêts de matériel"
 msgstr ""
 
 #: templates/loan_list.html.twig
-msgid "Retour aux attributions"
-msgstr ""
-
-#: templates/loan_list.html.twig
 msgid ""
 "Les réservations se font dans Outils > Réservations. Ici, préparez la fiche "
 "signée au retrait, suivez les prêts et faites la restitution au retour. Rien "
 "n'est créé ni clôturé automatiquement."
-msgstr ""
-
-#: templates/loan_list.html.twig
-msgid ""
-"Les fiches de prêt depuis une réservation ne sont pas activées pour vos "
-"entités (configuration du plugin, onglet Attribution). Les prêts déjà en "
-"cours restent affichés."
 msgstr ""
 
 #: templates/loan_list.html.twig
@@ -3275,10 +3229,6 @@ msgstr ""
 msgid "Aucun matériel."
 msgstr ""
 
-#: templates/equipment_tab.html.twig templates/equipment_compliance.html.twig
-msgid "Préparer une attribution avec ce qui manque"
-msgstr ""
-
 #: templates/equipment_compliance.html.twig
 msgid "Résultat par profil"
 msgstr ""
@@ -3879,32 +3829,11 @@ msgid "Enregistrer l'attestation"
 msgstr ""
 
 #: templates/drafts_to_send.html.twig
-#, php-format
-msgid "%d feuille à envoyer"
-msgid_plural "%d feuilles à envoyer"
-msgstr[0] ""
-msgstr[1] ""
-
-#: templates/drafts_to_send.html.twig
-msgid "Voir toutes les feuilles à envoyer"
-msgstr ""
-
-#: templates/drafts_to_send.html.twig
-msgid ""
-"Ces feuilles sont prêtes mais n'ont pas été envoyées : le bénéficiaire ne "
-"les a pas reçues."
-msgstr ""
-
-#: templates/drafts_to_send.html.twig
 msgid "Préparée automatiquement, sans technicien"
 msgstr ""
 
 #: templates/drafts_to_send.html.twig
 msgid "Automatique"
-msgstr ""
-
-#: templates/drafts_to_send.html.twig templates/confirm_modal.html.twig
-msgid "Modifier la feuille"
 msgstr ""
 
 #: templates/drafts_to_send.html.twig templates/assetsign_form.html.twig
@@ -5138,14 +5067,6 @@ msgstr ""
 msgid "Certificat de destruction (facultatif)"
 msgstr ""
 
-#: templates/assetsign_form.html.twig templates/config_form.html.twig
-#: src/Workflow/HandoverType.php:30 src/SetupWizard.php:109
-#: src/PassportEvent.php:74 src/Assetsign.php:184
-msgid "Attribution"
-msgid_plural "Attributions"
-msgstr[0] ""
-msgstr[1] ""
-
 #: templates/assetsign_form.html.twig
 #, php-format
 msgid "Référence : %s"
@@ -5204,18 +5125,8 @@ msgstr ""
 msgid "Télécharger le PDF de passation (deux signatures)"
 msgstr ""
 
-#: templates/assetsign_form.html.twig
-msgid ""
-"Brouillon : cette feuille n'a pas encore été envoyée au bénéficiaire. "
-"Complétez-la si besoin, puis envoyez-la."
-msgstr ""
-
 #: templates/assetsign_form.html.twig templates/confirm_modal.html.twig
 msgid "Ne pas faire signer"
-msgstr ""
-
-#: templates/assetsign_form.html.twig
-msgid "Préparer la feuille avant l'envoi"
 msgstr ""
 
 #: templates/assetsign_form.html.twig
@@ -5236,12 +5147,6 @@ msgstr ""
 #: templates/assetsign_form.html.twig
 #, php-format
 msgid "retour prévu le %s"
-msgstr ""
-
-#: templates/assetsign_form.html.twig
-msgid ""
-"Attribution définitive. Indiquez une date de retour pour en faire un prêt "
-"temporaire : rappel avant l'échéance, puis ticket en cas de retard."
 msgstr ""
 
 #: templates/assetsign_form.html.twig
@@ -5356,11 +5261,6 @@ msgstr ""
 
 #: templates/assetsign_form.html.twig templates/intervention_tab.html.twig
 msgid "Faire signer sur place"
-msgstr ""
-
-#: templates/assetsign_form.html.twig
-#: templates/components/sheet_row_actions.html.twig
-msgid "Annuler cette demande de signature ?"
 msgstr ""
 
 #: templates/assetsign_form.html.twig
@@ -5626,21 +5526,6 @@ msgstr ""
 
 #: templates/assetsign_form.html.twig
 msgid "Assigner / changer le kit"
-msgstr ""
-
-#: templates/assetsign_form.html.twig
-msgid ""
-"Les accessoires remis avec ce matériel lors de l'attribution sont repris "
-"automatiquement. Décochez un accessoire que la personne n'a pas rendu, puis "
-"enregistrez : le document indiquera « Non rendu »."
-msgstr ""
-
-#: templates/assetsign_form.html.twig
-msgid "Repris automatiquement de l'attribution de ce matériel"
-msgstr ""
-
-#: templates/assetsign_form.html.twig
-msgid "Repris de l'attribution"
 msgstr ""
 
 #: templates/assetsign_form.html.twig templates/_sheet_supplies.html.twig
@@ -6029,10 +5914,6 @@ msgstr ""
 
 #: templates/template_form.html.twig
 msgid "Nom du gabarit"
-msgstr ""
-
-#: templates/template_form.html.twig
-msgid "Type d'attribution concerné"
 msgstr ""
 
 #: templates/template_form.html.twig
@@ -6816,37 +6697,7 @@ msgid "Alerter le technicien avant expiration (jours avant, 0 = désactivé)"
 msgstr ""
 
 #: templates/config_form.html.twig
-msgid ""
-"Le technicien à l'origine de l'attribution reçoit un e-mail quand il reste "
-"ce nombre de jours avant l'expiration du lien, pour pouvoir relancer le "
-"bénéficiaire autrement (appel, passage sur place) avant qu'il ne soit trop "
-"tard."
-msgstr ""
-
-#: templates/config_form.html.twig
-msgid ""
-"Rappeler au technicien une feuille restée en brouillon après (jours, 0 = "
-"désactivé)"
-msgstr ""
-
-#: templates/config_form.html.twig
-msgid ""
-"Une feuille préparée mais jamais envoyée (bouton « Plus tard », mode d'envoi "
-"manuel) est rappelée par e-mail au technicien, puis chaque semaine tant "
-"qu'elle reste en brouillon. Les brouillons apparaissent aussi sur la page "
-"d'accueil."
-msgstr ""
-
-#: templates/config_form.html.twig
 msgid "Avis dans un outil de messagerie"
-msgstr ""
-
-#: templates/config_form.html.twig
-msgid ""
-"Un message est publié dans un canal Teams, Slack ou Mattermost (webhook "
-"entrant) quand une fiche est envoyée et à chaque relance. Il ne contient "
-"jamais le lien de signature personnel : seulement un lien vers « Mes "
-"signatures », qui demande la connexion du bénéficiaire."
 msgstr ""
 
 #: templates/config_form.html.twig
@@ -7005,12 +6856,6 @@ msgstr ""
 
 #: templates/config_form.html.twig
 msgid ""
-"Une attribution avec une date de retour prévue est un prêt. Le bénéficiaire "
-"et le technicien reçoivent un e-mail ce nombre de jours avant l'échéance."
-msgstr ""
-
-#: templates/config_form.html.twig
-msgid ""
 "Ouvrir un ticket « Retour de prêt en retard » une fois l'échéance passée"
 msgstr ""
 
@@ -7079,15 +6924,6 @@ msgstr ""
 
 #: templates/config_form.html.twig
 msgid "Montrer à chaque personne la valeur d'achat de son matériel"
-msgstr ""
-
-#: templates/config_form.html.twig
-msgid ""
-"La valeur vient de l'onglet Gestion du matériel. Elle s'affiche dans « Mon "
-"matériel » et à la signature d'une campagne d'attestation de détention, puis "
-"figure dans le PDF signé. Un matériel sans valeur n'affiche rien. La devise "
-"est celle de l'entité du matériel (« Symbole monétaire », plus haut sur "
-"cette page). Réglage de l'entité de la personne ou de la campagne."
 msgstr ""
 
 #: templates/config_form.html.twig
@@ -7203,28 +7039,11 @@ msgid "Préparer la fiche d'un arrivant avant la création de son compte GLPI"
 msgstr ""
 
 #: templates/config_form.html.twig
-msgid ""
-"Ajoute l'action « Arrivant sans compte » à « Nouvelle attribution » : la "
-"fiche est préparée au nom saisi. Rien n'est envoyé ni signé avant qu'un "
-"technicien l'ait rattachée au compte de la personne. Si l'arrivée est "
-"annulée, le nom saisi est effacé."
-msgstr ""
-
-#: templates/config_form.html.twig
 msgid "En-tête de maîtrise documentaire (ISO)"
 msgstr ""
 
 #: templates/config_form.html.twig
 msgid "Afficher un en-tête de maîtrise documentaire sur chaque page des PDF"
-msgstr ""
-
-#: templates/config_form.html.twig
-msgid ""
-"Cartouche attendu par les organisations certifiées : entreprise, type et "
-"titre du document, code du formulaire, révision, date de création du modèle "
-"et « Page X sur Y ». Le code et la révision se règlent dans chaque gabarit "
-"(onglets Attribution, Restitution...), pas à chaque fiche. Les documents "
-"déjà générés ne changent pas."
 msgstr ""
 
 #: templates/config_form.html.twig
@@ -7509,23 +7328,7 @@ msgid "Autoriser la création de fiches de don de matériel"
 msgstr ""
 
 #: templates/config_form.html.twig
-msgid ""
-"Ajoute un bouton « Créer une fiche de don » sur l'onglet Attribution de "
-"chaque matériel géré par le plugin."
-msgstr ""
-
-#: templates/config_form.html.twig
 msgid "Autoriser la création de fiches de vente de matériel"
-msgstr ""
-
-#: templates/config_form.html.twig
-msgid ""
-"Ajoute un bouton « Créer une fiche de vente » (avec prix et date) sur "
-"l'onglet Attribution de chaque matériel géré par le plugin."
-msgstr ""
-
-#: templates/config_form.html.twig
-msgid "Devise du prix : onglet Général, section Renouvellement du parc."
 msgstr ""
 
 #: templates/config_form.html.twig
@@ -7540,22 +7343,8 @@ msgstr ""
 
 #: templates/config_form.html.twig
 msgid ""
-"Ajoute un bouton « Créer une fiche de destruction » (avec prestataire et "
-"certificat) sur l'onglet Attribution de chaque matériel géré par le plugin."
-msgstr ""
-
-#: templates/config_form.html.twig
-msgid ""
 "Le prestataire et le certificat ne sont pas connus automatiquement : à "
 "compléter ensuite sur la fiche créée."
-msgstr ""
-
-#: templates/config_form.html.twig
-msgid ""
-"Aucune fiche Attribution n'est créée ici : ce réglage ne fait qu'écrire "
-"automatiquement la date de réforme (champ natif GLPI « Réforme » de l'onglet "
-"Infocom) quand le matériel passe dans l'un des États ci-dessous, au lieu de "
-"la saisir à la main."
 msgstr ""
 
 #: templates/config_form.html.twig
@@ -7624,23 +7413,7 @@ msgid ""
 msgstr ""
 
 #: templates/config_form.html.twig
-msgid ""
-"La référence est attribuée à la création de la fiche et ne change plus : "
-"elle figure sur le PDF, dans le commentaire du document GLPI, dans "
-"l'historique du matériel et dans la liste des attributions. Les fiches "
-"existantes gardent leur référence actuelle. Un numéro déjà attribué n'est "
-"jamais réattribué, même si le prochain numéro est abaissé : il est sauté."
-msgstr ""
-
-#: templates/config_form.html.twig
 msgid "Champ « Observations » libre sur chaque fiche"
-msgstr ""
-
-#: templates/config_form.html.twig
-msgid ""
-"Si activé, un champ de texte libre devient disponible sur chaque fiche "
-"d'attribution (ex: état constaté du matériel) et apparaît sur le PDF tant "
-"que la fiche n'est pas encore signée."
 msgstr ""
 
 #: templates/config_form.html.twig
@@ -7669,10 +7442,6 @@ msgid ""
 msgstr ""
 
 #: templates/config_form.html.twig
-msgid "Envoi des feuilles déclenchées automatiquement"
-msgstr ""
-
-#: templates/config_form.html.twig
 msgid "Demander confirmation à l'attribution (recommandé)"
 msgstr ""
 
@@ -7685,30 +7454,7 @@ msgid "Immédiat : envoyer sans rien demander"
 msgstr ""
 
 #: templates/config_form.html.twig
-msgid ""
-"Confirmation : attribuer un matériel depuis sa fiche ouvre une fenêtre pour "
-"compléter la feuille (écrans, périphériques, téléphones…) et choisir de "
-"l'envoyer maintenant, plus tard ou pas du tout ; sans technicien devant "
-"l'écran (inventaire automatique, actions massives), elle part directement."
-msgstr ""
-
-#: templates/config_form.html.twig
-msgid ""
-"Manuel : aucune feuille ne part toute seule ; elles attendent en brouillon, "
-"avec un bouton « Envoyer pour signature » dans l'onglet Attributions du "
-"matériel."
-msgstr ""
-
-#: templates/config_form.html.twig
 msgid "Ignorer les changements faits par l'inventaire automatique"
-msgstr ""
-
-#: templates/config_form.html.twig
-msgid ""
-"Si activé, quand l'inventaire automatique vide ou change le champ "
-"Utilisateur d'un matériel (agent qui ne remonte plus l'utilisateur, "
-"mouvement interne…), aucune feuille n'est créée ni envoyée. Seules les "
-"attributions faites par une personne déclenchent une feuille."
 msgstr ""
 
 #: templates/config_form.html.twig
@@ -7728,13 +7474,6 @@ msgid "Statuts considérés comme « en stock »"
 msgstr ""
 
 #: templates/config_form.html.twig
-msgid ""
-"Le matériel dans l'un de ces statuts est proposé en premier quand on ajoute "
-"un élément à une feuille. Si aucun statut n'est choisi, c'est le matériel "
-"sans utilisateur qui est proposé."
-msgstr ""
-
-#: templates/config_form.html.twig
 msgid "Statut d'un élément rendu"
 msgstr ""
 
@@ -7747,41 +7486,13 @@ msgid "Statut d'un élément rendu abîmé"
 msgstr ""
 
 #: templates/config_form.html.twig
-msgid ""
-"À la restitution, le matériel remis avec le poste est repris sur la "
-"feuille : un élément rendu ou abîmé n'a plus d'utilisateur dans GLPI et "
-"prend le statut choisi ci-dessus."
-msgstr ""
-
-#: templates/config_form.html.twig
 msgid "Ouvrir un ticket pour un élément manquant au retour"
-msgstr ""
-
-#: templates/config_form.html.twig
-msgid "Résoudre le ticket lié quand la feuille est signée"
-msgstr ""
-
-#: templates/config_form.html.twig
-msgid ""
-"Une feuille préparée depuis un ticket (onglet « Remise de matériel ») ajoute "
-"toujours un suivi au ticket avec le document signé ; si cette case est "
-"cochée, le ticket est aussi résolu."
-msgstr ""
-
-#: templates/config_form.html.twig
-msgid "Renseigner la date de mise en service à la première attribution signée"
 msgstr ""
 
 #: templates/config_form.html.twig
 msgid ""
 "Champ « Date de mise en service » de l'onglet Gestion du matériel. Une date "
 "déjà saisie n'est jamais remplacée."
-msgstr ""
-
-#: templates/config_form.html.twig
-msgid ""
-"Renseigner la date du dernier inventaire physique à l'attribution signée, à "
-"la restitution signée et au scan"
 msgstr ""
 
 #: templates/config_form.html.twig
@@ -7817,14 +7528,6 @@ msgstr ""
 
 #: templates/config_form.html.twig
 msgid "Attribuer aussi dans GLPI le matériel remis avec"
-msgstr ""
-
-#: templates/config_form.html.twig
-msgid ""
-"Si activé, chaque écran, périphérique, téléphone… ajouté à une feuille "
-"d'attribution est attribué au bénéficiaire dans GLPI (champ Utilisateur et "
-"statut ci-dessous) : à l'envoi de la feuille, ou dès l'ajout si elle est "
-"déjà envoyée. Un élément déjà attribué au bénéficiaire n'est pas modifié."
 msgstr ""
 
 #: templates/config_form.html.twig
@@ -7966,16 +7669,6 @@ msgid "Fiches concernées"
 msgstr ""
 
 #: templates/config_form.html.twig
-msgid ""
-"La fiche de maintenance est un sous-système séparé de celui des fiches "
-"signées (pas de bénéficiaire, pas de jeton, pas d'e-mail) : elle génère "
-"toujours un PDF (même mise en page que les fiches attribution/don/vente, "
-"avec le logo), et peut en plus faire signer le technicien directement sur le "
-"formulaire de création si l'option ci-dessous est activée. L'accès se gère "
-"par le droit dédié (Administration > Profils)."
-msgstr ""
-
-#: templates/config_form.html.twig
 msgid "Faire signer le technicien sur la fiche de maintenance"
 msgstr ""
 
@@ -8057,23 +7750,7 @@ msgid "Contre-signature"
 msgstr ""
 
 #: templates/config_form.html.twig
-msgid ""
-"Exige, en plus de la signature du bénéficiaire, celle de son responsable "
-"hiérarchique (renseigné dans sa fiche utilisateur) pour une Attribution. Le "
-"bénéficiaire signe d'abord ; le document lui est ensuite transmis au "
-"responsable pour contre-signature avant d'être considéré comme "
-"définitivement signé. Sans responsable renseigné pour le bénéficiaire, "
-"l'attribution reste mono-signataire, comme aujourd'hui."
-msgstr ""
-
-#: templates/config_form.html.twig
 msgid "Exiger la contre-signature du responsable hiérarchique"
-msgstr ""
-
-#: templates/config_form.html.twig
-msgid ""
-"Limité aux Attributions (pas aux restitutions, dons, ventes, destructions, "
-"maintenances ou mouvements)."
 msgstr ""
 
 #: templates/config_form.html.twig templates/my_signatures.html.twig
@@ -8086,10 +7763,6 @@ msgid ""
 "Le technicien de la fiche signe à son tour, depuis la fiche, une fois les "
 "autres signatures recueillies (sans lien ni e-mail). La fiche n'est signée "
 "qu'après sa signature ; le PDF porte alors chaque signature avec sa preuve."
-msgstr ""
-
-#: templates/config_form.html.twig
-msgid "Faire signer le technicien sur les fiches d'attribution"
 msgstr ""
 
 #: templates/config_form.html.twig
@@ -8269,13 +7942,6 @@ msgid ""
 msgstr ""
 
 #: templates/config_form.html.twig
-msgid ""
-"Le Passeport matériel agrège en lecture seule les événements des onglets "
-"Attribution/Restitution/Don/Vente/Maintenance ci-dessus, sur un nouvel "
-"onglet du matériel concerné."
-msgstr ""
-
-#: templates/config_form.html.twig
 msgid "Activer le Passeport matériel"
 msgstr ""
 
@@ -8288,13 +7954,6 @@ msgstr ""
 
 #: templates/config_form.html.twig
 msgid "Anonymiser l'identité des bénéficiaires après (années, 0 = jamais)"
-msgstr ""
-
-#: templates/config_form.html.twig
-msgid ""
-"Passé ce délai, le nom et l'e-mail du bénéficiaire sont retirés des "
-"événements du Passeport matériel (l'événement et sa date restent visibles). "
-"N'affecte jamais les fiches d'attribution/restitution elles-mêmes."
 msgstr ""
 
 #: templates/config_form.html.twig
@@ -8434,12 +8093,6 @@ msgstr ""
 msgid ""
 "Quand un document (remise, restitution, don...) attendra votre signature, il "
 "apparaîtra ici."
-msgstr ""
-
-#: templates/my_signatures.html.twig
-msgid ""
-"Ces documents attendent votre signature. Cliquez sur « Signer » pour lire le "
-"document puis le signer."
 msgstr ""
 
 #: templates/my_signatures.html.twig
@@ -8795,13 +8448,6 @@ msgid ""
 msgstr ""
 
 #: templates/charter_form.html.twig
-msgid ""
-"Charte d'avant les chartes multiples : texte de la charte du gabarit "
-"d'attribution par défaut de chaque entité, suivi du lien vers la charte "
-"complète de la rubrique Chartes informatiques."
-msgstr ""
-
-#: templates/charter_form.html.twig
 msgid "Supprimer définitivement cette charte ?"
 msgstr ""
 
@@ -8809,12 +8455,6 @@ msgstr ""
 msgid ""
 "Le budget de l'onglet Gestion d'un matériel suit le service de la personne "
 "qui l'utilise."
-msgstr ""
-
-#: templates/budget_settings.html.twig
-msgid ""
-"Attribution signée : le matériel, et celui remis avec, passent sur le budget "
-"du service."
 msgstr ""
 
 #: templates/budget_settings.html.twig
@@ -9176,29 +8816,7 @@ msgid "Compléter et envoyer"
 msgstr ""
 
 #: templates/ticket_tab.html.twig
-msgid "Aucune feuille de remise rattachée à ce ticket."
-msgstr ""
-
-#: templates/ticket_tab.html.twig
 msgid "Remettre du matériel au demandeur"
-msgstr ""
-
-#: templates/ticket_tab.html.twig templates/assetsign_new.html.twig
-msgid "Préparer la feuille"
-msgstr ""
-
-#: templates/ticket_tab.html.twig
-msgid ""
-"Le matériel est attribué au bénéficiaire dans GLPI et lié au ticket ; la "
-"feuille est préparée en brouillon : vous la complétez (écran, accessoires…) "
-"puis l'envoyez. À la signature, un suivi avec le document signé est ajouté "
-"au ticket."
-msgstr ""
-
-#: templates/ticket_tab.html.twig
-msgid ""
-"Aucun matériel disponible (sans utilisateur ou « en stock ») dans les types "
-"qui déclenchent une feuille."
 msgstr ""
 
 #: templates/_charter_version.html.twig
@@ -9342,13 +8960,6 @@ msgid ""
 "Chaque personne du périmètre signe la charte choisie, dans sa révision en "
 "vigueur (texte figé au lancement). À la date limite, un ticket liste les "
 "personnes qui ne l'ont pas signée."
-msgstr ""
-
-#: templates/campaign_form.html.twig src/Campaign.php:480
-msgid ""
-"Aucune charte informatique n'est configurée pour cette entité : renseignez "
-"la charte du gabarit d'attribution par défaut ou le lien vers la charte dans "
-"la Configuration."
 msgstr ""
 
 #: templates/campaign_form.html.twig src/Campaign.php:511
@@ -9628,12 +9239,6 @@ msgstr ""
 
 #: templates/usage_report.html.twig
 msgid ""
-"Une attribution en cours compte jusqu'à la fin de la période. Si la période "
-"n'est pas terminée, elle compte jusqu'à aujourd'hui compris."
-msgstr ""
-
-#: templates/usage_report.html.twig
-msgid ""
 "Le service est le groupe par défaut de la personne dans GLPI ou, si elle "
 "n'en a pas, son groupe quand il est unique."
 msgstr ""
@@ -9692,10 +9297,6 @@ msgstr[1] ""
 
 #: templates/usage_report.html.twig
 msgid "Aucun jour d'usage sur cette période."
-msgstr ""
-
-#: templates/usage_report.html.twig
-msgid "Aucune attribution signée n'était en cours dans les entités choisies."
 msgstr ""
 
 #: templates/usage_report.html.twig
@@ -10182,10 +9783,6 @@ msgid "Périmètre non défini"
 msgstr ""
 
 #: templates/confirm_modal.html.twig
-msgid "Feuille d'attribution à envoyer"
-msgstr ""
-
-#: templates/confirm_modal.html.twig
 msgid "Plus tard"
 msgstr ""
 
@@ -10195,15 +9792,7 @@ msgid "%1$s « %2$s » vient d'être attribué à %3$s."
 msgstr ""
 
 #: templates/confirm_modal.html.twig
-msgid "Vérifiez ce qui est remis avec, puis envoyez la feuille pour signature."
-msgstr ""
-
-#: templates/confirm_modal.html.twig
 msgid "Remis avec le matériel"
-msgstr ""
-
-#: templates/confirm_modal.html.twig
-msgid "Décochez un élément pour le retirer de la feuille."
 msgstr ""
 
 #: templates/confirm_modal.html.twig
@@ -10213,12 +9802,6 @@ msgstr ""
 
 #: templates/confirm_modal.html.twig
 msgid "Prêt temporaire : retour prévu le"
-msgstr ""
-
-#: templates/confirm_modal.html.twig
-msgid ""
-"Laissez vide pour une attribution définitive. Avec une date, la feuille "
-"devient un prêt : rappel avant l'échéance, puis ticket en cas de retard."
 msgstr ""
 
 #: templates/confirm_modal.html.twig
@@ -10235,10 +9818,6 @@ msgstr ""
 
 #: templates/confirm_modal.html.twig
 msgid "Accessoire non inventorié (catalogue)"
-msgstr ""
-
-#: templates/confirm_modal.html.twig
-msgid "Aucune feuille ne sera envoyée pour cette attribution. Continuer ?"
 msgstr ""
 
 #: templates/custodycase_tab.html.twig
@@ -10569,10 +10148,6 @@ msgstr[1] ""
 msgid "Voir tous les prêts"
 msgstr ""
 
-#: templates/loans_in_progress.html.twig
-msgid "Ouvrir la feuille"
-msgstr ""
-
 #: templates/passport_tab.html.twig src/QrLabelLayout.php:132
 msgid "N° série"
 msgstr ""
@@ -10743,10 +10318,6 @@ msgstr ""
 
 #: templates/passport_tab.html.twig
 msgid "aujourd'hui"
-msgstr ""
-
-#: templates/passport_tab.html.twig
-msgid "Aucune attribution enregistrée pour le moment."
 msgstr ""
 
 #: templates/passport_tab.html.twig templates/passport_user_tab.html.twig
@@ -10946,13 +10517,6 @@ msgid ""
 "Avec un certificat interne, un lecteur PDF peut afficher « identité "
 "inconnue » tant que votre autorité n'y est pas déclarée. La détection des "
 "modifications fonctionne quand même."
-msgstr ""
-
-#: templates/seal_settings.html.twig
-msgid ""
-"Sont scellés : les PDF signés à l'écran des fiches (attribution, "
-"restitution, don, vente, destruction, compte rendu d'intervention). Les "
-"papiers numérisés et les autres documents ne le sont pas."
 msgstr ""
 
 #: templates/seal_settings.html.twig
@@ -11332,28 +10896,10 @@ msgstr ""
 msgid "Matériel et documents"
 msgstr ""
 
-#: templates/attributions_home.html.twig templates/assetsign_new.html.twig
-msgid "Nouvelle attribution"
-msgstr ""
-
 #: templates/attributions_home.html.twig
 msgid ""
 "Choisissez le matériel, puis l'action : remise, restitution, don, vente ou "
 "destruction."
-msgstr ""
-
-#: templates/attributions_home.html.twig
-msgid ""
-"Aucune attribution en attente de signature. Toutes les attributions sont "
-"affichées ci-dessous."
-msgstr ""
-
-#: templates/attributions_home.html.twig
-msgid "Aucune attribution en attente de signature."
-msgstr ""
-
-#: templates/attributions_home.html.twig src/Assetsign.php:1345
-msgid "Toutes les attributions"
 msgstr ""
 
 #: templates/charter_versions.html.twig
@@ -11527,10 +11073,6 @@ msgid "Régler les budgets"
 msgstr ""
 
 #: templates/assetsign_tab.html.twig
-msgid "Aucune attribution enregistrée pour ce matériel."
-msgstr ""
-
-#: templates/assetsign_tab.html.twig
 msgid ""
 "Les fiches de remise et de restitution sont créées automatiquement quand un "
 "utilisateur est affecté à ce matériel ou en est retiré."
@@ -11555,12 +11097,6 @@ msgstr ""
 
 #: templates/assetsign_tab.html.twig
 msgid "Assigner un matériel à cet utilisateur"
-msgstr ""
-
-#: templates/assetsign_tab.html.twig
-msgid ""
-"L'affectation déclenche automatiquement la création d'une attribution, comme "
-"depuis la fiche du matériel."
 msgstr ""
 
 #: templates/assetsign_tab.html.twig
@@ -11717,11 +11253,6 @@ msgid "Signer et enregistrer l'attestation"
 msgstr ""
 
 #: templates/assetsign_new.html.twig
-#, php-format
-msgid "Attribution pour %s"
-msgstr ""
-
-#: templates/assetsign_new.html.twig
 msgid "Il manque, d'après son profil de dotation :"
 msgstr ""
 
@@ -11739,12 +11270,6 @@ msgstr ""
 
 #: templates/assetsign_new.html.twig
 msgid "Aucun matériel trouvé."
-msgstr ""
-
-#: templates/assetsign_new.html.twig
-msgid ""
-"Saisissez au moins deux caractères du nom, du n° de série ou du n° "
-"d'inventaire."
 msgstr ""
 
 #: templates/assetsign_new.html.twig
@@ -11819,14 +11344,6 @@ msgstr[1] ""
 
 #: src/Workflow/InterventionType.php:46
 msgid "Intervention"
-msgstr ""
-
-#: src/Workflow/HandoverType.php:39
-msgid "Fiche d'attribution de matériel"
-msgstr ""
-
-#: src/Workflow/HandoverType.php:40
-msgid "Matériel attribué"
 msgstr ""
 
 #: src/Workflow/DonType.php:45
@@ -12166,17 +11683,6 @@ msgstr ""
 msgid "Déclaré par %s."
 msgstr ""
 
-#: src/Template.php:52
-msgid "Gabarit d'attribution"
-msgid_plural "Gabarits d'attribution"
-msgstr[0] ""
-msgstr[1] ""
-
-#: src/Template.php:70 src/NotificationTargetAssetsign.php:265
-#: src/Assetsign.php:288
-msgid "Type d'attribution"
-msgstr ""
-
 #: src/Template.php:71
 msgid "Par défaut"
 msgstr ""
@@ -12485,10 +11991,6 @@ msgid ""
 "dans GLPI : votre profil n'a pas le droit de le retirer."
 msgstr ""
 
-#: src/SheetSupply.php:267 src/Assetsign.php:3918 src/Assetsign.php:4345
-msgid "Le contrôle du retour n'est plus modifiable sur cette feuille."
-msgstr ""
-
 #: src/SheetSupply.php:311
 #, php-format
 msgid ""
@@ -12524,13 +12026,6 @@ msgstr ""
 
 #: src/SetupWizard.php:113
 msgid "Relire les modèles de fiche"
-msgstr ""
-
-#: src/SetupWizard.php:114
-msgid ""
-"Le modèle donne le texte de la fiche d'attribution et de la fiche de "
-"restitution. Des modèles sont livrés : relisez-les et adaptez-les à votre "
-"organisation avant le premier envoi."
 msgstr ""
 
 #: src/SetupWizard.php:125
@@ -12950,11 +12445,6 @@ msgid ""
 "restitution."
 msgstr ""
 
-#: src/ReservedLoan.php:164 src/Api/AssetsignFormController.php:359
-#: src/Api/AssetsignFormController.php:422
-msgid "Vous n'avez pas le droit de modifier cette feuille."
-msgstr ""
-
 #: src/ReservedLoan.php:169
 msgid "La fiche de cette réservation est déjà en cours de préparation."
 msgstr ""
@@ -13348,10 +12838,6 @@ msgstr ""
 
 #: src/PhysicalInventory.php:669
 msgid "Heure de l'appareil (hors ligne, non certifiée)"
-msgstr ""
-
-#: src/PendingSignatures.php:216 src/Api/SignController.php:64
-msgid "Attribution introuvable."
 msgstr ""
 
 #: src/PendingSignatures.php:221
@@ -13932,10 +13418,6 @@ msgstr ""
 msgid "Matériel détenu"
 msgstr ""
 
-#: src/NotificationTargetAssetsign.php:79
-msgid "Nouvelle attribution de matériel"
-msgstr ""
-
 #: src/NotificationTargetAssetsign.php:80
 msgid "Relance de signature"
 msgstr ""
@@ -13958,10 +13440,6 @@ msgstr ""
 
 #: src/NotificationTargetAssetsign.php:91
 msgid "Contre-signature requise"
-msgstr ""
-
-#: src/NotificationTargetAssetsign.php:93
-msgid "Feuille restée en brouillon"
 msgstr ""
 
 #: src/NotificationTargetAssetsign.php:95
@@ -14022,12 +13500,6 @@ msgstr ""
 msgid ""
 "Cette fiche attend son rattachement à un compte GLPI : rien ne peut être "
 "envoyé ni signé avant."
-msgstr ""
-
-#: src/NewcomerSheet.php:90 src/Assetsign.php:4128
-msgid ""
-"Ce type de matériel ne déclenche pas de feuille d'attribution (Configuration "
-"> Général)."
 msgstr ""
 
 #: src/NewcomerSheet.php:93
@@ -14210,20 +13682,6 @@ msgstr ""
 msgid "Mobile"
 msgstr ""
 
-#: src/MenuSection.php:103
-msgid ""
-"Toutes les fiches d'attribution du parc (remise, restitution, don, vente, "
-"destruction) et leur état de signature. Le plugin crée la fiche quand un "
-"matériel est affecté ou repris dans GLPI."
-msgstr ""
-
-#: src/MenuSection.php:104
-msgid ""
-"Suivez les fiches en attente de signature : copiez un nouveau lien, relancez "
-"ou annulez au besoin. « Nouvelle attribution » crée une fiche à la main pour "
-"un matériel."
-msgstr ""
-
 #: src/MenuSection.php:108
 msgid ""
 "Les déplacements physiques de matériel sans bénéficiaire à faire signer : "
@@ -14272,12 +13730,6 @@ msgstr ""
 msgid ""
 "Pour chaque personne, préparez le départ : une restitution groupée lui est "
 "envoyée à signer. Rien n'est fait sans votre action."
-msgstr ""
-
-#: src/MenuSection.php:128
-msgid ""
-"Les campagnes d'attestation de détention : chaque personne confirme le "
-"matériel qu'elle détient, ou signale un écart."
 msgstr ""
 
 #: src/MenuSection.php:129
@@ -14606,17 +14058,6 @@ msgid ""
 "toujours affecté à cette personne."
 msgstr ""
 
-#: src/Loan.php:254
-msgid ""
-"Récupérez le matériel puis faites signer la restitution, ou prolongez le "
-"prêt depuis la feuille."
-msgstr ""
-
-#: src/Loan.php:257 src/Deadline.php:268
-#, php-format
-msgid "Feuille de prêt n° %d"
-msgstr ""
-
 #: src/Loan.php:263
 #, php-format
 msgid "Retour de prêt en retard : %1$s (%2$s)"
@@ -14762,10 +14203,6 @@ msgid ""
 "Ce serveur ne sait pas lire le format WebP : utilisez un fichier PNG ou JPEG."
 msgstr ""
 
-#: src/HelpdeskMenu.php:49
-msgid "Mes équipements et documents"
-msgstr ""
-
 #: src/HandoverParties.php:48
 msgid "Utilisateur précédent"
 msgstr ""
@@ -14782,10 +14219,6 @@ msgstr ""
 #: src/HandoverParties.php:152
 #, php-format
 msgid "Remis en main propre par : %1$s (avant : %2$s)"
-msgstr ""
-
-#: src/FloorPlan.php:267
-msgid "Plan enregistré. Placez maintenant le matériel."
 msgstr ""
 
 #: src/FloorPlan.php:268
@@ -15430,11 +14863,6 @@ msgstr ""
 msgid "Fin de compte, matériel à récupérer"
 msgstr ""
 
-#: src/Deadline.php:316
-#, php-format
-msgid "Feuille n° %d en attente de signature"
-msgstr ""
-
 #: src/Deadline.php:350
 #, php-format
 msgid "%1$d réponse(s) attendue(s) sur %2$d"
@@ -15972,14 +15400,6 @@ msgid ""
 "plugin."
 msgstr ""
 
-#: src/Compat/Http.php:293
-#, php-format
-msgid ""
-"GLPI refuse les adresses internes pour ce plugin : ajoutez %s à la constante "
-"GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/local_define."
-"php)."
-msgstr ""
-
 #: src/Compat/Http.php:296
 msgid ""
 "Le serveur a répondu par une redirection, qui n'est jamais suivie : indiquez "
@@ -16086,10 +15506,6 @@ msgstr ""
 msgid "Texte saisi ici"
 msgstr ""
 
-#: src/Charter.php:101
-msgid "Charte du gabarit d'attribution par défaut (historique)"
-msgstr ""
-
 #: src/Charter.php:123 src/Charter.php:219
 msgid "Donnez un nom à ces conditions."
 msgstr ""
@@ -16137,13 +15553,6 @@ msgstr ""
 msgid ""
 "Cette charte a déjà été diffusée : désactivez-la plutôt que de la supprimer, "
 "ses signatures restent des preuves."
-msgstr ""
-
-#: src/Charter.php:319
-#, php-format
-msgid ""
-"Cette charte est choisie dans des gabarits d'attribution : %s. Choisissez-y "
-"d'abord une autre charte."
 msgstr ""
 
 #: src/Charter.php:419
@@ -16823,10 +16232,6 @@ msgid ""
 "preuves ? Les fiches non signées sont ignorées."
 msgstr ""
 
-#: src/Assetsign.php:931
-msgid "Envoyer une relance de signature aux attributions sélectionnées ?"
-msgstr ""
-
 #: src/Assetsign.php:936
 msgid ""
 "Annuler les demandes de signature sélectionnées ? Le lien envoyé au "
@@ -16847,18 +16252,6 @@ msgstr ""
 
 #: src/Assetsign.php:1341
 msgid "Brouillons à envoyer"
-msgstr ""
-
-#: src/Assetsign.php:1342 hook.php:278
-msgid "Attributions en attente de signature"
-msgstr ""
-
-#: src/Assetsign.php:1343 hook.php:285
-msgid "Attributions signées"
-msgstr ""
-
-#: src/Assetsign.php:1344 hook.php:292
-msgid "Attributions expirées"
 msgstr ""
 
 #: src/Assetsign.php:1365
@@ -16920,12 +16313,6 @@ msgstr ""
 
 #: src/Assetsign.php:1709
 msgid "Préparer une passation groupée"
-msgstr ""
-
-#: src/Assetsign.php:1731
-msgid ""
-"Documents signés par cette personne : feuilles, attestations, chartes et "
-"récapitulatifs de départ."
 msgstr ""
 
 #: src/Assetsign.php:1732
@@ -17014,31 +16401,6 @@ msgstr ""
 
 #: src/Assetsign.php:2031
 msgid "destruction"
-msgstr ""
-
-#: src/Assetsign.php:2061
-msgid ""
-"Ce matériel n'a pas d'utilisateur assigné : ce changement d'État ne peut "
-"donc pas générer de fiche d'attribution ou de restitution. Assignez un "
-"utilisateur sur la fiche du matériel si une signature est attendue."
-msgstr ""
-
-#: src/Assetsign.php:2259
-msgid ""
-"Feuille préparée en brouillon : rien n'a été envoyé. Envoyez-la depuis "
-"l'onglet Attributions du matériel quand vous le souhaitez."
-msgstr ""
-
-#: src/Assetsign.php:2321 src/Assetsign.php:2401
-msgid "Cette feuille a déjà été envoyée."
-msgstr ""
-
-#: src/Assetsign.php:2365
-msgid "Seule une attribution peut être un prêt."
-msgstr ""
-
-#: src/Assetsign.php:2368
-msgid "Cette feuille est annulée ou expirée."
 msgstr ""
 
 #: src/Assetsign.php:2374
@@ -17180,13 +16542,6 @@ msgstr ""
 msgid "Cet élément figure déjà sur une autre fiche en attente de signature."
 msgstr ""
 
-#: src/Assetsign.php:3989
-#, php-format
-msgid ""
-"%1$s « %2$s » n'a pas été rendu avec %3$s par %4$s (feuille de restitution "
-"n° %5$d)."
-msgstr ""
-
 #: src/Assetsign.php:4008
 #, php-format
 msgid "Matériel non rendu : %s"
@@ -17200,26 +16555,6 @@ msgstr ""
 msgid "Ce matériel est déjà attribué à cette personne."
 msgstr ""
 
-#: src/Assetsign.php:4146
-msgid ""
-"La feuille n'a pas pu être créée : vérifiez que l'attribution déclenche une "
-"feuille pour cette entité (Configuration > Général)."
-msgstr ""
-
-#: src/Assetsign.php:4232
-#, php-format
-msgid ""
-"La feuille n° %1$d (%2$s) pour %3$s « %4$s » a été signée sur papier. Le "
-"scan du document signé est joint au ticket."
-msgstr ""
-
-#: src/Assetsign.php:4233
-#, php-format
-msgid ""
-"La feuille n° %1$d (%2$s) pour %3$s « %4$s » a été signée. Le document signé "
-"est joint au ticket."
-msgstr ""
-
 #: src/Assetsign.php:4249
 msgid ""
 "Le ticket n'a pas pu être résolu automatiquement après la signature (un "
@@ -17229,22 +16564,6 @@ msgstr ""
 
 #: src/Assetsign.php:4955
 msgid "Envoie les relances de signature dues"
-msgstr ""
-
-#: src/Assetsign.php:4956
-msgid "Marque comme expirées les attributions hors délai"
-msgstr ""
-
-#: src/Assetsign.php:4957
-msgid "Alerte le technicien des attributions sur le point d'expirer"
-msgstr ""
-
-#: src/Assetsign.php:4958
-msgid "Rappelle au technicien les feuilles restées en brouillon"
-msgstr ""
-
-#: src/Assetsign.php:4972 src/Assetsign.php:5012
-msgid "Cette attribution ne peut plus être relancée (déjà signée ou expirée)."
 msgstr ""
 
 #: src/Arrival.php:55
@@ -17277,10 +16596,6 @@ msgstr ""
 msgid "Créer les accès (badge, comptes applicatifs, messagerie)"
 msgstr ""
 
-#: src/Arrival.php:83
-msgid "Remettre le matériel et faire signer la fiche d'attribution"
-msgstr ""
-
 #: src/Arrival.php:198
 #, php-format
 msgid ""
@@ -17297,12 +16612,6 @@ msgstr ""
 #: src/Arrival.php:211
 #, php-format
 msgid "Arrivée de %s : préparez son poste, ses accès et son matériel."
-msgstr ""
-
-#: src/Arrival.php:213
-msgid ""
-"Le matériel se remet depuis l'onglet « Remise de matériel » de ce ticket : "
-"la fiche d'attribution est envoyée à la personne pour signature."
 msgstr ""
 
 #: src/Arrival.php:220
@@ -17515,14 +16824,6 @@ msgstr ""
 msgid "Élément ajouté : il apparaît sur le document."
 msgstr ""
 
-#: src/Api/AssetsignFormController.php:310
-msgid "Feuille d'attribution envoyée pour signature."
-msgstr ""
-
-#: src/Api/AssetsignFormController.php:319
-msgid "Attribution définitive : aucune date de retour."
-msgstr ""
-
 #: src/Api/AssetsignFormController.php:320 front/loan.form.php:37
 #, php-format
 msgid "Prêt : retour prévu le %s."
@@ -17530,10 +16831,6 @@ msgstr ""
 
 #: src/Api/AssetsignFormController.php:327
 msgid "Personne qui remet le matériel enregistrée."
-msgstr ""
-
-#: src/Api/AssetsignFormController.php:336
-msgid "Feuille modifiée."
 msgstr ""
 
 #: src/Api/AssetsignFormController.php:343
@@ -17584,28 +16881,10 @@ msgstr ""
 msgid "Licences rendues enregistrées : elles seront libérées à la signature."
 msgstr ""
 
-#: src/Api/AssetsignFormController.php:430
-msgid "Feuille rattachée au ticket."
-msgstr ""
-
-#: src/Api/AssetsignFormController.php:431
-msgid "Feuille détachée du ticket."
-msgstr ""
-
-#: src/Api/AssetsignFormController.php:445
-msgid "Aucune feuille ne sera envoyée pour cette attribution."
-msgstr ""
-
 #: src/Api/AssetsignFormController.php:458
 #, php-format
 msgid "%d élément connecté ajouté."
 msgid_plural "%d éléments connectés ajoutés."
-msgstr[0] ""
-msgstr[1] ""
-
-#: src/Accessory.php:32
-msgid "Accessoire d'attribution"
-msgid_plural "Accessoires d'attribution"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -17670,22 +16949,12 @@ msgstr ""
 msgid "Trimestre précédent"
 msgstr ""
 
-#: front/ticket_handover.php:40
-msgid ""
-"Feuille préparée en brouillon et rattachée au ticket : complétez-la puis "
-"envoyez-la."
-msgstr ""
-
 #: front/sign.php:70 front/damagemarker.php:29
 msgid "Cette fiche ne peut plus être modifiée."
 msgstr ""
 
 #: front/sign.php:129
 msgid "Signature manquante."
-msgstr ""
-
-#: front/sign.php:203
-msgid "Contre-signature d'attribution de matériel"
 msgstr ""
 
 #: front/sign.php:205
@@ -18047,12 +17316,6 @@ msgstr ""
 msgid ""
 "Fiche préparée au nom de l'arrivant. Rattachez-la à son compte dès qu'il "
 "existe : elle pourra alors être envoyée pour signature."
-msgstr ""
-
-#: front/assetsign.form.php:105
-msgid ""
-"Une feuille se crée depuis le matériel : en lui attribuant un utilisateur, "
-"ou depuis son onglet Attributions (don, vente, destruction)."
 msgstr ""
 
 #: front/assetsign.form.php:130
@@ -18816,13 +18079,6 @@ msgstr ""
 #: templates/_badge_access_list.html.twig
 #, php-format
 msgid "jusqu'au %s"
-msgstr ""
-
-#: templates/_badge_tab.html.twig
-msgid ""
-"Ce que ce badge ouvre. Ces profils figurent sur la feuille de remise et sur "
-"le PDF signé. AssetSign n'envoie rien au système de contrôle d'accès : "
-"faites-y le changement, puis notez-le ici."
 msgstr ""
 
 #: templates/_badge_tab.html.twig
@@ -19669,4 +18925,965 @@ msgid ""
 "lieu et de chaque personne, dans leur fiche ou pour plusieurs à la fois avec "
 "« Actions ». Cliquez sur un nombre pour voir ce qu'il compte. Rien n'est "
 "modifié depuis cette page."
+msgstr ""
+
+#: src/GeneralTerms.php:185
+msgid ""
+"J'ai lu et j'accepte les conditions générales et les conditions "
+"particulières présentées dans le document ci-dessus."
+msgstr ""
+
+#: src/GeneralTerms.php:187
+msgid ""
+"J'ai lu et j'accepte les conditions générales présentées dans le document ci-"
+"dessus."
+msgstr ""
+
+#: src/GeneralTerms.php:188
+msgid ""
+"J'ai lu et j'accepte les conditions particulières et la charte informatique "
+"présentées dans le document ci-dessus."
+msgstr ""
+
+#: src/GeneralTerms.php:189
+msgid ""
+"J'ai lu et j'accepte les conditions particulières présentées dans le "
+"document ci-dessus."
+msgstr ""
+
+#: src/GeneralTerms.php:190
+msgid ""
+"J'ai lu et j'accepte la charte informatique présentée dans le document ci-"
+"dessus."
+msgstr ""
+
+#: templates/_available_item_picker.html.twig
+msgid ""
+"Au statut « en stock » configuré (à défaut, sans utilisateur), pas déjà sur "
+"une autre fiche en attente."
+msgstr ""
+
+#: templates/stock_overview.html.twig
+msgid ""
+"D'après les fiches de remise et de restitution. Ces accessoires n'ont pas de "
+"fiche dans GLPI : leur stock n'est pas connu."
+msgstr ""
+
+#: templates/recovery_list.html.twig
+msgid "Dernière remise signée"
+msgstr ""
+
+#: templates/loan_list.html.twig
+msgid ""
+"Les fiches de prêt depuis une réservation ne sont pas activées pour vos "
+"entités (configuration du plugin, onglet Remise). Les prêts déjà en cours "
+"restent affichés."
+msgstr ""
+
+#: templates/loan_list.html.twig
+msgid "Retour aux fiches"
+msgstr ""
+
+#: templates/equipment_compliance.html.twig templates/equipment_tab.html.twig
+msgid "Préparer une remise avec ce qui manque"
+msgstr ""
+
+#: templates/drafts_to_send.html.twig
+#, php-format
+msgid "%d fiche à envoyer"
+msgid_plural "%d fiches à envoyer"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/drafts_to_send.html.twig
+msgid ""
+"Ces fiches sont prêtes mais n'ont pas été envoyées : le bénéficiaire ne les "
+"a pas reçues."
+msgstr ""
+
+#: templates/drafts_to_send.html.twig
+msgid "Voir toutes les fiches à envoyer"
+msgstr ""
+
+#: templates/template_form.html.twig
+msgid "Type de fiche concerné"
+msgstr ""
+
+#: templates/charter_form.html.twig
+msgid ""
+"Charte d'avant les chartes multiples : texte de la charte du gabarit de "
+"remise par défaut de chaque entité, suivi du lien vers la charte complète de "
+"la rubrique Chartes informatiques."
+msgstr ""
+
+#: templates/budget_settings.html.twig
+msgid ""
+"Remise signée : le matériel, et celui remis avec, passent sur le budget du "
+"service."
+msgstr ""
+
+#: templates/assetsign_form.html.twig
+#, php-format
+msgid "%d repère"
+msgid_plural "%d repères"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/assetsign_form.html.twig
+#, php-format
+msgid "%d signature"
+msgid_plural "%d signatures"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/assetsign_form.html.twig
+#: templates/components/sheet_row_actions.html.twig
+msgid ""
+"Annuler cette demande de signature ? Le lien envoyé cessera de fonctionner."
+msgstr ""
+
+#: templates/assetsign_form.html.twig
+msgid "Aucune date de retour"
+msgstr ""
+
+#: templates/assetsign_form.html.twig
+#: templates/components/sheet_row_actions.html.twig
+#: templates/confirm_modal.html.twig
+msgid "Aucune fiche ne sera envoyée pour cette attribution. Continuer ?"
+msgstr ""
+
+#: templates/assetsign_form.html.twig
+msgid ""
+"Brouillon : cette fiche n'a pas encore été envoyée au bénéficiaire. "
+"Complétez-la si besoin, puis envoyez-la."
+msgstr ""
+
+#: templates/assetsign_form.html.twig
+msgid "Déjà imprimée"
+msgstr ""
+
+#: templates/assetsign_form.html.twig
+msgid ""
+"La fiche part à la corbeille et rien n'est envoyé. L'attribution du matériel "
+"dans GLPI ne change pas."
+msgstr ""
+
+#: templates/assetsign_form.html.twig
+msgid ""
+"Le lien de signature cesse de fonctionner. La fiche reste visible, avec "
+"l'état « Annulée »."
+msgstr ""
+
+#: templates/assetsign_form.html.twig
+msgid ""
+"Les accessoires remis avec ce matériel sont repris automatiquement. Décochez "
+"un accessoire que la personne n'a pas rendu, puis enregistrez : le document "
+"indiquera « Non rendu »."
+msgstr ""
+
+#: templates/assetsign_form.html.twig
+msgid "Préparer la fiche avant l'envoi"
+msgstr ""
+
+#: templates/assetsign_form.html.twig
+msgid ""
+"Remise définitive. Indiquez une date de retour pour en faire un prêt "
+"temporaire : rappel avant l'échéance, puis ticket en cas de retard."
+msgstr ""
+
+#: templates/assetsign_form.html.twig
+msgid "Renseignées"
+msgstr ""
+
+#: templates/assetsign_form.html.twig
+msgid "Repris automatiquement de la remise de ce matériel"
+msgstr ""
+
+#: templates/assetsign_form.html.twig
+msgid "Repris de la remise"
+msgstr ""
+
+#: templates/ticket_tab.html.twig
+msgid ""
+"Aucun matériel disponible (sans utilisateur ou « en stock ») dans les types "
+"qui déclenchent une fiche."
+msgstr ""
+
+#: templates/ticket_tab.html.twig
+msgid "Aucune fiche de remise rattachée à ce ticket."
+msgstr ""
+
+#: templates/ticket_tab.html.twig
+msgid ""
+"Le matériel est attribué au bénéficiaire dans GLPI et lié au ticket ; la "
+"fiche est préparée en brouillon : vous la complétez (écran, accessoires…) "
+"puis l'envoyez. À la signature, un suivi avec le document signé est ajouté "
+"au ticket."
+msgstr ""
+
+#: templates/usage_report.html.twig
+msgid "Aucune remise signée n'était en cours dans les entités choisies."
+msgstr ""
+
+#: templates/usage_report.html.twig
+msgid ""
+"Une remise en cours compte jusqu'à la fin de la période. Si la période n'est "
+"pas terminée, elle compte jusqu'à aujourd'hui compris."
+msgstr ""
+
+#: templates/confirm_modal.html.twig
+msgid "Décochez un élément pour le retirer de la fiche."
+msgstr ""
+
+#: templates/confirm_modal.html.twig
+msgid "Fiche de remise à envoyer"
+msgstr ""
+
+#: templates/confirm_modal.html.twig
+msgid ""
+"Laissez vide pour une remise définitive. Avec une date, la fiche devient un "
+"prêt : rappel avant l'échéance, puis ticket en cas de retard."
+msgstr ""
+
+#: templates/confirm_modal.html.twig templates/drafts_to_send.html.twig
+msgid "Modifier la fiche"
+msgstr ""
+
+#: templates/confirm_modal.html.twig
+msgid "Vérifiez ce qui est remis avec, puis envoyez la fiche pour signature."
+msgstr ""
+
+#: templates/passport_tab.html.twig
+msgid "Aucune fiche enregistrée pour le moment."
+msgstr ""
+
+#: templates/seal_settings.html.twig
+msgid ""
+"Sont scellés : les PDF signés à l'écran des fiches (remise, restitution, "
+"don, vente, destruction, compte rendu d'intervention). Les papiers numérisés "
+"et les autres documents ne le sont pas."
+msgstr ""
+
+#: templates/attributions_home.html.twig
+msgid "Aucune fiche en attente de signature."
+msgstr ""
+
+#: templates/attributions_home.html.twig
+msgid ""
+"Aucune fiche en attente de signature. Toutes les fiches sont affichées ci-"
+"dessous."
+msgstr ""
+
+#: src/Template.php:52
+msgid "Gabarit de remise"
+msgid_plural "Gabarits de remise"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/SetupWizard.php:114
+msgid ""
+"Le modèle donne le texte de la fiche de remise et de la fiche de "
+"restitution. Des modèles sont livrés : relisez-les et adaptez-les à votre "
+"organisation avant le premier envoi."
+msgstr ""
+
+#: src/NotificationTargetAssetsign.php:79
+msgid "Nouveau document à signer"
+msgstr ""
+
+#: src/NotificationTargetAssetsign.php:93
+msgid "Fiche restée en brouillon"
+msgstr ""
+
+#: src/Loan.php:254
+msgid ""
+"Récupérez le matériel puis faites signer la restitution, ou prolongez le "
+"prêt depuis la fiche."
+msgstr ""
+
+#: src/Deadline.php:268 src/Loan.php:257
+#, php-format
+msgid "Fiche de prêt n° %d"
+msgstr ""
+
+#: src/Deadline.php:316
+#, php-format
+msgid "Fiche n° %d en attente de signature"
+msgstr ""
+
+#: src/Compat/Http.php:293
+#, php-format
+msgid ""
+"GLPI refuse les adresses internes pour ce plugin : ajoutez %s à la constante "
+"GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/local_define."
+"php)."
+msgstr ""
+
+#: src/Charter.php:101
+msgid "Charte du gabarit de remise par défaut (historique)"
+msgstr ""
+
+#: src/Charter.php:319
+#, php-format
+msgid ""
+"Cette charte est choisie dans des gabarits de remise : %s. Choisissez-y "
+"d'abord une autre charte."
+msgstr ""
+
+#: src/Arrival.php:83
+msgid "Remettre le matériel et faire signer la fiche de remise"
+msgstr ""
+
+#: src/Arrival.php:213
+msgid ""
+"Le matériel se remet depuis l'onglet « Remise de matériel » de ce ticket : "
+"la fiche de remise est envoyée à la personne pour signature."
+msgstr ""
+
+#: src/Api/SignController.php:64 src/PendingSignatures.php:216
+msgid "Fiche introuvable."
+msgstr ""
+
+#: src/Api/AssetsignFormController.php:310
+msgid "Fiche envoyée pour signature."
+msgstr ""
+
+#: src/Api/AssetsignFormController.php:319
+msgid "Remise définitive : aucune date de retour."
+msgstr ""
+
+#: src/Api/AssetsignFormController.php:336
+msgid "Fiche modifiée."
+msgstr ""
+
+#: src/Api/AssetsignFormController.php:430
+msgid "Fiche rattachée au ticket."
+msgstr ""
+
+#: src/Api/AssetsignFormController.php:431
+msgid "Fiche détachée du ticket."
+msgstr ""
+
+#: src/Api/AssetsignFormController.php:446
+msgid ""
+"Aucune fiche ne sera envoyée : celle-ci est à la corbeille. L'attribution du "
+"matériel dans GLPI ne change pas."
+msgstr ""
+
+#: hook.php:319 src/Assetsign.php:1361
+msgid "Fiches en attente de signature"
+msgstr ""
+
+#: hook.php:333 src/Assetsign.php:1363
+msgid "Fiches expirées"
+msgstr ""
+
+#: front/sign.php:204
+msgid "Contre-signature de remise de matériel"
+msgstr ""
+
+#: front/sign.php:208 templates/sign_page.html.twig
+msgid "Signature de remise de matériel"
+msgstr ""
+
+#: front/assetsign.form.php:105
+msgid ""
+"Une fiche se crée depuis le matériel : en lui attribuant un utilisateur, ou "
+"depuis son onglet Attributions (don, vente, destruction)."
+msgstr ""
+
+#: templates/pdf/handover.html.twig
+#, php-format
+msgid "Fiche n° %d : Document généré par GLPI (plugin assetsign)"
+msgstr ""
+
+#: templates/_badge_tab.html.twig
+msgid ""
+"Ce que ce badge ouvre. Ces profils figurent sur la fiche de remise et sur le "
+"PDF signé. AssetSign n'envoie rien au système de contrôle d'accès : faites-y "
+"le changement, puis notez-le ici."
+msgstr ""
+
+#: src/OfflineApp.php:391
+msgid "Retour à AssetSign dans GLPI"
+msgstr ""
+
+#: src/Campaign.php:502
+msgid "Aucune personne concernée par ces choix : personne ne serait invité."
+msgstr ""
+
+#: src/Campaign.php:503
+#, php-format
+msgid "%d personne concernée : elle sera invitée au lancement."
+msgid_plural "%d personnes concernées : elles seront invitées au lancement."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Campaign.php:567 templates/campaign_form.html.twig
+msgid ""
+"Aucune charte informatique n'est configurée pour cette entité : renseignez "
+"la charte du gabarit de remise par défaut ou le lien vers la charte dans la "
+"Configuration."
+msgstr ""
+
+#: templates/sign_page.html.twig
+msgid "Enregistrer la remarque"
+msgstr ""
+
+#: templates/sign_page.html.twig
+msgid "Retour à « Mon matériel et mes documents »"
+msgstr ""
+
+#: templates/sign_page.html.twig
+msgid ""
+"Votre signature, en tant que responsable hiérarchique, est requise pour "
+"finaliser cette remise."
+msgstr ""
+
+#: templates/_config_general_pages.html.twig
+msgid "Essentiel"
+msgstr ""
+
+#: templates/_config_general_pages.html.twig
+msgid "Envoi et relances"
+msgstr ""
+
+#: templates/_config_general_pages.html.twig
+msgid "Signature et PDF"
+msgstr ""
+
+#: templates/_config_general_pages.html.twig
+msgid "Espace des utilisateurs"
+msgstr ""
+
+#: templates/_config_general_pages.html.twig
+msgid "Renouvellement et prêts"
+msgstr ""
+
+#: templates/_config_general_pages.html.twig
+msgid "Fonctions facultatives"
+msgstr ""
+
+#: templates/floorplan_tab.html.twig
+msgid ""
+"Pour placer ce matériel, activez « Modifier les positions » au-dessus du "
+"plan."
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"Qui envoie les demandes de signature, quand relancer, et où prévenir en plus "
+"des e-mails."
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"Un message est publié dans un canal Teams, Slack ou Mattermost (webhook "
+"entrant) quand une fiche est envoyée et à chaque relance. Il ne contient "
+"jamais le lien de signature personnel : seulement un lien vers « Mon "
+"matériel et mes documents », qui demande la connexion du bénéficiaire."
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid "Comment les personnes signent, et ce que contient le PDF signé."
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"Ce que chaque personne voit et peut faire dans « Mon matériel et mes "
+"documents »."
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"La valeur vient de l'onglet Gestion du matériel. Elle s'affiche dans « Mon "
+"matériel » et à la signature d'une campagne d'attestation de détention, puis "
+"figure dans le PDF signé. Un matériel sans valeur n'affiche rien. La devise "
+"est celle de l'entité du matériel (« Symbole monétaire », page "
+"« Renouvellement et prêts »). Réglage de l'entité de la personne ou de la "
+"campagne."
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid "Prêts, renouvellement du parc, budget et monnaie des montants."
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"Pour ouvrir un plan, le profil doit avoir le droit GLPI « Lieux » en "
+"lecture ; pour déposer l'image et tracer les bureaux, en modification."
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid "Ouvrir les lieux pour déposer un plan"
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid "Devise du prix : elle se règle dans Général > Renouvellement et prêts."
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"Ajoute l'action « Arrivant sans compte » à « Nouvelle remise » : la fiche "
+"est préparée au nom saisi. Rien n'est envoyé ni signé avant qu'un technicien "
+"l'ait rattachée au compte de la personne. Si l'arrivée est annulée, le nom "
+"saisi est effacé."
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"Ajoute un bouton « Créer une fiche de destruction » (avec prestataire et "
+"certificat) sur l'onglet Attributions de chaque matériel géré par le plugin."
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"Ajoute un bouton « Créer une fiche de don » sur l'onglet Attributions de "
+"chaque matériel géré par le plugin."
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"Ajoute un bouton « Créer une fiche de vente » (avec prix et date) sur "
+"l'onglet Attributions de chaque matériel géré par le plugin."
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"Aucune fiche de remise n'est créée ici : ce réglage ne fait qu'écrire "
+"automatiquement la date de réforme (champ natif GLPI « Réforme » de l'onglet "
+"Infocom) quand le matériel passe dans l'un des États ci-dessous, au lieu de "
+"la saisir à la main."
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"Cartouche attendu par les organisations certifiées : entreprise, type et "
+"titre du document, code du formulaire, révision, date de création du modèle "
+"et « Page X sur Y ». Le code et la révision se règlent dans chaque gabarit "
+"(onglets Remise, Restitution...), pas à chaque fiche. Les documents déjà "
+"générés ne changent pas."
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"Confirmation : attribuer un matériel depuis sa fiche ouvre une fenêtre pour "
+"compléter la fiche (écrans, périphériques, téléphones…) et choisir de "
+"l'envoyer maintenant, plus tard ou pas du tout ; sans technicien devant "
+"l'écran (inventaire automatique, actions massives), elle part directement."
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid "Envoi des fiches déclenchées automatiquement"
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"Exige, en plus de la signature du bénéficiaire, celle de son responsable "
+"hiérarchique (renseigné dans sa fiche utilisateur) pour une remise. Le "
+"bénéficiaire signe d'abord ; le document lui est ensuite transmis au "
+"responsable pour contre-signature avant d'être considéré comme "
+"définitivement signé. Sans responsable renseigné pour le bénéficiaire, la "
+"remise reste mono-signataire, comme aujourd'hui."
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid "Faire signer le technicien sur les fiches de remise"
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"Fonctions facultatives, désactivées par défaut. Cochez celle qu'il vous "
+"faut, puis enregistrez : son texte dit où la retrouver."
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"La fiche de maintenance est un sous-système séparé de celui des fiches "
+"signées (pas de bénéficiaire, pas de jeton, pas d'e-mail) : elle génère "
+"toujours un PDF (même mise en page que les fiches de remise/don/vente, avec "
+"le logo), et peut en plus faire signer le technicien directement sur le "
+"formulaire de création si l'option ci-dessous est activée. L'accès se gère "
+"par le droit dédié (Administration > Profils)."
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"La référence est attribuée à la création de la fiche et ne change plus : "
+"elle figure sur le PDF, dans le commentaire du document GLPI, dans "
+"l'historique du matériel et dans la liste des fiches. Les fiches existantes "
+"gardent leur référence actuelle. Un numéro déjà attribué n'est jamais "
+"réattribué, même si le prochain numéro est abaissé : il est sauté."
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"Le Passeport matériel agrège en lecture seule les événements des onglets "
+"Remise/Restitution/Don/Vente/Maintenance ci-dessus, sur un nouvel onglet du "
+"matériel concerné."
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"Le matériel dans l'un de ces statuts est proposé en premier quand on ajoute "
+"un élément à une fiche. Si aucun statut n'est choisi, c'est le matériel sans "
+"utilisateur qui est proposé."
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"Le technicien à l'origine de la remise reçoit un e-mail quand il reste ce "
+"nombre de jours avant l'expiration du lien, pour pouvoir relancer le "
+"bénéficiaire autrement (appel, passage sur place) avant qu'il ne soit trop "
+"tard."
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"Limité aux remises (pas aux restitutions, dons, ventes, destructions, "
+"maintenances ou mouvements)."
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"Manuel : aucune fiche ne part toute seule ; elles attendent en brouillon, "
+"avec un bouton « Envoyer pour signature » dans l'onglet Attributions du "
+"matériel."
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"Passé ce délai, le nom et l'e-mail du bénéficiaire sont retirés des "
+"événements du Passeport matériel (l'événement et sa date restent visibles). "
+"N'affecte jamais les fiches de remise/restitution elles-mêmes."
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"Rappeler au technicien une fiche restée en brouillon après (jours, 0 = "
+"désactivé)"
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid "Renseigner la date de mise en service à la première remise signée"
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"Renseigner la date du dernier inventaire physique à la remise signée, à la "
+"restitution signée et au scan"
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid "Résoudre le ticket lié quand la fiche est signée"
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"Si activé, chaque écran, périphérique, téléphone… ajouté à une fiche de "
+"remise est attribué au bénéficiaire dans GLPI (champ Utilisateur et statut "
+"ci-dessous) : à l'envoi de la fiche, ou dès l'ajout si elle est déjà "
+"envoyée. Un élément déjà attribué au bénéficiaire n'est pas modifié."
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"Si activé, quand l'inventaire automatique vide ou change le champ "
+"Utilisateur d'un matériel (agent qui ne remonte plus l'utilisateur, "
+"mouvement interne…), aucune fiche n'est créée ni envoyée. Seules les "
+"attributions faites par une personne déclenchent une fiche."
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"Si activé, un champ de texte libre devient disponible sur chaque fiche de "
+"remise (ex: état constaté du matériel) et apparaît sur le PDF tant que la "
+"fiche n'est pas encore signée."
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"Une fiche préparée depuis un ticket (onglet « Remise de matériel ») ajoute "
+"toujours un suivi au ticket avec le document signé ; si cette case est "
+"cochée, le ticket est aussi résolu."
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"Une fiche préparée mais jamais envoyée (bouton « Plus tard », mode d'envoi "
+"manuel) est rappelée par e-mail au technicien, puis chaque semaine tant "
+"qu'elle reste en brouillon. Les brouillons apparaissent aussi sur la page "
+"d'accueil."
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"Une remise avec une date de retour prévue est un prêt. Le bénéficiaire et le "
+"technicien reçoivent un e-mail ce nombre de jours avant l'échéance."
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"À la restitution, le matériel remis avec le poste est repris sur la fiche : "
+"un élément rendu ou abîmé n'a plus d'utilisateur dans GLPI et prend le "
+"statut choisi ci-dessus."
+msgstr ""
+
+#: templates/my_signatures.html.twig
+msgid ""
+"Ces demandes attendent votre signature ou votre réponse. Cliquez sur le "
+"bouton de la ligne pour lire le document avant de signer ou de répondre."
+msgstr ""
+
+#: templates/my_signatures.html.twig
+msgid "Demandé par"
+msgstr ""
+
+#: templates/campaign_form.html.twig
+msgid ""
+"Au lancement, chaque personne du périmètre reçoit aussitôt sa demande par e-"
+"mail. Elle la retrouve aussi dans « Mon matériel et mes documents »."
+msgstr ""
+
+#: templates/campaign_form.html.twig
+msgid "Calcul du nombre de personnes…"
+msgstr ""
+
+#: templates/campaign_form.html.twig
+msgid "Le nombre de personnes n'a pas pu être calculé."
+msgstr ""
+
+#: templates/assetsign_tab.html.twig
+msgid ""
+"La création automatique des fiches de remise et de restitution n'est pas "
+"activée pour cette entité."
+msgstr ""
+
+#: templates/assetsign_tab.html.twig
+msgid "Aucune fiche enregistrée pour ce matériel."
+msgstr ""
+
+#: templates/assetsign_tab.html.twig
+msgid "Aucune fiche enregistrée pour cette personne."
+msgstr ""
+
+#: templates/assetsign_tab.html.twig
+msgid ""
+"L'affectation déclenche automatiquement la création d'une fiche de remise, "
+"comme depuis la fiche du matériel."
+msgstr ""
+
+#: templates/assetsign_new.html.twig
+msgid ""
+"Vérifiez l'orthographe, ou cherchez par une partie du nom, du n° de série ou "
+"du n° d'inventaire (deux caractères au moins). Seul le matériel que vous "
+"pouvez ouvrir dans GLPI est proposé."
+msgstr ""
+
+#: templates/assetsign_new.html.twig
+msgid "Activer une action dans la configuration de l'entité"
+msgstr ""
+
+#: templates/assetsign_new.html.twig templates/assetsign_tab.html.twig
+#: templates/attributions_home.html.twig
+msgid "Nouvelle remise"
+msgstr ""
+
+#: templates/assetsign_new.html.twig templates/ticket_tab.html.twig
+msgid "Préparer la fiche"
+msgstr ""
+
+#: templates/assetsign_new.html.twig
+#, php-format
+msgid "Remise pour %s"
+msgstr ""
+
+#: front/assign_user_asset.php:41
+msgid ""
+"Rien n'a été enregistré : choisissez d'abord la personne qui reçoit le "
+"matériel."
+msgstr ""
+
+#: src/Assetsign.php:1697
+msgid ""
+"La fiche est en brouillon : complétez-la, puis cliquez sur « Envoyer pour "
+"signature »."
+msgstr ""
+
+#: src/Assetsign.php:1698
+msgid ""
+"La fiche est partie à la signature : la personne peut la signer dès "
+"maintenant."
+msgstr ""
+
+#: src/Assetsign.php:1699
+msgid "La fiche est créée."
+msgstr ""
+
+#: src/Assetsign.php:941
+msgid "Envoyer une relance de signature aux fiches sélectionnées ?"
+msgstr ""
+
+#: src/Assetsign.php:1364 templates/attributions_home.html.twig
+msgid "Toutes les fiches"
+msgstr ""
+
+#: src/Assetsign.php:1820
+msgid ""
+"Documents signés par cette personne : fiches, attestations, chartes et "
+"récapitulatifs de départ."
+msgstr ""
+
+#: src/Assetsign.php:2150
+msgid ""
+"Ce matériel n'a pas d'utilisateur assigné : ce changement d'État ne peut "
+"donc pas générer de fiche de remise ou de restitution. Assignez un "
+"utilisateur sur la fiche du matériel si une signature est attendue."
+msgstr ""
+
+#: src/Assetsign.php:2350
+msgid ""
+"Fiche préparée en brouillon : rien n'a été envoyé. Envoyez-la depuis "
+"l'onglet Attributions du matériel quand vous le souhaitez."
+msgstr ""
+
+#: src/Assetsign.php:2412 src/Assetsign.php:2492
+msgid "Cette fiche a déjà été envoyée."
+msgstr ""
+
+#: src/Assetsign.php:2456
+msgid "Seule une remise peut être un prêt."
+msgstr ""
+
+#: src/Assetsign.php:2459
+msgid "Cette fiche est annulée ou expirée."
+msgstr ""
+
+#: src/Assetsign.php:4011 src/Assetsign.php:4438 src/OfflineSync.php:294
+#: src/SheetSupply.php:267
+msgid "Le contrôle du retour n'est plus modifiable sur cette fiche."
+msgstr ""
+
+#: src/Assetsign.php:4082
+#, php-format
+msgid ""
+"%1$s « %2$s » n'a pas été rendu avec %3$s par %4$s (fiche de restitution n° "
+"%5$d)."
+msgstr ""
+
+#: src/Assetsign.php:4221 src/NewcomerSheet.php:90
+msgid ""
+"Ce type de matériel ne déclenche pas de fiche de remise (Configuration > "
+"Général)."
+msgstr ""
+
+#: src/Assetsign.php:4239
+msgid ""
+"La fiche n'a pas pu être créée : vérifiez que l'attribution déclenche une "
+"fiche pour cette entité (Configuration > Général)."
+msgstr ""
+
+#: src/Assetsign.php:4325
+#, php-format
+msgid ""
+"La fiche n° %1$d (%2$s) pour %3$s « %4$s » a été signée sur papier. Le scan "
+"du document signé est joint au ticket."
+msgstr ""
+
+#: src/Assetsign.php:4326
+#, php-format
+msgid ""
+"La fiche n° %1$d (%2$s) pour %3$s « %4$s » a été signée. Le document signé "
+"est joint au ticket."
+msgstr ""
+
+#: src/Assetsign.php:5053
+msgid "Marque comme expirées les fiches hors délai"
+msgstr ""
+
+#: src/Assetsign.php:5054
+msgid "Alerte le technicien des fiches sur le point d'expirer"
+msgstr ""
+
+#: src/Assetsign.php:5055
+msgid "Rappelle au technicien les fiches restées en brouillon"
+msgstr ""
+
+#: src/Assetsign.php:5069 src/Assetsign.php:5109
+msgid "Cette fiche ne peut plus être relancée (déjà signée ou expirée)."
+msgstr ""
+
+#: src/FloorPlan.php:268
+msgid ""
+"Plan enregistré. Activez « Modifier les positions », au-dessus du plan, pour "
+"y placer le matériel."
+msgstr ""
+
+#: src/MenuSection.php:140
+msgid ""
+"Les campagnes demandent la même chose à plusieurs personnes à la fois : "
+"confirmer le matériel qu'elles détiennent, signer une charte ou confirmer "
+"leur bureau."
+msgstr ""
+
+#: src/MenuSection.php:115
+msgid ""
+"Toutes les fiches du parc (remise, restitution, don, vente, destruction) et "
+"leur état de signature. Le plugin crée la fiche quand un matériel est "
+"affecté ou repris dans GLPI."
+msgstr ""
+
+#: src/MenuSection.php:116
+msgid ""
+"Suivez les fiches en attente de signature : copiez un nouveau lien, relancez "
+"ou annulez au besoin. « Nouvelle remise » crée une fiche à la main pour un "
+"matériel."
+msgstr ""
+
+#: front/ticket_handover.php:40
+msgid ""
+"Fiche préparée en brouillon et rattachée au ticket : complétez-la puis "
+"envoyez-la."
+msgstr ""
+
+#: src/Accessory.php:32
+msgid "Accessoire de remise"
+msgid_plural "Accessoires de remise"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Workflow/HandoverType.php:39
+msgid "Fiche de remise de matériel"
+msgstr ""
+
+#: src/Workflow/HandoverType.php:40
+msgid "Matériel remis"
+msgstr ""
+
+#: templates/components/equipment_profile_next.html.twig
+msgid "Il est inactif : cochez « Actif » pour pouvoir le choisir."
+msgstr ""
+
+#: templates/components/equipment_profile_next.html.twig
+msgid ""
+"Ouvrez la fiche d'un lieu, onglet « Dotation », ou cochez plusieurs lieux "
+"dans la liste, puis Actions > Modifier."
+msgstr ""
+
+#: templates/components/equipment_profile_next.html.twig
+msgid ""
+"Ouvrez la fiche d'une personne, onglet « Dotation », ou cochez plusieurs "
+"personnes dans la liste, puis Actions > Modifier."
+msgstr ""
+
+#: templates/components/equipment_profile_next.html.twig
+msgid "Ouvrir la liste des lieux"
+msgstr ""
+
+#: templates/components/equipment_profile_next.html.twig
+msgid "Ouvrir la liste des utilisateurs"
+msgstr ""
+
+#: templates/components/equipment_profile_next.html.twig
+msgid "Profil de dotation créé : il reste à le donner."
 msgstr ""

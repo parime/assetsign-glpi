@@ -71,7 +71,7 @@ class PassportEvent extends Compat\Base\PassportEventBase
     /** @return array<int, string> Libelle de chaque type d'evenement, par constante TYPE_*. */
    public static function getTypeLabels(): array {
        return [
-           self::TYPE_ATTRIBUTION => __('Attribution', 'assetsign'),
+           self::TYPE_ATTRIBUTION => __('Remise', 'assetsign'),
            self::TYPE_RETURN      => __('Restitution', 'assetsign'),
            self::TYPE_DON         => __('Don', 'assetsign'),
            self::TYPE_VENTE       => __('Vente', 'assetsign'),

@@ -27,7 +27,7 @@ final class HandoverType implements WorkflowTypeInterface
    }
 
    public function getLabel(): string {
-       return __('Attribution', 'assetsign');
+       return __('Remise', 'assetsign');
    }
 
    public function getCanonicalLabel(): string {
@@ -36,8 +36,8 @@ final class HandoverType implements WorkflowTypeInterface
 
    public function getPdfHeadings(): array {
        return [
-           'page_title'       => __('Fiche d\'attribution de matériel', 'assetsign'),
-           'material_heading' => __('Matériel attribué', 'assetsign'),
+           'page_title'       => __('Fiche de remise de matériel', 'assetsign'),
+           'material_heading' => __('Matériel remis', 'assetsign'),
        ];
    }
 

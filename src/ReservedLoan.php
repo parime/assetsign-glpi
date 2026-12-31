@@ -161,7 +161,7 @@ final class ReservedLoan
       global $DB;
 
       if (!Session::haveRight(Assetsign::$rightname, UPDATE)) {
-         throw new \RuntimeException(__('Vous n\'avez pas le droit de modifier cette feuille.', 'assetsign'));
+         throw new \RuntimeException(__('Vous n\'avez pas le droit de modifier cette fiche.', 'assetsign'));
       }
       // Double clic ou deux techniciens : une seule fiche par réservation.
       $lock = 'assetsign_reservation_' . $reservationsId;

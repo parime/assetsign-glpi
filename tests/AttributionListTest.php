@@ -134,6 +134,9 @@ class AttributionListTest extends AssetsignTestCase
        $this->assertStringContainsString('name="cancel_request"', $sent);
        $this->assertStringContainsString('form="assetsign-row-actions"', $sent);
 
+       $draft = $this->actions($this->entityWithSheet(Assetsign::STATUS_DRAFT));
+       $this->assertStringNotContainsString('name="cancel_request"', $draft, 'Un brouillon se complète ou s\'abandonne depuis sa fiche.');
+
        $cosign = $this->actions($this->entityWithSheet(Assetsign::STATUS_AWAITING_COSIGNATURE));
        $this->assertStringContainsString('name="relance"', $cosign);
        $this->assertStringNotContainsString('name="cancel_request"', $cosign);

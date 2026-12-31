@@ -19,14 +19,14 @@
       <h3 class="card-title mb-0"><i class="ti ti-door-exit me-2"></i>{{ show_all ? __('Tous les départs', 'assetsign') : __('Départs en cours', 'assetsign') }}</h3>
       <a href="{{ self_url }}{{ show_all ? '' : '?all=1' }}" class="ms-auto small">{{ show_all ? __('Voir seulement les départs en cours', 'assetsign') : __('Voir tous les départs', 'assetsign') }}</a>
     </div>
-    <div class="card-body pb-0">
+    <div class="card-body pb-2">
       <p class="text-muted">{{ __('Pour préparer un départ, ouvrez la fiche de l\'utilisateur, onglet Assetsign, puis « Préparer le départ » : une seule fiche de restitution groupée est envoyée pour tout son matériel.', 'assetsign') }}</p>
     </div>
     {% if rows is empty %}
       <div class="card-body"><div class="empty"><p class="empty-title">{{ __('Aucun départ en cours', 'assetsign') }}</p></div></div>
     {% else %}
       <div class="table-responsive">
-        <table class="table table-vcenter card-table">
+        <table class="table table-vcenter card-table assetsign-stack">
           <thead>
             <tr>
               <th>{{ __('Personne qui part', 'assetsign') }}</th>
@@ -43,20 +43,20 @@
               {% set status_class = {0: 'bg-primary-subtle text-primary-emphasis', 1: 'bg-success-subtle text-success-emphasis', 2: 'bg-secondary-subtle text-secondary-emphasis'}[row.status]|default('bg-secondary-subtle text-secondary-emphasis') %}
               <tr>
                 <td><a href="{{ form_url ~ row.id }}">{{ row.user }}</a></td>
-                <td>{{ row.date_departure ? row.date_departure|formatted_date : '-' }}</td>
-                <td>{{ row.trigger }}{% if row.declared_by|default('') %}<div class="text-muted small">{{ row.declared_by }}</div>{% endif %}</td>
-                <td>
+                <td data-label="{{ __('Date de départ', 'assetsign') }}">{{ row.date_departure ? row.date_departure|formatted_date : '-' }}</td>
+                <td data-label="{{ __('Déclencheur', 'assetsign') }}">{{ row.trigger }}{% if row.declared_by|default('') %}<div class="text-muted small">{{ row.declared_by }}</div>{% endif %}</td>
+                <td data-label="{{ __('Matériels signés', 'assetsign') }}">
                   <div class="d-flex align-items-center gap-2">
                     <div class="progress" style="width: 80px; height: 6px;"><div class="progress-bar bg-green" style="width: {{ row.total > 0 ? (100 * row.signed / row.total)|round : 0 }}%"></div></div>
                     <span>{{ row.signed }} / {{ row.total }}</span>
                   </div>
                 </td>
-                <td>{{ row.reminders }}</td>
-                <td><span class="badge {{ status_class }}">{{ row.status_label }}</span>
+                <td data-label="{{ __('Relances', 'assetsign') }}">{{ row.reminders }}</td>
+                <td data-label="{{ __('Statut') }}"><span class="badge {{ status_class }}">{{ row.status_label }}</span>
                   {% if row.licenses|default(0) %}<span title="{{ _n('%d licence encore affectée', '%d licences encore affectées', row.licenses, 'assetsign')|format(row.licenses) }}"><span class="badge bg-warning-subtle text-warning-emphasis ms-1"><i class="ti ti-alert-triangle me-1"></i>{{ __('Incomplet', 'assetsign') }}</span></span>{% endif %}
                   {% if row.badges|default(0) %}<span class="badge bg-warning-subtle text-warning-emphasis ms-1"><i class="ti ti-id-badge-2 me-1"></i>{{ _n('%d badge : accès à retirer', '%d badges : accès à retirer', row.badges, 'assetsign')|format(row.badges) }}</span>{% endif %}
                 </td>
-                <td>{{ row.date_creation|formatted_datetime }}</td>
+                <td data-label="{{ __('Créé le', 'assetsign') }}">{{ row.date_creation|formatted_datetime }}</td>
               </tr>
             {% endfor %}
           </tbody>

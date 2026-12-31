@@ -181,7 +181,9 @@ class Assetsign extends Compat\Base\AssetsignBase
    public const STATUSES_STILL_EDITABLE = [self::STATUS_DRAFT, self::STATUS_PENDING, self::STATUS_SENT, self::STATUS_VIEWED];
 
    public static function shortTypeName(int $nb = 0): string {
-       return _n('Attribution', 'Attributions', $nb, 'assetsign');
+       // Au singulier, le document (remise, restitution, don…) ; au pluriel, la page et l'onglet qui les
+       // rassemblent, dont le nom reste celui des menus et des droits.
+       return $nb > 1 ? __('Attributions', 'assetsign') : __('Fiche', 'assetsign');
    }
 
    public static function getIcon(): string {
@@ -285,7 +287,7 @@ class Assetsign extends Compat\Base\AssetsignBase
            'id'       => 6,
            'table'    => self::getTable(),
            'field'    => 'type',
-           'name'     => __('Type d\'attribution', 'assetsign'),
+           'name'     => __('Type de fiche', 'assetsign'),
            'datatype' => 'specific',
            'searchtype' => 'equals',
        ];
@@ -709,6 +711,8 @@ class Assetsign extends Compat\Base\AssetsignBase
            'reminders'    => $this->isNewID($ID) ? 0 : Reminder::countForAssetsign((int) $ID),
            // Issue #277 : lien de signature à copier, affiché une seule fois après sa création.
            'shared_link'  => $this->isNewID($ID) ? '' : self::pullSharedLink((int) $ID),
+           // Bloc replié à rouvrir après une action (réussie ou non).
+           'opened_block' => $this->isNewID($ID) ? '' : SheetBlocks::pull((int) $ID),
            // Issue #282 : bandeau recapitulatif du materiel en tete de la fiche, s'il est lisible.
            'item_summary' => $this->isNewID($ID) ? null : $this->getReadableTargetSummary(),
            'can_remind'   => !$this->isNewID($ID)
@@ -933,7 +937,7 @@ class Assetsign extends Compat\Base\AssetsignBase
               return true;
          case 'send_reminder':
             echo TwigBlocks::fragment('components/massive_action_confirm.html.twig', [
-                'message' => __('Envoyer une relance de signature aux attributions sélectionnées ?', 'assetsign'),
+                'message' => __('Envoyer une relance de signature aux fiches sélectionnées ?', 'assetsign'),
             ]);
               return true;
          case 'cancel_request':
@@ -1076,8 +1080,13 @@ class Assetsign extends Compat\Base\AssetsignBase
           $prefillType = null;
       }
 
+       $config = Config::getForEntity((int) ($item->fields['entities_id'] ?? 0));
        $twig = \Glpi\Application\View\TemplateRenderer::getInstance();
        $twig->display('@assetsign/assetsign_tab.html.twig', [
+           'is_automatic'  => !empty($config->fields['sign_on_assignment']) || !empty($config->fields['sign_on_return']),
+           'new_url'       => Session::haveRight(self::$rightname, UPDATE) && self::resolveReadableItem($item->getType(), $item->getID()) !== null
+               ? self::getFormURL() . '?' . http_build_query(['itemtype' => $item->getType(), 'items_id' => $item->getID()])
+               : '',
            'item'          => $item,
            'assetsigns'       => iterator_to_array($rows),
            'statuses'      => self::getStatuses(),
@@ -1348,10 +1357,10 @@ class Assetsign extends Compat\Base\AssetsignBase
    public static function showHome(array $params = []): void {
        $groups = [
            ['statuses' => [self::STATUS_DRAFT], 'label' => __('Brouillons à envoyer', 'assetsign'), 'icon' => 'ti ti-pencil', 'color' => 'bg-secondary-subtle text-secondary-emphasis'],
-           ['statuses' => self::STATUSES_LISTED_AS_PENDING, 'label' => __('Attributions en attente de signature', 'assetsign'), 'icon' => 'ti ti-clock', 'color' => 'bg-info-subtle text-info-emphasis'],
-           ['statuses' => [...self::STATUSES_SIGNED, self::STATUS_COMPLETED_NO_SIGNATURE], 'label' => __('Attributions signées', 'assetsign'), 'icon' => 'ti ti-circle-check', 'color' => 'bg-success-subtle text-success-emphasis'],
-           ['statuses' => [self::STATUS_EXPIRED], 'label' => __('Attributions expirées', 'assetsign'), 'icon' => 'ti ti-alert-triangle', 'color' => 'bg-danger-subtle text-danger-emphasis'],
-           ['statuses' => [], 'label' => __('Toutes les attributions', 'assetsign'), 'icon' => 'ti ti-list', 'color' => 'bg-primary-subtle text-primary-emphasis'],
+           ['statuses' => self::STATUSES_LISTED_AS_PENDING, 'label' => __('Fiches en attente de signature', 'assetsign'), 'icon' => 'ti ti-clock', 'color' => 'bg-info-subtle text-info-emphasis'],
+           ['statuses' => [...self::STATUSES_SIGNED, self::STATUS_COMPLETED_NO_SIGNATURE], 'label' => __('Fiches signées', 'assetsign'), 'icon' => 'ti ti-circle-check', 'color' => 'bg-success-subtle text-success-emphasis'],
+           ['statuses' => [self::STATUS_EXPIRED], 'label' => __('Fiches expirées', 'assetsign'), 'icon' => 'ti ti-alert-triangle', 'color' => 'bg-danger-subtle text-danger-emphasis'],
+           ['statuses' => [], 'label' => __('Toutes les fiches', 'assetsign'), 'icon' => 'ti ti-list', 'color' => 'bg-primary-subtle text-primary-emphasis'],
        ];
        $listed = self::listedStatuses($params);
        $counters = [];
@@ -1517,10 +1526,13 @@ class Assetsign extends Compat\Base\AssetsignBase
        }
 
        if ($item !== null) {
-          $params +=self::actionCards($item) + [
+          $cards = self::actionCards($item)['cards'];
+          $params += [
+              'cards'        => $cards,
               'item'         => $item,
               'summary'      => self::itemSummary($item),
               'manual_types' => self::manualTypesFor($item),
+              'settings_url' => self::sheetSettingsUrl($item, $cards),
               'type_icons'   => self::getTypeIcons(),
               'type_vente'       => self::TYPE_VENTE,
               'type_don'         => self::TYPE_DON,
@@ -1669,6 +1681,45 @@ class Assetsign extends Compat\Base\AssetsignBase
    }
 
     /**
+     * Message après une remise ou une restitution : ce qui vient d'être fait et, si une fiche a été créée
+     * depuis $before (cf. latestIdFor()), si elle est déjà partie à la signature ou encore en brouillon.
+     */
+   public static function assignmentMessage(string $itemtype, int $itemsId, int $usersId, int $before): string {
+       $message = $usersId > 0 ? __('Matériel assigné.', 'assetsign') : __('Matériel repris à son utilisateur.', 'assetsign');
+       $after = self::latestIdFor($itemtype, $itemsId);
+       $sheet = new self();
+      if ($after <= $before || !$sheet->getFromDB($after)) {
+          return $message;
+      }
+
+       return $message . ' ' . match ((int) $sheet->fields['status']) {
+          self::STATUS_DRAFT => __('La fiche est en brouillon : complétez-la, puis cliquez sur « Envoyer pour signature ».', 'assetsign'),
+          self::STATUS_SENT => __('La fiche est partie à la signature : la personne peut la signer dès maintenant.', 'assetsign'),
+          default => __('La fiche est créée.', 'assetsign'),
+       };
+   }
+
+    /**
+     * Où activer une action « Désactivé dans la configuration de l'entité » (cf. actionCards()), pour qui
+     * peut modifier ces réglages ('' sinon, ou si aucune action n'est désactivée).
+     *
+     * @param list<array<string, mixed>> $cards
+     */
+   public static function sheetSettingsUrl(CommonDBTM $item, array $cards): string {
+       global $CFG_GLPI;
+
+       $reason = __('Désactivé dans la configuration de l\'entité.', 'assetsign');
+       $actions = array_column(array_filter($cards, static fn (array $card): bool => $card['reason'] === $reason), 'action');
+      if ($actions === [] || !Session::haveRight(Config::$rightname, UPDATE)) {
+          return '';
+      }
+
+       // Don, vente et destruction se règlent dans « Sortie du parc », le reste dans « Fiches signées ».
+       return $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/config.php?entities_id=' . (int) $item->fields['entities_id']
+           . (array_diff($actions, ['manual']) === [] ? '#tab-don' : '#tab-handover');
+   }
+
+    /**
      * Ouvre la fiche creee pour ce materiel depuis $before (cf. latestIdFor()), si l'utilisateur
      * peut la lire. Sans nouvelle fiche (action refusee, reglage desactive), ne fait rien :
      * l'appelant revient a la page precedente avec le message deja pose.
@@ -1765,7 +1816,7 @@ class Assetsign extends Compat\Base\AssetsignBase
        \Glpi\Application\View\TemplateRenderer::getInstance()->display('@assetsign/_signed_documents.html.twig', [
            'documents'       => SignedDocuments::forUser($users_id, true),
            'documents_title' => __('Documents signés', 'assetsign'),
-           'documents_intro' => __('Documents signés par cette personne : feuilles, attestations, chartes et récapitulatifs de départ.', 'assetsign'),
+           'documents_intro' => __('Documents signés par cette personne : fiches, attestations, chartes et récapitulatifs de départ.', 'assetsign'),
            'documents_empty' => __('Cette personne n\'a encore signé aucun document.', 'assetsign'),
            'download_url'    => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/mysignatures.php',
        ]);
@@ -2095,7 +2146,7 @@ class Assetsign extends Compat\Base\AssetsignBase
           // sait fournir. Le seul geste utile ici est donc d'assigner (ou de
           // retirer) l'utilisateur sur la fiche du materiel lui-meme.
           \Session::addMessageAfterRedirect(
-              __('Ce matériel n\'a pas d\'utilisateur assigné : ce changement d\'État ne peut donc pas générer de fiche d\'attribution ou de restitution. Assignez un utilisateur sur la fiche du matériel si une signature est attendue.', 'assetsign'),
+              __('Ce matériel n\'a pas d\'utilisateur assigné : ce changement d\'État ne peut donc pas générer de fiche de remise ou de restitution. Assignez un utilisateur sur la fiche du matériel si une signature est attendue.', 'assetsign'),
               false,
               INFO
           );
@@ -2295,7 +2346,7 @@ class Assetsign extends Compat\Base\AssetsignBase
              self::queueConfirmation($assetsign->getID());
          } else if ($technicianWaiting && $tickets_id === 0 && $wipeMode !== WipeRequirement::MODE_BLOCK) {
              Session::addMessageAfterRedirect(
-                 __('Feuille préparée en brouillon : rien n\'a été envoyé. Envoyez-la depuis l\'onglet Attributions du matériel quand vous le souhaitez.', 'assetsign')
+                 __('Fiche préparée en brouillon : rien n\'a été envoyé. Envoyez-la depuis l\'onglet Attributions du matériel quand vous le souhaitez.', 'assetsign')
              );
          }
           return;
@@ -2357,7 +2408,7 @@ class Assetsign extends Compat\Base\AssetsignBase
      */
    public function sendDraft(?array $keptItemIds = null): void {
       if ((int) $this->fields['status'] !== self::STATUS_DRAFT) {
-          throw new \RuntimeException(__('Cette feuille a déjà été envoyée.', 'assetsign'));
+          throw new \RuntimeException(__('Cette fiche a déjà été envoyée.', 'assetsign'));
       }
        NewcomerSheet::assertAttached($this);
        // Issue #322 : attestation d'effacement exigee avant l'envoi (bloquant) ou signalee.
@@ -2401,10 +2452,10 @@ class Assetsign extends Compat\Base\AssetsignBase
      */
    public function setLoanUntil(string $date): void {
       if ((int) $this->fields['type'] !== self::TYPE_HANDOVER) {
-          throw new \RuntimeException(__('Seule une attribution peut être un prêt.', 'assetsign'));
+          throw new \RuntimeException(__('Seule une remise peut être un prêt.', 'assetsign'));
       }
       if (in_array((int) $this->fields['status'], [self::STATUS_CANCELLED, self::STATUS_EXPIRED], true)) {
-          throw new \RuntimeException(__('Cette feuille est annulée ou expirée.', 'assetsign'));
+          throw new \RuntimeException(__('Cette fiche est annulée ou expirée.', 'assetsign'));
       }
        $date = trim($date);
       if ($date !== '') {
@@ -2437,7 +2488,7 @@ class Assetsign extends Compat\Base\AssetsignBase
      */
    public function updateDraft(int $users_id, int $templates_id): void {
       if ((int) $this->fields['status'] !== self::STATUS_DRAFT) {
-          throw new \RuntimeException(__('Cette feuille a déjà été envoyée.', 'assetsign'));
+          throw new \RuntimeException(__('Cette fiche a déjà été envoyée.', 'assetsign'));
       }
        $input = ['id' => $this->getID()];
 
@@ -3956,7 +4007,7 @@ class Assetsign extends Compat\Base\AssetsignBase
       // Issue #323 : colis reçu après la signature du bénéficiaire : le contrôle reste possible, le PDF
       // déjà signé ne change pas.
       if ((int) $this->fields['type'] !== self::TYPE_RETURN || (!$this->isStillEditable() && !ReturnShipment::allowsLateCheck($this))) {
-          throw new \RuntimeException(__('Le contrôle du retour n\'est plus modifiable sur cette feuille.', 'assetsign'));
+          throw new \RuntimeException(__('Le contrôle du retour n\'est plus modifiable sur cette fiche.', 'assetsign'));
       }
        $config = Config::getForEntity((int) $this->fields['entities_id']);
        $summary = ['returned' => 0, 'missing' => 0, 'damaged' => 0, 'tickets' => 0];
@@ -4027,7 +4078,7 @@ class Assetsign extends Compat\Base\AssetsignBase
        $name = trim(\formatUserName(0, $beneficiary['name'] ?? '', $beneficiary['realname'] ?? '', $beneficiary['firstname'] ?? ''));
        $main = $this->getTargetItem();
        $content = sprintf(
-           __('%1$s « %2$s » n\'a pas été rendu avec %3$s par %4$s (feuille de restitution n° %5$d).', 'assetsign'),
+           __('%1$s « %2$s » n\'a pas été rendu avec %3$s par %4$s (fiche de restitution n° %5$d).', 'assetsign'),
            $row['type_label'],
            $row['name'],
            $main['name'] ?? '',
@@ -4166,7 +4217,7 @@ class Assetsign extends Compat\Base\AssetsignBase
    public static function createFromTicket(\Ticket $ticket, string $itemtype, int $items_id, int $users_id): self {
        $config = Config::getForEntity((int) $ticket->fields['entities_id']);
       if (!in_array($itemtype, $config->getManagedItemtypes(), true) || !class_exists($itemtype)) {
-          throw new \RuntimeException(__('Ce type de matériel ne déclenche pas de feuille d\'attribution (Configuration > Général).', 'assetsign'));
+          throw new \RuntimeException(__('Ce type de matériel ne déclenche pas de fiche de remise (Configuration > Général).', 'assetsign'));
       }
        $requesters = array_map(static fn (array $a): int => (int) $a['users_id'], $ticket->getUsers(\CommonITILActor::REQUESTER));
       if (!in_array($users_id, $requesters, true)) {
@@ -4184,7 +4235,7 @@ class Assetsign extends Compat\Base\AssetsignBase
 
        $sheet = new self();
       if (!$sheet->getFromDBByCrit(['itemtype' => $itemtype, 'items_id' => $items_id, 'tickets_id' => $ticket->getID(), 'status' => self::STATUS_DRAFT])) {
-          throw new \RuntimeException(__('La feuille n\'a pas pu être créée : vérifiez que l\'attribution déclenche une feuille pour cette entité (Configuration > Général).', 'assetsign'));
+          throw new \RuntimeException(__('La fiche n\'a pas pu être créée : vérifiez que l\'attribution déclenche une fiche pour cette entité (Configuration > Général).', 'assetsign'));
       }
        // Materiel visible sur le ticket (onglet Elements), comme une liaison faite a la main.
        $link = new \Item_Ticket();
@@ -4270,8 +4321,8 @@ class Assetsign extends Compat\Base\AssetsignBase
        $target = $this->getTargetItem();
        $text = sprintf(
            $onPaper
-               ? __('La feuille n° %1$d (%2$s) pour %3$s « %4$s » a été signée sur papier. Le scan du document signé est joint au ticket.', 'assetsign')
-               : __('La feuille n° %1$d (%2$s) pour %3$s « %4$s » a été signée. Le document signé est joint au ticket.', 'assetsign'),
+               ? __('La fiche n° %1$d (%2$s) pour %3$s « %4$s » a été signée sur papier. Le scan du document signé est joint au ticket.', 'assetsign')
+               : __('La fiche n° %1$d (%2$s) pour %3$s « %4$s » a été signée. Le document signé est joint au ticket.', 'assetsign'),
            $this->getID(),
            self::getTypes()[(int) $this->fields['type']] ?? '',
            self::getItemtypeLabel((string) $this->fields['itemtype']),
@@ -4383,7 +4434,7 @@ class Assetsign extends Compat\Base\AssetsignBase
       // Issue #323 : colis reçu après la signature du bénéficiaire : le contrôle reste possible, le PDF
       // déjà signé ne change pas.
       if ((int) $this->fields['type'] !== self::TYPE_RETURN || (!$this->isStillEditable() && !ReturnShipment::allowsLateCheck($this))) {
-          throw new \RuntimeException(__('Le contrôle du retour n\'est plus modifiable sur cette feuille.', 'assetsign'));
+          throw new \RuntimeException(__('Le contrôle du retour n\'est plus modifiable sur cette fiche.', 'assetsign'));
       }
        $notReturned = AssetsignAccessory::setReturned($this->getID(), array_values(array_map('intval', $returnedLineIds)));
       if ($this->isStillEditable()) {
@@ -4998,9 +5049,9 @@ class Assetsign extends Compat\Base\AssetsignBase
    public static function cronInfo(string $name): array {
        return match ($name) {
            'assetsignReminders'     => ['description' => __('Envoie les relances de signature dues', 'assetsign')],
-           'assetsignExpire'        => ['description' => __('Marque comme expirées les attributions hors délai', 'assetsign')],
-           'assetsignExpiryWarning' => ['description' => __('Alerte le technicien des attributions sur le point d\'expirer', 'assetsign')],
-           'assetsignDraftReminder' => ['description' => __('Rappelle au technicien les feuilles restées en brouillon', 'assetsign')],
+           'assetsignExpire'        => ['description' => __('Marque comme expirées les fiches hors délai', 'assetsign')],
+           'assetsignExpiryWarning' => ['description' => __('Alerte le technicien des fiches sur le point d\'expirer', 'assetsign')],
+           'assetsignDraftReminder' => ['description' => __('Rappelle au technicien les fiches restées en brouillon', 'assetsign')],
            default               => [],
        };
    }
@@ -5014,7 +5065,7 @@ class Assetsign extends Compat\Base\AssetsignBase
      */
    public function sendReminderNow(): void {
       if (!in_array((int) $this->fields['status'], self::STATUSES_AWAITING_SIGNATURE, true)) {
-          throw new \RuntimeException(__('Cette attribution ne peut plus être relancée (déjà signée ou expirée).', 'assetsign'));
+          throw new \RuntimeException(__('Cette fiche ne peut plus être relancée (déjà signée ou expirée).', 'assetsign'));
       }
 
        $config = Config::getForEntity((int) $this->fields['entities_id']);
@@ -5054,7 +5105,7 @@ class Assetsign extends Compat\Base\AssetsignBase
      */
    public function createShareableLink(): string {
       if (!in_array((int) $this->fields['status'], self::STATUSES_AWAITING_SIGNATURE, true)) {
-          throw new \RuntimeException(__('Cette attribution ne peut plus être relancée (déjà signée ou expirée).', 'assetsign'));
+          throw new \RuntimeException(__('Cette fiche ne peut plus être relancée (déjà signée ou expirée).', 'assetsign'));
       }
        $config = Config::getForEntity((int) $this->fields['entities_id']);
        $raw = Token::regenerateForAssetsign(

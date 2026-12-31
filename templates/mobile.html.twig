@@ -174,7 +174,7 @@
             <li>{{ __('Votre numéro de compte GLPI et les textes de l\'écran. Ni mot de passe, ni page de GLPI.', 'assetsign') }}</li>
           </ul>
           <p>{{ _n('Tout est effacé après %d jour, à la déconnexion, ou si un autre compte se connecte à GLPI sur cet appareil.', 'Tout est effacé après %d jours, à la déconnexion, ou si un autre compte se connecte à GLPI sur cet appareil.', days, 'assetsign')|format(days) }} {{ __('Verrouillez votre appareil avec un code : sans réseau, GLPI ne peut pas vérifier qui le tient.', 'assetsign') }}</p>
-          <button type="button" class="btn btn-outline-danger" data-m-erase><i class="ti ti-trash me-1"></i>{{ __('Effacer les données de cet appareil', 'assetsign') }}</button>
+          <button type="button" class="btn btn-outline-danger text-wrap" data-m-erase><i class="ti ti-trash me-1"></i>{{ __('Effacer les données de cet appareil', 'assetsign') }}</button>
         </div>
       </div>
     </div>

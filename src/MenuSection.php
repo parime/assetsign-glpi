@@ -52,7 +52,7 @@ final class MenuSection
            // Issue #673 : regroupements de ces personnes et de ces lieux (Pilotage du parc a déjà ses 7 pages).
            'equipment' => [
                'label' => self::equipmentLabel(),
-               'icon'  => EquipmentAllocation::getIcon(),
+               'icon'  => self::menuOf(EquipmentAllocation::class) === null ? GroupingReport::getIcon() : EquipmentAllocation::getIcon(),
                'pages' => [EquipmentAllocation::class, GroupingReport::class],
            ],
            // Issue #606 : chartes atteintes d'un clic depuis toutes les pages d'AssetSign.
@@ -112,8 +112,8 @@ final class MenuSection
        return [
            Assetsign::class => [
                'page'     => 'attributions',
-               'purpose'  => __('Toutes les fiches d\'attribution du parc (remise, restitution, don, vente, destruction) et leur état de signature. Le plugin crée la fiche quand un matériel est affecté ou repris dans GLPI.', 'assetsign'),
-               'expected' => __('Suivez les fiches en attente de signature : copiez un nouveau lien, relancez ou annulez au besoin. « Nouvelle attribution » crée une fiche à la main pour un matériel.', 'assetsign'),
+               'purpose'  => __('Toutes les fiches du parc (remise, restitution, don, vente, destruction) et leur état de signature. Le plugin crée la fiche quand un matériel est affecté ou repris dans GLPI.', 'assetsign'),
+               'expected' => __('Suivez les fiches en attente de signature : copiez un nouveau lien, relancez ou annulez au besoin. « Nouvelle remise » crée une fiche à la main pour un matériel.', 'assetsign'),
            ],
            Movement::class => [
                'page'     => 'movements',
@@ -137,7 +137,7 @@ final class MenuSection
            ],
            Campaign::class => [
                'page'     => 'campaigns',
-               'purpose'  => __('Les campagnes d\'attestation de détention : chaque personne confirme le matériel qu\'elle détient, ou signale un écart.', 'assetsign'),
+               'purpose'  => __('Les campagnes demandent la même chose à plusieurs personnes à la fois : confirmer le matériel qu\'elles détiennent, signer une charte ou confirmer leur bureau.', 'assetsign'),
                'expected' => __('Lancez une campagne avec « Nouvelle campagne », puis suivez le taux de réponse et les écarts, et relancez les personnes sans réponse avant la date limite.', 'assetsign'),
            ],
            UsageReport::class => [

@@ -597,41 +597,119 @@
 
 /* Issue #346 : à 320 px de large (zoom 400 %), un badge long passe à la ligne au lieu de déborder. */
 @media (max-width: 420px) {
-    #assetsign-setup-wizard-summary .badge {
+    #assetsign-setup-wizard-summary .badge,
+    #tab-general .badge {
         white-space: normal;
         text-align: start;
     }
 }
 
-/* Sur petit écran (jusqu'à 320 px, zoom 400 %), chaque document à signer s'empile : « Signer » reste visible. */
+/* Barres d'onglets du plugin (rubriques et configuration) : une seule ligne à 1280 px dans toutes les langues. */
+@media (min-width: 992px) {
+    .assetsign-tabs > .nav-item > .nav-link {
+        padding-left: 0.4375rem;
+        padding-right: 0.4375rem;
+    }
+}
+
+/* Configuration : l'aperçu suit le formulaire à côté, et passe dessous sur petit écran. */
+@media (min-width: 992px) {
+    .assetsign-config-preview {
+        position: sticky;
+        top: 1rem;
+        max-width: 420px;
+    }
+}
+
+/* Nouvelle attribution : le choix d'une personne reste lisible tant qu'il est vide. */
+.assetsign-action-form .select2-container {
+    min-width: min(16rem, 60vw);
+    max-width: 100%;
+}
+
+/* Une liste déroulante de GLPI ne dépasse jamais la largeur de l'écran dans la configuration. */
+#assetsign-config-form .btn-group {
+    max-width: 100%;
+}
+
+#assetsign-config-form .select2-container {
+    flex-shrink: 1;
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* Sur petit écran (jusqu'à 320 px, zoom 400 %), chaque ligne d'un tableau s'empile : le bouton reste visible. */
 @media (max-width: 767.98px) {
-    .assetsign-sign-list,
-    .assetsign-sign-list tbody,
-    .assetsign-sign-list tr,
-    .assetsign-sign-list td {
+    .assetsign-stack,
+    .assetsign-stack tbody,
+    .assetsign-stack tr,
+    .assetsign-stack td {
         display: block;
         width: 100%;
     }
 
-    .assetsign-sign-list thead {
+    .assetsign-stack thead {
         display: none;
     }
 
-    .assetsign-sign-list > tbody > tr {
+    .assetsign-stack > tbody > tr {
         padding: 0.5rem 0;
         border-top: var(--tblr-border-width, 1px) solid var(--tblr-border-color, #e6e7e9);
     }
 
-    .table.card-table.assetsign-sign-list > tbody > tr > td {
+    .table.card-table.assetsign-stack > tbody > tr > td {
         padding: 0.25rem 1.25rem;
         border: 0;
         overflow-wrap: anywhere;
     }
 
-    .assetsign-sign-list td[data-label]::before {
+    /* Cellule sans contenu : ni libellé, ni ligne vide. */
+    .table.card-table.assetsign-stack > tbody > tr > td[data-label]:empty,
+    .table.card-table.assetsign-stack > tbody > tr > td.assetsign-stack-empty {
+        display: none;
+    }
+
+    .assetsign-stack .assetsign-stack-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .assetsign-stack td[data-label]::before {
         content: attr(data-label);
         display: block;
         font-size: 0.75rem;
         font-weight: 600;
     }
+}
+
+/* Fiche : blocs repliés, dont l'en-tête dit ce qu'ils contiennent. */
+:not(.assetsign-sheet-block) + .assetsign-sheet-block {
+    margin-top: 1rem;
+}
+
+.assetsign-sheet-block > summary {
+    cursor: pointer;
+    list-style: none;
+}
+
+.assetsign-sheet-block > summary::-webkit-details-marker {
+    display: none;
+}
+
+.assetsign-sheet-block:not([open]) > summary {
+    border-bottom: 0;
+}
+
+.assetsign-sheet-block > summary:focus-visible {
+    outline: 2px solid var(--tblr-primary);
+    outline-offset: 2px;
+}
+
+.assetsign-sheet-block-arrow {
+    display: inline-block;
+}
+
+.assetsign-sheet-block[open] > summary .assetsign-sheet-block-arrow {
+    transform: rotate(90deg);
 }

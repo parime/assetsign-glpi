@@ -16,11 +16,11 @@
 <div class="container-xl my-3" id="assetsign-loans">
   <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
     <h2 class="mb-0 me-auto"><i class="ti ti-calendar-check me-2" aria-hidden="true"></i>{{ __('Prêts de matériel', 'assetsign') }}</h2>
-    <a href="{{ list_url }}" class="btn btn-outline-secondary"><i class="ti ti-arrow-left me-1" aria-hidden="true"></i>{{ __('Retour aux attributions', 'assetsign') }}</a>
+    <a href="{{ list_url }}" class="btn btn-outline-secondary"><i class="ti ti-arrow-left me-1" aria-hidden="true"></i>{{ __('Retour aux fiches', 'assetsign') }}</a>
   </div>
   <p class="text-secondary">{{ __('Les réservations se font dans Outils > Réservations. Ici, préparez la fiche signée au retrait, suivez les prêts et faites la restitution au retour. Rien n\'est créé ni clôturé automatiquement.', 'assetsign') }}</p>
   {% if not available %}
-    <div class="alert alert-info" role="status">{{ __('Les fiches de prêt depuis une réservation ne sont pas activées pour vos entités (configuration du plugin, onglet Attribution). Les prêts déjà en cours restent affichés.', 'assetsign') }}</div>
+    <div class="alert alert-info" role="status">{{ __('Les fiches de prêt depuis une réservation ne sont pas activées pour vos entités (configuration du plugin, onglet Remise). Les prêts déjà en cours restent affichés.', 'assetsign') }}</div>
   {% else %}
     <div class="card mb-3" id="assetsign-loan-pickups">
       <div class="card-header"><h3 class="card-title">{{ __('Retraits à préparer', 'assetsign') }}</h3></div>

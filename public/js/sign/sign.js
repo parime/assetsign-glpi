@@ -256,19 +256,16 @@
         statusMsg.textContent = window.ASSETSIGN_I18N.sending;
 
         var image = mode === 'typed' ? typedCanvas.toDataURL('image/png') : signaturePad.toDataURL('image/png');
-        post('sign', { signature: image, signature_method: mode }).then(function (data) {
+        post('sign', { signature: image, signature_method: mode, consent: consentBox.checked ? '1' : '0' }).then(function (data) {
             if (data.success && window.ASSETSIGN_KIOSK) {
                 lockKiosk(window.ASSETSIGN_KIOSK);
             } else if (data.success) {
-                // Racine de GLPI (pas /front/central.php en dur, page par defaut de
-                // l'interface "centrale" mais pas forcement de CET utilisateur) :
-                // la racine redirige chacun vers sa vraie page d'accueil configuree.
-                var homeUrl = (window.ASSETSIGN_ROOT_DOC || '') + '/';
+                // La personne retrouve ses autres documents à signer et celui qu'elle vient de signer.
                 var p1 = document.createElement('p');
                 p1.textContent = window.ASSETSIGN_I18N.signedOk;
                 var p2 = document.createElement('p');
                 var link = document.createElement('a');
-                link.href = homeUrl;
+                link.href = window.ASSETSIGN_BACK_URL || (window.ASSETSIGN_ROOT_DOC || '') + '/';
                 link.textContent = window.ASSETSIGN_I18N.backToHome;
                 p2.appendChild(link);
                 // Signature sans compte GLPI (issue #553) : aucun lien vers GLPI.

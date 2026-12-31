@@ -15,13 +15,13 @@
 {# Issue #179 : feuilles restees en brouillon, sur la page d'accueil (cf. plugin_assetsign_display_central()) #}
 <div class="card my-2 assetsign-drafts-to-send">
   <div class="card-header d-flex align-items-center">
-    <h3 class="card-title"><i class="ti ti-mail-pause me-1"></i>{{ _n('%d feuille à envoyer', '%d feuilles à envoyer', total, 'assetsign')|format(total) }}</h3>
+    <h3 class="card-title"><i class="ti ti-mail-pause me-1"></i>{{ _n('%d fiche à envoyer', '%d fiches à envoyer', total, 'assetsign')|format(total) }}</h3>
     {% if total > drafts|length %}
-      <a class="ms-auto" href="{{ list_url }}">{{ __('Voir toutes les feuilles à envoyer', 'assetsign') }} <i class="ti ti-arrow-right"></i></a>
+      <a class="ms-auto" href="{{ list_url }}">{{ __('Voir toutes les fiches à envoyer', 'assetsign') }} <i class="ti ti-arrow-right"></i></a>
     {% endif %}
   </div>
   <div class="card-body p-0">
-    <p class="text-muted small px-3 pt-2 mb-1">{{ __('Ces feuilles sont prêtes mais n\'ont pas été envoyées : le bénéficiaire ne les a pas reçues.', 'assetsign') }}</p>
+    <p class="text-muted small px-3 pt-2 mb-1">{{ __('Ces fiches sont prêtes mais n\'ont pas été envoyées : le bénéficiaire ne les a pas reçues.', 'assetsign') }}</p>
     <table class="table table-sm table-vcenter mb-0">
       <thead>
         <tr>
@@ -43,7 +43,7 @@
             <td>{{ d.type }}</td>
             <td>{{ d.date }}</td>
             <td class="text-end text-nowrap">
-              <a class="btn btn-sm btn-outline-secondary" href="{{ form_url }}?id={{ d.id }}"><i class="ti ti-pencil me-1"></i>{{ __('Modifier la feuille', 'assetsign') }}</a>
+              <a class="btn btn-sm btn-outline-secondary" href="{{ form_url }}?id={{ d.id }}"><i class="ti ti-pencil me-1"></i>{{ __('Modifier la fiche', 'assetsign') }}</a>
               <form method="post" action="{{ form_url }}" class="d-inline">
                 <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
                 <input type="hidden" name="id" value="{{ d.id }}">

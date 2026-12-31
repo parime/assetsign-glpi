@@ -67,7 +67,14 @@ $followed = array_values(array_filter(
 foreach ([...($followed !== [] ? $followed : [null]), ...Charter::termsForEntity($activeEntity)] as $charter) {
     $outdated = Campaign::isCurrentCharterUndistributed($activeEntity, $charter) ? count(Campaign::outdatedSignerIds($activeEntity, $charter)) : 0;
    if ($outdated > 0) {
+      // Une partie des anciens signataires a pu quitter l'entité : même calcul que le lancement.
+      try {
+          $audience = Campaign::audienceMessage(Campaign::countPeopleToInvite(Campaign::resignInput($activeEntity, $charter?->getID() ?? 0)));
+      } catch (\RuntimeException $e) {
+          $audience = $e->getMessage();
+      }
        $outdatedCharters[] = [
+           'audience' => $audience,
            'id'       => $charter?->getID() ?? 0,
            'name'     => $charter !== null ? (string) $charter->fields['name'] : Charter::shortTypeName(1),
            'revision' => (string) ($charter?->fields['revision'] ?? ''),

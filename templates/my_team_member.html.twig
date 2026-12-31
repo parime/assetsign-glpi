@@ -43,7 +43,7 @@
       </div>
     {% else %}
       <div class="table-responsive">
-        <table class="table table-vcenter card-table">
+        <table class="table table-vcenter card-table assetsign-stack">
           <thead>
             <tr>
               <th>{{ __('Matériel', 'assetsign') }}</th>
@@ -56,9 +56,9 @@
             {% for e in equipment %}
               <tr>
                 <td><span class="badge bg-secondary-subtle text-secondary-emphasis me-1">{{ e.type_label }}</span><strong>{{ e.name }}</strong></td>
-                <td>{{ e.model }}</td>
-                <td>{{ e.serial }}</td>
-                <td>{{ e.otherserial }}</td>
+                <td data-label="{{ __('Modèle', 'assetsign') }}">{{ e.model }}</td>
+                <td data-label="{{ __('N° de série', 'assetsign') }}">{{ e.serial }}</td>
+                <td data-label="{{ __('N° d\'inventaire', 'assetsign') }}">{{ e.otherserial }}</td>
               </tr>
             {% endfor %}
           </tbody>

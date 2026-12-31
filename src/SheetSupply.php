@@ -264,7 +264,7 @@ final class SheetSupply {
       global $DB;
 
       if ((int) $sheet->fields['type'] !== Assetsign::TYPE_RETURN || !$sheet->isStillEditable()) {
-         throw new \RuntimeException(__('Le contrôle du retour n\'est plus modifiable sur cette feuille.', 'assetsign'));
+         throw new \RuntimeException(__('Le contrôle du retour n\'est plus modifiable sur cette fiche.', 'assetsign'));
       }
       $refused = [];
       foreach (self::getForSheet($sheet->getID()) as $row) {

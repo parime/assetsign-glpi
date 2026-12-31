@@ -135,16 +135,13 @@ final class OfficeConfirmationTest extends AssetsignTestCase
 
    /** @param array<string, mixed> $extra */
    private function launch(array $extra = []): Campaign {
-      $campaign = Campaign::launch($extra + [
+      return $this->launchAsAnnounced($extra + [
          'name'          => '',
          'type'          => CampaignLogic::TYPE_OFFICE,
          'entities_id'   => $this->entityId,
          'is_recursive'  => false,
          'date_deadline' => date('Y-m-d', strtotime('+30 days')),
       ]);
-      self::assertNotNull($campaign);
-
-      return $campaign;
    }
 
    private function attestation(Campaign $campaign, int $usersId): Attestation {

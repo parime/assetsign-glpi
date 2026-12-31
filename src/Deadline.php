@@ -265,7 +265,7 @@ class Deadline extends CommonGLPI
               DeadlineLogic::KIND_LOAN,
               (string) $row['loan_until'],
               $row,
-              sprintf(__('Feuille de prêt n° %d', 'assetsign'), (int) $row['id'])
+              sprintf(__('Fiche de prêt n° %d', 'assetsign'), (int) $row['id'])
           );
       }
 
@@ -313,7 +313,7 @@ class Deadline extends CommonGLPI
               DeadlineLogic::KIND_LINK,
               $expiry[$id],
               $row,
-              sprintf(__('Feuille n° %d en attente de signature', 'assetsign'), $id)
+              sprintf(__('Fiche n° %d en attente de signature', 'assetsign'), $id)
           );
       }
 

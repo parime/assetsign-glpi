@@ -1,0 +1,27 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Pages de la rubrique « Général » (config_form.html.twig) : la barre affichée au chargement (active), et le
+   <template> repris quand on revient à cette rubrique. #}
+{% set general_pages = {
+  'tab-general': __('Essentiel', 'assetsign'),
+  'tab-sending': __('Envoi et relances', 'assetsign'),
+  'tab-signature': __('Signature et PDF', 'assetsign'),
+  'tab-users': __('Espace des utilisateurs', 'assetsign'),
+  'tab-lifecycle': __('Renouvellement et prêts', 'assetsign'),
+  'tab-options': __('Fonctions facultatives', 'assetsign'),
+} %}
+{% for pane, label in general_pages %}
+  <li class="nav-item" role="presentation"><button class="nav-link text-body{{ active and loop.first ? ' active' : '' }}" data-bs-toggle="tab" data-bs-target="#{{ pane }}" type="button" role="tab" aria-selected="{{ active and loop.first ? 'true' : 'false' }}" data-assetsign-preview-type="0">{{ label }}</button></li>
+{% endfor %}

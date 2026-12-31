@@ -13,7 +13,7 @@
  # -------------------------------------------------------------------------
  #}
 {# Issue #557 : licences logicielles et consommables d'une fiche. Inclus dans la fiche et dans la fenêtre
-   d'attribution (reopen : la fenêtre se rouvre après l'action). #}
+   d'attribution (reopen : la fenêtre se rouvre après l'action ; folded : le titre est celui du bloc repliable). #}
 {% if supplies.enabled|default(false) %}
   {% set is_supply_return = item.fields.type == 1 %}
   {% set action = config('root_doc') ~ '/plugins/assetsign/front/assetsign.form.php' %}
@@ -23,7 +23,9 @@
     <input type="hidden" name="id" value="{{ item.fields.id }}">
     {% if reopen %}<input type="hidden" name="reopen_confirmation" value="1">{% endif %}
   {% endset %}
-  <h3 class="mt-4" id="{{ prefix }}"><i class="ti ti-key me-1"></i>{{ is_supply_return ? __('Licences logicielles rendues', 'assetsign') : __('Licences logicielles et consommables', 'assetsign') }}</h3>
+  {% if not folded|default(false) %}
+    <h3 class="mt-4" id="{{ prefix }}"><i class="ti ti-key me-1"></i>{{ is_supply_return ? __('Licences logicielles rendues', 'assetsign') : __('Licences logicielles et consommables', 'assetsign') }}</h3>
+  {% endif %}
   <p class="text-muted small">
     {% if is_supply_return %}
       {{ __('Cochez les licences que la personne rend, puis enregistrez : elles sont libérées dans GLPI à la signature, pas avant. Les consommables remis ne se restituent pas.', 'assetsign') }}

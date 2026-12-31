@@ -37,7 +37,7 @@ if (!empty($_POST['available_item']) && str_contains((string) $_POST['available_
 
 try {
     $sheet = Assetsign::createFromTicket($ticket, $itemtype, $items_id, (int) ($_POST['users_id'] ?? 0));
-    Session::addMessageAfterRedirect(__('Feuille préparée en brouillon et rattachée au ticket : complétez-la puis envoyez-la.', 'assetsign'));
+    Session::addMessageAfterRedirect(__('Fiche préparée en brouillon et rattachée au ticket : complétez-la puis envoyez-la.', 'assetsign'));
     Html::redirect(Assetsign::getFormURLWithID($sheet->getID()));
 } catch (\RuntimeException $e) {
     Session::addMessageAfterRedirect($e->getMessage(), false, ERROR);

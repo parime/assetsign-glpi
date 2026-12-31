@@ -46,7 +46,7 @@ final class HelpdeskMenu
    public const PAGE = '/plugins/assetsign/front/mysignatures.php';
 
    public static function getDefaultLabel(): string {
-       return __('Mes équipements et documents', 'assetsign');
+       return __('Mon matériel et mes documents', 'assetsign');
    }
 
     /** Intitulé personnalisé enregistré ('' : intitulé par défaut). */

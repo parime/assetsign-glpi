@@ -256,9 +256,17 @@ class EquipmentProfile extends CommonDropdown
       return $input;
    }
 
-   /** La page de suivi apparaît dans le menu avec le premier profil. */
+   /** La page de suivi apparaît dans le menu avec le premier profil ; un message dit comment le donner. */
    public function post_addItem(): void {
       unset($_SESSION['glpimenu']);
+      $target = (string) ($this->fields['target_itemtype'] ?? User::class);
+      if (empty($this->input['_no_message']) && EquipmentAllocation::canViewTarget($target)) {
+         Session::addMessageAfterRedirect(TwigBlocks::fragment('components/equipment_profile_next.html.twig', [
+            'for_people' => $target === User::class,
+            'is_active'  => !empty($this->fields['is_active']),
+            'url'        => $target::getSearchURL(),
+         ]));
+      }
    }
 
    public function isUsed(): bool {

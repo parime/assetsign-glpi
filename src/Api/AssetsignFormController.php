@@ -307,7 +307,7 @@ final class AssetsignFormController
       }
        $assetsign->sendDraft($kept);
 
-       return __('Feuille d\'attribution envoyée pour signature.', 'assetsign');
+       return __('Fiche envoyée pour signature.', 'assetsign');
    }
 
     /** Issue #193 : pose, change ou retire la date de retour prevue d'une attribution. */
@@ -316,7 +316,7 @@ final class AssetsignFormController
        $assetsign->setLoanUntil($date);
 
        return $date === ''
-           ? __('Attribution définitive : aucune date de retour.', 'assetsign')
+           ? __('Remise définitive : aucune date de retour.', 'assetsign')
            : sprintf(__('Prêt : retour prévu le %s.', 'assetsign'), \Html::convDate($date));
    }
 
@@ -333,7 +333,7 @@ final class AssetsignFormController
            (int) ($post['plugin_assetsign_templates_id'] ?? 0)
        );
 
-       return __('Feuille modifiée.', 'assetsign');
+       return __('Fiche modifiée.', 'assetsign');
    }
 
     /** Issue #178 : enregistre le controle du retour et resume ce qui a ete fait dans GLPI. */
@@ -356,7 +356,7 @@ final class AssetsignFormController
      */
    public function saveAccessoryReturn(Assetsign $assetsign, array $post): string {
       if (!$assetsign->can($assetsign->getID(), UPDATE)) {
-          throw new \RuntimeException(__('Vous n\'avez pas le droit de modifier cette feuille.', 'assetsign'));
+          throw new \RuntimeException(__('Vous n\'avez pas le droit de modifier cette fiche.', 'assetsign'));
       }
        $notReturned = $assetsign->saveAccessoryReturn((array) ($post['returned_accessories'] ?? []));
 
@@ -419,7 +419,7 @@ final class AssetsignFormController
 
    private function assertCanUpdate(Assetsign $assetsign): void {
       if (!$assetsign->can($assetsign->getID(), UPDATE)) {
-          throw new \RuntimeException(__('Vous n\'avez pas le droit de modifier cette feuille.', 'assetsign'));
+          throw new \RuntimeException(__('Vous n\'avez pas le droit de modifier cette fiche.', 'assetsign'));
       }
    }
 
@@ -427,8 +427,8 @@ final class AssetsignFormController
        $assetsign->linkTicket((int) ($post['tickets_id'] ?? 0));
 
        return (int) ($post['tickets_id'] ?? 0) > 0
-           ? __('Feuille rattachée au ticket.', 'assetsign')
-           : __('Feuille détachée du ticket.', 'assetsign');
+           ? __('Fiche rattachée au ticket.', 'assetsign')
+           : __('Fiche détachée du ticket.', 'assetsign');
    }
 
    public function discardDraft(Assetsign $assetsign): string {
@@ -438,11 +438,12 @@ final class AssetsignFormController
        // l'attribution elle-meme). Une feuille deja envoyee reste visible, annulee.
        $neverSent = empty($assetsign->fields['date_sent']);
        $assetsign->cancelRequest();
-      if ($neverSent) {
-          $assetsign->delete(['id' => $assetsign->getID()]);
+      if (!$neverSent) {
+          return __('Demande annulée.', 'assetsign');
       }
+       $assetsign->delete(['id' => $assetsign->getID()]);
 
-       return __('Aucune feuille ne sera envoyée pour cette attribution.', 'assetsign');
+       return __('Aucune fiche ne sera envoyée : celle-ci est à la corbeille. L\'attribution du matériel dans GLPI ne change pas.', 'assetsign');
    }
 
    public function reopenConfirmationIfAsked(Assetsign $assetsign, array $post): void {

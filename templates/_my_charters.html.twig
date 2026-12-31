@@ -35,10 +35,10 @@
     </div>
   {% else %}
     {% if charters_intro|default('') is not empty %}
-      <div class="card-body pb-0"><p class="text-muted">{{ charters_intro }}</p></div>
+      <div class="card-body pb-2"><p class="text-muted mb-0">{{ charters_intro }}</p></div>
     {% endif %}
     <div class="table-responsive">
-      <table class="table table-vcenter card-table">
+      <table class="table table-vcenter card-table assetsign-stack">
         <thead>
           <tr>
             <th>{{ __('Charte informatique', 'assetsign') }}</th>
@@ -59,8 +59,8 @@
                   <div class="text-muted small"><i class="ti ti-lock me-1"></i>{{ __('Contenu non accessible avec ce compte', 'assetsign') }}</div>
                 {% endif %}
               </td>
-              <td class="text-nowrap">{{ c.revision }}{% if c.revision_date %}<div class="text-muted small">{{ c.revision_date|formatted_date }}</div>{% endif %}</td>
-              <td>
+              <td class="text-nowrap" data-label="{{ __('Révision en vigueur', 'assetsign') }}">{{ c.revision }}{% if c.revision_date %}<div class="text-muted small">{{ c.revision_date|formatted_date }}</div>{% endif %}</td>
+              <td data-label="{{ __('État', 'assetsign') }}">
                 <span class="badge {{ badge[0] }}"><i class="ti {{ badge[1] }} me-1"></i>{{ badge[2] }}</span>
                 {% if c.signed_date %}
                   <div class="text-muted small">{{ __('Révision %1$s signée le %2$s', 'assetsign')|format(c.signed_revision, c.signed_date|formatted_date) }}</div>

@@ -83,7 +83,7 @@ final class CampaignScopeTest extends AssetsignTestCase
 
     /** @param array<string, mixed> $scope */
    private function launch(array $scope, bool $recursive = false): Campaign {
-       return Campaign::launch($scope + [
+       return $this->launchAsAnnounced($scope + [
            'name' => 'PHPUnit 636', 'entities_id' => $this->entity, 'is_recursive' => $recursive,
            'date_deadline' => date('Y-m-d', strtotime('+30 days')),
        ]);

@@ -1,0 +1,30 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Bloc repliable d'une fiche, à appeler par {% embed %} avec un bloc « body ». Variables :
+   - name : nom du bloc (SheetBlocks) ; id : ancre, « assetsign-block-<name> » par défaut ;
+   - icon, title ; badges : ce que contient le bloc, lisible sans l'ouvrir ([{label, class, icon}]) ;
+   - open : ouvert d'office. Le bloc de la dernière action se rouvre de lui-même, erreur comprise. #}
+{% set is_reopened = opened_block|default('') == name %}
+<details class="card mb-2 assetsign-sheet-block" id="{{ id|default('assetsign-block-' ~ name) }}"{{ open|default(false) or is_reopened ? ' open' : '' }}{{ is_reopened ? ' data-assetsign-reopened' : '' }}>
+  <summary class="card-header flex-wrap gap-2">
+    <h3 class="card-title mb-0"><i class="ti ti-chevron-right assetsign-sheet-block-arrow me-2" aria-hidden="true"></i><i class="ti ti-{{ icon }} me-1" aria-hidden="true"></i>{{ title }}</h3>
+    {% for badge in badges|default([]) %}
+      <span class="badge text-wrap text-start {{ badge.class|default('bg-secondary-subtle text-secondary-emphasis') }}">{% if badge.icon|default('') %}<i class="ti ti-{{ badge.icon }} me-1" aria-hidden="true"></i>{% endif %}{{ badge.label }}</span>
+    {% endfor %}
+  </summary>
+  <div class="card-body">
+    {% block body %}{% endblock %}
+  </div>
+</details>

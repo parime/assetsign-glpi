@@ -128,6 +128,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
        if ($signatureImage === '') {
            throw new \RuntimeException(__('Signature manquante.', 'assetsign'));
        }
+       if (($_POST['consent'] ?? '') !== '1') {
+           throw new \RuntimeException(__('Cochez la case d\'acceptation avant de signer.', 'assetsign'));
+       }
        $controller->submit($token, $signatureImage, $meta);
 
        echo json_encode(['success' => true]);
@@ -166,6 +169,7 @@ try {
         'is_intervention' => $isIntervention,
         // Issue #558 : même texte figé que le PDF affiché sur la page.
         'specific_terms' => \GlpiPlugin\Assetsign\SpecificTerms::forSheet($assetsign),
+        'consent_label' => \GlpiPlugin\Assetsign\GeneralTerms::consentLabel($assetsign),
         'charter_link' => $isIntervention ? null : \GlpiPlugin\Assetsign\GeneralTerms::charterLink($assetsign),
         'expiry'     => $data['expiry'],
         'can_edit_damage_markers' => $assetsign->isStillEditable(),
@@ -200,11 +204,12 @@ try {
         // dans sign_page.html.twig (cf. le titre du navigateur et le <h1>) : y
         // laisser fuiter un texte fixe y aurait ete incoherent avec le reste.
         'page_title' => $data['is_cosigner']
-            ? __('Contre-signature d\'attribution de matériel', 'assetsign')
+            ? __('Contre-signature de remise de matériel', 'assetsign')
             : match ((int) $data['assetsign']->fields['type']) {
                 Assetsign::TYPE_RETURN => __('Signature de restitution de matériel', 'assetsign'),
                 Assetsign::TYPE_INTERVENTION => __('Signature du compte rendu d\'intervention', 'assetsign'),
-                default              => __('Signature d\'attribution de matériel', 'assetsign'),
+                Assetsign::TYPE_HANDOVER => __('Signature de remise de matériel', 'assetsign'),
+                default              => __('Signature d\'un document', 'assetsign'),
             },
         // $CFG_GLPI['root_doc'] (pas un chemin fixe depuis la racine du domaine) :
         // une installation GLPI dans un sous-dossier (ex: /glpi) casserait sinon

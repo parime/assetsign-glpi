@@ -19,7 +19,7 @@
     <div class="card">
       <div class="card-header"><h3 class="card-title"><i class="ti ti-clipboard-check me-2"></i>{{ __('Nouvelle campagne', 'assetsign') }}</h3></div>
       <div class="card-body">
-        <form method="post" action="{{ action }}">
+        <form method="post" action="{{ action }}" id="assetsign-campaign-new">
           <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
           <input type="hidden" name="entities_id" value="{{ entity_id }}">
           <div class="mb-3">
@@ -43,7 +43,7 @@
                     </select>
                   </span>
                 {% endif %}
-                {% if not charter_ready %}<span class="d-block text-warning">{{ __('Aucune charte informatique n\'est configurée pour cette entité : renseignez la charte du gabarit d\'attribution par défaut ou le lien vers la charte dans la Configuration.', 'assetsign') }}</span>{% endif %}</span>
+                {% if not charter_ready %}<span class="d-block text-warning">{{ __('Aucune charte informatique n\'est configurée pour cette entité : renseignez la charte du gabarit de remise par défaut ou le lien vers la charte dans la Configuration.', 'assetsign') }}</span>{% endif %}</span>
             </label>
             {# Issue #670 #}
             {% if office_ready|default(false) %}
@@ -79,14 +79,17 @@
             </div>
           </div>
           {{ include('@assetsign/_campaign_scope.html.twig', {scope: scope}, with_context = false) }}
+          <p class="form-text mt-3 mb-0"><i class="ti ti-mail-forward me-1" aria-hidden="true"></i>{{ __('Au lancement, chaque personne du périmètre reçoit aussitôt sa demande par e-mail. Elle la retrouve aussi dans « Mon matériel et mes documents ».', 'assetsign') }}</p>
+          <p class="mt-3 mb-0 fw-bold" role="status" data-campaign-audience data-loading="{{ __('Calcul du nombre de personnes…', 'assetsign') }}" data-failed="{{ __('Le nombre de personnes n\'a pas pu être calculé.', 'assetsign') }}"></p>
           <button type="submit" name="launch" value="1" class="btn btn-primary mt-3"><i class="ti ti-send me-1"></i>{{ __('Lancer la campagne', 'assetsign') }}</button>
           <a href="{{ list_url }}" class="btn btn-link mt-3">{{ __('Retour aux campagnes', 'assetsign') }}</a>
         </form>
+        <script src="{{ config('root_doc') }}/plugins/assetsign/js/campaign/audience.js?v={{ constant('PLUGIN_ASSETSIGN_VERSION') }}"></script>
       </div>
     </div>
   {% else %}
     <div class="card mb-3">
-      <div class="card-header d-flex align-items-center gap-2">
+      <div class="card-header d-flex flex-wrap align-items-center gap-2">
         <h3 class="card-title mb-0"><i class="ti ti-clipboard-check me-2"></i>{{ campaign.name }}</h3>
         <span class="badge {{ is_open ? 'bg-primary-subtle text-primary-emphasis' : 'bg-secondary-subtle text-secondary-emphasis' }}">{{ is_open ? __('Ouverte', 'assetsign') : __('Clôturée', 'assetsign') }}</span>
         {% if is_open and is_past_deadline %}<span class="badge bg-danger-subtle text-danger-emphasis">{{ __('Date limite dépassée', 'assetsign') }}</span>{% endif %}
@@ -126,7 +129,7 @@
         <a href="{{ action }}?id={{ campaign.id }}&export=csv" class="btn btn-outline-secondary btn-sm"><i class="ti ti-file-spreadsheet me-1"></i>{{ __('Export CSV', 'assetsign') }}</a>
         <a href="{{ action }}?id={{ campaign.id }}&export=pdf" class="btn btn-outline-secondary btn-sm"><i class="ti ti-file-type-pdf me-1"></i>{{ __('Export PDF', 'assetsign') }}</a>
         {% if is_open and can_manage %}
-          <form method="post" action="{{ action }}" class="d-flex gap-2 ms-auto">
+          <form method="post" action="{{ action }}" class="d-flex flex-wrap gap-2 ms-md-auto">
             <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
             <input type="hidden" name="id" value="{{ campaign.id }}">
             <button type="submit" name="remind" value="1" class="btn btn-outline-secondary btn-sm"{{ stats.pending == 0 or progress|default([])|filter(p => p.kind == 1 and p.remaining > 0)|length > 0 ? ' disabled' : '' }}><i class="ti ti-bell-ringing me-1"></i>{{ __('Relancer les non-répondants', 'assetsign') }}</button>
@@ -179,7 +182,7 @@
     {% else %}
     <div class="card">
       <div class="table-responsive">
-        <table class="table table-vcenter card-table">
+        <table class="table table-vcenter card-table assetsign-stack">
           <thead>
             <tr>
               <th>{{ __('Personne', 'assetsign') }}</th>
@@ -196,15 +199,15 @@
               {% set status_class = {0: 'bg-secondary-subtle text-secondary-emphasis', 1: 'bg-success-subtle text-success-emphasis', 2: 'bg-warning-subtle text-warning-emphasis'}[line.status]|default('bg-secondary-subtle text-secondary-emphasis') %}
               <tr>
                 <td><a href="{{ attestation_url ~ line.id }}">{{ line.user }}</a>{{ include('@assetsign/_campaign_person_note.html.twig', {line: line}, with_context = false) }}</td>
-                <td>{{ line.items }}</td>
-                <td><span class="badge {{ status_class }}">{{ status_labels[line.status] }}</span></td>
-                <td>{{ line.date_answered ? line.date_answered|formatted_datetime : '-' }}</td>
-                <td>
+                <td data-label="{{ __('Matériels', 'assetsign') }}">{{ line.items }}</td>
+                <td data-label="{{ __('Statut') }}"><span class="badge {{ status_class }}">{{ status_labels[line.status] }}</span></td>
+                <td data-label="{{ __('Date de réponse', 'assetsign') }}">{{ line.date_answered ? line.date_answered|formatted_datetime : '-' }}</td>
+                <td data-label="{{ __('Écart', 'assetsign') }}"{% if line.gaps is empty and not line.comment and line.tickets_id <= 0 %} class="assetsign-stack-empty"{% endif %}>
                   {% for gap in line.gaps %}<div class="small">{{ gap_labels[gap] }}</div>{% endfor %}
                   {% if line.comment %}<div class="small text-muted">« {{ line.comment }} »</div>{% endif %}
                   {% if line.tickets_id > 0 %}<a href="{{ ticket_url ~ line.tickets_id }}" class="small"><i class="ti ti-ticket me-1"></i>{{ __('Ticket n°%d', 'assetsign')|format(line.tickets_id) }}</a>{% endif %}
                 </td>
-                <td>{{ line.reminders }}</td>
+                <td data-label="{{ __('Relances', 'assetsign') }}">{{ line.reminders }}</td>
                 {% if can_change_people %}<td>{% if line.status == 0 %}{{ include('@assetsign/_campaign_ignore.html.twig', {line: line, people: people, campaign_id: campaign.id, id_field: 'id', action: action, csrf_token: csrf_token}, with_context = false) }}{% endif %}</td>{% endif %}
               </tr>
             {% else %}

@@ -17,7 +17,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ page_title|default('Signature d\'attribution de matériel') }}</title>
+<title>{{ page_title|default('Signature de remise de matériel') }}</title>
 <style>
   :root{ --ink:#16232f; --ink-soft:#5a6b78; --accent:#0d7a6e; --line:#d6dbd4; --field:#8a969e; --paper:#f5f7f5; }
   *{box-sizing:border-box;}
@@ -65,7 +65,7 @@
 <body>
 <main class="wrap">
   <header>
-    <h1>{{ page_title|default(__('Signature d\'attribution de matériel', 'assetsign')) }}</h1>
+    <h1>{{ page_title|default(__('Signature de remise de matériel', 'assetsign')) }}</h1>
     {% if not error %}
     {% set beneficiary_name = (user.firstname|default('') ~ ' ' ~ user.realname|default(''))|trim %}
     {% if beneficiary_name is empty %}{% set beneficiary_name = user.name|default('') %}{% endif %}
@@ -83,7 +83,7 @@
          consulte ici le document DEJA signe par le beneficiaire (cf.
          SignController::getPdfDocumentId()) : ce bandeau explique pourquoi
          il se retrouve sur cette page alors qu'il n'est pas le beneficiaire. #}
-      <p class="cosigner-banner">{{ __('Ce document a déjà été signé par', 'assetsign') }} <strong>{{ beneficiary_name }}</strong> {{ __('le', 'assetsign') }} {{ assetsign.date_mod|date('d/m/Y à H:i') }}. {{ __('Votre signature, en tant que responsable hiérarchique, est requise pour finaliser cette attribution.', 'assetsign') }}</p>
+      <p class="cosigner-banner">{{ __('Ce document a déjà été signé par', 'assetsign') }} <strong>{{ beneficiary_name }}</strong> {{ __('le', 'assetsign') }} {{ assetsign.date_mod|date('d/m/Y à H:i') }}. {{ __('Votre signature, en tant que responsable hiérarchique, est requise pour finaliser cette remise.', 'assetsign') }}</p>
     {% endif %}
     {% if in_person_witness|default(null) %}
       {# Signature sur place (issue #152) : page ouverte sur l'ecran du technicien, qui la
@@ -148,7 +148,7 @@
       <textarea id="beneficiary-comment" class="assetsign-comment" rows="3" aria-labelledby="comment-title" aria-describedby="comment-hint" {{ can_edit_comment ? '' : 'readonly' }}>{{ beneficiary_comment }}</textarea>
       {% if can_edit_comment %}
         <div class="actions">
-          <button type="button" id="btn-save-comment">{{ __('Enregistrer', 'assetsign') }}</button>
+          <button type="button" id="btn-save-comment">{{ __('Enregistrer la remarque', 'assetsign') }}</button>
         </div>
         <p id="comment-status-msg" role="status" style="font-size:.85rem;color:var(--ink-soft);"></p>
       {% endif %}
@@ -222,9 +222,7 @@
     <div class="card sign-zone" id="sign-zone-card">
       <label class="consent">
         <input type="checkbox" id="consent-checkbox">
-        <span>{{ specific_terms|default([]) is not empty
-          ? __('J\'ai lu et j\'accepte les conditions générales, les conditions particulières et la charte informatique présentées dans le document ci-dessus.', 'assetsign')
-          : __('J\'ai lu et j\'accepte les conditions générales et la charte informatique présentées dans le document ci-dessus.', 'assetsign') }}</span>
+        <span>{{ consent_label|default(__('J\'ai lu le document ci-dessus et j\'accepte son contenu.', 'assetsign')) }}</span>
       </label>
 
       {# Issue #275 : signer en tapant son nom, si l'entité l'autorise. #}
@@ -272,8 +270,9 @@
     errorPrefix: {{ __('Erreur', 'assetsign')|json_encode|raw }},
     signedOk: {{ __('Merci, votre signature a bien été enregistrée.', 'assetsign')|json_encode|raw }},
     networkError: {{ __('Erreur réseau, merci de réessayer.', 'assetsign')|json_encode|raw }},
-    backToHome: {{ __('Retour à l\'accueil GLPI', 'assetsign')|json_encode|raw }}
+    backToHome: {{ __('Retour à « Mon matériel et mes documents »', 'assetsign')|json_encode|raw }}
   };
+  window.ASSETSIGN_BACK_URL = {{ (config('root_doc') ~ '/plugins/assetsign/front/mysignatures.php')|json_encode|raw }};
   {% if in_person_witness|default(null) %}
   // Mode guichet (issue #230) : apres la signature, l'ecran se verrouille au lieu de proposer
   // l'accueil GLPI, qui serait celui de la session du technicien.

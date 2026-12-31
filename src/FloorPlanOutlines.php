@@ -110,7 +110,9 @@ final class FloorPlanOutlines
 
       $places = Location::getTable();
       $inside = self::placesInside($plan);
-      if ($inside === [] || !FloorPlan::canCreate()) {
+      // Vide aussi quand tous les lieux ont leur contour : GLPI refuse une liste IN vide.
+      $missing = array_values(array_diff($inside, array_column($drawn, 'id')));
+      if ($missing === [] || !FloorPlan::canCreate()) {
          return ['places' => [], 'truncated' => false];
       }
       $rows = iterator_to_array($DB->request([
@@ -122,7 +124,7 @@ final class FloorPlanOutlines
             ['AND' => [self::TABLE . '.' . self::PLAN_FIELD => $plan->getID()]],
          ]]],
          'WHERE'     => [
-            ["$places.id" => array_values(array_diff($inside, array_column($drawn, 'id')))],
+            ["$places.id" => $missing],
             [self::TABLE . '.id' => null],
             getEntitiesRestrictCriteria($places, '', '', true),
          ],

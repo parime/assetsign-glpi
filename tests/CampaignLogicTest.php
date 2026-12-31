@@ -83,4 +83,19 @@ final class CampaignLogicTest extends TestCase
        $this->assertFalse(CampaignLogic::managerCanClose(true, null, 0, 0, $now), 'Personne d\'invité : rien à conclure.');
        $this->assertFalse(CampaignLogic::managerCanClose(false, '2030-05-09', 3, 0, $now), 'Déjà clôturée.');
    }
+
+   /** Suivi d'une campagne : ce qui est à corriger d'abord, sans mélanger les lignes d'un même état. */
+   public function testWhatNeedsAnActionComesFirst(): void {
+       $line = static fn (int $id, int $status, ?string $office = null): array => ['id' => $id, 'status' => $status] + ($office === null ? [] : ['office' => ['state' => $office]]);
+
+       $this->assertSame([3, 6, 1, 4, 2, 5], array_column(CampaignLogic::toHandleFirst([
+           $line(1, CampaignLogic::ATTESTATION_PENDING), $line(2, CampaignLogic::ATTESTATION_CONFIRMED), $line(3, CampaignLogic::ATTESTATION_DISCREPANCY),
+           $line(4, CampaignLogic::ATTESTATION_PENDING), $line(5, CampaignLogic::ATTESTATION_IGNORED), $line(6, CampaignLogic::ATTESTATION_DISCREPANCY),
+       ]), 'id'));
+       // Bureau : un écart déjà corrigé n'est plus à traiter.
+       $this->assertSame([4, 2, 1, 3], array_column(CampaignLogic::toHandleFirst([
+           $line(1, CampaignLogic::ATTESTATION_DISCREPANCY, CampaignLogic::OFFICE_CORRECTED), $line(2, CampaignLogic::ATTESTATION_PENDING, CampaignLogic::OFFICE_PENDING),
+           $line(3, CampaignLogic::ATTESTATION_CONFIRMED, CampaignLogic::OFFICE_CONFIRMED), $line(4, CampaignLogic::ATTESTATION_DISCREPANCY, CampaignLogic::OFFICE_TO_FIX),
+       ]), 'id'));
+   }
 }

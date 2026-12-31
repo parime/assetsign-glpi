@@ -24,13 +24,13 @@
   <div class="card">
     <div class="card-header d-flex flex-wrap align-items-center gap-2">
       <h3 class="card-title mb-0"><i class="ti ti-package-import me-2"></i>{{ __('Matériel à récupérer', 'assetsign') }}</h3>
-      <div class="btn-group ms-auto" role="group" aria-label="{{ __('Fin de compte proche : délai', 'assetsign') }}">
+      <div class="btn-group flex-wrap ms-md-auto" role="group" aria-label="{{ __('Fin de compte proche : délai', 'assetsign') }}">
         {% for d in day_choices %}
           <a class="btn btn-sm {{ d == days ? 'btn-primary' : 'btn-outline-secondary' }}" href="{{ self_url }}?days={{ d }}">{{ __('%d jours', 'assetsign')|format(d) }}</a>
         {% endfor %}
       </div>
     </div>
-    <div class="card-body pb-0">
+    <div class="card-body pb-2">
       <p class="text-muted">{{ __('Matériel géré par AssetSign encore attribué à un compte désactivé, supprimé, dont la date de fin est passée ou arrive dans le délai choisi. Rien n\'est fait automatiquement : préparez le départ de chaque personne pour obtenir la restitution signée.', 'assetsign') }}</p>
       <p class="text-muted small" data-recovery-setting="{{ setting_days|default(30) }}"><i class="ti ti-adjustments me-1"></i>{{ __('Délai d\'alerte réglé pour vos entités : %d jours. Les autres choix ci-dessus servent à consulter, sans rien enregistrer.', 'assetsign')|format(setting_days|default(30)) }}
         {% if config_url %}<a class="text-decoration-underline" href="{{ config_url }}">{{ __('Modifier dans la configuration', 'assetsign') }}</a>{% endif %}</p>
@@ -42,14 +42,14 @@
       <div class="card-body"><div class="empty"><p class="empty-title">{{ __('Aucun matériel à récupérer', 'assetsign') }}</p></div></div>
     {% else %}
       <div class="table-responsive">
-        <table class="table table-vcenter card-table">
+        <table class="table table-vcenter card-table assetsign-stack">
           <thead>
             <tr>
               <th>{{ __('Personne', 'assetsign') }}</th>
               <th>{{ __('État du compte', 'assetsign') }}</th>
               <th>{{ __('Date de fin', 'assetsign') }}</th>
               <th>{{ __('Matériel', 'assetsign') }}</th>
-              <th>{{ __('Dernière attribution signée', 'assetsign') }}</th>
+              <th>{{ __('Dernière remise signée', 'assetsign') }}</th>
               <th>{{ __('Départ en cours', 'assetsign') }}</th>
               <th><span class="visually-hidden">{{ __('Actions') }}</span></th>
             </tr>
@@ -63,13 +63,13 @@
                     <td rowspan="{{ span }}">
                       {% if person.user_url %}<a href="{{ person.user_url }}">{{ person.name }}</a>{% else %}{{ person.name }}{% endif %}
                     </td>
-                    <td rowspan="{{ span }}"><span class="badge {{ state_classes[person.state]|default('bg-secondary-subtle text-secondary-emphasis') }}" data-recovery-state="{{ person.state }}">{{ person.state_label }}</span></td>
-                    <td rowspan="{{ span }}">{{ person.end_date ? person.end_date|formatted_date : '-' }}</td>
+                    <td rowspan="{{ span }}" data-label="{{ __('État du compte', 'assetsign') }}"><span class="badge {{ state_classes[person.state]|default('bg-secondary-subtle text-secondary-emphasis') }}" data-recovery-state="{{ person.state }}">{{ person.state_label }}</span></td>
+                    <td rowspan="{{ span }}" data-label="{{ __('Date de fin', 'assetsign') }}">{{ person.end_date ? person.end_date|formatted_date : '-' }}</td>
                   {% endif %}
-                  <td><a href="{{ item.url }}">{{ item.name }}</a> <span class="text-muted small">{{ item.type_label }}</span></td>
-                  <td>{{ item.last_signed ? item.last_signed|formatted_date : '-' }}</td>
+                  <td data-label="{{ __('Matériel', 'assetsign') }}"><a href="{{ item.url }}">{{ item.name }}</a> <span class="text-muted small">{{ item.type_label }}</span></td>
+                  <td data-label="{{ __('Dernière remise signée', 'assetsign') }}">{{ item.last_signed ? item.last_signed|formatted_date : '-' }}</td>
                   {% if loop.first %}
-                    <td rowspan="{{ span }}">
+                    <td rowspan="{{ span }}" data-label="{{ __('Départ en cours', 'assetsign') }}">
                       {% if person.departure_id > 0 %}
                         {% if person.departure_url %}<a href="{{ person.departure_url }}">{{ __('Yes') }}</a>{% else %}{{ __('Yes') }}{% endif %}
                       {% else %}

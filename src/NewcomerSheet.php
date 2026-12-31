@@ -87,7 +87,7 @@ final class NewcomerSheet {
          return __('Vous n\'avez pas le droit de modifier ce matériel.', 'assetsign');
       }
       if (!$item->isField('users_id') || !in_array($item->getType(), $config->getManagedItemtypes(), true)) {
-         return __('Ce type de matériel ne déclenche pas de feuille d\'attribution (Configuration > Général).', 'assetsign');
+         return __('Ce type de matériel ne déclenche pas de fiche de remise (Configuration > Général).', 'assetsign');
       }
       if ((int) $item->fields['users_id'] > 0) {
          return __('Ce matériel est déjà attribué à une personne.', 'assetsign');

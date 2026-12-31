@@ -36,6 +36,12 @@ if ($item === null) {
     throw new \Glpi\Exception\Http\NotFoundHttpException();
 }
 
+// Remise sans destinataire : rien ne change (un matériel déjà attribué serait sinon repris), et le message dit quoi faire.
+if ($users_id <= 0 && (isset($_POST['recipient_required']) || (int) ($item->fields['users_id'] ?? 0) === 0)) {
+    Session::addMessageAfterRedirect(__('Rien n\'a été enregistré : choisissez d\'abord la personne qui reçoit le matériel.', 'assetsign'), false, ERROR);
+    Html::back();
+}
+
 // La mise a jour de users_id declenche automatiquement le hook natif
 // plugin_assetsign_item_assignment() (cf. hook.php) exactement comme si le
 // technicien avait modifie le champ "Utilisateur" depuis la fiche du
@@ -46,7 +52,7 @@ if ($item === null) {
 $before = Assetsign::latestIdFor($itemtype, $items_id);
 $item->update(['id' => $items_id, 'users_id' => $users_id]);
 
-Session::addMessageAfterRedirect($users_id > 0 ? __('Matériel assigné.', 'assetsign') : __('Matériel repris à son utilisateur.', 'assetsign'));
+Session::addMessageAfterRedirect(Assetsign::assignmentMessage($itemtype, $items_id, $users_id, $before));
 // Issue #282 : depuis la page Nouvelle attribution, la fiche creee (remise ou restitution) s'ouvre
 // directement.
 if (isset($_POST['open_sheet'])) {

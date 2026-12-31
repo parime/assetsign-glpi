@@ -186,6 +186,7 @@ $charterDisplay = $isCharter ? Charter::displayForCampaign($campaign) : ['safe_h
 $charterItem = $isCharter ? $campaign?->getCharter() : null;
 TemplateRenderer::getInstance()->display('@assetsign/attestation_form.html.twig', [
     'attestation'   => $attestation->fields,
+    'is_holder'     => $isHolder,
     // Issue #204 : charte figée au lancement, assainie à nouveau à l'affichage.
     'is_charter'        => $isCharter,
     'is_terms'          => $isTerms,

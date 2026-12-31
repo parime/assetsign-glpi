@@ -121,7 +121,7 @@
                 <td>{{ include('@assetsign/_equipment_result.html.twig', {row: row, part: 'missing'}, with_context = false) }}</td>
                 <td>{{ include('@assetsign/_equipment_result.html.twig', {row: row, part: 'surplus'}, with_context = false) }}</td>
                 <td>{% if row.exemption_url %}<a class="btn btn-sm btn-outline-secondary text-nowrap mb-1" href="{{ row.exemption_url }}"><i class="ti ti-shield-check me-1"></i>{{ __('Dérogation', 'assetsign') }}</a>{% endif %}
-                  {% if row.prepare_url %}<a class="btn btn-sm btn-outline-secondary text-nowrap" href="{{ row.prepare_url }}" title="{{ __('Préparer une attribution avec ce qui manque', 'assetsign') }}"><i class="ti ti-file-plus me-1"></i>{{ __('Attribuer', 'assetsign') }}</a>{% endif %}</td>
+                  {% if row.prepare_url %}<a class="btn btn-sm btn-outline-secondary text-nowrap" href="{{ row.prepare_url }}" title="{{ __('Préparer une remise avec ce qui manque', 'assetsign') }}"><i class="ti ti-file-plus me-1"></i>{{ __('Attribuer', 'assetsign') }}</a>{% endif %}</td>
               </tr>
             {% endfor %}
           </tbody>

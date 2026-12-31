@@ -17,9 +17,9 @@
 {% if ignored|length > 0 %}
   <div class="card mt-3" id="assetsign-campaign-ignored">
     <div class="card-header"><h4 class="card-title mb-0"><i class="ti ti-user-off me-2"></i>{{ __('Personnes ignorées', 'assetsign') }} <span class="badge bg-secondary-subtle text-secondary-emphasis ms-2">{{ ignored|length }}</span></h4></div>
-    <div class="card-body pb-0"><p class="text-muted">{{ __('Ces personnes ne sont plus relancées, ne peuvent plus signer et ne comptent pas dans le taux de réponse.', 'assetsign') }}</p></div>
+    <div class="card-body pb-2"><p class="text-muted mb-0">{{ __('Ces personnes ne sont plus relancées, ne peuvent plus signer et ne comptent pas dans le taux de réponse.', 'assetsign') }}</p></div>
     <div class="table-responsive">
-      <table class="table table-vcenter card-table">
+      <table class="table table-vcenter card-table assetsign-stack">
         <thead>
           <tr>
             <th>{{ __('Personne', 'assetsign') }}</th>
@@ -33,9 +33,9 @@
           {% for line in ignored %}
             <tr>
               <td>{{ line.user }}</td>
-              <td>{{ line.scope_reason }}</td>
-              <td>{{ line.scope_author ?: '-' }}</td>
-              <td>{{ line.scope_date ? line.scope_date|formatted_datetime : '-' }}</td>
+              <td data-label="{{ __('Justificatif', 'assetsign') }}">{{ line.scope_reason }}</td>
+              <td data-label="{{ __('Par', 'assetsign') }}">{{ line.scope_author ?: '-' }}</td>
+              <td data-label="{{ __('Date', 'assetsign') }}">{{ line.scope_date ? line.scope_date|formatted_datetime : '-' }}</td>
               {% if people.can_manage|default(false) %}
                 <td>
                   <form method="post" action="{{ action }}">
