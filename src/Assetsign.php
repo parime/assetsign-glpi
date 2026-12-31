@@ -1690,7 +1690,7 @@ class Assetsign extends Compat\Base\AssetsignBase
 
        return $message . ' ' . match ((int) $sheet->fields['status']) {
           self::STATUS_DRAFT => __('La fiche est en brouillon : complétez-la, puis cliquez sur « Envoyer pour signature ».', 'assetsign'),
-          self::STATUS_PENDING, self::STATUS_SENT => __('La fiche est partie à la signature : la personne peut la signer dès maintenant.', 'assetsign'),
+          self::STATUS_SENT => __('La fiche est partie à la signature : la personne peut la signer dès maintenant.', 'assetsign'),
           default => __('La fiche est créée.', 'assetsign'),
        };
    }

@@ -115,7 +115,7 @@ final class EaseOfUseTest extends AssetsignTestCase
        $this->assertNotSame($without, Assetsign::assignmentMessage('Computer', $computer->getID(), 0, 0));
 
        $messages = [];
-      foreach ([Assetsign::STATUS_DRAFT, Assetsign::STATUS_SENT, Assetsign::STATUS_COMPLETED_NO_SIGNATURE] as $status) {
+      foreach ([Assetsign::STATUS_DRAFT, Assetsign::STATUS_SENT, Assetsign::STATUS_COMPLETED_NO_SIGNATURE, Assetsign::STATUS_PENDING] as $status) {
           $sheet = $this->createBareAssetsign($this->entityId, Assetsign::TYPE_HANDOVER, $status);
           $id = $sheet->getID();
           $itemtype = (string) $sheet->fields['itemtype'];
@@ -124,6 +124,7 @@ final class EaseOfUseTest extends AssetsignTestCase
           $this->assertSame($without, Assetsign::assignmentMessage($itemtype, $itemsId, 2, $id), 'Fiche déjà là avant.');
       }
        $this->assertCount(3, array_unique($messages));
+       $this->assertNotSame($messages[1], $messages[3], 'Une fiche en attente n\'est pas partie à la signature.');
       foreach ($messages as $message) {
           $this->assertStringStartsWith($without . ' ', $message);
       }
