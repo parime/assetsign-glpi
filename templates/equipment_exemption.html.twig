@@ -1,0 +1,40 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #652 : page d'une dérogation (front/equipmentexemption.form.php), ouverte depuis la page Dotations. #}
+<div class="container-xl my-3">
+  <div class="card mb-3">
+    <div class="card-header d-flex flex-wrap align-items-center gap-2">
+      <h3 class="card-title mb-0"><i class="ti {{ itemtype == 'User' ? 'ti-user' : 'ti-map-pin' }} me-2"></i><a class="text-decoration-underline" href="{{ row.url }}">{{ row.name }}</a></h3>
+      <a class="btn btn-sm btn-outline-secondary ms-auto" href="{{ list_url }}"><i class="ti ti-arrow-left me-1"></i>{{ __('Toutes les dotations', 'assetsign') }}</a>
+    </div>
+    <div class="card-body">
+      <dl class="row mb-0">
+        <dt class="col-sm-3">{{ __('Profil de dotation', 'assetsign') }}</dt>
+        <dd class="col-sm-9">{{ row.profile ?: (row.note ?: __('Aucun profil', 'assetsign')) }}</dd>
+        <dt class="col-sm-3">{{ __('Résultat', 'assetsign') }}</dt>
+        <dd class="col-sm-9">{{ include('@assetsign/_equipment_result.html.twig', {row: row, part: 'status'}, with_context = false) }}</dd>
+        {% if row.missing is not empty %}
+          <dt class="col-sm-3">{{ __('Il manque', 'assetsign') }}</dt>
+          <dd class="col-sm-9">{{ include('@assetsign/_equipment_result.html.twig', {row: row, part: 'missing'}, with_context = false) }}</dd>
+        {% endif %}
+        {% if row.surplus is not empty %}
+          <dt class="col-sm-3">{{ __('En trop', 'assetsign') }}</dt>
+          <dd class="col-sm-9 mb-0">{{ include('@assetsign/_equipment_result.html.twig', {row: row, part: 'surplus'}, with_context = false) }}</dd>
+        {% endif %}
+      </dl>
+    </div>
+  </div>
+  {{ include('@assetsign/_equipment_exemption.html.twig', {row: row, itemtype: itemtype, items_id: items_id, can_grant: can_grant, history: history, max_text: max_text, form_url: form_url}, with_context = false) }}
+</div>

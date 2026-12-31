@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Dérogations aux profils de dotation** (#652). Depuis la page « Dotations » ou l'onglet « Dotation » d'un
+  utilisateur ou d'un lieu, une personne autorisée accorde une exception, avec un justificatif et une durée en
+  jours. Jusqu'à la date limite, le résultat est « Conforme (avec exception) », en vert, sur tous les écrans et
+  dans l'export ; le résultat réel revient ensuite tout seul. Elle se retire avant terme, avec une raison, et
+  l'historique est gardé. La durée maximale se règle sur chaque profil de dotation : 90 jours par défaut, 0 pour
+  interdire. Nouveau droit « Dotation - Dérogation » (Administration > Profils > AssetSign), donné à la mise à
+  jour aux seuls profils qui modifient la configuration du plugin. Le taux de conformité compte les exceptions.
+
+### Fixed
+
+- **Allemand** : « Conforme » s'affichait « Unverändert » (inchangé) sur les dotations ; c'est maintenant « Konform ».
+
 ## [2.55.0] - 2026-12-31
 
 - Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).

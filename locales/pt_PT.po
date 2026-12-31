@@ -14614,14 +14614,6 @@ msgstr ""
 "Compara o equipamento de cada pessoa ou local com o que o perfil de dotação "
 "prevê: o que falta e o que há a mais."
 
-msgid ""
-"Ouvrez un profil pour voir les personnes ou les lieux non conformes, puis "
-"attribuez ce qui manque ou reprenez ce qui est en trop. Rien n'est modifié "
-"depuis cette page."
-msgstr ""
-"Abra um perfil para ver as pessoas ou os locais não conformes e depois "
-"atribua o que falta ou recolha o que há a mais. Nada é alterado nesta página."
-
 msgid "Aucun (retirer le profil)"
 msgstr "Nenhum (remover o perfil)"
 
@@ -16086,6 +16078,173 @@ msgstr "Ver os usuários"
 msgid "Voir les lieux"
 msgstr "Ver as localizações"
 
+msgid "Conforme (avec exception)"
+msgstr "Conforme (com exceção)"
+
+msgid "Date limite de la dérogation"
+msgstr "Prazo da exceção"
+
+msgid "Accordée par"
+msgstr "Concedida por"
+
+msgid "Accordée le"
+msgstr "Concedida em"
+
+msgid "Profil supprimé"
+msgstr "Perfil excluído"
+
+msgid "Compte supprimé"
+msgstr "Conta excluída"
+
+msgid "Compte que vous ne pouvez pas voir"
+msgstr "Conta que você não pode ver"
+
+msgid "Dérogation retirée."
+msgstr "Exceção retirada."
+
+msgid "Dérogation accordée."
+msgstr "Exceção concedida."
+
+msgid "Le profil de dotation a changé : vérifiez-le, puis recommencez."
+msgstr "O perfil de dotação mudou: verifique-o e tente novamente."
+
+msgid "Ce profil de dotation interdit les dérogations."
+msgstr "Este perfil de dotação não permite exceções."
+
+msgid ""
+"Une dérogation est déjà en cours : retirez-la avant d'en accorder une autre."
+msgstr "Já existe uma exceção em andamento: retire-a antes de conceder outra."
+
+msgid "Déjà conforme : aucune dérogation n'est nécessaire."
+msgstr "Já conforme: nenhuma exceção é necessária."
+
+msgid "Indiquez une durée de 1 à %d jours."
+msgstr "Informe uma duração de 1 a %d dias."
+
+msgid "Écrivez un justificatif, de %d caractères au plus."
+msgstr "Escreva uma justificativa de no máximo %d caracteres."
+
+msgid "Écrivez la raison du retrait, en %d caractères au plus."
+msgstr "Escreva o motivo da retirada em no máximo %d caracteres."
+
+msgid ""
+"Dérogation au profil de dotation %1$s accordée, durée en jours : %2$d, date "
+"limite : %3$s"
+msgstr ""
+"Exceção ao perfil de dotação %1$s concedida, duração em dias: %2$d, prazo: "
+"%3$s"
+
+msgid "Dérogation au profil de dotation %s retirée avant sa date limite"
+msgstr "Exceção ao perfil de dotação %s retirada antes do prazo"
+
+msgid "Cette dérogation concerne un profil que vous ne voyez pas."
+msgstr "Esta exceção se refere a um perfil que você não pode ver."
+
+msgid "Cette dérogation est déjà terminée."
+msgstr "Esta exceção já terminou."
+
+msgid "Durée maximale d'une dérogation (jours)"
+msgstr "Duração máxima de uma exceção (dias)"
+
+msgid ""
+"Durée maximale d'une dérogation : indiquez un nombre de jours de 0 à %d."
+msgstr "Duração máxima de uma exceção: informe um número de dias de 0 a %d."
+
+msgid ""
+"Ouvrez un profil pour voir les personnes ou les lieux non conformes, puis "
+"attribuez ce qui manque, reprenez ce qui est en trop ou accordez une "
+"dérogation limitée dans le temps."
+msgstr ""
+"Abra um perfil para ver as pessoas ou os locais não conformes e depois "
+"atribua o que falta, recolha o que há a mais ou conceda uma exceção por "
+"tempo limitado."
+
+msgid "Dotation - Dérogation"
+msgstr "Dotação - Exceção"
+
+msgid "Dérogation"
+msgstr "Exceção"
+
+msgid "Le résultat réel revient ensuite, sans action."
+msgstr "Depois o resultado real volta sozinho."
+
+msgid "Retirer cette dérogation avant sa date limite"
+msgstr "Retirar esta exceção antes do prazo"
+
+msgid "Raison du retrait"
+msgstr "Motivo da retirada"
+
+msgid "Retirer la dérogation"
+msgstr "Retirar a exceção"
+
+msgid ""
+"Accorde le résultat « Conforme (avec exception) » jusqu'à une date limite, "
+"malgré ce qui manque ou ce qui est en trop."
+msgstr ""
+"Dá o resultado “Conforme (com exceção)” até um prazo, apesar do que falta ou "
+"do que há a mais."
+
+msgid "Durée en jours"
+msgstr "Duração em dias"
+
+msgid "%d au plus pour ce profil de dotation."
+msgstr "No máximo %d para este perfil de dotação."
+
+msgid "Accorder la dérogation"
+msgstr "Conceder a exceção"
+
+msgid "Historique des dérogations"
+msgstr "Histórico de exceções"
+
+msgid "Sans effet : profil désactivé"
+msgstr "Sem efeito: perfil desativado"
+
+msgid "Date limite atteinte"
+msgstr "Prazo atingido"
+
+msgid "Profil changé ou supprimé"
+msgstr "Perfil alterado ou excluído"
+
+msgid "Retirée"
+msgstr "Retirada"
+
+msgid ""
+"Une dérogation rend conforme, pour un temps, une personne ou un lieu qui ne "
+"l'est pas. 0 : dérogations interdites pour ce profil. Celles déjà accordées "
+"ne changent pas."
+msgstr ""
+"Uma exceção torna conforme, por um tempo, uma pessoa ou um local que não é. "
+"0: exceções proibidas para este perfil. As já concedidas não mudam."
+
+msgid "Jusqu'au %s"
+msgstr "Até %s"
+
+msgid ""
+"Pendant une dérogation, le résultat est « Conforme (avec exception) » "
+"jusqu'à sa date limite ; ce qui manque et ce qui est en trop restent "
+"affichés."
+msgstr ""
+"Durante uma exceção, o resultado é “Conforme (com exceção)” até o prazo; o "
+"que falta e o que há a mais continuam visíveis."
+
+msgid "Conformes, exceptions comprises"
+msgstr "Conformes, exceções incluídas"
+
+msgid "Taux de conformité"
+msgstr "Taxa de conformidade"
+
+msgid ""
+"Ouvrez un profil pour voir les personnes ou les lieux non conformes, puis "
+"attribuez ce qui manque ou reprenez ce qui est en trop. Rien n'est modifié "
+"depuis cette page."
+msgstr ""
+"Abra um perfil para ver as pessoas ou os locais não conformes e depois "
+"atribua o que falta ou recolha o que há a mais. Nada é alterado nesta página."
+
 #: templates/template_form.html.twig
-msgid "La charte historique des campagnes reprend le texte propre à ce gabarit, même case décochée : cochez la case pour le modifier."
-msgstr "A carta histórica das campanhas usa o texto próprio deste modelo, mesmo com a caixa desmarcada: marque a caixa para alterá-lo."
+msgid ""
+"La charte historique des campagnes reprend le texte propre à ce gabarit, "
+"même case décochée : cochez la case pour le modifier."
+msgstr ""
+"A carta histórica das campanhas usa o texto próprio deste modelo, mesmo com "
+"a caixa desmarcada: marque a caixa para alterá-lo."

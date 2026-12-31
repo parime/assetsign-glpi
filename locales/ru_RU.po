@@ -16019,15 +16019,6 @@ msgstr ""
 "Сравнивает оборудование каждого сотрудника или местоположения с профилем "
 "оснащения: чего не хватает и что лишнее."
 
-msgid ""
-"Ouvrez un profil pour voir les personnes ou les lieux non conformes, puis "
-"attribuez ce qui manque ou reprenez ce qui est en trop. Rien n'est modifié "
-"depuis cette page."
-msgstr ""
-"Откройте профиль, чтобы увидеть несоответствующих сотрудников или "
-"местоположения, затем выдайте недостающее или заберите лишнее. На этой "
-"странице ничего не изменяется."
-
 msgid "Aucun (retirer le profil)"
 msgstr "Нет (убрать профиль)"
 
@@ -17497,6 +17488,175 @@ msgstr "Показать пользователей"
 msgid "Voir les lieux"
 msgstr "Показать местоположения"
 
+msgid "Conforme (avec exception)"
+msgstr "Соответствует (с исключением)"
+
+msgid "Date limite de la dérogation"
+msgstr "Срок исключения"
+
+msgid "Accordée par"
+msgstr "Кем предоставлено"
+
+msgid "Accordée le"
+msgstr "Дата предоставления"
+
+msgid "Profil supprimé"
+msgstr "Удаленный профиль"
+
+msgid "Compte supprimé"
+msgstr "Удаленная учетная запись"
+
+msgid "Compte que vous ne pouvez pas voir"
+msgstr "Учетная запись, которую вы не можете видеть"
+
+msgid "Dérogation retirée."
+msgstr "Исключение отозвано."
+
+msgid "Dérogation accordée."
+msgstr "Исключение предоставлено."
+
+msgid "Le profil de dotation a changé : vérifiez-le, puis recommencez."
+msgstr "Профиль оснащения изменился: проверьте его и повторите попытку."
+
+msgid "Ce profil de dotation interdit les dérogations."
+msgstr "Этот профиль оснащения не допускает исключений."
+
+msgid ""
+"Une dérogation est déjà en cours : retirez-la avant d'en accorder une autre."
+msgstr "Исключение уже действует: отзовите его, прежде чем предоставить новое."
+
+msgid "Déjà conforme : aucune dérogation n'est nécessaire."
+msgstr "Уже соответствует: исключение не требуется."
+
+msgid "Indiquez une durée de 1 à %d jours."
+msgstr "Укажите срок от 1 до %d дней."
+
+msgid "Écrivez un justificatif, de %d caractères au plus."
+msgstr "Напишите обоснование, не более %d символов."
+
+msgid "Écrivez la raison du retrait, en %d caractères au plus."
+msgstr "Напишите причину отзыва, не более %d символов."
+
+msgid ""
+"Dérogation au profil de dotation %1$s accordée, durée en jours : %2$d, date "
+"limite : %3$s"
+msgstr ""
+"Предоставлено исключение из профиля оснащения %1$s, длительность в днях: "
+"%2$d, срок: %3$s"
+
+msgid "Dérogation au profil de dotation %s retirée avant sa date limite"
+msgstr "Исключение из профиля оснащения %s отозвано до истечения срока"
+
+msgid "Cette dérogation concerne un profil que vous ne voyez pas."
+msgstr "Это исключение относится к профилю, который вам не виден."
+
+msgid "Cette dérogation est déjà terminée."
+msgstr "Это исключение уже завершено."
+
+msgid "Durée maximale d'une dérogation (jours)"
+msgstr "Максимальный срок исключения (дней)"
+
+msgid ""
+"Durée maximale d'une dérogation : indiquez un nombre de jours de 0 à %d."
+msgstr "Максимальный срок исключения: укажите число дней от 0 до %d."
+
+msgid ""
+"Ouvrez un profil pour voir les personnes ou les lieux non conformes, puis "
+"attribuez ce qui manque, reprenez ce qui est en trop ou accordez une "
+"dérogation limitée dans le temps."
+msgstr ""
+"Откройте профиль, чтобы увидеть людей или места, которые не соответствуют "
+"ему, затем выдайте недостающее, заберите лишнее или предоставьте исключение "
+"на ограниченный срок."
+
+msgid "Dotation - Dérogation"
+msgstr "Оснащение - Исключение"
+
+msgid "Dérogation"
+msgstr "Исключение"
+
+msgid "Le résultat réel revient ensuite, sans action."
+msgstr "Затем фактический результат возвращается автоматически."
+
+msgid "Retirer cette dérogation avant sa date limite"
+msgstr "Отозвать это исключение до истечения срока"
+
+msgid "Raison du retrait"
+msgstr "Причина отзыва"
+
+msgid "Retirer la dérogation"
+msgstr "Отозвать исключение"
+
+msgid ""
+"Accorde le résultat « Conforme (avec exception) » jusqu'à une date limite, "
+"malgré ce qui manque ou ce qui est en trop."
+msgstr ""
+"Дает результат «Соответствует (с исключением)» до указанного срока, несмотря "
+"на недостающее или лишнее."
+
+msgid "Durée en jours"
+msgstr "Срок в днях"
+
+msgid "%d au plus pour ce profil de dotation."
+msgstr "Не более %d для этого профиля оснащения."
+
+msgid "Accorder la dérogation"
+msgstr "Предоставить исключение"
+
+msgid "Historique des dérogations"
+msgstr "История исключений"
+
+msgid "Sans effet : profil désactivé"
+msgstr "Не действует: профиль отключен"
+
+msgid "Date limite atteinte"
+msgstr "Срок истек"
+
+msgid "Profil changé ou supprimé"
+msgstr "Профиль изменен или удален"
+
+msgid "Retirée"
+msgstr "Отозвано"
+
+msgid ""
+"Une dérogation rend conforme, pour un temps, une personne ou un lieu qui ne "
+"l'est pas. 0 : dérogations interdites pour ce profil. Celles déjà accordées "
+"ne changent pas."
+msgstr ""
+"Исключение на время делает соответствующим человека или место, которые не "
+"соответствуют профилю. 0: исключения для этого профиля запрещены. Уже "
+"предоставленные не меняются."
+
+msgid "Jusqu'au %s"
+msgstr "До %s"
+
+msgid ""
+"Pendant une dérogation, le résultat est « Conforme (avec exception) » "
+"jusqu'à sa date limite ; ce qui manque et ce qui est en trop restent "
+"affichés."
+msgstr ""
+"Во время исключения результат: «Соответствует (с исключением)» до истечения "
+"срока; недостающее и лишнее по-прежнему показаны."
+
+msgid "Conformes, exceptions comprises"
+msgstr "Соответствуют, включая исключения"
+
+msgid "Taux de conformité"
+msgstr "Доля соответствия"
+
+msgid ""
+"Ouvrez un profil pour voir les personnes ou les lieux non conformes, puis "
+"attribuez ce qui manque ou reprenez ce qui est en trop. Rien n'est modifié "
+"depuis cette page."
+msgstr ""
+"Откройте профиль, чтобы увидеть несоответствующих сотрудников или "
+"местоположения, затем выдайте недостающее или заберите лишнее. На этой "
+"странице ничего не изменяется."
+
 #: templates/template_form.html.twig
-msgid "La charte historique des campagnes reprend le texte propre à ce gabarit, même case décochée : cochez la case pour le modifier."
-msgstr "Историческая хартия кампаний использует собственный текст этого шаблона, даже если флажок снят: установите флажок, чтобы изменить его."
+msgid ""
+"La charte historique des campagnes reprend le texte propre à ce gabarit, "
+"même case décochée : cochez la case pour le modifier."
+msgstr ""
+"Историческая хартия кампаний использует собственный текст этого шаблона, "
+"даже если флажок снят: установите флажок, чтобы изменить его."
