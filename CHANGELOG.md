@@ -61,21 +61,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   supprimé de GLPI, la synchronisation le signale et ne change rien. Une liste n'est proposée qu'avec le
   droit de lecture GLPI correspondant (« Groupes », « Profils »). Par l'API de GLPI, `people_scope` remplace
   `groups_id` et `profiles_id`, encore acceptés à la création.
-- **Onglets des tickets et des équipements choisis profil par profil** (#645). Administration > Profils, onglet
-  AssetSign : une ligne « Lecture » par onglet, sous son nom exact, pour les tickets (remise de matériel,
-  préparation de poste, chaîne de possession, compte rendu d'intervention) et pour les équipements
-  (attributions, maintenance, passeport matériel, mouvements, effacement des données, chaîne de possession).
-  Un onglet masqué emporte ses formulaires ; les pages du menu AssetSign et celles de chaque personne ne
-  changent pas. À la mise à jour, chaque profil garde les onglets qu'il avait.
-
-- **Liste des profils de dotation plus complète** (#647) : ce que le profil décrit (utilisateur ou lieu), s'il
-  est actif, et un bouton qui ouvre la liste des utilisateurs ou des lieux qui ont ce profil. Les colonnes
-  s'ajoutent une fois aux vues déjà réglées ; elles se retirent comme les autres colonnes de GLPI.
-- **Libre-service : profil de dotation dans « Mon matériel »** (#649). Après le nombre de matériels, le nom du
-  profil de la personne et une icône, conforme ou non conforme. Rien ne s'affiche sans profil actif.
-- **Profil de dotation dans l'action « Modifier » de GLPI** (#650), sur les listes d'utilisateurs et de lieux,
-  pour choisir ou retirer le profil de plusieurs éléments à la fois. Elle remplace l'action « Choisir le profil
-  de dotation ».
 
 ### Changed
 

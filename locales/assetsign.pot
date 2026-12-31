@@ -15042,8 +15042,8 @@ msgstr ""
 #, php-format
 msgid ""
 "GLPI refuse les adresses internes pour ce plugin : ajoutez %s à la constante "
-"GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/"
-"local_define.php)."
+"GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/local_define."
+"php)."
 msgstr ""
 
 #: src/Compat/Http.php:296
@@ -17347,9 +17347,7 @@ msgid ""
 msgstr ""
 
 #: templates/template_form.html.twig
-msgid ""
-"La charte historique des campagnes reprend le texte propre à ce gabarit, "
-"même case décochée : cochez la case pour le modifier."
+msgid "La charte historique des campagnes reprend le texte propre à ce gabarit, même case décochée : cochez la case pour le modifier."
 msgstr ""
 
 #: templates/_damage_help.html.twig
