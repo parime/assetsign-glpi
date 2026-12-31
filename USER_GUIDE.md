@@ -492,6 +492,30 @@ Ce qui compte :
 
 Droits : la page demande la lecture des attributions et des utilisateurs (ou des lieux) ; choisir un profil demande leur modification. Un matériel que vous ne pouvez pas voir dans GLPI est compté sans être nommé, et la ligne le signale. Le choix du profil est noté dans l'historique de la fiche ; il disparaît avec le compte ou le lieu et ne contient aucun nom.
 
+### Placer le matériel sur le plan des locaux
+
+L'onglet **Plan** d'un lieu montre où se trouve le matériel : déposez l'image de l'étage, puis placez-y les ordinateurs, imprimantes et bornes de ce lieu et des lieux qu'il contient. Option par entité, désactivée par défaut : Configuration > Plugins > AssetSign > Général > **Placer le matériel sur le plan des locaux**. Vous y choisissez aussi les types de matériel affichés.
+
+![Plan d'un étage : matériel placé et tickets ouverts](docs/screenshots/plan-lieu.png)
+
+1. **Déposer le plan** : ouvrez le lieu (Configuration > Intitulés > Lieux), onglet **Plan**, choisissez l'image puis **Déposer le plan**. Préférez un plan par étage.
+2. **Placer le matériel** : activez **Modifier les positions**, puis faites glisser un matériel de la liste « À placer » sur le plan. La position est enregistrée aussitôt.
+3. **Sans souris** : choisissez le matériel dans la liste, saisissez sa position en % depuis la gauche et depuis le haut, puis **Placer ici**. Un repère sélectionné se déplace aussi avec les flèches du clavier.
+4. **Chercher** : tapez le nom d'une personne ou d'un matériel ; les repères trouvés sont mis en avant.
+5. **Depuis la fiche du matériel** : le lien **Situer sur le plan** ouvre le plan sur son repère. S'il n'est pas encore placé, le lien devient **Placer sur le plan**.
+
+Un matériel qui a un ticket ouvert porte un repère orange, avec une icône et le nombre de tickets.
+
+Bon à savoir :
+
+- **Formats** : PNG et JPEG ; WebP seulement si le PHP du serveur sait le lire (la page indique les formats acceptés). 10 Mo et 24 millions de pixels au plus, ou moins si le serveur limite davantage les envois.
+- **SVG et PDF refusés** : un fichier SVG peut contenir du code qui s'exécuterait dans GLPI. Exportez le plan en PNG depuis votre logiciel de dessin.
+- **Remplacer le plan** garde les positions. Si la nouvelle image est cadrée autrement, un message vous demande de les vérifier.
+- **Matériel déplacé** dans un autre lieu ou mis à la corbeille : son repère disparaît. Il revient à la même place si le matériel revient dans le lieu. Une suppression définitive efface la position.
+- **Plan d'un étage, matériel dans un bureau** : si le bureau n'a pas de plan, c'est celui de l'étage qui est utilisé.
+
+Droits : voir le plan demande la lecture des attributions et du lieu ; déposer, remplacer ou supprimer le plan demande la modification des deux ; placer un matériel demande la modification des attributions et de ce matériel. Chacun ne voit que le matériel et les tickets qu'il peut ouvrir dans GLPI : deux personnes peuvent donc voir des repères différents. L'image est aussi un document de GLPI, soumis aux droits des documents.
+
 ### Imputer le matériel au budget du service
 
 À l'attribution signée, le budget de l'onglet **Gestion** du matériel devient celui du service de la personne. À la restitution signée, il revient au budget de stock. Option par entité, désactivée par défaut : Configuration > Plugins > AssetSign > Général > **Régler les budgets**.
@@ -1218,6 +1242,30 @@ What counts:
 - **No profile**: counted separately, never "not compliant".
 
 Rights: the page requires reading assignments and users (or locations); choosing a profile requires updating them. An asset you cannot see in GLPI is counted without being named, and the line says so. The choice of the profile is recorded in the history of the user or location; it disappears with the account or the location and contains no name.
+
+### Placing equipment on a floor plan
+
+The **Floor plan** tab of a location shows where the equipment is: upload the image of the floor, then place on it the computers, printers and access points of this location and of the locations it contains. Per-entity option, disabled by default: Setup > Plugins > AssetSign > General > **Place equipment on a floor plan of the premises**. You also choose there which types of equipment are shown.
+
+![Floor plan: placed equipment and open tickets](docs/screenshots/plan-lieu.png)
+
+1. **Upload the plan**: open the location (Setup > Dropdowns > Locations), **Floor plan** tab, choose the image, then **Upload the floor plan**. One plan per floor works best.
+2. **Place the equipment**: turn on **Edit positions**, then drag an item from the "To be placed" list onto the plan. The position is saved at once.
+3. **Without a mouse**: choose the item in the list, enter its position in % from the left and from the top, then **Place here**. A selected marker can also be moved with the arrow keys.
+4. **Search**: type the name of a person or an item; the matching markers are highlighted.
+5. **From the equipment record**: the **Locate on the floor plan** link opens the plan on its marker. If the item is not placed yet, the link becomes **Place on the floor plan**.
+
+An item with an open ticket has an orange marker, with an icon and the number of tickets.
+
+Good to know:
+
+- **Formats**: PNG and JPEG; WebP only if the server's PHP can read it (the page lists the accepted formats). At most 10 MB and 24 million pixels, or less if the server limits uploads further.
+- **SVG and PDF are refused**: an SVG file can contain code that would run inside GLPI. Export the plan to PNG from your drawing software.
+- **Replacing the plan** keeps the positions. If the new image is framed differently, a message asks you to check them.
+- **Equipment moved** to another location or put in the trash bin: its marker disappears. It comes back to the same place if the item returns to the location. A permanent deletion erases the position.
+- **Plan of a floor, equipment in an office**: if the office has no plan, the plan of the floor is used.
+
+Rights: viewing the plan requires reading assignments and the location; uploading, replacing or deleting it requires updating both; placing an item requires updating assignments and this item. Each person sees only the equipment and tickets they can open in GLPI, so two people may see different markers. The image is also a GLPI document, subject to the rights on documents.
 
 ### Charging equipment to the department's budget
 

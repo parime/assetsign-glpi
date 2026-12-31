@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Plan des locaux dans la fiche d'un lieu** (#270). Option par entité, désactivée par défaut (Configuration >
+  Plugins > AssetSign > Général). L'onglet « Plan » d'un lieu reçoit l'image de l'étage ; le matériel de ce lieu
+  et de ceux qu'il contient s'y place à la souris ou au clavier. Un matériel avec un ticket ouvert a un repère
+  d'une autre couleur, avec une icône et un texte. Recherche d'une personne ou d'un matériel, et lien « Situer
+  sur le plan » sur la fiche du matériel. Remplacer l'image garde les positions. Formats PNG et JPEG, et WebP
+  si le serveur le permet ; un plan SVG ou PDF est à exporter en PNG.
 - **Campagnes de détention : synchroniser le matériel des personnes en attente** (#628). Quand le parc a changé
   depuis le lancement, un aperçu montre combien de personnes sont concernées et ce qui est ajouté, retiré ou
   corrigé ; rien ne change avant confirmation. Une attestation signée ou un écart signalé ne change jamais. Le
