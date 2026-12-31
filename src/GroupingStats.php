@@ -584,7 +584,11 @@ final class GroupingStats
             'url'      => (new $itemtype())->can($item['id'], READ) ? $itemtype::getFormURLWithID($item['id']) : '',
             'type'     => $itemtype::getTypeName(1),
             'grouping' => $this->label($item['grouping']),
-            'by_user'  => $item['by_user'],
+            'reason'   => match (true) {
+               $item['grouping'] === self::NONE => '',
+               $item['by_user']                 => __('par son utilisateur', 'assetsign'),
+               default                          => __('par son lieu', 'assetsign'),
+            },
             'user'     => $users[$item['users_id']] ?? '',
             'location' => $locations[$item['locations_id']] ?? '',
             'entity'   => $entities[$item['entities_id']] ?? '',

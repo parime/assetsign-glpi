@@ -45,7 +45,7 @@
                 {% if is_asset %}<td>{{ item.type }}</td>{% endif %}
                 <td>
                   {{ item.grouping }}
-                  {% if is_asset and params.grouping != 0 %}<div class="small text-secondary">{{ item.by_user ? __('par son utilisateur', 'assetsign') : __('par son lieu', 'assetsign') }}</div>{% endif %}
+                  {% if item.reason|default('') %}<div class="small text-secondary">{{ item.reason }}</div>{% endif %}
                   {% if item.origin|default('') %}<div class="small text-secondary">{{ __('hérité de « %s »', 'assetsign')|format(item.origin) }}</div>{% endif %}
                 </td>
                 {% if is_asset %}
@@ -53,8 +53,8 @@
                   <td>{{ item.location }}</td>
                 {% endif %}
                 {% if kind != 'people' %}<td>{{ item.entity }}</td>{% endif %}
-                {% if is_asset and shows.value %}<td class="text-end">{% if item.price %}{{ item.price }}{% else %}<span class="badge bg-warning-subtle text-warning-emphasis">{{ __('Sans prix', 'assetsign') }}</span>{% endif %}</td>{% endif %}
-                {% if is_asset and shows.residual %}<td class="text-end">{% if item.residual %}{{ item.residual }}{% else %}<span class="badge bg-warning-subtle text-warning-emphasis">{{ __('Inconnue', 'assetsign') }}</span>{% endif %}</td>{% endif %}
+                {% if is_asset and shows.value %}<td class="text-end text-nowrap">{% if item.price %}{{ item.price }}{% else %}<span class="badge bg-warning-subtle text-warning-emphasis">{{ __('Sans prix', 'assetsign') }}</span>{% endif %}</td>{% endif %}
+                {% if is_asset and shows.residual %}<td class="text-end text-nowrap">{% if item.residual %}{{ item.residual }}{% else %}<span class="badge bg-warning-subtle text-warning-emphasis">{{ __('Inconnue', 'assetsign') }}</span>{% endif %}</td>{% endif %}
               </tr>
             {% endfor %}
           </tbody>

@@ -67,7 +67,7 @@
             {% for row in rows %}
               <tr data-assetsign-grouping-row="{{ row.id }}">
                 <td>
-                  <div style="padding-left: {{ [row.depth, 8]|min * 1.25 }}rem;">
+                  <div style="padding-left: {{ min(row.depth, 8) * 1.25 }}rem;">
                     {% if row.depth > 0 %}<i class="ti ti-corner-down-right text-secondary me-1" aria-hidden="true"></i>{% endif %}
                     <a class="text-decoration-underline {{ row.id <= 0 ? 'text-secondary' : (row.depth == 0 ? 'fw-bold' : '') }}" href="{{ self_url }}?{{ query|merge({grouping: row.id})|url_encode }}">{{ row.name }}</a>
                     {% if row.manager %}<div class="small text-secondary"><i class="ti ti-user me-1" aria-hidden="true"></i>{{ __('Responsable : %s', 'assetsign')|format(row.manager) }}</div>{% endif %}

@@ -35,7 +35,7 @@
 {% for kind in counts %}
   <td class="text-end">
     {% for part, cell in parts %}
-      <div class="{{ part == 'total' ? 'small mt-1' : '' }}">
+      <div class="{{ part == 'total' ? 'small mt-1 text-nowrap' : 'text-nowrap' }}">
         {% if part == 'total' %}<span class="text-secondary">{{ __('avec les enfants :', 'assetsign') }}</span>{% endif %}
         {{ _self.number(kind, cell[kind], part == 'total', row.id, kind == 'assets' ? itemtype : query.itemtype, self_url, query) }}
       </div>
@@ -45,7 +45,7 @@
 {% for column in (shows.value ? [{sum: 'amounts', missing: 'unpriced', text: __('%d sans prix', 'assetsign')}] : [])|merge(shows.residual ? [{sum: 'residuals', missing: 'unvalued', text: __('%d sans valeur connue', 'assetsign')}] : []) %}
   <td class="text-end">
     {% for part, cell in parts %}
-      <div class="{{ part == 'total' ? 'small mt-1' : '' }}">
+      <div class="{{ part == 'total' ? 'small mt-1 text-nowrap' : 'text-nowrap' }}">
         {% if part == 'total' %}<span class="text-secondary">{{ __('avec les enfants :', 'assetsign') }}</span>{% endif %}
         {{ _self.money(cell[column.sum], cell.assets) }}
         {{ _self.unknown(column.missing, cell[column.missing], column.text, part == 'total', row.id, itemtype, self_url, query) }}
