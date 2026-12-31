@@ -38,6 +38,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   mention « Lieu recherché » dans la liste. Un bouton n'apparaît que si le lieu a un contour sur un plan que l'on
   peut voir. En libre-service, le responsable ne voit que l'image du plan et le bureau de la personne, sans le
   matériel ni les autres lieux. Suit les options des plans et de « Mon équipe », désactivées par défaut.
+
+## [2.58.0] - 2026-12-31
+
+- Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).
+
+### Added
+
 - **Application mobile, utilisable sans réseau** (#377). Nouvelle page Parc > AssetSign > Mobile, désactivée par
   défaut (Configuration > Plugins > AssetSign > Général) : le technicien installe AssetSign sur son appareil,
   emporte les inventaires physiques et les fiches pas encore signées qu'il choisit, puis saisit sans réseau : scan
