@@ -15719,20 +15719,6 @@ msgstr "Plan enregistré. Placez maintenant le matériel."
 msgid "Plan du lieu ajouté"
 msgstr "Plan du lieu ajouté"
 
-msgid ""
-"Plan remplacé. Les positions du matériel sont gardées : vérifiez-les sur le "
-"nouveau plan."
-msgstr ""
-"Plan remplacé. Les positions du matériel sont gardées : vérifiez-les sur le "
-"nouveau plan."
-
-msgid ""
-"Plan remplacé. Ses proportions ont changé : les positions sont gardées, mais "
-"le matériel est sans doute à replacer."
-msgstr ""
-"Plan remplacé. Ses proportions ont changé : les positions sont gardées, mais "
-"le matériel est sans doute à replacer."
-
 msgid "Plan du lieu remplacé"
 msgstr "Plan du lieu remplacé"
 
@@ -15787,9 +15773,6 @@ msgstr "Ce lieu n'a pas de plan"
 
 msgid "L'image du plan est introuvable"
 msgstr "L'image du plan est introuvable"
-
-msgid "Un lieu qui le contient a un plan :"
-msgstr "Un lieu qui le contient a un plan :"
 
 msgid ""
 "Le document a été supprimé de GLPI. Les positions du matériel sont gardées : "
@@ -15882,18 +15865,8 @@ msgstr "Retirer du plan"
 msgid "Remplacer ou supprimer le plan"
 msgstr "Remplacer ou supprimer le plan"
 
-msgid "Supprimer le plan et toutes les positions ?"
-msgstr "Supprimer le plan et toutes les positions ?"
-
 msgid "Supprimer le plan"
 msgstr "Supprimer le plan"
-
-msgid ""
-"Les positions du matériel sont gardées. Si le nouveau plan est cadré "
-"autrement, il faudra replacer le matériel."
-msgstr ""
-"Les positions du matériel sont gardées. Si le nouveau plan est cadré "
-"autrement, il faudra replacer le matériel."
 
 msgid "Image du plan"
 msgstr "Image du plan"
@@ -16382,3 +16355,177 @@ msgstr "Taux de conformité"
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Points de contrôle de maintenance"
+
+msgid ""
+"Plan remplacé. Les positions du matériel et les contours des lieux sont "
+"gardés : vérifiez-les sur le nouveau plan."
+msgstr ""
+"Plan remplacé. Les positions du matériel et les contours des lieux sont "
+"gardés : vérifiez-les sur le nouveau plan."
+
+msgid ""
+"Plan remplacé. Ses proportions ont changé : les positions et les contours "
+"sont gardés, mais sont sans doute à refaire."
+msgstr ""
+"Plan remplacé. Ses proportions ont changé : les positions et les contours "
+"sont gardés, mais sont sans doute à refaire."
+
+msgid "Contour du lieu dessiné sur le plan"
+msgstr "Contour du lieu dessiné sur le plan"
+
+msgid "Contour du lieu modifié sur le plan"
+msgstr "Contour du lieu modifié sur le plan"
+
+msgid "Contour du lieu effacé du plan"
+msgstr "Contour du lieu effacé du plan"
+
+msgid "Abandonner"
+msgstr "Abandonner"
+
+msgid "Abandonner ce dessin sans l'enregistrer ?"
+msgstr "Abandonner ce dessin sans l'enregistrer ?"
+
+msgid "Ajouter un point"
+msgstr "Ajouter un point"
+
+msgid ""
+"Ce contour est trop petit ou incomplet : écartez ses points puis enregistrez"
+" de nouveau."
+msgstr ""
+"Ce contour est trop petit ou incomplet : écartez ses points puis enregistrez"
+" de nouveau."
+
+msgid ""
+"Cliquez ou touchez le plan à chaque angle, puis faites glisser les points "
+"pour les ajuster. Au clavier : « Ajouter un point », puis les flèches pour "
+"le déplacer (Maj : plus vite), Suppr pour le retirer, Échap pour abandonner."
+msgstr ""
+"Cliquez ou touchez le plan à chaque angle, puis faites glisser les points "
+"pour les ajuster. Au clavier : « Ajouter un point », puis les flèches pour "
+"le déplacer (Maj : plus vite), Suppr pour le retirer, Échap pour abandonner."
+
+msgid "Contour de %s"
+msgstr "Contour de %s"
+
+msgid "Contour effacé : %s"
+msgstr "Contour effacé : %s"
+
+msgid "Contour enregistré : %s"
+msgstr "Contour enregistré : %s"
+
+msgid ""
+"Contour ouvert : déplacez ses points, ou cliquez sur le plan pour en "
+"ajouter."
+msgstr ""
+"Contour ouvert : déplacez ses points, ou cliquez sur le plan pour en "
+"ajouter."
+
+msgid "Dessin abandonné, rien n'a été modifié."
+msgstr "Dessin abandonné, rien n'a été modifié."
+
+msgid ""
+"Dessin commencé. Cliquez sur chaque angle du lieu, ou partez d'un rectangle."
+msgstr ""
+"Dessin commencé. Cliquez sur chaque angle du lieu, ou partez d'un rectangle."
+
+msgid "Dessiner le contour de ce lieu"
+msgstr "Dessiner le contour de ce lieu"
+
+msgid "Effacer le contour"
+msgstr "Effacer le contour"
+
+msgid "Effacer le contour de %s ?"
+msgstr "Effacer le contour de %s ?"
+
+msgid "Enregistrer le contour"
+msgstr "Enregistrer le contour"
+
+msgid "Le contour n'a pas été enregistré. Rechargez la page."
+msgstr "Le contour n'a pas été enregistré. Rechargez la page."
+
+msgid "Modifier le contour de ce lieu"
+msgstr "Modifier le contour de ce lieu"
+
+msgid "Nombre maximal de points atteint : %d"
+msgstr "Nombre maximal de points atteint : %d"
+
+msgid "Partir d'un rectangle"
+msgstr "Partir d'un rectangle"
+
+msgid "Point %1$d sur %2$d, depuis la gauche : %3$s, depuis le haut : %4$s"
+msgstr "Point %1$d sur %2$d, depuis la gauche : %3$s, depuis le haut : %4$s"
+
+msgid "Point supprimé. Points restants : %d"
+msgstr "Point supprimé. Points restants : %d"
+
+msgid "Supprimer le point"
+msgstr "Supprimer le point"
+
+msgid "Contour de ce lieu : %s"
+msgstr "Contour de ce lieu : %s"
+
+msgid "Contours des lieux"
+msgstr "Contours des lieux"
+
+msgid "Ouvrir le lieu %s"
+msgstr "Ouvrir le lieu %s"
+
+msgid "Aucun lieu n'est encore dessiné sur ce plan."
+msgstr "Aucun lieu n'est encore dessiné sur ce plan."
+
+msgid ""
+"Aucun lieu n'est encore dessiné sur ce plan. Pour ajouter un bureau ou un "
+"secteur, ouvrez l'onglet « Plan » de sa fiche."
+msgstr ""
+"Aucun lieu n'est encore dessiné sur ce plan. Pour ajouter un bureau ou un "
+"secteur, ouvrez l'onglet « Plan » de sa fiche."
+
+msgid "Ce lieu"
+msgstr "Ce lieu"
+
+msgid "Effacer le contour de %s"
+msgstr "Effacer le contour de %s"
+
+msgid "Lieux du plan"
+msgstr "Lieux du plan"
+
+msgid "Modifier le contour de %s"
+msgstr "Modifier le contour de %s"
+
+msgid ""
+"Les positions du matériel et les contours des lieux sont gardés. Si le "
+"nouveau plan est cadré autrement, il faudra les refaire."
+msgstr ""
+"Les positions du matériel et les contours des lieux sont gardés. Si le "
+"nouveau plan est cadré autrement, il faudra les refaire."
+
+msgid "Afficher le nom des lieux"
+msgstr "Afficher le nom des lieux"
+
+msgid "Déposer un plan propre à ce lieu"
+msgstr "Déposer un plan propre à ce lieu"
+
+msgid ""
+"Il remplacera ici le plan hérité, qui reste inchangé sur l'autre lieu. Si "
+"vous le supprimez, le plan hérité revient."
+msgstr ""
+"Il remplacera ici le plan hérité, qui reste inchangé sur l'autre lieu. Si "
+"vous le supprimez, le plan hérité revient."
+
+msgid "Plan hérité de :"
+msgstr "Plan hérité de :"
+
+msgid ""
+"Seul le matériel du lieu affiché apparaît ici. Le plan complet est sur la "
+"fiche du lieu ci-dessus."
+msgstr ""
+"Seul le matériel du lieu affiché apparaît ici. Le plan complet est sur la "
+"fiche du lieu ci-dessus."
+
+msgid ""
+"Supprimer le plan, les positions du matériel et les contours des lieux ?"
+msgstr ""
+"Supprimer le plan, les positions du matériel et les contours des lieux ?"
+
+msgid "Un lieu qui le contient a un plan, mais son image est introuvable :"
+msgstr "Un lieu qui le contient a un plan, mais son image est introuvable :"

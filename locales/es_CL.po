@@ -15686,20 +15686,6 @@ msgstr "Plano guardado. Ahora coloque los equipos."
 msgid "Plan du lieu ajouté"
 msgstr "Plano añadido"
 
-msgid ""
-"Plan remplacé. Les positions du matériel sont gardées : vérifiez-les sur le "
-"nouveau plan."
-msgstr ""
-"Plano sustituido. Las posiciones de los equipos se conservan: compruébelas "
-"en el nuevo plano."
-
-msgid ""
-"Plan remplacé. Ses proportions ont changé : les positions sont gardées, mais "
-"le matériel est sans doute à replacer."
-msgstr ""
-"Plano sustituido. Sus proporciones han cambiado: las posiciones se "
-"conservan, pero probablemente haya que recolocar los equipos."
-
 msgid "Plan du lieu remplacé"
 msgstr "Plano sustituido"
 
@@ -15754,9 +15740,6 @@ msgstr "Este lugar no tiene plano"
 
 msgid "L'image du plan est introuvable"
 msgstr "No se encuentra la imagen del plano"
-
-msgid "Un lieu qui le contient a un plan :"
-msgstr "Un lugar que lo contiene tiene plano:"
 
 msgid ""
 "Le document a été supprimé de GLPI. Les positions du matériel sont gardées : "
@@ -15849,18 +15832,8 @@ msgstr "Retirar del plano"
 msgid "Remplacer ou supprimer le plan"
 msgstr "Sustituir o eliminar el plano"
 
-msgid "Supprimer le plan et toutes les positions ?"
-msgstr "¿Eliminar el plano y todas las posiciones?"
-
 msgid "Supprimer le plan"
 msgstr "Eliminar el plano"
-
-msgid ""
-"Les positions du matériel sont gardées. Si le nouveau plan est cadré "
-"autrement, il faudra replacer le matériel."
-msgstr ""
-"Las posiciones de los equipos se conservan. Si el nuevo plano tiene otro "
-"encuadre, habrá que recolocar los equipos."
 
 msgid "Image du plan"
 msgstr "Imagen del plano"
@@ -16340,3 +16313,178 @@ msgstr "Tasa de conformidad"
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Puntos de control de mantenimiento"
+
+msgid ""
+"Plan remplacé. Les positions du matériel et les contours des lieux sont "
+"gardés : vérifiez-les sur le nouveau plan."
+msgstr ""
+"Plano sustituido. Las posiciones de los equipos y los contornos de los "
+"lugares se conservan: compruébelos en el nuevo plano."
+
+msgid ""
+"Plan remplacé. Ses proportions ont changé : les positions et les contours "
+"sont gardés, mais sont sans doute à refaire."
+msgstr ""
+"Plano sustituido. Sus proporciones han cambiado: las posiciones y los "
+"contornos se conservan, pero probablemente haya que rehacerlos."
+
+msgid "Contour du lieu dessiné sur le plan"
+msgstr "Contorno del lugar dibujado en el plano"
+
+msgid "Contour du lieu modifié sur le plan"
+msgstr "Contorno del lugar modificado en el plano"
+
+msgid "Contour du lieu effacé du plan"
+msgstr "Contorno del lugar borrado del plano"
+
+msgid "Abandonner"
+msgstr "Descartar"
+
+msgid "Abandonner ce dessin sans l'enregistrer ?"
+msgstr "¿Descartar este dibujo sin guardarlo?"
+
+msgid "Ajouter un point"
+msgstr "Añadir un punto"
+
+msgid ""
+"Ce contour est trop petit ou incomplet : écartez ses points puis enregistrez"
+" de nouveau."
+msgstr ""
+"Este contorno es demasiado pequeño o está incompleto: separe sus puntos y "
+"guarde de nuevo."
+
+msgid ""
+"Cliquez ou touchez le plan à chaque angle, puis faites glisser les points "
+"pour les ajuster. Au clavier : « Ajouter un point », puis les flèches pour "
+"le déplacer (Maj : plus vite), Suppr pour le retirer, Échap pour abandonner."
+msgstr ""
+"Haga clic o toque el plano en cada esquina y luego arrastre los puntos para "
+"ajustarlos. Con el teclado: «Añadir un punto», luego las flechas para "
+"moverlo (Mayús: más rápido), Supr para quitarlo, Escape para descartar."
+
+msgid "Contour de %s"
+msgstr "Contorno de %s"
+
+msgid "Contour effacé : %s"
+msgstr "Contorno borrado: %s"
+
+msgid "Contour enregistré : %s"
+msgstr "Contorno guardado: %s"
+
+msgid ""
+"Contour ouvert : déplacez ses points, ou cliquez sur le plan pour en "
+"ajouter."
+msgstr ""
+"Contorno abierto: mueva sus puntos o haga clic en el plano para añadir más."
+
+msgid "Dessin abandonné, rien n'a été modifié."
+msgstr "Dibujo descartado, no se ha modificado nada."
+
+msgid ""
+"Dessin commencé. Cliquez sur chaque angle du lieu, ou partez d'un rectangle."
+msgstr ""
+"Dibujo iniciado. Haga clic en cada esquina del lugar o empiece con un "
+"rectángulo."
+
+msgid "Dessiner le contour de ce lieu"
+msgstr "Dibujar el contorno de este lugar"
+
+msgid "Effacer le contour"
+msgstr "Borrar el contorno"
+
+msgid "Effacer le contour de %s ?"
+msgstr "¿Borrar el contorno de %s?"
+
+msgid "Enregistrer le contour"
+msgstr "Guardar el contorno"
+
+msgid "Le contour n'a pas été enregistré. Rechargez la page."
+msgstr "El contorno no se ha guardado. Recargue la página."
+
+msgid "Modifier le contour de ce lieu"
+msgstr "Modificar el contorno de este lugar"
+
+msgid "Nombre maximal de points atteint : %d"
+msgstr "Número máximo de puntos alcanzado: %d"
+
+msgid "Partir d'un rectangle"
+msgstr "Empezar con un rectángulo"
+
+msgid "Point %1$d sur %2$d, depuis la gauche : %3$s, depuis le haut : %4$s"
+msgstr "Punto %1$d de %2$d, desde la izquierda: %3$s, desde arriba: %4$s"
+
+msgid "Point supprimé. Points restants : %d"
+msgstr "Punto eliminado. Puntos restantes: %d"
+
+msgid "Supprimer le point"
+msgstr "Eliminar el punto"
+
+msgid "Contour de ce lieu : %s"
+msgstr "Contorno de este lugar: %s"
+
+msgid "Contours des lieux"
+msgstr "Contornos de los lugares"
+
+msgid "Ouvrir le lieu %s"
+msgstr "Abrir el lugar %s"
+
+msgid "Aucun lieu n'est encore dessiné sur ce plan."
+msgstr "Todavía no hay ningún lugar dibujado en este plano."
+
+msgid ""
+"Aucun lieu n'est encore dessiné sur ce plan. Pour ajouter un bureau ou un "
+"secteur, ouvrez l'onglet « Plan » de sa fiche."
+msgstr ""
+"Todavía no hay ningún lugar dibujado en este plano. Para añadir una oficina "
+"o un sector, abra la pestaña «Plano» de su ficha."
+
+msgid "Ce lieu"
+msgstr "Este lugar"
+
+msgid "Effacer le contour de %s"
+msgstr "Borrar el contorno de %s"
+
+msgid "Lieux du plan"
+msgstr "Lugares del plano"
+
+msgid "Modifier le contour de %s"
+msgstr "Modificar el contorno de %s"
+
+msgid ""
+"Les positions du matériel et les contours des lieux sont gardés. Si le "
+"nouveau plan est cadré autrement, il faudra les refaire."
+msgstr ""
+"Las posiciones de los equipos y los contornos de los lugares se conservan. "
+"Si el nuevo plano tiene otro encuadre, habrá que rehacerlos."
+
+msgid "Afficher le nom des lieux"
+msgstr "Mostrar el nombre de los lugares"
+
+msgid "Déposer un plan propre à ce lieu"
+msgstr "Subir un plano propio para este lugar"
+
+msgid ""
+"Il remplacera ici le plan hérité, qui reste inchangé sur l'autre lieu. Si "
+"vous le supprimez, le plan hérité revient."
+msgstr ""
+"Aquí sustituirá al plano heredado, que no cambia en el otro lugar. Si lo "
+"elimina, vuelve el plano heredado."
+
+msgid "Plan hérité de :"
+msgstr "Plano heredado de:"
+
+msgid ""
+"Seul le matériel du lieu affiché apparaît ici. Le plan complet est sur la "
+"fiche du lieu ci-dessus."
+msgstr ""
+"Aquí solo aparecen los equipos del lugar mostrado. El plano completo está en"
+" la ficha del lugar indicado arriba."
+
+msgid ""
+"Supprimer le plan, les positions du matériel et les contours des lieux ?"
+msgstr ""
+"¿Eliminar el plano, las posiciones de los equipos y los contornos de los "
+"lugares?"
+
+msgid "Un lieu qui le contient a un plan, mais son image est introuvable :"
+msgstr "Un lugar que lo contiene tiene plano, pero no se encuentra su imagen:"

@@ -15906,20 +15906,6 @@ msgstr "Lageplan gespeichert. Platzieren Sie nun die Geräte."
 msgid "Plan du lieu ajouté"
 msgstr "Lageplan hinzugefügt"
 
-msgid ""
-"Plan remplacé. Les positions du matériel sont gardées : vérifiez-les sur le "
-"nouveau plan."
-msgstr ""
-"Lageplan ersetzt. Die Positionen der Geräte bleiben erhalten: Prüfen Sie sie "
-"auf dem neuen Plan."
-
-msgid ""
-"Plan remplacé. Ses proportions ont changé : les positions sont gardées, mais "
-"le matériel est sans doute à replacer."
-msgstr ""
-"Lageplan ersetzt. Die Proportionen haben sich geändert: Die Positionen "
-"bleiben erhalten, die Geräte müssen aber wahrscheinlich neu platziert werden."
-
 msgid "Plan du lieu remplacé"
 msgstr "Lageplan ersetzt"
 
@@ -15975,9 +15961,6 @@ msgstr "Dieser Standort hat keinen Lageplan"
 
 msgid "L'image du plan est introuvable"
 msgstr "Das Bild des Lageplans wurde nicht gefunden"
-
-msgid "Un lieu qui le contient a un plan :"
-msgstr "Ein übergeordneter Standort hat einen Lageplan:"
 
 msgid ""
 "Le document a été supprimé de GLPI. Les positions du matériel sont gardées : "
@@ -16072,18 +16055,8 @@ msgstr "Vom Lageplan entfernen"
 msgid "Remplacer ou supprimer le plan"
 msgstr "Lageplan ersetzen oder löschen"
 
-msgid "Supprimer le plan et toutes les positions ?"
-msgstr "Lageplan und alle Positionen löschen?"
-
 msgid "Supprimer le plan"
 msgstr "Lageplan löschen"
-
-msgid ""
-"Les positions du matériel sont gardées. Si le nouveau plan est cadré "
-"autrement, il faudra replacer le matériel."
-msgstr ""
-"Die Positionen der Geräte bleiben erhalten. Hat der neue Lageplan einen "
-"anderen Ausschnitt, müssen die Geräte neu platziert werden."
 
 msgid "Image du plan"
 msgstr "Bild des Lageplans"
@@ -16581,3 +16554,181 @@ msgstr "Konformitätsrate"
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Wartungsprüfpunkte"
+
+msgid ""
+"Plan remplacé. Les positions du matériel et les contours des lieux sont "
+"gardés : vérifiez-les sur le nouveau plan."
+msgstr ""
+"Lageplan ersetzt. Die Positionen der Geräte und die Umrisse der Standorte "
+"bleiben erhalten: Prüfen Sie sie auf dem neuen Lageplan."
+
+msgid ""
+"Plan remplacé. Ses proportions ont changé : les positions et les contours "
+"sont gardés, mais sont sans doute à refaire."
+msgstr ""
+"Lageplan ersetzt. Die Proportionen haben sich geändert: Positionen und "
+"Umrisse bleiben erhalten, müssen aber wahrscheinlich neu gesetzt werden."
+
+msgid "Contour du lieu dessiné sur le plan"
+msgstr "Umriss des Standorts auf dem Lageplan gezeichnet"
+
+msgid "Contour du lieu modifié sur le plan"
+msgstr "Umriss des Standorts auf dem Lageplan geändert"
+
+msgid "Contour du lieu effacé du plan"
+msgstr "Umriss des Standorts vom Lageplan entfernt"
+
+msgid "Abandonner"
+msgstr "Verwerfen"
+
+msgid "Abandonner ce dessin sans l'enregistrer ?"
+msgstr "Diese Zeichnung verwerfen, ohne sie zu speichern?"
+
+msgid "Ajouter un point"
+msgstr "Punkt hinzufügen"
+
+msgid ""
+"Ce contour est trop petit ou incomplet : écartez ses points puis enregistrez"
+" de nouveau."
+msgstr ""
+"Dieser Umriss ist zu klein oder unvollständig: Ziehen Sie die Punkte "
+"auseinander und speichern Sie erneut."
+
+msgid ""
+"Cliquez ou touchez le plan à chaque angle, puis faites glisser les points "
+"pour les ajuster. Au clavier : « Ajouter un point », puis les flèches pour "
+"le déplacer (Maj : plus vite), Suppr pour le retirer, Échap pour abandonner."
+msgstr ""
+"Klicken oder tippen Sie auf jede Ecke im Lageplan und ziehen Sie dann die "
+"Punkte zurecht. Mit der Tastatur: „Punkt hinzufügen“, dann mit den "
+"Pfeiltasten verschieben (Umschalt: schneller), Entf zum Entfernen, Esc zum "
+"Verwerfen."
+
+msgid "Contour de %s"
+msgstr "Umriss von %s"
+
+msgid "Contour effacé : %s"
+msgstr "Umriss entfernt: %s"
+
+msgid "Contour enregistré : %s"
+msgstr "Umriss gespeichert: %s"
+
+msgid ""
+"Contour ouvert : déplacez ses points, ou cliquez sur le plan pour en "
+"ajouter."
+msgstr ""
+"Umriss geöffnet: Verschieben Sie seine Punkte oder klicken Sie auf den "
+"Lageplan, um weitere hinzuzufügen."
+
+msgid "Dessin abandonné, rien n'a été modifié."
+msgstr "Zeichnung verworfen, nichts wurde geändert."
+
+msgid ""
+"Dessin commencé. Cliquez sur chaque angle du lieu, ou partez d'un rectangle."
+msgstr ""
+"Zeichnung begonnen. Klicken Sie auf jede Ecke des Standorts oder beginnen "
+"Sie mit einem Rechteck."
+
+msgid "Dessiner le contour de ce lieu"
+msgstr "Umriss dieses Standorts zeichnen"
+
+msgid "Effacer le contour"
+msgstr "Umriss entfernen"
+
+msgid "Effacer le contour de %s ?"
+msgstr "Umriss von %s entfernen?"
+
+msgid "Enregistrer le contour"
+msgstr "Umriss speichern"
+
+msgid "Le contour n'a pas été enregistré. Rechargez la page."
+msgstr "Der Umriss wurde nicht gespeichert. Laden Sie die Seite neu."
+
+msgid "Modifier le contour de ce lieu"
+msgstr "Umriss dieses Standorts bearbeiten"
+
+msgid "Nombre maximal de points atteint : %d"
+msgstr "Höchstzahl an Punkten erreicht: %d"
+
+msgid "Partir d'un rectangle"
+msgstr "Mit einem Rechteck beginnen"
+
+msgid "Point %1$d sur %2$d, depuis la gauche : %3$s, depuis le haut : %4$s"
+msgstr "Punkt %1$d von %2$d, von links: %3$s, von oben: %4$s"
+
+msgid "Point supprimé. Points restants : %d"
+msgstr "Punkt entfernt. Verbleibende Punkte: %d"
+
+msgid "Supprimer le point"
+msgstr "Punkt entfernen"
+
+msgid "Contour de ce lieu : %s"
+msgstr "Umriss dieses Standorts: %s"
+
+msgid "Contours des lieux"
+msgstr "Umrisse der Standorte"
+
+msgid "Ouvrir le lieu %s"
+msgstr "Standort %s öffnen"
+
+msgid "Aucun lieu n'est encore dessiné sur ce plan."
+msgstr "Auf diesem Lageplan ist noch kein Standort eingezeichnet."
+
+msgid ""
+"Aucun lieu n'est encore dessiné sur ce plan. Pour ajouter un bureau ou un "
+"secteur, ouvrez l'onglet « Plan » de sa fiche."
+msgstr ""
+"Auf diesem Lageplan ist noch kein Standort eingezeichnet. Um ein Büro oder "
+"einen Bereich hinzuzufügen, öffnen Sie dort die Registerkarte „Lageplan“."
+
+msgid "Ce lieu"
+msgstr "Dieser Standort"
+
+msgid "Effacer le contour de %s"
+msgstr "Umriss von %s entfernen"
+
+msgid "Lieux du plan"
+msgstr "Standorte auf dem Lageplan"
+
+msgid "Modifier le contour de %s"
+msgstr "Umriss von %s bearbeiten"
+
+msgid ""
+"Les positions du matériel et les contours des lieux sont gardés. Si le "
+"nouveau plan est cadré autrement, il faudra les refaire."
+msgstr ""
+"Die Positionen der Geräte und die Umrisse der Standorte bleiben erhalten. "
+"Hat der neue Lageplan einen anderen Ausschnitt, müssen sie neu gesetzt "
+"werden."
+
+msgid "Afficher le nom des lieux"
+msgstr "Namen der Standorte anzeigen"
+
+msgid "Déposer un plan propre à ce lieu"
+msgstr "Eigenen Lageplan für diesen Standort hochladen"
+
+msgid ""
+"Il remplacera ici le plan hérité, qui reste inchangé sur l'autre lieu. Si "
+"vous le supprimez, le plan hérité revient."
+msgstr ""
+"Er ersetzt hier den geerbten Lageplan, der am anderen Standort unverändert "
+"bleibt. Wenn Sie ihn löschen, erscheint wieder der geerbte Lageplan."
+
+msgid "Plan hérité de :"
+msgstr "Geerbter Lageplan von:"
+
+msgid ""
+"Seul le matériel du lieu affiché apparaît ici. Le plan complet est sur la "
+"fiche du lieu ci-dessus."
+msgstr ""
+"Hier erscheinen nur die Geräte des angezeigten Standorts. Der vollständige "
+"Lageplan ist beim oben genannten Standort zu finden."
+
+msgid ""
+"Supprimer le plan, les positions du matériel et les contours des lieux ?"
+msgstr "Lageplan, Positionen der Geräte und Umrisse der Standorte löschen?"
+
+msgid "Un lieu qui le contient a un plan, mais son image est introuvable :"
+msgstr ""
+"Ein übergeordneter Standort hat einen Lageplan, aber dessen Bild wurde nicht"
+" gefunden:"

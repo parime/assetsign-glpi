@@ -762,6 +762,21 @@ if [ "$ROLE" = limited ]; then
   expect "front/floorplan.form.php : deposer un plan sur B"     404   "$(post floorplan.form.php "upload=1&locations_id=$(id plan_place_B)")"
 fi
 
+# Issue #657 : contour des lieux. Le bureau de B est dans l'etage de A, avec un contour sur le plan de A.
+OUTLINE='points=%5B%5B10,10%5D,%5B40,10%5D,%5B40,40%5D%5D'
+expect "front/floorplan.form.php : contour d'un bureau de A"    200   "$(post floorplan.form.php "outline=1&id=$(id plan_A)&locations_id=$(id plan_office_A)&$OUTLINE")"
+expect "front/floorplan.form.php : contour invalide"            400   "$(post floorplan.form.php "outline=1&id=$(id plan_A)&locations_id=$(id plan_office_A)&points=%5B%5B10,10%5D%5D")"
+expect "front/floorplan.form.php : contour sur le plan de B"    404   "$(post floorplan.form.php "outline=1&id=$(id plan_B)&locations_id=$(id plan_office_A)&$OUTLINE")"
+expect "front/floorplan.form.php : contour du lieu du plan"     404   "$(post floorplan.form.php "outline=1&id=$(id plan_A)&locations_id=$(id plan_place_A)&$OUTLINE")"
+expect "front/floorplan.form.php : contour, envoi forge"        403   "$(forged floorplan.form.php "outline=1&id=$(id plan_A)&locations_id=$(id plan_office_A)&$OUTLINE")"
+body=$(page "$BASE/ajax/common.tabs.php?_target=%2Ffront%2Flocation.form.php&_glpi_tab=GlpiPlugin%5CAssetsign%5CFloorPlan%241&_itemtype=Location&id=$(id plan_place_A)")
+shows "onglet Plan : bureau de A" "Bureau du plan A" oui "$body"
+shows "onglet Plan : bureau de B" "Bureau du plan B" "$SEE_B" "$body"
+if [ "$ROLE" = limited ]; then
+  expect "front/floorplan.form.php : dessiner un bureau de B"   404   "$(post floorplan.form.php "outline=1&id=$(id plan_A)&locations_id=$(id plan_office_B)&$OUTLINE")"
+  expect "front/floorplan.form.php : effacer un bureau de B"    404   "$(post floorplan.form.php "erase_outline=1&id=$(id plan_A)&locations_id=$(id plan_office_B)")"
+fi
+
 if [ "$ROLE" = limited ]; then
   rm -f "$JAR"
   token=$(curl -s -c "$JAR" -b "$JAR" "$BASE/" | grep -o 'name="_glpi_csrf_token" value="[^"]*"' | sed 's/.*value="//;s/"//')

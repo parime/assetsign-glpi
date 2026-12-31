@@ -15763,20 +15763,6 @@ msgstr "Planimetria salvata. Ora posizionate i dispositivi."
 msgid "Plan du lieu ajouté"
 msgstr "Planimetria aggiunta"
 
-msgid ""
-"Plan remplacé. Les positions du matériel sont gardées : vérifiez-les sur le "
-"nouveau plan."
-msgstr ""
-"Planimetria sostituita. Le posizioni dei dispositivi sono mantenute: "
-"verificatele sulla nuova planimetria."
-
-msgid ""
-"Plan remplacé. Ses proportions ont changé : les positions sont gardées, mais "
-"le matériel est sans doute à replacer."
-msgstr ""
-"Planimetria sostituita. Le proporzioni sono cambiate: le posizioni sono "
-"mantenute, ma i dispositivi vanno probabilmente riposizionati."
-
 msgid "Plan du lieu remplacé"
 msgstr "Planimetria sostituita"
 
@@ -15832,9 +15818,6 @@ msgstr "Questo luogo non ha una planimetria"
 
 msgid "L'image du plan est introuvable"
 msgstr "L'immagine della planimetria non è stata trovata"
-
-msgid "Un lieu qui le contient a un plan :"
-msgstr "Un luogo che lo contiene ha una planimetria:"
 
 msgid ""
 "Le document a été supprimé de GLPI. Les positions du matériel sont gardées : "
@@ -15928,18 +15911,8 @@ msgstr "Rimuovi dalla planimetria"
 msgid "Remplacer ou supprimer le plan"
 msgstr "Sostituisci o elimina la planimetria"
 
-msgid "Supprimer le plan et toutes les positions ?"
-msgstr "Eliminare la planimetria e tutte le posizioni?"
-
 msgid "Supprimer le plan"
 msgstr "Elimina la planimetria"
-
-msgid ""
-"Les positions du matériel sont gardées. Si le nouveau plan est cadré "
-"autrement, il faudra replacer le matériel."
-msgstr ""
-"Le posizioni dei dispositivi sono mantenute. Se la nuova planimetria ha "
-"un'altra inquadratura, i dispositivi andranno riposizionati."
 
 msgid "Image du plan"
 msgstr "Immagine della planimetria"
@@ -16422,3 +16395,181 @@ msgstr "Tasso di conformità"
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Punti di controllo di manutenzione"
+
+msgid ""
+"Plan remplacé. Les positions du matériel et les contours des lieux sont "
+"gardés : vérifiez-les sur le nouveau plan."
+msgstr ""
+"Planimetria sostituita. Le posizioni dei dispositivi e i contorni dei luoghi"
+" sono mantenuti: verificali sulla nuova planimetria."
+
+msgid ""
+"Plan remplacé. Ses proportions ont changé : les positions et les contours "
+"sont gardés, mais sont sans doute à refaire."
+msgstr ""
+"Planimetria sostituita. Le proporzioni sono cambiate: posizioni e contorni "
+"sono mantenuti, ma probabilmente vanno rifatti."
+
+msgid "Contour du lieu dessiné sur le plan"
+msgstr "Contorno del luogo disegnato sulla planimetria"
+
+msgid "Contour du lieu modifié sur le plan"
+msgstr "Contorno del luogo modificato sulla planimetria"
+
+msgid "Contour du lieu effacé du plan"
+msgstr "Contorno del luogo cancellato dalla planimetria"
+
+msgid "Abandonner"
+msgstr "Annulla"
+
+msgid "Abandonner ce dessin sans l'enregistrer ?"
+msgstr "Annullare questo disegno senza salvarlo?"
+
+msgid "Ajouter un point"
+msgstr "Aggiungi un punto"
+
+msgid ""
+"Ce contour est trop petit ou incomplet : écartez ses points puis enregistrez"
+" de nouveau."
+msgstr ""
+"Questo contorno è troppo piccolo o incompleto: allontana i punti, poi salva "
+"di nuovo."
+
+msgid ""
+"Cliquez ou touchez le plan à chaque angle, puis faites glisser les points "
+"pour les ajuster. Au clavier : « Ajouter un point », puis les flèches pour "
+"le déplacer (Maj : plus vite), Suppr pour le retirer, Échap pour abandonner."
+msgstr ""
+"Fai clic o tocca la planimetria a ogni angolo, poi trascina i punti per "
+"regolarli. Da tastiera: \"Aggiungi un punto\", poi le frecce per spostarlo "
+"(Maiusc: più veloce), Canc per rimuoverlo, Esc per annullare."
+
+msgid "Contour de %s"
+msgstr "Contorno di %s"
+
+msgid "Contour effacé : %s"
+msgstr "Contorno cancellato: %s"
+
+msgid "Contour enregistré : %s"
+msgstr "Contorno salvato: %s"
+
+msgid ""
+"Contour ouvert : déplacez ses points, ou cliquez sur le plan pour en "
+"ajouter."
+msgstr ""
+"Contorno aperto: sposta i punti o fai clic sulla planimetria per "
+"aggiungerne."
+
+msgid "Dessin abandonné, rien n'a été modifié."
+msgstr "Disegno annullato, nulla è stato modificato."
+
+msgid ""
+"Dessin commencé. Cliquez sur chaque angle du lieu, ou partez d'un rectangle."
+msgstr ""
+"Disegno iniziato. Fai clic su ogni angolo del luogo o parti da un "
+"rettangolo."
+
+msgid "Dessiner le contour de ce lieu"
+msgstr "Disegna il contorno di questo luogo"
+
+msgid "Effacer le contour"
+msgstr "Cancella il contorno"
+
+msgid "Effacer le contour de %s ?"
+msgstr "Cancellare il contorno di %s?"
+
+msgid "Enregistrer le contour"
+msgstr "Salva il contorno"
+
+msgid "Le contour n'a pas été enregistré. Rechargez la page."
+msgstr "Il contorno non è stato salvato. Ricarica la pagina."
+
+msgid "Modifier le contour de ce lieu"
+msgstr "Modifica il contorno di questo luogo"
+
+msgid "Nombre maximal de points atteint : %d"
+msgstr "Numero massimo di punti raggiunto: %d"
+
+msgid "Partir d'un rectangle"
+msgstr "Parti da un rettangolo"
+
+msgid "Point %1$d sur %2$d, depuis la gauche : %3$s, depuis le haut : %4$s"
+msgstr "Punto %1$d di %2$d, da sinistra: %3$s, dall'alto: %4$s"
+
+msgid "Point supprimé. Points restants : %d"
+msgstr "Punto rimosso. Punti rimasti: %d"
+
+msgid "Supprimer le point"
+msgstr "Rimuovi il punto"
+
+msgid "Contour de ce lieu : %s"
+msgstr "Contorno di questo luogo: %s"
+
+msgid "Contours des lieux"
+msgstr "Contorni dei luoghi"
+
+msgid "Ouvrir le lieu %s"
+msgstr "Apri il luogo %s"
+
+msgid "Aucun lieu n'est encore dessiné sur ce plan."
+msgstr "Nessun luogo è ancora disegnato su questa planimetria."
+
+msgid ""
+"Aucun lieu n'est encore dessiné sur ce plan. Pour ajouter un bureau ou un "
+"secteur, ouvrez l'onglet « Plan » de sa fiche."
+msgstr ""
+"Nessun luogo è ancora disegnato su questa planimetria. Per aggiungere un "
+"ufficio o un settore, apri la scheda \"Planimetria\" del luogo."
+
+msgid "Ce lieu"
+msgstr "Questo luogo"
+
+msgid "Effacer le contour de %s"
+msgstr "Cancella il contorno di %s"
+
+msgid "Lieux du plan"
+msgstr "Luoghi sulla planimetria"
+
+msgid "Modifier le contour de %s"
+msgstr "Modifica il contorno di %s"
+
+msgid ""
+"Les positions du matériel et les contours des lieux sont gardés. Si le "
+"nouveau plan est cadré autrement, il faudra les refaire."
+msgstr ""
+"Le posizioni dei dispositivi e i contorni dei luoghi sono mantenuti. Se la "
+"nuova planimetria ha un'inquadratura diversa, andranno rifatti."
+
+msgid "Afficher le nom des lieux"
+msgstr "Mostra i nomi dei luoghi"
+
+msgid "Déposer un plan propre à ce lieu"
+msgstr "Carica una planimetria solo per questo luogo"
+
+msgid ""
+"Il remplacera ici le plan hérité, qui reste inchangé sur l'autre lieu. Si "
+"vous le supprimez, le plan hérité revient."
+msgstr ""
+"Qui prenderà il posto della planimetria ereditata, che resta invariata "
+"sull'altro luogo. Se la elimini, torna la planimetria ereditata."
+
+msgid "Plan hérité de :"
+msgstr "Planimetria ereditata da:"
+
+msgid ""
+"Seul le matériel du lieu affiché apparaît ici. Le plan complet est sur la "
+"fiche du lieu ci-dessus."
+msgstr ""
+"Qui compaiono solo i dispositivi del luogo visualizzato. La planimetria "
+"completa è nella scheda del luogo indicato sopra."
+
+msgid ""
+"Supprimer le plan, les positions du matériel et les contours des lieux ?"
+msgstr ""
+"Eliminare la planimetria, le posizioni dei dispositivi e i contorni dei "
+"luoghi?"
+
+msgid "Un lieu qui le contient a un plan, mais son image est introuvable :"
+msgstr ""
+"Un luogo che lo contiene ha una planimetria, ma l'immagine non è stata "
+"trovata:"

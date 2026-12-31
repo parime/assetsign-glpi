@@ -120,6 +120,8 @@ check "onglet Dotation (utilisateur)" "$(tab User 'GlpiPlugin\Assetsign\Equipmen
 check "onglet Dotation (lieu)" "$(tab Location 'GlpiPlugin\Assetsign\EquipmentAllocation' "$(id equipment_place_A)")"
 # Issue #270 : onglet « Plan » d'un lieu et lien sur la fiche du materiel.
 check "onglet Plan (lieu)" "$(tab Location 'GlpiPlugin\Assetsign\FloorPlan' "$(id plan_place_A)")"
+# Issue #657 : plan herite et contour, depuis le lieu contenu.
+check "onglet Plan (lieu contenu)" "$(tab Location 'GlpiPlugin\Assetsign\FloorPlan' "$(id plan_office_A)")"
 
 # Cote beneficiaire : page de signature et « Mon materiel ».
 login securite-partant-a 'Secrev#2026'

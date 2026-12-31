@@ -15670,20 +15670,6 @@ msgstr "Planta salva. Agora posicione os equipamentos."
 msgid "Plan du lieu ajouté"
 msgstr "Planta adicionada"
 
-msgid ""
-"Plan remplacé. Les positions du matériel sont gardées : vérifiez-les sur le "
-"nouveau plan."
-msgstr ""
-"Planta substituída. As posições dos equipamentos foram mantidas: verifique-"
-"as na nova planta."
-
-msgid ""
-"Plan remplacé. Ses proportions ont changé : les positions sont gardées, mais "
-"le matériel est sans doute à replacer."
-msgstr ""
-"Planta substituída. As proporções mudaram: as posições foram mantidas, mas "
-"provavelmente será preciso reposicionar os equipamentos."
-
 msgid "Plan du lieu remplacé"
 msgstr "Planta substituída"
 
@@ -15737,9 +15723,6 @@ msgstr "Esta localização não tem planta"
 
 msgid "L'image du plan est introuvable"
 msgstr "A imagem da planta não foi encontrada"
-
-msgid "Un lieu qui le contient a un plan :"
-msgstr "Uma localização que a contém tem planta:"
 
 msgid ""
 "Le document a été supprimé de GLPI. Les positions du matériel sont gardées : "
@@ -15833,18 +15816,8 @@ msgstr "Remover da planta"
 msgid "Remplacer ou supprimer le plan"
 msgstr "Substituir ou excluir a planta"
 
-msgid "Supprimer le plan et toutes les positions ?"
-msgstr "Excluir a planta e todas as posições?"
-
 msgid "Supprimer le plan"
 msgstr "Excluir a planta"
-
-msgid ""
-"Les positions du matériel sont gardées. Si le nouveau plan est cadré "
-"autrement, il faudra replacer le matériel."
-msgstr ""
-"As posições dos equipamentos são mantidas. Se a nova planta tiver outro "
-"enquadramento, será preciso reposicionar os equipamentos."
 
 msgid "Image du plan"
 msgstr "Imagem da planta"
@@ -16298,3 +16271,177 @@ msgstr "Conformes, exceções incluídas"
 
 msgid "Taux de conformité"
 msgstr "Taxa de conformidade"
+
+msgid ""
+"Plan remplacé. Les positions du matériel et les contours des lieux sont "
+"gardés : vérifiez-les sur le nouveau plan."
+msgstr ""
+"Planta substituída. As posições dos equipamentos e os contornos dos locais "
+"foram mantidos: verifique-os na nova planta."
+
+msgid ""
+"Plan remplacé. Ses proportions ont changé : les positions et les contours "
+"sont gardés, mais sont sans doute à refaire."
+msgstr ""
+"Planta substituída. As proporções mudaram: as posições e os contornos foram "
+"mantidos, mas provavelmente precisam ser refeitos."
+
+msgid "Contour du lieu dessiné sur le plan"
+msgstr "Contorno do local desenhado na planta"
+
+msgid "Contour du lieu modifié sur le plan"
+msgstr "Contorno do local alterado na planta"
+
+msgid "Contour du lieu effacé du plan"
+msgstr "Contorno do local apagado da planta"
+
+msgid "Abandonner"
+msgstr "Descartar"
+
+msgid "Abandonner ce dessin sans l'enregistrer ?"
+msgstr "Descartar este desenho sem salvar?"
+
+msgid "Ajouter un point"
+msgstr "Adicionar um ponto"
+
+msgid ""
+"Ce contour est trop petit ou incomplet : écartez ses points puis enregistrez"
+" de nouveau."
+msgstr ""
+"Este contorno é pequeno demais ou está incompleto: afaste os pontos e salve "
+"de novo."
+
+msgid ""
+"Cliquez ou touchez le plan à chaque angle, puis faites glisser les points "
+"pour les ajuster. Au clavier : « Ajouter un point », puis les flèches pour "
+"le déplacer (Maj : plus vite), Suppr pour le retirer, Échap pour abandonner."
+msgstr ""
+"Clique ou toque na planta em cada canto e depois arraste os pontos para "
+"ajustá-los. No teclado: \"Adicionar um ponto\", depois as setas para movê-lo"
+" (Shift: mais rápido), Delete para removê-lo, Esc para descartar."
+
+msgid "Contour de %s"
+msgstr "Contorno de %s"
+
+msgid "Contour effacé : %s"
+msgstr "Contorno apagado: %s"
+
+msgid "Contour enregistré : %s"
+msgstr "Contorno salvo: %s"
+
+msgid ""
+"Contour ouvert : déplacez ses points, ou cliquez sur le plan pour en "
+"ajouter."
+msgstr ""
+"Contorno aberto: mova os pontos ou clique na planta para adicionar outros."
+
+msgid "Dessin abandonné, rien n'a été modifié."
+msgstr "Desenho descartado, nada foi alterado."
+
+msgid ""
+"Dessin commencé. Cliquez sur chaque angle du lieu, ou partez d'un rectangle."
+msgstr ""
+"Desenho iniciado. Clique em cada canto do local ou comece com um retângulo."
+
+msgid "Dessiner le contour de ce lieu"
+msgstr "Desenhar o contorno deste local"
+
+msgid "Effacer le contour"
+msgstr "Apagar o contorno"
+
+msgid "Effacer le contour de %s ?"
+msgstr "Apagar o contorno de %s?"
+
+msgid "Enregistrer le contour"
+msgstr "Salvar o contorno"
+
+msgid "Le contour n'a pas été enregistré. Rechargez la page."
+msgstr "O contorno não foi salvo. Recarregue a página."
+
+msgid "Modifier le contour de ce lieu"
+msgstr "Alterar o contorno deste local"
+
+msgid "Nombre maximal de points atteint : %d"
+msgstr "Número máximo de pontos atingido: %d"
+
+msgid "Partir d'un rectangle"
+msgstr "Começar com um retângulo"
+
+msgid "Point %1$d sur %2$d, depuis la gauche : %3$s, depuis le haut : %4$s"
+msgstr ""
+"Ponto %1$d de %2$d, a partir da esquerda: %3$s, a partir do topo: %4$s"
+
+msgid "Point supprimé. Points restants : %d"
+msgstr "Ponto removido. Pontos restantes: %d"
+
+msgid "Supprimer le point"
+msgstr "Remover o ponto"
+
+msgid "Contour de ce lieu : %s"
+msgstr "Contorno deste local: %s"
+
+msgid "Contours des lieux"
+msgstr "Contornos dos locais"
+
+msgid "Ouvrir le lieu %s"
+msgstr "Abrir o local %s"
+
+msgid "Aucun lieu n'est encore dessiné sur ce plan."
+msgstr "Nenhum local foi desenhado nesta planta ainda."
+
+msgid ""
+"Aucun lieu n'est encore dessiné sur ce plan. Pour ajouter un bureau ou un "
+"secteur, ouvrez l'onglet « Plan » de sa fiche."
+msgstr ""
+"Nenhum local foi desenhado nesta planta ainda. Para adicionar uma sala ou um"
+" setor, abra a aba \"Planta\" do respectivo local."
+
+msgid "Ce lieu"
+msgstr "Este local"
+
+msgid "Effacer le contour de %s"
+msgstr "Apagar o contorno de %s"
+
+msgid "Lieux du plan"
+msgstr "Locais da planta"
+
+msgid "Modifier le contour de %s"
+msgstr "Alterar o contorno de %s"
+
+msgid ""
+"Les positions du matériel et les contours des lieux sont gardés. Si le "
+"nouveau plan est cadré autrement, il faudra les refaire."
+msgstr ""
+"As posições dos equipamentos e os contornos dos locais são mantidos. Se a "
+"nova planta tiver outro enquadramento, será preciso refazê-los."
+
+msgid "Afficher le nom des lieux"
+msgstr "Mostrar o nome dos locais"
+
+msgid "Déposer un plan propre à ce lieu"
+msgstr "Enviar uma planta própria para este local"
+
+msgid ""
+"Il remplacera ici le plan hérité, qui reste inchangé sur l'autre lieu. Si "
+"vous le supprimez, le plan hérité revient."
+msgstr ""
+"Aqui ela substituirá a planta herdada, que não muda no outro local. Se você "
+"a excluir, a planta herdada volta."
+
+msgid "Plan hérité de :"
+msgstr "Planta herdada de:"
+
+msgid ""
+"Seul le matériel du lieu affiché apparaît ici. Le plan complet est sur la "
+"fiche du lieu ci-dessus."
+msgstr ""
+"Aqui aparecem somente os equipamentos do local exibido. A planta completa "
+"está na ficha do local acima."
+
+msgid ""
+"Supprimer le plan, les positions du matériel et les contours des lieux ?"
+msgstr ""
+"Excluir a planta, as posições dos equipamentos e os contornos dos locais?"
+
+msgid "Un lieu qui le contient a un plan, mais son image est introuvable :"
+msgstr "Um local que o contém tem planta, mas a imagem não foi encontrada:"

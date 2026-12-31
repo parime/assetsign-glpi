@@ -15701,20 +15701,6 @@ msgstr "Plan zapisany. Teraz umieść sprzęt."
 msgid "Plan du lieu ajouté"
 msgstr "Dodano plan"
 
-msgid ""
-"Plan remplacé. Les positions du matériel sont gardées : vérifiez-les sur le "
-"nouveau plan."
-msgstr ""
-"Plan zastąpiony. Położenie sprzętu zostało zachowane: sprawdź je na nowym "
-"planie."
-
-msgid ""
-"Plan remplacé. Ses proportions ont changé : les positions sont gardées, mais "
-"le matériel est sans doute à replacer."
-msgstr ""
-"Plan zastąpiony. Zmieniły się jego proporcje: położenie zostało zachowane, "
-"ale sprzęt trzeba prawdopodobnie umieścić ponownie."
-
 msgid "Plan du lieu remplacé"
 msgstr "Zastąpiono plan"
 
@@ -15767,9 +15753,6 @@ msgstr "Ta lokalizacja nie ma planu"
 
 msgid "L'image du plan est introuvable"
 msgstr "Nie znaleziono obrazu planu"
-
-msgid "Un lieu qui le contient a un plan :"
-msgstr "Lokalizacja nadrzędna ma plan:"
 
 msgid ""
 "Le document a été supprimé de GLPI. Les positions du matériel sont gardées : "
@@ -15862,18 +15845,8 @@ msgstr "Usuń z planu"
 msgid "Remplacer ou supprimer le plan"
 msgstr "Zastąp lub usuń plan"
 
-msgid "Supprimer le plan et toutes les positions ?"
-msgstr "Usunąć plan i wszystkie położenia?"
-
 msgid "Supprimer le plan"
 msgstr "Usuń plan"
-
-msgid ""
-"Les positions du matériel sont gardées. Si le nouveau plan est cadré "
-"autrement, il faudra replacer le matériel."
-msgstr ""
-"Położenie sprzętu zostanie zachowane. Jeśli nowy plan ma inny kadr, sprzęt "
-"trzeba będzie umieścić ponownie."
 
 msgid "Image du plan"
 msgstr "Obraz planu"
@@ -16331,3 +16304,174 @@ msgstr "Zgodne, łącznie z wyjątkami"
 
 msgid "Taux de conformité"
 msgstr "Wskaźnik zgodności"
+
+msgid ""
+"Plan remplacé. Les positions du matériel et les contours des lieux sont "
+"gardés : vérifiez-les sur le nouveau plan."
+msgstr ""
+"Plan zastąpiony. Położenie sprzętu i obrysy lokalizacji zostały zachowane: "
+"sprawdź je na nowym planie."
+
+msgid ""
+"Plan remplacé. Ses proportions ont changé : les positions et les contours "
+"sont gardés, mais sont sans doute à refaire."
+msgstr ""
+"Plan zastąpiony. Zmieniły się jego proporcje: położenia i obrysy zachowano, "
+"ale prawdopodobnie trzeba je poprawić."
+
+msgid "Contour du lieu dessiné sur le plan"
+msgstr "Narysowano obrys lokalizacji na planie"
+
+msgid "Contour du lieu modifié sur le plan"
+msgstr "Zmieniono obrys lokalizacji na planie"
+
+msgid "Contour du lieu effacé du plan"
+msgstr "Usunięto obrys lokalizacji z planu"
+
+msgid "Abandonner"
+msgstr "Porzuć"
+
+msgid "Abandonner ce dessin sans l'enregistrer ?"
+msgstr "Porzucić ten rysunek bez zapisywania?"
+
+msgid "Ajouter un point"
+msgstr "Dodaj punkt"
+
+msgid ""
+"Ce contour est trop petit ou incomplet : écartez ses points puis enregistrez"
+" de nouveau."
+msgstr "Ten obrys jest za mały lub niepełny: rozsuń punkty i zapisz ponownie."
+
+msgid ""
+"Cliquez ou touchez le plan à chaque angle, puis faites glisser les points "
+"pour les ajuster. Au clavier : « Ajouter un point », puis les flèches pour "
+"le déplacer (Maj : plus vite), Suppr pour le retirer, Échap pour abandonner."
+msgstr ""
+"Kliknij lub dotknij planu w każdym rogu, a następnie przeciągnij punkty, aby"
+" je dopasować. Z klawiatury: „Dodaj punkt”, potem strzałki, aby go przesunąć"
+" (Shift: szybciej), Delete, aby go usunąć, Escape, aby porzucić."
+
+msgid "Contour de %s"
+msgstr "Obrys: %s"
+
+msgid "Contour effacé : %s"
+msgstr "Usunięto obrys: %s"
+
+msgid "Contour enregistré : %s"
+msgstr "Zapisano obrys: %s"
+
+msgid ""
+"Contour ouvert : déplacez ses points, ou cliquez sur le plan pour en "
+"ajouter."
+msgstr ""
+"Obrys otwarty: przesuń jego punkty lub kliknij plan, aby dodać kolejne."
+
+msgid "Dessin abandonné, rien n'a été modifié."
+msgstr "Rysunek porzucony, nic nie zmieniono."
+
+msgid ""
+"Dessin commencé. Cliquez sur chaque angle du lieu, ou partez d'un rectangle."
+msgstr ""
+"Rozpoczęto rysowanie. Kliknij każdy róg lokalizacji lub zacznij od "
+"prostokąta."
+
+msgid "Dessiner le contour de ce lieu"
+msgstr "Narysuj obrys tej lokalizacji"
+
+msgid "Effacer le contour"
+msgstr "Usuń obrys"
+
+msgid "Effacer le contour de %s ?"
+msgstr "Usunąć obrys: %s?"
+
+msgid "Enregistrer le contour"
+msgstr "Zapisz obrys"
+
+msgid "Le contour n'a pas été enregistré. Rechargez la page."
+msgstr "Obrys nie został zapisany. Odśwież stronę."
+
+msgid "Modifier le contour de ce lieu"
+msgstr "Zmień obrys tej lokalizacji"
+
+msgid "Nombre maximal de points atteint : %d"
+msgstr "Osiągnięto maksymalną liczbę punktów: %d"
+
+msgid "Partir d'un rectangle"
+msgstr "Zacznij od prostokąta"
+
+msgid "Point %1$d sur %2$d, depuis la gauche : %3$s, depuis le haut : %4$s"
+msgstr "Punkt %1$d z %2$d, od lewej: %3$s, od góry: %4$s"
+
+msgid "Point supprimé. Points restants : %d"
+msgstr "Usunięto punkt. Pozostałe punkty: %d"
+
+msgid "Supprimer le point"
+msgstr "Usuń punkt"
+
+msgid "Contour de ce lieu : %s"
+msgstr "Obrys tej lokalizacji: %s"
+
+msgid "Contours des lieux"
+msgstr "Obrysy lokalizacji"
+
+msgid "Ouvrir le lieu %s"
+msgstr "Otwórz lokalizację %s"
+
+msgid "Aucun lieu n'est encore dessiné sur ce plan."
+msgstr "Na tym planie nie narysowano jeszcze żadnej lokalizacji."
+
+msgid ""
+"Aucun lieu n'est encore dessiné sur ce plan. Pour ajouter un bureau ou un "
+"secteur, ouvrez l'onglet « Plan » de sa fiche."
+msgstr ""
+"Na tym planie nie narysowano jeszcze żadnej lokalizacji. Aby dodać biuro lub"
+" sektor, otwórz kartę „Plan” tej lokalizacji."
+
+msgid "Ce lieu"
+msgstr "Ta lokalizacja"
+
+msgid "Effacer le contour de %s"
+msgstr "Usuń obrys: %s"
+
+msgid "Lieux du plan"
+msgstr "Lokalizacje na planie"
+
+msgid "Modifier le contour de %s"
+msgstr "Zmień obrys: %s"
+
+msgid ""
+"Les positions du matériel et les contours des lieux sont gardés. Si le "
+"nouveau plan est cadré autrement, il faudra les refaire."
+msgstr ""
+"Położenie sprzętu i obrysy lokalizacji zostaną zachowane. Jeśli nowy plan ma"
+" inny kadr, trzeba je będzie poprawić."
+
+msgid "Afficher le nom des lieux"
+msgstr "Pokaż nazwy lokalizacji"
+
+msgid "Déposer un plan propre à ce lieu"
+msgstr "Prześlij osobny plan tej lokalizacji"
+
+msgid ""
+"Il remplacera ici le plan hérité, qui reste inchangé sur l'autre lieu. Si "
+"vous le supprimez, le plan hérité revient."
+msgstr ""
+"Zastąpi tu plan odziedziczony, który w drugiej lokalizacji pozostaje bez "
+"zmian. Po jego usunięciu plan odziedziczony wróci."
+
+msgid "Plan hérité de :"
+msgstr "Plan odziedziczony z:"
+
+msgid ""
+"Seul le matériel du lieu affiché apparaît ici. Le plan complet est sur la "
+"fiche du lieu ci-dessus."
+msgstr ""
+"Widoczny jest tylko sprzęt wyświetlanej lokalizacji. Pełny plan znajduje się"
+" w karcie lokalizacji podanej powyżej."
+
+msgid ""
+"Supprimer le plan, les positions du matériel et les contours des lieux ?"
+msgstr "Usunąć plan, położenia sprzętu i obrysy lokalizacji?"
+
+msgid "Un lieu qui le contient a un plan, mais son image est introuvable :"
+msgstr "Lokalizacja nadrzędna ma plan, ale nie znaleziono jego obrazu:"

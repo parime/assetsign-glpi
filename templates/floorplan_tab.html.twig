@@ -62,9 +62,9 @@
        data-text-failed="{{ __('La position n\'a pas été enregistrée. Rechargez la page.', 'assetsign') }}">
     {% if source %}
       <div class="alert alert-info mb-2" data-plan-source>
-        <i class="ti ti-map-2 me-1" aria-hidden="true"></i>{{ __('Plan hérité de :', 'assetsign') }}
-        <a class="text-decoration-underline" href="{{ source.url }}">{{ source.name }}</a>
-        <div class="small">{{ __('Seul le matériel du lieu affiché apparaît ici. Le plan complet est sur la fiche du lieu ci-dessus.', 'assetsign') }}</div>
+        <div><i class="ti ti-map-2 me-1" aria-hidden="true"></i>{{ __('Plan hérité de :', 'assetsign') }}
+          <a class="text-decoration-underline" href="{{ source.url }}">{{ source.name }}</a>
+          <div class="small">{{ __('Seul le matériel du lieu affiché apparaît ici. Le plan complet est sur la fiche du lieu ci-dessus.', 'assetsign') }}</div></div>
       </div>
     {% endif %}
     {{ include('@assetsign/_floorplan_draw.html.twig') }}

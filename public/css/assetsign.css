@@ -475,6 +475,11 @@
     display: block;
 }
 
+/* La liste garde son bord quand sa première ligne, un lieu pas encore dessiné, est masquée. */
+[data-outline-row].d-none + [data-outline-row] {
+    border-top-width: 1px;
+}
+
 /* Un clic sert à placer du matériel ou à poser un point, pas à ouvrir un lieu. */
 .is-editing .assetsign-plan-outline,
 .is-drawing .assetsign-plan-outline,

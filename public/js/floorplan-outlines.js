@@ -99,7 +99,10 @@
     // ---------------------------------------------------------------- Points
 
     function describe(index) {
-        return format(text.textPoint, index + 1, points.length, points[index][0] + ' %', points[index][1] + ' %');
+        var percent = points[index].map(function (value) {
+            return value.toLocaleString(document.documentElement.lang || undefined) + ' %';
+        });
+        return format(text.textPoint, index + 1, points.length, percent[0], percent[1]);
     }
 
     function refresh() {

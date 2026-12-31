@@ -4438,12 +4438,6 @@ msgid ""
 msgstr ""
 
 #: templates/_floorplan_upload.html.twig
-msgid ""
-"Les positions du matériel sont gardées. Si le nouveau plan est cadré "
-"autrement, il faudra replacer le matériel."
-msgstr ""
-
-#: templates/_floorplan_upload.html.twig
 msgid "Image du plan"
 msgstr ""
 
@@ -4601,10 +4595,6 @@ msgid "L'image du plan est introuvable"
 msgstr ""
 
 #: templates/floorplan_tab.html.twig
-msgid "Un lieu qui le contient a un plan :"
-msgstr ""
-
-#: templates/floorplan_tab.html.twig
 msgid ""
 "Le document a été supprimé de GLPI. Les positions du matériel sont gardées : "
 "déposez de nouveau le plan."
@@ -4731,10 +4721,6 @@ msgstr ""
 
 #: templates/floorplan_tab.html.twig
 msgid "Remplacer ou supprimer le plan"
-msgstr ""
-
-#: templates/floorplan_tab.html.twig
-msgid "Supprimer le plan et toutes les positions ?"
 msgstr ""
 
 #: templates/floorplan_tab.html.twig
@@ -12339,18 +12325,6 @@ msgstr ""
 msgid "Plan du lieu ajouté"
 msgstr ""
 
-#: src/FloorPlan.php:276
-msgid ""
-"Plan remplacé. Les positions du matériel sont gardées : vérifiez-les sur le "
-"nouveau plan."
-msgstr ""
-
-#: src/FloorPlan.php:277
-msgid ""
-"Plan remplacé. Ses proportions ont changé : les positions sont gardées, mais "
-"le matériel est sans doute à replacer."
-msgstr ""
-
 #: src/FloorPlan.php:278
 msgid "Plan du lieu remplacé"
 msgstr ""
@@ -17601,4 +17575,211 @@ msgstr ""
 
 #: templates/external_sign.html.twig templates/sign_page.html.twig
 msgid "Zone de signature à dessiner"
+msgstr ""
+
+#: src/FloorPlan.php:277
+msgid ""
+"Plan remplacé. Les positions du matériel et les contours des lieux sont "
+"gardés : vérifiez-les sur le nouveau plan."
+msgstr ""
+
+#: src/FloorPlan.php:278
+msgid ""
+"Plan remplacé. Ses proportions ont changé : les positions et les contours "
+"sont gardés, mais sont sans doute à refaire."
+msgstr ""
+
+#: src/FloorPlanOutlines.php:283
+msgid "Contour du lieu dessiné sur le plan"
+msgstr ""
+
+#: src/FloorPlanOutlines.php:283
+msgid "Contour du lieu modifié sur le plan"
+msgstr ""
+
+#: src/FloorPlanOutlines.php:292
+msgid "Contour du lieu effacé du plan"
+msgstr ""
+
+#: templates/_floorplan_draw.html.twig
+msgid "Abandonner"
+msgstr ""
+
+#: templates/_floorplan_draw.html.twig
+msgid "Abandonner ce dessin sans l'enregistrer ?"
+msgstr ""
+
+#: templates/_floorplan_draw.html.twig
+msgid "Ajouter un point"
+msgstr ""
+
+#: templates/_floorplan_draw.html.twig
+msgid ""
+"Ce contour est trop petit ou incomplet : écartez ses points puis enregistrez "
+"de nouveau."
+msgstr ""
+
+#: templates/_floorplan_draw.html.twig
+msgid ""
+"Cliquez ou touchez le plan à chaque angle, puis faites glisser les points "
+"pour les ajuster. Au clavier : « Ajouter un point », puis les flèches pour "
+"le déplacer (Maj : plus vite), Suppr pour le retirer, Échap pour abandonner."
+msgstr ""
+
+#: templates/_floorplan_draw.html.twig
+#, php-format
+msgid "Contour de %s"
+msgstr ""
+
+#: templates/_floorplan_draw.html.twig
+#, php-format
+msgid "Contour effacé : %s"
+msgstr ""
+
+#: templates/_floorplan_draw.html.twig
+#, php-format
+msgid "Contour enregistré : %s"
+msgstr ""
+
+#: templates/_floorplan_draw.html.twig
+msgid ""
+"Contour ouvert : déplacez ses points, ou cliquez sur le plan pour en ajouter."
+msgstr ""
+
+#: templates/_floorplan_draw.html.twig
+msgid "Dessin abandonné, rien n'a été modifié."
+msgstr ""
+
+#: templates/_floorplan_draw.html.twig
+msgid ""
+"Dessin commencé. Cliquez sur chaque angle du lieu, ou partez d'un rectangle."
+msgstr ""
+
+#: templates/_floorplan_draw.html.twig
+msgid "Dessiner le contour de ce lieu"
+msgstr ""
+
+#: templates/_floorplan_draw.html.twig
+msgid "Effacer le contour"
+msgstr ""
+
+#: templates/_floorplan_draw.html.twig
+#, php-format
+msgid "Effacer le contour de %s ?"
+msgstr ""
+
+#: templates/_floorplan_draw.html.twig
+msgid "Enregistrer le contour"
+msgstr ""
+
+#: templates/_floorplan_draw.html.twig
+msgid "Le contour n'a pas été enregistré. Rechargez la page."
+msgstr ""
+
+#: templates/_floorplan_draw.html.twig
+msgid "Modifier le contour de ce lieu"
+msgstr ""
+
+#: templates/_floorplan_draw.html.twig
+#, php-format
+msgid "Nombre maximal de points atteint : %d"
+msgstr ""
+
+#: templates/_floorplan_draw.html.twig
+msgid "Partir d'un rectangle"
+msgstr ""
+
+#: templates/_floorplan_draw.html.twig
+#, php-format
+msgid "Point %1$d sur %2$d, depuis la gauche : %3$s, depuis le haut : %4$s"
+msgstr ""
+
+#: templates/_floorplan_draw.html.twig
+#, php-format
+msgid "Point supprimé. Points restants : %d"
+msgstr ""
+
+#: templates/_floorplan_draw.html.twig
+msgid "Supprimer le point"
+msgstr ""
+
+#: templates/_floorplan_outlines.html.twig
+#, php-format
+msgid "Contour de ce lieu : %s"
+msgstr ""
+
+#: templates/_floorplan_outlines.html.twig
+msgid "Contours des lieux"
+msgstr ""
+
+#: templates/_floorplan_outlines.html.twig
+#, php-format
+msgid "Ouvrir le lieu %s"
+msgstr ""
+
+#: templates/_floorplan_places.html.twig
+msgid "Aucun lieu n'est encore dessiné sur ce plan."
+msgstr ""
+
+#: templates/_floorplan_places.html.twig
+msgid ""
+"Aucun lieu n'est encore dessiné sur ce plan. Pour ajouter un bureau ou un "
+"secteur, ouvrez l'onglet « Plan » de sa fiche."
+msgstr ""
+
+#: templates/_floorplan_places.html.twig
+msgid "Ce lieu"
+msgstr ""
+
+#: templates/_floorplan_places.html.twig
+#, php-format
+msgid "Effacer le contour de %s"
+msgstr ""
+
+#: templates/_floorplan_places.html.twig
+msgid "Lieux du plan"
+msgstr ""
+
+#: templates/_floorplan_places.html.twig
+#, php-format
+msgid "Modifier le contour de %s"
+msgstr ""
+
+#: templates/_floorplan_upload.html.twig
+msgid ""
+"Les positions du matériel et les contours des lieux sont gardés. Si le "
+"nouveau plan est cadré autrement, il faudra les refaire."
+msgstr ""
+
+#: templates/floorplan_tab.html.twig
+msgid "Afficher le nom des lieux"
+msgstr ""
+
+#: templates/floorplan_tab.html.twig
+msgid "Déposer un plan propre à ce lieu"
+msgstr ""
+
+#: templates/floorplan_tab.html.twig
+msgid ""
+"Il remplacera ici le plan hérité, qui reste inchangé sur l'autre lieu. Si "
+"vous le supprimez, le plan hérité revient."
+msgstr ""
+
+#: templates/floorplan_tab.html.twig
+msgid "Plan hérité de :"
+msgstr ""
+
+#: templates/floorplan_tab.html.twig
+msgid ""
+"Seul le matériel du lieu affiché apparaît ici. Le plan complet est sur la "
+"fiche du lieu ci-dessus."
+msgstr ""
+
+#: templates/floorplan_tab.html.twig
+msgid ""
+"Supprimer le plan, les positions du matériel et les contours des lieux ?"
+msgstr ""
+
+#: templates/floorplan_tab.html.twig
+msgid "Un lieu qui le contient a un plan, mais son image est introuvable :"
 msgstr ""

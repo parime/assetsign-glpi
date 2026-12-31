@@ -15478,20 +15478,6 @@ msgstr "Floor plan saved. Now place the equipment."
 msgid "Plan du lieu ajouté"
 msgstr "Floor plan added"
 
-msgid ""
-"Plan remplacé. Les positions du matériel sont gardées : vérifiez-les sur le "
-"nouveau plan."
-msgstr ""
-"Floor plan replaced. Equipment positions are kept: check them on the new "
-"plan."
-
-msgid ""
-"Plan remplacé. Ses proportions ont changé : les positions sont gardées, mais "
-"le matériel est sans doute à replacer."
-msgstr ""
-"Floor plan replaced. Its proportions have changed: positions are kept, but "
-"the equipment probably needs to be placed again."
-
 msgid "Plan du lieu remplacé"
 msgstr "Floor plan replaced"
 
@@ -15545,9 +15531,6 @@ msgstr "This location has no floor plan"
 
 msgid "L'image du plan est introuvable"
 msgstr "The floor plan image cannot be found"
-
-msgid "Un lieu qui le contient a un plan :"
-msgstr "A location that contains it has a floor plan:"
 
 msgid ""
 "Le document a été supprimé de GLPI. Les positions du matériel sont gardées : "
@@ -15640,18 +15623,8 @@ msgstr "Remove from the floor plan"
 msgid "Remplacer ou supprimer le plan"
 msgstr "Replace or delete the floor plan"
 
-msgid "Supprimer le plan et toutes les positions ?"
-msgstr "Delete the floor plan and all positions?"
-
 msgid "Supprimer le plan"
 msgstr "Delete the floor plan"
-
-msgid ""
-"Les positions du matériel sont gardées. Si le nouveau plan est cadré "
-"autrement, il faudra replacer le matériel."
-msgstr ""
-"Equipment positions are kept. If the new floor plan is framed differently, "
-"the equipment will have to be placed again."
 
 msgid "Image du plan"
 msgstr "Floor plan image"
@@ -16134,3 +16107,177 @@ msgstr "Compliance rate"
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Maintenance checklist items"
+
+msgid ""
+"Plan remplacé. Les positions du matériel et les contours des lieux sont "
+"gardés : vérifiez-les sur le nouveau plan."
+msgstr ""
+"Floor plan replaced. Equipment positions and location outlines are kept: "
+"check them on the new floor plan."
+
+msgid ""
+"Plan remplacé. Ses proportions ont changé : les positions et les contours "
+"sont gardés, mais sont sans doute à refaire."
+msgstr ""
+"Floor plan replaced. Its proportions have changed: positions and outlines "
+"are kept, but probably need to be redone."
+
+msgid "Contour du lieu dessiné sur le plan"
+msgstr "Outline of the location drawn on the floor plan"
+
+msgid "Contour du lieu modifié sur le plan"
+msgstr "Outline of the location changed on the floor plan"
+
+msgid "Contour du lieu effacé du plan"
+msgstr "Outline of the location erased from the floor plan"
+
+msgid "Abandonner"
+msgstr "Discard"
+
+msgid "Abandonner ce dessin sans l'enregistrer ?"
+msgstr "Discard this drawing without saving it?"
+
+msgid "Ajouter un point"
+msgstr "Add a point"
+
+msgid ""
+"Ce contour est trop petit ou incomplet : écartez ses points puis enregistrez"
+" de nouveau."
+msgstr ""
+"This outline is too small or incomplete: move its points apart, then save "
+"again."
+
+msgid ""
+"Cliquez ou touchez le plan à chaque angle, puis faites glisser les points "
+"pour les ajuster. Au clavier : « Ajouter un point », puis les flèches pour "
+"le déplacer (Maj : plus vite), Suppr pour le retirer, Échap pour abandonner."
+msgstr ""
+"Click or tap the floor plan at each corner, then drag the points to adjust "
+"them. With the keyboard: \"Add a point\", then the arrow keys to move it "
+"(Shift: faster), Delete to remove it, Escape to discard."
+
+msgid "Contour de %s"
+msgstr "Outline of %s"
+
+msgid "Contour effacé : %s"
+msgstr "Outline erased: %s"
+
+msgid "Contour enregistré : %s"
+msgstr "Outline saved: %s"
+
+msgid ""
+"Contour ouvert : déplacez ses points, ou cliquez sur le plan pour en "
+"ajouter."
+msgstr "Outline open: move its points, or click the floor plan to add more."
+
+msgid "Dessin abandonné, rien n'a été modifié."
+msgstr "Drawing discarded, nothing was changed."
+
+msgid ""
+"Dessin commencé. Cliquez sur chaque angle du lieu, ou partez d'un rectangle."
+msgstr ""
+"Drawing started. Click each corner of the location, or start from a "
+"rectangle."
+
+msgid "Dessiner le contour de ce lieu"
+msgstr "Draw the outline of this location"
+
+msgid "Effacer le contour"
+msgstr "Erase the outline"
+
+msgid "Effacer le contour de %s ?"
+msgstr "Erase the outline of %s?"
+
+msgid "Enregistrer le contour"
+msgstr "Save the outline"
+
+msgid "Le contour n'a pas été enregistré. Rechargez la page."
+msgstr "The outline was not saved. Reload the page."
+
+msgid "Modifier le contour de ce lieu"
+msgstr "Change the outline of this location"
+
+msgid "Nombre maximal de points atteint : %d"
+msgstr "Maximum number of points reached: %d"
+
+msgid "Partir d'un rectangle"
+msgstr "Start from a rectangle"
+
+msgid "Point %1$d sur %2$d, depuis la gauche : %3$s, depuis le haut : %4$s"
+msgstr "Point %1$d of %2$d, from the left: %3$s, from the top: %4$s"
+
+msgid "Point supprimé. Points restants : %d"
+msgstr "Point removed. Points left: %d"
+
+msgid "Supprimer le point"
+msgstr "Remove the point"
+
+msgid "Contour de ce lieu : %s"
+msgstr "Outline of this location: %s"
+
+msgid "Contours des lieux"
+msgstr "Location outlines"
+
+msgid "Ouvrir le lieu %s"
+msgstr "Open location %s"
+
+msgid "Aucun lieu n'est encore dessiné sur ce plan."
+msgstr "No location is drawn on this floor plan yet."
+
+msgid ""
+"Aucun lieu n'est encore dessiné sur ce plan. Pour ajouter un bureau ou un "
+"secteur, ouvrez l'onglet « Plan » de sa fiche."
+msgstr ""
+"No location is drawn on this floor plan yet. To add an office or an area, "
+"open the \"Floor plan\" tab of its record."
+
+msgid "Ce lieu"
+msgstr "This location"
+
+msgid "Effacer le contour de %s"
+msgstr "Erase the outline of %s"
+
+msgid "Lieux du plan"
+msgstr "Locations on the floor plan"
+
+msgid "Modifier le contour de %s"
+msgstr "Change the outline of %s"
+
+msgid ""
+"Les positions du matériel et les contours des lieux sont gardés. Si le "
+"nouveau plan est cadré autrement, il faudra les refaire."
+msgstr ""
+"Equipment positions and location outlines are kept. If the new floor plan is"
+" framed differently, they will have to be redone."
+
+msgid "Afficher le nom des lieux"
+msgstr "Show location names"
+
+msgid "Déposer un plan propre à ce lieu"
+msgstr "Upload a floor plan for this location only"
+
+msgid ""
+"Il remplacera ici le plan hérité, qui reste inchangé sur l'autre lieu. Si "
+"vous le supprimez, le plan hérité revient."
+msgstr ""
+"It will take the place of the inherited floor plan here; the other location "
+"keeps its floor plan. If you delete it, the inherited floor plan comes back."
+
+msgid "Plan hérité de :"
+msgstr "Floor plan inherited from:"
+
+msgid ""
+"Seul le matériel du lieu affiché apparaît ici. Le plan complet est sur la "
+"fiche du lieu ci-dessus."
+msgstr ""
+"Only the equipment of the displayed location appears here. The full floor "
+"plan is on the record of the location above."
+
+msgid ""
+"Supprimer le plan, les positions du matériel et les contours des lieux ?"
+msgstr ""
+"Delete the floor plan, the equipment positions and the location outlines?"
+
+msgid "Un lieu qui le contient a un plan, mais son image est introuvable :"
+msgstr ""
+"A location that contains it has a floor plan, but its image cannot be found:"
