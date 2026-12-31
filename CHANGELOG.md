@@ -7,26 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [2.54.0] - 2026-12-31
-
 ### Added
 
-- **Campagnes : plusieurs groupes et profils, à inclure et à exclure** (#636). Les listes à choix multiple de
-  GLPI remplacent les deux listes simples du formulaire de lancement. Une personne présente dans plusieurs
-  groupes ne reçoit qu'une demande, et un seul groupe ou profil exclu suffit pour ne pas être invité. La
-  synchronisation suit ces choix ; une réponse déjà donnée, une personne ajoutée ou ignorée à la main ne
-  changent jamais. La sélection figure sur la page de la campagne et dans son rapport PDF. Les campagnes
-  existantes gardent leur groupe et leur profil, avec le même résultat. Si un groupe ou un profil choisi est
-  supprimé de GLPI, la synchronisation le signale et ne change rien. Une liste n'est proposée qu'avec le
-  droit de lecture GLPI correspondant (« Groupes », « Profils »). Par l'API de GLPI, `people_scope` remplace
-  `groups_id` et `profiles_id`, encore acceptés à la création.
 - **Onglets des tickets et des équipements choisis profil par profil** (#645). Administration > Profils, onglet
   AssetSign : une ligne « Lecture » par onglet, sous son nom exact, pour les tickets (remise de matériel,
   préparation de poste, chaîne de possession, compte rendu d'intervention) et pour les équipements
   (attributions, maintenance, passeport matériel, mouvements, effacement des données, chaîne de possession).
   Un onglet masqué emporte ses formulaires ; les pages du menu AssetSign et celles de chaque personne ne
   changent pas. À la mise à jour, chaque profil garde les onglets qu'il avait.
-
 - **Liste des profils de dotation plus complète** (#647) : ce que le profil décrit (utilisateur ou lieu), s'il
   est actif, et un bouton qui ouvre la liste des utilisateurs ou des lieux qui ont ce profil. Les colonnes
   s'ajoutent une fois aux vues déjà réglées ; elles se retirent comme les autres colonnes de GLPI.
@@ -42,6 +30,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   l'historique est gardé. La durée maximale se règle sur chaque profil de dotation : 90 jours par défaut, 0 pour
   interdire. Nouveau droit « Dotation - Dérogation » (Administration > Profils > AssetSign), donné à la mise à
   jour aux seuls profils qui modifient la configuration du plugin. Le taux de conformité compte les exceptions.
+
+### Fixed
+
+- **Allemand** : « Conforme » s'affichait « Unverändert » (inchangé) sur les dotations ; c'est maintenant « Konform ».
+
+## [2.54.0] - 2026-12-31
+
+### Added
+
+- **Campagnes : plusieurs groupes et profils, à inclure et à exclure** (#636). Les listes à choix multiple de
+  GLPI remplacent les deux listes simples du formulaire de lancement. Une personne présente dans plusieurs
+  groupes ne reçoit qu'une demande, et un seul groupe ou profil exclu suffit pour ne pas être invité. La
+  synchronisation suit ces choix ; une réponse déjà donnée, une personne ajoutée ou ignorée à la main ne
+  changent jamais. La sélection figure sur la page de la campagne et dans son rapport PDF. Les campagnes
+  existantes gardent leur groupe et leur profil, avec le même résultat. Si un groupe ou un profil choisi est
+  supprimé de GLPI, la synchronisation le signale et ne change rien. Une liste n'est proposée qu'avec le
+  droit de lecture GLPI correspondant (« Groupes », « Profils »). Par l'API de GLPI, `people_scope` remplace
+  `groups_id` et `profiles_id`, encore acceptés à la création.
 
 ### Changed
 
@@ -59,7 +65,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Textes illisibles dans les palettes sombres de GLPI** (#643). Aide des formulaires, textes et boutons de
   couleur, étiquettes et fonds clairs des écrans du plugin suivent maintenant le thème, en palette sombre
   comme en palette claire. Les écrans de GLPI ne sont pas modifiés.
-- **Allemand** : « Conforme » s'affichait « Unverändert » (inchangé) sur les dotations ; c'est maintenant « Konform ».
 
 ## [2.53.0] - 2026-12-31
 
