@@ -36,6 +36,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Fiche utilisateur, onglet AssetSign** : le texte du bouton « Préparer une passation groupée » ne déborde
+  plus ; le bouton passe à la ligne quand la place manque, en français, en anglais et en allemand.
+- **Mes signatures à 320 px de large** (zoom 400 %) : les documents à signer s'empilent, et le bouton « Signer »
+  est visible sans défilement horizontal.
+- **Documentation** : ligne « Expected and found equipment » ajoutée à `README.en.md` (#611) et capture de la liste
+  des gabarits refaite.
+- **Tests** : `TemplateCharterTest` et `MenuSectionTest` ne dépendent plus des autres tests ni des options laissées
+  actives sur l'instance.
 - Import de configuration : sur une installation où les types d'événements du Passeport n'avaient jamais été réglés,
   l'import ne masque plus tout l'historique.
 

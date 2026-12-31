@@ -580,3 +580,36 @@
         text-align: start;
     }
 }
+
+/* Sur petit écran (jusqu'à 320 px, zoom 400 %), chaque document à signer s'empile : « Signer » reste visible. */
+@media (max-width: 767.98px) {
+    .assetsign-sign-list,
+    .assetsign-sign-list tbody,
+    .assetsign-sign-list tr,
+    .assetsign-sign-list td {
+        display: block;
+        width: 100%;
+    }
+
+    .assetsign-sign-list thead {
+        display: none;
+    }
+
+    .assetsign-sign-list > tbody > tr {
+        padding: 0.5rem 0;
+        border-top: var(--tblr-border-width, 1px) solid var(--tblr-border-color, #e6e7e9);
+    }
+
+    .table.card-table.assetsign-sign-list > tbody > tr > td {
+        padding: 0.25rem 1.25rem;
+        border: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .assetsign-sign-list td[data-label]::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
+}
