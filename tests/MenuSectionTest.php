@@ -28,6 +28,7 @@ use GlpiPlugin\Assetsign\CsrDashboard;
 use GlpiPlugin\Assetsign\CustodyCase;
 use GlpiPlugin\Assetsign\Deadline;
 use GlpiPlugin\Assetsign\Departure;
+use GlpiPlugin\Assetsign\DisposalRequest;
 use GlpiPlugin\Assetsign\EquipmentProfile;
 use GlpiPlugin\Assetsign\IntegrityCheck;
 use GlpiPlugin\Assetsign\ProofExport;
@@ -41,6 +42,7 @@ use GlpiPlugin\Assetsign\PhysicalInventory;
 use GlpiPlugin\Assetsign\Profile;
 use GlpiPlugin\Assetsign\Recovery;
 use GlpiPlugin\Assetsign\Renewal;
+use GlpiPlugin\Assetsign\ReturnShipment;
 use GlpiPlugin\Assetsign\StockOverview;
 use GlpiPlugin\Assetsign\Template;
 use GlpiPlugin\Assetsign\UsageReport;
@@ -60,6 +62,15 @@ final class MenuSectionTest extends AssetsignTestCase
        parent::setUp();
        // Issue #611 : la rubrique Dotations n'existe qu'avec un profil ; annulé avec la transaction du test.
        $DB->delete(EquipmentProfile::getTable(), ['id' => ['>', 0]]);
+       // Rubriques et pages affichées seulement quand une option est active ou qu'il existe des dossiers :
+       // fixées ici, quel que soit l'état de l'instance ; la transaction du test remet les valeurs.
+       $DB->update(
+           Config::getTable(),
+           ['enable_offline_app' => 0, 'enable_return_tracking' => 0, 'disposal_approval_types' => '[]'],
+           ['id' => ['>', 0]]
+       );
+       $DB->delete(DisposalRequest::getTable(), ['id' => ['>', 0]]);
+       $DB->delete(ReturnShipment::getTable(), ['id' => ['>', 0]]);
       foreach ([Profile::RIGHT_ASSETSIGN, Profile::RIGHT_MAINTENANCE, Profile::RIGHT_CUSTODY, Profile::RIGHT_CHARTER] as $right) {
           $this->savedRights[$right] = $_SESSION['glpiactiveprofile'][$right] ?? 0;
       }
