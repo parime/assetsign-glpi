@@ -22,6 +22,7 @@
 
 use GlpiPlugin\Assetsign\FloorPlan;
 use GlpiPlugin\Assetsign\FloorPlanAssets;
+use GlpiPlugin\Assetsign\FloorPlanLocator;
 use GlpiPlugin\Assetsign\FloorPlanOutlines;
 use GlpiPlugin\Assetsign\Profile;
 
@@ -42,6 +43,16 @@ if ($_POST === [] && isset($_GET['itemtype'])) {
    }
    FloorPlan::setFocus($target['plan'], $item);
    Html::redirect(FloorPlan::tabUrl((int) $target['plan']->fields['locations_id']));
+}
+
+// Issue #668 : boutons « Localiser », ouvrent le plan sur le contour de ce lieu.
+if ($_POST === [] && isset($_GET['locate'])) {
+   $target = FloorPlanLocator::outlined($number('locate'));
+   if ($target === null) {
+      throw new \Glpi\Exception\Http\NotFoundHttpException();
+   }
+   FloorPlan::setFocusOnOutline($target, $number('locate'));
+   Html::redirect(FloorPlan::tabUrl((int) $target->fields['locations_id']));
 }
 
 // Dépôt ou remplacement du plan d'un lieu.

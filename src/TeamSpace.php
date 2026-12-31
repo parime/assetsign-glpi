@@ -31,7 +31,7 @@ use UserEmail;
  * - la fonction est activée pour cette entité (réglage enable_team_space, désactivé par défaut).
  *
  * Aucun droit du plugin n'est demandé ni donné. member() est le seul point d'entrée : liste, fiche,
- * PDF et déclaration de départ y passent à chaque requête. Le matériel et les documents d'une
+ * PDF, plan du bureau et déclaration de départ y passent à chaque requête. Le matériel et les documents d'une
  * entité que la session ne voit pas ne sont ni listés ni téléchargeables.
  */
 final class TeamSpace
@@ -39,13 +39,16 @@ final class TeamSpace
    /**
     * Personnes de l'équipe, par nom puis prénom.
     *
-    * @return list<array{id: int, realname: string, firstname: string, login: string, registration_number: string, email: string, departure: string|null}>
-    *         departure : null sans départ en cours, sinon sa date ('' si elle n'est pas connue)
+    * @return list<array{id: int, realname: string, firstname: string, login: string, registration_number: string, email: string, departure: string|null, has_office_plan: bool}>
+    *         departure : null sans départ en cours, sinon sa date ('' si elle n'est pas connue) ;
+    *         has_office_plan : son bureau est dessiné sur un plan que l'on peut lui montrer (office())
     */
    public static function members(int $managerId): array {
+      $users = self::directReports($managerId);
+      $offices = FloorPlanLocator::offices(array_map(static fn (User $user): int => (int) $user->fields['locations_id'], $users));
       $rows = [];
-      foreach (self::directReports($managerId) as $user) {
-         $rows[] = self::identity($user);
+      foreach ($users as $user) {
+         $rows[] = self::identity($user) + ['has_office_plan' => isset($offices[(int) $user->fields['locations_id']])];
       }
 
       return $rows;
@@ -54,6 +57,19 @@ final class TeamSpace
    /** La personne, seulement si elle fait partie de l'équipe de $managerId ; null sinon. */
    public static function member(int $managerId, int $usersId): ?User {
       return $usersId > 0 ? (self::directReports($managerId, $usersId)[0] ?? null) : null;
+   }
+
+   /**
+    * Issue #668 : bureau d'une personne de l'équipe (lieu de sa fiche) sur le plan des locaux. Le responsable
+    * n'a en général aucun droit sur les lieux de GLPI : il ne reçoit que l'image, ce contour et son nom,
+    * jamais le matériel ni les autres lieux. Null si la personne n'est pas de l'équipe, comme sans contour.
+    *
+    * @return array{plan: FloorPlan, name: string, plan_name: string, points: string, label: array{float, float}}|null
+    */
+   public static function office(int $managerId, int $usersId): ?array {
+      $locationsId = (int) (self::member($managerId, $usersId)?->fields['locations_id'] ?? 0);
+
+      return FloorPlanLocator::offices([$locationsId])[$locationsId] ?? null;
    }
 
    /**

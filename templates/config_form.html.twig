@@ -462,6 +462,7 @@
             <input type="checkbox" name="enable_team_space" value="1" class="form-check-input" id="enable_team_space" {{ config.enable_team_space|default(0) ? 'checked' : '' }}>
             <label class="form-check-label" for="enable_team_space"><i class="ti ti-users-group me-1"></i>{{ __('Ouvrir « Mon équipe » aux responsables', 'assetsign') }}</label>
             <div class="form-text">{{ __('Dans « Mon matériel et mes documents », libre-service compris, un responsable voit les personnes actives dont il est le responsable direct (champ « Superviseur » de leur fiche GLPI) : nom, prénom, matricule, courriel, matériel actuel et documents signés. Il peut aussi déclarer leur départ. Cette fonction montre des données de personnes : vérifiez que les superviseurs sont à jour et informez les personnes concernées avant de l\'activer. Réglage de l\'entité des personnes, repris par ses sous-entités sans réglage propre.', 'assetsign') }}</div>
+            <div class="form-text"><i class="ti ti-map-pin me-1" aria-hidden="true"></i>{{ __('Si les plans des locaux sont aussi activés, le responsable voit sur le plan le bureau de chaque personne de son équipe : l\'image du plan et ce contour seulement, sans le matériel ni les autres bureaux.', 'assetsign') }}</div>
           </div>
 
           <div class="mb-3 form-check">

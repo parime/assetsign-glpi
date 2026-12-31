@@ -366,7 +366,7 @@ class FloorPlan extends CommonDBTM
     *
     * @throws \Glpi\Exception\Http\NotFoundHttpException
     */
-   public function send(): void {
+   public function send(string $cacheControl = 'private, max-age=3600'): void {
       $path = SafeImage::pathOf((int) $this->fields['documents_id']);
       $mime = $path !== null ? SafeImage::mimeOf($path) : '';
       if ($path === null || !in_array($mime, SafeImage::MIME_TYPES, true)) {
@@ -375,7 +375,7 @@ class FloorPlan extends CommonDBTM
       header('Content-Type: ' . $mime);
       header('X-Content-Type-Options: nosniff');
       header('Content-Disposition: inline; filename="plan-' . $this->getID() . '"');
-      header('Cache-Control: private, max-age=3600');
+      header('Cache-Control: ' . $cacheControl);
       header('Content-Length: ' . (string) filesize($path));
       readfile($path);
    }
@@ -450,15 +450,25 @@ class FloorPlan extends CommonDBTM
       ];
    }
 
-   /** @return array{key: string, search: string} */
+   /** Issue #668 : contour à mettre en évidence quand l'onglet « Plan » s'ouvre. */
+   public static function setFocusOnOutline(self $plan, int $locationsId): void {
+      $_SESSION[self::FOCUS_KEY] = [
+         'locations_id' => (int) $plan->fields['locations_id'],
+         'key'          => '',
+         'search'       => '',
+         'outline'      => $locationsId,
+      ];
+   }
+
+   /** @return array{key: string, search: string, outline: int} */
    private static function takeFocus(int $locationsId): array {
       $focus = $_SESSION[self::FOCUS_KEY] ?? null;
       if (!is_array($focus) || $focus['locations_id'] !== $locationsId) {
-         return ['key' => '', 'search' => ''];
+         return ['key' => '', 'search' => '', 'outline' => 0];
       }
       unset($_SESSION[self::FOCUS_KEY]);
 
-      return ['key' => $focus['key'], 'search' => $focus['search']];
+      return ['key' => $focus['key'], 'search' => $focus['search'], 'outline' => (int) ($focus['outline'] ?? 0)];
    }
 
    // ----------------------------------------------------------------------------------- Onglet

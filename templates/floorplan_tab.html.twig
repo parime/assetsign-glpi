@@ -174,4 +174,5 @@
   {% endif %}
   <script src="{{ config('root_doc') }}/plugins/assetsign/js/floorplan.js?v={{ constant('PLUGIN_ASSETSIGN_VERSION') }}"></script>
   <script src="{{ config('root_doc') }}/plugins/assetsign/js/floorplan-outlines.js?v={{ constant('PLUGIN_ASSETSIGN_VERSION') }}"></script>
+  {% if focus.outline %}<script src="{{ config('root_doc') }}/plugins/assetsign/js/floorplan-target.js?v={{ constant('PLUGIN_ASSETSIGN_VERSION') }}"></script>{% endif %}
 {% endif %}

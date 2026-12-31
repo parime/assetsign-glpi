@@ -13,14 +13,15 @@
  # -------------------------------------------------------------------------
  #}
 {# Issue #657 : contours des lieux, sous les repères du matériel. Chaque contour est un lien vers la fiche du
-   lieu ; les noms sont des textes HTML, que l'étirement de l'image ne déforme pas. Paramètre : outlines. #}
+   lieu ; les noms sont des textes HTML, que l'étirement de l'image ne déforme pas. Paramètres : outlines,
+   focus.outline (lieu cherché, issue #668 : contour épais, épingle et nom toujours affiché). #}
 <svg class="assetsign-plan-outlines" viewBox="0 0 100 100" preserveAspectRatio="none" role="group" aria-label="{{ __('Contours des lieux', 'assetsign') }}">
   {% for outline in outlines %}
-    <a href="{{ outline.url }}" class="assetsign-plan-outline{{ outline.current ? ' is-current' : '' }}{{ outline.points ? '' : ' d-none' }}" data-plan-outline="{{ outline.id }}"
+    <a href="{{ outline.url }}" class="assetsign-plan-outline{{ outline.current ? ' is-current' : '' }}{{ outline.id == focus.outline ? ' is-target' : '' }}{{ outline.points ? '' : ' d-none' }}" data-plan-outline="{{ outline.id }}"
        aria-label="{{ (outline.current ? __('Contour de ce lieu : %s', 'assetsign') : __('Ouvrir le lieu %s', 'assetsign'))|format(outline.name) }}"><polygon points="{{ outline.points }}" vector-effect="non-scaling-stroke"><title>{{ outline.name }}</title></polygon></a>
   {% endfor %}
   <polygon class="assetsign-plan-draft" points="" vector-effect="non-scaling-stroke" data-outline-draft></polygon>
 </svg>
 {% for outline in outlines %}
-  <span class="assetsign-plan-label{{ outline.points ? '' : ' d-none' }}" aria-hidden="true" data-plan-label="{{ outline.id }}" style="left: {{ outline.label[0] }}%; top: {{ outline.label[1] }}%;">{{ outline.name }}</span>
+  <span class="assetsign-plan-label{{ outline.points ? '' : ' d-none' }}{{ outline.id == focus.outline ? ' is-target' : '' }}" aria-hidden="true" data-plan-label="{{ outline.id }}" style="left: {{ outline.label[0] }}%; top: {{ outline.label[1] }}%;">{% if outline.id == focus.outline %}<i class="ti ti-map-pin-filled me-1"></i>{% endif %}{{ outline.name }}</span>
 {% endfor %}

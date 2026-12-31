@@ -17,7 +17,7 @@
      voit tout d'un coup d'oeil. Absent sur l'onglet d'un utilisateur (summary non fourni). #}
   {% if summary is defined %}
     <div class="card-header" style="border-left: 4px solid var(--tblr-primary);">
-      {% include '@assetsign/_item_summary.html.twig' with {summary: summary, show_link: false} %}
+      {% include '@assetsign/_item_summary.html.twig' with {summary: summary, show_link: false, locate_links: locate_links|default([])} %}
     </div>
   {% endif %}
   <div class="card-body">

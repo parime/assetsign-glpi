@@ -1088,6 +1088,8 @@ class Assetsign extends Compat\Base\AssetsignBase
            'can_send_drafts' => Session::haveRight(self::$rightname, UPDATE),
            // Issue #282 : bandeau recapitulatif du materiel, statuts en pastilles de couleur.
            'summary'       => self::itemSummary($item),
+           // Issue #668 : boutons « Localiser » vers le plan des locaux.
+           'locate_links'  => FloorPlanLocator::linksForAsset($item),
            'types'         => self::getTypes(),
            'status_badges' => self::getStatusBadgeClasses(),
            'type_icons'    => self::getTypeIcons(),
@@ -1692,6 +1694,19 @@ class Assetsign extends Compat\Base\AssetsignBase
        $itemDropdownHtml = '';
       if ($canAssign) {
           [$itemtypeDropdownHtml, $itemDropdownHtml] = self::assignDropdowns('assetsign-assign-items-container');
+      }
+
+       // Issue #668 : bureau de la personne sur le plan des locaux.
+       $office = FloorPlanLocator::linkForPerson($users_id);
+      if ($office !== null) {
+          self::showLifecycleCard($users_id, [
+              'icon'       => 'ti-map-2',
+              'title'      => __('Bureau de la personne', 'assetsign'),
+              'open_url'   => $office['url'],
+              'open_text'  => $office['place'],
+              'open_icon'  => 'ti-map-pin',
+              'open_label' => $office['label'],
+          ]);
       }
 
        // Issue #157 : depart de la personne : restitution groupee de tout son materiel.
