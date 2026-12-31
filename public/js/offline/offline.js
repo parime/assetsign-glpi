@@ -68,6 +68,8 @@
         pill.className = 'pill ' + (reachable ? 'on' : 'off');
         if (texts) {
             part('when-online').hidden = !reachable;
+            // Textes gardés d'une version précédente : pas de lien sans libellé.
+            part('glpi').hidden = !reachable || !texts.glpi;
             part('pending-text').hidden = reachable;
             part('pending-text').textContent = sync.isAutomatic() && texts.send_auto ? texts.send_auto : texts.send_later;
             showOffer();

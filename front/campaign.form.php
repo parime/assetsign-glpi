@@ -47,19 +47,7 @@ if (isset($_POST['launch_resign'])) {
       throw new \Glpi\Exception\Http\AccessDeniedHttpException();
    }
    try {
-      // Issue #590 : délai propre à la charte, sinon celui de la configuration.
-      $resignCharter = Campaign::resolveCharter($launchEntityId, (int) ($_POST['charters_id'] ?? 0));
-      $deadlineDays = \GlpiPlugin\Assetsign\CharterSchedule::deadlineDays($resignCharter, $launchEntityId);
-      $campaign = Campaign::launch([
-         'name'          => '',
-         'type'          => CampaignLogic::TYPE_CHARTER,
-         // Issue #517 : charte dont la nouvelle version est à signer.
-         'charters_id'   => (int) ($_POST['charters_id'] ?? 0),
-         'only_outdated' => true,
-         'entities_id'   => $launchEntityId,
-         'is_recursive'  => true,
-         'date_deadline' => date('Y-m-d', strtotime('+' . $deadlineDays . ' days')),
-      ]);
+      $campaign = Campaign::launch(Campaign::resignInput($launchEntityId, (int) ($_POST['charters_id'] ?? 0)));
    } catch (\RuntimeException $e) {
       Session::addMessageAfterRedirect(htmlescape($e->getMessage()), false, ERROR);
       Html::back();
@@ -72,7 +60,8 @@ if (isset($_POST['launch_resign'])) {
    Html::redirect($selfUrl . '?id=' . $campaign->getID());
 }
 
-if (isset($_POST['launch'])) {
+// Le compte des personnes concernées (appel AJAX de js/campaign/audience.js) lit le formulaire comme le lancement.
+if (isset($_POST['launch']) || isset($_POST['count_people'])) {
    Session::checkRight(Profile::RIGHT_ASSETSIGN, UPDATE);
    // entities_id vient du formulaire : jamais une entite hors du perimetre de la session (meme
    // controle que front/config.php et front/preview.php).
@@ -80,17 +69,28 @@ if (isset($_POST['launch'])) {
    if (!Session::haveAccessToEntity($launchEntityId)) {
       throw new \Glpi\Exception\Http\AccessDeniedHttpException();
    }
+   // Issue #636 : groupes et profils à inclure et à exclure, contrôlés par CampaignScope.
+   $launchInput = array_intersect_key($_POST, CampaignScope::LISTS) + [
+      'name'          => (string) ($_POST['name'] ?? ''),
+      'type'          => (int) ($_POST['type'] ?? CampaignLogic::TYPE_HOLDING),
+      'charters_id'   => (int) ($_POST['charters_id'] ?? 0),
+      'entities_id'   => $launchEntityId,
+      'is_recursive'  => !empty($_POST['is_recursive']),
+      'users_id_manager' => (int) ($_POST['users_id_manager'] ?? 0),
+      'date_deadline' => (string) ($_POST['date_deadline'] ?? ''),
+   ];
+   if (isset($_POST['count_people'])) {
+      header('Content-Type: application/json; charset=UTF-8');
+      try {
+         $people = Campaign::countPeopleToInvite($launchInput);
+         echo json_encode(['message' => Campaign::audienceMessage($people), 'is_empty' => $people === 0]);
+      } catch (\RuntimeException $e) {
+         echo json_encode(['message' => $e->getMessage(), 'is_empty' => true]);
+      }
+      return;
+   }
    try {
-      // Issue #636 : groupes et profils à inclure et à exclure, contrôlés par CampaignScope.
-      $campaign = Campaign::launch(array_intersect_key($_POST, CampaignScope::LISTS) + [
-         'name'          => (string) ($_POST['name'] ?? ''),
-         'type'          => (int) ($_POST['type'] ?? CampaignLogic::TYPE_HOLDING),
-         'charters_id'   => (int) ($_POST['charters_id'] ?? 0),
-         'entities_id'   => $launchEntityId,
-         'is_recursive'  => !empty($_POST['is_recursive']),
-         'users_id_manager' => (int) ($_POST['users_id_manager'] ?? 0),
-         'date_deadline' => (string) ($_POST['date_deadline'] ?? ''),
-      ]);
+      $campaign = Campaign::launch($launchInput);
    } catch (\RuntimeException $e) {
       Session::addMessageAfterRedirect(htmlescape($e->getMessage()), false, ERROR);
       Html::back();
@@ -294,7 +294,7 @@ if ($id === 0) {
    }
 }
 
-$lines = $id > 0 ? $campaign->getReportLines() : [];
+$lines = $id > 0 ? CampaignLogic::toHandleFirst($campaign->getReportLines()) : [];
 TemplateRenderer::getInstance()->display('@assetsign/campaign_form.html.twig', [
    'campaign'         => $id > 0 ? $campaign->fields : null,
    'is_charter'       => $id > 0 && $campaign->isCharter(),

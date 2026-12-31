@@ -135,6 +135,27 @@ final class CampaignLogic
    public const OFFICE_TO_FIX    = 'to_fix';
    public const OFFICE_CORRECTED = 'corrected';
 
+   /** Ordre d'affichage du suivi : ce qui demande une action, puis ce qui est attendu, puis ce qui est réglé. */
+   private const OFFICE_ORDER = [self::OFFICE_TO_FIX => 0, self::OFFICE_PENDING => 1, self::OFFICE_CORRECTED => 2, self::OFFICE_CONFIRMED => 3];
+
+   private const ATTESTATION_ORDER = [self::ATTESTATION_DISCREPANCY => 0, self::ATTESTATION_PENDING => 1, self::ATTESTATION_CONFIRMED => 2, self::ATTESTATION_IGNORED => 3];
+
+   /**
+    * Lignes du suivi à l'écran, celles à corriger d'abord ; à égalité, l'ordre reçu est gardé. Les exports
+    * gardent l'ordre des invitations.
+    *
+    * @param list<array<string, mixed>> $lines Campaign::getReportLines()
+    * @return list<array<string, mixed>>
+    */
+   public static function toHandleFirst(array $lines): array {
+       $rank = static fn (array $line): int => isset($line['office']['state'])
+          ? self::OFFICE_ORDER[$line['office']['state']]
+          : self::ATTESTATION_ORDER[$line['status']] ?? 0;
+       usort($lines, static fn (array $a, array $b): int => $rank($a) <=> $rank($b));
+
+       return $lines;
+   }
+
    /**
     * Issue #670 : où en est la réponse d'une personne, d'après le lieu de sa fiche aujourd'hui. Une
     * correction appliquée puis effacée (synchronisation de l'annuaire, par exemple) redevient à traiter.

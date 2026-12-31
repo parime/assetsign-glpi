@@ -34,6 +34,7 @@
               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
               <input type="hidden" name="entities_id" value="{{ active_entity }}">
               <input type="hidden" name="charters_id" value="{{ outdated.id }}">
+              <div class="small mb-1">{{ outdated.audience|default('') }}</div>
               <button type="submit" name="launch_resign" value="1" class="btn btn-warning btn-sm"><i class="ti ti-send me-1"></i>{{ __('Leur faire signer la nouvelle version', 'assetsign') }}</button>
             </form>
           {% endif %}

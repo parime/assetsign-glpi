@@ -388,6 +388,7 @@ class OfflineApp extends CommonGLPI
            'send_later'        => __('Vos saisies restent sur cet appareil. Envoyez-les quand le réseau est revenu.', 'assetsign'),
            'campaigns'         => __('Inventaires emportés', 'assetsign'),
            'sheets'            => __('Fiches emportées', 'assetsign'),
+           'glpi'              => __('Retour à AssetSign dans GLPI', 'assetsign'),
            'nothing'           => __('Rien n\'est prêt sur cet appareil. Avec le réseau, ouvrez Parc > AssetSign > Mobile et choisissez ce que vous emportez.', 'assetsign'),
            'back'              => __('Retour à la liste', 'assetsign'),
            'expires'           => __('Effacé de cet appareil le %s', 'assetsign'),

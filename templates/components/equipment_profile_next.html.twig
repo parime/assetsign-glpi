@@ -1,0 +1,26 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Suite proposée après la création d'un profil de dotation (EquipmentProfile::post_addItem()) : sans personne
+   ni lieu, un profil n'a aucun effet. url : liste GLPI des utilisateurs ou des lieux. #}
+<strong>{{ __('Profil de dotation créé : il reste à le donner.', 'assetsign') }}</strong>
+{% if not is_active %}
+  {{ __('Il est inactif : cochez « Actif » pour pouvoir le choisir.', 'assetsign') }}
+{% endif %}
+{% if for_people %}
+  {{ __('Ouvrez la fiche d\'une personne, onglet « Dotation », ou cochez plusieurs personnes dans la liste, puis Actions > Modifier.', 'assetsign') }}
+{% else %}
+  {{ __('Ouvrez la fiche d\'un lieu, onglet « Dotation », ou cochez plusieurs lieux dans la liste, puis Actions > Modifier.', 'assetsign') }}
+{% endif %}
+<a class="text-decoration-underline" href="{{ url }}">{{ for_people ? __('Ouvrir la liste des utilisateurs', 'assetsign') : __('Ouvrir la liste des lieux', 'assetsign') }}</a>

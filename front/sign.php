@@ -166,6 +166,7 @@ try {
         'is_intervention' => $isIntervention,
         // Issue #558 : même texte figé que le PDF affiché sur la page.
         'specific_terms' => \GlpiPlugin\Assetsign\SpecificTerms::forSheet($assetsign),
+        'consent_label' => \GlpiPlugin\Assetsign\GeneralTerms::consentLabel($assetsign),
         'charter_link' => $isIntervention ? null : \GlpiPlugin\Assetsign\GeneralTerms::charterLink($assetsign),
         'expiry'     => $data['expiry'],
         'can_edit_damage_markers' => $assetsign->isStillEditable(),

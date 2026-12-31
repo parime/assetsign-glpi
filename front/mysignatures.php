@@ -199,7 +199,7 @@ if ($charterView !== null) {
 }
 
 if ($managedCampaign !== null) {
-    $lines = $managedCampaign->getReportLines();
+    $lines = CampaignLogic::toHandleFirst($managedCampaign->getReportLines());
     TemplateRenderer::getInstance()->display('@assetsign/my_campaign.html.twig', [
         'campaign'         => $managedCampaign->fields,
         'is_charter'       => $managedCampaign->isCharter(),

@@ -457,6 +457,81 @@ class Campaign extends Compat\Base\CampaignBase
    public static function launch(array $input): ?self {
        global $DB;
 
+       ['fields' => $campaignInput, 'selected' => $selected, 'restrict_to' => $restrictTo] = self::prepareLaunch($input);
+       $campaign = new self();
+
+       // Issue #633 : la campagne et la liste des personnes à inviter sont écrites ensemble ; les
+       // invitations partent ensuite par lots, le premier tout de suite.
+       $DB->beginTransaction();
+       try {
+          $id = (int) $campaign->add($campaignInput);
+          if ($id > 0 && $campaign->getFromDB($id)) {
+             CampaignQueue::add($id, CampaignQueue::KIND_INVITE, $campaign->peopleToInvite($selected, $restrictTo));
+          }
+          $DB->commit();
+       } catch (\Throwable $e) {
+          $DB->rollBack();
+          throw $e;
+       }
+       if ($id <= 0) {
+          return null;
+       }
+       CampaignQueue::run(CampaignQueue::SECONDS_REQUEST, $id);
+
+       return $campaign;
+   }
+
+   /**
+    * Nombre de personnes qu'un lancement inviterait, sans rien enregistrer ni envoyer : mêmes contrôles,
+    * même périmètre et même sélection que launch().
+    *
+    * @param array<string, mixed> $input comme pour launch()
+    * @throws \RuntimeException le lancement serait refusé, pour la même raison
+    */
+   public static function countPeopleToInvite(array $input): int {
+       ['fields' => $fields, 'selected' => $selected, 'restrict_to' => $restrictTo] = self::prepareLaunch($input);
+       $campaign = new self();
+       // Comme prepareInputForAdd() : la sélection est lue dans sa forme enregistrée.
+       $campaign->fields = [CampaignScope::COLUMN => $fields[CampaignScope::COLUMN]->toJson()] + $fields;
+
+       return count(array_unique($campaign->peopleToInvite($selected, $restrictTo)));
+   }
+
+   public static function audienceMessage(int $people): string {
+       return $people === 0
+           ? __('Aucune personne concernée par ces choix : personne ne serait invité.', 'assetsign')
+           : sprintf(_n('%d personne concernée : elle sera invitée au lancement.', '%d personnes concernées : elles seront invitées au lancement.', $people, 'assetsign'), $people);
+   }
+
+   /**
+    * Demande de signature d'une nouvelle version, aux seuls signataires d'une ancienne (issue #224).
+    *
+    * @return array{name: string, type: int, charters_id: int, only_outdated: bool, entities_id: int, is_recursive: bool, date_deadline: string}
+    */
+   public static function resignInput(int $entitiesId, int $chartersId): array {
+       // Issue #590 : délai propre à la charte, sinon celui de la configuration.
+       $deadlineDays = CharterSchedule::deadlineDays(self::resolveCharter($entitiesId, $chartersId), $entitiesId);
+
+       return [
+           'name'          => '',
+           'type'          => CampaignLogic::TYPE_CHARTER,
+           // Issue #517 : charte dont la nouvelle version est à signer.
+           'charters_id'   => $chartersId,
+           'only_outdated' => true,
+           'entities_id'   => $entitiesId,
+           'is_recursive'  => true,
+           'date_deadline' => date('Y-m-d', strtotime('+' . $deadlineDays . ' days')),
+       ];
+   }
+
+   /**
+    * Contrôles d'un lancement, et ce qu'il enregistrerait.
+    *
+    * @param array<string, mixed> $input
+    * @return array{fields: array<string, mixed>, selected: list<int>|null, restrict_to: array<int, int>|null}
+    * @throws \RuntimeException
+    */
+   private static function prepareLaunch(array $input): array {
        $asked = (int) ($input['type'] ?? CampaignLogic::TYPE_HOLDING);
        $type = match (true) {
            in_array($asked, CampaignLogic::TEXT_TYPES, true) => CampaignLogic::TYPE_CHARTER,
@@ -525,8 +600,7 @@ class Campaign extends Compat\Base\CampaignBase
                : sprintf(__('Charte informatique %s', 'assetsign'), date('Y')))
            : sprintf(__('Attestation de détention %s', 'assetsign'), date('Y'));
 
-       $campaign = new self();
-       $campaignInput = [
+       $fields = [
            'name'            => trim($input['name']) !== '' ? trim($input['name']) : $defaultName,
            'type'            => $isTerms ? CampaignLogic::TYPE_TERMS : $type,
            'charter_content' => $charter,
@@ -549,25 +623,7 @@ class Campaign extends Compat\Base\CampaignBase
            },
        ];
 
-       // Issue #633 : la campagne et la liste des personnes à inviter sont écrites ensemble ; les
-       // invitations partent ensuite par lots, le premier tout de suite.
-       $DB->beginTransaction();
-       try {
-          $id = (int) $campaign->add($campaignInput);
-          if ($id > 0 && $campaign->getFromDB($id)) {
-             CampaignQueue::add($id, CampaignQueue::KIND_INVITE, $campaign->peopleToInvite($selected, $restrictTo));
-          }
-          $DB->commit();
-       } catch (\Throwable $e) {
-          $DB->rollBack();
-          throw $e;
-       }
-       if ($id <= 0) {
-          return null;
-       }
-       CampaignQueue::run(CampaignQueue::SECONDS_REQUEST, $id);
-
-       return $campaign;
+       return ['fields' => $fields, 'selected' => $selected, 'restrict_to' => $restrictTo];
    }
 
    /**

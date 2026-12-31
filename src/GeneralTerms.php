@@ -165,6 +165,33 @@ final class GeneralTerms
          : null;
    }
 
+   /**
+    * Phrase que la personne accepte sur la page de signature : seulement ce que son document contient, avec
+    * les mêmes conditions que templates/pdf/handover.html.twig. Le texte n'est pas repris dans le PDF signé.
+    */
+   public static function consentLabel(Assetsign $sheet): string {
+      // Compte rendu d'intervention : le PDF y intitule ce texte « Attestation », pas « Conditions générales ».
+      if ((int) $sheet->fields['type'] === Assetsign::TYPE_INTERVENTION) {
+         return __('J\'ai lu le document ci-dessus et j\'accepte son contenu.', 'assetsign');
+      }
+      $terms = self::forSheet($sheet);
+      $hasText = static fn (string $html): bool => trim(html_entity_decode(strip_tags($html, '<img>')), " \n\r\t\u{a0}") !== '';
+      $general = $terms['include_content'] && $hasText($terms['content']);
+      $charter = $terms['include_charter']
+         && ($hasText($terms['charter_content']) || $terms['charter_url'] !== '' || !empty($terms['charter']));
+
+      return match ([$general, SpecificTerms::forSheet($sheet) !== [], $charter]) {
+         [true, true, true]   => __('J\'ai lu et j\'accepte les conditions générales, les conditions particulières et la charte informatique présentées dans le document ci-dessus.', 'assetsign'),
+         [true, true, false]  => __('J\'ai lu et j\'accepte les conditions générales et les conditions particulières présentées dans le document ci-dessus.', 'assetsign'),
+         [true, false, true]  => __('J\'ai lu et j\'accepte les conditions générales et la charte informatique présentées dans le document ci-dessus.', 'assetsign'),
+         [true, false, false] => __('J\'ai lu et j\'accepte les conditions générales présentées dans le document ci-dessus.', 'assetsign'),
+         [false, true, true]  => __('J\'ai lu et j\'accepte les conditions particulières et la charte informatique présentées dans le document ci-dessus.', 'assetsign'),
+         [false, true, false] => __('J\'ai lu et j\'accepte les conditions particulières présentées dans le document ci-dessus.', 'assetsign'),
+         [false, false, true] => __('J\'ai lu et j\'accepte la charte informatique présentée dans le document ci-dessus.', 'assetsign'),
+         default              => __('J\'ai lu le document ci-dessus et j\'accepte son contenu.', 'assetsign'),
+      };
+   }
+
    private static function frozen(Assetsign $sheet): ?array {
       $copy = json_decode((string) ($sheet->fields[self::COLUMN] ?? ''), true);
       return is_array($copy) ? $copy : null;
