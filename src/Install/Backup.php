@@ -128,6 +128,8 @@ final class Backup
         'glpi_plugin_assetsign_accessprofiles',
         'glpi_plugin_assetsign_badgeremovals',
         'glpi_plugin_assetsign_badgeaccesses',
+        'glpi_plugin_assetsign_groupings',
+        'glpi_plugin_assetsign_groupingallocations',
     ];
 
     /** Contextes de configuration du cœur propres au plugin (Compat\Http::CONFIG_CONTEXT). */

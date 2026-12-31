@@ -1,0 +1,73 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #673 : éléments comptés dans un nombre de la page des regroupements. #}
+{% set is_asset = kind not in ['locations', 'people'] %}
+<div class="container-xl my-3" id="assetsign-grouping-items">
+  <div class="card">
+    <div class="card-header d-flex flex-wrap align-items-center gap-2">
+      <h3 class="card-title mb-0"><i class="ti ti-list me-2"></i>{{ items.title }} ({{ items.count }})</h3>
+      {% if children %}<span class="badge bg-info-subtle text-info-emphasis">{{ __('Avec les regroupements enfants', 'assetsign') }}</span>{% endif %}
+      <a class="btn btn-sm btn-outline-secondary ms-auto" href="{{ self_url }}?{{ query|url_encode }}"><i class="ti ti-arrow-left me-1"></i>{{ __('Tous les regroupements', 'assetsign') }}</a>
+    </div>
+    {% if items.rows is empty %}
+      <div class="card-body text-secondary">{{ __('Aucun élément.', 'assetsign') }}</div>
+    {% else %}
+      <div class="table-responsive">
+        <table class="table table-vcenter card-table">
+          <thead><tr>
+            <th>{{ __('Nom', 'assetsign') }}</th>
+            {% if is_asset %}<th>{{ __('Type', 'assetsign') }}</th>{% endif %}
+            <th>{{ _n('Regroupement', 'Regroupements', 1, 'assetsign') }}</th>
+            {% if is_asset %}
+              <th>{{ __('Utilisateur', 'assetsign') }}</th>
+              <th>{{ __('Lieu', 'assetsign') }}</th>
+            {% endif %}
+            {% if kind != 'people' %}<th>{{ __('Entité', 'assetsign') }}</th>{% endif %}
+            {% if is_asset and shows.value %}<th class="text-end">{{ __('Valeur d\'achat', 'assetsign') }}</th>{% endif %}
+            {% if is_asset and shows.residual %}<th class="text-end">{{ __('Valeur résiduelle', 'assetsign') }}</th>{% endif %}
+          </tr></thead>
+          <tbody>
+            {% for item in items.rows %}
+              <tr>
+                <td>{% if item.url %}<a class="text-decoration-underline" href="{{ item.url }}">{{ item.name }}</a>{% else %}{{ item.name }}{% endif %}</td>
+                {% if is_asset %}<td>{{ item.type }}</td>{% endif %}
+                <td>
+                  {{ item.grouping }}
+                  {% if is_asset and params.grouping != 0 %}<div class="small text-secondary">{{ item.by_user ? __('par son utilisateur', 'assetsign') : __('par son lieu', 'assetsign') }}</div>{% endif %}
+                  {% if item.origin|default('') %}<div class="small text-secondary">{{ __('hérité de « %s »', 'assetsign')|format(item.origin) }}</div>{% endif %}
+                </td>
+                {% if is_asset %}
+                  <td>{{ item.user }}</td>
+                  <td>{{ item.location }}</td>
+                {% endif %}
+                {% if kind != 'people' %}<td>{{ item.entity }}</td>{% endif %}
+                {% if is_asset and shows.value %}<td class="text-end">{% if item.price %}{{ item.price }}{% else %}<span class="badge bg-warning-subtle text-warning-emphasis">{{ __('Sans prix', 'assetsign') }}</span>{% endif %}</td>{% endif %}
+                {% if is_asset and shows.residual %}<td class="text-end">{% if item.residual %}{{ item.residual }}{% else %}<span class="badge bg-warning-subtle text-warning-emphasis">{{ __('Inconnue', 'assetsign') }}</span>{% endif %}</td>{% endif %}
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% if items.count > limit %}
+        <div class="card-footer">
+          {% include 'components/pager.html.twig' with {
+            'start': start, 'count': items.count, 'limit': limit, 'href': self_url,
+            'additional_params': params|url_encode, 'no_limit_display': true
+          } %}
+        </div>
+      {% endif %}
+    {% endif %}
+  </div>
+</div>

@@ -65,6 +65,23 @@ class ResidualValue extends Compat\Base\ResidualValueBase
        ]);
    }
 
+   /**
+    * Valeur résiduelle : la saisie manuelle, sinon le calcul linéaire depuis le prix et la date d'achat. Null
+    * si rien n'est calculable (règles : PassportEvent::getResidualValue()).
+    */
+   public static function compute(?float $manual, ?string $buyDate, float $price, int $durationMonths): ?float {
+      if ($manual !== null) {
+          return $manual;
+      }
+       $bought = strtotime((string) $buyDate);
+      if ($bought === false || $price <= 0 || $durationMonths <= 0) {
+          return null;
+      }
+       $ageDays = max(0, (int) floor((time() - $bought) / DAY_TIMESTAMP));
+
+       return round($price * max(0.0, 1 - $ageDays / ($durationMonths * 30.44)), 2);
+   }
+
    public static function install(Migration $migration): void {
        global $DB;
        $table = self::getTable();

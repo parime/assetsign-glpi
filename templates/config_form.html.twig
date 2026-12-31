@@ -466,6 +466,20 @@
           {# Issue #268 : badges d'accès, désactivés par défaut. #}
           {{ include('@assetsign/_badge_settings.html.twig', badges|merge({can_edit: can_edit}), with_context = false) }}
 
+          {# Issue #673 : regroupements, désactivés par défaut. #}
+          <div class="mb-3 form-check">
+            <input type="hidden" name="enable_groupings" value="0">
+            <input type="checkbox" name="enable_groupings" value="1" class="form-check-input" id="enable_groupings" {{ config.enable_groupings|default(0) ? 'checked' : '' }}>
+            <label class="form-check-label" for="enable_groupings"><i class="ti ti-sitemap me-1"></i>{{ __('Regrouper les lieux et les personnes par direction ou par service', 'assetsign') }}</label>
+            <div class="form-text">{{ __('Ajoute l\'intitulé « Regroupements », à plusieurs niveaux et avec un responsable, son choix dans la fiche des lieux et des utilisateurs de cette entité, et une page de statistiques : lieux, personnes, nombre et valeur des matériels.', 'assetsign') }}</div>
+            {% if grouping_links %}
+              <div class="mt-1">
+                {% if grouping_links.list_url %}<a class="text-decoration-underline me-3" href="{{ grouping_links.list_url }}">{{ __('Créer et organiser les regroupements', 'assetsign') }}</a>{% endif %}
+                {% if grouping_links.stats_url %}<a class="text-decoration-underline" href="{{ grouping_links.stats_url }}">{{ __('Voir les statistiques', 'assetsign') }}</a>{% endif %}
+              </div>
+            {% endif %}
+          </div>
+
           {# Issue #569 : espace « Mon équipe » du responsable, désactivé par défaut (données de personnes). #}
           <div class="mb-3 form-check">
             <input type="hidden" name="enable_team_space" value="0">
