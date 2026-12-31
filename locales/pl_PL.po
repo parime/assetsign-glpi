@@ -18212,3 +18212,106 @@ msgid ""
 msgstr ""
 "Żaden formularz nie zostanie wysłany: ten jest w koszu. Przypisanie sprzętu w"
 " GLPI się nie zmienia."
+
+#, php-format
+msgid "%d personne concernée : elle sera invitée au lancement."
+msgid_plural "%d personnes concernées : elles seront invitées au lancement."
+msgstr[0] "%d osoba objęta: zostanie zaproszona przy uruchomieniu."
+msgstr[1] "%d osoby objęte: zostaną zaproszone przy uruchomieniu."
+msgstr[2] "%d osób objętych: zostaną zaproszone przy uruchomieniu."
+
+#, php-format
+msgid "%d repère"
+msgid_plural "%d repères"
+msgstr[0] "%d znacznik"
+msgstr[1] "%d znaczniki"
+msgstr[2] "%d znaczników"
+
+#, php-format
+msgid "%d signature"
+msgid_plural "%d signatures"
+msgstr[0] "%d podpis"
+msgstr[1] "%d podpisy"
+msgstr[2] "%d podpisów"
+
+msgid "Aucune date de retour"
+msgstr "Brak daty zwrotu"
+
+msgid "Aucune personne concernée par ces choix : personne ne serait invité."
+msgstr "Nikt nie odpowiada temu wyborowi: nikt nie zostałby zaproszony."
+
+msgid "Calcul du nombre de personnes…"
+msgstr "Obliczanie liczby osób…"
+
+msgid "Le nombre de personnes n'a pas pu être calculé."
+msgstr "Nie udało się obliczyć liczby osób."
+
+msgid "Déjà imprimée"
+msgstr "Już wydrukowano"
+
+msgid "Renseignées"
+msgstr "Uzupełnione"
+
+msgid "Il est inactif : cochez « Actif » pour pouvoir le choisir."
+msgstr "Jest nieaktywny: zaznacz „Aktywny”, aby móc go wybrać."
+
+msgid ""
+"J'ai lu et j'accepte la charte informatique présentée dans le document ci-"
+"dessus."
+msgstr ""
+"Przeczytałem(-am) i akceptuję regulamin IT przedstawiony w powyższym "
+"dokumencie."
+
+msgid ""
+"J'ai lu et j'accepte les conditions générales et les conditions particulières"
+" présentées dans le document ci-dessus."
+msgstr ""
+"Przeczytałem(-am) i akceptuję warunki ogólne oraz warunki szczególne "
+"przedstawione w powyższym dokumencie."
+
+msgid ""
+"J'ai lu et j'accepte les conditions générales présentées dans le document ci-"
+"dessus."
+msgstr ""
+"Przeczytałem(-am) i akceptuję warunki ogólne przedstawione w powyższym "
+"dokumencie."
+
+msgid ""
+"J'ai lu et j'accepte les conditions particulières et la charte informatique "
+"présentées dans le document ci-dessus."
+msgstr ""
+"Przeczytałem(-am) i akceptuję warunki szczególne oraz regulamin IT "
+"przedstawione w powyższym dokumencie."
+
+msgid ""
+"J'ai lu et j'accepte les conditions particulières présentées dans le document"
+" ci-dessus."
+msgstr ""
+"Przeczytałem(-am) i akceptuję warunki szczególne przedstawione w powyższym "
+"dokumencie."
+
+msgid ""
+"Ouvrez la fiche d'un lieu, onglet « Dotation », ou cochez plusieurs lieux "
+"dans la liste, puis Actions > Modifier."
+msgstr ""
+"Otwórz lokalizację, zakładka „Wyposażenie”, lub zaznacz kilka lokalizacji na "
+"liście, a następnie Akcje > Zmień."
+
+msgid ""
+"Ouvrez la fiche d'une personne, onglet « Dotation », ou cochez plusieurs "
+"personnes dans la liste, puis Actions > Modifier."
+msgstr ""
+"Otwórz kartę osoby, zakładka „Wyposażenie”, lub zaznacz kilka osób na liście,"
+" a następnie Akcje > Zmień."
+
+msgid "Ouvrir la liste des lieux"
+msgstr "Otwórz listę lokalizacji"
+
+msgid "Ouvrir la liste des utilisateurs"
+msgstr "Otwórz listę użytkowników"
+
+msgid "Profil de dotation créé : il reste à le donner."
+msgstr "Profil wyposażenia utworzony: pozostaje go przypisać."
+
+msgid "Retour à AssetSign dans GLPI"
+msgstr "Powrót do AssetSign w GLPI"

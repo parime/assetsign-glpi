@@ -18286,3 +18286,103 @@ msgid ""
 msgstr ""
 "Aucune fiche ne sera envoyée : celle-ci est à la corbeille. L'attribution du "
 "matériel dans GLPI ne change pas."
+
+#, php-format
+msgid "%d personne concernée : elle sera invitée au lancement."
+msgid_plural "%d personnes concernées : elles seront invitées au lancement."
+msgstr[0] "%d personne concernée : elle sera invitée au lancement."
+msgstr[1] "%d personnes concernées : elles seront invitées au lancement."
+
+#, php-format
+msgid "%d repère"
+msgid_plural "%d repères"
+msgstr[0] "%d repère"
+msgstr[1] "%d repères"
+
+#, php-format
+msgid "%d signature"
+msgid_plural "%d signatures"
+msgstr[0] "%d signature"
+msgstr[1] "%d signatures"
+
+msgid "Aucune date de retour"
+msgstr "Aucune date de retour"
+
+msgid "Aucune personne concernée par ces choix : personne ne serait invité."
+msgstr "Aucune personne concernée par ces choix : personne ne serait invité."
+
+msgid "Calcul du nombre de personnes…"
+msgstr "Calcul du nombre de personnes…"
+
+msgid "Le nombre de personnes n'a pas pu être calculé."
+msgstr "Le nombre de personnes n'a pas pu être calculé."
+
+msgid "Déjà imprimée"
+msgstr "Déjà imprimée"
+
+msgid "Renseignées"
+msgstr "Renseignées"
+
+msgid "Il est inactif : cochez « Actif » pour pouvoir le choisir."
+msgstr "Il est inactif : cochez « Actif » pour pouvoir le choisir."
+
+msgid ""
+"J'ai lu et j'accepte la charte informatique présentée dans le document ci-"
+"dessus."
+msgstr ""
+"J'ai lu et j'accepte la charte informatique présentée dans le document ci-"
+"dessus."
+
+msgid ""
+"J'ai lu et j'accepte les conditions générales et les conditions particulières"
+" présentées dans le document ci-dessus."
+msgstr ""
+"J'ai lu et j'accepte les conditions générales et les conditions particulières"
+" présentées dans le document ci-dessus."
+
+msgid ""
+"J'ai lu et j'accepte les conditions générales présentées dans le document ci-"
+"dessus."
+msgstr ""
+"J'ai lu et j'accepte les conditions générales présentées dans le document ci-"
+"dessus."
+
+msgid ""
+"J'ai lu et j'accepte les conditions particulières et la charte informatique "
+"présentées dans le document ci-dessus."
+msgstr ""
+"J'ai lu et j'accepte les conditions particulières et la charte informatique "
+"présentées dans le document ci-dessus."
+
+msgid ""
+"J'ai lu et j'accepte les conditions particulières présentées dans le document"
+" ci-dessus."
+msgstr ""
+"J'ai lu et j'accepte les conditions particulières présentées dans le document"
+" ci-dessus."
+
+msgid ""
+"Ouvrez la fiche d'un lieu, onglet « Dotation », ou cochez plusieurs lieux "
+"dans la liste, puis Actions > Modifier."
+msgstr ""
+"Ouvrez la fiche d'un lieu, onglet « Dotation », ou cochez plusieurs lieux "
+"dans la liste, puis Actions > Modifier."
+
+msgid ""
+"Ouvrez la fiche d'une personne, onglet « Dotation », ou cochez plusieurs "
+"personnes dans la liste, puis Actions > Modifier."
+msgstr ""
+"Ouvrez la fiche d'une personne, onglet « Dotation », ou cochez plusieurs "
+"personnes dans la liste, puis Actions > Modifier."
+
+msgid "Ouvrir la liste des lieux"
+msgstr "Ouvrir la liste des lieux"
+
+msgid "Ouvrir la liste des utilisateurs"
+msgstr "Ouvrir la liste des utilisateurs"
+
+msgid "Profil de dotation créé : il reste à le donner."
+msgstr "Profil de dotation créé : il reste à le donner."
+
+msgid "Retour à AssetSign dans GLPI"
+msgstr "Retour à AssetSign dans GLPI"
