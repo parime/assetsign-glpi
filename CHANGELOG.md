@@ -31,11 +31,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   interdire. Nouveau droit « Dotation - Dérogation » (Administration > Profils > AssetSign), donné à la mise à
   jour aux seuls profils qui modifient la configuration du plugin. Le taux de conformité compte les exceptions.
 
+### Changed
+
+- **Gabarit d'attribution : les champs d'une case décochée sont cachés** (#654). Sans « Inclure les conditions
+  générales dans le PDF », le texte des conditions générales ne s'affiche plus ; sans « Inclure la charte
+  informatique dans le PDF », ni la liste des chartes ni le texte propre au gabarit. Rien n'est effacé : la
+  saisie revient en recochant la case. Sur le gabarit d'attribution par défaut, une phrase rappelle que la
+  charte historique des campagnes reprend son texte, case cochée ou non.
+- **Contrôles d'accès, affichage des saisies libres (XSS) et téléversements vérifiés aussi sur GLPI 12** par
+  l'intégration continue, avec les mêmes exigences que sur GLPI 11. Aucun changement à l'écran.
+
 ### Fixed
 
 - **Allemand** : « Conforme » s'affichait « Unverändert » (inchangé) sur les dotations ; c'est maintenant « Konform ».
 
 ## [2.54.0] - 2026-12-31
+
+- Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).
 
 ### Added
 

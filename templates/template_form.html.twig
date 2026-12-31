@@ -77,7 +77,8 @@
         <input type="checkbox" name="include_content" value="1" class="form-check-input" id="include_content" {{ item.fields.include_content|default(1) ? 'checked' : '' }}>
         <label class="form-check-label" for="include_content">{{ __('Inclure les conditions générales dans le PDF', 'assetsign') }}</label>
       </div>
-      <div class="mb-3">
+      {# Issue #654 : caché quand sa case est décochée (public/js/shown-by.js), mais toujours envoyé. #}
+      <div class="mb-3" data-assetsign-shown-by="include_content">
         {{ fields.textareaField('content', item.fields.content|default(default_content.content), __('Conditions générales (contrat)', 'assetsign'), {'enable_richtext': true, 'enable_images': false, 'rows': 8, 'readonly': not can_save, 'full_width': true, 'is_horizontal': false}) }}
         {% if is_new and not is_copy %}
           <div class="form-text">{{ __('Texte de départ pré-rempli à titre d\'exemple : modifiez-le ou effacez-le librement.', 'assetsign') }}</div>
@@ -94,6 +95,12 @@
       {# Issue #622 : charte de la liste. Le texte saisi avant cette liste reste proposé, et modifiable. #}
       {% set own_charter_text = default_content.charter_content|default('') %}
       {% set charters_id = item.fields.plugin_assetsign_charters_id|default(0) %}
+      {# La charte « historique » reprend le texte propre au gabarit d'attribution par défaut, case
+         cochée ou non : la personne doit savoir où le modifier. #}
+      {% if own_charter_text and not is_new and item.fields.type == handover_type and item.fields.is_default %}
+        <div class="form-text mt-n2 mb-3" data-assetsign-historic-charter>{{ __('La charte historique des campagnes reprend le texte propre à ce gabarit, même case décochée : cochez la case pour le modifier.', 'assetsign') }}</div>
+      {% endif %}
+      <div data-assetsign-shown-by="include_charter">
       <div class="mb-3">
         <label class="form-label" for="assetsign-template-charter">{{ __('Charte informatique', 'assetsign') }}</label>
         <select class="form-select" id="assetsign-template-charter" name="plugin_assetsign_charters_id" aria-describedby="assetsign-template-charter-help">
@@ -115,6 +122,7 @@
           <div class="form-text">{{ __('Texte saisi avant la liste des chartes. Il reste enregistré si vous choisissez une charte, et revient si vous reprenez ce choix.', 'assetsign') }}</div>
         </div>
       {% endif %}
+      </div>
 
       {# Issue #274 : maîtrise documentaire du modèle (en-tête ISO des PDF, si activé). #}
       {% include '@assetsign/_template_doc_control_fields.html.twig' with {tpl: item.fields} %}
@@ -180,6 +188,7 @@
   // cf. commentaire de Config::showConfigForm().
   window.ASSETSIGN_PREVIEW_CSRF_TOKEN = {{ preview_csrf_token|json_encode|raw }};
 </script>
+<script src="{{ config('root_doc') }}/plugins/assetsign/js/shown-by.js?v={{ constant('PLUGIN_ASSETSIGN_VERSION') }}"></script>
 <script src="{{ config('root_doc') }}/plugins/assetsign/js/variables.js?v={{ constant('PLUGIN_ASSETSIGN_VERSION') }}"></script>
 <script src="{{ config('root_doc') }}/plugins/assetsign/js/sign/csrf-queue.js?v={{ constant('PLUGIN_ASSETSIGN_VERSION') }}"></script>
 <script src="{{ config('root_doc') }}/plugins/assetsign/js/sign/live-preview.js?v={{ constant('PLUGIN_ASSETSIGN_VERSION') }}"></script>

@@ -33,6 +33,14 @@ JAR=$(mktemp)
 DIR=$(mktemp -d)
 FAIL=0
 id() { jq -r ".$1" <<< "$IDS"; }
+# GLPI 11 protège ses formulaires par un jeton ; GLPI 12 par l'origine de la requête, que le navigateur
+# annonce dans Sec-Fetch-Site. ORIGIN accompagne chaque envoi.
+MAJOR=$(id glpi_major)
+case $MAJOR in
+  11) ORIGIN=() ;;
+  12) ORIGIN=(-H 'Sec-Fetch-Site: same-origin') ;;
+  *) echo "::error::version de GLPI inconnue : $MAJOR"; exit 1 ;;
+esac
 state() { eval "$STATE_CMD" | tail -1; }
 field() { jq -r ".$2" <<< "$1"; }
 expect() { # libelle, attendu, obtenu
@@ -52,11 +60,11 @@ login() { # identifiant, mot de passe
   echo "::error::connexion impossible pour $1"; exit 1
 }
 upload_logo() { # fichier local, nom annonce
-  curl -s -o /dev/null -w '%{http_code}' -c "$JAR" -b "$JAR" -F update=1 -F entities_id=0 \
+  curl -s -o /dev/null -w '%{http_code}' -c "$JAR" -b "$JAR" "${ORIGIN[@]}" -F update=1 -F entities_id=0 \
     -F "_glpi_csrf_token=$(csrf)" -F "logo_file=@$1;filename=$2" "$P/config.php"
 }
 attach() { # id du mouvement, fichier local, nom annonce
-  curl -s -o /dev/null -w '%{http_code}' -c "$JAR" -b "$JAR" -F attach_document=1 -F "id=$1" \
+  curl -s -o /dev/null -w '%{http_code}' -c "$JAR" -b "$JAR" "${ORIGIN[@]}" -F attach_document=1 -F "id=$1" \
     -F "_glpi_csrf_token=$(csrf)" -F "document_file=@$2;filename=$3" "$P/movement.form.php?id=$1"
 }
 
@@ -118,11 +126,11 @@ expect "technicien de A : joindre a un mouvement de A" $(($(field "$s4" movement
 
 # --- Import de configuration (issue #279) : le logo du fichier est controle sur son contenu reel ---
 import_preview() { # fichier JSON local -> corps de la reponse
-  curl -s -c "$JAR" -b "$JAR" -F preview=1 -F entities_id=0 -F with_logo=1 -F "_glpi_csrf_token=$(csrf)" \
+  curl -s -c "$JAR" -b "$JAR" "${ORIGIN[@]}" -F preview=1 -F entities_id=0 -F with_logo=1 -F "_glpi_csrf_token=$(csrf)" \
     -F "config_file=@$1;filename=config.json;type=application/json" "$P/configtransfer.php"
 }
 import_apply() { # jeton de simulation
-  curl -s -o /dev/null -w '%{http_code}' -c "$JAR" -b "$JAR" -d apply=1 -d "import_token=$1" \
+  curl -s -o /dev/null -w '%{http_code}' -c "$JAR" -b "$JAR" "${ORIGIN[@]}" -d apply=1 -d "import_token=$1" \
     -d "_glpi_csrf_token=$(csrf)" "$P/configtransfer.php"
 }
 config_with_logo() { # type annonce, contenu en base64
@@ -157,7 +165,7 @@ expect "aucun fichier executable stocke apres import" 0 "$(field "$(state)" exec
 
 # --- Photos de l'etat des lieux (issue #369) : images reelles uniquement, reencodees ---
 photo() { # id de la feuille, fichier local, nom annonce
-  curl -s -o /dev/null -w '%{http_code}' -c "$JAR" -b "$JAR" -F add_condition_photos=1 -F "id=$1"     -F "_glpi_csrf_token=$(csrf)" -F "condition_photos[]=@$2;filename=$3" "$P/assetsign.form.php"
+  curl -s -o /dev/null -w '%{http_code}' -c "$JAR" -b "$JAR" "${ORIGIN[@]}" -F add_condition_photos=1 -F "id=$1"     -F "_glpi_csrf_token=$(csrf)" -F "condition_photos[]=@$2;filename=$3" "$P/assetsign.form.php"
 }
 base64 -d <<< 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=' > "$DIR/photo.png"
 cat "$DIR/photo.png" "$DIR/script" > "$DIR/photo-polyglot.png"
@@ -182,7 +190,7 @@ login glpi glpi
 
 # --- Scan signe sur papier (issue #276) : PDF, JPEG ou PNG reels uniquement ---
 paper() { # id de la feuille, fichier local, nom annonce
-  curl -s -o /dev/null -w '%{http_code}' -c "$JAR" -b "$JAR" -F attach_paper_scan=1 -F "id=$1"     -F "_glpi_csrf_token=$(csrf)" -F "paper_scan=@$2;filename=$3" "$P/assetsign.form.php"
+  curl -s -o /dev/null -w '%{http_code}' -c "$JAR" -b "$JAR" "${ORIGIN[@]}" -F attach_paper_scan=1 -F "id=$1"     -F "_glpi_csrf_token=$(csrf)" -F "paper_scan=@$2;filename=$3" "$P/assetsign.form.php"
 }
 base64 -d <<< 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=' > "$DIR/scan.png"
 s10=$(state)
