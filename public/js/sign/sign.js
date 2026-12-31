@@ -256,7 +256,7 @@
         statusMsg.textContent = window.ASSETSIGN_I18N.sending;
 
         var image = mode === 'typed' ? typedCanvas.toDataURL('image/png') : signaturePad.toDataURL('image/png');
-        post('sign', { signature: image, signature_method: mode }).then(function (data) {
+        post('sign', { signature: image, signature_method: mode, consent: consentBox.checked ? '1' : '0' }).then(function (data) {
             if (data.success && window.ASSETSIGN_KIOSK) {
                 lockKiosk(window.ASSETSIGN_KIOSK);
             } else if (data.success) {

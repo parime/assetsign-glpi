@@ -128,6 +128,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
        if ($signatureImage === '') {
            throw new \RuntimeException(__('Signature manquante.', 'assetsign'));
        }
+       if (($_POST['consent'] ?? '') !== '1') {
+           throw new \RuntimeException(__('Cochez la case d\'acceptation avant de signer.', 'assetsign'));
+       }
        $controller->submit($token, $signatureImage, $meta);
 
        echo json_encode(['success' => true]);
