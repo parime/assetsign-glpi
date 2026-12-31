@@ -9,13 +9,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- **Badges d'accès** (#268), désactivé par défaut (Configuration > Général). Un badge est un actif personnalisé de
-  GLPI, à choisir ou à créer d'un clic : il se remet et se rend contre signature comme tout matériel. S'y ajoutent
-  ses profils d'accès (nouvel intitulé, date de fin facultative), repris sur la feuille de remise et le PDF signé ;
-  au départ d'une personne, la liste de ses badges et des accès à retirer, avec une case confirmée par une
-  personne (qui, quand) ; le même rappel en cas de perte ou de vol ; et la liste des badges à désactiver, dans
-  « Matériel à récupérer », avec export CSV pour l'équipe du contrôle d'accès. Rien n'est envoyé à ce système.
-  Le numéro du badge n'apparaît en clair que pour les personnes qui peuvent lire le badge ou qui le détiennent.
 - **Campagne « Confirmation du bureau d'appartenance »** (#670). Chaque personne voit le lieu de sa fiche GLPI,
   entouré sur le plan de l'étage quand son contour est dessiné, puis répond « C'est bien mon bureau » ou « Ce n'est
   pas mon bureau » en proposant le bon. Aucune signature. La fiche GLPI ne change pas toute seule : un gestionnaire
@@ -32,8 +25,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- Import de configuration : sur une installation où les types d'événements du Passeport n'avaient jamais été réglés,
-  l'import ne masque plus tout l'historique.
 - **Fiche utilisateur, onglet AssetSign** : le texte du bouton « Préparer une passation groupée » ne déborde
   plus ; le bouton passe à la ligne quand la place manque, en français, en anglais et en allemand.
 - **Mes signatures à 320 px de large** (zoom 400 %) : les documents à signer s'empilent, et le bouton « Signer »
@@ -42,6 +33,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   des gabarits refaite.
 - **Tests** : `TemplateCharterTest` et `MenuSectionTest` ne dépendent plus des autres tests ni des options laissées
   actives sur l'instance.
+
+## [2.60.0] - 2026-12-31
+
+- Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).
+
+### Added
+
+- **Badges d'accès** (#268), désactivé par défaut (Configuration > Général). Un badge est un actif personnalisé de
+  GLPI, à choisir ou à créer d'un clic : il se remet et se rend contre signature comme tout matériel. S'y ajoutent
+  ses profils d'accès (nouvel intitulé, date de fin facultative), repris sur la feuille de remise et le PDF signé ;
+  au départ d'une personne, la liste de ses badges et des accès à retirer, avec une case confirmée par une
+  personne (qui, quand) ; le même rappel en cas de perte ou de vol ; et la liste des badges à désactiver, dans
+  « Matériel à récupérer », avec export CSV pour l'équipe du contrôle d'accès. Rien n'est envoyé à ce système.
+  Le numéro du badge n'apparaît en clair que pour les personnes qui peuvent lire le badge ou qui le détiennent.
+
+### Fixed
+
+- Import de configuration : sur une installation où les types d'événements du Passeport n'avaient jamais été réglés,
+  l'import ne masque plus tout l'historique.
 
 ## [2.59.0] - 2026-12-31
 
