@@ -475,9 +475,25 @@
     display: block;
 }
 
-/* La liste garde son bord quand sa première ligne, un lieu pas encore dessiné, est masquée. */
-[data-outline-row].d-none + [data-outline-row] {
-    border-top-width: 1px;
+/* Le bord du haut est celui de la liste : des lignes masquées peuvent précéder la première visible. */
+[data-outline-list],
+.assetsign-plan-picker {
+    border-top: 1px solid var(--tblr-border-color);
+}
+
+[data-outline-list] > li,
+.assetsign-plan-picker > li {
+    border-top-width: 0;
+}
+
+[data-outline-list]:not(:has(> .d-flex)),
+.assetsign-plan-picker:not(:has(> :not([hidden]))) {
+    border-top: 0;
+}
+
+.assetsign-plan-picker {
+    max-height: 16rem;
+    overflow-y: auto;
 }
 
 /* Un clic sert à placer du matériel ou à poser un point, pas à ouvrir un lieu. */

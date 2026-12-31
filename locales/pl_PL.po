@@ -16475,3 +16475,29 @@ msgstr "Usunąć plan, położenia sprzętu i obrysy lokalizacji?"
 
 msgid "Un lieu qui le contient a un plan, mais son image est introuvable :"
 msgstr "Lokalizacja nadrzędna ma plan, ale nie znaleziono jego obrazu:"
+
+msgid "Chercher un lieu"
+msgstr "Szukaj lokalizacji"
+
+msgid "Contour enregistré : %1$s. Lieu suivant : %2$s"
+msgstr "Zapisano obrys: %1$s. Następna lokalizacja: %2$s"
+
+msgid "Dessiné"
+msgstr "Narysowane"
+
+msgid ""
+"Seuls les %d premiers lieux sans contour sont proposés. Les suivants "
+"apparaîtront au fur et à mesure, après rechargement de la page."
+msgstr ""
+"Wyświetlane są tylko pierwsze lokalizacje bez obrysu (%d). Kolejne pojawią "
+"się stopniowo, po odświeżeniu strony."
+
+msgid "Choisissez un lieu, tracez-le sur le plan, puis passez au suivant."
+msgstr ""
+"Wybierz lokalizację, narysuj ją na planie, a następnie przejdź do kolejnej."
+
+msgid "Lieux à dessiner"
+msgstr "Lokalizacje do narysowania"
+
+msgid "Enregistrer et dessiner le suivant"
+msgstr "Zapisz i narysuj następną"

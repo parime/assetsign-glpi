@@ -15,6 +15,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   souris, au doigt ou au clavier. Les contours sont semi-transparents et ouvrent la fiche du lieu ; leur nom
   s'affiche en option, et une liste texte les reprend. Chacun ne voit que les lieux auxquels il a accès dans GLPI.
   Suit l'option « Placer le matériel sur le plan des locaux », désactivée par défaut.
+- **Tous les bureaux d'un étage dessinés depuis la fiche de l'étage** (#657). La liste « Lieux à dessiner », avec
+  recherche, montre d'abord les lieux sans contour ; « Enregistrer et dessiner le suivant » passe au lieu suivant
+  sans recharger la page.
 
 ## [2.57.0] - 2026-12-31
 

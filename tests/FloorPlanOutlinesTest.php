@@ -26,6 +26,7 @@ use GlpiPlugin\Assetsign\FloorPlanAssets;
 use GlpiPlugin\Assetsign\FloorPlanOutlines;
 use GlpiPlugin\Assetsign\Image\SafeImage;
 use GlpiPlugin\Assetsign\Install\Backup;
+use GlpiPlugin\Assetsign\Profile;
 use Location;
 use PHPUnit\Framework\Attributes\DataProvider;
 
@@ -321,6 +322,56 @@ final class FloorPlanOutlinesTest extends AssetsignTestCase
       self::assertStringNotContainsString('data-outline-edit=', self::html($this->office));
       $this->expectException(AccessDeniedHttpException::class);
       FloorPlanOutlines::drawable($plan, $this->office->getID());
+   }
+
+   public function testPlanOwnerOffersThePlacesToDraw(): void {
+      $plan = $this->plan($this->floor);
+      FloorPlanOutlines::save($plan, $this->area, self::LARGE);
+      $this->location('Hors du plan', $this->building);
+      $toDraw = FloorPlanOutlines::toDraw($plan, FloorPlanOutlines::load($plan));
+      self::assertSame([['Bureau', 'Secteur', '']], array_map(static fn (array $p): array => [$p['name'], $p['parents'], $p['points']], $toDraw['places']));
+      self::assertFalse($toDraw['truncated']);
+      self::assertSame(['Secteur', 'Bureau'], array_column(FloorPlan::tabData($this->floor)['outlines'], 'name'));
+      self::assertSame(['Secteur', 'Bureau'], array_column(FloorPlan::tabData($this->office)['outlines'], 'name'));
+
+      $html = self::html($this->floor);
+      self::assertStringContainsString('data-pick="' . $this->office->getID() . '"', $html);
+      self::assertStringContainsString('data-pick="' . $this->area->getID() . '"', $html);
+      self::assertStringNotContainsString('data-pick=', self::html($this->office));
+
+      // Lieu lisible mais pas modifiable : rien à dessiner.
+      $_SESSION['glpiactiveprofile']['location'] = READ;
+      self::assertSame([], FloorPlanOutlines::toDraw($plan, [])['places']);
+      self::assertStringNotContainsString('data-pick', self::html($this->floor));
+      $_SESSION['glpiactiveprofile']['location'] = ALLSTANDARDRIGHT;
+      $_SESSION['glpiactiveprofile'][Profile::RIGHT_ASSETSIGN] = READ;
+      self::assertSame([], FloorPlanOutlines::toDraw($plan, [])['places']);
+   }
+
+   public function testPlacesToDrawStayInTheEntityAndAreLimited(): void {
+      global $DB;
+      $other = $this->newEntity();
+      $this->activate([$this->entityId, $other]);
+      $plan = $this->plan($this->floor);
+      $this->location('Bureau B', $this->floor, $other);
+      self::assertContains('Bureau B', array_column(FloorPlanOutlines::toDraw($plan, [])['places'], 'name'));
+      $this->activate([$this->entityId]);
+      self::assertSame(['Secteur', 'Bureau'], array_column(FloorPlanOutlines::toDraw($plan, [])['places'], 'name'));
+      self::assertStringNotContainsString('Bureau B', self::html($this->floor));
+
+      // Fonction désactivée dans l'entité du lieu contenu : il n'est pas proposé.
+      $DB->update(Config::getTable(), ['enable_floor_plans' => 0], ['entities_id' => $other]);
+      $this->activate([$this->entityId, $other]);
+      self::assertNotContains('Bureau B', array_column(FloorPlanOutlines::toDraw($plan, [])['places'], 'name'));
+
+      for ($i = 0; $i < FloorPlanOutlines::MAX_TO_DRAW; $i++) {
+         $DB->insert('glpi_locations', ['name' => "S$i", 'completename' => "S$i", 'entities_id' => $this->entityId, 'locations_id' => $this->floor->getID(), 'level' => 3]);
+      }
+      $this->location('Dernier', $this->floor); // Vide le cache de l'arborescence.
+      $toDraw = FloorPlanOutlines::toDraw($plan, []);
+      self::assertTrue($toDraw['truncated']);
+      self::assertLessThanOrEqual(FloorPlanOutlines::MAX_TO_DRAW, count($toDraw['places']));
+      self::assertStringContainsString((string) FloorPlanOutlines::MAX_TO_DRAW, self::html($this->floor));
    }
 
    public function testNamesAreEscaped(): void {

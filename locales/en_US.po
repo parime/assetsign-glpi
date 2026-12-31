@@ -16281,3 +16281,29 @@ msgstr ""
 msgid "Un lieu qui le contient a un plan, mais son image est introuvable :"
 msgstr ""
 "A location that contains it has a floor plan, but its image cannot be found:"
+
+msgid "Chercher un lieu"
+msgstr "Search for a location"
+
+msgid "Contour enregistré : %1$s. Lieu suivant : %2$s"
+msgstr "Outline saved: %1$s. Next location: %2$s"
+
+msgid "Dessiné"
+msgstr "Drawn"
+
+msgid ""
+"Seuls les %d premiers lieux sans contour sont proposés. Les suivants "
+"apparaîtront au fur et à mesure, après rechargement de la page."
+msgstr ""
+"Only the first %d locations without an outline are listed. The next ones "
+"appear as you go, after reloading the page."
+
+msgid "Choisissez un lieu, tracez-le sur le plan, puis passez au suivant."
+msgstr ""
+"Choose a location, trace it on the floor plan, then move on to the next one."
+
+msgid "Lieux à dessiner"
+msgstr "Locations to draw"
+
+msgid "Enregistrer et dessiner le suivant"
+msgstr "Save and draw the next one"

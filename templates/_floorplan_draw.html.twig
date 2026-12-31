@@ -23,6 +23,7 @@
      data-text-removed="{{ __('Point supprimé. Points restants : %d', 'assetsign') }}"
      data-text-max="{{ __('Nombre maximal de points atteint : %d', 'assetsign') }}"
      data-text-saved="{{ __('Contour enregistré : %s', 'assetsign') }}"
+     data-text-next="{{ __('Contour enregistré : %1$s. Lieu suivant : %2$s', 'assetsign') }}"
      data-text-erased="{{ __('Contour effacé : %s', 'assetsign') }}"
      data-text-canceled="{{ __('Dessin abandonné, rien n\'a été modifié.', 'assetsign') }}"
      data-text-invalid="{{ __('Ce contour est trop petit ou incomplet : écartez ses points puis enregistrez de nouveau.', 'assetsign') }}"
@@ -36,6 +37,7 @@
     <p class="small mb-2" id="assetsign-outline-help">{{ __('Cliquez ou touchez le plan à chaque angle, puis faites glisser les points pour les ajuster. Au clavier : « Ajouter un point », puis les flèches pour le déplacer (Maj : plus vite), Suppr pour le retirer, Échap pour abandonner.', 'assetsign') }}</p>
     <div class="d-flex flex-wrap gap-2">
       <button type="button" class="btn btn-sm btn-primary" data-outline-save disabled><i class="ti ti-device-floppy me-1" aria-hidden="true"></i>{{ __('Enregistrer le contour', 'assetsign') }}</button>
+      <button type="button" class="btn btn-sm btn-outline-primary" data-outline-save-next disabled hidden><i class="ti ti-player-track-next me-1" aria-hidden="true"></i>{{ __('Enregistrer et dessiner le suivant', 'assetsign') }}</button>
       <button type="button" class="btn btn-sm btn-outline-secondary" data-outline-add aria-describedby="assetsign-outline-help"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Ajouter un point', 'assetsign') }}</button>
       <button type="button" class="btn btn-sm btn-outline-secondary" data-outline-rectangle><i class="ti ti-rectangle me-1" aria-hidden="true"></i>{{ __('Partir d\'un rectangle', 'assetsign') }}</button>
       <button type="button" class="btn btn-sm btn-outline-secondary" data-outline-remove disabled><i class="ti ti-minus me-1" aria-hidden="true"></i>{{ __('Supprimer le point', 'assetsign') }}</button>

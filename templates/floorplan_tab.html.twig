@@ -124,6 +124,7 @@
       </div>
       <div class="col-12 col-lg-4">
         <div class="assetsign-plan-lists">
+          {% if not source %}{{ include('@assetsign/_floorplan_picker.html.twig') }}{% endif %}
           {{ include('@assetsign/_floorplan_places.html.twig') }}
           <h4 class="mb-1">{{ __('Sur le plan', 'assetsign') }} (<span data-plan-count="placed">{{ placed|length }}</span>)</h4>
           <ul class="list-group mb-3" data-plan-list="placed">{% for asset in placed %}{{ ui.row(asset) }}{% endfor %}</ul>

@@ -16732,3 +16732,30 @@ msgid "Un lieu qui le contient a un plan, mais son image est introuvable :"
 msgstr ""
 "Ein übergeordneter Standort hat einen Lageplan, aber dessen Bild wurde nicht"
 " gefunden:"
+
+msgid "Chercher un lieu"
+msgstr "Standort suchen"
+
+msgid "Contour enregistré : %1$s. Lieu suivant : %2$s"
+msgstr "Umriss gespeichert: %1$s. Nächster Standort: %2$s"
+
+msgid "Dessiné"
+msgstr "Gezeichnet"
+
+msgid ""
+"Seuls les %d premiers lieux sans contour sont proposés. Les suivants "
+"apparaîtront au fur et à mesure, après rechargement de la page."
+msgstr ""
+"Nur die ersten %d Standorte ohne Umriss werden angezeigt. Die nächsten "
+"erscheinen nach und nach, wenn Sie die Seite neu laden."
+
+msgid "Choisissez un lieu, tracez-le sur le plan, puis passez au suivant."
+msgstr ""
+"Wählen Sie einen Standort, zeichnen Sie ihn auf dem Lageplan ein und gehen "
+"Sie zum nächsten über."
+
+msgid "Lieux à dessiner"
+msgstr "Zu zeichnende Standorte"
+
+msgid "Enregistrer et dessiner le suivant"
+msgstr "Speichern und nächsten zeichnen"

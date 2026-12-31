@@ -33,4 +33,4 @@
     </li>
   {% endfor %}
 </ul>
-<p class="small text-secondary mb-3{{ drawn ? ' d-none' : '' }}" data-outline-none>{{ source ? __('Aucun lieu n\'est encore dessiné sur ce plan.', 'assetsign') : __('Aucun lieu n\'est encore dessiné sur ce plan. Pour ajouter un bureau ou un secteur, ouvrez l\'onglet « Plan » de sa fiche.', 'assetsign') }}</p>
+<p class="small text-secondary mb-3{{ drawn ? ' d-none' : '' }}" data-outline-none>{{ source or outlines|filter(o => o.can_edit) ? __('Aucun lieu n\'est encore dessiné sur ce plan.', 'assetsign') : __('Aucun lieu n\'est encore dessiné sur ce plan. Pour ajouter un bureau ou un secteur, ouvrez l\'onglet « Plan » de sa fiche.', 'assetsign') }}</p>

@@ -43,6 +43,9 @@ final class FloorPlanOutlines
    /** Au-delà, la page serait trop lente et le plan illisible. */
    public const MAX_OUTLINES = 500;
 
+   /** Lieux sans contour proposés depuis la fiche du lieu qui porte le plan. */
+   public const MAX_TO_DRAW = 300;
+
    /** Surface minimale, en pourcentage au carré : en dessous, le contour ne se verrait pas. */
    private const MIN_AREA = 0.05;
 
@@ -94,6 +97,52 @@ final class FloorPlanOutlines
       usort($outlines, static fn (array $a, array $b): int => $b['area'] <=> $a['area'] ?: $a['id'] <=> $b['id']);
 
       return self::withParents($outlines, $inside);
+   }
+
+   /**
+    * Lieux contenus, sans contour, que la personne connectée peut dessiner depuis la fiche du lieu du plan.
+    *
+    * @param list<array<string, mixed>> $drawn résultat de load()
+    * @return array{places: list<array<string, mixed>>, truncated: bool}
+    */
+   public static function toDraw(FloorPlan $plan, array $drawn): array {
+      global $DB;
+
+      $places = Location::getTable();
+      $inside = self::placesInside($plan);
+      if ($inside === [] || !FloorPlan::canCreate()) {
+         return ['places' => [], 'truncated' => false];
+      }
+      $rows = iterator_to_array($DB->request([
+         'SELECT'    => ["$places.*"],
+         'FROM'      => $places,
+         'LEFT JOIN' => [self::TABLE => ['ON' => [
+            self::TABLE => 'locations_id',
+            $places     => 'id',
+            ['AND' => [self::TABLE . '.' . self::PLAN_FIELD => $plan->getID()]],
+         ]]],
+         'WHERE'     => [
+            ["$places.id" => array_values(array_diff($inside, array_column($drawn, 'id')))],
+            [self::TABLE . '.id' => null],
+            getEntitiesRestrictCriteria($places, '', '', true),
+         ],
+         'ORDER'     => ["$places.completename", "$places.id"],
+         'LIMIT'     => self::MAX_TO_DRAW + 1,
+      ]), false);
+      $found = [];
+      $enabled = [];
+      foreach (array_slice($rows, 0, self::MAX_TO_DRAW) as $row) {
+         $location = new Location();
+         $location->getFromResultSet($row);
+         $entity = (int) $location->fields['entities_id'];
+         $enabled[$entity] ??= FloorPlan::isEnabled($entity);
+         $place = $location->can($location->getID(), READ) ? self::describe($location, [], null, $enabled[$entity]) : null;
+         if ($place !== null && $place['can_edit']) {
+            $found[] = $place;
+         }
+      }
+
+      return ['places' => self::withParents($found, $inside), 'truncated' => count($rows) > self::MAX_TO_DRAW];
    }
 
    /** @return list<int> lieux contenus dans celui du plan */

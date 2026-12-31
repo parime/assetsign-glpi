@@ -118,7 +118,7 @@ if (($argv[1] ?? '') === 'xss') {
         'comment' => $canary,
     ]);
     // Issue #657 : nom d'un lieu dessine sur un plan.
-    $DB->update('glpi_locations', ['name' => $canary, 'completename' => $canary], ['id' => $ids['plan_office_A']]);
+    $DB->update('glpi_locations', ['name' => $canary, 'completename' => $canary], ['id' => [$ids['plan_office_A'], $ids['plan_todo_A']]]);
     // Issue #373 : matériel réservé et matériel prêté.
     $DB->update('glpi_computers', ['name' => $canary, 'serial' => $canary, 'otherserial' => $canary], ['id' => [$ids['loan_computer_A'], $ids['lent_computer_A']]]);
     // Issue #569 : personne de l'équipe du responsable (identité et matériel).
@@ -775,6 +775,14 @@ foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
         ]));
     }
     $ids['plan_office_' . $suffix] = $planOffice->getID();
+    // Un autre bureau, sans contour : propose dans la liste « Lieux a dessiner » de l'etage de A.
+    $toDraw = new Location();
+    if (!$toDraw->getFromDBByCrit(['entities_id' => $entity, 'comment' => 'a-dessiner-securite'])) {
+        $toDraw->getFromDB((int) $toDraw->add([
+            'name' => 'Bureau a dessiner ' . $suffix, 'entities_id' => $entity, 'comment' => 'a-dessiner-securite', 'locations_id' => $ids['plan_place_A'],
+        ]));
+    }
+    $ids['plan_todo_' . $suffix] = $toDraw->getID();
     $planA = \GlpiPlugin\Assetsign\FloorPlan::forLocation($ids['plan_place_A']);
     \GlpiPlugin\Assetsign\FloorPlanOutlines::save($planA, $planOffice, [[10.0, 10.0], [40.0, 10.0], [40.0, 40.0]]);
 }
