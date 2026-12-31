@@ -32,6 +32,7 @@
               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
               <input type="hidden" name="id" value="{{ item.fields.id }}">
               {% if reopen|default(false) %}<input type="hidden" name="reopen_confirmation" value="1">{% endif %}
+              <input type="hidden" name="sheet_block" value="kit">
               <div class="col-auto">
                 <select name="available_item" class="form-select form-select-sm" style="min-width: 280px;" aria-label="{{ line.label }}">
                   {% for r in line.available %}

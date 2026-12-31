@@ -109,41 +109,11 @@
         </form>
       </div>
       {% endif %}
-
-      {# Issue #163 : modifier la feuille avant l'envoi #}
-      <div class="card mb-3">
-        <div class="card-header"><h3 class="card-title"><i class="ti ti-pencil me-1"></i>{{ __('Préparer la fiche avant l\'envoi', 'assetsign') }}</h3></div>
-        <div class="card-body">
-          <form method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/assetsign.form.php" class="row g-3 align-items-end">
-            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
-            <input type="hidden" name="id" value="{{ item.fields.id }}">
-            {% if item.fields.beneficiary_type|default(0) == 0 %}
-              <div class="col-auto">
-                <label class="form-label">{{ __('Bénéficiaire', 'assetsign') }}</label>
-                {% do call('User::dropdown', [{'name': 'users_id', 'value': item.fields.users_id, 'right': 'all', 'entity': item.fields.entities_id, 'entity_sons': true, 'display_emptychoice': false}]) %}
-              </div>
-            {% endif %}
-            <div class="col-auto">
-              <label class="form-label">{{ __('Modèle de document', 'assetsign') }}</label>
-              {% do call('Dropdown::show', ['GlpiPlugin\\Assetsign\\Template', {'name': 'plugin_assetsign_templates_id', 'value': item.fields.plugin_assetsign_templates_id, 'condition': draft_template_condition|default({}), 'entity': item.fields.entities_id, 'entity_sons': true}]) %}
-            </div>
-            <div class="col-auto">
-              <button type="submit" name="update_draft" class="btn btn-secondary">{{ __('Enregistrer', 'assetsign') }}</button>
-            </div>
-            <div class="col-auto">
-              <a class="btn btn-outline-secondary" target="_blank" href="{{ config('root_doc') }}/plugins/assetsign/front/assetsign.form.php?id={{ item.fields.id }}&preview_draft=1"><i class="ti ti-eye me-1"></i>{{ __('Aperçu du document', 'assetsign') }}</a>
-            </div>
-          </form>
-          <p class="form-text mb-0 mt-2">{{ __('Le matériel remis avec, les accessoires, les observations, le kit et l\'état des lieux se complètent plus bas sur cette page. Rien n\'est envoyé tant que vous n\'avez pas cliqué sur « Envoyer pour signature ».', 'assetsign') }}</p>
-        </div>
-      </div>
     {% endif %}
 
-    {% if budget|default(null) %}
-      {% include '@assetsign/_sheet_budget.html.twig' with {budget: budget} only %}
-    {% endif %}
-    {% if parties|default(null) %}
-      {% include '@assetsign/_handover_parties.html.twig' %}
+    {# Issue #373 : réservation d'origine du prêt et restitution proposée #}
+    {% if reserved_loan|default(null) %}
+      {% include '@assetsign/_loan_origin.html.twig' with {loan: reserved_loan} %}
     {% endif %}
 
     {# Issue #323 : retour à distance #}
@@ -153,25 +123,21 @@
 
     {# Issue #193 : pret temporaire - une date de retour prevue fait de l'attribution un pret #}
     {% set loan_until = item.fields.loan_until|default(null) %}
-    {% if loan_until or can_edit_loan|default(false) %}
+    {% if loan_until %}
       {% set loan_today = today|default('now'|date('Y-m-d')) %}
       {% set loan_is_returned = loan_returned|default(false) %}
-      {% set loan_overdue = loan_until and loan_until < loan_today and not loan_is_returned %}
-      <div class="alert {{ loan_overdue ? 'alert-danger' : (loan_until ? 'alert-info' : 'alert-light') }} d-flex flex-wrap align-items-center gap-2">
+      {% set loan_overdue = loan_until < loan_today and not loan_is_returned %}
+      <div class="alert {{ loan_overdue ? 'alert-danger' : 'alert-info' }} d-flex flex-wrap align-items-center gap-2">
         <i class="ti ti-clock-share fs-2"></i>
         <div class="flex-fill">
-          {% if loan_until %}
-            <strong>{{ __('Prêt temporaire', 'assetsign') }}</strong> - {{ __('retour prévu le %s', 'assetsign')|format(loan_until|formatted_date) }}
-            {% if loan_is_returned %}
-              <span class="badge bg-success-subtle text-success-emphasis ms-1"><i class="ti ti-check"></i> {{ __('Rendu', 'assetsign') }}</span>
-            {% elseif loan_overdue %}
-              <span class="badge bg-danger-subtle text-danger-emphasis ms-1"><i class="ti ti-alert-triangle"></i> {{ __('En retard', 'assetsign') }}</span>
-            {% endif %}
-            {% if item.fields.loan_tickets_id|default(0) > 0 %}
-              <a class="ms-2" href="{{ 'Ticket'|itemtype_form_path(item.fields.loan_tickets_id) }}"><i class="ti ti-ticket me-1"></i>{{ __('Ticket n° %d', 'assetsign')|format(item.fields.loan_tickets_id) }}</a>
-            {% endif %}
-          {% else %}
-            {{ __('Remise définitive. Indiquez une date de retour pour en faire un prêt temporaire : rappel avant l\'échéance, puis ticket en cas de retard.', 'assetsign') }}
+          <strong>{{ __('Prêt temporaire', 'assetsign') }}</strong> - {{ __('retour prévu le %s', 'assetsign')|format(loan_until|formatted_date) }}
+          {% if loan_is_returned %}
+            <span class="badge bg-success-subtle text-success-emphasis ms-1"><i class="ti ti-check"></i> {{ __('Rendu', 'assetsign') }}</span>
+          {% elseif loan_overdue %}
+            <span class="badge bg-danger-subtle text-danger-emphasis ms-1"><i class="ti ti-alert-triangle"></i> {{ __('En retard', 'assetsign') }}</span>
+          {% endif %}
+          {% if item.fields.loan_tickets_id|default(0) > 0 %}
+            <a class="ms-2" href="{{ 'Ticket'|itemtype_form_path(item.fields.loan_tickets_id) }}"><i class="ti ti-ticket me-1"></i>{{ __('Ticket n° %d', 'assetsign')|format(item.fields.loan_tickets_id) }}</a>
           {% endif %}
         </div>
         {% if can_edit_loan|default(false) %}
@@ -179,37 +145,11 @@
             <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
             <input type="hidden" name="id" value="{{ item.fields.id }}">
             <label class="form-label mb-0 text-nowrap" for="assetsign-loan-until">{{ __('Retour prévu', 'assetsign') }}</label>
-            <input type="date" name="loan_until" id="assetsign-loan-until" class="form-control form-control-sm" value="{{ loan_until|default('') }}" min="{{ loan_today }}" style="width: 160px;">
-            <button type="submit" name="update_loan" class="btn btn-sm btn-secondary">{{ loan_until ? __('Modifier', 'assetsign') : __('En faire un prêt', 'assetsign') }}</button>
+            <input type="date" name="loan_until" id="assetsign-loan-until" class="form-control form-control-sm" value="{{ loan_until }}" min="{{ loan_today }}" style="width: 160px;">
+            <button type="submit" name="update_loan" class="btn btn-sm btn-secondary">{{ __('Modifier', 'assetsign') }}</button>
           </form>
         {% endif %}
       </div>
-    {% endif %}
-
-    {# Issue #373 : réservation d'origine du prêt et restitution proposée #}
-    {% if reserved_loan|default(null) %}
-      {% include '@assetsign/_loan_origin.html.twig' with {loan: reserved_loan} %}
-    {% endif %}
-
-    {# Issue #183 : ticket a l'origine de la remise #}
-    {% if linked_ticket|default(null) %}
-      <p class="mb-2"><i class="ti ti-ticket me-1"></i>{{ __('Ticket lié :', 'assetsign') }}
-        <a href="{{ 'Ticket'|itemtype_form_path(linked_ticket.id) }}">{{ linked_ticket.label }}</a>
-      </p>
-    {% elseif can_edit_accessories and open_tickets|default({})|length %}
-      <form method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/assetsign.form.php" class="row g-2 align-items-end mb-3">
-        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
-        <input type="hidden" name="id" value="{{ item.fields.id }}">
-        <div class="col-auto">
-          <label class="form-label" for="assetsign-assetsign-form-tickets-id"><i class="ti ti-ticket me-1"></i>{{ __('Rattacher à un ticket ouvert du bénéficiaire', 'assetsign') }}</label>
-          <select id="assetsign-assetsign-form-tickets-id" name="tickets_id" class="form-select form-select-sm">
-            {% for id, label in open_tickets %}<option value="{{ id }}">{{ label }}</option>{% endfor %}
-          </select>
-        </div>
-        <div class="col-auto">
-          <button type="submit" name="link_ticket" class="btn btn-sm btn-outline-secondary">{{ __('Rattacher', 'assetsign') }}</button>
-        </div>
-      </form>
     {% endif %}
 
     <table class="table table-striped">
@@ -241,22 +181,30 @@
           {% endif %}
         </td>
       </tr>
+      {% if item.fields.date_sent|default('') %}
       <tr>
         <th>{{ __('Envoyé le', 'assetsign') }}</th>
         <td>{{ item.fields.date_sent|default('') }}</td>
       </tr>
+      {% endif %}
+      {% if item.fields.date_viewed|default('') %}
       <tr>
         <th>{{ __('Consulté le', 'assetsign') }}</th>
         <td>{{ item.fields.date_viewed|default('') }}</td>
       </tr>
+      {% endif %}
+      {% if item.fields.date_signed|default('') %}
       <tr>
         <th>{{ __('Signé le', 'assetsign') }}</th>
         <td>{{ item.fields.date_signed|default('') }}</td>
       </tr>
+      {% endif %}
+      {% if reminders %}
       <tr>
         <th>{{ __('Nombre de relances', 'assetsign') }}</th>
         <td>{{ reminders }}</td>
       </tr>
+      {% endif %}
       {% if paper.is_signed|default(false) and paper.signature_date %}
       <tr>
         <th>{{ __('Date de signature indiquée sur le papier', 'assetsign') }}</th>
@@ -293,6 +241,13 @@
       </tr>
       {% endif %}
     </table>
+
+    {# Issue #183 : ticket a l'origine de la remise #}
+    {% if linked_ticket|default(null) %}
+      <p class="mb-2"><i class="ti ti-ticket me-1"></i>{{ __('Ticket lié :', 'assetsign') }}
+        <a href="{{ 'Ticket'|itemtype_form_path(linked_ticket.id) }}">{{ linked_ticket.label }}</a>
+      </p>
+    {% endif %}
 
     {# Issue #277 : lien créé à l'instant, affiché une seule fois (le jeton n'est pas relisible). #}
     {% if shared_link|default('') %}
@@ -356,11 +311,6 @@
       {% endif %}
     </div>
 
-    {# Issue #553 : lien à usage unique protégé par un code, pour une personne sans compte GLPI. #}
-    {% if external_signature|default(null) %}
-      {% include '@assetsign/_external_signature.html.twig' with {external: external_signature, sheet_id: item.fields.id} %}
-    {% endif %}
-
     {# Issue #276 : version papier, quand la signature électronique n'est pas possible. #}
     {% if paper.is_signed|default(false) %}
       <div class="alert alert-teal mt-4 d-flex align-items-start gap-2" role="status">
@@ -371,48 +321,6 @@
           {% if paper.scan_id %}
             <a class="btn btn-sm btn-outline-teal mt-2" href="{{ config('root_doc') }}/front/document.send.php?docid={{ paper.scan_id }}" target="_blank"><i class="ti ti-download me-1"></i>{{ __('Ouvrir le scan signé', 'assetsign') }}</a>
           {% endif %}
-        </div>
-      </div>
-    {% elseif paper.can_act|default(false) %}
-      <div class="card mt-4" id="assetsign-paper">
-        <div class="card-header">
-          <h3 class="card-title"><i class="ti ti-printer me-1"></i>{{ __('Version papier (signature à la main)', 'assetsign') }}</h3>
-        </div>
-        <div class="card-body">
-          <p class="text-muted mb-3">{{ __('Si la signature électronique n\'est pas possible : imprimez la fiche pré-remplie, faites-la signer à la main, puis joignez ici le scan du document signé. Tant que le scan n\'est pas joint, rien n\'est enregistré comme signé.', 'assetsign') }}</p>
-          <div class="d-flex flex-wrap gap-2 mb-2">
-            <a class="btn btn-outline-secondary" target="_blank" href="{{ config('root_doc') }}/plugins/assetsign/front/assetsign.form.php?id={{ item.fields.id }}&paper_pdf=form">
-              <i class="ti ti-printer me-1"></i>{{ __('Imprimer pour signature à la main', 'assetsign') }}
-            </a>
-            <a class="btn btn-outline-secondary" target="_blank" href="{{ config('root_doc') }}/plugins/assetsign/front/assetsign.form.php?id={{ item.fields.id }}&paper_pdf=condition">
-              <i class="ti ti-clipboard-check me-1"></i>{{ __('Imprimer l\'état des lieux seul', 'assetsign') }}
-            </a>
-          </div>
-          {% if paper.printed_at %}
-            <p class="small text-muted mb-3"><i class="ti ti-history me-1"></i>{{ __('Dernière impression : %1$s, par %2$s.', 'assetsign')|format(paper.printed_at, paper.printed_by) }}</p>
-          {% endif %}
-
-          <h4 class="mt-3"><i class="ti ti-upload me-1"></i>{{ __('Joindre le scan signé', 'assetsign') }}</h4>
-          <form method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/assetsign.form.php" enctype="multipart/form-data" class="row g-3 align-items-end">
-            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
-            <input type="hidden" name="id" value="{{ item.fields.id }}">
-            <div class="col-md-5">
-              <label class="form-label" for="assetsign-paper-scan">{{ __('Scan du document signé', 'assetsign') }}</label>
-              <input type="file" name="paper_scan" id="assetsign-paper-scan" class="form-control" required
-                     accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png">
-              <div class="form-text">{{ __('PDF, JPEG ou PNG, %d Mo maximum.', 'assetsign')|format(paper.max_mb) }}</div>
-            </div>
-            <div class="col-md-3">
-              <label class="form-label" for="assetsign-paper-date">{{ __('Date de signature indiquée sur le papier', 'assetsign') }}</label>
-              <input type="date" name="paper_signature_date" id="assetsign-paper-date" class="form-control" value="{{ paper.today }}" max="{{ paper.today }}"{% if paper.min_date %} min="{{ paper.min_date }}"{% endif %}>
-            </div>
-            <div class="col-md-4">
-              <button type="submit" name="attach_paper_scan" class="btn btn-primary text-wrap"
-                      onclick="return confirm('{{ (paper.link_was_sent ? __('La fiche passera à « Signé sur papier » et le lien de signature électronique déjà envoyé ne fonctionnera plus. Continuer ?', 'assetsign') : __('La fiche passera à « Signé sur papier ». Continuer ?', 'assetsign'))|e('js') }}');">
-                <i class="ti ti-writing-sign me-1"></i>{{ __('Joindre et marquer signée sur papier', 'assetsign') }}
-              </button>
-            </div>
-          </form>
         </div>
       </div>
     {% endif %}
@@ -434,28 +342,6 @@
           </form>
         {% endif %}
       </div>
-    {% endif %}
-
-    {% if delegation_enabled|default(false) and can_delegate|default(false) %}
-      <h3 class="mt-4">{{ __('Déléguer la signature', 'assetsign') }}</h3>
-      <p class="text-muted small">{{ __('Désigne un autre compte GLPI pour signer à la place du bénéficiaire d\'origine (absence prolongée, congés, départ...). Le lien de signature envoyé au bénéficiaire d\'origine devient invalide dès la délégation.', 'assetsign') }}</p>
-      <form method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/assetsign.form.php" class="row g-2 align-items-end">
-        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
-        <input type="hidden" name="id" value="{{ item.fields.id }}">
-        <div class="col-auto">
-          <label class="form-label">{{ __('Déléguer à', 'assetsign') }}</label>
-          {# cf. sign_page.html.twig : 'right'='all' (pas le defaut 'id',
-             limite a l'utilisateur courant) + 'entity' scope au dossier. #}
-          {% do call('User::dropdown', [{'name': 'delegate_users_id', 'right': 'all', 'entity': item.fields.entities_id}]) %}
-        </div>
-        <div class="col-auto">
-          <label class="form-label" for="assetsign-assetsign-form-delegation-reason">{{ __('Motif', 'assetsign') }}</label>
-          <input id="assetsign-assetsign-form-delegation-reason" type="text" name="delegation_reason" class="form-control">
-        </div>
-        <div class="col-auto">
-          <button type="submit" name="delegate_signature" class="btn btn-secondary">{{ __('Déléguer', 'assetsign') }}</button>
-        </div>
-      </form>
     {% endif %}
 
     {% if cosigner %}
@@ -521,68 +407,43 @@
       {% endif %}
     {% endif %}
 
-    {% if signature_proofs|length %}
-      <h3 class="mt-4">{{ __('Preuve de signature', 'assetsign') }}</h3>
-      {% for proof in signature_proofs %}
-        {# Signatures multiples (issue #143) : plusieurs preuves possibles
-           (beneficiaire puis responsable): libelle uniquement affiche quand
-           il y en a plus d'une, pour ne rien changer visuellement au cas
-           mono-signataire habituel. #}
-        {% if signature_proofs|length > 1 %}
-          {# Issue #506 : la preuve du technicien porte son rôle. #}
-          <h4 class="mt-3">{{ proof.signer_role|default('') == 'technician' ? __('Technicien', 'assetsign') : (loop.first ? __('Bénéficiaire', 'assetsign') : __('Responsable hiérarchique', 'assetsign')) }}</h4>
-        {% endif %}
-        <table class="table table-striped">
-          <tr>
-            <th>{{ __('Signataire', 'assetsign') }}</th>
-            <td>{{ proof.signer_name|default('') }}{% if proof.signer_email|default('') is not empty %} ({{ proof.signer_email }}){% endif %}</td>
-          </tr>
-          <tr>
-            <th>{{ __('Méthode de signature', 'assetsign') }}</th>
-            <td>{% if proof.signature_method|default('drawn') == 'paper' %}<i class="ti ti-writing-sign me-1"></i>{{ __('À la main, sur papier (scan joint par un technicien)', 'assetsign') }}{% elseif proof.signature_method|default('drawn') == 'typed' %}<i class="ti ti-keyboard me-1"></i>{{ __('Nom tapé', 'assetsign') }}{% else %}<i class="ti ti-signature me-1"></i>{{ __('Tracé à l\'écran', 'assetsign') }}{% endif %}</td>
-          </tr>
-          {% if proof.witness_name|default('') is not empty %}
-          {# Signature sur place (issue #152) : technicien temoin. #}
-          <tr>
-            <th>{{ __('Recueillie sur place, en présence de', 'assetsign') }}</th>
-            <td><i class="ti ti-device-tablet me-1"></i>{{ proof.witness_name }}</td>
-          </tr>
-          {% endif %}
-          {% if proof.identity_check|default('') is not empty %}
-          {# Issue #553 : signature à distance sans compte GLPI. #}
-          <tr>
-            <th>{{ __('Vérification de l\'identité', 'assetsign') }}</th>
-            <td><i class="ti ti-shield-check me-1"></i>{% include '@assetsign/_identity_check.html.twig' with {identity_check: proof.identity_check} only %}</td>
-          </tr>
-          {% endif %}
-          {% set proof_on_paper = proof.signature_method|default('drawn') == 'paper' %}
-          {% if proof_on_paper %}
-          {# Issue #276 : l'adresse IP et le navigateur sont ceux du technicien qui a joint le scan. #}
-          <tr>
-            <th>{{ __('Scan joint par', 'assetsign') }}</th>
-            <td>{{ paper.scan_by|default('') }}</td>
-          </tr>
-          {% endif %}
-          <tr>
-            <th>{{ proof_on_paper ? __('Adresse IP (envoi du scan)', 'assetsign') : __('Adresse IP', 'assetsign') }}</th>
-            <td>{{ proof.ip_address|default('') }}</td>
-          </tr>
-          <tr>
-            <th>{{ proof_on_paper ? __('Navigateur (envoi du scan)', 'assetsign') : __('Navigateur / appareil', 'assetsign') }}</th>
-            <td>{{ proof.user_agent|default('') }}</td>
-          </tr>
-          <tr>
-            <th>{{ proof_on_paper ? __('Empreinte du scan (SHA-256)', 'assetsign') : __('Empreinte du document (SHA-256)', 'assetsign') }}</th>
-            <td><code>{{ proof.document_hash|default('') }}</code></td>
-          </tr>
-          {% include '@assetsign/_seal_row.html.twig' with {seal: document_seals[proof.document_hash|default('')] ?? null} only %}
-          <tr>
-            <th>{{ proof_on_paper ? __('Scan joint le', 'assetsign') : __('Horodatage', 'assetsign') }}</th>
-            <td>{{ proof.signed_at|default('') }}</td>
-          </tr>
-        </table>
-      {% endfor %}
-      <p class="text-muted small">{{ __('Ces informations sont enregistrées au moment de la signature et permettent, en cas de litige, de vérifier que le PDF signé n\'a pas été modifié depuis (l\'empreinte ci-dessus doit correspondre à celle du fichier).', 'assetsign') }}</p>
+    {% if item.fields.status == 0 and can_edit_accessories %}
+      {# Issue #163 : modifier la feuille avant l'envoi #}
+      <div class="card mb-3">
+        <div class="card-header"><h3 class="card-title"><i class="ti ti-pencil me-1"></i>{{ __('Préparer la fiche avant l\'envoi', 'assetsign') }}</h3></div>
+        <div class="card-body">
+          <form method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/assetsign.form.php" class="row g-3 align-items-end">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+            <input type="hidden" name="id" value="{{ item.fields.id }}">
+            {% if item.fields.beneficiary_type|default(0) == 0 %}
+              <div class="col-auto">
+                <label class="form-label">{{ __('Bénéficiaire', 'assetsign') }}</label>
+                {% do call('User::dropdown', [{'name': 'users_id', 'value': item.fields.users_id, 'right': 'all', 'entity': item.fields.entities_id, 'entity_sons': true, 'display_emptychoice': false}]) %}
+              </div>
+            {% endif %}
+            <div class="col-auto">
+              <label class="form-label">{{ __('Modèle de document', 'assetsign') }}</label>
+              {% do call('Dropdown::show', ['GlpiPlugin\\Assetsign\\Template', {'name': 'plugin_assetsign_templates_id', 'value': item.fields.plugin_assetsign_templates_id, 'condition': draft_template_condition|default({}), 'entity': item.fields.entities_id, 'entity_sons': true}]) %}
+            </div>
+            <div class="col-auto">
+              <button type="submit" name="update_draft" class="btn btn-secondary">{{ __('Enregistrer', 'assetsign') }}</button>
+            </div>
+            <div class="col-auto">
+              <a class="btn btn-outline-secondary" target="_blank" href="{{ config('root_doc') }}/plugins/assetsign/front/assetsign.form.php?id={{ item.fields.id }}&preview_draft=1"><i class="ti ti-eye me-1"></i>{{ __('Aperçu du document', 'assetsign') }}</a>
+            </div>
+          </form>
+          <p class="form-text mb-0 mt-2">{{ __('Le matériel remis avec, les accessoires, les observations, le kit et l\'état des lieux se complètent plus bas sur cette page. Rien n\'est envoyé tant que vous n\'avez pas cliqué sur « Envoyer pour signature ».', 'assetsign') }}</p>
+        </div>
+      </div>
+    {% endif %}
+
+    {% if intervention|default(null) %}
+      {% include '@assetsign/_intervention_summary.html.twig' with {report: intervention} %}
+    {% endif %}
+
+    {% if item.fields.beneficiary_comment is defined and item.fields.beneficiary_comment %}
+      <h3 class="mt-4">{{ __('Remarque du bénéficiaire', 'assetsign') }}</h3>
+      <p class="text-muted" style="white-space: pre-line;">{{ item.fields.beneficiary_comment }}</p>
     {% endif %}
 
     {% if item.fields.type == type_vente %}
@@ -649,260 +510,12 @@
       </form>
     {% endif %}
 
-    {% if attached_documents|length %}
-      <h3 class="mt-4">{{ __('Documents joints', 'assetsign') }}</h3>
-      <ul>
-        {% for doc in attached_documents %}
-          <li><a href="{{ config('root_doc') }}/front/document.send.php?docid={{ doc.id }}" target="_blank">{{ doc.name }}</a></li>
-        {% endfor %}
-      </ul>
-    {% endif %}
+    {# Issue #536 : rien de ce qui suit (accessoires, objets du parc, état des lieux, contrôle qualité, kit)
+       ne concerne un compte rendu d'intervention. #}
 
-    {% if observations_enabled %}
-      <h3 class="mt-4">{{ __('Observations', 'assetsign') }}</h3>
-      <form method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/assetsign.form.php">
-        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
-        <input type="hidden" name="id" value="{{ item.fields.id }}">
-        <div class="mb-2">
-          <textarea name="observations" class="form-control" rows="3" {{ can_edit_accessories ? '' : 'readonly' }}>{{ item.fields.observations|default('') }}</textarea>
-        </div>
-        {% if can_edit_accessories %}
-          <button type="submit" name="update_observations" class="btn btn-secondary btn-sm">{{ __('Enregistrer', 'assetsign') }}</button>
-        {% endif %}
-      </form>
-    {% endif %}
-
-    {% if item.fields.beneficiary_comment is defined and item.fields.beneficiary_comment %}
-      <h3 class="mt-4">{{ __('Remarque du bénéficiaire', 'assetsign') }}</h3>
-      <p class="text-muted" style="white-space: pre-line;">{{ item.fields.beneficiary_comment }}</p>
-    {% endif %}
-
-    {% if intervention|default(null) %}
-      {% include '@assetsign/_intervention_summary.html.twig' with {report: intervention} %}
-    {% endif %}
-
-    {# Issue #536 : rien de ce qui suit (état des lieux, contrôle qualité, kit, accessoires, objets
-       du parc) ne concerne un compte rendu d'intervention. #}
     {% if not is_intervention %}
-    {% if damage_annotation_enabled %}
-      <h3 class="mt-4">{{ __('État des lieux visuel', 'assetsign') }}</h3>
-      <p class="text-muted small">{{ __('Cliquez sur une vue pour y déposer un repère de dommage ; cliquez sur un repère existant pour le décrire ou le supprimer, glissez-le pour le repositionner.', 'assetsign') }}
-      {% include '@assetsign/_damage_help.html.twig' %}</p>
-      <div class="damage-view-grid">
-        {% for index, label in damage_views %}
-          <div>
-            <div class="damage-view" data-assetsign-id="{{ item.fields.id }}" data-view-index="{{ index }}" data-editable="{{ can_edit_damage_markers ? '1' : '0' }}">
-              <img class="damage-view-img" src="{{ config('root_doc') }}/plugins/assetsign/images/damage-views/{{ damage_images[index] }}" alt="{{ label }}">
-              {% for marker in damage_markers_by_view[index]|default([]) %}
-                {% include '@assetsign/_damage_marker.html.twig' with {marker: marker} only %}
-              {% endfor %}
-            </div>
-            <div class="damage-view-label">{{ label }}</div>
-          </div>
-        {% endfor %}
-      </div>
-      {% if can_edit_damage_markers %}
-        <script>
-          window.ASSETSIGN_ROOT_DOC = {{ config('root_doc')|json_encode|raw }};
-          window.ASSETSIGN_DAMAGE_CSRF = {{ csrf_token|json_encode|raw }};
-        </script>
-        <script src="{{ config('root_doc') }}/plugins/assetsign/js/sign/csrf-queue.js?v={{ constant('PLUGIN_ASSETSIGN_VERSION') }}"></script>
-        {% include '@assetsign/_damage_i18n.html.twig' %}
-        <script src="{{ config('root_doc') }}/plugins/assetsign/js/sign/damage-annotation.js?v={{ constant('PLUGIN_ASSETSIGN_VERSION') }}"></script>
-      {% endif %}
-    {% endif %}
-
-    {# Issue #369 : photos de l'etat des lieux (remise, restitution avec comparaison avant/apres). #}
-    {% if condition_photos|default(null) %}
-      {% include '@assetsign/_condition_photos.html.twig' with {photos: condition_photos} %}
-    {% endif %}
-
-    {% if checklist_results|length or checklist_items|length %}
-      <h3 class="mt-4">{{ __('Contrôle qualité', 'assetsign') }}</h3>
-      {% if checklist_results|length %}
-        <ul>
-          {% for result in checklist_results %}
-            <li>
-              <i class="ti ti-circle-check text-success"></i>
-              {{ result.name }}{% if result.value is not null and result.value != '' %} : {{ result.value }}{% endif %}
-            </li>
-          {% endfor %}
-        </ul>
-      {% endif %}
-      {% if can_edit_checklist and checklist_items|length %}
-        <form method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/assetsign.form.php">
-          <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
-          <input type="hidden" name="id" value="{{ item.fields.id }}">
-          {% for id, checklistItem in checklist_items %}
-            <div class="mb-2">
-              {% if checklistItem.type == 0 %}
-                <div class="form-check">
-                  <input type="checkbox" name="checklist[{{ id }}]" value="1" class="form-check-input" id="assetsign_checklist_{{ id }}" {{ checklist_values[id] is defined ? 'checked' : '' }}>
-                  <label class="form-check-label" for="assetsign_checklist_{{ id }}">{{ checklistItem.name }}</label>
-                </div>
-              {% elseif checklistItem.type == 1 %}
-                <label class="form-label" for="assetsign_checklist_{{ id }}">{{ checklistItem.name }}</label>
-                <input type="text" name="checklist[{{ id }}]" class="form-control" id="assetsign_checklist_{{ id }}" value="{{ checklist_values[id]|default('') }}">
-              {% elseif checklistItem.type == 2 %}
-                <label class="form-label" for="assetsign_checklist_{{ id }}">{{ checklistItem.name }}</label>
-                <select name="checklist[{{ id }}]" class="form-select" id="assetsign_checklist_{{ id }}">
-                  <option value="">-----</option>
-                  {% for opt in checklistItem.options %}
-                    <option value="{{ opt }}" {{ checklist_values[id]|default('') == opt ? 'selected' : '' }}>{{ opt }}</option>
-                  {% endfor %}
-                </select>
-              {% endif %}
-            </div>
-          {% endfor %}
-          <button type="submit" name="submit_checklist" class="btn btn-secondary btn-sm">{{ __('Enregistrer', 'assetsign') }}</button>
-        </form>
-      {% elseif checklist_results|length == 0 %}
-        <p class="text-muted">{{ __('Aucun point de contrôle configuré pour ce type de mouvement (Configuration > Intitulés > Points de contrôle qualité).', 'assetsign') }}</p>
-      {% endif %}
-    {% endif %}
-
-    {% if item.fields.type == type_handover or item.fields.type == type_return %}
-      <h3 class="mt-4">{{ __('Kit d\'accessoires', 'assetsign') }}</h3>
-      <p>
-        {% if kit is not null %}
-          {{ __('Kit assigné :', 'assetsign') }} <strong>{{ kit.fields.name }}</strong>
-        {% else %}
-          <span class="text-muted">{{ __('Aucun kit assigné pour le moment.', 'assetsign') }}</span>
-        {% endif %}
-      </p>
-      {% if kit_completeness is not null %}
-        <div class="mb-2">
-          <span class="badge {{ badge_colors.classes(kit_completeness.color) }}">
-            <i class="ti ti-package"></i> {{ kit_completeness.returned_count }}/{{ kit_completeness.expected_total }} {{ __('accessoires du kit restitués', 'assetsign') }}
-          </span>
-          {% if kit_completeness.missing_names|length %}
-            <div class="text-muted small">{{ __('Accessoire(s) manquant(s) :', 'assetsign') }} {{ kit_completeness.missing_names|join(', ') }}</div>
-          {% endif %}
-        </div>
-      {% endif %}
-      {{ include('@assetsign/_kit_item_lines.html.twig', {'can_edit': can_edit_accessories, 'reopen': false}) }}
-      {% if can_edit_accessories %}
-        <form method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/assetsign.form.php" class="row g-2 align-items-end">
-          <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
-          <input type="hidden" name="id" value="{{ item.fields.id }}">
-          <div class="col-auto">
-            <label class="form-label">{{ __('Assigner / changer le kit', 'assetsign') }}</label>
-            {% do call('GlpiPlugin\\Assetsign\\Kit::dropdown', [{'name': 'plugin_assetsign_kits_id', 'value': item.fields.plugin_assetsign_kits_id, 'display_emptychoice': true}]) %}
-          </div>
-          <div class="col-auto">
-            <button type="submit" name="update_kit" class="btn btn-secondary btn-sm">{{ __('Enregistrer', 'assetsign') }}</button>
-          </div>
-        </form>
-      {% endif %}
-    {% endif %}
-
-    {# Issue #431 : sur une restitution, accessoires repris de l'attribution, rendus ou non #}
     {# Issue #323 : contrôle encore possible à la réception d'un colis, même après la signature. #}
     {% set can_check = can_check_return|default(can_edit_accessories) %}
-    {% set accessory_return = is_return|default(false) %}
-    <h3 class="mt-4"><i class="ti ti-{{ accessory_return ? 'arrow-back-up' : 'paperclip' }} me-1"></i>{{ accessory_return ? __('Accessoires rendus', 'assetsign') : __('Accessoires remis', 'assetsign') }}</h3>
-    {% if accessory_return and accessories|length %}
-      <p class="text-muted small">{{ __('Les accessoires remis avec ce matériel sont repris automatiquement. Décochez un accessoire que la personne n\'a pas rendu, puis enregistrez : le document indiquera « Non rendu ».', 'assetsign') }}</p>
-      {% if can_edit_accessories %}
-        <form method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/assetsign.form.php" id="assetsign-accessory-return-form">
-          <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
-          <input type="hidden" name="id" value="{{ item.fields.id }}">
-        </form>
-      {% endif %}
-    {% endif %}
-    {% if accessories|length %}
-      <table class="table table-sm table-vcenter">
-        <thead>
-          <tr>
-            {% if accessory_return %}<th>{{ __('Rendu', 'assetsign') }}</th>{% endif %}
-            <th>{{ __('Accessoire', 'assetsign') }}</th>
-            <th>{{ __('Quantité', 'assetsign') }}</th>
-            <th>{{ __('Commentaire', 'assetsign') }}</th>
-            {% if can_edit_accessories %}<th class="position-relative"><span class="visually-hidden">{{ _n('Action', 'Actions', 2) }}</span></th>{% endif %}
-          </tr>
-        </thead>
-        <tbody>
-          {% for a in accessories %}
-            <tr>
-              {% if accessory_return %}
-                <td>
-                  {% if can_check %}
-                    <input type="checkbox" class="form-check-input" form="assetsign-accessory-return-form"
-                           name="returned_accessories[]" value="{{ a.line_id }}" id="assetsign-accessory-returned-{{ a.line_id }}"
-                           aria-label="{{ __('Rendu', 'assetsign') }} : {{ a.name }}" {{ a.is_returned|default(1) ? 'checked' : '' }}>
-                  {% elseif a.is_returned|default(1) %}
-                    <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-check me-1"></i>{{ __('Rendu', 'assetsign') }}</span>
-                  {% else %}
-                    <span class="badge bg-danger-subtle text-danger-emphasis"><i class="ti ti-x me-1"></i>{{ __('Non rendu', 'assetsign') }}</span>
-                  {% endif %}
-                </td>
-              {% endif %}
-              <td>
-                {% if accessory_return and can_check %}
-                  <label for="assetsign-accessory-returned-{{ a.line_id }}" class="mb-0">{{ a.name }}</label>
-                  {% if not a.is_returned|default(1) %}
-                    <span class="badge bg-danger-subtle text-danger-emphasis ms-1"><i class="ti ti-x me-1"></i>{{ __('Non rendu', 'assetsign') }}</span>
-                  {% endif %}
-                {% else %}
-                  {{ a.name }}
-                {% endif %}
-                {% if accessory_return and a.source_assetsigns_id|default(0) %}
-                  <span class="badge bg-primary-subtle text-primary-emphasis ms-1" title="{{ __('Repris automatiquement de la remise de ce matériel', 'assetsign') }}"><i class="ti ti-history"></i> {{ __('Repris de la remise', 'assetsign') }}</span>
-                {% endif %}
-              </td>
-              <td>{{ a.quantity }}</td>
-              <td>{{ a.comment|default('') }}</td>
-              {% if can_edit_accessories %}
-                <td>
-                  <form method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/assetsign.form.php" class="d-inline">
-                    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
-                    <input type="hidden" name="id" value="{{ item.fields.id }}">
-                    <input type="hidden" name="plugin_assetsign_accessories_id" value="{{ a.accessories_id }}">
-                    <button type="submit" name="remove_accessory" class="btn btn-sm btn-outline-danger">{{ __('Retirer', 'assetsign') }}</button>
-                  </form>
-                </td>
-              {% endif %}
-            </tr>
-          {% endfor %}
-        </tbody>
-      </table>
-      {% if accessory_return and can_check %}
-        <button type="submit" form="assetsign-accessory-return-form" name="save_accessory_return" class="btn btn-primary btn-sm mb-3"><i class="ti ti-device-floppy me-1"></i>{{ __('Enregistrer les accessoires rendus', 'assetsign') }}</button>
-      {% endif %}
-    {% else %}
-      <p class="text-muted">{{ __('Aucun accessoire remis pour le moment.', 'assetsign') }}</p>
-    {% endif %}
-
-    {% if can_edit_accessories %}
-      <form method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/assetsign.form.php" class="row g-2 align-items-end">
-        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
-        <input type="hidden" name="id" value="{{ item.fields.id }}">
-        <div class="col-auto">
-          <label class="form-label">{{ __('Ajouter un accessoire', 'assetsign') }}</label>
-          {% do call('GlpiPlugin\\Assetsign\\Accessory::dropdown', [{'name': 'plugin_assetsign_accessories_id'}]) %}
-        </div>
-        <div class="col-auto">
-          <label class="form-label" for="assetsign-assetsign-form-quantity">{{ __('Quantité', 'assetsign') }}</label>
-          <input id="assetsign-assetsign-form-quantity" type="number" name="quantity" value="1" min="1" class="form-control" style="width: 90px;">
-        </div>
-        <div class="col-auto">
-          <label class="form-label" for="assetsign-assetsign-form-comment">{{ __('Commentaire', 'assetsign') }}</label>
-          <input id="assetsign-assetsign-form-comment" type="text" name="comment" class="form-control">
-        </div>
-        <div class="col-auto">
-          <button type="submit" name="add_accessory" class="btn btn-secondary">{{ __('Ajouter', 'assetsign') }}</button>
-        </div>
-      </form>
-    {% endif %}
-
-    {# Issue #268 : accès des badges de la fiche, repris sur le PDF #}
-    {% if badges|default([])|length %}
-      <h3 class="mt-4"><i class="ti ti-id-badge-2 me-1"></i>{{ __('Accès du badge', 'assetsign') }}</h3>
-      {% for badge in badges %}
-        <p class="mb-2" data-assetsign-sheet-badge="{{ badge.items_id }}"><strong class="me-2">{{ badge.name|default('#' ~ badge.items_id, true) }}</strong>{{ include('@assetsign/_badge_access_list.html.twig', {accesses: badge.accesses}, with_context = false) }}</p>
-      {% endfor %}
-    {% endif %}
-
     {# Issue #166 : objets du parc GLPI remis avec le materiel, n° de serie et modele repris sur le PDF #}
     <h3 class="mt-4"><i class="ti ti-devices me-1"></i>{{ __('Matériel inventorié remis avec', 'assetsign') }}</h3>
     <p class="text-muted small">{{ __('Écrans, stations d\'accueil, téléphones… déjà inventoriés dans GLPI : leur modèle, leur n° de série et leur n° d\'inventaire sont repris sur le document, sans ressaisie.', 'assetsign') }}</p>
@@ -1036,8 +649,475 @@
         </div>
       </form>
     {% endif %}
-    {# Issue #557 : licences logicielles et consommables #}
-    {{ include('@assetsign/_sheet_supplies.html.twig', {'can_edit': can_edit_accessories, 'reopen': false}) }}
+
+    {# Issue #431 : sur une restitution, accessoires repris de l'attribution, rendus ou non #}
+    {% set accessory_return = is_return|default(false) %}
+    <h3 class="mt-4"><i class="ti ti-{{ accessory_return ? 'arrow-back-up' : 'paperclip' }} me-1"></i>{{ accessory_return ? __('Accessoires rendus', 'assetsign') : __('Accessoires remis', 'assetsign') }}</h3>
+    {% if accessory_return and accessories|length %}
+      <p class="text-muted small">{{ __('Les accessoires remis avec ce matériel sont repris automatiquement. Décochez un accessoire que la personne n\'a pas rendu, puis enregistrez : le document indiquera « Non rendu ».', 'assetsign') }}</p>
+      {% if can_edit_accessories %}
+        <form method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/assetsign.form.php" id="assetsign-accessory-return-form">
+          <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+          <input type="hidden" name="id" value="{{ item.fields.id }}">
+        </form>
+      {% endif %}
     {% endif %}
+    {% if accessories|length %}
+      <table class="table table-sm table-vcenter">
+        <thead>
+          <tr>
+            {% if accessory_return %}<th>{{ __('Rendu', 'assetsign') }}</th>{% endif %}
+            <th>{{ __('Accessoire', 'assetsign') }}</th>
+            <th>{{ __('Quantité', 'assetsign') }}</th>
+            <th>{{ __('Commentaire', 'assetsign') }}</th>
+            {% if can_edit_accessories %}<th class="position-relative"><span class="visually-hidden">{{ _n('Action', 'Actions', 2) }}</span></th>{% endif %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for a in accessories %}
+            <tr>
+              {% if accessory_return %}
+                <td>
+                  {% if can_check %}
+                    <input type="checkbox" class="form-check-input" form="assetsign-accessory-return-form"
+                           name="returned_accessories[]" value="{{ a.line_id }}" id="assetsign-accessory-returned-{{ a.line_id }}"
+                           aria-label="{{ __('Rendu', 'assetsign') }} : {{ a.name }}" {{ a.is_returned|default(1) ? 'checked' : '' }}>
+                  {% elseif a.is_returned|default(1) %}
+                    <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-check me-1"></i>{{ __('Rendu', 'assetsign') }}</span>
+                  {% else %}
+                    <span class="badge bg-danger-subtle text-danger-emphasis"><i class="ti ti-x me-1"></i>{{ __('Non rendu', 'assetsign') }}</span>
+                  {% endif %}
+                </td>
+              {% endif %}
+              <td>
+                {% if accessory_return and can_check %}
+                  <label for="assetsign-accessory-returned-{{ a.line_id }}" class="mb-0">{{ a.name }}</label>
+                  {% if not a.is_returned|default(1) %}
+                    <span class="badge bg-danger-subtle text-danger-emphasis ms-1"><i class="ti ti-x me-1"></i>{{ __('Non rendu', 'assetsign') }}</span>
+                  {% endif %}
+                {% else %}
+                  {{ a.name }}
+                {% endif %}
+                {% if accessory_return and a.source_assetsigns_id|default(0) %}
+                  <span class="badge bg-primary-subtle text-primary-emphasis ms-1" title="{{ __('Repris automatiquement de la remise de ce matériel', 'assetsign') }}"><i class="ti ti-history"></i> {{ __('Repris de la remise', 'assetsign') }}</span>
+                {% endif %}
+              </td>
+              <td>{{ a.quantity }}</td>
+              <td>{{ a.comment|default('') }}</td>
+              {% if can_edit_accessories %}
+                <td>
+                  <form method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/assetsign.form.php" class="d-inline">
+                    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+                    <input type="hidden" name="id" value="{{ item.fields.id }}">
+                    <input type="hidden" name="plugin_assetsign_accessories_id" value="{{ a.accessories_id }}">
+                    <button type="submit" name="remove_accessory" class="btn btn-sm btn-outline-danger">{{ __('Retirer', 'assetsign') }}</button>
+                  </form>
+                </td>
+              {% endif %}
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% if accessory_return and can_check %}
+        <button type="submit" form="assetsign-accessory-return-form" name="save_accessory_return" class="btn btn-primary btn-sm mb-3"><i class="ti ti-device-floppy me-1"></i>{{ __('Enregistrer les accessoires rendus', 'assetsign') }}</button>
+      {% endif %}
+    {% else %}
+      <p class="text-muted">{{ __('Aucun accessoire remis pour le moment.', 'assetsign') }}</p>
+    {% endif %}
+
+    {% if can_edit_accessories %}
+      <form method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/assetsign.form.php" class="row g-2 align-items-end">
+        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="id" value="{{ item.fields.id }}">
+        <div class="col-auto">
+          <label class="form-label">{{ __('Ajouter un accessoire', 'assetsign') }}</label>
+          {% do call('GlpiPlugin\\Assetsign\\Accessory::dropdown', [{'name': 'plugin_assetsign_accessories_id'}]) %}
+        </div>
+        <div class="col-auto">
+          <label class="form-label" for="assetsign-assetsign-form-quantity">{{ __('Quantité', 'assetsign') }}</label>
+          <input id="assetsign-assetsign-form-quantity" type="number" name="quantity" value="1" min="1" class="form-control" style="width: 90px;">
+        </div>
+        <div class="col-auto">
+          <label class="form-label" for="assetsign-assetsign-form-comment">{{ __('Commentaire', 'assetsign') }}</label>
+          <input id="assetsign-assetsign-form-comment" type="text" name="comment" class="form-control">
+        </div>
+        <div class="col-auto">
+          <button type="submit" name="add_accessory" class="btn btn-secondary">{{ __('Ajouter', 'assetsign') }}</button>
+        </div>
+      </form>
+    {% endif %}
+
+    {% if item.fields.type == type_handover or item.fields.type == type_return %}
+      {% embed '@assetsign/components/sheet_block.html.twig' with {name: 'kit', icon: 'package', title: __('Kit d\'accessoires', 'assetsign'), badges: [{label: kit is not null ? kit.fields.name : __('Aucun', 'assetsign')}], open: kit_completeness is not null and kit_completeness.missing_names|length > 0} %}
+        {% block body %}
+        {% import '@assetsign/components/_badge_colors.html.twig' as badge_colors %}
+      <p>
+        {% if kit is not null %}
+          {{ __('Kit assigné :', 'assetsign') }} <strong>{{ kit.fields.name }}</strong>
+        {% else %}
+          <span class="text-muted">{{ __('Aucun kit assigné pour le moment.', 'assetsign') }}</span>
+        {% endif %}
+      </p>
+      {% if kit_completeness is not null %}
+        <div class="mb-2">
+          <span class="badge {{ badge_colors.classes(kit_completeness.color) }}">
+            <i class="ti ti-package"></i> {{ kit_completeness.returned_count }}/{{ kit_completeness.expected_total }} {{ __('accessoires du kit restitués', 'assetsign') }}
+          </span>
+          {% if kit_completeness.missing_names|length %}
+            <div class="text-muted small">{{ __('Accessoire(s) manquant(s) :', 'assetsign') }} {{ kit_completeness.missing_names|join(', ') }}</div>
+          {% endif %}
+        </div>
+      {% endif %}
+      {{ include('@assetsign/_kit_item_lines.html.twig', {'can_edit': can_edit_accessories, 'reopen': false}) }}
+      {% if can_edit_accessories %}
+        <form method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/assetsign.form.php" class="row g-2 align-items-end">
+          <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+          <input type="hidden" name="id" value="{{ item.fields.id }}">
+          <div class="col-auto">
+            <label class="form-label">{{ __('Assigner / changer le kit', 'assetsign') }}</label>
+            {% do call('GlpiPlugin\\Assetsign\\Kit::dropdown', [{'name': 'plugin_assetsign_kits_id', 'value': item.fields.plugin_assetsign_kits_id, 'display_emptychoice': true}]) %}
+          </div>
+          <div class="col-auto">
+            <button type="submit" name="update_kit" class="btn btn-secondary btn-sm">{{ __('Enregistrer', 'assetsign') }}</button>
+          </div>
+        </form>
+      {% endif %}
+        {% endblock %}
+      {% endembed %}
+    {% endif %}
+
+    {% if damage_annotation_enabled %}
+      {% set damage_count = damage_markers_by_view|default([])|reduce((total, markers) => total + markers|length, 0) %}
+      {% embed '@assetsign/components/sheet_block.html.twig' with {name: 'damage', icon: 'photo-search', title: __('État des lieux visuel', 'assetsign'), badges: [{label: _n('%d repère', '%d repères', damage_count, 'assetsign')|format(damage_count), class: damage_count ? 'bg-warning-subtle text-warning-emphasis' : 'bg-secondary-subtle text-secondary-emphasis'}]} %}
+        {% block body %}
+      <p class="text-muted small">{{ __('Cliquez sur une vue pour y déposer un repère de dommage ; cliquez sur un repère existant pour le décrire ou le supprimer, glissez-le pour le repositionner.', 'assetsign') }}
+      {% include '@assetsign/_damage_help.html.twig' %}</p>
+      <div class="damage-view-grid">
+        {% for index, label in damage_views %}
+          <div>
+            <div class="damage-view" data-assetsign-id="{{ item.fields.id }}" data-view-index="{{ index }}" data-editable="{{ can_edit_damage_markers ? '1' : '0' }}">
+              <img class="damage-view-img" src="{{ config('root_doc') }}/plugins/assetsign/images/damage-views/{{ damage_images[index] }}" alt="{{ label }}">
+              {% for marker in damage_markers_by_view[index]|default([]) %}
+                {% include '@assetsign/_damage_marker.html.twig' with {marker: marker} only %}
+              {% endfor %}
+            </div>
+            <div class="damage-view-label">{{ label }}</div>
+          </div>
+        {% endfor %}
+      </div>
+      {% if can_edit_damage_markers %}
+        <script>
+          window.ASSETSIGN_ROOT_DOC = {{ config('root_doc')|json_encode|raw }};
+          window.ASSETSIGN_DAMAGE_CSRF = {{ csrf_token|json_encode|raw }};
+        </script>
+        <script src="{{ config('root_doc') }}/plugins/assetsign/js/sign/csrf-queue.js?v={{ constant('PLUGIN_ASSETSIGN_VERSION') }}"></script>
+        {% include '@assetsign/_damage_i18n.html.twig' %}
+        <script src="{{ config('root_doc') }}/plugins/assetsign/js/sign/damage-annotation.js?v={{ constant('PLUGIN_ASSETSIGN_VERSION') }}"></script>
+      {% endif %}
+        {% endblock %}
+      {% endembed %}
+    {% endif %}
+
+    {# Issue #369 : photos de l'etat des lieux (remise, restitution avec comparaison avant/apres). #}
+    {% if condition_photos|default(null) %}
+      {% embed '@assetsign/components/sheet_block.html.twig' with {name: 'photos', icon: 'camera', title: __('Photos de l\'état des lieux', 'assetsign'), badges: [{label: _n('%d photo', '%d photos', condition_photos.photos|length, 'assetsign')|format(condition_photos.photos|length), class: 'bg-primary-subtle text-primary-emphasis'}, condition_photos.in_pdf ? {label: __('Reproduites dans le PDF', 'assetsign'), class: 'bg-success-subtle text-success-emphasis', icon: 'file-type-pdf'} : {label: __('Empreintes seules dans le PDF', 'assetsign'), icon: 'fingerprint'}], id: 'assetsign-photos'} %}
+        {% block body %}
+        {% include '@assetsign/_condition_photos.html.twig' with {photos: condition_photos} %}
+        {% endblock %}
+      {% endembed %}
+    {% endif %}
+
+    {% if checklist_results|length or checklist_items|length %}
+      {% set checklist_total = checklist_items|length ?: checklist_results|length %}
+      {% embed '@assetsign/components/sheet_block.html.twig' with {name: 'checklist', icon: 'list-check', title: __('Contrôle qualité', 'assetsign'), badges: [{label: checklist_results|length ~ ' / ' ~ checklist_total, class: checklist_results|length >= checklist_total ? 'bg-success-subtle text-success-emphasis' : 'bg-secondary-subtle text-secondary-emphasis'}]} %}
+        {% block body %}
+      {% if checklist_results|length %}
+        <ul>
+          {% for result in checklist_results %}
+            <li>
+              <i class="ti ti-circle-check text-success"></i>
+              {{ result.name }}{% if result.value is not null and result.value != '' %} : {{ result.value }}{% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+      {% if can_edit_checklist and checklist_items|length %}
+        <form method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/assetsign.form.php">
+          <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+          <input type="hidden" name="id" value="{{ item.fields.id }}">
+          {% for id, checklistItem in checklist_items %}
+            <div class="mb-2">
+              {% if checklistItem.type == 0 %}
+                <div class="form-check">
+                  <input type="checkbox" name="checklist[{{ id }}]" value="1" class="form-check-input" id="assetsign_checklist_{{ id }}" {{ checklist_values[id] is defined ? 'checked' : '' }}>
+                  <label class="form-check-label" for="assetsign_checklist_{{ id }}">{{ checklistItem.name }}</label>
+                </div>
+              {% elseif checklistItem.type == 1 %}
+                <label class="form-label" for="assetsign_checklist_{{ id }}">{{ checklistItem.name }}</label>
+                <input type="text" name="checklist[{{ id }}]" class="form-control" id="assetsign_checklist_{{ id }}" value="{{ checklist_values[id]|default('') }}">
+              {% elseif checklistItem.type == 2 %}
+                <label class="form-label" for="assetsign_checklist_{{ id }}">{{ checklistItem.name }}</label>
+                <select name="checklist[{{ id }}]" class="form-select" id="assetsign_checklist_{{ id }}">
+                  <option value="">-----</option>
+                  {% for opt in checklistItem.options %}
+                    <option value="{{ opt }}" {{ checklist_values[id]|default('') == opt ? 'selected' : '' }}>{{ opt }}</option>
+                  {% endfor %}
+                </select>
+              {% endif %}
+            </div>
+          {% endfor %}
+          <button type="submit" name="submit_checklist" class="btn btn-secondary btn-sm">{{ __('Enregistrer', 'assetsign') }}</button>
+        </form>
+      {% elseif checklist_results|length == 0 %}
+        <p class="text-muted">{{ __('Aucun point de contrôle configuré pour ce type de mouvement (Configuration > Intitulés > Points de contrôle qualité).', 'assetsign') }}</p>
+      {% endif %}
+        {% endblock %}
+      {% endembed %}
+    {% endif %}
+
+    {# Issue #268 : accès des badges de la fiche, repris sur le PDF #}
+    {% if badges|default([])|length %}
+      {% embed '@assetsign/components/sheet_block.html.twig' with {name: 'badges', icon: 'id-badge-2', title: __('Accès du badge', 'assetsign'), sheet_badges: badges, badges: [{label: badges|length}]} %}
+        {% block body %}
+      {% for badge in sheet_badges %}
+        <p class="mb-2" data-assetsign-sheet-badge="{{ badge.items_id }}"><strong class="me-2">{{ badge.name|default('#' ~ badge.items_id, true) }}</strong>{{ include('@assetsign/_badge_access_list.html.twig', {accesses: badge.accesses}, with_context = false) }}</p>
+      {% endfor %}
+        {% endblock %}
+      {% endembed %}
+    {% endif %}
+
+    {# Issue #557 : licences logicielles et consommables #}
+    {% if supplies.enabled|default(false) %}
+      {% embed '@assetsign/components/sheet_block.html.twig' with {name: 'supplies', icon: 'key', title: item.fields.type == type_return ? __('Licences logicielles rendues', 'assetsign') : __('Licences logicielles et consommables', 'assetsign'), badges: [{label: supplies.lines|length ? supplies.lines|length : __('Aucune', 'assetsign')}], id: 'assetsign-supply'} %}
+        {% block body %}
+        {{ include('@assetsign/_sheet_supplies.html.twig', {can_edit: can_edit_accessories, reopen: false, folded: true}) }}
+        {% endblock %}
+      {% endembed %}
+    {% endif %}
+
+    {% endif %}
+
+    {% if observations_enabled %}
+      {% embed '@assetsign/components/sheet_block.html.twig' with {name: 'observations', icon: 'notes', title: __('Observations', 'assetsign'), badges: [item.fields.observations|default('') ? {label: __('Renseignées', 'assetsign'), class: 'bg-primary-subtle text-primary-emphasis'} : {label: __('Aucune', 'assetsign')}]} %}
+        {% block body %}
+      <form method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/assetsign.form.php">
+        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="id" value="{{ item.fields.id }}">
+        <div class="mb-2">
+          <textarea name="observations" class="form-control" rows="3" {{ can_edit_accessories ? '' : 'readonly' }}>{{ item.fields.observations|default('') }}</textarea>
+        </div>
+        {% if can_edit_accessories %}
+          <button type="submit" name="update_observations" class="btn btn-secondary btn-sm">{{ __('Enregistrer', 'assetsign') }}</button>
+        {% endif %}
+      </form>
+        {% endblock %}
+      {% endembed %}
+    {% endif %}
+
+    {% if can_edit_loan|default(false) and not item.fields.loan_until|default(null) %}
+      {% embed '@assetsign/components/sheet_block.html.twig' with {name: 'loan', icon: 'clock-share', title: __('Prêt temporaire', 'assetsign'), badges: [{label: __('Aucune date de retour', 'assetsign')}]} %}
+        {% block body %}
+        <p class="text-muted">{{ __('Remise définitive. Indiquez une date de retour pour en faire un prêt temporaire : rappel avant l\'échéance, puis ticket en cas de retard.', 'assetsign') }}</p>
+          <form method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/assetsign.form.php" class="d-flex flex-wrap align-items-center gap-2">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+            <input type="hidden" name="id" value="{{ item.fields.id }}">
+            <label class="form-label mb-0 text-nowrap" for="assetsign-loan-until">{{ __('Retour prévu', 'assetsign') }}</label>
+            <input type="date" name="loan_until" id="assetsign-loan-until" class="form-control form-control-sm" value="" min="{{ today|default('now'|date('Y-m-d')) }}" style="width: 160px;">
+            <button type="submit" name="update_loan" class="btn btn-sm btn-secondary">{{ __('En faire un prêt', 'assetsign') }}</button>
+          </form>
+        {% endblock %}
+      {% endembed %}
+    {% endif %}
+
+    {% if not linked_ticket|default(null) and can_edit_accessories and open_tickets|default({})|length %}
+      {% embed '@assetsign/components/sheet_block.html.twig' with {name: 'ticket', icon: 'ticket', title: __('Rattacher à un ticket ouvert du bénéficiaire', 'assetsign'), badges: [{label: _n('%d ticket ouvert', '%d tickets ouverts', open_tickets|length, 'assetsign')|format(open_tickets|length)}]} %}
+        {% block body %}
+      <form method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/assetsign.form.php" class="row g-2 align-items-end mb-3">
+        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="id" value="{{ item.fields.id }}">
+        <div class="col-auto">
+          <label class="form-label" for="assetsign-assetsign-form-tickets-id"><i class="ti ti-ticket me-1"></i>{{ __('Rattacher à un ticket ouvert du bénéficiaire', 'assetsign') }}</label>
+          <select id="assetsign-assetsign-form-tickets-id" name="tickets_id" class="form-select form-select-sm">
+            {% for id, label in open_tickets %}<option value="{{ id }}">{{ label }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="col-auto">
+          <button type="submit" name="link_ticket" class="btn btn-sm btn-outline-secondary">{{ __('Rattacher', 'assetsign') }}</button>
+        </div>
+      </form>
+        {% endblock %}
+      {% endembed %}
+    {% endif %}
+
+    {% if parties|default(null) %}
+      {% embed '@assetsign/components/sheet_block.html.twig' with {name: 'parties', icon: 'users', title: __('Préparation et remise', 'assetsign'), badges: parties.handed_over_by ? [{label: (parties.is_return ? __('Repris en main propre par', 'assetsign') : __('Remis en main propre par', 'assetsign')) ~ ' ' ~ parties.handed_over_by}] : [], id: 'assetsign-parties'} %}
+        {% block body %}
+        {% include '@assetsign/_handover_parties.html.twig' %}
+        {% endblock %}
+      {% endembed %}
+    {% endif %}
+
+    {% if budget|default(null) %}
+      {% embed '@assetsign/components/sheet_block.html.twig' with {name: 'budget', icon: 'coins', title: budget.is_handover ? __('Budget du service', 'assetsign') : __('Retour au budget de stock', 'assetsign'), badges: budget.is_handover ? [budget.service ? {label: __('Service : %s', 'assetsign')|format(budget.service), class: 'bg-primary-subtle text-primary-emphasis', icon: 'users-group'} : {label: __('Service inconnu', 'assetsign'), class: 'bg-warning-subtle text-warning-emphasis', icon: 'help'}] : [], id: 'assetsign-sheet-budget'} %}
+        {% block body %}
+        {% include '@assetsign/_sheet_budget.html.twig' with {budget: budget} only %}
+        {% endblock %}
+      {% endembed %}
+    {% endif %}
+
+    {# Issue #553 : lien à usage unique protégé par un code, pour une personne sans compte GLPI. #}
+    {% if external_signature|default(null) %}
+      {% embed '@assetsign/components/sheet_block.html.twig' with {name: 'external', icon: 'mail-share', title: __('Signature à distance sans compte GLPI', 'assetsign'), badges: external_signature.last ? [{label: external_signature.last.view.label, class: external_signature.last.view.badge}] : [], open: external_signature.code is not empty, id: 'assetsign-external-signature'} %}
+        {% block body %}
+        {% include '@assetsign/_external_signature.html.twig' with {external: external_signature, sheet_id: item.fields.id} %}
+        {% endblock %}
+      {% endembed %}
+    {% endif %}
+
+    {% if paper.can_act|default(false) and not paper.is_signed|default(false) %}
+      {% embed '@assetsign/components/sheet_block.html.twig' with {name: 'paper', icon: 'printer', title: __('Version papier (signature à la main)', 'assetsign'), badges: paper.printed_at|default('') ? [{label: __('Déjà imprimée', 'assetsign'), class: 'bg-primary-subtle text-primary-emphasis'}] : [], id: 'assetsign-paper'} %}
+        {% block body %}
+          <p class="text-muted mb-3">{{ __('Si la signature électronique n\'est pas possible : imprimez la fiche pré-remplie, faites-la signer à la main, puis joignez ici le scan du document signé. Tant que le scan n\'est pas joint, rien n\'est enregistré comme signé.', 'assetsign') }}</p>
+          <div class="d-flex flex-wrap gap-2 mb-2">
+            <a class="btn btn-outline-secondary" target="_blank" href="{{ config('root_doc') }}/plugins/assetsign/front/assetsign.form.php?id={{ item.fields.id }}&paper_pdf=form">
+              <i class="ti ti-printer me-1"></i>{{ __('Imprimer pour signature à la main', 'assetsign') }}
+            </a>
+            <a class="btn btn-outline-secondary" target="_blank" href="{{ config('root_doc') }}/plugins/assetsign/front/assetsign.form.php?id={{ item.fields.id }}&paper_pdf=condition">
+              <i class="ti ti-clipboard-check me-1"></i>{{ __('Imprimer l\'état des lieux seul', 'assetsign') }}
+            </a>
+          </div>
+          {% if paper.printed_at %}
+            <p class="small text-muted mb-3"><i class="ti ti-history me-1"></i>{{ __('Dernière impression : %1$s, par %2$s.', 'assetsign')|format(paper.printed_at, paper.printed_by) }}</p>
+          {% endif %}
+
+          <h4 class="mt-3"><i class="ti ti-upload me-1"></i>{{ __('Joindre le scan signé', 'assetsign') }}</h4>
+          <form method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/assetsign.form.php" enctype="multipart/form-data" class="row g-3 align-items-end">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+            <input type="hidden" name="id" value="{{ item.fields.id }}">
+            <div class="col-md-5">
+              <label class="form-label" for="assetsign-paper-scan">{{ __('Scan du document signé', 'assetsign') }}</label>
+              <input type="file" name="paper_scan" id="assetsign-paper-scan" class="form-control" required
+                     accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png">
+              <div class="form-text">{{ __('PDF, JPEG ou PNG, %d Mo maximum.', 'assetsign')|format(paper.max_mb) }}</div>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label" for="assetsign-paper-date">{{ __('Date de signature indiquée sur le papier', 'assetsign') }}</label>
+              <input type="date" name="paper_signature_date" id="assetsign-paper-date" class="form-control" value="{{ paper.today }}" max="{{ paper.today }}"{% if paper.min_date %} min="{{ paper.min_date }}"{% endif %}>
+            </div>
+            <div class="col-md-4">
+              <button type="submit" name="attach_paper_scan" class="btn btn-primary text-wrap"
+                      onclick="return confirm('{{ (paper.link_was_sent ? __('La fiche passera à « Signé sur papier » et le lien de signature électronique déjà envoyé ne fonctionnera plus. Continuer ?', 'assetsign') : __('La fiche passera à « Signé sur papier ». Continuer ?', 'assetsign'))|e('js') }}');">
+                <i class="ti ti-writing-sign me-1"></i>{{ __('Joindre et marquer signée sur papier', 'assetsign') }}
+              </button>
+            </div>
+          </form>
+        {% endblock %}
+      {% endembed %}
+    {% endif %}
+
+    {% if delegation_enabled|default(false) and can_delegate|default(false) %}
+      {% embed '@assetsign/components/sheet_block.html.twig' with {name: 'delegation', icon: 'user-share', title: __('Déléguer la signature', 'assetsign'), badges: []} %}
+        {% block body %}
+      <p class="text-muted small">{{ __('Désigne un autre compte GLPI pour signer à la place du bénéficiaire d\'origine (absence prolongée, congés, départ...). Le lien de signature envoyé au bénéficiaire d\'origine devient invalide dès la délégation.', 'assetsign') }}</p>
+      <form method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/assetsign.form.php" class="row g-2 align-items-end">
+        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="id" value="{{ item.fields.id }}">
+        <div class="col-auto">
+          <label class="form-label">{{ __('Déléguer à', 'assetsign') }}</label>
+          {# cf. sign_page.html.twig : 'right'='all' (pas le defaut 'id',
+             limite a l'utilisateur courant) + 'entity' scope au dossier. #}
+          {% do call('User::dropdown', [{'name': 'delegate_users_id', 'right': 'all', 'entity': item.fields.entities_id}]) %}
+        </div>
+        <div class="col-auto">
+          <label class="form-label" for="assetsign-assetsign-form-delegation-reason">{{ __('Motif', 'assetsign') }}</label>
+          <input id="assetsign-assetsign-form-delegation-reason" type="text" name="delegation_reason" class="form-control">
+        </div>
+        <div class="col-auto">
+          <button type="submit" name="delegate_signature" class="btn btn-secondary">{{ __('Déléguer', 'assetsign') }}</button>
+        </div>
+      </form>
+        {% endblock %}
+      {% endembed %}
+    {% endif %}
+
+    {% if attached_documents|length %}
+      {% embed '@assetsign/components/sheet_block.html.twig' with {name: 'documents', icon: 'paperclip', title: __('Documents joints', 'assetsign'), badges: [{label: attached_documents|length}]} %}
+        {% block body %}
+      <ul>
+        {% for doc in attached_documents %}
+          <li><a href="{{ config('root_doc') }}/front/document.send.php?docid={{ doc.id }}" target="_blank">{{ doc.name }}</a></li>
+        {% endfor %}
+      </ul>
+        {% endblock %}
+      {% endembed %}
+    {% endif %}
+
+    {% if signature_proofs|length %}
+      {% embed '@assetsign/components/sheet_block.html.twig' with {name: 'proofs', icon: 'shield-check', title: __('Preuve de signature', 'assetsign'), badges: [{label: _n('%d signature', '%d signatures', signature_proofs|length, 'assetsign')|format(signature_proofs|length), class: 'bg-success-subtle text-success-emphasis'}]} %}
+        {% block body %}
+      {% for proof in signature_proofs %}
+        {# Signatures multiples (issue #143) : plusieurs preuves possibles
+           (beneficiaire puis responsable): libelle uniquement affiche quand
+           il y en a plus d'une, pour ne rien changer visuellement au cas
+           mono-signataire habituel. #}
+        {% if signature_proofs|length > 1 %}
+          {# Issue #506 : la preuve du technicien porte son rôle. #}
+          <h4 class="mt-3">{{ proof.signer_role|default('') == 'technician' ? __('Technicien', 'assetsign') : (loop.first ? __('Bénéficiaire', 'assetsign') : __('Responsable hiérarchique', 'assetsign')) }}</h4>
+        {% endif %}
+        <table class="table table-striped">
+          <tr>
+            <th>{{ __('Signataire', 'assetsign') }}</th>
+            <td>{{ proof.signer_name|default('') }}{% if proof.signer_email|default('') is not empty %} ({{ proof.signer_email }}){% endif %}</td>
+          </tr>
+          <tr>
+            <th>{{ __('Méthode de signature', 'assetsign') }}</th>
+            <td>{% if proof.signature_method|default('drawn') == 'paper' %}<i class="ti ti-writing-sign me-1"></i>{{ __('À la main, sur papier (scan joint par un technicien)', 'assetsign') }}{% elseif proof.signature_method|default('drawn') == 'typed' %}<i class="ti ti-keyboard me-1"></i>{{ __('Nom tapé', 'assetsign') }}{% else %}<i class="ti ti-signature me-1"></i>{{ __('Tracé à l\'écran', 'assetsign') }}{% endif %}</td>
+          </tr>
+          {% if proof.witness_name|default('') is not empty %}
+          {# Signature sur place (issue #152) : technicien temoin. #}
+          <tr>
+            <th>{{ __('Recueillie sur place, en présence de', 'assetsign') }}</th>
+            <td><i class="ti ti-device-tablet me-1"></i>{{ proof.witness_name }}</td>
+          </tr>
+          {% endif %}
+          {% if proof.identity_check|default('') is not empty %}
+          {# Issue #553 : signature à distance sans compte GLPI. #}
+          <tr>
+            <th>{{ __('Vérification de l\'identité', 'assetsign') }}</th>
+            <td><i class="ti ti-shield-check me-1"></i>{% include '@assetsign/_identity_check.html.twig' with {identity_check: proof.identity_check} only %}</td>
+          </tr>
+          {% endif %}
+          {% set proof_on_paper = proof.signature_method|default('drawn') == 'paper' %}
+          {% if proof_on_paper %}
+          {# Issue #276 : l'adresse IP et le navigateur sont ceux du technicien qui a joint le scan. #}
+          <tr>
+            <th>{{ __('Scan joint par', 'assetsign') }}</th>
+            <td>{{ paper.scan_by|default('') }}</td>
+          </tr>
+          {% endif %}
+          <tr>
+            <th>{{ proof_on_paper ? __('Adresse IP (envoi du scan)', 'assetsign') : __('Adresse IP', 'assetsign') }}</th>
+            <td>{{ proof.ip_address|default('') }}</td>
+          </tr>
+          <tr>
+            <th>{{ proof_on_paper ? __('Navigateur (envoi du scan)', 'assetsign') : __('Navigateur / appareil', 'assetsign') }}</th>
+            <td>{{ proof.user_agent|default('') }}</td>
+          </tr>
+          <tr>
+            <th>{{ proof_on_paper ? __('Empreinte du scan (SHA-256)', 'assetsign') : __('Empreinte du document (SHA-256)', 'assetsign') }}</th>
+            <td><code>{{ proof.document_hash|default('') }}</code></td>
+          </tr>
+          {% include '@assetsign/_seal_row.html.twig' with {seal: document_seals[proof.document_hash|default('')] ?? null} only %}
+          <tr>
+            <th>{{ proof_on_paper ? __('Scan joint le', 'assetsign') : __('Horodatage', 'assetsign') }}</th>
+            <td>{{ proof.signed_at|default('') }}</td>
+          </tr>
+        </table>
+      {% endfor %}
+      <p class="text-muted small">{{ __('Ces informations sont enregistrées au moment de la signature et permettent, en cas de litige, de vérifier que le PDF signé n\'a pas été modifié depuis (l\'empreinte ci-dessus doit correspondre à celle du fichier).', 'assetsign') }}</p>
+        {% endblock %}
+      {% endembed %}
+    {% endif %}
+    <script src="{{ config('root_doc') }}/plugins/assetsign/js/sheet-blocks.js?v={{ constant('PLUGIN_ASSETSIGN_VERSION') }}"></script>
   </div>
 </div>

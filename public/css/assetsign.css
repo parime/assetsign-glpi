@@ -682,3 +682,26 @@
         font-weight: 600;
     }
 }
+
+/* Fiche : blocs repliés, dont l'en-tête dit ce qu'ils contiennent. */
+.assetsign-sheet-block > summary {
+    cursor: pointer;
+    list-style: none;
+}
+
+.assetsign-sheet-block > summary::-webkit-details-marker {
+    display: none;
+}
+
+.assetsign-sheet-block:not([open]) > summary {
+    border-bottom: 0;
+}
+
+.assetsign-sheet-block > summary:focus-visible {
+    outline: 2px solid var(--tblr-primary);
+    outline-offset: 2px;
+}
+
+.assetsign-sheet-block[open] > summary .assetsign-sheet-block-arrow {
+    transform: rotate(90deg);
+}

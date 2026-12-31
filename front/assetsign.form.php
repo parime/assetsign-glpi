@@ -116,6 +116,9 @@ if (array_intersect_key($_POST, ['relance' => 1, 'copy_link' => 1, 'cancel_reque
     throw new \Glpi\Exception\Http\AccessDeniedHttpException();
 }
 
+// Bloc de la fiche à rouvrir au retour, que l'action réussisse ou non.
+\GlpiPlugin\Assetsign\SheetBlocks::remember($id, $_POST);
+
 // Issue #369 : photo de l'etat des lieux de CETTE fiche (droit de lecture et entite verifies
 // ci-dessus ; une photo d'une autre fiche est introuvable).
 if (isset($_GET['photo'])) {

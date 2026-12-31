@@ -712,6 +712,8 @@ class Assetsign extends Compat\Base\AssetsignBase
            'reminders'    => $this->isNewID($ID) ? 0 : Reminder::countForAssetsign((int) $ID),
            // Issue #277 : lien de signature à copier, affiché une seule fois après sa création.
            'shared_link'  => $this->isNewID($ID) ? '' : self::pullSharedLink((int) $ID),
+           // Bloc replié à rouvrir après une action (réussie ou non).
+           'opened_block' => $this->isNewID($ID) ? '' : SheetBlocks::pull((int) $ID),
            // Issue #282 : bandeau recapitulatif du materiel en tete de la fiche, s'il est lisible.
            'item_summary' => $this->isNewID($ID) ? null : $this->getReadableTargetSummary(),
            'can_remind'   => !$this->isNewID($ID)

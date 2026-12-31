@@ -14,41 +14,36 @@
  #}
 {# Issue #572 : qui a préparé la fiche, à qui le matériel était affecté, qui le remet en main propre. #}
 {% set not_recorded = __('Non enregistré (fiche créée avant cette fonction)', 'assetsign') %}
-<div class="card mb-3" id="assetsign-parties">
-  <div class="card-header"><h3 class="card-title"><i class="ti ti-users me-1"></i>{{ __('Préparation et remise', 'assetsign') }}</h3></div>
-  <div class="card-body">
-    <div class="row g-3">
-      <div class="col-md-4">
-        <div class="text-secondary small">{{ __('Préparé par', 'assetsign') }}</div>
-        <div>{{ parties.recorded ? (parties.prepared_by ?: __('Création automatique', 'assetsign')) : not_recorded }}</div>
-      </div>
-      <div class="col-md-4">
-        <div class="text-secondary small">{{ parties.is_return ? __('Affecté avant la reprise à', 'assetsign') : __('Affecté avant la remise à', 'assetsign') }}</div>
-        <div>
-          {% if not parties.recorded %}
-            {{ not_recorded }}
-          {% elseif not parties.previous_user and not parties.previous_groups %}
-            {{ __('Personne (matériel non affecté)', 'assetsign') }}
-          {% else %}
-            {% if parties.previous_user %}<div><i class="ti ti-user me-1"></i>{{ parties.previous_user }}</div>{% endif %}
-            {% if parties.previous_groups %}<div><i class="ti ti-users-group me-1"></i>{{ __('Groupe : %s', 'assetsign')|format(parties.previous_groups) }}</div>{% endif %}
-          {% endif %}
-        </div>
-      </div>
-      <div class="col-md-4">
-        <div class="text-secondary small">{{ parties.is_return ? __('Repris en main propre par', 'assetsign') : __('Remis en main propre par', 'assetsign') }}</div>
-        {% if parties.can_edit %}
-          <form method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/assetsign.form.php" class="d-flex flex-wrap align-items-center gap-2">
-            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
-            <input type="hidden" name="id" value="{{ item.fields.id }}">
-            {% do call('User::dropdown', [{'name': 'users_id_handedover', 'value': parties.handed_over_id, 'right': 'all', 'entity': item.fields.entities_id, 'entity_sons': true}]) %}
-            <button type="submit" name="update_handed_over" class="btn btn-sm btn-secondary">{{ __('Enregistrer', 'assetsign') }}</button>
-          </form>
-          <div class="form-text">{{ __('Par défaut, la personne qui prépare la fiche. Modifiable jusqu\'à la signature.', 'assetsign') }}</div>
-        {% else %}
-          <div>{{ parties.handed_over_by ?: (parties.recorded ? __('Non renseigné', 'assetsign') : not_recorded) }}</div>
-        {% endif %}
-      </div>
+<div class="row g-3">
+  <div class="col-md-4">
+    <div class="text-secondary small">{{ __('Préparé par', 'assetsign') }}</div>
+    <div>{{ parties.recorded ? (parties.prepared_by ?: __('Création automatique', 'assetsign')) : not_recorded }}</div>
+  </div>
+  <div class="col-md-4">
+    <div class="text-secondary small">{{ parties.is_return ? __('Affecté avant la reprise à', 'assetsign') : __('Affecté avant la remise à', 'assetsign') }}</div>
+    <div>
+      {% if not parties.recorded %}
+        {{ not_recorded }}
+      {% elseif not parties.previous_user and not parties.previous_groups %}
+        {{ __('Personne (matériel non affecté)', 'assetsign') }}
+      {% else %}
+        {% if parties.previous_user %}<div><i class="ti ti-user me-1"></i>{{ parties.previous_user }}</div>{% endif %}
+        {% if parties.previous_groups %}<div><i class="ti ti-users-group me-1"></i>{{ __('Groupe : %s', 'assetsign')|format(parties.previous_groups) }}</div>{% endif %}
+      {% endif %}
     </div>
+  </div>
+  <div class="col-md-4">
+    <div class="text-secondary small">{{ parties.is_return ? __('Repris en main propre par', 'assetsign') : __('Remis en main propre par', 'assetsign') }}</div>
+    {% if parties.can_edit %}
+      <form method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/assetsign.form.php" class="d-flex flex-wrap align-items-center gap-2">
+        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="id" value="{{ item.fields.id }}">
+        {% do call('User::dropdown', [{'name': 'users_id_handedover', 'value': parties.handed_over_id, 'right': 'all', 'entity': item.fields.entities_id, 'entity_sons': true}]) %}
+        <button type="submit" name="update_handed_over" class="btn btn-sm btn-secondary">{{ __('Enregistrer', 'assetsign') }}</button>
+      </form>
+      <div class="form-text">{{ __('Par défaut, la personne qui prépare la fiche. Modifiable jusqu\'à la signature.', 'assetsign') }}</div>
+    {% else %}
+      <div>{{ parties.handed_over_by ?: (parties.recorded ? __('Non renseigné', 'assetsign') : not_recorded) }}</div>
+    {% endif %}
   </div>
 </div>
