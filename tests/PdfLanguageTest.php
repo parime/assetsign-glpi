@@ -52,7 +52,7 @@ final class PdfLanguageTest extends AssetsignTestCase
        $german = $this->createHandover($this->createTestUser('Hans', 'Muller', ['language' => 'de_DE']));
        $html = (new HandoverPdfBuilder())->renderHtml($german);
        $this->assertStringContainsString('<html lang="de">', $html);
-       $this->assertStringContainsString('Formular zur Zuweisung von Ausstattung', $html);
+       $this->assertStringContainsString('Formular zur Übergabe von Ausstattung', $html);
        $this->assertStringContainsString('Computer', $html, 'Type de materiel traduit lui aussi.');
        $this->assertStringNotContainsString('Fiche de remise', $html);
 
@@ -74,7 +74,7 @@ final class PdfLanguageTest extends AssetsignTestCase
       } finally {
           $CFG_GLPI['language'] = $default;
       }
-       $this->assertStringContainsString('Scheda di attribuzione di materiale', $html);
+       $this->assertStringContainsString('Scheda di consegna di materiale', $html);
    }
 
    public function testMaintenancePdfIsRenderedInTheTechnicianLanguage(): void {
