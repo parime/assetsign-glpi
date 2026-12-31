@@ -197,6 +197,9 @@ if (($argv[1] ?? '') === 'xss') {
     $set('equipmentprofiles', ['name' => $canary, 'comment' => $canary], ['id' => [$ids['equipment_user_A'], $ids['equipment_location_A']]]);
     // Un nom de lieu est unique dans son entite : un mot de plus que le lieu ci-dessus.
     $DB->update('glpi_locations', ['name' => $canary . ' dotation', 'completename' => $canary . ' dotation'], ['id' => $ids['equipment_place_A']]);
+    // Issue #270 : materiel et lieu du plan.
+    $DB->update('glpi_locations', ['name' => $canary . ' plan', 'completename' => $canary . ' plan'], ['id' => $ids['plan_place_A']]);
+    $DB->update('glpi_computers', ['name' => $canary, 'serial' => $canary], ['id' => $ids['plan_pc_A']]);
     // Issue #507 : personne au compte desactive et PC a recuperer (vue « Materiel a recuperer »).
     $DB->update('glpi_users', ['realname' => $canary, 'firstname' => $canary], ['id' => $ids['inactif_A']]);
     $DB->update('glpi_computers', ['name' => $canary], ['id' => $ids['recovery_pc_A']]);
@@ -279,6 +282,9 @@ if (($argv[1] ?? '') === 'snapshot') {
     // Issue #611 : profils de dotation de B et choix faits pour ses personnes et ses lieux.
     $snapshot['equipmentprofiles_B'] = array_values(iterator_to_array($DB->request(['SELECT' => ['id', 'name', 'item_lines', 'is_active'], 'FROM' => 'glpi_plugin_assetsign_equipmentprofiles', 'WHERE' => ['entities_id' => $b], 'ORDER' => 'id'])));
     $snapshot['equipmentallocations_B'] = array_values(iterator_to_array($DB->request(['SELECT' => ['itemtype', 'items_id'], 'FROM' => 'glpi_plugin_assetsign_equipmentallocations', 'WHERE' => ['plugin_assetsign_equipmentprofiles_id' => array_merge([0], array_column($snapshot['equipmentprofiles_B'], 'id'))], 'ORDER' => 'id'])));
+    // Issue #270 : plan et positions de B.
+    $snapshot['floorplans_B'] = array_values(iterator_to_array($DB->request(['SELECT' => ['id', 'documents_id', 'sha256'], 'FROM' => 'glpi_plugin_assetsign_floorplans', 'WHERE' => ['locations_id' => array_merge([0], array_column(iterator_to_array($DB->request(['SELECT' => ['id'], 'FROM' => 'glpi_locations', 'WHERE' => ['entities_id' => $b]]), false), 'id'))], 'ORDER' => 'id'])));
+    $snapshot['floorplanitems_B'] = array_values(iterator_to_array($DB->request(['SELECT' => ['itemtype', 'items_id', 'pos_x', 'pos_y'], 'FROM' => 'glpi_plugin_assetsign_floorplanitems', 'WHERE' => ['plugin_assetsign_floorplans_id' => array_merge([0], array_column($snapshot['floorplans_B'], 'id'))], 'ORDER' => 'id'])));
     // Issue #456 : entite des tickets de signalement de A, que le technicien de A tente de regler
     // sur B (refuse : B n'est pas dans ses entites).
     $snapshot['config_A.report_ticket_entity'] = (int) ($DB->request(['SELECT' => ['report_ticket_entity'], 'FROM' => 'glpi_plugin_assetsign_configs', 'WHERE' => ['entities_id' => $a]])->current()['report_ticket_entity'] ?? -1);
@@ -680,6 +686,31 @@ foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
             'itemtype' => $targetType, 'items_id' => $targetId, 'plugin_assetsign_equipmentprofiles_id' => $equipmentProfile,
         ], ['itemtype' => $targetType, 'items_id' => $targetId]);
     }
+}
+
+// Issue #270 : dans chaque entite, un lieu avec son plan et un PC place dessus.
+foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
+    $DB->updateOrInsert('glpi_plugin_assetsign_configs', ['entities_id' => $entity, 'enable_floor_plans' => 1], ['entities_id' => $entity]);
+    $planPlace = new Location();
+    if (!$planPlace->getFromDBByCrit(['entities_id' => $entity, 'comment' => 'plan-securite'])) {
+        $planPlace->getFromDB((int) $planPlace->add(['name' => 'Etage du plan ' . $suffix, 'entities_id' => $entity, 'comment' => 'plan-securite']));
+    }
+    $ids['plan_place_' . $suffix] = $planPlace->getID();
+    $planPc = new Computer();
+    if (!$planPc->getFromDBByCrit(['entities_id' => $entity, 'otherserial' => 'plan-securite'])) {
+        $planPc->getFromDB((int) $planPc->add([
+            'name' => 'PC plan securite ' . $suffix, 'otherserial' => 'plan-securite', 'entities_id' => $entity, 'locations_id' => $planPlace->getID(),
+        ]));
+    }
+    if (\GlpiPlugin\Assetsign\FloorPlan::forLocation($planPlace->getID()) === null) {
+        $planFile = (string) tempnam(sys_get_temp_dir(), 'plan');
+        imagepng(imagecreatetruecolor(400, 300), $planFile);
+        \GlpiPlugin\Assetsign\FloorPlan::store($planPlace, $planFile);
+    }
+    $plan = \GlpiPlugin\Assetsign\FloorPlan::forLocation($planPlace->getID());
+    \GlpiPlugin\Assetsign\FloorPlanAssets::place($plan, $planPc, 20.0, 30.0);
+    $ids['plan_' . $suffix] = $plan->getID();
+    $ids['plan_pc_' . $suffix] = $planPc->getID();
 }
 
 // Issue #371 : un controle d'integrite enregistre, pour la page front/integrity.php.

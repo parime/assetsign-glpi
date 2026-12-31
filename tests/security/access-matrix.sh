@@ -659,6 +659,24 @@ expect "front/equipmentallocation.form.php : lieu de B"         $DENY_POST "$(po
 expect "front/equipmentallocation.form.php : lieu de A, profil de B (refusé, message)" 302 "$(post equipmentallocation.form.php "itemtype=Location&items_id=$(id equipment_place_A)&equipment_profile=$(id equipment_location_B)")"
 expect "front/equipmentallocation.form.php : autre type d'élément" 404 "$(post equipmentallocation.form.php "itemtype=Computer&items_id=$(id computer_A)&equipment_profile=0")"
 
+# Issue #270 : plan d'un lieu. Image, lien et positions de B refuses ; les ecritures sur B ne visent que ce
+# qui est refuse pour tous (materiel de A sur le plan de B), pour garder les memes donnees apres le super-admin.
+expect "front/floorplan.form.php : image du plan de A"          200   "$(code "$P/floorplan.form.php?id=$(id plan_A)&image=1")"
+expect "front/floorplan.form.php : image du plan de B"          $NF   "$(code "$P/floorplan.form.php?id=$(id plan_B)&image=1")"
+expect "front/floorplan.form.php : situer le PC de A"           302   "$(code "$P/floorplan.form.php?itemtype=Computer&items_id=$(id plan_pc_A)")"
+expect "front/floorplan.form.php : situer le PC de B"           $([ "$ROLE" = limited ] && echo 404 || echo 302) "$(code "$P/floorplan.form.php?itemtype=Computer&items_id=$(id plan_pc_B)")"
+expect "front/floorplan.form.php : placer le PC de A"           200   "$(post floorplan.form.php "place=1&id=$(id plan_A)&itemtype=Computer&items_id=$(id plan_pc_A)&x=20&y=30")"
+expect "front/floorplan.form.php : placer le PC de B sur le plan de A" 404 "$(post floorplan.form.php "place=1&id=$(id plan_A)&itemtype=Computer&items_id=$(id plan_pc_B)&x=1&y=1")"
+expect "front/floorplan.form.php : placer le PC de A sur le plan de B" 404 "$(post floorplan.form.php "place=1&id=$(id plan_B)&itemtype=Computer&items_id=$(id plan_pc_A)&x=1&y=1")"
+expect "front/floorplan.form.php : autre type d'élément"        404   "$(post floorplan.form.php "place=1&id=$(id plan_A)&itemtype=User&items_id=2&x=1&y=1")"
+expect "front/floorplan.form.php : position invalide"           400   "$(post floorplan.form.php "place=1&id=$(id plan_A)&itemtype=Computer&items_id=$(id plan_pc_A)&x=abc&y=1")"
+expect "front/floorplan.form.php : sans plan"                   404   "$(code "$P/floorplan.form.php?id%5B%5D=1")"
+if [ "$ROLE" = limited ]; then
+  expect "front/floorplan.form.php : retirer le PC de B"        404   "$(post floorplan.form.php "unplace=1&id=$(id plan_B)&itemtype=Computer&items_id=$(id plan_pc_B)")"
+  expect "front/floorplan.form.php : supprimer le plan de B"    404   "$(post floorplan.form.php "delete_plan=1&id=$(id plan_B)")"
+  expect "front/floorplan.form.php : deposer un plan sur B"     404   "$(post floorplan.form.php "upload=1&locations_id=$(id plan_place_B)")"
+fi
+
 if [ "$ROLE" = limited ]; then
   rm -f "$JAR"
   token=$(curl -s -c "$JAR" -b "$JAR" "$BASE/" | grep -o 'name="_glpi_csrf_token" value="[^"]*"' | sed 's/.*value="//;s/"//')

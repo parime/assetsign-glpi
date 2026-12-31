@@ -94,6 +94,8 @@ done
 # Issue #611 : onglet « Dotation » d'une personne et d'un lieu.
 check "onglet Dotation (utilisateur)" "$(tab User 'GlpiPlugin\Assetsign\EquipmentAllocation' "$(id equipier_A)")"
 check "onglet Dotation (lieu)" "$(tab Location 'GlpiPlugin\Assetsign\EquipmentAllocation' "$(id equipment_place_A)")"
+# Issue #270 : onglet « Plan » d'un lieu et lien sur la fiche du materiel.
+check "onglet Plan (lieu)" "$(tab Location 'GlpiPlugin\Assetsign\FloorPlan' "$(id plan_place_A)")"
 
 # Cote beneficiaire : page de signature et « Mon materiel ».
 login securite-partant-a 'Secrev#2026'
