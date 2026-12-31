@@ -87,9 +87,9 @@ done
 
 P=$BASE/plugins/assetsign/front; code "$P/setup.php" >/dev/null # #512 : assistant vu d'abord, sinon config.php l'ouvre à sa place (302)
 if [ "$ROLE" = limited ]; then
-  SEE_B=non; NF=404; DENY=403; DENY_POST=403; NF_POST=404; DENY_W=403
+  SEE_B=non; NF=404; DENY=403; DENY_POST=403; NF_POST=404; DENY_W=403; NF_OFFICE=403
 else
-  SEE_B=oui; NF=200; DENY=200; DENY_POST=302; NF_POST=302; DENY_W=302
+  SEE_B=oui; NF=200; DENY=200; DENY_POST=302; NF_POST=302; DENY_W=302; NF_OFFICE=404
 fi
 
 # --- Enregistrements designes par leur id (lecture) ---
@@ -512,6 +512,35 @@ if [ "$ROLE" = limited ]; then
   expect "front/campaign.form.php : avancer les envois de B"      403 "$(post campaign.form.php "queue_step=1&id=$(id campaign_B)")"
 fi
 
+# Issue #670 : confirmation du bureau. Le plan n'est servi qu'à la personne, dans sa propre demande (ni au
+# gestionnaire, ni au super-admin) ; la correction demande la gestion de la campagne et du compte.
+OFFICE_A=$(id attestation_office_A) OFFICE_B=$(id attestation_office_B) MINE=$(id attestation_office_mine)
+expect "front/campaign.form.php : bureaux de A"                    200 "$(code "$P/campaign.form.php?id=$(id campaign_office_A)")"
+expect "front/campaign.form.php : bureaux de B"                    $DENY "$(code "$P/campaign.form.php?id=$(id campaign_office_B)")"
+expect "front/campaign.form.php : export des bureaux de B"         $DENY "$(code "$P/campaign.form.php?id=$(id campaign_office_B)&export=csv")"
+expect "front/attestation.form.php : bureau d'une personne de A"   200 "$(code "$P/attestation.form.php?id=$OFFICE_A")"
+expect "front/attestation.form.php : bureau d'une personne de B"   $DENY "$(code "$P/attestation.form.php?id=$OFFICE_B")"
+expect "front/attestation.form.php : plan d'une autre personne"    404 "$(code "$P/attestation.form.php?id=$OFFICE_A&plan=1")"
+expect "front/attestation.form.php : plan, campagne de matériel"   404 "$(code "$P/attestation.form.php?id=$(id attestation_A)&plan=1")"
+expect "front/attestation.form.php : plan d'une personne de B"     $NF_OFFICE "$(code "$P/attestation.form.php?id=$OFFICE_B&plan=1")"
+expect "front/campaign.form.php : correction, envoi forgé"         403 "$(forged campaign.form.php "apply_office=$OFFICE_A&id=$(id campaign_office_A)")"
+expect "front/campaign.form.php : correction de B par la campagne de A" 404 "$(post campaign.form.php "apply_office=$OFFICE_B&id=$(id campaign_office_A)")"
+if [ "$ROLE" = limited ]; then
+  expect "front/campaign.form.php : correction d'une personne de B" 403 "$(post campaign.form.php "apply_office=$OFFICE_B&id=$(id campaign_office_B)")"
+  expect "front/mysignatures.php : campagne de bureaux d'un autre responsable" 404 "$(code "$P/mysignatures.php?campaign=$(id campaign_office_A)")"
+  expect "front/attestation.form.php : plan de son propre bureau"  200 "$(code "$P/attestation.form.php?id=$MINE&plan=1")"
+  shows  "front/attestation.form.php : aucun autre bureau sur le plan" "Bureau du plan B" non "$(page "$P/attestation.form.php?id=$MINE")"
+  expect "front/attestation.form.php : réponse, envoi forgé"       403 "$(forged attestation.form.php "confirm_office=1&id=$MINE&location_seen=$(id plan_office_A)")"
+  post attestation.form.php "confirm_office=1&id=$MINE&location_seen=$(id plan_office_B)" > /dev/null
+  shows  "front/attestation.form.php : autre lieu que celui affiché refusé" 'name="confirm_office"' oui "$(page "$P/attestation.form.php?id=$MINE")"
+  post attestation.form.php "report_office=1&id=$MINE&location_seen=$(id plan_office_A)&locations_id_proposed=$(id plan_place_B)" > /dev/null
+  shows  "front/attestation.form.php : lieu de B proposé, refusé"  'name="confirm_office"' oui "$(page "$P/attestation.form.php?id=$MINE")"
+  post attestation.form.php "confirm_office=1&id=$OFFICE_A&location_seen=$(id plan_place_A)" > /dev/null
+  shows  "front/campaign.form.php : réponse d'une autre personne inchangée" "Reponse securite A" oui "$(page "$P/campaign.form.php?id=$(id campaign_office_A)")"
+  expect "front/attestation.form.php : confirmer son bureau"       302 "$(post attestation.form.php "confirm_office=1&id=$MINE&location_seen=$(id plan_office_A)")"
+  shows  "front/attestation.form.php : bureau confirmé"            'name="confirm_office"' non "$(page "$P/attestation.form.php?id=$MINE")"
+fi
+
 # Issue #636 : groupe d'une autre entité choisi pour une campagne de A : rien n'est lancé.
 for list in groups excluded_groups; do
   expect "front/campaign.form.php : $list de B dans A"            302 "$(post campaign.form.php "launch=1&name=Campagne+forgee&entities_id=$(id a)&date_deadline=2099-01-01&$list%5B%5D=$(id group_B)")"
@@ -525,6 +554,8 @@ shows  "front/campaign.php : aucune campagne avec un groupe de B" "Campagne forg
 expect "front/myteam.php : page « Mon équipe »"                 200   "$(code "$P/myteam.php")"
 expect "front/myteam.php : personne de l'équipe d'un autre"     404   "$(code "$P/myteam.php?user=$(id equipier_A)")"
 expect "front/myteam.php : son document signé"                  404   "$(code "$P/myteam.php?user=$(id equipier_A)&doc=sheet&id=$(id feuille_equipier_A)")"
+expect "front/myteam.php : son bureau sur le plan"              404   "$(code "$P/myteam.php?user=$(id equipier_A)&office=1")"
+expect "front/myteam.php : image de ce plan"                    404   "$(code "$P/myteam.php?user=$(id equipier_A)&office=image")"
 expect "front/myteam.php : son départ"                          404   "$(post myteam.php "declare_departure=1&user=$(id equipier_A)&date_departure=$(date +%F)")"
 if [ "$ROLE" = limited ]; then
   expect "front/myteam.php : visiteur non connecté"             302   "$(curl -s -o /dev/null -w '%{http_code}' "$P/myteam.php")"
@@ -545,7 +576,20 @@ if [ "$ROLE" = limited ]; then
   expect "front/myteam.php : document d'un autre, sous le nom de son équipier" 404 "$(code "$P/myteam.php?user=$(id equipier_A)&doc=sheet&id=$(id feuille_autre_A)")"
   expect "front/myteam.php : document de B, sous le nom de son équipier" 404 "$(code "$P/myteam.php?user=$(id equipier_A)&doc=sheet&id=$(id feuille_equipier_B)")"
   expect "front/myteam.php : nature de document forgée"         404   "$(code "$P/myteam.php?user=$(id equipier_A)&doc=..%2Fsheet&id=$(id feuille_equipier_A)")"
+  # Issue #668 : bureau d'un équipier sur le plan ; le responsable n'a aucun droit sur les lieux ni sur les plans.
+  shows  "front/myteam.php : bouton Localiser de son équipier"  "user=$(id equipier_A)&amp;office=1" oui "$team"
+  office=$(page "$P/myteam.php?user=$(id equipier_A)&office=1")
+  shows  "front/myteam.php : bureau de son équipier"            "Bureau du plan A" oui "$office"
+  shows  "front/myteam.php : autre bureau du même plan"         "Bureau du plan B" non "$office"
+  shows  "front/myteam.php : matériel du même plan"             "PC plan securite" non "$office"
+  shows  "front/myteam.php : lien vers la fiche d'un lieu"      "location.form.php" non "$office"
+  expect "front/myteam.php : image du plan de son équipier"     200   "$(code "$P/myteam.php?user=$(id equipier_A)&office=image")"
+  expect "front/myteam.php : plan sans personne"                404   "$(code "$P/myteam.php?office=image")"
+  expect "front/floorplan.form.php : même image, autre page"    403   "$(code "$P/floorplan.form.php?id=$(id plan_A)&image=1")"
+  expect "front/floorplan.form.php : localiser, autre page"     403   "$(code "$P/floorplan.form.php?locate=$(id plan_office_A)")"
   for other in autre_A equipier_B responsable technician; do
+    expect "front/myteam.php : bureau de $other"                404   "$(code "$P/myteam.php?user=$(id $other)&office=1")"
+    expect "front/myteam.php : image du plan de $other"         404   "$(code "$P/myteam.php?user=$(id $other)&office=image")"
     expect "front/myteam.php : fiche de $other"                 404   "$(code "$P/myteam.php?user=$(id $other)")"
     expect "front/myteam.php : départ de $other"                404   "$(post myteam.php "declare_departure=1&user=$(id $other)&date_departure=$(date +%F)")"
   done
@@ -766,6 +810,10 @@ expect "front/floorplan.form.php : image du plan de A"          200   "$(code "$
 expect "front/floorplan.form.php : image du plan de B"          $NF   "$(code "$P/floorplan.form.php?id=$(id plan_B)&image=1")"
 expect "front/floorplan.form.php : situer le PC de A"           302   "$(code "$P/floorplan.form.php?itemtype=Computer&items_id=$(id plan_pc_A)")"
 expect "front/floorplan.form.php : situer le PC de B"           $([ "$ROLE" = limited ] && echo 404 || echo 302) "$(code "$P/floorplan.form.php?itemtype=Computer&items_id=$(id plan_pc_B)")"
+expect "front/floorplan.form.php : localiser un bureau de A"    302   "$(code "$P/floorplan.form.php?locate=$(id plan_office_A)")"
+expect "front/floorplan.form.php : localiser un bureau de B"    $([ "$ROLE" = limited ] && echo 404 || echo 302) "$(code "$P/floorplan.form.php?locate=$(id plan_office_B)")"
+expect "front/floorplan.form.php : localiser un lieu sans contour" 404 "$(code "$P/floorplan.form.php?locate=$(id plan_place_A)")"
+expect "front/floorplan.form.php : localiser, paramètre forgé"  404   "$(code "$P/floorplan.form.php?locate%5B%5D=1")"
 expect "front/floorplan.form.php : placer le PC de A"           200   "$(post floorplan.form.php "place=1&id=$(id plan_A)&itemtype=Computer&items_id=$(id plan_pc_A)&x=20&y=30")"
 expect "front/floorplan.form.php : placer le PC de B sur le plan de A" 404 "$(post floorplan.form.php "place=1&id=$(id plan_A)&itemtype=Computer&items_id=$(id plan_pc_B)&x=1&y=1")"
 expect "front/floorplan.form.php : placer le PC de A sur le plan de B" 404 "$(post floorplan.form.php "place=1&id=$(id plan_B)&itemtype=Computer&items_id=$(id plan_pc_A)&x=1&y=1")"

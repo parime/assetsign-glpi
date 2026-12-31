@@ -17382,6 +17382,343 @@ msgstr "Lieux à dessiner"
 msgid "Enregistrer et dessiner le suivant"
 msgstr "Enregistrer et dessiner le suivant"
 
+msgid "Localiser le matériel"
+msgstr "Localiser le matériel"
+
+msgid "Localiser le bureau de la personne"
+msgstr "Localiser le bureau de la personne"
+
+msgid "Bureau de la personne"
+msgstr "Bureau de la personne"
+
+msgid "Localiser"
+msgstr "Localiser"
+
+#, php-format
+msgid "Localiser le bureau de %s"
+msgstr "Localiser le bureau de %s"
+
+#, php-format
+msgid "Bureau de %s"
+msgstr "Bureau de %s"
+
+msgid "Lieu recherché"
+msgstr "Lieu recherché"
+
+#, php-format
+msgid "Lieu recherché, mis en évidence sur le plan : %s"
+msgstr "Lieu recherché, mis en évidence sur le plan : %s"
+
+msgid ""
+"Si les plans des locaux sont aussi activés, le responsable voit sur le plan "
+"le bureau de chaque personne de son équipe : l'image du plan et ce contour "
+"seulement, sans le matériel ni les autres bureaux."
+msgstr ""
+"Si les plans des locaux sont aussi activés, le responsable voit sur le plan "
+"le bureau de chaque personne de son équipe : l'image du plan et ce contour "
+"seulement, sans le matériel ni les autres bureaux."
+
+msgid "Bureau confirmé. Merci !"
+msgstr "Bureau confirmé. Merci !"
+
+msgid "Réponse enregistrée : un gestionnaire va vérifier votre bureau."
+msgstr "Réponse enregistrée : un gestionnaire va vérifier votre bureau."
+
+msgid "Confirmation du bureau"
+msgstr "Confirmation du bureau"
+
+msgid ""
+"Cette demande porte sur votre bureau : répondez avec les boutons de la page."
+msgstr ""
+"Cette demande porte sur votre bureau : répondez avec les boutons de la page."
+
+msgid "Confirmation du bureau d'appartenance"
+msgstr "Confirmation du bureau d'appartenance"
+
+msgid ""
+"Activez d'abord « Placer le matériel sur le plan des locaux » dans la "
+"configuration de cette entité."
+msgstr ""
+"Activez d'abord « Placer le matériel sur le plan des locaux » dans la "
+"configuration de cette entité."
+
+#, php-format
+msgid "Confirmation du bureau %s"
+msgstr "Confirmation du bureau %s"
+
+#, php-format
+msgid "Campagne lancée : %d personne(s) invitée(s) à confirmer leur bureau."
+msgstr "Campagne lancée : %d personne(s) invitée(s) à confirmer leur bureau."
+
+msgid "Bureau à confirmer"
+msgstr "Bureau à confirmer"
+
+msgid "Bureau à confirmer : relance"
+msgstr "Bureau à confirmer : relance"
+
+msgid "Bureau signalé comme faux"
+msgstr "Bureau signalé comme faux"
+
+msgid "Bureau de la fiche"
+msgstr "Bureau de la fiche"
+
+msgid "Bureau proposé"
+msgstr "Bureau proposé"
+
+msgid "Confirmé"
+msgstr "Confirmé"
+
+msgid "À corriger"
+msgstr "À corriger"
+
+msgid "Corrigé"
+msgstr "Corrigé"
+
+msgid "Votre fiche n'indique aucun bureau : proposez le vôtre."
+msgstr "Votre fiche n'indique aucun bureau : proposez le vôtre."
+
+msgid ""
+"Choisissez votre bureau dans la liste, ou décrivez-le dans le commentaire."
+msgstr ""
+"Choisissez votre bureau dans la liste, ou décrivez-le dans le commentaire."
+
+#, php-format
+msgid "Le commentaire est limité à %d caractères."
+msgstr "Le commentaire est limité à %d caractères."
+
+msgid "Le bureau proposé est déjà celui de votre fiche : confirmez-le."
+msgstr "Le bureau proposé est déjà celui de votre fiche : confirmez-le."
+
+msgid "Ce bureau n'est pas dans la liste proposée."
+msgstr "Ce bureau n'est pas dans la liste proposée."
+
+msgid "Cette demande n'attend plus de réponse."
+msgstr "Cette demande n'attend plus de réponse."
+
+msgid ""
+"Le lieu de votre fiche a changé depuis l'ouverture de la page : relisez-le, "
+"puis répondez de nouveau."
+msgstr ""
+"Le lieu de votre fiche a changé depuis l'ouverture de la page : relisez-le, "
+"puis répondez de nouveau."
+
+msgid ""
+"Cette correction ne peut plus être appliquée : elle est déjà faite, ou le "
+"lieu de la personne a changé depuis sa réponse."
+msgstr ""
+"Cette correction ne peut plus être appliquée : elle est déjà faite, ou le "
+"lieu de la personne a changé depuis sa réponse."
+
+msgid ""
+"Le bureau proposé n'est plus disponible pour cette personne : modifiez sa "
+"fiche à la main."
+msgstr ""
+"Le bureau proposé n'est plus disponible pour cette personne : modifiez sa "
+"fiche à la main."
+
+msgid "GLPI n'a pas modifié la fiche de cette personne."
+msgstr "GLPI n'a pas modifié la fiche de cette personne."
+
+#, php-format
+msgid "Bureau corrigé : %1$s, de « %2$s » à « %3$s »"
+msgstr "Bureau corrigé : %1$s, de « %2$s » à « %3$s »"
+
+#, php-format
+msgid "Correction appliquée : la fiche de %1$s indique maintenant « %2$s »."
+msgstr "Correction appliquée : la fiche de %1$s indique maintenant « %2$s »."
+
+msgid "Bureau au moment de la réponse"
+msgstr "Bureau au moment de la réponse"
+
+msgid "Correction appliquée le"
+msgstr "Correction appliquée le"
+
+msgid "Lieu changé depuis la réponse"
+msgstr "Lieu changé depuis la réponse"
+
+msgid "Correction appliquée par"
+msgstr "Correction appliquée par"
+
+msgid "Lieu d'une autre entité"
+msgstr "Lieu d'une autre entité"
+
+msgid "Lieu supprimé"
+msgstr "Lieu supprimé"
+
+msgid "Aucun lieu dans la fiche"
+msgstr "Aucun lieu dans la fiche"
+
+msgid "Aucun plan"
+msgstr "Aucun plan"
+
+msgid "Sans contour sur le plan"
+msgstr "Sans contour sur le plan"
+
+msgid "Dessiné sur le plan"
+msgstr "Dessiné sur le plan"
+
+msgid "Plan propre au lieu"
+msgstr "Plan propre au lieu"
+
+msgid "Appliquer à la fiche GLPI"
+msgstr "Appliquer à la fiche GLPI"
+
+#, php-format
+msgid "Appliquée le %1$s par %2$s"
+msgstr "Appliquée le %1$s par %2$s"
+
+#, php-format
+msgid "Bureau proposé : %s"
+msgstr "Bureau proposé : %s"
+
+msgid "Correction demandée"
+msgstr "Correction demandée"
+
+#, php-format
+msgid "Lieu changé depuis la réponse, donnée pour : %s"
+msgstr "Lieu changé depuis la réponse, donnée pour : %s"
+
+msgid "Vous n'avez pas le droit de modifier la fiche de cette personne."
+msgstr "Vous n'avez pas le droit de modifier la fiche de cette personne."
+
+msgid "aucun lieu"
+msgstr "aucun lieu"
+
+msgid "À corriger à la main dans la fiche de la personne."
+msgstr "À corriger à la main dans la fiche de la personne."
+
+msgid "Bureaux confirmés"
+msgstr "Bureaux confirmés"
+
+msgid "Corrigés"
+msgstr "Corrigés"
+
+msgid "Sans contour sur un plan"
+msgstr "Sans contour sur un plan"
+
+#, php-format
+msgid "Cette campagne contient %d réponse(s) sur le bureau des personnes."
+msgstr "Cette campagne contient %d réponse(s) sur le bureau des personnes."
+
+msgid ""
+"Chaque personne du périmètre voit le lieu de sa fiche GLPI, avec son contour "
+"sur le plan s'il est dessiné. Elle confirme en un clic, sans signature, ou "
+"propose le bon bureau. Sa fiche ne change que si vous appliquez la "
+"correction depuis le suivi."
+msgstr ""
+"Chaque personne du périmètre voit le lieu de sa fiche GLPI, avec son contour "
+"sur le plan s'il est dessiné. Elle confirme en un clic, sans signature, ou "
+"propose le bon bureau. Sa fiche ne change que si vous appliquez la "
+"correction depuis le suivi."
+
+msgid ""
+"Bureau d'appartenance : chaque personne confirme le lieu de sa fiche GLPI, "
+"montré sur le plan s'il y est dessiné, ou signale qu'il est faux. Vous "
+"appliquez les corrections depuis le suivi."
+msgstr ""
+"Bureau d'appartenance : chaque personne confirme le lieu de sa fiche GLPI, "
+"montré sur le plan s'il y est dessiné, ou signale qu'il est faux. Vous "
+"appliquez les corrections depuis le suivi."
+
+msgid "Répondre"
+msgstr "Répondre"
+
+#, php-format
+msgid "Bureau confirmé le %1$s : %2$s"
+msgstr "Bureau confirmé le %1$s : %2$s"
+
+#, php-format
+msgid "Bureau de la fiche ce jour-là : %s"
+msgstr "Bureau de la fiche ce jour-là : %s"
+
+msgid "Bureau indiqué dans votre fiche GLPI"
+msgstr "Bureau indiqué dans votre fiche GLPI"
+
+#, php-format
+msgid "Bureau signalé comme faux le %s"
+msgstr "Bureau signalé comme faux le %s"
+
+msgid "C'est bien mon bureau"
+msgstr "C'est bien mon bureau"
+
+msgid ""
+"Ce bureau n'est pas encore dessiné sur un plan : répondez d'après son nom."
+msgstr ""
+"Ce bureau n'est pas encore dessiné sur un plan : répondez d'après son nom."
+
+msgid "Ce n'est pas mon bureau"
+msgstr "Ce n'est pas mon bureau"
+
+msgid ""
+"Cette demande ne concerne plus cette personne : aucune réponse n'est "
+"attendue."
+msgstr ""
+"Cette demande ne concerne plus cette personne : aucune réponse n'est "
+"attendue."
+
+msgid ""
+"Choisissez votre bureau, ou décrivez-le s'il n'est pas dans la liste. Votre "
+"fiche ne change pas tout de suite : un gestionnaire vérifie d'abord."
+msgstr ""
+"Choisissez votre bureau, ou décrivez-le s'il n'est pas dans la liste. Votre "
+"fiche ne change pas tout de suite : un gestionnaire vérifie d'abord."
+
+msgid "Envoyer mon bureau"
+msgstr "Envoyer mon bureau"
+
+msgid "Indiquez votre bureau"
+msgstr "Indiquez votre bureau"
+
+msgid "La fiche GLPI a été corrigée."
+msgstr "La fiche GLPI a été corrigée."
+
+msgid ""
+"La fiche GLPI n'est pas encore corrigée : un gestionnaire doit vérifier."
+msgstr ""
+"La fiche GLPI n'est pas encore corrigée : un gestionnaire doit vérifier."
+
+msgid "Le bureau est le bon"
+msgstr "Le bureau est le bon"
+
+msgid "Le bureau n'est pas le bon"
+msgstr "Le bureau n'est pas le bon"
+
+#, php-format
+msgid ""
+"Le lieu de la fiche a changé depuis cette réponse. Il indique maintenant : %s"
+msgstr ""
+"Le lieu de la fiche a changé depuis cette réponse. Il indique maintenant : %s"
+
+#, php-format
+msgid "Plan de votre bureau : %s"
+msgstr "Plan de votre bureau : %s"
+
+#, php-format
+msgid "Plan où votre bureau est entouré : %s"
+msgstr "Plan où votre bureau est entouré : %s"
+
+msgid "Suivi de la campagne"
+msgstr "Suivi de la campagne"
+
+msgid "Votre bureau"
+msgstr "Votre bureau"
+
+msgid "Votre bureau est entouré en violet."
+msgstr "Votre bureau est entouré en violet."
+
+msgid "Votre fiche n'indique aucun bureau."
+msgstr "Votre fiche n'indique aucun bureau."
+
+msgid ""
+"Votre réponse est enregistrée avec la date du jour. Aucune signature n'est "
+"demandée."
+msgstr ""
+"Votre réponse est enregistrée avec la date du jour. Aucune signature n'est "
+"demandée."
+
+msgid "Campagne de confirmation du bureau"
+msgstr "Campagne de confirmation du bureau"
+
 #~ msgid "Configuration assetsign & signature"
 #~ msgstr "Configuration assetsign & signature"
 

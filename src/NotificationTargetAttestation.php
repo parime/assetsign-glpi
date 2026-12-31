@@ -52,6 +52,10 @@ class NotificationTargetAttestation extends NotificationTarget
            // Issue #558
            'terms_invitation'        => __('Conditions particulières à signer', 'assetsign'),
            'terms_reminder'          => __('Conditions particulières : relance', 'assetsign'),
+           // Issue #670
+           'office_invitation'       => __('Bureau à confirmer', 'assetsign'),
+           'office_reminder'         => __('Bureau à confirmer : relance', 'assetsign'),
+           'office_discrepancy'      => __('Bureau signalé comme faux', 'assetsign'),
        ]);
    }
 
@@ -98,6 +102,13 @@ class NotificationTargetAttestation extends NotificationTarget
        $this->data['##attestation.url##']      = $attestation->getUrl();
        $this->data['##attestation.comment##']  = (string) ($attestation->fields['comment'] ?? '');
        $this->data['##attestation.ticket##']   = (int) $attestation->fields['tickets_id'] > 0 ? (string) $attestation->fields['tickets_id'] : '';
+       // Issue #670 : lieu de la fiche (celui de la réponse une fois donnée) et bureau proposé.
+       $isOffice = $campaign?->isOffice() ?? false;
+       $answered = (string) ($attestation->fields['location_name'] ?? '');
+       $office = $isOffice && $answered === '' ? OfficeConfirmation::rawName((new OfficeConfirmation($attestation))->currentLocationId()) : $answered;
+       $proposed = $isOffice ? OfficeConfirmation::rawName((int) ($attestation->fields['locations_id_proposed'] ?? 0)) : '';
+       $this->data['##attestation.location##'] = $isOffice && $office === '' ? '-' : $office;
+       $this->data['##attestation.location.proposed##'] = $isOffice && $proposed === '' ? '-' : $proposed;
        $lines = [];
       foreach ($items as $item) {
           $item = \GlpiPlugin\Assetsign\Badge::maskLine($item, (string) $item['itemtype'], (int) $item['items_id']);
@@ -128,6 +139,8 @@ class NotificationTargetAttestation extends NotificationTarget
            'attestation.url'      => __('Lien de signature', 'assetsign'),
            'attestation.comment'  => __('Commentaire', 'assetsign'),
            'attestation.ticket'   => __('Ticket', 'assetsign'),
+           'attestation.location' => __('Bureau de la fiche', 'assetsign'),
+           'attestation.location.proposed' => __('Bureau proposé', 'assetsign'),
            'item.type'            => __('Type de matériel', 'assetsign'),
            'item.name'            => __('Matériel', 'assetsign'),
            'item.serial'          => __('N° de série', 'assetsign'),
@@ -181,6 +194,22 @@ class NotificationTargetAttestation extends NotificationTarget
                'name'    => 'Conditions particulières : relance',
                'targets' => [self::TARGET_HOLDER],
                'texts'   => NotificationTexts::load('attestation', 'terms_reminder'),
+           ],
+           // Issue #670 : confirmation du bureau d'appartenance.
+           'office_invitation' => [
+               'name'    => 'Bureau à confirmer',
+               'targets' => [self::TARGET_HOLDER],
+               'texts'   => NotificationTexts::load('attestation', 'office_invitation'),
+           ],
+           'office_reminder' => [
+               'name'    => 'Bureau à confirmer : relance',
+               'targets' => [self::TARGET_HOLDER],
+               'texts'   => NotificationTexts::load('attestation', 'office_reminder'),
+           ],
+           'office_discrepancy' => [
+               'name'    => 'Bureau signalé comme faux',
+               'targets' => [self::TARGET_CAMPAIGN_OWNER],
+               'texts'   => NotificationTexts::load('attestation', 'office_discrepancy'),
            ],
        ];
    }

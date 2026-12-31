@@ -160,6 +160,9 @@ if (($argv[1] ?? '') === 'xss') {
         'is_deleted' => 1, 'users_id_deleted' => $ids['partant_A'], 'date_deleted' => date('Y-m-d H:i:s'),
     ]);
     $set('attestations', ['origin' => 1, 'added_reason' => $canary, 'comment' => $canary, 'items' => json_encode([['name' => $canary]])], ['id' => $ids['attestation_A']]);
+    // Issue #670 : réponse à une confirmation de bureau.
+    $set('campaigns', ['name' => $canary, 'users_id_manager' => $ids['partant_A']], ['id' => $ids['campaign_office_A']]);
+    $set('attestations', ['comment' => $canary, 'location_name' => $canary], ['id' => $ids['attestation_office_A']]);
     $set('maintenances', ['comment' => $canary], ['id' => $ids['maintenance_A']]);
     $set('movements', ['comment' => $canary], ['id' => $ids['movement_A']]);
     $set('wipeattestations', [
@@ -280,6 +283,8 @@ if (($argv[1] ?? '') === 'snapshot') {
     $snapshot['attestations_B'] = countElementsInTable('glpi_plugin_assetsign_attestations', ['entities_id' => $b]);
     // Issue #587 : personne de B ignoree.
     $snapshot['attestations_B.status'] = array_column(iterator_to_array($DB->request(['SELECT' => ['status'], 'FROM' => 'glpi_plugin_assetsign_attestations', 'WHERE' => ['entities_id' => $b], 'ORDER' => 'id']), false), 'status');
+    // Issue #670 : lieu de la personne de B, qu'aucune correction ne doit changer.
+    $snapshot['users_B.locations_id'] = array_column(iterator_to_array($DB->request(['SELECT' => ['locations_id'], 'FROM' => 'glpi_users', 'WHERE' => ['name' => 'securite-partant-b']]), false), 'locations_id');
     // Issue #373 : fiches de prêt et affectations du matériel réservé de B.
     $snapshot['loans_B'] = array_values(iterator_to_array($DB->request(['SELECT' => ['id', 'status', 'loan_until'], 'FROM' => 'glpi_plugin_assetsign_assetsigns', 'WHERE' => ['entities_id' => $b, 'NOT' => ['loan_until' => null]], 'ORDER' => 'id'])));
     $snapshot['loan_computers_B'] = array_column(iterator_to_array($DB->request(['SELECT' => ['users_id'], 'FROM' => 'glpi_computers', 'WHERE' => ['name' => 'PC securite B reserve'], 'ORDER' => 'id']), false), 'users_id');
@@ -794,7 +799,26 @@ foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
     $ids['plan_todo_' . $suffix] = $toDraw->getID();
     $planA = \GlpiPlugin\Assetsign\FloorPlan::forLocation($ids['plan_place_A']);
     \GlpiPlugin\Assetsign\FloorPlanOutlines::save($planA, $planOffice, [[10.0, 10.0], [40.0, 10.0], [40.0, 40.0]]);
+    // Issue #668 : ce bureau est celui de l'equipier du responsable, dans la meme entite.
+    $DB->update('glpi_users', ['locations_id' => $planOffice->getID()], ['id' => $ids['equipier_' . $suffix]]);
+    // Issue #670 : confirmation du bureau. La personne partante signale un autre bureau, à appliquer par un
+    // gestionnaire ; le technicien (en A seulement) n'a pas encore répondu.
+    $DB->update('glpi_users', ['locations_id' => $ids['plan_place_' . $suffix]], ['id' => $ids['partant_' . $suffix]]);
+    $ids['campaign_office_' . $suffix] = $insert('glpi_plugin_assetsign_campaigns', [
+        'entities_id' => $entity, 'name' => 'Bureaux securite ' . $suffix, 'type' => \GlpiPlugin\Assetsign\CampaignLogic::TYPE_OFFICE,
+    ]);
+    $ids['attestation_office_' . $suffix] = $insert('glpi_plugin_assetsign_attestations', [
+        'entities_id' => $entity, 'users_id' => $ids['partant_' . $suffix], 'plugin_assetsign_campaigns_id' => $ids['campaign_office_' . $suffix],
+        'status' => \GlpiPlugin\Assetsign\CampaignLogic::ATTESTATION_DISCREPANCY, 'date_answered' => date('Y-m-d H:i:s'),
+        'locations_id' => $ids['plan_place_' . $suffix], 'location_name' => 'Etage du plan ' . $suffix,
+        'locations_id_proposed' => $ids['plan_office_' . $suffix], 'comment' => 'Reponse securite ' . $suffix,
+    ]);
 }
+$DB->update('glpi_users', ['locations_id' => $ids['plan_office_A']], ['id' => $technician]);
+$ids['attestation_office_mine'] = $insert('glpi_plugin_assetsign_attestations', [
+    'entities_id' => $a, 'users_id' => $technician, 'plugin_assetsign_campaigns_id' => $ids['campaign_office_A'],
+]);
+$DB->update('glpi_users', ['locations_id' => $ids['plan_office_A']], ['id' => $ids['autre_A']]);
 
 // Issue #377 : application mobile activee dans les deux entites, et a la racine ou se connecte le super-admin.
 foreach ([0, $a, $b] as $entity) {

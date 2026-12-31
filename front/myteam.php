@@ -18,7 +18,7 @@
 /**
  * Issue #569 : « Mon équipe » : le responsable direct d'une personne voit son matériel actuel et ses
  * documents signés, et peut déclarer son départ. Aucun droit du plugin requis : TeamSpace vérifie à
- * chaque requête (liste, fiche, PDF, départ) que la personne est bien dans l'équipe du compte
+ * chaque requête (liste, fiche, PDF, plan du bureau, départ) que la personne est bien dans l'équipe du compte
  * connecté. Toute autre personne ou tout autre document répond « introuvable ».
  */
 
@@ -54,6 +54,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['declare_departure']))
    Html::redirect($selfUrl . '?user=' . $memberId);
 }
 
+// Issue #668 : plan du bureau d'une personne de l'équipe, page et image contrôlées de la même façon.
+$office = null;
+if (isset($_GET['office'])) {
+   $office = TeamSpace::office($managerId, (int) ($_GET['user'] ?? 0));
+   if ($office === null) {
+      throw new \Glpi\Exception\Http\NotFoundHttpException();
+   }
+   if ($_GET['office'] === 'image') {
+      // Jamais gardée par le navigateur : chaque affichage repasse par ce contrôle.
+      $office['plan']->send('private, no-store');
+      return;
+   }
+}
+
 $member = null;
 if (isset($_GET['user'])) {
    $member = TeamSpace::member($managerId, (int) $_GET['user']);
@@ -78,6 +92,13 @@ if ($member === null) {
    TemplateRenderer::getInstance()->display('@assetsign/my_team.html.twig', $common + [
       'help'    => MenuSection::teamHelp(),
       'members' => TeamSpace::members($managerId),
+   ]);
+} else if ($office !== null) {
+   TemplateRenderer::getInstance()->display('@assetsign/my_team_office.html.twig', $common + [
+      'member' => TeamSpace::identity($member),
+      'office' => $office,
+      'width'  => (int) $office['plan']->fields['width'],
+      'height' => (int) $office['plan']->fields['height'],
    ]);
 } else {
    TemplateRenderer::getInstance()->display('@assetsign/my_team_member.html.twig', $common + [

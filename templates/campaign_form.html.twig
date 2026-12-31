@@ -45,6 +45,14 @@
                 {% endif %}
                 {% if not charter_ready %}<span class="d-block text-warning">{{ __('Aucune charte informatique n\'est configurée pour cette entité : renseignez la charte du gabarit d\'attribution par défaut ou le lien vers la charte dans la Configuration.', 'assetsign') }}</span>{% endif %}</span>
             </label>
+            {# Issue #670 #}
+            {% if office_ready|default(false) %}
+              <label class="form-check">
+                <input type="radio" class="form-check-input" name="type" value="3">
+                <span class="form-check-label"><strong>{{ __('Confirmation du bureau d\'appartenance', 'assetsign') }}</strong>
+                  <span class="d-block text-muted">{{ __('Chaque personne du périmètre voit le lieu de sa fiche GLPI, avec son contour sur le plan s\'il est dessiné. Elle confirme en un clic, sans signature, ou propose le bon bureau. Sa fiche ne change que si vous appliquez la correction depuis le suivi.', 'assetsign') }}</span></span>
+              </label>
+            {% endif %}
           </div>
           <div class="row g-3">
             <div class="col-md-6">
@@ -103,7 +111,7 @@
         </div>
       {% endif %}
       <div class="card-body">
-        {{ include('@assetsign/_campaign_stats.html.twig', {stats: stats, is_charter: is_charter}, with_context = false) }}
+        {{ include('@assetsign/_campaign_stats.html.twig', {stats: stats, is_charter: is_charter, office: office|default(null)}, with_context = false) }}
         <div class="text-muted small mt-2">{{ __('Date limite', 'assetsign') }} : {{ campaign.date_deadline ? campaign.date_deadline|formatted_date : '-' }}</div>
         {# Issue #517 : charte et révision diffusées par la campagne. #}
         {% if is_charter and charter %}
@@ -166,6 +174,9 @@
     {{ include('@assetsign/_campaign_people.html.twig', {people: people|default(null), campaign_id: campaign.id, id_field: 'id', action: action, csrf_token: csrf_token}, with_context = false) }}
 
     {% set can_change_people = people.can_manage|default(false) %}
+    {% if office|default(null) %}
+      {{ include('@assetsign/_campaign_office.html.twig', {lines: lines, people: people|default(null), applicable: office_applicable|default([]), campaign_id: campaign.id, action: action, attestation_url: attestation_url, location_url: location_url, can_see_location: can_see_location|default(false), csrf_token: csrf_token}, with_context = false) }}
+    {% else %}
     <div class="card">
       <div class="table-responsive">
         <table class="table table-vcenter card-table">
@@ -203,6 +214,7 @@
         </table>
       </div>
     </div>
+    {% endif %}
 
     {{ include('@assetsign/_campaign_ignored.html.twig', {lines: lines, people: people|default(null), campaign_id: campaign.id, id_field: 'id', action: action, csrf_token: csrf_token}, with_context = false) }}
 
@@ -228,11 +240,11 @@
         <div class="card-body">
           {% if deletion_impact.answers > 0 %}
             <div class="alert alert-danger d-block">
-              <div><i class="ti ti-alert-triangle me-1"></i><strong>{{ __('Cette campagne contient des preuves : %1$d réponse(s) signée(s) et %2$d écart(s) signalé(s).', 'assetsign')|format(deletion_impact.signed, deletion_impact.discrepancy) }}</strong></div>
+              <div><i class="ti ti-alert-triangle me-1"></i><strong>{{ office|default(null) ? __('Cette campagne contient %d réponse(s) sur le bureau des personnes.', 'assetsign')|format(deletion_impact.answers) : __('Cette campagne contient des preuves : %1$d réponse(s) signée(s) et %2$d écart(s) signalé(s).', 'assetsign')|format(deletion_impact.signed, deletion_impact.discrepancy) }}</strong></div>
               <ul class="mb-0 mt-2">
                 <li>{{ __('Le suivi, les réponses et les exports de la campagne disparaissent définitivement. Exportez-la d\'abord en PDF si vous en avez besoin.', 'assetsign') }}</li>
-                <li>{{ __('Les PDF signés ne sont pas détruits : ils restent dans l\'onglet Documents de la fiche de chaque personne, avec leur empreinte en commentaire. Ils n\'apparaissent plus dans AssetSign ni dans « Mes documents signés ».', 'assetsign') }}</li>
-                <li>{{ __('Les tickets déjà ouverts sont conservés.', 'assetsign') }}</li>
+                {% if not office|default(null) %}<li>{{ __('Les PDF signés ne sont pas détruits : ils restent dans l\'onglet Documents de la fiche de chaque personne, avec leur empreinte en commentaire. Ils n\'apparaissent plus dans AssetSign ni dans « Mes documents signés ».', 'assetsign') }}</li>
+                <li>{{ __('Les tickets déjà ouverts sont conservés.', 'assetsign') }}</li>{% endif %}
                 {% if is_charter %}<li>{{ __('Les personnes qui ont signé la charte dans cette campagne seront considérées comme ne l\'ayant pas signée.', 'assetsign') }}</li>{% endif %}
               </ul>
             </div>

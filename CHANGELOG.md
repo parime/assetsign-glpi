@@ -7,6 +7,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Campagne « Confirmation du bureau d'appartenance »** (#670). Chaque personne voit le lieu de sa fiche GLPI,
+  entouré sur le plan de l'étage quand son contour est dessiné, puis répond « C'est bien mon bureau » ou « Ce n'est
+  pas mon bureau » en proposant le bon. Aucune signature. La fiche GLPI ne change pas toute seule : un gestionnaire
+  applique la correction depuis le suivi de la campagne. Le suivi et l'export CSV distinguent les bureaux
+  confirmés, à corriger, corrigés, sans réponse et sans contour, et signalent un lieu changé depuis la réponse.
+  Envois, relances, choix et synchronisation des personnes sont ceux des autres campagnes. Proposée quand l'option
+  « Placer le matériel sur le plan des locaux » est active (désactivée par défaut).
+- **Localiser un matériel ou le bureau d'une personne sur le plan** (#668). Boutons « Localiser le matériel » et
+  « Localiser le bureau de la personne » dans l'onglet AssetSign du matériel et sur la fiche de l'utilisateur, et
+  « Localiser » dans « Mon équipe ». Le plan s'ouvre sur le lieu cherché : contour épais, épingle avec son nom, et
+  mention « Lieu recherché » dans la liste. Un bouton n'apparaît que si le lieu a un contour sur un plan que l'on
+  peut voir. En libre-service, le responsable ne voit que l'image du plan et le bureau de la personne, sans le
+  matériel ni les autres lieux. Suit les options des plans et de « Mon équipe », désactivées par défaut.
+
+### Fixed
+
+- **Fiche utilisateur, onglet AssetSign** : le texte du bouton « Préparer une passation groupée » ne déborde
+  plus ; le bouton passe à la ligne quand la place manque, en français, en anglais et en allemand.
+- **Mes signatures à 320 px de large** (zoom 400 %) : les documents à signer s'empilent, et le bouton « Signer »
+  est visible sans défilement horizontal.
+- **Documentation** : ligne « Expected and found equipment » ajoutée à `README.en.md` (#611) et capture de la liste
+  des gabarits refaite.
+- **Tests** : `TemplateCharterTest` et `MenuSectionTest` ne dépendent plus des autres tests ni des options laissées
+  actives sur l'instance.
+
 ## [2.60.0] - 2026-12-31
 
 - Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).

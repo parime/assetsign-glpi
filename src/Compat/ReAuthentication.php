@@ -37,6 +37,35 @@ final class ReAuthentication {
          || (self::isNeeded(User::class) && User::canView() && $user->getFromDB($id) && $user->canViewItem());
    }
 
+   /**
+    * A-t-elle le droit de modifier ce compte ? Sert à proposer un bouton ; l'action passe ensuite par
+    * askForUserUpdate().
+    */
+   public static function canUpdateUser(User $user, int $id): bool {
+      if ($id <= 0) {
+         return false;
+      }
+
+      return $user->can($id, UPDATE)
+         || (self::isNeeded(User::class) && User::canUpdate() && $user->getFromDB($id) && $user->canUpdateItem());
+   }
+
+   /**
+    * Avant de modifier un compte : GLPI 12 fait ressaisir le mot de passe si besoin, puis renvoie le même
+    * formulaire. Sans effet sur GLPI 11, ou si le mot de passe vient d'être saisi.
+    */
+   public static function askForUserUpdate(): void {
+      self::ask(User::class);
+   }
+
+   /** @param class-string $itemtype */
+   private static function ask(string $itemtype): void {
+      $method = [$itemtype, 'checkReAuthenticationOrRedirect'];
+      if (is_callable($method)) {
+         $method();
+      }
+   }
+
    /** @param class-string $itemtype */
    private static function isNeeded(string $itemtype): bool {
       $method = [$itemtype, 'isUserReauthenticationNeeded'];

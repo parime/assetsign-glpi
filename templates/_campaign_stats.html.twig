@@ -13,7 +13,18 @@
  # -------------------------------------------------------------------------
  #}
 {# Issue #573 : chiffres de suivi d'une campagne, partagés par la page du gestionnaire et celle du
-   responsable en libre-service. Paramètres : stats, is_charter. #}
+   responsable en libre-service. Paramètres : stats, is_charter, office (issue #670, OfficeConfirmation::summary()). #}
+{% if office|default(null) %}
+<div class="row text-center" id="assetsign-office-stats">
+  <div class="col"><div class="h1 mb-0">{{ stats.response_rate }} %</div><div class="text-muted small">{{ __('Taux de réponse', 'assetsign') }}</div></div>
+  <div class="col"><div class="h1 mb-0 text-green">{{ office.confirmed }}</div><div class="text-muted small">{{ __('Bureaux confirmés', 'assetsign') }}</div></div>
+  <div class="col"><div class="h1 mb-0 text-orange">{{ office.to_fix }}</div><div class="text-muted small">{{ __('À corriger', 'assetsign') }}</div></div>
+  {% if office.corrected > 0 %}<div class="col"><div class="h1 mb-0 text-green">{{ office.corrected }}</div><div class="text-muted small">{{ __('Corrigés', 'assetsign') }}</div></div>{% endif %}
+  <div class="col"><div class="h1 mb-0 text-muted">{{ office.pending }}</div><div class="text-muted small">{{ __('Sans réponse', 'assetsign') }}</div></div>
+  <div class="col"><div class="h1 mb-0 text-muted">{{ office.not_located }}</div><div class="text-muted small">{{ __('Sans contour sur un plan', 'assetsign') }}</div></div>
+  {% if stats.ignored|default(0) > 0 %}<div class="col"><div class="h1 mb-0 text-muted">{{ stats.ignored }}</div><div class="text-muted small">{{ __('Ignorées (hors taux)', 'assetsign') }}</div></div>{% endif %}
+</div>
+{% else %}
 <div class="row text-center">
   <div class="col"><div class="h1 mb-0">{{ stats.response_rate }} %</div><div class="text-muted small">{{ __('Taux de réponse', 'assetsign') }}</div></div>
   <div class="col"><div class="h1 mb-0 text-green">{{ stats.confirmed }}</div><div class="text-muted small">{{ __('Confirmées', 'assetsign') }}</div></div>
@@ -22,3 +33,4 @@
   {# Issue #587 : hors du taux de réponse. #}
   {% if stats.ignored|default(0) > 0 %}<div class="col"><div class="h1 mb-0 text-muted">{{ stats.ignored }}</div><div class="text-muted small">{{ __('Ignorées (hors taux)', 'assetsign') }}</div></div>{% endif %}
 </div>
+{% endif %}

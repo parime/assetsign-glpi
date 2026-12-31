@@ -40,6 +40,9 @@ use Ticket;
  * à l'échéance, un ticket liste les non-signataires (aucun compte n'est bloqué). Renouvellement
  * automatique paramétrable par entité (Configuration, tâche planifiée assetsignCampaigns).
  *
+ * Issue #670 : même mécanisme pour confirmer son bureau d'appartenance (type CampaignLogic::TYPE_OFFICE),
+ * par une réponse datée, sans signature (OfficeConfirmation).
+ *
  * Suivi : taux de réponse, écarts, non-répondants, relances automatiques jusqu'à la date limite
  * (tâche planifiée assetsignCampaigns), export CSV et PDF de la campagne comme preuve d'audit.
  */
@@ -59,6 +62,7 @@ class Campaign extends Compat\Base\CampaignBase
     */
    public function renderReportPdf(): string {
        $config = Config::getForEntity((int) $this->fields['entities_id']);
+       $lines = $this->getReportLines();
        $html = TemplateRenderer::getInstance()->render('@assetsign/pdf/campaign_report.html.twig', [
            'html_lang'     => PdfLanguage::htmlLang(),
            'company_name'=> (string) ($config->fields['company_name'] ?? ''),
@@ -66,8 +70,9 @@ class Campaign extends Compat\Base\CampaignBase
            'logo_data_uri'   => $this->getLogoDataUri((int) $this->fields['entities_id']),
            'campaign'      => $this->fields,
            'stats'         => $this->getStats(),
-           'lines'         => $this->getReportLines(),
+           'lines'         => $lines,
            'audience'      => $this->audienceSummary(),
+           'office'        => $this->isOffice() ? OfficeConfirmation::summary($lines) : null,
            'status_labels' => Attestation::getStatusLabels(),
            'gap_labels'    => Attestation::getGapLabels(),
            'generated_at'  => Html::convDateTime(date('Y-m-d H:i:s')),
@@ -265,6 +270,7 @@ class Campaign extends Compat\Base\CampaignBase
            ['label' => __('Type de campagne', 'assetsign'), 'value' => match (true) {
                $this->isTerms()   => __('Signature de conditions particulières', 'assetsign'),
                $this->isCharter() => __('Signature de la charte informatique', 'assetsign'),
+               $this->isOffice()  => __('Confirmation du bureau d\'appartenance', 'assetsign'),
                default            => __('Attestation de détention du matériel', 'assetsign'),
            }],
            ['label' => __('Entité', 'assetsign'), 'value' => (string) \Dropdown::getDropdownName('glpi_entities', (int) $fields['entities_id'])],
@@ -451,9 +457,15 @@ class Campaign extends Compat\Base\CampaignBase
    public static function launch(array $input): ?self {
        global $DB;
 
-       $type = in_array((int) ($input['type'] ?? CampaignLogic::TYPE_HOLDING), CampaignLogic::TEXT_TYPES, true)
-           ? CampaignLogic::TYPE_CHARTER
-           : CampaignLogic::TYPE_HOLDING;
+       $asked = (int) ($input['type'] ?? CampaignLogic::TYPE_HOLDING);
+       $type = match (true) {
+           in_array($asked, CampaignLogic::TEXT_TYPES, true) => CampaignLogic::TYPE_CHARTER,
+           $asked === CampaignLogic::TYPE_OFFICE             => CampaignLogic::TYPE_OFFICE,
+           default                                           => CampaignLogic::TYPE_HOLDING,
+       };
+      if ($type === CampaignLogic::TYPE_OFFICE && !FloorPlan::isEnabled((int) $input['entities_id'])) {
+          throw new \RuntimeException(__('Activez d\'abord « Placer le matériel sur le plan des locaux » dans la configuration de cette entité.', 'assetsign'));
+      }
        $managerId = max(0, (int) ($input['users_id_manager'] ?? 0));
        self::assertEligibleManager($managerId, (int) $input['entities_id'], (bool) $input['is_recursive']);
        $scope = CampaignScope::fromInput($input, (int) $input['entities_id']);
@@ -503,6 +515,9 @@ class Campaign extends Compat\Base\CampaignBase
       }
        $defaultName = $type === CampaignLogic::TYPE_CHARTER && $charterItem !== null && !$charterItem->isHandoverTemplateSource()
            ? sprintf(__('%1$s, révision %2$s', 'assetsign'), $charterItem->fields['name'], $charterItem->fields['revision'])
+           : null;
+       $defaultName ??= $type === CampaignLogic::TYPE_OFFICE
+           ? sprintf(__('Confirmation du bureau %s', 'assetsign'), date('Y'))
            : null;
        $defaultName ??= $type === CampaignLogic::TYPE_CHARTER
            ? ($restrictTo !== null
@@ -565,7 +580,7 @@ class Campaign extends Compat\Base\CampaignBase
       if ($restrictTo !== null) {
           $users = array_values(array_filter($users, static fn (int $usersId): bool => isset($restrictTo[$usersId])));
       }
-       return $this->isCharter() ? $users : AssignedItems::holders($users, (int) $this->fields['entities_id']);
+       return !$this->listsEquipment() ? $users : AssignedItems::holders($users, (int) $this->fields['entities_id']);
    }
 
    /** Issue #633 : phrase affichée après un lancement, selon que tout est parti ou non. */
@@ -582,6 +597,7 @@ class Campaign extends Compat\Base\CampaignBase
        return sprintf(match (true) {
            $this->isTerms()   => __('Campagne lancée : %d personne(s) invitée(s) à signer les nouvelles conditions particulières.', 'assetsign'),
            $this->isCharter() => __('Campagne lancée : %d personne(s) invitée(s) à signer la charte informatique.', 'assetsign'),
+           $this->isOffice()  => __('Campagne lancée : %d personne(s) invitée(s) à confirmer leur bureau.', 'assetsign'),
            default            => __('Campagne lancée : %d personne(s) invitée(s) à attester leur matériel.', 'assetsign'),
        }, $invited);
    }
@@ -594,8 +610,8 @@ class Campaign extends Compat\Base\CampaignBase
     * @throws \RuntimeException l'invitation n'a pas pu être enregistrée
     */
    public function invite(int $usersId, array $extra = []): ?Attestation {
-       $items = $this->isCharter() ? [] : AssignedItems::find($usersId, (int) $this->fields['entities_id']);
-      if (!$this->isCharter() && $items === []) {
+       $items = $this->listsEquipment() ? AssignedItems::find($usersId, (int) $this->fields['entities_id']) : [];
+      if ($this->listsEquipment() && $items === []) {
           return null;
       }
        $attestation = new Attestation();
@@ -651,11 +667,22 @@ class Campaign extends Compat\Base\CampaignBase
        return (int) ($this->fields['type'] ?? CampaignLogic::TYPE_HOLDING) === CampaignLogic::TYPE_TERMS;
    }
 
+   /** Issue #670 : confirmation du bureau d'appartenance. */
+   public function isOffice(): bool {
+       return (int) ($this->fields['type'] ?? CampaignLogic::TYPE_HOLDING) === CampaignLogic::TYPE_OFFICE;
+   }
+
+   /** La campagne fait attester une liste de matériel. */
+   public function listsEquipment(): bool {
+       return !$this->isCharter() && !$this->isOffice();
+   }
+
    /** Préfixe des évènements de notification de la campagne (NotificationTargetAttestation). */
    public function getEventPrefix(): string {
        return match (true) {
            $this->isTerms()   => 'terms',
            $this->isCharter() => 'charter',
+           $this->isOffice()  => 'office',
            default            => 'attestation',
        };
    }
@@ -883,11 +910,14 @@ class Campaign extends Compat\Base\CampaignBase
    /**
     * Lignes du tableau de suivi et des exports.
     *
-    * @return list<array{id: int, user: string, status: int, items: int, date_answered: string|null, comment: string, gaps: list<string>, tickets_id: int, reminders: int, is_ignored: bool, scope_action: string, scope_reason: string, scope_author: string, scope_date: string|null}>
+    * @return list<array{id: int, user: string, status: int, items: int, date_answered: string|null, comment: string, gaps: list<string>, tickets_id: int, reminders: int, is_ignored: bool, office: array<string, mixed>|null, scope_action: string, scope_reason: string, scope_author: string, scope_date: string|null}>
     */
    public function getReportLines(): array {
        $lines = [];
-      foreach ($this->getAttestations() as $row) {
+       $rows = $this->getAttestations();
+       // Issue #670 : bureau de chaque personne, lu en une fois.
+       $offices = $this->isOffice() ? OfficeConfirmation::describeAll($rows) : [];
+      foreach ($rows as $row) {
           $lines[] = [
               'id'            => (int) $row['id'],
               'user'          => getUserName((int) $row['users_id']),
@@ -899,6 +929,7 @@ class Campaign extends Compat\Base\CampaignBase
               'tickets_id'    => (int) $row['tickets_id'],
               'reminders'     => (int) $row['reminder_count'],
               'is_ignored'    => (int) $row['status'] === CampaignLogic::ATTESTATION_IGNORED,
+              'office'        => $offices[(int) $row['id']] ?? null,
           ] + CampaignPeople::describe($row);
       }
        return $lines;

@@ -17315,3 +17315,335 @@ msgstr "Locais a desenhar"
 
 msgid "Enregistrer et dessiner le suivant"
 msgstr "Salvar e desenhar o próximo"
+
+msgid "Localiser le matériel"
+msgstr "Localizar o equipamento"
+
+msgid "Localiser le bureau de la personne"
+msgstr "Localizar a sala da pessoa"
+
+msgid "Bureau de la personne"
+msgstr "Sala da pessoa"
+
+msgid "Localiser"
+msgstr "Localizar"
+
+#, php-format
+msgid "Localiser le bureau de %s"
+msgstr "Localizar a sala de %s"
+
+#, php-format
+msgid "Bureau de %s"
+msgstr "Sala de %s"
+
+msgid "Lieu recherché"
+msgstr "Local procurado"
+
+#, php-format
+msgid "Lieu recherché, mis en évidence sur le plan : %s"
+msgstr "Local procurado, destacado na planta: %s"
+
+msgid ""
+"Si les plans des locaux sont aussi activés, le responsable voit sur le plan "
+"le bureau de chaque personne de son équipe : l'image du plan et ce contour "
+"seulement, sans le matériel ni les autres bureaux."
+msgstr ""
+"Se as plantas dos locais também estiverem ativadas, o gestor vê na planta a "
+"sala de cada pessoa da sua equipe: apenas a imagem da planta e esse "
+"contorno, sem os equipamentos nem as outras salas."
+
+msgid "Bureau confirmé. Merci !"
+msgstr "Sala confirmada. Obrigado!"
+
+msgid "Réponse enregistrée : un gestionnaire va vérifier votre bureau."
+msgstr "Resposta registrada: um gestor vai verificar a sua sala."
+
+msgid "Confirmation du bureau"
+msgstr "Confirmação da sala"
+
+msgid ""
+"Cette demande porte sur votre bureau : répondez avec les boutons de la page."
+msgstr "Esta solicitação é sobre a sua sala: responda com os botões da página."
+
+msgid "Confirmation du bureau d'appartenance"
+msgstr "Confirmação da sala de trabalho"
+
+msgid ""
+"Activez d'abord « Placer le matériel sur le plan des locaux » dans la "
+"configuration de cette entité."
+msgstr ""
+"Ative primeiro “Posicionar os equipamentos na planta das instalações” na "
+"configuração desta entidade."
+
+#, php-format
+msgid "Confirmation du bureau %s"
+msgstr "Confirmação da sala %s"
+
+#, php-format
+msgid "Campagne lancée : %d personne(s) invitée(s) à confirmer leur bureau."
+msgstr "Campanha iniciada: %d pessoa(s) convidada(s) a confirmar a sua sala."
+
+msgid "Bureau à confirmer"
+msgstr "Sala a confirmar"
+
+msgid "Bureau à confirmer : relance"
+msgstr "Sala a confirmar: lembrete"
+
+msgid "Bureau signalé comme faux"
+msgstr "Sala informada como errada"
+
+msgid "Bureau de la fiche"
+msgstr "Sala do cadastro"
+
+msgid "Bureau proposé"
+msgstr "Sala proposta"
+
+msgid "Confirmé"
+msgstr "Confirmada"
+
+msgid "À corriger"
+msgstr "A corrigir"
+
+msgid "Corrigé"
+msgstr "Corrigida"
+
+msgid "Votre fiche n'indique aucun bureau : proposez le vôtre."
+msgstr "O seu cadastro não indica nenhuma sala: proponha a sua."
+
+msgid ""
+"Choisissez votre bureau dans la liste, ou décrivez-le dans le commentaire."
+msgstr "Escolha a sua sala na lista ou descreva-a no comentário."
+
+#, php-format
+msgid "Le commentaire est limité à %d caractères."
+msgstr "O comentário é limitado a %d caracteres."
+
+msgid "Le bureau proposé est déjà celui de votre fiche : confirmez-le."
+msgstr "A sala proposta já é a do seu cadastro: confirme-a."
+
+msgid "Ce bureau n'est pas dans la liste proposée."
+msgstr "Esta sala não está na lista proposta."
+
+msgid "Cette demande n'attend plus de réponse."
+msgstr "Esta solicitação não espera mais resposta."
+
+msgid ""
+"Le lieu de votre fiche a changé depuis l'ouverture de la page : relisez-le, "
+"puis répondez de nouveau."
+msgstr ""
+"O local do seu cadastro mudou desde a abertura da página: leia-o de novo e "
+"responda outra vez."
+
+msgid ""
+"Cette correction ne peut plus être appliquée : elle est déjà faite, ou le "
+"lieu de la personne a changé depuis sa réponse."
+msgstr ""
+"Esta correção não pode mais ser aplicada: já foi feita, ou o local da pessoa "
+"mudou desde a resposta."
+
+msgid ""
+"Le bureau proposé n'est plus disponible pour cette personne : modifiez sa "
+"fiche à la main."
+msgstr ""
+"A sala proposta não está mais disponível para esta pessoa: altere o cadastro "
+"manualmente."
+
+msgid "GLPI n'a pas modifié la fiche de cette personne."
+msgstr "O GLPI não alterou o cadastro desta pessoa."
+
+#, php-format
+msgid "Bureau corrigé : %1$s, de « %2$s » à « %3$s »"
+msgstr "Sala corrigida: %1$s, de “%2$s” para “%3$s”"
+
+#, php-format
+msgid "Correction appliquée : la fiche de %1$s indique maintenant « %2$s »."
+msgstr "Correção aplicada: o cadastro de %1$s agora indica “%2$s”."
+
+msgid "Bureau au moment de la réponse"
+msgstr "Sala no momento da resposta"
+
+msgid "Correction appliquée le"
+msgstr "Correção aplicada em"
+
+msgid "Lieu changé depuis la réponse"
+msgstr "Local alterado desde a resposta"
+
+msgid "Correction appliquée par"
+msgstr "Correção aplicada por"
+
+msgid "Lieu d'une autre entité"
+msgstr "Local de outra entidade"
+
+msgid "Lieu supprimé"
+msgstr "Local excluído"
+
+msgid "Aucun lieu dans la fiche"
+msgstr "Nenhum local no cadastro"
+
+msgid "Aucun plan"
+msgstr "Nenhuma planta"
+
+msgid "Sans contour sur le plan"
+msgstr "Sem contorno na planta"
+
+msgid "Dessiné sur le plan"
+msgstr "Desenhada na planta"
+
+msgid "Plan propre au lieu"
+msgstr "Planta própria do local"
+
+msgid "Appliquer à la fiche GLPI"
+msgstr "Aplicar ao cadastro do GLPI"
+
+#, php-format
+msgid "Appliquée le %1$s par %2$s"
+msgstr "Aplicada em %1$s por %2$s"
+
+#, php-format
+msgid "Bureau proposé : %s"
+msgstr "Sala proposta: %s"
+
+msgid "Correction demandée"
+msgstr "Correção solicitada"
+
+#, php-format
+msgid "Lieu changé depuis la réponse, donnée pour : %s"
+msgstr "Local alterado desde a resposta, dada para: %s"
+
+msgid "Vous n'avez pas le droit de modifier la fiche de cette personne."
+msgstr "Você não tem o direito de alterar o cadastro desta pessoa."
+
+msgid "aucun lieu"
+msgstr "nenhum local"
+
+msgid "À corriger à la main dans la fiche de la personne."
+msgstr "A corrigir manualmente no cadastro da pessoa."
+
+msgid "Bureaux confirmés"
+msgstr "Salas confirmadas"
+
+msgid "Corrigés"
+msgstr "Corrigidas"
+
+msgid "Sans contour sur un plan"
+msgstr "Sem contorno em uma planta"
+
+#, php-format
+msgid "Cette campagne contient %d réponse(s) sur le bureau des personnes."
+msgstr "Esta campanha contém %d resposta(s) sobre a sala das pessoas."
+
+msgid ""
+"Chaque personne du périmètre voit le lieu de sa fiche GLPI, avec son contour "
+"sur le plan s'il est dessiné. Elle confirme en un clic, sans signature, ou "
+"propose le bon bureau. Sa fiche ne change que si vous appliquez la "
+"correction depuis le suivi."
+msgstr ""
+"Cada pessoa do escopo vê o local do seu cadastro no GLPI, com o contorno na "
+"planta se estiver desenhado. Ela confirma com um clique, sem assinatura, ou "
+"propõe a sala certa. O cadastro só muda se você aplicar a correção no "
+"acompanhamento."
+
+msgid ""
+"Bureau d'appartenance : chaque personne confirme le lieu de sa fiche GLPI, "
+"montré sur le plan s'il y est dessiné, ou signale qu'il est faux. Vous "
+"appliquez les corrections depuis le suivi."
+msgstr ""
+"Sala de trabalho: cada pessoa confirma o local do seu cadastro no GLPI, "
+"mostrado na planta se estiver desenhado, ou informa que está errado. Você "
+"aplica as correções no acompanhamento."
+
+msgid "Répondre"
+msgstr "Responder"
+
+#, php-format
+msgid "Bureau confirmé le %1$s : %2$s"
+msgstr "Sala confirmada em %1$s: %2$s"
+
+#, php-format
+msgid "Bureau de la fiche ce jour-là : %s"
+msgstr "Sala do cadastro naquele dia: %s"
+
+msgid "Bureau indiqué dans votre fiche GLPI"
+msgstr "Sala indicada no seu cadastro do GLPI"
+
+#, php-format
+msgid "Bureau signalé comme faux le %s"
+msgstr "Sala informada como errada em %s"
+
+msgid "C'est bien mon bureau"
+msgstr "Sim, é a minha sala"
+
+msgid ""
+"Ce bureau n'est pas encore dessiné sur un plan : répondez d'après son nom."
+msgstr "Esta sala ainda não está desenhada em uma planta: responda pelo nome."
+
+msgid "Ce n'est pas mon bureau"
+msgstr "Não é a minha sala"
+
+msgid ""
+"Cette demande ne concerne plus cette personne : aucune réponse n'est "
+"attendue."
+msgstr ""
+"Esta solicitação não diz mais respeito a esta pessoa: nenhuma resposta é "
+"esperada."
+
+msgid ""
+"Choisissez votre bureau, ou décrivez-le s'il n'est pas dans la liste. Votre "
+"fiche ne change pas tout de suite : un gestionnaire vérifie d'abord."
+msgstr ""
+"Escolha a sua sala, ou descreva-a se não estiver na lista. O seu cadastro "
+"não muda na hora: um gestor verifica primeiro."
+
+msgid "Envoyer mon bureau"
+msgstr "Enviar a minha sala"
+
+msgid "Indiquez votre bureau"
+msgstr "Indique a sua sala"
+
+msgid "La fiche GLPI a été corrigée."
+msgstr "O cadastro do GLPI foi corrigido."
+
+msgid ""
+"La fiche GLPI n'est pas encore corrigée : un gestionnaire doit vérifier."
+msgstr ""
+"O cadastro do GLPI ainda não foi corrigido: um gestor precisa verificar."
+
+msgid "Le bureau est le bon"
+msgstr "A sala está certa"
+
+msgid "Le bureau n'est pas le bon"
+msgstr "A sala não está certa"
+
+#, php-format
+msgid ""
+"Le lieu de la fiche a changé depuis cette réponse. Il indique maintenant : %s"
+msgstr "O local do cadastro mudou desde esta resposta. Agora indica: %s"
+
+#, php-format
+msgid "Plan de votre bureau : %s"
+msgstr "Planta da sua sala: %s"
+
+#, php-format
+msgid "Plan où votre bureau est entouré : %s"
+msgstr "Planta em que a sua sala está contornada: %s"
+
+msgid "Suivi de la campagne"
+msgstr "Acompanhamento da campanha"
+
+msgid "Votre bureau"
+msgstr "A sua sala"
+
+msgid "Votre bureau est entouré en violet."
+msgstr "A sua sala está contornada em roxo."
+
+msgid "Votre fiche n'indique aucun bureau."
+msgstr "O seu cadastro não indica nenhuma sala."
+
+msgid ""
+"Votre réponse est enregistrée avec la date du jour. Aucune signature n'est "
+"demandée."
+msgstr ""
+"A sua resposta é registrada com a data de hoje. Nenhuma assinatura é pedida."
+
+msgid "Campagne de confirmation du bureau"
+msgstr "Campanha de confirmação da sala"

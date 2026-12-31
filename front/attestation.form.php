@@ -18,12 +18,16 @@
 /**
  * Issue #158 : réponse d'une personne à son attestation de détention : confirmer et signer, ou
  * signaler un écart (ticket ouvert à son nom). Consultation aussi pour les gestionnaires.
+ *
+ * Issue #670 : même page pour confirmer son bureau d'appartenance (OfficeConfirmation).
  */
 
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Assetsign\Attestation;
 use GlpiPlugin\Assetsign\CampaignLogic;
 use GlpiPlugin\Assetsign\Charter;
+use GlpiPlugin\Assetsign\OfficeConfirmation;
+use GlpiPlugin\Assetsign\OfficePlan;
 
 global $CFG_GLPI;
 
@@ -54,6 +58,39 @@ if (isset($_GET['pdf'])) {
     header('Content-Disposition: inline; filename="' . basename((string) $document->fields['filename']) . '"');
     readfile(GLPI_DOC_DIR . '/' . $document->fields['filepath']);
     exit;
+}
+
+$isOffice = $attestation->isOffice();
+$office = new OfficeConfirmation($attestation);
+// Issue #670 : plan du bureau de la personne connectée, dans sa propre demande. Aucun plan ni lieu ne vient de
+// la requête ; toute autre personne, gestionnaire compris, reçoit « introuvable ».
+if (isset($_GET['plan'])) {
+    $plan = $office->planFor($usersId)['plan'] ?? null;
+   if ($plan === null) {
+       throw new \Glpi\Exception\Http\NotFoundHttpException();
+   }
+    $plan->send();
+    exit;
+}
+
+if ($isHolder && $isOffice && (isset($_POST['confirm_office']) || isset($_POST['report_office']))) {
+    $seen = is_scalar($_POST['location_seen'] ?? null) ? (int) $_POST['location_seen'] : -1;
+   try {
+      if (isset($_POST['confirm_office'])) {
+          $office->confirm($seen);
+          Session::addMessageAfterRedirect(htmlescape(__('Bureau confirmé. Merci !', 'assetsign')));
+      } else {
+          $office->report(
+              $seen,
+              is_scalar($_POST['locations_id_proposed'] ?? null) ? (int) $_POST['locations_id_proposed'] : 0,
+              is_string($_POST['comment'] ?? null) ? $_POST['comment'] : ''
+          );
+          Session::addMessageAfterRedirect(htmlescape(__('Réponse enregistrée : un gestionnaire va vérifier votre bureau.', 'assetsign')));
+      }
+   } catch (\RuntimeException $e) {
+       Session::addMessageAfterRedirect(htmlescape($e->getMessage()), false, ERROR);
+   }
+    Html::redirect($selfUrl . '?id=' . $id);
 }
 
 if ($isHolder && (isset($_POST['confirm']) || isset($_POST['report']))) {
@@ -97,6 +134,7 @@ $isTerms = $attestation->getCampaign()?->isTerms() ?? false;
 $title = match (true) {
     $isTerms   => __('Conditions particulières', 'assetsign'),
     $isCharter => __('Charte informatique', 'assetsign'),
+    $isOffice  => __('Confirmation du bureau', 'assetsign'),
     default    => Attestation::shortTypeName(1),
 };
 $isHelpdesk = Session::getCurrentInterface() === 'helpdesk';
@@ -107,6 +145,41 @@ if ($isHelpdesk) {
 }
 
 $campaign = $attestation->getCampaign();
+if ($isOffice) {
+    $line = OfficeConfirmation::describeAll([$attestation->fields])[$id];
+    $current = $line['current_id'];
+    $shown = $office->planFor($usersId);
+    $canAnswer = $isHolder && $attestation->isAnswerable();
+    $rand = random_int(1, mt_getrandmax());
+    TemplateRenderer::getInstance()->display('@assetsign/office_form.html.twig', [
+        'attestation'   => $attestation->fields,
+        'user_name'     => getUserName((int) $attestation->fields['users_id']),
+        'campaign'      => $campaign?->fields,
+        'is_holder'     => $isHolder,
+        'is_ignored'    => (int) $attestation->fields['status'] === CampaignLogic::ATTESTATION_IGNORED,
+        'office'        => $line,
+        // La personne lit toujours le nom de son propre lieu.
+        'current'       => $isHolder ? OfficeConfirmation::rawName($current) : $line['current'],
+        'answered'      => $isHolder ? (string) $attestation->fields['location_name'] : $line['answered'],
+        'proposed'      => $isHolder ? OfficeConfirmation::rawName((int) $attestation->fields['locations_id_proposed']) : $line['proposed'],
+        'plan'          => $shown !== null && OfficePlan::isLocated($shown['state']) ? $shown['plan']?->fields : null,
+        'points'        => \GlpiPlugin\Assetsign\FloorPlanOutlines::shape($shown['points'] ?? [])['points'],
+        'plan_url'      => $selfUrl . '?id=' . $id . '&plan=' . substr((string) ($shown['plan']->fields['sha256'] ?? ''), 0, 12),
+        'can_answer'    => $canAnswer,
+        'dropdown_rand' => $rand,
+        'location_dropdown' => $canAnswer ? $office->locationDropdown($rand) : '',
+        'comment_max'   => OfficeConfirmation::COMMENT_MAX,
+        'campaign_url'  => $canRead ? $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/campaign.form.php?id=' . (int) $attestation->fields['plugin_assetsign_campaigns_id'] : '',
+        'action'        => $selfUrl,
+        'csrf_token'    => Session::getNewCSRFToken(),
+    ]);
+   if ($isHelpdesk) {
+       Html::helpFooter();
+   } else {
+       Html::footer();
+   }
+    return;
+}
 $items = $attestation->getItemsToSign();
 // Issue #517 : contenu montré selon la source de la charte et les droits du lecteur dans GLPI.
 $charterDisplay = $isCharter ? Charter::displayForCampaign($campaign) : ['safe_html' => '', 'read_url' => '', 'can_view' => true];

@@ -37,6 +37,7 @@ use GlpiPlugin\Assetsign\Charter;
 use GlpiPlugin\Assetsign\HelpdeskMenu;
 use GlpiPlugin\Assetsign\MenuSection;
 use GlpiPlugin\Assetsign\MyEquipment;
+use GlpiPlugin\Assetsign\OfficeConfirmation;
 use GlpiPlugin\Assetsign\PendingSignatures;
 use GlpiPlugin\Assetsign\ReportRouting;
 use GlpiPlugin\Assetsign\SignedDocuments;
@@ -198,14 +199,17 @@ if ($charterView !== null) {
 }
 
 if ($managedCampaign !== null) {
+    $lines = $managedCampaign->getReportLines();
     TemplateRenderer::getInstance()->display('@assetsign/my_campaign.html.twig', [
         'campaign'         => $managedCampaign->fields,
         'is_charter'       => $managedCampaign->isCharter(),
+        // Issue #670 : des nombres et des statuts, jamais les lieux ni les commentaires.
+        'office'           => $managedCampaign->isOffice() ? OfficeConfirmation::summary($lines) : null,
         'is_open'          => $managedCampaign->isOpen(),
         'is_past_deadline' => CampaignLogic::isPastDeadline($managedCampaign->fields['date_deadline'], time()),
         'can_close'        => $managedCampaign->canBeClosedByManager(),
         'stats'            => $managedCampaign->getStats(),
-        'lines'            => $managedCampaign->getReportLines(),
+        'lines'            => $lines,
         'status_labels'    => Attestation::getStatusLabels(),
         'people'           => (new CampaignPeople($managedCampaign))->viewData(isset($_GET['sync']), isset($_GET['sync_items'])),
         'progress'         => CampaignQueue::progress($managedCampaign->getID()),
@@ -282,15 +286,20 @@ foreach (PendingSignatures::pendingAttestationsForUser($usersId) as $attestation
     $items = $attestation->getItems();
     $campaign = $attestation->getCampaign();
     $isCharter = $campaign?->isCharter() ?? false;
+    // Issue #670 : le lieu de la fiche, au lieu d'une liste de matériel.
+    $isOffice = $campaign?->isOffice() ?? false;
+    $officeName = $isOffice ? OfficeConfirmation::rawName((new OfficeConfirmation($attestation))->currentLocationId()) : '';
     $rows[] = [
         'id'            => 0,
         'type'          => match (true) {
             $campaign?->isTerms() ?? false => __('Conditions particulières', 'assetsign'),
             $isCharter                     => __('Charte informatique', 'assetsign'),
+            $isOffice                      => __('Confirmation du bureau', 'assetsign'),
             default                        => _n('Attestation de détention', 'Attestations de détention', 1, 'assetsign'),
         },
-        'item'          => $isCharter ? (string) $campaign->fields['name'] : sprintf(_n('%d matériel', '%d matériels', count($items), 'assetsign'), count($items)),
-        'serial'        => implode(', ', array_column($items, 'name')),
+        'item'          => $isCharter || $isOffice ? (string) $campaign->fields['name'] : sprintf(_n('%d matériel', '%d matériels', count($items), 'assetsign'), count($items)),
+        'serial'        => $isOffice ? $officeName : implode(', ', array_column($items, 'name')),
+        'is_answer'     => $isOffice,
         'date_sent'     => $attestation->fields['date_creation'],
         'technician'    => $campaign !== null ? getUserName((int) $campaign->fields['users_id']) : '',
         'is_cosigner'   => false,

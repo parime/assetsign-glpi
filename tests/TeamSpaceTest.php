@@ -152,7 +152,7 @@ final class TeamSpaceTest extends AssetsignTestCase
        $this->assertSame('Equipier', $members[1]['realname']);
        $this->assertSame('basile@example.com', $members[1]['email']);
        $this->assertNull($members[1]['departure']);
-       $this->assertSame(['id', 'realname', 'firstname', 'login', 'registration_number', 'email', 'departure'], array_keys($members[1]));
+       $this->assertSame(['id', 'realname', 'firstname', 'login', 'registration_number', 'email', 'departure', 'has_office_plan'], array_keys($members[1]));
        $this->assertSame([], TeamSpace::members(0));
    }
 

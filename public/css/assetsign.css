@@ -496,6 +496,28 @@
     overflow-y: auto;
 }
 
+/* Lieu cherché par « Localiser » (issue #668) : trait épais, épingle et nom, pas seulement une couleur. */
+.assetsign-plan-outline.is-target polygon {
+    fill: #b42318;
+    fill-opacity: 0.32;
+    stroke: #b42318;
+    stroke-width: 6px;
+}
+
+.assetsign-plan-label.is-target {
+    z-index: 2;
+    display: block;
+    padding: 2px 8px;
+    border: 2px solid #b42318;
+    background: #fff;
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.is-drawing .assetsign-plan-label.is-target {
+    display: none;
+}
+
 /* Un clic sert à placer du matériel ou à poser un point, pas à ouvrir un lieu. */
 .is-editing .assetsign-plan-outline,
 .is-drawing .assetsign-plan-outline,
@@ -578,5 +600,38 @@
     #assetsign-setup-wizard-summary .badge {
         white-space: normal;
         text-align: start;
+    }
+}
+
+/* Sur petit écran (jusqu'à 320 px, zoom 400 %), chaque document à signer s'empile : « Signer » reste visible. */
+@media (max-width: 767.98px) {
+    .assetsign-sign-list,
+    .assetsign-sign-list tbody,
+    .assetsign-sign-list tr,
+    .assetsign-sign-list td {
+        display: block;
+        width: 100%;
+    }
+
+    .assetsign-sign-list thead {
+        display: none;
+    }
+
+    .assetsign-sign-list > tbody > tr {
+        padding: 0.5rem 0;
+        border-top: var(--tblr-border-width, 1px) solid var(--tblr-border-color, #e6e7e9);
+    }
+
+    .table.card-table.assetsign-sign-list > tbody > tr > td {
+        padding: 0.25rem 1.25rem;
+        border: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .assetsign-sign-list td[data-label]::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 0.75rem;
+        font-weight: 600;
     }
 }

@@ -38,10 +38,24 @@ final class TemplateCharterTest extends AssetsignTestCase
 
    private int $entityId;
 
+   /** @var array<string, mixed> */
+   private array $savedSession = [];
+
    protected function setUp(): void {
       parent::setUp();
+      // Le formulaire d'un nouveau gabarit lit l'entité active : fixée ici plutôt qu'héritée d'un autre test.
+      $this->savedSession = $_SESSION;
       $this->entityId = $this->createTestEntity(0, 'PHPUnit 622 ' . random_int(1, mt_getrandmax()));
       Config::upsertForEntity($this->entityId, ['charter_url' => 'https://exemple.invalid/configuration', 'manage_Computer' => 1]);
+      $_SESSION['glpiactive_entity'] = $this->entityId;
+      $_SESSION['glpiactiveentities'] = [0 => 0, $this->entityId => $this->entityId];
+      $_SESSION['glpiactiveentities_string'] = "'0', '" . $this->entityId . "'";
+      $_SESSION['glpiactiveprofile']['entities'] = [['id' => 0, 'is_recursive' => 1]];
+   }
+
+   protected function tearDown(): void {
+      $_SESSION = $this->savedSession;
+      parent::tearDown();
    }
 
    /** @param array<string, mixed> $fields */

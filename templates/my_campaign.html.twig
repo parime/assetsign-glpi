@@ -23,7 +23,7 @@
       {% if is_open and is_past_deadline %}<span class="badge bg-danger-subtle text-danger-emphasis">{{ __('Date limite dépassée', 'assetsign') }}</span>{% endif %}
     </div>
     <div class="card-body">
-      {{ include('@assetsign/_campaign_stats.html.twig', {stats: stats, is_charter: is_charter}, with_context = false) }}
+      {{ include('@assetsign/_campaign_stats.html.twig', {stats: stats, is_charter: is_charter, office: office|default(null)}, with_context = false) }}
       <div class="text-muted small mt-2">{{ __('Date limite', 'assetsign') }} : {{ campaign.date_deadline ? campaign.date_deadline|formatted_date : '-' }}</div>
     </div>
     {% if is_open %}
@@ -51,7 +51,7 @@
         <thead>
           <tr>
             <th>{{ __('Personne', 'assetsign') }}</th>
-            {% if not is_charter %}<th>{{ __('Matériels', 'assetsign') }}</th>{% endif %}
+            {% if not is_charter and not office|default(null) %}<th>{{ __('Matériels', 'assetsign') }}</th>{% endif %}
             <th>{{ __('Statut') }}</th>
             <th>{{ __('Date de réponse', 'assetsign') }}</th>
             <th>{{ __('Relances', 'assetsign') }}</th>
@@ -60,11 +60,11 @@
         </thead>
         <tbody>
           {% for line in lines|filter(l => not l.is_ignored) %}
-            {% set status_class = {0: 'bg-secondary-subtle text-secondary-emphasis', 1: 'bg-success-subtle text-success-emphasis', 2: 'bg-warning-subtle text-warning-emphasis'}[line.status]|default('bg-secondary-subtle text-secondary-emphasis') %}
+            {% set status_class = {0: 'bg-secondary-subtle text-secondary-emphasis', 1: 'bg-success-subtle text-success-emphasis', 2: 'bg-warning-subtle text-warning-emphasis'}[line.office|default(null) and line.office.state == 'corrected' ? 1 : line.status]|default('bg-secondary-subtle text-secondary-emphasis') %}
             <tr>
               <td>{{ line.user }}{{ include('@assetsign/_campaign_person_note.html.twig', {line: line}, with_context = false) }}</td>
-              {% if not is_charter %}<td>{{ line.items }}</td>{% endif %}
-              <td><span class="badge {{ status_class }}">{{ status_labels[line.status] }}</span></td>
+              {% if not is_charter and not office|default(null) %}<td>{{ line.items }}</td>{% endif %}
+              <td><span class="badge {{ status_class }}">{{ line.office|default(null) ? line.office.state_label : status_labels[line.status] }}</span></td>
               <td>{{ line.date_answered ? line.date_answered|formatted_datetime : '-' }}</td>
               <td>{{ line.reminders }}</td>
               {% if can_change_people %}<td>{% if line.status == 0 %}{{ include('@assetsign/_campaign_ignore.html.twig', {line: line, people: people, campaign_id: campaign.id, id_field: 'campaign', action: action, csrf_token: csrf_token}, with_context = false) }}{% endif %}</td>{% endif %}

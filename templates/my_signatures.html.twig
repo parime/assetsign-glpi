@@ -38,7 +38,7 @@
         <p class="text-muted">{{ __('Ces documents attendent votre signature. Cliquez sur « Signer » pour lire le document puis le signer.', 'assetsign') }}</p>
       </div>
       <div class="table-responsive">
-        <table class="table table-vcenter card-table">
+        <table class="table table-vcenter card-table assetsign-sign-list">
           <thead>
             <tr>
               <th>{{ __('Document', 'assetsign') }}</th>
@@ -65,7 +65,7 @@
                     <div class="text-muted small">{{ __('Pour le compte de %s', 'assetsign')|format(row.beneficiary) }}</div>
                   {% endif %}
                 </td>
-                <td>
+                <td data-label="{{ __('Matériel', 'assetsign') }}">
                   {{ row.item }}
                   {% if row.departure_url is defined %}
                     <div class="text-muted small">{{ row.serial }}</div>
@@ -73,11 +73,11 @@
                     <div class="text-muted small">{{ __('N° de série : %s', 'assetsign')|format(row.serial) }}</div>
                   {% endif %}
                 </td>
-                <td>{{ row.date_sent ? row.date_sent|formatted_datetime : '' }}</td>
-                <td>{{ row.technician }}</td>
+                <td data-label="{{ __('Envoyé le', 'assetsign') }}">{{ row.date_sent ? row.date_sent|formatted_datetime : '' }}</td>
+                <td data-label="{{ __('Technicien', 'assetsign') }}">{{ row.technician }}</td>
                 <td>
                   {% if row.departure_url is defined %}
-                    <a href="{{ row.departure_url }}" class="btn btn-primary"><i class="ti ti-writing-sign me-1"></i>{{ __('Signer', 'assetsign') }}</a>
+                    <a href="{{ row.departure_url }}" class="btn btn-primary"><i class="ti {{ row.is_answer|default(false) ? 'ti-message-check' : 'ti-writing-sign' }} me-1"></i>{{ row.is_answer|default(false) ? __('Répondre', 'assetsign') : __('Signer', 'assetsign') }}</a>
                   {% else %}
                   <form method="post" action="{{ action }}" class="m-0">
                     <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
