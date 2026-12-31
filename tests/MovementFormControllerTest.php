@@ -52,6 +52,26 @@ class MovementFormControllerTest extends AssetsignTestCase
         $this->assertSame($computer->getID(), (int) $movement->fields['items_id']);
     }
 
+    public function testCreateRefusesALocationOfAnotherEntity(): void
+    {
+        global $DB;
+
+        $entityId = $this->createTestEntity(0, 'PHPUnit MovementFormController Lieu');
+        $computer = $this->createTestComputer($entityId, 'PHPUnit PC Lieu');
+        $DB->insert('glpi_locations', ['name' => 'PHPUnit autre entité', 'completename' => 'PHPUnit autre entité', 'entities_id' => 999999998, 'is_recursive' => 0]);
+        $locationId = (int) $DB->insertId();
+        $this->assertArrayNotHasKey($locationId, \GlpiPlugin\Assetsign\PhysicalInventory::getVisibleLocations());
+
+        foreach (['locations_id_from', 'locations_id_to'] as $field) {
+            try {
+                (new MovementFormController())->create(['itemtype' => 'Computer', 'items_id' => $computer->getID(), $field => $locationId]);
+                $this->fail('Lieu accepté : ' . $field);
+            } catch (InvalidArgumentException) {
+                $this->assertSame(0, countElementsInTable(Movement::getTable(), ['itemtype' => 'Computer', 'items_id' => $computer->getID()]));
+            }
+        }
+    }
+
     public function testCreateThrowsForInvalidItemtype(): void
     {
         $this->expectException(InvalidArgumentException::class);

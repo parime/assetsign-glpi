@@ -17,4 +17,20 @@
 
 {% block content %}
     {% do item.displayRightsChoiceMatrix(rights, {canedit: can_edit, title: title}) %}
+
+    {# Issue #645 : lecture de chaque onglet du plugin, sur les tickets puis sur les équipements #}
+    <p class="mx-3 mt-4 mb-2" id="assetsign-tab-rights-help">
+        <i class="ti ti-info-circle me-1" aria-hidden="true"></i>
+        {{ __('Cochez « %s » pour montrer un onglet à ce profil. Décoché, l\'onglet est masqué ; aucune donnée n\'est supprimée.', 'assetsign')|format(__('Read')) }}
+    </p>
+    {% for group in tabs %}
+        {% do item.displayRightsChoiceMatrix(group.rights, {canedit: can_edit, title: group.title}) %}
+        <ul class="mx-3 mb-3 small text-secondary list-unstyled">
+            {% for requirement in group.requirements %}
+                <li>
+                    {{ __('%1$s : demande aussi la lecture de « %2$s », plus haut.', 'assetsign')|format(requirement.tabs|join(', '), requirement.module) }}
+                </li>
+            {% endfor %}
+        </ul>
+    {% endfor %}
 {% endblock %}

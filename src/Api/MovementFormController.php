@@ -18,6 +18,7 @@
 namespace GlpiPlugin\Assetsign\Api;
 
 use GlpiPlugin\Assetsign\Movement;
+use GlpiPlugin\Assetsign\PhysicalInventory;
 use GlpiPlugin\Assetsign\Security\AssetTypes;
 
 /**
@@ -49,6 +50,10 @@ final class MovementFormController
       // Assetsign::createManual()/Maintenance::createWithChecklist().
       if (!$target->getFromDB($items_id) || !$target->can($items_id, READ)) {
           throw new \InvalidArgumentException('Target item not found or not readable.');
+      }
+       $locations = PhysicalInventory::getVisibleLocations() + [0 => ''];
+      if (!isset($locations[(int) ($post['locations_id_from'] ?? 0)], $locations[(int) ($post['locations_id_to'] ?? 0)])) {
+          throw new \InvalidArgumentException('Location not found or not visible.');
       }
 
        return Movement::create(

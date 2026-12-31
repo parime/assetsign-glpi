@@ -15627,3 +15627,20 @@ msgstr "A status that does not exist or is not visible in this entity was not sa
 
 msgid "Un accessoire qui n'existe pas, est désactivé ou n'est pas visible n'a pas été ajouté au kit."
 msgstr "An accessory that does not exist, is disabled or is not visible was not added to the kit."
+
+msgid "Onglets des tickets"
+msgstr "Ticket tabs"
+
+msgid "Onglets des équipements"
+msgstr "Asset tabs"
+
+#, php-format
+msgid "Cochez « %s » pour montrer un onglet à ce profil. Décoché, l'onglet est masqué ; aucune donnée n'est supprimée."
+msgstr "Tick “%s” to show a tab to this profile. Unticked, the tab is hidden; no data is deleted."
+
+#, php-format
+msgid "%1$s : demande aussi la lecture de « %2$s », plus haut."
+msgstr "%1$s: also needs read access to “%2$s”, above."
+
+msgid "La préparation se remplit dans l'onglet « Maintenance » du matériel, masqué pour votre profil."
+msgstr "The preparation is filled in from the “Maintenance” tab of the asset, which is hidden for your profile."

@@ -204,18 +204,15 @@ class WipeAttestation extends Compat\Base\WipeAttestationBase
     // ------------------------------------------------------------------ Onglet du matériel
 
    public function getTabNameForItem(CommonGLPI $item, $withtemplate = 0): string {
-      if (!Session::haveRight(self::$rightname, READ) || !($item instanceof CommonDBTM) || $item->isNewItem()) {
-          return '';
-      }
-      if (!in_array($item->getType(), Config::getAllManageableItemtypes(), true)) {
+      if (!($item instanceof CommonDBTM) || $item->isNewItem() || !TabRight::canView(self::class, $item)) {
           return '';
       }
        $count = countElementsInTable(self::getTable(), ['itemtype' => $item->getType(), 'items_id' => $item->getID(), 'is_cancelled' => 0]);
-       return self::createTabEntry(__('Effacement des données', 'assetsign'), $count, null, self::getIcon());
+       return self::createTabEntry(TabRight::getLabel(self::class, TabRight::ASSET), $count, null, self::getIcon());
    }
 
    public static function displayTabContentForItem(CommonGLPI $item, $tabnum = 1, $withtemplate = 0): bool {
-      if (!Session::haveRight(self::$rightname, READ) || !($item instanceof CommonDBTM)) {
+      if (!($item instanceof CommonDBTM) || !TabRight::canView(self::class, $item)) {
           return false;
       }
        self::showForItem($item);
@@ -692,7 +689,7 @@ class WipeAttestation extends Compat\Base\WipeAttestationBase
               'type'      => (string) ($types[(int) $sheet['type']] ?? ''),
               'item'      => $item !== null ? (string) $item->getName() : $itemtype . ' #' . $itemsId,
               'item_url'  => $item !== null ? (string) $item->getLinkURL() : '',
-              'tab_url'   => $item !== null ? $itemtype::getFormURLWithID($itemsId) . '&forcetab=' . rawurlencode(self::class . '$1') : '',
+              'tab_url'   => $item !== null && TabRight::canView(self::class, $item) ? $itemtype::getFormURLWithID($itemsId) . '&forcetab=' . rawurlencode(self::class . '$1') : '',
               'date'      => (string) $sheet['date_creation'],
               'status'    => (string) ($statuses[(int) $sheet['status']] ?? ''),
           ];

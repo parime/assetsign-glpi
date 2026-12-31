@@ -15859,3 +15859,20 @@ msgstr "Um status que não existe ou não é visível nesta entidade não foi sa
 
 msgid "Un accessoire qui n'existe pas, est désactivé ou n'est pas visible n'a pas été ajouté au kit."
 msgstr "Um acessório que não existe, está desativado ou não é visível não foi adicionado ao kit."
+
+msgid "Onglets des tickets"
+msgstr "Abas dos chamados"
+
+msgid "Onglets des équipements"
+msgstr "Abas dos ativos"
+
+#, php-format
+msgid "Cochez « %s » pour montrer un onglet à ce profil. Décoché, l'onglet est masqué ; aucune donnée n'est supprimée."
+msgstr "Marque “%s” para mostrar uma aba a este perfil. Desmarcada, a aba fica oculta; nenhum dado é excluído."
+
+#, php-format
+msgid "%1$s : demande aussi la lecture de « %2$s », plus haut."
+msgstr "%1$s: também exige a leitura de “%2$s”, acima."
+
+msgid "La préparation se remplit dans l'onglet « Maintenance » du matériel, masqué pour votre profil."
+msgstr "A preparação é preenchida na aba “Manutenção” do ativo, oculta para o seu perfil."

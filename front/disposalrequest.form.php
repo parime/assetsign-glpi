@@ -22,6 +22,7 @@
 use GlpiPlugin\Assetsign\Assetsign;
 use GlpiPlugin\Assetsign\DisposalRequest;
 use GlpiPlugin\Assetsign\Profile;
+use GlpiPlugin\Assetsign\TabRight;
 
 Session::checkRight(Profile::RIGHT_ASSETSIGN, UPDATE);
 
@@ -33,6 +34,10 @@ if ($_POST === []) {
 }
 
 $text = static fn (string $key): string => is_string($_POST[$key] ?? null) ? $_POST[$key] : '';
+
+if (isset($_POST['propose'])) {
+   TabRight::check(Assetsign::class, TabRight::ASSET); // issue #645
+}
 
 // Même réponse pour un élément inconnu et pour celui d'une autre entité.
 $request = new DisposalRequest();

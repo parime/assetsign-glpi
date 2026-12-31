@@ -16044,3 +16044,20 @@ msgstr "Ein Status, der nicht existiert oder in dieser Entität nicht sichtbar i
 
 msgid "Un accessoire qui n'existe pas, est désactivé ou n'est pas visible n'a pas été ajouté au kit."
 msgstr "Ein Zubehör, das nicht existiert, deaktiviert oder nicht sichtbar ist, wurde dem Kit nicht hinzugefügt."
+
+msgid "Onglets des tickets"
+msgstr "Reiter der Tickets"
+
+msgid "Onglets des équipements"
+msgstr "Reiter der Geräte"
+
+#, php-format
+msgid "Cochez « %s » pour montrer un onglet à ce profil. Décoché, l'onglet est masqué ; aucune donnée n'est supprimée."
+msgstr "Aktivieren Sie „%s“, um diesem Profil einen Reiter anzuzeigen. Ohne Häkchen ist der Reiter ausgeblendet; es werden keine Daten gelöscht."
+
+#, php-format
+msgid "%1$s : demande aussi la lecture de « %2$s », plus haut."
+msgstr "%1$s: benötigt auch das Leserecht für „%2$s“ weiter oben."
+
+msgid "La préparation se remplit dans l'onglet « Maintenance » du matériel, masqué pour votre profil."
+msgstr "Die Vorbereitung wird im Reiter „Wartung“ des Geräts ausgefüllt, der für Ihr Profil ausgeblendet ist."

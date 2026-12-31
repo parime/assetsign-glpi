@@ -34,6 +34,29 @@ En tête de chaque page, un encadré **« À quoi sert cette page ? »** rappell
 
 **Assistant de configuration** : à la première visite de la page du plugin par un administrateur, tant qu'un réglage indispensable manque, un assistant s'ouvre à la place de la page. Il liste les étapes (types de matériel, déclencheurs, modèles de fiche, nom et logo, signatures supplémentaires, charte informatique, notifications et envoi d'e-mails de GLPI, droits des profils) avec leur état, calculé à chaque affichage : **Fait** (vert), **À faire** (orange), **Facultatif** (gris). Chaque étape explique le réglage, donne le chemin du menu et un bouton **Ouvrir le réglage** ; la page de configuration affiche alors **Retour à l'assistant de configuration**. L'assistant ne modifie aucun réglage lui-même. **Passer** écarte une étape, **Passer l'assistant** et **Terminer** l'empêchent de se rouvrir seul ; l'encadré sous « Version du plugin » y ramène à tout moment.
 
+### Choisir les onglets affichés, profil par profil
+
+AssetSign ajoute des onglets aux tickets et aux équipements. **Administration > Profils**, le profil voulu, onglet **AssetSign** : chaque onglet y a sa ligne, sous son nom exact. Cochez **Lecture** pour le montrer à ce profil, décochez pour le masquer, puis enregistrez.
+
+| Où | Onglet | Demande aussi la lecture de |
+|---|---|---|
+| Tickets | Remise de matériel | Attributions |
+| Tickets | Préparation de poste | Fiches de maintenance |
+| Tickets | Chaîne de possession | Chaînes de possession |
+| Tickets | Compte rendu d'intervention | (rien d'autre) |
+| Équipements | Attributions, Passeport matériel, Mouvements, Effacement des données | Attributions |
+| Équipements | Maintenance | Fiches de maintenance |
+| Équipements | Chaîne de possession | Chaînes de possession |
+
+![Onglets des tickets et des équipements sur la fiche d'un profil](docs/screenshots/profil-onglets.png)
+
+- **Cocher un onglet ne donne pas la fonction** : si le profil ne peut pas lire « Attributions », l'onglet « Remise de matériel » reste masqué, même coché. La dernière colonne du tableau dit ce qu'il faut accorder en plus, sur le même écran.
+- **Masquer un onglet** retire aussi ses formulaires. Aucune donnée n'est supprimée, et les pages de **Parc > AssetSign** restent ouvertes à qui a la fonction. Les documents joints au ticket ou au matériel suivent toujours les droits de GLPI.
+- **Compte rendu d'intervention** : sa ligne porte aussi « Créer » (le rédiger et l'envoyer) et « Mettre à jour » (le faire signer sur place).
+- **Préparer un poste depuis un ticket** : la fiche se remplit dans l'onglet « Maintenance » du matériel ; laissez les deux onglets au même profil.
+- **Pas concernés** : les onglets des utilisateurs et des lieux, et les pages de la personne elle-même (« Mon matériel et mes documents », signature).
+- **Après la mise à jour**, chaque profil garde les onglets qu'il avait. Un onglet masqué le reste aux mises à jour suivantes. Seule exception, sur un profil administrateur : « Compte rendu d'intervention », rendu à chaque mise à jour comme les autres fonctions du plugin.
+
 ### Aperçu
 
 **Le paramétrage, organisé par onglet, avec aperçu du PDF en direct** (avant même d'enregistrer) : voir [INSTALLATION.md](INSTALLATION.md#3-configurer) pour le détail des réglages :
@@ -827,6 +850,27 @@ At the top of each page, a **"What is this page for?"** box recalls its purpose 
 **All settings** are made from the plugin's page: **Setup > Plugins**, click **AssetSign**. A selector at the top of the page picks the entity being configured; the AssetSign tab of an entity record leads to this same page. Lists (templates, accessories, kits, checklist items) are GLPI dropdowns: **Setup > Dropdowns**. From the **Assets > AssetSign** pages, the **Configuration** button, to the right of the tabs, opens this page directly; it only appears for profiles that have the right to see it.
 
 **Setup assistant**: the first time an administrator opens the plugin's page, while an essential setting is missing, an assistant opens instead of the page. It lists the steps (item types, triggers, form templates, name and logo, additional signatures, IT charter, GLPI notifications and email sending, profile rights) with their status, computed at each display: **Done** (green), **To do** (orange), **Optional** (grey). Each step explains the setting, gives the menu path and an **Open the setting** button; the settings page then shows **Back to the setup assistant**. The assistant never changes a setting itself. **Skip** sets a step aside, **Skip the assistant** and **Finish** stop it from opening on its own; the box under "Plugin version" brings it back at any time.
+
+### Choosing which tabs each profile sees
+
+AssetSign adds tabs to tickets and to assets. **Administration > Profiles**, the profile, **AssetSign** tab: each tab has its own row there, under its exact name. Tick **Read** to show it to this profile, untick to hide it, then save.
+
+| Where | Tab | Also needs read access to |
+|---|---|---|
+| Tickets | Equipment handover | Handovers |
+| Tickets | Workstation preparation | Maintenance forms |
+| Tickets | Chain of custody | Chains of custody |
+| Tickets | Intervention report | (nothing else) |
+| Assets | Handovers, Equipment Passport, Movements, Data wiping | Handovers |
+| Assets | Maintenance | Maintenance forms |
+| Assets | Chain of custody | Chains of custody |
+
+- **Ticking a tab does not grant the feature**: if the profile cannot read "Handovers", the "Equipment handover" tab stays hidden even when ticked. The last column says what else to grant, on the same screen.
+- **Hiding a tab** also removes its forms. No data is deleted, and the **Assets > AssetSign** pages stay open to those who have the feature. Documents attached to the ticket or the asset always follow GLPI rights.
+- **Intervention report**: its row also has "Create" (write and send it) and "Update" (have it signed on site).
+- **Preparing a workstation from a ticket**: the record is filled in from the "Maintenance" tab of the asset; give both tabs to the same profile.
+- **Not concerned**: the tabs of users and locations, and the person's own pages ("My equipment and documents", signature).
+- **After the update**, each profile keeps the tabs it had. A hidden tab stays hidden in later updates. The only exception, on an administrator profile, is "Intervention report", granted again at each update like the other features of the plugin.
 
 ### Screenshots
 

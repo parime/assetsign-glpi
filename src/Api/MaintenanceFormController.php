@@ -19,6 +19,7 @@ namespace GlpiPlugin\Assetsign\Api;
 
 use GlpiPlugin\Assetsign\Maintenance;
 use GlpiPlugin\Assetsign\Security\AssetTypes;
+use GlpiPlugin\Assetsign\TabRight;
 
 /**
  * Logique partagee par l'action "create" de front/maintenance.form.php :
@@ -55,6 +56,11 @@ final class MaintenanceFormController
        // Assetsign::createManual(), cf. TROUBLESHOOTING.md.
       if (!$target->getFromDB($items_id) || !$target->can($items_id, READ)) {
           throw new \InvalidArgumentException('Target item not found or not readable.');
+      }
+      // Issue #645 : la préparation et le ticket ne se choisissent que dans l'onglet du matériel ; la fiche
+      // de maintenance simple se crée aussi depuis la page « Fiches de maintenance ».
+      if ((int) ($post['tickets_id'] ?? 0) > 0 || (int) ($post['kind'] ?? 0) === Maintenance::KIND_PREPARATION) {
+          TabRight::check(Maintenance::class, TabRight::ASSET);
       }
 
        $checklist = is_array($post['checklist'] ?? null) ? $post['checklist'] : [];

@@ -17,8 +17,10 @@
 
 use GlpiPlugin\Assetsign\Api\ResidualValueFormController;
 use GlpiPlugin\Assetsign\PassportEvent;
+use GlpiPlugin\Assetsign\TabRight;
 
 Session::checkRight(PassportEvent::$rightname, UPDATE);
+TabRight::check(PassportEvent::class, TabRight::ASSET); // issue #645
 // Issue #392 : page d'action, appelée par un formulaire en POST. Ouverte directement (lien,
 // favori, parcours des pages), elle répond 400 au lieu d'afficher l'accueil sous son adresse.
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {

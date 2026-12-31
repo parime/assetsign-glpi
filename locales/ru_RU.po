@@ -17267,3 +17267,20 @@ msgstr "Статус, который не существует или не ви�
 
 msgid "Un accessoire qui n'existe pas, est désactivé ou n'est pas visible n'a pas été ajouté au kit."
 msgstr "Аксессуар, который не существует, отключен или не виден, не добавлен в комплект."
+
+msgid "Onglets des tickets"
+msgstr "Вкладки заявок"
+
+msgid "Onglets des équipements"
+msgstr "Вкладки оборудования"
+
+#, php-format
+msgid "Cochez « %s » pour montrer un onglet à ce profil. Décoché, l'onglet est masqué ; aucune donnée n'est supprimée."
+msgstr "Отметьте «%s», чтобы показать вкладку этому профилю. Без отметки вкладка скрыта; данные не удаляются."
+
+#, php-format
+msgid "%1$s : demande aussi la lecture de « %2$s », plus haut."
+msgstr "%1$s: также требуется право чтения «%2$s» выше."
+
+msgid "La préparation se remplit dans l'onglet « Maintenance » du matériel, masqué pour votre profil."
+msgstr "Подготовка заполняется на вкладке «Обслуживание» оборудования, скрытой для вашего профиля."

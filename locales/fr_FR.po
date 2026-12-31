@@ -15860,3 +15860,20 @@ msgstr "Un État qui n'existe pas ou n'est pas visible dans cette entité n'a pa
 
 msgid "Un accessoire qui n'existe pas, est désactivé ou n'est pas visible n'a pas été ajouté au kit."
 msgstr "Un accessoire qui n'existe pas, est désactivé ou n'est pas visible n'a pas été ajouté au kit."
+
+msgid "Onglets des tickets"
+msgstr "Onglets des tickets"
+
+msgid "Onglets des équipements"
+msgstr "Onglets des équipements"
+
+#, php-format
+msgid "Cochez « %s » pour montrer un onglet à ce profil. Décoché, l'onglet est masqué ; aucune donnée n'est supprimée."
+msgstr "Cochez « %s » pour montrer un onglet à ce profil. Décoché, l'onglet est masqué ; aucune donnée n'est supprimée."
+
+#, php-format
+msgid "%1$s : demande aussi la lecture de « %2$s », plus haut."
+msgstr "%1$s : demande aussi la lecture de « %2$s », plus haut."
+
+msgid "La préparation se remplit dans l'onglet « Maintenance » du matériel, masqué pour votre profil."
+msgstr "La préparation se remplit dans l'onglet « Maintenance » du matériel, masqué pour votre profil."

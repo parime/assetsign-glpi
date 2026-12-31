@@ -255,7 +255,7 @@ final class ProfileTest extends AssetsignTestCase
        $this->assertNotSame('', (new Profile())->getTabNameForItem($profile));
        [$shown, $html] = $this->tabContent($profile);
        $this->assertTrue($shown);
-      foreach ($this->allRights() as $right) {
+      foreach (\GlpiPlugin\Assetsign\Install\Backup::RIGHTS as $right) {
           $this->assertStringContainsString('name="_' . $right . '[', $html);
       }
    }

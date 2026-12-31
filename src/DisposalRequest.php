@@ -821,7 +821,9 @@ class DisposalRequest extends Compat\Base\DisposalRequestBase
    }
 
    private static function itemUrl(CommonDBTM $item): string {
-      return $item::getFormURLWithID($item->getID()) . '&forcetab=' . rawurlencode(Assetsign::class . '$1');
+      $url = $item::getFormURLWithID($item->getID());
+
+      return TabRight::canView(Assetsign::class, $item) ? $url . '&forcetab=' . rawurlencode(Assetsign::class . '$1') : $url;
    }
 
    /** Issue #510 : fiche anonymisée ; le motif et la réponse peuvent citer une personne. */

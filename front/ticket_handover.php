@@ -16,10 +16,12 @@
  */
 
 use GlpiPlugin\Assetsign\Assetsign;
+use GlpiPlugin\Assetsign\TabRight;
 
 // Issue #183 : remise d'un materiel au demandeur d'un ticket, depuis l'onglet « Remise de materiel ».
 // Cree la feuille en brouillon rattachee au ticket, puis ouvre la fiche pour la completer et l'envoyer.
 Session::checkRight(Assetsign::$rightname, UPDATE);
+TabRight::check(Assetsign::class, TabRight::TICKET); // issue #645
 
 $ticket = new Ticket();
 if (!isset($_POST['handover']) || !$ticket->getFromDB((int) ($_POST['tickets_id'] ?? 0)) || !$ticket->can($ticket->getID(), UPDATE)) {

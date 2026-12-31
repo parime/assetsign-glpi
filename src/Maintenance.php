@@ -132,23 +132,20 @@ class Maintenance extends Compat\Base\MaintenanceBase
    }
 
    public function getTabNameForItem(CommonGLPI $item, $withtemplate = 0): string {
-      if (!Session::haveRight(self::$rightname, READ)) {
+      if (!TabRight::canView(self::class, $item)) {
           return '';
       }
        // Issue #223 : onglet « Préparation de poste » du ticket (nouvel arrivant).
       if ($item instanceof \Ticket) {
           $count = countElementsInTable(self::getTable(), ['tickets_id' => $item->getID()]);
-          return self::createTabEntry(__('Préparation de poste', 'assetsign'), $count);
-      }
-      if (!in_array($item->getType(), Config::getAllManageableItemtypes(), true)) {
-          return '';
+          return self::createTabEntry(TabRight::getLabel(self::class, TabRight::TICKET), $count);
       }
        $count = countElementsInTable(self::getTable(), ['itemtype' => $item->getType(), 'items_id' => $item->getID()]);
-       return self::createTabEntry(__('Maintenance', 'assetsign'), $count);
+       return self::createTabEntry(TabRight::getLabel(self::class, TabRight::ASSET), $count);
    }
 
    public static function displayTabContentForItem(CommonGLPI $item, $tabnum = 1, $withtemplate = 0): bool {
-      if (!Session::haveRight(self::$rightname, READ)) {
+      if (!TabRight::canView(self::class, $item)) {
           return false;
       }
       if ($item instanceof \Ticket) {
@@ -526,6 +523,8 @@ class Maintenance extends Compat\Base\MaintenanceBase
            'kind_labels'  => self::getKindLabels(),
            'items'        => $items,
            'can_create'   => Session::haveRight(self::$rightname, CREATE),
+           // Issue #645 : la fiche se remplit dans l'onglet « Maintenance » du matériel.
+           'can_open_item_tab' => TabRight::isGranted(self::class, TabRight::ASSET),
        ]);
    }
 

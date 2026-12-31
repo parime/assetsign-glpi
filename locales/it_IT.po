@@ -15901,3 +15901,20 @@ msgstr "Uno stato inesistente o non visibile in questa entità non è stato salv
 
 msgid "Un accessoire qui n'existe pas, est désactivé ou n'est pas visible n'a pas été ajouté au kit."
 msgstr "Un accessorio inesistente, disattivato o non visibile non è stato aggiunto al kit."
+
+msgid "Onglets des tickets"
+msgstr "Schede dei ticket"
+
+msgid "Onglets des équipements"
+msgstr "Schede dei dispositivi"
+
+#, php-format
+msgid "Cochez « %s » pour montrer un onglet à ce profil. Décoché, l'onglet est masqué ; aucune donnée n'est supprimée."
+msgstr "Selezionare «%s» per mostrare una scheda a questo profilo. Se non selezionata, la scheda è nascosta; nessun dato viene eliminato."
+
+#, php-format
+msgid "%1$s : demande aussi la lecture de « %2$s », plus haut."
+msgstr "%1$s: richiede anche la lettura di «%2$s», più in alto."
+
+msgid "La préparation se remplit dans l'onglet « Maintenance » du matériel, masqué pour votre profil."
+msgstr "La preparazione si compila nella scheda «Manutenzione» del dispositivo, nascosta per il suo profilo."
