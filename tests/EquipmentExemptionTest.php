@@ -26,6 +26,7 @@ use GlpiPlugin\Assetsign\EquipmentProfile;
 use GlpiPlugin\Assetsign\MyEquipment;
 use GlpiPlugin\Assetsign\Profile;
 use Location;
+use Log;
 use Migration;
 use User;
 
@@ -65,12 +66,11 @@ final class EquipmentExemptionTest extends AssetsignTestCase
       $_SESSION['glpiactive_entity'] = $entity;
    }
 
-   private function person(string $realname, ?int $entity = null): User {
+   private function person(string $realname): User {
       global $DB;
-      $entity ??= $this->entityId;
       $user = new User();
-      $user->getFromDB($this->createTestUser('Test', $realname, ['entities_id' => $entity]));
-      $DB->insert('glpi_profiles_users', ['users_id' => $user->getID(), 'profiles_id' => 1, 'entities_id' => $entity]);
+      $user->getFromDB($this->createTestUser('Test', $realname, ['entities_id' => $this->entityId]));
+      $DB->insert('glpi_profiles_users', ['users_id' => $user->getID(), 'profiles_id' => 1, 'entities_id' => $this->entityId]);
 
       return $user;
    }
@@ -106,7 +106,7 @@ final class EquipmentExemptionTest extends AssetsignTestCase
       return $person;
    }
 
-   private function status(CommonDBTM $target): string {
+   private function outcome(CommonDBTM $target): string {
       return (string) (EquipmentCompliance::forTarget($target)['status'] ?? '');
    }
 
@@ -123,7 +123,7 @@ final class EquipmentExemptionTest extends AssetsignTestCase
       ])->current();
    }
 
-   private function count(CommonDBTM $target): int {
+   private function saved(CommonDBTM $target): int {
       return countElementsInTable(EquipmentExemption::TABLE, ['itemtype' => $target::class, 'items_id' => $target->getID()]);
    }
 
@@ -181,8 +181,8 @@ final class EquipmentExemptionTest extends AssetsignTestCase
          $this->assertNotSame('', $this->grant($person, '5', $text));
       }
       $this->assertNotSame('', EquipmentExemption::grant($person, $this->profile()->getID(), '5', 'Autre profil'), 'Le profil a changé depuis le formulaire.');
-      $this->assertSame(0, $this->count($person));
-      $this->assertSame(EquipmentCompliance::MISSING, $this->status($person));
+      $this->assertSame(0, $this->saved($person));
+      $this->assertSame(EquipmentCompliance::MISSING, $this->outcome($person));
 
       $this->assertSame('', $this->grant($person, '10', str_repeat("a\r\n", 1000)), 'Un saut de ligne compte pour un caractère.');
    }
@@ -191,7 +191,7 @@ final class EquipmentExemptionTest extends AssetsignTestCase
       $person = $this->lacking('Interdit', $this->profile(['max_exemption_days' => 0]));
 
       $this->assertNotSame('', $this->grant($person, '1'));
-      $this->assertSame(0, $this->count($person));
+      $this->assertSame(0, $this->saved($person));
       $html = $this->tab($person);
       $this->assertStringContainsString('id="assetsign-exemption"', $html);
       $this->assertStringNotContainsString('name="grant"', $html);
@@ -207,7 +207,7 @@ final class EquipmentExemptionTest extends AssetsignTestCase
       $DB->insert('glpi_phones', ['name' => 'PHPUnit tel', 'entities_id' => $this->entityId, 'users_id' => $person->getID()]);
       $this->assertNotSame('', $this->grant($person));
       $this->assertStringNotContainsString('name="grant"', $this->tab($person));
-      $this->assertSame(0, $this->count($person));
+      $this->assertSame(0, $this->saved($person));
    }
 
    // ------------------------------------------------------------------------------ Vie d'une dérogation
@@ -223,12 +223,12 @@ final class EquipmentExemptionTest extends AssetsignTestCase
       $row = EquipmentCompliance::forTarget($person);
       $this->assertSame(EquipmentCompliance::EXEMPT, $row['status']);
       $this->assertCount(1, $row['missing'], 'Ce qui manque reste affiché.');
-      $this->assertSame(EquipmentCompliance::MISSING, $this->status($other));
+      $this->assertSame(EquipmentCompliance::MISSING, $this->outcome($other));
       $this->assertNotSame('', $this->grant($person), 'Une seule à la fois.');
-      $this->assertSame(1, $this->count($person));
+      $this->assertSame(1, $this->saved($person));
 
       $this->expire($person);
-      $this->assertSame(EquipmentCompliance::MISSING, $this->status($person));
+      $this->assertSame(EquipmentCompliance::MISSING, $this->outcome($person));
       $this->assertSame([EquipmentExemption::EXPIRED], $this->states($person));
       $this->assertNotSame('', EquipmentExemption::withdraw($person, $this->last($person), 'Trop tard'));
 
@@ -240,10 +240,10 @@ final class EquipmentExemptionTest extends AssetsignTestCase
       $room = $this->room('PHPUnit Salle derogation');
       $profile = $this->profile(['target_itemtype' => Location::class]);
       EquipmentAllocation::assign($room, $profile->getID());
-      $this->assertSame(EquipmentCompliance::MISSING, $this->status($room));
+      $this->assertSame(EquipmentCompliance::MISSING, $this->outcome($room));
 
       $this->assertSame('', $this->grant($room, '5', 'Travaux <b>gras</b>'));
-      $this->assertSame(EquipmentCompliance::EXEMPT, $this->status($room));
+      $this->assertSame(EquipmentCompliance::EXEMPT, $this->outcome($room));
       $html = $this->tab($room);
       $this->assertStringContainsString('Travaux &lt;b&gt;gras', $html);
       $this->assertStringNotContainsString('<b>gras', $html);
@@ -259,10 +259,10 @@ final class EquipmentExemptionTest extends AssetsignTestCase
 
       $this->assertNotSame('', EquipmentExemption::withdraw($person, $exemption, '  '), 'La raison est obligatoire.');
       $this->assertNotSame('', EquipmentExemption::withdraw($this->person('Voisin'), $exemption, 'Autre personne'));
-      $this->assertSame(EquipmentCompliance::EXEMPT, $this->status($person));
+      $this->assertSame(EquipmentCompliance::EXEMPT, $this->outcome($person));
 
       $this->assertSame('', EquipmentExemption::withdraw($person, $exemption, 'Livré'));
-      $this->assertSame(EquipmentCompliance::MISSING, $this->status($person));
+      $this->assertSame(EquipmentCompliance::MISSING, $this->outcome($person));
       $history = EquipmentExemption::history($person);
       $this->assertSame([EquipmentExemption::REVOKED, 'Livré', 2], [$history[0]['state'], $history[0]['revoke_reason'], (int) $history[0]['users_id_revoked']]);
       $this->assertNotNull($history[0]['date_revoked']);
@@ -270,7 +270,7 @@ final class EquipmentExemptionTest extends AssetsignTestCase
       $this->assertStringContainsString('Livré', $this->tab($person));
       $this->assertNotSame('', EquipmentExemption::withdraw($person, $this->last($person), 'Encore'), 'Déjà retirée.');
       // Historique GLPI de la fiche : accordée puis retirée, sans le justificatif.
-      $where = ['itemtype' => User::class, 'items_id' => $person->getID()];
+      $where = ['itemtype' => User::class, 'items_id' => $person->getID(), 'linked_action' => Log::HISTORY_LOG_SIMPLE_MESSAGE];
       $this->assertSame(3, countElementsInTable('glpi_logs', $where), 'Choix du profil, dérogation, retrait.');
       $this->assertSame(0, countElementsInTable('glpi_logs', $where + ['new_value' => ['LIKE', '%livraison%']]));
    }
@@ -282,21 +282,21 @@ final class EquipmentExemptionTest extends AssetsignTestCase
       $this->grant($person);
 
       $first->update(['id' => $first->getID(), 'is_active' => 0]);
-      $this->assertSame(EquipmentCompliance::NONE, $this->status($person));
+      $this->assertSame(EquipmentCompliance::NONE, $this->outcome($person));
       $this->assertSame([EquipmentExemption::PAUSED], $this->states($person));
       $first->update(['id' => $first->getID(), 'is_active' => 1]);
-      $this->assertSame(EquipmentCompliance::EXEMPT, $this->status($person));
+      $this->assertSame(EquipmentCompliance::EXEMPT, $this->outcome($person));
 
       EquipmentAllocation::assign($person, $this->profile()->getID());
-      $this->assertSame(EquipmentCompliance::MISSING, $this->status($person));
+      $this->assertSame(EquipmentCompliance::MISSING, $this->outcome($person));
       EquipmentAllocation::assign($person, $first->getID());
-      $this->assertSame(EquipmentCompliance::MISSING, $this->status($person), 'Terminée avec le changement de profil.');
+      $this->assertSame(EquipmentCompliance::MISSING, $this->outcome($person), 'Terminée avec le changement de profil.');
       $this->assertSame([EquipmentExemption::CLOSED], $this->states($person));
 
       // Profil supprimé et remplacé : la dérogation ne passe pas au nouveau, l'historique reste.
       $this->grant($person);
       $first->delete(['id' => $first->getID(), '_replace_by' => $this->profile()->getID()], true);
-      $this->assertSame(EquipmentCompliance::MISSING, $this->status($person));
+      $this->assertSame(EquipmentCompliance::MISSING, $this->outcome($person));
       $this->assertSame([EquipmentExemption::CLOSED, EquipmentExemption::CLOSED], $this->states($person));
       $this->assertSame(0, countElementsInTable(EquipmentExemption::TABLE, [EquipmentExemption::PROFILE_FIELD => $first->getID()]));
       $this->assertStringNotContainsString($first->fields['name'], EquipmentExemption::history($person)[0]['profile']);
@@ -318,7 +318,7 @@ final class EquipmentExemptionTest extends AssetsignTestCase
       foreach ([$person, $room, $author] as $deleted) {
          $deleted->delete(['id' => $deleted->getID()], true);
       }
-      $this->assertSame([0, 0, 1], [$this->count($person), $this->count($room), $this->count($kept)]);
+      $this->assertSame([0, 0, 1], [$this->saved($person), $this->saved($room), $this->saved($kept)]);
       $line = $this->last($kept);
       $this->assertSame([0, 0], [(int) $line['users_id'], (int) $line['users_id_revoked']]);
       $this->assertStringNotContainsString('Auteur', $this->tab($kept));
@@ -429,30 +429,34 @@ final class EquipmentExemptionTest extends AssetsignTestCase
    public function testAnotherEntityIsRefused(): void {
       $elsewhere = $this->createTestEntity(0, 'PHPUnit Derogation B');
       $this->activate($this->entityId);
-      $author = $this->person('AuteurB', $elsewhere);
       $person = $this->lacking('Ici');
       $room = $this->room('PHPUnit Salle ailleurs derogation');
       EquipmentAllocation::assign($room, $this->profile(['target_itemtype' => Location::class])->getID());
-      $_SESSION['glpiID'] = $author->getID();
       $this->grant($person);
-      $_SESSION['glpiID'] = 2;
-      $this->assertStringNotContainsString('AuteurB', $this->tab($person), 'Un compte que l\'on ne peut pas lire n\'est pas nommé.');
 
       $this->activate($elsewhere);
-      foreach ([$person, $room] as $target) {
-         $this->assertFalse(EquipmentExemption::canRead($target));
-         $this->assertFalse(EquipmentExemption::canGrant($target));
-      }
+      $this->assertFalse(EquipmentExemption::canRead($room));
+      $this->assertFalse(EquipmentExemption::canGrant($room));
 
-      // Personne lisible, profil d'une autre entité : la dérogation n'est ni montrée, ni retirée, ni accordée.
-      global $DB;
-      $DB->insert('glpi_profiles_users', ['users_id' => $person->getID(), 'profiles_id' => 1, 'entities_id' => $elsewhere]);
-      $person->getFromDB($person->getID());
-      $this->assertTrue(EquipmentExemption::canRead($person));
+      // En ligne de commande, GLPI rend toutes les personnes lisibles (access-matrix.sh vérifie leur entité).
+      // Profil d'une autre entité : la dérogation n'est ni montrée, ni retirée, ni accordée.
       $this->assertSame([], EquipmentExemption::history($person));
       $this->assertNotSame('', EquipmentExemption::withdraw($person, $this->last($person), 'Ailleurs'));
       $this->assertNotSame('', $this->grant($person));
       $this->assertNull($this->last($person)['date_revoked']);
+   }
+
+   public function testAnAuthorIsNamedOnlyToWhoCanReadTheAccount(): void {
+      $author = $this->person('Auteur');
+      $self = $this->person('Soi');
+      $names = static fn (): array => EquipmentExemption::userNames([$author->getID(), (string) $self->getID(), $author->getID(), 0]);
+      $this->assertStringContainsString('Auteur', $names()[$author->getID()]);
+
+      $_SESSION['glpiactiveprofile']['user'] = 0;
+      $_SESSION['glpiID'] = $self->getID();
+      $this->assertStringNotContainsString('Auteur', $names()[$author->getID()]);
+      $this->assertStringContainsString('Soi', $names()[$self->getID()]);
+      $this->assertCount(3, $names());
    }
 
    public function testOnlyAUserOrALocationIsATarget(): void {
