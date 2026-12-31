@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [2.63.0] - 2026-12-31
 
+- Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).
+
 ### Changed
 
 - **Réglages généraux plus faciles à trouver.** L'onglet Général de la configuration, devenu très long, est rangé en
