@@ -218,7 +218,7 @@ final class MenuSection
            OfflineApp::class => [
                'page'     => 'mobile',
                'purpose'  => __('Installer AssetSign sur votre téléphone ou votre tablette, et continuer à travailler là où il n\'y a pas de réseau : sous-sol, atelier, site isolé.', 'assetsign'),
-               'expected' => __('Avec le réseau, choisissez les inventaires et les fiches à emporter. Sans réseau, ouvrez l\'application et saisissez. De retour, ouvrez cette page et envoyez vos saisies à GLPI.', 'assetsign'),
+               'expected' => __('Avec le réseau, choisissez les inventaires, les fiches et le matériel à emporter. Sans réseau, ouvrez l\'application et saisissez. De retour, ouvrez cette page et envoyez vos saisies à GLPI.', 'assetsign'),
            ],
        ];
    }

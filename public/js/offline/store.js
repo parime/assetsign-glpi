@@ -14,8 +14,10 @@
  */
 
 
-// Issue #377 : base locale (IndexedDB) de l'application mobile. Quatre rangements : meta (textes),
-// campaigns et sheets (ce qui a été emporté), entries (saisies à envoyer). La connexion est ouverte pour
+// Issue #377 : base locale (IndexedDB) de l'application mobile. Quatre rangements : meta (textes, et matériel
+// et personnes emportés pour préparer des fiches), campaigns et sheets (ce qui a été emporté), entries (saisies
+// à envoyer). Matériel et personnes sont dans meta pour garder la version 1 de la base : une page hors ligne
+// plus ancienne, encore en cache sur l'appareil, l'ouvre toujours et ne perd aucune saisie. La connexion est ouverte pour
 // chaque opération puis fermée, pour ne jamais bloquer l'effacement.
 (function () {
     'use strict';
@@ -104,12 +106,23 @@
         return record.saved + Number(app.read('days') || 0) * 86400000;
     }
 
+    function itemKey(itemtype, id) {
+        return 'item:' + itemtype + ':' + id;
+    }
+
+    // Matériel (« item ») ou personnes (« person ») emportés pour préparer des fiches, par nom.
+    function taken(kind) {
+        return all('meta').then(function (rows) {
+            return rows.filter(function (row) { return row.kind === kind; }).sort(function (a, b) { return a.name.localeCompare(b.name); });
+        });
+    }
+
     // Chaque élément est effacé pour lui-même, une fois sa durée de conservation passée.
     function purge() {
-        return Promise.all(['campaigns', 'sheets', 'entries'].map(function (name) {
+        return Promise.all(['campaigns', 'sheets', 'entries', 'meta'].map(function (name) {
             return all(name).then(function (rows) {
                 return Promise.all(rows.filter(function (row) {
-                    return expiryOf(row) < Date.now();
+                    return row.saved && expiryOf(row) < Date.now();
                 }).map(function (row) {
                     return remove(name, row[STORES[name]]);
                 }));
@@ -133,5 +146,5 @@
         return { uuid: uuid(), kind: kind, items_id: itemsId, payload: payload, state: 'pending', message: '', sent: false, saved: now, device_time: new Date(now).toISOString() };
     }
 
-    app.store = { all: all, get: get, put: put, remove: remove, purge: purge, newEntry: newEntry, expiryOf: expiryOf, refreshCount: refreshCount };
+    app.store = { taken: taken, itemKey: itemKey, all: all, get: get, put: put, remove: remove, purge: purge, newEntry: newEntry, expiryOf: expiryOf, refreshCount: refreshCount };
 })();

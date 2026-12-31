@@ -16,6 +16,7 @@
  */
 
 use GlpiPlugin\Assetsign\OfflineApp;
+use GlpiPlugin\Assetsign\OfflineCreation;
 use GlpiPlugin\Assetsign\OfflineSync;
 
 // Issue #377 : appels de js/offline/mobile.js. Réponses JSON jamais gardées en cache ; le jeton CSRF à usage
@@ -33,7 +34,14 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
        'intval',
        array_filter((array) ($_GET[$key] ?? []), 'is_scalar')
    )));
-   echo json_encode(['account' => $account] + (isset($_GET['prepare']) ? OfflineApp::prepare($ids('campaigns'), $ids('sheets')) : []));
+   $answer = ['account' => $account];
+   if (isset($_GET['prepare'])) {
+       $items = array_map('strval', array_values(array_filter((array) ($_GET['items'] ?? []), 'is_scalar')));
+       $answer += OfflineApp::prepare($ids('campaigns'), $ids('sheets'), $items, $ids('people'));
+   } else if (is_string($_GET['search'] ?? null) && OfflineApp::isEnabledFor((int) Session::getActiveEntity())) {
+       $answer['found'] = OfflineCreation::search($_GET['search']);
+   }
+   echo json_encode($answer);
    return;
 }
 

@@ -4538,15 +4538,6 @@ msgid ""
 msgstr ""
 
 #: templates/mobile.html.twig
-#, php-format
-msgid "Choisissez %d inventaires et %d fiches au plus."
-msgstr ""
-
-#: templates/mobile.html.twig
-msgid "Cochez au moins un inventaire ou une fiche."
-msgstr ""
-
-#: templates/mobile.html.twig
 msgid ""
 "C'est prêt : vous pouvez partir. Ouvrez AssetSign sans réseau pour saisir."
 msgstr ""
@@ -4555,12 +4546,6 @@ msgstr ""
 msgid ""
 "Certains éléments n'ont pas été emportés : ils ont changé ou sont hors de "
 "portée."
-msgstr ""
-
-#: templates/mobile.html.twig
-msgid ""
-"Une saisie attend déjà pour une fiche choisie : envoyez-la avant d'emporter "
-"de nouveau cette fiche."
 msgstr ""
 
 #: templates/mobile.html.twig
@@ -4757,12 +4742,6 @@ msgstr ""
 
 #: templates/mobile.html.twig
 msgid "Inventaires emportés : leur nom et la liste de leurs lieux."
-msgstr ""
-
-#: templates/mobile.html.twig
-msgid ""
-"Fiches emportées : numéro, nom et numéro de série du matériel, observations "
-"et points de contrôle. Pas le nom de la personne qui reçoit le matériel."
 msgstr ""
 
 #: templates/mobile.html.twig
@@ -13678,10 +13657,6 @@ msgstr ""
 msgid "Saisies à envoyer : %d"
 msgstr ""
 
-#: src/OfflineApp.php:312
-msgid "Aller à l'envoi vers GLPI"
-msgstr ""
-
 #: src/OfflineApp.php:313
 msgid ""
 "Vos saisies restent sur cet appareil. Envoyez-les quand le réseau est revenu."
@@ -13722,12 +13697,6 @@ msgstr ""
 
 #: src/OfflineApp.php:333
 msgid "déjà coché dans GLPI"
-msgstr ""
-
-#: src/OfflineApp.php:335
-msgid ""
-"Touchez l'image à l'endroit du défaut. Les repères déjà dans GLPI ne sont "
-"pas affichés ici."
 msgstr ""
 
 #: src/OfflineApp.php:336
@@ -14509,13 +14478,6 @@ msgstr ""
 msgid ""
 "Installer AssetSign sur votre téléphone ou votre tablette, et continuer à "
 "travailler là où il n'y a pas de réseau : sous-sol, atelier, site isolé."
-msgstr ""
-
-#: src/MenuSection.php:204
-msgid ""
-"Avec le réseau, choisissez les inventaires et les fiches à emporter. Sans "
-"réseau, ouvrez l'application et saisissez. De retour, ouvrez cette page et "
-"envoyez vos saisies à GLPI."
 msgstr ""
 
 #: src/MenuSection.php:218
@@ -18327,406 +18289,6 @@ msgstr ""
 msgid "Un lieu qui le contient a un plan, mais son image est introuvable :"
 msgstr ""
 
-#: front/attestation.form.php:81
-msgid "Bureau confirmé. Merci !"
-msgstr ""
-
-#: front/attestation.form.php:88
-msgid "Réponse enregistrée : un gestionnaire va vérifier votre bureau."
-msgstr ""
-
-#: front/attestation.form.php:137 front/mysignatures.php:297
-#: templates/campaign_list.html.twig
-msgid "Confirmation du bureau"
-msgstr ""
-
-#: src/Attestation.php:301
-msgid ""
-"Cette demande porte sur votre bureau : répondez avec les boutons de la page."
-msgstr ""
-
-#: src/Campaign.php:273 templates/campaign_form.html.twig
-msgid "Confirmation du bureau d'appartenance"
-msgstr ""
-
-#: src/Campaign.php:467
-msgid ""
-"Activez d'abord « Placer le matériel sur le plan des locaux » dans la "
-"configuration de cette entité."
-msgstr ""
-
-#: src/Campaign.php:520
-#, php-format
-msgid "Confirmation du bureau %s"
-msgstr ""
-
-#: src/Campaign.php:600
-#, php-format
-msgid "Campagne lancée : %d personne(s) invitée(s) à confirmer leur bureau."
-msgstr ""
-
-#: src/NotificationTargetAttestation.php:56
-msgid "Bureau à confirmer"
-msgstr ""
-
-#: src/NotificationTargetAttestation.php:57
-msgid "Bureau à confirmer : relance"
-msgstr ""
-
-#: src/NotificationTargetAttestation.php:58
-msgid "Bureau signalé comme faux"
-msgstr ""
-
-#: src/NotificationTargetAttestation.php:141 src/OfficeConfirmation.php:321
-#: templates/_campaign_office.html.twig templates/office_form.html.twig
-#: templates/pdf/campaign_report.html.twig
-msgid "Bureau de la fiche"
-msgstr ""
-
-#: src/NotificationTargetAttestation.php:142 src/OfficeConfirmation.php:322
-#: templates/pdf/campaign_report.html.twig
-msgid "Bureau proposé"
-msgstr ""
-
-#: src/OfficeConfirmation.php:61
-msgid "Confirmé"
-msgstr ""
-
-#: src/OfficeConfirmation.php:62 templates/_campaign_stats.html.twig
-#: templates/pdf/campaign_report.html.twig
-msgid "À corriger"
-msgstr ""
-
-#: src/OfficeConfirmation.php:63
-msgid "Corrigé"
-msgstr ""
-
-#: src/OfficeConfirmation.php:109
-msgid "Votre fiche n'indique aucun bureau : proposez le vôtre."
-msgstr ""
-
-#: src/OfficeConfirmation.php:124
-msgid ""
-"Choisissez votre bureau dans la liste, ou décrivez-le dans le commentaire."
-msgstr ""
-
-#: src/OfficeConfirmation.php:127
-#, php-format
-msgid "Le commentaire est limité à %d caractères."
-msgstr ""
-
-#: src/OfficeConfirmation.php:130
-msgid "Le bureau proposé est déjà celui de votre fiche : confirmez-le."
-msgstr ""
-
-#: src/OfficeConfirmation.php:133
-msgid "Ce bureau n'est pas dans la liste proposée."
-msgstr ""
-
-#: src/OfficeConfirmation.php:146
-msgid "Cette demande n'attend plus de réponse."
-msgstr ""
-
-#: src/OfficeConfirmation.php:150
-msgid ""
-"Le lieu de votre fiche a changé depuis l'ouverture de la page : relisez-le, "
-"puis répondez de nouveau."
-msgstr ""
-
-#: src/OfficeConfirmation.php:219
-msgid ""
-"Cette correction ne peut plus être appliquée : elle est déjà faite, ou le "
-"lieu de la personne a changé depuis sa réponse."
-msgstr ""
-
-#: src/OfficeConfirmation.php:223
-msgid ""
-"Le bureau proposé n'est plus disponible pour cette personne : modifiez sa "
-"fiche à la main."
-msgstr ""
-
-#: src/OfficeConfirmation.php:227
-msgid "GLPI n'a pas modifié la fiche de cette personne."
-msgstr ""
-
-#: src/OfficeConfirmation.php:237
-#, php-format
-msgid "Bureau corrigé : %1$s, de « %2$s » à « %3$s »"
-msgstr ""
-
-#: src/OfficeConfirmation.php:250
-#, php-format
-msgid "Correction appliquée : la fiche de %1$s indique maintenant « %2$s »."
-msgstr ""
-
-#: src/OfficeConfirmation.php:322
-msgid "Bureau au moment de la réponse"
-msgstr ""
-
-#: src/OfficeConfirmation.php:323
-msgid "Correction appliquée le"
-msgstr ""
-
-#: src/OfficeConfirmation.php:323
-msgid "Lieu changé depuis la réponse"
-msgstr ""
-
-#: src/OfficeConfirmation.php:324
-msgid "Correction appliquée par"
-msgstr ""
-
-#: src/OfficeConfirmation.php:421
-msgid "Lieu d'une autre entité"
-msgstr ""
-
-#: src/OfficeConfirmation.php:424
-msgid "Lieu supprimé"
-msgstr ""
-
-#: src/OfficePlan.php:45 templates/office_form.html.twig
-msgid "Aucun lieu dans la fiche"
-msgstr ""
-
-#: src/OfficePlan.php:46
-msgid "Aucun plan"
-msgstr ""
-
-#: src/OfficePlan.php:47
-msgid "Sans contour sur le plan"
-msgstr ""
-
-#: src/OfficePlan.php:48
-msgid "Dessiné sur le plan"
-msgstr ""
-
-#: src/OfficePlan.php:49
-msgid "Plan propre au lieu"
-msgstr ""
-
-#: templates/_campaign_office.html.twig
-msgid "Appliquer à la fiche GLPI"
-msgstr ""
-
-#: templates/_campaign_office.html.twig
-#, php-format
-msgid "Appliquée le %1$s par %2$s"
-msgstr ""
-
-#: templates/_campaign_office.html.twig templates/office_form.html.twig
-#, php-format
-msgid "Bureau proposé : %s"
-msgstr ""
-
-#: templates/_campaign_office.html.twig
-msgid "Correction demandée"
-msgstr ""
-
-#: templates/_campaign_office.html.twig templates/pdf/campaign_report.html.twig
-#, php-format
-msgid "Lieu changé depuis la réponse, donnée pour : %s"
-msgstr ""
-
-#: templates/_campaign_office.html.twig
-msgid "Vous n'avez pas le droit de modifier la fiche de cette personne."
-msgstr ""
-
-#: templates/_campaign_office.html.twig templates/office_form.html.twig
-msgid "aucun lieu"
-msgstr ""
-
-#: templates/_campaign_office.html.twig
-msgid "À corriger à la main dans la fiche de la personne."
-msgstr ""
-
-#: templates/_campaign_stats.html.twig templates/pdf/campaign_report.html.twig
-msgid "Bureaux confirmés"
-msgstr ""
-
-#: templates/_campaign_stats.html.twig templates/pdf/campaign_report.html.twig
-msgid "Corrigés"
-msgstr ""
-
-#: templates/_campaign_stats.html.twig templates/pdf/campaign_report.html.twig
-msgid "Sans contour sur un plan"
-msgstr ""
-
-#: templates/campaign_form.html.twig
-#, php-format
-msgid "Cette campagne contient %d réponse(s) sur le bureau des personnes."
-msgstr ""
-
-#: templates/campaign_form.html.twig
-msgid ""
-"Chaque personne du périmètre voit le lieu de sa fiche GLPI, avec son contour "
-"sur le plan s'il est dessiné. Elle confirme en un clic, sans signature, ou "
-"propose le bon bureau. Sa fiche ne change que si vous appliquez la "
-"correction depuis le suivi."
-msgstr ""
-
-#: templates/campaign_list.html.twig
-msgid ""
-"Bureau d'appartenance : chaque personne confirme le lieu de sa fiche GLPI, "
-"montré sur le plan s'il y est dessiné, ou signale qu'il est faux. Vous "
-"appliquez les corrections depuis le suivi."
-msgstr ""
-
-#: templates/my_signatures.html.twig
-msgid "Répondre"
-msgstr ""
-
-#: templates/office_form.html.twig
-#, php-format
-msgid "Bureau confirmé le %1$s : %2$s"
-msgstr ""
-
-#: templates/office_form.html.twig
-#, php-format
-msgid "Bureau de %s"
-msgstr ""
-
-#: templates/office_form.html.twig
-#, php-format
-msgid "Bureau de la fiche ce jour-là : %s"
-msgstr ""
-
-#: templates/office_form.html.twig
-msgid "Bureau indiqué dans votre fiche GLPI"
-msgstr ""
-
-#: templates/office_form.html.twig
-#, php-format
-msgid "Bureau signalé comme faux le %s"
-msgstr ""
-
-#: templates/office_form.html.twig
-msgid "C'est bien mon bureau"
-msgstr ""
-
-#: templates/office_form.html.twig
-msgid ""
-"Ce bureau n'est pas encore dessiné sur un plan : répondez d'après son nom."
-msgstr ""
-
-#: templates/office_form.html.twig
-msgid "Ce n'est pas mon bureau"
-msgstr ""
-
-#: templates/office_form.html.twig
-msgid ""
-"Cette demande ne concerne plus cette personne : aucune réponse n'est "
-"attendue."
-msgstr ""
-
-#: templates/office_form.html.twig
-msgid ""
-"Choisissez votre bureau, ou décrivez-le s'il n'est pas dans la liste. Votre "
-"fiche ne change pas tout de suite : un gestionnaire vérifie d'abord."
-msgstr ""
-
-#: templates/office_form.html.twig
-msgid "Envoyer mon bureau"
-msgstr ""
-
-#: templates/office_form.html.twig
-msgid "Indiquez votre bureau"
-msgstr ""
-
-#: templates/office_form.html.twig
-msgid "La fiche GLPI a été corrigée."
-msgstr ""
-
-#: templates/office_form.html.twig
-msgid ""
-"La fiche GLPI n'est pas encore corrigée : un gestionnaire doit vérifier."
-msgstr ""
-
-#: templates/office_form.html.twig
-msgid "Le bureau est le bon"
-msgstr ""
-
-#: templates/office_form.html.twig
-msgid "Le bureau n'est pas le bon"
-msgstr ""
-
-#: templates/office_form.html.twig
-#, php-format
-msgid ""
-"Le lieu de la fiche a changé depuis cette réponse. Il indique maintenant : %s"
-msgstr ""
-
-#: templates/office_form.html.twig
-#, php-format
-msgid "Plan de votre bureau : %s"
-msgstr ""
-
-#: templates/office_form.html.twig
-#, php-format
-msgid "Plan où votre bureau est entouré : %s"
-msgstr ""
-
-#: templates/office_form.html.twig
-msgid "Suivi de la campagne"
-msgstr ""
-
-#: templates/office_form.html.twig
-msgid "Votre bureau"
-msgstr ""
-
-#: templates/office_form.html.twig
-msgid "Votre bureau est entouré en violet."
-msgstr ""
-
-#: templates/office_form.html.twig
-msgid "Votre fiche n'indique aucun bureau."
-msgstr ""
-
-#: templates/office_form.html.twig
-msgid ""
-"Votre réponse est enregistrée avec la date du jour. Aucune signature n'est "
-"demandée."
-msgstr ""
-
-#: templates/pdf/campaign_report.html.twig
-msgid "Campagne de confirmation du bureau"
-msgstr ""
-
-#: src/Assetsign.php:1704
-msgid "Bureau de la personne"
-msgstr ""
-
-#: src/FloorPlanLocator.php:65
-msgid "Localiser le matériel"
-msgstr ""
-
-#: src/FloorPlanLocator.php:79
-msgid "Localiser le bureau de la personne"
-msgstr ""
-
-#: templates/_floorplan_places.html.twig
-msgid "Lieu recherché"
-msgstr ""
-
-#: templates/_floorplan_places.html.twig templates/my_team_office.html.twig
-#, php-format
-msgid "Lieu recherché, mis en évidence sur le plan : %s"
-msgstr ""
-
-#: templates/config_form.html.twig
-msgid ""
-"Si les plans des locaux sont aussi activés, le responsable voit sur le plan "
-"le bureau de chaque personne de son équipe : l'image du plan et ce contour "
-"seulement, sans le matériel ni les autres bureaux."
-msgstr ""
-
-#: templates/my_team.html.twig
-msgid "Localiser"
-msgstr ""
-
-#: templates/my_team.html.twig
-#, php-format
-msgid "Localiser le bureau de %s"
-msgstr ""
-
 #: templates/_floorplan_picker.html.twig
 msgid "Chercher un lieu"
 msgstr ""
@@ -19160,6 +18722,677 @@ msgstr ""
 #, php-format
 msgid ""
 "Badge « %1$s », accès à retirer dans le système de contrôle d'accès : %2$s"
+msgstr ""
+
+#: src/MenuSection.php:204
+msgid ""
+"Avec le réseau, choisissez les inventaires, les fiches et le matériel à "
+"emporter. Sans réseau, ouvrez l'application et saisissez. De retour, ouvrez "
+"cette page et envoyez vos saisies à GLPI."
+msgstr ""
+
+#: src/OfflineApp.php:387
+msgid "Voir mes saisies dans GLPI"
+msgstr ""
+
+#: src/OfflineApp.php:410
+msgid "Touchez l'image à l'endroit du défaut."
+msgstr ""
+
+#: src/OfflineApp.php:411
+msgid ""
+"Repères carrés : déjà dans GLPI, à lire seulement. Les vôtres sont ronds."
+msgstr ""
+
+#: src/OfflineApp.php:412
+#, php-format
+msgid "Déjà dans GLPI, repère n° %d"
+msgstr ""
+
+#: src/OfflineApp.php:415
+msgid ""
+"Notez ce qui est rendu, manquant ou abîmé. GLPI met le matériel à jour à "
+"l'envoi, comme depuis la fiche."
+msgstr ""
+
+#: src/OfflineApp.php:419
+msgid "Préparer une fiche"
+msgstr ""
+
+#: src/OfflineApp.php:420
+msgid "Remise ou restitution, avec le matériel et les personnes emportés"
+msgstr ""
+
+#: src/OfflineApp.php:426
+#, php-format
+msgid "Dans GLPI, à votre départ : attribué à %s"
+msgstr ""
+
+#: src/OfflineApp.php:427
+msgid "Dans GLPI, à votre départ : libre"
+msgstr ""
+
+#: src/OfflineApp.php:428
+msgid ""
+"Aucune personne emportée à qui remettre ce matériel. Avec le réseau, ajoutez-"
+"la dans Parc > AssetSign > Mobile."
+msgstr ""
+
+#: src/OfflineApp.php:429
+msgid "Chaque matériel emporté a déjà sa fiche ci-dessous."
+msgstr ""
+
+#: src/OfflineApp.php:430
+msgid "Garder cette fiche"
+msgstr ""
+
+#: src/OfflineApp.php:431
+msgid ""
+"Fiche gardée sur cet appareil. À l'envoi, GLPI la crée en brouillon : rien "
+"ne part à la personne."
+msgstr ""
+
+#: src/OfflineApp.php:432
+msgid "Fiches à créer dans GLPI"
+msgstr ""
+
+#: src/OfflineApp.php:433
+#, php-format
+msgid "Le réseau est revenu. Saisies à envoyer : %d"
+msgstr ""
+
+#: src/OfflineApp.php:434
+msgid "Envoyer maintenant"
+msgstr ""
+
+#: src/OfflineApp.php:435
+msgid "Vos saisies partiront toutes seules quand le réseau sera revenu."
+msgstr ""
+
+#: src/OfflineApp.php:436
+msgid "Envoi en cours..."
+msgstr ""
+
+#: src/OfflineApp.php:439
+msgid ""
+"Votre session GLPI est terminée. Vos saisies sont intactes : connectez-vous "
+"pour les envoyer."
+msgstr ""
+
+#: src/OfflineApp.php:440
+msgid ""
+"Pas de réponse de GLPI. Vos saisies sont intactes et ne seront pas "
+"enregistrées deux fois."
+msgstr ""
+
+#: src/OfflineApp.php:441
+msgid ""
+"Un autre compte GLPI est connecté : les données de cet appareil ont été "
+"effacées."
+msgstr ""
+
+#: src/OfflineCreation.php:62
+msgid ""
+"Ce matériel fait partie d'un dossier de départ ouvert : sa restitution s'y "
+"trouve déjà."
+msgstr ""
+
+#: src/OfflineCreation.php:78
+msgid "une autre personne"
+msgstr ""
+
+#: src/OfflineCreation.php:113
+msgid ""
+"Hors de portée : vous ne pouvez pas modifier ce matériel, ou son entité "
+"n'utilise pas l'application mobile."
+msgstr ""
+
+#: src/OfflineCreation.php:137
+msgid ""
+"Matériel introuvable, ou hors de portée avec votre profil et votre entité "
+"actuels."
+msgstr ""
+
+#: src/OfflineCreation.php:143
+msgid ""
+"Ce matériel a changé d'utilisateur ou de fiche dans GLPI depuis que vous "
+"l'avez emporté. Rien n'a été créé : à vous de choisir."
+msgstr ""
+
+#: src/OfflineCreation.php:160
+msgid ""
+"GLPI n'a pas créé de fiche pour ce matériel : rien n'a changé. Préparez-la "
+"depuis Parc > AssetSign, avec le réseau."
+msgstr ""
+
+#: src/OfflineCreation.php:166
+msgid "Fiche préparée sans réseau."
+msgstr ""
+
+#: src/OfflineCreation.php:170
+#, php-format
+msgid ""
+"Fiche %1$s préparée en brouillon pour %2$s : relisez-la, puis envoyez-la."
+msgstr ""
+
+#: src/OfflineCreation.php:184
+msgid ""
+"Personne introuvable, désactivée, ou hors de portée avec votre profil et "
+"votre entité actuels."
+msgstr ""
+
+#: src/OfflineCreation.php:191
+msgid "Cette personne n'a pas accès à l'entité de ce matériel dans GLPI."
+msgstr ""
+
+#: src/OfflineSync.php:299
+msgid ""
+"Le contrôle du retour de cette fiche a été modifié dans GLPI depuis que vous "
+"l'avez emportée. Rien n'a été remplacé : choisissez la version à garder."
+msgstr ""
+
+#: src/OfflineSync.php:324
+msgid "Contrôle du retour saisi sans réseau."
+msgstr ""
+
+#: src/OfflineSync.php:328
+#, php-format
+msgid "Fiche %1$s : %2$s"
+msgstr ""
+
+#: templates/mobile.html.twig
+msgid "(aucun)"
+msgstr ""
+
+#: templates/mobile.html.twig
+msgid ""
+"Ajoutez le matériel que vous allez remettre ou reprendre, et les personnes à "
+"qui le remettre. À l'envoi, GLPI crée chaque fiche en brouillon."
+msgstr ""
+
+#: templates/mobile.html.twig
+#, php-format
+msgid "Attribué à %s"
+msgstr ""
+
+#: templates/mobile.html.twig
+msgid ""
+"Choisissez au moins un inventaire, une fiche, un matériel ou une personne."
+msgstr ""
+
+#: templates/mobile.html.twig
+msgid "Créer la fiche quand même"
+msgstr ""
+
+#: templates/mobile.html.twig
+msgid "Dernière fiche"
+msgstr ""
+
+#: templates/mobile.html.twig
+#, php-format
+msgid "Emportez au plus %d éléments de chaque sorte."
+msgstr ""
+
+#: templates/mobile.html.twig
+msgid "Fiche à créer"
+msgstr ""
+
+#: templates/mobile.html.twig
+msgid "Fiches créées en brouillon"
+msgstr ""
+
+#: templates/mobile.html.twig
+msgid ""
+"Fiches emportées : numéro, nom et numéro de série du matériel, observations, "
+"points de contrôle, repères de défaut et contrôle du retour. Pas le nom de "
+"la personne qui reçoit le matériel."
+msgstr ""
+
+#: templates/mobile.html.twig
+msgid ""
+"L'application doit être ouverte à l'écran. Sans ce choix, un message vous "
+"propose l'envoi. Le choix s'efface à la déconnexion, avec le reste."
+msgstr ""
+
+#: templates/mobile.html.twig
+msgid "Ne pas créer la fiche"
+msgstr ""
+
+#: templates/mobile.html.twig
+msgid ""
+"Pour les fiches à préparer : nom, numéro de série et utilisateur actuel du "
+"matériel ajouté, et nom des personnes ajoutées."
+msgstr ""
+
+#: templates/mobile.html.twig
+msgid "Pour préparer de nouvelles fiches sans réseau"
+msgstr ""
+
+#: templates/mobile.html.twig
+msgid "Rechercher un matériel"
+msgstr ""
+
+#: templates/mobile.html.twig
+msgid ""
+"Sur cet appareil, envoyer mes saisies toutes seules quand le réseau revient"
+msgstr ""
+
+#: templates/mobile.html.twig
+msgid ""
+"Une saisie attend déjà pour un élément choisi : envoyez-la avant de "
+"l'emporter de nouveau."
+msgstr ""
+
+#: templates/mobile.html.twig
+msgid "Utilisateur du matériel"
+msgstr ""
+
+#: templates/mobile.html.twig
+msgid "À emporter pour ces fiches"
+msgstr ""
+
+#: templates/mobile.html.twig
+msgid "À mon départ"
+msgstr ""
+
+#: front/attestation.form.php:81
+msgid "Bureau confirmé. Merci !"
+msgstr ""
+
+#: front/attestation.form.php:88
+msgid "Réponse enregistrée : un gestionnaire va vérifier votre bureau."
+msgstr ""
+
+#: front/attestation.form.php:137 front/mysignatures.php:297
+#: templates/campaign_list.html.twig
+msgid "Confirmation du bureau"
+msgstr ""
+
+#: src/Attestation.php:301
+msgid ""
+"Cette demande porte sur votre bureau : répondez avec les boutons de la page."
+msgstr ""
+
+#: src/Campaign.php:273 templates/campaign_form.html.twig
+msgid "Confirmation du bureau d'appartenance"
+msgstr ""
+
+#: src/Campaign.php:467
+msgid ""
+"Activez d'abord « Placer le matériel sur le plan des locaux » dans la "
+"configuration de cette entité."
+msgstr ""
+
+#: src/Campaign.php:520
+#, php-format
+msgid "Confirmation du bureau %s"
+msgstr ""
+
+#: src/Campaign.php:600
+#, php-format
+msgid "Campagne lancée : %d personne(s) invitée(s) à confirmer leur bureau."
+msgstr ""
+
+#: src/NotificationTargetAttestation.php:56
+msgid "Bureau à confirmer"
+msgstr ""
+
+#: src/NotificationTargetAttestation.php:57
+msgid "Bureau à confirmer : relance"
+msgstr ""
+
+#: src/NotificationTargetAttestation.php:58
+msgid "Bureau signalé comme faux"
+msgstr ""
+
+#: src/NotificationTargetAttestation.php:141 src/OfficeConfirmation.php:321
+#: templates/_campaign_office.html.twig templates/office_form.html.twig
+#: templates/pdf/campaign_report.html.twig
+msgid "Bureau de la fiche"
+msgstr ""
+
+#: src/NotificationTargetAttestation.php:142 src/OfficeConfirmation.php:322
+#: templates/pdf/campaign_report.html.twig
+msgid "Bureau proposé"
+msgstr ""
+
+#: src/OfficeConfirmation.php:61
+msgid "Confirmé"
+msgstr ""
+
+#: src/OfficeConfirmation.php:62 templates/_campaign_stats.html.twig
+#: templates/pdf/campaign_report.html.twig
+msgid "À corriger"
+msgstr ""
+
+#: src/OfficeConfirmation.php:63
+msgid "Corrigé"
+msgstr ""
+
+#: src/OfficeConfirmation.php:109
+msgid "Votre fiche n'indique aucun bureau : proposez le vôtre."
+msgstr ""
+
+#: src/OfficeConfirmation.php:124
+msgid ""
+"Choisissez votre bureau dans la liste, ou décrivez-le dans le commentaire."
+msgstr ""
+
+#: src/OfficeConfirmation.php:127
+#, php-format
+msgid "Le commentaire est limité à %d caractères."
+msgstr ""
+
+#: src/OfficeConfirmation.php:130
+msgid "Le bureau proposé est déjà celui de votre fiche : confirmez-le."
+msgstr ""
+
+#: src/OfficeConfirmation.php:133
+msgid "Ce bureau n'est pas dans la liste proposée."
+msgstr ""
+
+#: src/OfficeConfirmation.php:146
+msgid "Cette demande n'attend plus de réponse."
+msgstr ""
+
+#: src/OfficeConfirmation.php:150
+msgid ""
+"Le lieu de votre fiche a changé depuis l'ouverture de la page : relisez-le, "
+"puis répondez de nouveau."
+msgstr ""
+
+#: src/OfficeConfirmation.php:219
+msgid ""
+"Cette correction ne peut plus être appliquée : elle est déjà faite, ou le "
+"lieu de la personne a changé depuis sa réponse."
+msgstr ""
+
+#: src/OfficeConfirmation.php:223
+msgid ""
+"Le bureau proposé n'est plus disponible pour cette personne : modifiez sa "
+"fiche à la main."
+msgstr ""
+
+#: src/OfficeConfirmation.php:227
+msgid "GLPI n'a pas modifié la fiche de cette personne."
+msgstr ""
+
+#: src/OfficeConfirmation.php:237
+#, php-format
+msgid "Bureau corrigé : %1$s, de « %2$s » à « %3$s »"
+msgstr ""
+
+#: src/OfficeConfirmation.php:250
+#, php-format
+msgid "Correction appliquée : la fiche de %1$s indique maintenant « %2$s »."
+msgstr ""
+
+#: src/OfficeConfirmation.php:322
+msgid "Bureau au moment de la réponse"
+msgstr ""
+
+#: src/OfficeConfirmation.php:323
+msgid "Correction appliquée le"
+msgstr ""
+
+#: src/OfficeConfirmation.php:323
+msgid "Lieu changé depuis la réponse"
+msgstr ""
+
+#: src/OfficeConfirmation.php:324
+msgid "Correction appliquée par"
+msgstr ""
+
+#: src/OfficeConfirmation.php:421
+msgid "Lieu d'une autre entité"
+msgstr ""
+
+#: src/OfficeConfirmation.php:424
+msgid "Lieu supprimé"
+msgstr ""
+
+#: src/OfficePlan.php:45 templates/office_form.html.twig
+msgid "Aucun lieu dans la fiche"
+msgstr ""
+
+#: src/OfficePlan.php:46
+msgid "Aucun plan"
+msgstr ""
+
+#: src/OfficePlan.php:47
+msgid "Sans contour sur le plan"
+msgstr ""
+
+#: src/OfficePlan.php:48
+msgid "Dessiné sur le plan"
+msgstr ""
+
+#: src/OfficePlan.php:49
+msgid "Plan propre au lieu"
+msgstr ""
+
+#: templates/_campaign_office.html.twig
+msgid "Appliquer à la fiche GLPI"
+msgstr ""
+
+#: templates/_campaign_office.html.twig
+#, php-format
+msgid "Appliquée le %1$s par %2$s"
+msgstr ""
+
+#: templates/_campaign_office.html.twig templates/office_form.html.twig
+#, php-format
+msgid "Bureau proposé : %s"
+msgstr ""
+
+#: templates/_campaign_office.html.twig
+msgid "Correction demandée"
+msgstr ""
+
+#: templates/_campaign_office.html.twig templates/pdf/campaign_report.html.twig
+#, php-format
+msgid "Lieu changé depuis la réponse, donnée pour : %s"
+msgstr ""
+
+#: templates/_campaign_office.html.twig
+msgid "Vous n'avez pas le droit de modifier la fiche de cette personne."
+msgstr ""
+
+#: templates/_campaign_office.html.twig templates/office_form.html.twig
+msgid "aucun lieu"
+msgstr ""
+
+#: templates/_campaign_office.html.twig
+msgid "À corriger à la main dans la fiche de la personne."
+msgstr ""
+
+#: templates/_campaign_stats.html.twig templates/pdf/campaign_report.html.twig
+msgid "Bureaux confirmés"
+msgstr ""
+
+#: templates/_campaign_stats.html.twig templates/pdf/campaign_report.html.twig
+msgid "Corrigés"
+msgstr ""
+
+#: templates/_campaign_stats.html.twig templates/pdf/campaign_report.html.twig
+msgid "Sans contour sur un plan"
+msgstr ""
+
+#: templates/campaign_form.html.twig
+#, php-format
+msgid "Cette campagne contient %d réponse(s) sur le bureau des personnes."
+msgstr ""
+
+#: templates/campaign_form.html.twig
+msgid ""
+"Chaque personne du périmètre voit le lieu de sa fiche GLPI, avec son contour "
+"sur le plan s'il est dessiné. Elle confirme en un clic, sans signature, ou "
+"propose le bon bureau. Sa fiche ne change que si vous appliquez la "
+"correction depuis le suivi."
+msgstr ""
+
+#: templates/campaign_list.html.twig
+msgid ""
+"Bureau d'appartenance : chaque personne confirme le lieu de sa fiche GLPI, "
+"montré sur le plan s'il y est dessiné, ou signale qu'il est faux. Vous "
+"appliquez les corrections depuis le suivi."
+msgstr ""
+
+#: templates/my_signatures.html.twig
+msgid "Répondre"
+msgstr ""
+
+#: templates/office_form.html.twig
+#, php-format
+msgid "Bureau confirmé le %1$s : %2$s"
+msgstr ""
+
+#: templates/office_form.html.twig
+#, php-format
+msgid "Bureau de %s"
+msgstr ""
+
+#: templates/office_form.html.twig
+#, php-format
+msgid "Bureau de la fiche ce jour-là : %s"
+msgstr ""
+
+#: templates/office_form.html.twig
+msgid "Bureau indiqué dans votre fiche GLPI"
+msgstr ""
+
+#: templates/office_form.html.twig
+#, php-format
+msgid "Bureau signalé comme faux le %s"
+msgstr ""
+
+#: templates/office_form.html.twig
+msgid "C'est bien mon bureau"
+msgstr ""
+
+#: templates/office_form.html.twig
+msgid ""
+"Ce bureau n'est pas encore dessiné sur un plan : répondez d'après son nom."
+msgstr ""
+
+#: templates/office_form.html.twig
+msgid "Ce n'est pas mon bureau"
+msgstr ""
+
+#: templates/office_form.html.twig
+msgid ""
+"Cette demande ne concerne plus cette personne : aucune réponse n'est "
+"attendue."
+msgstr ""
+
+#: templates/office_form.html.twig
+msgid ""
+"Choisissez votre bureau, ou décrivez-le s'il n'est pas dans la liste. Votre "
+"fiche ne change pas tout de suite : un gestionnaire vérifie d'abord."
+msgstr ""
+
+#: templates/office_form.html.twig
+msgid "Envoyer mon bureau"
+msgstr ""
+
+#: templates/office_form.html.twig
+msgid "Indiquez votre bureau"
+msgstr ""
+
+#: templates/office_form.html.twig
+msgid "La fiche GLPI a été corrigée."
+msgstr ""
+
+#: templates/office_form.html.twig
+msgid ""
+"La fiche GLPI n'est pas encore corrigée : un gestionnaire doit vérifier."
+msgstr ""
+
+#: templates/office_form.html.twig
+msgid "Le bureau est le bon"
+msgstr ""
+
+#: templates/office_form.html.twig
+msgid "Le bureau n'est pas le bon"
+msgstr ""
+
+#: templates/office_form.html.twig
+#, php-format
+msgid ""
+"Le lieu de la fiche a changé depuis cette réponse. Il indique maintenant : %s"
+msgstr ""
+
+#: templates/office_form.html.twig
+#, php-format
+msgid "Plan de votre bureau : %s"
+msgstr ""
+
+#: templates/office_form.html.twig
+#, php-format
+msgid "Plan où votre bureau est entouré : %s"
+msgstr ""
+
+#: templates/office_form.html.twig
+msgid "Suivi de la campagne"
+msgstr ""
+
+#: templates/office_form.html.twig
+msgid "Votre bureau"
+msgstr ""
+
+#: templates/office_form.html.twig
+msgid "Votre bureau est entouré en violet."
+msgstr ""
+
+#: templates/office_form.html.twig
+msgid "Votre fiche n'indique aucun bureau."
+msgstr ""
+
+#: templates/office_form.html.twig
+msgid ""
+"Votre réponse est enregistrée avec la date du jour. Aucune signature n'est "
+"demandée."
+msgstr ""
+
+#: templates/pdf/campaign_report.html.twig
+msgid "Campagne de confirmation du bureau"
+msgstr ""
+
+#: src/Assetsign.php:1704
+msgid "Bureau de la personne"
+msgstr ""
+
+#: src/FloorPlanLocator.php:65
+msgid "Localiser le matériel"
+msgstr ""
+
+#: src/FloorPlanLocator.php:79
+msgid "Localiser le bureau de la personne"
+msgstr ""
+
+#: templates/_floorplan_places.html.twig
+msgid "Lieu recherché"
+msgstr ""
+
+#: templates/_floorplan_places.html.twig templates/my_team_office.html.twig
+#, php-format
+msgid "Lieu recherché, mis en évidence sur le plan : %s"
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"Si les plans des locaux sont aussi activés, le responsable voit sur le plan "
+"le bureau de chaque personne de son équipe : l'image du plan et ce contour "
+"seulement, sans le matériel ni les autres bureaux."
+msgstr ""
+
+#: templates/my_team.html.twig
+msgid "Localiser"
+msgstr ""
+
+#: templates/my_team.html.twig
+#, php-format
+msgid "Localiser le bureau de %s"
 msgstr ""
 
 #: templates/_grouping_massive_action.html.twig

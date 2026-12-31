@@ -52,7 +52,7 @@
     // « wiping » reste posé si la page se ferme avant la fin : l'effacement reprend à la page suivante.
     function wipe() {
         write('wiping', '1');
-        ['owner', 'pending', 'touched', 'days', 'logout', 'theme'].forEach(function (key) {
+        ['owner', 'pending', 'touched', 'days', 'logout', 'theme', 'auto'].forEach(function (key) {
             write(key, null);
         });
         return new Promise(function (resolve) {

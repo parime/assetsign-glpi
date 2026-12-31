@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Application mobile : préparer des fiches et contrôler les retours sans réseau** (#377). Avant de partir, le
+  technicien ajoute le matériel et les personnes dont il aura besoin ; sur place, il prépare la remise ou la
+  restitution. À l'envoi, GLPI crée la fiche en brouillon avec ses contrôles habituels : rien ne part à la personne.
+  Si le matériel a changé d'utilisateur ou de fiche entre-temps, rien n'est créé sans son accord. Sur une
+  restitution emportée, il note le matériel et les accessoires rendus, manquants ou abîmés. Les repères de défaut
+  déjà enregistrés s'affichent (carrés, à lire seulement), à côté de ceux posés sur place (ronds). Quand le réseau
+  revient, un message propose l'envoi ; l'envoi sans clic se choisit appareil par appareil, et reste désactivé par défaut.
 - **Regroupements de lieux et de personnes, avec leurs statistiques** (#673). Un intitulé « Regroupements », à
   plusieurs niveaux et avec un responsable, représente une direction, un service ou un projet. Chaque lieu et chaque
   personne en a un seul, choisi dans sa fiche ou pour plusieurs à la fois avec « Actions > Modifier ». Un lieu sans
