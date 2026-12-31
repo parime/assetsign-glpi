@@ -15,7 +15,7 @@
 <div class="card mb-3">
   <div class="card-header">{{ __('Nouveau mouvement', 'assetsign') }}</div>
   <div class="card-body">
-    <form method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/movement.form.php" class="row g-3">
+    <form data-assetsign-keep="movement" method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/movement.form.php" class="row g-3">
       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
 
       <div class="col-md-4">

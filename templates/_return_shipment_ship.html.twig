@@ -13,7 +13,7 @@
  # -------------------------------------------------------------------------
  #}
 {# Issue #323 : envoi du colis, saisi par la personne ou par un technicien. Variables : shipment, action. #}
-<form method="post" action="{{ action }}" class="row g-2 align-items-end mb-3">
+<form data-assetsign-keep="return-shipping" method="post" action="{{ action }}" class="row g-2 align-items-end mb-3">
   <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
   <input type="hidden" name="id" value="{{ shipment.id }}">
   <div class="col-md-3">

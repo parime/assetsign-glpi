@@ -21,7 +21,7 @@
     'purpose': __('Des conditions propres à un type de matériel (véhicule, téléphone, badge...), ajoutées sous les conditions générales des fiches de remise.', 'assetsign'),
     'expected': __('Choisissez le matériel, écrivez le texte et indiquez une nouvelle révision à chaque changement. Les fiches déjà envoyées ou signées gardent leur texte ; aucune nouvelle signature n\'est demandée sans vous.', 'assetsign'),
   }, with_context = false) }}
-  <form method="post" action="{{ action }}" class="card">
+  <form data-assetsign-keep="specific-terms" method="post" action="{{ action }}" class="card">
     <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
     {% if is_new %}<input type="hidden" name="entities_id" value="{{ item.entities_id }}">{% else %}<input type="hidden" name="id" value="{{ item.id }}">{% endif %}
     <div class="card-header d-flex align-items-center gap-2 flex-wrap">

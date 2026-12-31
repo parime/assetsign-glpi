@@ -18100,3 +18100,39 @@ msgstr "Back to AssetSign in GLPI"
 
 msgid "Fiche envoyée pour signature."
 msgstr "Form sent for signature."
+
+msgid "Supprimer cette photo ?"
+msgstr "Delete this photo?"
+
+msgid "Retirer cette ligne de la fiche ?"
+msgstr "Remove this line from the sheet?"
+
+msgid "Retirer ce matériel de la fiche ?"
+msgstr "Remove this equipment from the sheet?"
+
+msgid "Retirer cet accessoire de la fiche ?"
+msgstr "Remove this accessory from the sheet?"
+
+msgid "Retirer cette correspondance ?"
+msgstr "Remove this mapping?"
+
+msgid "Supprimer cette archive ?"
+msgstr "Delete this archive?"
+
+msgid "Supprimer les réglages de cette entité et revenir à ceux de l'entité parente ?"
+msgstr "Delete the settings of this entity and go back to those of the parent entity?"
+
+msgid "Révoquer ce lien ? La personne ne pourra plus l'utiliser."
+msgstr "Revoke this link? The person will no longer be able to use it."
+
+msgid "Mettre la fiche à la corbeille et effacer le nom saisi ?"
+msgstr "Move the sheet to the trash and erase the name entered?"
+
+msgid "Votre saisie est conservée : corrigez-la, puis envoyez de nouveau."
+msgstr "Your input is kept: correct it, then send again."
+
+msgid "Choisissez de nouveau les fichiers : le navigateur ne les garde pas."
+msgstr "Choose the files again: the browser does not keep them."
+
+msgid "Les signatures dessinées sont à refaire."
+msgstr "The drawn signatures must be done again."

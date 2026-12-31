@@ -72,7 +72,7 @@
                 <form method="post" action="{{ action }}" class="d-inline">
                   {{ hidden_fields }}
                   <input type="hidden" name="supply_id" value="{{ s.id }}">
-                  <button type="submit" name="remove_supply" value="1" class="btn btn-sm btn-outline-danger">{{ __('Retirer', 'assetsign') }}</button>
+                  <button type="submit" name="remove_supply" value="1" onclick="return confirm({{ __('Retirer cette ligne de la fiche ?', 'assetsign')|json_encode }});" class="btn btn-sm btn-outline-danger">{{ __('Retirer', 'assetsign') }}</button>
                 </form>
               </td>
             {% endif %}

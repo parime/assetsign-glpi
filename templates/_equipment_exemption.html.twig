@@ -44,7 +44,7 @@
     <div class="card-body">
       {% if row.exemption_max > 0 %}
         <p class="text-secondary">{{ __('Accorde le résultat « Conforme (avec exception) » jusqu\'à une date limite, malgré ce qui manque ou ce qui est en trop.', 'assetsign') }}</p>
-        <form method="post" action="{{ form_url }}">
+        <form data-assetsign-keep="exemption" method="post" action="{{ form_url }}">
           <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
           <input type="hidden" name="itemtype" value="{{ itemtype }}">
           <input type="hidden" name="items_id" value="{{ items_id }}">

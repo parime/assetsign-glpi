@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Saisie conservée après un refus.** Quand GLPI refuse un formulaire du plugin (campagne, charte, conditions
+  particulières, gabarit, maintenance, mouvement, effacement, saisie de matériel, remplacement, budgets, retours...),
+  les champs déjà remplis reviennent, avec la raison du refus au-dessus du formulaire. Les fichiers et les signatures
+  dessinées sont à refaire, la page le rappelle.
+
+### Changed
+
+- **Question avant chaque suppression.** Retirer un matériel, un accessoire ou une fourniture d'une fiche, supprimer
+  une photo, une archive de preuves ou une correspondance de budget, revenir aux réglages de l'entité parente pour le
+  cachet, révoquer un lien de signature ou annuler une arrivée demande maintenant confirmation.
+
 ## [2.63.0] - 2026-12-31
 
 - Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).

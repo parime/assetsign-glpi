@@ -76,7 +76,7 @@
     {% include '@assetsign/_intervention_summary.html.twig' with {report: preview, show_private_badge: true, compact: true} %}
 
     {% if requesters|length %}
-      <form method="post" action="{{ form_url }}" class="mt-3">
+      <form data-assetsign-keep="intervention" method="post" action="{{ form_url }}" class="mt-3">
         <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
         <input type="hidden" name="tickets_id" value="{{ ticket.fields.id }}">
         <div class="row g-3">

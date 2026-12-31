@@ -110,7 +110,7 @@
       <div class="card-footer d-flex flex-wrap gap-2">
         <button type="submit" name="update" value="1" class="btn btn-primary"><i class="ti ti-device-floppy me-1"></i>{{ _x('button', 'Save') }}</button>
         {% if seal.own and entity_id > 0 %}
-          <button type="submit" name="reset" value="1" formnovalidate class="btn btn-outline-danger ms-auto"><i class="ti ti-arrow-back-up me-1"></i>{{ __('Revenir aux réglages de l\'entité parente', 'assetsign') }}</button>
+          <button type="submit" name="reset" value="1" formnovalidate onclick="return confirm({{ __('Supprimer les réglages de cette entité et revenir à ceux de l\'entité parente ?', 'assetsign')|json_encode }});" class="btn btn-outline-danger ms-auto"><i class="ti ti-arrow-back-up me-1"></i>{{ __('Revenir aux réglages de l\'entité parente', 'assetsign') }}</button>
         {% endif %}
       </div>
     </form>

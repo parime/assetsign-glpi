@@ -48,7 +48,7 @@
     {% endif %}
 
     {% if can_request %}
-      <form method="post" action="{{ action }}" class="row g-2 align-items-end mb-3">
+      <form data-assetsign-keep="return-request" method="post" action="{{ action }}" class="row g-2 align-items-end mb-3">
         <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
         <input type="hidden" name="parent_type" value="{{ parent_type }}">
         <input type="hidden" name="parent_id" value="{{ parent_id }}">

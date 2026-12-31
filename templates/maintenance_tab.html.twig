@@ -45,7 +45,7 @@
       <hr>
       <h3>{{ __('Nouvelle fiche', 'assetsign') }}</h3>
       {# Issue #223 : une fiche est une maintenance ou une préparation de poste (masterisation). #}
-      <form method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/maintenance.form.php" enctype="multipart/form-data" id="assetsign-maintenance-new">
+      <form data-assetsign-keep="maintenance" method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/maintenance.form.php" enctype="multipart/form-data" id="assetsign-maintenance-new">
         <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
         <input type="hidden" name="itemtype" value="{{ item.getType() }}">
         <input type="hidden" name="items_id" value="{{ item.getID() }}">

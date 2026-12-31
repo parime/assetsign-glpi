@@ -113,7 +113,7 @@
                 {{ __('Fin de la saisie : la pièce est rendue à son utilisateur, conservée ou détruite. %s et la personne qui la reçoit (ou qui la détruit) signent ici.', 'assetsign')|format(case.name_holder) }}
               {% endif %}
             </p>
-            <form method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/custodycase.form.php"
+            <form data-assetsign-keep="custody-step" method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/custodycase.form.php"
                   data-assetsign-pads data-assetsign-pads-required="{{ __('Les deux personnes doivent signer avant l\'enregistrement.', 'assetsign') }}">
               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
               <input type="hidden" name="id" value="{{ case.id }}">

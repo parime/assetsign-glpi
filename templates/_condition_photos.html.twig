@@ -28,7 +28,7 @@
         <form method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/assetsign.form.php" class="d-inline">
           <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
           <input type="hidden" name="id" value="{{ item_id }}">
-          <button type="submit" name="delete_condition_photo" value="{{ photo.id }}" class="btn btn-sm btn-ghost-danger p-1"
+          <button type="submit" name="delete_condition_photo" value="{{ photo.id }}" onclick="return confirm({{ __('Supprimer cette photo ?', 'assetsign')|json_encode }});" class="btn btn-sm btn-ghost-danger p-1"
                   title="{{ __('Supprimer cette photo', 'assetsign') }}" aria-label="{{ __('Supprimer cette photo', 'assetsign') }}">
             <i class="ti ti-trash"></i>
           </button>

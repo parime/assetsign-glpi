@@ -137,7 +137,7 @@
 
       {# Issue #513 : arrivant dont le compte n'existe pas encore. #}
       {% if cards|filter(c => c.action == 'newcomer')|length %}
-      <form method="post" action="{{ form_url }}" class="row g-2 align-items-end mt-3 assetsign-action-form" data-action="newcomer" hidden>
+      <form data-assetsign-keep="newcomer" method="post" action="{{ form_url }}" class="row g-2 align-items-end mt-3 assetsign-action-form" data-action="newcomer" hidden>
         <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
         <input type="hidden" name="itemtype" value="{{ item.getType() }}">
         <input type="hidden" name="items_id" value="{{ item.getID() }}">

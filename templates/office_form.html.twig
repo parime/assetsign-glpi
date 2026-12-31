@@ -93,7 +93,7 @@
         <div class="card border-warning h-100">
           <div class="card-body">
             <h3 class="card-title"><i class="ti ti-map-pin-question me-2" aria-hidden="true"></i>{{ current ? __('Le bureau n\'est pas le bon', 'assetsign') : __('Indiquez votre bureau', 'assetsign') }}</h3>
-            <form method="post" action="{{ action }}">
+            <form data-assetsign-keep="office" method="post" action="{{ action }}">
               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
               <input type="hidden" name="id" value="{{ attestation.id }}">
               <input type="hidden" name="location_seen" value="{{ office.current_id }}">
