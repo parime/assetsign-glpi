@@ -17365,3 +17365,175 @@ msgstr "Guardar y dibujar el siguiente"
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Puntos de control de mantenimiento"
+
+msgid "Avec le réseau, choisissez les inventaires, les fiches et le matériel à emporter. Sans réseau, ouvrez l'application et saisissez. De retour, ouvrez cette page et envoyez vos saisies à GLPI."
+msgstr "Con red, elija los inventarios, las fichas y el material que se lleva. Sin red, abra la aplicación y registre los datos. A la vuelta, abra esta página y envíe sus datos a GLPI."
+
+msgid "Voir mes saisies dans GLPI"
+msgstr "Ver mis datos en GLPI"
+
+msgid "Touchez l'image à l'endroit du défaut."
+msgstr "Toque la imagen en el lugar del defecto."
+
+msgid "Repères carrés : déjà dans GLPI, à lire seulement. Les vôtres sont ronds."
+msgstr "Marcas cuadradas: ya están en GLPI, solo lectura. Las suyas son redondas."
+
+#, php-format
+msgid "Déjà dans GLPI, repère n° %d"
+msgstr "Ya en GLPI, marca n.º %d"
+
+msgid "Notez ce qui est rendu, manquant ou abîmé. GLPI met le matériel à jour à l'envoi, comme depuis la fiche."
+msgstr "Anote lo devuelto, lo que falta o lo dañado. GLPI actualiza el material al enviar, igual que desde la ficha."
+
+msgid "Préparer une fiche"
+msgstr "Preparar una ficha"
+
+msgid "Remise ou restitution, avec le matériel et les personnes emportés"
+msgstr "Entrega o devolución, con el material y las personas que lleva"
+
+#, php-format
+msgid "Dans GLPI, à votre départ : attribué à %s"
+msgstr "En GLPI, cuando salió: asignado a %s"
+
+msgid "Dans GLPI, à votre départ : libre"
+msgstr "En GLPI, cuando salió: libre"
+
+msgid "Aucune personne emportée à qui remettre ce matériel. Avec le réseau, ajoutez-la dans Parc > AssetSign > Mobile."
+msgstr "No lleva a ninguna persona a quien entregar este material. Con red, añádala en Activos > AssetSign > Móvil."
+
+msgid "Chaque matériel emporté a déjà sa fiche ci-dessous."
+msgstr "Cada material que lleva ya tiene su ficha abajo."
+
+msgid "Garder cette fiche"
+msgstr "Guardar esta ficha"
+
+msgid "Fiche gardée sur cet appareil. À l'envoi, GLPI la crée en brouillon : rien ne part à la personne."
+msgstr "Ficha guardada en este dispositivo. Al enviarla, GLPI la crea como borrador: no se envía nada a la persona."
+
+msgid "Fiches à créer dans GLPI"
+msgstr "Fichas por crear en GLPI"
+
+#, php-format
+msgid "Le réseau est revenu. Saisies à envoyer : %d"
+msgstr "La red ha vuelto. Datos por enviar: %d"
+
+msgid "Envoyer maintenant"
+msgstr "Enviar ahora"
+
+msgid "Vos saisies partiront toutes seules quand le réseau sera revenu."
+msgstr "Sus datos se enviarán solos cuando vuelva la red."
+
+msgid "Envoi en cours..."
+msgstr "Enviando..."
+
+msgid "Votre session GLPI est terminée. Vos saisies sont intactes : connectez-vous pour les envoyer."
+msgstr "Su sesión de GLPI ha terminado. Sus datos están intactos: inicie sesión para enviarlos."
+
+msgid "Pas de réponse de GLPI. Vos saisies sont intactes et ne seront pas enregistrées deux fois."
+msgstr "GLPI no responde. Sus datos están intactos y no se guardarán dos veces."
+
+msgid "Un autre compte GLPI est connecté : les données de cet appareil ont été effacées."
+msgstr "Otra cuenta de GLPI ha iniciado sesión: los datos de este dispositivo se han borrado."
+
+msgid "Ce matériel fait partie d'un dossier de départ ouvert : sa restitution s'y trouve déjà."
+msgstr "Este material forma parte de un expediente de salida abierto: su devolución ya está ahí."
+
+msgid "une autre personne"
+msgstr "otra persona"
+
+msgid "Hors de portée : vous ne pouvez pas modifier ce matériel, ou son entité n'utilise pas l'application mobile."
+msgstr "Fuera de su alcance: no puede modificar este material, o su entidad no usa la aplicación móvil."
+
+msgid "Matériel introuvable, ou hors de portée avec votre profil et votre entité actuels."
+msgstr "Material no encontrado, o fuera de su alcance con su perfil y entidad actuales."
+
+msgid "Ce matériel a changé d'utilisateur ou de fiche dans GLPI depuis que vous l'avez emporté. Rien n'a été créé : à vous de choisir."
+msgstr "El usuario o la ficha de este material ha cambiado en GLPI desde que se lo llevó. No se ha creado nada: usted decide."
+
+msgid "GLPI n'a pas créé de fiche pour ce matériel : rien n'a changé. Préparez-la depuis Parc > AssetSign, avec le réseau."
+msgstr "GLPI no ha creado ninguna ficha para este material: nada ha cambiado. Prepárela desde Activos > AssetSign, con red."
+
+msgid "Fiche préparée sans réseau."
+msgstr "Ficha preparada sin red."
+
+#, php-format
+msgid "Fiche %1$s préparée en brouillon pour %2$s : relisez-la, puis envoyez-la."
+msgstr "Ficha %1$s preparada como borrador para %2$s: revísela y luego envíela."
+
+msgid "Personne introuvable, désactivée, ou hors de portée avec votre profil et votre entité actuels."
+msgstr "Persona no encontrada, desactivada o fuera de su alcance con su perfil y entidad actuales."
+
+msgid "Cette personne n'a pas accès à l'entité de ce matériel dans GLPI."
+msgstr "Esta persona no tiene acceso en GLPI a la entidad de este material."
+
+msgid "Le contrôle du retour de cette fiche a été modifié dans GLPI depuis que vous l'avez emportée. Rien n'a été remplacé : choisissez la version à garder."
+msgstr "El control de la devolución de esta ficha se ha modificado en GLPI desde que se la llevó. No se ha reemplazado nada: elija la versión que conservar."
+
+msgid "Contrôle du retour saisi sans réseau."
+msgstr "Control de la devolución registrado sin red."
+
+#, php-format
+msgid "Fiche %1$s : %2$s"
+msgstr "Ficha %1$s: %2$s"
+
+msgid "(aucun)"
+msgstr "(ninguno)"
+
+msgid "Ajoutez le matériel que vous allez remettre ou reprendre, et les personnes à qui le remettre. À l'envoi, GLPI crée chaque fiche en brouillon."
+msgstr "Añada el material que va a entregar o recoger, y las personas a quienes entregarlo. Al enviar, GLPI crea cada ficha como borrador."
+
+#, php-format
+msgid "Attribué à %s"
+msgstr "Asignado a %s"
+
+msgid "Choisissez au moins un inventaire, une fiche, un matériel ou une personne."
+msgstr "Elija al menos un inventario, una ficha, un material o una persona."
+
+msgid "Créer la fiche quand même"
+msgstr "Crear la ficha de todos modos"
+
+msgid "Dernière fiche"
+msgstr "Última ficha"
+
+#, php-format
+msgid "Emportez au plus %d éléments de chaque sorte."
+msgstr "Lleve como máximo %d elementos de cada tipo."
+
+msgid "Fiche à créer"
+msgstr "Ficha por crear"
+
+msgid "Fiches créées en brouillon"
+msgstr "Fichas creadas como borrador"
+
+msgid "Fiches emportées : numéro, nom et numéro de série du matériel, observations, points de contrôle, repères de défaut et contrôle du retour. Pas le nom de la personne qui reçoit le matériel."
+msgstr "Fichas que lleva: número, nombre y número de serie del material, observaciones, puntos de control, marcas de defectos y control de la devolución. No el nombre de la persona que recibe el material."
+
+msgid "L'application doit être ouverte à l'écran. Sans ce choix, un message vous propose l'envoi. Le choix s'efface à la déconnexion, avec le reste."
+msgstr "La aplicación debe estar abierta en pantalla. Sin esta opción, un mensaje le propone el envío. La opción se borra al cerrar sesión, con todo lo demás."
+
+msgid "Ne pas créer la fiche"
+msgstr "No crear la ficha"
+
+msgid "Pour les fiches à préparer : nom, numéro de série et utilisateur actuel du matériel ajouté, et nom des personnes ajoutées."
+msgstr "Para las fichas por preparar: nombre, número de serie y usuario actual del material añadido, y nombre de las personas añadidas."
+
+msgid "Pour préparer de nouvelles fiches sans réseau"
+msgstr "Para preparar nuevas fichas sin red"
+
+msgid "Rechercher un matériel"
+msgstr "Buscar un material"
+
+msgid "Sur cet appareil, envoyer mes saisies toutes seules quand le réseau revient"
+msgstr "En este dispositivo, enviar mis datos solos cuando vuelva la red"
+
+msgid "Une saisie attend déjà pour un élément choisi : envoyez-la avant de l'emporter de nouveau."
+msgstr "Ya hay datos en espera para un elemento elegido: envíelos antes de volver a llevárselo."
+
+msgid "Utilisateur du matériel"
+msgstr "Usuario del material"
+
+msgid "À emporter pour ces fiches"
+msgstr "Para llevar para estas fichas"
+
+msgid "À mon départ"
+msgstr "Cuando salí"

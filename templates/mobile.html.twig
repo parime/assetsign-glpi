@@ -22,11 +22,11 @@
 <div class="container-fluid px-0" id="assetsign-mobile"
      data-account="{{ account }}" data-days="{{ days }}" data-max="{{ max }}" data-base-url="{{ base_url }}"
      data-version="{{ constant('PLUGIN_ASSETSIGN_VERSION') }}" data-texts="{{ texts|json_encode }}"
-     data-msg-max="{{ __('Choisissez %d inventaires et %d fiches au plus.', 'assetsign')|format(max, max) }}"
-     data-msg-none="{{ __('Cochez au moins un inventaire ou une fiche.', 'assetsign') }}"
+     data-msg-max="{{ __('Emportez au plus %d éléments de chaque sorte.', 'assetsign')|format(max) }}"
+     data-msg-none="{{ __('Choisissez au moins un inventaire, une fiche, un matériel ou une personne.', 'assetsign') }}"
      data-msg-prepared="{{ __('C\'est prêt : vous pouvez partir. Ouvrez AssetSign sans réseau pour saisir.', 'assetsign') }}"
      data-msg-skipped="{{ __('Certains éléments n\'ont pas été emportés : ils ont changé ou sont hors de portée.', 'assetsign') }}"
-     data-msg-keep="{{ __('Une saisie attend déjà pour une fiche choisie : envoyez-la avant d\'emporter de nouveau cette fiche.', 'assetsign') }}"
+     data-msg-keep="{{ __('Une saisie attend déjà pour un élément choisi : envoyez-la avant de l\'emporter de nouveau.', 'assetsign') }}"
      data-msg-session="{{ __('GLPI n\'a pas accepté la demande : votre session est peut-être terminée. Vos saisies sont intactes. Rechargez la page, connectez-vous, puis recommencez.', 'assetsign') }}"
      data-msg-network="{{ __('Pas de réponse de GLPI : vérifiez le réseau, puis recommencez. Vos saisies sont intactes et ne seront pas enregistrées deux fois.', 'assetsign') }}"
      data-msg-storage="{{ __('Ce navigateur refuse d\'enregistrer des données sur l\'appareil (navigation privée, ou espace insuffisant).', 'assetsign') }}"
@@ -36,6 +36,11 @@
      data-msg-erased="{{ __('Les données de cet appareil sont effacées.', 'assetsign') }}"
      data-msg-discard="{{ texts.discard_confirm }}"
      data-label-scan="{{ __('Scan', 'assetsign') }}" data-label-condition="{{ __('État des lieux', 'assetsign') }}" data-label-photo="{{ __('Photo', 'assetsign') }}"
+     data-label-return="{{ __('Contrôle du retour', 'assetsign') }}" data-label-sheet="{{ __('Fiche à créer', 'assetsign') }}"
+     data-label-item="{{ __('Matériel', 'assetsign') }}" data-label-person="{{ __('Personne', 'assetsign') }}" data-label-holder="{{ __('Attribué à %s', 'assetsign') }}"
+     data-label-returned="{{ __('Rendu', 'assetsign') }}" data-label-not-returned="{{ __('Non rendu', 'assetsign') }}"
+     data-label-user="{{ __('Utilisateur du matériel', 'assetsign') }}" data-label-nobody="{{ __('(aucun)', 'assetsign') }}" data-label-last-sheet="{{ __('Dernière fiche', 'assetsign') }}" data-label-at-departure="{{ __('À mon départ', 'assetsign') }}"
+     data-label-create-anyway="{{ __('Créer la fiche quand même', 'assetsign') }}" data-label-create-not="{{ __('Ne pas créer la fiche', 'assetsign') }}"
      data-label-pending="{{ __('À envoyer', 'assetsign') }}" data-label-conflict="{{ __('À vous de choisir', 'assetsign') }}" data-label-refused="{{ __('Refusée par GLPI', 'assetsign') }}"
      data-label-markers="{{ __('Repères de défaut : %d', 'assetsign') }}" data-label-empty="{{ __('(vide)', 'assetsign') }}" data-label-checked="{{ __('coché', 'assetsign') }}" data-label-unchecked="{{ __('non coché', 'assetsign') }}">
 
@@ -57,6 +62,15 @@
         <div class="card-body">
           <p class="text-muted mb-2" data-m-no-entry>{{ __('Aucune saisie n\'attend sur cet appareil.', 'assetsign') }}</p>
           <ul class="list-group" data-m-entries></ul>
+          <div class="alert alert-success my-2 d-none" data-m-created-block>
+            <h4 class="alert-title">{{ __('Fiches créées en brouillon', 'assetsign') }}</h4>
+            <ul class="mb-0 ps-3" data-m-created></ul>
+          </div>
+          <label class="form-check form-switch mt-3 mb-1">
+            <input type="checkbox" class="form-check-input" data-m-auto>
+            <span class="form-check-label">{{ __('Sur cet appareil, envoyer mes saisies toutes seules quand le réseau revient', 'assetsign') }}</span>
+          </label>
+          <p class="form-text">{{ __('L\'application doit être ouverte à l\'écran. Sans ce choix, un message vous propose l\'envoi. Le choix s\'efface à la déconnexion, avec le reste.', 'assetsign') }}</p>
           <p class="form-text mb-0">{{ __('GLPI enregistre l\'heure de réception comme date officielle. L\'heure de votre appareil est notée à côté, comme simple indication : elle n\'est pas certifiée.', 'assetsign') }}</p>
         </div>
       </div>
@@ -97,6 +111,32 @@
               </div>
             </fieldset>
           </div>
+          <h4 class="mt-3 mb-1"><i class="ti ti-file-plus me-1"></i>{{ __('Pour préparer de nouvelles fiches sans réseau', 'assetsign') }}</h4>
+          <p class="text-muted">{{ __('Ajoutez le matériel que vous allez remettre ou reprendre, et les personnes à qui le remettre. À l\'envoi, GLPI crée chaque fiche en brouillon.', 'assetsign') }}</p>
+          <div class="row g-3">
+            <div class="col-12 col-md-6">
+              <form data-m-item-form>
+                <label class="form-label" for="assetsign-mobile-item">{{ __('Rechercher un matériel', 'assetsign') }}</label>
+                <div class="input-group">
+                  <input type="search" class="form-control" id="assetsign-mobile-item" minlength="2" maxlength="255" autocomplete="off" placeholder="{{ __('Nom, n° de série ou n° d\'inventaire', 'assetsign') }}" data-m-item-text>
+                  <button type="submit" class="btn btn-outline-primary" data-m-search><i class="ti ti-search me-1"></i>{{ __('Rechercher', 'assetsign') }}</button>
+                </div>
+              </form>
+              <p class="text-muted mt-2 mb-0 d-none" role="status" data-m-found-none>{{ __('Aucun matériel trouvé.', 'assetsign') }}</p>
+              <ul class="list-group mt-2 overflow-auto" style="max-height: 20rem;" aria-live="polite" data-m-found></ul>
+            </div>
+            <div class="col-12 col-md-6">
+              <span class="form-label">{{ __('Ajouter une personne', 'assetsign') }}</span>
+              <div class="d-flex flex-wrap gap-2">
+                {% do call('User::dropdown', [{'name': 'assetsign_mobile_person', 'right': 'all', 'width': '14rem', 'comments': false, 'aria_label': __('Ajouter une personne', 'assetsign')}]) %}
+                <button type="button" class="btn btn-outline-primary" data-m-add-person><i class="ti ti-user-plus me-1"></i>{{ __('Ajouter', 'assetsign') }}</button>
+              </div>
+            </div>
+          </div>
+          <div class="mt-3 d-none" data-m-basket-block>
+            <h4 class="mb-1">{{ __('À emporter pour ces fiches', 'assetsign') }}</h4>
+            <ul class="list-group" data-m-basket></ul>
+          </div>
           <div class="d-flex flex-wrap gap-2 mt-3">
             <button type="button" class="btn btn-primary" data-m-prepare><i class="ti ti-download me-1"></i>{{ __('Garder sur cet appareil', 'assetsign') }}</button>
             <a class="btn btn-outline-secondary d-none" href="{{ base_url }}offline.html" data-m-open><i class="ti ti-device-mobile me-1"></i>{{ __('Ouvrir la saisie hors ligne', 'assetsign') }}</a>
@@ -128,7 +168,8 @@
         <div class="card-body">
           <ul class="ps-3">
             <li>{{ __('Inventaires emportés : leur nom et la liste de leurs lieux.', 'assetsign') }}</li>
-            <li>{{ __('Fiches emportées : numéro, nom et numéro de série du matériel, observations et points de contrôle. Pas le nom de la personne qui reçoit le matériel.', 'assetsign') }}</li>
+            <li>{{ __('Fiches emportées : numéro, nom et numéro de série du matériel, observations, points de contrôle, repères de défaut et contrôle du retour. Pas le nom de la personne qui reçoit le matériel.', 'assetsign') }}</li>
+            <li>{{ __('Pour les fiches à préparer : nom, numéro de série et utilisateur actuel du matériel ajouté, et nom des personnes ajoutées.', 'assetsign') }}</li>
             <li>{{ __('Vos saisies et vos photos, jusqu\'à leur envoi.', 'assetsign') }}</li>
             <li>{{ __('Votre numéro de compte GLPI et les textes de l\'écran. Ni mot de passe, ni page de GLPI.', 'assetsign') }}</li>
           </ul>
@@ -150,19 +191,20 @@
       <div class="d-none mt-2" data-f-conflict>
         <div class="table-responsive">
           <table class="table table-sm mb-2">
-            <thead><tr><th><span class="visually-hidden">{{ __('Élément', 'assetsign') }}</span></th><th>{{ __('Ma saisie', 'assetsign') }}</th><th>{{ __('Dans GLPI', 'assetsign') }}</th></tr></thead>
+            <thead><tr><th><span class="visually-hidden">{{ __('Élément', 'assetsign') }}</span></th><th data-f-mine-head>{{ __('Ma saisie', 'assetsign') }}</th><th>{{ __('Dans GLPI', 'assetsign') }}</th></tr></thead>
             <tbody data-f-compare></tbody>
           </table>
         </div>
         <div class="d-flex flex-wrap gap-2">
-          <button type="button" class="btn btn-sm btn-primary" data-f-mine><i class="ti ti-replace me-1"></i>{{ __('Remplacer par ma saisie', 'assetsign') }}</button>
-          <button type="button" class="btn btn-sm btn-outline-secondary" data-f-theirs><i class="ti ti-arrow-back-up me-1"></i>{{ __('Garder la version de GLPI', 'assetsign') }}</button>
+          <button type="button" class="btn btn-sm btn-primary" data-f-mine><i class="ti ti-replace me-1"></i><span data-f-mine-text>{{ __('Remplacer par ma saisie', 'assetsign') }}</span></button>
+          <button type="button" class="btn btn-sm btn-outline-secondary" data-f-theirs><i class="ti ti-arrow-back-up me-1"></i><span data-f-theirs-text>{{ __('Garder la version de GLPI', 'assetsign') }}</span></button>
         </div>
       </div>
     </li>
   </template>
 </div>
-{# defer : GLPI charge guard.js en bas de page, ces deux scripts passent après lui. #}
+{# defer : GLPI charge guard.js en bas de page, ces trois scripts passent après lui. #}
 <script defer src="{{ base_url }}js/offline/store.js?v={{ constant('PLUGIN_ASSETSIGN_VERSION') }}"></script>
+<script defer src="{{ base_url }}js/offline/sync.js?v={{ constant('PLUGIN_ASSETSIGN_VERSION') }}"></script>
 <script defer src="{{ base_url }}js/offline/mobile.js?v={{ constant('PLUGIN_ASSETSIGN_VERSION') }}"></script>
 {% endif %}

@@ -204,7 +204,7 @@ final class OfflineSyncTest extends AssetsignTestCase
        $this->assertSame((int) $campaign->fields['locations_id'], $data['campaigns'][0]['locations'][0]['id']);
        $this->assertStringNotContainsStringIgnoringCase('nomrare', (string) json_encode($data));
        $this->assertEqualsCanonicalizing(
-           ['id', 'reference', 'type', 'item', 'serial', 'observations_enabled', 'observations', 'checklist', 'views', 'photos_left', 'base'],
+           ['id', 'reference', 'type', 'item', 'serial', 'observations_enabled', 'observations', 'checklist', 'views', 'markers', 'photos_left', 'base', 'returns'],
            array_keys($data['sheets'][0])
        );
 
@@ -213,7 +213,7 @@ final class OfflineSyncTest extends AssetsignTestCase
        $this->assertSame([$mine->getID()], array_column($choices['sheets'], 'id'));
 
        $this->enable($this->entity, false);
-       $this->assertSame(['campaigns' => [], 'sheets' => [], 'skipped' => 2], OfflineApp::prepare([$campaign->getID()], [$mine->getID()]));
+       $this->assertSame(['campaigns' => [], 'sheets' => [], 'items' => [], 'people' => [], 'skipped' => 2], OfflineApp::prepare([$campaign->getID()], [$mine->getID()]));
    }
 
    public function testScanIsRecordedOnceWithTheServerDateAndTheDeviceTimeApart(): void {
@@ -416,7 +416,7 @@ final class OfflineSyncTest extends AssetsignTestCase
    public function testOfflinePageHasAllItsTextsAndNothingExternal(): void {
        $root = dirname(__DIR__) . '/public/';
        $page = (string) file_get_contents($root . 'offline.html');
-       $script = (string) file_get_contents($root . 'js/offline/offline.js');
+       $script = (string) file_get_contents($root . 'js/offline/offline.js') . file_get_contents($root . 'js/offline/mobile.js');
        preg_match_all('/data-t="(\w+)"/', $page, $inPage);
        preg_match_all('/\btexts\.(\w+)/', $script, $inScript);
        $this->assertSame([], array_diff(array_merge($inPage[1], $inScript[1]), array_keys(OfflineApp::texts())));

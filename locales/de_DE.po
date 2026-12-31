@@ -17621,3 +17621,175 @@ msgstr "Speichern und nächsten zeichnen"
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Wartungsprüfpunkte"
+
+msgid "Avec le réseau, choisissez les inventaires, les fiches et le matériel à emporter. Sans réseau, ouvrez l'application et saisissez. De retour, ouvrez cette page et envoyez vos saisies à GLPI."
+msgstr "Wählen Sie mit Netz die Inventuren, Blätter und Geräte aus, die Sie mitnehmen. Öffnen Sie ohne Netz die App und erfassen Sie. Öffnen Sie danach diese Seite und senden Sie Ihre Eingaben an GLPI."
+
+msgid "Voir mes saisies dans GLPI"
+msgstr "Meine Eingaben in GLPI ansehen"
+
+msgid "Touchez l'image à l'endroit du défaut."
+msgstr "Tippen Sie im Bild auf die Stelle des Mangels."
+
+msgid "Repères carrés : déjà dans GLPI, à lire seulement. Les vôtres sont ronds."
+msgstr "Quadratische Markierungen: bereits in GLPI, nur zum Lesen. Ihre sind rund."
+
+#, php-format
+msgid "Déjà dans GLPI, repère n° %d"
+msgstr "Bereits in GLPI, Markierung Nr. %d"
+
+msgid "Notez ce qui est rendu, manquant ou abîmé. GLPI met le matériel à jour à l'envoi, comme depuis la fiche."
+msgstr "Notieren Sie, was zurückgegeben, fehlend oder beschädigt ist. GLPI aktualisiert die Geräte beim Senden, wie auf dem Blatt."
+
+msgid "Préparer une fiche"
+msgstr "Blatt vorbereiten"
+
+msgid "Remise ou restitution, avec le matériel et les personnes emportés"
+msgstr "Übergabe oder Rückgabe, mit den mitgenommenen Geräten und Personen"
+
+#, php-format
+msgid "Dans GLPI, à votre départ : attribué à %s"
+msgstr "In GLPI bei Ihrer Abfahrt: zugewiesen an %s"
+
+msgid "Dans GLPI, à votre départ : libre"
+msgstr "In GLPI bei Ihrer Abfahrt: frei"
+
+msgid "Aucune personne emportée à qui remettre ce matériel. Avec le réseau, ajoutez-la dans Parc > AssetSign > Mobile."
+msgstr "Keine Person mitgenommen, der dieses Gerät übergeben werden kann. Fügen Sie sie mit Netz unter Assets > AssetSign > Mobil hinzu."
+
+msgid "Chaque matériel emporté a déjà sa fiche ci-dessous."
+msgstr "Jedes mitgenommene Gerät hat unten bereits sein Blatt."
+
+msgid "Garder cette fiche"
+msgstr "Dieses Blatt behalten"
+
+msgid "Fiche gardée sur cet appareil. À l'envoi, GLPI la crée en brouillon : rien ne part à la personne."
+msgstr "Blatt auf diesem Gerät gespeichert. Beim Senden legt GLPI es als Entwurf an: Die Person erhält nichts."
+
+msgid "Fiches à créer dans GLPI"
+msgstr "In GLPI anzulegende Blätter"
+
+#, php-format
+msgid "Le réseau est revenu. Saisies à envoyer : %d"
+msgstr "Das Netz ist wieder da. Zu sendende Eingaben: %d"
+
+msgid "Envoyer maintenant"
+msgstr "Jetzt senden"
+
+msgid "Vos saisies partiront toutes seules quand le réseau sera revenu."
+msgstr "Ihre Eingaben werden von selbst gesendet, sobald das Netz wieder da ist."
+
+msgid "Envoi en cours..."
+msgstr "Wird gesendet..."
+
+msgid "Votre session GLPI est terminée. Vos saisies sont intactes : connectez-vous pour les envoyer."
+msgstr "Ihre GLPI-Sitzung ist beendet. Ihre Eingaben sind unverändert: Melden Sie sich an, um sie zu senden."
+
+msgid "Pas de réponse de GLPI. Vos saisies sont intactes et ne seront pas enregistrées deux fois."
+msgstr "Keine Antwort von GLPI. Ihre Eingaben sind unverändert und werden nicht doppelt gespeichert."
+
+msgid "Un autre compte GLPI est connecté : les données de cet appareil ont été effacées."
+msgstr "Ein anderes GLPI-Konto ist angemeldet: Die Daten auf diesem Gerät wurden gelöscht."
+
+msgid "Ce matériel fait partie d'un dossier de départ ouvert : sa restitution s'y trouve déjà."
+msgstr "Dieses Gerät gehört zu einer offenen Austrittsakte: Seine Rückgabe ist dort bereits enthalten."
+
+msgid "une autre personne"
+msgstr "eine andere Person"
+
+msgid "Hors de portée : vous ne pouvez pas modifier ce matériel, ou son entité n'utilise pas l'application mobile."
+msgstr "Nicht verfügbar: Sie dürfen dieses Gerät nicht ändern, oder seine Entität nutzt die mobile App nicht."
+
+msgid "Matériel introuvable, ou hors de portée avec votre profil et votre entité actuels."
+msgstr "Gerät nicht gefunden oder mit Ihrem aktuellen Profil und Ihrer Entität nicht erreichbar."
+
+msgid "Ce matériel a changé d'utilisateur ou de fiche dans GLPI depuis que vous l'avez emporté. Rien n'a été créé : à vous de choisir."
+msgstr "Benutzer oder Blatt dieses Geräts haben sich in GLPI geändert, seit Sie es mitgenommen haben. Es wurde nichts angelegt: Sie entscheiden."
+
+msgid "GLPI n'a pas créé de fiche pour ce matériel : rien n'a changé. Préparez-la depuis Parc > AssetSign, avec le réseau."
+msgstr "GLPI hat für dieses Gerät kein Blatt angelegt: Nichts wurde geändert. Bereiten Sie es mit Netz unter Assets > AssetSign vor."
+
+msgid "Fiche préparée sans réseau."
+msgstr "Blatt ohne Netz vorbereitet."
+
+#, php-format
+msgid "Fiche %1$s préparée en brouillon pour %2$s : relisez-la, puis envoyez-la."
+msgstr "Blatt %1$s als Entwurf für %2$s vorbereitet: Prüfen Sie es und senden Sie es dann."
+
+msgid "Personne introuvable, désactivée, ou hors de portée avec votre profil et votre entité actuels."
+msgstr "Person nicht gefunden, deaktiviert oder mit Ihrem aktuellen Profil und Ihrer Entität nicht erreichbar."
+
+msgid "Cette personne n'a pas accès à l'entité de ce matériel dans GLPI."
+msgstr "Diese Person hat in GLPI keinen Zugriff auf die Entität dieses Geräts."
+
+msgid "Le contrôle du retour de cette fiche a été modifié dans GLPI depuis que vous l'avez emportée. Rien n'a été remplacé : choisissez la version à garder."
+msgstr "Die Rückgabeprüfung dieses Blatts wurde in GLPI geändert, seit Sie es mitgenommen haben. Es wurde nichts ersetzt: Wählen Sie die Version, die bleiben soll."
+
+msgid "Contrôle du retour saisi sans réseau."
+msgstr "Rückgabeprüfung ohne Netz erfasst."
+
+#, php-format
+msgid "Fiche %1$s : %2$s"
+msgstr "Blatt %1$s: %2$s"
+
+msgid "(aucun)"
+msgstr "(niemand)"
+
+msgid "Ajoutez le matériel que vous allez remettre ou reprendre, et les personnes à qui le remettre. À l'envoi, GLPI crée chaque fiche en brouillon."
+msgstr "Fügen Sie die Geräte hinzu, die Sie übergeben oder zurücknehmen, und die Personen, die sie erhalten. Beim Senden legt GLPI jedas Blatt als Entwurf an."
+
+#, php-format
+msgid "Attribué à %s"
+msgstr "Zugewiesen an %s"
+
+msgid "Choisissez au moins un inventaire, une fiche, un matériel ou une personne."
+msgstr "Wählen Sie mindestens eine Inventur, ein Blatt, ein Gerät oder eine Person."
+
+msgid "Créer la fiche quand même"
+msgstr "Blatt trotzdem anlegen"
+
+msgid "Dernière fiche"
+msgstr "Letztes Blatt"
+
+#, php-format
+msgid "Emportez au plus %d éléments de chaque sorte."
+msgstr "Nehmen Sie höchstens %d Elemente jeder Art mit."
+
+msgid "Fiche à créer"
+msgstr "Anzulegendes Blatt"
+
+msgid "Fiches créées en brouillon"
+msgstr "Als Entwurf angelegte Blätter"
+
+msgid "Fiches emportées : numéro, nom et numéro de série du matériel, observations, points de contrôle, repères de défaut et contrôle du retour. Pas le nom de la personne qui reçoit le matériel."
+msgstr "Mitgenommene Blätter: Nummer, Name und Seriennummer des Geräts, Bemerkungen, Prüfpunkte, Mängelmarkierungen und Rückgabeprüfung. Nicht der Name der Person, die das Gerät erhält."
+
+msgid "L'application doit être ouverte à l'écran. Sans ce choix, un message vous propose l'envoi. Le choix s'efface à la déconnexion, avec le reste."
+msgstr "Die App muss auf dem Bildschirm geöffnet sein. Ohne diese Wahl schlägt eine Meldung das Senden vor. Die Wahl wird beim Abmelden mit allem anderen gelöscht."
+
+msgid "Ne pas créer la fiche"
+msgstr "Blatt nicht anlegen"
+
+msgid "Pour les fiches à préparer : nom, numéro de série et utilisateur actuel du matériel ajouté, et nom des personnes ajoutées."
+msgstr "Für vorzubereitende Blätter: Name, Seriennummer und aktueller Benutzer der hinzugefügten Geräte sowie Namen der hinzugefügten Personen."
+
+msgid "Pour préparer de nouvelles fiches sans réseau"
+msgstr "Um neue Blätter ohne Netz vorzubereiten"
+
+msgid "Rechercher un matériel"
+msgstr "Gerät suchen"
+
+msgid "Sur cet appareil, envoyer mes saisies toutes seules quand le réseau revient"
+msgstr "Auf diesem Gerät meine Eingaben von selbst senden, sobald das Netz wieder da ist"
+
+msgid "Une saisie attend déjà pour un élément choisi : envoyez-la avant de l'emporter de nouveau."
+msgstr "Für ein gewähltes Element wartet bereits eine Eingabe: Senden Sie sie, bevor Sie es erneut mitnehmen."
+
+msgid "Utilisateur du matériel"
+msgstr "Benutzer des Geräts"
+
+msgid "À emporter pour ces fiches"
+msgstr "Für diese Blätter mitnehmen"
+
+msgid "À mon départ"
+msgstr "Bei meiner Abfahrt"

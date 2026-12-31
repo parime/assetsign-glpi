@@ -4538,15 +4538,6 @@ msgid ""
 msgstr ""
 
 #: templates/mobile.html.twig
-#, php-format
-msgid "Choisissez %d inventaires et %d fiches au plus."
-msgstr ""
-
-#: templates/mobile.html.twig
-msgid "Cochez au moins un inventaire ou une fiche."
-msgstr ""
-
-#: templates/mobile.html.twig
 msgid ""
 "C'est prêt : vous pouvez partir. Ouvrez AssetSign sans réseau pour saisir."
 msgstr ""
@@ -4555,12 +4546,6 @@ msgstr ""
 msgid ""
 "Certains éléments n'ont pas été emportés : ils ont changé ou sont hors de "
 "portée."
-msgstr ""
-
-#: templates/mobile.html.twig
-msgid ""
-"Une saisie attend déjà pour une fiche choisie : envoyez-la avant d'emporter "
-"de nouveau cette fiche."
 msgstr ""
 
 #: templates/mobile.html.twig
@@ -4757,12 +4742,6 @@ msgstr ""
 
 #: templates/mobile.html.twig
 msgid "Inventaires emportés : leur nom et la liste de leurs lieux."
-msgstr ""
-
-#: templates/mobile.html.twig
-msgid ""
-"Fiches emportées : numéro, nom et numéro de série du matériel, observations "
-"et points de contrôle. Pas le nom de la personne qui reçoit le matériel."
 msgstr ""
 
 #: templates/mobile.html.twig
@@ -13678,10 +13657,6 @@ msgstr ""
 msgid "Saisies à envoyer : %d"
 msgstr ""
 
-#: src/OfflineApp.php:312
-msgid "Aller à l'envoi vers GLPI"
-msgstr ""
-
 #: src/OfflineApp.php:313
 msgid ""
 "Vos saisies restent sur cet appareil. Envoyez-les quand le réseau est revenu."
@@ -13722,12 +13697,6 @@ msgstr ""
 
 #: src/OfflineApp.php:333
 msgid "déjà coché dans GLPI"
-msgstr ""
-
-#: src/OfflineApp.php:335
-msgid ""
-"Touchez l'image à l'endroit du défaut. Les repères déjà dans GLPI ne sont "
-"pas affichés ici."
 msgstr ""
 
 #: src/OfflineApp.php:336
@@ -14509,13 +14478,6 @@ msgstr ""
 msgid ""
 "Installer AssetSign sur votre téléphone ou votre tablette, et continuer à "
 "travailler là où il n'y a pas de réseau : sous-sol, atelier, site isolé."
-msgstr ""
-
-#: src/MenuSection.php:204
-msgid ""
-"Avec le réseau, choisissez les inventaires et les fiches à emporter. Sans "
-"réseau, ouvrez l'application et saisissez. De retour, ouvrez cette page et "
-"envoyez vos saisies à GLPI."
 msgstr ""
 
 #: src/MenuSection.php:218
@@ -18760,4 +18722,275 @@ msgstr ""
 #, php-format
 msgid ""
 "Badge « %1$s », accès à retirer dans le système de contrôle d'accès : %2$s"
+msgstr ""
+
+#: src/MenuSection.php:204
+msgid ""
+"Avec le réseau, choisissez les inventaires, les fiches et le matériel à "
+"emporter. Sans réseau, ouvrez l'application et saisissez. De retour, ouvrez "
+"cette page et envoyez vos saisies à GLPI."
+msgstr ""
+
+#: src/OfflineApp.php:387
+msgid "Voir mes saisies dans GLPI"
+msgstr ""
+
+#: src/OfflineApp.php:410
+msgid "Touchez l'image à l'endroit du défaut."
+msgstr ""
+
+#: src/OfflineApp.php:411
+msgid ""
+"Repères carrés : déjà dans GLPI, à lire seulement. Les vôtres sont ronds."
+msgstr ""
+
+#: src/OfflineApp.php:412
+#, php-format
+msgid "Déjà dans GLPI, repère n° %d"
+msgstr ""
+
+#: src/OfflineApp.php:415
+msgid ""
+"Notez ce qui est rendu, manquant ou abîmé. GLPI met le matériel à jour à "
+"l'envoi, comme depuis la fiche."
+msgstr ""
+
+#: src/OfflineApp.php:419
+msgid "Préparer une fiche"
+msgstr ""
+
+#: src/OfflineApp.php:420
+msgid "Remise ou restitution, avec le matériel et les personnes emportés"
+msgstr ""
+
+#: src/OfflineApp.php:426
+#, php-format
+msgid "Dans GLPI, à votre départ : attribué à %s"
+msgstr ""
+
+#: src/OfflineApp.php:427
+msgid "Dans GLPI, à votre départ : libre"
+msgstr ""
+
+#: src/OfflineApp.php:428
+msgid ""
+"Aucune personne emportée à qui remettre ce matériel. Avec le réseau, ajoutez-"
+"la dans Parc > AssetSign > Mobile."
+msgstr ""
+
+#: src/OfflineApp.php:429
+msgid "Chaque matériel emporté a déjà sa fiche ci-dessous."
+msgstr ""
+
+#: src/OfflineApp.php:430
+msgid "Garder cette fiche"
+msgstr ""
+
+#: src/OfflineApp.php:431
+msgid ""
+"Fiche gardée sur cet appareil. À l'envoi, GLPI la crée en brouillon : rien "
+"ne part à la personne."
+msgstr ""
+
+#: src/OfflineApp.php:432
+msgid "Fiches à créer dans GLPI"
+msgstr ""
+
+#: src/OfflineApp.php:433
+#, php-format
+msgid "Le réseau est revenu. Saisies à envoyer : %d"
+msgstr ""
+
+#: src/OfflineApp.php:434
+msgid "Envoyer maintenant"
+msgstr ""
+
+#: src/OfflineApp.php:435
+msgid "Vos saisies partiront toutes seules quand le réseau sera revenu."
+msgstr ""
+
+#: src/OfflineApp.php:436
+msgid "Envoi en cours..."
+msgstr ""
+
+#: src/OfflineApp.php:439
+msgid ""
+"Votre session GLPI est terminée. Vos saisies sont intactes : connectez-vous "
+"pour les envoyer."
+msgstr ""
+
+#: src/OfflineApp.php:440
+msgid ""
+"Pas de réponse de GLPI. Vos saisies sont intactes et ne seront pas "
+"enregistrées deux fois."
+msgstr ""
+
+#: src/OfflineApp.php:441
+msgid ""
+"Un autre compte GLPI est connecté : les données de cet appareil ont été "
+"effacées."
+msgstr ""
+
+#: src/OfflineCreation.php:62
+msgid ""
+"Ce matériel fait partie d'un dossier de départ ouvert : sa restitution s'y "
+"trouve déjà."
+msgstr ""
+
+#: src/OfflineCreation.php:78
+msgid "une autre personne"
+msgstr ""
+
+#: src/OfflineCreation.php:113
+msgid ""
+"Hors de portée : vous ne pouvez pas modifier ce matériel, ou son entité "
+"n'utilise pas l'application mobile."
+msgstr ""
+
+#: src/OfflineCreation.php:137
+msgid ""
+"Matériel introuvable, ou hors de portée avec votre profil et votre entité "
+"actuels."
+msgstr ""
+
+#: src/OfflineCreation.php:143
+msgid ""
+"Ce matériel a changé d'utilisateur ou de fiche dans GLPI depuis que vous "
+"l'avez emporté. Rien n'a été créé : à vous de choisir."
+msgstr ""
+
+#: src/OfflineCreation.php:160
+msgid ""
+"GLPI n'a pas créé de fiche pour ce matériel : rien n'a changé. Préparez-la "
+"depuis Parc > AssetSign, avec le réseau."
+msgstr ""
+
+#: src/OfflineCreation.php:166
+msgid "Fiche préparée sans réseau."
+msgstr ""
+
+#: src/OfflineCreation.php:170
+#, php-format
+msgid ""
+"Fiche %1$s préparée en brouillon pour %2$s : relisez-la, puis envoyez-la."
+msgstr ""
+
+#: src/OfflineCreation.php:184
+msgid ""
+"Personne introuvable, désactivée, ou hors de portée avec votre profil et "
+"votre entité actuels."
+msgstr ""
+
+#: src/OfflineCreation.php:191
+msgid "Cette personne n'a pas accès à l'entité de ce matériel dans GLPI."
+msgstr ""
+
+#: src/OfflineSync.php:299
+msgid ""
+"Le contrôle du retour de cette fiche a été modifié dans GLPI depuis que vous "
+"l'avez emportée. Rien n'a été remplacé : choisissez la version à garder."
+msgstr ""
+
+#: src/OfflineSync.php:324
+msgid "Contrôle du retour saisi sans réseau."
+msgstr ""
+
+#: src/OfflineSync.php:328
+#, php-format
+msgid "Fiche %1$s : %2$s"
+msgstr ""
+
+#: templates/mobile.html.twig
+msgid "(aucun)"
+msgstr ""
+
+#: templates/mobile.html.twig
+msgid ""
+"Ajoutez le matériel que vous allez remettre ou reprendre, et les personnes à "
+"qui le remettre. À l'envoi, GLPI crée chaque fiche en brouillon."
+msgstr ""
+
+#: templates/mobile.html.twig
+#, php-format
+msgid "Attribué à %s"
+msgstr ""
+
+#: templates/mobile.html.twig
+msgid ""
+"Choisissez au moins un inventaire, une fiche, un matériel ou une personne."
+msgstr ""
+
+#: templates/mobile.html.twig
+msgid "Créer la fiche quand même"
+msgstr ""
+
+#: templates/mobile.html.twig
+msgid "Dernière fiche"
+msgstr ""
+
+#: templates/mobile.html.twig
+#, php-format
+msgid "Emportez au plus %d éléments de chaque sorte."
+msgstr ""
+
+#: templates/mobile.html.twig
+msgid "Fiche à créer"
+msgstr ""
+
+#: templates/mobile.html.twig
+msgid "Fiches créées en brouillon"
+msgstr ""
+
+#: templates/mobile.html.twig
+msgid ""
+"Fiches emportées : numéro, nom et numéro de série du matériel, observations, "
+"points de contrôle, repères de défaut et contrôle du retour. Pas le nom de "
+"la personne qui reçoit le matériel."
+msgstr ""
+
+#: templates/mobile.html.twig
+msgid ""
+"L'application doit être ouverte à l'écran. Sans ce choix, un message vous "
+"propose l'envoi. Le choix s'efface à la déconnexion, avec le reste."
+msgstr ""
+
+#: templates/mobile.html.twig
+msgid "Ne pas créer la fiche"
+msgstr ""
+
+#: templates/mobile.html.twig
+msgid ""
+"Pour les fiches à préparer : nom, numéro de série et utilisateur actuel du "
+"matériel ajouté, et nom des personnes ajoutées."
+msgstr ""
+
+#: templates/mobile.html.twig
+msgid "Pour préparer de nouvelles fiches sans réseau"
+msgstr ""
+
+#: templates/mobile.html.twig
+msgid "Rechercher un matériel"
+msgstr ""
+
+#: templates/mobile.html.twig
+msgid ""
+"Sur cet appareil, envoyer mes saisies toutes seules quand le réseau revient"
+msgstr ""
+
+#: templates/mobile.html.twig
+msgid ""
+"Une saisie attend déjà pour un élément choisi : envoyez-la avant de "
+"l'emporter de nouveau."
+msgstr ""
+
+#: templates/mobile.html.twig
+msgid "Utilisateur du matériel"
+msgstr ""
+
+#: templates/mobile.html.twig
+msgid "À emporter pour ces fiches"
+msgstr ""
+
+#: templates/mobile.html.twig
+msgid "À mon départ"
 msgstr ""

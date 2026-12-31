@@ -33,6 +33,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   personne (qui, quand) ; le même rappel en cas de perte ou de vol ; et la liste des badges à désactiver, dans
   « Matériel à récupérer », avec export CSV pour l'équipe du contrôle d'accès. Rien n'est envoyé à ce système.
   Le numéro du badge n'apparaît en clair que pour les personnes qui peuvent lire le badge ou qui le détiennent.
+- **Application mobile : préparer des fiches et contrôler les retours sans réseau** (#377). Avant de partir, le
+  technicien ajoute le matériel et les personnes dont il aura besoin ; sur place, il prépare la remise ou la
+  restitution. À l'envoi, GLPI crée la fiche en brouillon avec ses contrôles habituels : rien ne part à la personne.
+  Si le matériel a changé d'utilisateur ou de fiche entre-temps, rien n'est créé sans son accord. Sur une
+  restitution emportée, il note le matériel et les accessoires rendus, manquants ou abîmés. Les repères de défaut
+  déjà enregistrés s'affichent (carrés, à lire seulement), à côté de ceux posés sur place (ronds). Quand le réseau
+  revient, un message propose l'envoi ; l'envoi sans clic se choisit appareil par appareil, et reste désactivé par défaut.
 
 ### Fixed
 

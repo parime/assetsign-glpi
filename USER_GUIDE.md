@@ -774,19 +774,27 @@ Le technicien installe AssetSign sur son téléphone, sa tablette ou son ordinat
 ![Page Mobile : envoi, choix du travail à emporter, installation](docs/screenshots/mobile-page.png)
 
 1. **Installer (facultatif)** : bouton **Installer sur cet appareil**, ou menu du navigateur sur Android, bouton Partager puis « Sur l'écran d'accueil » sur iPhone et iPad.
-2. **Avec le réseau, choisir ce que vous emportez** : cochez les inventaires physiques ouverts et les fiches de remise ou de restitution pas encore signées, puis **Garder sur cet appareil**.
-3. **Sans réseau, ouvrir l'application** : l'écran « AssetSign hors ligne » s'affiche. Dans un inventaire, scannez les étiquettes ou tapez un numéro. Sur une fiche, notez les observations, cochez les points de contrôle, posez les repères de défaut et prenez les photos. Tout est gardé au fur et à mesure.
-4. **De retour, envoyer** : ouvrez **Parc > AssetSign > Mobile** et cliquez sur **Envoyer à GLPI**. GLPI vérifie chaque saisie : vos droits, l'entité, l'état de la fiche ou de l'inventaire.
+2. **Avec le réseau, choisir ce que vous emportez** : cochez les inventaires physiques ouverts et les fiches de remise ou de restitution pas encore signées. Pour préparer de nouvelles fiches, recherchez le matériel et ajoutez les personnes à qui le remettre. Puis **Garder sur cet appareil**.
+3. **Sans réseau, ouvrir l'application** : l'écran « AssetSign hors ligne » s'affiche. Dans un inventaire, scannez les étiquettes ou tapez un numéro. Sur une fiche, notez les observations, cochez les points de contrôle, posez les repères de défaut et prenez les photos ; les repères carrés sont ceux déjà dans GLPI. Tout est gardé au fur et à mesure.
+4. **De retour, envoyer** : quand le réseau revient, l'application vous le dit ; cliquez sur **Envoyer maintenant**, ou sur **Envoyer à GLPI** dans **Parc > AssetSign > Mobile**. GLPI vérifie chaque saisie : vos droits, l'entité, l'état de la fiche ou de l'inventaire.
 
 ![Saisie hors ligne sur un téléphone](docs/screenshots/mobile-hors-ligne.png)
 
+**Préparer une fiche sans réseau** : **Préparer une fiche**, puis le matériel, **Remise** ou **Restitution**, et le destinataire pour une remise. Une restitution est au nom de la personne qui a le matériel dans GLPI. À l'envoi, GLPI attribue ou reprend le matériel et crée la fiche **en brouillon** : rien n'est envoyé à la personne. Un lien ouvre chaque fiche créée ; relisez-la, complétez-la, puis envoyez-la ou faites-la signer. Une seule fiche par matériel et par sortie.
+
+![Préparer une fiche sans réseau](docs/screenshots/mobile-preparer-fiche.png)
+
+**Contrôler un retour sans réseau** : sur une restitution emportée, notez chaque matériel rendu, manquant ou abîmé, avec un commentaire, et cochez les accessoires rendus. À l'envoi, GLPI applique les mêmes règles que sur la fiche : matériel remis en stock, ticket pour un matériel manquant si l'option est active. Les licences et consommables se contrôlent sur la fiche, avec le réseau.
+
+**Envoi sans clic** : cochez « Sur cet appareil, envoyer mes saisies toutes seules quand le réseau revient » sur la page Mobile. L'application doit être ouverte à l'écran ; rien ne part tant qu'une saisie est ouverte, et un conflit attend toujours votre choix. Le choix ne vaut que pour cet appareil et s'efface à la déconnexion.
+
 **Coupure pendant l'envoi** : recommencez. Une saisie déjà reçue n'est pas enregistrée une deuxième fois.
 
-**Fiche modifiée entre-temps** : rien n'est écrasé. La page montre votre saisie et la version de GLPI côte à côte, et vous choisissez. Une saisie refusée (inventaire clôturé, fiche signée, droit retiré) reste sur l'appareil avec l'explication.
+**Fiche ou matériel modifié entre-temps** : rien n'est écrasé. Si un collègue a remis le matériel à quelqu'un d'autre, la fiche n'est pas créée tant que vous ne l'avez pas confirmé. La page montre votre saisie et la version de GLPI côte à côte, et vous choisissez. Une saisie refusée (inventaire clôturé, fiche signée, droit retiré) reste sur l'appareil avec l'explication.
 
 **Dates** : la date officielle est celle où GLPI reçoit la saisie. L'heure de l'appareil est notée à côté, dans le rapport d'inventaire et dans l'historique de la fiche, avec la mention « non certifiée ».
 
-**Ce que l'appareil garde** : le nom et les lieux des inventaires emportés ; le numéro des fiches, le nom et le numéro de série du matériel, les observations et les points de contrôle ; vos saisies et vos photos jusqu'à leur envoi ; votre numéro de compte et les textes de l'écran. Pas le nom de la personne qui reçoit le matériel, ni mot de passe, ni page de GLPI.
+**Ce que l'appareil garde** : le nom et les lieux des inventaires emportés ; le numéro des fiches, le nom et le numéro de série du matériel, les observations, les points de contrôle, les repères de défaut et le contrôle du retour ; pour les fiches à préparer, le nom, le numéro de série et l'utilisateur actuel du matériel ajouté, et le nom des personnes ajoutées ; vos saisies et vos photos jusqu'à leur envoi ; votre numéro de compte et les textes de l'écran. Sur les fiches emportées, pas le nom de la personne qui reçoit le matériel ; ni mot de passe, ni page de GLPI.
 
 **Quand c'est effacé** :
 - après la durée réglée (7 jours par défaut, 30 au plus), saisies non envoyées comprises ;
@@ -1625,19 +1633,27 @@ The technician installs AssetSign on a phone, tablet or computer and keeps worki
 ![Mobile page: sending, choosing what to take, installation](docs/screenshots/mobile-page.png)
 
 1. **Install (optional)**: **Install on this device** button, or the browser menu on Android, or Share then "Add to Home Screen" on iPhone and iPad.
-2. **While online, choose what to take**: tick the open physical inventories and the handover or return sheets that are not signed yet, then **Keep on this device**.
-3. **Offline, open the app**: the "AssetSign offline" screen appears. In an inventory, scan the labels or type a number. On a sheet, write the notes, tick the checkpoints, place the damage markers and take the photos. Everything is kept as you go.
-4. **Back online, send**: open **Assets > AssetSign > Mobile** and click **Send to GLPI**. GLPI checks every entry: your rights, the entity, the state of the sheet or inventory.
+2. **While online, choose what to take**: tick the open physical inventories and the handover or return sheets that are not signed yet. To prepare new sheets, search for the equipment and add the people to hand it to. Then **Keep on this device**.
+3. **Offline, open the app**: the "AssetSign offline" screen appears. In an inventory, scan the labels or type a number. On a sheet, write the notes, tick the checkpoints, place the damage markers and take the photos; square markers are the ones already in GLPI. Everything is kept as you go.
+4. **Back online, send**: when the network is back, the app tells you; click **Send now**, or **Send to GLPI** in **Assets > AssetSign > Mobile**. GLPI checks every entry: your rights, the entity, the state of the sheet or inventory.
 
 ![Offline entry on a phone](docs/screenshots/mobile-hors-ligne.png)
 
+**Prepare a sheet offline**: **Prepare a sheet**, then the equipment, **Handover** or **Return**, and the recipient for a handover. A return is in the name of the person who has the equipment in GLPI. When you send, GLPI assigns or takes back the equipment and creates the sheet **as a draft**: nothing is sent to the person. A link opens each sheet created; check it, complete it, then send it or have it signed. One sheet per piece of equipment and per trip.
+
+![Preparing a sheet offline](docs/screenshots/mobile-preparer-fiche.png)
+
+**Check a return offline**: on a return sheet you took, note each piece of equipment as returned, missing or damaged, with a comment, and tick the accessories returned. When you send, GLPI applies the same rules as on the sheet: equipment back in stock, ticket for missing equipment if the option is on. Licences and consumables are checked on the sheet, online.
+
+**Sending without a click**: tick "On this device, send my entries by themselves when the network is back" on the Mobile page. The app must be open on screen; nothing is sent while an entry is open, and a conflict always waits for your choice. The choice only applies to this device and is erased when you sign out.
+
 **Connection lost while sending**: just start again. An entry already received is not saved a second time.
 
-**Sheet changed in the meantime**: nothing is overwritten. The page shows your entry and the GLPI version side by side, and you choose. A refused entry (closed inventory, signed sheet, right removed) stays on the device with the explanation.
+**Sheet or equipment changed in the meantime**: nothing is overwritten. If a colleague handed the equipment to someone else, the sheet is not created until you confirm it. The page shows your entry and the GLPI version side by side, and you choose. A refused entry (closed inventory, signed sheet, right removed) stays on the device with the explanation.
 
 **Dates**: the official date is when GLPI receives the entry. The device time is noted next to it, in the inventory report and in the history of the sheet, marked "not certified".
 
-**What the device keeps**: the name and locations of the inventories taken; the number of the sheets, the name and serial number of the equipment, the notes and checkpoints; your entries and photos until they are sent; your account number and the texts of the screen. Not the name of the person receiving the equipment, no password, no GLPI page.
+**What the device keeps**: the name and locations of the inventories taken; the number of the sheets, the name and serial number of the equipment, the notes, checkpoints, damage markers and return check; for the sheets to prepare, the name, serial number and current user of the equipment added, and the names of the people added; your entries and photos until they are sent; your account number and the texts of the screen. On the sheets taken, not the name of the person receiving the equipment; no password, no GLPI page.
 
 **When it is erased**:
 - after the configured period (7 days by default, 30 at most), unsent entries included;

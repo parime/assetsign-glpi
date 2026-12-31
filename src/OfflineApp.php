@@ -203,15 +203,19 @@ class OfflineApp extends CommonGLPI
 
     /**
      * Ce que l'appareil garde pour les elements choisis, et rien d'autre : le nom de la personne qui recoit
-     * le materiel n'y est pas. Un element hors de portee est ignore sans etre nomme.
+     * le materiel n'est pas sur les fiches emportees. Un element hors de portee est ignore sans etre nomme.
      *
      * @param list<int> $campaignIds
      * @param list<int> $sheetIds
-     * @return array{campaigns: list<array<string, mixed>>, sheets: list<array<string, mixed>>, skipped: int}
+     * @param list<string> $itemKeys materiel des fiches a creer (« Type:id »)
+     * @param list<int> $userIds personnes a qui le remettre
+     * @return array{campaigns: list<array<string, mixed>>, sheets: list<array<string, mixed>>, items: list<array<string, mixed>>, people: list<array{id: int, name: string}>, skipped: int}
      */
-   public static function prepare(array $campaignIds, array $sheetIds): array {
+   public static function prepare(array $campaignIds, array $sheetIds, array $itemKeys = [], array $userIds = []): array {
        $campaignIds = array_slice(array_values(array_unique($campaignIds)), 0, self::MAX_PREPARED);
        $sheetIds = array_slice(array_values(array_unique($sheetIds)), 0, self::MAX_PREPARED);
+       $itemKeys = array_slice(array_values(array_unique($itemKeys)), 0, self::MAX_PREPARED);
+       $userIds = array_slice(array_values(array_unique($userIds)), 0, self::MAX_PREPARED);
 
        $campaigns = [];
       foreach ($campaignIds as $id) {
@@ -234,10 +238,30 @@ class OfflineApp extends CommonGLPI
          }
       }
 
+       $items = [];
+      foreach ($itemKeys as $key) {
+          [$itemtype, $id] = explode(':', $key, 2) + ['', '0'];
+          $item = OfflineCreation::loadItem($itemtype, (int) $id);
+          $device = $item === null ? null : OfflineCreation::itemForDevice($item);
+         if ($device !== null && ($device['handover'] || $device['return'])) {
+             $items[] = $device;
+         }
+      }
+       $people = [];
+      foreach ($userIds as $id) {
+          $person = OfflineCreation::loadPerson($id);
+         if ($person !== null) {
+             $people[] = ['id' => $id, 'name' => $person->getFriendlyName()];
+         }
+      }
+
+       $asked = count($campaignIds) + count($sheetIds) + count($itemKeys) + count($userIds);
        return [
            'campaigns' => $campaigns,
            'sheets'    => $sheets,
-           'skipped'   => count($campaignIds) + count($sheetIds) - count($campaigns) - count($sheets),
+           'items'     => $items,
+           'people'    => $people,
+           'skipped'   => $asked - count($campaigns) - count($sheets) - count($items) - count($people),
        ];
    }
 
@@ -288,8 +312,57 @@ class OfflineApp extends CommonGLPI
            'observations'         => (string) ($sheet->fields['observations'] ?? ''),
            'checklist'            => $checklist,
            'views'                => $views,
+           'markers'              => $views === [] ? [] : array_map(static fn (array $row): array => [
+               'view_index'  => (int) $row['view_index'],
+               'x'           => (float) $row['x_percent'],
+               'y'           => (float) $row['y_percent'],
+               'description' => (string) $row['description'],
+               'severity'    => (int) $row['severity'],
+           ], DamageMarker::getForAssetsign($sheet->getID())),
            'photos_left'          => max(0, ConditionPhoto::MAX_PER_SHEET - count(ConditionPhoto::getForAssetsign($sheet->getID()))),
            'base'                 => self::stateOf($sheet),
+           'returns'              => self::returnsForDevice($sheet),
+       ];
+   }
+
+    /**
+     * Controle du retour d'une restitution (null sur une remise) : accessoires et materiels de la fiche.
+     *
+     * @return array{base: string, states: array<int, string>, items: list<array{id: int, name: string, serial: string, state: int, comment: string}>, accessories: list<array{id: int, name: string, quantity: int, returned: bool}>}|null
+     */
+   private static function returnsForDevice(Assetsign $sheet): ?array {
+      if ((int) $sheet->fields['type'] !== Assetsign::TYPE_RETURN) {
+          return null;
+      }
+       $items = [];
+      foreach (AssetsignItem::getForAssetsign($sheet->getID()) as $row) {
+          $row = Badge::maskUnlessReadable($row, (string) $row['itemtype'], (int) $row['items_id']);
+          $items[] = [
+              'id'      => (int) $row['id'],
+              'name'    => $row['type_label'] . ' - ' . ($row['name'] ?: '#' . $row['items_id']),
+              'serial'  => (string) $row['serial'],
+              'state'   => (int) $row['return_state'],
+              'comment' => (string) $row['return_comment'],
+          ];
+      }
+       $accessories = [];
+      foreach ($sheet->getAccessories() as $row) {
+          $accessories[] = [
+              'id'       => (int) $row['line_id'],
+              'name'     => (string) $row['name'],
+              'quantity' => (int) $row['quantity'],
+              'returned' => (int) $row['is_returned'] === 1,
+          ];
+      }
+       $state = [
+           array_map(static fn (array $line): array => [$line['id'], $line['state'], $line['comment']], $items),
+           array_map(static fn (array $line): array => [$line['id'], $line['returned']], $accessories),
+       ];
+       return [
+           'base'        => hash('sha256', (string) json_encode($state)),
+           'states'      => AssetsignItem::getReturnStates(),
+           'items'       => $items,
+           'accessories' => $accessories,
        ];
    }
 
@@ -311,7 +384,7 @@ class OfflineApp extends CommonGLPI
            'online'            => __('Réseau disponible', 'assetsign'),
            'offline'           => __('Pas de réseau', 'assetsign'),
            'pending'           => __('Saisies à envoyer : %d', 'assetsign'),
-           'send'              => __('Aller à l\'envoi vers GLPI', 'assetsign'),
+           'send'              => __('Voir mes saisies dans GLPI', 'assetsign'),
            'send_later'        => __('Vos saisies restent sur cet appareil. Envoyez-les quand le réseau est revenu.', 'assetsign'),
            'campaigns'         => __('Inventaires emportés', 'assetsign'),
            'sheets'            => __('Fiches emportées', 'assetsign'),
@@ -334,7 +407,39 @@ class OfflineApp extends CommonGLPI
            'checklist'         => __('Points de contrôle', 'assetsign'),
            'already_checked'   => __('déjà coché dans GLPI', 'assetsign'),
            'damage'            => __('État des lieux visuel', 'assetsign'),
-           'damage_help'       => __('Touchez l\'image à l\'endroit du défaut. Les repères déjà dans GLPI ne sont pas affichés ici.', 'assetsign'),
+           'damage_help'       => __('Touchez l\'image à l\'endroit du défaut.', 'assetsign'),
+           'damage_known'      => __('Repères carrés : déjà dans GLPI, à lire seulement. Les vôtres sont ronds.', 'assetsign'),
+           'marker_known'      => __('Déjà dans GLPI, repère n° %d', 'assetsign'),
+           'marker_empty'      => __('sans description', 'assetsign'),
+           'returns'           => __('Contrôle du retour', 'assetsign'),
+           'returns_help'      => __('Notez ce qui est rendu, manquant ou abîmé. GLPI met le matériel à jour à l\'envoi, comme depuis la fiche.', 'assetsign'),
+           'accessories'       => __('Accessoires rendus', 'assetsign'),
+           'return_state'      => __('État au retour', 'assetsign'),
+           'comment'           => __('Commentaire', 'assetsign'),
+           'create'            => __('Préparer une fiche', 'assetsign'),
+           'create_detail'     => __('Remise ou restitution, avec le matériel et les personnes emportés', 'assetsign'),
+           'create_item'       => __('Matériel', 'assetsign'),
+           'create_type'       => __('Type de fiche', 'assetsign'),
+           'handover'          => __('Remise', 'assetsign'),
+           'return'            => __('Restitution', 'assetsign'),
+           'create_person'     => __('Destinataire', 'assetsign'),
+           'create_holder'     => __('Dans GLPI, à votre départ : attribué à %s', 'assetsign'),
+           'create_no_holder'  => __('Dans GLPI, à votre départ : libre', 'assetsign'),
+           'create_no_person'  => __('Aucune personne emportée à qui remettre ce matériel. Avec le réseau, ajoutez-la dans Parc > AssetSign > Mobile.', 'assetsign'),
+           'create_none'       => __('Chaque matériel emporté a déjà sa fiche ci-dessous.', 'assetsign'),
+           'create_keep'       => __('Garder cette fiche', 'assetsign'),
+           'create_saved'      => __('Fiche gardée sur cet appareil. À l\'envoi, GLPI la crée en brouillon : rien ne part à la personne.', 'assetsign'),
+           'create_list'       => __('Fiches à créer dans GLPI', 'assetsign'),
+           'network_back'      => __('Le réseau est revenu. Saisies à envoyer : %d', 'assetsign'),
+           'send_now'          => __('Envoyer maintenant', 'assetsign'),
+           'send_auto'         => __('Vos saisies partiront toutes seules quand le réseau sera revenu.', 'assetsign'),
+           'sending'           => __('Envoi en cours...', 'assetsign'),
+           'sent'              => __('Saisies enregistrées dans GLPI : %d', 'assetsign'),
+           'sent_left'         => __('Saisies qui attendent votre décision : %d', 'assetsign'),
+           'send_session'      => __('Votre session GLPI est terminée. Vos saisies sont intactes : connectez-vous pour les envoyer.', 'assetsign'),
+           'send_network'      => __('Pas de réponse de GLPI. Vos saisies sont intactes et ne seront pas enregistrées deux fois.', 'assetsign'),
+           'send_account'      => __('Un autre compte GLPI est connecté : les données de cet appareil ont été effacées.', 'assetsign'),
+           'send_storage'      => __('Ce navigateur refuse d\'enregistrer des données sur l\'appareil (navigation privée, ou espace insuffisant).', 'assetsign'),
            'damage_text'       => __('Description du défaut', 'assetsign'),
            'damage_major'      => __('Défaut majeur', 'assetsign'),
            'marker'            => __('Repère n° %d', 'assetsign'),

@@ -33,6 +33,12 @@ the Free Software Foundation, either version 3 of the License, or
     <span class="pill" data-o-network role="status"></span>
   </header>
   <main>
+    <div role="status">
+      <div class="card row wrap" data-o-back-online hidden>
+        <span data-o-back-online-text></span>
+        <button type="button" class="primary" data-t="send_now" data-o-back-online-send></button>
+      </div>
+    </div>
     <section data-o-empty hidden>
       <div class="card" data-o-empty-texts>
         <p lang="fr">Rien n'est prêt sur cet appareil. Avec le réseau, ouvrez Parc &gt; AssetSign &gt; Mobile et choisissez ce que vous emportez.</p>
@@ -44,9 +50,18 @@ the Free Software Foundation, either version 3 of the License, or
     <section data-o-home hidden>
       <div class="card" data-o-pending hidden>
         <p><strong data-o-pending-count></strong></p>
-        <p data-t="send_later" data-o-when-offline></p>
-        <a class="button primary" href="front/mobile.php" data-t="send" data-o-when-online></a>
+        <p data-o-pending-text></p>
+        <p class="row wrap" data-o-when-online>
+          <button type="button" class="primary" data-t="send_now" data-o-send></button>
+          <a class="button" href="front/mobile.php" data-t="send"></a>
+        </p>
       </div>
+      <div class="card" data-o-result hidden>
+        <p role="status" aria-live="polite" data-o-result-text></p>
+        <ul data-o-created></ul>
+        <a class="button" href="front/mobile.php" data-t="send" data-o-result-link hidden></a>
+      </div>
+      <ul class="list" data-o-create-block hidden></ul>
       <div data-o-campaigns-block hidden><h2 data-t="campaigns"></h2><ul class="list" data-o-campaigns></ul></div>
       <div data-o-sheets-block hidden><h2 data-t="sheets"></h2><ul class="list" data-o-sheets></ul></div>
     </section>
@@ -74,6 +89,24 @@ the Free Software Foundation, either version 3 of the License, or
       <ul class="list" data-o-scans></ul>
     </section>
 
+    <section data-o-create hidden>
+      <button type="button" class="link" data-t="back" data-o-back></button>
+      <h2 data-t="create"></h2>
+      <p class="note" data-t="create_none" data-o-create-none hidden></p>
+      <form class="card" data-o-create-form>
+        <div class="field"><label for="o-item" data-t="create_item"></label><select id="o-item" data-o-item></select></div>
+        <p class="note" data-o-item-detail></p>
+        <div class="field"><label for="o-type" data-t="create_type"></label><select id="o-type" data-o-type></select></div>
+        <div class="field" data-o-person-block><label for="o-person" data-t="create_person"></label><select id="o-person" data-o-person></select></div>
+        <p class="warning" data-t="create_no_person" data-o-no-person hidden></p>
+        <div class="field" data-o-create-observations-block><label for="o-create-observations" data-t="observations"></label><textarea id="o-create-observations" rows="3" data-o-create-observations></textarea></div>
+        <button type="submit" class="primary" data-t="create_keep" data-o-create-keep></button>
+      </form>
+      <p class="saved" role="status" aria-live="polite" data-o-create-message></p>
+      <div data-o-planned-block hidden><h3 data-t="create_list"></h3><ul class="list" data-o-planned></ul></div>
+      <p class="note" data-t="no_signature"></p>
+    </section>
+
     <section data-o-sheet hidden>
       <button type="button" class="link" data-t="back" data-o-back></button>
       <h2 data-o-name></h2>
@@ -89,8 +122,16 @@ the Free Software Foundation, either version 3 of the License, or
         <div class="card" data-o-damage-block>
           <h3 data-t="damage"></h3>
           <p class="note" data-t="damage_help"></p>
+          <p class="note" data-t="damage_known" data-o-known-help></p>
           <div class="views" data-o-views></div>
+          <ul class="list" data-o-known></ul>
           <ul class="list" data-o-markers></ul>
+        </div>
+        <div class="card" data-o-returns-block>
+          <h3 data-t="returns"></h3>
+          <p class="note" data-t="returns_help"></p>
+          <div data-o-return-items></div>
+          <fieldset class="plain" data-o-accessories-block><legend data-t="accessories"></legend><div data-o-accessories></div></fieldset>
         </div>
       </fieldset>
       <div class="card">
@@ -104,6 +145,7 @@ the Free Software Foundation, either version 3 of the License, or
     </section>
   </main>
   <script src="js/offline/store.js"></script>
+  <script src="js/offline/sync.js"></script>
   <script src="lib/scan/jsQR.js"></script>
   <script src="js/inventory/camera.js"></script>
   <script src="js/offline/offline.js"></script>
