@@ -33,6 +33,8 @@ final class CampaignLogic
    public const TYPE_CHARTER = 1;
    /** Nouvelle version de conditions particulières (issue #558) : même parcours qu'une charte. */
    public const TYPE_TERMS = 2;
+   /** Confirmation du bureau d'appartenance (issue #670) : une réponse datée, sans signature. */
+   public const TYPE_OFFICE = 3;
    /** Campagnes où l'on signe un texte figé. */
    public const TEXT_TYPES = [self::TYPE_CHARTER, self::TYPE_TERMS];
 
@@ -125,6 +127,37 @@ final class CampaignLogic
             }
        }
        return $plan;
+   }
+
+   /** Issue #670 : suite donnée à une réponse sur le bureau d'appartenance. */
+   public const OFFICE_PENDING   = 'pending';
+   public const OFFICE_CONFIRMED = 'confirmed';
+   public const OFFICE_TO_FIX    = 'to_fix';
+   public const OFFICE_CORRECTED = 'corrected';
+
+   /**
+    * Issue #670 : où en est la réponse d'une personne, d'après le lieu de sa fiche aujourd'hui. Une
+    * correction appliquée puis effacée (synchronisation de l'annuaire, par exemple) redevient à traiter.
+    *
+    * @param int $answered lieu de la fiche au moment de la réponse
+    * @param int $proposed bureau proposé par la personne, 0 si elle n'en a pas proposé
+    * @param int $current lieu de la fiche aujourd'hui
+    * @param bool $isApplied la correction proposée a été appliquée depuis le suivi
+    * @return array{state: string, is_changed: bool} is_changed : le lieu n'est plus celui sur lequel porte la réponse
+    */
+   public static function officeFollowUp(int $status, int $answered, int $proposed, int $current, bool $isApplied): array {
+      if ($status === self::ATTESTATION_CONFIRMED) {
+          return ['state' => self::OFFICE_CONFIRMED, 'is_changed' => $current !== $answered];
+      }
+      if ($status !== self::ATTESTATION_DISCREPANCY) {
+          return ['state' => self::OFFICE_PENDING, 'is_changed' => false];
+      }
+      if ($current === $answered) {
+          return ['state' => self::OFFICE_TO_FIX, 'is_changed' => false];
+      }
+       // Sans bureau proposé, tout changement de lieu fait à la main vaut correction.
+       $isExpected = $proposed === 0 || $current === $proposed;
+       return ['state' => $isExpected || $isApplied ? self::OFFICE_CORRECTED : self::OFFICE_TO_FIX, 'is_changed' => !$isExpected];
    }
 
    /** Ce que la personne lit et atteste pour chaque matériel : tout le reste peut changer sans elle. */

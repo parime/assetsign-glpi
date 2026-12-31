@@ -640,6 +640,26 @@ Le lieu recherché a un contour épais et une épingle avec son nom ; il est aus
 
 Droits : voir le plan demande la lecture des attributions et du lieu ; déposer, remplacer ou supprimer le plan demande la modification des deux ; placer un matériel demande la modification des attributions et de ce matériel. Chacun ne voit que le matériel et les tickets qu'il peut ouvrir dans GLPI : deux personnes peuvent donc voir des repères différents. L'image est aussi un document de GLPI, soumis aux droits des documents.
 
+### Faire confirmer son bureau à chaque personne
+
+Une campagne « Confirmation du bureau d'appartenance » demande à chaque personne si le lieu de sa fiche GLPI est bien son bureau. Elle est proposée quand l'option « Placer le matériel sur le plan des locaux » est active. Aucune signature n'est demandée.
+
+![Une personne vérifie son bureau, entouré sur le plan de l'étage](docs/screenshots/campagne-bureau.png)
+
+1. **Lancer** : Parc > AssetSign > Attributions > Campagnes d'attestation, « Nouvelle campagne », type « Confirmation du bureau d'appartenance ». Choisissez l'entité, les groupes ou profils et la date limite. Tous les comptes actifs du périmètre reçoivent la demande, même sans matériel.
+2. **Répondre** : la personne ouvre le lien reçu, ou « Mes documents à signer ». Elle voit le nom complet de son lieu et, si son contour est dessiné, son seul bureau entouré sur le plan, sans matériel ni nom d'autres personnes. Elle clique sur **C'est bien mon bureau**, ou sur **Ce n'est pas mon bureau** pour choisir le bon ou le décrire.
+3. **Corriger** : la fiche GLPI ne change pas toute seule. Dans le suivi de la campagne, **Appliquer à la fiche GLPI** enregistre le bureau proposé ; il faut le droit de modifier la fiche de la personne. Un bureau seulement décrit se corrige à la main dans la fiche.
+
+Le suivi et l'export CSV indiquent, pour chaque personne :
+
+- **Confirmé**, **À corriger**, **Corrigé** ou **Sans réponse** ;
+- **Sans contour sur le plan** : la personne peut répondre d'après le nom du lieu ; le dessin reste à faire. Une fiche sans lieu est signalée aussi, et la personne est invitée à proposer son bureau ;
+- **Lieu changé depuis la réponse** : le lieu de la fiche n'est plus celui que la personne avait vu.
+
+Relances, clôture, ajout ou retrait de personnes et synchronisation fonctionnent comme pour les autres campagnes. Une réponse enregistrée n'est pas une preuve signée : elle ne figure pas dans l'export des preuves.
+
+**Annuaire (LDAP)** : si GLPI reprend le lieu des personnes depuis l'annuaire, corrigez-le aussi dans l'annuaire. Sinon la prochaine synchronisation remet l'ancien lieu, et le suivi repasse à « À corriger ».
+
 ### Imputer le matériel au budget du service
 
 À l'attribution signée, le budget de l'onglet **Gestion** du matériel devient celui du service de la personne. À la restitution signée, il revient au budget de stock. Option par entité, désactivée par défaut : Configuration > Plugins > AssetSign > Général > **Régler les budgets**.
@@ -1546,6 +1566,26 @@ The location you are looking for has a thick outline and a pin with its name; it
 **What a manager sees**: the image of the plan, the name and the outline of the person's office, nothing else. The equipment and the other locations are not sent. No right on locations is needed, and the "My team" rule is checked on every display, image included. Anything written on the image itself remains visible: upload a plan without people's names.
 
 Rights: viewing the plan requires reading assignments and the location; uploading, replacing or deleting it requires updating both; placing an item requires updating assignments and this item. Each person sees only the equipment and tickets they can open in GLPI, so two people may see different markers. The image is also a GLPI document, subject to the rights on documents.
+
+### Asking everyone to confirm their office
+
+An "Office confirmation" campaign asks each person whether the location in their GLPI record really is their office. It is offered when the "Place equipment on a floor plan of the premises" option is on. No signature is requested.
+
+![A person checks their office, outlined on the floor plan](docs/screenshots/campagne-bureau.png)
+
+1. **Launch**: Assets > AssetSign > Assignments > Attestation campaigns, "New campaign", type "Office confirmation". Choose the entity, the groups or profiles and the deadline. Every active account in the scope receives the request, even without equipment.
+2. **Answer**: the person opens the link they received, or "My documents to sign". They see the full name of their location and, if its outline is drawn, only their own office circled on the floor plan, without equipment or other people's names. They click **This is my office**, or **This is not my office** to choose the right one or describe it.
+3. **Correct**: the GLPI record does not change by itself. In the campaign follow-up, **Apply to the GLPI record** saves the proposed office; this requires the right to update the person's record. An office that was only described is corrected by hand in the record.
+
+The follow-up and the CSV export show, for each person:
+
+- **Confirmed**, **To correct**, **Corrected** or **No answer**;
+- **No outline on the floor plan**: the person can answer from the name of the location; the outline is still to be drawn. A record without a location is flagged too, and the person is invited to propose their office;
+- **Location changed since the answer**: the location in the record is no longer the one the person saw.
+
+Reminders, closing, adding or removing people and synchronisation work as in the other campaigns. A recorded answer is not signed evidence: it is not part of the evidence export.
+
+**Directory (LDAP)**: if GLPI takes people's location from the directory, correct it there too. Otherwise the next synchronisation restores the old location, and the follow-up goes back to "To correct".
 
 ### Charging equipment to the department's budget
 

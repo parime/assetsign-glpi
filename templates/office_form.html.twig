@@ -1,0 +1,113 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #670 : une personne confirme son bureau d'appartenance, ou le dit faux. Le plan ne montre que le contour
+   de son bureau : ni matériel, ni nom, ni autre lieu. Un gestionnaire lit la réponse, sans le plan. #}
+<div class="container-lg my-3" id="assetsign-office-form">
+  <div class="card mb-3">
+    <div class="card-header d-flex flex-wrap align-items-center gap-2">
+      <h3 class="card-title mb-0"><i class="ti ti-map-pin me-2" aria-hidden="true"></i>{{ is_holder ? __('Votre bureau', 'assetsign') : __('Bureau de %s', 'assetsign')|format(user_name) }}</h3>
+      {% if not is_ignored %}
+        {% set state_class = {pending: 'bg-secondary-subtle text-secondary-emphasis', confirmed: 'bg-success-subtle text-success-emphasis', to_fix: 'bg-warning-subtle text-warning-emphasis', corrected: 'bg-success-subtle text-success-emphasis'}[office.state] %}
+        <span class="badge {{ state_class }}">{{ office.state_label }}</span>
+      {% endif %}
+      {% if campaign_url %}<a href="{{ campaign_url }}" class="ms-auto small text-decoration-underline">{{ __('Suivi de la campagne', 'assetsign') }}</a>{% endif %}
+    </div>
+    <div class="card-body">
+      <div class="text-muted mb-3">{{ campaign.name }}{% if campaign.date_deadline %} - {{ __('à rendre avant le %s', 'assetsign')|format(campaign.date_deadline|formatted_date) }}{% endif %}</div>
+      <div class="text-muted small">{{ is_holder ? __('Bureau indiqué dans votre fiche GLPI', 'assetsign') : __('Bureau de la fiche', 'assetsign') }}</div>
+      {% if current %}
+        <div class="h2 mb-0" id="assetsign-office-current">{{ current }}</div>
+      {% else %}
+        <div class="h3 mb-0" id="assetsign-office-current">{{ is_holder ? __('Votre fiche n\'indique aucun bureau.', 'assetsign') : __('Aucun lieu dans la fiche', 'assetsign') }}</div>
+      {% endif %}
+      {% if is_holder and can_answer and current and not plan %}
+        <div class="text-muted mt-2"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('Ce bureau n\'est pas encore dessiné sur un plan : répondez d\'après son nom.', 'assetsign') }}</div>
+      {% endif %}
+    </div>
+    {% if plan %}
+      <div class="card-body border-top">
+        <div class="assetsign-plan-view" tabindex="0" role="region" aria-label="{{ __('Plan', 'assetsign') }}">
+          <div class="assetsign-plan-stage">
+            <img src="{{ plan_url }}" width="{{ plan.width }}" height="{{ plan.height }}" draggable="false" alt="{{ (points ? __('Plan où votre bureau est entouré : %s', 'assetsign') : __('Plan de votre bureau : %s', 'assetsign'))|format(current) }}">
+            {% if points %}
+              <svg class="assetsign-plan-outlines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <g class="assetsign-plan-outline is-current"><polygon points="{{ points }}" vector-effect="non-scaling-stroke"></polygon></g>
+              </svg>
+            {% endif %}
+          </div>
+        </div>
+        {% if points %}<div class="small text-muted mt-1">{{ __('Votre bureau est entouré en violet.', 'assetsign') }}</div>{% endif %}
+      </div>
+    {% endif %}
+  </div>
+
+  {% if is_ignored %}
+    <div class="alert alert-info d-block"><i class="ti ti-info-circle me-1" aria-hidden="true"></i>{{ __('Cette demande ne concerne plus cette personne : aucune réponse n\'est attendue.', 'assetsign') }}</div>
+  {% elseif attestation.status == 1 %}
+    <div class="alert alert-success d-block" id="assetsign-office-answer"><i class="ti ti-circle-check me-1" aria-hidden="true"></i>{{ __('Bureau confirmé le %1$s : %2$s', 'assetsign')|format(attestation.date_answered|formatted_datetime, answered) }}</div>
+  {% elseif attestation.status == 2 %}
+    <div class="alert alert-warning d-block" id="assetsign-office-answer">
+      <div><strong>{{ answered ? __('Bureau signalé comme faux le %s', 'assetsign')|format(attestation.date_answered|formatted_datetime) : __('Date de réponse', 'assetsign') ~ ' : ' ~ attestation.date_answered|formatted_datetime }}</strong></div>
+      {% if answered %}<div>{{ __('Bureau de la fiche ce jour-là : %s', 'assetsign')|format(answered) }}</div>{% endif %}
+      {% if proposed %}<div>{{ __('Bureau proposé : %s', 'assetsign')|format(proposed) }}</div>{% endif %}
+      {% if attestation.comment %}<div class="mt-1" style="white-space: pre-line;">« {{ attestation.comment }} »</div>{% endif %}
+      <div class="mt-1">{{ office.state == 'corrected' ? __('La fiche GLPI a été corrigée.', 'assetsign') : __('La fiche GLPI n\'est pas encore corrigée : un gestionnaire doit vérifier.', 'assetsign') }}</div>
+    </div>
+  {% endif %}
+  {% if office.is_changed and not is_ignored %}
+    <div class="alert alert-info d-block" id="assetsign-office-changed"><i class="ti ti-refresh-alert me-1" aria-hidden="true"></i>{{ __('Le lieu de la fiche a changé depuis cette réponse. Il indique maintenant : %s', 'assetsign')|format(current ?: __('aucun lieu', 'assetsign')) }}</div>
+  {% endif %}
+
+  {% if can_answer %}
+    <div class="row g-3">
+      {% if current %}
+        <div class="col-lg-5">
+          <div class="card border-success h-100">
+            <div class="card-body">
+              <h3 class="card-title"><i class="ti ti-circle-check me-2" aria-hidden="true"></i>{{ __('Le bureau est le bon', 'assetsign') }}</h3>
+              <p>{{ __('Votre réponse est enregistrée avec la date du jour. Aucune signature n\'est demandée.', 'assetsign') }}</p>
+              <form method="post" action="{{ action }}">
+                <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+                <input type="hidden" name="id" value="{{ attestation.id }}">
+                <input type="hidden" name="location_seen" value="{{ office.current_id }}">
+                <button type="submit" name="confirm_office" value="1" class="btn btn-success"><i class="ti ti-check me-1" aria-hidden="true"></i>{{ __('C\'est bien mon bureau', 'assetsign') }}</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      {% endif %}
+      <div class="{{ current ? 'col-lg-7' : 'col-12' }}">
+        <div class="card border-warning h-100">
+          <div class="card-body">
+            <h3 class="card-title"><i class="ti ti-map-pin-question me-2" aria-hidden="true"></i>{{ current ? __('Le bureau n\'est pas le bon', 'assetsign') : __('Indiquez votre bureau', 'assetsign') }}</h3>
+            <form method="post" action="{{ action }}">
+              <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+              <input type="hidden" name="id" value="{{ attestation.id }}">
+              <input type="hidden" name="location_seen" value="{{ office.current_id }}">
+              {% if location_dropdown %}
+                <label class="form-label" for="dropdown_locations_id_proposed{{ dropdown_rand }}">{{ __('Votre bureau', 'assetsign') }}</label>
+                <div class="mb-3">{{ location_dropdown|raw }}</div>
+              {% endif %}
+              <label class="form-label" for="assetsign-office-comment">{{ __('Commentaire', 'assetsign') }}</label>
+              <textarea class="form-control" name="comment" id="assetsign-office-comment" rows="3" maxlength="{{ comment_max }}" aria-describedby="assetsign-office-hint"></textarea>
+              <div class="form-text" id="assetsign-office-hint">{{ __('Choisissez votre bureau, ou décrivez-le s\'il n\'est pas dans la liste. Votre fiche ne change pas tout de suite : un gestionnaire vérifie d\'abord.', 'assetsign') }}</div>
+              <button type="submit" name="report_office" value="1" class="btn btn-primary mt-2"><i class="ti ti-send me-1" aria-hidden="true"></i>{{ current ? __('Ce n\'est pas mon bureau', 'assetsign') : __('Envoyer mon bureau', 'assetsign') }}</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  {% endif %}
+</div>

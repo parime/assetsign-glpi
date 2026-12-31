@@ -1,0 +1,73 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #670 : suivi d'une campagne de confirmation du bureau. Paramètres : lines (Campaign::getReportLines()), people,
+   applicable (OfficeConfirmation::applicable()), campaign_id, action, attestation_url, location_url,
+   can_see_location, csrf_token. #}
+{% set can_change_people = people.can_manage|default(false) %}
+<div class="card" id="assetsign-office">
+  <div class="table-responsive">
+    <table class="table table-vcenter card-table">
+      <thead>
+        <tr>
+          <th>{{ __('Personne', 'assetsign') }}</th>
+          <th>{{ __('Bureau de la fiche', 'assetsign') }}</th>
+          <th>{{ __('Statut') }}</th>
+          <th>{{ __('Date de réponse', 'assetsign') }}</th>
+          <th>{{ __('Correction demandée', 'assetsign') }}</th>
+          <th>{{ __('Relances', 'assetsign') }}</th>
+          {% if can_change_people %}<th class="w-1 position-relative"><span class="visually-hidden">{{ _n('Action', 'Actions', 2) }}</span></th>{% endif %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for line in lines|filter(l => not l.is_ignored) %}
+          {% set office = line.office %}
+          {% set state_class = {pending: 'bg-secondary-subtle text-secondary-emphasis', confirmed: 'bg-success-subtle text-success-emphasis', to_fix: 'bg-warning-subtle text-warning-emphasis', corrected: 'bg-success-subtle text-success-emphasis'}[office.state] %}
+          <tr>
+            <td><a href="{{ attestation_url ~ line.id }}">{{ line.user }}</a>{{ include('@assetsign/_campaign_person_note.html.twig', {line: line}, with_context = false) }}</td>
+            <td>
+              {% if office.current_id > 0 %}
+                {% if can_see_location %}<a href="{{ location_url ~ office.current_id }}">{{ office.current }}</a>{% else %}{{ office.current }}{% endif %}
+              {% endif %}
+              {% if not office.is_located %}<div><span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-map-off me-1" aria-hidden="true"></i>{{ office.plan_label }}</span></div>{% endif %}
+            </td>
+            <td><span class="badge {{ state_class }}">{{ office.state_label }}</span></td>
+            <td>{{ line.date_answered ? line.date_answered|formatted_datetime : '-' }}</td>
+            <td>
+              {% if office.is_changed %}<div class="small"><i class="ti ti-refresh-alert me-1" aria-hidden="true"></i>{{ __('Lieu changé depuis la réponse, donnée pour : %s', 'assetsign')|format(office.answered ?: __('aucun lieu', 'assetsign')) }}</div>{% endif %}
+              {% if office.proposed %}<div>{{ __('Bureau proposé : %s', 'assetsign')|format(office.proposed) }}</div>{% endif %}
+              {% if line.comment %}<div class="small text-muted">« {{ line.comment }} »</div>{% endif %}
+              {% if office.date_applied %}<div class="small text-muted">{{ __('Appliquée le %1$s par %2$s', 'assetsign')|format(office.date_applied|formatted_datetime, office.applied_by) }}</div>{% endif %}
+              {% if line.id in applicable %}
+                <form method="post" action="{{ action }}" class="mt-1">
+                  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+                  <input type="hidden" name="id" value="{{ campaign_id }}">
+                  <button type="submit" name="apply_office" value="{{ line.id }}" class="btn btn-outline-primary btn-sm"><i class="ti ti-user-edit me-1" aria-hidden="true"></i>{{ __('Appliquer à la fiche GLPI', 'assetsign') }}</button>
+                </form>
+              {% elseif office.can_apply %}
+                <div class="small text-muted">{{ __('Vous n\'avez pas le droit de modifier la fiche de cette personne.', 'assetsign') }}</div>
+              {% elseif office.state == 'to_fix' %}
+                <div class="small text-muted">{{ __('À corriger à la main dans la fiche de la personne.', 'assetsign') }}</div>
+              {% endif %}
+            </td>
+            <td>{{ line.reminders }}</td>
+            {% if can_change_people %}<td>{% if line.status == 0 %}{{ include('@assetsign/_campaign_ignore.html.twig', {line: line, people: people, campaign_id: campaign_id, id_field: 'id', action: action, csrf_token: csrf_token}, with_context = false) }}{% endif %}</td>{% endif %}
+          </tr>
+        {% else %}
+          <tr><td colspan="7" class="text-muted">{{ __('Aucune personne n\'a été invitée.', 'assetsign') }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>

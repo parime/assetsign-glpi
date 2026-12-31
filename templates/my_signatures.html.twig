@@ -77,7 +77,7 @@
                 <td>{{ row.technician }}</td>
                 <td>
                   {% if row.departure_url is defined %}
-                    <a href="{{ row.departure_url }}" class="btn btn-primary"><i class="ti ti-writing-sign me-1"></i>{{ __('Signer', 'assetsign') }}</a>
+                    <a href="{{ row.departure_url }}" class="btn btn-primary"><i class="ti {{ row.is_answer|default(false) ? 'ti-message-check' : 'ti-writing-sign' }} me-1"></i>{{ row.is_answer|default(false) ? __('Répondre', 'assetsign') : __('Signer', 'assetsign') }}</a>
                   {% else %}
                   <form method="post" action="{{ action }}" class="m-0">
                     <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">

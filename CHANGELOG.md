@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Campagne « Confirmation du bureau d'appartenance »** (#670). Chaque personne voit le lieu de sa fiche GLPI,
+  entouré sur le plan de l'étage quand son contour est dessiné, puis répond « C'est bien mon bureau » ou « Ce n'est
+  pas mon bureau » en proposant le bon. Aucune signature. La fiche GLPI ne change pas toute seule : un gestionnaire
+  applique la correction depuis le suivi de la campagne. Le suivi et l'export CSV distinguent les bureaux
+  confirmés, à corriger, corrigés, sans réponse et sans contour, et signalent un lieu changé depuis la réponse.
+  Envois, relances, choix et synchronisation des personnes sont ceux des autres campagnes. Proposée quand l'option
+  « Placer le matériel sur le plan des locaux » est active (désactivée par défaut).
 - **Plan d'un étage visible dans ses bureaux, et contour de chaque lieu** (#657). Un lieu sans plan montre celui
   du plus proche lieu qui le contient, avec un lien vers ce lieu ; un plan déposé sur le lieu passe devant, et le
   retirer fait revenir le plan hérité. Depuis un bureau ou un secteur, son contour se dessine sur le plan à la

@@ -222,14 +222,15 @@ class ProofExport extends CommonGLPI
 
        $and = [[$table . '.entities_id' => $entities]];
       if (in_array($kind, [self::KIND_ATTESTATION, self::KIND_CHARTER], true)) {
-          $charters = new \Glpi\DBAL\QuerySubQuery([
+          // Issue #670 : une confirmation de bureau n'a pas de PDF, elle n'est ni l'un ni l'autre.
+          $campaigns = new \Glpi\DBAL\QuerySubQuery([
               'SELECT' => 'id',
               'FROM'   => Campaign::getTable(),
-              'WHERE'  => ['type' => CampaignLogic::TEXT_TYPES],
+              'WHERE'  => ['type' => $kind === self::KIND_CHARTER ? CampaignLogic::TEXT_TYPES : [...CampaignLogic::TEXT_TYPES, CampaignLogic::TYPE_OFFICE]],
           ]);
           $and[] = $kind === self::KIND_CHARTER
-              ? ['plugin_assetsign_campaigns_id' => $charters]
-              : ['NOT' => ['plugin_assetsign_campaigns_id' => $charters]];
+              ? ['plugin_assetsign_campaigns_id' => $campaigns]
+              : ['NOT' => ['plugin_assetsign_campaigns_id' => $campaigns]];
       }
       if ($filters['date_from'] !== '') {
           $and[] = [$dateField => ['>=', $filters['date_from'] . ' 00:00:00']];

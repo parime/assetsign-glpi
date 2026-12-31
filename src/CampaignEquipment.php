@@ -35,9 +35,9 @@ final class CampaignEquipment
    public function __construct(private readonly Campaign $campaign) {
    }
 
-   /** Une charte ne liste aucun matériel. */
+   /** Une charte ou une confirmation de bureau ne liste aucun matériel. */
    public function isAvailable(): bool {
-       return $this->campaign->isOpen() && !$this->campaign->isOnDemand() && !$this->campaign->isCharter();
+       return $this->campaign->isOpen() && !$this->campaign->isOnDemand() && $this->campaign->listsEquipment();
    }
 
    /**

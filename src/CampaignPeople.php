@@ -419,7 +419,7 @@ final class CampaignPeople
           throw new \RuntimeException(self::lostScopeMessage());
       }
        $users = $this->campaign->findUsersInScope();
-      if (!$this->campaign->isCharter()) {
+      if ($this->campaign->listsEquipment()) {
           // Une personne qui n'a plus de matériel reste : sa liste figée lui sert à signaler l'écart.
           $listed = $this->people();
           return [$users, array_values(array_filter(

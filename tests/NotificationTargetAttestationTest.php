@@ -35,7 +35,7 @@ use NotificationTemplateTranslation;
  */
 final class NotificationTargetAttestationTest extends AssetsignTestCase
 {
-   private const EVENTS = ['attestation_invitation', 'attestation_reminder', 'attestation_discrepancy', 'charter_invitation', 'charter_reminder', 'terms_invitation', 'terms_reminder'];
+   private const EVENTS = ['attestation_invitation', 'attestation_reminder', 'attestation_discrepancy', 'charter_invitation', 'charter_reminder', 'terms_invitation', 'terms_reminder', 'office_invitation', 'office_reminder', 'office_discrepancy'];
 
    private function addEmail(int $usersId, string $email): void {
        global $DB;
@@ -171,7 +171,7 @@ final class NotificationTargetAttestationTest extends AssetsignTestCase
 
        $notifications = $this->installedNotifications();
        $this->assertEqualsCanonicalizing(self::EVENTS, array_keys($notifications));
-       $this->assertSame(7, countElementsInTable(NotificationTemplate::getTable(), ['itemtype' => Attestation::class]));
+       $this->assertSame(10, countElementsInTable(NotificationTemplate::getTable(), ['itemtype' => Attestation::class]));
 
        $expectedTargets = [
            'attestation_invitation'  => NotificationTargetAttestation::TARGET_HOLDER,
@@ -181,6 +181,9 @@ final class NotificationTargetAttestationTest extends AssetsignTestCase
            'charter_reminder'        => NotificationTargetAttestation::TARGET_HOLDER,
            'terms_invitation'        => NotificationTargetAttestation::TARGET_HOLDER,
            'terms_reminder'          => NotificationTargetAttestation::TARGET_HOLDER,
+           'office_invitation'       => NotificationTargetAttestation::TARGET_HOLDER,
+           'office_reminder'         => NotificationTargetAttestation::TARGET_HOLDER,
+           'office_discrepancy'      => NotificationTargetAttestation::TARGET_CAMPAIGN_OWNER,
        ];
        foreach ($expectedTargets as $event => $targetId) {
            $targets = array_map('intval', array_column(iterator_to_array($DB->request([

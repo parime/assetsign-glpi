@@ -42,6 +42,9 @@ use User;
  * - signaler un écart (matériel manquant, en trop ou inconnu) avec un commentaire : un ticket GLPI
  *   est ouvert au nom de la personne, rattaché au matériel listé, et le gestionnaire du parc qui a
  *   lancé la campagne est prévenu.
+ *
+ * Issue #670 : dans une campagne de confirmation du bureau, la réponse passe par OfficeConfirmation, sans
+ * signature ni ticket ; `locations_id` et `location_name` gardent le lieu sur lequel porte la réponse.
  */
 class Attestation extends Compat\Base\AttestationBase
 {
@@ -149,6 +152,7 @@ class Attestation extends Compat\Base\AttestationBase
       if (!$this->isAnswerable()) {
           throw new \RuntimeException(__('Cette attestation n\'attend plus de réponse.', 'assetsign'));
       }
+       $this->assertSignable();
        $items = $this->getItemsToSign();
        $this->assertListSeen($items, $seen);
        SignatureImageValidator::assertValid($signaturePngDataUrl);
@@ -215,6 +219,7 @@ class Attestation extends Compat\Base\AttestationBase
       if (!$this->isAnswerable()) {
           throw new \RuntimeException(__('Cette attestation n\'attend plus de réponse.', 'assetsign'));
       }
+       $this->assertSignable();
        $this->assertListSeen($this->getItemsToSign(), $seen);
       if ($this->isCharter()) {
           // Une charte se signe ou reste sans réponse (ticket des non-signataires à l'échéance).
@@ -285,6 +290,18 @@ class Attestation extends Compat\Base\AttestationBase
        return $this->getCampaign()?->isCharter() ?? false;
    }
 
+   /** Issue #670 : confirmation du bureau d'appartenance. */
+   public function isOffice(): bool {
+       return $this->getCampaign()?->isOffice() ?? false;
+   }
+
+   /** @throws \RuntimeException la campagne ne se signe pas : la réponse passe par OfficeConfirmation */
+   private function assertSignable(): void {
+      if ($this->isOffice()) {
+          throw new \RuntimeException(__('Cette demande porte sur votre bureau : répondez avec les boutons de la page.', 'assetsign'));
+      }
+   }
+
    private function storePdf(string $binary, User $user, ?Campaign $campaign): int {
        $tmpName = 'assetsign_attestation_' . bin2hex(random_bytes(16)) . '.pdf';
       if (file_put_contents(GLPI_TMP_DIR . '/' . $tmpName, $binary) === false) {
@@ -338,6 +355,11 @@ class Attestation extends Compat\Base\AttestationBase
                 `date_items` timestamp NULL DEFAULT NULL,
                 `gaps` text,
                 `comment` text,
+                `locations_id` int unsigned NOT NULL DEFAULT 0,
+                `location_name` text,
+                `locations_id_proposed` int unsigned NOT NULL DEFAULT 0,
+                `users_id_applied` int unsigned NOT NULL DEFAULT 0,
+                `date_applied` timestamp NULL DEFAULT NULL,
                 `tickets_id` int unsigned NOT NULL DEFAULT 0,
                 `documents_id` int unsigned NOT NULL DEFAULT 0,
                 `signature_hash` varchar(64) NOT NULL DEFAULT '',
@@ -367,6 +389,15 @@ class Attestation extends Compat\Base\AttestationBase
        // Issue #628 : dernière synchronisation du matériel listé.
       if (!$DB->fieldExists($table, 'date_items')) {
           $migration->addField($table, 'date_items', 'timestamp', ['after' => 'items']);
+          $migration->migrationOneTable($table);
+      }
+       // Issue #670 : lieu sur lequel porte la réponse, bureau proposé, correction appliquée.
+      if (!$DB->fieldExists($table, 'locations_id')) {
+          $migration->addField($table, 'locations_id', 'fkey', ['after' => 'comment']);
+          $migration->addField($table, 'location_name', 'text', ['after' => 'locations_id']);
+          $migration->addField($table, 'locations_id_proposed', 'fkey', ['after' => 'location_name']);
+          $migration->addField($table, 'users_id_applied', 'fkey', ['after' => 'locations_id_proposed']);
+          $migration->addField($table, 'date_applied', 'timestamp', ['after' => 'users_id_applied']);
           $migration->migrationOneTable($table);
       }
    }
