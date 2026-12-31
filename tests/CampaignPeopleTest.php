@@ -253,7 +253,7 @@ final class CampaignPeopleTest extends AssetsignTestCase
        $entityId = $this->entity('groupe');
        $this->person($entityId, 'Nils');
        $campaign = $this->launch($entityId);
-       $campaign->fields['groups_id'] = 999999999;
+       $campaign->fields['people_scope'] = '{"groups":[999999999]}';
        $people = new CampaignPeople($campaign);
        $this->assertRefused(static fn () => $people->plan(), 'Le groupe n\'existe plus.');
        $view = $people->viewData(true);

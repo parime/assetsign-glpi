@@ -26,6 +26,7 @@ use GlpiPlugin\Assetsign\Campaign;
 use GlpiPlugin\Assetsign\CampaignLogic;
 use GlpiPlugin\Assetsign\CampaignPeople;
 use GlpiPlugin\Assetsign\CampaignQueue;
+use GlpiPlugin\Assetsign\CampaignScope;
 use GlpiPlugin\Assetsign\Profile;
 use GlpiPlugin\Assetsign\Security\CsvCell;
 
@@ -54,8 +55,6 @@ if (isset($_POST['launch_resign'])) {
          'only_outdated' => true,
          'entities_id'   => $launchEntityId,
          'is_recursive'  => true,
-         'groups_id'     => 0,
-         'profiles_id'   => 0,
          'date_deadline' => date('Y-m-d', strtotime('+' . $deadlineDays . ' days')),
       ]);
    } catch (\RuntimeException $e) {
@@ -79,14 +78,13 @@ if (isset($_POST['launch'])) {
       throw new \Glpi\Exception\Http\AccessDeniedHttpException();
    }
    try {
-      $campaign = Campaign::launch([
+      // Issue #636 : groupes et profils à inclure et à exclure, contrôlés par CampaignScope.
+      $campaign = Campaign::launch(array_intersect_key($_POST, CampaignScope::LISTS) + [
          'name'          => (string) ($_POST['name'] ?? ''),
          'type'          => (int) ($_POST['type'] ?? CampaignLogic::TYPE_HOLDING),
          'charters_id'   => (int) ($_POST['charters_id'] ?? 0),
          'entities_id'   => $launchEntityId,
          'is_recursive'  => !empty($_POST['is_recursive']),
-         'groups_id'     => (int) ($_POST['groups_id'] ?? 0),
-         'profiles_id'   => (int) ($_POST['profiles_id'] ?? 0),
          'users_id_manager' => (int) ($_POST['users_id_manager'] ?? 0),
          'date_deadline' => (string) ($_POST['date_deadline'] ?? ''),
       ]);
@@ -246,18 +244,6 @@ if ($id > 0 && ($_GET['export'] ?? '') === 'pdf') {
 
 Html::header(Campaign::getTypeName(1), $_SERVER['PHP_SELF'], 'assets', \GlpiPlugin\Assetsign\Menu::class, \GlpiPlugin\Assetsign\Campaign::class);
 
-$groupDropdown = '';
-$profileDropdown = '';
-if ($id === 0) {
-   $groupDropdown = Group::dropdown([
-      'name'        => 'groups_id',
-      'display'     => false,
-      'entity'      => Session::getActiveEntity(),
-      'entity_sons' => true,
-   ]);
-   $profileDropdown = \Profile::dropdown(['name' => 'profiles_id', 'display' => false]);
-}
-
 // Issue #573 : responsable, choisi au lancement puis modifiable tant que la campagne est ouverte.
 $canSetManager = $id === 0 || ($campaign->isOpen() && !$campaign->isOnDemand() && (bool) $campaign->can($id, UPDATE));
 $managerDropdown = $canSetManager ? (string) User::dropdown([
@@ -306,8 +292,7 @@ TemplateRenderer::getInstance()->display('@assetsign/campaign_form.html.twig', [
    'deletion_impact'  => $id > 0 ? $campaign->getDeletionImpact() : null,
    'entity_id'        => Session::getActiveEntity(),
    'entity_name'      => Dropdown::getDropdownName('glpi_entities', Session::getActiveEntity()),
-   'group_dropdown'   => $groupDropdown,
-   'profile_dropdown' => $profileDropdown,
+   'scope'            => $id === 0 ? CampaignScope::formData((int) Session::getActiveEntity()) : null,
    'default_deadline' => date('Y-m-d', strtotime('+30 days')),
    'action'           => $selfUrl,
    'attestation_url'  => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/attestation.form.php?id=',

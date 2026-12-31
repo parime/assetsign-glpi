@@ -40,6 +40,9 @@
 <table class="info-table">
     <tr><th>{{ __('Lancée le', 'assetsign') }}</th><td>{{ campaign.date_creation|date('d/m/Y') }}</td></tr>
     <tr><th>{{ __('Date limite', 'assetsign') }}</th><td>{{ campaign.date_deadline ? campaign.date_deadline|date('d/m/Y') : '-' }}</td></tr>
+    {# Issue #636 : à qui la campagne s'adresse. #}
+    {% for line in audience|default([]) %}<tr><th>{{ line.label }}</th><td>{{ line.value }}</td></tr>
+    {% endfor %}
     <tr><th>{{ __('Personnes concernées', 'assetsign') }}</th><td>{{ stats.total }}</td></tr>
     <tr><th>{{ __('Attestations confirmées', 'assetsign') }}</th><td>{{ stats.confirmed }}</td></tr>
     <tr><th>{{ __('Écarts signalés', 'assetsign') }}</th><td>{{ stats.discrepancy }}</td></tr>

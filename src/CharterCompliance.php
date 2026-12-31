@@ -484,8 +484,6 @@ final class CharterCompliance
          'charters_id'      => $this->charter->getID(),
          'entities_id'      => (int) $this->campaignEntity(),
          'is_recursive'     => !empty($this->charter->fields['is_recursive']),
-         'groups_id'        => 0,
-         'profiles_id'      => 0,
          'users_id_manager' => (int) ($post['users_id_manager'] ?? 0),
          'date_deadline'    => is_string($post['date_deadline'] ?? null) ? $post['date_deadline'] : '',
          'users_ids'        => $this->selectableIds(explode(',', $people)),

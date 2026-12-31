@@ -1,0 +1,45 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #636 : groupes et profils d'une campagne, à inclure et à exclure. Listes à choix multiple de GLPI.
+   Paramètre : scope (CampaignScope::formData()). #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% set group_options = {multiple: true, is_horizontal: false, full_width: true, addicon: false, entity: scope.entity, entity_sons: true} %}
+{% set profile_options = {multiple: true, is_horizontal: false, full_width: true, addicon: false} %}
+<fieldset class="border rounded p-3 mt-3" id="assetsign-campaign-scope">
+  <legend class="float-none w-auto px-2 mb-0 fs-3">{{ __('Qui reçoit la demande ?', 'assetsign') }}</legend>
+  <div class="row g-4">
+    <div class="col-md-6">
+      <h4 class="mb-1"><i class="ti ti-user-check text-green me-1"></i>{{ __('Inclure', 'assetsign') }}</h4>
+      <p class="text-muted small mb-2">{{ __('Listes vides : toutes les personnes de l\'entité. Être dans un seul des groupes suffit. Avec des groupes et des profils, il faut un des groupes et un des profils.', 'assetsign') }}</p>
+      {% if scope.can_groups %}{{ fields.dropdownField('Group', 'groups', [], __('Groupes à inclure', 'assetsign'), group_options) }}{% endif %}
+      {% if scope.can_profiles %}{{ fields.dropdownField('Profile', 'profiles', [], __('Profils à inclure', 'assetsign'), profile_options) }}{% endif %}
+    </div>
+    <div class="col-md-6">
+      <h4 class="mb-1"><i class="ti ti-user-off text-red me-1"></i>{{ __('Exclure', 'assetsign') }}</h4>
+      <p class="text-muted small mb-2">{{ __('Un seul groupe ou profil exclu suffit pour ne pas recevoir la demande, même si la personne est aussi dans une sélection à inclure.', 'assetsign') }}</p>
+      {% if scope.can_groups %}{{ fields.dropdownField('Group', 'excluded_groups', [], __('Groupes à exclure', 'assetsign'), group_options) }}{% endif %}
+      {% if scope.can_profiles %}{{ fields.dropdownField('Profile', 'excluded_profiles', [], __('Profils à exclure', 'assetsign'), profile_options) }}{% endif %}
+    </div>
+  </div>
+  {% if not scope.can_groups or not scope.can_profiles %}
+    <div class="alert alert-warning d-block mb-2"><i class="ti ti-lock me-1"></i>{{ __('Une liste manque ? Votre profil GLPI n\'a pas le droit de lire les groupes ou les profils : demandez-le à votre administrateur.', 'assetsign') }}</div>
+  {% endif %}
+  <ul class="text-muted small mb-0 ps-3">
+    <li>{{ __('Une personne présente dans plusieurs groupes ne reçoit qu\'une demande.', 'assetsign') }}</li>
+    <li>{{ __('Les sous-groupes ne sont pas compris : ajoutez-les à la liste.', 'assetsign') }}</li>
+    <li>{{ __('Un profil compte s\'il est donné à la personne dans l\'entité de la campagne. Pour l\'exclusion, un profil hérité d\'une entité parente compte aussi.', 'assetsign') }}</li>
+    <li>{{ __('Les personnes que vous ajoutez ou ignorez ensuite à la main ne suivent pas ces choix.', 'assetsign') }}</li>
+  </ul>
+</fieldset>

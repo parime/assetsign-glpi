@@ -17,7 +17,6 @@
 
 namespace GlpiPlugin\Assetsign;
 
-use Group;
 use Log;
 use Session;
 
@@ -396,6 +395,11 @@ final class CampaignPeople
        Log::history($this->campaign->getID(), Campaign::class, ['0', '', $message], '', Log::HISTORY_LOG_SIMPLE_MESSAGE);
    }
 
+   /** Un critère du lancement a été supprimé de GLPI : la liste ne peut plus être recalculée. */
+   public static function lostScopeMessage(): string {
+       return __('Le périmètre d\'origine n\'existe plus (groupe, profil ou texte supprimé) : ajoutez ou ignorez les personnes une par une.', 'assetsign');
+   }
+
    /**
     * Périmètre d'origine relu aujourd'hui : personnes qui y sont, et parmi elles celles à qui la
     * campagne s'adresse (mêmes règles qu'au lancement).
@@ -411,11 +415,8 @@ final class CampaignPeople
       }
        $charter = $this->campaign->getCharter();
        $isResign = $this->campaign->isTerms() || (int) $fields['resign_scope'] === CampaignLogic::SCOPE_RESIGN;
-      if (((int) $fields['groups_id'] > 0 && !(new Group())->getFromDB((int) $fields['groups_id']))
-          || ((int) $fields['profiles_id'] > 0 && !(new \Profile())->getFromDB((int) $fields['profiles_id']))
-          || ($isResign && $charter === null && (int) $fields['plugin_assetsign_charters_id'] > 0)
-      ) {
-          throw new \RuntimeException(__('Le périmètre d\'origine n\'existe plus (groupe, profil ou texte supprimé) : ajoutez ou ignorez les personnes une par une.', 'assetsign'));
+      if ($isResign && $charter === null && (int) $fields['plugin_assetsign_charters_id'] > 0) {
+          throw new \RuntimeException(self::lostScopeMessage());
       }
        $users = $this->campaign->findUsersInScope();
       if (!$this->campaign->isCharter()) {
