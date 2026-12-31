@@ -73,7 +73,7 @@
             <td data-col="serial">{{ row.serial }}{% if row.otherserial %}<div class="text-muted small">{{ row.otherserial }}</div>{% endif %}</td>
             <td data-col="location">{{ row.location }}</td>
             <td data-col="scan_location">{{ row.scan_location }}</td>
-            <td data-col="scan">{% if row.date_scan %}{{ row.date_scan|formatted_datetime }}<div class="text-muted small">{{ row.scanned_by }}</div>{% else %}-{% endif %}</td>
+            <td data-col="scan">{% if row.date_scan %}{{ row.date_scan|formatted_datetime }}<div class="text-muted small">{{ row.scanned_by }}</div>{% if row.date_device %}<div class="text-muted small" title="{{ __('Scan fait sans réseau : la date au-dessus est celle de la réception par GLPI.', 'assetsign') }}"><i class="ti ti-cloud-off me-1"></i>{{ __('Hors ligne, heure de l\'appareil : %s (non certifiée)', 'assetsign')|format(row.date_device|formatted_datetime) }}</div>{% endif %}{% else %}-{% endif %}</td>
             {% if can_scan|default(false) %}
               <td>
                 {% if row.scan_id %}

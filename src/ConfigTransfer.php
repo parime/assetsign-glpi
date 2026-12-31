@@ -223,6 +223,9 @@ final class ConfigTransfer
       // Issue #270 : plans des locaux.
       'enable_floor_plans'                   => ['bool'],
       'floor_plan_itemtypes'                 => ['plan_itemtypes'],
+      // Issue #377 : application mobile hors ligne.
+      'enable_offline_app'                   => ['bool'],
+      'offline_retention_days'               => ['int', 1, OfflineApp::MAX_RETENTION_DAYS],
       'departure_on_deactivation'            => ['bool'],
       'departure_on_end_date'                => ['bool'],
       'departure_end_date_days'              => ['int', 0, 90],

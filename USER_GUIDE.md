@@ -728,6 +728,40 @@ Droits : lecture AssetSign. Les fins de compte demandent en plus la lecture des 
 fins de garantie la lecture de la gestion financière et du type de matériel. Un technicien ne voit
 que les échéances des entités auxquelles il a accès.
 
+### Travailler sans réseau avec l'application mobile
+
+Le technicien installe AssetSign sur son téléphone, sa tablette ou son ordinateur, et continue à travailler là où il n'y a pas de réseau. Option par entité, désactivée par défaut : Configuration > Plugins > AssetSign, onglet **Général**, « Proposer l'application mobile, utilisable sans réseau ». La page est ensuite dans **Parc > AssetSign > Mobile**, pour les profils qui peuvent modifier les attributions.
+
+**Avant de commencer : HTTPS.** Les navigateurs n'autorisent le travail sans réseau que si l'adresse de GLPI commence par `https://`, avec un certificat reconnu par l'appareil. Sinon, la page l'explique et le reste du plugin fonctionne normalement.
+
+![Page Mobile : envoi, choix du travail à emporter, installation](docs/screenshots/mobile-page.png)
+
+1. **Installer (facultatif)** : bouton **Installer sur cet appareil**, ou menu du navigateur sur Android, bouton Partager puis « Sur l'écran d'accueil » sur iPhone et iPad.
+2. **Avec le réseau, choisir ce que vous emportez** : cochez les inventaires physiques ouverts et les fiches de remise ou de restitution pas encore signées, puis **Garder sur cet appareil**.
+3. **Sans réseau, ouvrir l'application** : l'écran « AssetSign hors ligne » s'affiche. Dans un inventaire, scannez les étiquettes ou tapez un numéro. Sur une fiche, notez les observations, cochez les points de contrôle, posez les repères de défaut et prenez les photos. Tout est gardé au fur et à mesure.
+4. **De retour, envoyer** : ouvrez **Parc > AssetSign > Mobile** et cliquez sur **Envoyer à GLPI**. GLPI vérifie chaque saisie : vos droits, l'entité, l'état de la fiche ou de l'inventaire.
+
+![Saisie hors ligne sur un téléphone](docs/screenshots/mobile-hors-ligne.png)
+
+**Coupure pendant l'envoi** : recommencez. Une saisie déjà reçue n'est pas enregistrée une deuxième fois.
+
+**Fiche modifiée entre-temps** : rien n'est écrasé. La page montre votre saisie et la version de GLPI côte à côte, et vous choisissez. Une saisie refusée (inventaire clôturé, fiche signée, droit retiré) reste sur l'appareil avec l'explication.
+
+**Dates** : la date officielle est celle où GLPI reçoit la saisie. L'heure de l'appareil est notée à côté, dans le rapport d'inventaire et dans l'historique de la fiche, avec la mention « non certifiée ».
+
+**Ce que l'appareil garde** : le nom et les lieux des inventaires emportés ; le numéro des fiches, le nom et le numéro de série du matériel, les observations et les points de contrôle ; vos saisies et vos photos jusqu'à leur envoi ; votre numéro de compte et les textes de l'écran. Pas le nom de la personne qui reçoit le matériel, ni mot de passe, ni page de GLPI.
+
+**Quand c'est effacé** :
+- après la durée réglée (7 jours par défaut, 30 au plus), saisies non envoyées comprises ;
+- quand vous vous déconnectez de GLPI (un message prévient s'il reste des saisies) ;
+- quand un autre compte se connecte à GLPI sur cet appareil, y compris quand un administrateur prend l'identité d'un utilisateur ;
+- avec le bouton **Effacer les données de cet appareil** ;
+- quand l'option est retirée de toutes les entités, à l'ouverture suivante d'une page d'AssetSign.
+
+Une session qui expire toute seule n'efface rien, pour ne pas perdre le travail fait sans réseau. Sans réseau, GLPI ne peut pas vérifier qui tient l'appareil : verrouillez-le avec un code, et retirez de la liste de la page les inventaires et les fiches dont vous n'avez plus besoin.
+
+**La signature se fait avec le réseau.** La personne doit voir le document exact qu'elle signe, et la preuve (empreinte du PDF, date) est calculée par GLPI. Sans réseau, faites l'état des lieux, envoyez-le, puis utilisez **Faire signer sur place**.
+
 ### Chaîne de possession d'un matériel saisi
 
 Quand un ordinateur, un téléphone ou un disque est retiré à son utilisateur pour un incident de
@@ -1507,6 +1541,40 @@ campaign and scanning require the update right; only items of your entities are 
   campaign is open and with the update right. An expected item becomes *Missing* again and can be
   scanned again. The row stays visible below the report, under "Rows deleted from the report", with
   the person's name and the date. A *Missing* item has no bin: it was not scanned.
+
+### Working offline with the mobile app
+
+The technician installs AssetSign on a phone, tablet or computer and keeps working where there is no network. Per-entity option, disabled by default: Setup > Plugins > AssetSign, **General** tab, "Offer the mobile app, usable offline". The page is then in **Assets > AssetSign > Mobile**, for profiles that can edit assignments.
+
+**Before you start: HTTPS.** Browsers only allow offline work when the GLPI address starts with `https://`, with a certificate the device trusts. Otherwise the page explains it, and the rest of the plugin works as usual.
+
+![Mobile page: sending, choosing what to take, installation](docs/screenshots/mobile-page.png)
+
+1. **Install (optional)**: **Install on this device** button, or the browser menu on Android, or Share then "Add to Home Screen" on iPhone and iPad.
+2. **While online, choose what to take**: tick the open physical inventories and the handover or return sheets that are not signed yet, then **Keep on this device**.
+3. **Offline, open the app**: the "AssetSign offline" screen appears. In an inventory, scan the labels or type a number. On a sheet, write the notes, tick the checkpoints, place the damage markers and take the photos. Everything is kept as you go.
+4. **Back online, send**: open **Assets > AssetSign > Mobile** and click **Send to GLPI**. GLPI checks every entry: your rights, the entity, the state of the sheet or inventory.
+
+![Offline entry on a phone](docs/screenshots/mobile-hors-ligne.png)
+
+**Connection lost while sending**: just start again. An entry already received is not saved a second time.
+
+**Sheet changed in the meantime**: nothing is overwritten. The page shows your entry and the GLPI version side by side, and you choose. A refused entry (closed inventory, signed sheet, right removed) stays on the device with the explanation.
+
+**Dates**: the official date is when GLPI receives the entry. The device time is noted next to it, in the inventory report and in the history of the sheet, marked "not certified".
+
+**What the device keeps**: the name and locations of the inventories taken; the number of the sheets, the name and serial number of the equipment, the notes and checkpoints; your entries and photos until they are sent; your account number and the texts of the screen. Not the name of the person receiving the equipment, no password, no GLPI page.
+
+**When it is erased**:
+- after the configured period (7 days by default, 30 at most), unsent entries included;
+- when you sign out of GLPI (a message warns you if entries remain);
+- when another account signs in to GLPI on this device, including when an administrator impersonates a user;
+- with the **Erase the data on this device** button;
+- when the option is removed from every entity, the next time an AssetSign page is opened.
+
+A session that expires by itself erases nothing, so that offline work is not lost. Offline, GLPI cannot check who is holding the device: lock it with a code, and remove the inventories and sheets you no longer need from the list on the page.
+
+**Signing requires the network.** The person must see the exact document they sign, and the proof (PDF fingerprint, date) is computed by GLPI. Offline, fill in the condition report, send it, then use **Have it signed on site**.
 
 ### Chain of custody of a seized item
 

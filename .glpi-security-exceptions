@@ -26,6 +26,7 @@ crawl orphan front/mysignatures.php : page personnelle, ouverte par l'entrée du
 crawl orphan front/returnshipment.php : option « Suivre le retour du matériel » désactivée par défaut, lien affiché dans Attributions une fois activée
 crawl orphan front/externalsign.php : page publique de signature sans compte GLPI (issue #553), désactivée par défaut, ouverte seulement par le lien envoyé au signataire
 crawl orphan front/loan.php : option « fiches de prêt depuis une réservation » désactivée par défaut, encadré affiché dans Attributions une fois activée
+crawl orphan front/mobile.php : application mobile (issue #377) désactivée par défaut, rubrique Mobile affichée une fois activée
 crawl orphan front/disposalrequest.php : approbation des sorties (issue #372) désactivée par défaut, page affichée dans Sortie et saisie une fois activée
 # Éditeur de texte riche TinyMCE fourni par le cœur GLPI (texte de la charte d'un gabarit) : la
 # poignée de redimensionnement de sa barre d'état porte un attribut ARIA refusé par axe.

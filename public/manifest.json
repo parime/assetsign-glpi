@@ -1,0 +1,14 @@
+{
+  "name": "AssetSign",
+  "short_name": "AssetSign",
+  "id": "./front/mobile.php",
+  "start_url": "./front/mobile.php",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#206bc4",
+  "icons": [
+    { "src": "images/app/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "images/app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

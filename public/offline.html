@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<!--
+-------------------------------------------------------------------------
+AssetSign for GLPI
+Copyright (C) 2026 Vincent GUILLOTTE
+https://github.com/parime/assetsign-glpi
+-------------------------------------------------------------------------
+LICENSE
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version. See LICENSE for the full text.
+-------------------------------------------------------------------------
+
+-->
+<!-- Issue #377 : saisie hors ligne. Page statique, sans donnée : les textes (dans la langue de la personne) et
+     le travail emporté viennent de la base locale du navigateur, remplie par js/offline/mobile.js. -->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#206bc4">
+  <title>AssetSign</title>
+  <link rel="icon" href="images/app/icon-192.png">
+  <link rel="stylesheet" href="css/offline.css">
+  <script src="js/offline/guard.js"></script>
+</head>
+<body>
+  <header>
+    <img src="images/app/icon-192.png" alt="" width="32" height="32">
+    <h1 data-t="title">AssetSign</h1>
+    <span class="pill" data-o-network role="status"></span>
+  </header>
+  <main>
+    <section data-o-empty hidden>
+      <div class="card" data-o-empty-texts>
+        <p lang="fr">Rien n'est prêt sur cet appareil. Avec le réseau, ouvrez Parc &gt; AssetSign &gt; Mobile et choisissez ce que vous emportez.</p>
+        <p lang="en">Nothing is ready on this device. While online, open Assets &gt; AssetSign &gt; Mobile and choose what to take with you.</p>
+      </div>
+      <p><a class="button" href="front/mobile.php">AssetSign</a></p>
+    </section>
+
+    <section data-o-home hidden>
+      <div class="card" data-o-pending hidden>
+        <p><strong data-o-pending-count></strong></p>
+        <p data-t="send_later" data-o-when-offline></p>
+        <a class="button primary" href="front/mobile.php" data-t="send" data-o-when-online></a>
+      </div>
+      <div data-o-campaigns-block hidden><h2 data-t="campaigns"></h2><ul class="list" data-o-campaigns></ul></div>
+      <div data-o-sheets-block hidden><h2 data-t="sheets"></h2><ul class="list" data-o-sheets></ul></div>
+    </section>
+
+    <section data-o-scan hidden>
+      <button type="button" class="link" data-t="back" data-o-back></button>
+      <h2 data-o-name></h2>
+      <div class="card">
+        <label for="o-location" data-t="location"></label>
+        <select id="o-location" data-o-location></select>
+        <p>
+          <button type="button" class="primary" data-t="camera_start" data-o-camera-start></button>
+          <button type="button" class="d-none" data-t="camera_stop" data-o-camera-stop></button>
+        </p>
+        <p class="note" data-o-camera-status aria-live="polite"></p>
+        <video class="d-none" data-o-video playsinline muted></video>
+        <canvas class="d-none" data-o-canvas></canvas>
+        <form data-o-code-form>
+          <label for="o-code" data-t="code"></label>
+          <div class="row"><input type="text" id="o-code" maxlength="255" autocomplete="off" data-o-code><button type="submit" data-t="add"></button></div>
+        </form>
+        <p data-o-scan-message role="status" aria-live="polite"></p>
+      </div>
+      <h3 data-t="scans"></h3>
+      <ul class="list" data-o-scans></ul>
+    </section>
+
+    <section data-o-sheet hidden>
+      <button type="button" class="link" data-t="back" data-o-back></button>
+      <h2 data-o-name></h2>
+      <p class="note" data-o-sheet-detail></p>
+      <p class="saved" role="status" aria-live="polite" data-o-saved></p>
+      <p class="warning" data-t="sent_unknown" data-o-locked hidden></p>
+      <fieldset class="plain" data-o-fields>
+        <div class="card" data-o-observations-block>
+          <label for="o-observations" data-t="observations"></label>
+          <textarea id="o-observations" rows="4" data-o-observations></textarea>
+        </div>
+        <div class="card" data-o-checklist-block><h3 data-t="checklist"></h3><div data-o-checklist></div></div>
+        <div class="card" data-o-damage-block>
+          <h3 data-t="damage"></h3>
+          <p class="note" data-t="damage_help"></p>
+          <div class="views" data-o-views></div>
+          <ul class="list" data-o-markers></ul>
+        </div>
+      </fieldset>
+      <div class="card">
+        <h3 data-t="photos"></h3>
+        <p class="note" data-o-photo-left></p>
+        <label class="button" data-o-photo-button><span data-t="photo_take"></span><input type="file" accept="image/*" capture="environment" class="visually-hidden" data-o-photo></label>
+        <ul class="list photos" data-o-photos></ul>
+      </div>
+      <p class="note" data-t="no_signature"></p>
+      <button type="button" class="danger" data-t="discard" data-o-discard hidden></button>
+    </section>
+  </main>
+  <script src="js/offline/store.js"></script>
+  <script src="lib/scan/jsQR.js"></script>
+  <script src="js/inventory/camera.js"></script>
+  <script src="js/offline/offline.js"></script>
+</body>
+</html>
