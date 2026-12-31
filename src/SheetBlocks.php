@@ -15,7 +15,6 @@
  * -------------------------------------------------------------------------
  */
 
-
 namespace GlpiPlugin\Assetsign;
 
 /**
@@ -24,10 +23,10 @@ namespace GlpiPlugin\Assetsign;
  */
 class SheetBlocks
 {
-    private const SESSION_KEY = 'assetsign_opened_block';
+   private const SESSION_KEY = 'assetsign_opened_block';
 
     /** Action envoyée (nom du bouton) => bloc de la fiche. */
-    private const ACTIONS = [
+   private const ACTIONS = [
         'update_kit'             => 'kit',
         'add_condition_photos'   => 'photos',
         'delete_condition_photo' => 'photos',
@@ -53,28 +52,28 @@ class SheetBlocks
      *
      * @param array<string, mixed> $input
      */
-    public static function forAction(array $input): string {
-        // Un même ajout de matériel se fait en haut de la fiche ou depuis le kit : le kit le précise.
-        if (($input['sheet_block'] ?? '') === 'kit') {
-            return 'kit';
-        }
+   public static function forAction(array $input): string {
+       // Un même ajout de matériel se fait en haut de la fiche ou depuis le kit : le kit le précise.
+      if (($input['sheet_block'] ?? '') === 'kit') {
+          return 'kit';
+      }
 
-        return (string) (current(array_intersect_key(self::ACTIONS, $input)) ?: '');
-    }
+       return (string) (current(array_intersect_key(self::ACTIONS, $input)) ?: '');
+   }
 
     /** @param array<string, mixed> $input */
-    public static function remember(int $sheetId, array $input): void {
-        $block = self::forAction($input);
-        if ($block !== '') {
-            $_SESSION[self::SESSION_KEY] = [$sheetId => $block];
-        }
-    }
+   public static function remember(int $sheetId, array $input): void {
+       $block = self::forAction($input);
+      if ($block !== '') {
+          $_SESSION[self::SESSION_KEY] = [$sheetId => $block];
+      }
+   }
 
     /** Bloc à rouvrir, une seule fois. */
-    public static function pull(int $sheetId): string {
-        $block = (string) ($_SESSION[self::SESSION_KEY][$sheetId] ?? '');
-        unset($_SESSION[self::SESSION_KEY]);
+   public static function pull(int $sheetId): string {
+       $block = (string) ($_SESSION[self::SESSION_KEY][$sheetId] ?? '');
+       unset($_SESSION[self::SESSION_KEY]);
 
-        return $block;
-    }
+       return $block;
+   }
 }

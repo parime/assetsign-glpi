@@ -175,7 +175,7 @@ final class GeneralTerms
          return __('J\'ai lu le document ci-dessus et j\'accepte son contenu.', 'assetsign');
       }
       $terms = self::forSheet($sheet);
-      $hasText = static fn (string $html): bool => trim(html_entity_decode(strip_tags($html, '<img>')), " \n\r\t\u{a0}") !== '';
+      $hasText = static fn (string $html): bool => trim(html_entity_decode(strip_tags($html, ['img'])), " \n\r\t\u{a0}") !== '';
       $general = $terms['include_content'] && $hasText($terms['content']);
       $charter = $terms['include_charter']
          && ($hasText($terms['charter_content']) || $terms['charter_url'] !== '' || !empty($terms['charter']));

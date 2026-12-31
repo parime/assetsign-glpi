@@ -22,9 +22,7 @@
       <button type="submit" form="assetsign-row-actions" formaction="{{ url }}" name="copy_link" value="1" class="btn btn-sm btn-outline-secondary" title="{{ __('Sans e-mail : crée un nouveau lien à envoyer vous-même (Teams, chat, SMS). L\'ancien lien cesse de fonctionner.', 'assetsign') }}"><i class="ti ti-link me-1"></i>{{ __('Copier un nouveau lien', 'assetsign') }}</button>
       <button type="submit" form="assetsign-row-actions" formaction="{{ url }}" name="relance" value="1" class="btn btn-sm btn-outline-secondary"><i class="ti ti-bell-ringing me-1"></i>{{ __('Relancer', 'assetsign') }}</button>
     {% endif %}
-    {% if is_draft %}
-      <button type="submit" form="assetsign-row-actions" formaction="{{ url }}" name="discard_draft" value="1" class="btn btn-sm btn-outline-danger" onclick="return confirm('{{ __('Aucune fiche ne sera envoyée pour cette attribution. Continuer ?', 'assetsign')|e('js') }}');"><i class="ti ti-x me-1"></i>{{ __('Ne pas faire signer', 'assetsign') }}</button>
-    {% elseif can_cancel %}
+    {% if can_cancel %}
       <button type="submit" form="assetsign-row-actions" formaction="{{ url }}" name="cancel_request" value="1" class="btn btn-sm btn-outline-danger" onclick="return confirm('{{ __('Annuler cette demande de signature ? Le lien envoyé cessera de fonctionner.', 'assetsign')|e('js') }}');"><i class="ti ti-x me-1"></i>{{ __('Annuler la demande', 'assetsign') }}</button>
     {% endif %}
   {% endif %}
