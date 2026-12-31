@@ -543,6 +543,7 @@ final class BadgeTest extends AssetsignTestCase
       $badges = BadgeWatch::forDeparture($departure);
       self::assertSame(getUserName(2), $badges[0]['confirmed']['user']);
       self::assertFalse($badges[0]['can_confirm']);
+      self::assertSame(['Zone technique'], array_column($badges[0]['accesses'], 'name'), 'ce qui a été retiré reste lisible');
       self::assertSame(0, BadgeWatch::countPending($departure));
 
       // Compte désactivé puis badge rendu : la confirmation faite avant le départ suffit.

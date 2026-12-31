@@ -85,6 +85,23 @@ final class BadgeAccess
       return self::activeFor($item::class, [$item->getID()])[$item->getID()] ?? [];
    }
 
+   /** @return list<array{name: string, date_end: ?string}> accès retirés par une confirmation */
+   public static function removedBy(int $removalId): array {
+      global $DB;
+
+      $accesses = [];
+      foreach ($DB->request([
+         'SELECT' => ['name', 'date_end'],
+         'FROM'   => self::TABLE,
+         'WHERE'  => [self::REMOVAL_FIELD => $removalId],
+         'ORDER'  => ['name', 'id'],
+      ]) as $row) {
+         $accesses[] = ['name' => (string) $row['name'], 'date_end' => $row['date_end']];
+      }
+
+      return $accesses;
+   }
+
    /** @return array<int, string> profils valables dans l'entité du badge et pas encore donnés */
    public static function choicesFor(CommonDBTM $item): array {
       global $DB;

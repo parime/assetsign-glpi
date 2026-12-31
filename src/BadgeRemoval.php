@@ -208,20 +208,9 @@ final class BadgeRemoval
     * @return array{id: int, reason: int, reason_label: string, date: string, user: string, names: list<string>, can_undo: bool}|null
     */
    public static function lastConfirmed(CommonDBTM $item, bool $canEdit): ?array {
-      global $DB;
-
       foreach (self::rowsFor($item::class, [$item->getID()])[$item->getID()] ?? [] as $row) {
          if ($row['date_removed'] === null) {
             continue;
-         }
-         $names = [];
-         foreach ($DB->request([
-            'SELECT' => ['name'],
-            'FROM'   => BadgeAccess::TABLE,
-            'WHERE'  => [BadgeAccess::REMOVAL_FIELD => (int) $row['id']],
-            'ORDER'  => ['name'],
-         ]) as $access) {
-            $names[] = (string) $access['name'];
          }
          $handover = BadgeWatch::lastHandoverDate($item);
 
@@ -231,7 +220,7 @@ final class BadgeRemoval
             'reason_label' => self::reasonLabels()[(int) $row['reason']] ?? '',
             'date'         => (string) $row['date_removed'],
             'user'         => getUserName((int) $row['users_id_removed']),
-            'names'        => $names,
+            'names'        => array_column(BadgeAccess::removedBy((int) $row['id']), 'name'),
             // Badge remis depuis à quelqu'un : ses accès d'avant ne doivent pas revenir.
             'can_undo'     => $canEdit && ($handover === null || $handover <= $row['date_removed'])
                && ((int) $row['reason'] === self::REASON_EXPIRED || BadgeAccess::forDisplay($item) === []),

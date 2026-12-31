@@ -385,11 +385,13 @@ final class BadgeWatch
       $sheets = self::lastSheets($item::class, [$item->getID()])[$item->getID()] ?? null;
       $since = ($sheets['handover']['users_id'] ?? 0) === $usersId ? $sheets['handover']['date'] : '';
       $confirmed = null;
+      $accesses = BadgeAccess::forDisplay($item);
       foreach (BadgeRemoval::rowsFor($item::class, [$item->getID()])[$item->getID()] ?? [] as $row) {
          if ($row['date_removed'] !== null && (int) $row['users_id'] === $usersId && $row['date_removed'] >= $since
             && (int) $row['reason'] !== BadgeRemoval::REASON_EXPIRED
          ) {
             $confirmed = ['user' => getUserName((int) $row['users_id_removed']), 'date' => (string) $row['date_removed']];
+            $accesses = [...BadgeAccess::removedBy((int) $row['id']), ...$accesses];
             break;
          }
       }
@@ -400,7 +402,7 @@ final class BadgeWatch
          'items_id'    => $item->getID(),
          'name'        => (string) ($item->fields['name'] ?: '#' . $item->getID()),
          'url'         => $canRead ? Badge::tabUrl($item::class, $item->getID()) : '',
-         'accesses'    => BadgeAccess::forDisplay($item),
+         'accesses'    => $accesses,
          'confirmed'   => $confirmed,
          'can_confirm' => $confirmed === null
             && (bool) Session::haveRight(Profile::RIGHT_ASSETSIGN, UPDATE)
