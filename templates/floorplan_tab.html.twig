@@ -67,7 +67,13 @@
           <div class="small">{{ __('Seul le matériel du lieu affiché apparaît ici. Le plan complet est sur la fiche du lieu ci-dessus.', 'assetsign') }}</div></div>
       </div>
     {% endif %}
-    {{ include('@assetsign/_floorplan_draw.html.twig') }}
+    {% set current = outlines|filter(o => o.current)|first %}
+    {% if current and current.can_edit %}
+      <div class="d-flex flex-wrap gap-2 mb-2" data-outline-start>
+        <button type="button" class="btn btn-outline-primary" data-outline-edit="{{ current.id }}"><i class="ti ti-polygon me-1" aria-hidden="true"></i><span data-outline-edit-text>{{ current.points ? __('Modifier le contour de ce lieu', 'assetsign') : __('Dessiner le contour de ce lieu', 'assetsign') }}</span></button>
+        <button type="button" class="btn btn-outline-danger{{ current.points ? '' : ' d-none' }}" data-outline-erase="{{ current.id }}"><i class="ti ti-eraser me-1" aria-hidden="true"></i>{{ __('Effacer le contour', 'assetsign') }}</button>
+      </div>
+    {% endif %}
     <div class="d-flex flex-wrap align-items-end gap-3 mb-2">
       <div class="flex-grow-1" style="max-width: 28rem;">
         <label class="form-label mb-1" for="assetsign-plan-search">{{ __('Chercher une personne ou un matériel', 'assetsign') }}</label>
@@ -95,6 +101,7 @@
     {% if can_place %}
       <div class="alert alert-info" data-plan-help hidden><i class="ti ti-info-circle me-1"></i>{{ __('Glissez un matériel de la liste sur le plan, ou déplacez un repère. Au clavier : choisissez un matériel dans la liste et saisissez sa position, ou déplacez un repère avec les flèches.', 'assetsign') }}</div>
     {% endif %}
+    {{ include('@assetsign/_floorplan_draw.html.twig') }}
     <div class="row g-3">
       <div class="col-12 col-lg-8">
         <div class="assetsign-plan-view" tabindex="0" role="region" aria-label="{{ __('Plan', 'assetsign') }}">

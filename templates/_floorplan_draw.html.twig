@@ -12,15 +12,8 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
-{# Issue #657 : outils de dessin d'un contour, à la souris, au doigt et au clavier. Paramètres : outlines,
+{# Issue #657 : outils de dessin d'un contour, à la souris, au doigt et au clavier. Paramètres :
    min_points, max_points. #}
-{% set current = outlines|filter(o => o.current)|first %}
-{% if current and current.can_edit %}
-  <div class="d-flex flex-wrap gap-2 mb-2" data-outline-start>
-    <button type="button" class="btn btn-outline-primary" data-outline-edit="{{ current.id }}"><i class="ti ti-polygon me-1" aria-hidden="true"></i><span data-outline-edit-text>{{ current.points ? __('Modifier le contour de ce lieu', 'assetsign') : __('Dessiner le contour de ce lieu', 'assetsign') }}</span></button>
-    <button type="button" class="btn btn-outline-danger{{ current.points ? '' : ' d-none' }}" data-outline-erase="{{ current.id }}"><i class="ti ti-eraser me-1" aria-hidden="true"></i>{{ __('Effacer le contour', 'assetsign') }}</button>
-  </div>
-{% endif %}
 <div class="card mb-2" role="group" aria-labelledby="assetsign-outline-title" data-outline-tools hidden
      data-min="{{ min_points }}" data-max="{{ max_points }}"
      data-text-title="{{ __('Contour de %s', 'assetsign') }}"

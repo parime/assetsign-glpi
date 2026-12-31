@@ -275,6 +275,8 @@
             handles[index] = handle;
         });
         choose(points.length - 1, false);
+        // Le plan d'abord, puis les outils juste au-dessus : les deux à l'écran quand la place suffit.
+        stage.parentNode.scrollIntoView({ block: 'nearest' });
         tools.scrollIntoView({ block: 'nearest' });
         (handles[0] || tool('add')).focus({ preventScroll: true });
         say(drawing.fresh ? text.textStart : text.textChange);
