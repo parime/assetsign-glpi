@@ -105,7 +105,7 @@ class FloorPlan extends CommonDBTM
 
    /** @return list<string> types affichés sur les plans de cette entité */
    public static function itemtypesFor(int $entitiesId): array {
-      $chosen = json_decode((string) (Config::getForEntity($entitiesId)->fields['floor_plan_itemtypes'] ?? ''), true);
+      $chosen = json_decode((string) (Config::getForEntity($entitiesId)->fields['floor_plan_itemtypes'] ?? Config::FLOOR_PLAN_ITEMTYPES), true);
 
       return array_values(array_intersect(self::availableItemtypes(), is_array($chosen) ? $chosen : []));
    }

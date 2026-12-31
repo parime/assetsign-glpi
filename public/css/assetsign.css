@@ -368,6 +368,11 @@
     cursor: grab;
 }
 
+/* Hauteur réservée : un message qui apparaît ne déplace pas la liste sous la souris. */
+.assetsign-plan-status {
+    min-height: 1.5em;
+}
+
 .assetsign-plan-lists {
     max-height: 75vh;
     overflow-y: auto;

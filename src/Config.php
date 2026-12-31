@@ -48,7 +48,7 @@ class Config extends Compat\Base\ConfigBase
    public const REPORT_TICKET_ENTITY_ACTIVE = -1; // entite d'origine : active du declarant ou du dossier (comportement historique)
 
    /** Issue #270 : types affichés sur les plans tant que l'administrateur n'a rien choisi. */
-   private const FLOOR_PLAN_ITEMTYPES = '["Computer","NetworkEquipment","Phone","Printer"]';
+   public const FLOOR_PLAN_ITEMTYPES = '["Computer","NetworkEquipment","Phone","Printer"]';
 
    private const DEFAULTS = [
         'id'                                  => 0,
@@ -1749,6 +1749,7 @@ class Config extends Compat\Base\ConfigBase
               'sign_on_assignment' => 1,
               'sign_on_reassignment' => 1,
               'managed_itemtypes'  => self::DEFAULTS['managed_itemtypes'],
+              'floor_plan_itemtypes' => self::FLOOR_PLAN_ITEMTYPES,
               'handover_states'    => self::DEFAULTS['handover_states'],
               'return_states'      => self::DEFAULTS['return_states'],
               'donation_states'    => self::DEFAULTS['donation_states'],

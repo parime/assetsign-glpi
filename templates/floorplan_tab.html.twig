@@ -78,7 +78,7 @@
       <span class="small mb-2"><span class="assetsign-plan-legend"></span>{{ __('Matériel', 'assetsign') }}
         <span class="assetsign-plan-legend has-ticket ms-2"><i class="ti ti-alert-triangle" aria-hidden="true"></i></span>{{ __('Ticket ouvert', 'assetsign') }}</span>
     </div>
-    <div class="small text-secondary mb-2" role="status" data-plan-status></div>
+    <div class="small text-secondary mb-2 assetsign-plan-status" role="status" data-plan-status></div>
     {% if truncated %}<div class="alert alert-info">{{ __('Ce lieu contient trop de matériel : la liste est incomplète. Déposez un plan par étage ou par zone.', 'assetsign') }}</div>{% endif %}
     {% if can_place %}
       <div class="alert alert-info" data-plan-help hidden><i class="ti ti-info-circle me-1"></i>{{ __('Glissez un matériel de la liste sur le plan, ou déplacez un repère. Au clavier : choisissez un matériel dans la liste et saisissez sa position, ou déplacez un repère avec les flèches.', 'assetsign') }}</div>
@@ -116,7 +116,7 @@
       <form class="mt-2" data-plan-position hidden>
         <fieldset>
           <legend class="form-label small mb-1">{{ __('Position sur le plan, en %', 'assetsign') }}</legend>
-          <div class="row g-2">
+          <div class="row g-2 align-items-end">
             <div class="col-6"><label class="form-label small mb-1" for="assetsign-plan-x">{{ __('Depuis la gauche', 'assetsign') }}</label>
               <input type="number" class="form-control form-control-sm" id="assetsign-plan-x" name="x" min="0" max="100" step="0.01" required></div>
             <div class="col-6"><label class="form-label small mb-1" for="assetsign-plan-y">{{ __('Depuis le haut', 'assetsign') }}</label>
