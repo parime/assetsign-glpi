@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.52.0] - 2026-12-31
+
 ### Added
 
 - **Budget du service sur le matériel, à la signature** (#509). Option par entité, désactivée par défaut
