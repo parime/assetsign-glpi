@@ -22,6 +22,8 @@
  */
 
 use Glpi\Application\View\TemplateRenderer;
+use GlpiPlugin\Assetsign\Badge;
+use GlpiPlugin\Assetsign\BadgeWatch;
 use GlpiPlugin\Assetsign\Profile;
 use GlpiPlugin\Assetsign\Recovery;
 use GlpiPlugin\Assetsign\RecoveryLogic;
@@ -29,6 +31,41 @@ use GlpiPlugin\Assetsign\RecoveryLogic;
 global $CFG_GLPI;
 
 Session::checkRight(Profile::RIGHT_ASSETSIGN, READ);
+
+$selfUrl = $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/recovery.php';
+$limit = max(1, (int) ($_SESSION['glpilist_limit'] ?? 15));
+$start = max(0, (int) ($_GET['start'] ?? 0));
+// Issue #268 : seconde vue, quand une entité suit ses badges d'accès.
+$badges = Badge::isUsedAnywhere() ? BadgeWatch::collect() : null;
+
+if (($_GET['view'] ?? '') === 'badges') {
+   if ($badges === null) {
+      throw new \Glpi\Exception\Http\NotFoundHttpException();
+   }
+   if (($_GET['export'] ?? '') === 'csv') {
+      header('Content-Type: text/csv; charset=utf-8');
+      header('Content-Disposition: attachment; filename="badges-' . date('Y-m-d') . '.csv"');
+      echo BadgeWatch::toCsv($badges);
+      return;
+   }
+   if ($start >= count($badges)) {
+      $start = 0;
+   }
+   Html::header(Recovery::getTypeName(), $_SERVER['PHP_SELF'], 'assets', \GlpiPlugin\Assetsign\Menu::class, Recovery::class);
+   \GlpiPlugin\Assetsign\MenuSection::show(Recovery::class);
+   TemplateRenderer::getInstance()->display('@assetsign/badge_list.html.twig', [
+      'badges'     => array_slice($badges, $start, $limit),
+      'count'      => count($badges),
+      'start'      => $start,
+      'limit'      => $limit,
+      'self_url'   => $selfUrl,
+      'action'     => Badge::getUrl(),
+      'show_items' => (bool) Session::haveRight(User::$rightname, READ),
+   ]);
+   Html::footer();
+   return;
+}
+
 Session::checkRight(User::$rightname, READ);
 
 // Délai du réglage de l'entité par défaut ; un autre choix de la page sert à la consultation,
@@ -36,8 +73,6 @@ Session::checkRight(User::$rightname, READ);
 $settingDays = Recovery::defaultDays();
 $days = RecoveryLogic::normalizeDays(isset($_GET['days']) ? (int) $_GET['days'] : null, $settingDays);
 $persons = Recovery::collect($days);
-$limit = max(1, (int) ($_SESSION['glpilist_limit'] ?? 15));
-$start = max(0, (int) ($_GET['start'] ?? 0));
 if ($start >= count($persons)) {
    $start = 0;
 }
@@ -57,7 +92,8 @@ TemplateRenderer::getInstance()->display('@assetsign/recovery_list.html.twig', [
    'config_url'   => \GlpiPlugin\Assetsign\Config::canUpdate()
       ? $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/config.php'
       : null,
-   'self_url'    => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/recovery.php',
+   'self_url'    => $selfUrl,
+   'badge_count' => $badges === null ? null : count($badges),
    'prepare_url' => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/departure.form.php',
 ]);
 

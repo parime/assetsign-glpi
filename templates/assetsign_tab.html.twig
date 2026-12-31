@@ -12,6 +12,8 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Issue #268 : badge d'accès #}
+{% if badge|default(null) %}{{ include('@assetsign/_badge_tab.html.twig', badge, with_context = false) }}{% endif %}
 <div class="card">
   {# Issue #282 : bandeau recapitulatif du materiel (statut, utilisateur, numeros) : le technicien
      voit tout d'un coup d'oeil. Absent sur l'onglet d'un utilisateur (summary non fourni). #}

@@ -796,6 +796,28 @@ if [ "$ROLE" = limited ]; then
   expect "front/floorplan.form.php : effacer un bureau de B"    404   "$(post floorplan.form.php "erase_outline=1&id=$(id plan_A)&locations_id=$(id plan_office_B)")"
 fi
 
+# Issue #268 : badges d'acces. Sur B, les ecritures du technicien sont refusees ; celles du super-admin ne visent
+# que ce qui est refuse pour tous (acces d'un autre badge), pour garder les memes donnees.
+BT="itemtype=$(id badge_type | sed 's/\\/%5C/g')"
+expect "front/badge.form.php : lecture directe"                 404   "$(code "$P/badge.form.php")"
+expect "front/badge.form.php : date de fin sur le badge de A"   302   "$(post badge.form.php "set_end=1&$BT&items_id=$(id badge_A)&access_id=$(id badge_access_A)&date_end=2099-12-31")"
+expect "front/badge.form.php : envoi forge sur le badge de A"   403   "$(forged badge.form.php "found=1&$BT&items_id=$(id badge_A)")"
+expect "front/badge.form.php : autre type d'element"            404   "$(post badge.form.php "declare=2&itemtype=Computer&items_id=$(id computer_A)")"
+expect "front/badge.form.php : action inconnue"                 400   "$(post badge.form.php "$BT&items_id=$(id badge_A)")"
+expect "front/badge.form.php : acces de B sur le badge de A (refuse, message)" 302 "$(post badge.form.php "remove_access=1&$BT&items_id=$(id badge_A)&access_id=$(id badge_access_B)")"
+expect "front/accessprofile.php : liste"                        200   "$(code "$P/accessprofile.php")"
+list=$(page "$P/recovery.php?view=badges&start=0"); csv=$(page "$P/recovery.php?view=badges&export=csv")
+shows "front/recovery.php : badge de A dans les badges a desactiver" "Badge controle A" oui "$csv"
+shows "front/recovery.php : badge de B dans les badges a desactiver" "Badge controle B" $SEE_B "$csv"
+shows "front/recovery.php : badge de A a l'ecran" "Badge controle A" oui "$list"
+if [ "$ROLE" = limited ]; then
+  shows "front/recovery.php : badge de B a l'ecran" "Badge controle B" non "$list"
+  for action in "found=1" "declare=1" "confirm=1&removed=1" "undo=1" "add_access=1&accessprofiles_id=$(id access_profile_B)" "remove_access=1&access_id=$(id badge_access_B)" "set_end=1&access_id=$(id badge_access_B)&date_end=2099-01-01"; do
+    expect "front/badge.form.php : badge de B, ${action%%&*}"   404   "$(post badge.form.php "$action&$BT&items_id=$(id badge_B)")"
+  done
+  expect "front/badge.form.php : creer le type pour B"          403   "$(post badge.form.php "create_type=1&entities_id=$(id b)")"
+fi
+
 if [ "$ROLE" = limited ]; then
   rm -f "$JAR"
   token=$(curl -s -c "$JAR" -b "$JAR" "$BASE/" | grep -o 'name="_glpi_csrf_token" value="[^"]*"' | sed 's/.*value="//;s/"//')

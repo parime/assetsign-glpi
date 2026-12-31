@@ -77,6 +77,13 @@
       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
       <input type="hidden" name="entities_id" value="{{ entity_id }}">
     </form>
+    {# Issue #268 : création du type « Badge d'accès », même motif (formulaire indépendant). #}
+    {% if badges.can_create %}
+      <form method="post" action="{{ badges.action }}" id="assetsign-badge-type" class="d-none">
+        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="entities_id" value="{{ entity_id }}">
+      </form>
+    {% endif %}
     {# Issue #474 : renommage des exemples livres, meme motif (formulaire independant). #}
     {% if sample_rename %}
       <form method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/config.php" id="assetsign-sample-names-form" style="display:none;">
@@ -455,6 +462,9 @@
               <div class="form-text">{{ __('Passé ce délai, les données sont effacées de l\'appareil, y compris les saisies jamais envoyées. De 1 à %d jours.', 'assetsign')|format(offline_max_days) }}</div>
             </div>
           </div>
+
+          {# Issue #268 : badges d'accès, désactivés par défaut. #}
+          {{ include('@assetsign/_badge_settings.html.twig', badges|merge({can_edit: can_edit}), with_context = false) }}
 
           {# Issue #569 : espace « Mon équipe » du responsable, désactivé par défaut (données de personnes). #}
           <div class="mb-3 form-check">

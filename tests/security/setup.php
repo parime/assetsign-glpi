@@ -210,6 +210,9 @@ if (($argv[1] ?? '') === 'xss') {
     // Issue #270 : materiel et lieu du plan.
     $DB->update('glpi_locations', ['name' => $canary . ' plan', 'completename' => $canary . ' plan'], ['id' => $ids['plan_place_A']]);
     $DB->update('glpi_computers', ['name' => $canary, 'serial' => $canary], ['id' => $ids['plan_pc_A']]);
+    // Issue #268 : badge et profil d'acces.
+    $DB->update('glpi_assets_assets', ['name' => $canary, 'serial' => $canary], ['id' => $ids['badge_A']]);
+    $DB->update('glpi_plugin_assetsign_accessprofiles', ['name' => $canary], ['id' => $ids['access_profile_A']]);
     // Issue #507 : personne au compte desactive et PC a recuperer (vue « Materiel a recuperer »).
     $DB->update('glpi_users', ['realname' => $canary, 'firstname' => $canary], ['id' => $ids['inactif_A']]);
     $DB->update('glpi_computers', ['name' => $canary], ['id' => $ids['recovery_pc_A']]);
@@ -299,6 +302,10 @@ if (($argv[1] ?? '') === 'snapshot') {
     $snapshot['floorplanitems_B'] = array_values(iterator_to_array($DB->request(['SELECT' => ['itemtype', 'items_id', 'pos_x', 'pos_y'], 'FROM' => 'glpi_plugin_assetsign_floorplanitems', 'WHERE' => ['plugin_assetsign_floorplans_id' => array_merge([0], array_column($snapshot['floorplans_B'], 'id'))], 'ORDER' => 'id'])));
     // Issue #657 : contours des lieux de B.
     $snapshot['floorplanoutlines_B'] = array_values(iterator_to_array($DB->request(['SELECT' => ['locations_id', 'points'], 'FROM' => 'glpi_plugin_assetsign_floorplanoutlines', 'WHERE' => ['locations_id' => array_merge([0], array_column(iterator_to_array($DB->request(['SELECT' => ['id'], 'FROM' => 'glpi_locations', 'WHERE' => ['entities_id' => $b]]), false), 'id'))], 'ORDER' => 'id'])));
+    // Issue #268 : accès et retraits des badges de B.
+    foreach (['badgeaccesses' => ['items_id', 'name', 'date_end', 'plugin_assetsign_badgeremovals_id'], 'badgeremovals' => ['items_id', 'reason', 'date_removed']] as $table => $columns) {
+        $snapshot[$table . '_B'] = array_values(iterator_to_array($DB->request(['SELECT' => $columns, 'FROM' => 'glpi_plugin_assetsign_' . $table, 'WHERE' => ['items_id' => array_merge([0], array_column(iterator_to_array($DB->request(['SELECT' => ['id'], 'FROM' => 'glpi_assets_assets', 'WHERE' => ['entities_id' => $b]]), false), 'id'))], 'ORDER' => 'id'])));
+    }
     // Issue #456 : entite des tickets de signalement de A, que le technicien de A tente de regler
     // sur B (refuse : B n'est pas dans ses entites).
     $snapshot['config_A.report_ticket_entity'] = (int) ($DB->request(['SELECT' => ['report_ticket_entity'], 'FROM' => 'glpi_plugin_assetsign_configs', 'WHERE' => ['entities_id' => $a]])->current()['report_ticket_entity'] ?? -1);
@@ -792,6 +799,40 @@ foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
 // Issue #377 : application mobile activee dans les deux entites, et a la racine ou se connecte le super-admin.
 foreach ([0, $a, $b] as $entity) {
     $DB->updateOrInsert('glpi_plugin_assetsign_configs', ['entities_id' => $entity, 'enable_offline_app' => 1], ['entities_id' => $entity]);
+}
+
+// Issue #268 : un type de badge commun, et dans chaque entite un profil d'acces et un badge declare perdu.
+$badgeType = new \Glpi\Asset\AssetDefinition();
+if (!$badgeType->getFromDBByCrit(['system_name' => 'ControleBadge'])) {
+    $badgeRights = [];
+    foreach ($DB->request(['SELECT' => ['id'], 'FROM' => 'glpi_profiles', 'WHERE' => ['interface' => 'central']]) as $row) {
+        $badgeRights[(int) $row['id']] = READ | UPDATE | CREATE | DELETE;
+    }
+    $badgeType->getFromDB((int) $badgeType->add([
+        'system_name' => 'ControleBadge', 'label' => 'Badge controle', 'is_active' => 1, 'capacities' => [], 'profiles' => $badgeRights,
+    ]));
+    \Glpi\Asset\AssetDefinitionManager::getInstance()->registerDefinition($badgeType);
+    \Glpi\Asset\AssetDefinitionManager::getInstance()->bootstrapDefinition($badgeType);
+}
+$badgeClass = $badgeType->getAssetClassName();
+$ids['badge_type'] = $badgeClass;
+foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
+    $DB->updateOrInsert('glpi_plugin_assetsign_configs', ['entities_id' => $entity, 'enable_badges' => 1, 'badge_itemtype' => $badgeClass], ['entities_id' => $entity]);
+    $badge = new $badgeClass();
+    if (!$badge->getFromDBByCrit(['entities_id' => $entity, 'otherserial' => 'badge-controle'])) {
+        $badge->getFromDB((int) $badge->add(['name' => 'Badge controle ' . $suffix, 'otherserial' => 'badge-controle', 'entities_id' => $entity]));
+    }
+    $accessProfile = new \GlpiPlugin\Assetsign\AccessProfile();
+    if (!$accessProfile->getFromDBByCrit(['entities_id' => $entity, 'comment' => 'badge-controle'])) {
+        $accessProfile->getFromDB((int) $accessProfile->add(['name' => 'Zone controle ' . $suffix, 'entities_id' => $entity, 'comment' => 'badge-controle']));
+    }
+    if (\GlpiPlugin\Assetsign\BadgeAccess::forDisplay($badge) === []) {
+        \GlpiPlugin\Assetsign\BadgeAccess::add($badge, $accessProfile->getID(), '');
+    }
+    \GlpiPlugin\Assetsign\BadgeRemoval::declare($badge, \GlpiPlugin\Assetsign\BadgeRemoval::REASON_LOST);
+    $ids['badge_' . $suffix] = $badge->getID();
+    $ids['access_profile_' . $suffix] = $accessProfile->getID();
+    $ids['badge_access_' . $suffix] = \GlpiPlugin\Assetsign\BadgeAccess::forDisplay($badge)[0]['id'];
 }
 
 // Issue #371 : un controle d'integrite enregistre, pour la page front/integrity.php.

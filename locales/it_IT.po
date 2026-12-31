@@ -15763,6 +15763,20 @@ msgstr "Planimetria salvata. Ora posizionate i dispositivi."
 msgid "Plan du lieu ajouté"
 msgstr "Planimetria aggiunta"
 
+msgid ""
+"Plan remplacé. Les positions du matériel sont gardées : vérifiez-les sur le "
+"nouveau plan."
+msgstr ""
+"Planimetria sostituita. Le posizioni dei dispositivi sono mantenute: "
+"verificatele sulla nuova planimetria."
+
+msgid ""
+"Plan remplacé. Ses proportions ont changé : les positions sont gardées, mais "
+"le matériel est sans doute à replacer."
+msgstr ""
+"Planimetria sostituita. Le proporzioni sono cambiate: le posizioni sono "
+"mantenute, ma i dispositivi vanno probabilmente riposizionati."
+
 msgid "Plan du lieu remplacé"
 msgstr "Planimetria sostituita"
 
@@ -15818,6 +15832,9 @@ msgstr "Questo luogo non ha una planimetria"
 
 msgid "L'image du plan est introuvable"
 msgstr "L'immagine della planimetria non è stata trovata"
+
+msgid "Un lieu qui le contient a un plan :"
+msgstr "Un luogo che lo contiene ha una planimetria:"
 
 msgid ""
 "Le document a été supprimé de GLPI. Les positions du matériel sont gardées : "
@@ -15911,8 +15928,18 @@ msgstr "Rimuovi dalla planimetria"
 msgid "Remplacer ou supprimer le plan"
 msgstr "Sostituisci o elimina la planimetria"
 
+msgid "Supprimer le plan et toutes les positions ?"
+msgstr "Eliminare la planimetria e tutte le posizioni?"
+
 msgid "Supprimer le plan"
 msgstr "Elimina la planimetria"
+
+msgid ""
+"Les positions du matériel sont gardées. Si le nouveau plan est cadré "
+"autrement, il faudra replacer le matériel."
+msgstr ""
+"Le posizioni dei dispositivi sono mantenute. Se la nuova planimetria ha "
+"un'altra inquadratura, i dispositivi andranno riposizionati."
 
 msgid "Image du plan"
 msgstr "Immagine della planimetria"
@@ -16369,6 +16396,351 @@ msgstr "Conformi, eccezioni comprese"
 msgid "Taux de conformité"
 msgstr "Tasso di conformità"
 
+msgid "Accès retirés dans le système de contrôle d'accès"
+msgstr "Accessi rimossi nel sistema di controllo accessi"
+
+msgid "Accès du badge"
+msgstr "Accessi del badge"
+
+msgid "Badge"
+msgstr "Badge"
+
+msgid "Profil d'accès"
+msgid_plural "Profils d'accès"
+msgstr[0] "Profilo di accesso"
+msgstr[1] "Profili di accesso"
+
+msgid "Aucun profil d'accès noté"
+msgstr "Nessun profilo di accesso indicato"
+
+msgid "Badges rendus et accès à retirer"
+msgstr "Badge restituiti e accessi da rimuovere"
+
+msgid "Badges à rendre et accès à retirer"
+msgstr "Badge da restituire e accessi da rimuovere"
+
+msgid "Badges à rendre"
+msgstr "Badge da restituire"
+
+msgid ""
+"Retirez ces accès dans le système de contrôle d'accès au plus tard le jour "
+"du départ, même si le badge n'est pas encore rendu, puis confirmez-le ici."
+msgstr ""
+"Rimuovere questi accessi nel sistema di controllo accessi entro il giorno "
+"della partenza, anche se il badge non è ancora stato restituito, poi "
+"confermarlo qui."
+
+msgid "Retrait des accès"
+msgstr "Rimozione degli accessi"
+
+msgid "Accès retirés"
+msgstr "Accessi rimossi"
+
+#, php-format
+msgid "confirmé par %1$s le %2$s"
+msgstr "confermato da %1$s il %2$s"
+
+msgid "Retrait à confirmer"
+msgstr "Rimozione da confermare"
+
+#, php-format
+msgid "%d badge : accès à retirer"
+msgid_plural "%d badges : accès à retirer"
+msgstr[0] "%d badge: accessi da rimuovere"
+msgstr[1] "%d badge: accessi da rimuovere"
+
+msgid "Choisir la vue"
+msgstr "Scegliere la vista"
+
+msgid "Badges à désactiver"
+msgstr "Badge da disattivare"
+
+msgid "Badge à désactiver"
+msgstr "Badge da disattivare"
+
+msgid "Confirmer le retrait des accès"
+msgstr "Confermare la rimozione degli accessi"
+
+msgid "Gérer les accès"
+msgstr "Gestire gli accessi"
+
+#, php-format
+msgid "jusqu'au %s"
+msgstr "fino al %s"
+
+msgid ""
+"Ce que ce badge ouvre. Ces profils figurent sur la feuille de remise et sur "
+"le PDF signé. AssetSign n'envoie rien au système de contrôle d'accès : "
+"faites-y le changement, puis notez-le ici."
+msgstr ""
+"Ciò che questo badge apre. Questi profili compaiono sul foglio di consegna e "
+"sul PDF firmato. AssetSign non invia nulla al sistema di controllo accessi: "
+"fare lì la modifica, poi annotarla qui."
+
+msgid ""
+"Badge à désactiver : retirez ses accès dans le système de contrôle d'accès."
+msgstr ""
+"Badge da disattivare: rimuovere i suoi accessi nel sistema di controllo "
+"accessi."
+
+#, php-format
+msgid "Date de fin de l'accès %s"
+msgstr "Data di fine dell'accesso %s"
+
+#, php-format
+msgid "Enlever l'accès %s"
+msgstr "Togliere l'accesso %s"
+
+msgid ""
+"Enlever cet accès du badge ? Retirez-le aussi dans le système de contrôle "
+"d'accès."
+msgstr ""
+"Togliere questo accesso dal badge? Rimuoverlo anche nel sistema di controllo "
+"accessi."
+
+msgid "Enlever"
+msgstr "Togliere"
+
+msgid "Profil d'accès à ajouter"
+msgstr "Profilo di accesso da aggiungere"
+
+msgid "Date de fin (facultative)"
+msgstr "Data di fine (facoltativa)"
+
+msgid "Créer un profil d'accès"
+msgstr "Creare un profilo di accesso"
+
+msgid ""
+"Aucun profil d'accès n'existe pour cette entité : demandez à un "
+"administrateur d'en créer dans les intitulés."
+msgstr ""
+"Nessun profilo di accesso esiste per questa entità: chiedere a un "
+"amministratore di crearne negli elenchi a discesa."
+
+msgid "Badge retrouvé"
+msgstr "Badge ritrovato"
+
+msgid "Déclarer ce badge perdu ?"
+msgstr "Dichiarare smarrito questo badge?"
+
+msgid "Déclarer perdu"
+msgstr "Dichiarare smarrito"
+
+msgid "Déclarer ce badge volé ?"
+msgstr "Dichiarare rubato questo badge?"
+
+msgid "Déclarer volé"
+msgstr "Dichiarare rubato"
+
+#, php-format
+msgid "Accès retirés, confirmé par %1$s le %2$s (%3$s)."
+msgstr "Accessi rimossi, confermato da %1$s il %2$s (%3$s)."
+
+msgid "Annuler cette confirmation"
+msgstr "Annullare questa conferma"
+
+msgid "Exporter en CSV"
+msgstr "Esporta in CSV"
+
+msgid ""
+"Badges perdus ou volés, rendus sans confirmation, d'une personne partie, ou "
+"dont un accès a dépassé sa date de fin. Donnez cette liste à l'équipe du "
+"contrôle d'accès, puis cochez chaque badge traité. AssetSign n'envoie rien à "
+"ce système."
+msgstr ""
+"Badge smarriti o rubati, restituiti senza conferma, di una persona partita, "
+"o con un accesso oltre la data di fine. Consegnare questo elenco al team del "
+"controllo accessi, poi spuntare ogni badge trattato. AssetSign non invia "
+"nulla a quel sistema."
+
+msgid "Aucun badge à désactiver"
+msgstr "Nessun badge da disattivare"
+
+msgid "Accès à retirer"
+msgstr "Accessi da rimuovere"
+
+msgid "À la corbeille"
+msgstr "Nel cestino"
+
+msgid "Suivre les badges d'accès"
+msgstr "Seguire i badge di accesso"
+
+msgid ""
+"Un badge est un actif personnalisé de GLPI : il se remet et se rend contre "
+"signature comme un matériel. Ce réglage ajoute les profils d'accès de chaque "
+"badge, le rappel de les retirer (départ, retour, perte, vol, date de fin) et "
+"la liste des badges à désactiver, dans Matériel à récupérer. Rien n'est "
+"envoyé au système de contrôle d'accès."
+msgstr ""
+"Un badge è un asset personalizzato di GLPI: si consegna e si restituisce con "
+"firma come un dispositivo. Questa impostazione aggiunge i profili di accesso "
+"di ogni badge, il promemoria di rimuoverli (partenza, restituzione, "
+"smarrimento, furto, data di fine) e l'elenco dei badge da disattivare, nella "
+"pagina del materiale da recuperare. Nulla viene inviato al sistema di "
+"controllo accessi."
+
+msgid "Type d'actif des badges"
+msgstr "Tipo di asset dei badge"
+
+msgid ""
+"Créer dans GLPI le type d'actif « Badge d'accès » et activer le suivi des "
+"badges ? Seul votre profil aura des droits sur ces badges ; vous donnerez "
+"ensuite les droits aux autres. Les changements non enregistrés de cette page "
+"seront perdus."
+msgstr ""
+"Creare in GLPI il tipo di asset «Badge di accesso» e attivare il "
+"monitoraggio dei badge? Solo il suo profilo avrà diritti su questi badge; "
+"darà poi i diritti agli altri. Le modifiche non salvate di questa pagina "
+"andranno perse."
+
+msgid "Créer le type « Badge d'accès »"
+msgstr "Creare il tipo «Badge di accesso»"
+
+msgid "Droits et champs de ce type"
+msgstr "Diritti e campi di questo tipo"
+
+msgid "Profils d'accès"
+msgstr "Profili di accesso"
+
+msgid ""
+"Choisissez l'actif personnalisé qui représente vos badges, ou créez-le. Il "
+"est ajouté aux types de matériel gérés. Mettez le numéro du badge dans "
+"« Numéro de série », pas dans le nom : le numéro n'est montré qu'aux "
+"personnes qui peuvent lire le badge."
+msgstr ""
+"Scegliere l'asset personalizzato che rappresenta i badge, oppure crearlo. "
+"Viene aggiunto ai tipi di dispositivo gestiti. Mettere il numero del badge "
+"in «Numero di serie», non nel nome: il numero è mostrato solo a chi può "
+"leggere il badge."
+
+#, php-format
+msgid ""
+"Type d'actif « %s » créé et suivi des badges activé. Donnez maintenant les "
+"droits aux autres profils, dans la fiche de ce type."
+msgstr ""
+"Tipo di asset «%s» creato e monitoraggio dei badge attivato. Dare ora i "
+"diritti agli altri profili, nella scheda di questo tipo."
+
+msgid "Accès ajouté."
+msgstr "Accesso aggiunto."
+
+msgid "Date de fin enregistrée."
+msgstr "Data di fine salvata."
+
+msgid "Accès enlevé du badge."
+msgstr "Accesso tolto dal badge."
+
+msgid ""
+"Déclaration enregistrée : faites retirer les accès du badge, puis confirmez-"
+"le ici."
+msgstr ""
+"Dichiarazione salvata: far rimuovere gli accessi del badge, poi confermarlo "
+"qui."
+
+msgid "Déclaration annulée."
+msgstr "Dichiarazione annullata."
+
+msgid "Confirmation annulée."
+msgstr "Conferma annullata."
+
+msgid "Cochez la case pour confirmer que les accès sont retirés."
+msgstr "Spuntare la casella per confermare che gli accessi sono rimossi."
+
+msgid "Retrait des accès confirmé."
+msgstr "Rimozione degli accessi confermata."
+
+msgid "Vous n'avez pas le droit de créer un type d'actif."
+msgstr "Non ha il diritto di creare un tipo di asset."
+
+msgid "Le type d'actif n'a pas pu être créé."
+msgstr "Non è stato possibile creare il tipo di asset."
+
+msgid "La date de fin n'est pas valide."
+msgstr "La data di fine non è valida."
+
+msgid "Choisissez un profil d'accès que ce badge n'a pas encore."
+msgstr "Scegliere un profilo di accesso che questo badge non ha ancora."
+
+#, php-format
+msgid "Accès « %s » ajouté au badge"
+msgstr "Accesso «%s» aggiunto al badge"
+
+#, php-format
+msgid "Accès « %1$s » ajouté au badge, jusqu'au %2$s"
+msgstr "Accesso «%1$s» aggiunto al badge, fino al %2$s"
+
+#, php-format
+msgid "Accès « %s » : date de fin retirée"
+msgstr "Accesso «%s»: data di fine tolta"
+
+#, php-format
+msgid "Accès « %1$s » : date de fin au %2$s"
+msgstr "Accesso «%1$s»: data di fine al %2$s"
+
+#, php-format
+msgid "Accès « %s » enlevé du badge"
+msgstr "Accesso «%s» tolto dal badge"
+
+msgid "Cet accès n'est plus sur le badge."
+msgstr "Questo accesso non è più sul badge."
+
+msgid "Volé"
+msgstr "Rubato"
+
+msgid "Perdu"
+msgstr "Smarrito"
+
+msgid "Manquant au retour"
+msgstr "Mancante alla restituzione"
+
+msgid "Personne partie"
+msgstr "Persona partita"
+
+msgid "Rendu, retrait non confirmé"
+msgstr "Restituito, rimozione non confermata"
+
+msgid "Date de fin passée"
+msgstr "Data di fine superata"
+
+msgid "Motif inconnu."
+msgstr "Motivo sconosciuto."
+
+msgid "Badge déclaré volé : accès à retirer"
+msgstr "Badge dichiarato rubato: accessi da rimuovere"
+
+msgid "Badge déclaré perdu : accès à retirer"
+msgstr "Badge dichiarato smarrito: accessi da rimuovere"
+
+msgid "Ce badge n'est plus déclaré perdu ou volé."
+msgstr "Questo badge non è più dichiarato smarrito o rubato."
+
+msgid "Badge retrouvé : déclaration annulée"
+msgstr "Badge ritrovato: dichiarazione annullata"
+
+msgid "Ce badge n'a pas d'accès à retirer."
+msgstr "Questo badge non ha accessi da rimuovere."
+
+#, php-format
+msgid ""
+"Accès retirés dans le système de contrôle d'accès, confirmé (motif : %s)"
+msgstr ""
+"Accessi rimossi nel sistema di controllo accessi, confermato (motivo: %s)"
+
+msgid "Cette confirmation ne peut plus être annulée."
+msgstr "Questa conferma non può più essere annullata."
+
+msgid "Confirmation du retrait des accès annulée"
+msgstr "Conferma della rimozione degli accessi annullata"
+
+msgid "aucun profil d'accès noté"
+msgstr "nessun profilo di accesso indicato"
+
+#, php-format
+msgid ""
+"Badge « %1$s », accès à retirer dans le système de contrôle d'accès : %2$s"
+msgstr ""
+"Badge «%1$s», accessi da rimuovere nel sistema di controllo accessi: %2$s"
+
 msgid ""
 "Plan remplacé. Les positions du matériel et les contours des lieux sont "
 "gardés : vérifiez-les sur le nouveau plan."
@@ -16543,33 +16915,6 @@ msgid "Un lieu qui le contient a un plan, mais son image est introuvable :"
 msgstr ""
 "Un luogo che lo contiene ha una planimetria, ma l'immagine non è stata "
 "trovata:"
-
-msgid ""
-"Plan remplacé. Les positions du matériel sont gardées : vérifiez-les sur le "
-"nouveau plan."
-msgstr ""
-"Planimetria sostituita. Le posizioni dei dispositivi sono mantenute: "
-"verificatele sulla nuova planimetria."
-
-msgid ""
-"Plan remplacé. Ses proportions ont changé : les positions sont gardées, mais "
-"le matériel est sans doute à replacer."
-msgstr ""
-"Planimetria sostituita. Le proporzioni sono cambiate: le posizioni sono "
-"mantenute, ma i dispositivi vanno probabilmente riposizionati."
-
-msgid "Un lieu qui le contient a un plan :"
-msgstr "Un luogo che lo contiene ha una planimetria:"
-
-msgid "Supprimer le plan et toutes les positions ?"
-msgstr "Eliminare la planimetria e tutte le posizioni?"
-
-msgid ""
-"Les positions du matériel sont gardées. Si le nouveau plan est cadré "
-"autrement, il faudra replacer le matériel."
-msgstr ""
-"Le posizioni dei dispositivi sono mantenute. Se la nuova planimetria ha "
-"un'altra inquadratura, i dispositivi andranno riposizionati."
 
 msgid "Application mobile"
 msgstr "App mobile"

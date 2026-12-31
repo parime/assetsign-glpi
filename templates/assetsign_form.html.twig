@@ -225,7 +225,7 @@
       {% if not is_intervention %}
       <tr>
         <th>{{ __('Matériel', 'assetsign') }}</th>
-        <td>{{ item.fields.itemtype }} - {{ target_item.name|default('') }}</td>
+        <td>{{ item.fields.itemtype|itemtype_name }} - {{ target_item.name|default('') }}</td>
       </tr>
       {% endif %}
       <tr>
@@ -892,6 +892,14 @@
           <button type="submit" name="add_accessory" class="btn btn-secondary">{{ __('Ajouter', 'assetsign') }}</button>
         </div>
       </form>
+    {% endif %}
+
+    {# Issue #268 : accès des badges de la fiche, repris sur le PDF #}
+    {% if badges|default([])|length %}
+      <h3 class="mt-4"><i class="ti ti-id-badge-2 me-1"></i>{{ __('Accès du badge', 'assetsign') }}</h3>
+      {% for badge in badges %}
+        <p class="mb-2" data-assetsign-sheet-badge="{{ badge.items_id }}"><strong class="me-2">{{ badge.name|default('#' ~ badge.items_id, true) }}</strong>{{ include('@assetsign/_badge_access_list.html.twig', {accesses: badge.accesses}, with_context = false) }}</p>
+      {% endfor %}
     {% endif %}
 
     {# Issue #166 : objets du parc GLPI remis avec le materiel, n° de serie et modele repris sur le PDF #}

@@ -17075,6 +17075,19 @@ msgstr "План сохранён. Теперь разместите обору�
 msgid "Plan du lieu ajouté"
 msgstr "План места добавлен"
 
+msgid ""
+"Plan remplacé. Les positions du matériel sont gardées : vérifiez-les sur le "
+"nouveau plan."
+msgstr ""
+"План заменён. Положение оборудования сохранено: проверьте его на новом плане."
+
+msgid ""
+"Plan remplacé. Ses proportions ont changé : les positions sont gardées, mais "
+"le matériel est sans doute à replacer."
+msgstr ""
+"План заменён. Его пропорции изменились: положение сохранено, но "
+"оборудование, вероятно, нужно разместить заново."
+
 msgid "Plan du lieu remplacé"
 msgstr "План места заменён"
 
@@ -17129,6 +17142,9 @@ msgstr "У этого места нет плана"
 
 msgid "L'image du plan est introuvable"
 msgstr "Изображение плана не найдено"
+
+msgid "Un lieu qui le contient a un plan :"
+msgstr "План есть у места, в которое оно входит:"
 
 msgid ""
 "Le document a été supprimé de GLPI. Les positions du matériel sont gardées : "
@@ -17222,8 +17238,18 @@ msgstr "Убрать с плана"
 msgid "Remplacer ou supprimer le plan"
 msgstr "Заменить или удалить план"
 
+msgid "Supprimer le plan et toutes les positions ?"
+msgstr "Удалить план и все положения?"
+
 msgid "Supprimer le plan"
 msgstr "Удалить план"
+
+msgid ""
+"Les positions du matériel sont gardées. Si le nouveau plan est cadré "
+"autrement, il faudra replacer le matériel."
+msgstr ""
+"Положение оборудования сохраняется. Если новый план кадрирован иначе, "
+"оборудование придётся разместить заново."
 
 msgid "Image du plan"
 msgstr "Изображение плана"
@@ -17685,6 +17711,347 @@ msgstr "Соответствуют, включая исключения"
 msgid "Taux de conformité"
 msgstr "Доля соответствия"
 
+msgid "Accès retirés dans le système de contrôle d'accès"
+msgstr "Доступ отозван в системе контроля доступа"
+
+msgid "Accès du badge"
+msgstr "Доступ по пропуску"
+
+msgid "Badge"
+msgstr "Пропуск"
+
+msgid "Profil d'accès"
+msgid_plural "Profils d'accès"
+msgstr[0] "Профиль доступа"
+msgstr[1] "Профиля доступа"
+msgstr[2] "Профилей доступа"
+
+msgid "Aucun profil d'accès noté"
+msgstr "Профили доступа не указаны"
+
+msgid "Badges rendus et accès à retirer"
+msgstr "Возвращенные пропуска и доступ, который нужно отозвать"
+
+msgid "Badges à rendre et accès à retirer"
+msgstr "Пропуска к возврату и доступ, который нужно отозвать"
+
+msgid "Badges à rendre"
+msgstr "Пропуска к возврату"
+
+msgid ""
+"Retirez ces accès dans le système de contrôle d'accès au plus tard le jour "
+"du départ, même si le badge n'est pas encore rendu, puis confirmez-le ici."
+msgstr ""
+"Отзовите этот доступ в системе контроля доступа не позднее дня ухода, даже "
+"если пропуск еще не возвращен, затем подтвердите это здесь."
+
+msgid "Retrait des accès"
+msgstr "Отзыв доступа"
+
+msgid "Accès retirés"
+msgstr "Доступ отозван"
+
+#, php-format
+msgid "confirmé par %1$s le %2$s"
+msgstr "подтверждено: %1$s, %2$s"
+
+msgid "Retrait à confirmer"
+msgstr "Отзыв нужно подтвердить"
+
+#, php-format
+msgid "%d badge : accès à retirer"
+msgid_plural "%d badges : accès à retirer"
+msgstr[0] "%d пропуск: нужно отозвать доступ"
+msgstr[1] "%d пропуска: нужно отозвать доступ"
+msgstr[2] "%d пропусков: нужно отозвать доступ"
+
+msgid "Choisir la vue"
+msgstr "Выбрать вид"
+
+msgid "Badges à désactiver"
+msgstr "Пропуска к отключению"
+
+msgid "Badge à désactiver"
+msgstr "Пропуск к отключению"
+
+msgid "Confirmer le retrait des accès"
+msgstr "Подтвердить отзыв доступа"
+
+msgid "Gérer les accès"
+msgstr "Управлять доступом"
+
+#, php-format
+msgid "jusqu'au %s"
+msgstr "до %s"
+
+msgid ""
+"Ce que ce badge ouvre. Ces profils figurent sur la feuille de remise et sur "
+"le PDF signé. AssetSign n'envoie rien au système de contrôle d'accès : "
+"faites-y le changement, puis notez-le ici."
+msgstr ""
+"Что открывает этот пропуск. Эти профили указаны в листе выдачи и в "
+"подписанном PDF. AssetSign ничего не отправляет в систему контроля доступа: "
+"внесите изменение там, затем отметьте его здесь."
+
+msgid ""
+"Badge à désactiver : retirez ses accès dans le système de contrôle d'accès."
+msgstr "Пропуск к отключению: отзовите его доступ в системе контроля доступа."
+
+#, php-format
+msgid "Date de fin de l'accès %s"
+msgstr "Дата окончания доступа %s"
+
+#, php-format
+msgid "Enlever l'accès %s"
+msgstr "Убрать доступ %s"
+
+msgid ""
+"Enlever cet accès du badge ? Retirez-le aussi dans le système de contrôle "
+"d'accès."
+msgstr ""
+"Убрать этот доступ с пропуска? Отзовите его также в системе контроля доступа."
+
+msgid "Enlever"
+msgstr "Убрать"
+
+msgid "Profil d'accès à ajouter"
+msgstr "Добавляемый профиль доступа"
+
+msgid "Date de fin (facultative)"
+msgstr "Дата окончания (необязательно)"
+
+msgid "Créer un profil d'accès"
+msgstr "Создать профиль доступа"
+
+msgid ""
+"Aucun profil d'accès n'existe pour cette entité : demandez à un "
+"administrateur d'en créer dans les intitulés."
+msgstr ""
+"Для этой организации нет профилей доступа: попросите администратора создать "
+"их в выпадающих списках."
+
+msgid "Badge retrouvé"
+msgstr "Пропуск найден"
+
+msgid "Déclarer ce badge perdu ?"
+msgstr "Объявить этот пропуск утерянным?"
+
+msgid "Déclarer perdu"
+msgstr "Объявить утерянным"
+
+msgid "Déclarer ce badge volé ?"
+msgstr "Объявить этот пропуск украденным?"
+
+msgid "Déclarer volé"
+msgstr "Объявить украденным"
+
+#, php-format
+msgid "Accès retirés, confirmé par %1$s le %2$s (%3$s)."
+msgstr "Доступ отозван, подтверждено: %1$s, %2$s (%3$s)."
+
+msgid "Annuler cette confirmation"
+msgstr "Отменить это подтверждение"
+
+msgid "Exporter en CSV"
+msgstr "Экспортировать в CSV"
+
+msgid ""
+"Badges perdus ou volés, rendus sans confirmation, d'une personne partie, ou "
+"dont un accès a dépassé sa date de fin. Donnez cette liste à l'équipe du "
+"contrôle d'accès, puis cochez chaque badge traité. AssetSign n'envoie rien à "
+"ce système."
+msgstr ""
+"Пропуска утерянные или украденные, возвращенные без подтверждения, "
+"принадлежащие ушедшему сотруднику или с истекшим сроком доступа. Передайте "
+"этот список команде контроля доступа, затем отметьте каждый обработанный "
+"пропуск. AssetSign ничего не отправляет в эту систему."
+
+msgid "Aucun badge à désactiver"
+msgstr "Нет пропусков к отключению"
+
+msgid "Accès à retirer"
+msgstr "Доступ, который нужно отозвать"
+
+msgid "À la corbeille"
+msgstr "В корзине"
+
+msgid "Suivre les badges d'accès"
+msgstr "Отслеживать пропуска"
+
+msgid ""
+"Un badge est un actif personnalisé de GLPI : il se remet et se rend contre "
+"signature comme un matériel. Ce réglage ajoute les profils d'accès de chaque "
+"badge, le rappel de les retirer (départ, retour, perte, vol, date de fin) et "
+"la liste des badges à désactiver, dans Matériel à récupérer. Rien n'est "
+"envoyé au système de contrôle d'accès."
+msgstr ""
+"Пропуск является пользовательским активом GLPI: его выдают и возвращают под "
+"подпись, как любое оборудование. Эта настройка добавляет профили доступа "
+"каждого пропуска, напоминание об их отзыве (уход, возврат, утеря, кража, "
+"дата окончания) и список пропусков к отключению на странице оборудования к "
+"возврату. В систему контроля доступа ничего не отправляется."
+
+msgid "Type d'actif des badges"
+msgstr "Тип актива для пропусков"
+
+msgid ""
+"Créer dans GLPI le type d'actif « Badge d'accès » et activer le suivi des "
+"badges ? Seul votre profil aura des droits sur ces badges ; vous donnerez "
+"ensuite les droits aux autres. Les changements non enregistrés de cette page "
+"seront perdus."
+msgstr ""
+"Создать в GLPI тип актива «Пропуск» и включить отслеживание пропусков? Права "
+"на эти пропуска получит только ваш профиль; остальным вы дадите их позже. "
+"Несохраненные изменения на этой странице будут потеряны."
+
+msgid "Créer le type « Badge d'accès »"
+msgstr "Создать тип «Пропуск»"
+
+msgid "Droits et champs de ce type"
+msgstr "Права и поля этого типа"
+
+msgid "Profils d'accès"
+msgstr "Профили доступа"
+
+msgid ""
+"Choisissez l'actif personnalisé qui représente vos badges, ou créez-le. Il "
+"est ajouté aux types de matériel gérés. Mettez le numéro du badge dans "
+"« Numéro de série », pas dans le nom : le numéro n'est montré qu'aux "
+"personnes qui peuvent lire le badge."
+msgstr ""
+"Выберите пользовательский актив, который соответствует вашим пропускам, или "
+"создайте его. Он добавляется к управляемым типам оборудования. Указывайте "
+"номер пропуска в поле «Серийный номер», а не в названии: номер видят только "
+"те, кто может просматривать пропуск."
+
+#, php-format
+msgid ""
+"Type d'actif « %s » créé et suivi des badges activé. Donnez maintenant les "
+"droits aux autres profils, dans la fiche de ce type."
+msgstr ""
+"Тип актива «%s» создан, отслеживание пропусков включено. Теперь дайте права "
+"остальным профилям в карточке этого типа."
+
+msgid "Accès ajouté."
+msgstr "Доступ добавлен."
+
+msgid "Date de fin enregistrée."
+msgstr "Дата окончания сохранена."
+
+msgid "Accès enlevé du badge."
+msgstr "Доступ убран с пропуска."
+
+msgid ""
+"Déclaration enregistrée : faites retirer les accès du badge, puis confirmez-"
+"le ici."
+msgstr ""
+"Заявление сохранено: добейтесь отзыва доступа по пропуску, затем подтвердите "
+"это здесь."
+
+msgid "Déclaration annulée."
+msgstr "Заявление отменено."
+
+msgid "Confirmation annulée."
+msgstr "Подтверждение отменено."
+
+msgid "Cochez la case pour confirmer que les accès sont retirés."
+msgstr "Установите флажок, чтобы подтвердить отзыв доступа."
+
+msgid "Retrait des accès confirmé."
+msgstr "Отзыв доступа подтвержден."
+
+msgid "Vous n'avez pas le droit de créer un type d'actif."
+msgstr "У вас нет прав на создание типа актива."
+
+msgid "Le type d'actif n'a pas pu être créé."
+msgstr "Не удалось создать тип актива."
+
+msgid "La date de fin n'est pas valide."
+msgstr "Недопустимая дата окончания."
+
+msgid "Choisissez un profil d'accès que ce badge n'a pas encore."
+msgstr "Выберите профиль доступа, которого у этого пропуска еще нет."
+
+#, php-format
+msgid "Accès « %s » ajouté au badge"
+msgstr "Доступ «%s» добавлен к пропуску"
+
+#, php-format
+msgid "Accès « %1$s » ajouté au badge, jusqu'au %2$s"
+msgstr "Доступ «%1$s» добавлен к пропуску до %2$s"
+
+#, php-format
+msgid "Accès « %s » : date de fin retirée"
+msgstr "Доступ «%s»: дата окончания убрана"
+
+#, php-format
+msgid "Accès « %1$s » : date de fin au %2$s"
+msgstr "Доступ «%1$s»: дата окончания %2$s"
+
+#, php-format
+msgid "Accès « %s » enlevé du badge"
+msgstr "Доступ «%s» убран с пропуска"
+
+msgid "Cet accès n'est plus sur le badge."
+msgstr "Этого доступа больше нет на пропуске."
+
+msgid "Volé"
+msgstr "Украден"
+
+msgid "Perdu"
+msgstr "Утерян"
+
+msgid "Manquant au retour"
+msgstr "Отсутствует при возврате"
+
+msgid "Personne partie"
+msgstr "Сотрудник ушел"
+
+msgid "Rendu, retrait non confirmé"
+msgstr "Возвращен, отзыв не подтвержден"
+
+msgid "Date de fin passée"
+msgstr "Срок истек"
+
+msgid "Motif inconnu."
+msgstr "Неизвестная причина."
+
+msgid "Badge déclaré volé : accès à retirer"
+msgstr "Пропуск объявлен украденным: нужно отозвать доступ"
+
+msgid "Badge déclaré perdu : accès à retirer"
+msgstr "Пропуск объявлен утерянным: нужно отозвать доступ"
+
+msgid "Ce badge n'est plus déclaré perdu ou volé."
+msgstr "Этот пропуск больше не числится утерянным или украденным."
+
+msgid "Badge retrouvé : déclaration annulée"
+msgstr "Пропуск найден: заявление отменено"
+
+msgid "Ce badge n'a pas d'accès à retirer."
+msgstr "У этого пропуска нет доступа, который нужно отозвать."
+
+#, php-format
+msgid ""
+"Accès retirés dans le système de contrôle d'accès, confirmé (motif : %s)"
+msgstr "Доступ отозван в системе контроля доступа, подтверждено (причина: %s)"
+
+msgid "Cette confirmation ne peut plus être annulée."
+msgstr "Это подтверждение больше нельзя отменить."
+
+msgid "Confirmation du retrait des accès annulée"
+msgstr "Подтверждение отзыва доступа отменено"
+
+msgid "aucun profil d'accès noté"
+msgstr "профили доступа не указаны"
+
+#, php-format
+msgid ""
+"Badge « %1$s », accès à retirer dans le système de contrôle d'accès : %2$s"
+msgstr ""
+"Пропуск «%1$s», доступ, который нужно отозвать в системе контроля доступа: "
+"%2$s"
+
 msgid ""
 "Plan remplacé. Les positions du matériel et les contours des lieux sont "
 "gardés : vérifiez-les sur le nouveau plan."
@@ -17855,32 +18222,6 @@ msgstr "Удалить план, положение оборудования и 
 
 msgid "Un lieu qui le contient a un plan, mais son image est introuvable :"
 msgstr "У вышестоящего места есть план, но его изображение не найдено:"
-
-msgid ""
-"Plan remplacé. Les positions du matériel sont gardées : vérifiez-les sur le "
-"nouveau plan."
-msgstr ""
-"План заменён. Положение оборудования сохранено: проверьте его на новом плане."
-
-msgid ""
-"Plan remplacé. Ses proportions ont changé : les positions sont gardées, mais "
-"le matériel est sans doute à replacer."
-msgstr ""
-"План заменён. Его пропорции изменились: положение сохранено, но "
-"оборудование, вероятно, нужно разместить заново."
-
-msgid "Un lieu qui le contient a un plan :"
-msgstr "План есть у места, в которое оно входит:"
-
-msgid "Supprimer le plan et toutes les positions ?"
-msgstr "Удалить план и все положения?"
-
-msgid ""
-"Les positions du matériel sont gardées. Si le nouveau plan est cadré "
-"autrement, il faudra replacer le matériel."
-msgstr ""
-"Положение оборудования сохраняется. Если новый план кадрирован иначе, "
-"оборудование придётся разместить заново."
 
 msgid "Application mobile"
 msgstr "Мобильное приложение"

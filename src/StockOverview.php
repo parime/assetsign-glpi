@@ -297,7 +297,7 @@ class StockOverview extends CommonGLPI
          $result['rows'][] = [
             'name'     => (string) ($row['name'] ?? '') !== '' ? (string) $row['name'] : '#' . $id,
             'url'      => (new $itemtype())->can($id, READ) ? $itemtype::getFormURLWithID($id) : null,
-            'serial'   => (string) ($row['serial'] ?? ''),
+            'serial'   => Badge::maskUnlessReadable(['serial' => (string) ($row['serial'] ?? '')], $itemtype, $id)['serial'],
             'user'     => (int) ($row['users_id'] ?? 0) > 0 ? getUserName((int) $row['users_id']) : '',
             'location' => $locations[(int) ($row['locations_id'] ?? 0)] ?? '',
             'entity'   => $entities[(int) $row['entities_id']] ?? '',

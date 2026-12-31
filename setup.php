@@ -232,6 +232,8 @@ function plugin_init_assetsign(): void {
     Plugin::registerClass(\GlpiPlugin\Assetsign\EquipmentAllocation::class, [
         'addtabon' => \GlpiPlugin\Assetsign\EquipmentProfile::TARGETS,
     ]);
+    // Issue #268 : profils d'accès des badges.
+    Plugin::registerClass(\GlpiPlugin\Assetsign\AccessProfile::class);
     // Issue #270 : onglet « Plan » des lieux ; l'image est un document lié au plan.
     Plugin::registerClass(\GlpiPlugin\Assetsign\FloorPlan::class, ['addtabon' => [Location::class]]);
     $CFG_GLPI['document_types'][] = \GlpiPlugin\Assetsign\FloorPlan::class;

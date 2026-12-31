@@ -1,0 +1,149 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #268 : accès du badge, perte ou vol, retrait des accès : bloc de l'onglet Attributions du badge.
+   Variables : Badge::tabData(). #}
+<div class="card mb-3" id="assetsign-badge">
+  <div class="card-header d-flex flex-wrap align-items-center gap-2">
+    <h3 class="card-title mb-0"><i class="ti ti-id-badge-2 me-1"></i>{{ __('Accès du badge', 'assetsign') }}</h3>
+    {% if state.reasons|length %}
+      {% for label in state.reason_labels %}<span class="badge bg-danger-subtle text-danger-emphasis"><i class="ti ti-alert-triangle me-1"></i>{{ label }}</span>{% endfor %}
+    {% elseif state.is_settled %}
+      <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-lock me-1"></i>{{ __('Accès retirés', 'assetsign') }}</span>
+    {% endif %}
+  </div>
+  <div class="card-body">
+    <p class="text-muted">{{ __('Ce que ce badge ouvre. Ces profils figurent sur la feuille de remise et sur le PDF signé. AssetSign n\'envoie rien au système de contrôle d\'accès : faites-y le changement, puis notez-le ici.', 'assetsign') }}</p>
+
+    {% if state.reasons|length %}
+      <div class="alert alert-warning" role="status">
+        <div class="w-100">
+          <strong>{{ __('Badge à désactiver : retirez ses accès dans le système de contrôle d\'accès.', 'assetsign') }}</strong>
+          {% if can_edit %}
+            <div class="mt-2">{{ include('@assetsign/_badge_confirm.html.twig', {action: action, itemtype: itemtype, items_id: items_id}, with_context = false) }}</div>
+          {% endif %}
+        </div>
+      </div>
+    {% endif %}
+
+    {% if accesses|length %}
+      <div class="table-responsive mb-3">
+        <table class="table table-vcenter">
+          <thead>
+            <tr>
+              <th>{{ __('Profil d\'accès', 'assetsign') }}</th>
+              <th>{{ __('Date de fin', 'assetsign') }}</th>
+              {% if can_edit %}<th class="position-relative"><span class="visually-hidden">{{ _n('Action', 'Actions', 2) }}</span></th>{% endif %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for access in accesses %}
+              <tr>
+                <td><i class="ti ti-key me-1 text-secondary"></i>{{ access.name }}</td>
+                <td>
+                  {% if can_edit %}
+                    <form method="post" action="{{ action }}" class="d-flex flex-wrap align-items-center gap-2 m-0">
+                      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                      <input type="hidden" name="itemtype" value="{{ itemtype }}">
+                      <input type="hidden" name="items_id" value="{{ items_id }}">
+                      <input type="hidden" name="access_id" value="{{ access.id }}">
+                      <input type="date" name="date_end" value="{{ access.date_end }}" class="form-control form-control-sm w-auto" aria-label="{{ __('Date de fin de l\'accès %s', 'assetsign')|format(access.name) }}">
+                      <button type="submit" name="set_end" value="1" class="btn btn-sm btn-outline-secondary">{{ __('Enregistrer', 'assetsign') }}</button>
+                      {% if access.is_expired %}<span class="badge bg-warning-subtle text-warning-emphasis">{{ __('Passée', 'assetsign') }}</span>{% endif %}
+                    </form>
+                  {% else %}
+                    {{ access.date_end ? access.date_end|formatted_date : '-' }}
+                    {% if access.is_expired %}<span class="badge bg-warning-subtle text-warning-emphasis ms-1">{{ __('Passée', 'assetsign') }}</span>{% endif %}
+                  {% endif %}
+                </td>
+                {% if can_edit %}
+                  <td class="text-end">
+                    <form method="post" action="{{ action }}" class="m-0">
+                      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                      <input type="hidden" name="itemtype" value="{{ itemtype }}">
+                      <input type="hidden" name="items_id" value="{{ items_id }}">
+                      <input type="hidden" name="access_id" value="{{ access.id }}">
+                      <button type="submit" name="remove_access" value="1" class="btn btn-sm btn-outline-danger" aria-label="{{ __('Enlever l\'accès %s', 'assetsign')|format(access.name) }}"
+                              onclick="return confirm({{ __('Enlever cet accès du badge ? Retirez-le aussi dans le système de contrôle d\'accès.', 'assetsign')|json_encode }});"><i class="ti ti-x me-1"></i>{{ __('Enlever', 'assetsign') }}</button>
+                    </form>
+                  </td>
+                {% endif %}
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="text-muted">{{ __('Aucun profil d\'accès noté', 'assetsign') }}</p>
+    {% endif %}
+
+    {% if can_edit %}
+      {% if choices|length %}
+        <form method="post" action="{{ action }}" class="row g-2 align-items-end mb-3">
+          <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+          <input type="hidden" name="itemtype" value="{{ itemtype }}">
+          <input type="hidden" name="items_id" value="{{ items_id }}">
+          <div class="col-md-5">
+            <label class="form-label" for="badge-accessprofile">{{ __('Profil d\'accès à ajouter', 'assetsign') }}</label>
+            <select name="accessprofiles_id" id="badge-accessprofile" class="form-select" required>
+              <option value="">{{ constant('Dropdown::EMPTY_VALUE') }}</option>
+              {% for id, name in choices %}<option value="{{ id }}">{{ name }}</option>{% endfor %}
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label" for="badge-date-end">{{ __('Date de fin (facultative)', 'assetsign') }}</label>
+            <input type="date" name="date_end" id="badge-date-end" min="{{ today }}" class="form-control">
+          </div>
+          <div class="col-auto">
+            <button type="submit" name="add_access" value="1" class="btn btn-primary"><i class="ti ti-plus me-1"></i>{{ __('Ajouter', 'assetsign') }}</button>
+          </div>
+        </form>
+      {% endif %}
+      {% if can_add_profile %}
+        <p class="small"><a class="text-decoration-underline" href="{{ profile_url }}">{{ __('Créer un profil d\'accès', 'assetsign') }}</a></p>
+      {% elseif choices is empty and accesses is empty %}
+        <p class="small text-muted">{{ __('Aucun profil d\'accès n\'existe pour cette entité : demandez à un administrateur d\'en créer dans les intitulés.', 'assetsign') }}</p>
+      {% endif %}
+
+      <form method="post" action="{{ action }}" class="d-flex flex-wrap gap-2 m-0">
+        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="itemtype" value="{{ itemtype }}">
+        <input type="hidden" name="items_id" value="{{ items_id }}">
+        {% if state.is_declared %}
+          <button type="submit" name="found" value="1" class="btn btn-outline-secondary"><i class="ti ti-search me-1"></i>{{ __('Badge retrouvé', 'assetsign') }}</button>
+        {% else %}
+          <button type="submit" name="declare" value="{{ constant('GlpiPlugin\\Assetsign\\BadgeRemoval::REASON_LOST') }}" class="btn btn-outline-danger"
+                  onclick="return confirm({{ __('Déclarer ce badge perdu ?', 'assetsign')|json_encode }});"><i class="ti ti-help-circle me-1"></i>{{ __('Déclarer perdu', 'assetsign') }}</button>
+          <button type="submit" name="declare" value="{{ constant('GlpiPlugin\\Assetsign\\BadgeRemoval::REASON_STOLEN') }}" class="btn btn-outline-danger"
+                  onclick="return confirm({{ __('Déclarer ce badge volé ?', 'assetsign')|json_encode }});"><i class="ti ti-alert-triangle me-1"></i>{{ __('Déclarer volé', 'assetsign') }}</button>
+        {% endif %}
+      </form>
+    {% endif %}
+
+    {% if last %}
+      <div class="mt-3 d-flex flex-wrap align-items-center gap-2" data-assetsign-badge-last>
+        <span><i class="ti ti-lock-check me-1 text-success"></i>{{ __('Accès retirés, confirmé par %1$s le %2$s (%3$s).', 'assetsign')|format(last.user, last.date|formatted_datetime, last.reason_label) }}</span>
+        {% if last.names|length %}<span class="text-muted">{{ last.names|join(', ') }}</span>{% endif %}
+        {% if last.can_undo %}
+          <form method="post" action="{{ action }}" class="m-0">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="itemtype" value="{{ itemtype }}">
+            <input type="hidden" name="items_id" value="{{ items_id }}">
+            <button type="submit" name="undo" value="1" class="btn btn-sm btn-outline-secondary">{{ __('Annuler cette confirmation', 'assetsign') }}</button>
+          </form>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</div>

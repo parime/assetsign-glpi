@@ -100,6 +100,7 @@ class NotificationTargetAttestation extends NotificationTarget
        $this->data['##attestation.ticket##']   = (int) $attestation->fields['tickets_id'] > 0 ? (string) $attestation->fields['tickets_id'] : '';
        $lines = [];
       foreach ($items as $item) {
+          $item = \GlpiPlugin\Assetsign\Badge::maskLine($item, (string) $item['itemtype'], (int) $item['items_id']);
           $lines[] = [
               '##item.type##'   => $item['type_label'],
               '##item.name##'   => $item['name'],

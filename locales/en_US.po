@@ -15478,6 +15478,20 @@ msgstr "Floor plan saved. Now place the equipment."
 msgid "Plan du lieu ajouté"
 msgstr "Floor plan added"
 
+msgid ""
+"Plan remplacé. Les positions du matériel sont gardées : vérifiez-les sur le "
+"nouveau plan."
+msgstr ""
+"Floor plan replaced. Equipment positions are kept: check them on the new "
+"plan."
+
+msgid ""
+"Plan remplacé. Ses proportions ont changé : les positions sont gardées, mais "
+"le matériel est sans doute à replacer."
+msgstr ""
+"Floor plan replaced. Its proportions have changed: positions are kept, but "
+"the equipment probably needs to be placed again."
+
 msgid "Plan du lieu remplacé"
 msgstr "Floor plan replaced"
 
@@ -15531,6 +15545,9 @@ msgstr "This location has no floor plan"
 
 msgid "L'image du plan est introuvable"
 msgstr "The floor plan image cannot be found"
+
+msgid "Un lieu qui le contient a un plan :"
+msgstr "A location that contains it has a floor plan:"
 
 msgid ""
 "Le document a été supprimé de GLPI. Les positions du matériel sont gardées : "
@@ -15623,8 +15640,18 @@ msgstr "Remove from the floor plan"
 msgid "Remplacer ou supprimer le plan"
 msgstr "Replace or delete the floor plan"
 
+msgid "Supprimer le plan et toutes les positions ?"
+msgstr "Delete the floor plan and all positions?"
+
 msgid "Supprimer le plan"
 msgstr "Delete the floor plan"
+
+msgid ""
+"Les positions du matériel sont gardées. Si le nouveau plan est cadré "
+"autrement, il faudra replacer le matériel."
+msgstr ""
+"Equipment positions are kept. If the new floor plan is framed differently, "
+"the equipment will have to be placed again."
 
 msgid "Image du plan"
 msgstr "Floor plan image"
@@ -16082,6 +16109,342 @@ msgstr "Compliant, exceptions included"
 msgid "Taux de conformité"
 msgstr "Compliance rate"
 
+msgid "Accès retirés dans le système de contrôle d'accès"
+msgstr "Access removed in the access control system"
+
+msgid "Accès du badge"
+msgstr "Badge access"
+
+msgid "Badge"
+msgstr "Badge"
+
+msgid "Profil d'accès"
+msgid_plural "Profils d'accès"
+msgstr[0] "Access profile"
+msgstr[1] "Access profiles"
+
+msgid "Aucun profil d'accès noté"
+msgstr "No access profile recorded"
+
+msgid "Badges rendus et accès à retirer"
+msgstr "Returned badges and access to remove"
+
+msgid "Badges à rendre et accès à retirer"
+msgstr "Badges to return and access to remove"
+
+msgid "Badges à rendre"
+msgstr "Badges to return"
+
+msgid ""
+"Retirez ces accès dans le système de contrôle d'accès au plus tard le jour "
+"du départ, même si le badge n'est pas encore rendu, puis confirmez-le ici."
+msgstr ""
+"Remove this access in the access control system no later than the departure "
+"day, even if the badge has not been returned yet, then confirm it here."
+
+msgid "Retrait des accès"
+msgstr "Access removal"
+
+msgid "Accès retirés"
+msgstr "Access removed"
+
+#, php-format
+msgid "confirmé par %1$s le %2$s"
+msgstr "confirmed by %1$s on %2$s"
+
+msgid "Retrait à confirmer"
+msgstr "Removal to confirm"
+
+#, php-format
+msgid "%d badge : accès à retirer"
+msgid_plural "%d badges : accès à retirer"
+msgstr[0] "%d badge: access to remove"
+msgstr[1] "%d badges: access to remove"
+
+msgid "Choisir la vue"
+msgstr "Choose the view"
+
+msgid "Badges à désactiver"
+msgstr "Badges to deactivate"
+
+msgid "Badge à désactiver"
+msgstr "Badge to deactivate"
+
+msgid "Confirmer le retrait des accès"
+msgstr "Confirm the access removal"
+
+msgid "Gérer les accès"
+msgstr "Manage access"
+
+#, php-format
+msgid "jusqu'au %s"
+msgstr "until %s"
+
+msgid ""
+"Ce que ce badge ouvre. Ces profils figurent sur la feuille de remise et sur "
+"le PDF signé. AssetSign n'envoie rien au système de contrôle d'accès : "
+"faites-y le changement, puis notez-le ici."
+msgstr ""
+"What this badge opens. These profiles appear on the handover sheet and on "
+"the signed PDF. AssetSign sends nothing to the access control system: make "
+"the change there, then record it here."
+
+msgid ""
+"Badge à désactiver : retirez ses accès dans le système de contrôle d'accès."
+msgstr "Badge to deactivate: remove its access in the access control system."
+
+#, php-format
+msgid "Date de fin de l'accès %s"
+msgstr "End date of access %s"
+
+#, php-format
+msgid "Enlever l'accès %s"
+msgstr "Take access %s off"
+
+msgid ""
+"Enlever cet accès du badge ? Retirez-le aussi dans le système de contrôle "
+"d'accès."
+msgstr ""
+"Take this access off the badge? Also remove it in the access control system."
+
+msgid "Enlever"
+msgstr "Take off"
+
+msgid "Profil d'accès à ajouter"
+msgstr "Access profile to add"
+
+msgid "Date de fin (facultative)"
+msgstr "End date (optional)"
+
+msgid "Créer un profil d'accès"
+msgstr "Create an access profile"
+
+msgid ""
+"Aucun profil d'accès n'existe pour cette entité : demandez à un "
+"administrateur d'en créer dans les intitulés."
+msgstr ""
+"No access profile exists for this entity: ask an administrator to create "
+"some in the dropdowns."
+
+msgid "Badge retrouvé"
+msgstr "Badge found"
+
+msgid "Déclarer ce badge perdu ?"
+msgstr "Report this badge as lost?"
+
+msgid "Déclarer perdu"
+msgstr "Report as lost"
+
+msgid "Déclarer ce badge volé ?"
+msgstr "Report this badge as stolen?"
+
+msgid "Déclarer volé"
+msgstr "Report as stolen"
+
+#, php-format
+msgid "Accès retirés, confirmé par %1$s le %2$s (%3$s)."
+msgstr "Access removed, confirmed by %1$s on %2$s (%3$s)."
+
+msgid "Annuler cette confirmation"
+msgstr "Cancel this confirmation"
+
+msgid "Exporter en CSV"
+msgstr "Export as CSV"
+
+msgid ""
+"Badges perdus ou volés, rendus sans confirmation, d'une personne partie, ou "
+"dont un accès a dépassé sa date de fin. Donnez cette liste à l'équipe du "
+"contrôle d'accès, puis cochez chaque badge traité. AssetSign n'envoie rien à "
+"ce système."
+msgstr ""
+"Badges that are lost or stolen, returned without confirmation, held by "
+"someone who has left, or with an access past its end date. Give this list to "
+"the access control team, then tick each badge once done. AssetSign sends "
+"nothing to that system."
+
+msgid "Aucun badge à désactiver"
+msgstr "No badge to deactivate"
+
+msgid "Accès à retirer"
+msgstr "Access to remove"
+
+msgid "À la corbeille"
+msgstr "In the trash bin"
+
+msgid "Suivre les badges d'accès"
+msgstr "Track access badges"
+
+msgid ""
+"Un badge est un actif personnalisé de GLPI : il se remet et se rend contre "
+"signature comme un matériel. Ce réglage ajoute les profils d'accès de chaque "
+"badge, le rappel de les retirer (départ, retour, perte, vol, date de fin) et "
+"la liste des badges à désactiver, dans Matériel à récupérer. Rien n'est "
+"envoyé au système de contrôle d'accès."
+msgstr ""
+"A badge is a GLPI custom asset: it is handed over and returned with a "
+"signature like any equipment. This setting adds the access profiles of each "
+"badge, the reminder to remove them (departure, return, loss, theft, end "
+"date) and the list of badges to deactivate, under Equipment to recover. "
+"Nothing is sent to the access control system."
+
+msgid "Type d'actif des badges"
+msgstr "Asset type of the badges"
+
+msgid ""
+"Créer dans GLPI le type d'actif « Badge d'accès » et activer le suivi des "
+"badges ? Seul votre profil aura des droits sur ces badges ; vous donnerez "
+"ensuite les droits aux autres. Les changements non enregistrés de cette page "
+"seront perdus."
+msgstr ""
+"Create the \"Access badge\" asset type in GLPI and turn on badge tracking? "
+"Only your profile will have rights on these badges; you then give rights to "
+"the others. Unsaved changes on this page will be lost."
+
+msgid "Créer le type « Badge d'accès »"
+msgstr "Create the \"Access badge\" type"
+
+msgid "Droits et champs de ce type"
+msgstr "Rights and fields of this type"
+
+msgid "Profils d'accès"
+msgstr "Access profiles"
+
+msgid ""
+"Choisissez l'actif personnalisé qui représente vos badges, ou créez-le. Il "
+"est ajouté aux types de matériel gérés. Mettez le numéro du badge dans "
+"« Numéro de série », pas dans le nom : le numéro n'est montré qu'aux "
+"personnes qui peuvent lire le badge."
+msgstr ""
+"Choose the custom asset that stands for your badges, or create it. It is "
+"added to the managed equipment types. Put the badge number in \"Serial "
+"number\", not in the name: the number is only shown to people who can read "
+"the badge."
+
+#, php-format
+msgid ""
+"Type d'actif « %s » créé et suivi des badges activé. Donnez maintenant les "
+"droits aux autres profils, dans la fiche de ce type."
+msgstr ""
+"Asset type \"%s\" created and badge tracking turned on. Now give rights to "
+"the other profiles, in the form of this type."
+
+msgid "Accès ajouté."
+msgstr "Access added."
+
+msgid "Date de fin enregistrée."
+msgstr "End date saved."
+
+msgid "Accès enlevé du badge."
+msgstr "Access taken off the badge."
+
+msgid ""
+"Déclaration enregistrée : faites retirer les accès du badge, puis confirmez-"
+"le ici."
+msgstr ""
+"Report saved: have the access of this badge removed, then confirm it here."
+
+msgid "Déclaration annulée."
+msgstr "Report cancelled."
+
+msgid "Confirmation annulée."
+msgstr "Confirmation cancelled."
+
+msgid "Cochez la case pour confirmer que les accès sont retirés."
+msgstr "Tick the box to confirm that the access has been removed."
+
+msgid "Retrait des accès confirmé."
+msgstr "Access removal confirmed."
+
+msgid "Vous n'avez pas le droit de créer un type d'actif."
+msgstr "You are not allowed to create an asset type."
+
+msgid "Le type d'actif n'a pas pu être créé."
+msgstr "The asset type could not be created."
+
+msgid "La date de fin n'est pas valide."
+msgstr "The end date is not valid."
+
+msgid "Choisissez un profil d'accès que ce badge n'a pas encore."
+msgstr "Choose an access profile that this badge does not have yet."
+
+#, php-format
+msgid "Accès « %s » ajouté au badge"
+msgstr "Access \"%s\" added to the badge"
+
+#, php-format
+msgid "Accès « %1$s » ajouté au badge, jusqu'au %2$s"
+msgstr "Access \"%1$s\" added to the badge, until %2$s"
+
+#, php-format
+msgid "Accès « %s » : date de fin retirée"
+msgstr "Access \"%s\": end date removed"
+
+#, php-format
+msgid "Accès « %1$s » : date de fin au %2$s"
+msgstr "Access \"%1$s\": end date set to %2$s"
+
+#, php-format
+msgid "Accès « %s » enlevé du badge"
+msgstr "Access \"%s\" taken off the badge"
+
+msgid "Cet accès n'est plus sur le badge."
+msgstr "This access is no longer on the badge."
+
+msgid "Volé"
+msgstr "Stolen"
+
+msgid "Perdu"
+msgstr "Lost"
+
+msgid "Manquant au retour"
+msgstr "Missing on return"
+
+msgid "Personne partie"
+msgstr "Person has left"
+
+msgid "Rendu, retrait non confirmé"
+msgstr "Returned, removal not confirmed"
+
+msgid "Date de fin passée"
+msgstr "End date passed"
+
+msgid "Motif inconnu."
+msgstr "Unknown reason."
+
+msgid "Badge déclaré volé : accès à retirer"
+msgstr "Badge reported stolen: access to remove"
+
+msgid "Badge déclaré perdu : accès à retirer"
+msgstr "Badge reported lost: access to remove"
+
+msgid "Ce badge n'est plus déclaré perdu ou volé."
+msgstr "This badge is no longer reported lost or stolen."
+
+msgid "Badge retrouvé : déclaration annulée"
+msgstr "Badge found: report cancelled"
+
+msgid "Ce badge n'a pas d'accès à retirer."
+msgstr "This badge has no access to remove."
+
+#, php-format
+msgid ""
+"Accès retirés dans le système de contrôle d'accès, confirmé (motif : %s)"
+msgstr "Access removed in the access control system, confirmed (reason: %s)"
+
+msgid "Cette confirmation ne peut plus être annulée."
+msgstr "This confirmation can no longer be cancelled."
+
+msgid "Confirmation du retrait des accès annulée"
+msgstr "Confirmation of the access removal cancelled"
+
+msgid "aucun profil d'accès noté"
+msgstr "no access profile recorded"
+
+#, php-format
+msgid ""
+"Badge « %1$s », accès à retirer dans le système de contrôle d'accès : %2$s"
+msgstr "Badge \"%1$s\", access to remove in the access control system: %2$s"
+
 msgid ""
 "Plan remplacé. Les positions du matériel et les contours des lieux sont "
 "gardés : vérifiez-les sur le nouveau plan."
@@ -16254,33 +16617,6 @@ msgstr ""
 msgid "Un lieu qui le contient a un plan, mais son image est introuvable :"
 msgstr ""
 "A location that contains it has a floor plan, but its image cannot be found:"
-
-msgid ""
-"Plan remplacé. Les positions du matériel sont gardées : vérifiez-les sur le "
-"nouveau plan."
-msgstr ""
-"Floor plan replaced. Equipment positions are kept: check them on the new "
-"plan."
-
-msgid ""
-"Plan remplacé. Ses proportions ont changé : les positions sont gardées, mais "
-"le matériel est sans doute à replacer."
-msgstr ""
-"Floor plan replaced. Its proportions have changed: positions are kept, but "
-"the equipment probably needs to be placed again."
-
-msgid "Un lieu qui le contient a un plan :"
-msgstr "A location that contains it has a floor plan:"
-
-msgid "Supprimer le plan et toutes les positions ?"
-msgstr "Delete the floor plan and all positions?"
-
-msgid ""
-"Les positions du matériel sont gardées. Si le nouveau plan est cadré "
-"autrement, il faudra replacer le matériel."
-msgstr ""
-"Equipment positions are kept. If the new floor plan is framed differently, "
-"the equipment will have to be placed again."
 
 msgid "Application mobile"
 msgstr "Mobile app"

@@ -1178,7 +1178,10 @@ class PassportEvent extends Compat\Base\PassportEventBase
       if (!$device->getFromDB($items_id)) {
           return ['', ''];
       }
-       return [(string) ($device->fields['name'] ?? ''), (string) ($device->fields['serial'] ?? '')];
+       // Issue #268 : numéro d'un badge d'accès, masqué sans droit de lecture sur le badge.
+       $line = Badge::maskUnlessReadable(['serial' => (string) ($device->fields['serial'] ?? '')], $itemtype, $items_id);
+
+       return [(string) ($device->fields['name'] ?? ''), $line['serial']];
    }
 
     /**

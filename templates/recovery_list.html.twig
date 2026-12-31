@@ -20,6 +20,7 @@
   'ending': 'bg-info-subtle text-info-emphasis'
 } %}
 <div class="container-lg my-3">
+  {% if badge_count|default(null) is not null %}{{ include('@assetsign/_recovery_views.html.twig', {self_url: self_url, view: 'items', badge_count: badge_count}, with_context = false) }}{% endif %}
   <div class="card">
     <div class="card-header d-flex flex-wrap align-items-center gap-2">
       <h3 class="card-title mb-0"><i class="ti ti-package-import me-2"></i>{{ __('Matériel à récupérer', 'assetsign') }}</h3>

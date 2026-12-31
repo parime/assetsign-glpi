@@ -235,7 +235,8 @@ final class MyEquipment
          throw new \RuntimeException(__('Votre profil ne permet pas de créer un ticket : contactez le service informatique.', 'assetsign'));
       }
 
-      $item = $owned[$key];
+      // Issue #268 : le ticket est lu au-delà des personnes qui peuvent lire le badge.
+      $item = Badge::maskLine($owned[$key], $owned[$key]['itemtype'], $owned[$key]['items_id']);
       // Issue #456 : entité réglée par l'administrateur, sinon l'entité active du déclarant. GLPI
       // n'ajoute un demandeur que s'il a un profil sur l'entité du ticket : sinon, son nom figure
       // dans la description pour que l'équipe sache qui recontacter.
@@ -269,6 +270,17 @@ final class MyEquipment
       }
       (new Item_Ticket())->add(['tickets_id' => $ticketsId, 'itemtype' => $item['itemtype'], 'items_id' => $item['items_id']]);
 
+      self::declareBadge($item['itemtype'], $item['items_id'], $problem);
+
       return $ticketsId;
+   }
+
+   /** Issue #268 : badge signalé perdu ou volé par la personne qui le détient, à désactiver sans attendre. */
+   private static function declareBadge(string $itemtype, int $itemsId, string $problem): void {
+      $reason = [self::PROBLEM_LOSS => BadgeRemoval::REASON_LOST, self::PROBLEM_THEFT => BadgeRemoval::REASON_STOLEN][$problem] ?? null;
+      $badge = $reason !== null ? getItemForItemtype($itemtype) : false;
+      if ($badge instanceof CommonDBTM && $badge->getFromDB($itemsId) && Badge::isBadge($badge)) {
+         BadgeRemoval::declare($badge, $reason);
+      }
    }
 }

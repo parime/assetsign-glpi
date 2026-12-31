@@ -1,0 +1,28 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #268 : « accès retirés », case cochée par une personne. Paramètres : action, itemtype, items_id,
+   departures_id (facultatif), compact (facultatif). #}
+{% set field_id = 'badge-removed-' ~ items_id %}
+<form method="post" action="{{ action }}" class="m-0 d-flex flex-wrap align-items-center gap-2" data-assetsign-badge-confirm>
+  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="itemtype" value="{{ itemtype }}">
+  <input type="hidden" name="items_id" value="{{ items_id }}">
+  {% if departures_id|default(0) %}<input type="hidden" name="departures_id" value="{{ departures_id }}">{% endif %}
+  <div class="form-check m-0">
+    <input type="checkbox" name="removed" value="1" required class="form-check-input" id="{{ field_id }}">
+    <label class="form-check-label" for="{{ field_id }}">{{ __('Accès retirés dans le système de contrôle d\'accès', 'assetsign') }}</label>
+  </div>
+  <button type="submit" name="confirm" value="1" class="btn btn-sm btn-primary"><i class="ti ti-check me-1"></i>{{ __('Confirmer', 'assetsign') }}</button>
+</form>

@@ -226,6 +226,9 @@ final class ConfigTransfer
       // Issue #377 : application mobile hors ligne.
       'enable_offline_app'                   => ['bool'],
       'offline_retention_days'               => ['int', 1, OfflineApp::MAX_RETENTION_DAYS],
+      // Issue #268 : badges d'accès ; un type absent de l'instance cible est ignoré.
+      'enable_badges'                        => ['bool'],
+      'badge_itemtype'                       => ['string', 255, '/^(Glpi\\\\CustomAsset\\\\[A-Za-z][A-Za-z0-9_]*)?$/'],
       'departure_on_deactivation'            => ['bool'],
       'departure_on_end_date'                => ['bool'],
       'departure_end_date_days'              => ['int', 0, 90],
@@ -984,6 +987,9 @@ final class ConfigTransfer
     * @return array<string, mixed>
     */
    public static function buildFormInput(array $current, array $overrides): array {
+      // NULL = jamais réglé, lu partout comme « tous les types » : le réécrire en liste vide
+      // masquerait tout l'historique du Passeport.
+      $current['passport_visible_types'] ??= '[0,1,2,3,4,5,6,7]';
       $input = $current;
       // Jamais transmis : un champ vide conserve l'adresse du webhook enregistrée.
       unset($input['chat_webhook_url'], $input['provider_config']);

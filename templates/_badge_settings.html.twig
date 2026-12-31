@@ -1,0 +1,38 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #268 : réglage des badges d'accès (Configuration > Général). Variables : Badge::settings(), can_edit.
+   Le bouton de création envoie le petit formulaire #assetsign-badge-type, hors de celui de la page. #}
+<div class="mb-3 form-check" id="assetsign-badge-settings">
+  <input type="hidden" name="enable_badges" value="0">
+  <input type="checkbox" name="enable_badges" value="1" class="form-check-input" id="enable_badges" {{ enabled ? 'checked' : '' }}>
+  <label class="form-check-label" for="enable_badges"><i class="ti ti-id-badge-2 me-1"></i>{{ __('Suivre les badges d\'accès', 'assetsign') }}</label>
+  <div class="form-text">{{ __('Un badge est un actif personnalisé de GLPI : il se remet et se rend contre signature comme un matériel. Ce réglage ajoute les profils d\'accès de chaque badge, le rappel de les retirer (départ, retour, perte, vol, date de fin) et la liste des badges à désactiver, dans Matériel à récupérer. Rien n\'est envoyé au système de contrôle d\'accès.', 'assetsign') }}</div>
+  <div class="mt-2">
+    <label class="form-label" for="badge_itemtype">{{ __('Type d\'actif des badges', 'assetsign') }}</label>
+    <div class="d-flex flex-wrap align-items-center gap-2">
+      <select name="badge_itemtype" id="badge_itemtype" class="form-select w-auto" {{ can_edit ? '' : 'disabled' }}>
+        <option value="">{{ constant('Dropdown::EMPTY_VALUE') }}</option>
+        {% for type, label in choices %}<option value="{{ type }}" {{ type == itemtype ? 'selected' : '' }}>{{ label }}</option>{% endfor %}
+      </select>
+      {% if can_edit and can_create and not itemtype %}
+        <button type="submit" form="assetsign-badge-type" name="create_type" value="1" class="btn btn-outline-primary"
+                onclick="return confirm({{ __('Créer dans GLPI le type d\'actif « Badge d\'accès » et activer le suivi des badges ? Seul votre profil aura des droits sur ces badges ; vous donnerez ensuite les droits aux autres. Les changements non enregistrés de cette page seront perdus.', 'assetsign')|json_encode }});"><i class="ti ti-plus me-1"></i>{{ __('Créer le type « Badge d\'accès »', 'assetsign') }}</button>
+      {% endif %}
+      {% if type_url %}<a class="text-decoration-underline" href="{{ type_url }}">{{ __('Droits et champs de ce type', 'assetsign') }}</a>{% endif %}
+      {% if enabled and itemtype and profiles_url %}<a class="text-decoration-underline" href="{{ profiles_url }}">{{ __('Profils d\'accès', 'assetsign') }}</a>{% endif %}
+    </div>
+    <div class="form-text">{{ __('Choisissez l\'actif personnalisé qui représente vos badges, ou créez-le. Il est ajouté aux types de matériel gérés. Mettez le numéro du badge dans « Numéro de série », pas dans le nom : le numéro n\'est montré qu\'aux personnes qui peuvent lire le badge.', 'assetsign') }}</div>
+  </div>
+</div>

@@ -71,6 +71,11 @@
     </div>
   </div>
 
+  {# Issue #268 : badges à rendre, accès à retirer (équipe seulement) #}
+  {% if badges|default([])|length %}
+    {{ include('@assetsign/_departure_badges.html.twig', {badges: badges, departures_id: departure.id, show_removal: can_manage, action: badge_action}, with_context = false) }}
+  {% endif %}
+
   {# Issue #323 : retour à distance #}
   {% if return_shipment|default(null) %}
     {{ include('@assetsign/_return_shipment.html.twig', return_shipment, with_context = false) }}

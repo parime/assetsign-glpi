@@ -18358,3 +18358,406 @@ msgstr ""
 #: templates/_floorplan_draw.html.twig
 msgid "Enregistrer et dessiner le suivant"
 msgstr ""
+
+#: templates/_badge_confirm.html.twig
+msgid "Accès retirés dans le système de contrôle d'accès"
+msgstr ""
+
+#: templates/pdf/handover.html.twig templates/pdf/departure_summary.html.twig
+#: templates/_departure_badges.html.twig templates/assetsign_form.html.twig
+#: templates/_badge_summary.html.twig templates/_badge_tab.html.twig
+msgid "Accès du badge"
+msgstr ""
+
+#: templates/pdf/handover.html.twig templates/pdf/departure_summary.html.twig
+#: templates/_departure_badges.html.twig templates/badge_list.html.twig
+#: src/BadgeWatch.php:319
+msgid "Badge"
+msgstr ""
+
+#: templates/pdf/handover.html.twig templates/_badge_tab.html.twig
+#: src/AccessProfile.php:31
+msgid "Profil d'accès"
+msgid_plural "Profils d'accès"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/pdf/handover.html.twig templates/_badge_access_list.html.twig
+#: templates/_badge_tab.html.twig
+msgid "Aucun profil d'accès noté"
+msgstr ""
+
+#: templates/pdf/departure_summary.html.twig
+msgid "Badges rendus et accès à retirer"
+msgstr ""
+
+#: templates/pdf/departure_summary.html.twig
+#: templates/_departure_badges.html.twig templates/_badge_tab.html.twig
+msgid "Accès retirés"
+msgstr ""
+
+#: templates/pdf/departure_summary.html.twig
+#: templates/_departure_badges.html.twig
+#, php-format
+msgid "confirmé par %1$s le %2$s"
+msgstr ""
+
+#: templates/_departure_badges.html.twig
+msgid "Badges à rendre et accès à retirer"
+msgstr ""
+
+#: templates/_departure_badges.html.twig
+msgid "Badges à rendre"
+msgstr ""
+
+#: templates/_departure_badges.html.twig
+msgid ""
+"Retirez ces accès dans le système de contrôle d'accès au plus tard le jour "
+"du départ, même si le badge n'est pas encore rendu, puis confirmez-le ici."
+msgstr ""
+
+#: templates/_departure_badges.html.twig templates/badge_list.html.twig
+msgid "Retrait des accès"
+msgstr ""
+
+#: templates/_departure_badges.html.twig
+msgid "Retrait à confirmer"
+msgstr ""
+
+#: templates/departure_list.html.twig
+#, php-format
+msgid "%d badge : accès à retirer"
+msgid_plural "%d badges : accès à retirer"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/_recovery_views.html.twig
+msgid "Choisir la vue"
+msgstr ""
+
+#: templates/_recovery_views.html.twig templates/badge_list.html.twig
+msgid "Badges à désactiver"
+msgstr ""
+
+#: templates/_badge_summary.html.twig
+msgid "Badge à désactiver"
+msgstr ""
+
+#: templates/_badge_summary.html.twig
+msgid "Confirmer le retrait des accès"
+msgstr ""
+
+#: templates/_badge_summary.html.twig
+msgid "Gérer les accès"
+msgstr ""
+
+#: templates/_badge_access_list.html.twig
+#, php-format
+msgid "jusqu'au %s"
+msgstr ""
+
+#: templates/_badge_tab.html.twig
+msgid ""
+"Ce que ce badge ouvre. Ces profils figurent sur la feuille de remise et sur "
+"le PDF signé. AssetSign n'envoie rien au système de contrôle d'accès : "
+"faites-y le changement, puis notez-le ici."
+msgstr ""
+
+#: templates/_badge_tab.html.twig
+msgid ""
+"Badge à désactiver : retirez ses accès dans le système de contrôle d'accès."
+msgstr ""
+
+#: templates/_badge_tab.html.twig
+#, php-format
+msgid "Date de fin de l'accès %s"
+msgstr ""
+
+#: templates/_badge_tab.html.twig
+#, php-format
+msgid "Enlever l'accès %s"
+msgstr ""
+
+#: templates/_badge_tab.html.twig
+msgid ""
+"Enlever cet accès du badge ? Retirez-le aussi dans le système de contrôle "
+"d'accès."
+msgstr ""
+
+#: templates/_badge_tab.html.twig
+msgid "Enlever"
+msgstr ""
+
+#: templates/_badge_tab.html.twig
+msgid "Profil d'accès à ajouter"
+msgstr ""
+
+#: templates/_badge_tab.html.twig
+msgid "Date de fin (facultative)"
+msgstr ""
+
+#: templates/_badge_tab.html.twig
+msgid "Créer un profil d'accès"
+msgstr ""
+
+#: templates/_badge_tab.html.twig
+msgid ""
+"Aucun profil d'accès n'existe pour cette entité : demandez à un "
+"administrateur d'en créer dans les intitulés."
+msgstr ""
+
+#: templates/_badge_tab.html.twig
+msgid "Badge retrouvé"
+msgstr ""
+
+#: templates/_badge_tab.html.twig
+msgid "Déclarer ce badge perdu ?"
+msgstr ""
+
+#: templates/_badge_tab.html.twig
+msgid "Déclarer perdu"
+msgstr ""
+
+#: templates/_badge_tab.html.twig
+msgid "Déclarer ce badge volé ?"
+msgstr ""
+
+#: templates/_badge_tab.html.twig
+msgid "Déclarer volé"
+msgstr ""
+
+#: templates/_badge_tab.html.twig
+#, php-format
+msgid "Accès retirés, confirmé par %1$s le %2$s (%3$s)."
+msgstr ""
+
+#: templates/_badge_tab.html.twig
+msgid "Annuler cette confirmation"
+msgstr ""
+
+#: templates/badge_list.html.twig
+msgid "Exporter en CSV"
+msgstr ""
+
+#: templates/badge_list.html.twig
+msgid ""
+"Badges perdus ou volés, rendus sans confirmation, d'une personne partie, ou "
+"dont un accès a dépassé sa date de fin. Donnez cette liste à l'équipe du "
+"contrôle d'accès, puis cochez chaque badge traité. AssetSign n'envoie rien à "
+"ce système."
+msgstr ""
+
+#: templates/badge_list.html.twig
+msgid "Aucun badge à désactiver"
+msgstr ""
+
+#: templates/badge_list.html.twig src/BadgeWatch.php:324
+msgid "Accès à retirer"
+msgstr ""
+
+#: templates/badge_list.html.twig
+msgid "À la corbeille"
+msgstr ""
+
+#: templates/_badge_settings.html.twig
+msgid "Suivre les badges d'accès"
+msgstr ""
+
+#: templates/_badge_settings.html.twig
+msgid ""
+"Un badge est un actif personnalisé de GLPI : il se remet et se rend contre "
+"signature comme un matériel. Ce réglage ajoute les profils d'accès de chaque "
+"badge, le rappel de les retirer (départ, retour, perte, vol, date de fin) et "
+"la liste des badges à désactiver, dans Matériel à récupérer. Rien n'est "
+"envoyé au système de contrôle d'accès."
+msgstr ""
+
+#: templates/_badge_settings.html.twig
+msgid "Type d'actif des badges"
+msgstr ""
+
+#: templates/_badge_settings.html.twig
+msgid ""
+"Créer dans GLPI le type d'actif « Badge d'accès » et activer le suivi des "
+"badges ? Seul votre profil aura des droits sur ces badges ; vous donnerez "
+"ensuite les droits aux autres. Les changements non enregistrés de cette page "
+"seront perdus."
+msgstr ""
+
+#: templates/_badge_settings.html.twig
+msgid "Créer le type « Badge d'accès »"
+msgstr ""
+
+#: templates/_badge_settings.html.twig
+msgid "Droits et champs de ce type"
+msgstr ""
+
+#: templates/_badge_settings.html.twig
+msgid "Profils d'accès"
+msgstr ""
+
+#: templates/_badge_settings.html.twig
+msgid ""
+"Choisissez l'actif personnalisé qui représente vos badges, ou créez-le. Il "
+"est ajouté aux types de matériel gérés. Mettez le numéro du badge dans "
+"« Numéro de série », pas dans le nom : le numéro n'est montré qu'aux "
+"personnes qui peuvent lire le badge."
+msgstr ""
+
+#: front/badge.form.php:48
+#, php-format
+msgid ""
+"Type d'actif « %s » créé et suivi des badges activé. Donnez maintenant les "
+"droits aux autres profils, dans la fiche de ce type."
+msgstr ""
+
+#: front/badge.form.php:71
+msgid "Accès ajouté."
+msgstr ""
+
+#: front/badge.form.php:74
+msgid "Date de fin enregistrée."
+msgstr ""
+
+#: front/badge.form.php:77
+msgid "Accès enlevé du badge."
+msgstr ""
+
+#: front/badge.form.php:80
+msgid ""
+"Déclaration enregistrée : faites retirer les accès du badge, puis confirmez-"
+"le ici."
+msgstr ""
+
+#: front/badge.form.php:83
+msgid "Déclaration annulée."
+msgstr ""
+
+#: front/badge.form.php:86
+msgid "Confirmation annulée."
+msgstr ""
+
+#: front/badge.form.php:89
+msgid "Cochez la case pour confirmer que les accès sont retirés."
+msgstr ""
+
+#: front/badge.form.php:104
+msgid "Retrait des accès confirmé."
+msgstr ""
+
+#: src/Badge.php:126
+msgid "Vous n'avez pas le droit de créer un type d'actif."
+msgstr ""
+
+#: src/Badge.php:142
+msgid "Le type d'actif n'a pas pu être créé."
+msgstr ""
+
+#: src/BadgeAccess.php:135
+msgid "La date de fin n'est pas valide."
+msgstr ""
+
+#: src/BadgeAccess.php:151
+msgid "Choisissez un profil d'accès que ce badge n'a pas encore."
+msgstr ""
+
+#: src/BadgeAccess.php:166
+#, php-format
+msgid "Accès « %s » ajouté au badge"
+msgstr ""
+
+#: src/BadgeAccess.php:167
+#, php-format
+msgid "Accès « %1$s » ajouté au badge, jusqu'au %2$s"
+msgstr ""
+
+#: src/BadgeAccess.php:182
+#, php-format
+msgid "Accès « %s » : date de fin retirée"
+msgstr ""
+
+#: src/BadgeAccess.php:183
+#, php-format
+msgid "Accès « %1$s » : date de fin au %2$s"
+msgstr ""
+
+#: src/BadgeAccess.php:193
+#, php-format
+msgid "Accès « %s » enlevé du badge"
+msgstr ""
+
+#: src/BadgeAccess.php:204
+msgid "Cet accès n'est plus sur le badge."
+msgstr ""
+
+#: src/BadgeRemoval.php:48
+msgid "Volé"
+msgstr ""
+
+#: src/BadgeRemoval.php:49
+msgid "Perdu"
+msgstr ""
+
+#: src/BadgeRemoval.php:50
+msgid "Manquant au retour"
+msgstr ""
+
+#: src/BadgeRemoval.php:51
+msgid "Personne partie"
+msgstr ""
+
+#: src/BadgeRemoval.php:52
+msgid "Rendu, retrait non confirmé"
+msgstr ""
+
+#: src/BadgeRemoval.php:53
+msgid "Date de fin passée"
+msgstr ""
+
+#: src/BadgeRemoval.php:89
+msgid "Motif inconnu."
+msgstr ""
+
+#: src/BadgeRemoval.php:110
+msgid "Badge déclaré volé : accès à retirer"
+msgstr ""
+
+#: src/BadgeRemoval.php:111
+msgid "Badge déclaré perdu : accès à retirer"
+msgstr ""
+
+#: src/BadgeRemoval.php:120
+msgid "Ce badge n'est plus déclaré perdu ou volé."
+msgstr ""
+
+#: src/BadgeRemoval.php:123
+msgid "Badge retrouvé : déclaration annulée"
+msgstr ""
+
+#: src/BadgeRemoval.php:156
+msgid "Ce badge n'a pas d'accès à retirer."
+msgstr ""
+
+#: src/BadgeRemoval.php:183
+#, php-format
+msgid ""
+"Accès retirés dans le système de contrôle d'accès, confirmé (motif : %s)"
+msgstr ""
+
+#: src/BadgeRemoval.php:194
+msgid "Cette confirmation ne peut plus être annulée."
+msgstr ""
+
+#: src/BadgeRemoval.php:202
+msgid "Confirmation du retrait des accès annulée"
+msgstr ""
+
+#: src/DepartureTicket.php:275
+msgid "aucun profil d'accès noté"
+msgstr ""
+
+#: src/DepartureTicket.php:276
+#, php-format
+msgid ""
+"Badge « %1$s », accès à retirer dans le système de contrôle d'accès : %2$s"
+msgstr ""

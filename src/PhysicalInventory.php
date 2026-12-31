@@ -645,6 +645,10 @@ class PhysicalInventory extends Compat\Base\PhysicalInventoryBase
      */
    private static function row(string $status, ?CommonDBTM $item, array $labels, array $colors): array {
        $locationsId = $item !== null ? (int) ($item->fields['locations_id'] ?? 0) : 0;
+       $numbers = $item === null ? ['serial' => '', 'otherserial' => ''] : Badge::maskUnlessReadable([
+           'serial'      => (string) ($item->fields['serial'] ?? ''),
+           'otherserial' => (string) ($item->fields['otherserial'] ?? ''),
+       ], $item::class, $item->getID());
        return [
            'status'      => $status,
            'label'       => $labels[$status],
@@ -652,8 +656,8 @@ class PhysicalInventory extends Compat\Base\PhysicalInventoryBase
            'type'        => $item !== null ? $item::getTypeName(1) : '',
            'name'        => $item !== null ? (string) $item->getName() : '',
            'url'         => $item !== null ? (string) $item::getFormURLWithID($item->getID()) : '',
-           'serial'      => $item !== null ? (string) ($item->fields['serial'] ?? '') : '',
-           'otherserial' => $item !== null ? (string) ($item->fields['otherserial'] ?? '') : '',
+           'serial'      => $numbers['serial'],
+           'otherserial' => $numbers['otherserial'],
            'location'    => self::locationName($locationsId),
        ];
    }
