@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Plan d'un étage visible dans ses bureaux, et contour de chaque lieu** (#657). Un lieu sans plan montre celui
+  du plus proche lieu qui le contient, avec un lien vers ce lieu ; un plan déposé sur le lieu passe devant, et le
+  retirer fait revenir le plan hérité. Depuis un bureau ou un secteur, son contour se dessine sur le plan à la
+  souris, au doigt ou au clavier. Les contours sont semi-transparents et ouvrent la fiche du lieu ; leur nom
+  s'affiche en option, et une liste texte les reprend. Chacun ne voit que les lieux auxquels il a accès dans GLPI.
+  Depuis la fiche de l'étage, la liste « Lieux à dessiner », avec recherche, montre d'abord les lieux sans contour ;
+  « Enregistrer et dessiner le suivant » passe au lieu suivant sans recharger la page.
+  Suit l'option « Placer le matériel sur le plan des locaux », désactivée par défaut.
+
 ## [2.58.0] - 2026-12-31
 
 - Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).

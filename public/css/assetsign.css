@@ -409,6 +409,155 @@
     display: block;
 }
 
+/* Issue #657 : contours des lieux. Le fond du plan est blanc dans tous les thèmes, les couleurs aussi sont
+   fixes. Le lieu affiché se distingue par un trait plus épais, pas seulement par sa couleur. */
+.assetsign-plan-outlines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.assetsign-plan-outline {
+    pointer-events: auto;
+    outline: none;
+}
+
+.assetsign-plan-outline polygon {
+    fill: #1c5a9e;
+    fill-opacity: 0.18;
+    stroke: #1c5a9e;
+    stroke-width: 2px;
+    stroke-linejoin: round;
+}
+
+.assetsign-plan-outline.is-current polygon {
+    fill: #7a2e8e;
+    fill-opacity: 0.25;
+    stroke: #7a2e8e;
+    stroke-width: 4px;
+}
+
+.assetsign-plan-outline:hover polygon {
+    fill-opacity: 0.38;
+}
+
+.assetsign-plan-outline:focus-visible polygon {
+    fill-opacity: 0.38;
+    stroke: #111827;
+    stroke-width: 5px;
+}
+
+.assetsign-plan-outline.is-hidden {
+    display: none;
+}
+
+.assetsign-plan-label {
+    position: absolute;
+    display: none;
+    max-width: 12rem;
+    padding: 0 5px;
+    overflow: hidden;
+    transform: translate(-50%, -50%);
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.88);
+    color: #1f2937;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 17px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.has-names .assetsign-plan-label {
+    display: block;
+}
+
+/* Le bord du haut est celui de la liste : des lignes masquées peuvent précéder la première visible. */
+[data-outline-list],
+.assetsign-plan-picker {
+    border-top: 1px solid var(--tblr-border-color);
+}
+
+[data-outline-list] > li,
+.assetsign-plan-picker > li {
+    border-top-width: 0;
+}
+
+[data-outline-list]:not(:has(> .d-flex)),
+.assetsign-plan-picker:not(:has(> :not([hidden]))) {
+    border-top: 0;
+}
+
+.assetsign-plan-picker {
+    max-height: 16rem;
+    overflow-y: auto;
+}
+
+/* Un clic sert à placer du matériel ou à poser un point, pas à ouvrir un lieu. */
+.is-editing .assetsign-plan-outline,
+.is-drawing .assetsign-plan-outline,
+.is-drawing .assetsign-plan-marker {
+    pointer-events: none;
+}
+
+.is-drawing .assetsign-plan-marker {
+    opacity: 0.35;
+}
+
+.is-drawing .assetsign-plan-stage {
+    cursor: crosshair;
+}
+
+.assetsign-plan-draft {
+    display: none;
+    fill: #b45309;
+    fill-opacity: 0.2;
+    stroke: #b45309;
+    stroke-width: 3px;
+    stroke-dasharray: 8 4;
+}
+
+.is-drawing .assetsign-plan-draft {
+    display: inline;
+}
+
+/* Zone de prise de 32 px autour d'un point de 14 px : utilisable au doigt sans cacher l'angle visé. */
+.assetsign-plan-handle {
+    position: absolute;
+    z-index: 3;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    transform: translate(-50%, -50%);
+    border: 0;
+    background: none;
+    cursor: move;
+    touch-action: none;
+}
+
+.assetsign-plan-handle::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 2px solid #b45309;
+    border-radius: 50%;
+    background: #fff;
+}
+
+.assetsign-plan-handle.is-selected::before {
+    inset: 7px;
+    background: #b45309;
+}
+
+.assetsign-plan-handle:focus-visible {
+    outline: 3px solid #1f2937;
+    outline-offset: -4px;
+    border-radius: 50%;
+}
+
 @media (prefers-reduced-motion: no-preference) {
     .assetsign-plan-marker.has-ticket::before {
         content: "";

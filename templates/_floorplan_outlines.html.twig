@@ -1,0 +1,26 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #657 : contours des lieux, sous les repères du matériel. Chaque contour est un lien vers la fiche du
+   lieu ; les noms sont des textes HTML, que l'étirement de l'image ne déforme pas. Paramètre : outlines. #}
+<svg class="assetsign-plan-outlines" viewBox="0 0 100 100" preserveAspectRatio="none" role="group" aria-label="{{ __('Contours des lieux', 'assetsign') }}">
+  {% for outline in outlines %}
+    <a href="{{ outline.url }}" class="assetsign-plan-outline{{ outline.current ? ' is-current' : '' }}{{ outline.points ? '' : ' d-none' }}" data-plan-outline="{{ outline.id }}"
+       aria-label="{{ (outline.current ? __('Contour de ce lieu : %s', 'assetsign') : __('Ouvrir le lieu %s', 'assetsign'))|format(outline.name) }}"><polygon points="{{ outline.points }}" vector-effect="non-scaling-stroke"><title>{{ outline.name }}</title></polygon></a>
+  {% endfor %}
+  <polygon class="assetsign-plan-draft" points="" vector-effect="non-scaling-stroke" data-outline-draft></polygon>
+</svg>
+{% for outline in outlines %}
+  <span class="assetsign-plan-label{{ outline.points ? '' : ' d-none' }}" aria-hidden="true" data-plan-label="{{ outline.id }}" style="left: {{ outline.label[0] }}%; top: {{ outline.label[1] }}%;">{{ outline.name }}</span>
+{% endfor %}

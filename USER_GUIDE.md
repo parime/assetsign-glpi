@@ -567,6 +567,28 @@ Bon à savoir :
 - **Matériel déplacé** dans un autre lieu ou mis à la corbeille : son repère disparaît. Il revient à la même place si le matériel revient dans le lieu. Une suppression définitive efface la position.
 - **Plan d'un étage, matériel dans un bureau** : si le bureau n'a pas de plan, c'est celui de l'étage qui est utilisé.
 
+#### Montrer où se trouve un bureau ou un secteur
+
+Déposez le plan sur l'étage : les secteurs et les bureaux qu'il contient l'affichent dans leur onglet **Plan**, quel que soit le nombre de niveaux. Un encadré indique de quel lieu vient le plan. Un plan déposé sur le bureau lui-même passe devant ; si vous le supprimez, celui de l'étage revient.
+
+![Contours des bureaux sur le plan d'un étage](docs/screenshots/plan-contours.png)
+
+1. Ouvrez le bureau, onglet **Plan**, puis **Dessiner le contour de ce lieu**.
+2. Cliquez ou touchez chaque angle du bureau sur le plan, puis faites glisser les points pour les ajuster. **Partir d'un rectangle** va plus vite pour une pièce simple.
+3. **Enregistrer le contour**. **Modifier** et **Effacer** restent disponibles ensuite, aussi depuis la liste « Lieux du plan ».
+
+**Tous les bureaux d'un étage à la suite** : sur la fiche de l'étage, onglet **Plan**, ouvrez **Lieux à dessiner**. Les lieux sans contour viennent d'abord, à tous les niveaux ; la recherche réduit la liste. Choisissez un lieu, tracez-le, puis **Enregistrer et dessiner le suivant**. La liste ne propose que les lieux que vous pouvez modifier.
+
+![Liste « Lieux à dessiner » sur la fiche de l'étage](docs/screenshots/plan-lieux-a-dessiner.png)
+
+Au clavier : **Ajouter un point**, flèches pour le déplacer (Maj : plus vite), Suppr pour le retirer, Échap pour abandonner.
+
+- **Cliquer sur un contour** ouvre la fiche du lieu. **Afficher le nom des lieux** écrit le nom dans chaque contour ; ce choix est gardé dans votre navigateur.
+- **Matériel** : la fiche d'un bureau ne montre que le matériel de ce bureau, au même endroit que sur le plan de l'étage. Le plan complet est sur la fiche de l'étage.
+- **Plan remplacé** : les contours sont gardés, vérifiez-les. **Bureau déplacé** hors de l'étage : son contour disparaît du plan, et revient avec lui.
+
+Droits : dessiner un contour demande les mêmes droits que déposer un plan sur ce lieu. Chacun ne voit que les lieux auxquels il a accès dans GLPI.
+
 Droits : voir le plan demande la lecture des attributions et du lieu ; déposer, remplacer ou supprimer le plan demande la modification des deux ; placer un matériel demande la modification des attributions et de ce matériel. Chacun ne voit que le matériel et les tickets qu'il peut ouvrir dans GLPI : deux personnes peuvent donc voir des repères différents. L'image est aussi un document de GLPI, soumis aux droits des documents.
 
 ### Imputer le matériel au budget du service
@@ -1402,6 +1424,28 @@ Good to know:
 - **Replacing the plan** keeps the positions. If the new image is framed differently, a message asks you to check them.
 - **Equipment moved** to another location or put in the trash bin: its marker disappears. It comes back to the same place if the item returns to the location. A permanent deletion erases the position.
 - **Plan of a floor, equipment in an office**: if the office has no plan, the plan of the floor is used.
+
+#### Showing where an office or an area is
+
+Upload the plan to the floor: the areas and offices it contains show it in their **Floor plan** tab, however many levels there are. A box says which location the plan comes from. A plan uploaded to the office itself takes precedence; if you delete it, the plan of the floor comes back.
+
+![Office outlines on a floor plan](docs/screenshots/plan-contours.png)
+
+1. Open the office, **Floor plan** tab, then **Draw the outline of this location**.
+2. Click or tap each corner of the office on the plan, then drag the points to adjust them. **Start from a rectangle** is quicker for a simple room.
+3. **Save the outline**. You can change or erase it later, also from the "Locations on the floor plan" list.
+
+**All the offices of a floor in a row**: on the record of the floor, **Floor plan** tab, open **Locations to draw**. Locations without an outline come first, at every level; the search narrows the list. Choose a location, trace it, then **Save and draw the next one**. The list only offers the locations you can change.
+
+!["Locations to draw" list on the record of the floor](docs/screenshots/plan-lieux-a-dessiner.png)
+
+With the keyboard: **Add a point**, arrow keys to move it (Shift: faster), Delete to remove it, Escape to discard.
+
+- **Clicking an outline** opens the record of the location. **Show location names** writes the name inside each outline; this choice is kept in your browser.
+- **Equipment**: the record of an office only shows the equipment of that office, at the same place as on the plan of the floor. The full plan is on the record of the floor.
+- **Plan replaced**: outlines are kept, check them. **Office moved** out of the floor: its outline disappears from the plan, and comes back with it.
+
+Rights: drawing an outline requires the same rights as uploading a plan to that location. Everyone only sees the locations they can access in GLPI.
 
 Rights: viewing the plan requires reading assignments and the location; uploading, replacing or deleting it requires updating both; placing an item requires updating assignments and this item. Each person sees only the equipment and tickets they can open in GLPI, so two people may see different markers. The image is also a GLPI document, subject to the rights on documents.
 

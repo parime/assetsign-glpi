@@ -39,8 +39,8 @@
   <div class="card mb-3" data-assetsign-plan="empty">
     <div class="card-body">
       <h3 class="card-title"><i class="ti ti-map-2 me-2"></i>{{ plan is null ? __('Ce lieu n\'a pas de plan', 'assetsign') : __('L\'image du plan est introuvable', 'assetsign') }}</h3>
-      {% if parent %}
-        <p>{{ __('Un lieu qui le contient a un plan :', 'assetsign') }} <a class="text-decoration-underline" href="{{ parent.url }}">{{ parent.name }}</a></p>
+      {% if source %}
+        <p>{{ __('Un lieu qui le contient a un plan, mais son image est introuvable :', 'assetsign') }} <a class="text-decoration-underline" href="{{ source.url }}">{{ source.name }}</a></p>
       {% endif %}
       {% if plan is not null %}
         <p>{{ __('Le document a été supprimé de GLPI. Les positions du matériel sont gardées : déposez de nouveau le plan.', 'assetsign') }}</p>
@@ -55,11 +55,25 @@
   {% set waiting = assets|filter(a => not a.placed) %}
   {% set can_place = assets|filter(a => a.can_place) is not empty %}
   <div id="assetsign-plan" class="mb-3" data-assetsign-plan="ready" data-id="{{ plan.id }}" data-url="{{ form_url }}"
-       data-focus="{{ focus.key }}"
+       data-location="{{ location_id }}" data-focus="{{ focus.key }}"
        data-text-found="{{ __('Résultats : %d', 'assetsign') }}"
        data-text-saved="{{ __('Position enregistrée : %s', 'assetsign') }}"
        data-text-removed="{{ __('Retiré du plan : %s', 'assetsign') }}"
        data-text-failed="{{ __('La position n\'a pas été enregistrée. Rechargez la page.', 'assetsign') }}">
+    {% if source %}
+      <div class="alert alert-info mb-2" data-plan-source>
+        <div><i class="ti ti-map-2 me-1" aria-hidden="true"></i>{{ __('Plan hérité de :', 'assetsign') }}
+          <a class="text-decoration-underline" href="{{ source.url }}">{{ source.name }}</a>
+          <div class="small">{{ __('Seul le matériel du lieu affiché apparaît ici. Le plan complet est sur la fiche du lieu ci-dessus.', 'assetsign') }}</div></div>
+      </div>
+    {% endif %}
+    {% set current = outlines|filter(o => o.current)|first %}
+    {% if current and current.can_edit %}
+      <div class="d-flex flex-wrap gap-2 mb-2" data-outline-start>
+        <button type="button" class="btn btn-outline-primary" data-outline-edit="{{ current.id }}"><i class="ti ti-polygon me-1" aria-hidden="true"></i><span data-outline-edit-text>{{ current.points ? __('Modifier le contour de ce lieu', 'assetsign') : __('Dessiner le contour de ce lieu', 'assetsign') }}</span></button>
+        <button type="button" class="btn btn-outline-danger{{ current.points ? '' : ' d-none' }}" data-outline-erase="{{ current.id }}"><i class="ti ti-eraser me-1" aria-hidden="true"></i>{{ __('Effacer le contour', 'assetsign') }}</button>
+      </div>
+    {% endif %}
     <div class="d-flex flex-wrap align-items-end gap-3 mb-2">
       <div class="flex-grow-1" style="max-width: 28rem;">
         <label class="form-label mb-1" for="assetsign-plan-search">{{ __('Chercher une personne ou un matériel', 'assetsign') }}</label>
@@ -75,6 +89,10 @@
           <label class="form-check-label" for="assetsign-plan-edit">{{ __('Modifier les positions', 'assetsign') }}</label>
         </div>
       {% endif %}
+      <div class="form-check form-switch mb-2">
+        <input class="form-check-input" type="checkbox" role="switch" id="assetsign-plan-names">
+        <label class="form-check-label" for="assetsign-plan-names">{{ __('Afficher le nom des lieux', 'assetsign') }}</label>
+      </div>
       <span class="small mb-2"><span class="assetsign-plan-legend"></span>{{ __('Matériel', 'assetsign') }}
         <span class="assetsign-plan-legend has-ticket ms-2"><i class="ti ti-alert-triangle" aria-hidden="true"></i></span>{{ __('Ticket ouvert', 'assetsign') }}</span>
     </div>
@@ -83,11 +101,13 @@
     {% if can_place %}
       <div class="alert alert-info" data-plan-help hidden><i class="ti ti-info-circle me-1"></i>{{ __('Glissez un matériel de la liste sur le plan, ou déplacez un repère. Au clavier : choisissez un matériel dans la liste et saisissez sa position, ou déplacez un repère avec les flèches.', 'assetsign') }}</div>
     {% endif %}
+    {{ include('@assetsign/_floorplan_draw.html.twig') }}
     <div class="row g-3">
       <div class="col-12 col-lg-8">
         <div class="assetsign-plan-view" tabindex="0" role="region" aria-label="{{ __('Plan', 'assetsign') }}">
           <div class="assetsign-plan-stage" data-plan-stage>
-            <img src="{{ image_url }}" width="{{ plan.width }}" height="{{ plan.height }}" draggable="false" alt="{{ __('Plan du lieu %s', 'assetsign')|format(location_name) }}">
+            <img src="{{ image_url }}" width="{{ plan.width }}" height="{{ plan.height }}" draggable="false" alt="{{ __('Plan du lieu %s', 'assetsign')|format(source ? source.name : location_name) }}">
+            {{ include('@assetsign/_floorplan_outlines.html.twig') }}
             {% for asset in assets %}
               {% set ticket_count = asset.tickets|length %}
               {% set ticket_text = ticket_count ? _n('%d ticket ouvert', '%d tickets ouverts', ticket_count, 'assetsign')|format(ticket_count) : '' %}
@@ -104,6 +124,8 @@
       </div>
       <div class="col-12 col-lg-4">
         <div class="assetsign-plan-lists">
+          {% if not source %}{{ include('@assetsign/_floorplan_picker.html.twig') }}{% endif %}
+          {{ include('@assetsign/_floorplan_places.html.twig') }}
           <h4 class="mb-1">{{ __('Sur le plan', 'assetsign') }} (<span data-plan-count="placed">{{ placed|length }}</span>)</h4>
           <ul class="list-group mb-3" data-plan-list="placed">{% for asset in placed %}{{ ui.row(asset) }}{% endfor %}</ul>
           <h4 class="mb-1">{{ __('À placer', 'assetsign') }} (<span data-plan-count="waiting">{{ waiting|length }}</span>)</h4>
@@ -130,12 +152,20 @@
       </form>
     {% endif %}
   </div>
-  {% if can_manage %}
+  {% if can_manage and source %}
+    <details class="card mb-3">
+      <summary class="card-body py-2">{{ __('Déposer un plan propre à ce lieu', 'assetsign') }}</summary>
+      <div class="card-body pt-0">
+        <p>{{ __('Il remplacera ici le plan hérité, qui reste inchangé sur l\'autre lieu. Si vous le supprimez, le plan hérité revient.', 'assetsign') }}</p>
+        {{ include('@assetsign/_floorplan_upload.html.twig', {replace: false}) }}
+      </div>
+    </details>
+  {% elseif can_manage %}
     <details class="card mb-3">
       <summary class="card-body py-2">{{ __('Remplacer ou supprimer le plan', 'assetsign') }}</summary>
       <div class="card-body pt-0">
         {{ include('@assetsign/_floorplan_upload.html.twig', {replace: true}) }}
-        <form method="post" action="{{ form_url }}" class="mt-3" data-confirm="{{ __('Supprimer le plan et toutes les positions ?', 'assetsign') }}" onsubmit="return window.confirm(this.dataset.confirm);">
+        <form method="post" action="{{ form_url }}" class="mt-3" data-confirm="{{ __('Supprimer le plan, les positions du matériel et les contours des lieux ?', 'assetsign') }}" onsubmit="return window.confirm(this.dataset.confirm);">
           <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
           <input type="hidden" name="id" value="{{ plan.id }}">
           <button type="submit" name="delete_plan" value="1" class="btn btn-outline-danger"><i class="ti ti-trash me-1"></i>{{ __('Supprimer le plan', 'assetsign') }}</button>
@@ -144,4 +174,5 @@
     </details>
   {% endif %}
   <script src="{{ config('root_doc') }}/plugins/assetsign/js/floorplan.js?v={{ constant('PLUGIN_ASSETSIGN_VERSION') }}"></script>
+  <script src="{{ config('root_doc') }}/plugins/assetsign/js/floorplan-outlines.js?v={{ constant('PLUGIN_ASSETSIGN_VERSION') }}"></script>
 {% endif %}

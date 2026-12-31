@@ -71,13 +71,15 @@ final class FloorPlanAssets
    /**
     * Matériel du plan que la personne connectée peut ouvrir, placé ou non.
     *
+    * @param int $locationsId se limiter à ce lieu et à ceux qu'il contient (plan hérité, issue #657) ; 0 : tout le plan
     * @return array{assets: list<array<string, mixed>>, truncated: bool}
     */
-   public static function load(FloorPlan $plan): array {
+   public static function load(FloorPlan $plan, int $locationsId = 0): array {
+      $places = $locationsId > 0 ? array_map('intval', getSonsOf(Location::getTable(), $locationsId)) : [];
       $assets = [];
       $truncated = false;
       foreach (FloorPlan::itemtypesFor((int) $plan->getLocation()->fields['entities_id']) as $itemtype) {
-         $rows = self::rows($plan, $itemtype);
+         $rows = self::rows($plan, $itemtype, $places !== [] ? [$itemtype::getTable() . '.locations_id' => array_values($places)] : []);
          $truncated = $truncated || count($rows) > self::MAX_ASSETS;
          array_push($assets, ...self::readAssets($itemtype, array_slice($rows, 0, self::MAX_ASSETS)));
       }

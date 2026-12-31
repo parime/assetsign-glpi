@@ -1,0 +1,36 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #657 : liste texte des lieux dessinés sur le plan. Paramètres : outlines, source. #}
+{% set drawn = outlines|filter(o => o.points) %}
+<h4 class="mb-1" tabindex="-1" data-outline-title-list>{{ __('Lieux du plan', 'assetsign') }} (<span data-outline-count>{{ drawn|length }}</span>)</h4>
+<ul class="list-group mb-2" data-outline-list>
+  {% for outline in outlines|sort((a, b) => a.name|lower <=> b.name|lower) %}
+    <li class="list-group-item p-2 {{ outline.points ? 'd-flex' : 'd-none' }} align-items-center gap-1" data-outline-row="{{ outline.id }}">
+      <div class="flex-grow-1">
+        {% if outline.current %}
+          <strong>{{ outline.name }}</strong> <span class="badge bg-info-subtle text-info-emphasis">{{ __('Ce lieu', 'assetsign') }}</span>
+        {% else %}
+          <a class="text-decoration-underline" href="{{ outline.url }}">{{ outline.name }}</a>
+        {% endif %}
+        {% if outline.parents %}<span class="d-block small text-secondary">{{ outline.parents }}</span>{% endif %}
+      </div>
+      {% if outline.can_edit and not outline.current %}
+        <button type="button" class="btn btn-sm btn-ghost-secondary btn-icon" data-outline-edit="{{ outline.id }}" title="{{ __('Modifier le contour de %s', 'assetsign')|format(outline.name) }}" aria-label="{{ __('Modifier le contour de %s', 'assetsign')|format(outline.name) }}"><i class="ti ti-polygon" aria-hidden="true"></i></button>
+        <button type="button" class="btn btn-sm btn-ghost-danger btn-icon" data-outline-erase="{{ outline.id }}" title="{{ __('Effacer le contour de %s', 'assetsign')|format(outline.name) }}" aria-label="{{ __('Effacer le contour de %s', 'assetsign')|format(outline.name) }}"><i class="ti ti-eraser" aria-hidden="true"></i></button>
+      {% endif %}
+    </li>
+  {% endfor %}
+</ul>
+<p class="small text-secondary mb-3{{ drawn ? ' d-none' : '' }}" data-outline-none>{{ source or outlines|filter(o => o.can_edit) ? __('Aucun lieu n\'est encore dessiné sur ce plan.', 'assetsign') : __('Aucun lieu n\'est encore dessiné sur ce plan. Pour ajouter un bureau ou un secteur, ouvrez l\'onglet « Plan » de sa fiche.', 'assetsign') }}</p>
