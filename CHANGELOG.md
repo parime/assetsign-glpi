@@ -7,8 +7,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [2.58.0] - 2026-12-31
-
 ### Added
 
 - **Campagne « Confirmation du bureau d'appartenance »** (#670). Chaque personne voit le lieu de sa fiche GLPI,
@@ -24,6 +22,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   souris, au doigt ou au clavier. Les contours sont semi-transparents et ouvrent la fiche du lieu ; leur nom
   s'affiche en option, et une liste texte les reprend. Chacun ne voit que les lieux auxquels il a accès dans GLPI.
   Suit l'option « Placer le matériel sur le plan des locaux », désactivée par défaut.
+
+## [2.58.0] - 2026-12-31
+
+### Added
+
 - **Application mobile, utilisable sans réseau** (#377). Nouvelle page Parc > AssetSign > Mobile, désactivée par
   défaut (Configuration > Plugins > AssetSign > Général) : le technicien installe AssetSign sur son appareil,
   emporte les inventaires physiques et les fiches pas encore signées qu'il choisit, puis saisit sans réseau : scan
