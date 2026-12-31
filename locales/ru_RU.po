@@ -19049,3 +19049,190 @@ msgstr "Ваш ответ сохраняется с сегодняшней да�
 
 msgid "Campagne de confirmation du bureau"
 msgstr "Кампания подтверждения кабинета"
+
+msgid "Regroupement"
+msgid_plural "Regroupements"
+msgstr[0] "Группировка"
+msgstr[1] "Группировки"
+msgstr[2] "Группировок"
+
+msgid "Choisir un regroupement"
+msgstr "Выберите группировку"
+
+msgid "Aucun (retirer le regroupement)"
+msgstr "Нет (убрать группировку)"
+
+msgid "Ouvrir l'intitulé"
+msgstr "Открыть элемент справочника"
+
+msgid "Tous les regroupements"
+msgstr "Все группировки"
+
+#, php-format
+msgid "Responsable : %s"
+msgstr "Ответственный: %s"
+
+msgid "Ensemble"
+msgstr "В целом"
+
+msgid "Matériel par type"
+msgstr "Оборудование по типам"
+
+msgid "Voir les statistiques"
+msgstr "Показать статистику"
+
+msgid "Regroupement d'une entité que vous n'affichez pas"
+msgstr "Группировка организации, которую вы не отображаете"
+
+msgid "Hérité"
+msgstr "Унаследовано"
+
+#, php-format
+msgid "Sans choix ici, ce lieu appartient à « %1$s », choisi pour « %2$s »."
+msgstr "Если здесь ничего не выбрано, это местоположение относится к «%1$s», выбранной для «%2$s»."
+
+msgid "Vaut aussi pour les lieux contenus dans celui-ci, sauf ceux qui ont leur propre regroupement."
+msgstr "Действует и для вложенных местоположений, кроме тех, у которых есть своя группировка."
+
+msgid "avec les enfants :"
+msgstr "с дочерними:"
+
+#, php-format
+msgid "%d sans prix"
+msgstr "%d без цены"
+
+#, php-format
+msgid "%d sans valeur connue"
+msgstr "%d без известной стоимости"
+
+msgid "Regrouper les lieux et les personnes par direction ou par service"
+msgstr "Группировать местоположения и сотрудников по дирекциям или отделам"
+
+msgid "Ajoute l'intitulé « Regroupements », à plusieurs niveaux et avec un responsable, son choix dans la fiche des lieux et des utilisateurs de cette entité, et une page de statistiques : lieux, personnes, nombre et valeur des matériels."
+msgstr "Добавляет справочник «Группировки» с несколькими уровнями и ответственным, его выбор в карточках местоположений и пользователей этой организации и страницу статистики: местоположения, сотрудники, количество и стоимость оборудования."
+
+msgid "Créer et organiser les regroupements"
+msgstr "Создать и упорядочить группировки"
+
+msgid "Avec les regroupements enfants"
+msgstr "С дочерними группировками"
+
+msgid "Aucun élément."
+msgstr "Нет элементов."
+
+#, php-format
+msgid "hérité de « %s »"
+msgstr "унаследовано от «%s»"
+
+msgid "Sans prix"
+msgstr "Без цены"
+
+msgid "Inconnue"
+msgstr "Неизвестно"
+
+msgid "Les regroupements ne sont activés dans aucune de vos entités. Ils s'activent dans la configuration du plugin, onglet Général."
+msgstr "Группировки не включены ни в одной из ваших организаций. Они включаются в настройках плагина, вкладка «Общие»."
+
+msgid "Statistiques par regroupement"
+msgstr "Статистика по группировкам"
+
+#, php-format
+msgid "%d entité affichée n'utilise pas les regroupements : elle n'est pas comptée."
+msgid_plural "%d entités affichées n'utilisent pas les regroupements : elles ne sont pas comptées."
+msgstr[0] "%d отображаемая организация не использует группировки: она не учитывается."
+msgstr[1] "%d отображаемые организации не используют группировки: они не учитываются."
+msgstr[2] "%d отображаемых организаций не используют группировки: они не учитываются."
+
+msgid "Aucun regroupement pour le moment."
+msgstr "Группировок пока нет."
+
+msgid "Créez par exemple « Informatique », puis « Projets » et « Opérations » à l'intérieur, et choisissez-les dans la fiche des lieux et des personnes."
+msgstr "Создайте, например, «ИТ», затем внутри «Проекты» и «Эксплуатация», и выберите их в карточках местоположений и сотрудников."
+
+msgid "Créer un regroupement"
+msgstr "Создать группировку"
+
+msgid "Ce qui est compté"
+msgstr "Что учитывается"
+
+msgid "Un matériel compte une seule fois : dans le regroupement de son utilisateur, à défaut dans celui de son lieu."
+msgstr "Оборудование учитывается один раз: в группировке своего пользователя, а если её нет, в группировке своего местоположения."
+
+msgid "Un lieu sans regroupement prend celui du lieu qui le contient. Une personne n'hérite de rien : son regroupement se choisit dans sa fiche."
+msgstr "Местоположение без группировки берёт группировку вышестоящего местоположения. Сотрудник ничего не наследует: его группировка выбирается в его карточке."
+
+msgid "Personnes : comptes actifs de vos entités. Le matériel d'un compte désactivé reste compté dans son regroupement."
+msgstr "Сотрудники: активные учётные записи ваших организаций. Оборудование отключённой учётной записи по-прежнему учитывается в её группировке."
+
+msgid "Matériels : les types gérés par AssetSign, hors corbeille, gabarits et matériel retiré du parc, comme dans « Quantités et stock »."
+msgstr "Оборудование: типы, управляемые AssetSign, кроме корзины, шаблонов и списанного, как в «Количество и запасы»."
+
+msgid "Valeur d'achat : celle de l'onglet Gestion du matériel, dans la devise de son entité. Un matériel sans prix n'est pas compté à zéro : il est signalé à part."
+msgstr "Стоимость покупки: из вкладки «Управление» оборудования, в валюте его организации. Оборудование без цены не считается нулевым: оно указывается отдельно."
+
+msgid "Vous ne voyez que ce que vos droits et vos entités permettent : une autre personne peut lire d'autres nombres."
+msgstr "Вы видите только то, что позволяют ваши права и организации: другой человек может увидеть другие числа."
+
+msgid "Responsable"
+msgstr "Ответственный"
+
+#, php-format
+msgid "Regroupement : %1$s, avant : %2$s"
+msgstr "Группировка: %1$s, ранее: %2$s"
+
+msgid "Choisissez un regroupement, ou « Aucun » pour le retirer."
+msgstr "Выберите группировку или «Нет», чтобы убрать её."
+
+#, php-format
+msgid "Vous ne pouvez pas changer le regroupement de %s."
+msgstr "Вы не можете изменить группировку: %s."
+
+#, php-format
+msgid "Ce regroupement ne vaut pas pour l'entité de %s."
+msgstr "Эта группировка не действует для организации элемента: %s."
+
+#, php-format
+msgid "%s, avec les enfants"
+msgstr "%s, с дочерними"
+
+#, php-format
+msgid "Valeur d'achat (%s)"
+msgstr "Стоимость покупки (%s)"
+
+#, php-format
+msgid "Valeur résiduelle (%s)"
+msgstr "Остаточная стоимость (%s)"
+
+msgid "Sans prix d'achat"
+msgstr "Без цены покупки"
+
+msgid "Sans valeur résiduelle"
+msgstr "Без остаточной стоимости"
+
+#, php-format
+msgid "AssetSign, regroupements : %1$s exporte %2$d ligne(s)"
+msgstr "AssetSign, группировки: %1$s экспортирует строки (%2$d)"
+
+msgid "Sans regroupement"
+msgstr "Без группировки"
+
+msgid "Matériels sans prix d'achat"
+msgstr "Оборудование без цены покупки"
+
+msgid "Matériels sans valeur résiduelle connue"
+msgstr "Оборудование без известной остаточной стоимости"
+
+msgid "par son utilisateur"
+msgstr "по пользователю"
+
+msgid "par son lieu"
+msgstr "по местоположению"
+
+msgid "Dotations et regroupements"
+msgstr "Оснащение и группировки"
+
+msgid "Combien de lieux, de personnes et de matériels a chaque regroupement (direction, service, projet), et ce que vaut ce matériel."
+msgstr "Сколько местоположений, сотрудников и оборудования в каждой группировке (дирекция, отдел, проект) и сколько это оборудование стоит."
+
+msgid "Créez vos regroupements dans les intitulés, puis choisissez celui de chaque lieu et de chaque personne, dans leur fiche ou pour plusieurs à la fois avec « Actions ». Cliquez sur un nombre pour voir ce qu'il compte. Rien n'est modifié depuis cette page."
+msgstr "Создайте группировки в справочниках, затем выберите их для каждого местоположения и сотрудника, в карточке или сразу для нескольких через «Действия». Нажмите на число, чтобы увидеть, что оно учитывает. На этой странице ничего не изменяется."

@@ -19161,3 +19161,279 @@ msgstr ""
 msgid ""
 "Badge « %1$s », accès à retirer dans le système de contrôle d'accès : %2$s"
 msgstr ""
+
+#: templates/_grouping_massive_action.html.twig
+#: templates/_grouping_field.html.twig templates/grouping_items.html.twig
+#: templates/grouping_stats.html.twig src/Grouping.php:45
+msgid "Regroupement"
+msgid_plural "Regroupements"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/_grouping_massive_action.html.twig
+msgid "Choisir un regroupement"
+msgstr ""
+
+#: templates/_grouping_massive_action.html.twig
+msgid "Aucun (retirer le regroupement)"
+msgstr ""
+
+#: templates/grouping_detail.html.twig
+msgid "Ouvrir l'intitulé"
+msgstr ""
+
+#: templates/grouping_detail.html.twig templates/grouping_items.html.twig
+msgid "Tous les regroupements"
+msgstr ""
+
+#: templates/grouping_detail.html.twig templates/grouping_stats.html.twig
+#, php-format
+msgid "Responsable : %s"
+msgstr ""
+
+#: templates/grouping_detail.html.twig
+msgid "Ensemble"
+msgstr ""
+
+#: templates/grouping_detail.html.twig
+msgid "Matériel par type"
+msgstr ""
+
+#: templates/grouping_list.html.twig templates/_grouping_field.html.twig
+#: templates/config_form.html.twig
+msgid "Voir les statistiques"
+msgstr ""
+
+#: templates/_grouping_field.html.twig src/GroupingStats.php:208
+msgid "Regroupement d'une entité que vous n'affichez pas"
+msgstr ""
+
+#: templates/_grouping_field.html.twig
+msgid "Hérité"
+msgstr ""
+
+#: templates/_grouping_field.html.twig
+#, php-format
+msgid "Sans choix ici, ce lieu appartient à « %1$s », choisi pour « %2$s »."
+msgstr ""
+
+#: templates/_grouping_field.html.twig
+msgid ""
+"Vaut aussi pour les lieux contenus dans celui-ci, sauf ceux qui ont leur "
+"propre regroupement."
+msgstr ""
+
+#: templates/_grouping_numbers.html.twig
+msgid "avec les enfants :"
+msgstr ""
+
+#: templates/_grouping_numbers.html.twig
+#, php-format
+msgid "%d sans prix"
+msgstr ""
+
+#: templates/_grouping_numbers.html.twig
+#, php-format
+msgid "%d sans valeur connue"
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid "Regrouper les lieux et les personnes par direction ou par service"
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"Ajoute l'intitulé « Regroupements », à plusieurs niveaux et avec un "
+"responsable, son choix dans la fiche des lieux et des utilisateurs de cette "
+"entité, et une page de statistiques : lieux, personnes, nombre et valeur des "
+"matériels."
+msgstr ""
+
+#: templates/config_form.html.twig templates/grouping_stats.html.twig
+msgid "Créer et organiser les regroupements"
+msgstr ""
+
+#: templates/grouping_items.html.twig
+msgid "Avec les regroupements enfants"
+msgstr ""
+
+#: templates/grouping_items.html.twig
+msgid "Aucun élément."
+msgstr ""
+
+#: templates/grouping_items.html.twig
+#, php-format
+msgid "hérité de « %s »"
+msgstr ""
+
+#: templates/grouping_items.html.twig
+msgid "Sans prix"
+msgstr ""
+
+#: templates/grouping_items.html.twig
+msgid "Inconnue"
+msgstr ""
+
+#: templates/grouping_stats.html.twig
+msgid ""
+"Les regroupements ne sont activés dans aucune de vos entités. Ils s'activent "
+"dans la configuration du plugin, onglet Général."
+msgstr ""
+
+#: templates/grouping_stats.html.twig
+msgid "Statistiques par regroupement"
+msgstr ""
+
+#: templates/grouping_stats.html.twig
+#, php-format
+msgid ""
+"%d entité affichée n'utilise pas les regroupements : elle n'est pas comptée."
+msgid_plural ""
+"%d entités affichées n'utilisent pas les regroupements : elles ne sont pas "
+"comptées."
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/grouping_stats.html.twig
+msgid "Aucun regroupement pour le moment."
+msgstr ""
+
+#: templates/grouping_stats.html.twig
+msgid ""
+"Créez par exemple « Informatique », puis « Projets » et « Opérations » à "
+"l'intérieur, et choisissez-les dans la fiche des lieux et des personnes."
+msgstr ""
+
+#: templates/grouping_stats.html.twig
+msgid "Créer un regroupement"
+msgstr ""
+
+#: templates/_grouping_rules.html.twig
+msgid "Ce qui est compté"
+msgstr ""
+
+#: templates/_grouping_rules.html.twig
+msgid ""
+"Un matériel compte une seule fois : dans le regroupement de son utilisateur, "
+"à défaut dans celui de son lieu."
+msgstr ""
+
+#: templates/_grouping_rules.html.twig
+msgid ""
+"Un lieu sans regroupement prend celui du lieu qui le contient. Une personne "
+"n'hérite de rien : son regroupement se choisit dans sa fiche."
+msgstr ""
+
+#: templates/_grouping_rules.html.twig
+msgid ""
+"Personnes : comptes actifs de vos entités. Le matériel d'un compte désactivé "
+"reste compté dans son regroupement."
+msgstr ""
+
+#: templates/_grouping_rules.html.twig
+msgid ""
+"Matériels : les types gérés par AssetSign, hors corbeille, gabarits et "
+"matériel retiré du parc, comme dans « Quantités et stock »."
+msgstr ""
+
+#: templates/_grouping_rules.html.twig
+msgid ""
+"Valeur d'achat : celle de l'onglet Gestion du matériel, dans la devise de "
+"son entité. Un matériel sans prix n'est pas compté à zéro : il est signalé à "
+"part."
+msgstr ""
+
+#: templates/_grouping_rules.html.twig
+msgid ""
+"Vous ne voyez que ce que vos droits et vos entités permettent : une autre "
+"personne peut lire d'autres nombres."
+msgstr ""
+
+#: src/Grouping.php:64 src/Grouping.php:75 src/GroupingReport.php:144
+msgid "Responsable"
+msgstr ""
+
+#: src/GroupingAllocation.php:154
+#, php-format
+msgid "Regroupement : %1$s, avant : %2$s"
+msgstr ""
+
+#: src/GroupingAllocation.php:175
+msgid "Choisissez un regroupement, ou « Aucun » pour le retirer."
+msgstr ""
+
+#: src/GroupingAllocation.php:177
+#, php-format
+msgid "Vous ne pouvez pas changer le regroupement de %s."
+msgstr ""
+
+#: src/GroupingAllocation.php:179
+#, php-format
+msgid "Ce regroupement ne vaut pas pour l'entité de %s."
+msgstr ""
+
+#: src/GroupingReport.php:129
+#, php-format
+msgid "%s, avec les enfants"
+msgstr ""
+
+#: src/GroupingReport.php:132
+#, php-format
+msgid "Valeur d'achat (%s)"
+msgstr ""
+
+#: src/GroupingReport.php:135
+#, php-format
+msgid "Valeur résiduelle (%s)"
+msgstr ""
+
+#: src/GroupingReport.php:141
+msgid "Sans prix d'achat"
+msgstr ""
+
+#: src/GroupingReport.php:142
+msgid "Sans valeur résiduelle"
+msgstr ""
+
+#: src/GroupingReport.php:181
+#, php-format
+msgid "AssetSign, regroupements : %1$s exporte %2$d ligne(s)"
+msgstr ""
+
+#: src/GroupingStats.php:207
+msgid "Sans regroupement"
+msgstr ""
+
+#: src/GroupingStats.php:508
+msgid "Matériels sans prix d'achat"
+msgstr ""
+
+#: src/GroupingStats.php:509
+msgid "Matériels sans valeur résiduelle connue"
+msgstr ""
+
+#: src/GroupingStats.php:589
+msgid "par son utilisateur"
+msgstr ""
+
+#: src/GroupingStats.php:590
+msgid "par son lieu"
+msgstr ""
+
+#: src/MenuSection.php:101
+msgid "Dotations et regroupements"
+msgstr ""
+
+#: src/MenuSection.php:155
+msgid ""
+"Combien de lieux, de personnes et de matériels a chaque regroupement "
+"(direction, service, projet), et ce que vaut ce matériel."
+msgstr ""
+
+#: src/MenuSection.php:156
+msgid ""
+"Créez vos regroupements dans les intitulés, puis choisissez celui de chaque "
+"lieu et de chaque personne, dans leur fiche ou pour plusieurs à la fois avec "
+"« Actions ». Cliquez sur un nombre pour voir ce qu'il compte. Rien n'est "
+"modifié depuis cette page."
+msgstr ""

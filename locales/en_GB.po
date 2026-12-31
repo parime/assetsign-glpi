@@ -17470,3 +17470,188 @@ msgstr "Office confirmation campaign"
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Maintenance checklist items"
+
+msgid "Regroupement"
+msgid_plural "Regroupements"
+msgstr[0] "Grouping"
+msgstr[1] "Groupings"
+
+msgid "Choisir un regroupement"
+msgstr "Choose a grouping"
+
+msgid "Aucun (retirer le regroupement)"
+msgstr "None (remove the grouping)"
+
+msgid "Ouvrir l'intitulé"
+msgstr "Open the dropdown entry"
+
+msgid "Tous les regroupements"
+msgstr "All groupings"
+
+#, php-format
+msgid "Responsable : %s"
+msgstr "Manager: %s"
+
+msgid "Ensemble"
+msgstr "Overall"
+
+msgid "Matériel par type"
+msgstr "Assets by type"
+
+msgid "Voir les statistiques"
+msgstr "View statistics"
+
+msgid "Regroupement d'une entité que vous n'affichez pas"
+msgstr "Grouping of an entity you are not displaying"
+
+msgid "Hérité"
+msgstr "Inherited"
+
+#, php-format
+msgid "Sans choix ici, ce lieu appartient à « %1$s », choisi pour « %2$s »."
+msgstr "With no choice here, this location belongs to \"%1$s\", chosen for \"%2$s\"."
+
+msgid "Vaut aussi pour les lieux contenus dans celui-ci, sauf ceux qui ont leur propre regroupement."
+msgstr "Also applies to the locations inside this one, except those with their own grouping."
+
+msgid "avec les enfants :"
+msgstr "with children:"
+
+#, php-format
+msgid "%d sans prix"
+msgstr "%d without price"
+
+#, php-format
+msgid "%d sans valeur connue"
+msgstr "%d without known value"
+
+msgid "Regrouper les lieux et les personnes par direction ou par service"
+msgstr "Group locations and people by division or department"
+
+msgid "Ajoute l'intitulé « Regroupements », à plusieurs niveaux et avec un responsable, son choix dans la fiche des lieux et des utilisateurs de cette entité, et une page de statistiques : lieux, personnes, nombre et valeur des matériels."
+msgstr "Adds the \"Groupings\" dropdown, with several levels and a manager, its choice in the record of this entity's locations and users, and a statistics page: locations, people, number and value of assets."
+
+msgid "Créer et organiser les regroupements"
+msgstr "Create and organise groupings"
+
+msgid "Avec les regroupements enfants"
+msgstr "With child groupings"
+
+msgid "Aucun élément."
+msgstr "No item."
+
+#, php-format
+msgid "hérité de « %s »"
+msgstr "inherited from \"%s\""
+
+msgid "Sans prix"
+msgstr "Without price"
+
+msgid "Inconnue"
+msgstr "Unknown"
+
+msgid "Les regroupements ne sont activés dans aucune de vos entités. Ils s'activent dans la configuration du plugin, onglet Général."
+msgstr "Groupings are not enabled in any of your entities. They are enabled in the plugin configuration, General tab."
+
+msgid "Statistiques par regroupement"
+msgstr "Statistics by grouping"
+
+#, php-format
+msgid "%d entité affichée n'utilise pas les regroupements : elle n'est pas comptée."
+msgid_plural "%d entités affichées n'utilisent pas les regroupements : elles ne sont pas comptées."
+msgstr[0] "%d displayed entity does not use groupings: it is not counted."
+msgstr[1] "%d displayed entities do not use groupings: they are not counted."
+
+msgid "Aucun regroupement pour le moment."
+msgstr "No grouping yet."
+
+msgid "Créez par exemple « Informatique », puis « Projets » et « Opérations » à l'intérieur, et choisissez-les dans la fiche des lieux et des personnes."
+msgstr "For example, create \"IT\", then \"Projects\" and \"Operations\" inside it, and choose them in the record of locations and people."
+
+msgid "Créer un regroupement"
+msgstr "Create a grouping"
+
+msgid "Ce qui est compté"
+msgstr "What is counted"
+
+msgid "Un matériel compte une seule fois : dans le regroupement de son utilisateur, à défaut dans celui de son lieu."
+msgstr "An asset counts only once: in its user's grouping, otherwise in its location's."
+
+msgid "Un lieu sans regroupement prend celui du lieu qui le contient. Une personne n'hérite de rien : son regroupement se choisit dans sa fiche."
+msgstr "A location with no grouping takes that of the location containing it. A person inherits nothing: their grouping is chosen in their record."
+
+msgid "Personnes : comptes actifs de vos entités. Le matériel d'un compte désactivé reste compté dans son regroupement."
+msgstr "People: active accounts of your entities. The assets of a disabled account still count in its grouping."
+
+msgid "Matériels : les types gérés par AssetSign, hors corbeille, gabarits et matériel retiré du parc, comme dans « Quantités et stock »."
+msgstr "Assets: the types managed by AssetSign, excluding the trash bin, templates and retired assets, as in \"Quantities and stock\"."
+
+msgid "Valeur d'achat : celle de l'onglet Gestion du matériel, dans la devise de son entité. Un matériel sans prix n'est pas compté à zéro : il est signalé à part."
+msgstr "Purchase value: the one in the asset's Management tab, in its entity's currency. An asset without a price is not counted as zero: it is reported separately."
+
+msgid "Vous ne voyez que ce que vos droits et vos entités permettent : une autre personne peut lire d'autres nombres."
+msgstr "You only see what your rights and entities allow: someone else may read different numbers."
+
+msgid "Responsable"
+msgstr "Manager"
+
+#, php-format
+msgid "Regroupement : %1$s, avant : %2$s"
+msgstr "Grouping: %1$s, before: %2$s"
+
+msgid "Choisissez un regroupement, ou « Aucun » pour le retirer."
+msgstr "Choose a grouping, or \"None\" to remove it."
+
+#, php-format
+msgid "Vous ne pouvez pas changer le regroupement de %s."
+msgstr "You cannot change the grouping of %s."
+
+#, php-format
+msgid "Ce regroupement ne vaut pas pour l'entité de %s."
+msgstr "This grouping does not apply to the entity of %s."
+
+#, php-format
+msgid "%s, avec les enfants"
+msgstr "%s, with children"
+
+#, php-format
+msgid "Valeur d'achat (%s)"
+msgstr "Purchase value (%s)"
+
+#, php-format
+msgid "Valeur résiduelle (%s)"
+msgstr "Residual value (%s)"
+
+msgid "Sans prix d'achat"
+msgstr "Without purchase price"
+
+msgid "Sans valeur résiduelle"
+msgstr "Without residual value"
+
+#, php-format
+msgid "AssetSign, regroupements : %1$s exporte %2$d ligne(s)"
+msgstr "AssetSign, groupings: %1$s exports %2$d row(s)"
+
+msgid "Sans regroupement"
+msgstr "Without grouping"
+
+msgid "Matériels sans prix d'achat"
+msgstr "Assets without purchase price"
+
+msgid "Matériels sans valeur résiduelle connue"
+msgstr "Assets without known residual value"
+
+msgid "par son utilisateur"
+msgstr "through its user"
+
+msgid "par son lieu"
+msgstr "through its location"
+
+msgid "Dotations et regroupements"
+msgstr "Equipment and groupings"
+
+msgid "Combien de lieux, de personnes et de matériels a chaque regroupement (direction, service, projet), et ce que vaut ce matériel."
+msgstr "How many locations, people and assets each grouping has (division, department, project), and what those assets are worth."
+
+msgid "Créez vos regroupements dans les intitulés, puis choisissez celui de chaque lieu et de chaque personne, dans leur fiche ou pour plusieurs à la fois avec « Actions ». Cliquez sur un nombre pour voir ce qu'il compte. Rien n'est modifié depuis cette page."
+msgstr "Create your groupings in the dropdowns, then choose the one for each location and person, in their record or for several at once with \"Actions\". Click a number to see what it counts. Nothing is changed from this page."
