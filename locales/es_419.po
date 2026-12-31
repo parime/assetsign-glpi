@@ -14979,15 +14979,6 @@ msgstr ""
 "Compara el equipo de cada persona o de cada ubicación con lo que prevé su "
 "perfil de dotación: lo que falta y lo que sobra."
 
-msgid ""
-"Ouvrez un profil pour voir les personnes ou les lieux non conformes, puis "
-"attribuez ce qui manque ou reprenez ce qui est en trop. Rien n'est modifié "
-"depuis cette page."
-msgstr ""
-"Abra un perfil para ver las personas o ubicaciones no conformes y luego "
-"asigne lo que falta o recupere lo que sobra. Nada se modifica desde esta "
-"página."
-
 msgid "Aucun (retirer le profil)"
 msgstr "Ninguno (quitar el perfil)"
 
@@ -16126,3 +16117,132 @@ msgstr "Ver las ubicaciones"
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Puntos de control de mantenimiento"
+
+msgid "Conforme (avec exception)"
+msgstr "Conforme (con excepción)"
+
+msgid "Date limite de la dérogation"
+msgstr "Fecha límite de la excepción"
+
+msgid "Accordée par"
+msgstr "Concedida por"
+
+msgid "Accordée le"
+msgstr "Concedida el"
+
+msgid "Profil supprimé"
+msgstr "Perfil eliminado"
+
+msgid "Compte supprimé"
+msgstr "Cuenta eliminada"
+
+msgid "Compte que vous ne pouvez pas voir"
+msgstr "Cuenta que no puede ver"
+
+msgid "Dérogation retirée."
+msgstr "Excepción retirada."
+
+msgid "Dérogation accordée."
+msgstr "Excepción concedida."
+
+msgid "Le profil de dotation a changé : vérifiez-le, puis recommencez."
+msgstr "El perfil de dotación ha cambiado: compruébelo y vuelva a intentarlo."
+
+msgid "Ce profil de dotation interdit les dérogations."
+msgstr "Este perfil de dotación no permite excepciones."
+
+msgid "Une dérogation est déjà en cours : retirez-la avant d'en accorder une autre."
+msgstr "Ya hay una excepción en curso: retírela antes de conceder otra."
+
+msgid "Déjà conforme : aucune dérogation n'est nécessaire."
+msgstr "Ya es conforme: no hace falta ninguna excepción."
+
+msgid "Indiquez une durée de 1 à %d jours."
+msgstr "Indique una duración de 1 a %d días."
+
+msgid "Écrivez un justificatif, de %d caractères au plus."
+msgstr "Escriba una justificación de %d caracteres como máximo."
+
+msgid "Écrivez la raison du retrait, en %d caractères au plus."
+msgstr "Escriba el motivo de la retirada en %d caracteres como máximo."
+
+msgid "Dérogation au profil de dotation %1$s accordée, durée en jours : %2$d, date limite : %3$s"
+msgstr "Excepción al perfil de dotación %1$s concedida, duración en días: %2$d, fecha límite: %3$s"
+
+msgid "Dérogation au profil de dotation %s retirée avant sa date limite"
+msgstr "Excepción al perfil de dotación %s retirada antes de su fecha límite"
+
+msgid "Cette dérogation concerne un profil que vous ne voyez pas."
+msgstr "Esta excepción se refiere a un perfil que no puede ver."
+
+msgid "Cette dérogation est déjà terminée."
+msgstr "Esta excepción ya ha terminado."
+
+msgid "Durée maximale d'une dérogation (jours)"
+msgstr "Duración máxima de una excepción (días)"
+
+msgid "Durée maximale d'une dérogation : indiquez un nombre de jours de 0 à %d."
+msgstr "Duración máxima de una excepción: indique un número de días de 0 a %d."
+
+msgid "Ouvrez un profil pour voir les personnes ou les lieux non conformes, puis attribuez ce qui manque, reprenez ce qui est en trop ou accordez une dérogation limitée dans le temps."
+msgstr "Abra un perfil para ver las personas o ubicaciones no conformes y luego asigne lo que falta, recupere lo que sobra o conceda una excepción limitada en el tiempo."
+
+msgid "Dotation - Dérogation"
+msgstr "Dotación - Excepción"
+
+msgid "Dérogation"
+msgstr "Excepción"
+
+msgid "Le résultat réel revient ensuite, sans action."
+msgstr "Después vuelve el resultado real, sin ninguna acción."
+
+msgid "Retirer cette dérogation avant sa date limite"
+msgstr "Retirar esta excepción antes de su fecha límite"
+
+msgid "Raison du retrait"
+msgstr "Motivo de la retirada"
+
+msgid "Retirer la dérogation"
+msgstr "Retirar la excepción"
+
+msgid "Accorde le résultat « Conforme (avec exception) » jusqu'à une date limite, malgré ce qui manque ou ce qui est en trop."
+msgstr "Da el resultado «Conforme (con excepción)» hasta una fecha límite, pese a lo que falta o sobra."
+
+msgid "Durée en jours"
+msgstr "Duración en días"
+
+msgid "%d au plus pour ce profil de dotation."
+msgstr "%d como máximo para este perfil de dotación."
+
+msgid "Accorder la dérogation"
+msgstr "Conceder la excepción"
+
+msgid "Historique des dérogations"
+msgstr "Historial de excepciones"
+
+msgid "Sans effet : profil désactivé"
+msgstr "Sin efecto: perfil desactivado"
+
+msgid "Date limite atteinte"
+msgstr "Fecha límite alcanzada"
+
+msgid "Profil changé ou supprimé"
+msgstr "Perfil cambiado o eliminado"
+
+msgid "Retirée"
+msgstr "Retirada"
+
+msgid "Une dérogation rend conforme, pour un temps, une personne ou un lieu qui ne l'est pas. 0 : dérogations interdites pour ce profil. Celles déjà accordées ne changent pas."
+msgstr "Una excepción hace conforme, por un tiempo, a una persona o ubicación que no lo es. 0: excepciones prohibidas para este perfil. Las ya concedidas no cambian."
+
+msgid "Jusqu'au %s"
+msgstr "Hasta el %s"
+
+msgid "Pendant une dérogation, le résultat est « Conforme (avec exception) » jusqu'à sa date limite ; ce qui manque et ce qui est en trop restent affichés."
+msgstr "Durante una excepción, el resultado es «Conforme (con excepción)» hasta su fecha límite; lo que falta y lo que sobra siguen mostrándose."
+
+msgid "Conformes, exceptions comprises"
+msgstr "Conformes, excepciones incluidas"
+
+msgid "Taux de conformité"
+msgstr "Tasa de conformidad"
