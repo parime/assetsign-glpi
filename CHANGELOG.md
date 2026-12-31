@@ -9,6 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Campagnes : plusieurs groupes et profils, à inclure et à exclure** (#636). Les listes à choix multiple de
+  GLPI remplacent les deux listes simples du formulaire de lancement. Une personne présente dans plusieurs
+  groupes ne reçoit qu'une demande, et un seul groupe ou profil exclu suffit pour ne pas être invité. La
+  synchronisation suit ces choix ; une réponse déjà donnée, une personne ajoutée ou ignorée à la main ne
+  changent jamais. La sélection figure sur la page de la campagne et dans son rapport PDF. Les campagnes
+  existantes gardent leur groupe et leur profil, avec le même résultat. Si un groupe ou un profil choisi est
+  supprimé de GLPI, la synchronisation le signale et ne change rien. Une liste n'est proposée qu'avec le
+  droit de lecture GLPI correspondant (« Groupes », « Profils »). Par l'API de GLPI, `people_scope` remplace
+  `groups_id` et `profiles_id`, encore acceptés à la création.
 - **Plan des locaux dans la fiche d'un lieu** (#270). Option par entité, désactivée par défaut (Configuration >
   Plugins > AssetSign > Général). L'onglet « Plan » d'un lieu reçoit l'image de l'étage ; le matériel de ce lieu
   et de ceux qu'il contient s'y place à la souris ou au clavier. Un matériel avec un ticket ouvert a un repère

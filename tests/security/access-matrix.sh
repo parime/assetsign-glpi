@@ -438,6 +438,12 @@ if [ "$ROLE" = limited ]; then
   expect "front/campaign.form.php : avancer les envois de B"      403 "$(post campaign.form.php "queue_step=1&id=$(id campaign_B)")"
 fi
 
+# Issue #636 : groupe d'une autre entité choisi pour une campagne de A : rien n'est lancé.
+for list in groups excluded_groups; do
+  expect "front/campaign.form.php : $list de B dans A"            302 "$(post campaign.form.php "launch=1&name=Campagne+forgee&entities_id=$(id a)&date_deadline=2099-01-01&$list%5B%5D=$(id group_B)")"
+done
+shows  "front/campaign.php : aucune campagne avec un groupe de B" "Campagne forgee" non "$(page "$P/campaign.php")"
+
 # Issue #569 : « Mon équipe ». Ni le technicien ni le super-admin ne sont responsables de l'équipier de A :
 # leurs droits sur le plugin n'ouvrent rien ici. Puis un responsable en libre-service : son équipe de A,
 # mais ni une personne d'un autre responsable, ni une personne de B dont il est pourtant le responsable

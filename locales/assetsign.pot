@@ -2152,10 +2152,6 @@ msgid "Tous les groupes"
 msgstr ""
 
 #: src/Campaign.php:238
-msgid "Profil"
-msgstr ""
-
-#: src/Campaign.php:238
 msgid "Tous les profils"
 msgstr ""
 
@@ -10603,10 +10599,6 @@ msgid "Export PDF"
 msgstr ""
 
 #: templates/campaign_form.html.twig
-msgid "Groupe (facultatif)"
-msgstr ""
-
-#: templates/campaign_form.html.twig
 msgid "Historique de la campagne"
 msgstr ""
 
@@ -10666,10 +10658,6 @@ msgstr ""
 msgid ""
 "Personne n'a encore répondu : la campagne et ses invitations sont supprimées "
 "définitivement, aucune preuve n'est perdue."
-msgstr ""
-
-#: templates/campaign_form.html.twig
-msgid "Profil (facultatif)"
 msgstr ""
 
 #: templates/campaign_form.html.twig
@@ -17166,4 +17154,109 @@ msgstr ""
 msgid ""
 "Une attestation en échec est conservée mais ne permet pas la sortie du "
 "matériel."
+msgstr ""
+
+#: templates/_campaign_people.html.twig
+msgid ""
+"Une personne passée dans un groupe ou un profil exclu est retirée si elle "
+"n'a pas répondu. Si elle a répondu, ou si vous l'avez ajoutée à la main, "
+"elle reste."
+msgstr ""
+
+#: templates/_campaign_scope.html.twig
+msgid "Qui reçoit la demande ?"
+msgstr ""
+
+#: templates/_campaign_scope.html.twig
+msgid "Inclure"
+msgstr ""
+
+#: templates/_campaign_scope.html.twig
+msgid ""
+"Listes vides : toutes les personnes de l'entité. Être dans un seul des "
+"groupes suffit. Avec des groupes et des profils, il faut un des groupes et "
+"un des profils."
+msgstr ""
+
+#: templates/_campaign_scope.html.twig
+msgid "Groupes à inclure"
+msgstr ""
+
+#: templates/_campaign_scope.html.twig
+msgid "Profils à inclure"
+msgstr ""
+
+#: templates/_campaign_scope.html.twig
+msgid "Exclure"
+msgstr ""
+
+#: templates/_campaign_scope.html.twig
+msgid ""
+"Un seul groupe ou profil exclu suffit pour ne pas recevoir la demande, même "
+"si la personne est aussi dans une sélection à inclure."
+msgstr ""
+
+#: templates/_campaign_scope.html.twig
+msgid "Groupes à exclure"
+msgstr ""
+
+#: templates/_campaign_scope.html.twig
+msgid "Profils à exclure"
+msgstr ""
+
+#: templates/_campaign_scope.html.twig
+msgid ""
+"Une liste manque ? Votre profil GLPI n'a pas le droit de lire les groupes ou "
+"les profils : demandez-le à votre administrateur."
+msgstr ""
+
+#: templates/_campaign_scope.html.twig
+msgid "Une personne présente dans plusieurs groupes ne reçoit qu'une demande."
+msgstr ""
+
+#: templates/_campaign_scope.html.twig
+msgid "Les sous-groupes ne sont pas compris : ajoutez-les à la liste."
+msgstr ""
+
+#: templates/_campaign_scope.html.twig
+msgid ""
+"Un profil compte s'il est donné à la personne dans l'entité de la campagne. "
+"Pour l'exclusion, un profil hérité d'une entité parente compte aussi."
+msgstr ""
+
+#: templates/_campaign_scope.html.twig
+msgid ""
+"Les personnes que vous ajoutez ou ignorez ensuite à la main ne suivent pas "
+"ces choix."
+msgstr ""
+
+#: src/CampaignScope.php:76
+msgid ""
+"Un groupe ou un profil choisi n'existe pas, n'est pas utilisable dans "
+"l'entité de la campagne ou n'est pas visible avec vos droits."
+msgstr ""
+
+#: src/CampaignScope.php:138
+msgid "La sélection des groupes et des profils est illisible."
+msgstr ""
+
+#: src/CampaignScope.php:202
+#, php-format
+msgid "supprimé de GLPI (n° %d)"
+msgstr ""
+
+#: src/CampaignScope.php:211
+msgid "Groupes inclus"
+msgstr ""
+
+#: src/CampaignScope.php:212
+msgid "Profils inclus"
+msgstr ""
+
+#: src/CampaignScope.php:213
+msgid "Groupes exclus"
+msgstr ""
+
+#: src/CampaignScope.php:214
+msgid "Profils exclus"
 msgstr ""

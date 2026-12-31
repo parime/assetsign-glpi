@@ -122,7 +122,12 @@ if (($argv[1] ?? '') === 'xss') {
     // Issue #569 : personne de l'équipe du responsable (identité et matériel).
     $DB->update('glpi_users', ['realname' => $canary, 'firstname' => $canary, 'registration_number' => $canary], ['id' => $ids['equipier_A']]);
     $DB->update('glpi_computers', ['name' => $canary, 'serial' => $canary, 'otherserial' => $canary], ['users_id' => $ids['equipier_A']]);
-    $set('campaigns', ['name' => $canary, 'users_id_manager' => $ids['partant_A']], ['id' => $ids['campaign_A']]);
+    // Issue #636 : nom d'un groupe choisi pour la campagne.
+    $DB->update('glpi_groups', ['name' => $canary, 'completename' => $canary], ['id' => $ids['group_A']]);
+    $set('campaigns', [
+        'name' => $canary, 'users_id_manager' => $ids['partant_A'],
+        'people_scope' => (string) json_encode(['groups' => [$ids['group_A']], 'excluded_groups' => [$ids['group_A']]]),
+    ], ['id' => $ids['campaign_A']]);
     // Issue #517 : nom, revision et texte d'une charte.
     $set('charters', ['name' => $canary, 'revision' => $canary, 'content' => $canary, 'users_id_manager' => $ids['equipier_A'], 'next_review_date' => date('Y-m-d')], ['id' => $ids['charter_A']]);
     // Issue #558 : conditions particulieres, et leur texte fige sur la fiche de A.
@@ -454,6 +459,10 @@ foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
     ]);
     $ids['departure_' . $suffix] = $insert('glpi_plugin_assetsign_departures', [
         'entities_id' => $entity, 'users_id' => $leaving, 'status' => 1, 'trigger_type' => 1,
+    ]);
+    // Issue #636 : groupe propre a l'entite, a choisir (ou non) pour une campagne.
+    $ids['group_' . $suffix] = $insert('glpi_groups', [
+        'entities_id' => $entity, 'is_recursive' => 0, 'name' => 'Groupe securite ' . $suffix, 'completename' => 'Groupe securite ' . $suffix, 'level' => 1,
     ]);
     $ids['campaign_' . $suffix] = $insert('glpi_plugin_assetsign_campaigns', [
         'entities_id' => $entity, 'name' => 'Campagne securite ' . $suffix,

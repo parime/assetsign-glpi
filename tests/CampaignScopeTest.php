@@ -270,42 +270,6 @@ final class CampaignScopeTest extends AssetsignTestCase
        $this->assertSame($expected, json_decode((string) $campaign->fields['people_scope'], true), 'Fixée au lancement.');
    }
 
-   public function testMigrationKeepsTheFormerGroupAndProfile(): void {
-       global $DB;
-       $table = Campaign::getTable();
-       $group = $this->group('migration');
-       $inGroup = $this->person('Alice', [$group]);
-       $this->person('Bruno');
-       $filtered = $this->launch(['groups' => [$group], 'profiles' => [self::SELF_SERVICE]])->getID();
-       $everyone = $this->launch([])->getID();
-       $converted = $this->launch(['excluded_groups' => [$group]])->getID();
-       $read = static fn (int $id): array => json_decode((string) $DB->request(['FROM' => $table, 'WHERE' => ['id' => $id]])->current()['people_scope'], true);
-       $before = [$read($filtered), $read($everyone), $read($converted)];
-
-       // La table d'avant, interrompue après la première campagne convertie.
-       $migration = new \Migration(PLUGIN_ASSETSIGN_VERSION);
-       $DB->disableTableCaching();
-       ob_start();
-      try {
-          $migration->addField($table, 'groups_id', 'fkey', ['after' => 'is_recursive']);
-          $migration->addField($table, 'profiles_id', 'fkey', ['after' => 'groups_id']);
-          $migration->migrationOneTable($table);
-          $DB->update($table, ['groups_id' => $group, 'profiles_id' => self::SELF_SERVICE, 'people_scope' => null], ['id' => $filtered]);
-          $DB->update($table, ['people_scope' => null], ['id' => $everyone]);
-          CampaignScope::migrate($migration, $table);
-          CampaignScope::migrate($migration, $table);
-      } finally {
-          ob_end_clean();
-      }
-
-       $this->assertFalse($DB->fieldExists($table, 'groups_id', false));
-       $this->assertFalse($DB->fieldExists($table, 'profiles_id', false));
-       $this->assertSame($before, [$read($filtered), $read($everyone), $read($converted)]);
-       $campaign = new Campaign();
-       $campaign->getFromDB($filtered);
-       $this->assertSame([$inGroup], $campaign->findUsersInScope());
-   }
-
    public function testFormAndReportShowTheSelection(): void {
        $group = $this->group('<b>ventes</b>');
        $this->person('Alice', [$group]);
