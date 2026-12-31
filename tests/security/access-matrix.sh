@@ -755,11 +755,11 @@ expect "front/badge.form.php : action inconnue"                 400   "$(post ba
 expect "front/badge.form.php : acces de B sur le badge de A (refuse, message)" 302 "$(post badge.form.php "remove_access=1&$BT&items_id=$(id badge_A)&access_id=$(id badge_access_B)")"
 expect "front/accessprofile.php : liste"                        200   "$(code "$P/accessprofile.php")"
 list=$(page "$P/recovery.php?view=badges&start=0"); csv=$(page "$P/recovery.php?view=badges&export=csv")
-shows "front/recovery.php : badge de A dans les badges a desactiver" "Badge securite A" oui "$csv"
-shows "front/recovery.php : badge de B dans les badges a desactiver" "Badge securite B" $SEE_B "$csv"
-shows "front/recovery.php : badge de A a l'ecran" "Badge securite A" oui "$list"
+shows "front/recovery.php : badge de A dans les badges a desactiver" "Badge controle A" oui "$csv"
+shows "front/recovery.php : badge de B dans les badges a desactiver" "Badge controle B" $SEE_B "$csv"
+shows "front/recovery.php : badge de A a l'ecran" "Badge controle A" oui "$list"
 if [ "$ROLE" = limited ]; then
-  shows "front/recovery.php : badge de B a l'ecran" "Badge securite B" non "$list"
+  shows "front/recovery.php : badge de B a l'ecran" "Badge controle B" non "$list"
   for action in "found=1" "declare=1" "confirm=1&removed=1" "undo=1" "add_access=1&accessprofiles_id=$(id access_profile_B)" "remove_access=1&access_id=$(id badge_access_B)" "set_end=1&access_id=$(id badge_access_B)&date_end=2099-01-01"; do
     expect "front/badge.form.php : badge de B, ${action%%&*}"   404   "$(post badge.form.php "$action&$BT&items_id=$(id badge_B)")"
   done

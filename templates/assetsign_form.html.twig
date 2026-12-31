@@ -225,7 +225,7 @@
       {% if not is_intervention %}
       <tr>
         <th>{{ __('Matériel', 'assetsign') }}</th>
-        <td>{{ item.fields.itemtype }} - {{ target_item.name|default('') }}</td>
+        <td>{{ item.fields.itemtype|itemtype_name }} - {{ target_item.name|default('') }}</td>
       </tr>
       {% endif %}
       <tr>

@@ -106,7 +106,7 @@ try {
       throw new \Glpi\Exception\Http\BadRequestHttpException();
    }
    Session::addMessageAfterRedirect(htmlescape($message));
-} catch (\Glpi\Exception\Http\HttpException $e) {
+} catch (\Symfony\Component\HttpKernel\Exception\HttpExceptionInterface $e) {
    throw $e;
 } catch (\RuntimeException $e) {
    Session::addMessageAfterRedirect(htmlescape($e->getMessage()), false, ERROR);

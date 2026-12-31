@@ -758,13 +758,13 @@ foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
 
 // Issue #268 : un type de badge commun, et dans chaque entite un profil d'acces et un badge declare perdu.
 $badgeType = new \Glpi\Asset\AssetDefinition();
-if (!$badgeType->getFromDBByCrit(['system_name' => 'SecuriteBadge'])) {
+if (!$badgeType->getFromDBByCrit(['system_name' => 'ControleBadge'])) {
     $badgeRights = [];
     foreach ($DB->request(['SELECT' => ['id'], 'FROM' => 'glpi_profiles', 'WHERE' => ['interface' => 'central']]) as $row) {
         $badgeRights[(int) $row['id']] = READ | UPDATE | CREATE | DELETE;
     }
     $badgeType->getFromDB((int) $badgeType->add([
-        'system_name' => 'SecuriteBadge', 'label' => 'Badge securite', 'is_active' => 1, 'capacities' => [], 'profiles' => $badgeRights,
+        'system_name' => 'ControleBadge', 'label' => 'Badge controle', 'is_active' => 1, 'capacities' => [], 'profiles' => $badgeRights,
     ]));
     \Glpi\Asset\AssetDefinitionManager::getInstance()->registerDefinition($badgeType);
     \Glpi\Asset\AssetDefinitionManager::getInstance()->bootstrapDefinition($badgeType);
@@ -774,12 +774,12 @@ $ids['badge_type'] = $badgeClass;
 foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
     $DB->updateOrInsert('glpi_plugin_assetsign_configs', ['entities_id' => $entity, 'enable_badges' => 1, 'badge_itemtype' => $badgeClass], ['entities_id' => $entity]);
     $badge = new $badgeClass();
-    if (!$badge->getFromDBByCrit(['entities_id' => $entity, 'otherserial' => 'badge-securite'])) {
-        $badge->getFromDB((int) $badge->add(['name' => 'Badge securite ' . $suffix, 'otherserial' => 'badge-securite', 'entities_id' => $entity]));
+    if (!$badge->getFromDBByCrit(['entities_id' => $entity, 'otherserial' => 'badge-controle'])) {
+        $badge->getFromDB((int) $badge->add(['name' => 'Badge controle ' . $suffix, 'otherserial' => 'badge-controle', 'entities_id' => $entity]));
     }
     $accessProfile = new \GlpiPlugin\Assetsign\AccessProfile();
-    if (!$accessProfile->getFromDBByCrit(['entities_id' => $entity, 'comment' => 'badge-securite'])) {
-        $accessProfile->getFromDB((int) $accessProfile->add(['name' => 'Zone securite ' . $suffix, 'entities_id' => $entity, 'comment' => 'badge-securite']));
+    if (!$accessProfile->getFromDBByCrit(['entities_id' => $entity, 'comment' => 'badge-controle'])) {
+        $accessProfile->getFromDB((int) $accessProfile->add(['name' => 'Zone controle ' . $suffix, 'entities_id' => $entity, 'comment' => 'badge-controle']));
     }
     if (\GlpiPlugin\Assetsign\BadgeAccess::forDisplay($badge) === []) {
         \GlpiPlugin\Assetsign\BadgeAccess::add($badge, $accessProfile->getID(), '');
