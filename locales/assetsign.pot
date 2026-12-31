@@ -19421,7 +19421,7 @@ msgid "par son lieu"
 msgstr ""
 
 #: src/MenuSection.php:101
-msgid "Dotations et regroupements"
+msgid "Organisation"
 msgstr ""
 
 #: src/MenuSection.php:155

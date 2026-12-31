@@ -17922,8 +17922,8 @@ msgstr "par son utilisateur"
 msgid "par son lieu"
 msgstr "par son lieu"
 
-msgid "Dotations et regroupements"
-msgstr "Dotations et regroupements"
+msgid "Organisation"
+msgstr "Organisation"
 
 msgid "Combien de lieux, de personnes et de matériels a chaque regroupement (direction, service, projet), et ce que vaut ce matériel."
 msgstr "Combien de lieux, de personnes et de matériels a chaque regroupement (direction, service, projet), et ce que vaut ce matériel."

@@ -19228,8 +19228,8 @@ msgstr "по пользователю"
 msgid "par son lieu"
 msgstr "по местоположению"
 
-msgid "Dotations et regroupements"
-msgstr "Оснащение и группировки"
+msgid "Organisation"
+msgstr "Распределение"
 
 msgid "Combien de lieux, de personnes et de matériels a chaque regroupement (direction, service, projet), et ce que vaut ce matériel."
 msgstr "Сколько местоположений, сотрудников и оборудования в каждой группировке (дирекция, отдел, проект) и сколько это оборудование стоит."

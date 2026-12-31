@@ -17824,8 +17824,8 @@ msgstr "pelo seu usuário"
 msgid "par son lieu"
 msgstr "pelo seu local"
 
-msgid "Dotations et regroupements"
-msgstr "Dotações e agrupamentos"
+msgid "Organisation"
+msgstr "Organização"
 
 msgid "Combien de lieux, de personnes et de matériels a chaque regroupement (direction, service, projet), et ce que vaut ce matériel."
 msgstr "Quantos locais, pessoas e ativos cada agrupamento tem (diretoria, departamento, projeto) e quanto valem esses ativos."

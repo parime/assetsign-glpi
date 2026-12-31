@@ -17879,8 +17879,8 @@ msgstr "por su usuario"
 msgid "par son lieu"
 msgstr "por su ubicación"
 
-msgid "Dotations et regroupements"
-msgstr "Dotaciones y agrupaciones"
+msgid "Organisation"
+msgstr "Organización"
 
 msgid "Combien de lieux, de personnes et de matériels a chaque regroupement (direction, service, projet), et ce que vaut ce matériel."
 msgstr "Cuántas ubicaciones, personas y equipos tiene cada agrupación (dirección, servicio, proyecto) y cuánto valen esos equipos."

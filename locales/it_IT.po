@@ -17964,8 +17964,8 @@ msgstr "tramite il suo utente"
 msgid "par son lieu"
 msgstr "tramite la sua ubicazione"
 
-msgid "Dotations et regroupements"
-msgstr "Dotazioni e raggruppamenti"
+msgid "Organisation"
+msgstr "Organizzazione"
 
 msgid "Combien de lieux, de personnes et de matériels a chaque regroupement (direction, service, projet), et ce que vaut ce matériel."
 msgstr "Quante ubicazioni, persone e dispositivi ha ogni raggruppamento (direzione, servizio, progetto) e quanto valgono questi dispositivi."

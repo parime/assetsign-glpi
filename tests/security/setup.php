@@ -214,6 +214,7 @@ if (($argv[1] ?? '') === 'xss') {
     $set('groupings', ['name' => $canary, 'completename' => $canary, 'comment' => $canary], ['id' => $ids['grouping_A']]);
     $DB->update('glpi_users', ['realname' => $canary, 'firstname' => $canary], ['id' => $ids['equipier_A']]);
     $DB->update('glpi_computers', ['name' => $canary, 'serial' => $canary], ['id' => $ids['grouping_pc_A']]);
+    $DB->update('glpi_locations', ['name' => $canary . ' regroupement', 'completename' => $canary . ' regroupement'], ['id' => $ids['grouping_place_A']]);
     // Issue #270 : materiel et lieu du plan.
     $DB->update('glpi_locations', ['name' => $canary . ' plan', 'completename' => $canary . ' plan'], ['id' => $ids['plan_place_A']]);
     $DB->update('glpi_computers', ['name' => $canary, 'serial' => $canary], ['id' => $ids['plan_pc_A']]);
@@ -773,12 +774,17 @@ foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
         $grouping->getFromDB((int) $grouping->add(['name' => 'Direction controle ' . $suffix, 'entities_id' => $entity, 'comment' => 'regroupement-controle', 'users_id' => $ids['equipier_' . $suffix]]));
     }
     $ids['grouping_' . $suffix] = $grouping->getID();
+    $groupedPlace = new Location();
+    if (!$groupedPlace->getFromDBByCrit(['entities_id' => $entity, 'comment' => 'regroupement-controle'])) {
+        $groupedPlace->getFromDB((int) $groupedPlace->add(['name' => 'Lieu regroupement ' . $suffix, 'entities_id' => $entity, 'comment' => 'regroupement-controle']));
+    }
+    $ids['grouping_place_' . $suffix] = $groupedPlace->getID();
     $groupedPc = new Computer();
     if (!$groupedPc->getFromDBByCrit(['entities_id' => $entity, 'otherserial' => 'regroupement-controle'])) {
-        $groupedPc->getFromDB((int) $groupedPc->add(['name' => 'PC regroupement ' . $suffix, 'entities_id' => $entity, 'otherserial' => 'regroupement-controle', 'locations_id' => $ids['equipment_place_' . $suffix]]));
+        $groupedPc->getFromDB((int) $groupedPc->add(['name' => 'PC regroupement ' . $suffix, 'entities_id' => $entity, 'otherserial' => 'regroupement-controle', 'locations_id' => $ids['grouping_place_' . $suffix]]));
     }
     $ids['grouping_pc_' . $suffix] = $groupedPc->getID();
-    foreach (['User' => $ids['equipier_' . $suffix], 'Location' => $ids['equipment_place_' . $suffix]] as $targetType => $targetId) {
+    foreach (['User' => $ids['equipier_' . $suffix], 'Location' => $ids['grouping_place_' . $suffix]] as $targetType => $targetId) {
         $DB->updateOrInsert(\GlpiPlugin\Assetsign\GroupingAllocation::TABLE, [
             'itemtype' => $targetType, 'items_id' => $targetId, \GlpiPlugin\Assetsign\GroupingAllocation::FIELD => $ids['grouping_' . $suffix],
         ], ['itemtype' => $targetType, 'items_id' => $targetId]);

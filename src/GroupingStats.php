@@ -527,7 +527,7 @@ final class GroupingStats
       $page = array_slice($kept, $start, $limit);
 
       return [
-         'title' => $titles[$kind] . ' : ' . $label,
+         'title' => $titles[$kind] . ' - ' . $label,
          'count' => count($kept),
          'rows'  => match ($kind) {
             self::LOCATIONS => $this->locationLines($page),

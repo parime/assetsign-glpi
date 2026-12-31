@@ -98,7 +98,7 @@ final class MenuSection
 
        return self::menuOf(EquipmentAllocation::class) === null
            ? GroupingReport::getTypeName()
-           : __('Dotations et regroupements', 'assetsign');
+           : __('Organisation', 'assetsign');
    }
 
     /**

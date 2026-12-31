@@ -814,7 +814,7 @@ for view in "" "?export=csv" "?itemtype=Computer"; do
   shows "front/groupingstats.php$view : regroupement de A"      "Direction controle A" oui "$body"
   shows "front/groupingstats.php$view : regroupement de B"      "Direction controle B" "$SEE_B" "$body"
 done
-for list in "locations|Lieu dotation securite A|Lieu dotation securite B" "people|equipier-a|equipier-b" "assets|PC regroupement A|PC regroupement B" "unpriced|PC regroupement A|PC regroupement B"; do
+for list in "locations|Lieu regroupement A|Lieu regroupement B" "people|equipier-a|equipier-b" "assets|PC regroupement A|PC regroupement B" "unpriced|PC regroupement A|PC regroupement B"; do
   IFS='|' read -r kind mine theirs <<< "$list"
   expect "front/groupingstats.php : liste $kind"                200   "$(code "$G?list=$kind")"
   shows  "front/groupingstats.php : liste $kind, B"             "$theirs" "$SEE_B" "$(page "$G?list=$kind&itemtype=Computer&grouping=$(id grouping_B)")"
@@ -834,8 +834,8 @@ expect "fiche du regroupement de A"                             200   "$(code "$
 expect "fiche du regroupement de B"                             $DENY "$(code "$P/grouping.form.php?id=$(id grouping_B)")"
 expect "fiche du regroupement de B : modification"              $DENY_POST "$(post grouping.form.php "update=1&id=$(id grouping_B)&comment=regroupement-controle")"
 # Un regroupement de B ne vaut pas pour un lieu de A : refusé pour tous (vérifié en base).
-post ../../../front/location.form.php "update=1&id=$(id equipment_place_A)&plugin_assetsign_groupings_id=$(id grouping_B)" >/dev/null
-shows  "lieu de A, regroupement de B : choix inchangé"          "Lieu dotation securite A" oui "$(page "$G?list=locations&grouping=$(id grouping_A)")"
+post ../../../front/location.form.php "update=1&id=$(id grouping_place_A)&plugin_assetsign_groupings_id=$(id grouping_B)" >/dev/null
+shows  "lieu de A, regroupement de B : choix inchangé"          "Lieu regroupement A" oui "$(page "$G?list=locations&grouping=$(id grouping_A)")"
 
 # Issue #270 : plan d'un lieu. Image, lien et positions de B refuses ; les ecritures sur B ne visent que ce
 # qui est refuse pour tous (materiel de A sur le plan de B), pour garder les memes donnees apres le super-admin.

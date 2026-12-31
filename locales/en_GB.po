@@ -17647,8 +17647,8 @@ msgstr "through its user"
 msgid "par son lieu"
 msgstr "through its location"
 
-msgid "Dotations et regroupements"
-msgstr "Equipment and groupings"
+msgid "Organisation"
+msgstr "Organisation"
 
 msgid "Combien de lieux, de personnes et de matériels a chaque regroupement (direction, service, projet), et ce que vaut ce matériel."
 msgstr "How many locations, people and assets each grouping has (division, department, project), and what those assets are worth."

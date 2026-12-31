@@ -21,7 +21,7 @@ AssetSign n'ajoute **qu'une entrée** aux menus de GLPI : **Parc > AssetSign**. 
 | Rubrique | Pages |
 |---|---|
 | **Attributions** | Attributions (liste et nouvelle attribution), Mouvements, Départs, Retours en attente (si le suivi des retours est activé), Matériel à récupérer, Campagnes d'attestation |
-| **Dotations** | Matériel attendu et trouvé, par personne ou par lieu (affichée dès qu'un profil de dotation existe), Regroupements (si l'option est activée). Avec une seule des deux pages, la rubrique porte son nom ; avec les deux, « Dotations et regroupements » |
+| **Dotations** | Matériel attendu et trouvé, par personne ou par lieu (affichée dès qu'un profil de dotation existe), Regroupements (si l'option est activée). Avec une seule des deux pages, la rubrique porte son nom ; avec les deux, « Organisation » |
 | **Sortie et saisie** | Attestations d'effacement des données (et matériels sortis sans attestation), Demandes de sortie (si l'approbation est activée), Chaînes de possession des matériels saisis |
 | **Maintenance** | Fiches de maintenance et de préparation de poste |
 | **Pilotage du parc** | Tableau de bord RSE, Renouvellement du parc, Contrôle d'intégrité des preuves, Export des documents signés, Inventaires physiques, Échéances |
@@ -1010,7 +1010,7 @@ AssetSign adds **a single entry** to GLPI's menus: **Assets > AssetSign**. At th
 | Section | Pages |
 |---|---|
 | **Assignments** | Assignments (list and new assignment), Movements, Departures, Pending returns (if return tracking is enabled), Attestation campaigns |
-| **Expected equipment** | Expected and found equipment, by person or by location (shown as soon as an equipment profile exists), Groupings (if the option is enabled). With only one of the two pages, the section bears its name; with both, "Equipment and groupings" |
+| **Expected equipment** | Expected and found equipment, by person or by location (shown as soon as an equipment profile exists), Groupings (if the option is enabled). With only one of the two pages, the section bears its name; with both, "Organisation" |
 | **Exit and seizure** | Data wiping attestations (and equipment that left without one), Disposal requests (if approval is enabled), Chains of custody of seized items |
 | **Maintenance** | Maintenance and workstation preparation records |
 | **Fleet management** | CSR dashboard, Fleet renewal, Integrity check of signed proofs, Export of signed documents, Physical inventories |

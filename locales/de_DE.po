@@ -18142,8 +18142,8 @@ msgstr "über den Benutzer"
 msgid "par son lieu"
 msgstr "über den Standort"
 
-msgid "Dotations et regroupements"
-msgstr "Ausstattung und Gruppierungen"
+msgid "Organisation"
+msgstr "Organisation"
 
 msgid "Combien de lieux, de personnes et de matériels a chaque regroupement (direction, service, projet), et ce que vaut ce matériel."
 msgstr "Wie viele Standorte, Personen und Geräte jede Gruppierung hat (Bereich, Abteilung, Projekt) und was diese Geräte wert sind."

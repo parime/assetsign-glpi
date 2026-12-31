@@ -118,7 +118,7 @@ for t in 'GlpiPlugin\Assetsign\Assetsign' 'GlpiPlugin\Assetsign\PassportEvent'; 
 done
 
 # Issue #673 : regroupement choisi dans la fiche d'un lieu et d'une personne.
-for card in "Location $(id equipment_place_A)" "User $(id equipier_A)"; do
+for card in "Location $(id grouping_place_A)" "User $(id equipier_A)"; do
   check "fiche avec un regroupement (${card% *})" "$BASE/ajax/common.tabs.php?_target=%2Ffront%2Fx.php&_itemtype=${card% *}&_glpi_tab=${card% *}%24main&id=${card#* }"
 done
 
