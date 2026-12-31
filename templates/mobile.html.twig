@@ -162,6 +162,7 @@
     </li>
   </template>
 </div>
-<script src="{{ base_url }}js/offline/store.js?v={{ constant('PLUGIN_ASSETSIGN_VERSION') }}"></script>
-<script src="{{ base_url }}js/offline/mobile.js?v={{ constant('PLUGIN_ASSETSIGN_VERSION') }}"></script>
+{# defer : GLPI charge guard.js en bas de page, ces deux scripts passent après lui. #}
+<script defer src="{{ base_url }}js/offline/store.js?v={{ constant('PLUGIN_ASSETSIGN_VERSION') }}"></script>
+<script defer src="{{ base_url }}js/offline/mobile.js?v={{ constant('PLUGIN_ASSETSIGN_VERSION') }}"></script>
 {% endif %}

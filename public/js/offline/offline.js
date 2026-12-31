@@ -50,13 +50,24 @@
         place.textContent = texts.save_failed;
     }
 
-    function network() {
+    // GLPI joignable ou non : « en ligne » pour le navigateur veut seulement dire « relié à un réseau ».
+    var reachable = false;
+
+    function showNetwork() {
         var pill = part('network');
-        pill.textContent = texts ? (navigator.onLine ? texts.online : texts.offline) : '';
+        pill.textContent = texts ? (reachable ? texts.online : texts.offline) : '';
         pill.hidden = !texts;
-        pill.className = 'pill ' + (navigator.onLine ? 'on' : 'off');
-        part('when-online').hidden = !navigator.onLine;
-        part('when-offline').hidden = navigator.onLine;
+        pill.className = 'pill ' + (reachable ? 'on' : 'off');
+        part('when-online').hidden = !reachable;
+        part('when-offline').hidden = reachable;
+    }
+
+    function network() {
+        var probe = navigator.onLine ? fetch(app.base + 'manifest.json', { method: 'HEAD', cache: 'no-store' }) : Promise.reject(new Error('offline'));
+        return probe.then(function (res) { return res.ok; }, function () { return false; }).then(function (answer) {
+            reachable = answer;
+            showNetwork();
+        });
     }
 
     // --- Liste ------------------------------------------------------------------------------------------
@@ -514,6 +525,11 @@
     document.documentElement.dataset.theme = theme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     window.addEventListener('online', network);
     window.addEventListener('offline', network);
+    window.setInterval(function () {
+        if (texts && document.visibilityState === 'visible') {
+            network();
+        }
+    }, 15000);
     // Données effacées depuis un autre onglet (déconnexion, autre compte) : ne plus rien montrer.
     window.addEventListener('storage', function (event) {
         if (app && event.key === app.prefix + ':owner' && event.newValue === null) {
@@ -522,10 +538,11 @@
     });
     (store && window.indexedDB ? app.ready.then(store.purge).then(function () { return store.get('meta', 'texts'); }) : Promise.resolve(null)).then(function (row) {
         texts = row ? row.value : null;
+        showNetwork();
         network();
         return texts ? start() : show('empty');
     }).catch(function () {
-        network();
+        showNetwork();
         show('empty');
     });
 })();
