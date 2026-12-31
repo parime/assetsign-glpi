@@ -332,10 +332,10 @@ final class EquipmentExemptionTest extends AssetsignTestCase
       $missing = $this->lacking('Manque', $profile);
       $this->grant($exempt, '30', 'Justificatif de test');
       $compliance = new EquipmentCompliance(User::class);
-      $ids = static fn (string $status): array => array_column($compliance->filter(EquipmentCompliance::readFilters(['status' => $status])), 'id');
+      $ids = static fn (string $status): array => array_column($compliance->filter(EquipmentCompliance::readFilters(['status' => $status, 'profile' => $profile->getID()])), 'id');
 
       // Compteurs et filtres.
-      $stats = $compliance->stats()['profiles'][0];
+      $stats = array_column($compliance->stats()['profiles'], null, 'id')[$profile->getID()];
       $this->assertSame([2, 0, 1, 1, 0, 50], [$stats['total'], $stats['ok'], $stats['exempt'], $stats['missing'], $stats['surplus'], $stats['rate']]);
       $this->assertSame([$exempt->getID()], $ids(EquipmentCompliance::EXEMPT));
       $this->assertSame([$missing->getID()], $ids(EquipmentCompliance::NOT_OK));
@@ -351,7 +351,8 @@ final class EquipmentExemptionTest extends AssetsignTestCase
 
       // Page, onglet et libre-service.
       $page = $this->page($compliance);
-      $this->assertStringContainsString('data-equipment-status="exempt"', $page);
+      $line = 'data-equipment-row="' . $exempt->getID() . '" data-equipment-status="exempt"';
+      $this->assertStringContainsString($line, $page);
       $this->assertStringContainsString('Justificatif de test', $page);
       $this->assertStringContainsString('status=exempt', $page);
       $this->assertStringContainsString('data-assetsign-equipment="exempt"', $this->tab($exempt));
@@ -365,9 +366,9 @@ final class EquipmentExemptionTest extends AssetsignTestCase
       // À la date limite, tout revient ensemble.
       $this->expire($exempt);
       $compliance = new EquipmentCompliance(User::class);
-      $stats = $compliance->stats()['profiles'][0];
+      $stats = array_column($compliance->stats()['profiles'], null, 'id')[$profile->getID()];
       $this->assertSame([0, 2, 0], [$stats['exempt'], $stats['missing'], $stats['rate']]);
-      $this->assertStringNotContainsString('data-equipment-status="exempt"', $this->page($compliance));
+      $this->assertStringNotContainsString($line, $this->page($compliance));
       $this->assertSame(EquipmentCompliance::NOT_OK, MyEquipment::equipmentProfile($exempt->getID())['status']);
    }
 
