@@ -34,6 +34,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   par la mise à jour) et la page de la campagne montre l'avancement. Après une coupure, l'envoi reprend sans
   doublon. Destinataires et contenu des messages inchangés.
 
+- **Contrôles d'accès vérifiés aussi sur GLPI 12** par l'intégration continue, avec les mêmes exigences que sur
+  GLPI 11. Aucun changement à l'écran.
+
 ## [2.52.0] - 2026-12-31
 
 ### Added
