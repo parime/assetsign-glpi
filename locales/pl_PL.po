@@ -15787,3 +15787,70 @@ msgid_plural "%d tickets"
 msgstr[0] "%d zgłoszenie"
 msgstr[1] "%d zgłoszenia"
 msgstr[2] "%d zgłoszeń"
+
+msgid "Une personne passée dans un groupe ou un profil exclu est retirée si elle n'a pas répondu. Si elle a répondu, ou si vous l'avez ajoutée à la main, elle reste."
+msgstr "Osoba, która trafiła do wykluczonej grupy lub profilu, jest usuwana, jeśli nie odpowiedziała. Jeśli odpowiedziała albo została dodana ręcznie, pozostaje."
+
+msgid "Qui reçoit la demande ?"
+msgstr "Kto otrzyma prośbę?"
+
+msgid "Inclure"
+msgstr "Uwzględnij"
+
+msgid "Listes vides : toutes les personnes de l'entité. Être dans un seul des groupes suffit. Avec des groupes et des profils, il faut un des groupes et un des profils."
+msgstr "Puste listy: wszystkie osoby z jednostki. Wystarczy należeć do jednej z grup. Jeśli wybrano grupy i profile, potrzebna jest jedna z grup i jeden z profili."
+
+msgid "Groupes à inclure"
+msgstr "Grupy do uwzględnienia"
+
+msgid "Profils à inclure"
+msgstr "Profile do uwzględnienia"
+
+msgid "Exclure"
+msgstr "Wyklucz"
+
+msgid "Un seul groupe ou profil exclu suffit pour ne pas recevoir la demande, même si la personne est aussi dans une sélection à inclure."
+msgstr "Wystarczy jedna wykluczona grupa lub jeden wykluczony profil, aby nie otrzymać prośby, nawet jeśli osoba jest też w wyborze do uwzględnienia."
+
+msgid "Groupes à exclure"
+msgstr "Grupy do wykluczenia"
+
+msgid "Profils à exclure"
+msgstr "Profile do wykluczenia"
+
+msgid "Une liste manque ? Votre profil GLPI n'a pas le droit de lire les groupes ou les profils : demandez-le à votre administrateur."
+msgstr "Brakuje listy? Twój profil GLPI nie ma prawa odczytu grup lub profili: poproś o nie administratora."
+
+msgid "Une personne présente dans plusieurs groupes ne reçoit qu'une demande."
+msgstr "Osoba należąca do kilku grup otrzymuje tylko jedną prośbę."
+
+msgid "Les sous-groupes ne sont pas compris : ajoutez-les à la liste."
+msgstr "Podgrupy nie są objęte: dodaj je do listy."
+
+msgid "Un profil compte s'il est donné à la personne dans l'entité de la campagne. Pour l'exclusion, un profil hérité d'une entité parente compte aussi."
+msgstr "Profil liczy się, jeśli osoba ma go w jednostce kampanii. Przy wykluczaniu liczy się także profil odziedziczony z jednostki nadrzędnej."
+
+msgid "Les personnes que vous ajoutez ou ignorez ensuite à la main ne suivent pas ces choix."
+msgstr "Osoby później dodane lub pominięte ręcznie nie podlegają tym wyborom."
+
+msgid "Un groupe ou un profil choisi n'existe pas, n'est pas utilisable dans l'entité de la campagne ou n'est pas visible avec vos droits."
+msgstr "Wybrana grupa lub profil nie istnieje, nie może być użyty w jednostce kampanii albo nie jest widoczny przy Twoich uprawnieniach."
+
+msgid "La sélection des groupes et des profils est illisible."
+msgstr "Nie można odczytać wyboru grup i profili."
+
+#, php-format
+msgid "supprimé de GLPI (n° %d)"
+msgstr "usunięto z GLPI (nr %d)"
+
+msgid "Groupes inclus"
+msgstr "Uwzględnione grupy"
+
+msgid "Profils inclus"
+msgstr "Uwzględnione profile"
+
+msgid "Groupes exclus"
+msgstr "Wykluczone grupy"
+
+msgid "Profils exclus"
+msgstr "Wykluczone profile"

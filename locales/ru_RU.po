@@ -17161,3 +17161,70 @@ msgid_plural "%d tickets"
 msgstr[0] "%d заявка"
 msgstr[1] "%d заявки"
 msgstr[2] "%d заявок"
+
+msgid "Une personne passée dans un groupe ou un profil exclu est retirée si elle n'a pas répondu. Si elle a répondu, ou si vous l'avez ajoutée à la main, elle reste."
+msgstr "Сотрудник, перешедший в группу или профиль из списка «Не включать», убирается, если он ещё не ответил. Если он ответил или был добавлен вручную, он остаётся."
+
+msgid "Qui reçoit la demande ?"
+msgstr "Кто получит запрос?"
+
+msgid "Inclure"
+msgstr "Включить"
+
+msgid "Listes vides : toutes les personnes de l'entité. Être dans un seul des groupes suffit. Avec des groupes et des profils, il faut un des groupes et un des profils."
+msgstr "Пустые списки: все сотрудники организации. Достаточно состоять в одной из групп. Если выбраны и группы, и профили, нужны одна из групп и один из профилей."
+
+msgid "Groupes à inclure"
+msgstr "Какие группы включить"
+
+msgid "Profils à inclure"
+msgstr "Какие профили включить"
+
+msgid "Exclure"
+msgstr "Не включать"
+
+msgid "Un seul groupe ou profil exclu suffit pour ne pas recevoir la demande, même si la personne est aussi dans une sélection à inclure."
+msgstr "Достаточно одной группы или одного профиля из этого списка, чтобы не получить запрос, даже если сотрудник есть и среди включённых."
+
+msgid "Groupes à exclure"
+msgstr "Какие группы не включать"
+
+msgid "Profils à exclure"
+msgstr "Какие профили не включать"
+
+msgid "Une liste manque ? Votre profil GLPI n'a pas le droit de lire les groupes ou les profils : demandez-le à votre administrateur."
+msgstr "Не хватает списка? Ваш профиль GLPI не имеет права на чтение групп или профилей: обратитесь к администратору."
+
+msgid "Une personne présente dans plusieurs groupes ne reçoit qu'une demande."
+msgstr "Сотрудник, состоящий в нескольких группах, получает только один запрос."
+
+msgid "Les sous-groupes ne sont pas compris : ajoutez-les à la liste."
+msgstr "Подгруппы не учитываются: добавьте их в список."
+
+msgid "Un profil compte s'il est donné à la personne dans l'entité de la campagne. Pour l'exclusion, un profil hérité d'une entité parente compte aussi."
+msgstr "Профиль учитывается, если он выдан сотруднику в организации кампании. В списке «Не включать» учитывается и профиль, унаследованный от вышестоящей организации."
+
+msgid "Les personnes que vous ajoutez ou ignorez ensuite à la main ne suivent pas ces choix."
+msgstr "На сотрудников, которых вы потом добавите или исключите вручную, этот выбор не влияет."
+
+msgid "Un groupe ou un profil choisi n'existe pas, n'est pas utilisable dans l'entité de la campagne ou n'est pas visible avec vos droits."
+msgstr "Выбранная группа или профиль не существует, недоступны в организации кампании или не видны с вашими правами."
+
+msgid "La sélection des groupes et des profils est illisible."
+msgstr "Не удаётся прочитать выбор групп и профилей."
+
+#, php-format
+msgid "supprimé de GLPI (n° %d)"
+msgstr "удалено из GLPI (№ %d)"
+
+msgid "Groupes inclus"
+msgstr "Включённые группы"
+
+msgid "Profils inclus"
+msgstr "Включённые профили"
+
+msgid "Groupes exclus"
+msgstr "Группы, которые не включены"
+
+msgid "Profils exclus"
+msgstr "Профили, которые не включены"

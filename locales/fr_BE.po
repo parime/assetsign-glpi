@@ -15754,3 +15754,70 @@ msgid "%d ticket"
 msgid_plural "%d tickets"
 msgstr[0] "%d ticket"
 msgstr[1] "%d tickets"
+
+msgid "Une personne passée dans un groupe ou un profil exclu est retirée si elle n'a pas répondu. Si elle a répondu, ou si vous l'avez ajoutée à la main, elle reste."
+msgstr "Une personne passée dans un groupe ou un profil exclu est retirée si elle n'a pas répondu. Si elle a répondu, ou si vous l'avez ajoutée à la main, elle reste."
+
+msgid "Qui reçoit la demande ?"
+msgstr "Qui reçoit la demande ?"
+
+msgid "Inclure"
+msgstr "Inclure"
+
+msgid "Listes vides : toutes les personnes de l'entité. Être dans un seul des groupes suffit. Avec des groupes et des profils, il faut un des groupes et un des profils."
+msgstr "Listes vides : toutes les personnes de l'entité. Être dans un seul des groupes suffit. Avec des groupes et des profils, il faut un des groupes et un des profils."
+
+msgid "Groupes à inclure"
+msgstr "Groupes à inclure"
+
+msgid "Profils à inclure"
+msgstr "Profils à inclure"
+
+msgid "Exclure"
+msgstr "Exclure"
+
+msgid "Un seul groupe ou profil exclu suffit pour ne pas recevoir la demande, même si la personne est aussi dans une sélection à inclure."
+msgstr "Un seul groupe ou profil exclu suffit pour ne pas recevoir la demande, même si la personne est aussi dans une sélection à inclure."
+
+msgid "Groupes à exclure"
+msgstr "Groupes à exclure"
+
+msgid "Profils à exclure"
+msgstr "Profils à exclure"
+
+msgid "Une liste manque ? Votre profil GLPI n'a pas le droit de lire les groupes ou les profils : demandez-le à votre administrateur."
+msgstr "Une liste manque ? Votre profil GLPI n'a pas le droit de lire les groupes ou les profils : demandez-le à votre administrateur."
+
+msgid "Une personne présente dans plusieurs groupes ne reçoit qu'une demande."
+msgstr "Une personne présente dans plusieurs groupes ne reçoit qu'une demande."
+
+msgid "Les sous-groupes ne sont pas compris : ajoutez-les à la liste."
+msgstr "Les sous-groupes ne sont pas compris : ajoutez-les à la liste."
+
+msgid "Un profil compte s'il est donné à la personne dans l'entité de la campagne. Pour l'exclusion, un profil hérité d'une entité parente compte aussi."
+msgstr "Un profil compte s'il est donné à la personne dans l'entité de la campagne. Pour l'exclusion, un profil hérité d'une entité parente compte aussi."
+
+msgid "Les personnes que vous ajoutez ou ignorez ensuite à la main ne suivent pas ces choix."
+msgstr "Les personnes que vous ajoutez ou ignorez ensuite à la main ne suivent pas ces choix."
+
+msgid "Un groupe ou un profil choisi n'existe pas, n'est pas utilisable dans l'entité de la campagne ou n'est pas visible avec vos droits."
+msgstr "Un groupe ou un profil choisi n'existe pas, n'est pas utilisable dans l'entité de la campagne ou n'est pas visible avec vos droits."
+
+msgid "La sélection des groupes et des profils est illisible."
+msgstr "La sélection des groupes et des profils est illisible."
+
+#, php-format
+msgid "supprimé de GLPI (n° %d)"
+msgstr "supprimé de GLPI (n° %d)"
+
+msgid "Groupes inclus"
+msgstr "Groupes inclus"
+
+msgid "Profils inclus"
+msgstr "Profils inclus"
+
+msgid "Groupes exclus"
+msgstr "Groupes exclus"
+
+msgid "Profils exclus"
+msgstr "Profils exclus"
