@@ -175,6 +175,7 @@ fi
 login securite-responsable 'Secrev#2026'
 check "front/myteam.php (responsable)" "$P/myteam.php"
 check "front/myteam.php (personne de l'équipe)" "$P/myteam.php?user=$(id equipier_A)"
+check "front/myteam.php (bureau sur le plan)" "$P/myteam.php?user=$(id equipier_A)&office=1"
 
 # Issue #506 : la fiche qui attend le technicien de A figure dans ses documents à signer (bénéficiaire
 # piégé, échappé), avec un lien vers le pavé de la fiche.

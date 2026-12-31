@@ -777,7 +777,11 @@ foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
     $ids['plan_office_' . $suffix] = $planOffice->getID();
     $planA = \GlpiPlugin\Assetsign\FloorPlan::forLocation($ids['plan_place_A']);
     \GlpiPlugin\Assetsign\FloorPlanOutlines::save($planA, $planOffice, [[10.0, 10.0], [40.0, 10.0], [40.0, 40.0]]);
+    // Issue #668 : ce bureau est celui de l'equipier du responsable, dans la meme entite.
+    $DB->update('glpi_users', ['locations_id' => $planOffice->getID()], ['id' => $ids['equipier_' . $suffix]]);
 }
+
+$DB->update('glpi_users', ['locations_id' => $ids['plan_office_A']], ['id' => $ids['autre_A']]);
 
 // Issue #377 : application mobile activee dans les deux entites, et a la racine ou se connecte le super-admin.
 foreach ([0, $a, $b] as $entity) {

@@ -585,6 +585,22 @@ Au clavier : **Ajouter un point**, flèches pour le déplacer (Maj : plus vite),
 
 Droits : dessiner un contour demande les mêmes droits que déposer un plan sur ce lieu. Chacun ne voit que les lieux auxquels il a accès dans GLPI.
 
+#### Localiser un matériel ou le bureau d'une personne
+
+Un bouton ouvre le plan sur le bon bureau, dès que ce lieu a un contour sur un plan :
+
+- **Fiche d'un matériel**, onglet AssetSign : **Localiser le matériel** (lieu du matériel) et **Localiser le bureau de la personne** (champ « Lieu » de la fiche de son utilisateur).
+- **Fiche d'un utilisateur**, onglet AssetSign : **Localiser le bureau de la personne**.
+- **« Mon équipe »**, en libre-service : **Localiser**, à gauche de « Matériel et documents ».
+
+![Bureau recherché, mis en évidence sur le plan](docs/screenshots/plan-localiser.png)
+
+Le lieu recherché a un contour épais et une épingle avec son nom ; il est aussi signalé « Lieu recherché » dans la liste des lieux.
+
+**Pas de bouton ?** Vérifiez que le champ « Lieu » est rempli, que le contour de ce lieu est dessiné, et que vous avez accès à ce lieu, à celui du plan et, pour une personne, à sa fiche.
+
+**Ce que voit un responsable** : l'image du plan, le nom et le contour du bureau de la personne, rien d'autre. Le matériel et les autres lieux ne sont pas envoyés. Il n'a besoin d'aucun droit sur les lieux, et la règle de « Mon équipe » est vérifiée à chaque affichage, image comprise. Ce qui est écrit sur l'image elle-même reste visible : déposez un plan sans nom de personne.
+
 Droits : voir le plan demande la lecture des attributions et du lieu ; déposer, remplacer ou supprimer le plan demande la modification des deux ; placer un matériel demande la modification des attributions et de ce matériel. Chacun ne voit que le matériel et les tickets qu'il peut ouvrir dans GLPI : deux personnes peuvent donc voir des repères différents. L'image est aussi un document de GLPI, soumis aux droits des documents.
 
 ### Imputer le matériel au budget du service
@@ -1438,6 +1454,22 @@ With the keyboard: **Add a point**, arrow keys to move it (Shift: faster), Delet
 - **Plan replaced**: outlines are kept, check them. **Office moved** out of the floor: its outline disappears from the plan, and comes back with it.
 
 Rights: drawing an outline requires the same rights as uploading a plan to that location. Everyone only sees the locations they can access in GLPI.
+
+#### Locating equipment or a person's office
+
+A button opens the floor plan on the right office, as soon as this location has an outline on a plan:
+
+- **Equipment record**, AssetSign tab: **Locate the equipment** (location of the item) and **Locate the person's office** ("Location" field of its user's record).
+- **User record**, AssetSign tab: **Locate the person's office**.
+- **"My team"**, in self-service: **Locate**, to the left of "Equipment and documents".
+
+![Office you are looking for, highlighted on the floor plan](docs/screenshots/plan-localiser.png)
+
+The location you are looking for has a thick outline and a pin with its name; it is also marked "Location you are looking for" in the list of locations.
+
+**No button?** Check that the "Location" field is filled in, that the outline of this location is drawn, and that you can access this location, the one of the plan and, for a person, their record.
+
+**What a manager sees**: the image of the plan, the name and the outline of the person's office, nothing else. The equipment and the other locations are not sent. No right on locations is needed, and the "My team" rule is checked on every display, image included. Anything written on the image itself remains visible: upload a plan without people's names.
 
 Rights: viewing the plan requires reading assignments and the location; uploading, replacing or deleting it requires updating both; placing an item requires updating assignments and this item. Each person sees only the equipment and tickets they can open in GLPI, so two people may see different markers. The image is also a GLPI document, subject to the rights on documents.
 

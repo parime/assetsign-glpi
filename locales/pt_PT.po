@@ -16948,3 +16948,33 @@ msgstr "Leitura feita offline: a data acima é a do recebimento pelo GLPI."
 
 msgid "Hors ligne, heure de l'appareil : %s (non certifiée)"
 msgstr "Offline, hora do dispositivo: %s (não certificada)"
+
+msgid "Localiser le matériel"
+msgstr "Localizar o equipamento"
+
+msgid "Localiser le bureau de la personne"
+msgstr "Localizar a sala da pessoa"
+
+msgid "Bureau de la personne"
+msgstr "Sala da pessoa"
+
+msgid "Localiser"
+msgstr "Localizar"
+
+#, php-format
+msgid "Localiser le bureau de %s"
+msgstr "Localizar a sala de %s"
+
+#, php-format
+msgid "Bureau de %s"
+msgstr "Sala de %s"
+
+msgid "Lieu recherché"
+msgstr "Local procurado"
+
+#, php-format
+msgid "Lieu recherché, mis en évidence sur le plan : %s"
+msgstr "Local procurado, destacado na planta: %s"
+
+msgid "Si les plans des locaux sont aussi activés, le responsable voit sur le plan le bureau de chaque personne de son équipe : l'image du plan et ce contour seulement, sans le matériel ni les autres bureaux."
+msgstr "Se as plantas dos locais também estiverem ativadas, o gestor vê na planta a sala de cada pessoa da sua equipe: apenas a imagem da planta e esse contorno, sem os equipamentos nem as outras salas."

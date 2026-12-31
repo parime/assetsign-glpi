@@ -17054,6 +17054,36 @@ msgstr ""
 msgid "Hors ligne, heure de l'appareil : %s (non certifiée)"
 msgstr "Offline, ora del dispositivo: %s (non certificata)"
 
+msgid "Localiser le matériel"
+msgstr "Localizza il dispositivo"
+
+msgid "Localiser le bureau de la personne"
+msgstr "Localizza l'ufficio della persona"
+
+msgid "Bureau de la personne"
+msgstr "Ufficio della persona"
+
+msgid "Localiser"
+msgstr "Localizza"
+
+#, php-format
+msgid "Localiser le bureau de %s"
+msgstr "Localizza l'ufficio di %s"
+
+#, php-format
+msgid "Bureau de %s"
+msgstr "Ufficio di %s"
+
+msgid "Lieu recherché"
+msgstr "Luogo cercato"
+
+#, php-format
+msgid "Lieu recherché, mis en évidence sur le plan : %s"
+msgstr "Luogo cercato, evidenziato sulla planimetria: %s"
+
+msgid "Si les plans des locaux sont aussi activés, le responsable voit sur le plan le bureau de chaque personne de son équipe : l'image du plan et ce contour seulement, sans le matériel ni les autres bureaux."
+msgstr "Se sono attive anche le planimetrie dei locali, il responsabile vede sulla planimetria l'ufficio di ogni persona del suo team: solo l'immagine e questo contorno, senza i dispositivi né gli altri uffici."
+
 #~ msgid "Configuration assetsign & signature"
 #~ msgstr "Configurazione consegna e firma"
 

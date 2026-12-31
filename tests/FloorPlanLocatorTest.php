@@ -289,18 +289,15 @@ final class FloorPlanLocatorTest extends AssetsignTestCase
          FloorPlanOutlines::save($this->plan, $office, self::SQUARE);
          $locations[] = $office->getID();
       }
-      self::assertCount(9, FloorPlanLocator::offices($locations));
       $count = static function (array $ids): int {
-         $before = $_SESSION['glpi_use_mode'] ?? null;
-         $_SESSION['glpi_use_mode'] = \Session::DEBUG_MODE;
-         $profile = \Glpi\Debug\Profile::getCurrent();
-         $start = count($profile->getDebugInfo()['sql']['queries'] ?? []);
-         FloorPlanLocator::offices($ids);
-         $total = count($profile->getDebugInfo()['sql']['queries'] ?? []) - $start;
-         $_SESSION['glpi_use_mode'] = $before;
+         global $DB;
+         $selects = static fn (): int => (int) $DB->doQuery("SHOW SESSION STATUS LIKE 'Com_select'")->fetch_assoc()['Value'];
+         $before = $selects();
+         self::assertCount(count($ids), FloorPlanLocator::offices($ids));
 
-         return $total;
+         return $selects() - $before;
       };
+      self::assertGreaterThan(0, $count($locations));
       self::assertSame($count(array_slice($locations, 0, 2)), $count($locations));
    }
 

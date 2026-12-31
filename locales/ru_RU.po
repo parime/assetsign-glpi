@@ -18354,3 +18354,33 @@ msgstr "Отсканировано без сети: дата выше означ
 
 msgid "Hors ligne, heure de l'appareil : %s (non certifiée)"
 msgstr "Без сети, время устройства: %s (не заверено)"
+
+msgid "Localiser le matériel"
+msgstr "Найти оборудование на плане"
+
+msgid "Localiser le bureau de la personne"
+msgstr "Найти кабинет сотрудника"
+
+msgid "Bureau de la personne"
+msgstr "Кабинет сотрудника"
+
+msgid "Localiser"
+msgstr "Найти"
+
+#, php-format
+msgid "Localiser le bureau de %s"
+msgstr "Найти кабинет: %s"
+
+#, php-format
+msgid "Bureau de %s"
+msgstr "Кабинет: %s"
+
+msgid "Lieu recherché"
+msgstr "Искомое место"
+
+#, php-format
+msgid "Lieu recherché, mis en évidence sur le plan : %s"
+msgstr "Искомое место, выделено на плане: %s"
+
+msgid "Si les plans des locaux sont aussi activés, le responsable voit sur le plan le bureau de chaque personne de son équipe : l'image du plan et ce contour seulement, sans le matériel ni les autres bureaux."
+msgstr "Если планы помещений также включены, руководитель видит на плане кабинет каждого сотрудника своей команды: только изображение плана и этот контур, без оборудования и других кабинетов."

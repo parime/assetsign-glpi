@@ -16978,3 +16978,33 @@ msgstr "Zeskanowano offline: data powyżej to moment odbioru przez GLPI."
 
 msgid "Hors ligne, heure de l'appareil : %s (non certifiée)"
 msgstr "Offline, czas urządzenia: %s (niecertyfikowany)"
+
+msgid "Localiser le matériel"
+msgstr "Zlokalizuj sprzęt"
+
+msgid "Localiser le bureau de la personne"
+msgstr "Zlokalizuj biuro osoby"
+
+msgid "Bureau de la personne"
+msgstr "Biuro osoby"
+
+msgid "Localiser"
+msgstr "Zlokalizuj"
+
+#, php-format
+msgid "Localiser le bureau de %s"
+msgstr "Zlokalizuj biuro: %s"
+
+#, php-format
+msgid "Bureau de %s"
+msgstr "Biuro: %s"
+
+msgid "Lieu recherché"
+msgstr "Szukana lokalizacja"
+
+#, php-format
+msgid "Lieu recherché, mis en évidence sur le plan : %s"
+msgstr "Szukana lokalizacja, wyróżniona na planie: %s"
+
+msgid "Si les plans des locaux sont aussi activés, le responsable voit sur le plan le bureau de chaque personne de son équipe : l'image du plan et ce contour seulement, sans le matériel ni les autres bureaux."
+msgstr "Jeśli włączono także plany pomieszczeń, przełożony widzi na planie biuro każdej osoby ze swojego zespołu: tylko obraz planu i ten obrys, bez sprzętu i innych biur."

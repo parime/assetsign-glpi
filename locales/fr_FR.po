@@ -17015,6 +17015,36 @@ msgstr ""
 msgid "Hors ligne, heure de l'appareil : %s (non certifiée)"
 msgstr "Hors ligne, heure de l'appareil : %s (non certifiée)"
 
+msgid "Localiser le matériel"
+msgstr "Localiser le matériel"
+
+msgid "Localiser le bureau de la personne"
+msgstr "Localiser le bureau de la personne"
+
+msgid "Bureau de la personne"
+msgstr "Bureau de la personne"
+
+msgid "Localiser"
+msgstr "Localiser"
+
+#, php-format
+msgid "Localiser le bureau de %s"
+msgstr "Localiser le bureau de %s"
+
+#, php-format
+msgid "Bureau de %s"
+msgstr "Bureau de %s"
+
+msgid "Lieu recherché"
+msgstr "Lieu recherché"
+
+#, php-format
+msgid "Lieu recherché, mis en évidence sur le plan : %s"
+msgstr "Lieu recherché, mis en évidence sur le plan : %s"
+
+msgid "Si les plans des locaux sont aussi activés, le responsable voit sur le plan le bureau de chaque personne de son équipe : l'image du plan et ce contour seulement, sans le matériel ni les autres bureaux."
+msgstr "Si les plans des locaux sont aussi activés, le responsable voit sur le plan le bureau de chaque personne de son équipe : l'image du plan et ce contour seulement, sans le matériel ni les autres bureaux."
+
 #~ msgid "Configuration assetsign & signature"
 #~ msgstr "Configuration assetsign & signature"
 
