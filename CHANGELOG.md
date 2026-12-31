@@ -7,8 +7,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [2.53.0] - 2026-12-31
-
 ### Added
 
 - **Campagnes : plusieurs groupes et profils, à inclure et à exclure** (#636). Les listes à choix multiple de
@@ -20,6 +18,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   supprimé de GLPI, la synchronisation le signale et ne change rien. Une liste n'est proposée qu'avec le
   droit de lecture GLPI correspondant (« Groupes », « Profils »). Par l'API de GLPI, `people_scope` remplace
   `groups_id` et `profiles_id`, encore acceptés à la création.
+
+### Changed
+
+- **Réglages plus courts : des listes à choix multiple à la place des séries de cases** (#641). Les États du
+  matériel (attribution, restitution, don, vente, destruction, réforme, « en réparation », « en stock »,
+  matériel retiré), les types de matériel gérés ou affichés sur les plans et les accessoires d'un kit se
+  choisissent dans la liste de GLPI, avec recherche. Les choix enregistrés sont repris tels quels. Un choix
+  supprimé de GLPI, désactivé ou non visible s'affiche sous la liste et reste enregistré tant qu'on ne le décoche pas. Sans
+  droit de modification, les listes sont grisées et le bouton « Enregistrer » n'est plus proposé.
+- **Contrôles d'accès vérifiés aussi sur GLPI 12** par l'intégration continue, avec les mêmes exigences que sur
+  GLPI 11. Aucun changement à l'écran.
+
+### Fixed
+
+- **Textes illisibles dans les palettes sombres de GLPI** (#643). Aide des formulaires, textes et boutons de
+  couleur, étiquettes et fonds clairs des écrans du plugin suivent maintenant le thème, en palette sombre
+  comme en palette claire. Les écrans de GLPI ne sont pas modifiés.
+
+## [2.53.0] - 2026-12-31
+
+### Added
+
 - **Plan des locaux dans la fiche d'un lieu** (#270). Option par entité, désactivée par défaut (Configuration >
   Plugins > AssetSign > Général). L'onglet « Plan » d'un lieu reçoit l'image de l'étage ; le matériel de ce lieu
   et de ceux qu'il contient s'y place à la souris ou au clavier. Un matériel avec un ticket ouvert a un repère
@@ -40,18 +60,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **Réglages plus courts : des listes à choix multiple à la place des séries de cases** (#641). Les États du
-  matériel (attribution, restitution, don, vente, destruction, réforme, « en réparation », « en stock »,
-  matériel retiré), les types de matériel gérés ou affichés sur les plans et les accessoires d'un kit se
-  choisissent dans la liste de GLPI, avec recherche. Les choix enregistrés sont repris tels quels. Un choix
-  supprimé de GLPI, désactivé ou non visible s'affiche sous la liste et reste enregistré tant qu'on ne le décoche pas. Sans
-  droit de modification, les listes sont grisées et le bouton « Enregistrer » n'est plus proposé.
 - **Campagnes : invitations et relances groupées envoyées par lots** (#633). Le lancement rend la main en
   quelques secondes ; la suite part en tâche de fond (action automatique « assetsignCampaignQueue », ajoutée
   par la mise à jour) et la page de la campagne montre l'avancement. Après une coupure, l'envoi reprend sans
   doublon. Destinataires et contenu des messages inchangés.
-- **Contrôles d'accès vérifiés aussi sur GLPI 12** par l'intégration continue, avec les mêmes exigences que sur
-  GLPI 11. Aucun changement à l'écran.
 
 ## [2.52.0] - 2026-12-31
 
