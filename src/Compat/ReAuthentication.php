@@ -34,11 +34,12 @@ final class ReAuthentication {
       }
 
       return $user->can($id, READ)
-         || (self::isNeeded() && User::canView() && $user->getFromDB($id) && $user->canViewItem());
+         || (self::isNeeded(User::class) && User::canView() && $user->getFromDB($id) && $user->canViewItem());
    }
 
-   private static function isNeeded(): bool {
-      $method = [User::class, 'isUserReauthenticationNeeded'];
+   /** @param class-string $itemtype */
+   private static function isNeeded(string $itemtype): bool {
+      $method = [$itemtype, 'isUserReauthenticationNeeded'];
 
       return is_callable($method) && $method() === true;
    }
