@@ -57,6 +57,16 @@
     </tr>
     {% endfor %}
 </table>
+{% if badges|default([])|length %}
+{# Issue #268 #}
+<h2>{{ __('Badges rendus et accès à retirer', 'assetsign') }}</h2>
+<table class="info-table">
+    <tr><th>{{ __('Badge', 'assetsign') }}</th><th>{{ __('Accès du badge', 'assetsign') }}</th></tr>
+    {% for badge in badges %}
+    <tr><td>{{ badge.name }}</td><td>{{ badge.accesses|map(a => a.name)|join(', ')|default('-') }}</td></tr>
+    {% endfor %}
+</table>
+{% endif %}
 {% if licenses|default([])|length %}
 <h2>{{ __('Licences logicielles', 'assetsign') }}</h2>
 <table class="info-table">

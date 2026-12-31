@@ -86,6 +86,7 @@ final class PaperSignature
           // Issue #558 : le papier imprimé peut être signé tel quel, son texte est donc figé.
           SpecificTerms::freeze($assetsign);
           GeneralTerms::freeze($assetsign);
+          BadgeAccess::freeze($assetsign); // issue #268
       }
        $binary = (new Pdf\HandoverPdfBuilder())->renderPaperPdf($assetsign, $variant);
 
@@ -133,6 +134,7 @@ final class PaperSignature
           AssetsignItem::refreshSnapshots($assetsign->getID());
           SpecificTerms::freezeIfNeeded($assetsign);
           GeneralTerms::freezeIfNeeded($assetsign);
+          BadgeAccess::freezeIfNeeded($assetsign); // issue #268
           PassportEvent::recordForAssetsign($assetsign);
           $assetsign->assignHandedItemsInGlpi();
           BudgetAllocation::authorize($assetsign); // issue #509 : la personne qui joint le scan emet la fiche

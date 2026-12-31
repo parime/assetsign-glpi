@@ -54,6 +54,7 @@
                 <td>{{ row.reminders }}</td>
                 <td><span class="badge {{ status_class }}">{{ row.status_label }}</span>
                   {% if row.licenses|default(0) %}<span title="{{ _n('%d licence encore affectée', '%d licences encore affectées', row.licenses, 'assetsign')|format(row.licenses) }}"><span class="badge bg-warning-subtle text-warning-emphasis ms-1"><i class="ti ti-alert-triangle me-1"></i>{{ __('Incomplet', 'assetsign') }}</span></span>{% endif %}
+                  {% if row.badges|default(0) %}<span class="badge bg-warning-subtle text-warning-emphasis ms-1"><i class="ti ti-id-badge-2 me-1"></i>{{ _n('%d badge : accès à retirer', '%d badges : accès à retirer', row.badges, 'assetsign')|format(row.badges) }}</span>{% endif %}
                 </td>
                 <td>{{ row.date_creation|formatted_datetime }}</td>
               </tr>

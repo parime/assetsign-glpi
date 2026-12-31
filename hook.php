@@ -217,6 +217,17 @@ function plugin_assetsign_post_item_form(array $params): void {
           \Toolbox::logInFile('assetsign', sprintf("Lien vers le plan : %s\n", $e->getMessage()), true);
       }
    }
+   // Issue #268 : accès du badge et rappel « à désactiver » ; une erreur ne casse jamais le formulaire.
+   if ($item instanceof CommonDBTM) {
+      try {
+          $badge = \GlpiPlugin\Assetsign\Badge::summaryFor($item);
+         if ($badge !== null) {
+             TemplateRenderer::getInstance()->display('@assetsign/_badge_summary.html.twig', $badge);
+         }
+      } catch (\Throwable $e) {
+          \Toolbox::logInFile('assetsign', sprintf("Acces du badge : %s\n", $e->getMessage()), true);
+      }
+   }
    if (!$item instanceof CommonDBTM || $item->isNewItem() || !Session::haveRight(Assetsign::$rightname, UPDATE)) {
        return;
    }
@@ -237,6 +248,7 @@ function plugin_assetsign_location_purge(Location $location): void {
 function plugin_assetsign_item_pre_purge(CommonDBTM $item): void {
    try {
        Assetsign::archiveForPurgedItem($item);
+       \GlpiPlugin\Assetsign\Badge::onPurge($item);
    } catch (\Throwable $e) {
        \Toolbox::logInFile(
            'assetsign',
@@ -500,7 +512,10 @@ function plugin_assetsign_getDropdown(): array {
         EquipmentProfile::class         => EquipmentProfile::getTypeName(2),
         MaintenanceChecklistItem::class => MaintenanceChecklistItem::getTypeName(2),
         ChecklistItem::class            => ChecklistItem::getTypeName(2),
-    ];
+    ] + (\GlpiPlugin\Assetsign\Badge::isUsedAnywhere()
+        // Issue #268 : profils d'accès, seulement si une entité suit ses badges.
+        ? [\GlpiPlugin\Assetsign\AccessProfile::class => \GlpiPlugin\Assetsign\AccessProfile::getTypeName(2)]
+        : []);
 }
 
 // ----------------------------------------------------------------------------------
@@ -654,6 +669,10 @@ function plugin_assetsign_install(): bool {
     EquipmentAllocation::install($migration);
     // Issue #270 : plans des lieux et position du matériel.
     FloorPlan::install($migration);
+    // Issue #268 : badges d'accès (profils, accès d'un badge, retraits confirmés).
+    \GlpiPlugin\Assetsign\AccessProfile::install($migration);
+    \GlpiPlugin\Assetsign\BadgeRemoval::install($migration);
+    \GlpiPlugin\Assetsign\BadgeAccess::install($migration);
     Profile::install($migration);
 
     $migration->executeMigration();

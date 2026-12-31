@@ -79,13 +79,13 @@ final class TeamSpace
     * @return list<array{type_label: string, name: string, model: string, serial: string, otherserial: string}>
     */
    public static function equipment(User $member): array {
-      return array_map(static fn (array $row): array => [
+      return array_map(static fn (array $row): array => Badge::maskUnlessReadable([
          'type_label'  => $row['type_label'],
          'name'        => $row['name'],
          'model'       => $row['model'],
          'serial'      => $row['serial'],
          'otherserial' => $row['otherserial'],
-      ], MyEquipment::forUser($member->getID(), true));
+      ], $row['itemtype'], $row['items_id']), MyEquipment::forUser($member->getID(), true));
    }
 
    /**

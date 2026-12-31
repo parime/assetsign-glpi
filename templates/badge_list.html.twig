@@ -1,0 +1,71 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #268 : badges à désactiver dans le système de contrôle d'accès (Attributions > Matériel à récupérer). #}
+<div class="container-lg my-3">
+  {% if show_items %}{{ include('@assetsign/_recovery_views.html.twig', {self_url: self_url, view: 'badges', badge_count: count}, with_context = false) }}{% endif %}
+  <div class="card">
+    <div class="card-header d-flex flex-wrap align-items-center gap-2">
+      <h3 class="card-title mb-0"><i class="ti ti-id-badge-2 me-2"></i>{{ __('Badges à désactiver', 'assetsign') }}</h3>
+      {% if count > 0 %}<a class="btn btn-sm btn-outline-secondary ms-auto" href="{{ self_url }}?view=badges&amp;export=csv"><i class="ti ti-file-type-csv me-1"></i>{{ __('Exporter en CSV', 'assetsign') }}</a>{% endif %}
+    </div>
+    <div class="card-body pb-0">
+      <p class="text-muted">{{ __('Badges perdus ou volés, rendus sans confirmation, d\'une personne partie, ou dont un accès a dépassé sa date de fin. Donnez cette liste à l\'équipe du contrôle d\'accès, puis cochez chaque badge traité. AssetSign n\'envoie rien à ce système.', 'assetsign') }}</p>
+    </div>
+    {% if badges is empty %}
+      <div class="card-body"><div class="empty"><p class="empty-title">{{ __('Aucun badge à désactiver', 'assetsign') }}</p></div></div>
+    {% else %}
+      <div class="table-responsive">
+        <table class="table table-vcenter card-table" data-assetsign-badges="{{ count }}">
+          <thead>
+            <tr>
+              <th>{{ __('Badge', 'assetsign') }}</th>
+              <th>{{ __('Personne', 'assetsign') }}</th>
+              <th>{{ __('Motif', 'assetsign') }}</th>
+              <th>{{ __('Accès à retirer', 'assetsign') }}</th>
+              <th>{{ __('Retrait des accès', 'assetsign') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for badge in badges %}
+              <tr>
+                <td>
+                  <a href="{{ badge.url }}">{{ badge.name }}</a>
+                  {% if badge.serial %}<div class="text-muted small">{{ __('N° de série : %s', 'assetsign')|format(badge.serial) }}</div>{% endif %}
+                  {% if badge.is_in_trash %}<span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-trash me-1"></i>{{ __('À la corbeille', 'assetsign') }}</span>{% endif %}
+                </td>
+                <td>{{ badge.person ?: '-' }}</td>
+                <td>{% for label in badge.reason_labels %}<span class="badge {{ badge.reasons[loop.index0] <= 3 ? 'bg-danger-subtle text-danger-emphasis' : 'bg-warning-subtle text-warning-emphasis' }} me-1">{{ label }}</span>{% endfor %}</td>
+                <td>{{ include('@assetsign/_badge_access_list.html.twig', {accesses: badge.accesses}, with_context = false) }}</td>
+                <td>{% if badge.can_confirm %}{{ include('@assetsign/_badge_confirm.html.twig', {action: action, itemtype: badge.itemtype, items_id: badge.items_id}, with_context = false) }}{% else %}-{% endif %}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% if count > limit %}
+        <div class="card-footer">
+          {% include 'components/pager.html.twig' with {
+            'start': start,
+            'count': count,
+            'limit': limit,
+            'href': self_url,
+            'additional_params': 'view=badges',
+            'no_limit_display': true
+          } %}
+        </div>
+      {% endif %}
+    {% endif %}
+  </div>
+</div>

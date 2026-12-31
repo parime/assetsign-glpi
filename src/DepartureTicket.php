@@ -71,7 +71,8 @@ final class DepartureTicket
          (int) ($departure->fields['users_id_requester'] ?? 0) > 0
             ? TwigBlocks::p(sprintf(__('Départ déclaré par %s, responsable de cette personne.', 'assetsign'), self::personName((int) $departure->fields['users_id_requester'])))
             : null,
-         self::itemList($departure->getItemLines()),
+         self::itemList($departure->getMessageLines()),
+         self::badgeList($departure),
          self::departureLink($departure),
       ]);
 
@@ -229,7 +230,7 @@ final class DepartureTicket
                   ),
                   count($remaining)
                )),
-               self::itemList(array_map(static fn (CommonDBTM $item): array => AssignedItems::snapshot($item), $remaining)),
+               self::itemList(array_map(static fn (CommonDBTM $item): array => Badge::maskLine(AssignedItems::snapshot($item), $item->getType(), $item->getID()), $remaining)),
             ]);
          if (self::addFollowup($departure, $html)) {
             $count++;
@@ -261,6 +262,21 @@ final class DepartureTicket
       }
 
       return TwigBlocks::list($labels);
+   }
+
+   /**
+    * Issue #268 : accès à retirer dans le système de contrôle d'accès, badge par badge.
+    *
+    * @return array<string, mixed>|null
+    */
+   private static function badgeList(Departure $departure): ?array {
+      $labels = [];
+      foreach (BadgeWatch::forDeparture($departure) as $badge) {
+         $names = implode(', ', array_column($badge['accesses'], 'name')) ?: __('aucun profil d\'accès noté', 'assetsign');
+         $labels[] = sprintf(__('Badge « %1$s », accès à retirer dans le système de contrôle d\'accès : %2$s', 'assetsign'), $badge['name'], $names);
+      }
+
+      return $labels === [] ? null : TwigBlocks::list($labels);
    }
 
    /** @return array<string, mixed> lien vers le départ (bloc de TwigBlocks::content()) */

@@ -59,6 +59,8 @@ foreach ($DB->request(['FROM' => Departure::getTable(), 'WHERE' => $where, 'ORDE
       'reminders'      => (int) $row['reminder_count'],
       // Issue #557 : licences encore affectées, si l'entité demande ce contrôle.
       'licenses'       => count(\GlpiPlugin\Assetsign\SheetSupply::getRemainingLicenses($row) ?? []),
+      // Issue #268 : badges dont le retrait des accès n'est pas confirmé.
+      'badges'         => (int) $row['status'] === DepartureLogic::STATUS_CANCELLED ? 0 : \GlpiPlugin\Assetsign\BadgeWatch::countPending($departure),
    ];
 }
 

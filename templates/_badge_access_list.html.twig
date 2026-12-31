@@ -1,0 +1,20 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #268 : profils d'accès d'un badge, en pastilles. Paramètre : accesses. #}
+{% for access in accesses %}
+  <span class="badge {{ access.is_expired|default(false) ? 'bg-warning-subtle text-warning-emphasis' : 'bg-secondary-subtle text-secondary-emphasis' }} me-1 mb-1"><i class="ti ti-key me-1"></i>{{ access.name }}{% if access.date_end %} - {{ __('jusqu\'au %s', 'assetsign')|format(access.date_end|formatted_date) }}{% endif %}</span>
+{% else %}
+  <span class="text-muted">{{ __('Aucun profil d\'accès noté', 'assetsign') }}</span>
+{% endfor %}

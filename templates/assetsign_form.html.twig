@@ -905,6 +905,14 @@
       </form>
     {% endif %}
 
+    {# Issue #268 : accès des badges de la fiche, repris sur le PDF #}
+    {% if badges|default([])|length %}
+      <h3 class="mt-4"><i class="ti ti-id-badge-2 me-1"></i>{{ __('Accès du badge', 'assetsign') }}</h3>
+      {% for badge in badges %}
+        <p class="mb-2" data-assetsign-sheet-badge="{{ badge.items_id }}"><strong class="me-2">{{ badge.name|default('#' ~ badge.items_id, true) }}</strong>{{ include('@assetsign/_badge_access_list.html.twig', {accesses: badge.accesses}, with_context = false) }}</p>
+      {% endfor %}
+    {% endif %}
+
     {# Issue #166 : objets du parc GLPI remis avec le materiel, n° de serie et modele repris sur le PDF #}
     <h3 class="mt-4"><i class="ti ti-devices me-1"></i>{{ __('Matériel inventorié remis avec', 'assetsign') }}</h3>
     <p class="text-muted small">{{ __('Écrans, stations d\'accueil, téléphones… déjà inventoriés dans GLPI : leur modèle, leur n° de série et leur n° d\'inventaire sont repris sur le document, sans ressaisie.', 'assetsign') }}</p>

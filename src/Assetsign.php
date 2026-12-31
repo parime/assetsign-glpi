@@ -540,8 +540,8 @@ class Assetsign extends Compat\Base\AssetsignBase
 
     /** Issue #572 : préparateur, affectation précédente et personne qui remet, figés dès la création. */
    public function prepareInputForAdd($input) {
-       // Textes figés : écrits seulement par SpecificTerms et GeneralTerms.
-       unset($input[GeneralTerms::COLUMN], $input[SpecificTerms::MAP_COLUMN]);
+       // Copies figées : écrites seulement par SpecificTerms, GeneralTerms et BadgeAccess.
+       unset($input[GeneralTerms::COLUMN], $input[SpecificTerms::MAP_COLUMN], $input[BadgeAccess::COLUMN]);
        // Issue #372 : sortie du parc sans l'accord exige par l'entite : aucune fiche, d'ou qu'elle vienne.
        $input = DisposalRequest::checkSheetInput($input);
       if ($input === false) {
@@ -563,7 +563,7 @@ class Assetsign extends Compat\Base\AssetsignBase
       }
        unset($input['service_source'], $input['service_id'], $input['service_label']); // figes par BeneficiaryService
        unset($input['reference'], $input['users_id_prepared'], $input['users_id_previous'], $input['previous_groups'], $input['parties_recorded']);
-       unset($input[GeneralTerms::COLUMN], $input[SpecificTerms::MAP_COLUMN]);
+       unset($input[GeneralTerms::COLUMN], $input[SpecificTerms::MAP_COLUMN], $input[BadgeAccess::COLUMN]);
        return parent::prepareInputForUpdate($input);
    }
 
@@ -731,11 +731,16 @@ class Assetsign extends Compat\Base\AssetsignBase
            'reserved_loan'        => $this->isNewID($ID) ? null : ReservedLoan::getSheetData($this),
            // Issue #166 : objets du parc remis avec le materiel, et peripheriques connectes pas encore
            // ajoutes (proposes tant que la fiche est modifiable).
-           'inventoried_items'    => $this->isNewID($ID) ? [] : $this->getInventoriedItems(),
+           'inventoried_items'    => $this->isNewID($ID) ? [] : array_map(
+               static fn (array $row): array => Badge::maskUnlessReadable($row, (string) $row['itemtype'], (int) $row['items_id']),
+               $this->getInventoriedItems()
+           ),
            'suggested_items'      => $this->isNewID($ID) || !$this->isStillEditable() ? [] : $this->getSuggestedConnectedItems(),
            'inventoried_itemtypes' => AssetsignItem::getAllowedItemtypes(),
            // Issue #557 : licences logicielles et consommables.
            'supplies'             => $this->isNewID($ID) ? null : SheetSupply::getDisplayData($this),
+           // Issue #268 : accès des badges de la fiche.
+           'badges'               => $this->isNewID($ID) ? [] : BadgeAccess::forSheet($this),
            // Issue #178 : controle du retour (feuilles de restitution).
            'is_return'            => (int) ($this->fields['type'] ?? -1) === self::TYPE_RETURN,
            'return_states'        => AssetsignItem::getReturnStates(),
@@ -1095,6 +1100,8 @@ class Assetsign extends Compat\Base\AssetsignBase
            'wipe_notice'   => self::wipeNoticeFor($item, array_keys($manualTypes)),
            // Issue #372 : sorties du parc a faire approuver et leurs demandes.
            'disposal'      => DisposalRequest::getTabData($item),
+           // Issue #268 : accès du badge, perte ou vol, retrait des accès.
+           'badge'         => Badge::tabData($item),
        ]);
    }
 
@@ -3253,6 +3260,8 @@ class Assetsign extends Compat\Base\AssetsignBase
        SpecificTerms::freeze($this);
        // Issue #589 : de même pour le texte du gabarit (conditions générales, charte).
        GeneralTerms::freeze($this);
+       // Issue #268 : et pour les accès des badges de la fiche.
+       BadgeAccess::freeze($this);
        $builder = new Pdf\HandoverPdfBuilder();
        $document = $builder->build($this);
 
@@ -4671,7 +4680,7 @@ class Assetsign extends Compat\Base\AssetsignBase
      * partir de l'etat courant de la remise. Utilise apres toute modification
      * des accessoires ; n'a aucun effet sur une remise deja signee.
      */
-   private function regenerateUnsignedPdf(): void {
+   public function regenerateUnsignedPdf(): void {
       if (!$this->isStillEditable()) {
           return;
       }
@@ -4682,6 +4691,10 @@ class Assetsign extends Compat\Base\AssetsignBase
        AssetsignItem::refreshSnapshots($this->getID());
        // Issue #558 : un matériel ajouté ou retiré ajoute ou retire ses conditions particulières.
        SpecificTerms::syncItems($this);
+       // Issue #268 : accès des badges, tant que la fiche n'est pas signée.
+      if ((int) $this->fields['status'] !== self::STATUS_DRAFT) {
+          BadgeAccess::freeze($this);
+      }
 
        // Le remplacement du PDF ajoute des messages techniques du coeur GLPI (« Document copié avec
        // succès », « Fichier PDF/xx/... supprimé ») qui noieraient le message utile de l'action :

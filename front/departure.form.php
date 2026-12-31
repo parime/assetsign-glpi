@@ -23,6 +23,8 @@
  */
 
 use Glpi\Application\View\TemplateRenderer;
+use GlpiPlugin\Assetsign\Badge;
+use GlpiPlugin\Assetsign\BadgeWatch;
 use GlpiPlugin\Assetsign\Config;
 use GlpiPlugin\Assetsign\Departure;
 use GlpiPlugin\Assetsign\DepartureLogic;
@@ -150,7 +152,11 @@ if ($isHelpdesk) {
    Html::header($title, $_SERVER['PHP_SELF'], 'assets', \GlpiPlugin\Assetsign\Menu::class, \GlpiPlugin\Assetsign\Departure::class);
 }
 
-$lines = $departure->getItemLines();
+// Issue #268 : numéro d'un badge d'accès, lu seulement avec le droit de lire le badge.
+$lines = array_map(
+   static fn (array $line): array => Badge::maskUnlessReadable($line, $line['itemtype'], $line['items_id']),
+   $departure->getItemLines()
+);
 TemplateRenderer::getInstance()->display('@assetsign/departure_form.html.twig', [
    'departure'          => $departure->fields,
    'user_name'          => getUserName((int) $departure->fields['users_id']),
@@ -164,6 +170,9 @@ TemplateRenderer::getInstance()->display('@assetsign/departure_form.html.twig', 
    // Issue #557 : licences rendues ; celles qui restent affectées, pour l'équipe seulement.
    'licenses'           => \GlpiPlugin\Assetsign\SheetSupply::getForDeparture($departure),
    'can_see_licenses'   => $canManage && SoftwareLicense::canView(),
+   // Issue #268 : badges à rendre et accès à retirer.
+   'badges'             => BadgeWatch::forDeparture($departure),
+   'badge_action'       => Badge::getUrl(),
    // Issue #323 : retour à distance de tout le dossier.
    'return_shipment'    => \GlpiPlugin\Assetsign\ReturnShipment::getDisplayData($departure),
    'signed_count'       => count(array_filter($lines, static fn (array $l): bool => in_array($l['status'], \GlpiPlugin\Assetsign\Assetsign::STATUSES_SIGNED, true))),

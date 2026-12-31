@@ -119,6 +119,21 @@
 </table>
 {% endif %}
 
+{% if badges|default([])|length %}
+{# Issue #268 : accès des badges, figés à l'envoi #}
+<h2>{{ __('Accès du badge', 'assetsign') }}</h2>
+<table class="data-table">
+    <tr><th>{{ __('Badge', 'assetsign') }}</th><th>{{ __('Profil d\'accès', 'assetsign') }}</th><th>{{ __('Date de fin', 'assetsign') }}</th></tr>
+    {% for badge in badges %}
+    {% for access in badge.accesses %}
+    <tr><td>{{ badge.name }}</td><td>{{ access.name }}</td><td>{{ access.date_end ? access.date_end|formatted_date : '-' }}</td></tr>
+    {% else %}
+    <tr><td>{{ badge.name }}</td><td colspan="2">{{ __('Aucun profil d\'accès noté', 'assetsign') }}</td></tr>
+    {% endfor %}
+    {% endfor %}
+</table>
+{% endif %}
+
 {% if supplies|default([])|length %}
 {# Issue #557 : licences (jamais leur clé) et consommables #}
 {% set is_supply_return = (assetsign.type|default(0)) == 1 %}

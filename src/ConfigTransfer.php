@@ -223,6 +223,9 @@ final class ConfigTransfer
       // Issue #270 : plans des locaux.
       'enable_floor_plans'                   => ['bool'],
       'floor_plan_itemtypes'                 => ['plan_itemtypes'],
+      // Issue #268 : badges d'accès ; un type absent de l'instance cible est ignoré.
+      'enable_badges'                        => ['bool'],
+      'badge_itemtype'                       => ['string', 255, '/^(Glpi\\\\CustomAsset\\\\[A-Za-z][A-Za-z0-9_]*)?$/'],
       'departure_on_deactivation'            => ['bool'],
       'departure_on_end_date'                => ['bool'],
       'departure_end_date_days'              => ['int', 0, 90],

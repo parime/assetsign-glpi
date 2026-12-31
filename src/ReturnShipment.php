@@ -601,7 +601,7 @@ class ReturnShipment extends Compat\Base\ReturnShipmentBase
       $parent = $this->getParent();
       if ($parent instanceof Departure) {
          return array_values(array_filter(
-            $parent->getItemLines(),
+            $parent->getMessageLines(),
             static fn (array $line): bool => $line['status'] !== Assetsign::STATUS_CANCELLED
          ));
       }
@@ -609,13 +609,17 @@ class ReturnShipment extends Compat\Base\ReturnShipmentBase
          return [];
       }
       $item = $parent->getTargetItem();
-      $lines = [[
+      $lines = [Badge::maskLine([
          'type_label' => Assetsign::getItemtypeLabel((string) $parent->fields['itemtype']),
          'name'       => (string) ($item['name'] ?? ''),
          'serial'     => (string) ($item['serial'] ?? ''),
-      ]];
+      ], (string) $parent->fields['itemtype'], (int) $parent->fields['items_id'])];
       foreach ($parent->getInventoriedItems() as $row) {
-         $lines[] = ['type_label' => (string) $row['type_label'], 'name' => (string) $row['name'], 'serial' => (string) $row['serial']];
+         $lines[] = Badge::maskLine(
+            ['type_label' => (string) $row['type_label'], 'name' => (string) $row['name'], 'serial' => (string) $row['serial']],
+            (string) $row['itemtype'],
+            (int) $row['items_id']
+         );
       }
 
       return $lines;

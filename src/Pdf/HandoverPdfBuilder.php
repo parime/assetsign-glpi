@@ -241,6 +241,8 @@ final class HandoverPdfBuilder
            // Issue #557 : licences (sans leur clé) et consommables.
            'supplies'            => \GlpiPlugin\Assetsign\SheetSupply::getForSheet((int) $assetsign->getID()),
            'item_fields'         => $itemFields,
+           // Issue #268 : accès des badges, figés à l'envoi.
+           'badges'              => \GlpiPlugin\Assetsign\BadgeAccess::forSheet($assetsign),
            // RichText::getSafeHtml() (pas seulement htmlspecialchars, qui casserait
            // la mise en forme voulue du gabarit) : ce contenu est affiche via
            // {{ contract_safe_html|raw }}/{{ charter_safe_html|raw }} dans le twig PDF, et provient

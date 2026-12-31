@@ -84,7 +84,7 @@ class NotificationTargetDeparture extends NotificationTarget
       /** @var Departure $departure */
       $departure = $this->obj;
       $events = $this->getAllEvents();
-      $lines = $departure->getItemLines();
+      $lines = $departure->getMessageLines();
 
       $this->data['##departure.action##']   = PluginNotifications::shortLabel($events[$event] ?? '');
       $this->data['##departure.user##']     = getUserName((int) $departure->fields['users_id']);

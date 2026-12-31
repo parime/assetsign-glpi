@@ -309,6 +309,9 @@ class Config extends Compat\Base\ConfigBase
         // Issue #270 : plans des locaux et types de materiel affiches (FloorPlan), desactives par defaut.
         'enable_floor_plans'                  => 0,
         'floor_plan_itemtypes'                => self::FLOOR_PLAN_ITEMTYPES,
+        // Issue #268 : badges d'acces et actif personnalise qui les represente (Badge), desactives par defaut.
+        'enable_badges'                       => 0,
+        'badge_itemtype'                      => '',
     ];
 
    public static function getTypeName($nb = 0): string {
@@ -480,6 +483,8 @@ class Config extends Compat\Base\ConfigBase
            // Issue #270 : plans des locaux.
            'floor_plan_labels' => FloorPlan::itemtypeLabels(),
            'floor_plan_chosen' => FloorPlan::itemtypesFor($entities_id),
+           // Issue #268 : badges d'accès.
+           'badges'            => Badge::settings($config),
            'all_states'      => self::getAllStates(),
            'state_lists'     => $config->stateListsForm($entities_id),
            'can_edit'        => (bool) \Session::haveRight(self::$rightname, UPDATE),
@@ -1351,6 +1356,16 @@ class Config extends Compat\Base\ConfigBase
        if (array_key_exists('floor_plan_itemtypes', $input)) {
           $data['floor_plan_itemtypes'] = FloorPlan::encodeItemtypes($input['floor_plan_itemtypes']);
        }
+       // Issue #268 : badges d'accès. Le type choisi doit être géré : sans feuille, ni remise ni départ signés.
+       if (array_key_exists('enable_badges', $input)) {
+          $data['enable_badges'] = (int) !empty($input['enable_badges']);
+       }
+       if (array_key_exists('badge_itemtype', $input)) {
+          $data['badge_itemtype'] = Badge::normalizeType($input['badge_itemtype']);
+          if (!empty($data['enable_badges']) && $data['badge_itemtype'] !== '' && !in_array($data['badge_itemtype'], $managedItemtypes, true)) {
+             $data['managed_itemtypes'] = json_encode([...$managedItemtypes, $data['badge_itemtype']]);
+          }
+       }
        if (array_key_exists('sheet_retention_delete_pdf', $input)) {
           $data['sheet_retention_delete_pdf'] = (int) $input['sheet_retention_delete_pdf'] === 1 ? 1 : 0;
        }
@@ -1748,6 +1763,8 @@ class Config extends Compat\Base\ConfigBase
                 `show_purchase_value` tinyint NOT NULL DEFAULT 0,
                 `enable_floor_plans` tinyint NOT NULL DEFAULT 0,
                 `floor_plan_itemtypes` text,
+                `enable_badges` tinyint NOT NULL DEFAULT 0,
+                `badge_itemtype` varchar(255) NOT NULL DEFAULT '',
                 `sheet_retention_mode` tinyint NOT NULL DEFAULT 0,
                 `sheet_retention_years` int unsigned NOT NULL DEFAULT 5,
                 `sheet_retention_delete_pdf` tinyint NOT NULL DEFAULT 0,
@@ -2229,6 +2246,12 @@ class Config extends Compat\Base\ConfigBase
              $migration->addField($table, 'floor_plan_itemtypes', 'text', ['after' => 'enable_floor_plans']);
              $migration->migrationOneTable($table);
              $DB->update($table, ['floor_plan_itemtypes' => self::FLOOR_PLAN_ITEMTYPES], ['floor_plan_itemtypes' => null]);
+         }
+         // Issue #268 : badges d'acces, desactives (rien ne change).
+         if (!$DB->fieldExists($table, 'enable_badges')) {
+             $migration->addField($table, 'enable_badges', 'bool', ['value' => 0, 'after' => 'floor_plan_itemtypes']);
+             $migration->addField($table, 'badge_itemtype', 'string', ['value' => '', 'after' => 'enable_badges']);
+             $migration->migrationOneTable($table);
          }
          // Issue #510 : duree de conservation des fiches terminees, desactivee (rien ne change).
          if (!$DB->fieldExists($table, 'sheet_retention_mode')) {

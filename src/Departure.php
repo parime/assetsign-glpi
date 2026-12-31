@@ -242,7 +242,7 @@ class Departure extends Compat\Base\DepartureBase
    /**
     * Lignes affichables (écran du dossier, PDF récapitulatif, e-mails).
     *
-    * @return list<array{assetsign_id: int, type_label: string, name: string, serial: string, otherserial: string, status: int, status_label: string}>
+    * @return list<array{assetsign_id: int, itemtype: string, items_id: int, type_label: string, name: string, serial: string, otherserial: string, status: int, status_label: string}>
     */
    public function getItemLines(): array {
       $statuses = Assetsign::getStatuses();
@@ -258,6 +258,8 @@ class Departure extends Compat\Base\DepartureBase
          }
          $lines[] = [
             'assetsign_id' => (int) $row['id'],
+            'itemtype'     => $itemtype,
+            'items_id'     => (int) $row['items_id'],
             'type_label'   => Assetsign::getItemtypeLabel($itemtype),
             'name'         => (string) ($fields['name'] ?? ('#' . $row['items_id'])),
             'serial'       => (string) ($fields['serial'] ?? ''),
@@ -268,6 +270,18 @@ class Departure extends Compat\Base\DepartureBase
       }
 
       return $lines;
+   }
+
+   /**
+    * Mêmes lignes pour un message ou un ticket : le numéro d'un badge d'accès y est masqué (issue #268).
+    *
+    * @return list<array{assetsign_id: int, itemtype: string, items_id: int, type_label: string, name: string, serial: string, otherserial: string, status: int, status_label: string}>
+    */
+   public function getMessageLines(): array {
+      return array_map(
+         static fn (array $line): array => Badge::maskLine($line, $line['itemtype'], $line['items_id']),
+         $this->getItemLines()
+      );
    }
 
    public function isOpen(): bool {
@@ -357,6 +371,8 @@ class Departure extends Compat\Base\DepartureBase
          'lines'           => $this->getItemLines(),
          // Issue #557 : licences des fiches du dossier.
          'licenses'        => SheetSupply::getForDeparture($this)['lines'],
+         // Issue #268 : badges rendus et accès à retirer.
+         'badges'          => BadgeWatch::forDeparture($this),
          'hashes'          => $hashes,
          'signature_image' => $signaturePng,
          'signed_at'       => Html::convDateTime($signedAt),
