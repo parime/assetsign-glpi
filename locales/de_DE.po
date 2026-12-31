@@ -10627,7 +10627,7 @@ msgid "Aucune empreinte enregistrée"
 msgstr "Kein Hash gespeichert"
 
 msgid "Conforme"
-msgstr "Unverändert"
+msgstr "Konform"
 
 #, php-format
 msgid ""
@@ -15193,15 +15193,6 @@ msgstr ""
 "Vergleicht die Ausstattung jeder Person oder jedes Standorts mit dem "
 "Ausstattungsprofil: was fehlt und was überzählig ist."
 
-msgid ""
-"Ouvrez un profil pour voir les personnes ou les lieux non conformes, puis "
-"attribuez ce qui manque ou reprenez ce qui est en trop. Rien n'est modifié "
-"depuis cette page."
-msgstr ""
-"Öffnen Sie ein Profil, um die nicht konformen Personen oder Standorte zu "
-"sehen, und weisen Sie dann zu, was fehlt, oder nehmen Sie zurück, was "
-"überzählig ist. Auf dieser Seite wird nichts geändert."
-
 msgid "Aucun (retirer le profil)"
 msgstr "Keines (Profil entfernen)"
 
@@ -16331,6 +16322,186 @@ msgstr "Benutzer anzeigen"
 msgid "Voir les lieux"
 msgstr "Standorte anzeigen"
 
+msgid "Conforme (avec exception)"
+msgstr "Konform (mit Ausnahme)"
+
+msgid "Date limite de la dérogation"
+msgstr "Frist der Ausnahme"
+
+msgid "Accordée par"
+msgstr "Gewährt von"
+
+msgid "Accordée le"
+msgstr "Gewährt am"
+
+msgid "Profil supprimé"
+msgstr "Gelöschtes Profil"
+
+msgid "Compte supprimé"
+msgstr "Gelöschtes Konto"
+
+msgid "Compte que vous ne pouvez pas voir"
+msgstr "Konto, das Sie nicht sehen können"
+
+msgid "Dérogation retirée."
+msgstr "Ausnahme zurückgezogen."
+
+msgid "Dérogation accordée."
+msgstr "Ausnahme gewährt."
+
+msgid "Le profil de dotation a changé : vérifiez-le, puis recommencez."
+msgstr ""
+"Das Ausstattungsprofil hat sich geändert: Prüfen Sie es und versuchen Sie es "
+"erneut."
+
+msgid "Ce profil de dotation interdit les dérogations."
+msgstr "Dieses Ausstattungsprofil erlaubt keine Ausnahmen."
+
+msgid ""
+"Une dérogation est déjà en cours : retirez-la avant d'en accorder une autre."
+msgstr ""
+"Es läuft bereits eine Ausnahme: Ziehen Sie sie zurück, bevor Sie eine neue "
+"gewähren."
+
+msgid "Déjà conforme : aucune dérogation n'est nécessaire."
+msgstr "Bereits konform: Es ist keine Ausnahme nötig."
+
+msgid "Indiquez une durée de 1 à %d jours."
+msgstr "Geben Sie eine Dauer von 1 bis %d Tagen an."
+
+msgid "Écrivez un justificatif, de %d caractères au plus."
+msgstr "Geben Sie eine Begründung mit höchstens %d Zeichen ein."
+
+msgid "Écrivez la raison du retrait, en %d caractères au plus."
+msgstr "Geben Sie den Grund für die Rücknahme mit höchstens %d Zeichen ein."
+
+msgid ""
+"Dérogation au profil de dotation %1$s accordée, durée en jours : %2$d, date "
+"limite : %3$s"
+msgstr ""
+"Ausnahme vom Ausstattungsprofil %1$s gewährt, Dauer in Tagen: %2$d, Frist: "
+"%3$s"
+
+msgid "Dérogation au profil de dotation %s retirée avant sa date limite"
+msgstr "Ausnahme vom Ausstattungsprofil %s vor Ablauf der Frist zurückgezogen"
+
+msgid "Cette dérogation concerne un profil que vous ne voyez pas."
+msgstr "Diese Ausnahme betrifft ein Profil, das Sie nicht sehen können."
+
+msgid "Cette dérogation est déjà terminée."
+msgstr "Diese Ausnahme ist bereits beendet."
+
+msgid "Durée maximale d'une dérogation (jours)"
+msgstr "Höchstdauer einer Ausnahme (Tage)"
+
+msgid ""
+"Durée maximale d'une dérogation : indiquez un nombre de jours de 0 à %d."
+msgstr ""
+"Höchstdauer einer Ausnahme: Geben Sie eine Anzahl von Tagen zwischen 0 und "
+"%d an."
+
+msgid ""
+"Ouvrez un profil pour voir les personnes ou les lieux non conformes, puis "
+"attribuez ce qui manque, reprenez ce qui est en trop ou accordez une "
+"dérogation limitée dans le temps."
+msgstr ""
+"Öffnen Sie ein Profil, um die nicht konformen Personen oder Standorte zu "
+"sehen, und weisen Sie dann zu, was fehlt, nehmen Sie zurück, was überzählig "
+"ist, oder gewähren Sie eine zeitlich begrenzte Ausnahme."
+
+msgid "Dotation - Dérogation"
+msgstr "Ausstattung - Ausnahme"
+
+msgid "Dérogation"
+msgstr "Ausnahme"
+
+msgid "Le résultat réel revient ensuite, sans action."
+msgstr "Danach gilt automatisch wieder das tatsächliche Ergebnis."
+
+msgid "Retirer cette dérogation avant sa date limite"
+msgstr "Diese Ausnahme vor Ablauf der Frist zurückziehen"
+
+msgid "Raison du retrait"
+msgstr "Grund der Rücknahme"
+
+msgid "Retirer la dérogation"
+msgstr "Ausnahme zurückziehen"
+
+msgid ""
+"Accorde le résultat « Conforme (avec exception) » jusqu'à une date limite, "
+"malgré ce qui manque ou ce qui est en trop."
+msgstr ""
+"Ergibt bis zu einer Frist das Ergebnis „Konform (mit Ausnahme)“, obwohl "
+"etwas fehlt oder überzählig ist."
+
+msgid "Durée en jours"
+msgstr "Dauer in Tagen"
+
+msgid "%d au plus pour ce profil de dotation."
+msgstr "Höchstens %d für dieses Ausstattungsprofil."
+
+msgid "Accorder la dérogation"
+msgstr "Ausnahme gewähren"
+
+msgid "Historique des dérogations"
+msgstr "Verlauf der Ausnahmen"
+
+msgid "Sans effet : profil désactivé"
+msgstr "Ohne Wirkung: Profil deaktiviert"
+
+msgid "Date limite atteinte"
+msgstr "Frist abgelaufen"
+
+msgid "Profil changé ou supprimé"
+msgstr "Profil geändert oder gelöscht"
+
+msgid "Retirée"
+msgstr "Zurückgezogen"
+
+msgid ""
+"Une dérogation rend conforme, pour un temps, une personne ou un lieu qui ne "
+"l'est pas. 0 : dérogations interdites pour ce profil. Celles déjà accordées "
+"ne changent pas."
+msgstr ""
+"Eine Ausnahme macht eine nicht konforme Person oder einen nicht konformen "
+"Standort vorübergehend konform. 0: Ausnahmen sind für dieses Profil "
+"verboten. Bereits gewährte Ausnahmen ändern sich nicht."
+
+msgid "Jusqu'au %s"
+msgstr "Bis %s"
+
+msgid ""
+"Pendant une dérogation, le résultat est « Conforme (avec exception) » "
+"jusqu'à sa date limite ; ce qui manque et ce qui est en trop restent "
+"affichés."
+msgstr ""
+"Während einer Ausnahme lautet das Ergebnis bis zur Frist „Konform (mit "
+"Ausnahme)“; was fehlt und was überzählig ist, bleibt sichtbar."
+
+msgid "Conformes, exceptions comprises"
+msgstr "Konform, einschließlich Ausnahmen"
+
+msgid "Taux de conformité"
+msgstr "Konformitätsrate"
+
+msgid ""
+"Ouvrez un profil pour voir les personnes ou les lieux non conformes, puis "
+"attribuez ce qui manque ou reprenez ce qui est en trop. Rien n'est modifié "
+"depuis cette page."
+msgstr ""
+"Öffnen Sie ein Profil, um die nicht konformen Personen oder Standorte zu "
+"sehen, und weisen Sie dann zu, was fehlt, oder nehmen Sie zurück, was "
+"überzählig ist. Auf dieser Seite wird nichts geändert."
+
+#: templates/template_form.html.twig
+msgid ""
+"La charte historique des campagnes reprend le texte propre à ce gabarit, "
+"même case décochée : cochez la case pour le modifier."
+msgstr ""
+"Die historische Richtlinie der Kampagnen übernimmt den eigenen Text dieser "
+"Vorlage, auch wenn das Kästchen nicht angekreuzt ist: Kreuzen Sie es an, um "
+"den Text zu ändern."
+
 #~ msgid "Configuration assetsign & signature"
 #~ msgstr "Konfiguration Übergabe & Unterschrift"
 
@@ -16357,10 +16528,6 @@ msgstr "Standorte anzeigen"
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Wartungsprüfpunkte"
-
-#: templates/template_form.html.twig
-msgid "La charte historique des campagnes reprend le texte propre à ce gabarit, même case décochée : cochez la case pour le modifier."
-msgstr "Die historische Richtlinie der Kampagnen übernimmt den eigenen Text dieser Vorlage, auch wenn das Kästchen nicht angekreuzt ist: Kreuzen Sie es an, um den Text zu ändern."
 
 msgid "Application mobile"
 msgstr "Mobile App"

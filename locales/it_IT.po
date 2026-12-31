@@ -15050,15 +15050,6 @@ msgstr ""
 "Confronta i dispositivi di ogni persona o ubicazione con quanto prevede il "
 "profilo di dotazione: ciò che manca e ciò che è in eccesso."
 
-msgid ""
-"Ouvrez un profil pour voir les personnes ou les lieux non conformes, puis "
-"attribuez ce qui manque ou reprenez ce qui est en trop. Rien n'est modifié "
-"depuis cette page."
-msgstr ""
-"Apra un profilo per vedere le persone o le ubicazioni non conformi, poi "
-"assegni ciò che manca o ritiri ciò che è in eccesso. Nulla viene modificato "
-"da questa pagina."
-
 msgid "Aucun (retirer le profil)"
 msgstr "Nessuno (rimuovere il profilo)"
 
@@ -16182,6 +16173,179 @@ msgstr "Vedi gli utenti"
 msgid "Voir les lieux"
 msgstr "Vedi le ubicazioni"
 
+msgid "Conforme (avec exception)"
+msgstr "Conforme (con eccezione)"
+
+msgid "Date limite de la dérogation"
+msgstr "Scadenza della deroga"
+
+msgid "Accordée par"
+msgstr "Concessa da"
+
+msgid "Accordée le"
+msgstr "Concessa il"
+
+msgid "Profil supprimé"
+msgstr "Profilo eliminato"
+
+msgid "Compte supprimé"
+msgstr "Account eliminato"
+
+msgid "Compte que vous ne pouvez pas voir"
+msgstr "Account che non può vedere"
+
+msgid "Dérogation retirée."
+msgstr "Deroga ritirata."
+
+msgid "Dérogation accordée."
+msgstr "Deroga concessa."
+
+msgid "Le profil de dotation a changé : vérifiez-le, puis recommencez."
+msgstr "Il profilo di dotazione è cambiato: lo verifichi, poi riprovi."
+
+msgid "Ce profil de dotation interdit les dérogations."
+msgstr "Questo profilo di dotazione non consente deroghe."
+
+msgid ""
+"Une dérogation est déjà en cours : retirez-la avant d'en accorder une autre."
+msgstr "È già in corso una deroga: la ritiri prima di concederne un'altra."
+
+msgid "Déjà conforme : aucune dérogation n'est nécessaire."
+msgstr "Già conforme: nessuna deroga necessaria."
+
+msgid "Indiquez une durée de 1 à %d jours."
+msgstr "Indichi una durata da 1 a %d giorni."
+
+msgid "Écrivez un justificatif, de %d caractères au plus."
+msgstr "Scriva una giustificazione di %d caratteri al massimo."
+
+msgid "Écrivez la raison du retrait, en %d caractères au plus."
+msgstr "Scriva il motivo del ritiro in %d caratteri al massimo."
+
+msgid ""
+"Dérogation au profil de dotation %1$s accordée, durée en jours : %2$d, date "
+"limite : %3$s"
+msgstr ""
+"Deroga al profilo di dotazione %1$s concessa, durata in giorni: %2$d, "
+"scadenza: %3$s"
+
+msgid "Dérogation au profil de dotation %s retirée avant sa date limite"
+msgstr "Deroga al profilo di dotazione %s ritirata prima della scadenza"
+
+msgid "Cette dérogation concerne un profil que vous ne voyez pas."
+msgstr "Questa deroga riguarda un profilo che non può vedere."
+
+msgid "Cette dérogation est déjà terminée."
+msgstr "Questa deroga è già terminata."
+
+msgid "Durée maximale d'une dérogation (jours)"
+msgstr "Durata massima di una deroga (giorni)"
+
+msgid ""
+"Durée maximale d'une dérogation : indiquez un nombre de jours de 0 à %d."
+msgstr "Durata massima di una deroga: indichi un numero di giorni da 0 a %d."
+
+msgid ""
+"Ouvrez un profil pour voir les personnes ou les lieux non conformes, puis "
+"attribuez ce qui manque, reprenez ce qui est en trop ou accordez une "
+"dérogation limitée dans le temps."
+msgstr ""
+"Apra un profilo per vedere le persone o le ubicazioni non conformi, poi "
+"assegni ciò che manca, ritiri ciò che è in eccesso o conceda una deroga "
+"limitata nel tempo."
+
+msgid "Dotation - Dérogation"
+msgstr "Dotazione - Deroga"
+
+msgid "Dérogation"
+msgstr "Deroga"
+
+msgid "Le résultat réel revient ensuite, sans action."
+msgstr "Poi torna il risultato reale, senza alcuna azione."
+
+msgid "Retirer cette dérogation avant sa date limite"
+msgstr "Ritirare questa deroga prima della scadenza"
+
+msgid "Raison du retrait"
+msgstr "Motivo del ritiro"
+
+msgid "Retirer la dérogation"
+msgstr "Ritirare la deroga"
+
+msgid ""
+"Accorde le résultat « Conforme (avec exception) » jusqu'à une date limite, "
+"malgré ce qui manque ou ce qui est en trop."
+msgstr ""
+"Dà il risultato «Conforme (con eccezione)» fino a una scadenza, nonostante "
+"ciò che manca o è in eccesso."
+
+msgid "Durée en jours"
+msgstr "Durata in giorni"
+
+msgid "%d au plus pour ce profil de dotation."
+msgstr "%d al massimo per questo profilo di dotazione."
+
+msgid "Accorder la dérogation"
+msgstr "Concedere la deroga"
+
+msgid "Historique des dérogations"
+msgstr "Cronologia delle deroghe"
+
+msgid "Sans effet : profil désactivé"
+msgstr "Senza effetto: profilo disattivato"
+
+msgid "Date limite atteinte"
+msgstr "Scadenza raggiunta"
+
+msgid "Profil changé ou supprimé"
+msgstr "Profilo cambiato o eliminato"
+
+msgid "Retirée"
+msgstr "Ritirata"
+
+msgid ""
+"Une dérogation rend conforme, pour un temps, une personne ou un lieu qui ne "
+"l'est pas. 0 : dérogations interdites pour ce profil. Celles déjà accordées "
+"ne changent pas."
+msgstr ""
+"Una deroga rende conforme, per un certo tempo, una persona o un'ubicazione "
+"che non lo è. 0: deroghe vietate per questo profilo. Quelle già concesse non "
+"cambiano."
+
+msgid "Jusqu'au %s"
+msgstr "Fino al %s"
+
+msgid ""
+"Pendant une dérogation, le résultat est « Conforme (avec exception) » "
+"jusqu'à sa date limite ; ce qui manque et ce qui est en trop restent "
+"affichés."
+msgstr ""
+"Durante una deroga, il risultato è «Conforme (con eccezione)» fino alla "
+"scadenza; ciò che manca e ciò che è in eccesso restano visibili."
+
+msgid "Conformes, exceptions comprises"
+msgstr "Conformi, eccezioni comprese"
+
+msgid "Taux de conformité"
+msgstr "Tasso di conformità"
+
+msgid ""
+"Ouvrez un profil pour voir les personnes ou les lieux non conformes, puis "
+"attribuez ce qui manque ou reprenez ce qui est en trop. Rien n'est modifié "
+"depuis cette page."
+msgstr ""
+"Apra un profilo per vedere le persone o le ubicazioni non conformi, poi "
+"assegni ciò che manca o ritiri ciò che è in eccesso. Nulla viene modificato "
+"da questa pagina."
+
+#: templates/template_form.html.twig
+msgid ""
+"La charte historique des campagnes reprend le texte propre à ce gabarit, "
+"même case décochée : cochez la case pour le modifier."
+msgstr ""
+"La carta storica delle campagne riprende il testo proprio di questo modello, "
+"anche con la casella deselezionata: selezionare la casella per modificarlo."
+
 #~ msgid "Configuration assetsign & signature"
 #~ msgstr "Configurazione consegna e firma"
 
@@ -16208,10 +16372,6 @@ msgstr "Vedi le ubicazioni"
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Punti di controllo di manutenzione"
-
-#: templates/template_form.html.twig
-msgid "La charte historique des campagnes reprend le texte propre à ce gabarit, même case décochée : cochez la case pour le modifier."
-msgstr "La carta storica delle campagne riprende il testo proprio di questo modello, anche con la casella deselezionata: selezionare la casella per modificarlo."
 
 msgid "Application mobile"
 msgstr "App mobile"

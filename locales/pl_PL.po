@@ -14636,15 +14636,6 @@ msgstr ""
 "Porównuje sprzęt każdej osoby lub lokalizacji z jej profilem wyposażenia: "
 "czego brakuje i co jest nadmiarowe."
 
-msgid ""
-"Ouvrez un profil pour voir les personnes ou les lieux non conformes, puis "
-"attribuez ce qui manque ou reprenez ce qui est en trop. Rien n'est modifié "
-"depuis cette page."
-msgstr ""
-"Otwórz profil, aby zobaczyć niezgodne osoby lub lokalizacje, a następnie "
-"przydziel to, czego brakuje, lub odbierz nadmiar. Ta strona niczego nie "
-"zmienia."
-
 msgid "Aucun (retirer le profil)"
 msgstr "Brak (usuń profil)"
 
@@ -16118,9 +16109,178 @@ msgstr "Pokaż użytkowników"
 msgid "Voir les lieux"
 msgstr "Pokaż lokalizacje"
 
+msgid "Conforme (avec exception)"
+msgstr "Zgodny (z wyjątkiem)"
+
+msgid "Date limite de la dérogation"
+msgstr "Termin odstępstwa"
+
+msgid "Accordée par"
+msgstr "Przyznane przez"
+
+msgid "Accordée le"
+msgstr "Data przyznania"
+
+msgid "Profil supprimé"
+msgstr "Usunięty profil"
+
+msgid "Compte supprimé"
+msgstr "Usunięte konto"
+
+msgid "Compte que vous ne pouvez pas voir"
+msgstr "Konto, którego nie możesz zobaczyć"
+
+msgid "Dérogation retirée."
+msgstr "Odstępstwo wycofane."
+
+msgid "Dérogation accordée."
+msgstr "Odstępstwo przyznane."
+
+msgid "Le profil de dotation a changé : vérifiez-le, puis recommencez."
+msgstr "Profil wyposażenia się zmienił: sprawdź go i spróbuj ponownie."
+
+msgid "Ce profil de dotation interdit les dérogations."
+msgstr "Ten profil wyposażenia nie dopuszcza odstępstw."
+
+msgid ""
+"Une dérogation est déjà en cours : retirez-la avant d'en accorder une autre."
+msgstr "Odstępstwo już obowiązuje: wycofaj je, zanim przyznasz kolejne."
+
+msgid "Déjà conforme : aucune dérogation n'est nécessaire."
+msgstr "Już zgodny: odstępstwo nie jest potrzebne."
+
+msgid "Indiquez une durée de 1 à %d jours."
+msgstr "Podaj czas trwania od 1 do %d dni."
+
+msgid "Écrivez un justificatif, de %d caractères au plus."
+msgstr "Wpisz uzasadnienie, najwyżej %d znaków."
+
+msgid "Écrivez la raison du retrait, en %d caractères au plus."
+msgstr "Wpisz powód wycofania, najwyżej %d znaków."
+
+msgid ""
+"Dérogation au profil de dotation %1$s accordée, durée en jours : %2$d, date "
+"limite : %3$s"
+msgstr ""
+"Przyznano odstępstwo od profilu wyposażenia %1$s, czas trwania w dniach: "
+"%2$d, termin: %3$s"
+
+msgid "Dérogation au profil de dotation %s retirée avant sa date limite"
+msgstr "Odstępstwo od profilu wyposażenia %s wycofane przed terminem"
+
+msgid "Cette dérogation concerne un profil que vous ne voyez pas."
+msgstr "To odstępstwo dotyczy profilu, którego nie widzisz."
+
+msgid "Cette dérogation est déjà terminée."
+msgstr "To odstępstwo już się zakończyło."
+
+msgid "Durée maximale d'une dérogation (jours)"
+msgstr "Najdłuższy czas trwania odstępstwa (dni)"
+
+msgid ""
+"Durée maximale d'une dérogation : indiquez un nombre de jours de 0 à %d."
+msgstr "Najdłuższy czas trwania odstępstwa: podaj liczbę dni od 0 do %d."
+
+msgid ""
+"Ouvrez un profil pour voir les personnes ou les lieux non conformes, puis "
+"attribuez ce qui manque, reprenez ce qui est en trop ou accordez une "
+"dérogation limitée dans le temps."
+msgstr ""
+"Otwórz profil, aby zobaczyć niezgodne osoby lub lokalizacje, a następnie "
+"przydziel to, czego brakuje, odbierz nadmiar albo przyznaj odstępstwo "
+"ograniczone w czasie."
+
+msgid "Dotation - Dérogation"
+msgstr "Wyposażenie - Odstępstwo"
+
+msgid "Dérogation"
+msgstr "Odstępstwo"
+
+msgid "Le résultat réel revient ensuite, sans action."
+msgstr "Potem rzeczywisty wynik wraca automatycznie."
+
+msgid "Retirer cette dérogation avant sa date limite"
+msgstr "Wycofaj to odstępstwo przed terminem"
+
+msgid "Raison du retrait"
+msgstr "Powód wycofania"
+
+msgid "Retirer la dérogation"
+msgstr "Wycofaj odstępstwo"
+
+msgid ""
+"Accorde le résultat « Conforme (avec exception) » jusqu'à une date limite, "
+"malgré ce qui manque ou ce qui est en trop."
+msgstr ""
+"Daje wynik „Zgodny (z wyjątkiem)” do określonego terminu, mimo braków lub "
+"nadmiaru."
+
+msgid "Durée en jours"
+msgstr "Czas trwania w dniach"
+
+msgid "%d au plus pour ce profil de dotation."
+msgstr "Najwyżej %d dla tego profilu wyposażenia."
+
+msgid "Accorder la dérogation"
+msgstr "Przyznaj odstępstwo"
+
+msgid "Historique des dérogations"
+msgstr "Historia odstępstw"
+
+msgid "Sans effet : profil désactivé"
+msgstr "Bez skutku: profil wyłączony"
+
+msgid "Date limite atteinte"
+msgstr "Termin minął"
+
+msgid "Profil changé ou supprimé"
+msgstr "Profil zmieniony lub usunięty"
+
+msgid "Retirée"
+msgstr "Wycofane"
+
+msgid ""
+"Une dérogation rend conforme, pour un temps, une personne ou un lieu qui ne "
+"l'est pas. 0 : dérogations interdites pour ce profil. Celles déjà accordées "
+"ne changent pas."
+msgstr ""
+"Odstępstwo sprawia, że niezgodna osoba lub lokalizacja jest przez pewien "
+"czas zgodna. 0: odstępstwa zabronione dla tego profilu. Już przyznane się "
+"nie zmieniają."
+
+msgid "Jusqu'au %s"
+msgstr "Do %s"
+
+msgid ""
+"Pendant une dérogation, le résultat est « Conforme (avec exception) » "
+"jusqu'à sa date limite ; ce qui manque et ce qui est en trop restent "
+"affichés."
+msgstr ""
+"W czasie odstępstwa wynik to „Zgodny (z wyjątkiem)” aż do terminu; braki i "
+"nadmiar pozostają widoczne."
+
+msgid "Conformes, exceptions comprises"
+msgstr "Zgodne, łącznie z wyjątkami"
+
+msgid "Taux de conformité"
+msgstr "Wskaźnik zgodności"
+
+msgid ""
+"Ouvrez un profil pour voir les personnes ou les lieux non conformes, puis "
+"attribuez ce qui manque ou reprenez ce qui est en trop. Rien n'est modifié "
+"depuis cette page."
+msgstr ""
+"Otwórz profil, aby zobaczyć niezgodne osoby lub lokalizacje, a następnie "
+"przydziel to, czego brakuje, lub odbierz nadmiar. Ta strona niczego nie "
+"zmienia."
+
 #: templates/template_form.html.twig
-msgid "La charte historique des campagnes reprend le texte propre à ce gabarit, même case décochée : cochez la case pour le modifier."
-msgstr "Historyczny regulamin kampanii korzysta z własnego tekstu tego szablonu, nawet gdy pole nie jest zaznaczone: zaznacz pole, aby go zmienić."
+msgid ""
+"La charte historique des campagnes reprend le texte propre à ce gabarit, "
+"même case décochée : cochez la case pour le modifier."
+msgstr ""
+"Historyczny regulamin kampanii korzysta z własnego tekstu tego szablonu, "
+"nawet gdy pole nie jest zaznaczone: zaznacz pole, aby go zmienić."
 
 msgid "Application mobile"
 msgstr "Aplikacja mobilna"

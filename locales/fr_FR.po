@@ -15010,15 +15010,6 @@ msgstr ""
 "Compare le matériel de chaque personne ou de chaque lieu à ce que son profil "
 "de dotation prévoit : ce qui manque et ce qui est en trop."
 
-msgid ""
-"Ouvrez un profil pour voir les personnes ou les lieux non conformes, puis "
-"attribuez ce qui manque ou reprenez ce qui est en trop. Rien n'est modifié "
-"depuis cette page."
-msgstr ""
-"Ouvrez un profil pour voir les personnes ou les lieux non conformes, puis "
-"attribuez ce qui manque ou reprenez ce qui est en trop. Rien n'est modifié "
-"depuis cette page."
-
 msgid "Aucun (retirer le profil)"
 msgstr "Aucun (retirer le profil)"
 
@@ -16139,6 +16130,182 @@ msgstr "Voir les utilisateurs"
 msgid "Voir les lieux"
 msgstr "Voir les lieux"
 
+msgid "Conforme (avec exception)"
+msgstr "Conforme (avec exception)"
+
+msgid "Date limite de la dérogation"
+msgstr "Date limite de la dérogation"
+
+msgid "Accordée par"
+msgstr "Accordée par"
+
+msgid "Accordée le"
+msgstr "Accordée le"
+
+msgid "Profil supprimé"
+msgstr "Profil supprimé"
+
+msgid "Compte supprimé"
+msgstr "Compte supprimé"
+
+msgid "Compte que vous ne pouvez pas voir"
+msgstr "Compte que vous ne pouvez pas voir"
+
+msgid "Dérogation retirée."
+msgstr "Dérogation retirée."
+
+msgid "Dérogation accordée."
+msgstr "Dérogation accordée."
+
+msgid "Le profil de dotation a changé : vérifiez-le, puis recommencez."
+msgstr "Le profil de dotation a changé : vérifiez-le, puis recommencez."
+
+msgid "Ce profil de dotation interdit les dérogations."
+msgstr "Ce profil de dotation interdit les dérogations."
+
+msgid ""
+"Une dérogation est déjà en cours : retirez-la avant d'en accorder une autre."
+msgstr ""
+"Une dérogation est déjà en cours : retirez-la avant d'en accorder une autre."
+
+msgid "Déjà conforme : aucune dérogation n'est nécessaire."
+msgstr "Déjà conforme : aucune dérogation n'est nécessaire."
+
+msgid "Indiquez une durée de 1 à %d jours."
+msgstr "Indiquez une durée de 1 à %d jours."
+
+msgid "Écrivez un justificatif, de %d caractères au plus."
+msgstr "Écrivez un justificatif, de %d caractères au plus."
+
+msgid "Écrivez la raison du retrait, en %d caractères au plus."
+msgstr "Écrivez la raison du retrait, en %d caractères au plus."
+
+msgid ""
+"Dérogation au profil de dotation %1$s accordée, durée en jours : %2$d, date "
+"limite : %3$s"
+msgstr ""
+"Dérogation au profil de dotation %1$s accordée, durée en jours : %2$d, date "
+"limite : %3$s"
+
+msgid "Dérogation au profil de dotation %s retirée avant sa date limite"
+msgstr "Dérogation au profil de dotation %s retirée avant sa date limite"
+
+msgid "Cette dérogation concerne un profil que vous ne voyez pas."
+msgstr "Cette dérogation concerne un profil que vous ne voyez pas."
+
+msgid "Cette dérogation est déjà terminée."
+msgstr "Cette dérogation est déjà terminée."
+
+msgid "Durée maximale d'une dérogation (jours)"
+msgstr "Durée maximale d'une dérogation (jours)"
+
+msgid ""
+"Durée maximale d'une dérogation : indiquez un nombre de jours de 0 à %d."
+msgstr ""
+"Durée maximale d'une dérogation : indiquez un nombre de jours de 0 à %d."
+
+msgid ""
+"Ouvrez un profil pour voir les personnes ou les lieux non conformes, puis "
+"attribuez ce qui manque, reprenez ce qui est en trop ou accordez une "
+"dérogation limitée dans le temps."
+msgstr ""
+"Ouvrez un profil pour voir les personnes ou les lieux non conformes, puis "
+"attribuez ce qui manque, reprenez ce qui est en trop ou accordez une "
+"dérogation limitée dans le temps."
+
+msgid "Dotation - Dérogation"
+msgstr "Dotation - Dérogation"
+
+msgid "Dérogation"
+msgstr "Dérogation"
+
+msgid "Le résultat réel revient ensuite, sans action."
+msgstr "Le résultat réel revient ensuite, sans action."
+
+msgid "Retirer cette dérogation avant sa date limite"
+msgstr "Retirer cette dérogation avant sa date limite"
+
+msgid "Raison du retrait"
+msgstr "Raison du retrait"
+
+msgid "Retirer la dérogation"
+msgstr "Retirer la dérogation"
+
+msgid ""
+"Accorde le résultat « Conforme (avec exception) » jusqu'à une date limite, "
+"malgré ce qui manque ou ce qui est en trop."
+msgstr ""
+"Accorde le résultat « Conforme (avec exception) » jusqu'à une date limite, "
+"malgré ce qui manque ou ce qui est en trop."
+
+msgid "Durée en jours"
+msgstr "Durée en jours"
+
+msgid "%d au plus pour ce profil de dotation."
+msgstr "%d au plus pour ce profil de dotation."
+
+msgid "Accorder la dérogation"
+msgstr "Accorder la dérogation"
+
+msgid "Historique des dérogations"
+msgstr "Historique des dérogations"
+
+msgid "Sans effet : profil désactivé"
+msgstr "Sans effet : profil désactivé"
+
+msgid "Date limite atteinte"
+msgstr "Date limite atteinte"
+
+msgid "Profil changé ou supprimé"
+msgstr "Profil changé ou supprimé"
+
+msgid "Retirée"
+msgstr "Retirée"
+
+msgid ""
+"Une dérogation rend conforme, pour un temps, une personne ou un lieu qui ne "
+"l'est pas. 0 : dérogations interdites pour ce profil. Celles déjà accordées "
+"ne changent pas."
+msgstr ""
+"Une dérogation rend conforme, pour un temps, une personne ou un lieu qui ne "
+"l'est pas. 0 : dérogations interdites pour ce profil. Celles déjà accordées "
+"ne changent pas."
+
+msgid "Jusqu'au %s"
+msgstr "Jusqu'au %s"
+
+msgid ""
+"Pendant une dérogation, le résultat est « Conforme (avec exception) » "
+"jusqu'à sa date limite ; ce qui manque et ce qui est en trop restent "
+"affichés."
+msgstr ""
+"Pendant une dérogation, le résultat est « Conforme (avec exception) » "
+"jusqu'à sa date limite ; ce qui manque et ce qui est en trop restent "
+"affichés."
+
+msgid "Conformes, exceptions comprises"
+msgstr "Conformes, exceptions comprises"
+
+msgid "Taux de conformité"
+msgstr "Taux de conformité"
+
+msgid ""
+"Ouvrez un profil pour voir les personnes ou les lieux non conformes, puis "
+"attribuez ce qui manque ou reprenez ce qui est en trop. Rien n'est modifié "
+"depuis cette page."
+msgstr ""
+"Ouvrez un profil pour voir les personnes ou les lieux non conformes, puis "
+"attribuez ce qui manque ou reprenez ce qui est en trop. Rien n'est modifié "
+"depuis cette page."
+
+#: templates/template_form.html.twig
+msgid ""
+"La charte historique des campagnes reprend le texte propre à ce gabarit, "
+"même case décochée : cochez la case pour le modifier."
+msgstr ""
+"La charte historique des campagnes reprend le texte propre à ce gabarit, "
+"même case décochée : cochez la case pour le modifier."
+
 #~ msgid "Configuration assetsign & signature"
 #~ msgstr "Configuration assetsign & signature"
 
@@ -16165,10 +16332,6 @@ msgstr "Voir les lieux"
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Points de contrôle de maintenance"
-
-#: templates/template_form.html.twig
-msgid "La charte historique des campagnes reprend le texte propre à ce gabarit, même case décochée : cochez la case pour le modifier."
-msgstr "La charte historique des campagnes reprend le texte propre à ce gabarit, même case décochée : cochez la case pour le modifier."
 
 msgid "Application mobile"
 msgstr "Application mobile"

@@ -200,6 +200,7 @@ if (($argv[1] ?? '') === 'xss') {
     $DB->update('glpi_computers', ['name' => $canary, 'serial' => $canary], ['computertypes_id' => $ids['stock_type_A']]);
     // Issue #611 : profils de dotation, lieu et nom de la personne qui ont un profil.
     $set('equipmentprofiles', ['name' => $canary, 'comment' => $canary], ['id' => [$ids['equipment_user_A'], $ids['equipment_location_A']]]);
+    $set('equipmentexemptions', ['justification' => $canary], ['id' => $ids['exemption_A']]);
     // Un nom de lieu est unique dans son entite : un mot de plus que le lieu ci-dessus.
     $DB->update('glpi_locations', ['name' => $canary . ' dotation', 'completename' => $canary . ' dotation'], ['id' => $ids['equipment_place_A']]);
     // Issue #270 : materiel et lieu du plan.
@@ -287,6 +288,8 @@ if (($argv[1] ?? '') === 'snapshot') {
     // Issue #611 : profils de dotation de B et choix faits pour ses personnes et ses lieux.
     $snapshot['equipmentprofiles_B'] = array_values(iterator_to_array($DB->request(['SELECT' => ['id', 'name', 'item_lines', 'is_active'], 'FROM' => 'glpi_plugin_assetsign_equipmentprofiles', 'WHERE' => ['entities_id' => $b], 'ORDER' => 'id'])));
     $snapshot['equipmentallocations_B'] = array_values(iterator_to_array($DB->request(['SELECT' => ['itemtype', 'items_id'], 'FROM' => 'glpi_plugin_assetsign_equipmentallocations', 'WHERE' => ['plugin_assetsign_equipmentprofiles_id' => array_merge([0], array_column($snapshot['equipmentprofiles_B'], 'id'))], 'ORDER' => 'id'])));
+    // Issue #652 : dérogations aux profils de B.
+    $snapshot['equipmentexemptions_B'] = array_values(iterator_to_array($DB->request(['SELECT' => ['itemtype', 'items_id', 'justification', 'date_revoked'], 'FROM' => 'glpi_plugin_assetsign_equipmentexemptions', 'WHERE' => ['plugin_assetsign_equipmentprofiles_id' => array_merge([0], array_column($snapshot['equipmentprofiles_B'], 'id'))], 'ORDER' => 'id'])));
     // Issue #270 : plan et positions de B.
     $snapshot['floorplans_B'] = array_values(iterator_to_array($DB->request(['SELECT' => ['id', 'documents_id', 'sha256'], 'FROM' => 'glpi_plugin_assetsign_floorplans', 'WHERE' => ['locations_id' => array_merge([0], array_column(iterator_to_array($DB->request(['SELECT' => ['id'], 'FROM' => 'glpi_locations', 'WHERE' => ['entities_id' => $b]]), false), 'id'))], 'ORDER' => 'id'])));
     $snapshot['floorplanitems_B'] = array_values(iterator_to_array($DB->request(['SELECT' => ['itemtype', 'items_id', 'pos_x', 'pos_y'], 'FROM' => 'glpi_plugin_assetsign_floorplanitems', 'WHERE' => ['plugin_assetsign_floorplans_id' => array_merge([0], array_column($snapshot['floorplans_B'], 'id'))], 'ORDER' => 'id'])));
@@ -347,6 +350,7 @@ ProfileRight::updateProfileRights($profileId, array_fill_keys($tabRights, READ) 
     'plugin_assetsign_template'    => ALLSTANDARDRIGHT,
     'plugin_assetsign_config'      => ALLSTANDARDRIGHT,
     'plugin_assetsign_charter'     => ALLSTANDARDRIGHT,
+    'plugin_assetsign_exemption'   => CREATE,
     'dropdown'                     => ALLSTANDARDRIGHT,
     'computer'                     => ALLSTANDARDRIGHT,
     'ticket'                       => ALLSTANDARDRIGHT | Ticket::READALL,
@@ -397,6 +401,9 @@ ProfileRight::updateProfileRights((int) $noTabs->getID(), array_fill_keys($tabRi
     'plugin_assetsign_maintenance'  => ALLSTANDARDRIGHT,
     'plugin_assetsign_custody'      => ALLSTANDARDRIGHT,
     'plugin_assetsign_intervention' => CREATE | UPDATE,
+    // Issue #652 : lit les dotations des lieux, sans pouvoir accorder de dérogation.
+    'plugin_assetsign_exemption'    => 0,
+    'location'                      => READ,
     'computer'                      => ALLSTANDARDRIGHT,
     'ticket'                        => ALLSTANDARDRIGHT | Ticket::READALL,
 ]);
@@ -722,6 +729,15 @@ foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
             'itemtype' => $targetType, 'items_id' => $targetId, 'plugin_assetsign_equipmentprofiles_id' => $equipmentProfile,
         ], ['itemtype' => $targetType, 'items_id' => $targetId]);
     }
+    // Issue #652 : dérogation en cours pour le lieu.
+    $DB->updateOrInsert('glpi_plugin_assetsign_equipmentexemptions', [
+        'itemtype' => 'Location', 'items_id' => $ids['equipment_place_' . $suffix], 'plugin_assetsign_equipmentprofiles_id' => $ids['equipment_location_' . $suffix],
+        'justification' => 'Derogation securite ' . $suffix, 'days' => 30, 'users_id' => $technician,
+        'date_begin' => date('Y-m-d H:i:s'), 'date_end' => date('Y-m-d H:i:s', (int) strtotime('+30 days')),
+    ], ['itemtype' => 'Location', 'items_id' => $ids['equipment_place_' . $suffix]]);
+    $ids['exemption_' . $suffix] = (int) $DB->request([
+        'SELECT' => ['id'], 'FROM' => 'glpi_plugin_assetsign_equipmentexemptions', 'WHERE' => ['itemtype' => 'Location', 'items_id' => $ids['equipment_place_' . $suffix]],
+    ])->current()['id'];
 }
 
 // Issue #270 : dans chaque entite, un lieu avec son plan et un PC place dessus.

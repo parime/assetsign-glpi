@@ -652,6 +652,8 @@ function plugin_assetsign_install(): bool {
     // Issue #611 : profils de dotation et personnes ou lieux qui en ont un.
     EquipmentProfile::install($migration);
     EquipmentAllocation::install($migration);
+    // Issue #652 : dérogations à ces profils.
+    \GlpiPlugin\Assetsign\EquipmentExemption::install($migration);
     // Issue #270 : plans des lieux et position du matériel.
     FloorPlan::install($migration);
     // Issue #377 : saisies hors ligne déjà reçues (un renvoi après une coupure n'est pas appliqué deux fois).
