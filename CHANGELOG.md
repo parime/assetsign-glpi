@@ -17,15 +17,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Depuis la fiche de l'étage, la liste « Lieux à dessiner », avec recherche, montre d'abord les lieux sans contour ;
   « Enregistrer et dessiner le suivant » passe au lieu suivant sans recharger la page.
   Suit l'option « Placer le matériel sur le plan des locaux », désactivée par défaut.
-- **Application mobile, utilisable sans réseau** (#377). Nouvelle page Parc > AssetSign > Mobile, désactivée par
-  défaut (Configuration > Plugins > AssetSign > Général) : le technicien installe AssetSign sur son appareil,
-  emporte les inventaires physiques et les fiches pas encore signées qu'il choisit, puis saisit sans réseau : scan
-  des étiquettes, observations, points de contrôle, repères de défaut et photos. De retour, il envoie ses saisies ;
-  GLPI refait ses contrôles pour chacune, n'enregistre pas deux fois une saisie renvoyée après une coupure et
-  montre les deux versions quand la fiche a changé entre-temps. La date officielle est celle du serveur ; l'heure
-  de l'appareil est notée à côté, « non certifiée ». Les données de l'appareil sont effacées après la durée
-  réglée (7 jours par défaut), à la déconnexion, au changement de compte ou d'un clic. HTTPS nécessaire. La
-  signature reste à faire avec le réseau.
 - **Badges d'accès** (#268), désactivé par défaut (Configuration > Général). Un badge est un actif personnalisé de
   GLPI, à choisir ou à créer d'un clic : il se remet et se rend contre signature comme tout matériel. S'y ajoutent
   ses profils d'accès (nouvel intitulé, date de fin facultative), repris sur la feuille de remise et le PDF signé ;
@@ -38,6 +29,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Import de configuration : sur une installation où les types d'événements du Passeport n'avaient jamais été réglés,
   l'import ne masque plus tout l'historique.
+
+## [2.58.0] - 2026-12-31
+
+- Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).
+
+### Added
+
+- **Application mobile, utilisable sans réseau** (#377). Nouvelle page Parc > AssetSign > Mobile, désactivée par
+  défaut (Configuration > Plugins > AssetSign > Général) : le technicien installe AssetSign sur son appareil,
+  emporte les inventaires physiques et les fiches pas encore signées qu'il choisit, puis saisit sans réseau : scan
+  des étiquettes, observations, points de contrôle, repères de défaut et photos. De retour, il envoie ses saisies ;
+  GLPI refait ses contrôles pour chacune, n'enregistre pas deux fois une saisie renvoyée après une coupure et
+  montre les deux versions quand la fiche a changé entre-temps. La date officielle est celle du serveur ; l'heure
+  de l'appareil est notée à côté, « non certifiée ». Les données de l'appareil sont effacées après la durée
+  réglée (7 jours par défaut), à la déconnexion, au changement de compte ou d'un clic. HTTPS nécessaire. La
+  signature reste à faire avec le réseau.
 
 ## [2.57.0] - 2026-12-31
 
