@@ -39,9 +39,11 @@ use Session;
  */
 class ExternalSignature extends Compat\Base\ExternalSignatureBase
 {
+   use ConfidentialFields;
    use Notification\NotifiedItemtype;
 
    public const RIGHTNAME = Profile::RIGHT_ASSETSIGN;
+   public const CONFIDENTIAL_FIELDS = ['token_hash', 'code_hash', 'access_hash'];
 
    public const EVENTS_TABLE = 'glpi_plugin_assetsign_externalsignatureevents';
 

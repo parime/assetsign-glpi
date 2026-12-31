@@ -222,6 +222,10 @@ final class HttpTest extends AssetsignTestCase
        fclose($socket);
        $this->assertNull(Http::request('GET', "http://127.0.0.1:$closed/", [], $error));
        $this->assertStringStartsWith(Http::ERROR_TRANSPORT . ': ', (string) $error);
+       $key = 'cle-' . 'fictive';
+       $this->assertFalse(Http::postJson("http://127.0.0.1:$closed/hook/$key", [], $error));
+       $this->assertStringStartsWith(Http::ERROR_TRANSPORT . ': ', (string) $error);
+       $this->assertStringNotContainsString($key, (string) $error);
    }
 
     /**

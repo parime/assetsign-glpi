@@ -251,10 +251,17 @@ final class Http
              [$status, $body, $responseHeaders] = self::sendWithGlpi11($method, $url, $host, $pin, $headers, $timeout, $options);
          }
       } catch (\Throwable $e) {
-          $error = self::ERROR_TRANSPORT . ': ' . $e->getMessage();
+          $error = self::ERROR_TRANSPORT . ': ' . self::hostsOnly($e->getMessage());
           return null;
       }
        return ['status' => $status, 'body' => $body, 'headers' => $responseHeaders];
+   }
+
+    /**
+     * Message d'une erreur reseau, chaque adresse ramenee a son protocole et a son hote.
+     */
+   public static function hostsOnly(string $message): string {
+       return (string) preg_replace('~(https?://[^/?#\s"\'<>]+)[/?#][^\s"\'<>]*~i', '$1/...', $message);
    }
 
     /**

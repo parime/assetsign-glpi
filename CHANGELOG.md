@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Envoi vers une messagerie** : en cas d'échec, le journal du plugin indique le serveur et la cause.
+
 ## [2.63.0] - 2026-12-31
 
 ### Changed
