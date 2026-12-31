@@ -177,7 +177,7 @@ user_tab() { # onglet, id de l'utilisateur
 }
 user_page() { curl -s -o /dev/null -w '%{http_code} %{redirect_url}' -c "$JAR" -b "$JAR" "$BASE/front/user.form.php?id=$(id technician)"; }
 if [ "$MAJOR" = 12 ]; then
-  expect "onglet passeport : avant la nouvelle saisie du mot de passe" 403 "$(code -H 'X-Requested-With: XMLHttpRequest' "$(user_tab PassportEvent "$(id technician)")")"
+  shows  "onglet passeport : avant la nouvelle saisie du mot de passe" passport_backfill.php non "$(page "$(user_tab PassportEvent "$(id technician)")")"
   expect "fiche utilisateur : GLPI demande le mot de passe"     "302 $BASE/ReAuth/Prompt" "$(user_page)"
   code -H 'Sec-Fetch-Site: same-origin' --data-urlencode "user_input=$PASSWORD" "$BASE/ReAuth/Verify" > /dev/null
 fi
