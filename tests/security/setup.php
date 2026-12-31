@@ -117,6 +117,8 @@ if (($argv[1] ?? '') === 'xss') {
         'snapshot_name' => $canary, 'snapshot_email' => $canary, 'snapshot_entity_name' => $canary,
         'comment' => $canary,
     ]);
+    // Issue #657 : nom d'un lieu dessine sur un plan.
+    $DB->update('glpi_locations', ['name' => $canary, 'completename' => $canary], ['id' => $ids['plan_office_A']]);
     // Issue #373 : matériel réservé et matériel prêté.
     $DB->update('glpi_computers', ['name' => $canary, 'serial' => $canary, 'otherserial' => $canary], ['id' => [$ids['loan_computer_A'], $ids['lent_computer_A']]]);
     // Issue #569 : personne de l'équipe du responsable (identité et matériel).
@@ -296,6 +298,8 @@ if (($argv[1] ?? '') === 'snapshot') {
     // Issue #270 : plan et positions de B.
     $snapshot['floorplans_B'] = array_values(iterator_to_array($DB->request(['SELECT' => ['id', 'documents_id', 'sha256'], 'FROM' => 'glpi_plugin_assetsign_floorplans', 'WHERE' => ['locations_id' => array_merge([0], array_column(iterator_to_array($DB->request(['SELECT' => ['id'], 'FROM' => 'glpi_locations', 'WHERE' => ['entities_id' => $b]]), false), 'id'))], 'ORDER' => 'id'])));
     $snapshot['floorplanitems_B'] = array_values(iterator_to_array($DB->request(['SELECT' => ['itemtype', 'items_id', 'pos_x', 'pos_y'], 'FROM' => 'glpi_plugin_assetsign_floorplanitems', 'WHERE' => ['plugin_assetsign_floorplans_id' => array_merge([0], array_column($snapshot['floorplans_B'], 'id'))], 'ORDER' => 'id'])));
+    // Issue #657 : contours des lieux de B.
+    $snapshot['floorplanoutlines_B'] = array_values(iterator_to_array($DB->request(['SELECT' => ['locations_id', 'points'], 'FROM' => 'glpi_plugin_assetsign_floorplanoutlines', 'WHERE' => ['locations_id' => array_merge([0], array_column(iterator_to_array($DB->request(['SELECT' => ['id'], 'FROM' => 'glpi_locations', 'WHERE' => ['entities_id' => $b]]), false), 'id'))], 'ORDER' => 'id'])));
     // Issue #268 : accès et retraits des badges de B.
     foreach (['badgeaccesses' => ['items_id', 'name', 'date_end', 'plugin_assetsign_badgeremovals_id'], 'badgeremovals' => ['items_id', 'reason', 'date_removed']] as $table => $columns) {
         $snapshot[$table . '_B'] = array_values(iterator_to_array($DB->request(['SELECT' => $columns, 'FROM' => 'glpi_plugin_assetsign_' . $table, 'WHERE' => ['items_id' => array_merge([0], array_column(iterator_to_array($DB->request(['SELECT' => ['id'], 'FROM' => 'glpi_assets_assets', 'WHERE' => ['entities_id' => $b]]), false), 'id'))], 'ORDER' => 'id'])));
@@ -770,6 +774,21 @@ foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
     \GlpiPlugin\Assetsign\FloorPlanAssets::place($plan, $planPc, 20.0, 30.0);
     $ids['plan_' . $suffix] = $plan->getID();
     $ids['plan_pc_' . $suffix] = $planPc->getID();
+    // Issue #657 : un bureau de cette entite dans l'etage de A, avec son contour sur le plan de A.
+    $planOffice = new Location();
+    if (!$planOffice->getFromDBByCrit(['entities_id' => $entity, 'comment' => 'contour-securite'])) {
+        $planOffice->getFromDB((int) $planOffice->add([
+            'name' => 'Bureau du plan ' . $suffix, 'entities_id' => $entity, 'comment' => 'contour-securite', 'locations_id' => $ids['plan_place_A'],
+        ]));
+    }
+    $ids['plan_office_' . $suffix] = $planOffice->getID();
+    $planA = \GlpiPlugin\Assetsign\FloorPlan::forLocation($ids['plan_place_A']);
+    \GlpiPlugin\Assetsign\FloorPlanOutlines::save($planA, $planOffice, [[10.0, 10.0], [40.0, 10.0], [40.0, 40.0]]);
+}
+
+// Issue #377 : application mobile activee dans les deux entites, et a la racine ou se connecte le super-admin.
+foreach ([0, $a, $b] as $entity) {
+    $DB->updateOrInsert('glpi_plugin_assetsign_configs', ['entities_id' => $entity, 'enable_offline_app' => 1], ['entities_id' => $entity]);
 }
 
 // Issue #268 : un type de badge commun, et dans chaque entite un profil d'acces et un badge declare perdu.

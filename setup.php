@@ -352,6 +352,8 @@ function plugin_init_assetsign(): void {
        if (str_contains((string) ($_SERVER['REQUEST_URI'] ?? ''), '/assetsign/front/')) {
            $PLUGIN_HOOKS[Hooks::ADD_CSS]['assetsign'][] = 'css/assetsign-page.css';
        }
+        // Issue #377 : effacement des données hors ligne de l'appareil (autre compte, déconnexion, option retirée).
+        \GlpiPlugin\Assetsign\OfflineApp::registerHooks((string) ($_SERVER['REQUEST_URI'] ?? ''));
     }
 }
 

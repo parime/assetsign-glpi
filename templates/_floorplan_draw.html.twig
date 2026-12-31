@@ -1,0 +1,45 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #657 : outils de dessin d'un contour, à la souris, au doigt et au clavier. Paramètres :
+   min_points, max_points. #}
+<div class="card mb-2" role="group" aria-labelledby="assetsign-outline-title" data-outline-tools hidden
+     data-min="{{ min_points }}" data-max="{{ max_points }}"
+     data-text-title="{{ __('Contour de %s', 'assetsign') }}"
+     data-text-start="{{ __('Dessin commencé. Cliquez sur chaque angle du lieu, ou partez d\'un rectangle.', 'assetsign') }}"
+     data-text-change="{{ __('Contour ouvert : déplacez ses points, ou cliquez sur le plan pour en ajouter.', 'assetsign') }}"
+     data-text-point="{{ __('Point %1$d sur %2$d, depuis la gauche : %3$s, depuis le haut : %4$s', 'assetsign') }}"
+     data-text-removed="{{ __('Point supprimé. Points restants : %d', 'assetsign') }}"
+     data-text-max="{{ __('Nombre maximal de points atteint : %d', 'assetsign') }}"
+     data-text-saved="{{ __('Contour enregistré : %s', 'assetsign') }}"
+     data-text-erased="{{ __('Contour effacé : %s', 'assetsign') }}"
+     data-text-canceled="{{ __('Dessin abandonné, rien n\'a été modifié.', 'assetsign') }}"
+     data-text-invalid="{{ __('Ce contour est trop petit ou incomplet : écartez ses points puis enregistrez de nouveau.', 'assetsign') }}"
+     data-text-failed="{{ __('Le contour n\'a pas été enregistré. Rechargez la page.', 'assetsign') }}"
+     data-text-leave="{{ __('Abandonner ce dessin sans l\'enregistrer ?', 'assetsign') }}"
+     data-text-erase="{{ __('Effacer le contour de %s ?', 'assetsign') }}"
+     data-text-edit="{{ __('Modifier le contour de ce lieu', 'assetsign') }}"
+     data-text-draw="{{ __('Dessiner le contour de ce lieu', 'assetsign') }}">
+  <div class="card-body p-2">
+    <h4 class="mb-1" id="assetsign-outline-title" data-outline-title></h4>
+    <p class="small mb-2" id="assetsign-outline-help">{{ __('Cliquez ou touchez le plan à chaque angle, puis faites glisser les points pour les ajuster. Au clavier : « Ajouter un point », puis les flèches pour le déplacer (Maj : plus vite), Suppr pour le retirer, Échap pour abandonner.', 'assetsign') }}</p>
+    <div class="d-flex flex-wrap gap-2">
+      <button type="button" class="btn btn-sm btn-primary" data-outline-save disabled><i class="ti ti-device-floppy me-1" aria-hidden="true"></i>{{ __('Enregistrer le contour', 'assetsign') }}</button>
+      <button type="button" class="btn btn-sm btn-outline-secondary" data-outline-add aria-describedby="assetsign-outline-help"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Ajouter un point', 'assetsign') }}</button>
+      <button type="button" class="btn btn-sm btn-outline-secondary" data-outline-rectangle><i class="ti ti-rectangle me-1" aria-hidden="true"></i>{{ __('Partir d\'un rectangle', 'assetsign') }}</button>
+      <button type="button" class="btn btn-sm btn-outline-secondary" data-outline-remove disabled><i class="ti ti-minus me-1" aria-hidden="true"></i>{{ __('Supprimer le point', 'assetsign') }}</button>
+      <button type="button" class="btn btn-sm btn-outline-secondary" data-outline-cancel><i class="ti ti-x me-1" aria-hidden="true"></i>{{ __('Abandonner', 'assetsign') }}</button>
+    </div>
+  </div>
+</div>

@@ -123,6 +123,8 @@ final class Backup
         'glpi_plugin_assetsign_equipmentexemptions',
         'glpi_plugin_assetsign_floorplans',
         'glpi_plugin_assetsign_floorplanitems',
+        'glpi_plugin_assetsign_floorplanoutlines',
+        'glpi_plugin_assetsign_offlineentries',
         'glpi_plugin_assetsign_accessprofiles',
         'glpi_plugin_assetsign_badgeremovals',
         'glpi_plugin_assetsign_badgeaccesses',

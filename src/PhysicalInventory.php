@@ -43,6 +43,9 @@ class PhysicalInventory extends Compat\Base\PhysicalInventoryBase
     /** Issue #519 : code porte par plusieurs materiels, dont aucun n'est attendu dans le lieu. */
    public const STATUS_EXTRA_DUPLICATE = 'extra_duplicate';
 
+    /** Issue #377 : heure de l'appareil du scan en cours d'enregistrement (saisie hors ligne), sinon null. */
+   private ?string $scanDeviceDate = null;
+
     /** Longueur maximale d'un code scanne ou saisi (colonne `code`). */
    public const CODE_MAX_LENGTH = 255;
 
@@ -388,6 +391,22 @@ class PhysicalInventory extends Compat\Base\PhysicalInventoryBase
    }
 
     /**
+     * Issue #377 : scan fait sans reseau, recu plus tard. Memes controles que recordScan() ; la date du
+     * scan reste celle du serveur a la reception, l'heure de l'appareil est gardee a part.
+     *
+     * @param list<int> $activeEntities
+     * @return array{result: string, status: string, message: string}
+     */
+   public function recordOfflineScan(string $code, int $usersId, array $activeEntities, int $locationsId, ?string $deviceDate): array {
+       $this->scanDeviceDate = $deviceDate;
+      try {
+          return $this->recordScan($code, $usersId, $activeEntities, $locationsId);
+      } finally {
+          $this->scanDeviceDate = null;
+      }
+   }
+
+    /**
      * Issue #519 : code porte par plusieurs materiels (numero d'inventaire en doublon). Ceux qui
      * sont attendus dans le lieu de la campagne sont marques trouves ; si aucun ne l'est, le code
      * est enregistre une fois, en trop (doublon), pour apparaitre dans le rapport.
@@ -463,6 +482,7 @@ class PhysicalInventory extends Compat\Base\PhysicalInventoryBase
            'locations_id'           => $locationsId,
            'users_id'               => $usersId,
            'date_scan'              => $_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s'),
+           'date_device'            => $this->scanDeviceDate,
        ]);
       if ($itemsId > 0) {
           AssetDates::onScan($itemtype, $itemsId);
@@ -569,6 +589,7 @@ class PhysicalInventory extends Compat\Base\PhysicalInventoryBase
           $scanData = [
               'code'          => (string) $scan['code'],
               'date_scan'     => (string) $scan['date_scan'],
+              'date_device'   => (string) ($scan['date_device'] ?? ''),
               'scanned_by'    => (int) $scan['users_id'] > 0 ? getUserName((int) $scan['users_id']) : '',
               'scan_location' => self::locationName($scanLocation),
           ];
@@ -603,7 +624,7 @@ class PhysicalInventory extends Compat\Base\PhysicalInventoryBase
             }
              $item = new $itemtype();
              $item->fields = $data;
-             $rows[] = self::row(self::STATUS_MISSING, $item, $labels, $colors) + ['code' => '', 'date_scan' => '', 'scanned_by' => '', 'scan_location' => '', 'scan_id' => 0];
+             $rows[] = self::row(self::STATUS_MISSING, $item, $labels, $colors) + ['code' => '', 'date_scan' => '', 'date_device' => '', 'scanned_by' => '', 'scan_location' => '', 'scan_id' => 0];
          }
       }
 
@@ -649,9 +670,10 @@ class PhysicalInventory extends Compat\Base\PhysicalInventoryBase
            __('Résultat', 'assetsign'), __('Type', 'assetsign'), __('Matériel', 'assetsign'), __('Numéro de série', 'assetsign'),
            __('Numéro d\'inventaire', 'assetsign'), __('Emplacement dans GLPI', 'assetsign'), __('Code scanné', 'assetsign'),
            __('Date du scan', 'assetsign'), __('Scanné par', 'assetsign'), __('Lieu du scan', 'assetsign'),
+           __('Heure de l\'appareil (hors ligne, non certifiée)', 'assetsign'),
        ]), ';', '"', '\\');
       foreach ($rows as $row) {
-          fputcsv($out, CsvCell::neutralizeRow([$row['label'], $row['type'], $row['name'], $row['serial'], $row['otherserial'], $row['location'], $row['code'], $row['date_scan'], $row['scanned_by'], $row['scan_location']]), ';', '"', '\\');
+          fputcsv($out, CsvCell::neutralizeRow([$row['label'], $row['type'], $row['name'], $row['serial'], $row['otherserial'], $row['location'], $row['code'], $row['date_scan'], $row['scanned_by'], $row['scan_location'], $row['date_device']]), ';', '"', '\\');
       }
        rewind($out);
        $csv = (string) stream_get_contents($out);
@@ -701,6 +723,7 @@ class PhysicalInventory extends Compat\Base\PhysicalInventoryBase
                 `locations_id` int unsigned NOT NULL DEFAULT 0,
                 `users_id` int unsigned NOT NULL DEFAULT 0,
                 `date_scan` timestamp NULL DEFAULT NULL,
+                `date_device` timestamp NULL DEFAULT NULL,
                 `is_deleted` tinyint NOT NULL DEFAULT 0,
                 `users_id_deleted` int unsigned NOT NULL DEFAULT 0,
                 `date_deleted` timestamp NULL DEFAULT NULL,
@@ -720,6 +743,11 @@ class PhysicalInventory extends Compat\Base\PhysicalInventoryBase
           $migration->addField(self::SCANS_TABLE, 'is_deleted', 'bool', ['value' => 0, 'after' => 'date_scan']);
           $migration->addField(self::SCANS_TABLE, 'users_id_deleted', 'fkey', ['after' => 'is_deleted']);
           $migration->addField(self::SCANS_TABLE, 'date_deleted', 'timestamp', ['after' => 'users_id_deleted']);
+          $migration->migrationOneTable(self::SCANS_TABLE);
+      }
+      if (!$DB->fieldExists(self::SCANS_TABLE, 'date_device')) {
+          // Issue #377 : heure de l'appareil d'un scan fait sans reseau (date_scan : heure du serveur).
+          $migration->addField(self::SCANS_TABLE, 'date_device', 'timestamp', ['after' => 'date_scan']);
           $migration->migrationOneTable(self::SCANS_TABLE);
       }
    }

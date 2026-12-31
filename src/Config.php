@@ -309,6 +309,10 @@ class Config extends Compat\Base\ConfigBase
         // Issue #270 : plans des locaux et types de materiel affiches (FloorPlan), desactives par defaut.
         'enable_floor_plans'                  => 0,
         'floor_plan_itemtypes'                => self::FLOOR_PLAN_ITEMTYPES,
+        // Issue #377 : application mobile hors ligne (OfflineApp), desactivee par defaut, et nombre de
+        // jours de conservation des donnees sur l'appareil.
+        'enable_offline_app'                  => 0,
+        'offline_retention_days'              => OfflineApp::DEFAULT_RETENTION_DAYS,
         // Issue #268 : badges d'acces et actif personnalise qui les represente (Badge), desactives par defaut.
         'enable_badges'                       => 0,
         'badge_itemtype'                      => '',
@@ -483,6 +487,8 @@ class Config extends Compat\Base\ConfigBase
            // Issue #270 : plans des locaux.
            'floor_plan_labels' => FloorPlan::itemtypeLabels(),
            'floor_plan_chosen' => FloorPlan::itemtypesFor($entities_id),
+           // Issue #377 : bornes de la conservation des donnees sur l'appareil.
+           'offline_max_days' => OfflineApp::MAX_RETENTION_DAYS,
            // Issue #268 : badges d'accès.
            'badges'            => Badge::settings($config),
            'all_states'      => self::getAllStates(),
@@ -1356,6 +1362,13 @@ class Config extends Compat\Base\ConfigBase
        if (array_key_exists('floor_plan_itemtypes', $input)) {
           $data['floor_plan_itemtypes'] = FloorPlan::encodeItemtypes($input['floor_plan_itemtypes']);
        }
+       // Issue #377 : application mobile hors ligne.
+       if (array_key_exists('enable_offline_app', $input)) {
+          $data['enable_offline_app'] = (int) !empty($input['enable_offline_app']);
+       }
+       if (array_key_exists('offline_retention_days', $input)) {
+          $data['offline_retention_days'] = OfflineApp::clampRetentionDays((int) $input['offline_retention_days']);
+       }
        // Issue #268 : badges d'accès. Le type choisi doit être géré : sans feuille, ni remise ni départ signés.
        if (array_key_exists('enable_badges', $input)) {
           $data['enable_badges'] = (int) !empty($input['enable_badges']);
@@ -1763,6 +1776,8 @@ class Config extends Compat\Base\ConfigBase
                 `show_purchase_value` tinyint NOT NULL DEFAULT 0,
                 `enable_floor_plans` tinyint NOT NULL DEFAULT 0,
                 `floor_plan_itemtypes` text,
+                `enable_offline_app` tinyint NOT NULL DEFAULT 0,
+                `offline_retention_days` int unsigned NOT NULL DEFAULT 7,
                 `enable_badges` tinyint NOT NULL DEFAULT 0,
                 `badge_itemtype` varchar(255) NOT NULL DEFAULT '',
                 `sheet_retention_mode` tinyint NOT NULL DEFAULT 0,
@@ -2247,9 +2262,15 @@ class Config extends Compat\Base\ConfigBase
              $migration->migrationOneTable($table);
              $DB->update($table, ['floor_plan_itemtypes' => self::FLOOR_PLAN_ITEMTYPES], ['floor_plan_itemtypes' => null]);
          }
+         // Issue #377 : application mobile hors ligne, desactivee (rien ne change).
+         if (!$DB->fieldExists($table, 'enable_offline_app')) {
+             $migration->addField($table, 'enable_offline_app', 'bool', ['value' => 0, 'after' => 'floor_plan_itemtypes']);
+             $migration->addField($table, 'offline_retention_days', 'int unsigned NOT NULL DEFAULT 7', ['after' => 'enable_offline_app']);
+             $migration->migrationOneTable($table);
+         }
          // Issue #268 : badges d'acces, desactives (rien ne change).
          if (!$DB->fieldExists($table, 'enable_badges')) {
-             $migration->addField($table, 'enable_badges', 'bool', ['value' => 0, 'after' => 'floor_plan_itemtypes']);
+             $migration->addField($table, 'enable_badges', 'bool', ['value' => 0, 'after' => 'offline_retention_days']);
              $migration->addField($table, 'badge_itemtype', 'string', ['value' => '', 'after' => 'enable_badges']);
              $migration->migrationOneTable($table);
          }

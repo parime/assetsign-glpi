@@ -239,7 +239,7 @@ function plugin_assetsign_post_item_form(array $params): void {
         . '); bootstrap.Modal.getOrCreateInstance(document.getElementById("assetsign-confirm-modal")).show(); });</script>';
 }
 
-/** Suppression définitive d'un lieu : profil de dotation (issue #611) et plan (issue #270). */
+/** Suppression définitive d'un lieu : profil de dotation (issue #611), plan (issue #270) et contours (issue #657). */
 function plugin_assetsign_location_purge(Location $location): void {
    EquipmentAllocation::onTargetPurge($location);
    FloorPlan::onLocationPurge($location);
@@ -671,6 +671,8 @@ function plugin_assetsign_install(): bool {
     \GlpiPlugin\Assetsign\EquipmentExemption::install($migration);
     // Issue #270 : plans des lieux et position du matériel.
     FloorPlan::install($migration);
+    // Issue #377 : saisies hors ligne déjà reçues (un renvoi après une coupure n'est pas appliqué deux fois).
+    \GlpiPlugin\Assetsign\OfflineSync::install($migration);
     // Issue #268 : badges d'accès (profils, accès d'un badge, retraits confirmés).
     \GlpiPlugin\Assetsign\AccessProfile::install($migration);
     \GlpiPlugin\Assetsign\BadgeRemoval::install($migration);

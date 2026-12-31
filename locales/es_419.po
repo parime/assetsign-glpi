@@ -16315,32 +16315,6 @@ msgstr "Conformes, excepciones incluidas"
 msgid "Taux de conformité"
 msgstr "Tasa de conformidad"
 
-#~ msgid "Configuration assetsign & signature"
-#~ msgstr "Configuración de entrega y firma"
-
-#~ msgid "+ Nouveau gabarit"
-#~ msgstr "+ Nueva plantilla"
-
-#~ msgid "Accessoires d'attribution"
-#~ msgstr "Accesorios de atribución"
-
-#~ msgid ""
-#~ "Ce matériel n'a pas d'utilisateur assigné : créez manuellement une fiche "
-#~ "de %s depuis l'onglet \"Assetsigns\" ci-dessous (bénéficiaire interne ou "
-#~ "externe)."
-#~ msgstr ""
-#~ "Este equipo no tiene usuario asignado: cree manualmente una ficha de %s "
-#~ "desde la pestaña \"Entregas\" de abajo (beneficiario interno o externo)."
-
-#~ msgid "Fiches de maintenance"
-#~ msgstr "Fichas de mantenimiento"
-
-#~ msgid "Gabarits d'attribution"
-#~ msgstr "Plantillas de atribución"
-
-#~ msgid "Points de contrôle de maintenance"
-#~ msgstr "Puntos de control de mantenimiento"
-
 msgid "Accès retirés dans le système de contrôle d'accès"
 msgstr "Accesos retirados en el sistema de control de acceso"
 
@@ -16367,8 +16341,12 @@ msgstr "Tarjetas por devolver y accesos por retirar"
 msgid "Badges à rendre"
 msgstr "Tarjetas por devolver"
 
-msgid "Retirez ces accès dans le système de contrôle d'accès au plus tard le jour du départ, même si le badge n'est pas encore rendu, puis confirmez-le ici."
-msgstr "Retire estos accesos en el sistema de control de acceso a más tardar el día de la salida, aunque la tarjeta aún no se haya devuelto, y confírmelo aquí."
+msgid ""
+"Retirez ces accès dans le système de contrôle d'accès au plus tard le jour "
+"du départ, même si le badge n'est pas encore rendu, puis confirmez-le ici."
+msgstr ""
+"Retire estos accesos en el sistema de control de acceso a más tardar el día "
+"de la salida, aunque la tarjeta aún no se haya devuelto, y confírmelo aquí."
 
 msgid "Retrait des accès"
 msgstr "Retirada de los accesos"
@@ -16408,11 +16386,20 @@ msgstr "Gestionar los accesos"
 msgid "jusqu'au %s"
 msgstr "hasta el %s"
 
-msgid "Ce que ce badge ouvre. Ces profils figurent sur la feuille de remise et sur le PDF signé. AssetSign n'envoie rien au système de contrôle d'accès : faites-y le changement, puis notez-le ici."
-msgstr "Lo que abre esta tarjeta. Estos perfiles figuran en la hoja de entrega y en el PDF firmado. AssetSign no envía nada al sistema de control de acceso: haga allí el cambio y anótelo después aquí."
+msgid ""
+"Ce que ce badge ouvre. Ces profils figurent sur la feuille de remise et sur "
+"le PDF signé. AssetSign n'envoie rien au système de contrôle d'accès : "
+"faites-y le changement, puis notez-le ici."
+msgstr ""
+"Lo que abre esta tarjeta. Estos perfiles figuran en la hoja de entrega y en "
+"el PDF firmado. AssetSign no envía nada al sistema de control de acceso: "
+"haga allí el cambio y anótelo después aquí."
 
-msgid "Badge à désactiver : retirez ses accès dans le système de contrôle d'accès."
-msgstr "Tarjeta por desactivar: retire sus accesos en el sistema de control de acceso."
+msgid ""
+"Badge à désactiver : retirez ses accès dans le système de contrôle d'accès."
+msgstr ""
+"Tarjeta por desactivar: retire sus accesos en el sistema de control de "
+"acceso."
 
 #, php-format
 msgid "Date de fin de l'accès %s"
@@ -16422,8 +16409,12 @@ msgstr "Fecha de fin del acceso %s"
 msgid "Enlever l'accès %s"
 msgstr "Quitar el acceso %s"
 
-msgid "Enlever cet accès du badge ? Retirez-le aussi dans le système de contrôle d'accès."
-msgstr "¿Quitar este acceso de la tarjeta? Retírelo también en el sistema de control de acceso."
+msgid ""
+"Enlever cet accès du badge ? Retirez-le aussi dans le système de contrôle "
+"d'accès."
+msgstr ""
+"¿Quitar este acceso de la tarjeta? Retírelo también en el sistema de control "
+"de acceso."
 
 msgid "Enlever"
 msgstr "Quitar"
@@ -16437,8 +16428,12 @@ msgstr "Fecha de fin (opcional)"
 msgid "Créer un profil d'accès"
 msgstr "Crear un perfil de acceso"
 
-msgid "Aucun profil d'accès n'existe pour cette entité : demandez à un administrateur d'en créer dans les intitulés."
-msgstr "No existe ningún perfil de acceso para esta entidad: pida a un administrador que los cree en los desplegables."
+msgid ""
+"Aucun profil d'accès n'existe pour cette entité : demandez à un "
+"administrateur d'en créer dans les intitulés."
+msgstr ""
+"No existe ningún perfil de acceso para esta entidad: pida a un administrador "
+"que los cree en los desplegables."
 
 msgid "Badge retrouvé"
 msgstr "Tarjeta encontrada"
@@ -16465,8 +16460,16 @@ msgstr "Anular esta confirmación"
 msgid "Exporter en CSV"
 msgstr "Exportar en CSV"
 
-msgid "Badges perdus ou volés, rendus sans confirmation, d'une personne partie, ou dont un accès a dépassé sa date de fin. Donnez cette liste à l'équipe du contrôle d'accès, puis cochez chaque badge traité. AssetSign n'envoie rien à ce système."
-msgstr "Tarjetas perdidas o robadas, devueltas sin confirmación, de una persona que se ha ido, o con un acceso cuya fecha de fin ha pasado. Entregue esta lista al equipo de control de acceso y marque después cada tarjeta tratada. AssetSign no envía nada a ese sistema."
+msgid ""
+"Badges perdus ou volés, rendus sans confirmation, d'une personne partie, ou "
+"dont un accès a dépassé sa date de fin. Donnez cette liste à l'équipe du "
+"contrôle d'accès, puis cochez chaque badge traité. AssetSign n'envoie rien à "
+"ce système."
+msgstr ""
+"Tarjetas perdidas o robadas, devueltas sin confirmación, de una persona que "
+"se ha ido, o con un acceso cuya fecha de fin ha pasado. Entregue esta lista "
+"al equipo de control de acceso y marque después cada tarjeta tratada. "
+"AssetSign no envía nada a ese sistema."
 
 msgid "Aucun badge à désactiver"
 msgstr "Ninguna tarjeta por desactivar"
@@ -16480,14 +16483,32 @@ msgstr "En la papelera"
 msgid "Suivre les badges d'accès"
 msgstr "Seguir las tarjetas de acceso"
 
-msgid "Un badge est un actif personnalisé de GLPI : il se remet et se rend contre signature comme un matériel. Ce réglage ajoute les profils d'accès de chaque badge, le rappel de les retirer (départ, retour, perte, vol, date de fin) et la liste des badges à désactiver, dans Matériel à récupérer. Rien n'est envoyé au système de contrôle d'accès."
-msgstr "Una tarjeta es un activo personalizado de GLPI: se entrega y se devuelve con firma como un equipo. Este ajuste añade los perfiles de acceso de cada tarjeta, el recordatorio de retirarlos (salida, devolución, pérdida, robo, fecha de fin) y la lista de tarjetas por desactivar, en la página del material por recuperar. No se envía nada al sistema de control de acceso."
+msgid ""
+"Un badge est un actif personnalisé de GLPI : il se remet et se rend contre "
+"signature comme un matériel. Ce réglage ajoute les profils d'accès de chaque "
+"badge, le rappel de les retirer (départ, retour, perte, vol, date de fin) et "
+"la liste des badges à désactiver, dans Matériel à récupérer. Rien n'est "
+"envoyé au système de contrôle d'accès."
+msgstr ""
+"Una tarjeta es un activo personalizado de GLPI: se entrega y se devuelve con "
+"firma como un equipo. Este ajuste añade los perfiles de acceso de cada "
+"tarjeta, el recordatorio de retirarlos (salida, devolución, pérdida, robo, "
+"fecha de fin) y la lista de tarjetas por desactivar, en la página del "
+"material por recuperar. No se envía nada al sistema de control de acceso."
 
 msgid "Type d'actif des badges"
 msgstr "Tipo de activo de las tarjetas"
 
-msgid "Créer dans GLPI le type d'actif « Badge d'accès » et activer le suivi des badges ? Seul votre profil aura des droits sur ces badges ; vous donnerez ensuite les droits aux autres. Les changements non enregistrés de cette page seront perdus."
-msgstr "¿Crear en GLPI el tipo de activo «Tarjeta de acceso» y activar el seguimiento de las tarjetas? Solo su perfil tendrá permisos sobre estas tarjetas; después dará permisos a los demás. Los cambios no guardados de esta página se perderán."
+msgid ""
+"Créer dans GLPI le type d'actif « Badge d'accès » et activer le suivi des "
+"badges ? Seul votre profil aura des droits sur ces badges ; vous donnerez "
+"ensuite les droits aux autres. Les changements non enregistrés de cette page "
+"seront perdus."
+msgstr ""
+"¿Crear en GLPI el tipo de activo «Tarjeta de acceso» y activar el "
+"seguimiento de las tarjetas? Solo su perfil tendrá permisos sobre estas "
+"tarjetas; después dará permisos a los demás. Los cambios no guardados de "
+"esta página se perderán."
 
 msgid "Créer le type « Badge d'accès »"
 msgstr "Crear el tipo «Tarjeta de acceso»"
@@ -16498,12 +16519,24 @@ msgstr "Permisos y campos de este tipo"
 msgid "Profils d'accès"
 msgstr "Perfiles de acceso"
 
-msgid "Choisissez l'actif personnalisé qui représente vos badges, ou créez-le. Il est ajouté aux types de matériel gérés. Mettez le numéro du badge dans « Numéro de série », pas dans le nom : le numéro n'est montré qu'aux personnes qui peuvent lire le badge."
-msgstr "Elija el activo personalizado que representa sus tarjetas, o créelo. Se añade a los tipos de equipo gestionados. Ponga el número de la tarjeta en «Número de serie», no en el nombre: el número solo se muestra a quienes pueden leer la tarjeta."
+msgid ""
+"Choisissez l'actif personnalisé qui représente vos badges, ou créez-le. Il "
+"est ajouté aux types de matériel gérés. Mettez le numéro du badge dans "
+"« Numéro de série », pas dans le nom : le numéro n'est montré qu'aux "
+"personnes qui peuvent lire le badge."
+msgstr ""
+"Elija el activo personalizado que representa sus tarjetas, o créelo. Se "
+"añade a los tipos de equipo gestionados. Ponga el número de la tarjeta en "
+"«Número de serie», no en el nombre: el número solo se muestra a quienes "
+"pueden leer la tarjeta."
 
 #, php-format
-msgid "Type d'actif « %s » créé et suivi des badges activé. Donnez maintenant les droits aux autres profils, dans la fiche de ce type."
-msgstr "Tipo de activo «%s» creado y seguimiento de las tarjetas activado. Dé ahora permisos a los demás perfiles, en la ficha de este tipo."
+msgid ""
+"Type d'actif « %s » créé et suivi des badges activé. Donnez maintenant les "
+"droits aux autres profils, dans la fiche de ce type."
+msgstr ""
+"Tipo de activo «%s» creado y seguimiento de las tarjetas activado. Dé ahora "
+"permisos a los demás perfiles, en la ficha de este tipo."
 
 msgid "Accès ajouté."
 msgstr "Acceso añadido."
@@ -16514,8 +16547,12 @@ msgstr "Fecha de fin guardada."
 msgid "Accès enlevé du badge."
 msgstr "Acceso quitado de la tarjeta."
 
-msgid "Déclaration enregistrée : faites retirer les accès du badge, puis confirmez-le ici."
-msgstr "Declaración guardada: haga retirar los accesos de la tarjeta y confírmelo después aquí."
+msgid ""
+"Déclaration enregistrée : faites retirer les accès du badge, puis confirmez-"
+"le ici."
+msgstr ""
+"Declaración guardada: haga retirar los accesos de la tarjeta y confírmelo "
+"después aquí."
 
 msgid "Déclaration annulée."
 msgstr "Declaración anulada."
@@ -16601,8 +16638,10 @@ msgid "Ce badge n'a pas d'accès à retirer."
 msgstr "Esta tarjeta no tiene accesos por retirar."
 
 #, php-format
-msgid "Accès retirés dans le système de contrôle d'accès, confirmé (motif : %s)"
-msgstr "Accesos retirados en el sistema de control de acceso, confirmado (motivo: %s)"
+msgid ""
+"Accès retirés dans le système de contrôle d'accès, confirmé (motif : %s)"
+msgstr ""
+"Accesos retirados en el sistema de control de acceso, confirmado (motivo: %s)"
 
 msgid "Cette confirmation ne peut plus être annulée."
 msgstr "Esta confirmación ya no se puede anular."
@@ -16614,5 +16653,690 @@ msgid "aucun profil d'accès noté"
 msgstr "ningún perfil de acceso indicado"
 
 #, php-format
-msgid "Badge « %1$s », accès à retirer dans le système de contrôle d'accès : %2$s"
-msgstr "Tarjeta «%1$s», accesos por retirar en el sistema de control de acceso: %2$s"
+msgid ""
+"Badge « %1$s », accès à retirer dans le système de contrôle d'accès : %2$s"
+msgstr ""
+"Tarjeta «%1$s», accesos por retirar en el sistema de control de acceso: %2$s"
+
+msgid ""
+"Plan remplacé. Les positions du matériel et les contours des lieux sont "
+"gardés : vérifiez-les sur le nouveau plan."
+msgstr ""
+"Plano sustituido. Las posiciones de los equipos y los contornos de los "
+"lugares se conservan: compruébelos en el nuevo plano."
+
+msgid ""
+"Plan remplacé. Ses proportions ont changé : les positions et les contours "
+"sont gardés, mais sont sans doute à refaire."
+msgstr ""
+"Plano sustituido. Sus proporciones han cambiado: las posiciones y los "
+"contornos se conservan, pero probablemente haya que rehacerlos."
+
+msgid "Contour du lieu dessiné sur le plan"
+msgstr "Contorno del lugar dibujado en el plano"
+
+msgid "Contour du lieu modifié sur le plan"
+msgstr "Contorno del lugar modificado en el plano"
+
+msgid "Contour du lieu effacé du plan"
+msgstr "Contorno del lugar borrado del plano"
+
+msgid "Abandonner"
+msgstr "Descartar"
+
+msgid "Abandonner ce dessin sans l'enregistrer ?"
+msgstr "¿Descartar este dibujo sin guardarlo?"
+
+msgid "Ajouter un point"
+msgstr "Añadir un punto"
+
+msgid ""
+"Ce contour est trop petit ou incomplet : écartez ses points puis enregistrez "
+"de nouveau."
+msgstr ""
+"Este contorno es demasiado pequeño o está incompleto: separe sus puntos y "
+"guarde de nuevo."
+
+msgid ""
+"Cliquez ou touchez le plan à chaque angle, puis faites glisser les points "
+"pour les ajuster. Au clavier : « Ajouter un point », puis les flèches pour "
+"le déplacer (Maj : plus vite), Suppr pour le retirer, Échap pour abandonner."
+msgstr ""
+"Haga clic o toque el plano en cada esquina y luego arrastre los puntos para "
+"ajustarlos. Con el teclado: «Añadir un punto», luego las flechas para "
+"moverlo (Mayús: más rápido), Supr para quitarlo, Escape para descartar."
+
+msgid "Contour de %s"
+msgstr "Contorno de %s"
+
+msgid "Contour effacé : %s"
+msgstr "Contorno borrado: %s"
+
+msgid "Contour enregistré : %s"
+msgstr "Contorno guardado: %s"
+
+msgid ""
+"Contour ouvert : déplacez ses points, ou cliquez sur le plan pour en ajouter."
+msgstr ""
+"Contorno abierto: mueva sus puntos o haga clic en el plano para añadir más."
+
+msgid "Dessin abandonné, rien n'a été modifié."
+msgstr "Dibujo descartado, no se ha modificado nada."
+
+msgid ""
+"Dessin commencé. Cliquez sur chaque angle du lieu, ou partez d'un rectangle."
+msgstr ""
+"Dibujo iniciado. Haga clic en cada esquina del lugar o empiece con un "
+"rectángulo."
+
+msgid "Dessiner le contour de ce lieu"
+msgstr "Dibujar el contorno de este lugar"
+
+msgid "Effacer le contour"
+msgstr "Borrar el contorno"
+
+msgid "Effacer le contour de %s ?"
+msgstr "¿Borrar el contorno de %s?"
+
+msgid "Enregistrer le contour"
+msgstr "Guardar el contorno"
+
+msgid "Le contour n'a pas été enregistré. Rechargez la page."
+msgstr "El contorno no se ha guardado. Recargue la página."
+
+msgid "Modifier le contour de ce lieu"
+msgstr "Modificar el contorno de este lugar"
+
+msgid "Nombre maximal de points atteint : %d"
+msgstr "Número máximo de puntos alcanzado: %d"
+
+msgid "Partir d'un rectangle"
+msgstr "Empezar con un rectángulo"
+
+msgid "Point %1$d sur %2$d, depuis la gauche : %3$s, depuis le haut : %4$s"
+msgstr "Punto %1$d de %2$d, desde la izquierda: %3$s, desde arriba: %4$s"
+
+msgid "Point supprimé. Points restants : %d"
+msgstr "Punto eliminado. Puntos restantes: %d"
+
+msgid "Supprimer le point"
+msgstr "Eliminar el punto"
+
+msgid "Contour de ce lieu : %s"
+msgstr "Contorno de este lugar: %s"
+
+msgid "Contours des lieux"
+msgstr "Contornos de los lugares"
+
+msgid "Ouvrir le lieu %s"
+msgstr "Abrir el lugar %s"
+
+msgid "Aucun lieu n'est encore dessiné sur ce plan."
+msgstr "Todavía no hay ningún lugar dibujado en este plano."
+
+msgid ""
+"Aucun lieu n'est encore dessiné sur ce plan. Pour ajouter un bureau ou un "
+"secteur, ouvrez l'onglet « Plan » de sa fiche."
+msgstr ""
+"Todavía no hay ningún lugar dibujado en este plano. Para añadir una oficina "
+"o un sector, abra la pestaña «Plano» de su ficha."
+
+msgid "Ce lieu"
+msgstr "Este lugar"
+
+msgid "Effacer le contour de %s"
+msgstr "Borrar el contorno de %s"
+
+msgid "Lieux du plan"
+msgstr "Lugares del plano"
+
+msgid "Modifier le contour de %s"
+msgstr "Modificar el contorno de %s"
+
+msgid ""
+"Les positions du matériel et les contours des lieux sont gardés. Si le "
+"nouveau plan est cadré autrement, il faudra les refaire."
+msgstr ""
+"Las posiciones de los equipos y los contornos de los lugares se conservan. "
+"Si el nuevo plano tiene otro encuadre, habrá que rehacerlos."
+
+msgid "Afficher le nom des lieux"
+msgstr "Mostrar el nombre de los lugares"
+
+msgid "Déposer un plan propre à ce lieu"
+msgstr "Subir un plano propio para este lugar"
+
+msgid ""
+"Il remplacera ici le plan hérité, qui reste inchangé sur l'autre lieu. Si "
+"vous le supprimez, le plan hérité revient."
+msgstr ""
+"Aquí sustituirá al plano heredado, que no cambia en el otro lugar. Si lo "
+"elimina, vuelve el plano heredado."
+
+msgid "Plan hérité de :"
+msgstr "Plano heredado de:"
+
+msgid ""
+"Seul le matériel du lieu affiché apparaît ici. Le plan complet est sur la "
+"fiche du lieu ci-dessus."
+msgstr ""
+"Aquí solo aparecen los equipos del lugar mostrado. El plano completo está en "
+"la ficha del lugar indicado arriba."
+
+msgid ""
+"Supprimer le plan, les positions du matériel et les contours des lieux ?"
+msgstr ""
+"¿Eliminar el plano, las posiciones de los equipos y los contornos de los "
+"lugares?"
+
+msgid "Un lieu qui le contient a un plan, mais son image est introuvable :"
+msgstr "Un lugar que lo contiene tiene plano, pero no se encuentra su imagen:"
+
+msgid "Application mobile"
+msgstr "Aplicación móvil"
+
+msgid "AssetSign hors ligne"
+msgstr "AssetSign sin conexión"
+
+msgid "Réseau disponible"
+msgstr "Red disponible"
+
+msgid "Pas de réseau"
+msgstr "Sin red"
+
+msgid "Saisies à envoyer : %d"
+msgstr "Registros por enviar: %d"
+
+msgid "Aller à l'envoi vers GLPI"
+msgstr "Ir al envío a GLPI"
+
+msgid ""
+"Vos saisies restent sur cet appareil. Envoyez-les quand le réseau est revenu."
+msgstr ""
+"Sus registros permanecen en este dispositivo. Envíelos cuando vuelva la red."
+
+msgid "Inventaires emportés"
+msgstr "Inventarios llevados"
+
+msgid "Fiches emportées"
+msgstr "Fichas llevadas"
+
+msgid ""
+"Rien n'est prêt sur cet appareil. Avec le réseau, ouvrez Parc > AssetSign > "
+"Mobile et choisissez ce que vous emportez."
+msgstr ""
+"No hay nada preparado en este dispositivo. Con red, abra Activos > AssetSign "
+"> Móvil y elija lo que se lleva."
+
+msgid "Effacé de cet appareil le %s"
+msgstr "Se borra de este dispositivo el %s"
+
+msgid "« %s » : gardé sur cet appareil. GLPI le comparera au parc à l'envoi."
+msgstr ""
+"«%s»: guardado en este dispositivo. GLPI lo comparará con el parque al "
+"enviarlo."
+
+msgid "« %s » : déjà scanné sur cet appareil."
+msgstr "«%s»: ya escaneado en este dispositivo."
+
+msgid "Scans gardés sur cet appareil"
+msgstr "Escaneos guardados en este dispositivo"
+
+msgid "déjà coché dans GLPI"
+msgstr "ya marcado en GLPI"
+
+msgid ""
+"Touchez l'image à l'endroit du défaut. Les repères déjà dans GLPI ne sont "
+"pas affichés ici."
+msgstr ""
+"Toque la imagen en el lugar del defecto. Las marcas que ya están en GLPI no "
+"se muestran aquí."
+
+msgid "Description du défaut"
+msgstr "Descripción del defecto"
+
+msgid "Défaut majeur"
+msgstr "Defecto mayor"
+
+msgid "Repère n° %d"
+msgstr "Marca n.º %d"
+
+msgid "Photos encore possibles pour cette fiche : %d"
+msgstr "Fotos aún posibles para esta ficha: %d"
+
+msgid "Cette photo ne peut pas être lue. Essayez-en une autre."
+msgstr "No se puede leer esta foto. Pruebe con otra."
+
+msgid "Tout est gardé sur cet appareil au fur et à mesure."
+msgstr "Todo se guarda en este dispositivo a medida que avanza."
+
+msgid "Gardé sur cet appareil à %s"
+msgstr "Guardado en este dispositivo a las %s"
+
+msgid ""
+"Enregistrement impossible sur cet appareil : espace insuffisant ou données "
+"effacées. Notez votre saisie, puis rouvrez la page."
+msgstr ""
+"No se puede guardar en este dispositivo: espacio insuficiente o datos "
+"borrados. Anote su registro y vuelva a abrir la página."
+
+msgid ""
+"Un envoi de cette saisie a été coupé. Envoyez-la de nouveau avant de la "
+"modifier : GLPI ne l'enregistrera qu'une fois."
+msgstr ""
+"El envío de este registro se interrumpió. Envíelo de nuevo antes de "
+"modificarlo: GLPI solo lo guardará una vez."
+
+msgid "Supprimer ma saisie"
+msgstr "Eliminar mi registro"
+
+msgid "Supprimer cette saisie de l'appareil ? Elle n'a pas été envoyée à GLPI."
+msgstr "¿Eliminar este registro del dispositivo? No se ha enviado a GLPI."
+
+msgid ""
+"La signature se fait avec le réseau, pour que la personne voie le document "
+"exact qu'elle signe."
+msgstr ""
+"La firma se hace con red, para que la persona vea el documento exacto que "
+"firma."
+
+msgid ""
+"Des saisies de cet appareil n'ont pas été envoyées à GLPI. La déconnexion "
+"les efface. Se déconnecter quand même ?"
+msgstr ""
+"Hay registros de este dispositivo que no se han enviado a GLPI. Al cerrar la "
+"sesión se borran. ¿Cerrar la sesión de todos modos?"
+
+msgid "Saisie illisible : elle n'a pas été enregistrée."
+msgstr "Registro ilegible: no se ha guardado."
+
+msgid ""
+"Ces saisies ont été faites avec un autre compte GLPI : elles sont effacées "
+"de cet appareil."
+msgstr ""
+"Estos registros se hicieron con otra cuenta de GLPI: se borran de este "
+"dispositivo."
+
+msgid ""
+"Cette saisie n'a pas pu être enregistrée. Elle reste sur cet appareil : "
+"réessayez."
+msgstr ""
+"No se pudo guardar este registro. Permanece en este dispositivo: inténtelo "
+"de nuevo."
+
+msgid "L'application mobile n'est pas activée pour l'entité de cet élément."
+msgstr "La aplicación móvil no está activada para la entidad de este elemento."
+
+msgid ""
+"Inventaire introuvable, ou hors de portée avec votre profil et votre entité "
+"actuels."
+msgstr ""
+"Inventario no encontrado, o fuera de alcance con su perfil y su entidad "
+"actuales."
+
+msgid ""
+"Fiche introuvable, ou hors de portée avec votre profil et votre entité "
+"actuels."
+msgstr ""
+"Ficha no encontrada, o fuera de alcance con su perfil y su entidad actuales."
+
+msgid ""
+"Cette fiche a été signée, a expiré ou a été annulée entre-temps : elle ne "
+"change plus."
+msgstr "Esta ficha se firmó, caducó o se anuló entretanto: ya no cambia."
+
+msgid ""
+"Cette fiche a été modifiée dans GLPI depuis que vous l'avez emportée. Rien "
+"n'a été remplacé : choisissez la version à garder."
+msgstr ""
+"Esta ficha se modificó en GLPI desde que se la llevó. No se ha reemplazado "
+"nada: elija la versión que conserva."
+
+msgid "État des lieux saisi sans réseau."
+msgstr "Acta de estado registrada sin conexión."
+
+msgid "Fiche %s : état des lieux enregistré."
+msgstr "Ficha %s: acta de estado guardada."
+
+msgid "Photo prise sans réseau."
+msgstr "Foto tomada sin conexión."
+
+msgid "Fiche %s : photo ajoutée."
+msgstr "Ficha %s: foto añadida."
+
+msgid "Heure de l'appareil : %s (non certifiée)."
+msgstr "Hora del dispositivo: %s (no certificada)."
+
+msgid "Heure de l'appareil inconnue."
+msgstr "Hora del dispositivo desconocida."
+
+msgid "Mobile"
+msgstr "Móvil"
+
+msgid ""
+"Installer AssetSign sur votre téléphone ou votre tablette, et continuer à "
+"travailler là où il n'y a pas de réseau : sous-sol, atelier, site isolé."
+msgstr ""
+"Instalar AssetSign en su teléfono o tableta y seguir trabajando donde no hay "
+"red: sótano, taller, sitio aislado."
+
+msgid ""
+"Avec le réseau, choisissez les inventaires et les fiches à emporter. Sans "
+"réseau, ouvrez l'application et saisissez. De retour, ouvrez cette page et "
+"envoyez vos saisies à GLPI."
+msgstr ""
+"Con red, elija los inventarios y las fichas que se lleva. Sin red, abra la "
+"aplicación e introduzca los datos. Al volver, abra esta página y envíe sus "
+"registros a GLPI."
+
+msgid "Heure de l'appareil (hors ligne, non certifiée)"
+msgstr "Hora del dispositivo (sin conexión, no certificada)"
+
+msgid ""
+"L'application mobile n'est pas activée pour votre entité actuelle. Votre "
+"administrateur peut l'activer dans Configuration > Plugins > AssetSign, "
+"onglet Général."
+msgstr ""
+"La aplicación móvil no está activada para su entidad actual. Su "
+"administrador puede activarla en Configuración > Complementos > AssetSign, "
+"pestaña General."
+
+msgid "Choisissez %d inventaires et %d fiches au plus."
+msgstr "Elija como máximo %d inventarios y %d fichas."
+
+msgid "Cochez au moins un inventaire ou une fiche."
+msgstr "Marque al menos un inventario o una ficha."
+
+msgid ""
+"C'est prêt : vous pouvez partir. Ouvrez AssetSign sans réseau pour saisir."
+msgstr "Listo: ya puede salir. Abra AssetSign sin red para registrar."
+
+msgid ""
+"Certains éléments n'ont pas été emportés : ils ont changé ou sont hors de "
+"portée."
+msgstr ""
+"Algunos elementos no se han llevado: han cambiado o están fuera de alcance."
+
+msgid ""
+"Une saisie attend déjà pour une fiche choisie : envoyez-la avant d'emporter "
+"de nouveau cette fiche."
+msgstr ""
+"Ya hay un registro en espera para una ficha elegida: envíelo antes de volver "
+"a llevarse esa ficha."
+
+msgid ""
+"GLPI n'a pas accepté la demande : votre session est peut-être terminée. Vos "
+"saisies sont intactes. Rechargez la page, connectez-vous, puis recommencez."
+msgstr ""
+"GLPI no ha aceptado la solicitud: puede que su sesión haya terminado. Sus "
+"registros están intactos. Recargue la página, inicie sesión y vuelva a "
+"intentarlo."
+
+msgid ""
+"Pas de réponse de GLPI : vérifiez le réseau, puis recommencez. Vos saisies "
+"sont intactes et ne seront pas enregistrées deux fois."
+msgstr ""
+"GLPI no responde: compruebe la red y vuelva a intentarlo. Sus registros "
+"están intactos y no se guardarán dos veces."
+
+msgid ""
+"Ce navigateur refuse d'enregistrer des données sur l'appareil (navigation "
+"privée, ou espace insuffisant)."
+msgstr ""
+"Este navegador no permite guardar datos en el dispositivo (navegación "
+"privada o espacio insuficiente)."
+
+msgid "Saisies enregistrées dans GLPI : %d"
+msgstr "Registros guardados en GLPI: %d"
+
+msgid "Saisies qui attendent votre décision : %d"
+msgstr "Registros que esperan su decisión: %d"
+
+msgid ""
+"Effacer toutes les données d'AssetSign de cet appareil ? Les saisies non "
+"envoyées seront perdues."
+msgstr ""
+"¿Borrar todos los datos de AssetSign de este dispositivo? Los registros no "
+"enviados se perderán."
+
+msgid "Les données de cet appareil sont effacées."
+msgstr "Los datos de este dispositivo se han borrado."
+
+msgid "État des lieux"
+msgstr "Acta de estado"
+
+msgid "Photo"
+msgstr "Foto"
+
+msgid "À envoyer"
+msgstr "Por enviar"
+
+msgid "À vous de choisir"
+msgstr "Usted decide"
+
+msgid "Refusée par GLPI"
+msgstr "Rechazado por GLPI"
+
+msgid "Repères de défaut : %d"
+msgstr "Marcas de defecto: %d"
+
+msgid "(vide)"
+msgstr "(vacío)"
+
+msgid "coché"
+msgstr "marcado"
+
+msgid "non coché"
+msgstr "no marcado"
+
+msgid "L'application ne peut pas fonctionner à cette adresse"
+msgstr "La aplicación no puede funcionar en esta dirección"
+
+msgid ""
+"Les navigateurs n'autorisent le travail sans réseau que sur une adresse "
+"sécurisée, qui commence par https://. Demandez à votre administrateur "
+"d'activer HTTPS pour GLPI, ou mettez votre navigateur à jour. Le reste "
+"d'AssetSign fonctionne normalement."
+msgstr ""
+"Los navegadores solo permiten trabajar sin red en una dirección segura, que "
+"empieza por https://. Pida a su administrador que active HTTPS para GLPI, o "
+"actualice su navegador. El resto de AssetSign funciona con normalidad."
+
+msgid "Saisies à envoyer"
+msgstr "Registros por enviar"
+
+msgid "Envoyer à GLPI"
+msgstr "Enviar a GLPI"
+
+msgid "Aucune saisie n'attend sur cet appareil."
+msgstr "No hay registros en espera en este dispositivo."
+
+msgid ""
+"GLPI enregistre l'heure de réception comme date officielle. L'heure de votre "
+"appareil est notée à côté, comme simple indication : elle n'est pas "
+"certifiée."
+msgstr ""
+"GLPI registra la hora de recepción como fecha oficial. La hora de su "
+"dispositivo se anota al lado, a título informativo: no está certificada."
+
+msgid "Choisir ce que vous emportez"
+msgstr "Elegir lo que se lleva"
+
+msgid "Filtrer la liste"
+msgstr "Filtrar la lista"
+
+msgid "Nom, numéro de fiche ou de série"
+msgstr "Nombre, número de ficha o de serie"
+
+msgid "Inventaires ouverts"
+msgstr "Inventarios abiertos"
+
+msgid "Aucun inventaire ouvert que vous puissiez modifier."
+msgstr "Ningún inventario abierto que pueda modificar."
+
+msgid "Fiches pas encore signées"
+msgstr "Fichas aún sin firmar"
+
+msgid "Ma fiche"
+msgstr "Mi ficha"
+
+msgid "Aucune fiche de remise ou de restitution modifiable."
+msgstr "Ninguna ficha de entrega o de devolución modificable."
+
+msgid "Garder sur cet appareil"
+msgstr "Guardar en este dispositivo"
+
+msgid "Ouvrir la saisie hors ligne"
+msgstr "Abrir la entrada sin conexión"
+
+msgid "Déjà sur cet appareil"
+msgstr "Ya en este dispositivo"
+
+msgid "Installer l'application"
+msgstr "Instalar la aplicación"
+
+msgid "Application ouverte depuis son icône"
+msgstr "Aplicación abierta desde su icono"
+
+msgid "Installer sur cet appareil"
+msgstr "Instalar en este dispositivo"
+
+msgid ""
+"Android (Chrome, Edge) : menu du navigateur, puis « Installer "
+"l'application » ou « Ajouter à l'écran d'accueil »."
+msgstr ""
+"Android (Chrome, Edge): menú del navegador y luego «Instalar aplicación» o "
+"«Añadir a pantalla de inicio»."
+
+msgid ""
+"iPhone et iPad (Safari) : bouton Partager, puis « Sur l'écran d'accueil »."
+msgstr ""
+"iPhone y iPad (Safari): botón Compartir y luego «Añadir a pantalla de "
+"inicio»."
+
+msgid ""
+"Ordinateur (Chrome, Edge) : icône d'installation dans la barre d'adresse."
+msgstr ""
+"Ordenador (Chrome, Edge): icono de instalación en la barra de direcciones."
+
+msgid ""
+"L'installation est facultative : sans elle, la même adresse fonctionne dans "
+"le navigateur."
+msgstr ""
+"La instalación es opcional: sin ella, la misma dirección funciona en el "
+"navegador."
+
+msgid "Ce que cet appareil garde"
+msgstr "Lo que guarda este dispositivo"
+
+msgid "Inventaires emportés : leur nom et la liste de leurs lieux."
+msgstr "Inventarios llevados: su nombre y la lista de sus lugares."
+
+msgid ""
+"Fiches emportées : numéro, nom et numéro de série du matériel, observations "
+"et points de contrôle. Pas le nom de la personne qui reçoit le matériel."
+msgstr ""
+"Fichas llevadas: número, nombre y número de serie del equipo, observaciones "
+"y puntos de control. No el nombre de la persona que recibe el equipo."
+
+msgid "Vos saisies et vos photos, jusqu'à leur envoi."
+msgstr "Sus registros y sus fotos, hasta su envío."
+
+msgid ""
+"Votre numéro de compte GLPI et les textes de l'écran. Ni mot de passe, ni "
+"page de GLPI."
+msgstr ""
+"Su número de cuenta de GLPI y los textos de la pantalla. Ni contraseña ni "
+"página de GLPI."
+
+msgid ""
+"Tout est effacé après %d jour, à la déconnexion, ou si un autre compte se "
+"connecte à GLPI sur cet appareil."
+msgid_plural ""
+"Tout est effacé après %d jours, à la déconnexion, ou si un autre compte se "
+"connecte à GLPI sur cet appareil."
+msgstr[0] ""
+"Todo se borra al cabo de %d día, al cerrar la sesión o si otra cuenta inicia "
+"sesión en GLPI en este dispositivo."
+msgstr[1] ""
+"Todo se borra al cabo de %d días, al cerrar la sesión o si otra cuenta "
+"inicia sesión en GLPI en este dispositivo."
+
+msgid ""
+"Verrouillez votre appareil avec un code : sans réseau, GLPI ne peut pas "
+"vérifier qui le tient."
+msgstr ""
+"Bloquee su dispositivo con un código: sin red, GLPI no puede comprobar quién "
+"lo tiene."
+
+msgid "Effacer les données de cet appareil"
+msgstr "Borrar los datos de este dispositivo"
+
+msgid "Ma saisie"
+msgstr "Mi registro"
+
+msgid "Remplacer par ma saisie"
+msgstr "Reemplazar por mi registro"
+
+msgid "Garder la version de GLPI"
+msgstr "Conservar la versión de GLPI"
+
+msgid "Proposer l'application mobile, utilisable sans réseau"
+msgstr "Ofrecer la aplicación móvil, utilizable sin red"
+
+msgid ""
+"Ajoute la page Parc > AssetSign > Mobile. Le technicien installe AssetSign "
+"sur son téléphone, emporte les inventaires et les fiches qu'il choisit, "
+"saisit sans réseau, puis envoie ses saisies à GLPI, qui vérifie alors ses "
+"droits. L'adresse de GLPI doit commencer par https://. Rien n'est envoyé à "
+"un service extérieur."
+msgstr ""
+"Añade la página Activos > AssetSign > Móvil. El técnico instala AssetSign en "
+"su teléfono, se lleva los inventarios y las fichas que elige, trabaja sin "
+"red y luego envía sus registros a GLPI, que comprueba entonces sus derechos. "
+"La dirección de GLPI debe empezar por https://. No se envía nada a un "
+"servicio externo."
+
+msgid "Durée de conservation sur l'appareil (jours)"
+msgstr "Tiempo de conservación en el dispositivo (días)"
+
+msgid ""
+"Passé ce délai, les données sont effacées de l'appareil, y compris les "
+"saisies jamais envoyées. De 1 à %d jours."
+msgstr ""
+"Pasado este plazo, los datos se borran del dispositivo, incluidos los "
+"registros nunca enviados. De 1 a %d días."
+
+msgid ""
+"Scan fait sans réseau : la date au-dessus est celle de la réception par GLPI."
+msgstr ""
+"Escaneado sin conexión: la fecha de arriba es la de recepción por GLPI."
+
+msgid "Hors ligne, heure de l'appareil : %s (non certifiée)"
+msgstr "Sin conexión, hora del dispositivo: %s (no certificada)"
+
+#~ msgid "Configuration assetsign & signature"
+#~ msgstr "Configuración de entrega y firma"
+
+#~ msgid "+ Nouveau gabarit"
+#~ msgstr "+ Nueva plantilla"
+
+#~ msgid "Accessoires d'attribution"
+#~ msgstr "Accesorios de atribución"
+
+#~ msgid ""
+#~ "Ce matériel n'a pas d'utilisateur assigné : créez manuellement une fiche "
+#~ "de %s depuis l'onglet \"Assetsigns\" ci-dessous (bénéficiaire interne ou "
+#~ "externe)."
+#~ msgstr ""
+#~ "Este equipo no tiene usuario asignado: cree manualmente una ficha de %s "
+#~ "desde la pestaña \"Entregas\" de abajo (beneficiario interno o externo)."
+
+#~ msgid "Fiches de maintenance"
+#~ msgstr "Fichas de mantenimiento"
+
+#~ msgid "Gabarits d'attribution"
+#~ msgstr "Plantillas de atribución"
+
+#~ msgid "Points de contrôle de maintenance"
+#~ msgstr "Puntos de control de mantenimiento"

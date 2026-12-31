@@ -223,6 +223,9 @@ final class ConfigTransfer
       // Issue #270 : plans des locaux.
       'enable_floor_plans'                   => ['bool'],
       'floor_plan_itemtypes'                 => ['plan_itemtypes'],
+      // Issue #377 : application mobile hors ligne.
+      'enable_offline_app'                   => ['bool'],
+      'offline_retention_days'               => ['int', 1, OfflineApp::MAX_RETENTION_DAYS],
       // Issue #268 : badges d'accès ; un type absent de l'instance cible est ignoré.
       'enable_badges'                        => ['bool'],
       'badge_itemtype'                       => ['string', 255, '/^(Glpi\\\\CustomAsset\\\\[A-Za-z][A-Za-z0-9_]*)?$/'],

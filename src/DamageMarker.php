@@ -156,8 +156,24 @@ class DamageMarker extends Compat\Base\DamageMarkerBase
      * @param array<int, array<string, mixed>> $markers
      */
    public static function createMarkersForMaintenance(int $maintenances_id, array $markers): void {
+       self::createMarkers('plugin_assetsign_maintenances_id', $maintenances_id, $markers);
+   }
+
+    /**
+     * Issue #377 : reperes poses sans reseau sur une fiche, ajoutes d'un bloc a la reception. Le droit de
+     * modifier la fiche est controle par l'appelant (OfflineSync).
+     *
+     * @param array<mixed> $markers
+     */
+   public static function createMarkersForAssetsign(int $assetsigns_id, array $markers): int {
+       return self::createMarkers('plugin_assetsign_assetsigns_id', $assetsigns_id, $markers);
+   }
+
+    /** @param array<mixed> $markers */
+   private static function createMarkers(string $parentField, int $parentId, array $markers): int {
+       $created = 0;
       foreach ($markers as $marker) {
-          $viewIndex = (int) ($marker['view_index'] ?? -1);
+          $viewIndex = is_array($marker) ? (int) ($marker['view_index'] ?? -1) : -1;
          if ($viewIndex < 0 || $viewIndex >= self::VIEW_COUNT) {
              continue;
          }
@@ -166,15 +182,16 @@ class DamageMarker extends Compat\Base\DamageMarkerBase
               : self::SEVERITY_MINOR;
 
           $instance = new self();
-          $instance->add([
-              'plugin_assetsign_maintenances_id' => $maintenances_id,
-              'view_index'                    => $viewIndex,
-              'x_percent'                      => min(100.0, max(0.0, (float) ($marker['x'] ?? 0))),
-              'y_percent'                      => min(100.0, max(0.0, (float) ($marker['y'] ?? 0))),
-              'description'                    => (string) ($marker['description'] ?? ''),
-              'severity'                       => $severity,
-          ]);
+          $created += (int) ((int) $instance->add([
+              $parentField  => $parentId,
+              'view_index'  => $viewIndex,
+              'x_percent'   => min(100.0, max(0.0, (float) ($marker['x'] ?? 0))),
+              'y_percent'   => min(100.0, max(0.0, (float) ($marker['y'] ?? 0))),
+              'description' => mb_substr((string) ($marker['description'] ?? ''), 0, 255),
+              'severity'    => $severity,
+          ]) > 0);
       }
+       return $created;
    }
 
    public static function deleteMarker(int $id, int $assetsigns_id): bool {

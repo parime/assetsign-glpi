@@ -80,6 +80,12 @@ final class MenuSection
                // Issue #554 : quantités et stock.
                'pages' => [CsrDashboard::class, StockOverview::class, Renewal::class, IntegrityCheck::class, ProofExport::class, PhysicalInventory::class, Deadline::class],
            ],
+           // Issue #377 : application mobile du technicien (rubrique masquée tant que l'option n'est pas activée).
+           'mobile' => [
+               'label' => __('Mobile', 'assetsign'),
+               'icon'  => OfflineApp::getIcon(),
+               'pages' => [OfflineApp::class],
+           ],
        ];
    }
 
@@ -191,6 +197,11 @@ final class MenuSection
                'page'     => 'deadlines',
                'purpose'  => __('Les échéances du mois au même endroit : retours de prêt, liens de signature qui expirent, fins de campagne d\'attestation, départs, fins de compte avec du matériel à récupérer et fins de garantie.', 'assetsign'),
                'expected' => __('Parcourez les mois, filtrez par entité, par technicien ou par type, puis ouvrez chaque fiche pour agir. Rien n\'est modifié depuis cette page.', 'assetsign'),
+           ],
+           OfflineApp::class => [
+               'page'     => 'mobile',
+               'purpose'  => __('Installer AssetSign sur votre téléphone ou votre tablette, et continuer à travailler là où il n\'y a pas de réseau : sous-sol, atelier, site isolé.', 'assetsign'),
+               'expected' => __('Avec le réseau, choisissez les inventaires et les fiches à emporter. Sans réseau, ouvrez l\'application et saisissez. De retour, ouvrez cette page et envoyez vos saisies à GLPI.', 'assetsign'),
            ],
        ];
    }

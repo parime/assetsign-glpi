@@ -17,7 +17,7 @@
   <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
   <input type="hidden" name="locations_id" value="{{ location_id }}">
   {% if replace %}
-    <div class="col-12"><div class="alert alert-warning mb-1"><i class="ti ti-alert-triangle me-1"></i>{{ __('Les positions du matériel sont gardées. Si le nouveau plan est cadré autrement, il faudra replacer le matériel.', 'assetsign') }}</div></div>
+    <div class="col-12"><div class="alert alert-warning mb-1"><i class="ti ti-alert-triangle me-1"></i>{{ __('Les positions du matériel et les contours des lieux sont gardés. Si le nouveau plan est cadré autrement, il faudra les refaire.', 'assetsign') }}</div></div>
   {% endif %}
   <div class="col-12 col-md-7">
     <label class="form-label" for="assetsign-plan-file">{{ __('Image du plan', 'assetsign') }}</label>

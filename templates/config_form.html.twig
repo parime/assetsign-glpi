@@ -450,6 +450,19 @@
             }, with_context = false) }}
           </div>
 
+          {# Issue #377 : application mobile hors ligne, désactivée par défaut. #}
+          <div class="mb-3 form-check">
+            <input type="hidden" name="enable_offline_app" value="0">
+            <input type="checkbox" name="enable_offline_app" value="1" class="form-check-input" id="enable_offline_app" {{ config.enable_offline_app|default(0) ? 'checked' : '' }}>
+            <label class="form-check-label" for="enable_offline_app"><i class="ti ti-device-mobile-down me-1"></i>{{ __('Proposer l\'application mobile, utilisable sans réseau', 'assetsign') }}</label>
+            <div class="form-text">{{ __('Ajoute la page Parc > AssetSign > Mobile. Le technicien installe AssetSign sur son téléphone, emporte les inventaires et les fiches qu\'il choisit, saisit sans réseau, puis envoie ses saisies à GLPI, qui vérifie alors ses droits. L\'adresse de GLPI doit commencer par https://. Rien n\'est envoyé à un service extérieur.', 'assetsign') }}</div>
+            <div class="mt-2">
+              <label class="form-label" for="offline_retention_days">{{ __('Durée de conservation sur l\'appareil (jours)', 'assetsign') }}</label>
+              <input type="number" name="offline_retention_days" id="offline_retention_days" class="form-control" style="max-width: 8rem;" min="1" max="{{ offline_max_days }}" value="{{ config.offline_retention_days|default(7) }}">
+              <div class="form-text">{{ __('Passé ce délai, les données sont effacées de l\'appareil, y compris les saisies jamais envoyées. De 1 à %d jours.', 'assetsign')|format(offline_max_days) }}</div>
+            </div>
+          </div>
+
           {# Issue #268 : badges d'accès, désactivés par défaut. #}
           {{ include('@assetsign/_badge_settings.html.twig', badges|merge({can_edit: can_edit}), with_context = false) }}
 

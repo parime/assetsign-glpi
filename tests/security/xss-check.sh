@@ -77,7 +77,7 @@ for url in \
   "checklistitem.form.php?id=$(id checklistitems_A)" "maintenancechecklistitem.form.php?id=$(id maintenancechecklistitems_A)" \
   "setup.php?entities_id=$(id a)" "config.php?entities_id=$(id a)" "sealsettings.php?entities_id=$(id a)" "budgetsettings.php?entities_id=$(id a)" "charter.form.php?id=$(id charter_A)" "charterversions.php?charters_id=$(id charter_A)" "chartercompliance.php?id=$(id charter_A)" "chartercompliance.php?id=$(id charter_A)&name=%3Csvg%2Fonload%3Dalert(1)%3E" "charter.form.php?id=$(id terms_A)" "charterversions.php?charters_id=$(id terms_A)" "charter.form.php?specific_terms=1&entities_id=$(id a)&example=phone" "charter.form.php?specific_terms=1&entities_id=$(id a)&example=%3Csvg%2Fonload%3Dalert(1)%3E" "qrlabel.php?itemtype=Computer&items_id=$(id computer_A)" \
   assetsign.php maintenance.php movement.php departure.php campaign.php charter.php template.php kit.php accessory.php \
-  checklistitem.php maintenancechecklistitem.php csr.php integrity.php physicalinventory.php recovery.php returnshipment.php disposalrequest.php deadline.php proofexport.php stock.php "stock.php?models=1&by=entity" "stock.php?list=stock&itemtype=Computer&types_id=$(id stock_type_A)" \
+  checklistitem.php maintenancechecklistitem.php csr.php integrity.php physicalinventory.php recovery.php returnshipment.php disposalrequest.php deadline.php proofexport.php mobile.php stock.php "stock.php?models=1&by=entity" "stock.php?list=stock&itemtype=Computer&types_id=$(id stock_type_A)" \
   "physicalinventory.form.php?id=$(id physicalinventory_A)" \
   "assetsign.form.php?itemtype=Computer&items_id=$(id computer_A)" "assetsign.form.php?q=onload" \
   "bulktransfer.php?from=$(id partant_A)&to=$(id technician)" \
@@ -121,6 +121,8 @@ check "onglet Dotation (utilisateur)" "$(tab User 'GlpiPlugin\Assetsign\Equipmen
 check "onglet Dotation (lieu)" "$(tab Location 'GlpiPlugin\Assetsign\EquipmentAllocation' "$(id equipment_place_A)")"
 # Issue #270 : onglet « Plan » d'un lieu et lien sur la fiche du materiel.
 check "onglet Plan (lieu)" "$(tab Location 'GlpiPlugin\Assetsign\FloorPlan' "$(id plan_place_A)")"
+# Issue #657 : plan herite et contour, depuis le lieu contenu.
+check "onglet Plan (lieu contenu)" "$(tab Location 'GlpiPlugin\Assetsign\FloorPlan' "$(id plan_office_A)")"
 # Issue #268 : bloc « Acces du badge » de l'onglet Attributions, et rappel sur la fiche du badge.
 BT=$(id badge_type)
 check "onglet Attributions (badge)" "$(tab "$(sed 's/\\/%5C/g' <<< "$BT")" 'GlpiPlugin\Assetsign\Assetsign' "$(id badge_A)")"

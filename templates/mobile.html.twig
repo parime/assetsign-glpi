@@ -1,0 +1,168 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #377 : page Parc > AssetSign > Mobile (front/mobile.php). Les blocs data-m-* sont remplis par
+   js/offline/mobile.js avec ce que garde CET appareil ; les modèles de lignes sont dans les <template>. #}
+{% if not enabled %}
+  <div class="alert alert-info" role="status">
+    <i class="ti ti-info-circle me-2"></i>{{ __('L\'application mobile n\'est pas activée pour votre entité actuelle. Votre administrateur peut l\'activer dans Configuration > Plugins > AssetSign, onglet Général.', 'assetsign') }}
+  </div>
+{% else %}
+<div class="container-fluid px-0" id="assetsign-mobile"
+     data-account="{{ account }}" data-days="{{ days }}" data-max="{{ max }}" data-base-url="{{ base_url }}"
+     data-version="{{ constant('PLUGIN_ASSETSIGN_VERSION') }}" data-texts="{{ texts|json_encode }}"
+     data-msg-max="{{ __('Choisissez %d inventaires et %d fiches au plus.', 'assetsign')|format(max, max) }}"
+     data-msg-none="{{ __('Cochez au moins un inventaire ou une fiche.', 'assetsign') }}"
+     data-msg-prepared="{{ __('C\'est prêt : vous pouvez partir. Ouvrez AssetSign sans réseau pour saisir.', 'assetsign') }}"
+     data-msg-skipped="{{ __('Certains éléments n\'ont pas été emportés : ils ont changé ou sont hors de portée.', 'assetsign') }}"
+     data-msg-keep="{{ __('Une saisie attend déjà pour une fiche choisie : envoyez-la avant d\'emporter de nouveau cette fiche.', 'assetsign') }}"
+     data-msg-session="{{ __('GLPI n\'a pas accepté la demande : votre session est peut-être terminée. Vos saisies sont intactes. Rechargez la page, connectez-vous, puis recommencez.', 'assetsign') }}"
+     data-msg-network="{{ __('Pas de réponse de GLPI : vérifiez le réseau, puis recommencez. Vos saisies sont intactes et ne seront pas enregistrées deux fois.', 'assetsign') }}"
+     data-msg-storage="{{ __('Ce navigateur refuse d\'enregistrer des données sur l\'appareil (navigation privée, ou espace insuffisant).', 'assetsign') }}"
+     data-msg-sent="{{ __('Saisies enregistrées dans GLPI : %d', 'assetsign') }}"
+     data-msg-left="{{ __('Saisies qui attendent votre décision : %d', 'assetsign') }}"
+     data-msg-erase="{{ __('Effacer toutes les données d\'AssetSign de cet appareil ? Les saisies non envoyées seront perdues.', 'assetsign') }}"
+     data-msg-erased="{{ __('Les données de cet appareil sont effacées.', 'assetsign') }}"
+     data-msg-discard="{{ texts.discard_confirm }}"
+     data-label-scan="{{ __('Scan', 'assetsign') }}" data-label-condition="{{ __('État des lieux', 'assetsign') }}" data-label-photo="{{ __('Photo', 'assetsign') }}"
+     data-label-pending="{{ __('À envoyer', 'assetsign') }}" data-label-conflict="{{ __('À vous de choisir', 'assetsign') }}" data-label-refused="{{ __('Refusée par GLPI', 'assetsign') }}"
+     data-label-markers="{{ __('Repères de défaut : %d', 'assetsign') }}" data-label-empty="{{ __('(vide)', 'assetsign') }}" data-label-checked="{{ __('coché', 'assetsign') }}" data-label-unchecked="{{ __('non coché', 'assetsign') }}">
+
+  <div class="alert alert-warning d-none" role="alert" data-m-unsupported>
+    <h4 class="alert-title"><i class="ti ti-lock-exclamation me-2"></i>{{ __('L\'application ne peut pas fonctionner à cette adresse', 'assetsign') }}</h4>
+    <p class="mb-0">{{ __('Les navigateurs n\'autorisent le travail sans réseau que sur une adresse sécurisée, qui commence par https://. Demandez à votre administrateur d\'activer HTTPS pour GLPI, ou mettez votre navigateur à jour. Le reste d\'AssetSign fonctionne normalement.', 'assetsign') }}</p>
+  </div>
+
+  <div class="alert d-none" role="status" aria-live="polite" data-m-status></div>
+
+  <div class="row g-3" data-m-content>
+    <div class="col-12">
+      <div class="card" data-m-entries-card>
+        <div class="card-header d-flex flex-wrap gap-2">
+          <h3 class="card-title mb-0"><i class="ti ti-cloud-upload me-2"></i>{{ __('Saisies à envoyer', 'assetsign') }}</h3>
+          <span class="badge bg-primary-subtle text-primary-emphasis" data-m-count>0</span>
+          <button type="button" class="btn btn-primary ms-auto" data-m-send disabled><i class="ti ti-send me-1"></i>{{ __('Envoyer à GLPI', 'assetsign') }}</button>
+        </div>
+        <div class="card-body">
+          <p class="text-muted mb-2" data-m-no-entry>{{ __('Aucune saisie n\'attend sur cet appareil.', 'assetsign') }}</p>
+          <ul class="list-group" data-m-entries></ul>
+          <p class="form-text mb-0">{{ __('GLPI enregistre l\'heure de réception comme date officielle. L\'heure de votre appareil est notée à côté, comme simple indication : elle n\'est pas certifiée.', 'assetsign') }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-xl-8">
+      <div class="card">
+        <div class="card-header"><h3 class="card-title mb-0"><i class="ti ti-briefcase me-2"></i>{{ __('Choisir ce que vous emportez', 'assetsign') }}</h3></div>
+        <div class="card-body">
+          <label class="form-label" for="assetsign-mobile-filter">{{ __('Filtrer la liste', 'assetsign') }}</label>
+          <input type="search" class="form-control mb-3" id="assetsign-mobile-filter" autocomplete="off" placeholder="{{ __('Nom, numéro de fiche ou de série', 'assetsign') }}" data-m-filter>
+          <div class="row g-3">
+            <fieldset class="col-12 col-md-6">
+              <legend class="h4"><i class="ti ti-scan me-1"></i>{{ __('Inventaires ouverts', 'assetsign') }}</legend>
+              <div class="overflow-auto" style="max-height: 20rem;">
+                {% for campaign in choices.campaigns %}
+                  <label class="form-check" data-m-choice>
+                    <input type="checkbox" class="form-check-input" name="campaigns" value="{{ campaign.id }}">
+                    <span class="form-check-label">{{ campaign.name }} <span class="text-muted small d-block">{{ campaign.location }}</span></span>
+                  </label>
+                {% else %}
+                  <p class="text-muted">{{ __('Aucun inventaire ouvert que vous puissiez modifier.', 'assetsign') }}</p>
+                {% endfor %}
+              </div>
+            </fieldset>
+            <fieldset class="col-12 col-md-6">
+              <legend class="h4"><i class="ti ti-clipboard-check me-1"></i>{{ __('Fiches pas encore signées', 'assetsign') }}</legend>
+              <div class="overflow-auto" style="max-height: 20rem;">
+                {% for sheet in choices.sheets %}
+                  <label class="form-check" data-m-choice>
+                    <input type="checkbox" class="form-check-input" name="sheets" value="{{ sheet.id }}">
+                    <span class="form-check-label">{{ sheet.item }}{% if sheet.is_mine %} <span class="badge bg-info-subtle text-info-emphasis">{{ __('Ma fiche', 'assetsign') }}</span>{% endif %}
+                      <span class="text-muted small d-block">{{ sheet.type }} {{ sheet.reference }}{% if sheet.serial %} - {{ sheet.serial }}{% endif %}</span></span>
+                  </label>
+                {% else %}
+                  <p class="text-muted">{{ __('Aucune fiche de remise ou de restitution modifiable.', 'assetsign') }}</p>
+                {% endfor %}
+              </div>
+            </fieldset>
+          </div>
+          <div class="d-flex flex-wrap gap-2 mt-3">
+            <button type="button" class="btn btn-primary" data-m-prepare><i class="ti ti-download me-1"></i>{{ __('Garder sur cet appareil', 'assetsign') }}</button>
+            <a class="btn btn-outline-secondary d-none" href="{{ base_url }}offline.html" data-m-open><i class="ti ti-device-mobile me-1"></i>{{ __('Ouvrir la saisie hors ligne', 'assetsign') }}</a>
+          </div>
+          <div class="mt-3 d-none" data-m-prepared>
+            <h4><i class="ti ti-circle-check me-1"></i>{{ __('Déjà sur cet appareil', 'assetsign') }}</h4>
+            <ul class="list-group" data-m-prepared-list></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-xl-4">
+      <div class="card mb-3">
+        <div class="card-header"><h3 class="card-title mb-0"><i class="ti ti-device-mobile-down me-2"></i>{{ __('Installer l\'application', 'assetsign') }}</h3></div>
+        <div class="card-body">
+          <p class="d-none" data-m-installed><span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-check me-1"></i>{{ __('Application ouverte depuis son icône', 'assetsign') }}</span></p>
+          <button type="button" class="btn btn-primary mb-2 d-none" data-m-install><i class="ti ti-download me-1"></i>{{ __('Installer sur cet appareil', 'assetsign') }}</button>
+          <ul class="mb-0 ps-3">
+            <li>{{ __('Android (Chrome, Edge) : menu du navigateur, puis « Installer l\'application » ou « Ajouter à l\'écran d\'accueil ».', 'assetsign') }}</li>
+            <li>{{ __('iPhone et iPad (Safari) : bouton Partager, puis « Sur l\'écran d\'accueil ».', 'assetsign') }}</li>
+            <li>{{ __('Ordinateur (Chrome, Edge) : icône d\'installation dans la barre d\'adresse.', 'assetsign') }}</li>
+          </ul>
+          <p class="form-text mb-0">{{ __('L\'installation est facultative : sans elle, la même adresse fonctionne dans le navigateur.', 'assetsign') }}</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3 class="card-title mb-0"><i class="ti ti-shield-lock me-2"></i>{{ __('Ce que cet appareil garde', 'assetsign') }}</h3></div>
+        <div class="card-body">
+          <ul class="ps-3">
+            <li>{{ __('Inventaires emportés : leur nom et la liste de leurs lieux.', 'assetsign') }}</li>
+            <li>{{ __('Fiches emportées : numéro, nom et numéro de série du matériel, observations et points de contrôle. Pas le nom de la personne qui reçoit le matériel.', 'assetsign') }}</li>
+            <li>{{ __('Vos saisies et vos photos, jusqu\'à leur envoi.', 'assetsign') }}</li>
+            <li>{{ __('Votre numéro de compte GLPI et les textes de l\'écran. Ni mot de passe, ni page de GLPI.', 'assetsign') }}</li>
+          </ul>
+          <p>{{ _n('Tout est effacé après %d jour, à la déconnexion, ou si un autre compte se connecte à GLPI sur cet appareil.', 'Tout est effacé après %d jours, à la déconnexion, ou si un autre compte se connecte à GLPI sur cet appareil.', days, 'assetsign')|format(days) }} {{ __('Verrouillez votre appareil avec un code : sans réseau, GLPI ne peut pas vérifier qui le tient.', 'assetsign') }}</p>
+          <button type="button" class="btn btn-outline-danger" data-m-erase><i class="ti ti-trash me-1"></i>{{ __('Effacer les données de cet appareil', 'assetsign') }}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <template data-m-entry-template>
+    <li class="list-group-item">
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <span class="badge" data-f-state></span><strong data-f-kind></strong><span class="text-break" data-f-title></span>
+        <button type="button" class="btn btn-sm btn-ghost-danger ms-auto" data-f-remove><i class="ti ti-trash me-1"></i>{{ __('Supprimer ma saisie', 'assetsign') }}</button>
+      </div>
+      <div class="text-muted small" data-f-detail></div>
+      <div class="mt-1" data-f-message></div>
+      <div class="d-none mt-2" data-f-conflict>
+        <div class="table-responsive">
+          <table class="table table-sm mb-2">
+            <thead><tr><th><span class="visually-hidden">{{ __('Élément', 'assetsign') }}</span></th><th>{{ __('Ma saisie', 'assetsign') }}</th><th>{{ __('Dans GLPI', 'assetsign') }}</th></tr></thead>
+            <tbody data-f-compare></tbody>
+          </table>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" class="btn btn-sm btn-primary" data-f-mine><i class="ti ti-replace me-1"></i>{{ __('Remplacer par ma saisie', 'assetsign') }}</button>
+          <button type="button" class="btn btn-sm btn-outline-secondary" data-f-theirs><i class="ti ti-arrow-back-up me-1"></i>{{ __('Garder la version de GLPI', 'assetsign') }}</button>
+        </div>
+      </div>
+    </li>
+  </template>
+</div>
+{# defer : GLPI charge guard.js en bas de page, ces deux scripts passent après lui. #}
+<script defer src="{{ base_url }}js/offline/store.js?v={{ constant('PLUGIN_ASSETSIGN_VERSION') }}"></script>
+<script defer src="{{ base_url }}js/offline/mobile.js?v={{ constant('PLUGIN_ASSETSIGN_VERSION') }}"></script>
+{% endif %}
