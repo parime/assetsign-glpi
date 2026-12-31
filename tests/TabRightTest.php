@@ -353,10 +353,8 @@ final class TabRightTest extends AssetsignTestCase
 
        $this->assertTrue($shown);
        $this->assertStringContainsString('id="assetsign-tab-rights-help"', $html);
-       preg_match_all('/<input[^>]*type="checkbox"[^>]*>/', $html, $checkboxes);
       foreach (self::tabs() as $name => [$class, $group, $right]) {
-          $boxes = array_filter($checkboxes[0], static fn (string $box): bool => str_contains($box, 'name="_' . $right . '[' . READ . '_'));
-          $this->assertCount(1, $boxes, $name);
+          $this->assertSame(1, substr_count($html, 'name="_' . $right . '[' . READ . '_'), $name);
           $this->assertStringContainsString(htmlescape(TabRight::getLabel($class, $group)), $html, $name);
       }
        $fields = [...array_column(TabRight::getRightsMatrix(TabRight::TICKET), 'field'), ...array_column(TabRight::getRightsMatrix(TabRight::ASSET), 'field'), ...array_column(Profile::getRightsMatrix(), 'field')];
