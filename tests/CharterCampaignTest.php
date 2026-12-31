@@ -71,7 +71,7 @@ final class CharterCampaignTest extends AssetsignTestCase
    }
 
    private function launchCharter(int $entityId, string $deadline = '+30 days'): Campaign {
-       return Campaign::launch([
+       return $this->launchAsAnnounced([
            'name'          => '',
            'type'          => CampaignLogic::TYPE_CHARTER,
            'entities_id'   => $entityId,
@@ -263,10 +263,7 @@ final class CharterCampaignTest extends AssetsignTestCase
 
        // L'ancienne campagne est encore en cours : on la clôt, comme le ferait le gestionnaire.
        $first->close();
-       $resign = Campaign::launch([
-           'name' => '', 'type' => CampaignLogic::TYPE_CHARTER, 'only_outdated' => true, 'entities_id' => $entityId,
-           'is_recursive' => false, 'groups_id' => 0, 'profiles_id' => 0, 'date_deadline' => date('Y-m-d', strtotime('+30 days')),
-       ]);
+       $resign = $this->launchAsAnnounced(Campaign::resignInput($entityId, 0));
        $this->assertSame([$signer], array_map('intval', array_column($resign->getAttestations(), 'users_id')));
        $this->assertNotSame($first->fields['charter_hash'], $resign->fields['charter_hash']);
        $this->assertStringContainsString('signaler les incidents', (string) $resign->fields['charter_content']);

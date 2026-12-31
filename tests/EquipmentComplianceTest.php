@@ -726,4 +726,19 @@ final class EquipmentComplianceTest extends AssetsignTestCase
          $this->assertStringNotContainsString($raw, $html);
       }
    }
+
+   public function testCreatingAProfileTellsHowToGiveIt(): void {
+      $message = function (array $extra): string {
+         $_SESSION['MESSAGE_AFTER_REDIRECT'] = [];
+         $this->profile(['Phone:0' => 1], $extra);
+
+         return implode('', $_SESSION['MESSAGE_AFTER_REDIRECT'][INFO] ?? []);
+      };
+      $forPeople = $message([]);
+
+      $this->assertStringContainsString(User::getSearchURL(), $forPeople);
+      $this->assertStringContainsString(Location::getSearchURL(), $message(['target_itemtype' => Location::class]));
+      $this->assertNotSame($forPeople, $message(['is_active' => 0]), 'Un profil inactif ne peut pas encore être donné.');
+      $this->assertStringNotContainsString(User::getSearchURL(), $message(['_no_message' => 1]));
+   }
 }

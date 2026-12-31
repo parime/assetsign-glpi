@@ -229,6 +229,22 @@ abstract class AssetsignTestCase extends TestCase
         ], $extra));
     }
 
+    /**
+     * Lance une campagne et vérifie que le nombre de personnes affiché avant le lancement est celui des
+     * personnes réellement invitées.
+     *
+     * @param array<string, mixed> $input
+     */
+    protected function launchAsAnnounced(array $input): \GlpiPlugin\Assetsign\Campaign
+    {
+        $announced = \GlpiPlugin\Assetsign\Campaign::countPeopleToInvite($input);
+        $campaign = \GlpiPlugin\Assetsign\Campaign::launch($input);
+        self::assertNotNull($campaign);
+        self::assertCount($announced, $campaign->getAttestations(), 'Nombre annoncé avant le lancement.');
+
+        return $campaign;
+    }
+
     /** Cree un Computer minimal (nom + entite), pour les tests de declenchement. */
     protected function createTestComputer(int $entitiesId, string $name): \Computer
     {

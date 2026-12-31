@@ -109,7 +109,7 @@ class AssetsignFormControllerTest extends AssetsignTestCase
         $controller = new AssetsignFormController();
 
         $draft = $this->createBareAssetsign($entityId, Assetsign::TYPE_HANDOVER, Assetsign::STATUS_DRAFT);
-        $controller->discardDraft($draft);
+        $trashed = $controller->discardDraft($draft);
         $draft->getFromDB($draft->getID());
         $this->assertSame(Assetsign::STATUS_CANCELLED, (int) $draft->fields['status']);
         $this->assertSame(1, (int) $draft->fields['is_deleted'], 'Un brouillon jamais envoyé part à la corbeille.');
@@ -117,10 +117,11 @@ class AssetsignFormControllerTest extends AssetsignTestCase
         $sent = $this->createBareAssetsign($entityId, Assetsign::TYPE_HANDOVER, Assetsign::STATUS_SENT);
         $sent->update(['id' => $sent->getID(), 'date_sent' => date('Y-m-d H:i:s')]);
         $sent->getFromDB($sent->getID());
-        $controller->discardDraft($sent);
+        $cancelled = $controller->discardDraft($sent);
         $sent->getFromDB($sent->getID());
         $this->assertSame(Assetsign::STATUS_CANCELLED, (int) $sent->fields['status']);
-        $this->assertSame(0, (int) $sent->fields['is_deleted'], 'Une feuille déjà envoyée reste visible, annulée.');
+        $this->assertSame(0, (int) $sent->fields['is_deleted'], 'Une fiche déjà envoyée reste visible, annulée.');
+        $this->assertNotSame($trashed, $cancelled, 'Le message dit ce que la fiche est devenue.');
     }
 
     public function testAddAccessoryThenRemoveAccessoryDelegateToModel(): void
