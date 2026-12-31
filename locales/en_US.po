@@ -15588,3 +15588,42 @@ msgstr "Excluded groups"
 
 msgid "Profils exclus"
 msgstr "Excluded profiles"
+
+msgid "%s (désactivé)"
+msgstr "%s (disabled)"
+
+msgid "n° %d, non visible avec vos droits"
+msgstr "no. %d, not visible with your rights"
+
+msgid "Un choix supprimé de GLPI, désactivé ou non visible reste enregistré tant que vous ne le retirez pas."
+msgstr "A choice that was deleted from GLPI, disabled or not visible stays saved until you remove it."
+
+msgid "États du matériel concernés"
+msgstr "Asset statuses concerned"
+
+msgid "Liste vide : l'État du matériel ne déclenche rien."
+msgstr "Empty list: the asset status triggers nothing."
+
+msgid "Choisissez les États qui signifient que le matériel n'est plus dans le parc : perdu, volé, recyclé... Un État parent exclut aussi tous ses sous-États."
+msgstr "Choose the statuses meaning that the asset is no longer in the inventory: lost, stolen, recycled... A parent status also excludes all its child statuses."
+
+msgid "Déjà exclus par les réglages de l'onglet Sortie du parc : %s"
+msgstr "Already excluded by the settings of the “Leaving the inventory” tab: %s"
+
+msgid "Déjà exclus avec leur État parent : %s"
+msgstr "Already excluded with their parent status: %s"
+
+msgid "Types gérés"
+msgstr "Managed types"
+
+msgid "Le plugin n'agit jamais sur un type absent de cette liste. Liste vide : ordinateurs, écrans, périphériques et téléphones."
+msgstr "The plugin never acts on a type missing from this list. Empty list: computers, monitors, devices and phones."
+
+msgid "Consultation seule : votre profil ne permet pas de modifier ces réglages."
+msgstr "View only: your profile does not allow you to change these settings."
+
+msgid "Un État qui n'existe pas ou n'est pas visible dans cette entité n'a pas été enregistré."
+msgstr "A status that does not exist or is not visible in this entity was not saved."
+
+msgid "Un accessoire qui n'existe pas, est désactivé ou n'est pas visible n'a pas été ajouté au kit."
+msgstr "An accessory that does not exist, is disabled or is not visible was not added to the kit."

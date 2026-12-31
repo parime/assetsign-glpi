@@ -15862,3 +15862,42 @@ msgstr "Gruppi esclusi"
 
 msgid "Profils exclus"
 msgstr "Profili esclusi"
+
+msgid "%s (désactivé)"
+msgstr "%s (disattivato)"
+
+msgid "n° %d, non visible avec vos droits"
+msgstr "n. %d, non visibile con i suoi diritti"
+
+msgid "Un choix supprimé de GLPI, désactivé ou non visible reste enregistré tant que vous ne le retirez pas."
+msgstr "Una scelta eliminata da GLPI, disattivata o non visibile resta salvata finché non la si rimuove."
+
+msgid "États du matériel concernés"
+msgstr "Stati del dispositivo interessati"
+
+msgid "Liste vide : l'État du matériel ne déclenche rien."
+msgstr "Elenco vuoto: lo stato del dispositivo non attiva nulla."
+
+msgid "Choisissez les États qui signifient que le matériel n'est plus dans le parc : perdu, volé, recyclé... Un État parent exclut aussi tous ses sous-États."
+msgstr "Scegliere gli stati che indicano che il dispositivo non è più nel parco: perso, rubato, riciclato... Uno stato padre esclude anche tutti i suoi sottostati."
+
+msgid "Déjà exclus par les réglages de l'onglet Sortie du parc : %s"
+msgstr "Già esclusi dalle impostazioni della scheda «Uscita dal parco»: %s"
+
+msgid "Déjà exclus avec leur État parent : %s"
+msgstr "Già esclusi con il loro stato padre: %s"
+
+msgid "Types gérés"
+msgstr "Tipi gestiti"
+
+msgid "Le plugin n'agit jamais sur un type absent de cette liste. Liste vide : ordinateurs, écrans, périphériques et téléphones."
+msgstr "Il plugin non agisce mai su un tipo assente da questo elenco. Elenco vuoto: computer, monitor, periferiche e telefoni."
+
+msgid "Consultation seule : votre profil ne permet pas de modifier ces réglages."
+msgstr "Sola consultazione: il suo profilo non consente di modificare queste impostazioni."
+
+msgid "Un État qui n'existe pas ou n'est pas visible dans cette entité n'a pas été enregistré."
+msgstr "Uno stato inesistente o non visibile in questa entità non è stato salvato."
+
+msgid "Un accessoire qui n'existe pas, est désactivé ou n'est pas visible n'a pas été ajouté au kit."
+msgstr "Un accessorio inesistente, disattivato o non visibile non è stato aggiunto al kit."

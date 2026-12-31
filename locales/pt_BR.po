@@ -15820,3 +15820,42 @@ msgstr "Grupos excluídos"
 
 msgid "Profils exclus"
 msgstr "Perfis excluídos"
+
+msgid "%s (désactivé)"
+msgstr "%s (desativado)"
+
+msgid "n° %d, non visible avec vos droits"
+msgstr "nº %d, não visível com suas permissões"
+
+msgid "Un choix supprimé de GLPI, désactivé ou non visible reste enregistré tant que vous ne le retirez pas."
+msgstr "Uma opção excluída do GLPI, desativada ou não visível continua salva até que você a remova."
+
+msgid "États du matériel concernés"
+msgstr "Status do ativo envolvidos"
+
+msgid "Liste vide : l'État du matériel ne déclenche rien."
+msgstr "Lista vazia: o status do ativo não aciona nada."
+
+msgid "Choisissez les États qui signifient que le matériel n'est plus dans le parc : perdu, volé, recyclé... Un État parent exclut aussi tous ses sous-États."
+msgstr "Escolha os status que significam que o ativo não está mais no parque: perdido, roubado, reciclado... Um status pai também exclui todos os seus substatus."
+
+msgid "Déjà exclus par les réglages de l'onglet Sortie du parc : %s"
+msgstr "Já excluídos pelas configurações da aba “Saída do parque”: %s"
+
+msgid "Déjà exclus avec leur État parent : %s"
+msgstr "Já excluídos com seu status pai: %s"
+
+msgid "Types gérés"
+msgstr "Tipos gerenciados"
+
+msgid "Le plugin n'agit jamais sur un type absent de cette liste. Liste vide : ordinateurs, écrans, périphériques et téléphones."
+msgstr "O plugin nunca age sobre um tipo ausente desta lista. Lista vazia: computadores, monitores, periféricos e telefones."
+
+msgid "Consultation seule : votre profil ne permet pas de modifier ces réglages."
+msgstr "Somente consulta: seu perfil não permite alterar estas configurações."
+
+msgid "Un État qui n'existe pas ou n'est pas visible dans cette entité n'a pas été enregistré."
+msgstr "Um status que não existe ou não é visível nesta entidade não foi salvo."
+
+msgid "Un accessoire qui n'existe pas, est désactivé ou n'est pas visible n'a pas été ajouté au kit."
+msgstr "Um acessório que não existe, está desativado ou não é visível não foi adicionado ao kit."

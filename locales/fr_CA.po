@@ -15821,3 +15821,42 @@ msgstr "Groupes exclus"
 
 msgid "Profils exclus"
 msgstr "Profils exclus"
+
+msgid "%s (désactivé)"
+msgstr "%s (désactivé)"
+
+msgid "n° %d, non visible avec vos droits"
+msgstr "n° %d, non visible avec vos droits"
+
+msgid "Un choix supprimé de GLPI, désactivé ou non visible reste enregistré tant que vous ne le retirez pas."
+msgstr "Un choix supprimé de GLPI, désactivé ou non visible reste enregistré tant que vous ne le retirez pas."
+
+msgid "États du matériel concernés"
+msgstr "États du matériel concernés"
+
+msgid "Liste vide : l'État du matériel ne déclenche rien."
+msgstr "Liste vide : l'État du matériel ne déclenche rien."
+
+msgid "Choisissez les États qui signifient que le matériel n'est plus dans le parc : perdu, volé, recyclé... Un État parent exclut aussi tous ses sous-États."
+msgstr "Choisissez les États qui signifient que le matériel n'est plus dans le parc : perdu, volé, recyclé... Un État parent exclut aussi tous ses sous-États."
+
+msgid "Déjà exclus par les réglages de l'onglet Sortie du parc : %s"
+msgstr "Déjà exclus par les réglages de l'onglet Sortie du parc : %s"
+
+msgid "Déjà exclus avec leur État parent : %s"
+msgstr "Déjà exclus avec leur État parent : %s"
+
+msgid "Types gérés"
+msgstr "Types gérés"
+
+msgid "Le plugin n'agit jamais sur un type absent de cette liste. Liste vide : ordinateurs, écrans, périphériques et téléphones."
+msgstr "Le plugin n'agit jamais sur un type absent de cette liste. Liste vide : ordinateurs, écrans, périphériques et téléphones."
+
+msgid "Consultation seule : votre profil ne permet pas de modifier ces réglages."
+msgstr "Consultation seule : votre profil ne permet pas de modifier ces réglages."
+
+msgid "Un État qui n'existe pas ou n'est pas visible dans cette entité n'a pas été enregistré."
+msgstr "Un État qui n'existe pas ou n'est pas visible dans cette entité n'a pas été enregistré."
+
+msgid "Un accessoire qui n'existe pas, est désactivé ou n'est pas visible n'a pas été ajouté au kit."
+msgstr "Un accessoire qui n'existe pas, est désactivé ou n'est pas visible n'a pas été ajouté au kit."

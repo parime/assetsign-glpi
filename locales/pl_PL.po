@@ -15854,3 +15854,42 @@ msgstr "Wykluczone grupy"
 
 msgid "Profils exclus"
 msgstr "Wykluczone profile"
+
+msgid "%s (désactivé)"
+msgstr "%s (wyłączony)"
+
+msgid "n° %d, non visible avec vos droits"
+msgstr "nr %d, niewidoczny przy Twoich uprawnieniach"
+
+msgid "Un choix supprimé de GLPI, désactivé ou non visible reste enregistré tant que vous ne le retirez pas."
+msgstr "Wybór usunięty z GLPI, wyłączony lub niewidoczny pozostaje zapisany, dopóki go nie usuniesz."
+
+msgid "États du matériel concernés"
+msgstr "Statusy sprzętu, których to dotyczy"
+
+msgid "Liste vide : l'État du matériel ne déclenche rien."
+msgstr "Pusta lista: status sprzętu niczego nie uruchamia."
+
+msgid "Choisissez les États qui signifient que le matériel n'est plus dans le parc : perdu, volé, recyclé... Un État parent exclut aussi tous ses sous-États."
+msgstr "Wybierz statusy oznaczające, że sprzętu nie ma już w zasobach: zgubiony, skradziony, oddany do recyklingu... Status nadrzędny wyklucza też wszystkie swoje statusy podrzędne."
+
+msgid "Déjà exclus par les réglages de l'onglet Sortie du parc : %s"
+msgstr "Już wykluczone przez ustawienia karty „Wycofanie z zasobów”: %s"
+
+msgid "Déjà exclus avec leur État parent : %s"
+msgstr "Już wykluczone wraz ze statusem nadrzędnym: %s"
+
+msgid "Types gérés"
+msgstr "Obsługiwane typy"
+
+msgid "Le plugin n'agit jamais sur un type absent de cette liste. Liste vide : ordinateurs, écrans, périphériques et téléphones."
+msgstr "Wtyczka nigdy nie działa na typ, którego nie ma na tej liście. Pusta lista: komputery, monitory, urządzenia peryferyjne i telefony."
+
+msgid "Consultation seule : votre profil ne permet pas de modifier ces réglages."
+msgstr "Tylko podgląd: Twój profil nie pozwala zmieniać tych ustawień."
+
+msgid "Un État qui n'existe pas ou n'est pas visible dans cette entité n'a pas été enregistré."
+msgstr "Status, który nie istnieje lub nie jest widoczny w tej jednostce, nie został zapisany."
+
+msgid "Un accessoire qui n'existe pas, est désactivé ou n'est pas visible n'a pas été ajouté au kit."
+msgstr "Akcesorium, które nie istnieje, jest wyłączone lub niewidoczne, nie zostało dodane do zestawu."

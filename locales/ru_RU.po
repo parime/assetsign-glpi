@@ -17228,3 +17228,42 @@ msgstr "Группы, которые не включены"
 
 msgid "Profils exclus"
 msgstr "Профили, которые не включены"
+
+msgid "%s (désactivé)"
+msgstr "%s (отключено)"
+
+msgid "n° %d, non visible avec vos droits"
+msgstr "№ %d, не виден с вашими правами"
+
+msgid "Un choix supprimé de GLPI, désactivé ou non visible reste enregistré tant que vous ne le retirez pas."
+msgstr "Вариант, удаленный из GLPI, отключенный или невидимый, остается сохраненным, пока вы его не уберете."
+
+msgid "États du matériel concernés"
+msgstr "Соответствующие статусы оборудования"
+
+msgid "Liste vide : l'État du matériel ne déclenche rien."
+msgstr "Пустой список: статус оборудования ничего не запускает."
+
+msgid "Choisissez les États qui signifient que le matériel n'est plus dans le parc : perdu, volé, recyclé... Un État parent exclut aussi tous ses sous-États."
+msgstr "Выберите статусы, означающие, что оборудования больше нет в парке: утеряно, украдено, утилизировано... Родительский статус исключает и все свои дочерние статусы."
+
+msgid "Déjà exclus par les réglages de l'onglet Sortie du parc : %s"
+msgstr "Уже исключены настройками вкладки «Выбытие из инвентаря»: %s"
+
+msgid "Déjà exclus avec leur État parent : %s"
+msgstr "Уже исключены вместе с родительским статусом: %s"
+
+msgid "Types gérés"
+msgstr "Управляемые типы"
+
+msgid "Le plugin n'agit jamais sur un type absent de cette liste. Liste vide : ordinateurs, écrans, périphériques et téléphones."
+msgstr "Плагин никогда не действует на тип, которого нет в этом списке. Пустой список: компьютеры, мониторы, периферийные устройства и телефоны."
+
+msgid "Consultation seule : votre profil ne permet pas de modifier ces réglages."
+msgstr "Только просмотр: ваш профиль не позволяет изменять эти настройки."
+
+msgid "Un État qui n'existe pas ou n'est pas visible dans cette entité n'a pas été enregistré."
+msgstr "Статус, который не существует или не виден в этой организации, не сохранен."
+
+msgid "Un accessoire qui n'existe pas, est désactivé ou n'est pas visible n'a pas été ajouté au kit."
+msgstr "Аксессуар, который не существует, отключен или не виден, не добавлен в комплект."

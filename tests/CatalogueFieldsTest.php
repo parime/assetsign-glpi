@@ -155,7 +155,7 @@ class CatalogueFieldsTest extends AssetsignTestCase
 
         $this->assertMatchesRegularExpression('/name="item_lines\[Monitor\]"[^>]*value="1"/', $lines);
         $this->assertStringContainsString('PHPUnit Sacoche kit', $accessories);
-        $this->assertMatchesRegularExpression('/value="' . $accessoryId . '"[^>]*checked/', $accessories, 'L\'accessoire du kit reste coché.');
+        $this->assertMatchesRegularExpression('/value=["\']' . $accessoryId . '["\'][^>]*selected/', $accessories, 'L\'accessoire du kit reste choisi.');
         $this->assertSame('', $this->capture(fn () => $kit->displaySpecificTypeField($kitId, ['type' => 'inconnu'])));
     }
 

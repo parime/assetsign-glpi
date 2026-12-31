@@ -16005,3 +16005,42 @@ msgstr "Ausgeschlossene Gruppen"
 
 msgid "Profils exclus"
 msgstr "Ausgeschlossene Profile"
+
+msgid "%s (désactivé)"
+msgstr "%s (deaktiviert)"
+
+msgid "n° %d, non visible avec vos droits"
+msgstr "Nr. %d, mit Ihren Rechten nicht sichtbar"
+
+msgid "Un choix supprimé de GLPI, désactivé ou non visible reste enregistré tant que vous ne le retirez pas."
+msgstr "Eine in GLPI gelöschte, deaktivierte oder nicht sichtbare Auswahl bleibt gespeichert, bis Sie sie entfernen."
+
+msgid "États du matériel concernés"
+msgstr "Betroffene Gerätestatus"
+
+msgid "Liste vide : l'État du matériel ne déclenche rien."
+msgstr "Leere Liste: Der Gerätestatus löst nichts aus."
+
+msgid "Choisissez les États qui signifient que le matériel n'est plus dans le parc : perdu, volé, recyclé... Un État parent exclut aussi tous ses sous-États."
+msgstr "Wählen Sie die Status, die bedeuten, dass das Gerät nicht mehr im Bestand ist: verloren, gestohlen, recycelt... Ein übergeordneter Status schließt auch alle seine Unterstatus aus."
+
+msgid "Déjà exclus par les réglages de l'onglet Sortie du parc : %s"
+msgstr "Bereits durch die Einstellungen des Reiters „Ausscheiden aus dem Bestand“ ausgeschlossen: %s"
+
+msgid "Déjà exclus avec leur État parent : %s"
+msgstr "Bereits mit ihrem übergeordneten Status ausgeschlossen: %s"
+
+msgid "Types gérés"
+msgstr "Verwaltete Typen"
+
+msgid "Le plugin n'agit jamais sur un type absent de cette liste. Liste vide : ordinateurs, écrans, périphériques et téléphones."
+msgstr "Das Plugin wirkt nie auf einen Typ, der in dieser Liste fehlt. Leere Liste: Computer, Bildschirme, Peripheriegeräte und Telefone."
+
+msgid "Consultation seule : votre profil ne permet pas de modifier ces réglages."
+msgstr "Nur Ansicht: Ihr Profil erlaubt keine Änderung dieser Einstellungen."
+
+msgid "Un État qui n'existe pas ou n'est pas visible dans cette entité n'a pas été enregistré."
+msgstr "Ein Status, der nicht existiert oder in dieser Entität nicht sichtbar ist, wurde nicht gespeichert."
+
+msgid "Un accessoire qui n'existe pas, est désactivé ou n'est pas visible n'a pas été ajouté au kit."
+msgstr "Ein Zubehör, das nicht existiert, deaktiviert oder nicht sichtbar ist, wurde dem Kit nicht hinzugefügt."
