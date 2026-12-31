@@ -1,0 +1,41 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #657 : depuis le lieu qui porte le plan, choix du lieu à dessiner. floorplan-outlines.js trie la
+   liste : sans contour d'abord, puis dans l'ordre de l'arborescence.
+   Paramètres : outlines (dessinés puis non dessinés), draw_limit. #}
+{% set editable = outlines|filter(o => o.can_edit) %}
+{% if editable %}
+  {% set waiting = editable|filter(o => not o.points)|length %}
+  <details class="card mb-3" data-outline-picker{{ outlines|filter(o => o.points) ? '' : ' open' }}>
+    <summary class="card-body p-2"><strong>{{ __('Lieux à dessiner', 'assetsign') }}</strong> (<span data-pick-count>{{ waiting }}</span>)</summary>
+    <div class="card-body p-2">
+      <p class="small mb-2">{{ __('Choisissez un lieu, tracez-le sur le plan, puis passez au suivant.', 'assetsign') }}</p>
+      <label class="form-label mb-1" for="assetsign-plan-place">{{ __('Chercher un lieu', 'assetsign') }}</label>
+      <input type="search" class="form-control form-control-sm mb-2" id="assetsign-plan-place" autocomplete="off" data-pick-search>
+      <ul class="list-group assetsign-plan-picker" data-pick-list>
+        {% for outline in editable %}
+          <li class="list-group-item p-0" data-pick="{{ outline.id }}" data-search="{{ outline.parents }} {{ outline.name }}" data-drawn="{{ outline.points ? 1 : 0 }}">
+            <button type="button" class="assetsign-plan-row w-100 text-start p-2" data-outline-edit="{{ outline.id }}">
+              <i class="ti ti-polygon me-1" aria-hidden="true"></i>{{ outline.name }}
+              <span class="badge bg-success-subtle text-success-emphasis ms-1{{ outline.points ? '' : ' d-none' }}" data-pick-drawn>{{ __('Dessiné', 'assetsign') }}</span>
+              {% if outline.parents %}<span class="d-block small text-secondary">{{ outline.parents }}</span>{% endif %}
+            </button>
+          </li>
+        {% endfor %}
+      </ul>
+      {% if draw_limit %}<p class="small text-secondary mt-2 mb-0">{{ __('Seuls les %d premiers lieux sans contour sont proposés. Les suivants apparaîtront au fur et à mesure, après rechargement de la page.', 'assetsign')|format(draw_limit) }}</p>{% endif %}
+    </div>
+  </details>
+{% endif %}

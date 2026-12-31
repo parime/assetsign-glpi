@@ -31,6 +31,7 @@
     var names = root.querySelector('#assetsign-plan-names');
     var placing = root.querySelector('#assetsign-plan-edit');
     var tools = root.querySelector('[data-outline-tools]');
+    var picker = root.querySelector('[data-pick-list]'); // Seulement sur la fiche du lieu qui porte le plan.
     var draft = root.querySelector('[data-outline-draft]');
     var text = tools.dataset;
     var min = parseInt(text.min, 10);
@@ -113,7 +114,7 @@
             handle.classList.toggle('is-selected', index === selected);
             handle.setAttribute('aria-label', describe(index));
         });
-        tool('save').disabled = points.length < min;
+        tool('save').disabled = tool('save-next').disabled = points.length < min;
         tool('remove').disabled = selected < 0;
         tool('rectangle').hidden = points.length > 0;
     }
@@ -268,6 +269,7 @@
         }
         tools.hidden = false;
         tool('title').textContent = format(text.textTitle, nameOf(id));
+        tool('save-next').hidden = !fromPicker(opener) || nextPick(id) === null;
         existing.split(' ').filter(Boolean).forEach(function (pair, index) {
             var handle = createHandle();
             points.push(pair.split(',').map(Number));
@@ -331,6 +333,21 @@
         });
     }
 
+    function surface(outline) {
+        var corners = outline.querySelector('polygon').getAttribute('points').split(' ').map(function (pair) { return pair.split(',').map(Number); });
+        return Math.abs(corners.reduce(function (sum, corner, index) {
+            var next = corners[(index + 1) % corners.length];
+            return sum + corner[0] * next[1] - next[0] * corner[1];
+        }, 0));
+    }
+
+    // Comme au chargement : les petits contours au-dessus, un secteur ne doit pas couvrir ses bureaux.
+    function stack() {
+        var drawn = Array.prototype.slice.call(root.querySelectorAll('[data-plan-outline]:not(.d-none)'));
+        drawn.sort(function (a, b) { return surface(b) - surface(a); });
+        drawn.forEach(function (outline) { draft.parentNode.insertBefore(outline, draft); });
+    }
+
     // Contour, nom, liste et boutons d'un lieu, après l'enregistrement.
     function show(id, outline) {
         var drawn = outline.drawn;
@@ -353,17 +370,30 @@
         var count = root.querySelectorAll('[data-outline-row]:not(.d-none)').length;
         root.querySelector('[data-outline-count]').textContent = count;
         root.querySelector('[data-outline-none]').classList.toggle('d-none', count > 0);
+        stack();
+        updatePick(id, drawn);
     }
 
-    function save() {
+    function save(goOn) {
         var id = drawing.id;
-        tool('save').disabled = true;
+        var next = fromPicker(drawing.opener) ? nextPick(id) : null;
+        tool('save').disabled = tool('save-next').disabled = true;
         send(id, 'outline', { points: JSON.stringify(points) }).then(function (outline) {
             show(id, outline);
             close(false);
-            say(format(text.textSaved, nameOf(id)));
+            if (next === null) {
+                say(format(text.textSaved, nameOf(id)));
+                return;
+            }
+            var button = next.querySelector('[data-outline-edit]');
+            if (goOn) {
+                open(next.dataset.pick, button);
+            } else {
+                button.focus();
+            }
+            say(format(text.textNext, nameOf(id), nameOf(next.dataset.pick)));
         }).catch(function (error) {
-            tool('save').disabled = false;
+            tool('save').disabled = tool('save-next').disabled = false;
             say(error.message === '400' ? text.textInvalid : text.textFailed);
         });
     }
@@ -375,10 +405,74 @@
         send(id, 'erase_outline').then(function (outline) {
             show(id, outline);
             // Le bouton utilisé vient de disparaître : le focus va au dessin, ou à la liste.
-            var edit = find('outline-edit', id);
-            (edit.offsetParent ? edit : root.querySelector('[data-outline-title-list]')).focus();
+            var edit = Array.prototype.filter.call(root.querySelectorAll('[data-outline-edit="' + id + '"]'), function (button) { return button.offsetParent; })[0];
+            (edit || root.querySelector('[data-outline-title-list]')).focus();
             say(format(text.textErased, nameOf(id)));
         }).catch(function () { say(text.textFailed); });
+    }
+
+    // ------------------------------------------- Choix du lieu à dessiner
+
+    function fromPicker(button) {
+        return picker !== null && picker.contains(button);
+    }
+
+    function picks() {
+        return picker === null ? [] : Array.prototype.slice.call(picker.children);
+    }
+
+    // Lieu sans contour qui suit celui-ci dans la liste, recherche comprise ; à la fin, le premier qui reste.
+    function nextPick(id) {
+        var rows = picks();
+        var from = rows.findIndex(function (row) { return row.dataset.pick === id; });
+        return rows.slice(from + 1).concat(rows.slice(0, from)).find(function (row) {
+            return row.dataset.drawn === '0' && !row.hidden;
+        }) || null;
+    }
+
+    // Sans contour d'abord, puis dans l'ordre de l'arborescence.
+    function arrange() {
+        picks().sort(function (a, b) {
+            return a.dataset.drawn - b.dataset.drawn || a.dataset.order - b.dataset.order;
+        }).forEach(function (row) { picker.appendChild(row); });
+    }
+
+    function updatePick(id, drawn) {
+        var row = picks().find(function (one) { return one.dataset.pick === id; });
+        if (!row) {
+            return;
+        }
+        row.dataset.drawn = drawn ? '1' : '0';
+        row.querySelector('[data-pick-drawn]').classList.toggle('d-none', !drawn);
+        arrange();
+        root.querySelector('[data-pick-count]').textContent = picks().filter(function (one) { return one.dataset.drawn === '0'; }).length;
+    }
+
+    function fold(value) {
+        return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    }
+
+    if (picker !== null) {
+        var search = root.querySelector('[data-pick-search]');
+        // Rang dans l'arborescence, gardé quand un lieu change de groupe.
+        picks().sort(function (a, b) {
+            return a.dataset.search.localeCompare(b.dataset.search, undefined, { numeric: true });
+        }).forEach(function (row, index) { row.dataset.order = index; });
+        arrange();
+        search.addEventListener('input', function () {
+            var words = fold(search.value).split(/\s+/).filter(Boolean);
+            picks().forEach(function (row) {
+                var value = fold(row.dataset.search);
+                row.hidden = !words.every(function (word) { return value.indexOf(word) !== -1; });
+            });
+            say(format(root.dataset.textFound, picks().filter(function (row) { return !row.hidden; }).length));
+        });
+        // La recherche est dans la page : Entrée ne doit rien envoyer.
+        search.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+            }
+        });
     }
 
     // ---------------------------------------------------------- Commandes
@@ -389,7 +483,8 @@
     root.querySelectorAll('[data-outline-erase]').forEach(function (button) {
         button.addEventListener('click', function () { erase(button.dataset.outlineErase); });
     });
-    tool('save').addEventListener('click', save);
+    tool('save').addEventListener('click', function () { save(false); });
+    tool('save-next').addEventListener('click', function () { save(true); });
     tool('add').addEventListener('click', addPoint);
     tool('remove').addEventListener('click', removePoint);
     tool('cancel').addEventListener('click', cancel);

@@ -18326,3 +18326,35 @@ msgstr ""
 #: templates/floorplan_tab.html.twig
 msgid "Un lieu qui le contient a un plan, mais son image est introuvable :"
 msgstr ""
+
+#: templates/_floorplan_picker.html.twig
+msgid "Chercher un lieu"
+msgstr ""
+
+#: templates/_floorplan_draw.html.twig
+#, php-format
+msgid "Contour enregistré : %1$s. Lieu suivant : %2$s"
+msgstr ""
+
+#: templates/_floorplan_picker.html.twig
+msgid "Dessiné"
+msgstr ""
+
+#: templates/_floorplan_picker.html.twig
+#, php-format
+msgid ""
+"Seuls les %d premiers lieux sans contour sont proposés. Les suivants "
+"apparaîtront au fur et à mesure, après rechargement de la page."
+msgstr ""
+
+#: templates/_floorplan_picker.html.twig
+msgid "Choisissez un lieu, tracez-le sur le plan, puis passez au suivant."
+msgstr ""
+
+#: templates/_floorplan_picker.html.twig
+msgid "Lieux à dessiner"
+msgstr ""
+
+#: templates/_floorplan_draw.html.twig
+msgid "Enregistrer et dessiner le suivant"
+msgstr ""

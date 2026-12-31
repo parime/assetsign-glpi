@@ -16948,3 +16948,28 @@ msgstr "Leitura feita offline: a data acima é a do recebimento pelo GLPI."
 
 msgid "Hors ligne, heure de l'appareil : %s (non certifiée)"
 msgstr "Offline, hora do dispositivo: %s (não certificada)"
+
+msgid "Chercher un lieu"
+msgstr "Buscar um local"
+
+msgid "Contour enregistré : %1$s. Lieu suivant : %2$s"
+msgstr "Contorno salvo: %1$s. Próximo local: %2$s"
+
+msgid "Dessiné"
+msgstr "Desenhado"
+
+msgid ""
+"Seuls les %d premiers lieux sans contour sont proposés. Les suivants "
+"apparaîtront au fur et à mesure, après rechargement de la page."
+msgstr ""
+"Somente os %d primeiros locais sem contorno são listados. Os seguintes "
+"aparecem aos poucos, ao recarregar a página."
+
+msgid "Choisissez un lieu, tracez-le sur le plan, puis passez au suivant."
+msgstr "Escolha um local, trace-o na planta e passe ao próximo."
+
+msgid "Lieux à dessiner"
+msgstr "Locais a desenhar"
+
+msgid "Enregistrer et dessiner le suivant"
+msgstr "Salvar e desenhar o próximo"

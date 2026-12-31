@@ -577,6 +577,10 @@ Déposez le plan sur l'étage : les secteurs et les bureaux qu'il contient l'aff
 2. Cliquez ou touchez chaque angle du bureau sur le plan, puis faites glisser les points pour les ajuster. **Partir d'un rectangle** va plus vite pour une pièce simple.
 3. **Enregistrer le contour**. **Modifier** et **Effacer** restent disponibles ensuite, aussi depuis la liste « Lieux du plan ».
 
+**Tous les bureaux d'un étage à la suite** : sur la fiche de l'étage, onglet **Plan**, ouvrez **Lieux à dessiner**. Les lieux sans contour viennent d'abord, à tous les niveaux ; la recherche réduit la liste. Choisissez un lieu, tracez-le, puis **Enregistrer et dessiner le suivant**. La liste ne propose que les lieux que vous pouvez modifier.
+
+![Liste « Lieux à dessiner » sur la fiche de l'étage](docs/screenshots/plan-lieux-a-dessiner.png)
+
 Au clavier : **Ajouter un point**, flèches pour le déplacer (Maj : plus vite), Suppr pour le retirer, Échap pour abandonner.
 
 - **Cliquer sur un contour** ouvre la fiche du lieu. **Afficher le nom des lieux** écrit le nom dans chaque contour ; ce choix est gardé dans votre navigateur.
@@ -1430,6 +1434,10 @@ Upload the plan to the floor: the areas and offices it contains show it in their
 1. Open the office, **Floor plan** tab, then **Draw the outline of this location**.
 2. Click or tap each corner of the office on the plan, then drag the points to adjust them. **Start from a rectangle** is quicker for a simple room.
 3. **Save the outline**. You can change or erase it later, also from the "Locations on the floor plan" list.
+
+**All the offices of a floor in a row**: on the record of the floor, **Floor plan** tab, open **Locations to draw**. Locations without an outline come first, at every level; the search narrows the list. Choose a location, trace it, then **Save and draw the next one**. The list only offers the locations you can change.
+
+!["Locations to draw" list on the record of the floor](docs/screenshots/plan-lieux-a-dessiner.png)
 
 With the keyboard: **Add a point**, arrow keys to move it (Shift: faster), Delete to remove it, Escape to discard.
 

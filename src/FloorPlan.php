@@ -501,6 +501,10 @@ class FloorPlan extends CommonDBTM
          $plan = null;
       }
       $outlines = $hasFile ? FloorPlanOutlines::load($plan, $source !== null ? $location : null) : [];
+      // Le lieu qui porte le plan propose aussi de dessiner ceux qu'il contient, sans ouvrir leur fiche.
+      $toDraw = $hasFile && $source === null
+         ? FloorPlanOutlines::toDraw($plan, $outlines)
+         : ['places' => [], 'truncated' => false];
 
       return [
          'location_id'   => $location->getID(),
@@ -518,7 +522,8 @@ class FloorPlan extends CommonDBTM
             'name' => (string) $source->fields['completename'],
             'url'  => self::tabUrl($source->getID()),
          ] : null,
-         'outlines'      => $outlines,
+         'outlines'      => [...$outlines, ...$toDraw['places']],
+         'draw_limit'    => $toDraw['truncated'] ? FloorPlanOutlines::MAX_TO_DRAW : 0,
          'min_points'    => FloorPlanOutlines::MIN_POINTS,
          'max_points'    => FloorPlanOutlines::MAX_POINTS,
          'focus'         => $focus,

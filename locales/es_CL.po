@@ -16972,6 +16972,31 @@ msgstr ""
 msgid "Hors ligne, heure de l'appareil : %s (non certifiée)"
 msgstr "Sin conexión, hora del dispositivo: %s (no certificada)"
 
+msgid "Chercher un lieu"
+msgstr "Buscar un lugar"
+
+msgid "Contour enregistré : %1$s. Lieu suivant : %2$s"
+msgstr "Contorno guardado: %1$s. Lugar siguiente: %2$s"
+
+msgid "Dessiné"
+msgstr "Dibujado"
+
+msgid ""
+"Seuls les %d premiers lieux sans contour sont proposés. Les suivants "
+"apparaîtront au fur et à mesure, après rechargement de la page."
+msgstr ""
+"Solo se proponen los %d primeros lugares sin contorno. Los siguientes "
+"aparecerán a medida que avance, al recargar la página."
+
+msgid "Choisissez un lieu, tracez-le sur le plan, puis passez au suivant."
+msgstr "Elija un lugar, trácelo en el plano y pase al siguiente."
+
+msgid "Lieux à dessiner"
+msgstr "Lugares por dibujar"
+
+msgid "Enregistrer et dessiner le suivant"
+msgstr "Guardar y dibujar el siguiente"
+
 #~ msgid "Configuration assetsign & signature"
 #~ msgstr "Configuración de entrega y firma"
 
