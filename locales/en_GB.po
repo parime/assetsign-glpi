@@ -17592,8 +17592,8 @@ msgstr "Purchase value: the one in the asset's Management tab, in its entity's c
 msgid "Vous ne voyez que ce que vos droits et vos entités permettent : une autre personne peut lire d'autres nombres."
 msgstr "You only see what your rights and entities allow: someone else may read different numbers."
 
-msgid "Responsable"
-msgstr "Manager"
+msgid "Responsable du regroupement"
+msgstr "Grouping manager"
 
 #, php-format
 msgid "Regroupement : %1$s, avant : %2$s"

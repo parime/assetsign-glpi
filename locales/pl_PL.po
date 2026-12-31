@@ -17806,8 +17806,8 @@ msgstr "Wartość zakupu: z karty Zarządzanie zasobu, w walucie jego jednostki.
 msgid "Vous ne voyez que ce que vos droits et vos entités permettent : une autre personne peut lire d'autres nombres."
 msgstr "Widzisz tylko to, na co pozwalają Twoje uprawnienia i jednostki: inna osoba może zobaczyć inne liczby."
 
-msgid "Responsable"
-msgstr "Osoba odpowiedzialna"
+msgid "Responsable du regroupement"
+msgstr "Osoba odpowiedzialna za zgrupowanie"
 
 #, php-format
 msgid "Regroupement : %1$s, avant : %2$s"

@@ -19350,7 +19350,7 @@ msgid ""
 msgstr ""
 
 #: src/Grouping.php:64 src/Grouping.php:75 src/GroupingReport.php:144
-msgid "Responsable"
+msgid "Responsable du regroupement"
 msgstr ""
 
 #: src/GroupingAllocation.php:154

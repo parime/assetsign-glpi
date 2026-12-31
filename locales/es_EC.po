@@ -17824,8 +17824,8 @@ msgstr "Valor de compra: el de la pestaña Gestión del equipo, en la moneda de 
 msgid "Vous ne voyez que ce que vos droits et vos entités permettent : une autre personne peut lire d'autres nombres."
 msgstr "Solo ve lo que permiten sus derechos y sus entidades: otra persona puede leer otros números."
 
-msgid "Responsable"
-msgstr "Responsable"
+msgid "Responsable du regroupement"
+msgstr "Responsable de la agrupación"
 
 #, php-format
 msgid "Regroupement : %1$s, avant : %2$s"

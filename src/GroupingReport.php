@@ -141,7 +141,7 @@ final class GroupingReport extends CommonGLPI
          'unpriced'  => $stats->showsValue() ? __('Sans prix d\'achat', 'assetsign') : '',
          'unvalued'  => $stats->showsResidual() ? __('Sans valeur résiduelle', 'assetsign') : '',
       ]);
-      $header = [Grouping::getTypeName(1), __('Responsable', 'assetsign'), __('Type de matériel', 'assetsign')];
+      $header = [Grouping::getTypeName(1), __('Responsable du regroupement', 'assetsign'), __('Type de matériel', 'assetsign')];
       foreach ([...array_values($counts), ...array_column($money, 2)] as $label) {
          array_push($header, ...$both($label));
       }

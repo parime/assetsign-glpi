@@ -61,7 +61,7 @@ class Grouping extends CommonTreeDropdown
    public function getAdditionalFields(): array {
       return [
          ...parent::getAdditionalFields(),
-         ['name' => 'users_id', 'label' => __('Responsable', 'assetsign'), 'type' => 'UserDropdown', 'right' => 'all', 'list' => true],
+         ['name' => 'users_id', 'label' => __('Responsable du regroupement', 'assetsign'), 'type' => 'UserDropdown', 'right' => 'all', 'list' => true],
       ];
    }
 
@@ -72,7 +72,7 @@ class Grouping extends CommonTreeDropdown
          'table'     => 'glpi_users',
          'field'     => 'name',
          'linkfield' => 'users_id',
-         'name'      => __('Responsable', 'assetsign'),
+         'name'      => __('Responsable du regroupement', 'assetsign'),
          'datatype'  => 'dropdown',
          'right'     => 'all',
       ]]);

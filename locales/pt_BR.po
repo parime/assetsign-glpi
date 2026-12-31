@@ -17769,8 +17769,8 @@ msgstr "Valor de compra: o da aba Gestão do ativo, na moeda da sua entidade. Um
 msgid "Vous ne voyez que ce que vos droits et vos entités permettent : une autre personne peut lire d'autres nombres."
 msgstr "Você só vê o que seus direitos e suas entidades permitem: outra pessoa pode ler outros números."
 
-msgid "Responsable"
-msgstr "Responsável"
+msgid "Responsable du regroupement"
+msgstr "Responsável pelo agrupamento"
 
 #, php-format
 msgid "Regroupement : %1$s, avant : %2$s"

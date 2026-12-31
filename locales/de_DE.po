@@ -18087,8 +18087,8 @@ msgstr "Kaufwert: der aus dem Reiter „Verwaltung“ des Geräts, in der Währu
 msgid "Vous ne voyez que ce que vos droits et vos entités permettent : une autre personne peut lire d'autres nombres."
 msgstr "Sie sehen nur, was Ihre Rechte und Entitäten erlauben: Eine andere Person sieht möglicherweise andere Zahlen."
 
-msgid "Responsable"
-msgstr "Verantwortlich"
+msgid "Responsable du regroupement"
+msgstr "Verantwortlich für die Gruppierung"
 
 #, php-format
 msgid "Regroupement : %1$s, avant : %2$s"

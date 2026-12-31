@@ -17909,8 +17909,8 @@ msgstr "Valore di acquisto: quello della scheda Gestione del dispositivo, nella 
 msgid "Vous ne voyez que ce que vos droits et vos entités permettent : une autre personne peut lire d'autres nombres."
 msgstr "Vedete solo ciò che i vostri diritti e le vostre entità consentono: un'altra persona può leggere numeri diversi."
 
-msgid "Responsable"
-msgstr "Responsabile"
+msgid "Responsable du regroupement"
+msgstr "Responsabile del raggruppamento"
 
 #, php-format
 msgid "Regroupement : %1$s, avant : %2$s"

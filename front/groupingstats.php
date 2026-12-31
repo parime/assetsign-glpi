@@ -21,7 +21,6 @@
  */
 
 use Glpi\Application\View\TemplateRenderer;
-use Glpi\Exception\Http\NotFoundHttpException;
 use GlpiPlugin\Assetsign\Grouping;
 use GlpiPlugin\Assetsign\GroupingReport;
 use GlpiPlugin\Assetsign\GroupingStats;
@@ -38,7 +37,7 @@ $filters = GroupingReport::filters($_GET, $enabled);
 $stats = new GroupingStats($filters['entities'], $filters['itemtype']);
 $grouping = is_numeric($_GET['grouping'] ?? null) ? (int) $_GET['grouping'] : null;
 if ($grouping !== null && $stats->label($grouping) === null) {
-   throw new NotFoundHttpException();
+   throw new \Glpi\Exception\Http\NotFoundHttpException();
 }
 $selfUrl = $CFG_GLPI['root_doc'] . GroupingReport::PAGE;
 $query = ['entities_id' => $filters['entities_id'], 'itemtype' => $filters['itemtype']];
@@ -59,7 +58,7 @@ if (isset($_GET['list'])) {
    $children = !empty($_GET['children']);
    $list = $stats->items(is_string($_GET['list']) ? $_GET['list'] : '', $grouping ?? GroupingStats::ALL, $children, $start, $limit);
    if ($list === null) {
-      throw new NotFoundHttpException();
+      throw new \Glpi\Exception\Http\NotFoundHttpException();
    }
 }
 
@@ -91,7 +90,7 @@ if ($list !== null) {
    if ($grouping !== null) {
       $rows = array_values(array_filter($rows, static fn (array $row): bool => $row['id'] === $grouping));
       if ($rows === []) {
-         throw new NotFoundHttpException();
+         throw new \Glpi\Exception\Http\NotFoundHttpException();
       }
    }
    $rows = GroupingReport::forDisplay($stats, $rows, $grouping === null && $filters['entities_id'] >= 0);
