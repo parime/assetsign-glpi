@@ -46,6 +46,7 @@ foreach (Campaign::findVisible($filters) as $campaign) {
         'is_open'       => $campaign->isOpen(),
         'is_charter'    => $campaign->isCharter(),
         'is_terms'      => $campaign->isTerms(),
+        'is_office'     => $campaign->isOffice(),
         'is_on_demand'  => $campaign->isOnDemand(),
         'date_deadline' => $row['date_deadline'],
         'date_creation' => $row['date_creation'],
@@ -77,6 +78,8 @@ foreach ([...($followed !== [] ? $followed : [null]), ...Charter::termsForEntity
 }
 
 TemplateRenderer::getInstance()->display('@assetsign/campaign_list.html.twig', [
+    // Issue #670
+    'office_ready' => \GlpiPlugin\Assetsign\FloorPlan::isEnabled((int) $activeEntity),
     'rows'       => $rows,
     'filters'        => $filters,
     'status_filters' => Campaign::getStatusFilters(),

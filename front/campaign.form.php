@@ -27,6 +27,9 @@ use GlpiPlugin\Assetsign\CampaignLogic;
 use GlpiPlugin\Assetsign\CampaignPeople;
 use GlpiPlugin\Assetsign\CampaignQueue;
 use GlpiPlugin\Assetsign\CampaignScope;
+use GlpiPlugin\Assetsign\Compat\ReAuthentication;
+use GlpiPlugin\Assetsign\FloorPlan;
+use GlpiPlugin\Assetsign\OfficeConfirmation;
 use GlpiPlugin\Assetsign\Profile;
 use GlpiPlugin\Assetsign\Security\CsvCell;
 
@@ -184,6 +187,27 @@ if ($id > 0 && isset($_POST['people_action'])) {
    Html::redirect($selfUrl . '?id=' . $id);
 }
 
+// Issue #670 : appliquer à la fiche GLPI d'une personne le bureau qu'elle a proposé. Il faut le droit de
+// modifier la campagne et ce compte ; GLPI 12 fait ressaisir le mot de passe avant toute modification d'un compte.
+if ($id > 0 && isset($_POST['apply_office'])) {
+   $office = OfficeConfirmation::inCampaign($campaign, is_scalar($_POST['apply_office']) ? (int) $_POST['apply_office'] : 0);
+   if (!$campaign->can($id, UPDATE) || ($office !== null && !$office->canApply())) {
+      throw new \Glpi\Exception\Http\AccessDeniedHttpException();
+   }
+   if ($office === null) {
+      throw new \Glpi\Exception\Http\NotFoundHttpException();
+   }
+   ReAuthentication::askForUserUpdate();
+   try {
+      Session::addMessageAfterRedirect(htmlescape($office->apply()));
+   } catch (\Glpi\Exception\Http\AccessDeniedHttpException $e) {
+      throw $e;
+   } catch (\RuntimeException $e) {
+      Session::addMessageAfterRedirect(htmlescape($e->getMessage()), false, ERROR);
+   }
+   Html::redirect($selfUrl . '?id=' . $id . '#assetsign-office');
+}
+
 // Issue #573 : suppression, réservée au droit dédié (can() vérifie aussi l'entité) ; une campagne qui
 // a des réponses exige la case de confirmation (Campaign::pre_deleteItem()).
 if ($id > 0 && isset($_POST['purge'])) {
@@ -206,9 +230,13 @@ if ($id > 0 && ($_GET['export'] ?? '') === 'csv') {
    header('Content-Disposition: attachment; filename="attestations-campagne-' . $id . '.csv"');
    $out = fopen('php://output', 'w');
    fwrite($out, "\xEF\xBB\xBF");
+   // Issue #670 : une confirmation de bureau a ses propres colonnes ; celles qui suivent sont communes.
+   $isOffice = $campaign->isOffice();
    fputcsv($out, CsvCell::neutralizeRow([
-      __('Personne', 'assetsign'), __('Statut'), __('Matériels', 'assetsign'), __('Date de réponse', 'assetsign'),
-      __('Écart', 'assetsign'), __('Commentaire', 'assetsign'), __('Ticket', 'assetsign'), __('Relances', 'assetsign'),
+      ...($isOffice ? OfficeConfirmation::csvHeader() : [
+         __('Personne', 'assetsign'), __('Statut'), __('Matériels', 'assetsign'), __('Date de réponse', 'assetsign'),
+         __('Écart', 'assetsign'), __('Commentaire', 'assetsign'), __('Ticket', 'assetsign'), __('Relances', 'assetsign'),
+      ]),
       // Issue #587 : personnes ajoutées, ignorées ou réintégrées après le lancement.
       __('Modification de la liste', 'assetsign'), __('Justificatif', 'assetsign'), __('Modifié par', 'assetsign'), __('Modifié le', 'assetsign'),
    ]), ';');
@@ -216,14 +244,16 @@ if ($id > 0 && ($_GET['export'] ?? '') === 'csv') {
    // personne attestee, noms de materiels, mais aussi libelles et en-tetes.
    foreach ($campaign->getReportLines() as $line) {
       fputcsv($out, CsvCell::neutralizeRow([
-         (string) $line['user'],
-         $statusLabels[$line['status']] ?? '',
-         (string) $line['items'],
-         $line['date_answered'] ?? '',
-         implode(', ', array_map(static fn (string $g): string => $gapLabels[$g], $line['gaps'])),
-         (string) $line['comment'],
-         $line['tickets_id'] > 0 ? $line['tickets_id'] : '',
-         $line['reminders'],
+         ...($isOffice ? OfficeConfirmation::csvRow($line) : [
+            (string) $line['user'],
+            $statusLabels[$line['status']] ?? '',
+            (string) $line['items'],
+            $line['date_answered'] ?? '',
+            implode(', ', array_map(static fn (string $g): string => $gapLabels[$g], $line['gaps'])),
+            (string) $line['comment'],
+            $line['tickets_id'] > 0 ? $line['tickets_id'] : '',
+            $line['reminders'],
+         ]),
          $line['scope_action'],
          $line['scope_reason'],
          $line['scope_author'],
@@ -264,6 +294,7 @@ if ($id === 0) {
    }
 }
 
+$lines = $id > 0 ? $campaign->getReportLines() : [];
 TemplateRenderer::getInstance()->display('@assetsign/campaign_form.html.twig', [
    'campaign'         => $id > 0 ? $campaign->fields : null,
    'is_charter'       => $id > 0 && $campaign->isCharter(),
@@ -275,7 +306,13 @@ TemplateRenderer::getInstance()->display('@assetsign/campaign_form.html.twig', [
    'is_open'          => $id > 0 && $campaign->isOpen(),
    'is_past_deadline' => $id > 0 && CampaignLogic::isPastDeadline($campaign->fields['date_deadline'], time()),
    'stats'            => $id > 0 ? $campaign->getStats() : null,
-   'lines'            => $id > 0 ? $campaign->getReportLines() : [],
+   'lines'            => $lines,
+   // Issue #670 : proposée seulement si les plans des locaux sont activés dans l'entité.
+   'office_ready'     => $id === 0 && FloorPlan::isEnabled((int) Session::getActiveEntity()),
+   'office'           => $id > 0 && $campaign->isOffice() ? OfficeConfirmation::summary($lines) : null,
+   'office_applicable' => $id > 0 && $campaign->isOffice() && $campaign->can($id, UPDATE) ? OfficeConfirmation::applicable($campaign, $lines) : [],
+   'location_url'     => $CFG_GLPI['root_doc'] . '/front/location.form.php?id=',
+   'can_see_location' => (bool) Location::canView(),
    'status_labels'    => $statusLabels,
    'gap_labels'       => $gapLabels,
    'can_manage'       => Session::haveRight(Profile::RIGHT_ASSETSIGN, UPDATE),

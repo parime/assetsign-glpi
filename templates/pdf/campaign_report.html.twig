@@ -24,7 +24,9 @@
 </head>
 <body>
 {# Issue #274 : en-tête de maîtrise documentaire, sur chaque page (si activé). #}
-{% include '@assetsign/pdf/_doc_header.html.twig' with {doc_header_title: __('Campagne d\'attestation de détention', 'assetsign')} %}
+{# Issue #670 : une confirmation de bureau a son titre et ses colonnes. #}
+{% set report_title = office|default(null) ? __('Campagne de confirmation du bureau', 'assetsign') : __('Campagne d\'attestation de détention', 'assetsign') %}
+{% include '@assetsign/pdf/_doc_header.html.twig' with {doc_header_title: report_title} %}
 
 {# Issue #481 : logo de l'entité, comme sur les autres PDF (data URI, cf. getLogoDataUri()). #}
 {% if logo_data_uri|default(null) or company_name %}
@@ -34,7 +36,7 @@
 </div>
 {% endif %}
 
-<h1>{{ __('Campagne d\'attestation de détention', 'assetsign') }}</h1>
+<h1>{{ report_title }}</h1>
 <p class="meta">{{ __('%1$s : rapport généré le %2$s', 'assetsign')|format(campaign.name, generated_at) }}</p>
 
 <table class="info-table">
@@ -44,14 +46,35 @@
     {% for line in audience|default([]) %}<tr><th>{{ line.label }}</th><td>{{ line.value }}</td></tr>
     {% endfor %}
     <tr><th>{{ __('Personnes concernées', 'assetsign') }}</th><td>{{ stats.total }}</td></tr>
+    {% if office|default(null) %}
+    <tr><th>{{ __('Bureaux confirmés', 'assetsign') }}</th><td>{{ office.confirmed }}</td></tr>
+    <tr><th>{{ __('À corriger', 'assetsign') }}</th><td>{{ office.to_fix }}</td></tr>
+    <tr><th>{{ __('Corrigés', 'assetsign') }}</th><td>{{ office.corrected }}</td></tr>
+    <tr><th>{{ __('Sans contour sur un plan', 'assetsign') }}</th><td>{{ office.not_located }}</td></tr>
+    {% else %}
     <tr><th>{{ __('Attestations confirmées', 'assetsign') }}</th><td>{{ stats.confirmed }}</td></tr>
     <tr><th>{{ __('Écarts signalés', 'assetsign') }}</th><td>{{ stats.discrepancy }}</td></tr>
+    {% endif %}
     <tr><th>{{ __('Sans réponse', 'assetsign') }}</th><td>{{ stats.pending }}</td></tr>
     {% if stats.ignored > 0 %}<tr><th>{{ __('Ignorées (hors taux)', 'assetsign') }}</th><td>{{ stats.ignored }}</td></tr>{% endif %}
     <tr><th>{{ __('Taux de réponse', 'assetsign') }}</th><td>{{ stats.response_rate }} %</td></tr>
 </table>
 
 <h2>{{ __('Détail', 'assetsign') }}</h2>
+{% if office|default(null) %}
+<table class="info-table">
+    <tr><th>{{ __('Personne', 'assetsign') }}</th><th>{{ __('Bureau de la fiche', 'assetsign') }}</th><th>{{ __('Statut', 'assetsign') }}</th><th>{{ __('Réponse', 'assetsign') }}</th><th>{{ __('Bureau proposé', 'assetsign') }}</th></tr>
+    {% for line in lines|filter(l => not l.is_ignored) %}
+    <tr>
+        <td>{{ line.user }}</td>
+        <td>{{ line.office.current ?: '-' }}{% if line.office.is_changed %}<br>{{ __('Lieu changé depuis la réponse, donnée pour : %s', 'assetsign')|format(line.office.answered ?: '-') }}{% endif %}</td>
+        <td>{{ line.office.state_label }}</td>
+        <td>{{ line.date_answered ? line.date_answered|date('d/m/Y H:i') : '-' }}</td>
+        <td>{{ line.office.proposed }}{% if line.comment %}{% if line.office.proposed %}<br>{% endif %}{{ line.comment }}{% endif %}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
 <table class="info-table">
     <tr><th>{{ __('Personne', 'assetsign') }}</th><th>{{ __('Matériels', 'assetsign') }}</th><th>{{ __('Statut', 'assetsign') }}</th><th>{{ __('Réponse', 'assetsign') }}</th><th>{{ __('Écart', 'assetsign') }}</th></tr>
     {% for line in lines|filter(l => not l.is_ignored) %}
@@ -64,6 +87,7 @@
     </tr>
     {% endfor %}
 </table>
+{% endif %}
 
 {# Issue #587 : personnes ajoutées, ignorées ou réintégrées après le lancement, avec le motif. #}
 {% set changes = lines|filter(l => l.scope_action != '') %}
