@@ -309,6 +309,10 @@ class Config extends Compat\Base\ConfigBase
         // Issue #270 : plans des locaux et types de materiel affiches (FloorPlan), desactives par defaut.
         'enable_floor_plans'                  => 0,
         'floor_plan_itemtypes'                => self::FLOOR_PLAN_ITEMTYPES,
+        // Issue #377 : application mobile hors ligne (OfflineApp), desactivee par defaut, et nombre de
+        // jours de conservation des donnees sur l'appareil.
+        'enable_offline_app'                  => 0,
+        'offline_retention_days'              => OfflineApp::DEFAULT_RETENTION_DAYS,
     ];
 
    public static function getTypeName($nb = 0): string {
@@ -480,6 +484,8 @@ class Config extends Compat\Base\ConfigBase
            // Issue #270 : plans des locaux.
            'floor_plan_labels' => FloorPlan::itemtypeLabels(),
            'floor_plan_chosen' => FloorPlan::itemtypesFor($entities_id),
+           // Issue #377 : bornes de la conservation des donnees sur l'appareil.
+           'offline_max_days' => OfflineApp::MAX_RETENTION_DAYS,
            'all_states'      => self::getAllStates(),
            'state_lists'     => $config->stateListsForm($entities_id),
            'can_edit'        => (bool) \Session::haveRight(self::$rightname, UPDATE),
@@ -1351,6 +1357,13 @@ class Config extends Compat\Base\ConfigBase
        if (array_key_exists('floor_plan_itemtypes', $input)) {
           $data['floor_plan_itemtypes'] = FloorPlan::encodeItemtypes($input['floor_plan_itemtypes']);
        }
+       // Issue #377 : application mobile hors ligne.
+       if (array_key_exists('enable_offline_app', $input)) {
+          $data['enable_offline_app'] = (int) !empty($input['enable_offline_app']);
+       }
+       if (array_key_exists('offline_retention_days', $input)) {
+          $data['offline_retention_days'] = OfflineApp::clampRetentionDays((int) $input['offline_retention_days']);
+       }
        if (array_key_exists('sheet_retention_delete_pdf', $input)) {
           $data['sheet_retention_delete_pdf'] = (int) $input['sheet_retention_delete_pdf'] === 1 ? 1 : 0;
        }
@@ -1748,6 +1761,8 @@ class Config extends Compat\Base\ConfigBase
                 `show_purchase_value` tinyint NOT NULL DEFAULT 0,
                 `enable_floor_plans` tinyint NOT NULL DEFAULT 0,
                 `floor_plan_itemtypes` text,
+                `enable_offline_app` tinyint NOT NULL DEFAULT 0,
+                `offline_retention_days` int unsigned NOT NULL DEFAULT 7,
                 `sheet_retention_mode` tinyint NOT NULL DEFAULT 0,
                 `sheet_retention_years` int unsigned NOT NULL DEFAULT 5,
                 `sheet_retention_delete_pdf` tinyint NOT NULL DEFAULT 0,
@@ -2229,6 +2244,12 @@ class Config extends Compat\Base\ConfigBase
              $migration->addField($table, 'floor_plan_itemtypes', 'text', ['after' => 'enable_floor_plans']);
              $migration->migrationOneTable($table);
              $DB->update($table, ['floor_plan_itemtypes' => self::FLOOR_PLAN_ITEMTYPES], ['floor_plan_itemtypes' => null]);
+         }
+         // Issue #377 : application mobile hors ligne, desactivee (rien ne change).
+         if (!$DB->fieldExists($table, 'enable_offline_app')) {
+             $migration->addField($table, 'enable_offline_app', 'bool', ['value' => 0, 'after' => 'floor_plan_itemtypes']);
+             $migration->addField($table, 'offline_retention_days', 'int unsigned NOT NULL DEFAULT 7', ['after' => 'enable_offline_app']);
+             $migration->migrationOneTable($table);
          }
          // Issue #510 : duree de conservation des fiches terminees, desactivee (rien ne change).
          if (!$DB->fieldExists($table, 'sheet_retention_mode')) {

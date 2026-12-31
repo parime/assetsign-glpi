@@ -122,6 +122,7 @@ final class Backup
         'glpi_plugin_assetsign_equipmentallocations',
         'glpi_plugin_assetsign_floorplans',
         'glpi_plugin_assetsign_floorplanitems',
+        'glpi_plugin_assetsign_offlineentries',
     ];
 
     /** Contextes de configuration du cœur propres au plugin (Compat\Http::CONFIG_CONTEXT). */
