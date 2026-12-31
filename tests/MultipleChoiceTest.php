@@ -197,13 +197,15 @@ final class MultipleChoiceTest extends AssetsignTestCase
        $donated = $this->state('donné', $this->site);
        $parent = $this->state('sorti', $this->site);
        $child = $this->createTestState('perdu', $parent);
-       $this->store(['donation_states' => json_encode([$donated]), 'retired_states' => json_encode([$parent])]);
+       $hidden = $this->state('secret', $this->elsewhere);
+       $this->store(['donation_states' => json_encode([$donated, $hidden]), 'retired_states' => json_encode([$parent])]);
 
        $page = $this->form();
        $this->assertSame([$parent], array_keys($this->selected($page, 'retired_states')));
        $general = $page->query('//*[@id="tab-general"]')->item(0)->textContent;
        $this->assertStringContainsString('PHPUnit 641 donné', $general);
        $this->assertStringContainsString('> perdu', $general, (string) $child);
+       $this->assertStringNotContainsString('PHPUnit 641 secret', $general);
    }
 
    public function testItemtypeListsKeepTheirStoredFormat(): void {

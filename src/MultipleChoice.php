@@ -85,7 +85,7 @@ final class MultipleChoice
     * @param list<int> $ids
     * @return list<int>
     */
-   private function offered(array $ids): array {
+   public function offered(array $ids): array {
       $entities = $this->entitiesId === null
          ? ''
          : Session::getMatchingActiveEntities(array_map('intval', array_values(getSonsOf('glpi_entities', $this->entitiesId))));

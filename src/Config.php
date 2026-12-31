@@ -37,13 +37,13 @@ class Config extends Compat\Base\ConfigBase
    public const SENDING_CONFIRM   = 1; // fenetre si un technicien est devant la fiche, sinon immediat
    public const SENDING_MANUAL    = 2; // toujours en brouillon, envoi par bouton
 
-   /* Issue #174 : statut donne au materiel remis avec (handed_items_state). */
    /** Issue #641 : réglages faits d'une liste d'États, tous enregistrés en JSON. */
    private const STATE_LISTS = [
        'handover_states', 'return_states', 'donation_states', 'vente_states', 'destruction_states', 'reforme_states',
        'retired_states', 'stock_states', 'stock_repair_states',
    ];
 
+   /* Issue #174 : statut donne au materiel remis avec (handed_items_state). */
    public const HANDED_STATE_SAME_AS_MAIN = -1; // meme statut que le materiel principal
    public const HANDED_STATE_UNCHANGED    = 0;  // ne pas changer le statut
 
@@ -488,9 +488,9 @@ class Config extends Compat\Base\ConfigBase
            'stock_users_dropdown'  => $stockSettings['users_dropdown'],
            'stock_groups_dropdown' => $stockSettings['groups_dropdown'],
            // Issue #498 : États déjà exclus par un autre onglet (don, vente, destruction, réforme).
-           'retired_by_other' => self::stateNames(array_diff($config->getDirectRetiredStates(), $config->getOwnRetiredStates())),
+           'retired_by_other' => self::stateNames($entities_id, array_diff($config->getDirectRetiredStates(), $config->getOwnRetiredStates())),
            // Issue #504 : sous-États exclus parce que leur État parent l'est.
-           'retired_by_parent' => self::stateNames(array_diff($config->getRetiredStates(), $config->getDirectRetiredStates())),
+           'retired_by_parent' => self::stateNames($entities_id, array_diff($config->getRetiredStates(), $config->getDirectRetiredStates())),
            'logo_document'   => $logoDocument,
            'logo_is_forced'  => $logoIsForced,
            // Issue #396 : encadre commun « Version du plugin » et son reglage global.
@@ -550,10 +550,10 @@ class Config extends Compat\Base\ConfigBase
 
    /**
     * @param array<int> $ids
-    * @return list<string> noms des États qui existent encore
+    * @return list<string> noms des États que la personne peut voir
     */
-   private static function stateNames(array $ids): array {
-       return array_values(array_intersect_key(self::getAllStates(), array_flip($ids)));
+   private static function stateNames(int $entities_id, array $ids): array {
+       return array_values(array_intersect_key(self::getAllStates(), array_flip(MultipleChoice::states($entities_id)->offered(array_values($ids)))));
    }
 
     /**
