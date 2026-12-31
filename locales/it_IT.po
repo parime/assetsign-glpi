@@ -15913,8 +15913,8 @@ msgid "Cochez « %s » pour montrer un onglet à ce profil. Décoché, l'onglet 
 msgstr "Selezionare «%s» per mostrare una scheda a questo profilo. Se non selezionata, la scheda è nascosta; nessun dato viene eliminato."
 
 #, php-format
-msgid "%1$s : demande aussi la lecture de « %2$s », plus haut."
-msgstr "%1$s: richiede anche la lettura di «%2$s», più in alto."
+msgid "%1$s : il faut aussi la lecture de « %2$s », plus haut."
+msgstr "%1$s: serve anche la lettura di «%2$s», più in alto."
 
 msgid "La préparation se remplit dans l'onglet « Maintenance » du matériel, masqué pour votre profil."
 msgstr "La preparazione si compila nella scheda «Manutenzione» del dispositivo, nascosta per il suo profilo."

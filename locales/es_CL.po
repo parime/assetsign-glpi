@@ -15838,8 +15838,8 @@ msgid "Cochez « %s » pour montrer un onglet à ce profil. Décoché, l'onglet 
 msgstr "Marque «%s» para mostrar una pestaña a este perfil. Sin marcar, la pestaña queda oculta; no se elimina ningún dato."
 
 #, php-format
-msgid "%1$s : demande aussi la lecture de « %2$s », plus haut."
-msgstr "%1$s: también requiere la lectura de «%2$s», más arriba."
+msgid "%1$s : il faut aussi la lecture de « %2$s », plus haut."
+msgstr "%1$s: también hace falta la lectura de «%2$s», más arriba."
 
 msgid "La préparation se remplit dans l'onglet « Maintenance » du matériel, masqué pour votre profil."
 msgstr "La preparación se rellena en la pestaña «Mantenimiento» del equipo, oculta para su perfil."

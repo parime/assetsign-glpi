@@ -15639,8 +15639,8 @@ msgid "Cochez « %s » pour montrer un onglet à ce profil. Décoché, l'onglet 
 msgstr "Tick “%s” to show a tab to this profile. Unticked, the tab is hidden; no data is deleted."
 
 #, php-format
-msgid "%1$s : demande aussi la lecture de « %2$s », plus haut."
-msgstr "%1$s: also needs read access to “%2$s”, above."
+msgid "%1$s : il faut aussi la lecture de « %2$s », plus haut."
+msgstr "%1$s: read access to “%2$s” above is also needed."
 
 msgid "La préparation se remplit dans l'onglet « Maintenance » du matériel, masqué pour votre profil."
 msgstr "The preparation is filled in from the “Maintenance” tab of the asset, which is hidden for your profile."

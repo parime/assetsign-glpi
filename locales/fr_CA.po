@@ -15872,8 +15872,8 @@ msgid "Cochez « %s » pour montrer un onglet à ce profil. Décoché, l'onglet 
 msgstr "Cochez « %s » pour montrer un onglet à ce profil. Décoché, l'onglet est masqué ; aucune donnée n'est supprimée."
 
 #, php-format
-msgid "%1$s : demande aussi la lecture de « %2$s », plus haut."
-msgstr "%1$s : demande aussi la lecture de « %2$s », plus haut."
+msgid "%1$s : il faut aussi la lecture de « %2$s », plus haut."
+msgstr "%1$s : il faut aussi la lecture de « %2$s », plus haut."
 
 msgid "La préparation se remplit dans l'onglet « Maintenance » du matériel, masqué pour votre profil."
 msgstr "La préparation se remplit dans l'onglet « Maintenance » du matériel, masqué pour votre profil."

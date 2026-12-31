@@ -28,7 +28,7 @@
         <ul class="mx-3 mb-3 small text-secondary list-unstyled">
             {% for requirement in group.requirements %}
                 <li>
-                    {{ __('%1$s : demande aussi la lecture de « %2$s », plus haut.', 'assetsign')|format(requirement.tabs|join(', '), requirement.module) }}
+                    {{ __('%1$s : il faut aussi la lecture de « %2$s », plus haut.', 'assetsign')|format(requirement.tabs|join(', '), requirement.module) }}
                 </li>
             {% endfor %}
         </ul>

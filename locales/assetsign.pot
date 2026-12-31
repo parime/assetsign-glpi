@@ -15738,7 +15738,7 @@ msgstr ""
 
 #: templates/profile_rights.html.twig
 #, php-format
-msgid "%1$s : demande aussi la lecture de « %2$s », plus haut."
+msgid "%1$s : il faut aussi la lecture de « %2$s », plus haut."
 msgstr ""
 
 #: templates/profile_rights.html.twig

@@ -15905,8 +15905,8 @@ msgid "Cochez « %s » pour montrer un onglet à ce profil. Décoché, l'onglet 
 msgstr "Zaznacz „%s”, aby pokazać kartę temu profilowi. Bez zaznaczenia karta jest ukryta; żadne dane nie są usuwane."
 
 #, php-format
-msgid "%1$s : demande aussi la lecture de « %2$s », plus haut."
-msgstr "%1$s: wymaga także prawa odczytu „%2$s” powyżej."
+msgid "%1$s : il faut aussi la lecture de « %2$s », plus haut."
+msgstr "%1$s: potrzebne jest także prawo odczytu „%2$s” powyżej."
 
 msgid "La préparation se remplit dans l'onglet « Maintenance » du matériel, masqué pour votre profil."
 msgstr "Przygotowanie wypełnia się na karcie „Konserwacja” sprzętu, ukrytej dla Twojego profilu."

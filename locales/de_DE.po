@@ -16056,8 +16056,8 @@ msgid "Cochez « %s » pour montrer un onglet à ce profil. Décoché, l'onglet 
 msgstr "Aktivieren Sie „%s“, um diesem Profil einen Reiter anzuzeigen. Ohne Häkchen ist der Reiter ausgeblendet; es werden keine Daten gelöscht."
 
 #, php-format
-msgid "%1$s : demande aussi la lecture de « %2$s », plus haut."
-msgstr "%1$s: benötigt auch das Leserecht für „%2$s“ weiter oben."
+msgid "%1$s : il faut aussi la lecture de « %2$s », plus haut."
+msgstr "%1$s: Das Leserecht für „%2$s“ weiter oben ist ebenfalls nötig."
 
 msgid "La préparation se remplit dans l'onglet « Maintenance » du matériel, masqué pour votre profil."
 msgstr "Die Vorbereitung wird im Reiter „Wartung“ des Geräts ausgefüllt, der für Ihr Profil ausgeblendet ist."

@@ -15871,8 +15871,8 @@ msgid "Cochez « %s » pour montrer un onglet à ce profil. Décoché, l'onglet 
 msgstr "Marque “%s” para mostrar uma aba a este perfil. Desmarcada, a aba fica oculta; nenhum dado é excluído."
 
 #, php-format
-msgid "%1$s : demande aussi la lecture de « %2$s », plus haut."
-msgstr "%1$s: também exige a leitura de “%2$s”, acima."
+msgid "%1$s : il faut aussi la lecture de « %2$s », plus haut."
+msgstr "%1$s: também é necessária a leitura de “%2$s”, acima."
 
 msgid "La préparation se remplit dans l'onglet « Maintenance » du matériel, masqué pour votre profil."
 msgstr "A preparação é preenchida na aba “Manutenção” do ativo, oculta para o seu perfil."
