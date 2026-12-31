@@ -49,14 +49,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   lancement. Dans le suivi, ce qui est à corriger vient en premier.
 - **La suite est indiquée** après la création d'un profil de dotation, et la page hors ligne propose de revenir à
   GLPI quand le réseau est là.
+- **Contrôles harmonisés** entre les actions de la fiche, et entre les deux pages de signature.
 
 ### Fixed
 
 - **Phrase acceptée à la signature** : elle citait la charte informatique même quand le document n'en contient pas,
   par exemple à une restitution. Elle cite maintenant seulement ce que le document contient. Le PDF, son empreinte
   et les documents déjà signés ne changent pas.
-- **Fiche et page de signature** : le droit de modifier la fiche est vérifié pour chaque action, et l'acceptation
-  du document est aussi vérifiée par GLPI à l'enregistrement de la signature.
 - **« Localiser » sur le plan** : l'épingle avec le nom du lieu ne recouvre plus le repère du matériel.
 - **Onglet « Plan » d'un lieu** : il affichait une erreur quand tous les lieux de l'étage avaient déjà leur contour.
 - **Message d'envoi** : il parlait d'une fiche de remise même pour une restitution, un don ou une vente.
