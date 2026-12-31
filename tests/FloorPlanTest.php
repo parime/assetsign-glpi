@@ -216,12 +216,12 @@ final class FloorPlanTest extends AssetsignTestCase
       $header = 'IHDR' . pack('N', 30000) . pack('N', 30000) . substr($png, 24, 5);
 
       return [
-         'vide'        => ['', SafeImageException::EMPTY],
-         'SVG'         => ['<?xml version="1.0"?><svg xmlns="http://www.w3.org/2000/svg" onload="alert(1)"/>', SafeImageException::TYPE],
-         'PHP'         => ['<?php echo 1;', SafeImageException::TYPE],
-         'PNG tronqué' => [substr($png, 0, 12), SafeImageException::CONTENT],
-         'bombe'       => [substr($png, 0, 12) . $header . pack('N', crc32($header)) . substr($png, 33), SafeImageException::PIXELS],
-         'trop lourd'  => [$png . str_repeat('x', FloorPlan::MAX_BYTES), SafeImageException::SIZE],
+         'vide'        => ['', SafeImage::EMPTY],
+         'SVG'         => ['<?xml version="1.0"?><svg xmlns="http://www.w3.org/2000/svg" onload="alert(1)"/>', SafeImage::TYPE],
+         'PHP'         => ['<?php echo 1;', SafeImage::TYPE],
+         'PNG tronqué' => [substr($png, 0, 12), SafeImage::CONTENT],
+         'bombe'       => [substr($png, 0, 12) . $header . pack('N', crc32($header)) . substr($png, 33), SafeImage::PIXELS],
+         'trop lourd'  => [$png . str_repeat('x', FloorPlan::MAX_BYTES), SafeImage::SIZE],
       ];
    }
 
@@ -234,7 +234,7 @@ final class FloorPlanTest extends AssetsignTestCase
       } catch (\RuntimeException $e) {
          self::assertNotSame('', $e->getMessage());
          self::assertInstanceOf(SafeImageException::class, $e->getPrevious());
-         self::assertContains($e->getPrevious()->getCode(), $reason === SafeImageException::CONTENT ? [$reason, SafeImageException::TYPE] : [$reason]);
+         self::assertContains($e->getPrevious()->getCode(), $reason === SafeImage::CONTENT ? [$reason, SafeImage::TYPE] : [$reason]);
       }
       self::assertNull(FloorPlan::forLocation($this->floor->getID()));
       self::assertSame($documents, countElementsInTable('glpi_documents'));

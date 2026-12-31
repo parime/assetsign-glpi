@@ -21,7 +21,6 @@ use CommonDBTM;
 use Document;
 use Document_Item;
 use GlpiPlugin\Assetsign\Image\SafeImage;
-use GlpiPlugin\Assetsign\Image\SafeImageException;
 use Migration;
 
 /**
@@ -70,19 +69,19 @@ class ConditionPhoto extends CommonDBTM
    public static function sanitize(string $path): string {
       try {
           return SafeImage::toJpeg(SafeImage::decode($path, self::MAX_BYTES, self::MAX_PIXELS, self::MAX_SIDE), self::JPEG_QUALITY);
-      } catch (SafeImageException $e) {
+      } catch (\GlpiPlugin\Assetsign\Image\SafeImageException $e) {
           throw new \RuntimeException(self::refusalMessage($e), 0, $e);
       }
    }
 
-   private static function refusalMessage(SafeImageException $refusal): string {
+   private static function refusalMessage(\GlpiPlugin\Assetsign\Image\SafeImageException $refusal): string {
        return match ($refusal->getCode()) {
-           SafeImageException::EMPTY   => __('Le fichier de la photo est vide.', 'assetsign'),
-           SafeImageException::SIZE    => sprintf(__('La photo dépasse la taille maximale (%d Mo).', 'assetsign'), self::MAX_BYTES / 1024 / 1024),
-           SafeImageException::TYPE    => __('Type de fichier refusé : joignez une photo au format JPEG, PNG ou WebP.', 'assetsign'),
-           SafeImageException::CONTENT => __('Le contenu du fichier n\'est pas une photo valide.', 'assetsign'),
-           SafeImageException::PIXELS  => sprintf(__('La photo est trop grande (%d mégapixels au plus).', 'assetsign'), self::MAX_PIXELS / 1_000_000),
-           SafeImageException::NO_WEBP => SafeImageException::noWebpMessage(),
+           SafeImage::EMPTY   => __('Le fichier de la photo est vide.', 'assetsign'),
+           SafeImage::SIZE    => sprintf(__('La photo dépasse la taille maximale (%d Mo).', 'assetsign'), self::MAX_BYTES / 1024 / 1024),
+           SafeImage::TYPE    => __('Type de fichier refusé : joignez une photo au format JPEG, PNG ou WebP.', 'assetsign'),
+           SafeImage::CONTENT => __('Le contenu du fichier n\'est pas une photo valide.', 'assetsign'),
+           SafeImage::PIXELS  => sprintf(__('La photo est trop grande (%d mégapixels au plus).', 'assetsign'), self::MAX_PIXELS / 1_000_000),
+           SafeImage::NO_WEBP => \GlpiPlugin\Assetsign\Image\SafeImageException::noWebpMessage(),
            default                     => __('Échec de l\'envoi de la photo.', 'assetsign'),
        };
    }
@@ -116,7 +115,7 @@ class ConditionPhoto extends CommonDBTM
               'entities_id'  => (int) $sheet->fields['entities_id'],
               'is_recursive' => 0,
           ])->getID();
-      } catch (SafeImageException $e) {
+      } catch (\GlpiPlugin\Assetsign\Image\SafeImageException $e) {
           throw new \RuntimeException(self::refusalMessage($e), 0, $e);
       }
 

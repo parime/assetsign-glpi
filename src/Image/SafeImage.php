@@ -28,6 +28,18 @@ use Document;
  */
 final class SafeImage
 {
+   /** Raisons d'un refus (code de SafeImageException). */
+   public const READ    = 1;
+   public const EMPTY   = 2;
+   public const SIZE    = 3;
+   public const TYPE    = 4;
+   public const CONTENT = 5;
+   public const PIXELS  = 6;
+   public const WRITE   = 7;
+
+   /** Image WebP sur un serveur dont PHP ne sait pas la lire (image Docker officielle de GLPI). */
+   public const NO_WEBP = 8;
+
    public const MIME_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 
    /**
@@ -39,32 +51,32 @@ final class SafeImage
     */
    public static function decode(string $path, int $maxBytes, int $maxPixels, int $maxSide): \GdImage {
       if (!is_file($path) || !is_readable($path)) {
-         throw SafeImageException::because(SafeImageException::READ);
+         throw self::refusal(self::READ);
       }
       $size = (int) filesize($path);
       if ($size <= 0) {
-         throw SafeImageException::because(SafeImageException::EMPTY);
+         throw self::refusal(self::EMPTY);
       }
       if ($size > $maxBytes) {
-         throw SafeImageException::because(SafeImageException::SIZE);
+         throw self::refusal(self::SIZE);
       }
       $mime = self::mimeOf($path);
       if (!in_array($mime, self::MIME_TYPES, true)) {
-         throw SafeImageException::because(SafeImageException::TYPE);
+         throw self::refusal(self::TYPE);
       }
       if ($mime === 'image/webp' && !self::readsWebp()) {
-         throw SafeImageException::because(SafeImageException::NO_WEBP);
+         throw self::refusal(self::NO_WEBP);
       }
       $info = @getimagesize($path);
       if ($info === false || $info['mime'] !== $mime || (int) $info[0] <= 0 || (int) $info[1] <= 0) {
-         throw SafeImageException::because(SafeImageException::CONTENT);
+         throw self::refusal(self::CONTENT);
       }
       if ((int) $info[0] * (int) $info[1] > $maxPixels) {
-         throw SafeImageException::because(SafeImageException::PIXELS);
+         throw self::refusal(self::PIXELS);
       }
       $image = @imagecreatefromstring((string) file_get_contents($path));
       if (!$image instanceof \GdImage) {
-         throw SafeImageException::because(SafeImageException::CONTENT);
+         throw self::refusal(self::CONTENT);
       }
       if ($mime === 'image/jpeg') {
          $image = self::applyExifOrientation($image, $path);
@@ -73,13 +85,17 @@ final class SafeImage
       return self::flatten(self::downscale($image, $maxSide));
    }
 
+   private static function refusal(int $reason): SafeImageException {
+      return new SafeImageException('Image refused (' . $reason . ').', $reason);
+   }
+
    public static function readsWebp(): bool {
       return function_exists('imagecreatefromwebp');
    }
 
    /** @return list<string> types que ce serveur sait lire */
    public static function readableTypes(): array {
-      return array_values(array_filter(self::MIME_TYPES, static fn (string $type): bool => $type !== 'image/webp' || self::readsWebp()));
+      return self::readsWebp() ? self::MIME_TYPES : ['image/jpeg', 'image/png'];
    }
 
    public static function mimeOf(string $path): string {
@@ -104,7 +120,7 @@ final class SafeImage
 
    private static function output(bool $written, string $binary): string {
       if (!$written || $binary === '') {
-         throw SafeImageException::because(SafeImageException::WRITE);
+         throw self::refusal(self::WRITE);
       }
 
       return $binary;
@@ -149,7 +165,7 @@ final class SafeImage
       $height = imagesy($image);
       $canvas = imagecreatetruecolor($width, $height);
       if (!$canvas instanceof \GdImage) {
-         throw SafeImageException::because(SafeImageException::WRITE);
+         throw self::refusal(self::WRITE);
       }
       imagefill($canvas, 0, 0, (int) imagecolorallocate($canvas, 255, 255, 255));
       imagecopy($canvas, $image, 0, 0, 0, 0, $width, $height);
@@ -168,7 +184,7 @@ final class SafeImage
       $hash = hash('sha256', $binary);
       $tmpName = 'assetsign_image_' . bin2hex(random_bytes(16)) . '.' . $extension;
       if (file_put_contents(GLPI_TMP_DIR . '/' . $tmpName, $binary) === false) {
-         throw SafeImageException::because(SafeImageException::WRITE);
+         throw self::refusal(self::WRITE);
       }
       // Messages techniques du cœur (« Document copié avec succès ») : seul le message de l'action s'affiche.
       $messages = $_SESSION['MESSAGE_AFTER_REDIRECT'] ?? [];
@@ -180,12 +196,12 @@ final class SafeImage
       ]);
       $_SESSION['MESSAGE_AFTER_REDIRECT'] = $messages;
       if ($id <= 0 || !$document->getFromDB($id)) {
-         throw SafeImageException::because(SafeImageException::WRITE);
+         throw self::refusal(self::WRITE);
       }
       $stored = GLPI_DOC_DIR . '/' . $document->fields['filepath'];
       if (!is_file($stored) || hash_file('sha256', $stored) !== $hash) {
          self::deleteDocument($id);
-         throw SafeImageException::because(SafeImageException::WRITE);
+         throw self::refusal(self::WRITE);
       }
 
       return $document;

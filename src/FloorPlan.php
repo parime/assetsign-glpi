@@ -22,7 +22,6 @@ use CommonGLPI;
 use Document_Item;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Assetsign\Image\SafeImage;
-use GlpiPlugin\Assetsign\Image\SafeImageException;
 use Location;
 use Log;
 use Migration;
@@ -250,7 +249,7 @@ class FloorPlan extends CommonDBTM
             'entities_id'  => (int) $location->fields['entities_id'],
             'is_recursive' => (int) $location->fields['is_recursive'],
          ]);
-      } catch (SafeImageException $e) {
+      } catch (\GlpiPlugin\Assetsign\Image\SafeImageException $e) {
          throw new \RuntimeException(self::refusalMessage($e), 0, $e);
       }
 
@@ -290,14 +289,14 @@ class FloorPlan extends CommonDBTM
       $_SESSION['MESSAGE_AFTER_REDIRECT'] = $messages;
    }
 
-   private static function refusalMessage(SafeImageException $refusal): string {
+   private static function refusalMessage(\GlpiPlugin\Assetsign\Image\SafeImageException $refusal): string {
       return match ($refusal->getCode()) {
-         SafeImageException::SIZE    => self::tooHeavyMessage(),
-         SafeImageException::TYPE    => __('Type de fichier refusé : déposez le plan au format PNG ou JPEG. Un plan SVG ou PDF doit d\'abord être exporté en PNG.', 'assetsign'),
-         SafeImageException::EMPTY,
-         SafeImageException::CONTENT => __('Ce fichier n\'est pas une image valide.', 'assetsign'),
-         SafeImageException::PIXELS  => sprintf(__('Le plan est trop grand : %d millions de pixels au plus. Réduisez l\'image avant de la déposer.', 'assetsign'), self::MAX_PIXELS / 1_000_000),
-         SafeImageException::NO_WEBP => SafeImageException::noWebpMessage(),
+         SafeImage::SIZE    => self::tooHeavyMessage(),
+         SafeImage::TYPE    => __('Type de fichier refusé : déposez le plan au format PNG ou JPEG. Un plan SVG ou PDF doit d\'abord être exporté en PNG.', 'assetsign'),
+         SafeImage::EMPTY,
+         SafeImage::CONTENT => __('Ce fichier n\'est pas une image valide.', 'assetsign'),
+         SafeImage::PIXELS  => sprintf(__('Le plan est trop grand : %d millions de pixels au plus. Réduisez l\'image avant de la déposer.', 'assetsign'), self::MAX_PIXELS / 1_000_000),
+         SafeImage::NO_WEBP => \GlpiPlugin\Assetsign\Image\SafeImageException::noWebpMessage(),
          default                     => self::failedMessage(),
       };
    }

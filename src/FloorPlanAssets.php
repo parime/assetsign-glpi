@@ -108,7 +108,7 @@ final class FloorPlanAssets
          $where[] = [$field => $value];
       }
 
-      return array_values(iterator_to_array($DB->request([
+      return iterator_to_array($DB->request([
          'SELECT'    => ["$table.id", self::TABLE . '.pos_x', self::TABLE . '.pos_y'],
          'FROM'      => $table,
          'LEFT JOIN' => [self::TABLE => ['ON' => [
@@ -119,7 +119,7 @@ final class FloorPlanAssets
          'WHERE'     => $where,
          'ORDER'     => [self::TABLE . '.id DESC', "$table.name", "$table.id"],
          'LIMIT'     => self::MAX_ASSETS + 1,
-      ]), false));
+      ]), false);
    }
 
    /**
