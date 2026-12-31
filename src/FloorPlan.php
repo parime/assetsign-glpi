@@ -35,7 +35,8 @@ use User;
  *
  * GLPI n'a de plan que pour les salles serveurs (DCRoom::blueprint, baies seulement) : rien n'est dupliqué.
  *
- * Le plan d'un étage vaut aussi pour les lieux qu'il contient (bureaux). L'image est un Document GLPI de
+ * Le plan d'un étage vaut aussi pour les lieux qu'il contient (bureaux) : leur onglet le montre tant qu'ils
+ * n'ont pas le leur, avec leur contour (FloorPlanOutlines, issue #657). L'image est un Document GLPI de
  * l'entité du lieu ; la page la lit par front/floorplan.form.php, qui contrôle le droit sur le lieu.
  *
  * Droits : lecture des attributions et du lieu pour voir ; modification des attributions et du lieu pour
@@ -273,8 +274,8 @@ class FloorPlan extends CommonDBTM
          $oldRatio = (int) $before['width'] / max(1, (int) $before['height']);
          $sameShape = abs($oldRatio * $fields['height'] / $fields['width'] - 1) <= self::RATIO_TOLERANCE;
          $message = $sameShape
-            ? __('Plan remplacé. Les positions du matériel sont gardées : vérifiez-les sur le nouveau plan.', 'assetsign')
-            : __('Plan remplacé. Ses proportions ont changé : les positions sont gardées, mais le matériel est sans doute à replacer.', 'assetsign');
+            ? __('Plan remplacé. Les positions du matériel et les contours des lieux sont gardés : vérifiez-les sur le nouveau plan.', 'assetsign')
+            : __('Plan remplacé. Ses proportions ont changé : les positions et les contours sont gardés, mais sont sans doute à refaire.', 'assetsign');
          $log = __('Plan du lieu remplacé', 'assetsign');
       }
       self::linkDocument($document->getID(), $plan->getID());
@@ -338,7 +339,7 @@ class FloorPlan extends CommonDBTM
       };
    }
 
-   /** Supprime le plan, son image et les positions. L'appelant a vérifié canManage(). */
+   /** Supprime le plan, son image, les positions et les contours. L'appelant a vérifié canManage(). */
    public function remove(): void {
       $locationsId = (int) $this->fields['locations_id'];
       $this->delete(['id' => $this->getID()], true);
@@ -347,13 +348,15 @@ class FloorPlan extends CommonDBTM
 
    public function cleanDBonPurge(): void {
       FloorPlanAssets::forgetPlan($this->getID());
+      FloorPlanOutlines::forgetPlan($this->getID());
       SafeImage::deleteDocument((int) $this->fields['documents_id']);
    }
 
-   /** Hook de suppression définitive d'un lieu : son plan disparaît avec lui. */
+   /** Hook de suppression définitive d'un lieu : son plan et ses contours disparaissent avec lui. */
    public static function onLocationPurge(Location $location): void {
       $plan = self::forLocation($location->getID());
       $plan?->delete(['id' => $plan->getID()], true);
+      FloorPlanOutlines::forgetLocation($location->getID());
    }
 
    // ----------------------------------------------------------------------------------- Image
@@ -478,12 +481,26 @@ class FloorPlan extends CommonDBTM
       return true;
    }
 
-   /** @return array<string, mixed> */
+   /**
+    * Plan du lieu ou, à défaut, celui du plus proche lieu qui le contient et que la personne peut lire
+    * (issue #657). Un plan hérité ne montre que le matériel du lieu affiché : le plan complet est sur la
+    * fiche du lieu à qui il appartient.
+    *
+    * @return array<string, mixed>
+    */
    public static function tabData(Location $location): array {
       $plan = self::forLocation($location->getID());
       $focus = self::takeFocus($location->getID());
-      $parent = $plan === null ? (self::covering($location->getID())[0] ?? null) : null;
+      $source = null;
+      if ($plan === null) {
+         $plan = self::covering($location->getID())[0] ?? null;
+         $source = $plan?->getLocation();
+      }
       $hasFile = $plan !== null && SafeImage::pathOf((int) $plan->fields['documents_id']) !== null;
+      if ($source !== null && !$hasFile) {
+         $plan = null;
+      }
+      $outlines = $hasFile ? FloorPlanOutlines::load($plan, $source !== null ? $location : null) : [];
 
       return [
          'location_id'   => $location->getID(),
@@ -497,12 +514,15 @@ class FloorPlan extends CommonDBTM
          'formats'       => SafeImage::readsWebp() ? 'PNG, JPEG, WebP' : 'PNG, JPEG',
          'max_size'      => Toolbox::getSize(self::maxUploadBytes()),
          'max_pixels'    => self::MAX_PIXELS / 1_000_000,
-         'parent'        => $parent !== null ? [
-            'name' => (string) $parent->getLocation()->fields['completename'],
-            'url'  => self::tabUrl((int) $parent->fields['locations_id']),
+         'source'        => $source !== null ? [
+            'name' => (string) $source->fields['completename'],
+            'url'  => self::tabUrl($source->getID()),
          ] : null,
+         'outlines'      => $outlines,
+         'min_points'    => FloorPlanOutlines::MIN_POINTS,
+         'max_points'    => FloorPlanOutlines::MAX_POINTS,
          'focus'         => $focus,
-      ] + ($hasFile ? FloorPlanAssets::load($plan) : ['assets' => [], 'truncated' => false]);
+      ] + ($hasFile ? FloorPlanAssets::load($plan, $source !== null ? $location->getID() : 0) : ['assets' => [], 'truncated' => false]);
    }
 
    // ------------------------------------------------------------------------------ Installation
@@ -529,5 +549,6 @@ class FloorPlan extends CommonDBTM
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;");
       }
       FloorPlanAssets::install($migration);
+      FloorPlanOutlines::install($migration);
    }
 }

@@ -17,11 +17,12 @@
 
 /**
  * Issue #270 : plan d'un lieu. Lecture de l'image, lien « Situer sur le plan », dépôt et suppression du plan,
- * position du matériel (réponse JSON). L'affichage est l'onglet « Plan » de la fiche Lieu.
+ * position du matériel et contour des lieux contenus (réponses JSON). L'affichage est l'onglet « Plan » de la fiche Lieu.
  */
 
 use GlpiPlugin\Assetsign\FloorPlan;
 use GlpiPlugin\Assetsign\FloorPlanAssets;
+use GlpiPlugin\Assetsign\FloorPlanOutlines;
 use GlpiPlugin\Assetsign\Profile;
 
 Session::checkRight(Profile::RIGHT_ASSETSIGN, $_POST === [] ? READ : UPDATE);
@@ -93,6 +94,24 @@ if (isset($_POST['place']) || isset($_POST['unplace'])) {
    } else {
       FloorPlanAssets::place($plan, $item, $x, $y);
       echo json_encode(['placed' => true, 'x' => $x, 'y' => $y]);
+   }
+   return;
+}
+
+// Issue #657 : contour d'un lieu contenu, dessiné ou effacé.
+if (isset($_POST['outline']) || isset($_POST['erase_outline'])) {
+   $location = FloorPlanOutlines::drawable($plan, $number('locations_id'));
+   $points = isset($_POST['outline']) ? FloorPlanOutlines::points($_POST['points'] ?? null) : [];
+   header('Content-Type: application/json');
+   if ($points === null) {
+      http_response_code(400);
+      echo json_encode(['error' => 'points']);
+   } else if ($points === []) {
+      FloorPlanOutlines::erase($plan, $location);
+      echo json_encode(['drawn' => false]);
+   } else {
+      FloorPlanOutlines::save($plan, $location, $points);
+      echo json_encode(['drawn' => true] + FloorPlanOutlines::shape($points));
    }
    return;
 }

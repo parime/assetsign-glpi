@@ -228,7 +228,7 @@ function plugin_assetsign_post_item_form(array $params): void {
         . '); bootstrap.Modal.getOrCreateInstance(document.getElementById("assetsign-confirm-modal")).show(); });</script>';
 }
 
-/** Suppression définitive d'un lieu : profil de dotation (issue #611) et plan (issue #270). */
+/** Suppression définitive d'un lieu : profil de dotation (issue #611), plan (issue #270) et contours (issue #657). */
 function plugin_assetsign_location_purge(Location $location): void {
    EquipmentAllocation::onTargetPurge($location);
    FloorPlan::onLocationPurge($location);
