@@ -44,6 +44,7 @@ use GlpiPlugin\Assetsign\DonDetails;
 use GlpiPlugin\Assetsign\EnvironmentalData;
 use GlpiPlugin\Assetsign\EquipmentAllocation;
 use GlpiPlugin\Assetsign\EquipmentProfile;
+use GlpiPlugin\Assetsign\FloorPlan;
 use GlpiPlugin\Assetsign\Install\Backup;
 use GlpiPlugin\Assetsign\Kit;
 use GlpiPlugin\Assetsign\Loan;
@@ -197,6 +198,17 @@ function plugin_assetsign_post_item_form(array $params): void {
       }
        return;
    }
+   // Issue #270 : lien « Situer sur le plan » ; une erreur ne casse jamais le formulaire.
+   if ($item instanceof CommonDBTM) {
+      try {
+          $planLink = FloorPlan::linkFor($item);
+         if ($planLink !== null) {
+             TemplateRenderer::getInstance()->display('@assetsign/_floorplan_link.html.twig', $planLink);
+         }
+      } catch (\Throwable $e) {
+          \Toolbox::logInFile('assetsign', sprintf("Lien vers le plan : %s\n", $e->getMessage()), true);
+      }
+   }
    if (!$item instanceof CommonDBTM || $item->isNewItem() || !Session::haveRight(Assetsign::$rightname, UPDATE)) {
        return;
    }
@@ -206,6 +218,12 @@ function plugin_assetsign_post_item_form(array $params): void {
    }
     echo '<script>$(function () { $("body").append(' . json_encode($draft->renderConfirmationModal())
         . '); bootstrap.Modal.getOrCreateInstance(document.getElementById("assetsign-confirm-modal")).show(); });</script>';
+}
+
+/** Suppression définitive d'un lieu : profil de dotation (issue #611) et plan (issue #270). */
+function plugin_assetsign_location_purge(Location $location): void {
+   EquipmentAllocation::onTargetPurge($location);
+   FloorPlan::onLocationPurge($location);
 }
 
 function plugin_assetsign_item_pre_purge(CommonDBTM $item): void {
@@ -626,6 +644,8 @@ function plugin_assetsign_install(): bool {
     // Issue #611 : profils de dotation et personnes ou lieux qui en ont un.
     EquipmentProfile::install($migration);
     EquipmentAllocation::install($migration);
+    // Issue #270 : plans des lieux et position du matériel.
+    FloorPlan::install($migration);
     Profile::install($migration);
 
     $migration->executeMigration();

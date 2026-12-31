@@ -20,6 +20,8 @@ namespace GlpiPlugin\Assetsign;
 use CommonDBTM;
 use Document;
 use Document_Item;
+use GlpiPlugin\Assetsign\Image\SafeImage;
+use GlpiPlugin\Assetsign\Image\SafeImageException;
 use Migration;
 
 /**
@@ -48,7 +50,7 @@ class ConditionPhoto extends CommonDBTM
 
    public const JPEG_QUALITY = 85;
 
-   public const ALLOWED_MIME_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+   public const ALLOWED_MIME_TYPES = SafeImage::MIME_TYPES;
 
    public static function isApplicable(Assetsign $sheet): bool {
        return in_array((int) ($sheet->fields['type'] ?? -1), [Assetsign::TYPE_HANDOVER, Assetsign::TYPE_RETURN], true);
@@ -66,86 +68,22 @@ class ConditionPhoto extends CommonDBTM
      * @throws \RuntimeException message pour l'utilisateur
      */
    public static function sanitize(string $path): string {
-      if (!is_file($path) || !is_readable($path)) {
-          throw new \RuntimeException(__('Échec de l\'envoi de la photo.', 'assetsign'));
+      try {
+          return SafeImage::toJpeg(SafeImage::decode($path, self::MAX_BYTES, self::MAX_PIXELS, self::MAX_SIDE), self::JPEG_QUALITY);
+      } catch (SafeImageException $e) {
+          throw new \RuntimeException(self::refusalMessage($e), 0, $e);
       }
-       $size = (int) filesize($path);
-      if ($size <= 0) {
-          throw new \RuntimeException(__('Le fichier de la photo est vide.', 'assetsign'));
-      }
-      if ($size > self::MAX_BYTES) {
-          throw new \RuntimeException(sprintf(__('La photo dépasse la taille maximale (%d Mo).', 'assetsign'), self::MAX_BYTES / 1024 / 1024));
-      }
-
-       $mime = (string) (new \finfo(FILEINFO_MIME_TYPE))->file($path);
-      if (!in_array($mime, self::ALLOWED_MIME_TYPES, true)) {
-          throw new \RuntimeException(__('Type de fichier refusé : joignez une photo au format JPEG, PNG ou WebP.', 'assetsign'));
-      }
-       $info = @getimagesize($path);
-      if ($info === false || $info['mime'] !== $mime || (int) $info[0] <= 0 || (int) $info[1] <= 0) {
-          throw new \RuntimeException(__('Le contenu du fichier n\'est pas une photo valide.', 'assetsign'));
-      }
-      if ((int) $info[0] * (int) $info[1] > self::MAX_PIXELS) {
-          throw new \RuntimeException(sprintf(__('La photo est trop grande (%d mégapixels au plus).', 'assetsign'), self::MAX_PIXELS / 1_000_000));
-      }
-
-       $image = @imagecreatefromstring((string) file_get_contents($path));
-      if (!$image instanceof \GdImage) {
-          throw new \RuntimeException(__('Le contenu du fichier n\'est pas une photo valide.', 'assetsign'));
-      }
-      if ($mime === 'image/jpeg') {
-          $image = self::applyExifOrientation($image, $path);
-      }
-       $image = self::downscale($image);
-
-       // Fond blanc sous la transparence eventuelle (PNG, WebP) : le JPEG n'en a pas.
-       $width = imagesx($image);
-       $height = imagesy($image);
-       $canvas = imagecreatetruecolor($width, $height);
-      if (!$canvas instanceof \GdImage) {
-          throw new \RuntimeException(__('Échec de l\'envoi de la photo.', 'assetsign'));
-      }
-       imagefill($canvas, 0, 0, (int) imagecolorallocate($canvas, 255, 255, 255));
-       imagecopy($canvas, $image, 0, 0, 0, 0, $width, $height);
-
-       ob_start();
-       $written = imagejpeg($canvas, null, self::JPEG_QUALITY);
-       $jpeg = (string) ob_get_clean();
-      if (!$written || $jpeg === '') {
-          throw new \RuntimeException(__('Échec de l\'envoi de la photo.', 'assetsign'));
-      }
-       return $jpeg;
    }
 
-    /** Remet droite une photo prise telephone tourne (l'orientation EXIF disparait au reencodage). */
-   private static function applyExifOrientation(\GdImage $image, string $path): \GdImage {
-      if (!function_exists('exif_read_data')) {
-          return $image;
-      }
-       $exif = @exif_read_data($path);
-       $angle = match ((int) (is_array($exif) ? ($exif['Orientation'] ?? 1) : 1)) {
-           3       => 180,
-           6       => 270,
-           8       => 90,
-           default => 0,
+   private static function refusalMessage(SafeImageException $refusal): string {
+       return match ($refusal->getCode()) {
+           SafeImageException::EMPTY   => __('Le fichier de la photo est vide.', 'assetsign'),
+           SafeImageException::SIZE    => sprintf(__('La photo dépasse la taille maximale (%d Mo).', 'assetsign'), self::MAX_BYTES / 1024 / 1024),
+           SafeImageException::TYPE    => __('Type de fichier refusé : joignez une photo au format JPEG, PNG ou WebP.', 'assetsign'),
+           SafeImageException::CONTENT => __('Le contenu du fichier n\'est pas une photo valide.', 'assetsign'),
+           SafeImageException::PIXELS  => sprintf(__('La photo est trop grande (%d mégapixels au plus).', 'assetsign'), self::MAX_PIXELS / 1_000_000),
+           default                     => __('Échec de l\'envoi de la photo.', 'assetsign'),
        };
-      if ($angle === 0) {
-         return $image;
-      }
-         $rotated = imagerotate($image, $angle, 0);
-         return $rotated instanceof \GdImage ? $rotated : $image;
-   }
-
-   private static function downscale(\GdImage $image): \GdImage {
-       $width = imagesx($image);
-       $height = imagesy($image);
-      if (max($width, $height) <= self::MAX_SIDE) {
-          return $image;
-      }
-       $scaled = $width >= $height
-           ? imagescale($image, self::MAX_SIDE, (int) max(1, round($height * self::MAX_SIDE / $width)))
-           : imagescale($image, (int) max(1, round($width * self::MAX_SIDE / $height)), self::MAX_SIDE);
-       return $scaled instanceof \GdImage ? $scaled : $image;
    }
 
     /**
@@ -171,34 +109,17 @@ class ConditionPhoto extends CommonDBTM
 
        $jpeg = self::sanitize($path);
        $hash = hash('sha256', $jpeg);
-       $tmpName = 'assetsign_photo_' . bin2hex(random_bytes(16)) . '.jpg';
-      if (file_put_contents(GLPI_TMP_DIR . '/' . $tmpName, $jpeg) === false) {
-          throw new \RuntimeException(__('Échec de l\'envoi de la photo.', 'assetsign'));
+      try {
+          $documentsId = SafeImage::store($jpeg, 'jpg', [
+              'name'         => sprintf(__('Photo de l\'état des lieux - fiche n° %s', 'assetsign'), Assetsign::displayReference($sheet->fields)),
+              'entities_id'  => (int) $sheet->fields['entities_id'],
+              'is_recursive' => 0,
+          ])->getID();
+      } catch (SafeImageException $e) {
+          throw new \RuntimeException(self::refusalMessage($e), 0, $e);
       }
 
-       // Messages techniques du coeur (« Document copie avec succes ») : seul le message de
-       // l'action doit s'afficher.
        $messagesBefore = $_SESSION['MESSAGE_AFTER_REDIRECT'] ?? [];
-       $document = new Document();
-       $documentsId = (int) $document->add([
-           'name'          => sprintf(__('Photo de l\'état des lieux - fiche n° %s', 'assetsign'), Assetsign::displayReference($sheet->fields)),
-           'comment'       => 'SHA-256 : ' . $hash,
-           'entities_id'   => (int) $sheet->fields['entities_id'],
-           'is_recursive'  => 0,
-           '_filename'     => [$tmpName],
-           '_tag_filename' => [$tmpName],
-       ]);
-       $_SESSION['MESSAGE_AFTER_REDIRECT'] = $messagesBefore;
-
-      if ($documentsId <= 0 || !$document->getFromDB($documentsId)) {
-          throw new \RuntimeException(__('Échec de l\'envoi de la photo.', 'assetsign'));
-      }
-       $stored = GLPI_DOC_DIR . '/' . $document->fields['filepath'];
-      if (!is_file($stored) || hash_file('sha256', $stored) !== $hash) {
-          $document->delete(['id' => $documentsId], true);
-          throw new \RuntimeException(__('Échec de l\'envoi de la photo.', 'assetsign'));
-      }
-
        (new Document_Item())->add([
            'documents_id' => $documentsId,
            'itemtype'     => Assetsign::class,
@@ -230,12 +151,7 @@ class ConditionPhoto extends CommonDBTM
        $documentsId = (int) $photo->fields['documents_id'];
        $photo->delete(['id' => $photoId], true);
 
-       $messagesBefore = $_SESSION['MESSAGE_AFTER_REDIRECT'] ?? [];
-       $document = new Document();
-      if ($documentsId > 0 && $document->getFromDB($documentsId)) {
-          $document->delete(['id' => $documentsId], true);
-      }
-       $_SESSION['MESSAGE_AFTER_REDIRECT'] = $messagesBefore;
+       SafeImage::deleteDocument($documentsId);
    }
 
     /**
@@ -353,12 +269,7 @@ class ConditionPhoto extends CommonDBTM
       if ($photoId <= 0 || !$photo->getFromDB($photoId) || (int) $photo->fields['plugin_assetsign_assetsigns_id'] !== $sheet->getID()) {
           return null;
       }
-       $document = new Document();
-      if (!$document->getFromDB((int) $photo->fields['documents_id'])) {
-          return null;
-      }
-       $path = GLPI_DOC_DIR . '/' . $document->fields['filepath'];
-       return is_file($path) ? $path : null;
+       return SafeImage::pathOf((int) $photo->fields['documents_id']);
    }
 
     /**

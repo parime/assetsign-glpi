@@ -47,6 +47,9 @@ class Config extends Compat\Base\ConfigBase
     */
    public const REPORT_TICKET_ENTITY_ACTIVE = -1; // entite d'origine : active du declarant ou du dossier (comportement historique)
 
+   /** Issue #270 : types affichés sur les plans tant que l'administrateur n'a rien choisi. */
+   private const FLOOR_PLAN_ITEMTYPES = '["Computer","NetworkEquipment","Phone","Printer"]';
+
    private const DEFAULTS = [
         'id'                                  => 0,
         'entities_id'                         => 0,
@@ -297,6 +300,9 @@ class Config extends Compat\Base\ConfigBase
         'sheet_retention_delete_pdf'          => 0,
         // Issue #631 : valeur d'achat du materiel montree a la personne qui le detient.
         'show_purchase_value'                 => 0,
+        // Issue #270 : plans des locaux et types de materiel affiches (FloorPlan), desactives par defaut.
+        'enable_floor_plans'                  => 0,
+        'floor_plan_itemtypes'                => self::FLOOR_PLAN_ITEMTYPES,
     ];
 
    public static function getTypeName($nb = 0): string {
@@ -465,6 +471,9 @@ class Config extends Compat\Base\ConfigBase
            'providers'       => ['canvas' => __('Signature intégrée (canvas)', 'assetsign')],
            'itemtype_labels' => self::getItemtypeLabels(),
            'managed'         => $config->getManagedItemtypes(),
+           // Issue #270 : plans des locaux.
+           'floor_plan_labels' => FloorPlan::itemtypeLabels(),
+           'floor_plan_chosen' => FloorPlan::itemtypesFor($entities_id),
            'all_states'      => self::getAllStates(),
            'handover_states' => $config->getHandoverStates(),
            'stock_states'    => $config->getStockStates(),
@@ -1282,6 +1291,13 @@ class Config extends Compat\Base\ConfigBase
        if (array_key_exists('show_purchase_value', $input)) {
           $data['show_purchase_value'] = (int) !empty($input['show_purchase_value']);
        }
+       // Issue #270 : plans des locaux.
+       if (array_key_exists('enable_floor_plans', $input)) {
+          $data['enable_floor_plans'] = (int) !empty($input['enable_floor_plans']);
+       }
+       if (array_key_exists('floor_plan_itemtypes', $input)) {
+          $data['floor_plan_itemtypes'] = FloorPlan::encodeItemtypes($input['floor_plan_itemtypes']);
+       }
        if (array_key_exists('sheet_retention_delete_pdf', $input)) {
           $data['sheet_retention_delete_pdf'] = (int) $input['sheet_retention_delete_pdf'] === 1 ? 1 : 0;
        }
@@ -1677,6 +1693,8 @@ class Config extends Compat\Base\ConfigBase
                 `retired_states` text,
                 `currency_before` tinyint NOT NULL DEFAULT 0,
                 `show_purchase_value` tinyint NOT NULL DEFAULT 0,
+                `enable_floor_plans` tinyint NOT NULL DEFAULT 0,
+                `floor_plan_itemtypes` text,
                 `sheet_retention_mode` tinyint NOT NULL DEFAULT 0,
                 `sheet_retention_years` int unsigned NOT NULL DEFAULT 5,
                 `sheet_retention_delete_pdf` tinyint NOT NULL DEFAULT 0,
@@ -2150,6 +2168,13 @@ class Config extends Compat\Base\ConfigBase
          if (!$DB->fieldExists($table, 'show_purchase_value')) {
              $migration->addField($table, 'show_purchase_value', 'bool', ['value' => 0, 'after' => 'currency_before']);
              $migration->migrationOneTable($table);
+         }
+         // Issue #270 : plans des locaux, desactives (rien ne change).
+         if (!$DB->fieldExists($table, 'enable_floor_plans')) {
+             $migration->addField($table, 'enable_floor_plans', 'bool', ['value' => 0, 'after' => 'show_purchase_value']);
+             $migration->addField($table, 'floor_plan_itemtypes', 'text', ['after' => 'enable_floor_plans']);
+             $migration->migrationOneTable($table);
+             $DB->update($table, ['floor_plan_itemtypes' => self::FLOOR_PLAN_ITEMTYPES], ['floor_plan_itemtypes' => null]);
          }
          // Issue #510 : duree de conservation des fiches terminees, desactivee (rien ne change).
          if (!$DB->fieldExists($table, 'sheet_retention_mode')) {

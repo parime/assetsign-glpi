@@ -220,6 +220,9 @@ final class ConfigTransfer
       'enable_team_space'                    => ['bool'],
       // Issue #631 : valeur d'achat montrée à la personne.
       'show_purchase_value'                  => ['bool'],
+      // Issue #270 : plans des locaux.
+      'enable_floor_plans'                   => ['bool'],
+      'floor_plan_itemtypes'                 => ['plan_itemtypes'],
       'departure_on_deactivation'            => ['bool'],
       'departure_on_end_date'                => ['bool'],
       'departure_end_date_days'              => ['int', 0, 90],
@@ -338,6 +341,7 @@ final class ConfigTransfer
          case 'handed_state':
             return (int) $value > 0 ? ($states[(int) $value] ?? Config::HANDED_STATE_UNCHANGED) : (int) $value;
          case 'itemtypes':
+         case 'plan_itemtypes':
             return array_map('strval', self::decodeList($value));
          case 'passport_types':
          case 'wipe_types':
@@ -573,6 +577,7 @@ final class ConfigTransfer
             break;
          case 'states':
          case 'itemtypes':
+         case 'plan_itemtypes':
          case 'fields_containers':
             if (self::isListOf($value, static fn ($v) => is_string($v) && $v !== '' && mb_strlen($v) <= 255)) {
                return array_values(array_unique($value));
@@ -741,7 +746,8 @@ final class ConfigTransfer
                $overrides[$key] = self::resolveNames($value, $containerIds, $key, $report);
                break;
             case 'itemtypes':
-               $kept = array_values(array_intersect($value, $itemtypes));
+            case 'plan_itemtypes':
+               $kept = array_values(array_intersect($value, $type === 'plan_itemtypes' ? FloorPlan::availableItemtypes() : $itemtypes));
                foreach (array_diff($value, $kept) as $missing) {
                   $report[] = sprintf(__('%1$s : « %2$s » n\'existe pas sur cette instance, ignoré.', 'assetsign'), $key, $missing);
                }
@@ -1022,7 +1028,7 @@ final class ConfigTransfer
          $value = array_map(static fn ($id) => $stateNames[(int) $id] ?? '#' . (int) $id, self::decodeList($value));
       } else if (($type === 'state' || $type === 'handed_state') && (int) $value > 0) {
          $value = $stateNames[(int) $value] ?? '#' . (int) $value;
-      } else if (in_array($type, ['itemtypes', 'passport_types', 'wipe_types', 'fields_containers'], true)) {
+      } else if (in_array($type, ['itemtypes', 'plan_itemtypes', 'passport_types', 'wipe_types', 'fields_containers'], true)) {
          $value = self::decodeList($value);
       }
       if (is_array($value)) {

@@ -120,6 +120,8 @@ final class Backup
         'glpi_plugin_assetsign_stockthresholds',
         'glpi_plugin_assetsign_equipmentprofiles',
         'glpi_plugin_assetsign_equipmentallocations',
+        'glpi_plugin_assetsign_floorplans',
+        'glpi_plugin_assetsign_floorplanitems',
     ];
 
     /** Contextes de configuration du cœur propres au plugin (Compat\Http::CONFIG_CONTEXT). */
