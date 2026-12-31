@@ -57,6 +57,7 @@ final class EquipmentComplianceTest extends AssetsignTestCase
       $this->savedSession = $_SESSION;
       $_SESSION['glpiID'] = 2;
       $_SESSION['glpiname'] = 'phpunit';
+      $_SESSION['MESSAGE_AFTER_REDIRECT'] = [];
       $this->entityId = $this->createTestEntity(0, 'PHPUnit Dotation ' . random_int(1, mt_getrandmax()));
       $this->activate([$this->entityId]);
       // La liste des critères dépend des droits et des profils, GLPI la garde en mémoire d'un test à l'autre.
@@ -76,8 +77,6 @@ final class EquipmentComplianceTest extends AssetsignTestCase
       $_SESSION['glpiactiveentities'] = $entities;
       $_SESSION['glpiactiveentities_string'] = "'" . implode("','", $entities) . "'";
       $_SESSION['glpiactive_entity'] = $entities[0];
-      $_SESSION['glpiparententities'] = [0];
-      $_SESSION['glpiparententities_string'] = "'0'";
    }
 
    /** @param array<string, mixed> $fields */
@@ -591,6 +590,9 @@ final class EquipmentComplianceTest extends AssetsignTestCase
    }
 
    public function testTheProfileListLinksToWhoHasIt(): void {
+      // Comme après une connexion : la recherche de GLPI lit aussi les entités parentes.
+      $_SESSION['glpiparententities'] = [0];
+      $_SESSION['glpiparententities_string'] = "'0'";
       $with = $this->person('Filtre');
       $this->person('SansProfil');
       $elsewhere = $this->person('AutreProfil');
