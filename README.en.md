@@ -111,6 +111,7 @@ Rules shared by all parime plugins, to read before contributing: [common plugin 
 | **[CONTRIBUTING.md](CONTRIBUTING.md)** | Contribution workflow, checks before pushing, how to publish a release. |
 | **[ROADMAP.md](ROADMAP.md)** | What's under consideration, not yet committed to a specific date. |
 | **[SECURITY.md](SECURITY.md)** | How to report a vulnerability. |
+| **[docs/ACCESSIBILITY.en.md](docs/ACCESSIBILITY.en.md)** | Findings of the accessibility review and known limits. |
 | **[CHANGELOG.md](CHANGELOG.md)** | History of published releases. |
 
 ## Translations

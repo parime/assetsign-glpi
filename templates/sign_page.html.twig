@@ -13,13 +13,13 @@
  # -------------------------------------------------------------------------
  #}
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="{{ session('glpilanguage')|default('en_GB')|slice(0, 2) }}">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ page_title|default('Signature d\'attribution de matériel') }}</title>
 <style>
-  :root{ --ink:#16232f; --ink-soft:#5a6b78; --accent:#0d7a6e; --line:#d6dbd4; --paper:#f5f7f5; }
+  :root{ --ink:#16232f; --ink-soft:#5a6b78; --accent:#0d7a6e; --line:#d6dbd4; --field:#8a969e; --paper:#f5f7f5; }
   *{box-sizing:border-box;}
   body{ margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--paper); color:var(--ink); }
   .wrap{ max-width:820px; margin:0 auto; padding:24px 16px 64px; }
@@ -37,10 +37,10 @@
   .sig-modes button:first-child{ border-radius:6px 0 0 6px; }
   .sig-modes button:last-child{ border-radius:0 6px 6px 0; }
   .sig-modes button[aria-pressed="true"]{ background:var(--accent); color:#fff; border-color:var(--accent); }
-  #typed-zone input{ font:inherit; width:100%; padding:10px; border:1px solid var(--line); border-radius:6px; margin:6px 0 10px; box-sizing:border-box; }
+  #typed-zone input{ font:inherit; width:100%; padding:10px; border:1px solid var(--field); border-radius:6px; margin:6px 0 10px; box-sizing:border-box; }
   #typed-canvas{ border:1px dashed var(--ink-soft); border-radius:6px; width:100%; height:150px; background:#fff; }
   .actions{ display:flex; gap:10px; margin-top:14px; flex-wrap:wrap; }
-  button{ font:inherit; padding:10px 18px; border-radius:6px; border:1px solid var(--line); background:#fff; cursor:pointer; }
+  button{ font:inherit; padding:10px 18px; border-radius:6px; border:1px solid var(--field); background:#fff; color:var(--ink); cursor:pointer; }
   button.primary{ background:var(--accent); color:#fff; border-color:var(--accent); }
   button.danger{ background:#fff; color:#b7472a; border-color:#b7472a; }
   button:disabled{ opacity:.5; cursor:not-allowed; }
@@ -48,12 +48,22 @@
   #status-msg{ margin-top:14px; font-size:.9rem; }
   .card h2{ font-size:1rem; margin:0 0 6px; }
   .card p.hint{ color:var(--ink-soft); font-size:.85rem; margin:0 0 12px; }
-  textarea.assetsign-comment{ width:100%; font:inherit; border:1px solid var(--line); border-radius:6px; padding:8px; resize:vertical; }
+  textarea.assetsign-comment{ width:100%; font:inherit; border:1px solid var(--field); border-radius:6px; padding:8px; resize:vertical; }
+  /* Issue #346 : champs visibles (3:1), cibles d'au moins 24 px, focus toujours visible. */
+  select.form-select, .damage-marker-panel input, .damage-marker-panel select{ font:inherit; width:100%; min-height:40px; padding:6px; border:1px solid var(--field); border-radius:6px; background:#fff; color:var(--ink); }
+  .form-label, .damage-marker-panel label{ display:block; margin-bottom:4px; }
+  .damage-marker-panel button{ padding:6px 12px; }
+  #consent-checkbox{ width:24px; height:24px; flex:none; margin:0; }
+  [aria-invalid="true"]{ border:2px solid #a63c21 !important; }
+  a{ color:#0b6b61; }
+  :focus-visible{ outline:3px solid #2f6fd0; outline-offset:2px; }
+  [hidden]{ display:none !important; }
+  .visually-hidden{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
 </style>
 <link rel="stylesheet" href="{{ config('root_doc') }}/plugins/assetsign/css/assetsign.css?v={{ constant('PLUGIN_ASSETSIGN_VERSION') }}">
 </head>
 <body>
-<div class="wrap">
+<main class="wrap">
   <header>
     <h1>{{ page_title|default(__('Signature d\'attribution de matériel', 'assetsign')) }}</h1>
     {% if not error %}
@@ -95,7 +105,7 @@
   </header>
 
   {% if error %}
-    <div class="card error">
+    <div class="card error" role="alert">
       <p>{{ __('Impossible d\'afficher ce document', 'assetsign') }} : {{ error }}</p>
       {# Racine de GLPI, pas /front/central.php en dur : ce dernier est la page
          par defaut de l'INTERFACE "centrale" (agents), pas forcement la vraie
@@ -106,23 +116,23 @@
     </div>
   {% else %}
     <div class="card">
-      <div id="pdf-container" data-pdf-url="{{ pdf_url }}"></div>
+      {# Issue #346 : le document est dessiné en image ; le lien ouvre le fichier PDF lui-même. #}
+      <p><a class="text-decoration-underline" href="{{ pdf_url }}" target="_blank" rel="noopener">{{ __('Ouvrir le document (PDF)', 'assetsign') }}</a></p>
+      <div id="pdf-container" data-pdf-url="{{ pdf_url }}" tabindex="0" role="region" aria-label="{{ __('Document à signer', 'assetsign') }}"></div>
     </div>
 
     {% if damage_annotation_enabled %}
       <div class="card">
         <h2>{{ __('État des lieux visuel', 'assetsign') }}</h2>
-        <p class="hint">{{ __('Cliquez sur une vue pour y déposer un repère de dommage ; cliquez sur un repère existant pour le décrire ou le supprimer, glissez-le pour le repositionner.', 'assetsign') }}</p>
+        <p class="hint">{{ __('Cliquez sur une vue pour y déposer un repère de dommage ; cliquez sur un repère existant pour le décrire ou le supprimer, glissez-le pour le repositionner.', 'assetsign') }}
+      {% include '@assetsign/_damage_help.html.twig' %}</p>
         <div class="damage-view-grid">
           {% for index, label in damage_views %}
             <div>
               <div class="damage-view" data-assetsign-id="{{ assetsign.id }}" data-view-index="{{ index }}" data-editable="{{ can_edit_damage_markers ? '1' : '0' }}">
                 <img class="damage-view-img" src="{{ config('root_doc') }}/plugins/assetsign/images/damage-views/{{ damage_images[index] }}" alt="{{ label }}">
                 {% for marker in damage_markers_by_view[index]|default([]) %}
-                  <div class="damage-marker{{ marker.severity == 1 ? ' damage-marker-major' : '' }}"
-                       data-id="{{ marker.id }}"
-                       style="left: {{ marker.x_percent }}%; top: {{ marker.y_percent }}%;"
-                       title="{{ marker.description|default('') }}"></div>
+                  {% include '@assetsign/_damage_marker.html.twig' with {marker: marker} only %}
                 {% endfor %}
               </div>
               <div class="damage-view-label">{{ label }}</div>
@@ -133,14 +143,14 @@
     {% endif %}
 
     <div class="card">
-      <h2>{{ __('Remarque', 'assetsign') }}</h2>
-      <p class="hint">{{ __('Une précision à ajouter avant de signer (optionnel).', 'assetsign') }}</p>
-      <textarea id="beneficiary-comment" class="assetsign-comment" rows="3" {{ can_edit_comment ? '' : 'readonly' }}>{{ beneficiary_comment }}</textarea>
+      <h2 id="comment-title">{{ __('Remarque', 'assetsign') }}</h2>
+      <p class="hint" id="comment-hint">{{ __('Une précision à ajouter avant de signer (optionnel).', 'assetsign') }}</p>
+      <textarea id="beneficiary-comment" class="assetsign-comment" rows="3" aria-labelledby="comment-title" aria-describedby="comment-hint" {{ can_edit_comment ? '' : 'readonly' }}>{{ beneficiary_comment }}</textarea>
       {% if can_edit_comment %}
         <div class="actions">
           <button type="button" id="btn-save-comment">{{ __('Enregistrer', 'assetsign') }}</button>
         </div>
-        <p id="comment-status-msg" style="font-size:.85rem;color:var(--ink-soft);"></p>
+        <p id="comment-status-msg" role="status" style="font-size:.85rem;color:var(--ink-soft);"></p>
       {% endif %}
     </div>
 
@@ -148,7 +158,7 @@
       <div class="card" id="delegate-card">
         <h2>{{ __('Vous n\'êtes pas disponible ?', 'assetsign') }}</h2>
         <p class="hint">{{ __('Vous pouvez déléguer la signature à un autre compte GLPI (manager, RH, collègue...). Ce lien deviendra invalide dès la délégation confirmée : la personne désignée recevra son propre lien par e-mail.', 'assetsign') }}</p>
-        <button type="button" id="btn-toggle-delegate">{{ __('Je ne suis pas disponible, déléguer la signature à quelqu\'un d\'autre', 'assetsign') }}</button>
+        <button type="button" id="btn-toggle-delegate" aria-expanded="false" aria-controls="delegate-form">{{ __('Je ne suis pas disponible, déléguer la signature à quelqu\'un d\'autre', 'assetsign') }}</button>
         <div id="delegate-form" hidden style="margin-top:14px;">
           <div class="mb-2">
             <label class="form-label" for="delegate-user">{{ __('Déléguer à', 'assetsign') }}</label>
@@ -180,7 +190,7 @@
           <div class="actions">
             <button type="button" id="btn-submit-delegate" class="primary">{{ __('Confirmer la délégation', 'assetsign') }}</button>
           </div>
-          <p id="delegate-status-msg" style="font-size:.85rem;color:var(--ink-soft);"></p>
+          <p id="delegate-status-msg" role="status" tabindex="-1" style="font-size:.85rem;color:var(--ink-soft);"></p>
         </div>
       </div>
     {% endif %}
@@ -226,7 +236,10 @@
       {% endif %}
       <div id="draw-zone">
         <p style="margin-top:14px;">{{ __('Signez ci-dessous à la souris, au doigt ou au stylet :', 'assetsign') }}</p>
-        <canvas id="signature-pad"></canvas>
+        {% if allow_typed_signature|default(false) %}
+          <p class="hint">{{ __('Sans souris ni écran tactile, choisissez « Taper mon nom ».', 'assetsign') }}</p>
+        {% endif %}
+        <canvas id="signature-pad" role="img" aria-label="{{ __('Zone de signature à dessiner', 'assetsign') }}"></canvas>
       </div>
       {% if allow_typed_signature|default(false) %}
         <div id="typed-zone" hidden>
@@ -236,15 +249,16 @@
         </div>
       {% endif %}
 
+      <p class="hint" id="submit-hint">{{ __('Le bouton de validation s\'active quand la case est cochée et la signature faite.', 'assetsign') }}</p>
       <div class="actions">
         <button type="button" id="btn-clear">{{ __('Effacer', 'assetsign') }}</button>
-        <button type="button" id="btn-submit" class="primary" disabled>{{ __('Valider ma signature', 'assetsign') }}</button>
+        <button type="button" id="btn-submit" class="primary" disabled aria-describedby="submit-hint">{{ __('Valider ma signature', 'assetsign') }}</button>
       </div>
-      <p id="status-msg"></p>
+      <p id="status-msg" role="status"></p>
       <p style="font-size:.78rem;color:var(--ink-soft);margin-top:10px;">{{ __('Ce lien est valable jusqu\'au', 'assetsign') }} {{ expiry|date('d/m/Y H:i') }} {{ __('et deviendra invalide dès la signature.', 'assetsign') }}</p>
     </div>
   {% endif %}
-</div>
+</main>
 
 <script src="{{ config('root_doc') }}/plugins/assetsign/lib/sign/signature_pad.umd.min.js?v={{ constant('PLUGIN_ASSETSIGN_VERSION') }}"></script>
 <script>
@@ -281,17 +295,8 @@
     window.ASSETSIGN_DAMAGE_CSRF = {{ csrf_token|default('')|json_encode|raw }};
     window.ASSETSIGN_DAMAGE_ENDPOINT = {{ config('root_doc')|json_encode|raw }} + '/plugins/assetsign/front/sign.php';
     window.ASSETSIGN_DAMAGE_EXTRA_PARAMS = { t: {{ token|json_encode|raw }} };
-    window.ASSETSIGN_DAMAGE_I18N = {
-      description: {{ __('Description', 'assetsign')|json_encode|raw }},
-      severity: {{ __('Gravité', 'assetsign')|json_encode|raw }},
-      minor: {{ __('Mineure', 'assetsign')|json_encode|raw }},
-      major: {{ __('Majeure', 'assetsign')|json_encode|raw }},
-      save: {{ __('Enregistrer', 'assetsign')|json_encode|raw }},
-      deleteLabel: {{ __('Supprimer', 'assetsign')|json_encode|raw }},
-      errorPrefix: {{ __('Erreur', 'assetsign')|json_encode|raw }},
-      networkError: {{ __('Erreur réseau, merci de réessayer.', 'assetsign')|json_encode|raw }}
-    };
   </script>
+  {% include '@assetsign/_damage_i18n.html.twig' %}
   <script src="{{ config('root_doc') }}/plugins/assetsign/js/sign/damage-annotation.js?v={{ constant('PLUGIN_ASSETSIGN_VERSION') }}"></script>
 {% endif %}
 
@@ -347,19 +352,35 @@
 
       toggleBtn.addEventListener('click', function () {
         form.hidden = !form.hidden;
+        toggleBtn.setAttribute('aria-expanded', form.hidden ? 'false' : 'true');
+        if (!form.hidden) {
+          document.getElementById('delegate-user').focus();
+        }
       });
+
+      // Erreur de saisie : annoncée, reliée au champ en cause, qui reçoit le focus.
+      function invalid(field, message) {
+        status.textContent = message;
+        field.setAttribute('aria-invalid', 'true');
+        field.setAttribute('aria-describedby', status.id);
+        field.focus();
+      }
 
       submitBtn.addEventListener('click', function () {
         // Le nom du champ (pas son id, qui varie avec le "rand" genere par
         // Dropdown::show()) est le seul reperage fiable ici.
         var select = document.querySelector('select[name="delegate_users_id"]');
         var delegateId = select ? select.value : '';
-        if (!delegateId) {
-          status.textContent = {{ __('Merci de choisir un compte utilisateur.', 'assetsign')|json_encode|raw }};
+        [select, reasonInput].forEach(function (field) {
+          field.removeAttribute('aria-invalid');
+          field.removeAttribute('aria-describedby');
+        });
+        if (!delegateId || delegateId === '0') {
+          invalid(select, {{ __('Merci de choisir un compte utilisateur.', 'assetsign')|json_encode|raw }});
           return;
         }
         if (!reasonInput.value.trim()) {
-          status.textContent = {{ __('Le motif de la délégation est obligatoire.', 'assetsign')|json_encode|raw }};
+          invalid(reasonInput, {{ __('Le motif de la délégation est obligatoire.', 'assetsign')|json_encode|raw }});
           return;
         }
 
@@ -389,6 +410,9 @@
             form.hidden = true;
             toggleBtn.hidden = true;
             if (signZoneCard) { signZoneCard.hidden = true; }
+            // Le formulaire disparaît : le message sort avec lui, on le replace avant d'y porter le focus.
+            form.parentNode.appendChild(status);
+            status.focus();
           } else {
             status.textContent = {{ __('Erreur', 'assetsign')|json_encode|raw }} + ' : ' + data.error;
             submitBtn.disabled = false;

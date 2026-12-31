@@ -100,9 +100,7 @@
             <div class="damage-view" data-editable="0">
               <img class="damage-view-img" src="{{ config('root_doc') }}/plugins/assetsign/images/damage-views/{{ damage_images[index] }}" alt="{{ label }}">
               {% for marker in damage_markers_by_view[index]|default([]) %}
-                <div class="damage-marker{{ marker.severity == 1 ? ' damage-marker-major' : '' }}"
-                     style="left: {{ marker.x_percent }}%; top: {{ marker.y_percent }}%;"
-                     title="{{ marker.description|default('') }}"></div>
+                {% include '@assetsign/_damage_marker.html.twig' with {marker: marker} only %}
               {% endfor %}
             </div>
             <div class="damage-view-label">{{ label }}</div>

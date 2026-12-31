@@ -15919,3 +15919,45 @@ msgstr "View locations"
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Maintenance checklist items"
+
+msgid "Ouvrir le document (PDF)"
+msgstr "Open the document (PDF)"
+
+msgid "Sans souris ni écran tactile, choisissez « Taper mon nom »."
+msgstr "Without a mouse or a touch screen, choose “Type my name”."
+
+msgid "Zone de signature à dessiner"
+msgstr "Area to draw your signature"
+
+msgid "Le bouton de validation s'active quand la case est cochée et la signature faite."
+msgstr "The confirmation button becomes active once the box is ticked and the signature is done."
+
+msgid "Votre signature"
+msgstr "Your signature"
+
+msgid "Ajouter un repère"
+msgstr "Add a marker"
+
+msgid "Dommage mineur"
+msgstr "Minor damage"
+
+msgid "Dommage majeur"
+msgstr "Major damage"
+
+msgid "sans description"
+msgstr "no description"
+
+msgid "Repère ajouté. Les flèches le déplacent, Entrée ouvre sa description."
+msgstr "Marker added. Arrow keys move it, Enter opens its description."
+
+msgid "Repère déplacé."
+msgstr "Marker moved."
+
+msgid "Repère enregistré."
+msgstr "Marker saved."
+
+msgid "Repère supprimé."
+msgstr "Marker deleted."
+
+msgid "Au clavier : bouton « Ajouter un repère », puis flèches pour le déplacer et Entrée pour le décrire. Rond : dommage mineur ; carré : dommage majeur."
+msgstr "With the keyboard: “Add a marker” button, then arrow keys to move it and Enter to describe it. Round: minor damage; square: major damage."

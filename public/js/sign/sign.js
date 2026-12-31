@@ -198,11 +198,29 @@
     // Mode guichet (issue #230) : ecran verrouille apres une signature sur place. Seul le
     // bouton du technicien en sort, en remplacant l'entree d'historique : le bouton
     // Precedent ne ramene ni a la page de signature ni ailleurs dans sa session.
-    function lockKiosk(kiosk) {
-        var wrap = document.createElement('div');
+    // Écran final : il remplace la page, garde un titre et reçoit le focus pour être annoncé.
+    function showOutcome(message, extra) {
+        var wrap = document.createElement('main');
         wrap.className = 'wrap';
+        var title = document.createElement('h1');
+        title.className = 'visually-hidden';
+        title.textContent = document.title;
         var card = document.createElement('div');
         card.className = 'card';
+        message.setAttribute('role', 'status');
+        message.tabIndex = -1;
+        card.appendChild(message);
+        if (extra) {
+            card.appendChild(extra);
+        }
+        wrap.appendChild(title);
+        wrap.appendChild(card);
+        document.body.textContent = '';
+        document.body.appendChild(wrap);
+        message.focus();
+    }
+
+    function lockKiosk(kiosk) {
         var message = document.createElement('p');
         message.textContent = kiosk.done;
         var resume = document.createElement('button');
@@ -216,11 +234,7 @@
             }
             window.location.replace(kiosk.returnUrl);
         });
-        card.appendChild(message);
-        card.appendChild(resume);
-        wrap.appendChild(card);
-        document.body.textContent = '';
-        document.body.appendChild(wrap);
+        showOutcome(message, resume);
         window.history.pushState(null, '', window.location.href);
         window.addEventListener('popstate', function () {
             window.history.pushState(null, '', window.location.href);
@@ -250,10 +264,6 @@
                 // l'interface "centrale" mais pas forcement de CET utilisateur) :
                 // la racine redirige chacun vers sa vraie page d'accueil configuree.
                 var homeUrl = (window.ASSETSIGN_ROOT_DOC || '') + '/';
-                var wrap = document.createElement('div');
-                wrap.className = 'wrap';
-                var card = document.createElement('div');
-                card.className = 'card';
                 var p1 = document.createElement('p');
                 p1.textContent = window.ASSETSIGN_I18N.signedOk;
                 var p2 = document.createElement('p');
@@ -261,21 +271,17 @@
                 link.href = homeUrl;
                 link.textContent = window.ASSETSIGN_I18N.backToHome;
                 p2.appendChild(link);
-                card.appendChild(p1);
                 // Signature sans compte GLPI (issue #553) : aucun lien vers GLPI.
-                if (!window.ASSETSIGN_NO_HOME) {
-                    card.appendChild(p2);
-                }
-                wrap.appendChild(card);
-                document.body.textContent = '';
-                document.body.appendChild(wrap);
+                showOutcome(p1, window.ASSETSIGN_NO_HOME ? null : p2);
             } else {
                 statusMsg.textContent = window.ASSETSIGN_I18N.errorPrefix + ' : ' + data.error;
                 btnSubmit.disabled = false;
+                btnSubmit.focus();
             }
         }).catch(function () {
             statusMsg.textContent = window.ASSETSIGN_I18N.networkError;
             btnSubmit.disabled = false;
+            btnSubmit.focus();
         });
     });
 })();

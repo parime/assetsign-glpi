@@ -16117,3 +16117,45 @@ msgstr "Pokaż użytkowników"
 
 msgid "Voir les lieux"
 msgstr "Pokaż lokalizacje"
+
+msgid "Ouvrir le document (PDF)"
+msgstr "Otwórz dokument (PDF)"
+
+msgid "Sans souris ni écran tactile, choisissez « Taper mon nom »."
+msgstr "Bez myszy i ekranu dotykowego wybierz „Wpisz moje imię i nazwisko”."
+
+msgid "Zone de signature à dessiner"
+msgstr "Pole do narysowania podpisu"
+
+msgid "Le bouton de validation s'active quand la case est cochée et la signature faite."
+msgstr "Przycisk zatwierdzenia uaktywnia się po zaznaczeniu pola i złożeniu podpisu."
+
+msgid "Votre signature"
+msgstr "Twój podpis"
+
+msgid "Ajouter un repère"
+msgstr "Dodaj znacznik"
+
+msgid "Dommage mineur"
+msgstr "Drobne uszkodzenie"
+
+msgid "Dommage majeur"
+msgstr "Poważne uszkodzenie"
+
+msgid "sans description"
+msgstr "bez opisu"
+
+msgid "Repère ajouté. Les flèches le déplacent, Entrée ouvre sa description."
+msgstr "Dodano znacznik. Strzałki go przesuwają, Enter otwiera jego opis."
+
+msgid "Repère déplacé."
+msgstr "Przesunięto znacznik."
+
+msgid "Repère enregistré."
+msgstr "Zapisano znacznik."
+
+msgid "Repère supprimé."
+msgstr "Usunięto znacznik."
+
+msgid "Au clavier : bouton « Ajouter un repère », puis flèches pour le déplacer et Entrée pour le décrire. Rond : dommage mineur ; carré : dommage majeur."
+msgstr "Z klawiatury: przycisk „Dodaj znacznik”, następnie strzałki, aby go przesunąć, i Enter, aby go opisać. Okrągły: drobne uszkodzenie; kwadratowy: poważne uszkodzenie."

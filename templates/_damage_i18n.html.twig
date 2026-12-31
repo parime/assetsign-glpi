@@ -1,0 +1,36 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #346 : libellés des repères de l'état des lieux, puis leur gestion au clavier. #}
+<script>
+  window.ASSETSIGN_DAMAGE_I18N = {
+    description: {{ __('Description', 'assetsign')|json_encode|raw }},
+    severity: {{ __('Gravité', 'assetsign')|json_encode|raw }},
+    minor: {{ __('Mineure', 'assetsign')|json_encode|raw }},
+    major: {{ __('Majeure', 'assetsign')|json_encode|raw }},
+    save: {{ __('Enregistrer', 'assetsign')|json_encode|raw }},
+    deleteLabel: {{ __('Supprimer', 'assetsign')|json_encode|raw }},
+    errorPrefix: {{ __('Erreur', 'assetsign')|json_encode|raw }},
+    networkError: {{ __('Erreur réseau, merci de réessayer.', 'assetsign')|json_encode|raw }},
+    addMarker: {{ __('Ajouter un repère', 'assetsign')|json_encode|raw }},
+    markerMinor: {{ __('Dommage mineur', 'assetsign')|json_encode|raw }},
+    markerMajor: {{ __('Dommage majeur', 'assetsign')|json_encode|raw }},
+    noDescription: {{ __('sans description', 'assetsign')|json_encode|raw }},
+    added: {{ __('Repère ajouté. Les flèches le déplacent, Entrée ouvre sa description.', 'assetsign')|json_encode|raw }},
+    moved: {{ __('Repère déplacé.', 'assetsign')|json_encode|raw }},
+    saved: {{ __('Repère enregistré.', 'assetsign')|json_encode|raw }},
+    deleted: {{ __('Repère supprimé.', 'assetsign')|json_encode|raw }}
+  };
+</script>
+<script src="{{ config('root_doc') }}/plugins/assetsign/js/sign/damage-a11y.js?v={{ constant('PLUGIN_ASSETSIGN_VERSION') }}"></script>

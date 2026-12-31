@@ -15042,8 +15042,8 @@ msgstr ""
 #, php-format
 msgid ""
 "GLPI refuse les adresses internes pour ce plugin : ajoutez %s à la constante "
-"GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/local_define."
-"php)."
+"GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/"
+"local_define.php)."
 msgstr ""
 
 #: src/Compat/Http.php:296
@@ -17344,4 +17344,64 @@ msgstr ""
 msgid ""
 "La préparation se remplit dans l'onglet « Maintenance » du matériel, masqué "
 "pour votre profil."
+msgstr ""
+
+#: templates/_damage_help.html.twig
+msgid ""
+"Au clavier : bouton « Ajouter un repère », puis flèches pour le déplacer et "
+"Entrée pour le décrire. Rond : dommage mineur ; carré : dommage majeur."
+msgstr ""
+
+#: templates/_damage_i18n.html.twig
+msgid "Ajouter un repère"
+msgstr ""
+
+#: templates/_damage_i18n.html.twig templates/_damage_marker.html.twig
+msgid "Dommage majeur"
+msgstr ""
+
+#: templates/_damage_i18n.html.twig templates/_damage_marker.html.twig
+msgid "Dommage mineur"
+msgstr ""
+
+#: templates/_damage_i18n.html.twig
+msgid "Repère ajouté. Les flèches le déplacent, Entrée ouvre sa description."
+msgstr ""
+
+#: templates/_damage_i18n.html.twig
+msgid "Repère déplacé."
+msgstr ""
+
+#: templates/_damage_i18n.html.twig
+msgid "Repère enregistré."
+msgstr ""
+
+#: templates/_damage_i18n.html.twig
+msgid "Repère supprimé."
+msgstr ""
+
+#: templates/_damage_i18n.html.twig templates/_damage_marker.html.twig
+msgid "sans description"
+msgstr ""
+
+#: templates/external_sign.html.twig templates/sign_page.html.twig
+msgid ""
+"Le bouton de validation s'active quand la case est cochée et la signature "
+"faite."
+msgstr ""
+
+#: templates/external_sign.html.twig templates/sign_page.html.twig
+msgid "Ouvrir le document (PDF)"
+msgstr ""
+
+#: templates/external_sign.html.twig templates/sign_page.html.twig
+msgid "Sans souris ni écran tactile, choisissez « Taper mon nom »."
+msgstr ""
+
+#: templates/external_sign.html.twig
+msgid "Votre signature"
+msgstr ""
+
+#: templates/external_sign.html.twig templates/sign_page.html.twig
+msgid "Zone de signature à dessiner"
 msgstr ""

@@ -16,6 +16,8 @@
 (function () {
     'use strict';
 
+    var a11y = window.AssetsignDamageA11y;
+
     var containers = document.querySelectorAll('.damage-view[data-mode="local"]');
     if (containers.length === 0) {
         return; // rien a cabler (etat des lieux desactive, ou fiche non concernee)
@@ -70,9 +72,24 @@
         return el;
     }
 
+    function refocus(container, el) {
+        (el && el.isConnected ? el : a11y.addButtonOf(container)).focus();
+    }
+
     function wireMarker(container, marker, el) {
         var dragging = false;
         var moved = false;
+
+        a11y.decorate(el);
+        a11y.keys(container, el, {
+            open: function () { openMarkerPanel(container, marker, el); },
+            move: function (x, y) {
+                marker.x = x;
+                marker.y = y;
+                syncHiddenInput();
+                a11y.announce(container, a11y.i18n.moved);
+            }
+        });
 
         el.addEventListener('mousedown', function (evt) {
             evt.stopPropagation();
@@ -131,14 +148,21 @@
             '</div>';
 
         container.parentElement.appendChild(panel);
+        a11y.panel(panel, function () {
+            panel.remove();
+            refocus(container, el);
+        });
 
         panel.querySelector('.damage-marker-save').addEventListener('click', function () {
             marker.description = panel.querySelector('.damage-marker-desc').value;
             marker.severity = panel.querySelector('.damage-marker-severity').value === '1' ? 1 : 0;
             el.title = marker.description;
             el.classList.toggle('damage-marker-major', marker.severity === 1);
+            a11y.decorate(el);
             syncHiddenInput();
             panel.remove();
+            refocus(container, el);
+            a11y.announce(container, a11y.i18n.saved);
         });
 
         panel.querySelector('.damage-marker-delete').addEventListener('click', function () {
@@ -146,17 +170,15 @@
             el.remove();
             syncHiddenInput();
             panel.remove();
+            refocus(container, null);
+            a11y.announce(container, a11y.i18n.deleted);
         });
     }
 
     containers.forEach(function (container) {
         var viewIndex = parseInt(container.dataset.viewIndex, 10);
 
-        container.addEventListener('click', function (evt) {
-            if (evt.target !== container && !evt.target.classList.contains('damage-view-img')) {
-                return; // clic sur un marqueur existant, deja gere par wireMarker/mouseup
-            }
-            var pos = percentFromEvent(container, evt.clientX, evt.clientY);
+        function addAt(pos) {
             var marker = {
                 tempId: nextTempId++,
                 viewIndex: viewIndex,
@@ -166,8 +188,20 @@
                 severity: 0
             };
             markers.push(marker);
-            createMarkerElement(container, marker);
+            var el = createMarkerElement(container, marker);
             syncHiddenInput();
+            a11y.announce(container, a11y.i18n.added);
+            return el;
+        }
+
+        container.addEventListener('click', function (evt) {
+            if (evt.target !== container && !evt.target.classList.contains('damage-view-img')) {
+                return; // clic sur un marqueur existant, deja gere par wireMarker/mouseup
+            }
+            addAt(percentFromEvent(container, evt.clientX, evt.clientY));
+        });
+        a11y.addButton(container, function () {
+            addAt({ x: 50, y: 50 }).focus();
         });
     });
 

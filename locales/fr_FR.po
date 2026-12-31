@@ -16165,3 +16165,45 @@ msgstr "Voir les lieux"
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Points de contrôle de maintenance"
+
+msgid "Ouvrir le document (PDF)"
+msgstr "Ouvrir le document (PDF)"
+
+msgid "Sans souris ni écran tactile, choisissez « Taper mon nom »."
+msgstr "Sans souris ni écran tactile, choisissez « Taper mon nom »."
+
+msgid "Zone de signature à dessiner"
+msgstr "Zone de signature à dessiner"
+
+msgid "Le bouton de validation s'active quand la case est cochée et la signature faite."
+msgstr "Le bouton de validation s'active quand la case est cochée et la signature faite."
+
+msgid "Votre signature"
+msgstr "Votre signature"
+
+msgid "Ajouter un repère"
+msgstr "Ajouter un repère"
+
+msgid "Dommage mineur"
+msgstr "Dommage mineur"
+
+msgid "Dommage majeur"
+msgstr "Dommage majeur"
+
+msgid "sans description"
+msgstr "sans description"
+
+msgid "Repère ajouté. Les flèches le déplacent, Entrée ouvre sa description."
+msgstr "Repère ajouté. Les flèches le déplacent, Entrée ouvre sa description."
+
+msgid "Repère déplacé."
+msgstr "Repère déplacé."
+
+msgid "Repère enregistré."
+msgstr "Repère enregistré."
+
+msgid "Repère supprimé."
+msgstr "Repère supprimé."
+
+msgid "Au clavier : bouton « Ajouter un repère », puis flèches pour le déplacer et Entrée pour le décrire. Rond : dommage mineur ; carré : dommage majeur."
+msgstr "Au clavier : bouton « Ajouter un repère », puis flèches pour le déplacer et Entrée pour le décrire. Rond : dommage mineur ; carré : dommage majeur."

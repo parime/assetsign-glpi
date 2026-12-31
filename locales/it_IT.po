@@ -16208,3 +16208,45 @@ msgstr "Vedi le ubicazioni"
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Punti di controllo di manutenzione"
+
+msgid "Ouvrir le document (PDF)"
+msgstr "Apri il documento (PDF)"
+
+msgid "Sans souris ni écran tactile, choisissez « Taper mon nom »."
+msgstr "Senza mouse né schermo tattile, scegliere «Digita il mio nome»."
+
+msgid "Zone de signature à dessiner"
+msgstr "Area in cui disegnare la firma"
+
+msgid "Le bouton de validation s'active quand la case est cochée et la signature faite."
+msgstr "Il pulsante di conferma si attiva quando la casella è spuntata e la firma è fatta."
+
+msgid "Votre signature"
+msgstr "La sua firma"
+
+msgid "Ajouter un repère"
+msgstr "Aggiungi un segno"
+
+msgid "Dommage mineur"
+msgstr "Danno lieve"
+
+msgid "Dommage majeur"
+msgstr "Danno grave"
+
+msgid "sans description"
+msgstr "senza descrizione"
+
+msgid "Repère ajouté. Les flèches le déplacent, Entrée ouvre sa description."
+msgstr "Segno aggiunto. Le frecce lo spostano, Invio apre la sua descrizione."
+
+msgid "Repère déplacé."
+msgstr "Segno spostato."
+
+msgid "Repère enregistré."
+msgstr "Segno salvato."
+
+msgid "Repère supprimé."
+msgstr "Segno eliminato."
+
+msgid "Au clavier : bouton « Ajouter un repère », puis flèches pour le déplacer et Entrée pour le décrire. Rond : dommage mineur ; carré : dommage majeur."
+msgstr "Da tastiera: pulsante «Aggiungi un segno», poi frecce per spostarlo e Invio per descriverlo. Tondo: danno lieve; quadrato: danno grave."
