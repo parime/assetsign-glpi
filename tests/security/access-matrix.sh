@@ -87,9 +87,9 @@ done
 
 P=$BASE/plugins/assetsign/front; code "$P/setup.php" >/dev/null # #512 : assistant vu d'abord, sinon config.php l'ouvre à sa place (302)
 if [ "$ROLE" = limited ]; then
-  SEE_B=non; NF=404; DENY=403; DENY_POST=403; NF_POST=404; DENY_W=403
+  SEE_B=non; NF=404; DENY=403; DENY_POST=403; NF_POST=404; DENY_W=403; NF_OFFICE=403
 else
-  SEE_B=oui; NF=200; DENY=200; DENY_POST=302; NF_POST=302; DENY_W=302
+  SEE_B=oui; NF=200; DENY=200; DENY_POST=302; NF_POST=302; DENY_W=302; NF_OFFICE=404
 fi
 
 # --- Enregistrements designes par leur id (lecture) ---
@@ -510,6 +510,35 @@ expect "front/mysignatures.php : matériel d'une campagne de B"    404 "$(post m
 expect "front/mysignatures.php : aperçu du matériel en B"         404 "$(code "$P/mysignatures.php?campaign=$(id campaign_B)&sync_items=1")"
 if [ "$ROLE" = limited ]; then
   expect "front/campaign.form.php : avancer les envois de B"      403 "$(post campaign.form.php "queue_step=1&id=$(id campaign_B)")"
+fi
+
+# Issue #670 : confirmation du bureau. Le plan n'est servi qu'à la personne, dans sa propre demande (ni au
+# gestionnaire, ni au super-admin) ; la correction demande la gestion de la campagne et du compte.
+OFFICE_A=$(id attestation_office_A) OFFICE_B=$(id attestation_office_B) MINE=$(id attestation_office_mine)
+expect "front/campaign.form.php : bureaux de A"                    200 "$(code "$P/campaign.form.php?id=$(id campaign_office_A)")"
+expect "front/campaign.form.php : bureaux de B"                    $DENY "$(code "$P/campaign.form.php?id=$(id campaign_office_B)")"
+expect "front/campaign.form.php : export des bureaux de B"         $DENY "$(code "$P/campaign.form.php?id=$(id campaign_office_B)&export=csv")"
+expect "front/attestation.form.php : bureau d'une personne de A"   200 "$(code "$P/attestation.form.php?id=$OFFICE_A")"
+expect "front/attestation.form.php : bureau d'une personne de B"   $DENY "$(code "$P/attestation.form.php?id=$OFFICE_B")"
+expect "front/attestation.form.php : plan d'une autre personne"    404 "$(code "$P/attestation.form.php?id=$OFFICE_A&plan=1")"
+expect "front/attestation.form.php : plan, campagne de matériel"   404 "$(code "$P/attestation.form.php?id=$(id attestation_A)&plan=1")"
+expect "front/attestation.form.php : plan d'une personne de B"     $NF_OFFICE "$(code "$P/attestation.form.php?id=$OFFICE_B&plan=1")"
+expect "front/campaign.form.php : correction, envoi forgé"         403 "$(forged campaign.form.php "apply_office=$OFFICE_A&id=$(id campaign_office_A)")"
+expect "front/campaign.form.php : correction de B par la campagne de A" 302 "$(post campaign.form.php "apply_office=$OFFICE_B&id=$(id campaign_office_A)")"
+if [ "$ROLE" = limited ]; then
+  expect "front/campaign.form.php : correction d'une personne de B" 403 "$(post campaign.form.php "apply_office=$OFFICE_B&id=$(id campaign_office_B)")"
+  expect "front/mysignatures.php : campagne de bureaux d'un autre responsable" 404 "$(code "$P/mysignatures.php?campaign=$(id campaign_office_A)")"
+  expect "front/attestation.form.php : plan de son propre bureau"  200 "$(code "$P/attestation.form.php?id=$MINE&plan=1")"
+  shows  "front/attestation.form.php : aucun autre bureau sur le plan" "Bureau du plan B" non "$(page "$P/attestation.form.php?id=$MINE")"
+  expect "front/attestation.form.php : réponse, envoi forgé"       403 "$(forged attestation.form.php "confirm_office=1&id=$MINE&location_seen=$(id plan_office_A)")"
+  post attestation.form.php "confirm_office=1&id=$MINE&location_seen=$(id plan_office_B)" > /dev/null
+  shows  "front/attestation.form.php : autre lieu que celui affiché refusé" 'name="confirm_office"' oui "$(page "$P/attestation.form.php?id=$MINE")"
+  post attestation.form.php "report_office=1&id=$MINE&location_seen=$(id plan_office_A)&locations_id_proposed=$(id plan_place_B)" > /dev/null
+  shows  "front/attestation.form.php : lieu de B proposé, refusé"  'name="confirm_office"' oui "$(page "$P/attestation.form.php?id=$MINE")"
+  post attestation.form.php "confirm_office=1&id=$OFFICE_A&location_seen=$(id plan_place_A)" > /dev/null
+  shows  "front/campaign.form.php : réponse d'une autre personne inchangée" "Reponse securite A" oui "$(page "$P/campaign.form.php?id=$(id campaign_office_A)")"
+  expect "front/attestation.form.php : confirmer son bureau"       302 "$(post attestation.form.php "confirm_office=1&id=$MINE&location_seen=$(id plan_office_A)")"
+  shows  "front/attestation.form.php : bureau confirmé"            'name="confirm_office"' non "$(page "$P/attestation.form.php?id=$MINE")"
 fi
 
 # Issue #636 : groupe d'une autre entité choisi pour une campagne de A : rien n'est lancé.

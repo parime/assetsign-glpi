@@ -70,7 +70,7 @@ login glpi glpi
 # sinon l'assistant à sa place (302) à la première visite de la session.
 for url in \
   "assetsign.form.php?id=$(id assetsign_A)" "campaign.form.php?id=$(id campaign_A)" "campaign.form.php?id=$(id campaign_A)&sync_items=1" \
-  "attestation.form.php?id=$(id attestation_A)" "departure.form.php?id=$(id departure_A)" \
+  "attestation.form.php?id=$(id attestation_A)" "campaign.form.php?id=$(id campaign_office_A)" "attestation.form.php?id=$(id attestation_office_A)" "departure.form.php?id=$(id departure_A)" \
   "maintenance.form.php?id=$(id maintenance_A)" "movement.form.php?id=$(id movement_A)" "assetsign.form.php?id=$(id techsign_A)"   "wipeattestation.form.php?id=$(id wipe_A)" wipeattestation.php \
   "custodycase.form.php?id=$(id custody_A)" custodycase.php \
   "template.form.php?id=$(id templates_A)" "kit.form.php?id=$(id kits_A)" "accessory.form.php?id=$(id accessories_A)" \
@@ -135,6 +135,9 @@ fi
 check "front/mysignatures.php (beneficiaire)" "$P/mysignatures.php"
 # Issue #573 : campagne dont le beneficiaire est responsable.
 check "front/mysignatures.php (responsable de campagne)" "$P/mysignatures.php?campaign=$(id campaign_A)"
+# Issue #670 : confirmation du bureau, vue par la personne et par le responsable de la campagne.
+check "front/attestation.form.php (bureau)" "$P/attestation.form.php?id=$(id attestation_office_A)"
+check "front/mysignatures.php (responsable, bureaux)" "$P/mysignatures.php?campaign=$(id campaign_office_A)"
 # Issue #507 : « Matériel à récupérer » exige la lecture des attributions et des utilisateurs : refusée
 # au bénéficiaire (profil Self-Service, sans ces droits).
 recovery_code=$(curl -s -o /dev/null -w '%{http_code}' -c "$JAR" -b "$JAR" "$P/recovery.php")
