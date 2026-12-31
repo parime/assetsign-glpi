@@ -18,7 +18,6 @@
 namespace GlpiPlugin\Assetsign;
 
 use CommonGLPI;
-use Glpi\Exception\Http\AccessDeniedHttpException;
 use ProfileRight;
 use Session;
 use Ticket;
@@ -95,7 +94,7 @@ final class TabRight
     /** Formulaire qui n'existe que dans cet onglet : refusé (403) à qui ne peut pas l'ouvrir. */
    public static function check(string $class, string $group): void {
       if (!self::isGranted($class, $group)) {
-          throw new AccessDeniedHttpException();
+          throw new \Glpi\Exception\Http\AccessDeniedHttpException();
       }
    }
 
