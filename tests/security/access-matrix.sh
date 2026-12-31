@@ -725,6 +725,24 @@ expect "front/equipmentallocation.form.php : personne de B"     $DENY_POST "$(po
 expect "front/equipmentallocation.form.php : lieu de B"         $DENY_POST "$(post equipmentallocation.form.php "itemtype=Location&items_id=$(id equipment_place_B)&equipment_profile=$(id equipment_location_B)")"
 expect "front/equipmentallocation.form.php : lieu de A, profil de B (refusé, message)" 302 "$(post equipmentallocation.form.php "itemtype=Location&items_id=$(id equipment_place_A)&equipment_profile=$(id equipment_location_B)")"
 expect "front/equipmentallocation.form.php : autre type d'élément" 404 "$(post equipmentallocation.form.php "itemtype=Computer&items_id=$(id computer_A)&equipment_profile=0")"
+# Issue #652 : dérogations. Lecture et formulaires limités à l'entité ; les envois sur B sont incomplets, pour
+# garder les mêmes données après le super-admin.
+expect "front/equipmentexemption.form.php : lieu de A"          200   "$(code "$P/equipmentexemption.form.php?itemtype=Location&items_id=$(id equipment_place_A)")"
+shows  "front/equipmentexemption.form.php : justificatif de A"  "Derogation securite A" oui "$(page "$P/equipmentexemption.form.php?itemtype=Location&items_id=$(id equipment_place_A)")"
+expect "front/equipmentexemption.form.php : personne de A"      200   "$(code "$P/equipmentexemption.form.php?itemtype=User&items_id=$(id equipier_A)")"
+expect "front/equipmentexemption.form.php : lieu de B"          $DENY "$(code "$P/equipmentexemption.form.php?itemtype=Location&items_id=$(id equipment_place_B)")"
+expect "front/equipmentexemption.form.php : personne de B"      $DENY "$(code "$P/equipmentexemption.form.php?itemtype=User&items_id=$(id equipier_B)")"
+expect "front/equipmentexemption.form.php : autre type d'élément" 404 "$(code "$P/equipmentexemption.form.php?itemtype=Computer&items_id=$(id computer_A)")"
+expect "front/equipmentexemption.form.php : paramètres forgés"  404   "$(code "$P/equipmentexemption.form.php?itemtype%5B%5D=User&items_id%5B%5D=1")"
+for view in "" "&export=csv"; do
+  body=$(page "$P/equipmentcompliance.php?target=Location$view")
+  shows "front/equipmentcompliance.php : justificatif de A$view" "Derogation securite A" oui "$body"
+  shows "front/equipmentcompliance.php : justificatif de B$view" "Derogation securite B" "$SEE_B" "$body"
+done
+expect "front/equipmentexemption.form.php : accorder à une personne de B" $DENY_POST "$(post equipmentexemption.form.php "grant=1&itemtype=User&items_id=$(id equipier_B)&equipment_profile=$(id equipment_user_B)&days=0&justification=securite")"
+expect "front/equipmentexemption.form.php : retirer celle du lieu de B" $DENY_POST "$(post equipmentexemption.form.php "withdraw=1&id=$(id exemption_B)&reason=")"
+expect "front/equipmentexemption.form.php : retirer une dérogation inconnue" 404 "$(post equipmentexemption.form.php "withdraw=1&id=999999999&reason=x")"
+expect "front/equipmentexemption.form.php : envoi forgé"        403   "$(forged equipmentexemption.form.php "withdraw=1&id=$(id exemption_A)&reason=x")"
 
 # Issue #270 : plan d'un lieu. Image, lien et positions de B refuses ; les ecritures sur B ne visent que ce
 # qui est refuse pour tous (materiel de A sur le plan de B), pour garder les memes donnees apres le super-admin.
@@ -785,6 +803,13 @@ if [ "$ROLE" = limited ]; then
   expect "fiche du ticket de A, sans les onglets"                200   "$(code "$BASE/front/ticket.form.php?id=$(id ticket_A)")"
   expect "fiche du PC de A, sans les onglets"                    200   "$(code "$BASE/front/computer.form.php?id=$(id computer_A)")"
   item_tabs A non
+  # Issue #652 : la lecture des dotations ne suffit pas pour accorder ou retirer une dérogation.
+  place="itemtype=Location&items_id=$(id equipment_place_A)"
+  body=$(page "$P/equipmentexemption.form.php?$place")
+  shows  "front/equipmentexemption.form.php : lecture sans le droit des dérogations" "Derogation securite A" oui "$body"
+  shows  "front/equipmentexemption.form.php : retrait non proposé sans ce droit" 'name="withdraw"' non "$body"
+  expect "front/equipmentexemption.form.php : accorder sans ce droit" 403 "$(post equipmentexemption.form.php "grant=1&$place&equipment_profile=$(id equipment_location_A)&days=1&justification=securite")"
+  expect "front/equipmentexemption.form.php : retirer sans ce droit" 403 "$(post equipmentexemption.form.php "withdraw=1&id=$(id exemption_A)&reason=securite")"
   pc_A="itemtype=Computer&items_id=$(id computer_A)"
   for form in "ticket_handover.php|handover=1&tickets_id=$(id ticket_A)&available_item=Computer:$(id computer_A)&users_id=$(id partant_A)" \
     "intervention.form.php|create=1&tickets_id=$(id ticket_A)&users_id=$(id partant_A)" "intervention.form.php|sign_in_person=1&id=1" \

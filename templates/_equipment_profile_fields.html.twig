@@ -31,6 +31,10 @@
       document.getElementById('assetsign-equipment-location').hidden = this.value !== 'Location';
     });
   </script>
+{% elseif field == 'exemption' %}
+  {# Issue #652 #}
+  <input type="number" class="form-control" style="width: 120px;" name="max_exemption_days" id="assetsign-equipment-exemption" min="0" max="{{ max_days }}" required value="{{ days }}" aria-label="{{ __('Durée maximale d\'une dérogation (jours)', 'assetsign') }}">
+  <div class="form-text">{{ __('Une dérogation rend conforme, pour un temps, une personne ou un lieu qui ne l\'est pas. 0 : dérogations interdites pour ce profil. Celles déjà accordées ne changent pas.', 'assetsign') }}</div>
 {% else %}
   {% macro line(row, choices, max_quantity) %}
     <div class="d-flex flex-wrap align-items-center gap-2 mb-2" data-assetsign-equipment-line>

@@ -32,7 +32,7 @@ final class ProfileTest extends AssetsignTestCase
    private const MIGRATION_VERSION = '1.0.0';
 
    private function allRights(): array {
-       return [Profile::RIGHT_ASSETSIGN, Profile::RIGHT_CONFIG, Profile::RIGHT_TEMPLATE, Profile::RIGHT_MAINTENANCE, Profile::RIGHT_CUSTODY, Profile::RIGHT_INTERVENTION, Profile::RIGHT_CAMPAIGN, Profile::RIGHT_CHARTER];
+       return [Profile::RIGHT_ASSETSIGN, Profile::RIGHT_CONFIG, Profile::RIGHT_TEMPLATE, Profile::RIGHT_MAINTENANCE, Profile::RIGHT_CUSTODY, Profile::RIGHT_INTERVENTION, Profile::RIGHT_CAMPAIGN, Profile::RIGHT_CHARTER, Profile::RIGHT_EXEMPTION];
    }
 
    private function rightsRow(int $profilesId, string $right): ?array {

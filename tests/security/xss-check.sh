@@ -84,7 +84,7 @@ for url in \
   loan.php "loan.form.php?reservations_id=$(id reservation_A)" "assetsign.form.php?id=$(id loan_sheet_A)" \
   "assetsign.form.php?id=$(id newcomer_A)" "usagereport.php?from=$(date +%F)&to=$(date +%F)&with_person=1" \
   "replacement.php?itemtype=Computer&items_id=$(id computer_A)" \
-  equipmentprofile.php "equipmentprofile.form.php?id=$(id equipment_user_A)" equipmentcompliance.php "equipmentcompliance.php?target=Location" \
+  equipmentprofile.php "equipmentprofile.form.php?id=$(id equipment_user_A)" equipmentcompliance.php "equipmentcompliance.php?target=Location" "equipmentexemption.form.php?itemtype=Location&items_id=$(id equipment_place_A)" \
   accessprofile.php "accessprofile.form.php?id=$(id access_profile_A)" "recovery.php?view=badges" \
   "assetsign.form.php?for_user=$(id equipier_A)"; do
   check "front/$url" "$P/$url"

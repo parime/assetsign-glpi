@@ -53,6 +53,10 @@ class Profile extends \CommonGLPI
     // n'a pas besoin de la configuration du plugin.
    public const RIGHT_CHARTER = 'plugin_assetsign_charter';
 
+    // Issue #652 : accorder ou retirer une dérogation a un profil de dotation (CREATE). Droit dedie : elle
+    // rend conforme une personne ou un lieu qui ne l'est pas.
+   public const RIGHT_EXEMPTION = 'plugin_assetsign_exemption';
+
     // Issue #645 : lecture de chaque onglet du plugin sur les tickets et sur les équipements (TabRight).
    public const RIGHT_TAB_TICKET_HANDOVER = 'plugin_assetsign_tab_ticket_handover';
    public const RIGHT_TAB_TICKET_PREPARATION = 'plugin_assetsign_tab_ticket_preparation';
@@ -64,7 +68,13 @@ class Profile extends \CommonGLPI
    public const RIGHT_TAB_ASSET_WIPE = 'plugin_assetsign_tab_asset_wipe';
    public const RIGHT_TAB_ASSET_CUSTODY = 'plugin_assetsign_tab_asset_custody';
 
-   private const ALL_RIGHTS = [self::RIGHT_ASSETSIGN, self::RIGHT_CONFIG, self::RIGHT_TEMPLATE, self::RIGHT_MAINTENANCE, self::RIGHT_CUSTODY, self::RIGHT_INTERVENTION, self::RIGHT_CAMPAIGN, self::RIGHT_CHARTER];
+   private const ALL_RIGHTS = [self::RIGHT_ASSETSIGN, self::RIGHT_CONFIG, self::RIGHT_TEMPLATE, self::RIGHT_MAINTENANCE, self::RIGHT_CUSTODY, self::RIGHT_INTERVENTION, self::RIGHT_CAMPAIGN, self::RIGHT_CHARTER, self::RIGHT_EXEMPTION];
+
+    /**
+     * Droits recus a la mise a niveau par les profils qui modifient deja la configuration du plugin, et par
+     * eux seuls (hors administrateurs) : chartes (issue #590), derogations (issue #652).
+     */
+   private const RIGHTS_FROM_CONFIG = [self::RIGHT_CHARTER => ALLSTANDARDRIGHT, self::RIGHT_EXEMPTION => CREATE];
 
     /** Droits d'onglet : créés par TabRight::install(), jamais réécrits ensuite. */
    private const TAB_RIGHTS = [
@@ -115,9 +125,8 @@ class Profile extends \CommonGLPI
       foreach ($DB->request(['FROM' => \ProfileRight::getTable(), 'WHERE' => ['name' => [...self::ALL_RIGHTS, ...self::TAB_RIGHTS]]]) as $row) {
           $existing[$row['profiles_id'] . '|' . $row['name']] = (int) $row['rights'];
       }
-       // Issue #590 : a la mise a niveau, les profils qui reglaient deja les chartes (configuration du
-       // plugin en modification) recoivent tout le droit des chartes ; les autres, rien.
-       $charterProfiles = [];
+       // Issues #590 et #652 : profil => droits a donner a la mise a niveau (RIGHTS_FROM_CONFIG).
+       $fromConfig = [];
 
        $operationalProfileNames = [];
       foreach ($DB->request(['FROM' => \Profile::getTable(), 'WHERE' => ['name' => self::DEFAULT_OPERATIONAL_PROFILES]]) as $profile) {
@@ -139,16 +148,16 @@ class Profile extends \CommonGLPI
                   'name'        => $right,
                   'rights'      => $isOperational ? (READ | CREATE | UPDATE) : 0,
                ]);
-               if ($right === self::RIGHT_CHARTER && (($existing[$profile['id'] . '|' . self::RIGHT_CONFIG] ?? 0) & UPDATE) !== 0) {
-                  $charterProfiles[] = (int) $profile['id'];
+               if (isset(self::RIGHTS_FROM_CONFIG[$right]) && (($existing[$profile['id'] . '|' . self::RIGHT_CONFIG] ?? 0) & UPDATE) !== 0) {
+                  $fromConfig[(int) $profile['id']][$right] = self::RIGHTS_FROM_CONFIG[$right];
                }
             }
          }
       }
 
        // Par le coeur : les sessions ouvertes de ces profils relisent leurs droits.
-      foreach ($charterProfiles as $profileId) {
-          \ProfileRight::updateProfileRights($profileId, [self::RIGHT_CHARTER => ALLSTANDARDRIGHT]);
+      foreach ($fromConfig as $profileId => $rights) {
+          \ProfileRight::updateProfileRights($profileId, $rights);
       }
 
        // Octroie tous les droits standards aux profils administrateurs,
@@ -263,6 +272,8 @@ class Profile extends \CommonGLPI
            ['rights' => [PURGE => _x('button', 'Delete permanently')], 'label' => __('Suppression des campagnes d\'attestation', 'assetsign'), 'field' => self::RIGHT_CAMPAIGN],
            // Issue #590 : lecture, ajout, modification et suppression des chartes.
            ['itemtype' => Charter::class, 'label' => __('Chartes informatiques et conditions particulières', 'assetsign'), 'field' => self::RIGHT_CHARTER],
+           // Issue #652 : accorder et retirer une dérogation ; la voir suit la lecture des attributions.
+           ['rights' => [CREATE => __('Create')], 'label' => __('Dotation - Dérogation', 'assetsign'), 'field' => self::RIGHT_EXEMPTION],
            // Seule la modification du parametrage est controlee (Config::RIGHTNAME, UPDATE).
            ['rights' => [READ => __('Read'), UPDATE => __('Update')], 'label' => __('Setup'), 'field' => self::RIGHT_CONFIG],
        ];

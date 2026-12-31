@@ -15254,13 +15254,6 @@ msgid ""
 "de dotation prévoit : ce qui manque et ce qui est en trop."
 msgstr ""
 
-#: src/MenuSection.php:133
-msgid ""
-"Ouvrez un profil pour voir les personnes ou les lieux non conformes, puis "
-"attribuez ce qui manque ou reprenez ce qui est en trop. Rien n'est modifié "
-"depuis cette page."
-msgstr ""
-
 #: src/MenuSection.php:137
 msgid ""
 "Les chartes informatiques que les personnes signent (responsabilité du "
@@ -17749,4 +17742,202 @@ msgstr ""
 #, php-format
 msgid ""
 "Badge « %1$s », accès à retirer dans le système de contrôle d'accès : %2$s"
+msgstr ""
+
+#: templates/_my_equipment.html.twig templates/_equipment_result.html.twig
+#: templates/equipment_compliance.html.twig src/EquipmentCompliance.php:77
+msgid "Conforme (avec exception)"
+msgstr ""
+
+#: templates/_my_equipment.html.twig templates/_equipment_result.html.twig
+#, php-format
+msgid "Jusqu'au %s"
+msgstr ""
+
+#: templates/_equipment_profile_fields.html.twig src/EquipmentProfile.php:163
+#: src/EquipmentProfile.php:287
+msgid "Durée maximale d'une dérogation (jours)"
+msgstr ""
+
+#: templates/_equipment_profile_fields.html.twig
+msgid ""
+"Une dérogation rend conforme, pour un temps, une personne ou un lieu qui ne "
+"l'est pas. 0 : dérogations interdites pour ce profil. Celles déjà accordées "
+"ne changent pas."
+msgstr ""
+
+#: templates/equipment_compliance.html.twig
+msgid "Conformes, exceptions comprises"
+msgstr ""
+
+#: templates/equipment_compliance.html.twig
+msgid "Taux de conformité"
+msgstr ""
+
+#: templates/equipment_compliance.html.twig
+#: templates/_equipment_exemption.html.twig
+msgid "Dérogation"
+msgstr ""
+
+#: templates/_equipment_rules.html.twig
+msgid ""
+"Pendant une dérogation, le résultat est « Conforme (avec exception) » "
+"jusqu'à sa date limite ; ce qui manque et ce qui est en trop restent "
+"affichés."
+msgstr ""
+
+#: templates/_equipment_exemption.html.twig
+msgid "Le résultat réel revient ensuite, sans action."
+msgstr ""
+
+#: templates/_equipment_exemption.html.twig src/EquipmentCompliance.php:505
+msgid "Accordée par"
+msgstr ""
+
+#: templates/_equipment_exemption.html.twig
+msgid "Retirer cette dérogation avant sa date limite"
+msgstr ""
+
+#: templates/_equipment_exemption.html.twig
+msgid "Raison du retrait"
+msgstr ""
+
+#: templates/_equipment_exemption.html.twig
+msgid "Retirer la dérogation"
+msgstr ""
+
+#: templates/_equipment_exemption.html.twig
+msgid ""
+"Accorde le résultat « Conforme (avec exception) » jusqu'à une date limite, "
+"malgré ce qui manque ou ce qui est en trop."
+msgstr ""
+
+#: templates/_equipment_exemption.html.twig
+msgid "Durée en jours"
+msgstr ""
+
+#: templates/_equipment_exemption.html.twig
+#, php-format
+msgid "%d au plus pour ce profil de dotation."
+msgstr ""
+
+#: templates/_equipment_exemption.html.twig
+msgid "Accorder la dérogation"
+msgstr ""
+
+#: templates/_equipment_exemption.html.twig src/EquipmentExemption.php:224
+msgid "Ce profil de dotation interdit les dérogations."
+msgstr ""
+
+#: templates/_equipment_exemption.html.twig
+msgid "Historique des dérogations"
+msgstr ""
+
+#: templates/_equipment_exemption.html.twig
+msgid "Accordée le"
+msgstr ""
+
+#: templates/_equipment_exemption.html.twig
+msgid "Sans effet : profil désactivé"
+msgstr ""
+
+#: templates/_equipment_exemption.html.twig
+msgid "Date limite atteinte"
+msgstr ""
+
+#: templates/_equipment_exemption.html.twig
+msgid "Profil changé ou supprimé"
+msgstr ""
+
+#: templates/_equipment_exemption.html.twig
+msgid "Retirée"
+msgstr ""
+
+#: front/equipmentexemption.form.php:55
+msgid "Dérogation retirée."
+msgstr ""
+
+#: front/equipmentexemption.form.php:59
+msgid "Dérogation accordée."
+msgstr ""
+
+#: src/EquipmentCompliance.php:503
+msgid "Date limite de la dérogation"
+msgstr ""
+
+#: src/EquipmentExemption.php:165
+msgid "Profil supprimé"
+msgstr ""
+
+#: src/EquipmentExemption.php:196
+msgid "Compte supprimé"
+msgstr ""
+
+#: src/EquipmentExemption.php:198
+msgid "Compte que vous ne pouvez pas voir"
+msgstr ""
+
+#: src/EquipmentExemption.php:218
+msgid "Le profil de dotation a changé : vérifiez-le, puis recommencez."
+msgstr ""
+
+#: src/EquipmentExemption.php:225
+msgid ""
+"Une dérogation est déjà en cours : retirez-la avant d'en accorder une autre."
+msgstr ""
+
+#: src/EquipmentExemption.php:226
+msgid "Déjà conforme : aucune dérogation n'est nécessaire."
+msgstr ""
+
+#: src/EquipmentExemption.php:227
+#, php-format
+msgid "Indiquez une durée de 1 à %d jours."
+msgstr ""
+
+#: src/EquipmentExemption.php:228
+#, php-format
+msgid "Écrivez un justificatif, de %d caractères au plus."
+msgstr ""
+
+#: src/EquipmentExemption.php:247
+#, php-format
+msgid ""
+"Dérogation au profil de dotation %1$s accordée, durée en jours : %2$d, date "
+"limite : %3$s"
+msgstr ""
+
+#: src/EquipmentExemption.php:266
+msgid "Cette dérogation concerne un profil que vous ne voyez pas."
+msgstr ""
+
+#: src/EquipmentExemption.php:269
+#, php-format
+msgid "Écrivez la raison du retrait, en %d caractères au plus."
+msgstr ""
+
+#: src/EquipmentExemption.php:272
+msgid "Cette dérogation est déjà terminée."
+msgstr ""
+
+#: src/EquipmentExemption.php:274
+#, php-format
+msgid "Dérogation au profil de dotation %s retirée avant sa date limite"
+msgstr ""
+
+#: src/EquipmentProfile.php:240
+#, php-format
+msgid ""
+"Durée maximale d'une dérogation : indiquez un nombre de jours de 0 à %d."
+msgstr ""
+
+#: src/MenuSection.php:133
+msgid ""
+"Ouvrez un profil pour voir les personnes ou les lieux non conformes, puis "
+"attribuez ce qui manque, reprenez ce qui est en trop ou accordez une "
+"dérogation limitée dans le temps."
+msgstr ""
+
+#: src/Profile.php:276
+msgid "Dotation - Dérogation"
 msgstr ""

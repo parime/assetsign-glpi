@@ -130,7 +130,7 @@ final class MenuSection
            EquipmentAllocation::class => [
                'page'     => 'equipment',
                'purpose'  => __('Compare le matériel de chaque personne ou de chaque lieu à ce que son profil de dotation prévoit : ce qui manque et ce qui est en trop.', 'assetsign'),
-               'expected' => __('Ouvrez un profil pour voir les personnes ou les lieux non conformes, puis attribuez ce qui manque ou reprenez ce qui est en trop. Rien n\'est modifié depuis cette page.', 'assetsign'),
+               'expected' => __('Ouvrez un profil pour voir les personnes ou les lieux non conformes, puis attribuez ce qui manque, reprenez ce qui est en trop ou accordez une dérogation limitée dans le temps.', 'assetsign'),
            ],
            Charter::class => [
                'page'     => 'charters',
