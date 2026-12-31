@@ -345,9 +345,9 @@ function plugin_init_assetsign(): void {
         $PLUGIN_HOOKS[Hooks::ADD_CSS]['assetsign'] = ['css/assetsign.css'];
         // Contraste des textes (palettes sombres comprises) : écrans et onglets du plugin seulement.
         $PLUGIN_HOOKS[Hooks::ADD_CSS]['assetsign'][] = 'css/assetsign-screens.css';
-        if (str_contains((string) ($_SERVER['REQUEST_URI'] ?? ''), '/assetsign/front/')) {
-            $PLUGIN_HOOKS[Hooks::ADD_CSS]['assetsign'][] = 'css/assetsign-page.css';
-        }
+       if (str_contains((string) ($_SERVER['REQUEST_URI'] ?? ''), '/assetsign/front/')) {
+           $PLUGIN_HOOKS[Hooks::ADD_CSS]['assetsign'][] = 'css/assetsign-page.css';
+       }
     }
 }
 
