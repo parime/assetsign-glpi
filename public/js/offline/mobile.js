@@ -322,12 +322,27 @@
             data[1].forEach(function (sheet) { names['s' + sheet.id] = sheet.item + ' (' + sheet.reference + ')'; });
             data[0].concat(data[1]).forEach(function (row) {
                 var item = document.createElement('li');
-                item.className = 'list-group-item';
-                item.textContent = names[(row.locations ? 'c' : 's') + row.id];
+                item.className = 'list-group-item d-flex flex-wrap align-items-center gap-2';
+                var name = names[(row.locations ? 'c' : 's') + row.id];
+                var label = document.createElement('div');
+                label.className = 'text-break';
+                label.textContent = name;
                 var note = document.createElement('div');
                 note.className = 'text-muted small';
                 note.textContent = texts.expires.replace('%s', new Date(store.expiryOf(row)).toLocaleDateString(texts.lang));
-                item.appendChild(note);
+                label.appendChild(note);
+                item.appendChild(label);
+                var button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'btn btn-sm btn-ghost-danger ms-auto';
+                button.textContent = texts.remove;
+                button.setAttribute('aria-label', texts.remove + ' ' + name);
+                button.addEventListener('click', function () {
+                    if (!busy) {
+                        store.remove(row.locations ? 'campaigns' : 'sheets', row.id).then(render, explain);
+                    }
+                });
+                item.appendChild(button);
                 list.appendChild(item);
             });
             var hasWork = data[0].length + data[1].length > 0;

@@ -9,6 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Application mobile, utilisable sans réseau** (#377). Nouvelle page Parc > AssetSign > Mobile, désactivée par
+  défaut (Configuration > Plugins > AssetSign > Général) : le technicien installe AssetSign sur son appareil,
+  emporte les inventaires physiques et les fiches pas encore signées qu'il choisit, puis saisit sans réseau : scan
+  des étiquettes, observations, points de contrôle, repères de défaut et photos. De retour, il envoie ses saisies ;
+  GLPI refait ses contrôles pour chacune, n'enregistre pas deux fois une saisie renvoyée après une coupure et
+  montre les deux versions quand la fiche a changé entre-temps. La date officielle est celle du serveur ; l'heure
+  de l'appareil est notée à côté, « non certifiée ». Les données de l'appareil sont effacées après la durée
+  réglée (7 jours par défaut), à la déconnexion, au changement de compte ou d'un clic. HTTPS nécessaire. La
+  signature reste à faire avec le réseau.
 - **Onglets des tickets et des équipements choisis profil par profil** (#645). Administration > Profils, onglet
   AssetSign : une ligne « Lecture » par onglet, sous son nom exact, pour les tickets (remise de matériel,
   préparation de poste, chaîne de possession, compte rendu d'intervention) et pour les équipements
