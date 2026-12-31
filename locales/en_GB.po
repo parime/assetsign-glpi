@@ -15346,3 +15346,178 @@ msgstr "Equipment synchronised: %1$d list(s) updated, %2$d person(s) without equ
 
 msgid "Les invitations du lancement sont encore en cours d'envoi : synchronisez la liste quand elles seront toutes parties."
 msgstr "The launch invitations are still being sent: synchronise the list once they have all gone."
+
+msgid "Plan"
+msgstr "Floor plan"
+
+msgid "Plan du lieu %s"
+msgstr "Floor plan of %s"
+
+msgid "Plan enregistré. Placez maintenant le matériel."
+msgstr "Floor plan saved. Now place the equipment."
+
+msgid "Plan du lieu ajouté"
+msgstr "Floor plan added"
+
+msgid "Plan remplacé. Les positions du matériel sont gardées : vérifiez-les sur le nouveau plan."
+msgstr "Floor plan replaced. Equipment positions are kept: check them on the new plan."
+
+msgid "Plan remplacé. Ses proportions ont changé : les positions sont gardées, mais le matériel est sans doute à replacer."
+msgstr "Floor plan replaced. Its proportions have changed: positions are kept, but the equipment probably needs to be placed again."
+
+msgid "Plan du lieu remplacé"
+msgstr "Floor plan replaced"
+
+msgid "Type de fichier refusé : déposez le plan au format PNG ou JPEG. Un plan SVG ou PDF doit d'abord être exporté en PNG."
+msgstr "File type refused: upload the floor plan as PNG or JPEG. An SVG or PDF plan must first be exported to PNG."
+
+msgid "Ce fichier n'est pas une image valide."
+msgstr "This file is not a valid image."
+
+msgid "Le plan est trop grand : %d millions de pixels au plus. Réduisez l'image avant de la déposer."
+msgstr "The floor plan is too large: %d million pixels at most. Reduce the image before uploading it."
+
+msgid "Échec de l'envoi du plan."
+msgstr "The floor plan could not be uploaded."
+
+msgid "Le plan dépasse la taille maximale (%s)."
+msgstr "The floor plan exceeds the maximum size (%s)."
+
+msgid "Choisissez l'image du plan."
+msgstr "Choose the floor plan image."
+
+msgid "Plan du lieu supprimé"
+msgstr "Floor plan deleted"
+
+msgid "Situer sur le plan"
+msgstr "Locate on the floor plan"
+
+msgid "Placer sur le plan"
+msgstr "Place on the floor plan"
+
+msgid "Ce serveur ne sait pas lire le format WebP : utilisez un fichier PNG ou JPEG."
+msgstr "This server cannot read the WebP format: use a PNG or JPEG file."
+
+msgid "Plan supprimé."
+msgstr "Floor plan deleted."
+
+msgid "n° de série %s"
+msgstr "serial number %s"
+
+msgid "Ce lieu n'a pas de plan"
+msgstr "This location has no floor plan"
+
+msgid "L'image du plan est introuvable"
+msgstr "The floor plan image cannot be found"
+
+msgid "Un lieu qui le contient a un plan :"
+msgstr "A location that contains it has a floor plan:"
+
+msgid "Le document a été supprimé de GLPI. Les positions du matériel sont gardées : déposez de nouveau le plan."
+msgstr "The document was deleted from GLPI. Equipment positions are kept: upload the floor plan again."
+
+msgid "Déposez l'image de l'étage ou du bâtiment, puis placez-y le matériel de ce lieu et des lieux qu'il contient."
+msgstr "Upload the image of the floor or building, then place on it the equipment of this location and of the locations it contains."
+
+msgid "Résultats : %d"
+msgstr "Results: %d"
+
+msgid "Position enregistrée : %s"
+msgstr "Position saved: %s"
+
+msgid "Retiré du plan : %s"
+msgstr "Removed from the floor plan: %s"
+
+msgid "La position n'a pas été enregistrée. Rechargez la page."
+msgstr "The position was not saved. Reload the page."
+
+msgid "Chercher une personne ou un matériel"
+msgstr "Search for a person or equipment"
+
+msgid "Taille du plan"
+msgstr "Floor plan size"
+
+msgid "Réduire"
+msgstr "Zoom out"
+
+msgid "Agrandir"
+msgstr "Zoom in"
+
+msgid "Modifier les positions"
+msgstr "Edit positions"
+
+msgid "Ticket ouvert"
+msgstr "Open ticket"
+
+msgid "Ce lieu contient trop de matériel : la liste est incomplète. Déposez un plan par étage ou par zone."
+msgstr "This location contains too much equipment: the list is incomplete. Upload one floor plan per floor or area."
+
+msgid "Glissez un matériel de la liste sur le plan, ou déplacez un repère. Au clavier : choisissez un matériel dans la liste et saisissez sa position, ou déplacez un repère avec les flèches."
+msgstr "Drag equipment from the list onto the floor plan, or move a marker. With the keyboard: choose equipment in the list and enter its position, or move a marker with the arrow keys."
+
+msgid "Sur le plan"
+msgstr "On the floor plan"
+
+msgid "À placer"
+msgstr "To be placed"
+
+msgid "Aucun matériel que vous pouvez ouvrir dans ce lieu. Le matériel apparaît ici quand son champ « Lieu » désigne ce lieu ou un lieu qu'il contient."
+msgstr "There is no equipment you can open in this location. Equipment appears here when its \"Location\" field is this location or one it contains."
+
+msgid "Position sur le plan, en %"
+msgstr "Position on the floor plan, in %"
+
+msgid "Depuis la gauche"
+msgstr "From the left"
+
+msgid "Depuis le haut"
+msgstr "From the top"
+
+msgid "Placer ici"
+msgstr "Place here"
+
+msgid "Retirer du plan"
+msgstr "Remove from the floor plan"
+
+msgid "Remplacer ou supprimer le plan"
+msgstr "Replace or delete the floor plan"
+
+msgid "Supprimer le plan et toutes les positions ?"
+msgstr "Delete the floor plan and all positions?"
+
+msgid "Supprimer le plan"
+msgstr "Delete the floor plan"
+
+msgid "Les positions du matériel sont gardées. Si le nouveau plan est cadré autrement, il faudra replacer le matériel."
+msgstr "Equipment positions are kept. If the new floor plan is framed differently, the equipment will have to be placed again."
+
+msgid "Image du plan"
+msgstr "Floor plan image"
+
+msgid "Remplacer le plan"
+msgstr "Replace the floor plan"
+
+msgid "Déposer le plan"
+msgstr "Upload the floor plan"
+
+msgid "Formats : %1$s. Au plus %2$s et %3$d millions de pixels. Un plan SVG ou PDF doit d'abord être exporté en PNG."
+msgstr "Formats: %1$s. At most %2$s and %3$d million pixels. An SVG or PDF plan must first be exported to PNG."
+
+msgid "Placer le matériel sur le plan des locaux"
+msgstr "Place equipment on a floor plan of the premises"
+
+msgid "Ajoute un onglet « Plan » aux lieux de cette entité, et un lien « Situer sur le plan » sur la fiche du matériel. Chacun n'y voit que le matériel et les tickets qu'il peut déjà ouvrir."
+msgstr "Adds a \"Floor plan\" tab to the locations of this entity, and a \"Locate on the floor plan\" link on the equipment record. Each person sees only the equipment and tickets they can already open."
+
+msgid "Matériel affiché sur les plans"
+msgstr "Equipment shown on floor plans"
+
+msgid "%d ticket ouvert"
+msgid_plural "%d tickets ouverts"
+msgstr[0] "%d open ticket"
+msgstr[1] "%d open tickets"
+
+msgid "%d ticket"
+msgid_plural "%d tickets"
+msgstr[0] "%d ticket"
+msgstr[1] "%d tickets"

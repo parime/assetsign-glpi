@@ -15763,3 +15763,178 @@ msgstr "Geräte synchronisiert: %1$d Liste(n) aktualisiert, %2$d Person(en) ohne
 
 msgid "Les invitations du lancement sont encore en cours d'envoi : synchronisez la liste quand elles seront toutes parties."
 msgstr "Die Einladungen vom Start werden noch versendet: Synchronisieren Sie die Liste, wenn alle verschickt sind."
+
+msgid "Plan"
+msgstr "Lageplan"
+
+msgid "Plan du lieu %s"
+msgstr "Lageplan von %s"
+
+msgid "Plan enregistré. Placez maintenant le matériel."
+msgstr "Lageplan gespeichert. Platzieren Sie nun die Geräte."
+
+msgid "Plan du lieu ajouté"
+msgstr "Lageplan hinzugefügt"
+
+msgid "Plan remplacé. Les positions du matériel sont gardées : vérifiez-les sur le nouveau plan."
+msgstr "Lageplan ersetzt. Die Positionen der Geräte bleiben erhalten: Prüfen Sie sie auf dem neuen Plan."
+
+msgid "Plan remplacé. Ses proportions ont changé : les positions sont gardées, mais le matériel est sans doute à replacer."
+msgstr "Lageplan ersetzt. Die Proportionen haben sich geändert: Die Positionen bleiben erhalten, die Geräte müssen aber wahrscheinlich neu platziert werden."
+
+msgid "Plan du lieu remplacé"
+msgstr "Lageplan ersetzt"
+
+msgid "Type de fichier refusé : déposez le plan au format PNG ou JPEG. Un plan SVG ou PDF doit d'abord être exporté en PNG."
+msgstr "Dateityp abgelehnt: Laden Sie den Lageplan als PNG oder JPEG hoch. Ein SVG- oder PDF-Plan muss zuerst als PNG exportiert werden."
+
+msgid "Ce fichier n'est pas une image valide."
+msgstr "Diese Datei ist kein gültiges Bild."
+
+msgid "Le plan est trop grand : %d millions de pixels au plus. Réduisez l'image avant de la déposer."
+msgstr "Der Lageplan ist zu groß: höchstens %d Millionen Pixel. Verkleinern Sie das Bild vor dem Hochladen."
+
+msgid "Échec de l'envoi du plan."
+msgstr "Der Lageplan konnte nicht hochgeladen werden."
+
+msgid "Le plan dépasse la taille maximale (%s)."
+msgstr "Der Lageplan überschreitet die maximale Größe (%s)."
+
+msgid "Choisissez l'image du plan."
+msgstr "Wählen Sie das Bild des Lageplans."
+
+msgid "Plan du lieu supprimé"
+msgstr "Lageplan gelöscht"
+
+msgid "Situer sur le plan"
+msgstr "Auf dem Lageplan zeigen"
+
+msgid "Placer sur le plan"
+msgstr "Auf dem Lageplan platzieren"
+
+msgid "Ce serveur ne sait pas lire le format WebP : utilisez un fichier PNG ou JPEG."
+msgstr "Dieser Server kann das WebP-Format nicht lesen: Verwenden Sie eine PNG- oder JPEG-Datei."
+
+msgid "Plan supprimé."
+msgstr "Lageplan gelöscht."
+
+msgid "n° de série %s"
+msgstr "Seriennummer %s"
+
+msgid "Ce lieu n'a pas de plan"
+msgstr "Dieser Standort hat keinen Lageplan"
+
+msgid "L'image du plan est introuvable"
+msgstr "Das Bild des Lageplans wurde nicht gefunden"
+
+msgid "Un lieu qui le contient a un plan :"
+msgstr "Ein übergeordneter Standort hat einen Lageplan:"
+
+msgid "Le document a été supprimé de GLPI. Les positions du matériel sont gardées : déposez de nouveau le plan."
+msgstr "Das Dokument wurde aus GLPI gelöscht. Die Positionen der Geräte bleiben erhalten: Laden Sie den Lageplan erneut hoch."
+
+msgid "Déposez l'image de l'étage ou du bâtiment, puis placez-y le matériel de ce lieu et des lieux qu'il contient."
+msgstr "Laden Sie das Bild der Etage oder des Gebäudes hoch und platzieren Sie darauf die Geräte dieses Standorts und seiner Unterstandorte."
+
+msgid "Résultats : %d"
+msgstr "Ergebnisse: %d"
+
+msgid "Position enregistrée : %s"
+msgstr "Position gespeichert: %s"
+
+msgid "Retiré du plan : %s"
+msgstr "Vom Lageplan entfernt: %s"
+
+msgid "La position n'a pas été enregistrée. Rechargez la page."
+msgstr "Die Position wurde nicht gespeichert. Laden Sie die Seite neu."
+
+msgid "Chercher une personne ou un matériel"
+msgstr "Person oder Gerät suchen"
+
+msgid "Taille du plan"
+msgstr "Größe des Lageplans"
+
+msgid "Réduire"
+msgstr "Verkleinern"
+
+msgid "Agrandir"
+msgstr "Vergrößern"
+
+msgid "Modifier les positions"
+msgstr "Positionen bearbeiten"
+
+msgid "Ticket ouvert"
+msgstr "Offenes Ticket"
+
+msgid "Ce lieu contient trop de matériel : la liste est incomplète. Déposez un plan par étage ou par zone."
+msgstr "Dieser Standort enthält zu viele Geräte: Die Liste ist unvollständig. Laden Sie einen Lageplan pro Etage oder Bereich hoch."
+
+msgid "Glissez un matériel de la liste sur le plan, ou déplacez un repère. Au clavier : choisissez un matériel dans la liste et saisissez sa position, ou déplacez un repère avec les flèches."
+msgstr "Ziehen Sie ein Gerät aus der Liste auf den Lageplan oder verschieben Sie eine Markierung. Mit der Tastatur: Wählen Sie ein Gerät in der Liste und geben Sie seine Position ein, oder verschieben Sie eine Markierung mit den Pfeiltasten."
+
+msgid "Sur le plan"
+msgstr "Auf dem Lageplan"
+
+msgid "À placer"
+msgstr "Zu platzieren"
+
+msgid "Aucun matériel que vous pouvez ouvrir dans ce lieu. Le matériel apparaît ici quand son champ « Lieu » désigne ce lieu ou un lieu qu'il contient."
+msgstr "An diesem Standort gibt es kein Gerät, das Sie öffnen können. Geräte erscheinen hier, wenn ihr Feld „Standort“ diesen Standort oder einen Unterstandort angibt."
+
+msgid "Position sur le plan, en %"
+msgstr "Position auf dem Lageplan, in %"
+
+msgid "Depuis la gauche"
+msgstr "Von links"
+
+msgid "Depuis le haut"
+msgstr "Von oben"
+
+msgid "Placer ici"
+msgstr "Hier platzieren"
+
+msgid "Retirer du plan"
+msgstr "Vom Lageplan entfernen"
+
+msgid "Remplacer ou supprimer le plan"
+msgstr "Lageplan ersetzen oder löschen"
+
+msgid "Supprimer le plan et toutes les positions ?"
+msgstr "Lageplan und alle Positionen löschen?"
+
+msgid "Supprimer le plan"
+msgstr "Lageplan löschen"
+
+msgid "Les positions du matériel sont gardées. Si le nouveau plan est cadré autrement, il faudra replacer le matériel."
+msgstr "Die Positionen der Geräte bleiben erhalten. Hat der neue Lageplan einen anderen Ausschnitt, müssen die Geräte neu platziert werden."
+
+msgid "Image du plan"
+msgstr "Bild des Lageplans"
+
+msgid "Remplacer le plan"
+msgstr "Lageplan ersetzen"
+
+msgid "Déposer le plan"
+msgstr "Lageplan hochladen"
+
+msgid "Formats : %1$s. Au plus %2$s et %3$d millions de pixels. Un plan SVG ou PDF doit d'abord être exporté en PNG."
+msgstr "Formate: %1$s. Höchstens %2$s und %3$d Millionen Pixel. Ein SVG- oder PDF-Plan muss zuerst als PNG exportiert werden."
+
+msgid "Placer le matériel sur le plan des locaux"
+msgstr "Geräte auf dem Lageplan der Räumlichkeiten platzieren"
+
+msgid "Ajoute un onglet « Plan » aux lieux de cette entité, et un lien « Situer sur le plan » sur la fiche du matériel. Chacun n'y voit que le matériel et les tickets qu'il peut déjà ouvrir."
+msgstr "Fügt den Standorten dieser Entität einen Tab „Lageplan“ und dem Gerät einen Link „Auf dem Lageplan zeigen“ hinzu. Jede Person sieht nur die Geräte und Tickets, die sie bereits öffnen kann."
+
+msgid "Matériel affiché sur les plans"
+msgstr "Auf Lageplänen angezeigte Geräte"
+
+msgid "%d ticket ouvert"
+msgid_plural "%d tickets ouverts"
+msgstr[0] "%d offenes Ticket"
+msgstr[1] "%d offene Tickets"
+
+msgid "%d ticket"
+msgid_plural "%d tickets"
+msgstr[0] "%d Ticket"
+msgstr[1] "%d Tickets"

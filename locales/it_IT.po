@@ -15620,3 +15620,178 @@ msgstr "Apparecchiature sincronizzate: %1$d elenco(hi) aggiornato(i), %2$d perso
 
 msgid "Les invitations du lancement sont encore en cours d'envoi : synchronisez la liste quand elles seront toutes parties."
 msgstr "Gli inviti dell'avvio sono ancora in corso di invio: sincronizzi l'elenco quando saranno partiti tutti."
+
+msgid "Plan"
+msgstr "Planimetria"
+
+msgid "Plan du lieu %s"
+msgstr "Planimetria di %s"
+
+msgid "Plan enregistré. Placez maintenant le matériel."
+msgstr "Planimetria salvata. Ora posizionate i dispositivi."
+
+msgid "Plan du lieu ajouté"
+msgstr "Planimetria aggiunta"
+
+msgid "Plan remplacé. Les positions du matériel sont gardées : vérifiez-les sur le nouveau plan."
+msgstr "Planimetria sostituita. Le posizioni dei dispositivi sono mantenute: verificatele sulla nuova planimetria."
+
+msgid "Plan remplacé. Ses proportions ont changé : les positions sont gardées, mais le matériel est sans doute à replacer."
+msgstr "Planimetria sostituita. Le proporzioni sono cambiate: le posizioni sono mantenute, ma i dispositivi vanno probabilmente riposizionati."
+
+msgid "Plan du lieu remplacé"
+msgstr "Planimetria sostituita"
+
+msgid "Type de fichier refusé : déposez le plan au format PNG ou JPEG. Un plan SVG ou PDF doit d'abord être exporté en PNG."
+msgstr "Tipo di file rifiutato: caricate la planimetria in formato PNG o JPEG. Una planimetria SVG o PDF va prima esportata in PNG."
+
+msgid "Ce fichier n'est pas une image valide."
+msgstr "Questo file non è un'immagine valida."
+
+msgid "Le plan est trop grand : %d millions de pixels au plus. Réduisez l'image avant de la déposer."
+msgstr "La planimetria è troppo grande: al massimo %d milioni di pixel. Riducete l'immagine prima di caricarla."
+
+msgid "Échec de l'envoi du plan."
+msgstr "Caricamento della planimetria non riuscito."
+
+msgid "Le plan dépasse la taille maximale (%s)."
+msgstr "La planimetria supera la dimensione massima (%s)."
+
+msgid "Choisissez l'image du plan."
+msgstr "Scegliete l'immagine della planimetria."
+
+msgid "Plan du lieu supprimé"
+msgstr "Planimetria eliminata"
+
+msgid "Situer sur le plan"
+msgstr "Individua sulla planimetria"
+
+msgid "Placer sur le plan"
+msgstr "Posiziona sulla planimetria"
+
+msgid "Ce serveur ne sait pas lire le format WebP : utilisez un fichier PNG ou JPEG."
+msgstr "Questo server non è in grado di leggere il formato WebP: usate un file PNG o JPEG."
+
+msgid "Plan supprimé."
+msgstr "Planimetria eliminata."
+
+msgid "n° de série %s"
+msgstr "n. di serie %s"
+
+msgid "Ce lieu n'a pas de plan"
+msgstr "Questo luogo non ha una planimetria"
+
+msgid "L'image du plan est introuvable"
+msgstr "L'immagine della planimetria non è stata trovata"
+
+msgid "Un lieu qui le contient a un plan :"
+msgstr "Un luogo che lo contiene ha una planimetria:"
+
+msgid "Le document a été supprimé de GLPI. Les positions du matériel sont gardées : déposez de nouveau le plan."
+msgstr "Il documento è stato eliminato da GLPI. Le posizioni dei dispositivi sono mantenute: caricate di nuovo la planimetria."
+
+msgid "Déposez l'image de l'étage ou du bâtiment, puis placez-y le matériel de ce lieu et des lieux qu'il contient."
+msgstr "Caricate l'immagine del piano o dell'edificio, poi posizionatevi i dispositivi di questo luogo e dei luoghi che contiene."
+
+msgid "Résultats : %d"
+msgstr "Risultati: %d"
+
+msgid "Position enregistrée : %s"
+msgstr "Posizione salvata: %s"
+
+msgid "Retiré du plan : %s"
+msgstr "Rimosso dalla planimetria: %s"
+
+msgid "La position n'a pas été enregistrée. Rechargez la page."
+msgstr "La posizione non è stata salvata. Ricaricate la pagina."
+
+msgid "Chercher une personne ou un matériel"
+msgstr "Cerca una persona o un dispositivo"
+
+msgid "Taille du plan"
+msgstr "Dimensione della planimetria"
+
+msgid "Réduire"
+msgstr "Riduci"
+
+msgid "Agrandir"
+msgstr "Ingrandisci"
+
+msgid "Modifier les positions"
+msgstr "Modifica le posizioni"
+
+msgid "Ticket ouvert"
+msgstr "Ticket aperto"
+
+msgid "Ce lieu contient trop de matériel : la liste est incomplète. Déposez un plan par étage ou par zone."
+msgstr "Questo luogo contiene troppi dispositivi: l'elenco è incompleto. Caricate una planimetria per piano o per zona."
+
+msgid "Glissez un matériel de la liste sur le plan, ou déplacez un repère. Au clavier : choisissez un matériel dans la liste et saisissez sa position, ou déplacez un repère avec les flèches."
+msgstr "Trascinate un dispositivo dall'elenco sulla planimetria o spostate un segnaposto. Da tastiera: scegliete un dispositivo nell'elenco e inseritene la posizione, oppure spostate un segnaposto con le frecce."
+
+msgid "Sur le plan"
+msgstr "Sulla planimetria"
+
+msgid "À placer"
+msgstr "Da posizionare"
+
+msgid "Aucun matériel que vous pouvez ouvrir dans ce lieu. Le matériel apparaît ici quand son champ « Lieu » désigne ce lieu ou un lieu qu'il contient."
+msgstr "Nessun dispositivo che possiate aprire in questo luogo. Un dispositivo appare qui quando il suo campo «Luogo» indica questo luogo o uno che esso contiene."
+
+msgid "Position sur le plan, en %"
+msgstr "Posizione sulla planimetria, in %"
+
+msgid "Depuis la gauche"
+msgstr "Da sinistra"
+
+msgid "Depuis le haut"
+msgstr "Dall'alto"
+
+msgid "Placer ici"
+msgstr "Posiziona qui"
+
+msgid "Retirer du plan"
+msgstr "Rimuovi dalla planimetria"
+
+msgid "Remplacer ou supprimer le plan"
+msgstr "Sostituisci o elimina la planimetria"
+
+msgid "Supprimer le plan et toutes les positions ?"
+msgstr "Eliminare la planimetria e tutte le posizioni?"
+
+msgid "Supprimer le plan"
+msgstr "Elimina la planimetria"
+
+msgid "Les positions du matériel sont gardées. Si le nouveau plan est cadré autrement, il faudra replacer le matériel."
+msgstr "Le posizioni dei dispositivi sono mantenute. Se la nuova planimetria ha un'altra inquadratura, i dispositivi andranno riposizionati."
+
+msgid "Image du plan"
+msgstr "Immagine della planimetria"
+
+msgid "Remplacer le plan"
+msgstr "Sostituisci la planimetria"
+
+msgid "Déposer le plan"
+msgstr "Carica la planimetria"
+
+msgid "Formats : %1$s. Au plus %2$s et %3$d millions de pixels. Un plan SVG ou PDF doit d'abord être exporté en PNG."
+msgstr "Formati: %1$s. Al massimo %2$s e %3$d milioni di pixel. Una planimetria SVG o PDF va prima esportata in PNG."
+
+msgid "Placer le matériel sur le plan des locaux"
+msgstr "Posizionare i dispositivi sulla planimetria dei locali"
+
+msgid "Ajoute un onglet « Plan » aux lieux de cette entité, et un lien « Situer sur le plan » sur la fiche du matériel. Chacun n'y voit que le matériel et les tickets qu'il peut déjà ouvrir."
+msgstr "Aggiunge una scheda «Planimetria» ai luoghi di questa entità e un link «Individua sulla planimetria» nella scheda del dispositivo. Ognuno vede solo i dispositivi e i ticket che può già aprire."
+
+msgid "Matériel affiché sur les plans"
+msgstr "Dispositivi mostrati sulle planimetrie"
+
+msgid "%d ticket ouvert"
+msgid_plural "%d tickets ouverts"
+msgstr[0] "%d ticket aperto"
+msgstr[1] "%d ticket aperti"
+
+msgid "%d ticket"
+msgid_plural "%d tickets"
+msgstr[0] "%d ticket"
+msgstr[1] "%d ticket"

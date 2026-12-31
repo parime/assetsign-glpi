@@ -15610,3 +15610,180 @@ msgstr "Sprzęt zsynchronizowany: zaktualizowane listy: %1$d, osoby bez sprzętu
 
 msgid "Les invitations du lancement sont encore en cours d'envoi : synchronisez la liste quand elles seront toutes parties."
 msgstr "Zaproszenia z uruchomienia są nadal wysyłane: proszę zsynchronizować listę, gdy wszystkie zostaną wysłane."
+
+msgid "Plan"
+msgstr "Plan"
+
+msgid "Plan du lieu %s"
+msgstr "Plan lokalizacji %s"
+
+msgid "Plan enregistré. Placez maintenant le matériel."
+msgstr "Plan zapisany. Teraz umieść sprzęt."
+
+msgid "Plan du lieu ajouté"
+msgstr "Dodano plan"
+
+msgid "Plan remplacé. Les positions du matériel sont gardées : vérifiez-les sur le nouveau plan."
+msgstr "Plan zastąpiony. Położenie sprzętu zostało zachowane: sprawdź je na nowym planie."
+
+msgid "Plan remplacé. Ses proportions ont changé : les positions sont gardées, mais le matériel est sans doute à replacer."
+msgstr "Plan zastąpiony. Zmieniły się jego proporcje: położenie zostało zachowane, ale sprzęt trzeba prawdopodobnie umieścić ponownie."
+
+msgid "Plan du lieu remplacé"
+msgstr "Zastąpiono plan"
+
+msgid "Type de fichier refusé : déposez le plan au format PNG ou JPEG. Un plan SVG ou PDF doit d'abord être exporté en PNG."
+msgstr "Odrzucony typ pliku: prześlij plan w formacie PNG lub JPEG. Plan SVG lub PDF należy najpierw wyeksportować do PNG."
+
+msgid "Ce fichier n'est pas une image valide."
+msgstr "Ten plik nie jest prawidłowym obrazem."
+
+msgid "Le plan est trop grand : %d millions de pixels au plus. Réduisez l'image avant de la déposer."
+msgstr "Plan jest za duży: najwyżej %d mln pikseli. Zmniejsz obraz przed przesłaniem."
+
+msgid "Échec de l'envoi du plan."
+msgstr "Nie udało się przesłać planu."
+
+msgid "Le plan dépasse la taille maximale (%s)."
+msgstr "Plan przekracza maksymalny rozmiar (%s)."
+
+msgid "Choisissez l'image du plan."
+msgstr "Wybierz obraz planu."
+
+msgid "Plan du lieu supprimé"
+msgstr "Usunięto plan"
+
+msgid "Situer sur le plan"
+msgstr "Pokaż na planie"
+
+msgid "Placer sur le plan"
+msgstr "Umieść na planie"
+
+msgid "Ce serveur ne sait pas lire le format WebP : utilisez un fichier PNG ou JPEG."
+msgstr "Ten serwer nie odczytuje formatu WebP: użyj pliku PNG lub JPEG."
+
+msgid "Plan supprimé."
+msgstr "Plan usunięty."
+
+msgid "n° de série %s"
+msgstr "nr seryjny %s"
+
+msgid "Ce lieu n'a pas de plan"
+msgstr "Ta lokalizacja nie ma planu"
+
+msgid "L'image du plan est introuvable"
+msgstr "Nie znaleziono obrazu planu"
+
+msgid "Un lieu qui le contient a un plan :"
+msgstr "Lokalizacja nadrzędna ma plan:"
+
+msgid "Le document a été supprimé de GLPI. Les positions du matériel sont gardées : déposez de nouveau le plan."
+msgstr "Dokument usunięto z GLPI. Położenie sprzętu zostało zachowane: prześlij plan ponownie."
+
+msgid "Déposez l'image de l'étage ou du bâtiment, puis placez-y le matériel de ce lieu et des lieux qu'il contient."
+msgstr "Prześlij obraz piętra lub budynku, a następnie umieść na nim sprzęt z tej lokalizacji i lokalizacji podrzędnych."
+
+msgid "Résultats : %d"
+msgstr "Wyniki: %d"
+
+msgid "Position enregistrée : %s"
+msgstr "Zapisano położenie: %s"
+
+msgid "Retiré du plan : %s"
+msgstr "Usunięto z planu: %s"
+
+msgid "La position n'a pas été enregistrée. Rechargez la page."
+msgstr "Położenie nie zostało zapisane. Odśwież stronę."
+
+msgid "Chercher une personne ou un matériel"
+msgstr "Szukaj osoby lub sprzętu"
+
+msgid "Taille du plan"
+msgstr "Rozmiar planu"
+
+msgid "Réduire"
+msgstr "Pomniejsz"
+
+msgid "Agrandir"
+msgstr "Powiększ"
+
+msgid "Modifier les positions"
+msgstr "Zmień położenie"
+
+msgid "Ticket ouvert"
+msgstr "Otwarte zgłoszenie"
+
+msgid "Ce lieu contient trop de matériel : la liste est incomplète. Déposez un plan par étage ou par zone."
+msgstr "Ta lokalizacja zawiera zbyt wiele sprzętu: lista jest niepełna. Prześlij osobny plan dla każdego piętra lub strefy."
+
+msgid "Glissez un matériel de la liste sur le plan, ou déplacez un repère. Au clavier : choisissez un matériel dans la liste et saisissez sa position, ou déplacez un repère avec les flèches."
+msgstr "Przeciągnij sprzęt z listy na plan albo przesuń znacznik. Z klawiatury: wybierz sprzęt z listy i wpisz jego położenie albo przesuń znacznik strzałkami."
+
+msgid "Sur le plan"
+msgstr "Na planie"
+
+msgid "À placer"
+msgstr "Do umieszczenia"
+
+msgid "Aucun matériel que vous pouvez ouvrir dans ce lieu. Le matériel apparaît ici quand son champ « Lieu » désigne ce lieu ou un lieu qu'il contient."
+msgstr "W tej lokalizacji nie ma sprzętu, który możesz otworzyć. Sprzęt pojawia się tutaj, gdy jego pole „Lokalizacja” wskazuje tę lokalizację lub podrzędną."
+
+msgid "Position sur le plan, en %"
+msgstr "Położenie na planie, w %"
+
+msgid "Depuis la gauche"
+msgstr "Od lewej"
+
+msgid "Depuis le haut"
+msgstr "Od góry"
+
+msgid "Placer ici"
+msgstr "Umieść tutaj"
+
+msgid "Retirer du plan"
+msgstr "Usuń z planu"
+
+msgid "Remplacer ou supprimer le plan"
+msgstr "Zastąp lub usuń plan"
+
+msgid "Supprimer le plan et toutes les positions ?"
+msgstr "Usunąć plan i wszystkie położenia?"
+
+msgid "Supprimer le plan"
+msgstr "Usuń plan"
+
+msgid "Les positions du matériel sont gardées. Si le nouveau plan est cadré autrement, il faudra replacer le matériel."
+msgstr "Położenie sprzętu zostanie zachowane. Jeśli nowy plan ma inny kadr, sprzęt trzeba będzie umieścić ponownie."
+
+msgid "Image du plan"
+msgstr "Obraz planu"
+
+msgid "Remplacer le plan"
+msgstr "Zastąp plan"
+
+msgid "Déposer le plan"
+msgstr "Prześlij plan"
+
+msgid "Formats : %1$s. Au plus %2$s et %3$d millions de pixels. Un plan SVG ou PDF doit d'abord être exporté en PNG."
+msgstr "Formaty: %1$s. Najwyżej %2$s i %3$d mln pikseli. Plan SVG lub PDF należy najpierw wyeksportować do PNG."
+
+msgid "Placer le matériel sur le plan des locaux"
+msgstr "Umieszczanie sprzętu na planie pomieszczeń"
+
+msgid "Ajoute un onglet « Plan » aux lieux de cette entité, et un lien « Situer sur le plan » sur la fiche du matériel. Chacun n'y voit que le matériel et les tickets qu'il peut déjà ouvrir."
+msgstr "Dodaje kartę „Plan” do lokalizacji tej jednostki oraz odnośnik „Pokaż na planie” na karcie sprzętu. Każdy widzi tylko sprzęt i zgłoszenia, które może już otworzyć."
+
+msgid "Matériel affiché sur les plans"
+msgstr "Sprzęt pokazywany na planach"
+
+msgid "%d ticket ouvert"
+msgid_plural "%d tickets ouverts"
+msgstr[0] "%d otwarte zgłoszenie"
+msgstr[1] "%d otwarte zgłoszenia"
+msgstr[2] "%d otwartych zgłoszeń"
+
+msgid "%d ticket"
+msgid_plural "%d tickets"
+msgstr[0] "%d zgłoszenie"
+msgstr[1] "%d zgłoszenia"
+msgstr[2] "%d zgłoszeń"

@@ -15578,3 +15578,178 @@ msgstr "Equipamento sincronizado: %1$d lista(s) atualizada(s), %2$d pessoa(s) se
 
 msgid "Les invitations du lancement sont encore en cours d'envoi : synchronisez la liste quand elles seront toutes parties."
 msgstr "Os convites do lançamento ainda estão sendo enviados: sincronize a lista quando todos tiverem saído."
+
+msgid "Plan"
+msgstr "Planta"
+
+msgid "Plan du lieu %s"
+msgstr "Planta de %s"
+
+msgid "Plan enregistré. Placez maintenant le matériel."
+msgstr "Planta salva. Agora posicione os equipamentos."
+
+msgid "Plan du lieu ajouté"
+msgstr "Planta adicionada"
+
+msgid "Plan remplacé. Les positions du matériel sont gardées : vérifiez-les sur le nouveau plan."
+msgstr "Planta substituída. As posições dos equipamentos foram mantidas: verifique-as na nova planta."
+
+msgid "Plan remplacé. Ses proportions ont changé : les positions sont gardées, mais le matériel est sans doute à replacer."
+msgstr "Planta substituída. As proporções mudaram: as posições foram mantidas, mas provavelmente será preciso reposicionar os equipamentos."
+
+msgid "Plan du lieu remplacé"
+msgstr "Planta substituída"
+
+msgid "Type de fichier refusé : déposez le plan au format PNG ou JPEG. Un plan SVG ou PDF doit d'abord être exporté en PNG."
+msgstr "Tipo de arquivo recusado: envie a planta em PNG ou JPEG. Uma planta SVG ou PDF deve primeiro ser exportada para PNG."
+
+msgid "Ce fichier n'est pas une image valide."
+msgstr "Este arquivo não é uma imagem válida."
+
+msgid "Le plan est trop grand : %d millions de pixels au plus. Réduisez l'image avant de la déposer."
+msgstr "A planta é grande demais: no máximo %d milhões de pixels. Reduza a imagem antes de enviá-la."
+
+msgid "Échec de l'envoi du plan."
+msgstr "Falha no envio da planta."
+
+msgid "Le plan dépasse la taille maximale (%s)."
+msgstr "A planta excede o tamanho máximo (%s)."
+
+msgid "Choisissez l'image du plan."
+msgstr "Escolha a imagem da planta."
+
+msgid "Plan du lieu supprimé"
+msgstr "Planta excluída"
+
+msgid "Situer sur le plan"
+msgstr "Localizar na planta"
+
+msgid "Placer sur le plan"
+msgstr "Posicionar na planta"
+
+msgid "Ce serveur ne sait pas lire le format WebP : utilisez un fichier PNG ou JPEG."
+msgstr "Este servidor não lê o formato WebP: use um arquivo PNG ou JPEG."
+
+msgid "Plan supprimé."
+msgstr "Planta excluída."
+
+msgid "n° de série %s"
+msgstr "nº de série %s"
+
+msgid "Ce lieu n'a pas de plan"
+msgstr "Esta localização não tem planta"
+
+msgid "L'image du plan est introuvable"
+msgstr "A imagem da planta não foi encontrada"
+
+msgid "Un lieu qui le contient a un plan :"
+msgstr "Uma localização que a contém tem planta:"
+
+msgid "Le document a été supprimé de GLPI. Les positions du matériel sont gardées : déposez de nouveau le plan."
+msgstr "O documento foi excluído do GLPI. As posições dos equipamentos foram mantidas: envie a planta novamente."
+
+msgid "Déposez l'image de l'étage ou du bâtiment, puis placez-y le matériel de ce lieu et des lieux qu'il contient."
+msgstr "Envie a imagem do andar ou do prédio e posicione nela os equipamentos desta localização e das que ela contém."
+
+msgid "Résultats : %d"
+msgstr "Resultados: %d"
+
+msgid "Position enregistrée : %s"
+msgstr "Posição salva: %s"
+
+msgid "Retiré du plan : %s"
+msgstr "Removido da planta: %s"
+
+msgid "La position n'a pas été enregistrée. Rechargez la page."
+msgstr "A posição não foi salva. Recarregue a página."
+
+msgid "Chercher une personne ou un matériel"
+msgstr "Buscar uma pessoa ou um equipamento"
+
+msgid "Taille du plan"
+msgstr "Tamanho da planta"
+
+msgid "Réduire"
+msgstr "Reduzir"
+
+msgid "Agrandir"
+msgstr "Ampliar"
+
+msgid "Modifier les positions"
+msgstr "Alterar as posições"
+
+msgid "Ticket ouvert"
+msgstr "Chamado aberto"
+
+msgid "Ce lieu contient trop de matériel : la liste est incomplète. Déposez un plan par étage ou par zone."
+msgstr "Esta localização contém equipamentos demais: a lista está incompleta. Envie uma planta por andar ou por área."
+
+msgid "Glissez un matériel de la liste sur le plan, ou déplacez un repère. Au clavier : choisissez un matériel dans la liste et saisissez sa position, ou déplacez un repère avec les flèches."
+msgstr "Arraste um equipamento da lista para a planta ou mova um marcador. Pelo teclado: escolha um equipamento na lista e informe sua posição, ou mova um marcador com as setas."
+
+msgid "Sur le plan"
+msgstr "Na planta"
+
+msgid "À placer"
+msgstr "A posicionar"
+
+msgid "Aucun matériel que vous pouvez ouvrir dans ce lieu. Le matériel apparaît ici quand son champ « Lieu » désigne ce lieu ou un lieu qu'il contient."
+msgstr "Não há equipamento que você possa abrir nesta localização. Um equipamento aparece aqui quando seu campo \"Localização\" indica esta localização ou uma que ela contém."
+
+msgid "Position sur le plan, en %"
+msgstr "Posição na planta, em %"
+
+msgid "Depuis la gauche"
+msgstr "A partir da esquerda"
+
+msgid "Depuis le haut"
+msgstr "A partir do topo"
+
+msgid "Placer ici"
+msgstr "Posicionar aqui"
+
+msgid "Retirer du plan"
+msgstr "Remover da planta"
+
+msgid "Remplacer ou supprimer le plan"
+msgstr "Substituir ou excluir a planta"
+
+msgid "Supprimer le plan et toutes les positions ?"
+msgstr "Excluir a planta e todas as posições?"
+
+msgid "Supprimer le plan"
+msgstr "Excluir a planta"
+
+msgid "Les positions du matériel sont gardées. Si le nouveau plan est cadré autrement, il faudra replacer le matériel."
+msgstr "As posições dos equipamentos são mantidas. Se a nova planta tiver outro enquadramento, será preciso reposicionar os equipamentos."
+
+msgid "Image du plan"
+msgstr "Imagem da planta"
+
+msgid "Remplacer le plan"
+msgstr "Substituir a planta"
+
+msgid "Déposer le plan"
+msgstr "Enviar a planta"
+
+msgid "Formats : %1$s. Au plus %2$s et %3$d millions de pixels. Un plan SVG ou PDF doit d'abord être exporté en PNG."
+msgstr "Formatos: %1$s. No máximo %2$s e %3$d milhões de pixels. Uma planta SVG ou PDF deve primeiro ser exportada para PNG."
+
+msgid "Placer le matériel sur le plan des locaux"
+msgstr "Posicionar os equipamentos na planta das instalações"
+
+msgid "Ajoute un onglet « Plan » aux lieux de cette entité, et un lien « Situer sur le plan » sur la fiche du matériel. Chacun n'y voit que le matériel et les tickets qu'il peut déjà ouvrir."
+msgstr "Adiciona uma aba \"Planta\" às localizações desta entidade e um link \"Localizar na planta\" na ficha do equipamento. Cada pessoa vê apenas os equipamentos e chamados que já pode abrir."
+
+msgid "Matériel affiché sur les plans"
+msgstr "Equipamentos mostrados nas plantas"
+
+msgid "%d ticket ouvert"
+msgid_plural "%d tickets ouverts"
+msgstr[0] "%d chamado aberto"
+msgstr[1] "%d chamados abertos"
+
+msgid "%d ticket"
+msgid_plural "%d tickets"
+msgstr[0] "%d chamado"
+msgstr[1] "%d chamados"

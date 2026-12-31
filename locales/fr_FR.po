@@ -15579,3 +15579,178 @@ msgstr "Matériel synchronisé : %1$d liste(s) mise(s) à jour, %2$d personne(s)
 
 msgid "Les invitations du lancement sont encore en cours d'envoi : synchronisez la liste quand elles seront toutes parties."
 msgstr "Les invitations du lancement sont encore en cours d'envoi : synchronisez la liste quand elles seront toutes parties."
+
+msgid "Plan"
+msgstr "Plan"
+
+msgid "Plan du lieu %s"
+msgstr "Plan du lieu %s"
+
+msgid "Plan enregistré. Placez maintenant le matériel."
+msgstr "Plan enregistré. Placez maintenant le matériel."
+
+msgid "Plan du lieu ajouté"
+msgstr "Plan du lieu ajouté"
+
+msgid "Plan remplacé. Les positions du matériel sont gardées : vérifiez-les sur le nouveau plan."
+msgstr "Plan remplacé. Les positions du matériel sont gardées : vérifiez-les sur le nouveau plan."
+
+msgid "Plan remplacé. Ses proportions ont changé : les positions sont gardées, mais le matériel est sans doute à replacer."
+msgstr "Plan remplacé. Ses proportions ont changé : les positions sont gardées, mais le matériel est sans doute à replacer."
+
+msgid "Plan du lieu remplacé"
+msgstr "Plan du lieu remplacé"
+
+msgid "Type de fichier refusé : déposez le plan au format PNG ou JPEG. Un plan SVG ou PDF doit d'abord être exporté en PNG."
+msgstr "Type de fichier refusé : déposez le plan au format PNG ou JPEG. Un plan SVG ou PDF doit d'abord être exporté en PNG."
+
+msgid "Ce fichier n'est pas une image valide."
+msgstr "Ce fichier n'est pas une image valide."
+
+msgid "Le plan est trop grand : %d millions de pixels au plus. Réduisez l'image avant de la déposer."
+msgstr "Le plan est trop grand : %d millions de pixels au plus. Réduisez l'image avant de la déposer."
+
+msgid "Échec de l'envoi du plan."
+msgstr "Échec de l'envoi du plan."
+
+msgid "Le plan dépasse la taille maximale (%s)."
+msgstr "Le plan dépasse la taille maximale (%s)."
+
+msgid "Choisissez l'image du plan."
+msgstr "Choisissez l'image du plan."
+
+msgid "Plan du lieu supprimé"
+msgstr "Plan du lieu supprimé"
+
+msgid "Situer sur le plan"
+msgstr "Situer sur le plan"
+
+msgid "Placer sur le plan"
+msgstr "Placer sur le plan"
+
+msgid "Ce serveur ne sait pas lire le format WebP : utilisez un fichier PNG ou JPEG."
+msgstr "Ce serveur ne sait pas lire le format WebP : utilisez un fichier PNG ou JPEG."
+
+msgid "Plan supprimé."
+msgstr "Plan supprimé."
+
+msgid "n° de série %s"
+msgstr "n° de série %s"
+
+msgid "Ce lieu n'a pas de plan"
+msgstr "Ce lieu n'a pas de plan"
+
+msgid "L'image du plan est introuvable"
+msgstr "L'image du plan est introuvable"
+
+msgid "Un lieu qui le contient a un plan :"
+msgstr "Un lieu qui le contient a un plan :"
+
+msgid "Le document a été supprimé de GLPI. Les positions du matériel sont gardées : déposez de nouveau le plan."
+msgstr "Le document a été supprimé de GLPI. Les positions du matériel sont gardées : déposez de nouveau le plan."
+
+msgid "Déposez l'image de l'étage ou du bâtiment, puis placez-y le matériel de ce lieu et des lieux qu'il contient."
+msgstr "Déposez l'image de l'étage ou du bâtiment, puis placez-y le matériel de ce lieu et des lieux qu'il contient."
+
+msgid "Résultats : %d"
+msgstr "Résultats : %d"
+
+msgid "Position enregistrée : %s"
+msgstr "Position enregistrée : %s"
+
+msgid "Retiré du plan : %s"
+msgstr "Retiré du plan : %s"
+
+msgid "La position n'a pas été enregistrée. Rechargez la page."
+msgstr "La position n'a pas été enregistrée. Rechargez la page."
+
+msgid "Chercher une personne ou un matériel"
+msgstr "Chercher une personne ou un matériel"
+
+msgid "Taille du plan"
+msgstr "Taille du plan"
+
+msgid "Réduire"
+msgstr "Réduire"
+
+msgid "Agrandir"
+msgstr "Agrandir"
+
+msgid "Modifier les positions"
+msgstr "Modifier les positions"
+
+msgid "Ticket ouvert"
+msgstr "Ticket ouvert"
+
+msgid "Ce lieu contient trop de matériel : la liste est incomplète. Déposez un plan par étage ou par zone."
+msgstr "Ce lieu contient trop de matériel : la liste est incomplète. Déposez un plan par étage ou par zone."
+
+msgid "Glissez un matériel de la liste sur le plan, ou déplacez un repère. Au clavier : choisissez un matériel dans la liste et saisissez sa position, ou déplacez un repère avec les flèches."
+msgstr "Glissez un matériel de la liste sur le plan, ou déplacez un repère. Au clavier : choisissez un matériel dans la liste et saisissez sa position, ou déplacez un repère avec les flèches."
+
+msgid "Sur le plan"
+msgstr "Sur le plan"
+
+msgid "À placer"
+msgstr "À placer"
+
+msgid "Aucun matériel que vous pouvez ouvrir dans ce lieu. Le matériel apparaît ici quand son champ « Lieu » désigne ce lieu ou un lieu qu'il contient."
+msgstr "Aucun matériel que vous pouvez ouvrir dans ce lieu. Le matériel apparaît ici quand son champ « Lieu » désigne ce lieu ou un lieu qu'il contient."
+
+msgid "Position sur le plan, en %"
+msgstr "Position sur le plan, en %"
+
+msgid "Depuis la gauche"
+msgstr "Depuis la gauche"
+
+msgid "Depuis le haut"
+msgstr "Depuis le haut"
+
+msgid "Placer ici"
+msgstr "Placer ici"
+
+msgid "Retirer du plan"
+msgstr "Retirer du plan"
+
+msgid "Remplacer ou supprimer le plan"
+msgstr "Remplacer ou supprimer le plan"
+
+msgid "Supprimer le plan et toutes les positions ?"
+msgstr "Supprimer le plan et toutes les positions ?"
+
+msgid "Supprimer le plan"
+msgstr "Supprimer le plan"
+
+msgid "Les positions du matériel sont gardées. Si le nouveau plan est cadré autrement, il faudra replacer le matériel."
+msgstr "Les positions du matériel sont gardées. Si le nouveau plan est cadré autrement, il faudra replacer le matériel."
+
+msgid "Image du plan"
+msgstr "Image du plan"
+
+msgid "Remplacer le plan"
+msgstr "Remplacer le plan"
+
+msgid "Déposer le plan"
+msgstr "Déposer le plan"
+
+msgid "Formats : %1$s. Au plus %2$s et %3$d millions de pixels. Un plan SVG ou PDF doit d'abord être exporté en PNG."
+msgstr "Formats : %1$s. Au plus %2$s et %3$d millions de pixels. Un plan SVG ou PDF doit d'abord être exporté en PNG."
+
+msgid "Placer le matériel sur le plan des locaux"
+msgstr "Placer le matériel sur le plan des locaux"
+
+msgid "Ajoute un onglet « Plan » aux lieux de cette entité, et un lien « Situer sur le plan » sur la fiche du matériel. Chacun n'y voit que le matériel et les tickets qu'il peut déjà ouvrir."
+msgstr "Ajoute un onglet « Plan » aux lieux de cette entité, et un lien « Situer sur le plan » sur la fiche du matériel. Chacun n'y voit que le matériel et les tickets qu'il peut déjà ouvrir."
+
+msgid "Matériel affiché sur les plans"
+msgstr "Matériel affiché sur les plans"
+
+msgid "%d ticket ouvert"
+msgid_plural "%d tickets ouverts"
+msgstr[0] "%d ticket ouvert"
+msgstr[1] "%d tickets ouverts"
+
+msgid "%d ticket"
+msgid_plural "%d tickets"
+msgstr[0] "%d ticket"
+msgstr[1] "%d tickets"

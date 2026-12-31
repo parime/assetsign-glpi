@@ -16984,3 +16984,180 @@ msgstr "Оборудование синхронизировано: обновл�
 
 msgid "Les invitations du lancement sont encore en cours d'envoi : synchronisez la liste quand elles seront toutes parties."
 msgstr "Приглашения запуска ещё отправляются: синхронизируйте список, когда все они уйдут."
+
+msgid "Plan"
+msgstr "План"
+
+msgid "Plan du lieu %s"
+msgstr "План места %s"
+
+msgid "Plan enregistré. Placez maintenant le matériel."
+msgstr "План сохранён. Теперь разместите оборудование."
+
+msgid "Plan du lieu ajouté"
+msgstr "План места добавлен"
+
+msgid "Plan remplacé. Les positions du matériel sont gardées : vérifiez-les sur le nouveau plan."
+msgstr "План заменён. Положение оборудования сохранено: проверьте его на новом плане."
+
+msgid "Plan remplacé. Ses proportions ont changé : les positions sont gardées, mais le matériel est sans doute à replacer."
+msgstr "План заменён. Его пропорции изменились: положение сохранено, но оборудование, вероятно, нужно разместить заново."
+
+msgid "Plan du lieu remplacé"
+msgstr "План места заменён"
+
+msgid "Type de fichier refusé : déposez le plan au format PNG ou JPEG. Un plan SVG ou PDF doit d'abord être exporté en PNG."
+msgstr "Тип файла отклонён: загрузите план в формате PNG или JPEG. План SVG или PDF нужно сначала экспортировать в PNG."
+
+msgid "Ce fichier n'est pas une image valide."
+msgstr "Этот файл не является допустимым изображением."
+
+msgid "Le plan est trop grand : %d millions de pixels au plus. Réduisez l'image avant de la déposer."
+msgstr "План слишком большой: не более %d млн пикселей. Уменьшите изображение перед загрузкой."
+
+msgid "Échec de l'envoi du plan."
+msgstr "Не удалось загрузить план."
+
+msgid "Le plan dépasse la taille maximale (%s)."
+msgstr "План превышает максимальный размер (%s)."
+
+msgid "Choisissez l'image du plan."
+msgstr "Выберите изображение плана."
+
+msgid "Plan du lieu supprimé"
+msgstr "План места удалён"
+
+msgid "Situer sur le plan"
+msgstr "Показать на плане"
+
+msgid "Placer sur le plan"
+msgstr "Разместить на плане"
+
+msgid "Ce serveur ne sait pas lire le format WebP : utilisez un fichier PNG ou JPEG."
+msgstr "Этот сервер не умеет читать формат WebP: используйте файл PNG или JPEG."
+
+msgid "Plan supprimé."
+msgstr "План удалён."
+
+msgid "n° de série %s"
+msgstr "серийный номер %s"
+
+msgid "Ce lieu n'a pas de plan"
+msgstr "У этого места нет плана"
+
+msgid "L'image du plan est introuvable"
+msgstr "Изображение плана не найдено"
+
+msgid "Un lieu qui le contient a un plan :"
+msgstr "План есть у места, в которое оно входит:"
+
+msgid "Le document a été supprimé de GLPI. Les positions du matériel sont gardées : déposez de nouveau le plan."
+msgstr "Документ удалён из GLPI. Положение оборудования сохранено: загрузите план снова."
+
+msgid "Déposez l'image de l'étage ou du bâtiment, puis placez-y le matériel de ce lieu et des lieux qu'il contient."
+msgstr "Загрузите изображение этажа или здания, затем разместите на нём оборудование этого места и вложенных мест."
+
+msgid "Résultats : %d"
+msgstr "Результаты: %d"
+
+msgid "Position enregistrée : %s"
+msgstr "Положение сохранено: %s"
+
+msgid "Retiré du plan : %s"
+msgstr "Убрано с плана: %s"
+
+msgid "La position n'a pas été enregistrée. Rechargez la page."
+msgstr "Положение не сохранено. Перезагрузите страницу."
+
+msgid "Chercher une personne ou un matériel"
+msgstr "Найти человека или оборудование"
+
+msgid "Taille du plan"
+msgstr "Размер плана"
+
+msgid "Réduire"
+msgstr "Уменьшить"
+
+msgid "Agrandir"
+msgstr "Увеличить"
+
+msgid "Modifier les positions"
+msgstr "Изменить положение"
+
+msgid "Ticket ouvert"
+msgstr "Открытая заявка"
+
+msgid "Ce lieu contient trop de matériel : la liste est incomplète. Déposez un plan par étage ou par zone."
+msgstr "В этом месте слишком много оборудования: список неполный. Загрузите отдельный план для каждого этажа или зоны."
+
+msgid "Glissez un matériel de la liste sur le plan, ou déplacez un repère. Au clavier : choisissez un matériel dans la liste et saisissez sa position, ou déplacez un repère avec les flèches."
+msgstr "Перетащите оборудование из списка на план или передвиньте метку. С клавиатуры: выберите оборудование в списке и введите его положение либо двигайте метку стрелками."
+
+msgid "Sur le plan"
+msgstr "На плане"
+
+msgid "À placer"
+msgstr "Не размещено"
+
+msgid "Aucun matériel que vous pouvez ouvrir dans ce lieu. Le matériel apparaît ici quand son champ « Lieu » désigne ce lieu ou un lieu qu'il contient."
+msgstr "В этом месте нет оборудования, которое вы можете открыть. Оборудование появляется здесь, когда в его поле «Местоположение» указано это место или вложенное в него."
+
+msgid "Position sur le plan, en %"
+msgstr "Положение на плане, в %"
+
+msgid "Depuis la gauche"
+msgstr "Слева"
+
+msgid "Depuis le haut"
+msgstr "Сверху"
+
+msgid "Placer ici"
+msgstr "Разместить здесь"
+
+msgid "Retirer du plan"
+msgstr "Убрать с плана"
+
+msgid "Remplacer ou supprimer le plan"
+msgstr "Заменить или удалить план"
+
+msgid "Supprimer le plan et toutes les positions ?"
+msgstr "Удалить план и все положения?"
+
+msgid "Supprimer le plan"
+msgstr "Удалить план"
+
+msgid "Les positions du matériel sont gardées. Si le nouveau plan est cadré autrement, il faudra replacer le matériel."
+msgstr "Положение оборудования сохраняется. Если новый план кадрирован иначе, оборудование придётся разместить заново."
+
+msgid "Image du plan"
+msgstr "Изображение плана"
+
+msgid "Remplacer le plan"
+msgstr "Заменить план"
+
+msgid "Déposer le plan"
+msgstr "Загрузить план"
+
+msgid "Formats : %1$s. Au plus %2$s et %3$d millions de pixels. Un plan SVG ou PDF doit d'abord être exporté en PNG."
+msgstr "Форматы: %1$s. Не более %2$s и %3$d млн пикселей. План SVG или PDF нужно сначала экспортировать в PNG."
+
+msgid "Placer le matériel sur le plan des locaux"
+msgstr "Размещать оборудование на плане помещений"
+
+msgid "Ajoute un onglet « Plan » aux lieux de cette entité, et un lien « Situer sur le plan » sur la fiche du matériel. Chacun n'y voit que le matériel et les tickets qu'il peut déjà ouvrir."
+msgstr "Добавляет вкладку «План» к местам этой организации и ссылку «Показать на плане» в карточку оборудования. Каждый видит только то оборудование и те заявки, которые уже может открыть."
+
+msgid "Matériel affiché sur les plans"
+msgstr "Оборудование, показываемое на планах"
+
+msgid "%d ticket ouvert"
+msgid_plural "%d tickets ouverts"
+msgstr[0] "%d открытая заявка"
+msgstr[1] "%d открытые заявки"
+msgstr[2] "%d открытых заявок"
+
+msgid "%d ticket"
+msgid_plural "%d tickets"
+msgstr[0] "%d заявка"
+msgstr[1] "%d заявки"
+msgstr[2] "%d заявок"
