@@ -118,11 +118,11 @@ class OfflineApp extends CommonGLPI
                'content' => $enabled ? (string) (int) Session::getLoginUserID() : 'off',
            ],
        ]];
-      if ($enabled && $isAppPage) {
+       if ($enabled && $isAppPage) {
           $base = $CFG_GLPI['root_doc'] . '/plugins/assetsign/';
           $tags[] = ['tag' => 'link', 'properties' => ['rel' => 'manifest', 'href' => $base . 'manifest.json']];
           $tags[] = ['tag' => 'link', 'properties' => ['rel' => 'apple-touch-icon', 'href' => $base . 'images/app/icon-192.png']];
-      }
+       }
        return $tags;
    }
 
@@ -159,24 +159,24 @@ class OfflineApp extends CommonGLPI
            'is_deleted' => 0,
        ];
        $sheets = [];
-      foreach ([['users_id_tech' => $usersId], ['NOT' => ['users_id_tech' => $usersId]]] as $technician) {
-         foreach ($DB->request([
+       foreach ([['users_id_tech' => $usersId], ['NOT' => ['users_id_tech' => $usersId]]] as $technician) {
+          foreach ($DB->request([
                  'SELECT' => ['id'],
                  'FROM'   => Assetsign::getTable(),
                  'WHERE'  => [$criteria, $technician, getEntitiesRestrictCriteria(Assetsign::getTable(), '', '', true)],
                  'ORDER'  => 'id DESC',
                  'LIMIT'  => self::MAX_CHOICES - count($sheets),
              ]) as $row
-         ) {
+          ) {
              $sheet = self::loadSheet((int) $row['id']);
-            if ($sheet !== null) {
+             if ($sheet !== null) {
                 $sheets[] = self::sheetSummary($sheet) + ['is_mine' => (int) $sheet->fields['users_id_tech'] === $usersId];
-            }
-         }
-         if (count($sheets) >= self::MAX_CHOICES) {
+             }
+          }
+          if (count($sheets) >= self::MAX_CHOICES) {
              break;
-         }
-      }
+          }
+       }
 
        return ['campaigns' => $campaigns, 'sheets' => $sheets];
    }

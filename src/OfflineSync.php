@@ -78,7 +78,7 @@ final class OfflineSync
            'date_device' => self::parseDeviceTime(self::text($input, 'device_time')),
        ];
        $DB->beginTransaction();
-      try {
+       try {
           // D'abord l'identifiant : un second envoi simultane attend ici, puis echoue sur la cle unique.
           $DB->insert(self::TABLE, $entry + ['uuid' => $uuid, 'users_id' => $usersId, 'date_creation' => self::now()]);
           $result = match ($entry['kind']) {
@@ -87,23 +87,23 @@ final class OfflineSync
               self::KIND_PHOTO     => self::applyPhoto($entry, $photoPath, $usersId),
               default              => self::refused(__('Saisie illisible : elle n\'a pas été enregistrée.', 'assetsign')),
           };
-         if ($result['result'] !== self::RESULT_DONE) {
-             $DB->rollBack();
-             return $result;
-         }
-          $DB->update(self::TABLE, ['message' => mb_substr($result['message'], 0, 255)], ['uuid' => $uuid]);
-          $DB->delete(self::TABLE, ['date_creation' => ['<', date('Y-m-d H:i:s', strtotime(self::now()) - self::REGISTER_DAYS * DAY_TIMESTAMP)]]);
-          $DB->commit();
-          return $result;
-      } catch (\Throwable $e) {
+            if ($result['result'] !== self::RESULT_DONE) {
+                $DB->rollBack();
+                return $result;
+            }
+            $DB->update(self::TABLE, ['message' => mb_substr($result['message'], 0, 255)], ['uuid' => $uuid]);
+            $DB->delete(self::TABLE, ['date_creation' => ['<', date('Y-m-d H:i:s', strtotime(self::now()) - self::REGISTER_DAYS * DAY_TIMESTAMP)]]);
+            $DB->commit();
+            return $result;
+       } catch (\Throwable $e) {
           $DB->rollBack();
           $known = self::findKnown($uuid, $usersId);
-         if ($known !== null) {
+          if ($known !== null) {
              return $known;
-         }
+          }
           trigger_error('AssetSign, saisie hors ligne : ' . $e->getMessage(), E_USER_WARNING);
           return self::refused(__('Cette saisie n\'a pas pu être enregistrée. Elle reste sur cet appareil : réessayez.', 'assetsign'));
-      }
+       }
    }
 
     /** @param array<mixed> $input */
