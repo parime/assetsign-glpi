@@ -521,10 +521,6 @@ msgstr "Herunterladen (nicht unterschrieben)"
 msgid "Relancer maintenant"
 msgstr "Jetzt erinnern"
 
-#: templates/assetsign_form.html.twig
-msgid "Annuler cette demande de signature ?"
-msgstr "Diese Unterschriftsanfrage stornieren?"
-
 #: templates/assetsign_form.html.twig src/Assetsign.php:435
 msgid "Annuler la demande"
 msgstr "Anfrage stornieren"
@@ -3607,9 +3603,6 @@ msgid "%d élément connecté ajouté."
 msgid_plural "%d éléments connectés ajoutés."
 msgstr[0] "%d verbundenes Element hinzugefügt."
 msgstr[1] "%d verbundene Elemente hinzugefügt."
-
-msgid "Aucune fiche ne sera envoyée pour cette attribution."
-msgstr "Für diese Zuweisung wird kein Formular gesendet."
 
 msgid "Aucune fiche ne sera envoyée pour cette attribution. Continuer ?"
 msgstr "Für diese Zuweisung wird kein Formular gesendet. Fortfahren?"
@@ -18486,3 +18479,30 @@ msgstr "Kampagnen fordern mehrere Personen gleichzeitig zu demselben auf: die Ge
 
 msgid "Matériel remis"
 msgstr "Übergebene Geräte"
+
+msgid ""
+"La fiche part à la corbeille et rien n'est envoyé. L'attribution du matériel "
+"dans GLPI ne change pas."
+msgstr ""
+"Das Formular kommt in den Papierkorb und nichts wird gesendet. Die Zuweisung "
+"des Geräts in GLPI ändert sich nicht."
+
+msgid ""
+"Le lien de signature cesse de fonctionner. La fiche reste visible, avec "
+"l'état « Annulée »."
+msgstr ""
+"Der Unterschriftslink funktioniert nicht mehr. Das Formular bleibt mit dem "
+"Status „Storniert“ sichtbar."
+
+msgid ""
+"Annuler cette demande de signature ? Le lien envoyé cessera de fonctionner."
+msgstr ""
+"Diese Unterschriftsanfrage stornieren? Der gesendete Link funktioniert dann "
+"nicht mehr."
+
+msgid ""
+"Aucune fiche ne sera envoyée : celle-ci est à la corbeille. L'attribution du "
+"matériel dans GLPI ne change pas."
+msgstr ""
+"Es wird kein Formular gesendet: Dieses liegt im Papierkorb. Die Zuweisung des"
+" Geräts in GLPI ändert sich nicht."

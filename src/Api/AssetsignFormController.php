@@ -438,11 +438,12 @@ final class AssetsignFormController
        // l'attribution elle-meme). Une feuille deja envoyee reste visible, annulee.
        $neverSent = empty($assetsign->fields['date_sent']);
        $assetsign->cancelRequest();
-      if ($neverSent) {
-          $assetsign->delete(['id' => $assetsign->getID()]);
+      if (!$neverSent) {
+          return __('Demande annulée.', 'assetsign');
       }
+       $assetsign->delete(['id' => $assetsign->getID()]);
 
-       return __('Aucune fiche ne sera envoyée pour cette attribution.', 'assetsign');
+       return __('Aucune fiche ne sera envoyée : celle-ci est à la corbeille. L\'attribution du matériel dans GLPI ne change pas.', 'assetsign');
    }
 
    public function reopenConfirmationIfAsked(Assetsign $assetsign, array $post): void {

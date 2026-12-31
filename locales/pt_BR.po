@@ -514,10 +514,6 @@ msgstr "Baixar (não assinado)"
 msgid "Relancer maintenant"
 msgstr "Enviar lembrete agora"
 
-#: templates/assetsign_form.html.twig
-msgid "Annuler cette demande de signature ?"
-msgstr "Cancelar esta solicitação de assinatura?"
-
 #: templates/assetsign_form.html.twig src/Assetsign.php:435
 msgid "Annuler la demande"
 msgstr "Cancelar a solicitação"
@@ -3559,9 +3555,6 @@ msgid "%d élément connecté ajouté."
 msgid_plural "%d éléments connectés ajoutés."
 msgstr[0] "%d item conectado adicionado."
 msgstr[1] "%d itens conectados adicionados."
-
-msgid "Aucune fiche ne sera envoyée pour cette attribution."
-msgstr "Nenhum termo será enviado para esta atribuição."
 
 msgid "Aucune fiche ne sera envoyée pour cette attribution. Continuer ?"
 msgstr "Nenhum termo será enviado para esta atribuição. Continuar?"
@@ -18164,3 +18157,29 @@ msgstr "As campanhas pedem a mesma coisa a várias pessoas ao mesmo tempo: confi
 
 msgid "Matériel remis"
 msgstr "Equipamento entregue"
+
+msgid ""
+"La fiche part à la corbeille et rien n'est envoyé. L'attribution du matériel "
+"dans GLPI ne change pas."
+msgstr ""
+"A ficha vai para a lixeira e nada é enviado. A atribuição do equipamento no "
+"GLPI não muda."
+
+msgid ""
+"Le lien de signature cesse de fonctionner. La fiche reste visible, avec "
+"l'état « Annulée »."
+msgstr ""
+"O link de assinatura deixa de funcionar. A ficha continua visível, com o "
+"estado “Cancelado”."
+
+msgid ""
+"Annuler cette demande de signature ? Le lien envoyé cessera de fonctionner."
+msgstr ""
+"Cancelar esta solicitação de assinatura? O link enviado deixará de funcionar."
+
+msgid ""
+"Aucune fiche ne sera envoyée : celle-ci est à la corbeille. L'attribution du "
+"matériel dans GLPI ne change pas."
+msgstr ""
+"Nenhuma ficha será enviada: esta está na lixeira. A atribuição do equipamento"
+" no GLPI não muda."

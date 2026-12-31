@@ -512,10 +512,6 @@ msgstr "Download (unsigned)"
 msgid "Relancer maintenant"
 msgstr "Send reminder now"
 
-#: templates/assetsign_form.html.twig
-msgid "Annuler cette demande de signature ?"
-msgstr "Cancel this signature request?"
-
 #: templates/assetsign_form.html.twig src/Assetsign.php:435
 msgid "Annuler la demande"
 msgstr "Cancel the request"
@@ -3532,9 +3528,6 @@ msgid "%d élément connecté ajouté."
 msgid_plural "%d éléments connectés ajoutés."
 msgstr[0] "%d connected item added."
 msgstr[1] "%d connected items added."
-
-msgid "Aucune fiche ne sera envoyée pour cette attribution."
-msgstr "No form will be sent for this assignment."
 
 msgid "Aucune fiche ne sera envoyée pour cette attribution. Continuer ?"
 msgstr "No form will be sent for this assignment. Continue?"
@@ -17983,3 +17976,29 @@ msgstr "Campaigns ask several people for the same thing at once: confirm the equ
 
 msgid "Matériel remis"
 msgstr "Equipment handed over"
+
+msgid ""
+"La fiche part à la corbeille et rien n'est envoyé. L'attribution du matériel "
+"dans GLPI ne change pas."
+msgstr ""
+"The form goes to the trash bin and nothing is sent. The equipment's "
+"assignment in GLPI does not change."
+
+msgid ""
+"Le lien de signature cesse de fonctionner. La fiche reste visible, avec "
+"l'état « Annulée »."
+msgstr ""
+"The signature link stops working. The form stays visible, with the "
+"“Cancelled” status."
+
+msgid ""
+"Annuler cette demande de signature ? Le lien envoyé cessera de fonctionner."
+msgstr ""
+"Cancel this signature request? The link that was sent will stop working."
+
+msgid ""
+"Aucune fiche ne sera envoyée : celle-ci est à la corbeille. L'attribution du "
+"matériel dans GLPI ne change pas."
+msgstr ""
+"No form will be sent: this one is in the trash bin. The equipment's "
+"assignment in GLPI does not change."

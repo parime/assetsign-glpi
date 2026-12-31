@@ -686,6 +686,7 @@ class Assetsign extends Compat\Base\AssetsignBase
            'url'           => self::getFormURLWithID((int) $values['id']),
            'can_remind'    => in_array($status, self::STATUSES_AWAITING_SIGNATURE, true),
            'can_cancel'    => $sheet->isStillEditable(),
+           'is_draft'      => $status === self::STATUS_DRAFT,
            'departure_url' => $departuresId > 0 ? Departure::getFormURLWithID($departuresId) : '',
        ]);
    }

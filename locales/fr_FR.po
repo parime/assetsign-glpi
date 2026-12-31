@@ -516,10 +516,6 @@ msgstr "Télécharger (non signé)"
 msgid "Relancer maintenant"
 msgstr "Relancer maintenant"
 
-#: templates/assetsign_form.html.twig
-msgid "Annuler cette demande de signature ?"
-msgstr "Annuler cette demande de signature ?"
-
 #: templates/assetsign_form.html.twig src/Assetsign.php:435
 msgid "Annuler la demande"
 msgstr "Annuler la demande"
@@ -3565,9 +3561,6 @@ msgid "%d élément connecté ajouté."
 msgid_plural "%d éléments connectés ajoutés."
 msgstr[0] "%d élément connecté ajouté."
 msgstr[1] "%d éléments connectés ajoutés."
-
-msgid "Aucune fiche ne sera envoyée pour cette attribution."
-msgstr "Aucune fiche ne sera envoyée pour cette attribution."
 
 msgid "Aucune fiche ne sera envoyée pour cette attribution. Continuer ?"
 msgstr "Aucune fiche ne sera envoyée pour cette attribution. Continuer ?"
@@ -18267,3 +18260,29 @@ msgstr "Les campagnes demandent la même chose à plusieurs personnes à la fois
 
 msgid "Matériel remis"
 msgstr "Matériel remis"
+
+msgid ""
+"La fiche part à la corbeille et rien n'est envoyé. L'attribution du matériel "
+"dans GLPI ne change pas."
+msgstr ""
+"La fiche part à la corbeille et rien n'est envoyé. L'attribution du matériel "
+"dans GLPI ne change pas."
+
+msgid ""
+"Le lien de signature cesse de fonctionner. La fiche reste visible, avec "
+"l'état « Annulée »."
+msgstr ""
+"Le lien de signature cesse de fonctionner. La fiche reste visible, avec "
+"l'état « Annulée »."
+
+msgid ""
+"Annuler cette demande de signature ? Le lien envoyé cessera de fonctionner."
+msgstr ""
+"Annuler cette demande de signature ? Le lien envoyé cessera de fonctionner."
+
+msgid ""
+"Aucune fiche ne sera envoyée : celle-ci est à la corbeille. L'attribution du "
+"matériel dans GLPI ne change pas."
+msgstr ""
+"Aucune fiche ne sera envoyée : celle-ci est à la corbeille. L'attribution du "
+"matériel dans GLPI ne change pas."

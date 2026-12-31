@@ -517,10 +517,6 @@ msgstr "Pobierz (niepodpisany)"
 msgid "Relancer maintenant"
 msgstr "Wyślij przypomnienie teraz"
 
-#: templates/assetsign_form.html.twig
-msgid "Annuler cette demande de signature ?"
-msgstr "Anulować tę prośbę o podpis?"
-
 #: templates/assetsign_form.html.twig src/Assetsign.php:435
 msgid "Annuler la demande"
 msgstr "Anuluj prośbę"
@@ -3575,9 +3571,6 @@ msgid_plural "%d éléments connectés ajoutés."
 msgstr[0] "Dodano %d podłączony element."
 msgstr[1] "Dodano %d podłączone elementy."
 msgstr[2] "Dodano %d podłączonych elementów."
-
-msgid "Aucune fiche ne sera envoyée pour cette attribution."
-msgstr "Dla tego przypisania nie zostanie wysłany żaden formularz."
 
 msgid "Aucune fiche ne sera envoyée pour cette attribution. Continuer ?"
 msgstr ""
@@ -18194,3 +18187,28 @@ msgstr "Kampanie proszą wiele osób naraz o to samo: potwierdzenie posiadanego 
 
 msgid "Matériel remis"
 msgstr "Przekazany sprzęt"
+
+msgid ""
+"La fiche part à la corbeille et rien n'est envoyé. L'attribution du matériel "
+"dans GLPI ne change pas."
+msgstr ""
+"Formularz trafia do kosza i nic nie jest wysyłane. Przypisanie sprzętu w GLPI"
+" się nie zmienia."
+
+msgid ""
+"Le lien de signature cesse de fonctionner. La fiche reste visible, avec "
+"l'état « Annulée »."
+msgstr ""
+"Link do podpisu przestaje działać. Formularz pozostaje widoczny ze statusem "
+"„Anulowane”."
+
+msgid ""
+"Annuler cette demande de signature ? Le lien envoyé cessera de fonctionner."
+msgstr "Anulować tę prośbę o podpis? Wysłany link przestanie działać."
+
+msgid ""
+"Aucune fiche ne sera envoyée : celle-ci est à la corbeille. L'attribution du "
+"matériel dans GLPI ne change pas."
+msgstr ""
+"Żaden formularz nie zostanie wysłany: ten jest w koszu. Przypisanie sprzętu w"
+" GLPI się nie zmienia."

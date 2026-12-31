@@ -105,7 +105,7 @@
           <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
           <input type="hidden" name="id" value="{{ item.fields.id }}">
           <button type="submit" name="send_draft" class="btn btn-primary btn-sm"><i class="ti ti-send me-1"></i>{{ __('Envoyer pour signature', 'assetsign') }}</button>
-          <button type="submit" name="discard_draft" class="btn btn-outline-danger btn-sm">{{ __('Ne pas faire signer', 'assetsign') }}</button>
+          <button type="submit" name="discard_draft" class="btn btn-outline-danger btn-sm" title="{{ __('La fiche part à la corbeille et rien n\'est envoyé. L\'attribution du matériel dans GLPI ne change pas.', 'assetsign') }}" onclick="return confirm('{{ __('Aucune fiche ne sera envoyée pour cette attribution. Continuer ?', 'assetsign')|e('js') }}');">{{ __('Ne pas faire signer', 'assetsign') }}</button>
         </form>
       </div>
       {% endif %}
@@ -346,11 +346,12 @@
           </button>
         </form>
       {% endif %}
-      {% if can_edit_accessories %}
+      {# Un brouillon n'a rien demandé à personne : « Ne pas faire signer », plus haut, est alors la seule sortie. #}
+      {% if can_edit_accessories and item.fields.status != 0 %}
         <form method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/assetsign.form.php">
           <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
           <input type="hidden" name="id" value="{{ item.fields.id }}">
-          <button type="submit" name="cancel_request" class="btn btn-outline-danger" onclick="return confirm('{{ __('Annuler cette demande de signature ?', 'assetsign')|e('js') }}');">{{ __('Annuler la demande', 'assetsign') }}</button>
+          <button type="submit" name="cancel_request" class="btn btn-outline-danger" title="{{ __('Le lien de signature cesse de fonctionner. La fiche reste visible, avec l\'état « Annulée ».', 'assetsign') }}" onclick="return confirm('{{ __('Annuler cette demande de signature ? Le lien envoyé cessera de fonctionner.', 'assetsign')|e('js') }}');">{{ __('Annuler la demande', 'assetsign') }}</button>
         </form>
       {% endif %}
     </div>

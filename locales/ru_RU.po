@@ -2301,10 +2301,6 @@ msgstr ""
 msgid "Faire signer sur place"
 msgstr "Подписать на месте"
 
-#: templates/assetsign_form.html.twig templates/attributions_home.html.twig
-msgid "Annuler cette demande de signature ?"
-msgstr "Отменить этот запрос подписи?"
-
 #: templates/assetsign_form.html.twig src/Assetsign.php:628
 msgid "Annuler la demande"
 msgstr "Отменить запрос"
@@ -6231,10 +6227,6 @@ msgstr "Акт связан с заявкой."
 #: src/Api/AssetsignFormController.php:268
 msgid "Fiche détachée du ticket."
 msgstr "Акт отвязан от заявки."
-
-#: src/Api/AssetsignFormController.php:282
-msgid "Aucune fiche ne sera envoyée pour cette attribution."
-msgstr "Для этого назначения акт отправлен не будет."
 
 #: src/Api/AssetsignFormController.php:295
 #, php-format
@@ -19562,3 +19554,28 @@ msgstr "Кампании просят нескольких человек об �
 
 msgid "Matériel remis"
 msgstr "Выданное оборудование"
+
+msgid ""
+"La fiche part à la corbeille et rien n'est envoyé. L'attribution du matériel "
+"dans GLPI ne change pas."
+msgstr ""
+"Акт перемещается в корзину, ничего не отправляется. Назначение оборудования в"
+" GLPI не меняется."
+
+msgid ""
+"Le lien de signature cesse de fonctionner. La fiche reste visible, avec "
+"l'état « Annulée »."
+msgstr ""
+"Ссылка для подписи перестаёт работать. Акт остаётся видимым со статусом "
+"«Отменено»."
+
+msgid ""
+"Annuler cette demande de signature ? Le lien envoyé cessera de fonctionner."
+msgstr "Отменить этот запрос подписи? Отправленная ссылка перестанет работать."
+
+msgid ""
+"Aucune fiche ne sera envoyée : celle-ci est à la corbeille. L'attribution du "
+"matériel dans GLPI ne change pas."
+msgstr ""
+"Акт не будет отправлен: он находится в корзине. Назначение оборудования в "
+"GLPI не меняется."
