@@ -715,4 +715,6 @@ foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
 
 // Issue #371 : un controle d'integrite enregistre, pour la page front/integrity.php.
 \GlpiPlugin\Assetsign\IntegrityCheck::run();
+// Version de GLPI : access-matrix.sh en deduit la protection des formulaires a controler.
+$ids['glpi_major'] = (int) GLPI_VERSION;
 echo json_encode($ids), "\n";
