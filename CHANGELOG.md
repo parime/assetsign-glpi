@@ -7,10 +7,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [2.56.0] - 2026-12-31
-
-- Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).
-
 ### Added
 
 - **Application mobile, utilisable sans réseau** (#377). Nouvelle page Parc > AssetSign > Mobile, désactivée par
@@ -22,6 +18,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   de l'appareil est notée à côté, « non certifiée ». Les données de l'appareil sont effacées après la durée
   réglée (7 jours par défaut), à la déconnexion, au changement de compte ou d'un clic. HTTPS nécessaire. La
   signature reste à faire avec le réseau.
+
+## [2.56.0] - 2026-12-31
+
+- Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).
+
+### Added
+
 - **Dérogations aux profils de dotation** (#652). Depuis la page « Dotations » ou l'onglet « Dotation » d'un
   utilisateur ou d'un lieu, une personne autorisée accorde une exception, avec un justificatif et une durée en
   jours. Jusqu'à la date limite, le résultat est « Conforme (avec exception) », en vert, sur tous les écrans et
