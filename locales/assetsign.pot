@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 10:00+0000\n"
+"POT-Creation-Date: 2026-12-31 11:18+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -278,6 +278,14 @@ msgstr ""
 msgid "Retour à l'accueil GLPI"
 msgstr ""
 
+#: templates/sign_page.html.twig templates/external_sign.html.twig
+msgid "Ouvrir le document (PDF)"
+msgstr ""
+
+#: templates/sign_page.html.twig templates/external_sign.html.twig
+msgid "Document à signer"
+msgstr ""
+
 #: templates/sign_page.html.twig templates/pdf/_damage_views.html.twig
 #: templates/damage_annotation_edit.html.twig
 #: templates/assetsign_form.html.twig templates/maintenance_form.html.twig
@@ -303,11 +311,10 @@ msgstr ""
 
 #: templates/sign_page.html.twig templates/specific_terms_form.html.twig
 #: templates/equipment_tab.html.twig templates/_handover_parties.html.twig
-#: templates/damage_annotation_edit.html.twig
 #: templates/physicalinventory_form.html.twig
 #: templates/assetsign_form.html.twig templates/template_form.html.twig
 #: templates/config_form.html.twig templates/charter_form.html.twig
-#: templates/passport_tab.html.twig
+#: templates/passport_tab.html.twig templates/_damage_i18n.html.twig
 msgid "Enregistrer"
 msgstr ""
 
@@ -398,7 +405,21 @@ msgid "Signez ci-dessous à la souris, au doigt ou au stylet :"
 msgstr ""
 
 #: templates/sign_page.html.twig templates/external_sign.html.twig
+msgid "Sans souris ni écran tactile, choisissez « Taper mon nom »."
+msgstr ""
+
+#: templates/sign_page.html.twig templates/external_sign.html.twig
+msgid "Zone de signature à dessiner"
+msgstr ""
+
+#: templates/sign_page.html.twig templates/external_sign.html.twig
 msgid "Tapez votre nom complet :"
+msgstr ""
+
+#: templates/sign_page.html.twig templates/external_sign.html.twig
+msgid ""
+"Le bouton de validation s'active quand la case est cochée et la signature "
+"faite."
 msgstr ""
 
 #: templates/sign_page.html.twig templates/_custody_signatures.html.twig
@@ -430,7 +451,7 @@ msgid "Envoi en cours…"
 msgstr ""
 
 #: templates/sign_page.html.twig templates/external_sign.html.twig
-#: templates/assetsign_form.html.twig
+#: templates/_damage_i18n.html.twig
 msgid "Erreur"
 msgstr ""
 
@@ -439,7 +460,7 @@ msgid "Merci, votre signature a bien été enregistrée."
 msgstr ""
 
 #: templates/sign_page.html.twig templates/external_sign.html.twig
-#: templates/assetsign_form.html.twig
+#: templates/_damage_i18n.html.twig
 msgid "Erreur réseau, merci de réessayer."
 msgstr ""
 
@@ -452,34 +473,6 @@ msgstr ""
 
 #: templates/sign_page.html.twig
 msgid "Reprendre la main (technicien)"
-msgstr ""
-
-#: templates/sign_page.html.twig templates/pdf/_intervention.html.twig
-#: templates/damage_annotation_edit.html.twig
-#: templates/_intervention_summary.html.twig templates/assetsign_form.html.twig
-msgid "Description"
-msgstr ""
-
-#: templates/sign_page.html.twig templates/damage_annotation_edit.html.twig
-#: templates/assetsign_form.html.twig
-msgid "Gravité"
-msgstr ""
-
-#: templates/sign_page.html.twig templates/damage_annotation_edit.html.twig
-#: templates/assetsign_form.html.twig
-msgid "Mineure"
-msgstr ""
-
-#: templates/sign_page.html.twig templates/damage_annotation_edit.html.twig
-#: templates/assetsign_form.html.twig
-msgid "Majeure"
-msgstr ""
-
-#: templates/sign_page.html.twig templates/specific_terms_form.html.twig
-#: templates/proofexport.html.twig templates/damage_annotation_edit.html.twig
-#: templates/assetsign_form.html.twig templates/template_form.html.twig
-#: templates/charter_form.html.twig src/OfflineApp.php:330
-msgid "Supprimer"
 msgstr ""
 
 #: templates/sign_page.html.twig
@@ -1521,6 +1514,11 @@ msgid "Date"
 msgstr ""
 
 #: templates/pdf/_intervention.html.twig
+#: templates/_intervention_summary.html.twig templates/_damage_i18n.html.twig
+msgid "Description"
+msgstr ""
+
+#: templates/pdf/_intervention.html.twig
 #: templates/_intervention_summary.html.twig
 msgid "Durée"
 msgstr ""
@@ -2265,6 +2263,18 @@ msgstr ""
 msgid "Anomalies"
 msgstr ""
 
+#: templates/_damage_marker.html.twig templates/_damage_i18n.html.twig
+msgid "Dommage majeur"
+msgstr ""
+
+#: templates/_damage_marker.html.twig templates/_damage_i18n.html.twig
+msgid "Dommage mineur"
+msgstr ""
+
+#: templates/_damage_marker.html.twig templates/_damage_i18n.html.twig
+msgid "sans description"
+msgstr ""
+
 #: templates/stock_overview.html.twig
 msgid "Stock bas"
 msgstr ""
@@ -2897,7 +2907,7 @@ msgid "Après 5 codes erronés, le lien est bloqué : demandez-en un nouveau."
 msgstr ""
 
 #: templates/external_sign.html.twig
-msgid "Document à signer"
+msgid "Votre signature"
 msgstr ""
 
 #: templates/external_sign.html.twig
@@ -3112,6 +3122,12 @@ msgstr ""
 
 #: templates/specific_terms_form.html.twig
 msgid "Supprimer définitivement ces conditions ?"
+msgstr ""
+
+#: templates/specific_terms_form.html.twig templates/proofexport.html.twig
+#: templates/template_form.html.twig templates/charter_form.html.twig
+#: templates/_damage_i18n.html.twig src/OfflineApp.php:330
+msgid "Supprimer"
 msgstr ""
 
 #: templates/_equipment_result.html.twig
@@ -6022,6 +6038,12 @@ msgstr ""
 msgid ""
 "Ces accessoires seront automatiquement vérifiés à la restitution si ce kit "
 "est assigné à une remise."
+msgstr ""
+
+#: templates/_damage_help.html.twig
+msgid ""
+"Au clavier : bouton « Ajouter un repère », puis flèches pour le déplacer et "
+"Entrée pour le décrire. Rond : dommage mineur ; carré : dommage majeur."
 msgstr ""
 
 #: templates/_return_shipment_details.html.twig
@@ -10818,6 +10840,38 @@ msgstr ""
 
 #: templates/_equipment_profile_targets.html.twig
 msgid "Voir les lieux"
+msgstr ""
+
+#: templates/_damage_i18n.html.twig
+msgid "Gravité"
+msgstr ""
+
+#: templates/_damage_i18n.html.twig
+msgid "Mineure"
+msgstr ""
+
+#: templates/_damage_i18n.html.twig
+msgid "Majeure"
+msgstr ""
+
+#: templates/_damage_i18n.html.twig
+msgid "Ajouter un repère"
+msgstr ""
+
+#: templates/_damage_i18n.html.twig
+msgid "Repère ajouté. Les flèches le déplacent, Entrée ouvre sa description."
+msgstr ""
+
+#: templates/_damage_i18n.html.twig
+msgid "Repère déplacé."
+msgstr ""
+
+#: templates/_damage_i18n.html.twig
+msgid "Repère enregistré."
+msgstr ""
+
+#: templates/_damage_i18n.html.twig
+msgid "Repère supprimé."
 msgstr ""
 
 #: templates/physicalinventory_report.html.twig

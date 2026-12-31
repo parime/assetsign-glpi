@@ -16,6 +16,8 @@
 (function () {
     'use strict';
 
+    var a11y = window.AssetsignDamageA11y;
+
     var containers = document.querySelectorAll('.damage-view[data-editable="1"]');
     if (containers.length === 0) {
         return; // rien a cabler (aucune vue editable sur cette page)
@@ -136,12 +138,36 @@
         return marker;
     }
 
+    function refocus(container, marker) {
+        (marker && marker.isConnected ? marker : a11y.addButtonOf(container)).focus();
+    }
+
     function wireMarker(container, marker) {
         var assetsignsId = container.dataset.assetsignId;
         var dragging = false;
         var moved = false;
         var dragStartLeft = null;
         var dragStartTop = null;
+
+        a11y.decorate(marker);
+        a11y.keys(container, marker, {
+            open: function () {
+                if (marker.dataset.id !== 'pending') {
+                    openMarkerPanel(container, marker);
+                }
+            },
+            move: function (x, y) {
+                if (marker.dataset.id === 'pending') {
+                    return;
+                }
+                post('update', { id: marker.dataset.id, assetsigns_id: assetsignsId, x: x, y: y }, { container: container })
+                    .then(function (data) {
+                        if (data.success) {
+                            a11y.announce(container, a11y.i18n.moved);
+                        }
+                    });
+            }
+        });
 
         marker.addEventListener('mousedown', function (evt) {
             evt.stopPropagation();
@@ -221,6 +247,10 @@
             '</div>';
 
         container.parentElement.appendChild(panel);
+        a11y.panel(panel, function () {
+            panel.remove();
+            refocus(container, marker);
+        });
 
         // Message d'erreur affiche DANS le panneau (pas la transitoire sous la
         // vue) : le panneau reste ouvert avec la description deja saisie,
@@ -232,6 +262,7 @@
             if (!existingError) {
                 existingError = document.createElement('p');
                 existingError.className = 'damage-marker-panel-error';
+                existingError.setAttribute('role', 'alert');
                 panel.appendChild(existingError);
             }
             existingError.textContent = message;
@@ -245,7 +276,10 @@
                     if (data.success) {
                         marker.title = description;
                         marker.classList.toggle('damage-marker-major', severity === '1');
+                        a11y.decorate(marker);
                         panel.remove();
+                        refocus(container, marker);
+                        a11y.announce(container, a11y.i18n.saved);
                     } else {
                         showPanelError((window.ASSETSIGN_DAMAGE_I18N.errorPrefix || 'Erreur') + ' : ' + (data.error || '?'));
                     }
@@ -261,6 +295,8 @@
                     if (data.success) {
                         marker.remove();
                         panel.remove();
+                        refocus(container, null);
+                        a11y.announce(container, a11y.i18n.deleted);
                     } else {
                         showPanelError((window.ASSETSIGN_DAMAGE_I18N.errorPrefix || 'Erreur') + ' : ' + (data.error || '?'));
                     }
@@ -281,11 +317,7 @@
             wireMarker(container, marker);
         });
 
-        container.addEventListener('click', function (evt) {
-            if (evt.target !== container && !evt.target.classList.contains('damage-view-img')) {
-                return; // clic sur un marqueur existant, deja gere par wireMarker/mouseup
-            }
-            var pos = percentFromEvent(container, evt.clientX, evt.clientY);
+        function addAt(pos, fromKeyboard) {
             // Affichage optimiste : le repere apparait immediatement au point
             // clique, sans attendre la reponse serveur : celle-ci regenere le
             // PDF non signe en entier (cf. Assetsign::refreshDamageAnnotationPdf()),
@@ -301,6 +333,10 @@
                     if (data.success) {
                         marker.dataset.id = data.id;
                         marker.classList.remove('damage-marker-pending');
+                        a11y.announce(container, a11y.i18n.added);
+                        if (fromKeyboard) {
+                            marker.focus();
+                        }
                     } else {
                         marker.remove();
                     }
@@ -308,6 +344,16 @@
                 .catch(function () {
                     marker.remove();
                 });
+        }
+
+        container.addEventListener('click', function (evt) {
+            if (evt.target !== container && !evt.target.classList.contains('damage-view-img')) {
+                return; // clic sur un marqueur existant, deja gere par wireMarker/mouseup
+            }
+            addAt(percentFromEvent(container, evt.clientX, evt.clientY), false);
+        });
+        a11y.addButton(container, function () {
+            addAt({ x: 50, y: 50 }, true);
         });
     });
 })();

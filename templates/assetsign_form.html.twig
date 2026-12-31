@@ -175,7 +175,7 @@
           {% endif %}
         </div>
         {% if can_edit_loan|default(false) %}
-          <form method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/assetsign.form.php" class="d-flex align-items-center gap-2">
+          <form method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/assetsign.form.php" class="d-flex flex-wrap align-items-center gap-2">
             <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
             <input type="hidden" name="id" value="{{ item.fields.id }}">
             <label class="form-label mb-0 text-nowrap" for="assetsign-loan-until">{{ __('Retour prévu', 'assetsign') }}</label>
@@ -320,7 +320,7 @@
       </script>
     {% endif %}
 
-    <div class="d-flex gap-2">
+    <div class="d-flex flex-wrap gap-2">
       {% if can_remind %}
         <form method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/assetsign.form.php">
           <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
@@ -406,7 +406,7 @@
               <input type="date" name="paper_signature_date" id="assetsign-paper-date" class="form-control" value="{{ paper.today }}" max="{{ paper.today }}"{% if paper.min_date %} min="{{ paper.min_date }}"{% endif %}>
             </div>
             <div class="col-md-4">
-              <button type="submit" name="attach_paper_scan" class="btn btn-primary"
+              <button type="submit" name="attach_paper_scan" class="btn btn-primary text-wrap"
                       onclick="return confirm('{{ (paper.link_was_sent ? __('La fiche passera à « Signé sur papier » et le lien de signature électronique déjà envoyé ne fonctionnera plus. Continuer ?', 'assetsign') : __('La fiche passera à « Signé sur papier ». Continuer ?', 'assetsign'))|e('js') }}');">
                 <i class="ti ti-writing-sign me-1"></i>{{ __('Joindre et marquer signée sur papier', 'assetsign') }}
               </button>
@@ -685,17 +685,15 @@
     {% if not is_intervention %}
     {% if damage_annotation_enabled %}
       <h3 class="mt-4">{{ __('État des lieux visuel', 'assetsign') }}</h3>
-      <p class="text-muted small">{{ __('Cliquez sur une vue pour y déposer un repère de dommage ; cliquez sur un repère existant pour le décrire ou le supprimer, glissez-le pour le repositionner.', 'assetsign') }}</p>
+      <p class="text-muted small">{{ __('Cliquez sur une vue pour y déposer un repère de dommage ; cliquez sur un repère existant pour le décrire ou le supprimer, glissez-le pour le repositionner.', 'assetsign') }}
+      {% include '@assetsign/_damage_help.html.twig' %}</p>
       <div class="damage-view-grid">
         {% for index, label in damage_views %}
           <div>
             <div class="damage-view" data-assetsign-id="{{ item.fields.id }}" data-view-index="{{ index }}" data-editable="{{ can_edit_damage_markers ? '1' : '0' }}">
               <img class="damage-view-img" src="{{ config('root_doc') }}/plugins/assetsign/images/damage-views/{{ damage_images[index] }}" alt="{{ label }}">
               {% for marker in damage_markers_by_view[index]|default([]) %}
-                <div class="damage-marker{{ marker.severity == 1 ? ' damage-marker-major' : '' }}"
-                     data-id="{{ marker.id }}"
-                     style="left: {{ marker.x_percent }}%; top: {{ marker.y_percent }}%;"
-                     title="{{ marker.description|default('') }}"></div>
+                {% include '@assetsign/_damage_marker.html.twig' with {marker: marker} only %}
               {% endfor %}
             </div>
             <div class="damage-view-label">{{ label }}</div>
@@ -706,18 +704,9 @@
         <script>
           window.ASSETSIGN_ROOT_DOC = {{ config('root_doc')|json_encode|raw }};
           window.ASSETSIGN_DAMAGE_CSRF = {{ csrf_token|json_encode|raw }};
-          window.ASSETSIGN_DAMAGE_I18N = {
-            description: {{ __('Description', 'assetsign')|json_encode|raw }},
-            severity: {{ __('Gravité', 'assetsign')|json_encode|raw }},
-            minor: {{ __('Mineure', 'assetsign')|json_encode|raw }},
-            major: {{ __('Majeure', 'assetsign')|json_encode|raw }},
-            save: {{ __('Enregistrer', 'assetsign')|json_encode|raw }},
-            deleteLabel: {{ __('Supprimer', 'assetsign')|json_encode|raw }},
-            errorPrefix: {{ __('Erreur', 'assetsign')|json_encode|raw }},
-            networkError: {{ __('Erreur réseau, merci de réessayer.', 'assetsign')|json_encode|raw }}
-          };
         </script>
         <script src="{{ config('root_doc') }}/plugins/assetsign/js/sign/csrf-queue.js?v={{ constant('PLUGIN_ASSETSIGN_VERSION') }}"></script>
+        {% include '@assetsign/_damage_i18n.html.twig' %}
         <script src="{{ config('root_doc') }}/plugins/assetsign/js/sign/damage-annotation.js?v={{ constant('PLUGIN_ASSETSIGN_VERSION') }}"></script>
       {% endif %}
     {% endif %}
@@ -828,7 +817,7 @@
             <th>{{ __('Accessoire', 'assetsign') }}</th>
             <th>{{ __('Quantité', 'assetsign') }}</th>
             <th>{{ __('Commentaire', 'assetsign') }}</th>
-            {% if can_edit_accessories %}<th></th>{% endif %}
+            {% if can_edit_accessories %}<th class="position-relative"><span class="visually-hidden">{{ _n('Action', 'Actions', 2) }}</span></th>{% endif %}
           </tr>
         </thead>
         <tbody>
@@ -917,7 +906,7 @@
             <th>{{ __('Marque / modèle', 'assetsign') }}</th>
             <th>{{ __('N° de série', 'assetsign') }}</th>
             <th>{{ __('N° d\'inventaire', 'assetsign') }}</th>
-            {% if can_edit_accessories %}<th></th>{% endif %}
+            {% if can_edit_accessories %}<th class="position-relative"><span class="visually-hidden">{{ _n('Action', 'Actions', 2) }}</span></th>{% endif %}
           </tr>
         </thead>
         <tbody>

@@ -16019,6 +16019,15 @@ msgstr ""
 "Сравнивает оборудование каждого сотрудника или местоположения с профилем "
 "оснащения: чего не хватает и что лишнее."
 
+msgid ""
+"Ouvrez un profil pour voir les personnes ou les lieux non conformes, puis "
+"attribuez ce qui manque ou reprenez ce qui est en trop. Rien n'est modifié "
+"depuis cette page."
+msgstr ""
+"Откройте профиль, чтобы увидеть несоответствующих сотрудников или "
+"местоположения, затем выдайте недостающее или заберите лишнее. На этой "
+"странице ничего не изменяется."
+
 msgid "Aucun (retirer le profil)"
 msgstr "Нет (убрать профиль)"
 
@@ -17488,6 +17497,64 @@ msgstr "Показать пользователей"
 msgid "Voir les lieux"
 msgstr "Показать местоположения"
 
+#: templates/template_form.html.twig
+msgid ""
+"La charte historique des campagnes reprend le texte propre à ce gabarit, "
+"même case décochée : cochez la case pour le modifier."
+msgstr ""
+"Историческая хартия кампаний использует собственный текст этого шаблона, "
+"даже если флажок снят: установите флажок, чтобы изменить его."
+
+msgid "Ouvrir le document (PDF)"
+msgstr "Открыть документ (PDF)"
+
+msgid "Sans souris ni écran tactile, choisissez « Taper mon nom »."
+msgstr "Без мыши и сенсорного экрана выберите «Ввести свое имя»."
+
+msgid "Zone de signature à dessiner"
+msgstr "Область для рисования подписи"
+
+msgid ""
+"Le bouton de validation s'active quand la case est cochée et la signature "
+"faite."
+msgstr ""
+"Кнопка подтверждения становится активной, когда флажок установлен и подпись "
+"поставлена."
+
+msgid "Votre signature"
+msgstr "Ваша подпись"
+
+msgid "Ajouter un repère"
+msgstr "Добавить метку"
+
+msgid "Dommage mineur"
+msgstr "Незначительное повреждение"
+
+msgid "Dommage majeur"
+msgstr "Серьезное повреждение"
+
+msgid "sans description"
+msgstr "без описания"
+
+msgid "Repère ajouté. Les flèches le déplacent, Entrée ouvre sa description."
+msgstr "Метка добавлена. Стрелки перемещают ее, Enter открывает описание."
+
+msgid "Repère déplacé."
+msgstr "Метка перемещена."
+
+msgid "Repère enregistré."
+msgstr "Метка сохранена."
+
+msgid "Repère supprimé."
+msgstr "Метка удалена."
+
+msgid ""
+"Au clavier : bouton « Ajouter un repère », puis flèches pour le déplacer et "
+"Entrée pour le décrire. Rond : dommage mineur ; carré : dommage majeur."
+msgstr ""
+"С клавиатуры: кнопка «Добавить метку», затем стрелки для перемещения и Enter "
+"для описания. Круглая: незначительное повреждение; квадратная: серьезное."
+
 msgid "Conforme (avec exception)"
 msgstr "Соответствует (с исключением)"
 
@@ -17643,23 +17710,6 @@ msgstr "Соответствуют, включая исключения"
 
 msgid "Taux de conformité"
 msgstr "Доля соответствия"
-
-msgid ""
-"Ouvrez un profil pour voir les personnes ou les lieux non conformes, puis "
-"attribuez ce qui manque ou reprenez ce qui est en trop. Rien n'est modifié "
-"depuis cette page."
-msgstr ""
-"Откройте профиль, чтобы увидеть несоответствующих сотрудников или "
-"местоположения, затем выдайте недостающее или заберите лишнее. На этой "
-"странице ничего не изменяется."
-
-#: templates/template_form.html.twig
-msgid ""
-"La charte historique des campagnes reprend le texte propre à ce gabarit, "
-"même case décochée : cochez la case pour le modifier."
-msgstr ""
-"Историческая хартия кампаний использует собственный текст этого шаблона, "
-"даже если флажок снят: установите флажок, чтобы изменить его."
 
 msgid "Application mobile"
 msgstr "Мобильное приложение"

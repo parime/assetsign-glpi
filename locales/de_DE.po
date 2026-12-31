@@ -10627,7 +10627,7 @@ msgid "Aucune empreinte enregistrée"
 msgstr "Kein Hash gespeichert"
 
 msgid "Conforme"
-msgstr "Konform"
+msgstr "Unverändert"
 
 #, php-format
 msgid ""
@@ -15193,6 +15193,15 @@ msgstr ""
 "Vergleicht die Ausstattung jeder Person oder jedes Standorts mit dem "
 "Ausstattungsprofil: was fehlt und was überzählig ist."
 
+msgid ""
+"Ouvrez un profil pour voir les personnes ou les lieux non conformes, puis "
+"attribuez ce qui manque ou reprenez ce qui est en trop. Rien n'est modifié "
+"depuis cette page."
+msgstr ""
+"Öffnen Sie ein Profil, um die nicht konformen Personen oder Standorte zu "
+"sehen, und weisen Sie dann zu, was fehlt, oder nehmen Sie zurück, was "
+"überzählig ist. Auf dieser Seite wird nichts geändert."
+
 msgid "Aucun (retirer le profil)"
 msgstr "Keines (Profil entfernen)"
 
@@ -16322,6 +16331,68 @@ msgstr "Benutzer anzeigen"
 msgid "Voir les lieux"
 msgstr "Standorte anzeigen"
 
+#: templates/template_form.html.twig
+msgid ""
+"La charte historique des campagnes reprend le texte propre à ce gabarit, "
+"même case décochée : cochez la case pour le modifier."
+msgstr ""
+"Die historische Richtlinie der Kampagnen übernimmt den eigenen Text dieser "
+"Vorlage, auch wenn das Kästchen nicht angekreuzt ist: Kreuzen Sie es an, um "
+"den Text zu ändern."
+
+msgid "Ouvrir le document (PDF)"
+msgstr "Dokument öffnen (PDF)"
+
+msgid "Sans souris ni écran tactile, choisissez « Taper mon nom »."
+msgstr "Ohne Maus oder Touchscreen wählen Sie „Meinen Namen eintippen“."
+
+msgid "Zone de signature à dessiner"
+msgstr "Feld zum Zeichnen der Unterschrift"
+
+msgid ""
+"Le bouton de validation s'active quand la case est cochée et la signature "
+"faite."
+msgstr ""
+"Die Schaltfläche zur Bestätigung wird aktiv, wenn das Kästchen angekreuzt "
+"und unterschrieben ist."
+
+msgid "Votre signature"
+msgstr "Ihre Unterschrift"
+
+msgid "Ajouter un repère"
+msgstr "Markierung hinzufügen"
+
+msgid "Dommage mineur"
+msgstr "Leichter Schaden"
+
+msgid "Dommage majeur"
+msgstr "Schwerer Schaden"
+
+msgid "sans description"
+msgstr "ohne Beschreibung"
+
+msgid "Repère ajouté. Les flèches le déplacent, Entrée ouvre sa description."
+msgstr ""
+"Markierung hinzugefügt. Die Pfeiltasten verschieben sie, die Eingabetaste "
+"öffnet ihre Beschreibung."
+
+msgid "Repère déplacé."
+msgstr "Markierung verschoben."
+
+msgid "Repère enregistré."
+msgstr "Markierung gespeichert."
+
+msgid "Repère supprimé."
+msgstr "Markierung gelöscht."
+
+msgid ""
+"Au clavier : bouton « Ajouter un repère », puis flèches pour le déplacer et "
+"Entrée pour le décrire. Rond : dommage mineur ; carré : dommage majeur."
+msgstr ""
+"Mit der Tastatur: Schaltfläche „Markierung hinzufügen“, dann Pfeiltasten zum "
+"Verschieben und Eingabetaste zum Beschreiben. Rund: leichter Schaden; "
+"quadratisch: schwerer Schaden."
+
 msgid "Conforme (avec exception)"
 msgstr "Konform (mit Ausnahme)"
 
@@ -16483,24 +16554,6 @@ msgstr "Konform, einschließlich Ausnahmen"
 
 msgid "Taux de conformité"
 msgstr "Konformitätsrate"
-
-msgid ""
-"Ouvrez un profil pour voir les personnes ou les lieux non conformes, puis "
-"attribuez ce qui manque ou reprenez ce qui est en trop. Rien n'est modifié "
-"depuis cette page."
-msgstr ""
-"Öffnen Sie ein Profil, um die nicht konformen Personen oder Standorte zu "
-"sehen, und weisen Sie dann zu, was fehlt, oder nehmen Sie zurück, was "
-"überzählig ist. Auf dieser Seite wird nichts geändert."
-
-#: templates/template_form.html.twig
-msgid ""
-"La charte historique des campagnes reprend le texte propre à ce gabarit, "
-"même case décochée : cochez la case pour le modifier."
-msgstr ""
-"Die historische Richtlinie der Kampagnen übernimmt den eigenen Text dieser "
-"Vorlage, auch wenn das Kästchen nicht angekreuzt ist: Kreuzen Sie es an, um "
-"den Text zu ändern."
 
 #~ msgid "Configuration assetsign & signature"
 #~ msgstr "Konfiguration Übergabe & Unterschrift"

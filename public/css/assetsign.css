@@ -56,17 +56,17 @@
 
 .damage-view-label {
     font-size: 0.8rem;
-    color: #666;
+    color: inherit;
     margin-top: 4px;
     text-align: center;
 }
 
 .damage-marker {
     position: absolute;
-    width: 16px;
-    height: 16px;
-    margin-left: -8px;
-    margin-top: -8px;
+    width: 24px;
+    height: 24px;
+    margin-left: -12px;
+    margin-top: -12px;
     border-radius: 50%;
     /* Mineure (par defaut) : jaune. Majeure : rouge, cf. .damage-marker-major
        ci-dessous : deux couleurs distinctes plutot que deux nuances de rouge,
@@ -78,8 +78,21 @@
     cursor: grab;
 }
 
+/* La forme (carre) distingue aussi la gravite : jamais la couleur seule (WCAG 1.4.1). */
 .damage-marker-major {
     background: rgba(210, 40, 40, 0.9);
+    border-radius: 3px;
+}
+
+.damage-marker:focus-visible {
+    outline: 3px solid #2f6fd0;
+    outline-offset: 2px;
+}
+
+.damage-add-button {
+    display: block;
+    margin: 6px auto 0;
+    min-height: 32px;
 }
 
 /* Affiche optimistement (avant confirmation serveur, cf. damage-annotation.js) :
@@ -93,9 +106,9 @@
 .damage-marker-panel {
     margin-top: 6px;
     padding: 8px;
-    border: 1px solid #ddd;
+    border: 1px solid var(--tblr-border-color, #ddd);
     border-radius: 6px;
-    background: #f9f9f9;
+    background: var(--tblr-bg-surface-secondary, #f9f9f9);
     display: flex;
     flex-direction: column;
     gap: 4px;
@@ -408,5 +421,13 @@
     @keyframes assetsign-plan-pulse {
         from { box-shadow: 0 0 0 0 rgba(181, 71, 8, 0.7); }
         to { box-shadow: 0 0 0 14px rgba(181, 71, 8, 0); }
+    }
+}
+
+/* Issue #346 : à 320 px de large (zoom 400 %), un badge long passe à la ligne au lieu de déborder. */
+@media (max-width: 420px) {
+    #assetsign-setup-wizard-summary .badge {
+        white-space: normal;
+        text-align: start;
     }
 }

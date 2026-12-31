@@ -48,10 +48,10 @@
 
   <section class="card" id="code-step">
     <h2>{{ __('Saisissez votre code', 'assetsign') }}</h2>
-    <p class="hint">{{ __('Ce code à 8 chiffres protège le document. Il vous est donné par la personne qui vous a contacté, ou envoyé par e-mail.', 'assetsign') }}</p>
+    <p class="hint" id="code-hint">{{ __('Ce code à 8 chiffres protège le document. Il vous est donné par la personne qui vous a contacté, ou envoyé par e-mail.', 'assetsign') }}</p>
     <form id="code-form">
       <label for="code">{{ __('Code', 'assetsign') }}</label>
-      <input type="text" id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required>
+      <input type="text" id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required aria-describedby="code-hint">
       <div class="actions">
         <button type="submit" class="primary" id="btn-verify">{{ __('Voir le document', 'assetsign') }}</button>
         <button type="button" id="btn-request">{{ __('Recevoir le code par e-mail', 'assetsign') }}</button>
@@ -62,9 +62,11 @@
   </section>
 
   <div id="document-step" hidden>
+    <h2 id="document-title" tabindex="-1">{{ __('Document à signer', 'assetsign') }}</h2>
     <p>{{ __('Signataire', 'assetsign') }} : <strong id="signer-name"></strong></p>
-    <div class="card"><div id="pdf-container" tabindex="0" role="region" aria-label="{{ __('Document à signer', 'assetsign') }}"></div></div>
+    <div class="card"><p><a class="text-decoration-underline" id="pdf-link" target="_blank" rel="noopener">{{ __('Ouvrir le document (PDF)', 'assetsign') }}</a></p><div id="pdf-container" tabindex="0" role="region" aria-label="{{ __('Document à signer', 'assetsign') }}"></div></div>
     <section class="card">
+      <h2>{{ __('Votre signature', 'assetsign') }}</h2>
       <label class="consent">
         <input type="checkbox" id="consent-checkbox">
         <span>{{ __('J\'ai lu le document ci-dessus et j\'accepte son contenu.', 'assetsign') }}</span>
@@ -75,16 +77,18 @@
       </div>
       <div id="draw-zone">
         <p>{{ __('Signez ci-dessous à la souris, au doigt ou au stylet :', 'assetsign') }}</p>
-        <canvas id="signature-pad"></canvas>
+        <p class="hint" id="typed-help" hidden>{{ __('Sans souris ni écran tactile, choisissez « Taper mon nom ».', 'assetsign') }}</p>
+        <canvas id="signature-pad" role="img" aria-label="{{ __('Zone de signature à dessiner', 'assetsign') }}"></canvas>
       </div>
       <div id="typed-zone" hidden>
         <label for="typed-name">{{ __('Tapez votre nom complet :', 'assetsign') }}</label>
         <input type="text" id="typed-name" autocomplete="name" maxlength="80">
         <canvas id="typed-canvas" aria-hidden="true"></canvas>
       </div>
+      <p class="hint" id="submit-hint">{{ __('Le bouton de validation s\'active quand la case est cochée et la signature faite.', 'assetsign') }}</p>
       <div class="actions">
         <button type="button" id="btn-clear">{{ __('Effacer', 'assetsign') }}</button>
-        <button type="button" id="btn-submit" class="primary" disabled>{{ __('Valider ma signature', 'assetsign') }}</button>
+        <button type="button" id="btn-submit" class="primary" disabled aria-describedby="submit-hint">{{ __('Valider ma signature', 'assetsign') }}</button>
       </div>
       <p id="status-msg" role="status" aria-live="polite"></p>
     </section>

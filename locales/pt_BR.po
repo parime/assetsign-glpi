@@ -14614,6 +14614,14 @@ msgstr ""
 "Compara o equipamento de cada pessoa ou local com o que o perfil de dotação "
 "prevê: o que falta e o que há a mais."
 
+msgid ""
+"Ouvrez un profil pour voir les personnes ou les lieux non conformes, puis "
+"attribuez ce qui manque ou reprenez ce qui est en trop. Rien n'est modifié "
+"depuis cette page."
+msgstr ""
+"Abra um perfil para ver as pessoas ou os locais não conformes e depois "
+"atribua o que falta ou recolha o que há a mais. Nada é alterado nesta página."
+
 msgid "Aucun (retirer le profil)"
 msgstr "Nenhum (remover o perfil)"
 
@@ -16078,6 +16086,64 @@ msgstr "Ver os usuários"
 msgid "Voir les lieux"
 msgstr "Ver as localizações"
 
+#: templates/template_form.html.twig
+msgid ""
+"La charte historique des campagnes reprend le texte propre à ce gabarit, "
+"même case décochée : cochez la case pour le modifier."
+msgstr ""
+"A carta histórica das campanhas usa o texto próprio deste modelo, mesmo com "
+"a caixa desmarcada: marque a caixa para alterá-lo."
+
+msgid "Ouvrir le document (PDF)"
+msgstr "Abrir o documento (PDF)"
+
+msgid "Sans souris ni écran tactile, choisissez « Taper mon nom »."
+msgstr "Sem mouse nem tela sensível ao toque, escolha “Digitar meu nome”."
+
+msgid "Zone de signature à dessiner"
+msgstr "Área para desenhar a assinatura"
+
+msgid ""
+"Le bouton de validation s'active quand la case est cochée et la signature "
+"faite."
+msgstr ""
+"O botão de confirmação é ativado quando a caixa está marcada e a assinatura "
+"feita."
+
+msgid "Votre signature"
+msgstr "Sua assinatura"
+
+msgid "Ajouter un repère"
+msgstr "Adicionar uma marcação"
+
+msgid "Dommage mineur"
+msgstr "Dano leve"
+
+msgid "Dommage majeur"
+msgstr "Dano grave"
+
+msgid "sans description"
+msgstr "sem descrição"
+
+msgid "Repère ajouté. Les flèches le déplacent, Entrée ouvre sa description."
+msgstr "Marcação adicionada. As setas a movem, Enter abre a descrição."
+
+msgid "Repère déplacé."
+msgstr "Marcação movida."
+
+msgid "Repère enregistré."
+msgstr "Marcação salva."
+
+msgid "Repère supprimé."
+msgstr "Marcação excluída."
+
+msgid ""
+"Au clavier : bouton « Ajouter un repère », puis flèches pour le déplacer et "
+"Entrée pour le décrire. Rond : dommage mineur ; carré : dommage majeur."
+msgstr ""
+"Pelo teclado: botão “Adicionar uma marcação”, depois setas para movê-la e "
+"Enter para descrevê-la. Redonda: dano leve; quadrada: dano grave."
+
 msgid "Conforme (avec exception)"
 msgstr "Conforme (com exceção)"
 
@@ -16232,22 +16298,6 @@ msgstr "Conformes, exceções incluídas"
 
 msgid "Taux de conformité"
 msgstr "Taxa de conformidade"
-
-msgid ""
-"Ouvrez un profil pour voir les personnes ou les lieux non conformes, puis "
-"attribuez ce qui manque ou reprenez ce qui est en trop. Rien n'est modifié "
-"depuis cette page."
-msgstr ""
-"Abra um perfil para ver as pessoas ou os locais não conformes e depois "
-"atribua o que falta ou recolha o que há a mais. Nada é alterado nesta página."
-
-#: templates/template_form.html.twig
-msgid ""
-"La charte historique des campagnes reprend le texte propre à ce gabarit, "
-"même case décochée : cochez la case pour le modifier."
-msgstr ""
-"A carta histórica das campanhas usa o texto próprio deste modelo, mesmo com "
-"a caixa desmarcada: marque a caixa para alterá-lo."
 
 msgid "Application mobile"
 msgstr "Aplicativo móvel"
