@@ -73,11 +73,13 @@ class TemplateDependentFieldsTest extends AssetsignTestCase
     {
         $blocks = $form->query('//*[@data-assetsign-shown-by="' . $box . '"]');
         $this->assertSame(1, $blocks->length);
+        $block = $blocks->item(0);
+        $this->assertInstanceOf(\DOMElement::class, $block);
         // Sans JavaScript, rien n'est masqué.
-        $this->assertStringNotContainsString('d-none', $blocks->item(0)->getAttribute('class'));
+        $this->assertStringNotContainsString('d-none', $block->getAttribute('class'));
         $names = [];
-        foreach ($form->query('.//textarea[@name] | .//select[@name]', $blocks->item(0)) as $field) {
-            $names[] = $field->getAttribute('name');
+        foreach ($form->query('.//textarea/@name | .//select/@name', $block) as $name) {
+            $names[] = (string) $name->nodeValue;
         }
         return $names;
     }
