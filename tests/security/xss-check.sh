@@ -85,6 +85,7 @@ for url in \
   "assetsign.form.php?id=$(id newcomer_A)" "usagereport.php?from=$(date +%F)&to=$(date +%F)&with_person=1" \
   "replacement.php?itemtype=Computer&items_id=$(id computer_A)" \
   equipmentprofile.php "equipmentprofile.form.php?id=$(id equipment_user_A)" equipmentcompliance.php "equipmentcompliance.php?target=Location" \
+  accessprofile.php "accessprofile.form.php?id=$(id access_profile_A)" "recovery.php?view=badges" \
   "assetsign.form.php?for_user=$(id equipier_A)"; do
   check "front/$url" "$P/$url"
 done
@@ -120,6 +121,9 @@ check "onglet Dotation (utilisateur)" "$(tab User 'GlpiPlugin\Assetsign\Equipmen
 check "onglet Dotation (lieu)" "$(tab Location 'GlpiPlugin\Assetsign\EquipmentAllocation' "$(id equipment_place_A)")"
 # Issue #270 : onglet « Plan » d'un lieu et lien sur la fiche du materiel.
 check "onglet Plan (lieu)" "$(tab Location 'GlpiPlugin\Assetsign\FloorPlan' "$(id plan_place_A)")"
+# Issue #268 : bloc « Acces du badge » de l'onglet Attributions, et rappel sur la fiche du badge.
+BT=$(id badge_type)
+check "onglet Attributions (badge)" "$(tab "$(sed 's/\\/%5C/g' <<< "$BT")" 'GlpiPlugin\Assetsign\Assetsign' "$(id badge_A)")"
 
 # Cote beneficiaire : page de signature et « Mon materiel ».
 login securite-partant-a 'Secrev#2026'

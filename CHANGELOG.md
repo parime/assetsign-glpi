@@ -23,6 +23,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Profil de dotation dans l'action « Modifier » de GLPI** (#650), sur les listes d'utilisateurs et de lieux,
   pour choisir ou retirer le profil de plusieurs éléments à la fois. Elle remplace l'action « Choisir le profil
   de dotation ».
+- **Badges d'accès** (#268), désactivé par défaut (Configuration > Général). Un badge est un actif personnalisé de
+  GLPI, à choisir ou à créer d'un clic : il se remet et se rend contre signature comme tout matériel. S'y ajoutent
+  ses profils d'accès (nouvel intitulé, date de fin facultative), repris sur la feuille de remise et le PDF signé ;
+  au départ d'une personne, la liste de ses badges et des accès à retirer, avec une case confirmée par une
+  personne (qui, quand) ; le même rappel en cas de perte ou de vol ; et la liste des badges à désactiver, dans
+  « Matériel à récupérer », avec export CSV pour l'équipe du contrôle d'accès. Rien n'est envoyé à ce système.
+  Le numéro du badge n'apparaît en clair que pour les personnes qui peuvent lire le badge ou qui le détiennent.
 
 ### Changed
 

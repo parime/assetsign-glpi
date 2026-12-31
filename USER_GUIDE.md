@@ -530,6 +530,39 @@ Ce qui compte :
 
 Droits : la page demande la lecture des attributions et des utilisateurs (ou des lieux) ; choisir un profil demande leur modification. Un matériel que vous ne pouvez pas voir dans GLPI est compté sans être nommé, et la ligne le signale. Le choix du profil est noté dans l'historique de la fiche ; il disparaît avec le compte ou le lieu et ne contient aucun nom.
 
+### Suivre les badges d'accès
+
+Un badge se remet et se rend contre signature, comme un ordinateur. AssetSign note en plus ce que le badge ouvre, et rappelle de retirer ces accès quand il le faut. Option par entité, désactivée par défaut : Configuration > Plugins > AssetSign > Général > **Suivre les badges d'accès**.
+
+**AssetSign n'envoie rien à votre système de contrôle d'accès** : vous y faites le changement, puis vous le confirmez dans GLPI.
+
+![Accès d'un badge, dans l'onglet Attributions](docs/screenshots/badge-acces.png)
+
+1. **Choisir le type d'actif** : prenez l'actif personnalisé qui représente vos badges, ou cliquez sur **Créer le type « Badge d'accès »**. Ce bouton crée le type dans GLPI et active le suivi. Seul votre profil a alors des droits sur les badges : donnez-les aux autres profils avec **Droits et champs de ce type**.
+2. **Créer les profils d'accès** : Configuration > Intitulés > **Profils d'accès**, par exemple « Zone technique » ou « Bureaux 2e étage ».
+3. **Créer les badges** dans le menu Parc. Mettez le numéro dans « Numéro de série », pas dans le nom.
+4. **Donner les accès** : fiche du badge, onglet **Attributions**, bloc **Accès du badge**. La date de fin est facultative. Les accès figurent sur la feuille de remise et sur le PDF signé.
+
+Quand retirer les accès :
+
+- **Départ d'une personne** : le dossier de départ liste ses badges et leurs accès. Une fois les accès retirés, cochez **Accès retirés dans le système de contrôle d'accès**, puis **Confirmer** : votre nom et la date sont gardés. Vous pouvez le faire avant le retour du badge.
+- **Perte ou vol** : **Déclarer perdu** ou **Déclarer volé** sur le badge. Une perte ou un vol signalé par la personne dans « Mon matériel » le déclare aussi.
+- **Date de fin passée** : seuls les accès dépassés sont à retirer.
+
+**Badges à désactiver** : Parc > AssetSign > Attributions > **Matériel à récupérer**, bouton **Badges à désactiver**. La liste réunit les badges perdus ou volés, manquants au retour, rendus sans confirmation, d'une personne partie ou avec un accès dépassé. **Exporter en CSV** donne le fichier à remettre à l'équipe du contrôle d'accès.
+
+![Badges à désactiver](docs/screenshots/badges-a-desactiver.png)
+
+Bon à savoir :
+
+- **Confirmation cochée par erreur** : **Annuler cette confirmation**, dans l'onglet du badge, tant qu'il n'a pas été remis à quelqu'un d'autre.
+- **Badge remis à une autre personne** : une confirmation d'avant ne compte plus, il faudra confirmer de nouveau au retour suivant.
+- **Feuille déjà signée** : ses accès ne changent plus, même si vous modifiez le badge.
+- **Badge supprimé définitivement** : ses accès et ses confirmations sont supprimés aussi. La corbeille les garde.
+- **Zones et sécurité des locaux** : elles se gèrent dans GRC Manager, pas ici.
+
+Droits : modifier les accès, déclarer une perte ou confirmer un retrait demande la modification des attributions et du badge. Chacun ne voit dans la liste que les badges qu'il peut ouvrir dans GLPI. Le numéro du badge s'affiche en entier pour les personnes qui peuvent lire le badge et pour celle qui le détient ; ailleurs (tickets, messages), seuls ses trois derniers caractères apparaissent.
+
 ### Placer le matériel sur le plan des locaux
 
 L'onglet **Plan** d'un lieu montre où se trouve le matériel : déposez l'image de l'étage, puis placez-y les ordinateurs, imprimantes et bornes de ce lieu et des lieux qu'il contient. Option par entité, désactivée par défaut : Configuration > Plugins > AssetSign > Général > **Placer le matériel sur le plan des locaux**. Vous y choisissez aussi les types de matériel affichés.
@@ -1316,6 +1349,39 @@ What counts:
 - **No profile**: counted separately, never "not compliant".
 
 Rights: the page requires reading assignments and users (or locations); choosing a profile requires updating them. An asset you cannot see in GLPI is counted without being named, and the line says so. The choice of the profile is recorded in the history of the user or location; it disappears with the account or the location and contains no name.
+
+### Tracking access badges
+
+A badge is handed over and returned with a signature, like a computer. AssetSign also records what the badge opens and reminds you to remove that access when needed. Per-entity option, disabled by default: Setup > Plugins > AssetSign > General > **Track access badges**.
+
+**AssetSign sends nothing to your access control system**: you make the change there, then confirm it in GLPI.
+
+![Access of a badge, in the Handovers tab](docs/screenshots/badge-acces.png)
+
+1. **Choose the asset type**: pick the custom asset that stands for your badges, or click **Create the "Access badge" type**. This button creates the type in GLPI and turns tracking on. Only your profile then has rights on the badges: give them to the other profiles with **Rights and fields of this type**.
+2. **Create the access profiles**: Setup > Dropdowns > **Access profiles**, for example "Technical area" or "2nd floor offices".
+3. **Create the badges** in the Assets menu. Put the number in "Serial number", not in the name.
+4. **Give the access**: badge record, **Handovers** tab, **Badge access** block. The end date is optional. The access appears on the handover sheet and on the signed PDF.
+
+When to remove the access:
+
+- **Someone leaves**: the departure record lists their badges and what each one opens. Once the access is removed, tick **Access removed in the access control system**, then **Confirm**: your name and the date are kept. You can do this before the badge comes back.
+- **Loss or theft**: **Report as lost** or **Report as stolen** on the badge. A loss or theft reported by the person in "My equipment" does it too.
+- **End date passed**: only the access past its date has to be removed.
+
+**Badges to deactivate**: Assets > AssetSign > Assignments > **Equipment to recover**, **Badges to deactivate** button. The list gathers badges that are lost or stolen, missing on return, returned without confirmation, held by someone who has left, or with an access past its end date. **Export as CSV** gives the file for the access control team.
+
+![Badges to deactivate](docs/screenshots/badges-a-desactiver.png)
+
+Good to know:
+
+- **Confirmation ticked by mistake**: **Cancel this confirmation**, in the badge tab, as long as the badge has not been handed to someone else.
+- **Badge handed to another person**: an earlier confirmation no longer counts, so you confirm again at the next return.
+- **Sheet already signed**: its access no longer changes, even if you edit the badge.
+- **Badge permanently deleted**: its access and confirmations are deleted too. The trash bin keeps them.
+- **Areas and security of the premises**: these are managed in GRC Manager, not here.
+
+Rights: editing the access, reporting a loss or confirming a removal requires update rights on assignments and on the badge. In the list, everyone only sees the badges they can open in GLPI. The badge number is shown in full to people who can read the badge and to the person who holds it; elsewhere (tickets, messages), only its last three characters appear.
 
 ### Placing equipment on a floor plan
 

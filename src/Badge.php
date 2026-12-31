@@ -313,8 +313,9 @@ final class Badge
       ];
    }
 
+   /** Onglet Attributions du badge : GLPI ignore « forcetab » pour un actif personnalisé, pas ce couple. */
    public static function tabUrl(string $itemtype, int $itemsId): string {
-      return $itemtype::getFormURLWithID($itemsId) . '&forcetab=' . rawurlencode(Assetsign::class . '$1');
+      return $itemtype::getFormURLWithID($itemsId) . '&' . http_build_query(['itemtype' => $itemtype, 'glpi_tab' => Assetsign::class . '$1']);
    }
 
    /** Suppression définitive du badge : ses accès et ses retraits disparaissent avec lui. */
