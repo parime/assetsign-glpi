@@ -27,8 +27,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   choisissent dans la liste de GLPI, avec recherche. Les choix enregistrés sont repris tels quels. Un choix
   supprimé de GLPI, désactivé ou non visible s'affiche sous la liste et reste enregistré tant qu'on ne le décoche pas. Sans
   droit de modification, les listes sont grisées et le bouton « Enregistrer » n'est plus proposé.
-- **Contrôles d'accès vérifiés aussi sur GLPI 12** par l'intégration continue, avec les mêmes exigences que sur
-  GLPI 11. Aucun changement à l'écran.
+- **Contrôles d'accès, affichage des saisies libres (XSS) et téléversements vérifiés aussi sur GLPI 12** par
+  l'intégration continue, avec les mêmes exigences que sur GLPI 11. Aucun changement à l'écran.
 
 ### Fixed
 
