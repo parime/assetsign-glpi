@@ -37,7 +37,7 @@
 {% if choice.unusual is not empty %}
   <div class="mb-2">
     {% for id, unusual_label in choice.unusual %}
-      <label class="form-check form-check-inline mb-0">
+      <label class="form-check form-check-inline mb-1">
         <input type="checkbox" class="form-check-input" name="{{ name }}[]" value="{{ id }}" checked {{ can_edit ? '' : 'disabled' }}>
         <span class="form-check-label">{{ unusual_label }}</span>
       </label>
