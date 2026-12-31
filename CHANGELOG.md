@@ -38,6 +38,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Réglages plus courts : des listes à choix multiple à la place des séries de cases** (#641). Les États du
+  matériel (attribution, restitution, don, vente, destruction, réforme, « en réparation », « en stock »,
+  matériel retiré), les types de matériel gérés ou affichés sur les plans et les accessoires d'un kit se
+  choisissent dans la liste de GLPI, avec recherche. Les choix enregistrés sont repris tels quels. Un choix
+  supprimé de GLPI, désactivé ou non visible reste affiché et enregistré tant qu'on ne le retire pas. Sans
+  droit de modification, les listes sont grisées et le bouton « Enregistrer » n'est plus proposé.
 - **Campagnes : invitations et relances groupées envoyées par lots** (#633). Le lancement rend la main en
   quelques secondes ; la suite part en tâche de fond (action automatique « assetsignCampaignQueue », ajoutée
   par la mise à jour) et la page de la campagne montre l'avancement. Après une coupure, l'envoi reprend sans
