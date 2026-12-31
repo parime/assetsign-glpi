@@ -21,7 +21,7 @@ use Infocom;
 
 /**
  * Issue #631 : valeur d'achat du matériel (onglet Gestion de GLPI) montrée à la personne qui le détient,
- * dans « Mes équipements » et à la signature d'une campagne. Option de l'entité de la personne ou de la
+ * dans « Mon matériel » et à la signature d'une campagne. Option de l'entité de la personne ou de la
  * campagne, désactivée par défaut ; la devise est celle de l'entité du matériel. Sans valeur : rien.
  */
 final class PurchaseValue

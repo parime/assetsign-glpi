@@ -15,7 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   lien déjà reçu ouvre la liste à jour, et une page restée ouverte sur l'ancienne liste demande de relire avant
   de signer. Relance de ces personnes au choix.
 - **Valeur d'achat montrée aux personnes** (#631). Option par entité, désactivée par défaut (Configuration >
-  AssetSign > Général) : la valeur de l'onglet Gestion s'affiche dans « Mes équipements » et à la signature
+  AssetSign > Général) : la valeur de l'onglet Gestion s'affiche dans « Mon matériel » et à la signature
   d'une campagne de détention, dans la devise de l'entité du matériel. Sans valeur, rien ne s'affiche. Le
   montant vu en signant figure dans le PDF signé, pour information.
 - **Renommer une campagne** (#626) depuis sa page, même clôturée. Le changement est noté dans l'historique ;
