@@ -248,7 +248,9 @@ class OfflineApp extends CommonGLPI
       if (is_a($itemtype, \CommonDBTM::class, true)) {
           $item = new $itemtype();
          if ($item->getFromDB((int) $sheet->fields['items_id'])) {
-             $serial = (string) ($item->fields['serial'] ?? '');
+             // Issue #268 : numéro d'un badge d'accès, masqué sans droit de lecture sur le badge.
+             $line = Badge::maskUnlessReadable(['serial' => (string) ($item->fields['serial'] ?? '')], $itemtype, $item->getID());
+             $serial = $line['serial'];
          }
       }
        return [
