@@ -94,11 +94,14 @@ final class MultipleChoiceTest extends AssetsignTestCase
        return new \DOMXPath($document);
    }
 
-    /** @return array<int, string> choix affichés comme sélectionnés */
+    /** @return array<int, string> choix que le formulaire renverrait : ceux de la liste, puis ceux cochés dessous */
    private function selected(\DOMXPath $page, string $field): array {
        $options = [];
       foreach ($page->query('//select[@name="' . $field . '[]"]/option[@selected]') as $option) {
           $options[(int) $option->getAttribute('value')] = trim($option->textContent);
+      }
+      foreach ($page->query('//input[@type="checkbox"][@checked][@name="' . $field . '[]"]') as $box) {
+          $options[(int) $box->getAttribute('value')] = trim($box->parentNode->textContent);
       }
        return $options;
    }
@@ -147,8 +150,10 @@ final class MultipleChoiceTest extends AssetsignTestCase
        $deleted = 987654;
        $this->store(['handover_states' => json_encode([$own, $hidden, $deleted])]);
 
-       $shown = $this->selected($this->form(), 'handover_states');
+       $page = $this->form();
+       $shown = $this->selected($page, 'handover_states');
        $this->assertSame([$own, $hidden, $deleted], array_keys($shown));
+       $this->assertSame(1, $page->query('//select[@name="handover_states[]"]/option')->length, 'La liste ne garde que les choix qu\'elle propose.');
        $this->assertSame('PHPUnit 641 site', $shown[$own]);
        $this->assertStringNotContainsString('secret', $shown[$hidden], 'Le nom d\'un État non visible n\'est pas montré.');
        $this->assertStringContainsString((string) $hidden, $shown[$hidden]);

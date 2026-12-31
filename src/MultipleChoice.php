@@ -25,8 +25,8 @@ use State;
  * Issue #641 : choix enregistrés d'une liste à choix multiple de GLPI (États, accessoires...).
  *
  * La liste propose ce que GLPI montre à la personne. Un choix déjà enregistré mais supprimé de GLPI, désactivé
- * ou hors de ses entités y reste affiché, avec un libellé qui le dit : il n'est retiré que si quelqu'un le
- * retire. À l'enregistrement, un identifiant ni proposé ni déjà enregistré est refusé.
+ * ou hors de ses entités s'affiche sous la liste, avec un libellé qui le dit : il n'est retiré que si quelqu'un
+ * le décoche. À l'enregistrement, un identifiant ni proposé ni déjà enregistré est refusé.
  */
 final class MultipleChoice
 {
@@ -55,13 +55,15 @@ final class MultipleChoice
     *     values: list<int>, unusual: array<int, string>, hidden: list<int>}
     */
    public function formData(array $stored, array $hidden = []): array {
+      $unusual = $this->unusualLabels($stored);
+
       return [
          'itemtype'    => $this->itemtype,
          'entity'      => $this->entitiesId ?? -1,
          'entity_sons' => $this->entitiesId !== null,
          'condition'   => $this->condition,
-         'values'      => $stored,
-         'unusual'     => $this->unusualLabels($stored),
+         'values'      => array_values(array_diff($stored, array_keys($unusual))),
+         'unusual'     => $unusual,
          'hidden'      => $hidden,
       ];
    }

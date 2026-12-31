@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 05:03+0000\n"
+"POT-Creation-Date: 2026-12-31 05:35+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2540,7 +2540,7 @@ msgstr ""
 msgid "La sélection des groupes et des profils est illisible."
 msgstr ""
 
-#: src/CampaignScope.php:202 src/MultipleChoice.php:109
+#: src/CampaignScope.php:202 src/MultipleChoice.php:111
 #, php-format
 msgid "supprimé de GLPI (n° %d)"
 msgstr ""
@@ -4805,12 +4805,12 @@ msgstr ""
 msgid "Signature du mouvement #%d"
 msgstr ""
 
-#: src/MultipleChoice.php:110
+#: src/MultipleChoice.php:112
 #, php-format
 msgid "%s (désactivé)"
 msgstr ""
 
-#: src/MultipleChoice.php:111
+#: src/MultipleChoice.php:113
 #, php-format
 msgid "n° %d, non visible avec vos droits"
 msgstr ""
@@ -11347,8 +11347,8 @@ msgstr ""
 
 #: templates/components/multiple_choice.html.twig
 msgid ""
-"Un choix supprimé de GLPI, désactivé ou non visible reste enregistré tant "
-"que vous ne le retirez pas."
+"Choix supprimé de GLPI, désactivé ou non visible : il reste enregistré tant "
+"que vous ne le décochez pas."
 msgstr ""
 
 #: templates/components/sheet_row_actions.html.twig

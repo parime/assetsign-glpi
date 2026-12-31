@@ -15869,8 +15869,8 @@ msgstr "%s (disattivato)"
 msgid "n° %d, non visible avec vos droits"
 msgstr "n. %d, non visibile con i suoi diritti"
 
-msgid "Un choix supprimé de GLPI, désactivé ou non visible reste enregistré tant que vous ne le retirez pas."
-msgstr "Una scelta eliminata da GLPI, disattivata o non visibile resta salvata finché non la si rimuove."
+msgid "Choix supprimé de GLPI, désactivé ou non visible : il reste enregistré tant que vous ne le décochez pas."
+msgstr "Scelta eliminata da GLPI, disattivata o non visibile: resta salvata finché non viene deselezionata."
 
 msgid "États du matériel concernés"
 msgstr "Stati del dispositivo interessati"

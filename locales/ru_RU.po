@@ -17235,8 +17235,8 @@ msgstr "%s (отключено)"
 msgid "n° %d, non visible avec vos droits"
 msgstr "№ %d, не виден с вашими правами"
 
-msgid "Un choix supprimé de GLPI, désactivé ou non visible reste enregistré tant que vous ne le retirez pas."
-msgstr "Вариант, удаленный из GLPI, отключенный или невидимый, остается сохраненным, пока вы его не уберете."
+msgid "Choix supprimé de GLPI, désactivé ou non visible : il reste enregistré tant que vous ne le décochez pas."
+msgstr "Вариант удален из GLPI, отключен или невидим: он остается сохраненным, пока вы не снимете флажок."
 
 msgid "États du matériel concernés"
 msgstr "Соответствующие статусы оборудования"
