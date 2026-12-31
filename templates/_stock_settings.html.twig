@@ -14,20 +14,14 @@
  #}
 {# Issue #554 : réglages des quantités et du stock bas (onglet Compléments de la configuration).
    Variables : stock_settings, stock_users_dropdown, stock_groups_dropdown (StockThreshold::formData()),
-   all_states. #}
+   state_lists, can_edit. #}
 <h4 id="assetsign-stock-settings"><i class="ti ti-packages me-1"></i>{{ __('Quantités et stock bas', 'assetsign') }}</h4>
 <div class="mb-3" style="max-width: 900px;">
-  <input type="hidden" name="stock_repair_states" value="">
-  {% if all_states|default({})|length %}
-    <label class="form-label"><i class="ti ti-tool me-1"></i>{{ __('Statuts considérés comme « en réparation »', 'assetsign') }}</label>
-    <div class="form-text mt-0 mb-1">{{ __('Le matériel dans l\'un de ces statuts est compté à part dans la page « Quantités et stock ». Les statuts « en stock » se choisissent plus bas, sur cette page.', 'assetsign') }}</div>
-    {% for id, name in all_states %}
-      <div class="form-check form-check-inline">
-        <input type="checkbox" name="stock_repair_states[]" value="{{ id }}" class="form-check-input" id="stock_repair_state_{{ id }}" {{ id in stock_settings.repair_states ? 'checked' : '' }}>
-        <label class="form-check-label" for="stock_repair_state_{{ id }}">{{ name }}</label>
-      </div>
-    {% endfor %}
-  {% endif %}
+  {{ include('@assetsign/components/multiple_choice.html.twig', {
+    choice: state_lists.stock_repair_states, name: 'stock_repair_states', can_edit: can_edit,
+    label: __('Statuts considérés comme « en réparation »', 'assetsign'),
+    help: __('Le matériel dans l\'un de ces statuts est compté à part dans la page « Quantités et stock ». Les statuts « en stock » se choisissent plus bas, sur cette page.', 'assetsign'),
+  }, with_context = false) }}
 </div>
 {% macro threshold_row(row, stock_settings) %}
   <div class="d-flex flex-wrap align-items-center gap-2 mb-2" data-assetsign-threshold>

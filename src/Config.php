@@ -38,6 +38,12 @@ class Config extends Compat\Base\ConfigBase
    public const SENDING_MANUAL    = 2; // toujours en brouillon, envoi par bouton
 
    /* Issue #174 : statut donne au materiel remis avec (handed_items_state). */
+   /** Issue #641 : réglages faits d'une liste d'États, tous enregistrés en JSON. */
+   private const STATE_LISTS = [
+       'handover_states', 'return_states', 'donation_states', 'vente_states', 'destruction_states', 'reforme_states',
+       'retired_states', 'stock_states', 'stock_repair_states',
+   ];
+
    public const HANDED_STATE_SAME_AS_MAIN = -1; // meme statut que le materiel principal
    public const HANDED_STATE_UNCHANGED    = 0;  // ne pas changer le statut
 
@@ -475,23 +481,16 @@ class Config extends Compat\Base\ConfigBase
            'floor_plan_labels' => FloorPlan::itemtypeLabels(),
            'floor_plan_chosen' => FloorPlan::itemtypesFor($entities_id),
            'all_states'      => self::getAllStates(),
-           'handover_states' => $config->getHandoverStates(),
-           'stock_states'    => $config->getStockStates(),
+           'state_lists'     => $config->stateListsForm($entities_id),
+           'can_edit'        => (bool) \Session::haveRight(self::$rightname, UPDATE),
            // Issue #554 : quantités et alerte de stock bas.
            'stock_settings'  => $stockSettings,
            'stock_users_dropdown'  => $stockSettings['users_dropdown'],
            'stock_groups_dropdown' => $stockSettings['groups_dropdown'],
-           'return_states'   => $config->getReturnStates(),
-           'donation_states' => $config->getDonationStates(),
-           'vente_states'    => $config->getVenteStates(),
-           'destruction_states' => $config->getDestructionStates(),
-           'reforme_states'  => $config->getReformeStates(),
-           // Issue #498
-           'retired_states'  => $config->getOwnRetiredStates(),
-           // États déjà exclus par un autre onglet (don, vente, destruction, réforme).
-           'retired_by_other' => array_values(array_diff($config->getDirectRetiredStates(), $config->getOwnRetiredStates())),
+           // Issue #498 : États déjà exclus par un autre onglet (don, vente, destruction, réforme).
+           'retired_by_other' => self::stateNames(array_diff($config->getDirectRetiredStates(), $config->getOwnRetiredStates())),
            // Issue #504 : sous-États exclus parce que leur État parent l'est.
-           'retired_by_parent' => array_values(array_diff($config->getRetiredStates(), $config->getDirectRetiredStates())),
+           'retired_by_parent' => self::stateNames(array_diff($config->getRetiredStates(), $config->getDirectRetiredStates())),
            'logo_document'   => $logoDocument,
            'logo_is_forced'  => $logoIsForced,
            // Issue #396 : encadre commun « Version du plugin » et son reglage global.
@@ -530,6 +529,31 @@ class Config extends Compat\Base\ConfigBase
            'retention_preview' => Retention::preview($entities_id),
            'retention_limits'  => ['min' => Retention::MIN_YEARS, 'max' => Retention::MAX_YEARS],
        ]);
+   }
+
+   /**
+    * Issue #641 : les listes d'États de la page, par réglage.
+    *
+    * @return array<string, array<string, mixed>>
+    */
+   private function stateListsForm(int $entities_id): array {
+       $states = MultipleChoice::states($entities_id);
+       $lists = [];
+      foreach (self::STATE_LISTS as $field) {
+          $lists[$field] = $states->formData(
+              StockThreshold::decodeIds($this->fields[$field] ?? ''),
+              $field === 'retired_states' ? array_values(array_diff($this->getRetiredStates(), $this->getOwnRetiredStates())) : []
+          );
+      }
+       return $lists;
+   }
+
+   /**
+    * @param array<int> $ids
+    * @return list<string> noms des États qui existent encore
+    */
+   private static function stateNames(array $ids): array {
+       return array_values(array_intersect_key(self::getAllStates(), array_flip($ids)));
    }
 
     /**
@@ -913,6 +937,7 @@ class Config extends Compat\Base\ConfigBase
        $data = self::checkReportTicketEntity($entities_id, self::buildRow($input));
        $data = self::checkRetentionPdfDeletion($entities_id, $data, $input);
        $data = StockThreshold::checkRecipients($entities_id, $data);
+       $data = self::checkStateLists($entities_id, $data);
        // Issue #323 : responsable du parc et modele d'adresse de suivi refuses avec un message.
        $data = self::checkReturnSettings($entities_id, $data, $input);
        // Issue #372 : approbateur sans droit, ou approbation sans approbateur, refuses avec un message.
@@ -1003,6 +1028,35 @@ class Config extends Compat\Base\ConfigBase
    }
 
    /**
+    * Issue #641 : un État choisi doit être proposé à la personne pour cette entité ; un choix déjà enregistré est
+    * gardé même s'il a été supprimé de GLPI ou n'est pas visible. Un autre choix est écarté, avec un message.
+    *
+    * @param array<string, mixed> $data ligne produite par buildRow()
+    * @return array<string, mixed>
+    */
+   private static function checkStateLists(int $entities_id, array $data): array {
+       $current = self::getForEntity($entities_id)->fields;
+       $states = MultipleChoice::states($entities_id);
+       $refused = 0;
+      foreach (self::STATE_LISTS as $field) {
+         if (!array_key_exists($field, $data)) {
+             continue;
+         }
+          $checked = $states->check(StockThreshold::decodeIds($data[$field]), StockThreshold::decodeIds($current[$field] ?? ''));
+          $refused += count($checked['refused']);
+          $data[$field] = StockThreshold::encodeIds($checked['kept']);
+      }
+      if ($refused > 0) {
+          \Session::addMessageAfterRedirect(
+              htmlescape(__('Un État qui n\'existe pas ou n\'est pas visible dans cette entité n\'a pas été enregistré.', 'assetsign')),
+              false,
+              WARNING
+          );
+      }
+       return $data;
+   }
+
+   /**
     * Issue #510 : supprimer les PDF signes des fiches anonymisees detruit une preuve. Le choix
     * n'est retenu que si l'administrateur a coche la confirmation qui l'accompagne ; sinon le
     * reglage precedent est conserve.
@@ -1079,9 +1133,11 @@ class Config extends Compat\Base\ConfigBase
     * @return array<string, mixed>
     */
    public static function buildRow(array $input): array {
+       // Issue #641 : liste du formulaire, ou une clé par type (import de la configuration, appels existants).
+       $chosenItemtypes = array_key_exists('managed_itemtypes', $input) ? (array) $input['managed_itemtypes'] : null;
        $managedItemtypes = [];
       foreach (self::getAllManageableItemtypes() as $itemtype) {
-         if (!empty($input['manage_' . $itemtype])) {
+         if ($chosenItemtypes !== null ? in_array($itemtype, $chosenItemtypes, true) : !empty($input['manage_' . $itemtype])) {
             $managedItemtypes[] = $itemtype;
          }
       }
@@ -1161,17 +1217,17 @@ class Config extends Compat\Base\ConfigBase
            'sign_on_reassignment' => (int) ($input['sign_on_reassignment'] ?? 0),
            'sign_on_return'       => (int) ($input['sign_on_return'] ?? 0),
            'managed_itemtypes'    => json_encode($managedItemtypes),
-           'handover_states'      => json_encode(array_map('intval', $input['handover_states'] ?? [])),
-           'stock_states'         => json_encode(array_map('intval', $input['stock_states'] ?? [])),
+           'handover_states'      => StockThreshold::encodeIds($input['handover_states'] ?? []),
+           'stock_states'         => StockThreshold::encodeIds($input['stock_states'] ?? []),
            'return_returned_state' => max(0, (int) ($input['return_returned_state'] ?? 0)),
            'return_damaged_state'  => max(0, (int) ($input['return_damaged_state'] ?? 0)),
            'return_missing_ticket' => (int) ($input['return_missing_ticket'] ?? 0),
            'resolve_ticket_on_signature' => (int) ($input['resolve_ticket_on_signature'] ?? 0),
-           'return_states'        => json_encode(array_map('intval', $input['return_states'] ?? [])),
-           'donation_states'      => json_encode(array_map('intval', $input['donation_states'] ?? [])),
-           'vente_states'         => json_encode(array_map('intval', $input['vente_states'] ?? [])),
-           'destruction_states'   => json_encode(array_map('intval', $input['destruction_states'] ?? [])),
-           'reforme_states'       => json_encode(array_map('intval', $input['reforme_states'] ?? [])),
+           'return_states'        => StockThreshold::encodeIds($input['return_states'] ?? []),
+           'donation_states'      => StockThreshold::encodeIds($input['donation_states'] ?? []),
+           'vente_states'         => StockThreshold::encodeIds($input['vente_states'] ?? []),
+           'destruction_states'   => StockThreshold::encodeIds($input['destruction_states'] ?? []),
+           'reforme_states'       => StockThreshold::encodeIds($input['reforme_states'] ?? []),
            'fill_use_date'        => (int) ($input['fill_use_date'] ?? 0),
            'fill_inventory_date'  => (int) ($input['fill_inventory_date'] ?? 0),
            'enable_license_lines' => (int) ($input['enable_license_lines'] ?? 0),
@@ -1261,10 +1317,7 @@ class Config extends Compat\Base\ConfigBase
        // Issue #498 : absents de l'appel, les réglages enregistrés ne changent pas (le formulaire
        // envoie toujours la liste, au moins vide).
        if (array_key_exists('retired_states', $input)) {
-          $data['retired_states'] = json_encode(array_values(array_unique(array_filter(
-              array_map('intval', (array) $input['retired_states']),
-              static fn (int $id): bool => $id > 0
-          ))));
+          $data['retired_states'] = StockThreshold::encodeIds($input['retired_states']);
        }
        // Issue #554 : quantités et stock bas. Absents de l'appel, les réglages ne changent pas (le
        // formulaire envoie toujours la liste, au moins vide). Destinataires contrôlés par
