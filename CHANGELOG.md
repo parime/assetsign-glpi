@@ -17,6 +17,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   score santé nommés, débordements corrigés à 320 px de large. Constats et limites :
   [docs/ACCESSIBILITE.md](docs/ACCESSIBILITE.md).
 
+### Fixed
+
+- **État des lieux visuel** : la vue « Dessous » d'un ordinateur portable portait une infobulle « Enregistré dans
+  ce PC » restée dans l'image ; elle est retirée, à l'écran comme dans les PDF.
+
 ## [2.56.0] - 2026-12-31
 
 - Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).
