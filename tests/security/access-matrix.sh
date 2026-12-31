@@ -182,11 +182,12 @@ if [ "$MAJOR" = 12 ]; then
   code -H 'Sec-Fetch-Site: same-origin' --data-urlencode "user_input=$PASSWORD" "$BASE/ReAuth/Verify" > /dev/null
 fi
 expect "fiche utilisateur : ouverte"                            "200 " "$(user_page)"
+# Personne de B : contenu vide (GLPI 11) ou refus (GLPI 12), jamais l'onglet.
 for tab in PassportEvent EquipmentAllocation; do
-  tab_url=$(user_tab $tab "$(id technician)"); [ $tab = PassportEvent ] || tab_url=$(user_tab $tab "$(id equipier_A)")
-  expect "onglet $tab d'un utilisateur : code HTTP"             200   "$(code -H 'X-Requested-With: XMLHttpRequest' "$tab_url")"
-  shows  "onglet $tab d'un utilisateur : contenu affiche"       "assetsign" oui "$(page "$tab_url")"
-  expect "onglet $tab d'une personne de B"                      $DENY "$(code -H 'X-Requested-With: XMLHttpRequest' "$(user_tab $tab "$(id equipier_B)")")"
+  if [ $tab = PassportEvent ]; then who=technician marker=passport_backfill.php; else who=equipier_A marker=data-assetsign-equipment; fi
+  expect "onglet $tab d'une personne de A : code HTTP"          200   "$(code -H 'X-Requested-With: XMLHttpRequest' "$(user_tab $tab "$(id $who)")")"
+  shows  "onglet $tab d'une personne de A : contenu affiche"    "$marker" oui "$(page "$(user_tab $tab "$(id $who)")")"
+  shows  "onglet $tab d'une personne de B"                      "$marker" "$SEE_B" "$(page "$(user_tab $tab "$(id equipier_B)")")"
 done
 rm -f "$JAR"; JAR=$MAIN_JAR
 
