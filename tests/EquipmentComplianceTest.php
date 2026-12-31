@@ -23,6 +23,7 @@ use ComputerType;
 use Glpi\Application\View\TemplateRenderer;
 use Glpi\Asset\AssetDefinition;
 use Glpi\Asset\AssetDefinitionManager;
+use Glpi\Search\SearchOption;
 use GlpiPlugin\Assetsign\Assetsign;
 use GlpiPlugin\Assetsign\Config;
 use GlpiPlugin\Assetsign\EquipmentAllocation;
@@ -58,12 +59,15 @@ final class EquipmentComplianceTest extends AssetsignTestCase
       $_SESSION['glpiname'] = 'phpunit';
       $this->entityId = $this->createTestEntity(0, 'PHPUnit Dotation ' . random_int(1, mt_getrandmax()));
       $this->activate([$this->entityId]);
+      // La liste des critères dépend des droits et des profils, GLPI la garde en mémoire d'un test à l'autre.
+      SearchOption::clearSearchOptionCache();
       $this->laptop = $this->insert(ComputerType::getTable(), ['name' => 'PHPUnit Portable']);
       $this->desktop = $this->insert(ComputerType::getTable(), ['name' => 'PHPUnit Fixe']);
    }
 
    protected function tearDown(): void {
       $_SESSION = $this->savedSession;
+      SearchOption::clearSearchOptionCache();
       parent::tearDown();
    }
 

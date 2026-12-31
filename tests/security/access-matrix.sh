@@ -693,6 +693,8 @@ expect "front/equipmentcompliance.php : autre type d'élément"   404   "$(code 
 expect "front/equipmentcompliance.php : paramètres forgés"      200   "$(code "$P/equipmentcompliance.php?name%5B%5D=x&profile=abc&status=%27&groups_id%5B%5D=1&start=-5&export=..%2Fx")"
 expect "front/equipmentprofile.php : la liste s'affiche"        200   "$(code "$P/equipmentprofile.php?all=1")"
 shows  "front/equipmentprofile.php : profil de B"               "securite B" "$SEE_B" "$(page "$P/equipmentprofile.php?all=1")"
+# Issue #647 : le lien de la liste ouvre celle des lieux, filtree sur ce profil.
+shows  "front/equipmentprofile.php : lien vers les lieux du profil de A" "value%5D=$(id equipment_location_A)\"" oui "$(page "$P/equipmentprofile.php?all=1")"
 expect "fiche du profil de dotation de A"                       200   "$(code "$P/equipmentprofile.form.php?id=$(id equipment_user_A)")"
 expect "fiche du profil de dotation de B"                       $DENY "$(code "$P/equipmentprofile.form.php?id=$(id equipment_user_B)")"
 expect "fiche du profil de dotation de B : modification"        $DENY_POST "$(post equipmentprofile.form.php "update=1&id=$(id equipment_user_B)&comment=securite")"
