@@ -14636,6 +14636,15 @@ msgstr ""
 "Porównuje sprzęt każdej osoby lub lokalizacji z jej profilem wyposażenia: "
 "czego brakuje i co jest nadmiarowe."
 
+msgid ""
+"Ouvrez un profil pour voir les personnes ou les lieux non conformes, puis "
+"attribuez ce qui manque ou reprenez ce qui est en trop. Rien n'est modifié "
+"depuis cette page."
+msgstr ""
+"Otwórz profil, aby zobaczyć niezgodne osoby lub lokalizacje, a następnie "
+"przydziel to, czego brakuje, lub odbierz nadmiar. Ta strona niczego nie "
+"zmienia."
+
 msgid "Aucun (retirer le profil)"
 msgstr "Brak (usuń profil)"
 
@@ -16109,6 +16118,64 @@ msgstr "Pokaż użytkowników"
 msgid "Voir les lieux"
 msgstr "Pokaż lokalizacje"
 
+#: templates/template_form.html.twig
+msgid ""
+"La charte historique des campagnes reprend le texte propre à ce gabarit, "
+"même case décochée : cochez la case pour le modifier."
+msgstr ""
+"Historyczny regulamin kampanii korzysta z własnego tekstu tego szablonu, "
+"nawet gdy pole nie jest zaznaczone: zaznacz pole, aby go zmienić."
+
+msgid "Ouvrir le document (PDF)"
+msgstr "Otwórz dokument (PDF)"
+
+msgid "Sans souris ni écran tactile, choisissez « Taper mon nom »."
+msgstr "Bez myszy i ekranu dotykowego wybierz „Wpisz moje imię i nazwisko”."
+
+msgid "Zone de signature à dessiner"
+msgstr "Pole do narysowania podpisu"
+
+msgid ""
+"Le bouton de validation s'active quand la case est cochée et la signature "
+"faite."
+msgstr ""
+"Przycisk zatwierdzenia uaktywnia się po zaznaczeniu pola i złożeniu podpisu."
+
+msgid "Votre signature"
+msgstr "Twój podpis"
+
+msgid "Ajouter un repère"
+msgstr "Dodaj znacznik"
+
+msgid "Dommage mineur"
+msgstr "Drobne uszkodzenie"
+
+msgid "Dommage majeur"
+msgstr "Poważne uszkodzenie"
+
+msgid "sans description"
+msgstr "bez opisu"
+
+msgid "Repère ajouté. Les flèches le déplacent, Entrée ouvre sa description."
+msgstr "Dodano znacznik. Strzałki go przesuwają, Enter otwiera jego opis."
+
+msgid "Repère déplacé."
+msgstr "Przesunięto znacznik."
+
+msgid "Repère enregistré."
+msgstr "Zapisano znacznik."
+
+msgid "Repère supprimé."
+msgstr "Usunięto znacznik."
+
+msgid ""
+"Au clavier : bouton « Ajouter un repère », puis flèches pour le déplacer et "
+"Entrée pour le décrire. Rond : dommage mineur ; carré : dommage majeur."
+msgstr ""
+"Z klawiatury: przycisk „Dodaj znacznik”, następnie strzałki, aby go "
+"przesunąć, i Enter, aby go opisać. Okrągły: drobne uszkodzenie; kwadratowy: "
+"poważne uszkodzenie."
+
 msgid "Conforme (avec exception)"
 msgstr "Zgodny (z wyjątkiem)"
 
@@ -16264,23 +16331,6 @@ msgstr "Zgodne, łącznie z wyjątkami"
 
 msgid "Taux de conformité"
 msgstr "Wskaźnik zgodności"
-
-msgid ""
-"Ouvrez un profil pour voir les personnes ou les lieux non conformes, puis "
-"attribuez ce qui manque ou reprenez ce qui est en trop. Rien n'est modifié "
-"depuis cette page."
-msgstr ""
-"Otwórz profil, aby zobaczyć niezgodne osoby lub lokalizacje, a następnie "
-"przydziel to, czego brakuje, lub odbierz nadmiar. Ta strona niczego nie "
-"zmienia."
-
-#: templates/template_form.html.twig
-msgid ""
-"La charte historique des campagnes reprend le texte propre à ce gabarit, "
-"même case décochée : cochez la case pour le modifier."
-msgstr ""
-"Historyczny regulamin kampanii korzysta z własnego tekstu tego szablonu, "
-"nawet gdy pole nie jest zaznaczone: zaznacz pole, aby go zmienić."
 
 msgid "Accès retirés dans le système de contrôle d'accès"
 msgstr "Dostęp odebrany w systemie kontroli dostępu"

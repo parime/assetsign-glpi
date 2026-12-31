@@ -60,7 +60,7 @@
           {% for key, label in {item: __('Matériel', 'assetsign'), serial: __('Numéro de série', 'assetsign'), location: __('Emplacement dans GLPI', 'assetsign'), scan_location: __('Lieu du scan', 'assetsign'), scan: __('Scan', 'assetsign')} %}
             <th><input type="search" class="form-control form-control-sm" data-filter="{{ key }}" autocomplete="off" placeholder="{{ __('Filtrer', 'assetsign') }}" aria-label="{{ __('Filtrer : %s', 'assetsign')|format(label) }}"></th>
           {% endfor %}
-          {% if can_scan|default(false) %}<th></th>{% endif %}
+          {% if can_scan|default(false) %}<th class="position-relative"><span class="visually-hidden">{{ _n('Action', 'Actions', 2) }}</span></th>{% endif %}
         </tr>
       </thead>
       <tbody>

@@ -32,7 +32,7 @@
           <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
           <input type="hidden" name="id" value="{{ item.fields.id }}">
           <input type="hidden" name="from_confirmation" value="1">
-          <h4 class="mb-2"><i class="ti ti-devices me-1"></i>{{ __('Remis avec le matériel', 'assetsign') }}</h4>
+          <h6 class="modal-title h4 mb-2"><i class="ti ti-devices me-1"></i>{{ __('Remis avec le matériel', 'assetsign') }}</h6>
           {% if inventoried_items|length %}
             <div class="list-group mb-3">
               {% for i in inventoried_items %}

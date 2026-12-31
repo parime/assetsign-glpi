@@ -18,7 +18,7 @@
   <div class="card">
     <div class="card-header d-flex flex-wrap align-items-center gap-2">
       <h3 class="card-title mb-0"><i class="ti ti-calendar-due me-2"></i>{{ __('Échéances', 'assetsign') }} : <span class="text-capitalize" data-deadline-month="{{ month }}">{{ month_label }}</span></h3>
-      <div class="btn-group ms-auto" role="group" aria-label="{{ __('Changer de mois', 'assetsign') }}">
+      <div class="btn-group flex-wrap ms-auto" role="group" aria-label="{{ __('Changer de mois', 'assetsign') }}">
         <a class="btn btn-sm btn-outline-secondary" href="{{ prev_url }}" data-deadline-nav="prev"><i class="ti ti-chevron-left me-1"></i>{{ __('Mois précédent', 'assetsign') }}</a>
         <a class="btn btn-sm {{ is_current_month ? 'btn-primary' : 'btn-outline-secondary' }}" href="{{ today_url }}" data-deadline-nav="today"><i class="ti ti-calendar-event me-1"></i>{{ __('Mois en cours', 'assetsign') }}</a>
         <a class="btn btn-sm btn-outline-secondary" href="{{ next_url }}" data-deadline-nav="next">{{ __('Mois suivant', 'assetsign') }}<i class="ti ti-chevron-right ms-1"></i></a>

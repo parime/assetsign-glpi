@@ -21,7 +21,8 @@
 {% if damage_annotation_enabled %}
   <div class="mb-3">
     <label class="form-label">{{ __('État des lieux visuel', 'assetsign') }}</label>
-    <p class="text-muted small">{{ __('Cliquez sur une vue pour y déposer un repère de dommage ; cliquez sur un repère existant pour le décrire ou le supprimer, glissez-le pour le repositionner.', 'assetsign') }}</p>
+    <p class="text-muted small">{{ __('Cliquez sur une vue pour y déposer un repère de dommage ; cliquez sur un repère existant pour le décrire ou le supprimer, glissez-le pour le repositionner.', 'assetsign') }}
+      {% include '@assetsign/_damage_help.html.twig' %}</p>
     <div class="damage-view-grid">
       {% for index, label in damage_views %}
         <div>
@@ -33,16 +34,7 @@
       {% endfor %}
     </div>
     <input type="hidden" name="damage_markers" id="damage_markers_input" value="[]">
-    <script>
-      window.ASSETSIGN_DAMAGE_I18N = {
-        description: {{ __('Description', 'assetsign')|json_encode|raw }},
-        severity: {{ __('Gravité', 'assetsign')|json_encode|raw }},
-        minor: {{ __('Mineure', 'assetsign')|json_encode|raw }},
-        major: {{ __('Majeure', 'assetsign')|json_encode|raw }},
-        save: {{ __('Enregistrer', 'assetsign')|json_encode|raw }},
-        deleteLabel: {{ __('Supprimer', 'assetsign')|json_encode|raw }}
-      };
-    </script>
+    {% include '@assetsign/_damage_i18n.html.twig' %}
     <script src="{{ config('root_doc') }}/plugins/assetsign/js/sign/damage-annotation-local.js?v={{ constant('PLUGIN_ASSETSIGN_VERSION') }}"></script>
   </div>
 {% endif %}

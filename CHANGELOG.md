@@ -22,6 +22,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Import de configuration : sur une installation où les types d'événements du Passeport n'avaient jamais été réglés,
   l'import ne masque plus tout l'historique.
 
+## [2.57.0] - 2026-12-31
+
+- Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).
+
+### Changed
+
+- **Accessibilité : examen initial et corrections** (#346). Pages de signature : langue de la page juste,
+  lien vers le document PDF, messages et erreurs annoncés et reliés aux champs, focus gardé ou replacé,
+  explication du bouton de validation, champs et cases plus visibles. État des lieux visuel utilisable au
+  clavier (bouton « Ajouter un repère », flèches, Entrée, Échap), repères nommés, dommage majeur distingué
+  par un carré et plus seulement par la couleur, y compris dans le PDF. En-têtes de tableau et champs de
+  score santé nommés, débordements corrigés à 320 px de large. Constats et limites :
+  [docs/ACCESSIBILITE.md](docs/ACCESSIBILITE.md).
+
+### Fixed
+
+- **État des lieux visuel** : la vue « Dessous » d'un ordinateur portable portait une infobulle « Enregistré dans
+  ce PC » restée dans l'image ; elle est retirée, à l'écran comme dans les PDF.
+
 ## [2.56.0] - 2026-12-31
 
 - Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).

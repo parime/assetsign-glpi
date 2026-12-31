@@ -27,7 +27,7 @@
    {% set has_team = team_url|default('') is not empty %}
    {% set has_config = config_url|default('') is not empty %}
    {% if pages is not empty or has_team or has_config %}
-      <div class="d-flex align-items-start gap-2 mt-2">
+      <div class="d-flex flex-wrap align-items-start gap-2 mt-2">
       {% if pages is not empty %}
       <div class="d-flex flex-wrap gap-2 assetsign-section-pages">
          {% for page in pages %}
@@ -38,7 +38,7 @@
       </div>
       {% endif %}
          {# Issue #611 : ces deux liens sont sous la barre, pour que les six rubriques tiennent sur une ligne. #}
-         <div class="d-flex gap-2 ms-auto">
+         <div class="d-flex flex-wrap justify-content-end gap-2 ms-auto">
             {# Issue #569 : espace du responsable, seulement pour un compte qui a une équipe. #}
             {% if has_team %}
                <a class="btn btn-sm btn-ghost-secondary text-nowrap" href="{{ team_url }}" data-assetsign-team><i class="ti ti-users-group me-1" aria-hidden="true"></i>{{ __('Mon équipe', 'assetsign') }}</a>
