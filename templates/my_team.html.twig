@@ -55,7 +55,10 @@
                 <td>{{ m.firstname }}</td>
                 <td>{{ m.registration_number }}</td>
                 <td>{{ m.email }}</td>
-                <td>
+                <td class="text-nowrap text-end">
+                  {% if m.has_office_plan %}
+                    <a class="btn btn-sm btn-outline-secondary me-1" href="{{ action }}?user={{ m.id }}&amp;office=1" aria-label="{{ __('Localiser le bureau de %s', 'assetsign')|format([m.firstname, m.realname ?: m.login]|filter(v => v)|join(' ')) }}"><i class="ti ti-map-pin me-1" aria-hidden="true"></i>{{ __('Localiser', 'assetsign') }}</a>
+                  {% endif %}
                   <a class="btn btn-sm btn-outline-secondary text-nowrap" href="{{ action }}?user={{ m.id }}"><i class="ti ti-devices me-1"></i>{{ __('Matériel et documents', 'assetsign') }}</a>
                 </td>
               </tr>

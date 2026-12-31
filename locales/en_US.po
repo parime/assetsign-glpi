@@ -17115,6 +17115,42 @@ msgstr "Locations to draw"
 msgid "Enregistrer et dessiner le suivant"
 msgstr "Save and draw the next one"
 
+msgid "Localiser le matériel"
+msgstr "Locate the equipment"
+
+msgid "Localiser le bureau de la personne"
+msgstr "Locate the person's office"
+
+msgid "Bureau de la personne"
+msgstr "The person's office"
+
+msgid "Localiser"
+msgstr "Locate"
+
+#, php-format
+msgid "Localiser le bureau de %s"
+msgstr "Locate the office of %s"
+
+#, php-format
+msgid "Bureau de %s"
+msgstr "Office of %s"
+
+msgid "Lieu recherché"
+msgstr "Location you are looking for"
+
+#, php-format
+msgid "Lieu recherché, mis en évidence sur le plan : %s"
+msgstr "Location you are looking for, highlighted on the floor plan: %s"
+
+msgid ""
+"Si les plans des locaux sont aussi activés, le responsable voit sur le plan "
+"le bureau de chaque personne de son équipe : l'image du plan et ce contour "
+"seulement, sans le matériel ni les autres bureaux."
+msgstr ""
+"If floor plans are also enabled, managers see the office of each person of "
+"their team on the floor plan: only the image of the plan and this outline, "
+"without the equipment or the other offices."
+
 #~ msgid "Configuration assetsign & signature"
 #~ msgstr "Handover & signature configuration"
 

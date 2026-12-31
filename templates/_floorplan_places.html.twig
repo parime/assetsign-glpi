@@ -12,18 +12,20 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
-{# Issue #657 : liste texte des lieux dessinés sur le plan. Paramètres : outlines, source. #}
+{# Issue #657 : liste texte des lieux dessinés sur le plan. Paramètres : outlines, source,
+   focus.outline (lieu cherché, issue #668). #}
 {% set drawn = outlines|filter(o => o.points) %}
 <h4 class="mb-1" tabindex="-1" data-outline-title-list>{{ __('Lieux du plan', 'assetsign') }} (<span data-outline-count>{{ drawn|length }}</span>)</h4>
 <ul class="list-group mb-2" data-outline-list>
   {% for outline in outlines|sort((a, b) => a.name|lower <=> b.name|lower) %}
-    <li class="list-group-item p-2 {{ outline.points ? 'd-flex' : 'd-none' }} align-items-center gap-1" data-outline-row="{{ outline.id }}">
+    <li class="list-group-item p-2 {{ outline.points ? 'd-flex' : 'd-none' }} align-items-center gap-1" data-outline-row="{{ outline.id }}"{% if outline.id == focus.outline %} aria-current="true" data-plan-target="{{ __('Lieu recherché, mis en évidence sur le plan : %s', 'assetsign')|format(outline.name) }}"{% endif %}>
       <div class="flex-grow-1">
         {% if outline.current %}
           <strong>{{ outline.name }}</strong> <span class="badge bg-info-subtle text-info-emphasis">{{ __('Ce lieu', 'assetsign') }}</span>
         {% else %}
           <a class="text-decoration-underline" href="{{ outline.url }}">{{ outline.name }}</a>
         {% endif %}
+        {% if outline.id == focus.outline %}<span class="badge bg-primary-subtle text-primary-emphasis"><i class="ti ti-map-pin me-1" aria-hidden="true"></i>{{ __('Lieu recherché', 'assetsign') }}</span>{% endif %}
         {% if outline.parents %}<span class="d-block small text-secondary">{{ outline.parents }}</span>{% endif %}
       </div>
       {% if outline.can_edit and not outline.current %}

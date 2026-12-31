@@ -18327,6 +18327,48 @@ msgstr ""
 msgid "Un lieu qui le contient a un plan, mais son image est introuvable :"
 msgstr ""
 
+#: src/Assetsign.php:1704
+msgid "Bureau de la personne"
+msgstr ""
+
+#: src/FloorPlanLocator.php:65
+msgid "Localiser le matériel"
+msgstr ""
+
+#: src/FloorPlanLocator.php:79
+msgid "Localiser le bureau de la personne"
+msgstr ""
+
+#: templates/_floorplan_places.html.twig
+msgid "Lieu recherché"
+msgstr ""
+
+#: templates/_floorplan_places.html.twig templates/my_team_office.html.twig
+#, php-format
+msgid "Lieu recherché, mis en évidence sur le plan : %s"
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"Si les plans des locaux sont aussi activés, le responsable voit sur le plan "
+"le bureau de chaque personne de son équipe : l'image du plan et ce contour "
+"seulement, sans le matériel ni les autres bureaux."
+msgstr ""
+
+#: templates/my_team.html.twig
+msgid "Localiser"
+msgstr ""
+
+#: templates/my_team.html.twig
+#, php-format
+msgid "Localiser le bureau de %s"
+msgstr ""
+
+#: templates/my_team_office.html.twig
+#, php-format
+msgid "Bureau de %s"
+msgstr ""
+
 #: templates/_floorplan_picker.html.twig
 msgid "Chercher un lieu"
 msgstr ""

@@ -17,6 +17,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Depuis la fiche de l'étage, la liste « Lieux à dessiner », avec recherche, montre d'abord les lieux sans contour ;
   « Enregistrer et dessiner le suivant » passe au lieu suivant sans recharger la page.
   Suit l'option « Placer le matériel sur le plan des locaux », désactivée par défaut.
+- **Localiser un matériel ou le bureau d'une personne sur le plan** (#668). Boutons « Localiser le matériel » et
+  « Localiser le bureau de la personne » dans l'onglet AssetSign du matériel et sur la fiche de l'utilisateur, et
+  « Localiser » dans « Mon équipe ». Le plan s'ouvre sur le lieu cherché : contour épais, épingle avec son nom, et
+  mention « Lieu recherché » dans la liste. Un bouton n'apparaît que si le lieu a un contour sur un plan que l'on
+  peut voir. En libre-service, le responsable ne voit que l'image du plan et le bureau de la personne, sans le
+  matériel ni les autres lieux. Suit les options des plans et de « Mon équipe », désactivées par défaut.
 - **Application mobile, utilisable sans réseau** (#377). Nouvelle page Parc > AssetSign > Mobile, désactivée par
   défaut (Configuration > Plugins > AssetSign > Général) : le technicien installe AssetSign sur son appareil,
   emporte les inventaires physiques et les fiches pas encore signées qu'il choisit, puis saisit sans réseau : scan

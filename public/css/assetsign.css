@@ -496,6 +496,28 @@
     overflow-y: auto;
 }
 
+/* Lieu cherché par « Localiser » (issue #668) : trait épais, épingle et nom, pas seulement une couleur. */
+.assetsign-plan-outline.is-target polygon {
+    fill: #b42318;
+    fill-opacity: 0.32;
+    stroke: #b42318;
+    stroke-width: 6px;
+}
+
+.assetsign-plan-label.is-target {
+    z-index: 2;
+    display: block;
+    padding: 2px 8px;
+    border: 2px solid #b42318;
+    background: #fff;
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.is-drawing .assetsign-plan-label.is-target {
+    display: none;
+}
+
 /* Un clic sert à placer du matériel ou à poser un point, pas à ouvrir un lieu. */
 .is-editing .assetsign-plan-outline,
 .is-drawing .assetsign-plan-outline,
