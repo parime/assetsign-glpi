@@ -187,23 +187,36 @@
 
     const explain = function (form, texts, hasFiles) {
         const box = document.createElement('div');
-        box.className = 'alert alert-danger w-100';
+        box.className = 'alert alert-danger d-block w-100';
         box.setAttribute('role', 'group');
         box.setAttribute('tabindex', '-1');
         box.setAttribute('data-assetsign-refusal', '');
-        const lines = texts.concat([window.__('Votre saisie est conservée : corrigez-la, puis envoyez de nouveau.', 'assetsign')]);
+        const advice = [() => window.__('Votre saisie est conservée : corrigez-la, puis envoyez de nouveau.', 'assetsign')];
         if (hasFiles) {
-            lines.push(window.__('Choisissez de nouveau les fichiers : le navigateur ne les garde pas.', 'assetsign'));
+            advice.push(() => window.__('Choisissez de nouveau les fichiers : le navigateur ne les garde pas.', 'assetsign'));
         }
         if (form.hasAttribute('data-assetsign-pads')) {
-            lines.push(window.__('Les signatures dessinées sont à refaire.', 'assetsign'));
+            advice.push(() => window.__('Les signatures dessinées sont à refaire.', 'assetsign'));
         }
-        lines.forEach(function (text) {
+        const addLine = function (text) {
             const line = document.createElement('div');
             line.textContent = text;
             box.appendChild(line);
+            return line;
+        };
+        texts.forEach(addLine);
+        const lines = advice.map(function () { return addLine(''); });
+        const translate = function () {
+            lines.forEach(function (line, index) { line.textContent = advice[index](); });
+        };
+        translate();
+        // GLPI charge les traductions après la page.
+        window.jQuery(document).on('ajaxSuccess', function (event, request, settings) {
+            if (/\/locale\.php\?.*domain=assetsign\b/.test(settings.url)) {
+                translate();
+            }
         });
-        box.setAttribute('aria-label', lines[0]);
+        box.setAttribute('aria-label', texts[0]);
         form.insertAdjacentElement('beforebegin', box);
         if (form.getClientRects().length > 0) {
             box.focus();
