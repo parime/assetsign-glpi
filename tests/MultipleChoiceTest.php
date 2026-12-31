@@ -207,7 +207,7 @@ final class MultipleChoiceTest extends AssetsignTestCase
 
        $page = $this->form();
        $this->assertSame([$parent], array_keys($this->selected($page, 'retired_states')));
-       $general = $page->query('//*[@id="tab-general"]')->item(0)->textContent;
+       $general = $page->query('//*[@id="tab-lifecycle"]')->item(0)->textContent;
        $this->assertStringContainsString('PHPUnit 641 donné', $general);
        $this->assertStringContainsString('> perdu', $general, (string) $child);
        $this->assertStringNotContainsString('PHPUnit 641 secret', $general);

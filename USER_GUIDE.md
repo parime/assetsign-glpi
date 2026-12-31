@@ -63,6 +63,17 @@ AssetSign ajoute des onglets aux tickets et aux équipements. **Administration >
 
 ![Page de configuration avec onglets et aperçu en direct](docs/screenshots/config.png)
 
+**Où trouver un réglage de l'onglet Général** :
+
+| Page | Ce qu'on y règle |
+|---|---|
+| Essentiel | Types de matériel gérés, logo, nom de l'entreprise, version du plugin, assistant, export et import |
+| Envoi et relances | Expéditeur, e-mail de test, relances, validité du lien, avis dans Teams, Slack ou Mattermost |
+| Signature et PDF | Signature obligatoire, tapée ou sur place, technicien de la fiche, protection et scellement des PDF, en-tête ISO |
+| Espace des utilisateurs | Intitulé du menu en libre-service, bandeau d'accueil, valeur d'achat, « Signaler un problème », entité des tickets |
+| Renouvellement et prêts | Prêts temporaires, amortissement, États d'un matériel retiré, monnaie, budget du bénéficiaire |
+| Fonctions facultatives | Plans des locaux, application mobile, badges d'accès, regroupements, « Mon équipe », arrivants sans compte |
+
 **Le PDF généré**, identique à ce que l'aperçu en direct affichait déjà avant signature :
 
 ![PDF de remise généré](docs/screenshots/pdf-genere.png)
@@ -974,7 +985,7 @@ Utilisez la version papier. Sur la fiche, le bloc **Version papier (signature à
 Imprimer ne signe rien : la fiche garde son statut, seule l'impression est notée (sur la fiche et dans l'historique du matériel). Une fois le papier signé, scannez-le ou photographiez-le, puis, dans le même bloc, choisissez le fichier (PDF, JPEG ou PNG, 20 Mo au plus), indiquez la date de signature écrite sur le papier et cliquez sur **Joindre et marquer signée sur papier**. La fiche passe à **Signé sur papier** (pastille turquoise, distincte de « Signé ») ; le lien de signature électronique éventuellement envoyé ne fonctionne plus. La section « Preuve de signature » indique la méthode « À la main, sur papier », qui a joint le scan, quand, et l'empreinte SHA-256 du fichier, qui permet de vérifier plus tard qu'il n'a pas été remplacé. Le scan est rattaché au matériel et au bénéficiaire (qui le retrouve dans « Mon matériel »). Ces actions demandent le droit de modifier les attributions ; elles ne sont plus proposées une fois la fiche signée, expirée, annulée ou en attente de contre-signature.
 
 **Et si l'utilisateur n'a pas d'adresse e-mail dans GLPI ?**
-Il est quand même prévenu. Dès qu'un document attend sa signature, un bandeau « Vous avez N documents à signer » s'affiche sur sa page d'accueil GLPI (interface standard comme simplifiée), avec un lien vers la page **Mes documents à signer** : il y voit chaque document en attente et clique sur « Signer » pour l'ouvrir et le signer, exactement comme depuis le lien de l'e-mail. En interface simplifiée, la page a aussi sa propre entrée dans le bandeau principal, à côté de Tickets, Réservations et FAQ : « Mes équipements et documents » par défaut, intitulé modifiable par un administrateur de GLPI (Configuration > Plugins > AssetSign, onglet Général). Le délégué d'une signature et le responsable qui doit contre-signer y voient aussi les documents qui les concernent. Le bandeau peut être désactivé par entité (Configuration > AssetSign, onglet Général).
+Il est quand même prévenu. Dès qu'un document attend sa signature, un bandeau « Vous avez N documents à signer » s'affiche sur sa page d'accueil GLPI (interface standard comme simplifiée), avec un lien vers la page **Mes documents à signer** : il y voit chaque document en attente et clique sur « Signer » pour l'ouvrir et le signer, exactement comme depuis le lien de l'e-mail. En interface simplifiée, la page a aussi sa propre entrée dans le bandeau principal, à côté de Tickets, Réservations et FAQ : « Mon matériel et mes documents » par défaut, intitulé modifiable par un administrateur de GLPI (Configuration > Plugins > AssetSign, onglet Général). Le délégué d'une signature et le responsable qui doit contre-signer y voient aussi les documents qui les concernent. Le bandeau peut être désactivé par entité (Configuration > AssetSign, onglet Général).
 
 **Que se passe-t-il si le bénéficiaire ne signe jamais ?**
 Le plugin relance automatiquement jusqu'à la limite configurée, puis marque la demande comme expirée une fois le délai de validité du lien dépassé. Le technicien peut aussi relancer manuellement à tout moment avant l'expiration.
@@ -1057,6 +1068,17 @@ AssetSign adds tabs to tickets and to assets. **Administration > Profiles**, the
 **Settings, organized by tab, with a live PDF preview** (even before saving): see [INSTALLATION.md](INSTALLATION.md#3-configurer) for the setting details:
 
 ![Page de configuration avec onglets et aperçu en direct](docs/screenshots/config.png)
+
+**Where to find a setting of the General tab**:
+
+| Page | What you set there |
+|---|---|
+| Essentials | Managed equipment types, logo, company name, plugin version, setup assistant, export and import |
+| Sending and reminders | Sender, test e-mail, reminders, link validity, notices in Teams, Slack or Mattermost |
+| Signature and PDF | Required, typed or on-site signature, technician of the form, PDF protection and sealing, ISO header |
+| User area | Self-service menu label, home page banner, purchase value, "Report a problem", entity of the tickets |
+| Renewal and loans | Temporary loans, depreciation, statuses of a retired item, currency, recipient's budget |
+| Optional features | Floor plans, mobile application, access badges, groupings, "My team", newcomers without an account |
 
 **The generated PDF**, identical to what the live preview already showed before signing:
 

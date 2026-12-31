@@ -1490,6 +1490,10 @@
       if (pageButton) {
         pageButton.click();
       }
+      // Le navigateur descend jusqu'à la page visée : on remonte, pour garder les onglets sous les yeux.
+      window.addEventListener('load', function () {
+        window.setTimeout(function () { window.scrollTo(0, 0); }, 0);
+      });
     }
   }
 

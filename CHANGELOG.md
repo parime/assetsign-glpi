@@ -45,8 +45,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   « Matériel à récupérer », avec export CSV pour l'équipe du contrôle d'accès. Rien n'est envoyé à ce système.
   Le numéro du badge n'apparaît en clair que pour les personnes qui peuvent lire le badge ou qui le détiennent.
 
+### Changed
+
+- **Réglages généraux plus faciles à trouver.** L'onglet Général de la configuration, devenu très long, est rangé en
+  six pages : Essentiel, Envoi et relances, Signature et PDF, Espace des utilisateurs, Renouvellement et prêts,
+  Fonctions facultatives. Aucun réglage ne change. Après « Enregistrer », la page se rouvre au même endroit.
+- **L'étape suivante est indiquée.** Une fonction facultative activée affiche un lien vers sa page (plans, application
+  mobile). Après une remise ou une restitution, le message dit si la fiche est en brouillon ou déjà envoyée. Un
+  matériel sans fiche propose « Nouvelle attribution », une action désactivée mène à son réglage, et une demande
+  ouverte ou signée ramène à « Mon matériel et mes documents ».
+- **Mêmes mots partout.** L'entrée du menu en libre-service s'appelle par défaut « Mon matériel et mes documents »,
+  comme la page qu'elle ouvre ; un intitulé personnalisé est conservé. La page des campagnes parle aussi des chartes
+  et des bureaux, et prévient que les demandes partent dès le lancement.
+
 ### Fixed
 
+- **Remise sans destinataire** : le message annonçait à tort « Matériel repris à son utilisateur ». Rien n'est
+  enregistré, et le message demande de choisir la personne.
+- **Petits écrans (320 px)** : « Mes documents signés », « Mon équipe », les campagnes et leur suivi, les départs et le
+  matériel à récupérer s'affichent ligne par ligne, sans défilement horizontal. La configuration, le suivi d'une
+  campagne, le matériel à récupérer, la page Mobile et la fiche ne débordent plus.
+- **Onglets sur une seule ligne à 1280 px** dans toutes les langues du plugin (allemand, espagnol, italien, polonais,
+  portugais et russe passaient à la ligne).
 - **Fiche utilisateur, onglet AssetSign** : le texte du bouton « Préparer une passation groupée » ne déborde
   plus ; le bouton passe à la ligne quand la place manque, en français, en anglais et en allemand.
 - **Mes signatures à 320 px de large** (zoom 400 %) : les documents à signer s'empilent, et le bouton « Signer »
