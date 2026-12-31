@@ -329,7 +329,6 @@
         var row = body.insertRow();
         [label, mine, theirs].forEach(function (text) {
             var cell = row.insertCell();
-            cell.className = 'text-break';
             cell.style.whiteSpace = 'pre-line';
             cell.textContent = text;
         });
