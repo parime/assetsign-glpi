@@ -16972,6 +16972,285 @@ msgstr ""
 msgid "Hors ligne, heure de l'appareil : %s (non certifiée)"
 msgstr "Sin conexión, hora del dispositivo: %s (no certificada)"
 
+msgid "Bureau confirmé. Merci !"
+msgstr "Oficina confirmada. ¡Gracias!"
+
+msgid "Réponse enregistrée : un gestionnaire va vérifier votre bureau."
+msgstr "Respuesta registrada: un gestor va a comprobar su oficina."
+
+msgid "Confirmation du bureau"
+msgstr "Confirmación de la oficina"
+
+msgid ""
+"Cette demande porte sur votre bureau : répondez avec les boutons de la page."
+msgstr "Esta solicitud se refiere a su oficina: responda con los botones de la página."
+
+msgid "Confirmation du bureau d'appartenance"
+msgstr "Confirmación de la oficina asignada"
+
+msgid ""
+"Activez d'abord « Placer le matériel sur le plan des locaux » dans la "
+"configuration de cette entité."
+msgstr "Active primero «Colocar los equipos en el plano de los locales» en la configuración de esta entidad."
+
+#, php-format
+msgid "Confirmation du bureau %s"
+msgstr "Confirmación de la oficina %s"
+
+#, php-format
+msgid "Campagne lancée : %d personne(s) invitée(s) à confirmer leur bureau."
+msgstr "Campaña lanzada: %d persona(s) invitada(s) a confirmar su oficina."
+
+msgid "Bureau à confirmer"
+msgstr "Oficina por confirmar"
+
+msgid "Bureau à confirmer : relance"
+msgstr "Oficina por confirmar: recordatorio"
+
+msgid "Bureau signalé comme faux"
+msgstr "Oficina indicada como incorrecta"
+
+msgid "Bureau de la fiche"
+msgstr "Oficina de la ficha"
+
+msgid "Bureau proposé"
+msgstr "Oficina propuesta"
+
+msgid "Confirmé"
+msgstr "Confirmada"
+
+msgid "À corriger"
+msgstr "Por corregir"
+
+msgid "Corrigé"
+msgstr "Corregida"
+
+msgid "Votre fiche n'indique aucun bureau : proposez le vôtre."
+msgstr "Su ficha no indica ninguna oficina: proponga la suya."
+
+msgid ""
+"Choisissez votre bureau dans la liste, ou décrivez-le dans le commentaire."
+msgstr "Elija su oficina en la lista o descríbala en el comentario."
+
+#, php-format
+msgid "Le commentaire est limité à %d caractères."
+msgstr "El comentario está limitado a %d caracteres."
+
+msgid "Le bureau proposé est déjà celui de votre fiche : confirmez-le."
+msgstr "La oficina propuesta ya es la de su ficha: confírmela."
+
+msgid "Ce bureau n'est pas dans la liste proposée."
+msgstr "Esta oficina no está en la lista propuesta."
+
+msgid "Cette demande n'attend plus de réponse."
+msgstr "Esta solicitud ya no espera respuesta."
+
+msgid ""
+"Le lieu de votre fiche a changé depuis l'ouverture de la page : relisez-le, "
+"puis répondez de nouveau."
+msgstr "El lugar de su ficha ha cambiado desde que se abrió la página: léalo de nuevo y vuelva a responder."
+
+msgid ""
+"Cette correction ne peut plus être appliquée : elle est déjà faite, ou le "
+"lieu de la personne a changé depuis sa réponse."
+msgstr "Esta corrección ya no se puede aplicar: ya está hecha, o el lugar de la persona ha cambiado desde su respuesta."
+
+msgid ""
+"Le bureau proposé n'est plus disponible pour cette personne : modifiez sa "
+"fiche à la main."
+msgstr "La oficina propuesta ya no está disponible para esta persona: modifique su ficha a mano."
+
+msgid "GLPI n'a pas modifié la fiche de cette personne."
+msgstr "GLPI no ha modificado la ficha de esta persona."
+
+#, php-format
+msgid "Bureau corrigé : %1$s, de « %2$s » à « %3$s »"
+msgstr "Oficina corregida: %1$s, de «%2$s» a «%3$s»"
+
+#, php-format
+msgid "Correction appliquée : la fiche de %1$s indique maintenant « %2$s »."
+msgstr "Corrección aplicada: la ficha de %1$s indica ahora «%2$s»."
+
+msgid "Bureau au moment de la réponse"
+msgstr "Oficina en el momento de la respuesta"
+
+msgid "Correction appliquée le"
+msgstr "Corrección aplicada el"
+
+msgid "Lieu changé depuis la réponse"
+msgstr "Lugar cambiado desde la respuesta"
+
+msgid "Correction appliquée par"
+msgstr "Corrección aplicada por"
+
+msgid "Lieu d'une autre entité"
+msgstr "Lugar de otra entidad"
+
+msgid "Lieu supprimé"
+msgstr "Lugar eliminado"
+
+msgid "Aucun lieu dans la fiche"
+msgstr "Ningún lugar en la ficha"
+
+msgid "Aucun plan"
+msgstr "Ningún plano"
+
+msgid "Sans contour sur le plan"
+msgstr "Sin contorno en el plano"
+
+msgid "Dessiné sur le plan"
+msgstr "Dibujada en el plano"
+
+msgid "Plan propre au lieu"
+msgstr "Plano propio del lugar"
+
+msgid "Appliquer à la fiche GLPI"
+msgstr "Aplicar a la ficha de GLPI"
+
+#, php-format
+msgid "Appliquée le %1$s par %2$s"
+msgstr "Aplicada el %1$s por %2$s"
+
+#, php-format
+msgid "Bureau proposé : %s"
+msgstr "Oficina propuesta: %s"
+
+msgid "Correction demandée"
+msgstr "Corrección solicitada"
+
+#, php-format
+msgid "Lieu changé depuis la réponse, donnée pour : %s"
+msgstr "Lugar cambiado desde la respuesta, dada para: %s"
+
+msgid "Vous n'avez pas le droit de modifier la fiche de cette personne."
+msgstr "No tiene derecho a modificar la ficha de esta persona."
+
+msgid "aucun lieu"
+msgstr "ningún lugar"
+
+msgid "À corriger à la main dans la fiche de la personne."
+msgstr "Por corregir a mano en la ficha de la persona."
+
+msgid "Bureaux confirmés"
+msgstr "Oficinas confirmadas"
+
+msgid "Corrigés"
+msgstr "Corregidas"
+
+msgid "Sans contour sur un plan"
+msgstr "Sin contorno en un plano"
+
+#, php-format
+msgid "Cette campagne contient %d réponse(s) sur le bureau des personnes."
+msgstr "Esta campaña contiene %d respuesta(s) sobre la oficina de las personas."
+
+msgid ""
+"Chaque personne du périmètre voit le lieu de sa fiche GLPI, avec son contour "
+"sur le plan s'il est dessiné. Elle confirme en un clic, sans signature, ou "
+"propose le bon bureau. Sa fiche ne change que si vous appliquez la "
+"correction depuis le suivi."
+msgstr "Cada persona del ámbito ve el lugar de su ficha de GLPI, con su contorno en el plano si está dibujado. Confirma con un clic, sin firmar, o propone la oficina correcta. Su ficha solo cambia si usted aplica la corrección desde el seguimiento."
+
+msgid ""
+"Bureau d'appartenance : chaque personne confirme le lieu de sa fiche GLPI, "
+"montré sur le plan s'il y est dessiné, ou signale qu'il est faux. Vous "
+"appliquez les corrections depuis le suivi."
+msgstr "Oficina asignada: cada persona confirma el lugar de su ficha de GLPI, mostrado en el plano si está dibujado, o indica que es incorrecto. Usted aplica las correcciones desde el seguimiento."
+
+msgid "Répondre"
+msgstr "Responder"
+
+#, php-format
+msgid "Bureau confirmé le %1$s : %2$s"
+msgstr "Oficina confirmada el %1$s: %2$s"
+
+#, php-format
+msgid "Bureau de %s"
+msgstr "Oficina de %s"
+
+#, php-format
+msgid "Bureau de la fiche ce jour-là : %s"
+msgstr "Oficina de la ficha ese día: %s"
+
+msgid "Bureau indiqué dans votre fiche GLPI"
+msgstr "Oficina indicada en su ficha de GLPI"
+
+#, php-format
+msgid "Bureau signalé comme faux le %s"
+msgstr "Oficina indicada como incorrecta el %s"
+
+msgid "C'est bien mon bureau"
+msgstr "Sí, es mi oficina"
+
+msgid ""
+"Ce bureau n'est pas encore dessiné sur un plan : répondez d'après son nom."
+msgstr "Esta oficina todavía no está dibujada en un plano: responda según su nombre."
+
+msgid "Ce n'est pas mon bureau"
+msgstr "No es mi oficina"
+
+msgid ""
+"Cette demande ne concerne plus cette personne : aucune réponse n'est "
+"attendue."
+msgstr "Esta solicitud ya no concierne a esta persona: no se espera ninguna respuesta."
+
+msgid ""
+"Choisissez votre bureau, ou décrivez-le s'il n'est pas dans la liste. Votre "
+"fiche ne change pas tout de suite : un gestionnaire vérifie d'abord."
+msgstr "Elija su oficina o descríbala si no está en la lista. Su ficha no cambia de inmediato: un gestor la comprueba primero."
+
+msgid "Envoyer mon bureau"
+msgstr "Enviar mi oficina"
+
+msgid "Indiquez votre bureau"
+msgstr "Indique su oficina"
+
+msgid "La fiche GLPI a été corrigée."
+msgstr "La ficha de GLPI se ha corregido."
+
+msgid ""
+"La fiche GLPI n'est pas encore corrigée : un gestionnaire doit vérifier."
+msgstr "La ficha de GLPI todavía no está corregida: un gestor debe comprobarla."
+
+msgid "Le bureau est le bon"
+msgstr "La oficina es correcta"
+
+msgid "Le bureau n'est pas le bon"
+msgstr "La oficina no es correcta"
+
+#, php-format
+msgid ""
+"Le lieu de la fiche a changé depuis cette réponse. Il indique maintenant : %s"
+msgstr "El lugar de la ficha ha cambiado desde esta respuesta. Ahora indica: %s"
+
+#, php-format
+msgid "Plan de votre bureau : %s"
+msgstr "Plano de su oficina: %s"
+
+#, php-format
+msgid "Plan où votre bureau est entouré : %s"
+msgstr "Plano en el que su oficina está rodeada: %s"
+
+msgid "Suivi de la campagne"
+msgstr "Seguimiento de la campaña"
+
+msgid "Votre bureau"
+msgstr "Su oficina"
+
+msgid "Votre bureau est entouré en violet."
+msgstr "Su oficina está rodeada en violeta."
+
+msgid "Votre fiche n'indique aucun bureau."
+msgstr "Su ficha no indica ninguna oficina."
+
+msgid ""
+"Votre réponse est enregistrée avec la date du jour. Aucune signature n'est "
+"demandée."
+msgstr "Su respuesta se registra con la fecha de hoy. No se pide ninguna firma."
+
+msgid "Campagne de confirmation du bureau"
+msgstr "Campaña de confirmación de la oficina"
+
 #~ msgid "Configuration assetsign & signature"
 #~ msgstr "Configuración de entrega y firma"
 

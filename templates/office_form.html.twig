@@ -104,7 +104,7 @@
               <label class="form-label" for="assetsign-office-comment">{{ __('Commentaire', 'assetsign') }}</label>
               <textarea class="form-control" name="comment" id="assetsign-office-comment" rows="3" maxlength="{{ comment_max }}" aria-describedby="assetsign-office-hint"></textarea>
               <div class="form-text" id="assetsign-office-hint">{{ __('Choisissez votre bureau, ou décrivez-le s\'il n\'est pas dans la liste. Votre fiche ne change pas tout de suite : un gestionnaire vérifie d\'abord.', 'assetsign') }}</div>
-              <button type="submit" name="report_office" value="1" class="btn btn-warning mt-2"><i class="ti ti-send me-1" aria-hidden="true"></i>{{ current ? __('Ce n\'est pas mon bureau', 'assetsign') : __('Envoyer mon bureau', 'assetsign') }}</button>
+              <button type="submit" name="report_office" value="1" class="btn btn-primary mt-2"><i class="ti ti-send me-1" aria-hidden="true"></i>{{ current ? __('Ce n\'est pas mon bureau', 'assetsign') : __('Envoyer mon bureau', 'assetsign') }}</button>
             </form>
           </div>
         </div>

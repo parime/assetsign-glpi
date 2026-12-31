@@ -524,7 +524,7 @@ expect "front/attestation.form.php : plan d'une autre personne"    404 "$(code "
 expect "front/attestation.form.php : plan, campagne de matériel"   404 "$(code "$P/attestation.form.php?id=$(id attestation_A)&plan=1")"
 expect "front/attestation.form.php : plan d'une personne de B"     $NF_OFFICE "$(code "$P/attestation.form.php?id=$OFFICE_B&plan=1")"
 expect "front/campaign.form.php : correction, envoi forgé"         403 "$(forged campaign.form.php "apply_office=$OFFICE_A&id=$(id campaign_office_A)")"
-expect "front/campaign.form.php : correction de B par la campagne de A" 302 "$(post campaign.form.php "apply_office=$OFFICE_B&id=$(id campaign_office_A)")"
+expect "front/campaign.form.php : correction de B par la campagne de A" 404 "$(post campaign.form.php "apply_office=$OFFICE_B&id=$(id campaign_office_A)")"
 if [ "$ROLE" = limited ]; then
   expect "front/campaign.form.php : correction d'une personne de B" 403 "$(post campaign.form.php "apply_office=$OFFICE_B&id=$(id campaign_office_B)")"
   expect "front/mysignatures.php : campagne de bureaux d'un autre responsable" 404 "$(code "$P/mysignatures.php?campaign=$(id campaign_office_A)")"

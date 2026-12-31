@@ -55,7 +55,12 @@ final class ReAuthentication {
     * formulaire. Sans effet sur GLPI 11, ou si le mot de passe vient d'être saisi.
     */
    public static function askForUserUpdate(): void {
-      $method = [User::class, 'checkReAuthenticationOrRedirect'];
+      self::ask(User::class);
+   }
+
+   /** @param class-string $itemtype */
+   private static function ask(string $itemtype): void {
+      $method = [$itemtype, 'checkReAuthenticationOrRedirect'];
       if (is_callable($method)) {
          $method();
       }

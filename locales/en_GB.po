@@ -16753,6 +16753,285 @@ msgstr "Scanned offline: the date above is when GLPI received it."
 msgid "Hors ligne, heure de l'appareil : %s (non certifiée)"
 msgstr "Offline, device time: %s (not certified)"
 
+msgid "Bureau confirmé. Merci !"
+msgstr "Office confirmed. Thank you!"
+
+msgid "Réponse enregistrée : un gestionnaire va vérifier votre bureau."
+msgstr "Answer saved: a manager will check your office."
+
+msgid "Confirmation du bureau"
+msgstr "Office confirmation"
+
+msgid ""
+"Cette demande porte sur votre bureau : répondez avec les boutons de la page."
+msgstr "This request is about your office: answer with the buttons on the page."
+
+msgid "Confirmation du bureau d'appartenance"
+msgstr "Office confirmation"
+
+msgid ""
+"Activez d'abord « Placer le matériel sur le plan des locaux » dans la "
+"configuration de cette entité."
+msgstr "First turn on “Place equipment on a floor plan of the premises” in the configuration of this entity."
+
+#, php-format
+msgid "Confirmation du bureau %s"
+msgstr "Office confirmation %s"
+
+#, php-format
+msgid "Campagne lancée : %d personne(s) invitée(s) à confirmer leur bureau."
+msgstr "Campaign launched: %d person(s) invited to confirm their office."
+
+msgid "Bureau à confirmer"
+msgstr "Office to confirm"
+
+msgid "Bureau à confirmer : relance"
+msgstr "Office to confirm: reminder"
+
+msgid "Bureau signalé comme faux"
+msgstr "Office reported as wrong"
+
+msgid "Bureau de la fiche"
+msgstr "Office in the record"
+
+msgid "Bureau proposé"
+msgstr "Proposed office"
+
+msgid "Confirmé"
+msgstr "Confirmed"
+
+msgid "À corriger"
+msgstr "To correct"
+
+msgid "Corrigé"
+msgstr "Corrected"
+
+msgid "Votre fiche n'indique aucun bureau : proposez le vôtre."
+msgstr "Your record does not show any office: propose yours."
+
+msgid ""
+"Choisissez votre bureau dans la liste, ou décrivez-le dans le commentaire."
+msgstr "Choose your office in the list, or describe it in the comment."
+
+#, php-format
+msgid "Le commentaire est limité à %d caractères."
+msgstr "The comment is limited to %d characters."
+
+msgid "Le bureau proposé est déjà celui de votre fiche : confirmez-le."
+msgstr "The proposed office is already the one in your record: confirm it."
+
+msgid "Ce bureau n'est pas dans la liste proposée."
+msgstr "This office is not in the list offered."
+
+msgid "Cette demande n'attend plus de réponse."
+msgstr "This request no longer needs an answer."
+
+msgid ""
+"Le lieu de votre fiche a changé depuis l'ouverture de la page : relisez-le, "
+"puis répondez de nouveau."
+msgstr "The location in your record has changed since the page was opened: read it again, then answer again."
+
+msgid ""
+"Cette correction ne peut plus être appliquée : elle est déjà faite, ou le "
+"lieu de la personne a changé depuis sa réponse."
+msgstr "This correction can no longer be applied: it is already done, or the person's location has changed since their answer."
+
+msgid ""
+"Le bureau proposé n'est plus disponible pour cette personne : modifiez sa "
+"fiche à la main."
+msgstr "The proposed office is no longer available for this person: update their record by hand."
+
+msgid "GLPI n'a pas modifié la fiche de cette personne."
+msgstr "GLPI did not update this person's record."
+
+#, php-format
+msgid "Bureau corrigé : %1$s, de « %2$s » à « %3$s »"
+msgstr "Office corrected: %1$s, from “%2$s” to “%3$s”"
+
+#, php-format
+msgid "Correction appliquée : la fiche de %1$s indique maintenant « %2$s »."
+msgstr "Correction applied: the record of %1$s now shows “%2$s”."
+
+msgid "Bureau au moment de la réponse"
+msgstr "Office at the time of the answer"
+
+msgid "Correction appliquée le"
+msgstr "Correction applied on"
+
+msgid "Lieu changé depuis la réponse"
+msgstr "Location changed since the answer"
+
+msgid "Correction appliquée par"
+msgstr "Correction applied by"
+
+msgid "Lieu d'une autre entité"
+msgstr "Location of another entity"
+
+msgid "Lieu supprimé"
+msgstr "Deleted location"
+
+msgid "Aucun lieu dans la fiche"
+msgstr "No location in the record"
+
+msgid "Aucun plan"
+msgstr "No floor plan"
+
+msgid "Sans contour sur le plan"
+msgstr "No outline on the floor plan"
+
+msgid "Dessiné sur le plan"
+msgstr "Drawn on the floor plan"
+
+msgid "Plan propre au lieu"
+msgstr "Location's own floor plan"
+
+msgid "Appliquer à la fiche GLPI"
+msgstr "Apply to the GLPI record"
+
+#, php-format
+msgid "Appliquée le %1$s par %2$s"
+msgstr "Applied on %1$s by %2$s"
+
+#, php-format
+msgid "Bureau proposé : %s"
+msgstr "Proposed office: %s"
+
+msgid "Correction demandée"
+msgstr "Correction requested"
+
+#, php-format
+msgid "Lieu changé depuis la réponse, donnée pour : %s"
+msgstr "Location changed since the answer, given for: %s"
+
+msgid "Vous n'avez pas le droit de modifier la fiche de cette personne."
+msgstr "You are not allowed to update this person's record."
+
+msgid "aucun lieu"
+msgstr "no location"
+
+msgid "À corriger à la main dans la fiche de la personne."
+msgstr "To be corrected by hand in the person's record."
+
+msgid "Bureaux confirmés"
+msgstr "Offices confirmed"
+
+msgid "Corrigés"
+msgstr "Corrected"
+
+msgid "Sans contour sur un plan"
+msgstr "No outline on a floor plan"
+
+#, php-format
+msgid "Cette campagne contient %d réponse(s) sur le bureau des personnes."
+msgstr "This campaign contains %d answer(s) about people's offices."
+
+msgid ""
+"Chaque personne du périmètre voit le lieu de sa fiche GLPI, avec son contour "
+"sur le plan s'il est dessiné. Elle confirme en un clic, sans signature, ou "
+"propose le bon bureau. Sa fiche ne change que si vous appliquez la "
+"correction depuis le suivi."
+msgstr "Each person in the scope sees the location in their GLPI record, with its outline on the floor plan if it is drawn. They confirm in one click, without signing, or propose the right office. Their record only changes if you apply the correction from the follow-up."
+
+msgid ""
+"Bureau d'appartenance : chaque personne confirme le lieu de sa fiche GLPI, "
+"montré sur le plan s'il y est dessiné, ou signale qu'il est faux. Vous "
+"appliquez les corrections depuis le suivi."
+msgstr "Office confirmation: each person confirms the location in their GLPI record, shown on the floor plan if it is drawn there, or reports that it is wrong. You apply the corrections from the follow-up."
+
+msgid "Répondre"
+msgstr "Answer"
+
+#, php-format
+msgid "Bureau confirmé le %1$s : %2$s"
+msgstr "Office confirmed on %1$s: %2$s"
+
+#, php-format
+msgid "Bureau de %s"
+msgstr "Office of %s"
+
+#, php-format
+msgid "Bureau de la fiche ce jour-là : %s"
+msgstr "Office in the record that day: %s"
+
+msgid "Bureau indiqué dans votre fiche GLPI"
+msgstr "Office shown in your GLPI record"
+
+#, php-format
+msgid "Bureau signalé comme faux le %s"
+msgstr "Office reported as wrong on %s"
+
+msgid "C'est bien mon bureau"
+msgstr "This is my office"
+
+msgid ""
+"Ce bureau n'est pas encore dessiné sur un plan : répondez d'après son nom."
+msgstr "This office is not drawn on a floor plan yet: answer from its name."
+
+msgid "Ce n'est pas mon bureau"
+msgstr "This is not my office"
+
+msgid ""
+"Cette demande ne concerne plus cette personne : aucune réponse n'est "
+"attendue."
+msgstr "This request no longer concerns this person: no answer is expected."
+
+msgid ""
+"Choisissez votre bureau, ou décrivez-le s'il n'est pas dans la liste. Votre "
+"fiche ne change pas tout de suite : un gestionnaire vérifie d'abord."
+msgstr "Choose your office, or describe it if it is not in the list. Your record does not change right away: a manager checks first."
+
+msgid "Envoyer mon bureau"
+msgstr "Send my office"
+
+msgid "Indiquez votre bureau"
+msgstr "Tell us your office"
+
+msgid "La fiche GLPI a été corrigée."
+msgstr "The GLPI record has been corrected."
+
+msgid ""
+"La fiche GLPI n'est pas encore corrigée : un gestionnaire doit vérifier."
+msgstr "The GLPI record is not corrected yet: a manager must check."
+
+msgid "Le bureau est le bon"
+msgstr "The office is right"
+
+msgid "Le bureau n'est pas le bon"
+msgstr "The office is wrong"
+
+#, php-format
+msgid ""
+"Le lieu de la fiche a changé depuis cette réponse. Il indique maintenant : %s"
+msgstr "The location in the record has changed since this answer. It now shows: %s"
+
+#, php-format
+msgid "Plan de votre bureau : %s"
+msgstr "Floor plan of your office: %s"
+
+#, php-format
+msgid "Plan où votre bureau est entouré : %s"
+msgstr "Floor plan where your office is outlined: %s"
+
+msgid "Suivi de la campagne"
+msgstr "Campaign follow-up"
+
+msgid "Votre bureau"
+msgstr "Your office"
+
+msgid "Votre bureau est entouré en violet."
+msgstr "Your office is outlined in purple."
+
+msgid "Votre fiche n'indique aucun bureau."
+msgstr "Your record does not show any office."
+
+msgid ""
+"Votre réponse est enregistrée avec la date du jour. Aucune signature n'est "
+"demandée."
+msgstr "Your answer is saved with today's date. No signature is requested."
+
+msgid "Campagne de confirmation du bureau"
+msgstr "Office confirmation campaign"
+
 #~ msgid "Configuration assetsign & signature"
 #~ msgstr "Handover & signature configuration"
 
