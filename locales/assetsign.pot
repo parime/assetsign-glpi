@@ -17264,7 +17264,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: src/Api/AssetsignFormController.php:310
-msgid "Fiche de remise envoyée pour signature."
+msgid "Fiche envoyée pour signature."
 msgstr ""
 
 #: src/Api/AssetsignFormController.php:319

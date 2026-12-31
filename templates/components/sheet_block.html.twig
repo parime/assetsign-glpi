@@ -19,8 +19,7 @@
 {% set is_reopened = opened_block|default('') == name %}
 <details class="card mb-2 assetsign-sheet-block" id="{{ id|default('assetsign-block-' ~ name) }}"{{ open|default(false) or is_reopened ? ' open' : '' }}{{ is_reopened ? ' data-assetsign-reopened' : '' }}>
   <summary class="card-header flex-wrap gap-2">
-    <i class="ti ti-chevron-right assetsign-sheet-block-arrow" aria-hidden="true"></i>
-    <h3 class="card-title mb-0"><i class="ti ti-{{ icon }} me-1" aria-hidden="true"></i>{{ title }}</h3>
+    <h3 class="card-title mb-0"><i class="ti ti-chevron-right assetsign-sheet-block-arrow me-2" aria-hidden="true"></i><i class="ti ti-{{ icon }} me-1" aria-hidden="true"></i>{{ title }}</h3>
     {% for badge in badges|default([]) %}
       <span class="badge text-wrap text-start {{ badge.class|default('bg-secondary-subtle text-secondary-emphasis') }}">{% if badge.icon|default('') %}<i class="ti ti-{{ badge.icon }} me-1" aria-hidden="true"></i>{% endif %}{{ badge.label }}</span>
     {% endfor %}

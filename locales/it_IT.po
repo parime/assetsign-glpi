@@ -3590,9 +3590,6 @@ msgstr "Chiedere conferma prima di inviare la scheda di consegna"
 msgid "Envoyer pour signature"
 msgstr "Invia per la firma"
 
-msgid "Fiche de remise envoyée pour signature."
-msgstr "Scheda di consegna inviata per la firma."
-
 msgid "Fiche de remise à envoyer"
 msgstr "Scheda di consegna da inviare"
 
@@ -18421,3 +18418,6 @@ msgstr "Profilo di dotazione creato: resta da assegnarlo."
 
 msgid "Retour à AssetSign dans GLPI"
 msgstr "Torna ad AssetSign in GLPI"
+
+msgid "Fiche envoyée pour signature."
+msgstr "Scheda inviata per la firma."

@@ -684,6 +684,10 @@
 }
 
 /* Fiche : blocs repliés, dont l'en-tête dit ce qu'ils contiennent. */
+:not(.assetsign-sheet-block) + .assetsign-sheet-block {
+    margin-top: 1rem;
+}
+
 .assetsign-sheet-block > summary {
     cursor: pointer;
     list-style: none;
@@ -700,6 +704,10 @@
 .assetsign-sheet-block > summary:focus-visible {
     outline: 2px solid var(--tblr-primary);
     outline-offset: 2px;
+}
+
+.assetsign-sheet-block-arrow {
+    display: inline-block;
 }
 
 .assetsign-sheet-block[open] > summary .assetsign-sheet-block-arrow {

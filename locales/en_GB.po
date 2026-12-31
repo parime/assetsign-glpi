@@ -3548,9 +3548,6 @@ msgstr "Ask for confirmation before sending the handover form"
 msgid "Envoyer pour signature"
 msgstr "Send for signature"
 
-msgid "Fiche de remise envoyée pour signature."
-msgstr "Handover form sent for signature."
-
 msgid "Fiche de remise à envoyer"
 msgstr "Handover form to send"
 
@@ -18100,3 +18097,6 @@ msgstr ""
 
 msgid "Retour à AssetSign dans GLPI"
 msgstr "Back to AssetSign in GLPI"
+
+msgid "Fiche envoyée pour signature."
+msgstr "Form sent for signature."

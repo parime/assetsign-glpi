@@ -3623,9 +3623,6 @@ msgstr "Vor dem Senden des Übergabeformulars um Bestätigung bitten"
 msgid "Envoyer pour signature"
 msgstr "Zur Unterschrift senden"
 
-msgid "Fiche de remise envoyée pour signature."
-msgstr "Übergabeformular zur Unterschrift gesendet."
-
 msgid "Fiche de remise à envoyer"
 msgstr "Zu sendendes Übergabeformular"
 
@@ -18606,3 +18603,6 @@ msgstr "Ausstattungsprofil erstellt: Es muss noch zugewiesen werden."
 
 msgid "Retour à AssetSign dans GLPI"
 msgstr "Zurück zu AssetSign in GLPI"
+
+msgid "Fiche envoyée pour signature."
+msgstr "Formular zur Unterschrift gesendet."

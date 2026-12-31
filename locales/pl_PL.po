@@ -3592,9 +3592,6 @@ msgstr "Pytaj o potwierdzenie przed wysłaniem formularza przekazania"
 msgid "Envoyer pour signature"
 msgstr "Wyślij do podpisu"
 
-msgid "Fiche de remise envoyée pour signature."
-msgstr "Formularz przekazania wysłany do podpisu."
-
 msgid "Fiche de remise à envoyer"
 msgstr "Formularz przekazania do wysłania"
 
@@ -18315,3 +18312,6 @@ msgstr "Profil wyposażenia utworzony: pozostaje go przypisać."
 
 msgid "Retour à AssetSign dans GLPI"
 msgstr "Powrót do AssetSign w GLPI"
+
+msgid "Fiche envoyée pour signature."
+msgstr "Formularz wysłany do podpisu."

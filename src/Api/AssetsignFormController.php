@@ -307,7 +307,7 @@ final class AssetsignFormController
       }
        $assetsign->sendDraft($kept);
 
-       return __('Fiche de remise envoyée pour signature.', 'assetsign');
+       return __('Fiche envoyée pour signature.', 'assetsign');
    }
 
     /** Issue #193 : pose, change ou retire la date de retour prevue d'une attribution. */

@@ -6183,10 +6183,6 @@ msgstr "Делегирование отозвано: исходный получ
 msgid "Élément ajouté : il apparaît sur le document."
 msgstr "Позиция добавлена: она отображается в документе."
 
-#: src/Api/AssetsignFormController.php:227
-msgid "Fiche de remise envoyée pour signature."
-msgstr "Акт выдачи отправлен на подпись."
-
 #: src/Api/AssetsignFormController.php:236
 msgid "Remise définitive : aucune date de retour."
 msgstr "Постоянная выдача: без даты возврата."
@@ -19679,3 +19675,6 @@ msgstr "Профиль оснащения создан: осталось его 
 
 msgid "Retour à AssetSign dans GLPI"
 msgstr "Вернуться к AssetSign в GLPI"
+
+msgid "Fiche envoyée pour signature."
+msgstr "Документ отправлен на подпись."

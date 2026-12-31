@@ -820,7 +820,7 @@
 
     {# Issue #369 : photos de l'etat des lieux (remise, restitution avec comparaison avant/apres). #}
     {% if condition_photos|default(null) %}
-      {% embed '@assetsign/components/sheet_block.html.twig' with {name: 'photos', icon: 'camera', title: __('Photos de l\'état des lieux', 'assetsign'), badges: [{label: _n('%d photo', '%d photos', condition_photos.photos|length, 'assetsign')|format(condition_photos.photos|length), class: 'bg-primary-subtle text-primary-emphasis'}, condition_photos.in_pdf ? {label: __('Reproduites dans le PDF', 'assetsign'), class: 'bg-success-subtle text-success-emphasis', icon: 'file-type-pdf'} : {label: __('Empreintes seules dans le PDF', 'assetsign'), icon: 'fingerprint'}], id: 'assetsign-photos'} %}
+      {% embed '@assetsign/components/sheet_block.html.twig' with {name: 'photos', icon: 'camera', title: __('Photos de l\'état des lieux', 'assetsign'), badges: [{label: _n('%d photo', '%d photos', condition_photos.photos|length, 'assetsign')|format(condition_photos.photos|length), class: condition_photos.photos|length ? 'bg-primary-subtle text-primary-emphasis' : 'bg-secondary-subtle text-secondary-emphasis'}, condition_photos.in_pdf ? {label: __('Reproduites dans le PDF', 'assetsign'), class: 'bg-success-subtle text-success-emphasis', icon: 'file-type-pdf'} : {label: __('Empreintes seules dans le PDF', 'assetsign'), icon: 'fingerprint'}], id: 'assetsign-photos'} %}
         {% block body %}
         {% include '@assetsign/_condition_photos.html.twig' with {photos: condition_photos} %}
         {% endblock %}
