@@ -407,7 +407,7 @@ final class BadgeTest extends AssetsignTestCase
    public function testExpiredAccessOnlyRemovesTheExpiredOne(): void {
       $badge = $this->badge('PHPUNIT-EXPIRE', $this->holderId);
       BadgeAccess::add($badge, $this->profile('Chantier'), date('Y-m-d', strtotime('-1 day')));
-      BadgeAccess::add($badge, $this->profile('Dernier jour'), date('Y-m-d'));
+      BadgeAccess::add($badge, $this->profile('Atelier'), date('Y-m-d'));
       BadgeAccess::add($badge, $this->profile('Bureaux'), '');
       self::assertSame([BadgeRemoval::REASON_EXPIRED], $this->reasons($badge));
       $line = array_column(BadgeWatch::collect(), null, 'name')['PHPUNIT-EXPIRE'];
@@ -415,7 +415,7 @@ final class BadgeTest extends AssetsignTestCase
 
       BadgeRemoval::confirm($badge);
       self::assertSame([], $this->reasons($badge));
-      self::assertSame(['Bureaux', 'Dernier jour'], array_column(BadgeAccess::forDisplay($badge), 'name'));
+      self::assertSame(['Atelier', 'Bureaux'], array_column(BadgeAccess::forDisplay($badge), 'name'));
       BadgeRemoval::undo($badge);
       self::assertSame([BadgeRemoval::REASON_EXPIRED], $this->reasons($badge));
    }
