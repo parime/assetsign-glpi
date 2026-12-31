@@ -350,6 +350,9 @@ final class BadgeWatch
     * @return list<array<string, mixed>>
     */
    public static function forDeparture(Departure $departure): array {
+      if (!Badge::isUsedAnywhere()) {
+         return [];
+      }
       $usersId = (int) $departure->fields['users_id'];
       $items = [];
       foreach ($departure->getChildren() as $sheet) {
@@ -374,7 +377,11 @@ final class BadgeWatch
          if (!$item instanceof CommonDBTM || !$item->getFromDB($id) || !Badge::isBadge($item)) {
             continue;
          }
-         $badges[] = self::departureLine($item, $usersId);
+         $line = self::departureLine($item, $usersId);
+         // Badge remis depuis à quelqu'un d'autre : ses accès ne relèvent plus de ce départ.
+         if ($line['confirmed'] !== null || in_array((int) $item->fields['users_id'], [0, $usersId], true)) {
+            $badges[] = $line;
+         }
       }
 
       return $badges;
@@ -385,7 +392,7 @@ final class BadgeWatch
       $sheets = self::lastSheets($item::class, [$item->getID()])[$item->getID()] ?? null;
       $since = ($sheets['handover']['users_id'] ?? 0) === $usersId ? $sheets['handover']['date'] : '';
       $confirmed = null;
-      $accesses = BadgeAccess::forDisplay($item);
+      $accesses = in_array((int) $item->fields['users_id'], [0, $usersId], true) ? BadgeAccess::forDisplay($item) : [];
       foreach (BadgeRemoval::rowsFor($item::class, [$item->getID()])[$item->getID()] ?? [] as $row) {
          if ($row['date_removed'] !== null && (int) $row['users_id'] === $usersId && $row['date_removed'] >= $since
             && (int) $row['reason'] !== BadgeRemoval::REASON_EXPIRED

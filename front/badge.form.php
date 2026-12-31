@@ -95,7 +95,7 @@ try {
             throw new \Glpi\Exception\Http\NotFoundHttpException();
          }
          foreach (BadgeWatch::forDeparture($departure) as $badge) {
-            if ($badge['itemtype'] === $item::class && $badge['items_id'] === $item->getID()) {
+            if ($badge['itemtype'] === $item::class && $badge['items_id'] === $item->getID() && $badge['confirmed'] === null) {
                $leavingUserId = (int) $departure->fields['users_id'];
             }
          }

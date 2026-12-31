@@ -570,6 +570,28 @@ final class BadgeTest extends AssetsignTestCase
       self::assertGreaterThan(0, (int) $this->reload($departure)->fields['document_id_summary']);
    }
 
+   public function testBadgeGivenToSomeoneElseLeavesTheDeparture(): void {
+      global $DB;
+      $badge = $this->badge('PHPUNIT-REPRIS', $this->holderId);
+      BadgeAccess::add($badge, $this->profile('Zone technique'), '');
+      $departure = Departure::prepareFor($this->holderId, DepartureLogic::TRIGGER_MANUAL);
+      self::assertNotNull($departure);
+      self::assertSame(1, BadgeWatch::countPending($departure));
+
+      $next = $this->createTestUser('Zoe', 'Suivante', ['entities_id' => $this->entityId]);
+      $DB->update($badge::getTable(), ['users_id' => $next], ['id' => $badge->getID()]);
+      self::assertSame([], BadgeWatch::forDeparture($departure));
+      self::assertSame(['Zone technique'], array_column(BadgeAccess::forDisplay($badge), 'name'));
+
+      // Retrait confirmé avant la nouvelle remise : seul ce qui a été retiré reste dans ce départ.
+      $DB->update($badge::getTable(), ['users_id' => $this->holderId], ['id' => $badge->getID()]);
+      BadgeRemoval::confirm($this->reload($badge), $this->holderId);
+      $DB->update($badge::getTable(), ['users_id' => $next], ['id' => $badge->getID()]);
+      BadgeAccess::add($this->reload($badge), $this->profile('Bureaux'), '');
+      $lines = BadgeWatch::forDeparture($departure);
+      self::assertSame(['Zone technique'], array_column($lines[0]['accesses'], 'name'));
+   }
+
    public function testReportingALossDeclaresTheBadge(): void {
       $badge = $this->badge('PHPUNIT-SIGNALE', $this->holderId);
       $broken = $this->badge('PHPUNIT-CASSE', $this->holderId);
