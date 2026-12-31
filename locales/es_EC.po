@@ -16127,6 +16127,10 @@ msgstr "Ver las ubicaciones"
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Puntos de control de mantenimiento"
 
+#: templates/template_form.html.twig
+msgid "La charte historique des campagnes reprend le texte propre à ce gabarit, même case décochée : cochez la case pour le modifier."
+msgstr "La carta histórica de las campañas recoge el texto propio de esta plantilla, aunque la casilla esté desmarcada: marque la casilla para modificarlo."
+
 msgid "Ouvrir le document (PDF)"
 msgstr "Abrir el documento (PDF)"
 

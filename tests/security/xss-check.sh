@@ -26,6 +26,14 @@ JAR=$(mktemp)
 FAIL=0
 RENDERED=0
 id() { jq -r ".$1" <<< "$IDS"; }
+# GLPI 11 protège ses formulaires par un jeton ; GLPI 12 par l'origine de la requête, que le navigateur
+# annonce dans Sec-Fetch-Site. ORIGIN accompagne chaque envoi.
+MAJOR=$(id glpi_major)
+case $MAJOR in
+  11) ORIGIN=() ;;
+  12) ORIGIN=(-H 'Sec-Fetch-Site: same-origin') ;;
+  *) echo "::error::version de GLPI inconnue : $MAJOR"; exit 1 ;;
+esac
 login() {
   for try in 1 2 3 4 5; do
     rm -f "$JAR"
@@ -82,11 +90,27 @@ for url in \
 done
 # Issue #605 : la page de préparation n'existe qu'une fois des personnes choisies.
 token=$(curl -s -c "$JAR" -b "$JAR" "$BASE/front/central.php" | grep -o 'glpi:csrf_token" content="[^"]*"' | sed 's/.*content="//;s/"//')
-curl -s -o /dev/null -c "$JAR" -b "$JAR" -d "id=$(id charter_A)&prepare=all&_glpi_csrf_token=$token" "$P/chartercompliance.php"
+curl -s -o /dev/null -c "$JAR" -b "$JAR" "${ORIGIN[@]}" -d "id=$(id charter_A)&prepare=all&_glpi_csrf_token=$token" "$P/chartercompliance.php"
 check "front/chartercompliance.php : campagne préparée" "$P/chartercompliance.php?id=$(id charter_A)&prepare=1"
 for t in 'GlpiPlugin\Assetsign\Assetsign' 'GlpiPlugin\Assetsign\PassportEvent' 'GlpiPlugin\Assetsign\Maintenance' 'GlpiPlugin\Assetsign\Movement' 'GlpiPlugin\Assetsign\WipeAttestation' 'GlpiPlugin\Assetsign\CustodyCase'; do
   check "onglet $t (ordinateur)" "$(tab Computer "$t" "$(id computer_A)")"
 done
+# GLPI 12 ne sert les onglets d'une fiche utilisateur qu'après une nouvelle saisie du mot de passe : sans
+# elle, les trois onglets ci-dessous répondent 403 et ne seraient pas vérifiés.
+if [ "$MAJOR" = 12 ]; then
+  user_page() { curl -s -o /dev/null -w '%{http_code} %{redirect_url}' -c "$JAR" -b "$JAR" "$BASE/front/user.form.php?id=$(id partant_A)"; }
+  got=$(user_page)
+  if [ "$got" != "302 $BASE/ReAuth/Prompt" ]; then
+    echo "::error::fiche utilisateur : attendu la demande de mot de passe, obtenu $got"; FAIL=1
+  fi
+  curl -s -o /dev/null -c "$JAR" -b "$JAR" "${ORIGIN[@]}" --data-urlencode "user_input=glpi" "$BASE/ReAuth/Verify"
+  got=$(user_page)
+  if [ "$got" = "200 " ]; then
+    echo "OK  fiche utilisateur ouverte après la nouvelle saisie du mot de passe"
+  else
+    echo "::error::fiche utilisateur : toujours fermée après la saisie du mot de passe ($got)"; FAIL=1
+  fi
+fi
 for t in 'GlpiPlugin\Assetsign\Assetsign' 'GlpiPlugin\Assetsign\PassportEvent'; do
   check "onglet $t (utilisateur)" "$(tab User "$t" "$(id partant_A)")"
 done
@@ -118,12 +142,13 @@ else
   echo "::error::front/recovery.php : attendu 403 pour le bénéficiaire, obtenu $recovery_code"; FAIL=1
 fi
 # Issue #507 : le délai d'alerte (réglage par entité) ne se modifie qu'avec le droit de configuration
-# du plugin : refusé (403) au bénéficiaire, avec un jeton CSRF valide.
+# du plugin : refusé (403) au bénéficiaire, avec un envoi valide (jeton sur GLPI 11,
+# même origine sur GLPI 12).
 config_token=$(curl -s -c "$JAR" -b "$JAR" "$BASE/front/preference.php" | grep -o 'glpi:csrf_token" content="[^"]*"' | sed 's/.*content="//;s/"//')
-if [ -z "$config_token" ]; then
+if [ "$MAJOR" = 11 ] && [ -z "$config_token" ]; then
   echo "::error::jeton CSRF introuvable pour le bénéficiaire : le refus du réglage ne serait pas prouvé"; FAIL=1
 else
-  config_code=$(curl -s -o /dev/null -w '%{http_code}' -c "$JAR" -b "$JAR" \
+  config_code=$(curl -s -o /dev/null -w '%{http_code}' -c "$JAR" -b "$JAR" "${ORIGIN[@]}" \
     -d "update=1&entities_id=$(id a)&recovery_end_date_days=5&_glpi_csrf_token=$config_token" "$P/config.php")
   if [ "$config_code" = 403 ]; then
     echo "OK  front/config.php : délai d'alerte refusé au bénéficiaire (403)"

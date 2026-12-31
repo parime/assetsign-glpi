@@ -166,6 +166,7 @@ class Template extends Compat\Base\TemplateBase
            // Issue #607 : dernier gabarit par défaut de sa catégorie à l'entité racine.
            'is_last_default' => !$isNew && $this->isLastRootDefault(),
            'intervention_type' => Assetsign::TYPE_INTERVENTION,
+           'handover_type'   => Assetsign::TYPE_HANDOVER,
            'multi_entities'  => \Session::isMultiEntitiesMode(),
            'entity_name'     => \Dropdown::getDropdownName('glpi_entities', (int) $this->fields['entities_id']),
            'entity_dropdown_safe_html' => $isNew ? \Entity::dropdown([

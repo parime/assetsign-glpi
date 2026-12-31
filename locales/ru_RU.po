@@ -17497,6 +17497,10 @@ msgstr "Показать пользователей"
 msgid "Voir les lieux"
 msgstr "Показать местоположения"
 
+#: templates/template_form.html.twig
+msgid "La charte historique des campagnes reprend le texte propre à ce gabarit, même case décochée : cochez la case pour le modifier."
+msgstr "Историческая хартия кампаний использует собственный текст этого шаблона, даже если флажок снят: установите флажок, чтобы изменить его."
+
 msgid "Ouvrir le document (PDF)"
 msgstr "Открыть документ (PDF)"
 

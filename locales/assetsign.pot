@@ -17346,6 +17346,12 @@ msgid ""
 "pour votre profil."
 msgstr ""
 
+#: templates/template_form.html.twig
+msgid ""
+"La charte historique des campagnes reprend le texte propre à ce gabarit, "
+"même case décochée : cochez la case pour le modifier."
+msgstr ""
+
 #: templates/_damage_help.html.twig
 msgid ""
 "Au clavier : bouton « Ajouter un repère », puis flèches pour le déplacer et "

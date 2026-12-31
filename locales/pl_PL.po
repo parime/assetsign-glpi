@@ -16118,6 +16118,10 @@ msgstr "Pokaż użytkowników"
 msgid "Voir les lieux"
 msgstr "Pokaż lokalizacje"
 
+#: templates/template_form.html.twig
+msgid "La charte historique des campagnes reprend le texte propre à ce gabarit, même case décochée : cochez la case pour le modifier."
+msgstr "Historyczny regulamin kampanii korzysta z własnego tekstu tego szablonu, nawet gdy pole nie jest zaznaczone: zaznacz pole, aby go zmienić."
+
 msgid "Ouvrir le document (PDF)"
 msgstr "Otwórz dokument (PDF)"
 
