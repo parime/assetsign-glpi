@@ -396,7 +396,11 @@ final class OfflineCreationTest extends AssetsignTestCase
     /** Le numero d'un badge rendu avec le materiel est masque sans droit de lecture sur le badge. */
    public function testBadgeNumberOfAReturnedItemIsMaskedWithoutTheRight(): void {
        global $CFG_GLPI;
-       $savedConfig = $CFG_GLPI;
+       // GLPI inscrit le type dans plusieurs listes de $CFG_GLPI, un objet sur GLPI 12 : copie clé par clé.
+       $savedConfig = [];
+      foreach ($CFG_GLPI as $key => $value) {
+          $savedConfig[$key] = $value;
+      }
        $property = new \ReflectionProperty(AbstractDefinitionManager::class, 'definitions');
        $manager = AssetDefinitionManager::getInstance();
        $savedDefinitions = $property->getValue($manager);
@@ -422,7 +426,9 @@ final class OfflineCreationTest extends AssetsignTestCase
           $this->assertStringNotContainsString('0004915377', (string) json_encode(OfflineApp::sheetForDevice($sheet)));
       } finally {
           $property->setValue($manager, $savedDefinitions);
-          $CFG_GLPI = $savedConfig;
+         foreach ($savedConfig as $key => $value) {
+             $CFG_GLPI[$key] = $value;
+         }
       }
    }
 }
