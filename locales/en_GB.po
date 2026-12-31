@@ -2843,13 +2843,6 @@ msgstr ""
 "When a document (handover, return, donation...) is waiting for your "
 "signature, it will appear here."
 
-msgid ""
-"Ces documents attendent votre signature. Cliquez sur « Signer » pour lire le "
-"document puis le signer."
-msgstr ""
-"These documents are waiting for your signature. Click \"Sign\" to read the "
-"document and then sign it."
-
 msgid "Document"
 msgstr "Document"
 
@@ -3235,9 +3228,6 @@ msgid ""
 msgstr ""
 "Discrepancy reported: a ticket has been opened and the asset manager will "
 "get back to you."
-
-msgid "Campagnes d'attestation de détention"
-msgstr "Holding attestation campaigns"
 
 msgid "Nouvelle campagne"
 msgstr "New campaign"
@@ -4951,17 +4941,6 @@ msgstr ""
 msgid "Avis dans un outil de messagerie"
 msgstr "Notices in a messaging tool"
 
-msgid ""
-"Un message est publié dans un canal Teams, Slack ou Mattermost (webhook "
-"entrant) quand une fiche est envoyée et à chaque relance. Il ne contient "
-"jamais le lien de signature personnel : seulement un lien vers « Mes "
-"signatures », qui demande la connexion du bénéficiaire."
-msgstr ""
-"A message is posted in a Teams, Slack or Mattermost channel (incoming "
-"webhook) when a form is sent and at each reminder. It never contains the "
-"personal signature link: only a link to \"My signatures\", which requires "
-"the beneficiary to log in."
-
 msgid "Outil"
 msgstr "Tool"
 
@@ -5509,12 +5488,6 @@ msgstr "Take the equipment back from its current user: they sign the return."
 
 msgid "Retour à la liste"
 msgstr "Back to the list"
-
-msgid ""
-"Saisissez au moins deux caractères du nom, du n° de série ou du n° "
-"d'inventaire."
-msgstr ""
-"Enter at least two characters of the name, serial number or inventory number."
 
 msgid "Vendre le matériel, avec son prix et sa date de vente."
 msgstr "Sell the equipment, with its price and sale date."
@@ -6817,13 +6790,6 @@ msgid ""
 msgstr ""
 "Follow the progress of signatures and send reminders if needed. A departure "
 "is prepared from the AssetSign tab of the person's account."
-
-msgid ""
-"Les campagnes d'attestation de détention : chaque personne confirme le "
-"matériel qu'elle détient, ou signale un écart."
-msgstr ""
-"Holding attestation campaigns: each person confirms the equipment they hold, "
-"or reports a discrepancy."
 
 msgid ""
 "Lancez une campagne avec « Nouvelle campagne », puis suivez le taux de "
@@ -8469,9 +8435,6 @@ msgstr ""
 "Used for the fleet renewal amounts and the price on sale forms (e.g. €, $, "
 "CHF). Numbers follow the format chosen in your GLPI preferences."
 
-msgid "Devise du prix : onglet Général, section Renouvellement du parc."
-msgstr "Price currency: General tab, Fleet renewal section."
-
 msgid ""
 "Durée par défaut, matériels retirés, devise et changement mensuel : "
 "Configuration"
@@ -8870,9 +8833,6 @@ msgstr ""
 "This person has no profile in any entity within your scope: ask an "
 "administrator to authorize them in your entity, or to give you access to "
 "theirs."
-
-msgid "Mes équipements et documents"
-msgstr "My equipment and documents"
 
 msgid "Intitulé de l'entrée dans l'interface simplifiée"
 msgstr "Label of the entry in the simplified interface"
@@ -15240,19 +15200,6 @@ msgstr "Synchronise the equipment of pending people"
 msgid "Montrer à chaque personne la valeur d'achat de son matériel"
 msgstr "Show each person the purchase value of their equipment"
 
-msgid ""
-"La valeur vient de l'onglet Gestion du matériel. Elle s'affiche dans « Mon "
-"matériel » et à la signature d'une campagne d'attestation de détention, puis "
-"figure dans le PDF signé. Un matériel sans valeur n'affiche rien. La devise "
-"est celle de l'entité du matériel (« Symbole monétaire », plus haut sur "
-"cette page). Réglage de l'entité de la personne ou de la campagne."
-msgstr ""
-"The value comes from the Management tab of the item. It is shown in \"My "
-"equipment\" and when signing a holding attestation campaign, then appears in "
-"the signed PDF. An item without a value shows nothing. The currency is that "
-"of the item's entity (\"Currency symbol\", higher on this page). Setting of "
-"the entity of the person or of the campaign."
-
 msgid "Renommer"
 msgstr "Rename"
 
@@ -15471,9 +15418,6 @@ msgstr "Floor plan"
 
 msgid "Plan du lieu %s"
 msgstr "Floor plan of %s"
-
-msgid "Plan enregistré. Placez maintenant le matériel."
-msgstr "Floor plan saved. Now place the equipment."
 
 msgid "Plan du lieu ajouté"
 msgstr "Floor plan added"
@@ -17968,3 +17912,102 @@ msgstr "When I left"
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Maintenance checklist items"
+
+msgid "Enregistrer la remarque"
+msgstr "Save the comment"
+
+msgid "Retour à « Mon matériel et mes documents »"
+msgstr "Back to \"My equipment and documents\""
+
+msgid "Essentiel"
+msgstr "Essentials"
+
+msgid "Envoi et relances"
+msgstr "Sending and reminders"
+
+msgid "Signature et PDF"
+msgstr "Signature and PDF"
+
+msgid "Espace des utilisateurs"
+msgstr "User area"
+
+msgid "Renouvellement et prêts"
+msgstr "Renewal and loans"
+
+msgid "Fonctions facultatives"
+msgstr "Optional features"
+
+msgid "Pour placer ce matériel, activez « Modifier les positions » au-dessus du plan."
+msgstr "To place this equipment, turn on \"Edit positions\" above the plan."
+
+msgid "Qui envoie les demandes de signature, quand relancer, et où prévenir en plus des e-mails."
+msgstr "Who sends the signature requests, when to send reminders, and where to notify in addition to e-mails."
+
+msgid "Un message est publié dans un canal Teams, Slack ou Mattermost (webhook entrant) quand une fiche est envoyée et à chaque relance. Il ne contient jamais le lien de signature personnel : seulement un lien vers « Mon matériel et mes documents », qui demande la connexion du bénéficiaire."
+msgstr "A message is posted in a Teams, Slack or Mattermost channel (incoming webhook) when a form is sent and at each reminder. It never contains the personal signature link: only a link to \"My equipment and documents\", which requires the beneficiary to log in."
+
+msgid "Comment les personnes signent, et ce que contient le PDF signé."
+msgstr "How people sign, and what the signed PDF contains."
+
+msgid "Ce que chaque personne voit et peut faire dans « Mon matériel et mes documents »."
+msgstr "What each person sees and can do in \"My equipment and documents\"."
+
+msgid "La valeur vient de l'onglet Gestion du matériel. Elle s'affiche dans « Mon matériel » et à la signature d'une campagne d'attestation de détention, puis figure dans le PDF signé. Un matériel sans valeur n'affiche rien. La devise est celle de l'entité du matériel (« Symbole monétaire », page « Renouvellement et prêts »). Réglage de l'entité de la personne ou de la campagne."
+msgstr "The value comes from the Management tab of the item. It is shown in \"My equipment\" and when signing a holding attestation campaign, then appears in the signed PDF. An item without a value shows nothing. The currency is that of the item's entity (\"Currency symbol\", \"Renewal and loans\" page). Setting of the entity of the person or of the campaign."
+
+msgid "Prêts, renouvellement du parc, budget et monnaie des montants."
+msgstr "Loans, fleet renewal, budget and currency of the amounts."
+
+msgid "Fonctions facultatives, désactivées par défaut. Cochez celle qu'il vous faut, enregistrez, puis suivez le lien affiché sous son texte."
+msgstr "Optional features, disabled by default. Tick the one you need, save, then follow the link shown below its text."
+
+msgid "Pour ouvrir un plan, le profil doit avoir le droit GLPI « Lieux » en lecture ; pour déposer l'image et tracer les bureaux, en modification."
+msgstr "To open a floor plan, the profile needs the GLPI \"Locations\" right to read; to upload the image and outline the offices, to update."
+
+msgid "Ouvrir les lieux pour déposer un plan"
+msgstr "Open the locations to upload a floor plan"
+
+msgid "Ouvrir la page Mobile"
+msgstr "Open the Mobile page"
+
+msgid "Devise du prix : elle se règle dans Général > Renouvellement et prêts."
+msgstr "Price currency: set in General > Renewal and loans."
+
+msgid "Ces demandes attendent votre signature ou votre réponse. Cliquez sur le bouton de la ligne pour lire le document avant de signer ou de répondre."
+msgstr "These requests are waiting for your signature or your answer. Click the button on the line to read the document before signing or answering."
+
+msgid "Demandé par"
+msgstr "Requested by"
+
+msgid "Au lancement, chaque personne du périmètre reçoit aussitôt sa demande par e-mail. Elle la retrouve aussi dans « Mon matériel et mes documents »."
+msgstr "When you launch it, each person in the scope immediately receives their request by e-mail. They also find it in \"My equipment and documents\"."
+
+msgid "Aucune attribution enregistrée pour cette personne."
+msgstr "No handover recorded for this person."
+
+msgid "La création automatique des fiches de remise et de restitution n'est pas activée pour cette entité."
+msgstr "Handover and return forms are not created automatically for this entity."
+
+msgid "Vérifiez l'orthographe, ou cherchez par une partie du nom, du n° de série ou du n° d'inventaire (deux caractères au moins). Seul le matériel que vous pouvez ouvrir dans GLPI est proposé."
+msgstr "Check the spelling, or search by part of the name, serial number or inventory number (at least two characters). Only the equipment you can open in GLPI is listed."
+
+msgid "Activer une action dans la configuration de l'entité"
+msgstr "Enable an action in the entity's configuration"
+
+msgid "Rien n'a été enregistré : choisissez d'abord la personne qui reçoit le matériel."
+msgstr "Nothing was saved: first choose the person who receives the equipment."
+
+msgid "La fiche est en brouillon : complétez-la, puis cliquez sur « Envoyer pour signature »."
+msgstr "The form is a draft: complete it, then click \"Send for signature\"."
+
+msgid "La fiche est partie à la signature : la personne peut la signer dès maintenant."
+msgstr "The form has been sent for signature: the person can sign it now."
+
+msgid "La fiche est créée."
+msgstr "The form has been created."
+
+msgid "Plan enregistré. Activez « Modifier les positions », au-dessus du plan, pour y placer le matériel."
+msgstr "Floor plan saved. Turn on \"Edit positions\", above the plan, to place the equipment on it."
+
+msgid "Les campagnes demandent la même chose à plusieurs personnes à la fois : confirmer le matériel qu'elles détiennent, signer une charte ou confirmer leur bureau."
+msgstr "Campaigns ask several people for the same thing at once: confirm the equipment they hold, sign a charter or confirm their office."

@@ -2868,13 +2868,6 @@ msgstr ""
 "Quand un document (remise, restitution, don...) attendra votre signature, il "
 "apparaîtra ici."
 
-msgid ""
-"Ces documents attendent votre signature. Cliquez sur « Signer » pour lire le "
-"document puis le signer."
-msgstr ""
-"Ces documents attendent votre signature. Cliquez sur « Signer » pour lire le "
-"document puis le signer."
-
 msgid "Document"
 msgstr "Document"
 
@@ -3263,9 +3256,6 @@ msgid ""
 msgstr ""
 "Écart signalé : un ticket a été ouvert, le gestionnaire du parc va vous "
 "recontacter."
-
-msgid "Campagnes d'attestation de détention"
-msgstr "Campagnes d'attestation de détention"
 
 msgid "Nouvelle campagne"
 msgstr "Nouvelle campagne"
@@ -5012,17 +5002,6 @@ msgstr ""
 msgid "Avis dans un outil de messagerie"
 msgstr "Avis dans un outil de messagerie"
 
-msgid ""
-"Un message est publié dans un canal Teams, Slack ou Mattermost (webhook "
-"entrant) quand une fiche est envoyée et à chaque relance. Il ne contient "
-"jamais le lien de signature personnel : seulement un lien vers « Mes "
-"signatures », qui demande la connexion du bénéficiaire."
-msgstr ""
-"Un message est publié dans un canal Teams, Slack ou Mattermost (webhook "
-"entrant) quand une fiche est envoyée et à chaque relance. Il ne contient "
-"jamais le lien de signature personnel : seulement un lien vers « Mes "
-"signatures », qui demande la connexion du bénéficiaire."
-
 msgid "Outil"
 msgstr "Outil"
 
@@ -5580,13 +5559,6 @@ msgstr ""
 
 msgid "Retour à la liste"
 msgstr "Retour à la liste"
-
-msgid ""
-"Saisissez au moins deux caractères du nom, du n° de série ou du n° "
-"d'inventaire."
-msgstr ""
-"Saisissez au moins deux caractères du nom, du n° de série ou du n° "
-"d'inventaire."
 
 msgid "Vendre le matériel, avec son prix et sa date de vente."
 msgstr "Vendre le matériel, avec son prix et sa date de vente."
@@ -6909,13 +6881,6 @@ msgid ""
 msgstr ""
 "Suivez l'avancement des signatures et relancez si besoin. Un départ se "
 "prépare depuis l'onglet AssetSign du compte de la personne."
-
-msgid ""
-"Les campagnes d'attestation de détention : chaque personne confirme le "
-"matériel qu'elle détient, ou signale un écart."
-msgstr ""
-"Les campagnes d'attestation de détention : chaque personne confirme le "
-"matériel qu'elle détient, ou signale un écart."
 
 msgid ""
 "Lancez une campagne avec « Nouvelle campagne », puis suivez le taux de "
@@ -8592,9 +8557,6 @@ msgstr ""
 "de vente (ex. : €, $, CHF). Les nombres suivent le format choisi dans vos "
 "préférences GLPI."
 
-msgid "Devise du prix : onglet Général, section Renouvellement du parc."
-msgstr "Devise du prix : onglet Général, section Renouvellement du parc."
-
 msgid ""
 "Durée par défaut, matériels retirés, devise et changement mensuel : "
 "Configuration"
@@ -9000,9 +8962,6 @@ msgstr ""
 "Cette personne n'a de profil dans aucune entité de votre périmètre : "
 "demandez à un administrateur de l'habiliter dans votre entité, ou de vous "
 "donner accès à la sienne."
-
-msgid "Mes équipements et documents"
-msgstr "Mes équipements et documents"
 
 msgid "Intitulé de l'entrée dans l'interface simplifiée"
 msgstr "Intitulé de l'entrée dans l'interface simplifiée"
@@ -15477,19 +15436,6 @@ msgstr "Synchroniser le matériel des personnes en attente"
 msgid "Montrer à chaque personne la valeur d'achat de son matériel"
 msgstr "Montrer à chaque personne la valeur d'achat de son matériel"
 
-msgid ""
-"La valeur vient de l'onglet Gestion du matériel. Elle s'affiche dans « Mon "
-"matériel » et à la signature d'une campagne d'attestation de détention, puis "
-"figure dans le PDF signé. Un matériel sans valeur n'affiche rien. La devise "
-"est celle de l'entité du matériel (« Symbole monétaire », plus haut sur "
-"cette page). Réglage de l'entité de la personne ou de la campagne."
-msgstr ""
-"La valeur vient de l'onglet Gestion du matériel. Elle s'affiche dans « Mon "
-"matériel » et à la signature d'une campagne d'attestation de détention, puis "
-"figure dans le PDF signé. Un matériel sans valeur n'affiche rien. La devise "
-"est celle de l'entité du matériel (« Symbole monétaire », plus haut sur "
-"cette page). Réglage de l'entité de la personne ou de la campagne."
-
 msgid "Renommer"
 msgstr "Renommer"
 
@@ -15712,9 +15658,6 @@ msgstr "Plan"
 
 msgid "Plan du lieu %s"
 msgstr "Plan du lieu %s"
-
-msgid "Plan enregistré. Placez maintenant le matériel."
-msgstr "Plan enregistré. Placez maintenant le matériel."
 
 msgid "Plan du lieu ajouté"
 msgstr "Plan du lieu ajouté"
@@ -18254,3 +18197,102 @@ msgstr "À mon départ"
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Points de contrôle de maintenance"
+
+msgid "Enregistrer la remarque"
+msgstr "Enregistrer la remarque"
+
+msgid "Retour à « Mon matériel et mes documents »"
+msgstr "Retour à « Mon matériel et mes documents »"
+
+msgid "Essentiel"
+msgstr "Essentiel"
+
+msgid "Envoi et relances"
+msgstr "Envoi et relances"
+
+msgid "Signature et PDF"
+msgstr "Signature et PDF"
+
+msgid "Espace des utilisateurs"
+msgstr "Espace des utilisateurs"
+
+msgid "Renouvellement et prêts"
+msgstr "Renouvellement et prêts"
+
+msgid "Fonctions facultatives"
+msgstr "Fonctions facultatives"
+
+msgid "Pour placer ce matériel, activez « Modifier les positions » au-dessus du plan."
+msgstr "Pour placer ce matériel, activez « Modifier les positions » au-dessus du plan."
+
+msgid "Qui envoie les demandes de signature, quand relancer, et où prévenir en plus des e-mails."
+msgstr "Qui envoie les demandes de signature, quand relancer, et où prévenir en plus des e-mails."
+
+msgid "Un message est publié dans un canal Teams, Slack ou Mattermost (webhook entrant) quand une fiche est envoyée et à chaque relance. Il ne contient jamais le lien de signature personnel : seulement un lien vers « Mon matériel et mes documents », qui demande la connexion du bénéficiaire."
+msgstr "Un message est publié dans un canal Teams, Slack ou Mattermost (webhook entrant) quand une fiche est envoyée et à chaque relance. Il ne contient jamais le lien de signature personnel : seulement un lien vers « Mon matériel et mes documents », qui demande la connexion du bénéficiaire."
+
+msgid "Comment les personnes signent, et ce que contient le PDF signé."
+msgstr "Comment les personnes signent, et ce que contient le PDF signé."
+
+msgid "Ce que chaque personne voit et peut faire dans « Mon matériel et mes documents »."
+msgstr "Ce que chaque personne voit et peut faire dans « Mon matériel et mes documents »."
+
+msgid "La valeur vient de l'onglet Gestion du matériel. Elle s'affiche dans « Mon matériel » et à la signature d'une campagne d'attestation de détention, puis figure dans le PDF signé. Un matériel sans valeur n'affiche rien. La devise est celle de l'entité du matériel (« Symbole monétaire », page « Renouvellement et prêts »). Réglage de l'entité de la personne ou de la campagne."
+msgstr "La valeur vient de l'onglet Gestion du matériel. Elle s'affiche dans « Mon matériel » et à la signature d'une campagne d'attestation de détention, puis figure dans le PDF signé. Un matériel sans valeur n'affiche rien. La devise est celle de l'entité du matériel (« Symbole monétaire », page « Renouvellement et prêts »). Réglage de l'entité de la personne ou de la campagne."
+
+msgid "Prêts, renouvellement du parc, budget et monnaie des montants."
+msgstr "Prêts, renouvellement du parc, budget et monnaie des montants."
+
+msgid "Fonctions facultatives, désactivées par défaut. Cochez celle qu'il vous faut, enregistrez, puis suivez le lien affiché sous son texte."
+msgstr "Fonctions facultatives, désactivées par défaut. Cochez celle qu'il vous faut, enregistrez, puis suivez le lien affiché sous son texte."
+
+msgid "Pour ouvrir un plan, le profil doit avoir le droit GLPI « Lieux » en lecture ; pour déposer l'image et tracer les bureaux, en modification."
+msgstr "Pour ouvrir un plan, le profil doit avoir le droit GLPI « Lieux » en lecture ; pour déposer l'image et tracer les bureaux, en modification."
+
+msgid "Ouvrir les lieux pour déposer un plan"
+msgstr "Ouvrir les lieux pour déposer un plan"
+
+msgid "Ouvrir la page Mobile"
+msgstr "Ouvrir la page Mobile"
+
+msgid "Devise du prix : elle se règle dans Général > Renouvellement et prêts."
+msgstr "Devise du prix : elle se règle dans Général > Renouvellement et prêts."
+
+msgid "Ces demandes attendent votre signature ou votre réponse. Cliquez sur le bouton de la ligne pour lire le document avant de signer ou de répondre."
+msgstr "Ces demandes attendent votre signature ou votre réponse. Cliquez sur le bouton de la ligne pour lire le document avant de signer ou de répondre."
+
+msgid "Demandé par"
+msgstr "Demandé par"
+
+msgid "Au lancement, chaque personne du périmètre reçoit aussitôt sa demande par e-mail. Elle la retrouve aussi dans « Mon matériel et mes documents »."
+msgstr "Au lancement, chaque personne du périmètre reçoit aussitôt sa demande par e-mail. Elle la retrouve aussi dans « Mon matériel et mes documents »."
+
+msgid "Aucune attribution enregistrée pour cette personne."
+msgstr "Aucune attribution enregistrée pour cette personne."
+
+msgid "La création automatique des fiches de remise et de restitution n'est pas activée pour cette entité."
+msgstr "La création automatique des fiches de remise et de restitution n'est pas activée pour cette entité."
+
+msgid "Vérifiez l'orthographe, ou cherchez par une partie du nom, du n° de série ou du n° d'inventaire (deux caractères au moins). Seul le matériel que vous pouvez ouvrir dans GLPI est proposé."
+msgstr "Vérifiez l'orthographe, ou cherchez par une partie du nom, du n° de série ou du n° d'inventaire (deux caractères au moins). Seul le matériel que vous pouvez ouvrir dans GLPI est proposé."
+
+msgid "Activer une action dans la configuration de l'entité"
+msgstr "Activer une action dans la configuration de l'entité"
+
+msgid "Rien n'a été enregistré : choisissez d'abord la personne qui reçoit le matériel."
+msgstr "Rien n'a été enregistré : choisissez d'abord la personne qui reçoit le matériel."
+
+msgid "La fiche est en brouillon : complétez-la, puis cliquez sur « Envoyer pour signature »."
+msgstr "La fiche est en brouillon : complétez-la, puis cliquez sur « Envoyer pour signature »."
+
+msgid "La fiche est partie à la signature : la personne peut la signer dès maintenant."
+msgstr "La fiche est partie à la signature : la personne peut la signer dès maintenant."
+
+msgid "La fiche est créée."
+msgstr "La fiche est créée."
+
+msgid "Plan enregistré. Activez « Modifier les positions », au-dessus du plan, pour y placer le matériel."
+msgstr "Plan enregistré. Activez « Modifier les positions », au-dessus du plan, pour y placer le matériel."
+
+msgid "Les campagnes demandent la même chose à plusieurs personnes à la fois : confirmer le matériel qu'elles détiennent, signer une charte ou confirmer leur bureau."
+msgstr "Les campagnes demandent la même chose à plusieurs personnes à la fois : confirmer le matériel qu'elles détiennent, signer une charte ou confirmer leur bureau."

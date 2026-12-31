@@ -521,10 +521,6 @@ msgstr ""
 "Подпись делегирована. Назначенный человек получит свою ссылку по электронной "
 "почте."
 
-#: templates/campaign_list.html.twig
-msgid "Campagnes d'attestation de détention"
-msgstr "Кампании подтверждения наличия оборудования"
-
 #: templates/campaign_list.html.twig templates/campaign_form.html.twig
 msgid "Nouvelle campagne"
 msgstr "Новая кампания"
@@ -3061,18 +3057,6 @@ msgid "Avis dans un outil de messagerie"
 msgstr "Уведомления в мессенджере"
 
 #: templates/config_form.html.twig
-msgid ""
-"Un message est publié dans un canal Teams, Slack ou Mattermost (webhook "
-"entrant) quand une fiche est envoyée et à chaque relance. Il ne contient "
-"jamais le lien de signature personnel : seulement un lien vers « Mes "
-"signatures », qui demande la connexion du bénéficiaire."
-msgstr ""
-"При отправке акта и при каждом напоминании в канал Teams, Slack или "
-"Mattermost (входящий вебхук) публикуется сообщение. Оно никогда не содержит "
-"персональную ссылку для подписи - только ссылку на «Мои подписи», для "
-"которой получателю нужно войти в систему."
-
-#: templates/config_form.html.twig
 msgid "Outil"
 msgstr "Инструмент"
 
@@ -4418,14 +4402,6 @@ msgid ""
 msgstr ""
 "Когда документ (выдача, возврат, передача в дар...) будет ожидать вашей "
 "подписи, он появится здесь."
-
-#: templates/my_signatures.html.twig
-msgid ""
-"Ces documents attendent votre signature. Cliquez sur « Signer » pour lire le "
-"document puis le signer."
-msgstr ""
-"Эти документы ожидают вашей подписи. Нажмите «Подписать», чтобы прочитать "
-"документ, а затем подписать его."
 
 #: templates/my_signatures.html.twig
 msgid "Contre-signature (responsable)"
@@ -5784,13 +5760,6 @@ msgstr "Найти"
 #: templates/assetsign_new.html.twig
 msgid "Aucun matériel trouvé."
 msgstr "Оборудование не найдено."
-
-#: templates/assetsign_new.html.twig
-msgid ""
-"Saisissez au moins deux caractères du nom, du n° de série ou du n° "
-"d'inventaire."
-msgstr ""
-"Введите не менее двух символов названия, серийного или инвентарного номера."
 
 #: templates/assetsign_new.html.twig
 msgid "Choisir un autre matériel"
@@ -7689,14 +7658,6 @@ msgid ""
 msgstr ""
 "Отслеживайте ход подписания и при необходимости отправляйте напоминания. "
 "Увольнение готовится с вкладки AssetSign учётной записи сотрудника."
-
-#: src/MenuSection.php:87
-msgid ""
-"Les campagnes d'attestation de détention : chaque personne confirme le "
-"matériel qu'elle détient, ou signale un écart."
-msgstr ""
-"Кампании подтверждения наличия: каждый сотрудник подтверждает имеющееся у "
-"него оборудование или сообщает о расхождении."
 
 #: src/MenuSection.php:88
 msgid ""
@@ -9974,9 +9935,6 @@ msgstr ""
 "Используются для сумм обновления парка и цены в актах продажи (например, €, "
 "$, CHF). Числа отображаются в формате, выбранном в ваших настройках GLPI."
 
-msgid "Devise du prix : onglet Général, section Renouvellement du parc."
-msgstr "Валюта цены: вкладка «Общие», раздел «Обновление парка»."
-
 msgid ""
 "Durée par défaut, matériels retirés, devise et changement mensuel : "
 "Configuration"
@@ -10384,9 +10342,6 @@ msgstr ""
 "У этого человека нет профиля ни в одной организации вашей области: попросите "
 "администратора назначить его в вашу организацию или дать вам доступ к его "
 "организации."
-
-msgid "Mes équipements et documents"
-msgstr "Моё оборудование и документы"
 
 msgid "Intitulé de l'entrée dans l'interface simplifiée"
 msgstr "Название пункта в упрощённом интерфейсе"
@@ -16833,19 +16788,6 @@ msgstr "Синхронизировать оборудование ожидающ
 msgid "Montrer à chaque personne la valeur d'achat de son matériel"
 msgstr "Показывать каждому человеку стоимость покупки его оборудования"
 
-msgid ""
-"La valeur vient de l'onglet Gestion du matériel. Elle s'affiche dans « Mon "
-"matériel » et à la signature d'une campagne d'attestation de détention, puis "
-"figure dans le PDF signé. Un matériel sans valeur n'affiche rien. La devise "
-"est celle de l'entité du matériel (« Symbole monétaire », plus haut sur "
-"cette page). Réglage de l'entité de la personne ou de la campagne."
-msgstr ""
-"Стоимость берётся из вкладки «Управление» оборудования. Она показывается в "
-"разделе «Моё оборудование» и при подписании кампании подтверждения владения, "
-"а затем указывается в подписанном PDF. Для оборудования без стоимости ничего "
-"не показывается. Валюта соответствует организации оборудования («Символ "
-"валюты», выше на этой странице). Настройка организации человека или кампании."
-
 msgid "Renommer"
 msgstr "Переименовать"
 
@@ -17068,9 +17010,6 @@ msgstr "План"
 
 msgid "Plan du lieu %s"
 msgstr "План места %s"
-
-msgid "Plan enregistré. Placez maintenant le matériel."
-msgstr "План сохранён. Теперь разместите оборудование."
 
 msgid "Plan du lieu ajouté"
 msgstr "План места добавлен"
@@ -19556,3 +19495,102 @@ msgstr "Взять с собой для этих актов"
 
 msgid "À mon départ"
 msgstr "На момент моего ухода"
+
+msgid "Enregistrer la remarque"
+msgstr "Сохранить замечание"
+
+msgid "Retour à « Mon matériel et mes documents »"
+msgstr "Вернуться в «Моё оборудование и документы»"
+
+msgid "Essentiel"
+msgstr "Основное"
+
+msgid "Envoi et relances"
+msgstr "Отправка и напоминания"
+
+msgid "Signature et PDF"
+msgstr "Подпись и PDF"
+
+msgid "Espace des utilisateurs"
+msgstr "Раздел пользователей"
+
+msgid "Renouvellement et prêts"
+msgstr "Обновление и выдача на время"
+
+msgid "Fonctions facultatives"
+msgstr "Дополнительные функции"
+
+msgid "Pour placer ce matériel, activez « Modifier les positions » au-dessus du plan."
+msgstr "Чтобы разместить это оборудование, включите «Изменить положение» над планом."
+
+msgid "Qui envoie les demandes de signature, quand relancer, et où prévenir en plus des e-mails."
+msgstr "Кто отправляет запросы на подпись, когда напоминать и куда сообщать помимо электронной почты."
+
+msgid "Un message est publié dans un canal Teams, Slack ou Mattermost (webhook entrant) quand une fiche est envoyée et à chaque relance. Il ne contient jamais le lien de signature personnel : seulement un lien vers « Mon matériel et mes documents », qui demande la connexion du bénéficiaire."
+msgstr "При отправке акта и при каждом напоминании в канал Teams, Slack или Mattermost (входящий вебхук) публикуется сообщение. Оно никогда не содержит персональную ссылку для подписи - только ссылку на «Моё оборудование и документы», для которой получателю нужно войти в систему."
+
+msgid "Comment les personnes signent, et ce que contient le PDF signé."
+msgstr "Как люди подписывают документы и что содержит подписанный PDF."
+
+msgid "Ce que chaque personne voit et peut faire dans « Mon matériel et mes documents »."
+msgstr "Что каждый человек видит и может делать в разделе «Моё оборудование и документы»."
+
+msgid "La valeur vient de l'onglet Gestion du matériel. Elle s'affiche dans « Mon matériel » et à la signature d'une campagne d'attestation de détention, puis figure dans le PDF signé. Un matériel sans valeur n'affiche rien. La devise est celle de l'entité du matériel (« Symbole monétaire », page « Renouvellement et prêts »). Réglage de l'entité de la personne ou de la campagne."
+msgstr "Стоимость берётся из вкладки «Управление» оборудования. Она показывается в разделе «Моё оборудование» и при подписании кампании подтверждения владения, а затем указывается в подписанном PDF. Для оборудования без стоимости ничего не показывается. Валюта соответствует организации оборудования («Символ валюты», страница «Обновление и выдача на время»). Настройка организации человека или кампании."
+
+msgid "Prêts, renouvellement du parc, budget et monnaie des montants."
+msgstr "Выдача на время, обновление парка, бюджет и валюта сумм."
+
+msgid "Fonctions facultatives, désactivées par défaut. Cochez celle qu'il vous faut, enregistrez, puis suivez le lien affiché sous son texte."
+msgstr "Дополнительные функции, по умолчанию отключены. Отметьте нужную, сохраните и перейдите по ссылке под её описанием."
+
+msgid "Pour ouvrir un plan, le profil doit avoir le droit GLPI « Lieux » en lecture ; pour déposer l'image et tracer les bureaux, en modification."
+msgstr "Чтобы открыть план, профилю нужно право GLPI «Местоположения» на чтение; чтобы загрузить изображение и обвести кабинеты, на изменение."
+
+msgid "Ouvrir les lieux pour déposer un plan"
+msgstr "Открыть местоположения, чтобы загрузить план"
+
+msgid "Ouvrir la page Mobile"
+msgstr "Открыть страницу «Мобильное»"
+
+msgid "Devise du prix : elle se règle dans Général > Renouvellement et prêts."
+msgstr "Валюта цены: настраивается в «Общие» > «Обновление и выдача на время»."
+
+msgid "Ces demandes attendent votre signature ou votre réponse. Cliquez sur le bouton de la ligne pour lire le document avant de signer ou de répondre."
+msgstr "Эти запросы ждут вашей подписи или ответа. Нажмите кнопку в строке, чтобы прочитать документ перед подписанием или ответом."
+
+msgid "Demandé par"
+msgstr "Запросил"
+
+msgid "Au lancement, chaque personne du périmètre reçoit aussitôt sa demande par e-mail. Elle la retrouve aussi dans « Mon matériel et mes documents »."
+msgstr "При запуске каждый человек из охвата сразу получает запрос по электронной почте. Он также найдёт его в разделе «Моё оборудование и документы»."
+
+msgid "Aucune attribution enregistrée pour cette personne."
+msgstr "Для этого человека нет зарегистрированных выдач."
+
+msgid "La création automatique des fiches de remise et de restitution n'est pas activée pour cette entité."
+msgstr "Автоматическое создание актов выдачи и возврата не включено для этой организации."
+
+msgid "Vérifiez l'orthographe, ou cherchez par une partie du nom, du n° de série ou du n° d'inventaire (deux caractères au moins). Seul le matériel que vous pouvez ouvrir dans GLPI est proposé."
+msgstr "Проверьте написание или ищите по части названия, серийного или инвентарного номера (не менее двух символов). Показывается только оборудование, которое вы можете открыть в GLPI."
+
+msgid "Activer une action dans la configuration de l'entité"
+msgstr "Включить действие в конфигурации организации"
+
+msgid "Rien n'a été enregistré : choisissez d'abord la personne qui reçoit le matériel."
+msgstr "Ничего не сохранено: сначала выберите человека, который получает оборудование."
+
+msgid "La fiche est en brouillon : complétez-la, puis cliquez sur « Envoyer pour signature »."
+msgstr "Акт сохранён как черновик: заполните его, затем нажмите «Отправить на подпись»."
+
+msgid "La fiche est partie à la signature : la personne peut la signer dès maintenant."
+msgstr "Акт отправлен на подпись: человек может подписать его уже сейчас."
+
+msgid "La fiche est créée."
+msgstr "Акт создан."
+
+msgid "Plan enregistré. Activez « Modifier les positions », au-dessus du plan, pour y placer le matériel."
+msgstr "План сохранён. Включите «Изменить положение» над планом, чтобы разместить оборудование."
+
+msgid "Les campagnes demandent la même chose à plusieurs personnes à la fois : confirmer le matériel qu'elles détiennent, signer une charte ou confirmer leur bureau."
+msgstr "Кампании просят нескольких человек об одном и том же: подтвердить оборудование, которым они владеют, подписать правила или подтвердить свой кабинет."

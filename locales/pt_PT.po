@@ -2863,13 +2863,6 @@ msgstr ""
 "Quando um documento (entrega, devolução, doação...) aguardar a sua "
 "assinatura, ele aparecerá aqui."
 
-msgid ""
-"Ces documents attendent votre signature. Cliquez sur « Signer » pour lire le "
-"document puis le signer."
-msgstr ""
-"Estes documentos aguardam a sua assinatura. Clique em \"Assinar\" para ler o "
-"documento e depois assiná-lo."
-
 msgid "Document"
 msgstr "Documento"
 
@@ -3260,9 +3253,6 @@ msgid ""
 msgstr ""
 "Divergência informada: um chamado foi aberto e o responsável pelo patrimônio "
 "entrará em contato."
-
-msgid "Campagnes d'attestation de détention"
-msgstr "Campanhas de declaração de posse"
 
 msgid "Nouvelle campagne"
 msgstr "Nova campanha"
@@ -5004,17 +4994,6 @@ msgstr ""
 msgid "Avis dans un outil de messagerie"
 msgstr "Avisos em uma ferramenta de mensagens"
 
-msgid ""
-"Un message est publié dans un canal Teams, Slack ou Mattermost (webhook "
-"entrant) quand une fiche est envoyée et à chaque relance. Il ne contient "
-"jamais le lien de signature personnel : seulement un lien vers « Mes "
-"signatures », qui demande la connexion du bénéficiaire."
-msgstr ""
-"Uma mensagem é publicada em um canal do Teams, Slack ou Mattermost (webhook "
-"de entrada) quando um termo é enviado e a cada lembrete. Ela nunca contém o "
-"link pessoal de assinatura: apenas um link para \"Minhas assinaturas\", que "
-"exige que o beneficiário faça login."
-
 msgid "Outil"
 msgstr "Ferramenta"
 
@@ -5573,13 +5552,6 @@ msgstr "Retirar o equipamento do usuário atual: ele assina a devolução."
 
 msgid "Retour à la liste"
 msgstr "Voltar à lista"
-
-msgid ""
-"Saisissez au moins deux caractères du nom, du n° de série ou du n° "
-"d'inventaire."
-msgstr ""
-"Digite pelo menos dois caracteres do nome, do n.º de série ou do n.º de "
-"inventário."
 
 msgid "Vendre le matériel, avec son prix et sa date de vente."
 msgstr "Vender o equipamento, com o preço e a data de venda."
@@ -6898,13 +6870,6 @@ msgid ""
 msgstr ""
 "Acompanhe o andamento das assinaturas e lembre se necessário. Um "
 "desligamento é preparado na aba AssetSign da conta da pessoa."
-
-msgid ""
-"Les campagnes d'attestation de détention : chaque personne confirme le "
-"matériel qu'elle détient, ou signale un écart."
-msgstr ""
-"As campanhas de atestado de posse: cada pessoa confirma o equipamento que "
-"possui, ou informa uma divergência."
 
 msgid ""
 "Lancez une campagne avec « Nouvelle campagne », puis suivez le taux de "
@@ -8575,9 +8540,6 @@ msgstr ""
 "(ex.: €, $, CHF). Os números seguem o formato escolhido nas suas "
 "preferências do GLPI."
 
-msgid "Devise du prix : onglet Général, section Renouvellement du parc."
-msgstr "Moeda do preço: aba Geral, seção Renovação do parque."
-
 msgid ""
 "Durée par défaut, matériels retirés, devise et changement mensuel : "
 "Configuration"
@@ -8981,9 +8943,6 @@ msgid ""
 msgstr ""
 "Esta pessoa não tem perfil em nenhuma entidade do seu escopo: peça a um "
 "administrador que a habilite na sua entidade ou que lhe dê acesso à dela."
-
-msgid "Mes équipements et documents"
-msgstr "Meus equipamentos e documentos"
 
 msgid "Intitulé de l'entrée dans l'interface simplifiée"
 msgstr "Rótulo da entrada na interface simplificada"
@@ -15429,19 +15388,6 @@ msgstr "Sincronizar o equipamento das pessoas pendentes"
 msgid "Montrer à chaque personne la valeur d'achat de son matériel"
 msgstr "Mostrar a cada pessoa o valor de compra do seu equipamento"
 
-msgid ""
-"La valeur vient de l'onglet Gestion du matériel. Elle s'affiche dans « Mon "
-"matériel » et à la signature d'une campagne d'attestation de détention, puis "
-"figure dans le PDF signé. Un matériel sans valeur n'affiche rien. La devise "
-"est celle de l'entité du matériel (« Symbole monétaire », plus haut sur "
-"cette page). Réglage de l'entité de la personne ou de la campagne."
-msgstr ""
-"O valor vem da aba Gestão do equipamento. Ele aparece em \"Meu equipamento\" "
-"e na assinatura de uma campanha de atestado de posse, e depois consta no PDF "
-"assinado. Um equipamento sem valor não mostra nada. A moeda é a da entidade "
-"do equipamento (\"Símbolo monetário\", mais acima nesta página). "
-"Configuração da entidade da pessoa ou da campanha."
-
 msgid "Renommer"
 msgstr "Renomear"
 
@@ -15663,9 +15609,6 @@ msgstr "Planta"
 
 msgid "Plan du lieu %s"
 msgstr "Planta de %s"
-
-msgid "Plan enregistré. Placez maintenant le matériel."
-msgstr "Planta salva. Agora posicione os equipamentos."
 
 msgid "Plan du lieu ajouté"
 msgstr "Planta adicionada"
@@ -18150,3 +18093,102 @@ msgstr "A levar para estos termos"
 
 msgid "À mon départ"
 msgstr "Na minha saída"
+
+msgid "Enregistrer la remarque"
+msgstr "Salvar a observação"
+
+msgid "Retour à « Mon matériel et mes documents »"
+msgstr "Voltar para \"Meus equipamentos e documentos\""
+
+msgid "Essentiel"
+msgstr "Essencial"
+
+msgid "Envoi et relances"
+msgstr "Envio e lembretes"
+
+msgid "Signature et PDF"
+msgstr "Assinatura e PDF"
+
+msgid "Espace des utilisateurs"
+msgstr "Área dos usuários"
+
+msgid "Renouvellement et prêts"
+msgstr "Renovação e empréstimos"
+
+msgid "Fonctions facultatives"
+msgstr "Funções opcionais"
+
+msgid "Pour placer ce matériel, activez « Modifier les positions » au-dessus du plan."
+msgstr "Para posicionar estes equipamentos, ative \"Alterar as posições\" acima da planta."
+
+msgid "Qui envoie les demandes de signature, quand relancer, et où prévenir en plus des e-mails."
+msgstr "Quem envia os pedidos de assinatura, quando lembrar e onde avisar além dos e-mails."
+
+msgid "Un message est publié dans un canal Teams, Slack ou Mattermost (webhook entrant) quand une fiche est envoyée et à chaque relance. Il ne contient jamais le lien de signature personnel : seulement un lien vers « Mon matériel et mes documents », qui demande la connexion du bénéficiaire."
+msgstr "Uma mensagem é publicada em um canal do Teams, Slack ou Mattermost (webhook de entrada) quando um termo é enviado e a cada lembrete. Ela nunca contém o link pessoal de assinatura: apenas um link para \"Meus equipamentos e documentos\", que exige que o beneficiário faça login."
+
+msgid "Comment les personnes signent, et ce que contient le PDF signé."
+msgstr "Como as pessoas assinam e o que contém o PDF assinado."
+
+msgid "Ce que chaque personne voit et peut faire dans « Mon matériel et mes documents »."
+msgstr "O que cada pessoa vê e pode fazer em \"Meus equipamentos e documentos\"."
+
+msgid "La valeur vient de l'onglet Gestion du matériel. Elle s'affiche dans « Mon matériel » et à la signature d'une campagne d'attestation de détention, puis figure dans le PDF signé. Un matériel sans valeur n'affiche rien. La devise est celle de l'entité du matériel (« Symbole monétaire », page « Renouvellement et prêts »). Réglage de l'entité de la personne ou de la campagne."
+msgstr "O valor vem da aba Gestão do equipamento. Ele aparece em \"Meu equipamento\" e na assinatura de uma campanha de atestado de posse, e depois consta no PDF assinado. Um equipamento sem valor não mostra nada. A moeda é a da entidade do equipamento (\"Símbolo monetário\", página \"Renovação e empréstimos\"). Configuração da entidade da pessoa ou da campanha."
+
+msgid "Prêts, renouvellement du parc, budget et monnaie des montants."
+msgstr "Empréstimos, renovação do parque, orçamento e moeda dos valores."
+
+msgid "Fonctions facultatives, désactivées par défaut. Cochez celle qu'il vous faut, enregistrez, puis suivez le lien affiché sous son texte."
+msgstr "Funções opcionais, desativadas por padrão. Marque a que precisar, salve e siga o link exibido abaixo do texto."
+
+msgid "Pour ouvrir un plan, le profil doit avoir le droit GLPI « Lieux » en lecture ; pour déposer l'image et tracer les bureaux, en modification."
+msgstr "Para abrir uma planta, o perfil precisa do direito do GLPI \"Localizações\" de leitura; para enviar a imagem e traçar as salas, de alteração."
+
+msgid "Ouvrir les lieux pour déposer un plan"
+msgstr "Abrir as localizações para enviar uma planta"
+
+msgid "Ouvrir la page Mobile"
+msgstr "Abrir a página Celular"
+
+msgid "Devise du prix : elle se règle dans Général > Renouvellement et prêts."
+msgstr "Moeda do preço: definida em Geral > Renovação e empréstimos."
+
+msgid "Ces demandes attendent votre signature ou votre réponse. Cliquez sur le bouton de la ligne pour lire le document avant de signer ou de répondre."
+msgstr "Estes pedidos aguardam sua assinatura ou sua resposta. Clique no botão da linha para ler o documento antes de assinar ou responder."
+
+msgid "Demandé par"
+msgstr "Solicitado por"
+
+msgid "Au lancement, chaque personne du périmètre reçoit aussitôt sa demande par e-mail. Elle la retrouve aussi dans « Mon matériel et mes documents »."
+msgstr "Ao iniciar, cada pessoa do escopo recebe imediatamente seu pedido por e-mail. Ela também o encontra em \"Meus equipamentos e documentos\"."
+
+msgid "Aucune attribution enregistrée pour cette personne."
+msgstr "Nenhuma entrega registrada para esta pessoa."
+
+msgid "La création automatique des fiches de remise et de restitution n'est pas activée pour cette entité."
+msgstr "A criação automática das fichas de entrega e de devolução não está ativada para esta entidade."
+
+msgid "Vérifiez l'orthographe, ou cherchez par une partie du nom, du n° de série ou du n° d'inventaire (deux caractères au moins). Seul le matériel que vous pouvez ouvrir dans GLPI est proposé."
+msgstr "Verifique a ortografia ou pesquise por parte do nome, do nº de série ou do nº de inventário (pelo menos dois caracteres). Somente os equipamentos que você pode abrir no GLPI são propostos."
+
+msgid "Activer une action dans la configuration de l'entité"
+msgstr "Ativar uma ação na configuração da entidade"
+
+msgid "Rien n'a été enregistré : choisissez d'abord la personne qui reçoit le matériel."
+msgstr "Nada foi salvo: escolha primeiro a pessoa que recebe o equipamento."
+
+msgid "La fiche est en brouillon : complétez-la, puis cliquez sur « Envoyer pour signature »."
+msgstr "A ficha está em rascunho: complete-a e clique em \"Enviar para assinatura\"."
+
+msgid "La fiche est partie à la signature : la personne peut la signer dès maintenant."
+msgstr "A ficha foi enviada para assinatura: a pessoa já pode assiná-la."
+
+msgid "La fiche est créée."
+msgstr "A ficha foi criada."
+
+msgid "Plan enregistré. Activez « Modifier les positions », au-dessus du plan, pour y placer le matériel."
+msgstr "Planta salva. Ative \"Alterar as posições\", acima da planta, para posicionar os equipamentos."
+
+msgid "Les campagnes demandent la même chose à plusieurs personnes à la fois : confirmer le matériel qu'elles détiennent, signer une charte ou confirmer leur bureau."
+msgstr "As campanhas pedem a mesma coisa a várias pessoas ao mesmo tempo: confirmar os equipamentos que possuem, assinar uma política ou confirmar sua sala."
