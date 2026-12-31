@@ -35,16 +35,22 @@ use User;
  * Tout le matériel est compté, même hors des droits de la personne connectée : sinon un ordinateur d'une
  * autre entité serait déclaré manquant. Il n'est alors jamais nommé, et `hidden` le signale.
  *
+ * Issue #652 : une dérogation en cours donne « Conforme (avec exception) » ; ce qui manque et ce qui est en
+ * trop restent dans la ligne. C'est le seul calcul : page, compteurs, export, onglet et libre-service.
+ *
  * Le nombre de requêtes ne dépend pas du nombre de personnes, de lieux ni de matériels.
  *
  * @phpstan-type Item array{itemtype: string, types_id: int, id: int, name: string, visible: bool}
  * @phpstan-type Row array{id: int, name: string, login: string, sort: string, profile_id: int, profile: string,
  *     note: string, status: string, lines: list<array<string, mixed>>, missing: list<array<string, mixed>>,
- *     surplus: list<array<string, mixed>>, items: list<Item>, hidden: int}
+ *     surplus: list<array<string, mixed>>, items: list<Item>, hidden: int,
+ *     exemption: array<string, mixed>|null, exemption_max: int}
  */
 final class EquipmentCompliance
 {
    public const OK      = 'ok';
+   /** Dérogation en cours : conforme, distinct du conforme simple. */
+   public const EXEMPT  = 'exempt';
    public const MISSING = 'missing';
    public const SURPLUS = 'surplus';
    public const BOTH    = 'both';
@@ -68,6 +74,7 @@ final class EquipmentCompliance
    public static function statusLabels(): array {
       return [
          self::OK      => __('Conforme', 'assetsign'),
+         self::EXEMPT  => __('Conforme (avec exception)', 'assetsign'),
          self::NOT_OK  => __('Non conforme', 'assetsign'),
          self::MISSING => __('Il manque du matériel', 'assetsign'),
          self::SURPLUS => __('Il y a du matériel en trop', 'assetsign'),
@@ -100,12 +107,19 @@ final class EquipmentCompliance
          } else {
             $rows[$id]['profile_id'] = $profileId;
             $rows[$id]['profile'] = $profile['name'];
+            $rows[$id]['exemption_max'] = $profile['exemption_max'];
             $chosen[$id] = $profile;
          }
       }
       $items = $chosen === [] ? [] : $this->items($chosen);
+      $exemptions = $chosen === [] ? [] : EquipmentExemption::running($this->target, $this->onlyId);
       foreach ($chosen as $id => $profile) {
          $rows[$id] = $this->compare($profile['lines'], $items[$id] ?? []) + $rows[$id];
+         $exemption = $exemptions[$id][$rows[$id]['profile_id']] ?? null;
+         if ($exemption !== null) {
+            $rows[$id]['status'] = self::EXEMPT;
+            $rows[$id]['exemption'] = $exemption;
+         }
       }
 
       return $this->rows = $rows;
@@ -207,6 +221,7 @@ final class EquipmentCompliance
             'sort' => self::searchKey($name . ' ' . $row['name'] . ' ' . ($row['firstname'] ?? '') . ' ' . ($row['realname'] ?? '')),
             'profile_id' => 0, 'profile' => '', 'note' => '', 'status' => self::NONE,
             'lines' => [], 'missing' => [], 'surplus' => [], 'items' => [], 'hidden' => 0,
+            'exemption' => null, 'exemption_max' => 0,
          ];
       }
       uasort($rows, static fn (array $a, array $b): int => [$a['sort'], $a['id']] <=> [$b['sort'], $b['id']]);
@@ -219,7 +234,7 @@ final class EquipmentCompliance
       return (string) transliterator_transliterate('Any-Latin; Latin-ASCII; Lower()', $text);
    }
 
-   /** @return array<int, array{name: string, visible: bool, active: bool, count_assigned: bool, lines: list<array{itemtype: string, types_id: int, quantity: int}>}> */
+   /** @return array<int, array{name: string, visible: bool, active: bool, count_assigned: bool, exemption_max: int, lines: list<array{itemtype: string, types_id: int, quantity: int}>}> */
    private function profiles(): array {
       global $DB;
 
@@ -230,6 +245,7 @@ final class EquipmentCompliance
             'visible'        => (bool) Session::haveAccessToEntity((int) $row['entities_id'], (bool) $row['is_recursive']),
             'active'         => (bool) $row['is_active'],
             'count_assigned' => (bool) $row['count_assigned'],
+            'exemption_max'  => (int) $row['max_exemption_days'],
             'lines'          => EquipmentProfile::decodeLines((string) $row['item_lines']),
          ];
       }
@@ -414,11 +430,12 @@ final class EquipmentCompliance
       }
       $accepted = match ($filters['status']) {
          self::OK      => [self::OK],
+         self::EXEMPT  => [self::EXEMPT],
          self::NOT_OK  => [self::MISSING, self::SURPLUS, self::BOTH],
          self::MISSING => [self::MISSING, self::BOTH],
          self::SURPLUS => [self::SURPLUS, self::BOTH],
          self::NONE    => [self::NONE],
-         default       => [self::OK, self::MISSING, self::SURPLUS, self::BOTH],
+         default       => [self::OK, self::EXEMPT, self::MISSING, self::SURPLUS, self::BOTH],
       };
       $words = array_filter(explode(' ', self::searchKey($filters['name'])));
 
@@ -435,9 +452,10 @@ final class EquipmentCompliance
    }
 
    /**
-    * Résultat de chaque profil utilisé, et nombre de personnes ou de lieux sans profil.
+    * Résultat de chaque profil utilisé, et nombre de personnes ou de lieux sans profil. Le taux compte les
+    * dérogations en cours comme conformes.
     *
-    * @return array{profiles: list<array{id: int, name: string, total: int, ok: int, missing: int, surplus: int, rate: int}>, none: int}
+    * @return array{profiles: list<array{id: int, name: string, total: int, ok: int, exempt: int, missing: int, surplus: int, rate: int}>, none: int}
     */
    public function stats(): array {
       $profiles = [];
@@ -447,17 +465,18 @@ final class EquipmentCompliance
             $none++;
             continue;
          }
-         $profiles[$row['profile_id']] ??= ['id' => $row['profile_id'], 'name' => $row['profile'], 'total' => 0, 'ok' => 0, 'missing' => 0, 'surplus' => 0, 'rate' => 0];
+         $profiles[$row['profile_id']] ??= ['id' => $row['profile_id'], 'name' => $row['profile'], 'total' => 0, 'ok' => 0, 'exempt' => 0, 'missing' => 0, 'surplus' => 0, 'rate' => 0];
          $stats = &$profiles[$row['profile_id']];
          $stats['total']++;
          $stats['ok'] += (int) ($row['status'] === self::OK);
+         $stats['exempt'] += (int) ($row['status'] === self::EXEMPT);
          $stats['missing'] += (int) in_array($row['status'], [self::MISSING, self::BOTH], true);
          $stats['surplus'] += (int) in_array($row['status'], [self::SURPLUS, self::BOTH], true);
          unset($stats);
       }
       foreach ($profiles as &$stats) {
-         // Arrondi vers le bas : jamais 100 % tant qu'il reste un écart.
-         $stats['rate'] = intdiv(100 * $stats['ok'], $stats['total']);
+         // Arrondi vers le bas : jamais 100 % tant qu'il reste un écart sans dérogation.
+         $stats['rate'] = intdiv(100 * ($stats['ok'] + $stats['exempt']), $stats['total']);
       }
       unset($stats);
       usort($profiles, static fn (array $a, array $b): int => strnatcasecmp($a['name'], $b['name']));
@@ -481,7 +500,11 @@ final class EquipmentCompliance
          __('Il manque', 'assetsign'),
          __('En trop', 'assetsign'),
          __('Matériels comptés que vous ne pouvez pas voir', 'assetsign'),
+         __('Date limite de la dérogation', 'assetsign'),
+         __('Justificatif', 'assetsign'),
+         __('Accordée par', 'assetsign'),
       ]];
+      $authors = EquipmentExemption::userNames(array_column(array_filter(array_column($rows, 'exemption')), 'users_id'));
       foreach ($rows as $row) {
          $lines[] = [
             $row['name'],
@@ -491,6 +514,11 @@ final class EquipmentCompliance
             implode(', ', array_map(static fn (array $line): string => $line['quantity'] . ' × ' . $line['label'], $row['missing'])),
             implode(', ', array_map(self::surplusText(...), $row['surplus'])),
             $row['hidden'],
+            ...($row['exemption'] === null ? ['', '', ''] : [
+               \Html::convDateTime($row['exemption']['date_end']),
+               $row['exemption']['justification'],
+               $authors[$row['exemption']['users_id']],
+            ]),
          ];
       }
       $out = fopen('php://temp', 'r+');

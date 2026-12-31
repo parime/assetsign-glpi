@@ -12,16 +12,21 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
-{# Issue #611 : résultat d'une personne ou d'un lieu. Variables : row, part ('status', 'missing' ou 'surplus'). #}
+{# Issue #611 : résultat d'une personne ou d'un lieu. Variables : row, part ('status', 'justification', 'missing' ou 'surplus'). #}
 {% if part == 'status' %}
   {% if row.status == 'ok' %}
     <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-circle-check me-1"></i>{{ __('Conforme', 'assetsign') }}</span>
+  {% elseif row.status == 'exempt' %}
+    <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-shield-check me-1"></i>{{ __('Conforme (avec exception)', 'assetsign') }}</span>
+    <div class="small text-secondary mt-1">{{ __('Jusqu\'au %s', 'assetsign')|format(row.exemption.date_end|formatted_datetime) }}</div>
   {% elseif row.status == 'none' %}
     <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-circle-dashed me-1"></i>{{ __('Sans profil', 'assetsign') }}</span>
   {% else %}
     <span class="badge bg-danger-subtle text-danger-emphasis"><i class="ti ti-circle-x me-1"></i>{{ __('Non conforme', 'assetsign') }}</span>
   {% endif %}
   {% if row.hidden > 0 %}<div class="small text-secondary mt-1"><i class="ti ti-eye-off me-1"></i>{{ __('Résultat calculé avec %s.', 'assetsign')|format(row.hidden_text) }}</div>{% endif %}
+{% elseif part == 'justification' %}
+  {% if row.exemption %}<div class="small text-break mt-1">{{ row.exemption.justification|length > 160 ? row.exemption.justification|slice(0, 160) ~ '…' : row.exemption.justification }}</div>{% endif %}
 {% elseif part == 'missing' %}
   {% for line in row.missing %}
     <div><span class="badge bg-warning-subtle text-warning-emphasis me-1">{{ line.quantity }}</span>{{ line.label }}</div>

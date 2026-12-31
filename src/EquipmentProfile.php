@@ -65,6 +65,7 @@ class EquipmentProfile extends CommonDropdown
       $this->fields['is_recursive'] = 1;
       $this->fields['target_itemtype'] = User::class;
       $this->fields['count_assigned'] = 0;
+      $this->fields['max_exemption_days'] = EquipmentExemption::DEFAULT_DAYS;
    }
 
    /** @return array<string, string> */
@@ -159,6 +160,7 @@ class EquipmentProfile extends CommonDropdown
          ['name' => 'is_active', 'label' => __('Actif', 'assetsign'), 'type' => 'bool'],
          ['name' => 'target_itemtype', 'label' => __('Ce profil décrit', 'assetsign'), 'type' => 'assetsign_target'],
          ['name' => 'item_lines', 'label' => __('Matériel attendu', 'assetsign'), 'type' => 'assetsign_lines', 'form_params' => ['full_width' => true]],
+         ['name' => 'max_exemption_days', 'label' => __('Durée maximale d\'une dérogation (jours)', 'assetsign'), 'type' => 'assetsign_exemption'],
       ];
    }
 
@@ -171,6 +173,12 @@ class EquipmentProfile extends CommonDropdown
             'target'         => (string) ($this->fields['target_itemtype'] ?? User::class),
             'count_assigned' => !empty($this->fields['count_assigned']),
             'uses'           => $this->isNewItem() ? 0 : EquipmentAllocation::countUses($this->getID()),
+         ]);
+      } else if ($type === 'assetsign_exemption') {
+         TemplateRenderer::getInstance()->display('@assetsign/_equipment_profile_fields.html.twig', [
+            'field'    => 'exemption',
+            'days'     => (int) ($this->fields['max_exemption_days'] ?? EquipmentExemption::DEFAULT_DAYS),
+            'max_days' => EquipmentExemption::MAX_DAYS,
          ]);
       } else if ($type === 'assetsign_lines') {
          $choices = StockThreshold::typeChoices();
@@ -225,6 +233,18 @@ class EquipmentProfile extends CommonDropdown
       if (array_key_exists('count_assigned', $input)) {
          $input['count_assigned'] = empty($input['count_assigned']) ? 0 : 1;
       }
+      if (array_key_exists('max_exemption_days', $input)) {
+         $days = $input['max_exemption_days'];
+         if ((!is_int($days) && !(is_string($days) && ctype_digit($days))) || (int) $days < 0 || (int) $days > EquipmentExemption::MAX_DAYS) {
+            Session::addMessageAfterRedirect(htmlescape(sprintf(
+               __('Durée maximale d\'une dérogation : indiquez un nombre de jours de 0 à %d.', 'assetsign'),
+               EquipmentExemption::MAX_DAYS
+            )), false, ERROR);
+
+            return false;
+         }
+         $input['max_exemption_days'] = (int) $days;
+      }
       if (array_key_exists('_lines_type', $input)) {
          $input['item_lines'] = json_encode($this->parseLines((array) $input['_lines_type'], (array) ($input['_lines_quantity'] ?? [])));
       } else if (array_key_exists('item_lines', $input)) {
@@ -261,6 +281,11 @@ class EquipmentProfile extends CommonDropdown
             'id' => '613', 'table' => self::getTable(), 'field' => 'id', 'name' => __('Qui a ce profil', 'assetsign'),
             'datatype' => 'specific', 'additionalfields' => ['target_itemtype', 'is_active'],
             'nosearch' => true, 'nosort' => true, 'massiveaction' => false,
+         ],
+         [
+            'id' => '614', 'table' => self::getTable(), 'field' => 'max_exemption_days',
+            'name' => __('Durée maximale d\'une dérogation (jours)', 'assetsign'),
+            'datatype' => 'number', 'min' => 0, 'max' => EquipmentExemption::MAX_DAYS,
          ],
       ]);
    }
@@ -376,6 +401,7 @@ class EquipmentProfile extends CommonDropdown
                 `is_active` tinyint NOT NULL DEFAULT 1,
                 `target_itemtype` varchar(100) NOT NULL DEFAULT 'User',
                 `count_assigned` tinyint NOT NULL DEFAULT 0,
+                `max_exemption_days` int unsigned NOT NULL DEFAULT 90,
                 `item_lines` text,
                 `date_creation` timestamp NULL DEFAULT NULL,
                 `date_mod` timestamp NULL DEFAULT NULL,
@@ -385,6 +411,10 @@ class EquipmentProfile extends CommonDropdown
                 KEY `target_itemtype` (`target_itemtype`),
                 KEY `name` (`name`)
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;");
+      } else if (!$DB->fieldExists($table, 'max_exemption_days')) {
+         // Issue #652 : même colonne, à la même place, que dans une installation neuve.
+         $migration->addField($table, 'max_exemption_days', 'int unsigned NOT NULL DEFAULT 90', ['after' => 'count_assigned']);
+         $migration->migrationOneTable($table);
       }
       self::addListColumns();
    }

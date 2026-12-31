@@ -152,6 +152,8 @@ class EquipmentAllocation extends CommonGLPI
          ? (string) \Dropdown::getDropdownName(EquipmentProfile::getTable(), $id)
          : __('Aucun', 'assetsign');
       $change = sprintf(__('Profil de dotation : %1$s, avant : %2$s', 'assetsign'), $name($profileId), $name($current));
+      // Issue #652 : une dérogation vaut pour le profil qui était choisi, pas pour le suivant.
+      EquipmentExemption::onProfileChange($target);
       if ($profileId === 0) {
          $DB->delete(self::TABLE, $key);
       } else {
@@ -177,6 +179,7 @@ class EquipmentAllocation extends CommonGLPI
       } else {
          $DB->delete(self::TABLE, $where);
       }
+      EquipmentExemption::onProfilePurge($old->getID());
    }
 
    /** Hook de suppression définitive d'un utilisateur ou d'un lieu. */
@@ -184,6 +187,7 @@ class EquipmentAllocation extends CommonGLPI
       global $DB;
 
       $DB->delete(self::TABLE, ['itemtype' => $target::class, 'items_id' => $target->getID()]);
+      EquipmentExemption::onTargetPurge($target);
    }
 
    // ----------------------------------------------------------------------------------- Onglet
@@ -226,18 +230,46 @@ class EquipmentAllocation extends CommonGLPI
          'comment'        => $hasProfile ? (string) ($profile->fields['comment'] ?? '') : '',
          'form_url'       => $root . '/plugins/assetsign/front/equipmentallocation.form.php',
          'list_url'       => $root . self::PAGE . '?target=' . $item::class,
+         'exemption'      => self::exemptionParams($item, $row),
       ]);
 
       return true;
    }
 
    /**
-    * Ajoute aux lignes affichées leurs liens ; aucune requête.
+    * Issue #652 : données du bloc « Dérogation », dans l'onglet et sur sa page. L'appelant a vérifié la
+    * lecture de la personne ou du lieu.
+    *
+    * @param array<string, mixed>|null $row résultat déjà calculé
+    * @return array<string, mixed>|null
+    */
+   public static function exemptionParams(CommonDBTM $target, ?array $row = null): ?array {
+      global $CFG_GLPI;
+
+      $row ??= EquipmentCompliance::forTarget($target);
+
+      return $row === null ? null : [
+         'row'       => self::forDisplay([$row], $target::class)[0],
+         'itemtype'  => $target::class,
+         'items_id'  => $target->getID(),
+         'can_grant' => EquipmentExemption::canGrant($target),
+         'history'   => EquipmentExemption::history($target),
+         'max_text'  => EquipmentExemption::MAX_TEXT,
+         'form_url'  => $CFG_GLPI['root_doc'] . EquipmentExemption::PAGE,
+      ];
+   }
+
+   /**
+    * Ajoute aux lignes affichées leurs liens, et l'auteur de leur dérogation.
     *
     * @param list<array<string, mixed>> $rows
     * @return list<array<string, mixed>>
     */
    public static function forDisplay(array $rows, string $target): array {
+      global $CFG_GLPI;
+
+      $canGrant = EquipmentExemption::hasRight();
+      $authors = EquipmentExemption::userNames(array_column(array_filter(array_column($rows, 'exemption')), 'users_id'));
       $canPrepare = $target === User::class && (bool) Session::haveRight(Assetsign::$rightname, UPDATE);
       foreach ($rows as &$row) {
          $row['url'] = $target::getFormURLWithID($row['id']);
@@ -254,6 +286,14 @@ class EquipmentAllocation extends CommonGLPI
             $item['url'] = $item['visible'] ? $item['itemtype']::getFormURLWithID($item['id']) : '';
          }
          unset($item);
+         $canStart = $canGrant && $row['exemption_max'] > 0
+            && in_array($row['status'], [EquipmentCompliance::MISSING, EquipmentCompliance::SURPLUS, EquipmentCompliance::BOTH], true);
+         $row['exemption_url'] = $row['exemption'] !== null || $canStart
+            ? $CFG_GLPI['root_doc'] . EquipmentExemption::PAGE . '?itemtype=' . $target . '&items_id=' . $row['id']
+            : '';
+         if ($row['exemption'] !== null) {
+            $row['exemption']['author'] = $authors[$row['exemption']['users_id']];
+         }
          $row['hidden_text'] = $row['hidden'] > 0 ? EquipmentCompliance::hiddenText($row['hidden']) : '';
       }
       unset($row);

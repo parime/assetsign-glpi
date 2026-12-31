@@ -27,11 +27,15 @@
     </h3>
     {# Issue #649 : profil de dotation de la personne, et une icône ; rien sans profil. #}
     {% if equipment_profile|default(null) %}
-      {% set profile_status = equipment_profile.compliant ? __('Conforme', 'assetsign') : __('Non conforme', 'assetsign') %}
-      <span class="text-break" data-equipment-profile="{{ equipment_profile.compliant ? 'ok' : 'ko' }}">
+      {% set profile_status = equipment_profile.status == 'ok' ? __('Conforme', 'assetsign') : __('Non conforme', 'assetsign') %}
+      {% if equipment_profile.status == 'exempt' %}
+        {# Issue #652 : dérogation en cours, avec sa date limite. #}
+        {% set profile_status = __('Conforme (avec exception)', 'assetsign') ~ ' - ' ~ __('Jusqu\'au %s', 'assetsign')|format(equipment_profile.until|formatted_datetime) %}
+      {% endif %}
+      <span class="text-break" data-equipment-profile="{{ equipment_profile.status }}">
         <span class="visually-hidden">{{ __('Profil de dotation', 'assetsign') }} : </span>
         <span title="{{ __('Profil de dotation', 'assetsign') }}">{{ equipment_profile.profile }}</span>
-        <i class="ti {{ equipment_profile.compliant ? 'ti-circle-check text-success' : 'ti-circle-x text-danger' }} fs-2 align-middle ms-1" title="{{ profile_status }}" aria-hidden="true"></i>
+        <i class="ti {{ {ok: 'ti-circle-check text-success', exempt: 'ti-shield-check text-success'}[equipment_profile.status]|default('ti-circle-x text-danger') }} fs-2 align-middle ms-1" title="{{ profile_status }}" aria-hidden="true"></i>
         <span class="visually-hidden">{{ profile_status }}</span>
       </span>
     {% endif %}

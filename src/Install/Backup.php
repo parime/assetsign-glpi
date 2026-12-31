@@ -120,6 +120,7 @@ final class Backup
         'glpi_plugin_assetsign_stockthresholds',
         'glpi_plugin_assetsign_equipmentprofiles',
         'glpi_plugin_assetsign_equipmentallocations',
+        'glpi_plugin_assetsign_equipmentexemptions',
         'glpi_plugin_assetsign_floorplans',
         'glpi_plugin_assetsign_floorplanitems',
     ];
@@ -140,6 +141,7 @@ final class Backup
         'plugin_assetsign_intervention',
         'plugin_assetsign_campaign',
         'plugin_assetsign_charter',
+        'plugin_assetsign_exemption',
         'plugin_assetsign_tab_ticket_handover',
         'plugin_assetsign_tab_ticket_preparation',
         'plugin_assetsign_tab_ticket_custody',
