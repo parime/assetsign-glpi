@@ -14,8 +14,7 @@
  */
 
 // Issue #368 : scan des etiquettes QR par la camera du navigateur, pour une campagne
-// d'inventaire physique. Decodage local : BarcodeDetector du navigateur quand il existe, sinon
-// jsQR (lib/scan/jsQR.js, servi par le plugin, aucun CDN). Rien n'est envoye ailleurs qu'a
+// d'inventaire physique. Lecture de la camera : camera.js, en local. Rien n'est envoye ailleurs qu'a
 // front/physicalinventoryscan.php ; les textes viennent des attributs data-* (deja traduits).
 (function () {
     'use strict';
@@ -36,10 +35,6 @@
     var locationSelect = root.querySelector('[data-scan-location]');
     var feedback = root.querySelector('[data-manual-feedback]');
     var token = root.dataset.token || '';
-    var stream = null;
-    var timer = null;
-    var detector = null;
-    var recent = {};
     // Issue #519 : file d'attente des codes. Une douchette tape le code puis Entree, parfois plus
     // vite que la reponse du serveur : chaque code est mis en file et envoye a son tour (le jeton
     // CSRF est renouvele a chaque reponse), sans rechargement de la page ni scan perdu.
@@ -191,16 +186,6 @@
         pump();
     }
 
-    function send(code) {
-        var now = Date.now();
-        // Camera : meme etiquette vue a chaque image, un seul envoi toutes les 4 secondes.
-        if (recent[code] && now - recent[code] < 4000) {
-            return;
-        }
-        recent[code] = now;
-        enqueue(code, false);
-    }
-
     if (manualForm && manualInput) {
         manualForm.addEventListener('submit', function (event) {
             // Sans JavaScript, le formulaire part normalement (rechargement, puis autofocus).
@@ -217,76 +202,14 @@
         focusManual();
     }
 
-    function decode() {
-        if (!video.videoWidth) {
-            return;
-        }
-        if (detector) {
-            detector.detect(video).then(function (codes) {
-                codes.forEach(function (c) { send(c.rawValue); });
-            }).catch(function () {});
-            return;
-        }
-        if (typeof window.jsQR !== 'function') {
-            return;
-        }
-        var scale = Math.min(1, 640 / video.videoWidth);
-        canvas.width = Math.round(video.videoWidth * scale);
-        canvas.height = Math.round(video.videoHeight * scale);
-        var ctx = canvas.getContext('2d', { willReadFrequently: true });
-        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-        var image = ctx.getImageData(0, 0, canvas.width, canvas.height);
-        var result = window.jsQR(image.data, image.width, image.height, { inversionAttempts: 'dontInvert' });
-        if (result && result.data) {
-            send(result.data);
-        }
-    }
-
-    function stop() {
-        if (timer) {
-            clearInterval(timer);
-            timer = null;
-        }
-        if (stream) {
-            stream.getTracks().forEach(function (t) { t.stop(); });
-            stream = null;
-        }
-        video.classList.add('d-none');
-        stopBtn.classList.add('d-none');
-        startBtn.classList.remove('d-none');
-        say('');
-    }
-
-    startBtn.addEventListener('click', function () {
-        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-            say(root.dataset.msgNoCamera);
-            return;
-        }
-        if ('BarcodeDetector' in window) {
-            try {
-                detector = new window.BarcodeDetector({ formats: ['qr_code'] });
-            } catch (e) {
-                detector = null;
-            }
-        }
-        navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false }).then(function (s) {
-            stream = s;
-            video.srcObject = s;
-            video.classList.remove('d-none');
-            startBtn.classList.add('d-none');
-            stopBtn.classList.remove('d-none');
-            return video.play();
-        }).then(function () {
-            say(root.dataset.msgReady);
-            timer = setInterval(decode, 300);
-        }).catch(function () {
-            stop();
-            say(root.dataset.msgDenied);
-        });
+    window.assetsignQrCamera({
+        start: startBtn,
+        stop: stopBtn,
+        video: video,
+        canvas: canvas,
+        say: say,
+        onCode: function (code) { enqueue(code, false); },
+        onStop: focusManual,
+        messages: { none: root.dataset.msgNoCamera, denied: root.dataset.msgDenied, ready: root.dataset.msgReady }
     });
-    stopBtn.addEventListener('click', function () {
-        stop();
-        focusManual();
-    });
-    window.addEventListener('pagehide', stop);
 })();

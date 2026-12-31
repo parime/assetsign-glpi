@@ -179,6 +179,9 @@ for list in front/assetsign.php front/maintenance.php front/movement.php front/w
       shows "$list : encadré d'aide" "assetsign-page-help" oui "$body" ;;
   esac
 done
+# Issue #377 : choix du travail a emporter.
+expect "front/mobile.php : la page s'affiche" 200 "$(code "$P/mobile.php")"
+shows "front/mobile.php : objets de B" "securite B" "$SEE_B" "$(page "$P/mobile.php")"
 shows "front/mysignatures.php : encadré d'aide" "assetsign-help-my-equipment" oui "$(page "$P/mysignatures.php")"
 # Onglets de la fiche utilisateur : « Passeport utilisateur » (requete restreinte par entite, visible des
 # deux profils sur la fiche du technicien ; un profil hors racine faisait planter la requete SQL) et
@@ -236,6 +239,19 @@ if [ "$ROLE" = limited ]; then
   # Issue #368 : scan par la camera (appel AJAX) dans l'inventaire de B : refus en JSON.
   scan=$(curl -s -c "$JAR" -b "$JAR" -d "id=$(id physicalinventory_B)&code=securite&_glpi_csrf_token=$(csrf)" "$P/physicalinventoryscan.php")
   shows "front/physicalinventoryscan.php : scan dans l'inventaire de B refuse" '"success":false' oui "$scan"
+  # Issue #377 : saisies faites sans reseau, envoyees pour des elements de B, ou au nom d'un autre compte.
+  account=$(page "$P/offlinesync.php" | grep -o '"account":[0-9]*' | cut -d: -f2)
+  offline() { # kind, id, compte, dernier chiffre de l'identifiant unique
+    curl -s -c "$JAR" -b "$JAR" --data-urlencode 'payload={"code":"securite","locations_id":0,"base":"","observations":"securite"}' \
+      -d "uuid=00000000-0000-4000-8000-00000000000$4&account=$3&kind=$1&items_id=$2&_glpi_csrf_token=$(csrf)" "$P/offlinesync.php"
+  }
+  shows "front/offlinesync.php : scan dans l'inventaire de B refuse" '"result":"refused"' oui "$(offline scan "$(id physicalinventory_B)" "$account" 1)"
+  shows "front/offlinesync.php : etat des lieux de la feuille de B refuse" '"result":"refused"' oui "$(offline condition "$(id assetsign_B)" "$account" 2)"
+  shows "front/offlinesync.php : photo sur la feuille de B refusee" '"result":"refused"' oui "$(offline photo "$(id assetsign_B)" "$account" 3)"
+  shows "front/offlinesync.php : saisie d'un autre compte refusee" '"result":"account"' oui "$(offline scan "$(id physicalinventory_A)" 999999 4)"
+  taken=$(page "$P/offlinesync.php?prepare=1&campaigns%5B%5D=$(id physicalinventory_A)&campaigns%5B%5D=$(id physicalinventory_B)&sheets%5B%5D=$(id assetsign_B)")
+  shows "front/offlinesync.php : inventaire de A emporte" "Inventaire securite A" oui "$taken"
+  shows "front/offlinesync.php : rien de B n'est emporte" "securite B" non "$taken"
 fi
 expect "front/ticket_handover.php : ticket de B"             $NF_POST "$(post ticket_handover.php "handover=1&tickets_id=$(id ticket_B)&available_item=Computer:$(id computer_B)&users_id=$(id partant_B)")"
 expect "front/preview.php : apercu avec la configuration de B" $DENY "$(post preview.php "entities_id=$(id b)&type=0")"

@@ -789,6 +789,11 @@ foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
     \GlpiPlugin\Assetsign\FloorPlanOutlines::save($planA, $planOffice, [[10.0, 10.0], [40.0, 10.0], [40.0, 40.0]]);
 }
 
+// Issue #377 : application mobile activee dans les deux entites, et a la racine ou se connecte le super-admin.
+foreach ([0, $a, $b] as $entity) {
+    $DB->updateOrInsert('glpi_plugin_assetsign_configs', ['entities_id' => $entity, 'enable_offline_app' => 1], ['entities_id' => $entity]);
+}
+
 // Issue #371 : un controle d'integrite enregistre, pour la page front/integrity.php.
 \GlpiPlugin\Assetsign\IntegrityCheck::run();
 // Version de GLPI : access-matrix.sh en deduit la protection des formulaires a controler.
