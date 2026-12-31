@@ -17,7 +17,6 @@
 
 namespace GlpiPlugin\Assetsign;
 
-use Glpi\Exception\Http\AccessDeniedHttpException;
 use GlpiPlugin\Assetsign\Compat\ReAuthentication;
 use Location;
 use Log;
@@ -206,13 +205,13 @@ final class OfficeConfirmation
     *
     * @return string message pour l'utilisateur
     *
-    * @throws AccessDeniedHttpException compte que la personne connectée ne peut pas modifier
+    * @throws \Glpi\Exception\Http\AccessDeniedHttpException compte que la personne connectée ne peut pas modifier
     * @throws \RuntimeException         message pour l'utilisateur
     */
    public function apply(): string {
       $user = new User();
       if (!$user->can($this->usersId(), UPDATE)) {
-         throw new AccessDeniedHttpException();
+         throw new \Glpi\Exception\Http\AccessDeniedHttpException();
       }
       $line = self::describeAll([$this->attestation->fields])[$this->attestation->getID()];
       if (!$line['can_apply']) {

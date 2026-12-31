@@ -60,7 +60,7 @@
     <div class="alert alert-success d-block" id="assetsign-office-answer"><i class="ti ti-circle-check me-1" aria-hidden="true"></i>{{ __('Bureau confirmé le %1$s : %2$s', 'assetsign')|format(attestation.date_answered|formatted_datetime, answered) }}</div>
   {% elseif attestation.status == 2 %}
     <div class="alert alert-warning d-block" id="assetsign-office-answer">
-      <div><strong>{{ __('Bureau signalé comme faux le %s', 'assetsign')|format(attestation.date_answered|formatted_datetime) }}</strong></div>
+      <div><strong>{{ answered ? __('Bureau signalé comme faux le %s', 'assetsign')|format(attestation.date_answered|formatted_datetime) : __('Date de réponse', 'assetsign') ~ ' : ' ~ attestation.date_answered|formatted_datetime }}</strong></div>
       {% if answered %}<div>{{ __('Bureau de la fiche ce jour-là : %s', 'assetsign')|format(answered) }}</div>{% endif %}
       {% if proposed %}<div>{{ __('Bureau proposé : %s', 'assetsign')|format(proposed) }}</div>{% endif %}
       {% if attestation.comment %}<div class="mt-1" style="white-space: pre-line;">« {{ attestation.comment }} »</div>{% endif %}

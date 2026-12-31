@@ -216,7 +216,7 @@ final class OfficeConfirmationTest extends AssetsignTestCase
       self::assertNotSame('', $campaign->fields['name']);
       self::assertEqualsCanonicalizing([$here, $nowhere], array_map('intval', array_column($campaign->getAttestations(), 'users_id')));
       self::assertStringContainsString('2', $campaign->launchMessage());
-      self::assertContains((string) $campaign->getConfigurationSummary()[0]['value'], [__('Confirmation du bureau d\'appartenance', 'assetsign')]);
+      self::assertSame(CampaignLogic::TYPE_OFFICE, (int) $campaign->fields['type']);
       self::assertFalse((new CampaignEquipment($campaign))->isAvailable());
       self::assertSame([], AssignedItems::holders([$here], $this->entityId));
    }

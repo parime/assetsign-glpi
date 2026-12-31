@@ -591,6 +591,8 @@ Droits : voir le plan demande la lecture des attributions et du lieu ; déposer,
 
 Une campagne « Confirmation du bureau d'appartenance » demande à chaque personne si le lieu de sa fiche GLPI est bien son bureau. Elle est proposée quand l'option « Placer le matériel sur le plan des locaux » est active. Aucune signature n'est demandée.
 
+![Une personne vérifie son bureau, entouré sur le plan de l'étage](docs/screenshots/campagne-bureau.png)
+
 1. **Lancer** : Parc > AssetSign > Attributions > Campagnes d'attestation, « Nouvelle campagne », type « Confirmation du bureau d'appartenance ». Choisissez l'entité, les groupes ou profils et la date limite. Tous les comptes actifs du périmètre reçoivent la demande, même sans matériel.
 2. **Répondre** : la personne ouvre le lien reçu, ou « Mes documents à signer ». Elle voit le nom complet de son lieu et, si son contour est dessiné, son seul bureau entouré sur le plan, sans matériel ni nom d'autres personnes. Elle clique sur **C'est bien mon bureau**, ou sur **Ce n'est pas mon bureau** pour choisir le bon ou le décrire.
 3. **Corriger** : la fiche GLPI ne change pas toute seule. Dans le suivi de la campagne, **Appliquer à la fiche GLPI** enregistre le bureau proposé ; il faut le droit de modifier la fiche de la personne. Un bureau seulement décrit se corrige à la main dans la fiche.
@@ -1462,6 +1464,8 @@ Rights: viewing the plan requires reading assignments and the location; uploadin
 ### Asking everyone to confirm their office
 
 An "Office confirmation" campaign asks each person whether the location in their GLPI record really is their office. It is offered when the "Place equipment on a floor plan of the premises" option is on. No signature is requested.
+
+![A person checks their office, outlined on the floor plan](docs/screenshots/campagne-bureau.png)
 
 1. **Launch**: Assets > AssetSign > Assignments > Attestation campaigns, "New campaign", type "Office confirmation". Choose the entity, the groups or profiles and the deadline. Every active account in the scope receives the request, even without equipment.
 2. **Answer**: the person opens the link they received, or "My documents to sign". They see the full name of their location and, if its outline is drawn, only their own office circled on the floor plan, without equipment or other people's names. They click **This is my office**, or **This is not my office** to choose the right one or describe it.
