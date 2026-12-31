@@ -27,7 +27,12 @@ use State;
  */
 class Config extends Compat\Base\ConfigBase
 {
+   use ConfidentialFields;
+
    public const RIGHTNAME = Profile::RIGHT_CONFIG;
+
+   /** Ni rendus par l'API, ni exportés avec la configuration. */
+   public const CONFIDENTIAL_FIELDS = ConfigTransfer::SECRET_FIELDS;
 
    /*
     * Issue #163 : envoi des feuilles declenchees automatiquement (colonne confirm_before_sending,

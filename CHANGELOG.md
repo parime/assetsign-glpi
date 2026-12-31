@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Question avant chaque suppression.** Retirer un matériel, un accessoire ou une fourniture d'une fiche, supprimer
   une photo, une archive de preuves ou une correspondance de budget, revenir aux réglages de l'entité parente pour le
   cachet, révoquer un lien de signature ou annuler une arrivée demande maintenant confirmation.
+- **Envoi vers une messagerie** : en cas d'échec, le journal du plugin indique le serveur et la cause.
 
 ## [2.63.0] - 2026-12-31
 
