@@ -1,0 +1,69 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #628 : aperçu de la synchronisation du matériel. Paramètres : preview
+   (CampaignEquipment::preview()), can_notify, page_url, campaign_id, id_field, action, csrf_token. #}
+<div class="card border-primary mb-3" id="assetsign-campaign-sync" style="scroll-margin-top: 8rem;">
+  <div class="card-header"><h4 class="card-title mb-0"><i class="ti ti-device-laptop me-2"></i>{{ __('Aperçu de la synchronisation du matériel', 'assetsign') }}</h4></div>
+  <div class="card-body">
+    {% if preview.count == 0 %}
+      <p><i class="ti ti-circle-check text-green me-1"></i>{{ __('Le matériel des personnes en attente est à jour : rien à changer.', 'assetsign') }}</p>
+    {% else %}
+      <p class="mb-2"><strong>{{ __('%1$d personne(s) concernée(s) sur %2$d en attente.', 'assetsign')|format(preview.count, preview.pending) }}</strong>
+        <span class="badge bg-success-subtle text-success-emphasis">{{ __('%d matériel(s) ajouté(s)', 'assetsign')|format(preview.added) }}</span>
+        <span class="badge bg-warning-subtle text-warning-emphasis">{{ __('%d matériel(s) retiré(s)', 'assetsign')|format(preview.removed) }}</span>
+        <span class="badge bg-info-subtle text-info-emphasis">{{ __('%d matériel(s) corrigé(s)', 'assetsign')|format(preview.changed) }}</span>
+      </p>
+      <p>{{ __('Rien n\'est encore modifié. Les personnes qui ont déjà répondu gardent leur réponse et leur liste. Le lien déjà reçu par e-mail reste valable : il ouvre la liste à jour.', 'assetsign') }}</p>
+      {% if preview.without > 0 %}
+        <div class="alert alert-warning d-block"><i class="ti ti-user-off me-1"></i>{{ __('%d personne(s) n\'ont plus aucun matériel : elles n\'ont plus rien à attester et passent dans les personnes ignorées. Vous pourrez les réintégrer.', 'assetsign')|format(preview.without) }}</div>
+      {% endif %}
+      <div class="table-responsive mb-3" style="max-height: 24rem; overflow-y: auto;" tabindex="0" role="group" aria-label="{{ __('Ce qui change', 'assetsign') }}">
+        <table class="table table-sm table-vcenter mb-0" id="assetsign-equipment-changes">
+          <thead><tr><th>{{ __('Personne', 'assetsign') }}</th><th>{{ __('Ce qui change', 'assetsign') }}</th></tr></thead>
+          <tbody>
+            {% for person in preview.people %}
+              <tr>
+                <td>{{ person.user }}{% if person.is_empty %} <span class="badge bg-warning-subtle text-warning-emphasis">{{ __('Plus de matériel', 'assetsign') }}</span>{% endif %}</td>
+                <td>
+                  {% for label in person.added %}<div><i class="ti ti-plus text-green me-1"></i>{{ __('Ajouté : %s', 'assetsign')|format(label) }}</div>{% endfor %}
+                  {% for label in person.removed %}<div><i class="ti ti-minus text-red me-1"></i>{{ __('Retiré : %s', 'assetsign')|format(label) }}</div>{% endfor %}
+                  {% for label in person.changed %}<div><i class="ti ti-pencil text-blue me-1"></i>{{ __('Nom ou numéro corrigé : %s', 'assetsign')|format(label) }}</div>{% endfor %}
+                  {% if person.hidden > 0 %}<div class="text-muted">{{ __('%d changement(s) sur du matériel dont vous ne voyez pas le détail', 'assetsign')|format(person.hidden) }}</div>{% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+            {% if preview.more > 0 %}<tr><td colspan="2" class="text-muted">{{ __('Et %d autre(s) personne(s), non détaillée(s) ici.', 'assetsign')|format(preview.more) }}</td></tr>{% endif %}
+          </tbody>
+        </table>
+      </div>
+    {% endif %}
+    <form method="post" action="{{ action }}">
+      <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="{{ id_field }}" value="{{ campaign_id }}">
+      <input type="hidden" name="fingerprint" value="{{ preview.fingerprint }}">
+      {% if can_notify and preview.count > preview.without %}
+        <label class="form-check mb-3">
+          <input type="checkbox" class="form-check-input" name="notify" value="1">
+          <span class="form-check-label">{{ __('Relancer ces personnes par e-mail, avec leur liste à jour', 'assetsign') }}</span>
+          <span class="form-text d-block">{{ __('Compte comme une relance. Sans cette case, aucun e-mail ne part.', 'assetsign') }}</span>
+        </label>
+      {% endif %}
+      <div class="d-flex gap-2">
+        {% if preview.count > 0 %}<button type="submit" name="people_action" value="sync_items" class="btn btn-primary"><i class="ti ti-check me-1"></i>{{ __('Mettre à jour le matériel', 'assetsign') }}</button>{% endif %}
+        <a href="{{ page_url }}" class="btn btn-outline-secondary">{{ preview.count > 0 ? __('Annuler', 'assetsign') : __('Fermer', 'assetsign') }}</a>
+      </div>
+    </form>
+  </div>
+</div>

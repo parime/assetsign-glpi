@@ -61,7 +61,7 @@ login glpi glpi
 # Issue #512 : setup.php (assistant de configuration) est vérifié avant config.php, qui ouvrirait
 # sinon l'assistant à sa place (302) à la première visite de la session.
 for url in \
-  "assetsign.form.php?id=$(id assetsign_A)" "campaign.form.php?id=$(id campaign_A)" \
+  "assetsign.form.php?id=$(id assetsign_A)" "campaign.form.php?id=$(id campaign_A)" "campaign.form.php?id=$(id campaign_A)&sync_items=1" \
   "attestation.form.php?id=$(id attestation_A)" "departure.form.php?id=$(id departure_A)" \
   "maintenance.form.php?id=$(id maintenance_A)" "movement.form.php?id=$(id movement_A)" "assetsign.form.php?id=$(id techsign_A)"   "wipeattestation.form.php?id=$(id wipe_A)" wipeattestation.php \
   "custodycase.form.php?id=$(id custody_A)" custodycase.php \
@@ -94,6 +94,8 @@ done
 # Issue #611 : onglet « Dotation » d'une personne et d'un lieu.
 check "onglet Dotation (utilisateur)" "$(tab User 'GlpiPlugin\Assetsign\EquipmentAllocation' "$(id equipier_A)")"
 check "onglet Dotation (lieu)" "$(tab Location 'GlpiPlugin\Assetsign\EquipmentAllocation' "$(id equipment_place_A)")"
+# Issue #270 : onglet « Plan » d'un lieu et lien sur la fiche du materiel.
+check "onglet Plan (lieu)" "$(tab Location 'GlpiPlugin\Assetsign\FloorPlan' "$(id plan_place_A)")"
 
 # Cote beneficiaire : page de signature et « Mon materiel ».
 login securite-partant-a 'Secrev#2026'

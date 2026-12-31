@@ -424,6 +424,20 @@ if [ "$ROLE" = limited ]; then
   shows "front/mysignatures.php : apercu de la synchronisation de A" 'name="fingerprint"' oui "$(page "$P/mysignatures.php?campaign=$(id campaign_A)&sync=1")"
 fi
 
+# Issues #626, #628, #633 : nom, matériel et envois d'une campagne. Rien ne change en B (instantané vérifié par
+# la CI) : le technicien de A est refusé ; pour le super-admin, nom vide ou aperçu périmé.
+expect "front/campaign.form.php : renommer une campagne de B"     $DENY_POST "$(post campaign.form.php "rename=1&name=&id=$(id campaign_B)")"
+expect "front/campaign.form.php : renommer sans jeton CSRF"       403 "$(code -d "rename=1&name=test&id=$(id campaign_A)" "$P/campaign.form.php")"
+expect "front/campaign.form.php : matériel d'une campagne de B"   $DENY_POST "$(post campaign.form.php "people_action=sync_items&fingerprint=x&id=$(id campaign_B)")"
+expect "front/campaign.form.php : aperçu du matériel en B"        $DENY "$(code "$P/campaign.form.php?id=$(id campaign_B)&sync_items=1")"
+shows  "front/campaign.form.php : aperçu du matériel en A"        "assetsign-campaign-sync" oui "$(page "$P/campaign.form.php?id=$(id campaign_A)&sync_items=1")"
+expect "front/campaign.form.php : réessayer les envois de B"      $DENY_POST "$(post campaign.form.php "queue_retry=1&id=$(id campaign_B)")"
+expect "front/mysignatures.php : matériel d'une campagne de B"    404 "$(post mysignatures.php "people_action=sync_items&fingerprint=x&campaign=$(id campaign_B)")"
+expect "front/mysignatures.php : aperçu du matériel en B"         404 "$(code "$P/mysignatures.php?campaign=$(id campaign_B)&sync_items=1")"
+if [ "$ROLE" = limited ]; then
+  expect "front/campaign.form.php : avancer les envois de B"      403 "$(post campaign.form.php "queue_step=1&id=$(id campaign_B)")"
+fi
+
 # Issue #569 : « Mon équipe ». Ni le technicien ni le super-admin ne sont responsables de l'équipier de A :
 # leurs droits sur le plugin n'ouvrent rien ici. Puis un responsable en libre-service : son équipe de A,
 # mais ni une personne d'un autre responsable, ni une personne de B dont il est pourtant le responsable
@@ -644,6 +658,24 @@ expect "front/equipmentallocation.form.php : personne de B"     $DENY_POST "$(po
 expect "front/equipmentallocation.form.php : lieu de B"         $DENY_POST "$(post equipmentallocation.form.php "itemtype=Location&items_id=$(id equipment_place_B)&equipment_profile=$(id equipment_location_B)")"
 expect "front/equipmentallocation.form.php : lieu de A, profil de B (refusé, message)" 302 "$(post equipmentallocation.form.php "itemtype=Location&items_id=$(id equipment_place_A)&equipment_profile=$(id equipment_location_B)")"
 expect "front/equipmentallocation.form.php : autre type d'élément" 404 "$(post equipmentallocation.form.php "itemtype=Computer&items_id=$(id computer_A)&equipment_profile=0")"
+
+# Issue #270 : plan d'un lieu. Image, lien et positions de B refuses ; les ecritures sur B ne visent que ce
+# qui est refuse pour tous (materiel de A sur le plan de B), pour garder les memes donnees apres le super-admin.
+expect "front/floorplan.form.php : image du plan de A"          200   "$(code "$P/floorplan.form.php?id=$(id plan_A)&image=1")"
+expect "front/floorplan.form.php : image du plan de B"          $NF   "$(code "$P/floorplan.form.php?id=$(id plan_B)&image=1")"
+expect "front/floorplan.form.php : situer le PC de A"           302   "$(code "$P/floorplan.form.php?itemtype=Computer&items_id=$(id plan_pc_A)")"
+expect "front/floorplan.form.php : situer le PC de B"           $([ "$ROLE" = limited ] && echo 404 || echo 302) "$(code "$P/floorplan.form.php?itemtype=Computer&items_id=$(id plan_pc_B)")"
+expect "front/floorplan.form.php : placer le PC de A"           200   "$(post floorplan.form.php "place=1&id=$(id plan_A)&itemtype=Computer&items_id=$(id plan_pc_A)&x=20&y=30")"
+expect "front/floorplan.form.php : placer le PC de B sur le plan de A" 404 "$(post floorplan.form.php "place=1&id=$(id plan_A)&itemtype=Computer&items_id=$(id plan_pc_B)&x=1&y=1")"
+expect "front/floorplan.form.php : placer le PC de A sur le plan de B" 404 "$(post floorplan.form.php "place=1&id=$(id plan_B)&itemtype=Computer&items_id=$(id plan_pc_A)&x=1&y=1")"
+expect "front/floorplan.form.php : autre type d'élément"        404   "$(post floorplan.form.php "place=1&id=$(id plan_A)&itemtype=User&items_id=2&x=1&y=1")"
+expect "front/floorplan.form.php : position invalide"           400   "$(post floorplan.form.php "place=1&id=$(id plan_A)&itemtype=Computer&items_id=$(id plan_pc_A)&x=abc&y=1")"
+expect "front/floorplan.form.php : sans plan"                   404   "$(code "$P/floorplan.form.php?id%5B%5D=1")"
+if [ "$ROLE" = limited ]; then
+  expect "front/floorplan.form.php : retirer le PC de B"        404   "$(post floorplan.form.php "unplace=1&id=$(id plan_B)&itemtype=Computer&items_id=$(id plan_pc_B)")"
+  expect "front/floorplan.form.php : supprimer le plan de B"    404   "$(post floorplan.form.php "delete_plan=1&id=$(id plan_B)")"
+  expect "front/floorplan.form.php : deposer un plan sur B"     404   "$(post floorplan.form.php "upload=1&locations_id=$(id plan_place_B)")"
+fi
 
 if [ "$ROLE" = limited ]; then
   rm -f "$JAR"

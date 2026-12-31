@@ -124,6 +124,11 @@ function plugin_init_assetsign(): void {
    foreach ($manageableItemtypes as $manageableItemtype) {
        $PLUGIN_HOOKS[Hooks::ITEM_PURGE]['assetsign'][$manageableItemtype . 'Type'] = [\GlpiPlugin\Assetsign\EquipmentProfile::class, 'onTypePurge'];
    }
+    // Issue #270 : un lieu supprimé perd aussi son plan, un matériel supprimé sa position.
+    $PLUGIN_HOOKS[Hooks::ITEM_PURGE]['assetsign'][Location::class] = 'plugin_assetsign_location_purge';
+   foreach (\GlpiPlugin\Assetsign\FloorPlan::availableItemtypes() as $floorPlanItemtype) {
+       $PLUGIN_HOOKS[Hooks::ITEM_PURGE]['assetsign'][$floorPlanItemtype] = [\GlpiPlugin\Assetsign\FloorPlanAssets::class, 'onAssetPurge'];
+   }
 
     $purgeHooks = array_fill_keys($manageableItemtypes, 'plugin_assetsign_item_pre_purge');
     $PLUGIN_HOOKS[Hooks::PRE_ITEM_PURGE]['assetsign'] = $purgeHooks;
@@ -225,6 +230,9 @@ function plugin_init_assetsign(): void {
     Plugin::registerClass(\GlpiPlugin\Assetsign\EquipmentAllocation::class, [
         'addtabon' => \GlpiPlugin\Assetsign\EquipmentProfile::TARGETS,
     ]);
+    // Issue #270 : onglet « Plan » des lieux ; l'image est un document lié au plan.
+    Plugin::registerClass(\GlpiPlugin\Assetsign\FloorPlan::class, ['addtabon' => [Location::class]]);
+    $CFG_GLPI['document_types'][] = \GlpiPlugin\Assetsign\FloorPlan::class;
     // Maintenance : sous-systeme volontairement separe du moteur Assetsign (cf.
     // Maintenance.php) : possede neanmoins son propre onglet sur les memes
     // materiels geres, comme Assetsign, pour rester decouvrable depuis la fiche

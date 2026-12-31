@@ -11870,9 +11870,6 @@ msgstr ""
 msgid "Fermer"
 msgstr "Fermer"
 
-msgid "Historique de la liste"
-msgstr "Historique de la liste"
-
 msgid "Ignorer"
 msgstr "Ignorer"
 
@@ -15404,3 +15401,356 @@ msgstr "Budget n° %d, non visible avec vos droits"
 #, php-format
 msgid "Service n° %d, non visible avec vos droits"
 msgstr "Service n° %d, non visible avec vos droits"
+
+#, php-format
+msgid "Valeur d'achat : %s"
+msgstr "Valeur d'achat : %s"
+
+msgid "Valeur d'achat affichée à la personne au moment de signer, pour information."
+msgstr "Valeur d'achat affichée à la personne au moment de signer, pour information."
+
+msgid "Synchroniser le matériel"
+msgstr "Synchroniser le matériel"
+
+msgid "L'inventaire a changé depuis le lancement ? Met à jour la liste des personnes en attente. Une réponse déjà donnée ne change jamais. Vous voyez les changements avant de les appliquer."
+msgstr "L'inventaire a changé depuis le lancement ? Met à jour la liste des personnes en attente. Une réponse déjà donnée ne change jamais. Vous voyez les changements avant de les appliquer."
+
+msgid "Synchroniser le matériel des personnes en attente"
+msgstr "Synchroniser le matériel des personnes en attente"
+
+msgid "Montrer à chaque personne la valeur d'achat de son matériel"
+msgstr "Montrer à chaque personne la valeur d'achat de son matériel"
+
+msgid "La valeur vient de l'onglet Gestion du matériel. Elle s'affiche dans « Mon matériel » et à la signature d'une campagne d'attestation de détention, puis figure dans le PDF signé. Un matériel sans valeur n'affiche rien. La devise est celle de l'entité du matériel (« Symbole monétaire », plus haut sur cette page). Réglage de l'entité de la personne ou de la campagne."
+msgstr "La valeur vient de l'onglet Gestion du matériel. Elle s'affiche dans « Mon matériel » et à la signature d'une campagne d'attestation de détention, puis figure dans le PDF signé. Un matériel sans valeur n'affiche rien. La devise est celle de l'entité du matériel (« Symbole monétaire », plus haut sur cette page). Réglage de l'entité de la personne ou de la campagne."
+
+msgid "Renommer"
+msgstr "Renommer"
+
+msgid "Enregistrer le nom"
+msgstr "Enregistrer le nom"
+
+msgid "Les personnes voient le nouveau nom dans leurs demandes en attente. Les PDF déjà signés gardent l'ancien."
+msgstr "Les personnes voient le nouveau nom dans leurs demandes en attente. Les PDF déjà signés gardent l'ancien."
+
+msgid "Historique de la campagne"
+msgstr "Historique de la campagne"
+
+msgid "Aperçu de la synchronisation du matériel"
+msgstr "Aperçu de la synchronisation du matériel"
+
+msgid "Le matériel des personnes en attente est à jour : rien à changer."
+msgstr "Le matériel des personnes en attente est à jour : rien à changer."
+
+#, php-format
+msgid "%1$d personne(s) concernée(s) sur %2$d en attente."
+msgstr "%1$d personne(s) concernée(s) sur %2$d en attente."
+
+#, php-format
+msgid "%d matériel(s) ajouté(s)"
+msgstr "%d matériel(s) ajouté(s)"
+
+#, php-format
+msgid "%d matériel(s) retiré(s)"
+msgstr "%d matériel(s) retiré(s)"
+
+#, php-format
+msgid "%d matériel(s) corrigé(s)"
+msgstr "%d matériel(s) corrigé(s)"
+
+msgid "Rien n'est encore modifié. Les personnes qui ont déjà répondu gardent leur réponse et leur liste. Le lien déjà reçu par e-mail reste valable : il ouvre la liste à jour."
+msgstr "Rien n'est encore modifié. Les personnes qui ont déjà répondu gardent leur réponse et leur liste. Le lien déjà reçu par e-mail reste valable : il ouvre la liste à jour."
+
+#, php-format
+msgid "%d personne(s) n'ont plus aucun matériel : elles n'ont plus rien à attester et passent dans les personnes ignorées. Vous pourrez les réintégrer."
+msgstr "%d personne(s) n'ont plus aucun matériel : elles n'ont plus rien à attester et passent dans les personnes ignorées. Vous pourrez les réintégrer."
+
+msgid "Ce qui change"
+msgstr "Ce qui change"
+
+msgid "Plus de matériel"
+msgstr "Plus de matériel"
+
+#, php-format
+msgid "Ajouté : %s"
+msgstr "Ajouté : %s"
+
+#, php-format
+msgid "Retiré : %s"
+msgstr "Retiré : %s"
+
+#, php-format
+msgid "Nom ou numéro corrigé : %s"
+msgstr "Nom ou numéro corrigé : %s"
+
+#, php-format
+msgid "%d changement(s) sur du matériel dont vous ne voyez pas le détail"
+msgstr "%d changement(s) sur du matériel dont vous ne voyez pas le détail"
+
+#, php-format
+msgid "Et %d autre(s) personne(s), non détaillée(s) ici."
+msgstr "Et %d autre(s) personne(s), non détaillée(s) ici."
+
+msgid "Relancer ces personnes par e-mail, avec leur liste à jour"
+msgstr "Relancer ces personnes par e-mail, avec leur liste à jour"
+
+msgid "Compte comme une relance. Sans cette case, aucun e-mail ne part."
+msgstr "Compte comme une relance. Sans cette case, aucun e-mail ne part."
+
+msgid "Mettre à jour le matériel"
+msgstr "Mettre à jour le matériel"
+
+msgid "La valeur d'achat est donnée pour information : c'est le prix payé par l'organisation. Elle figure aussi dans le PDF signé."
+msgstr "La valeur d'achat est donnée pour information : c'est le prix payé par l'organisation. Elle figure aussi dans le PDF signé."
+
+#, php-format
+msgid "Liste mise à jour le %s : elle remplace celle de l'e-mail d'invitation."
+msgstr "Liste mise à jour le %s : elle remplace celle de l'e-mail d'invitation."
+
+msgid "Invitations"
+msgstr "Invitations"
+
+#, php-format
+msgid "%d envoi(s) en échec après plusieurs essais. La cause est dans les journaux de GLPI."
+msgstr "%d envoi(s) en échec après plusieurs essais. La cause est dans les journaux de GLPI."
+
+msgid "Les envois continuent automatiquement : vous pouvez quitter cette page. Personne ne reçoit deux fois la même demande."
+msgstr "Les envois continuent automatiquement : vous pouvez quitter cette page. Personne ne reçoit deux fois la même demande."
+
+msgid "Gardez cette page ouverte jusqu'à la fin : l'action automatique « assetsignCampaignQueue » de GLPI n'a pas tourné depuis une heure. Les envois reprendront à la prochaine ouverture de cette page."
+msgstr "Gardez cette page ouverte jusqu'à la fin : l'action automatique « assetsignCampaignQueue » de GLPI n'a pas tourné depuis une heure. Les envois reprendront à la prochaine ouverture de cette page."
+
+msgid "Les envois sont en cours."
+msgstr "Les envois sont en cours."
+
+msgid "Réessayer les envois en échec"
+msgstr "Réessayer les envois en échec"
+
+msgid "Campagne renommée."
+msgstr "Campagne renommée."
+
+msgid "La liste a été mise à jour depuis l'ouverture de la page : relisez-la, puis répondez de nouveau."
+msgstr "La liste a été mise à jour depuis l'ouverture de la page : relisez-la, puis répondez de nouveau."
+
+#, php-format
+msgid "Campagne lancée : %1$d personne(s) déjà invitée(s) sur %2$d. Les autres invitations partent automatiquement."
+msgstr "Campagne lancée : %1$d personne(s) déjà invitée(s) sur %2$d. Les autres invitations partent automatiquement."
+
+msgid "L'invitation n'a pas pu être enregistrée."
+msgstr "L'invitation n'a pas pu être enregistrée."
+
+msgid "Une relance est déjà en cours : elle continue automatiquement."
+msgstr "Une relance est déjà en cours : elle continue automatiquement."
+
+#, php-format
+msgid "%1$d relance(s) envoyée(s) sur %2$d. Les autres partent automatiquement."
+msgstr "%1$d relance(s) envoyée(s) sur %2$d. Les autres partent automatiquement."
+
+msgid "Indiquez un nom pour la campagne."
+msgstr "Indiquez un nom pour la campagne."
+
+#, php-format
+msgid "Le nom est limité à %d caractères."
+msgstr "Le nom est limité à %d caractères."
+
+msgid "La campagne n'a pas pu être renommée."
+msgstr "La campagne n'a pas pu être renommée."
+
+#, php-format
+msgid "Campagne renommée : « %1$s » devient « %2$s »"
+msgstr "Campagne renommée : « %1$s » devient « %2$s »"
+
+msgid "Campagnes d'attestation et de charte : envoi par lots des invitations et des relances groupées"
+msgstr "Campagnes d'attestation et de charte : envoi par lots des invitations et des relances groupées"
+
+msgid "Le matériel ne se synchronise que sur une campagne ouverte d'attestation de détention."
+msgstr "Le matériel ne se synchronise que sur une campagne ouverte d'attestation de détention."
+
+msgid "Plus aucun matériel à attester"
+msgstr "Plus aucun matériel à attester"
+
+#, php-format
+msgid "Matériel synchronisé : %1$s (%2$d ajouté(s), %3$d retiré(s), %4$d corrigé(s))"
+msgstr "Matériel synchronisé : %1$s (%2$d ajouté(s), %3$d retiré(s), %4$d corrigé(s))"
+
+#, php-format
+msgid "Matériel synchronisé : %1$d liste(s) mise(s) à jour, %2$d personne(s) sans matériel passée(s) dans les personnes ignorées."
+msgstr "Matériel synchronisé : %1$d liste(s) mise(s) à jour, %2$d personne(s) sans matériel passée(s) dans les personnes ignorées."
+
+msgid "Les invitations du lancement sont encore en cours d'envoi : synchronisez la liste quand elles seront toutes parties."
+msgstr "Les invitations du lancement sont encore en cours d'envoi : synchronisez la liste quand elles seront toutes parties."
+
+msgid "Plan"
+msgstr "Plan"
+
+msgid "Plan du lieu %s"
+msgstr "Plan du lieu %s"
+
+msgid "Plan enregistré. Placez maintenant le matériel."
+msgstr "Plan enregistré. Placez maintenant le matériel."
+
+msgid "Plan du lieu ajouté"
+msgstr "Plan du lieu ajouté"
+
+msgid "Plan remplacé. Les positions du matériel sont gardées : vérifiez-les sur le nouveau plan."
+msgstr "Plan remplacé. Les positions du matériel sont gardées : vérifiez-les sur le nouveau plan."
+
+msgid "Plan remplacé. Ses proportions ont changé : les positions sont gardées, mais le matériel est sans doute à replacer."
+msgstr "Plan remplacé. Ses proportions ont changé : les positions sont gardées, mais le matériel est sans doute à replacer."
+
+msgid "Plan du lieu remplacé"
+msgstr "Plan du lieu remplacé"
+
+msgid "Type de fichier refusé : déposez le plan au format PNG ou JPEG. Un plan SVG ou PDF doit d'abord être exporté en PNG."
+msgstr "Type de fichier refusé : déposez le plan au format PNG ou JPEG. Un plan SVG ou PDF doit d'abord être exporté en PNG."
+
+msgid "Ce fichier n'est pas une image valide."
+msgstr "Ce fichier n'est pas une image valide."
+
+msgid "Le plan est trop grand : %d millions de pixels au plus. Réduisez l'image avant de la déposer."
+msgstr "Le plan est trop grand : %d millions de pixels au plus. Réduisez l'image avant de la déposer."
+
+msgid "Échec de l'envoi du plan."
+msgstr "Échec de l'envoi du plan."
+
+msgid "Le plan dépasse la taille maximale (%s)."
+msgstr "Le plan dépasse la taille maximale (%s)."
+
+msgid "Choisissez l'image du plan."
+msgstr "Choisissez l'image du plan."
+
+msgid "Plan du lieu supprimé"
+msgstr "Plan du lieu supprimé"
+
+msgid "Situer sur le plan"
+msgstr "Situer sur le plan"
+
+msgid "Placer sur le plan"
+msgstr "Placer sur le plan"
+
+msgid "Ce serveur ne sait pas lire le format WebP : utilisez un fichier PNG ou JPEG."
+msgstr "Ce serveur ne sait pas lire le format WebP : utilisez un fichier PNG ou JPEG."
+
+msgid "Plan supprimé."
+msgstr "Plan supprimé."
+
+msgid "n° de série %s"
+msgstr "n° de série %s"
+
+msgid "Ce lieu n'a pas de plan"
+msgstr "Ce lieu n'a pas de plan"
+
+msgid "L'image du plan est introuvable"
+msgstr "L'image du plan est introuvable"
+
+msgid "Un lieu qui le contient a un plan :"
+msgstr "Un lieu qui le contient a un plan :"
+
+msgid "Le document a été supprimé de GLPI. Les positions du matériel sont gardées : déposez de nouveau le plan."
+msgstr "Le document a été supprimé de GLPI. Les positions du matériel sont gardées : déposez de nouveau le plan."
+
+msgid "Déposez l'image de l'étage ou du bâtiment, puis placez-y le matériel de ce lieu et des lieux qu'il contient."
+msgstr "Déposez l'image de l'étage ou du bâtiment, puis placez-y le matériel de ce lieu et des lieux qu'il contient."
+
+msgid "Résultats : %d"
+msgstr "Résultats : %d"
+
+msgid "Position enregistrée : %s"
+msgstr "Position enregistrée : %s"
+
+msgid "Retiré du plan : %s"
+msgstr "Retiré du plan : %s"
+
+msgid "La position n'a pas été enregistrée. Rechargez la page."
+msgstr "La position n'a pas été enregistrée. Rechargez la page."
+
+msgid "Chercher une personne ou un matériel"
+msgstr "Chercher une personne ou un matériel"
+
+msgid "Taille du plan"
+msgstr "Taille du plan"
+
+msgid "Réduire"
+msgstr "Réduire"
+
+msgid "Agrandir"
+msgstr "Agrandir"
+
+msgid "Modifier les positions"
+msgstr "Modifier les positions"
+
+msgid "Ticket ouvert"
+msgstr "Ticket ouvert"
+
+msgid "Ce lieu contient trop de matériel : la liste est incomplète. Déposez un plan par étage ou par zone."
+msgstr "Ce lieu contient trop de matériel : la liste est incomplète. Déposez un plan par étage ou par zone."
+
+msgid "Glissez un matériel de la liste sur le plan, ou déplacez un repère. Au clavier : choisissez un matériel dans la liste et saisissez sa position, ou déplacez un repère avec les flèches."
+msgstr "Glissez un matériel de la liste sur le plan, ou déplacez un repère. Au clavier : choisissez un matériel dans la liste et saisissez sa position, ou déplacez un repère avec les flèches."
+
+msgid "Sur le plan"
+msgstr "Sur le plan"
+
+msgid "À placer"
+msgstr "À placer"
+
+msgid "Aucun matériel que vous pouvez ouvrir dans ce lieu. Le matériel apparaît ici quand son champ « Lieu » désigne ce lieu ou un lieu qu'il contient."
+msgstr "Aucun matériel que vous pouvez ouvrir dans ce lieu. Le matériel apparaît ici quand son champ « Lieu » désigne ce lieu ou un lieu qu'il contient."
+
+msgid "Position sur le plan, en %"
+msgstr "Position sur le plan, en %"
+
+msgid "Depuis la gauche"
+msgstr "Depuis la gauche"
+
+msgid "Depuis le haut"
+msgstr "Depuis le haut"
+
+msgid "Placer ici"
+msgstr "Placer ici"
+
+msgid "Retirer du plan"
+msgstr "Retirer du plan"
+
+msgid "Remplacer ou supprimer le plan"
+msgstr "Remplacer ou supprimer le plan"
+
+msgid "Supprimer le plan et toutes les positions ?"
+msgstr "Supprimer le plan et toutes les positions ?"
+
+msgid "Supprimer le plan"
+msgstr "Supprimer le plan"
+
+msgid "Les positions du matériel sont gardées. Si le nouveau plan est cadré autrement, il faudra replacer le matériel."
+msgstr "Les positions du matériel sont gardées. Si le nouveau plan est cadré autrement, il faudra replacer le matériel."
+
+msgid "Image du plan"
+msgstr "Image du plan"
+
+msgid "Remplacer le plan"
+msgstr "Remplacer le plan"
+
+msgid "Déposer le plan"
+msgstr "Déposer le plan"
+
+msgid "Formats : %1$s. Au plus %2$s et %3$d millions de pixels. Un plan SVG ou PDF doit d'abord être exporté en PNG."
+msgstr "Formats : %1$s. Au plus %2$s et %3$d millions de pixels. Un plan SVG ou PDF doit d'abord être exporté en PNG."
+
+msgid "Placer le matériel sur le plan des locaux"
+msgstr "Placer le matériel sur le plan des locaux"
+
+msgid "Ajoute un onglet « Plan » aux lieux de cette entité, et un lien « Situer sur le plan » sur la fiche du matériel. Chacun n'y voit que le matériel et les tickets qu'il peut déjà ouvrir."
+msgstr "Ajoute un onglet « Plan » aux lieux de cette entité, et un lien « Situer sur le plan » sur la fiche du matériel. Chacun n'y voit que le matériel et les tickets qu'il peut déjà ouvrir."
+
+msgid "Matériel affiché sur les plans"
+msgstr "Matériel affiché sur les plans"
+
+msgid "%d ticket ouvert"
+msgid_plural "%d tickets ouverts"
+msgstr[0] "%d ticket ouvert"
+msgstr[1] "%d tickets ouverts"
+
+msgid "%d ticket"
+msgid_plural "%d tickets"
+msgstr[0] "%d ticket"
+msgstr[1] "%d tickets"

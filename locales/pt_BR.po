@@ -11833,9 +11833,6 @@ msgstr ""
 msgid "Fermer"
 msgstr "Fechar"
 
-msgid "Historique de la liste"
-msgstr "Histórico da lista"
-
 msgid "Ignorer"
 msgstr "Ignorar"
 
@@ -15403,3 +15400,356 @@ msgstr "Orçamento nº %d, não visível com seus direitos"
 #, php-format
 msgid "Service n° %d, non visible avec vos droits"
 msgstr "Departamento nº %d, não visível com seus direitos"
+
+#, php-format
+msgid "Valeur d'achat : %s"
+msgstr "Valor de compra: %s"
+
+msgid "Valeur d'achat affichée à la personne au moment de signer, pour information."
+msgstr "Valor de compra mostrado à pessoa no momento da assinatura, a título informativo."
+
+msgid "Synchroniser le matériel"
+msgstr "Sincronizar o equipamento"
+
+msgid "L'inventaire a changé depuis le lancement ? Met à jour la liste des personnes en attente. Une réponse déjà donnée ne change jamais. Vous voyez les changements avant de les appliquer."
+msgstr "O inventário mudou desde o lançamento? Atualiza a lista das pessoas pendentes. Uma resposta já dada nunca muda. Você vê as mudanças antes de aplicá-las."
+
+msgid "Synchroniser le matériel des personnes en attente"
+msgstr "Sincronizar o equipamento das pessoas pendentes"
+
+msgid "Montrer à chaque personne la valeur d'achat de son matériel"
+msgstr "Mostrar a cada pessoa o valor de compra do seu equipamento"
+
+msgid "La valeur vient de l'onglet Gestion du matériel. Elle s'affiche dans « Mon matériel » et à la signature d'une campagne d'attestation de détention, puis figure dans le PDF signé. Un matériel sans valeur n'affiche rien. La devise est celle de l'entité du matériel (« Symbole monétaire », plus haut sur cette page). Réglage de l'entité de la personne ou de la campagne."
+msgstr "O valor vem da aba Gestão do equipamento. Ele aparece em \"Meu equipamento\" e na assinatura de uma campanha de atestado de posse, e depois consta no PDF assinado. Um equipamento sem valor não mostra nada. A moeda é a da entidade do equipamento (\"Símbolo monetário\", mais acima nesta página). Configuração da entidade da pessoa ou da campanha."
+
+msgid "Renommer"
+msgstr "Renomear"
+
+msgid "Enregistrer le nom"
+msgstr "Salvar o nome"
+
+msgid "Les personnes voient le nouveau nom dans leurs demandes en attente. Les PDF déjà signés gardent l'ancien."
+msgstr "As pessoas veem o novo nome nos seus pedidos pendentes. Os PDFs já assinados mantêm o antigo."
+
+msgid "Historique de la campagne"
+msgstr "Histórico da campanha"
+
+msgid "Aperçu de la synchronisation du matériel"
+msgstr "Prévia da sincronização do equipamento"
+
+msgid "Le matériel des personnes en attente est à jour : rien à changer."
+msgstr "O equipamento das pessoas pendentes está em dia: nada a mudar."
+
+#, php-format
+msgid "%1$d personne(s) concernée(s) sur %2$d en attente."
+msgstr "%1$d pessoa(s) afetada(s) de %2$d pendente(s)."
+
+#, php-format
+msgid "%d matériel(s) ajouté(s)"
+msgstr "%d equipamento(s) adicionado(s)"
+
+#, php-format
+msgid "%d matériel(s) retiré(s)"
+msgstr "%d equipamento(s) retirado(s)"
+
+#, php-format
+msgid "%d matériel(s) corrigé(s)"
+msgstr "%d equipamento(s) corrigido(s)"
+
+msgid "Rien n'est encore modifié. Les personnes qui ont déjà répondu gardent leur réponse et leur liste. Le lien déjà reçu par e-mail reste valable : il ouvre la liste à jour."
+msgstr "Nada foi modificado ainda. As pessoas que já responderam mantêm a sua resposta e a sua lista. O link já recebido por e-mail continua válido: ele abre a lista atualizada."
+
+#, php-format
+msgid "%d personne(s) n'ont plus aucun matériel : elles n'ont plus rien à attester et passent dans les personnes ignorées. Vous pourrez les réintégrer."
+msgstr "%d pessoa(s) não têm mais nenhum equipamento: não têm mais nada a atestar e passam para as pessoas ignoradas. Você poderá reintegrá-las."
+
+msgid "Ce qui change"
+msgstr "O que muda"
+
+msgid "Plus de matériel"
+msgstr "Sem equipamento"
+
+#, php-format
+msgid "Ajouté : %s"
+msgstr "Adicionado: %s"
+
+#, php-format
+msgid "Retiré : %s"
+msgstr "Retirado: %s"
+
+#, php-format
+msgid "Nom ou numéro corrigé : %s"
+msgstr "Nome ou número corrigido: %s"
+
+#, php-format
+msgid "%d changement(s) sur du matériel dont vous ne voyez pas le détail"
+msgstr "%d mudança(s) em equipamentos cujos detalhes você não vê"
+
+#, php-format
+msgid "Et %d autre(s) personne(s), non détaillée(s) ici."
+msgstr "E mais %d pessoa(s), não detalhada(s) aqui."
+
+msgid "Relancer ces personnes par e-mail, avec leur liste à jour"
+msgstr "Lembrar essas pessoas por e-mail, com a lista atualizada"
+
+msgid "Compte comme une relance. Sans cette case, aucun e-mail ne part."
+msgstr "Conta como um lembrete. Sem esta caixa, nenhum e-mail é enviado."
+
+msgid "Mettre à jour le matériel"
+msgstr "Atualizar o equipamento"
+
+msgid "La valeur d'achat est donnée pour information : c'est le prix payé par l'organisation. Elle figure aussi dans le PDF signé."
+msgstr "O valor de compra é informativo: é o preço pago pela organização. Ele também consta no PDF assinado."
+
+#, php-format
+msgid "Liste mise à jour le %s : elle remplace celle de l'e-mail d'invitation."
+msgstr "Lista atualizada em %s: ela substitui a do e-mail de convite."
+
+msgid "Invitations"
+msgstr "Convites"
+
+#, php-format
+msgid "%d envoi(s) en échec après plusieurs essais. La cause est dans les journaux de GLPI."
+msgstr "%d envio(s) com falha após várias tentativas. A causa está nos registros do GLPI."
+
+msgid "Les envois continuent automatiquement : vous pouvez quitter cette page. Personne ne reçoit deux fois la même demande."
+msgstr "Os envios continuam automaticamente: você pode sair desta página. Ninguém recebe o mesmo pedido duas vezes."
+
+msgid "Gardez cette page ouverte jusqu'à la fin : l'action automatique « assetsignCampaignQueue » de GLPI n'a pas tourné depuis une heure. Les envois reprendront à la prochaine ouverture de cette page."
+msgstr "Mantenha esta página aberta até o fim: a ação automática \"assetsignCampaignQueue\" do GLPI não é executada há uma hora. Os envios serão retomados na próxima abertura desta página."
+
+msgid "Les envois sont en cours."
+msgstr "Os envios estão em andamento."
+
+msgid "Réessayer les envois en échec"
+msgstr "Tentar novamente os envios com falha"
+
+msgid "Campagne renommée."
+msgstr "Campanha renomeada."
+
+msgid "La liste a été mise à jour depuis l'ouverture de la page : relisez-la, puis répondez de nouveau."
+msgstr "A lista foi atualizada desde a abertura da página: leia-a novamente e responda outra vez."
+
+#, php-format
+msgid "Campagne lancée : %1$d personne(s) déjà invitée(s) sur %2$d. Les autres invitations partent automatiquement."
+msgstr "Campanha lançada: %1$d pessoa(s) já convidada(s) de %2$d. Os outros convites são enviados automaticamente."
+
+msgid "L'invitation n'a pas pu être enregistrée."
+msgstr "Não foi possível salvar o convite."
+
+msgid "Une relance est déjà en cours : elle continue automatiquement."
+msgstr "Um lembrete já está em andamento: ele continua automaticamente."
+
+#, php-format
+msgid "%1$d relance(s) envoyée(s) sur %2$d. Les autres partent automatiquement."
+msgstr "%1$d lembrete(s) enviado(s) de %2$d. Os outros são enviados automaticamente."
+
+msgid "Indiquez un nom pour la campagne."
+msgstr "Informe um nome para a campanha."
+
+#, php-format
+msgid "Le nom est limité à %d caractères."
+msgstr "O nome é limitado a %d caracteres."
+
+msgid "La campagne n'a pas pu être renommée."
+msgstr "Não foi possível renomear a campanha."
+
+#, php-format
+msgid "Campagne renommée : « %1$s » devient « %2$s »"
+msgstr "Campanha renomeada: \"%1$s\" passa a ser \"%2$s\""
+
+msgid "Campagnes d'attestation et de charte : envoi par lots des invitations et des relances groupées"
+msgstr "Campanhas de atestado e de termo: envio em lotes dos convites e dos lembretes em grupo"
+
+msgid "Le matériel ne se synchronise que sur une campagne ouverte d'attestation de détention."
+msgstr "O equipamento só é sincronizado em uma campanha aberta de atestado de posse."
+
+msgid "Plus aucun matériel à attester"
+msgstr "Nenhum equipamento a atestar"
+
+#, php-format
+msgid "Matériel synchronisé : %1$s (%2$d ajouté(s), %3$d retiré(s), %4$d corrigé(s))"
+msgstr "Equipamento sincronizado: %1$s (%2$d adicionado(s), %3$d retirado(s), %4$d corrigido(s))"
+
+#, php-format
+msgid "Matériel synchronisé : %1$d liste(s) mise(s) à jour, %2$d personne(s) sans matériel passée(s) dans les personnes ignorées."
+msgstr "Equipamento sincronizado: %1$d lista(s) atualizada(s), %2$d pessoa(s) sem equipamento passada(s) para as pessoas ignoradas."
+
+msgid "Les invitations du lancement sont encore en cours d'envoi : synchronisez la liste quand elles seront toutes parties."
+msgstr "Os convites do lançamento ainda estão sendo enviados: sincronize a lista quando todos tiverem saído."
+
+msgid "Plan"
+msgstr "Planta"
+
+msgid "Plan du lieu %s"
+msgstr "Planta de %s"
+
+msgid "Plan enregistré. Placez maintenant le matériel."
+msgstr "Planta salva. Agora posicione os equipamentos."
+
+msgid "Plan du lieu ajouté"
+msgstr "Planta adicionada"
+
+msgid "Plan remplacé. Les positions du matériel sont gardées : vérifiez-les sur le nouveau plan."
+msgstr "Planta substituída. As posições dos equipamentos foram mantidas: verifique-as na nova planta."
+
+msgid "Plan remplacé. Ses proportions ont changé : les positions sont gardées, mais le matériel est sans doute à replacer."
+msgstr "Planta substituída. As proporções mudaram: as posições foram mantidas, mas provavelmente será preciso reposicionar os equipamentos."
+
+msgid "Plan du lieu remplacé"
+msgstr "Planta substituída"
+
+msgid "Type de fichier refusé : déposez le plan au format PNG ou JPEG. Un plan SVG ou PDF doit d'abord être exporté en PNG."
+msgstr "Tipo de arquivo recusado: envie a planta em PNG ou JPEG. Uma planta SVG ou PDF deve primeiro ser exportada para PNG."
+
+msgid "Ce fichier n'est pas une image valide."
+msgstr "Este arquivo não é uma imagem válida."
+
+msgid "Le plan est trop grand : %d millions de pixels au plus. Réduisez l'image avant de la déposer."
+msgstr "A planta é grande demais: no máximo %d milhões de pixels. Reduza a imagem antes de enviá-la."
+
+msgid "Échec de l'envoi du plan."
+msgstr "Falha no envio da planta."
+
+msgid "Le plan dépasse la taille maximale (%s)."
+msgstr "A planta excede o tamanho máximo (%s)."
+
+msgid "Choisissez l'image du plan."
+msgstr "Escolha a imagem da planta."
+
+msgid "Plan du lieu supprimé"
+msgstr "Planta excluída"
+
+msgid "Situer sur le plan"
+msgstr "Localizar na planta"
+
+msgid "Placer sur le plan"
+msgstr "Posicionar na planta"
+
+msgid "Ce serveur ne sait pas lire le format WebP : utilisez un fichier PNG ou JPEG."
+msgstr "Este servidor não lê o formato WebP: use um arquivo PNG ou JPEG."
+
+msgid "Plan supprimé."
+msgstr "Planta excluída."
+
+msgid "n° de série %s"
+msgstr "nº de série %s"
+
+msgid "Ce lieu n'a pas de plan"
+msgstr "Esta localização não tem planta"
+
+msgid "L'image du plan est introuvable"
+msgstr "A imagem da planta não foi encontrada"
+
+msgid "Un lieu qui le contient a un plan :"
+msgstr "Uma localização que a contém tem planta:"
+
+msgid "Le document a été supprimé de GLPI. Les positions du matériel sont gardées : déposez de nouveau le plan."
+msgstr "O documento foi excluído do GLPI. As posições dos equipamentos foram mantidas: envie a planta novamente."
+
+msgid "Déposez l'image de l'étage ou du bâtiment, puis placez-y le matériel de ce lieu et des lieux qu'il contient."
+msgstr "Envie a imagem do andar ou do prédio e posicione nela os equipamentos desta localização e das que ela contém."
+
+msgid "Résultats : %d"
+msgstr "Resultados: %d"
+
+msgid "Position enregistrée : %s"
+msgstr "Posição salva: %s"
+
+msgid "Retiré du plan : %s"
+msgstr "Removido da planta: %s"
+
+msgid "La position n'a pas été enregistrée. Rechargez la page."
+msgstr "A posição não foi salva. Recarregue a página."
+
+msgid "Chercher une personne ou un matériel"
+msgstr "Buscar uma pessoa ou um equipamento"
+
+msgid "Taille du plan"
+msgstr "Tamanho da planta"
+
+msgid "Réduire"
+msgstr "Reduzir"
+
+msgid "Agrandir"
+msgstr "Ampliar"
+
+msgid "Modifier les positions"
+msgstr "Alterar as posições"
+
+msgid "Ticket ouvert"
+msgstr "Chamado aberto"
+
+msgid "Ce lieu contient trop de matériel : la liste est incomplète. Déposez un plan par étage ou par zone."
+msgstr "Esta localização contém equipamentos demais: a lista está incompleta. Envie uma planta por andar ou por área."
+
+msgid "Glissez un matériel de la liste sur le plan, ou déplacez un repère. Au clavier : choisissez un matériel dans la liste et saisissez sa position, ou déplacez un repère avec les flèches."
+msgstr "Arraste um equipamento da lista para a planta ou mova um marcador. Pelo teclado: escolha um equipamento na lista e informe sua posição, ou mova um marcador com as setas."
+
+msgid "Sur le plan"
+msgstr "Na planta"
+
+msgid "À placer"
+msgstr "A posicionar"
+
+msgid "Aucun matériel que vous pouvez ouvrir dans ce lieu. Le matériel apparaît ici quand son champ « Lieu » désigne ce lieu ou un lieu qu'il contient."
+msgstr "Não há equipamento que você possa abrir nesta localização. Um equipamento aparece aqui quando seu campo \"Localização\" indica esta localização ou uma que ela contém."
+
+msgid "Position sur le plan, en %"
+msgstr "Posição na planta, em %"
+
+msgid "Depuis la gauche"
+msgstr "A partir da esquerda"
+
+msgid "Depuis le haut"
+msgstr "A partir do topo"
+
+msgid "Placer ici"
+msgstr "Posicionar aqui"
+
+msgid "Retirer du plan"
+msgstr "Remover da planta"
+
+msgid "Remplacer ou supprimer le plan"
+msgstr "Substituir ou excluir a planta"
+
+msgid "Supprimer le plan et toutes les positions ?"
+msgstr "Excluir a planta e todas as posições?"
+
+msgid "Supprimer le plan"
+msgstr "Excluir a planta"
+
+msgid "Les positions du matériel sont gardées. Si le nouveau plan est cadré autrement, il faudra replacer le matériel."
+msgstr "As posições dos equipamentos são mantidas. Se a nova planta tiver outro enquadramento, será preciso reposicionar os equipamentos."
+
+msgid "Image du plan"
+msgstr "Imagem da planta"
+
+msgid "Remplacer le plan"
+msgstr "Substituir a planta"
+
+msgid "Déposer le plan"
+msgstr "Enviar a planta"
+
+msgid "Formats : %1$s. Au plus %2$s et %3$d millions de pixels. Un plan SVG ou PDF doit d'abord être exporté en PNG."
+msgstr "Formatos: %1$s. No máximo %2$s e %3$d milhões de pixels. Uma planta SVG ou PDF deve primeiro ser exportada para PNG."
+
+msgid "Placer le matériel sur le plan des locaux"
+msgstr "Posicionar os equipamentos na planta das instalações"
+
+msgid "Ajoute un onglet « Plan » aux lieux de cette entité, et un lien « Situer sur le plan » sur la fiche du matériel. Chacun n'y voit que le matériel et les tickets qu'il peut déjà ouvrir."
+msgstr "Adiciona uma aba \"Planta\" às localizações desta entidade e um link \"Localizar na planta\" na ficha do equipamento. Cada pessoa vê apenas os equipamentos e chamados que já pode abrir."
+
+msgid "Matériel affiché sur les plans"
+msgstr "Equipamentos mostrados nas plantas"
+
+msgid "%d ticket ouvert"
+msgid_plural "%d tickets ouverts"
+msgstr[0] "%d chamado aberto"
+msgstr[1] "%d chamados abertos"
+
+msgid "%d ticket"
+msgid_plural "%d tickets"
+msgstr[0] "%d chamado"
+msgstr[1] "%d chamados"

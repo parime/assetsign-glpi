@@ -11994,9 +11994,6 @@ msgstr ""
 msgid "Fermer"
 msgstr "Schließen"
 
-msgid "Historique de la liste"
-msgstr "Verlauf der Liste"
-
 msgid "Ignorer"
 msgstr "Ignorieren"
 
@@ -15588,3 +15585,356 @@ msgstr "Budget Nr. %d, mit Ihren Rechten nicht sichtbar"
 #, php-format
 msgid "Service n° %d, non visible avec vos droits"
 msgstr "Abteilung Nr. %d, mit Ihren Rechten nicht sichtbar"
+
+#, php-format
+msgid "Valeur d'achat : %s"
+msgstr "Kaufwert: %s"
+
+msgid "Valeur d'achat affichée à la personne au moment de signer, pour information."
+msgstr "Der Person beim Unterschreiben angezeigter Kaufwert, zur Information."
+
+msgid "Synchroniser le matériel"
+msgstr "Geräte synchronisieren"
+
+msgid "L'inventaire a changé depuis le lancement ? Met à jour la liste des personnes en attente. Une réponse déjà donnée ne change jamais. Vous voyez les changements avant de les appliquer."
+msgstr "Hat sich das Inventar seit dem Start geändert? Aktualisiert die Liste der Personen ohne Antwort. Eine bereits gegebene Antwort ändert sich nie. Sie sehen die Änderungen, bevor Sie sie anwenden."
+
+msgid "Synchroniser le matériel des personnes en attente"
+msgstr "Geräte der ausstehenden Personen synchronisieren"
+
+msgid "Montrer à chaque personne la valeur d'achat de son matériel"
+msgstr "Jeder Person den Kaufwert ihrer Geräte zeigen"
+
+msgid "La valeur vient de l'onglet Gestion du matériel. Elle s'affiche dans « Mon matériel » et à la signature d'une campagne d'attestation de détention, puis figure dans le PDF signé. Un matériel sans valeur n'affiche rien. La devise est celle de l'entité du matériel (« Symbole monétaire », plus haut sur cette page). Réglage de l'entité de la personne ou de la campagne."
+msgstr "Der Wert stammt aus dem Reiter „Verwaltung“ des Geräts. Er wird unter „Meine Geräte“ und beim Unterschreiben einer Besitzbestätigungskampagne angezeigt und steht danach im unterschriebenen PDF. Bei einem Gerät ohne Wert wird nichts angezeigt. Die Währung ist die der Entität des Geräts („Währungssymbol“, weiter oben auf dieser Seite). Einstellung der Entität der Person oder der Kampagne."
+
+msgid "Renommer"
+msgstr "Umbenennen"
+
+msgid "Enregistrer le nom"
+msgstr "Namen speichern"
+
+msgid "Les personnes voient le nouveau nom dans leurs demandes en attente. Les PDF déjà signés gardent l'ancien."
+msgstr "Die Personen sehen den neuen Namen in ihren offenen Anfragen. Bereits unterschriebene PDFs behalten den alten."
+
+msgid "Historique de la campagne"
+msgstr "Verlauf der Kampagne"
+
+msgid "Aperçu de la synchronisation du matériel"
+msgstr "Vorschau der Gerätesynchronisierung"
+
+msgid "Le matériel des personnes en attente est à jour : rien à changer."
+msgstr "Die Geräte der ausstehenden Personen sind aktuell: nichts zu ändern."
+
+#, php-format
+msgid "%1$d personne(s) concernée(s) sur %2$d en attente."
+msgstr "%1$d von %2$d ausstehenden Person(en) betroffen."
+
+#, php-format
+msgid "%d matériel(s) ajouté(s)"
+msgstr "%d Gerät(e) hinzugefügt"
+
+#, php-format
+msgid "%d matériel(s) retiré(s)"
+msgstr "%d Gerät(e) entfernt"
+
+#, php-format
+msgid "%d matériel(s) corrigé(s)"
+msgstr "%d Gerät(e) korrigiert"
+
+msgid "Rien n'est encore modifié. Les personnes qui ont déjà répondu gardent leur réponse et leur liste. Le lien déjà reçu par e-mail reste valable : il ouvre la liste à jour."
+msgstr "Noch wurde nichts geändert. Personen, die bereits geantwortet haben, behalten ihre Antwort und ihre Liste. Der bereits per E-Mail erhaltene Link bleibt gültig: Er öffnet die aktuelle Liste."
+
+#, php-format
+msgid "%d personne(s) n'ont plus aucun matériel : elles n'ont plus rien à attester et passent dans les personnes ignorées. Vous pourrez les réintégrer."
+msgstr "%d Person(en) haben keine Geräte mehr: Sie haben nichts mehr zu bestätigen und wechseln zu den ignorierten Personen. Sie können sie wieder aufnehmen."
+
+msgid "Ce qui change"
+msgstr "Was sich ändert"
+
+msgid "Plus de matériel"
+msgstr "Keine Geräte mehr"
+
+#, php-format
+msgid "Ajouté : %s"
+msgstr "Hinzugefügt: %s"
+
+#, php-format
+msgid "Retiré : %s"
+msgstr "Entfernt: %s"
+
+#, php-format
+msgid "Nom ou numéro corrigé : %s"
+msgstr "Name oder Nummer korrigiert: %s"
+
+#, php-format
+msgid "%d changement(s) sur du matériel dont vous ne voyez pas le détail"
+msgstr "%d Änderung(en) an Geräten, deren Details Sie nicht sehen"
+
+#, php-format
+msgid "Et %d autre(s) personne(s), non détaillée(s) ici."
+msgstr "Und %d weitere Person(en), hier nicht einzeln aufgeführt."
+
+msgid "Relancer ces personnes par e-mail, avec leur liste à jour"
+msgstr "Diese Personen per E-Mail mit ihrer aktuellen Liste erinnern"
+
+msgid "Compte comme une relance. Sans cette case, aucun e-mail ne part."
+msgstr "Zählt als Erinnerung. Ohne dieses Häkchen wird keine E-Mail gesendet."
+
+msgid "Mettre à jour le matériel"
+msgstr "Geräte aktualisieren"
+
+msgid "La valeur d'achat est donnée pour information : c'est le prix payé par l'organisation. Elle figure aussi dans le PDF signé."
+msgstr "Der Kaufwert dient nur zur Information: Es ist der von der Organisation bezahlte Preis. Er steht auch im unterschriebenen PDF."
+
+#, php-format
+msgid "Liste mise à jour le %s : elle remplace celle de l'e-mail d'invitation."
+msgstr "Liste aktualisiert am %s: Sie ersetzt die Liste aus der Einladungs-E-Mail."
+
+msgid "Invitations"
+msgstr "Einladungen"
+
+#, php-format
+msgid "%d envoi(s) en échec après plusieurs essais. La cause est dans les journaux de GLPI."
+msgstr "%d Versand/Versände nach mehreren Versuchen fehlgeschlagen. Die Ursache steht in den GLPI-Protokollen."
+
+msgid "Les envois continuent automatiquement : vous pouvez quitter cette page. Personne ne reçoit deux fois la même demande."
+msgstr "Der Versand läuft automatisch weiter: Sie können diese Seite verlassen. Niemand erhält dieselbe Anfrage zweimal."
+
+msgid "Gardez cette page ouverte jusqu'à la fin : l'action automatique « assetsignCampaignQueue » de GLPI n'a pas tourné depuis une heure. Les envois reprendront à la prochaine ouverture de cette page."
+msgstr "Lassen Sie diese Seite bis zum Ende geöffnet: Die automatische GLPI-Aktion „assetsignCampaignQueue“ ist seit einer Stunde nicht gelaufen. Der Versand wird beim nächsten Öffnen dieser Seite fortgesetzt."
+
+msgid "Les envois sont en cours."
+msgstr "Der Versand läuft."
+
+msgid "Réessayer les envois en échec"
+msgstr "Fehlgeschlagene Versände wiederholen"
+
+msgid "Campagne renommée."
+msgstr "Kampagne umbenannt."
+
+msgid "La liste a été mise à jour depuis l'ouverture de la page : relisez-la, puis répondez de nouveau."
+msgstr "Die Liste wurde seit dem Öffnen der Seite aktualisiert: Lesen Sie sie noch einmal und antworten Sie dann erneut."
+
+#, php-format
+msgid "Campagne lancée : %1$d personne(s) déjà invitée(s) sur %2$d. Les autres invitations partent automatiquement."
+msgstr "Kampagne gestartet: %1$d von %2$d Person(en) bereits eingeladen. Die weiteren Einladungen werden automatisch gesendet."
+
+msgid "L'invitation n'a pas pu être enregistrée."
+msgstr "Die Einladung konnte nicht gespeichert werden."
+
+msgid "Une relance est déjà en cours : elle continue automatiquement."
+msgstr "Eine Erinnerung läuft bereits: Sie wird automatisch fortgesetzt."
+
+#, php-format
+msgid "%1$d relance(s) envoyée(s) sur %2$d. Les autres partent automatiquement."
+msgstr "%1$d von %2$d Erinnerung(en) gesendet. Die übrigen werden automatisch gesendet."
+
+msgid "Indiquez un nom pour la campagne."
+msgstr "Geben Sie einen Namen für die Kampagne ein."
+
+#, php-format
+msgid "Le nom est limité à %d caractères."
+msgstr "Der Name ist auf %d Zeichen begrenzt."
+
+msgid "La campagne n'a pas pu être renommée."
+msgstr "Die Kampagne konnte nicht umbenannt werden."
+
+#, php-format
+msgid "Campagne renommée : « %1$s » devient « %2$s »"
+msgstr "Kampagne umbenannt: „%1$s“ wird zu „%2$s“"
+
+msgid "Campagnes d'attestation et de charte : envoi par lots des invitations et des relances groupées"
+msgstr "Bestätigungs- und Chartakampagnen: stapelweiser Versand der Einladungen und Sammelerinnerungen"
+
+msgid "Le matériel ne se synchronise que sur une campagne ouverte d'attestation de détention."
+msgstr "Geräte können nur bei einer offenen Besitzbestätigungskampagne synchronisiert werden."
+
+msgid "Plus aucun matériel à attester"
+msgstr "Keine Geräte mehr zu bestätigen"
+
+#, php-format
+msgid "Matériel synchronisé : %1$s (%2$d ajouté(s), %3$d retiré(s), %4$d corrigé(s))"
+msgstr "Geräte synchronisiert: %1$s (%2$d hinzugefügt, %3$d entfernt, %4$d korrigiert)"
+
+#, php-format
+msgid "Matériel synchronisé : %1$d liste(s) mise(s) à jour, %2$d personne(s) sans matériel passée(s) dans les personnes ignorées."
+msgstr "Geräte synchronisiert: %1$d Liste(n) aktualisiert, %2$d Person(en) ohne Geräte zu den ignorierten Personen verschoben."
+
+msgid "Les invitations du lancement sont encore en cours d'envoi : synchronisez la liste quand elles seront toutes parties."
+msgstr "Die Einladungen vom Start werden noch versendet: Synchronisieren Sie die Liste, wenn alle verschickt sind."
+
+msgid "Plan"
+msgstr "Lageplan"
+
+msgid "Plan du lieu %s"
+msgstr "Lageplan von %s"
+
+msgid "Plan enregistré. Placez maintenant le matériel."
+msgstr "Lageplan gespeichert. Platzieren Sie nun die Geräte."
+
+msgid "Plan du lieu ajouté"
+msgstr "Lageplan hinzugefügt"
+
+msgid "Plan remplacé. Les positions du matériel sont gardées : vérifiez-les sur le nouveau plan."
+msgstr "Lageplan ersetzt. Die Positionen der Geräte bleiben erhalten: Prüfen Sie sie auf dem neuen Plan."
+
+msgid "Plan remplacé. Ses proportions ont changé : les positions sont gardées, mais le matériel est sans doute à replacer."
+msgstr "Lageplan ersetzt. Die Proportionen haben sich geändert: Die Positionen bleiben erhalten, die Geräte müssen aber wahrscheinlich neu platziert werden."
+
+msgid "Plan du lieu remplacé"
+msgstr "Lageplan ersetzt"
+
+msgid "Type de fichier refusé : déposez le plan au format PNG ou JPEG. Un plan SVG ou PDF doit d'abord être exporté en PNG."
+msgstr "Dateityp abgelehnt: Laden Sie den Lageplan als PNG oder JPEG hoch. Ein SVG- oder PDF-Plan muss zuerst als PNG exportiert werden."
+
+msgid "Ce fichier n'est pas une image valide."
+msgstr "Diese Datei ist kein gültiges Bild."
+
+msgid "Le plan est trop grand : %d millions de pixels au plus. Réduisez l'image avant de la déposer."
+msgstr "Der Lageplan ist zu groß: höchstens %d Millionen Pixel. Verkleinern Sie das Bild vor dem Hochladen."
+
+msgid "Échec de l'envoi du plan."
+msgstr "Der Lageplan konnte nicht hochgeladen werden."
+
+msgid "Le plan dépasse la taille maximale (%s)."
+msgstr "Der Lageplan überschreitet die maximale Größe (%s)."
+
+msgid "Choisissez l'image du plan."
+msgstr "Wählen Sie das Bild des Lageplans."
+
+msgid "Plan du lieu supprimé"
+msgstr "Lageplan gelöscht"
+
+msgid "Situer sur le plan"
+msgstr "Auf dem Lageplan zeigen"
+
+msgid "Placer sur le plan"
+msgstr "Auf dem Lageplan platzieren"
+
+msgid "Ce serveur ne sait pas lire le format WebP : utilisez un fichier PNG ou JPEG."
+msgstr "Dieser Server kann das WebP-Format nicht lesen: Verwenden Sie eine PNG- oder JPEG-Datei."
+
+msgid "Plan supprimé."
+msgstr "Lageplan gelöscht."
+
+msgid "n° de série %s"
+msgstr "Seriennummer %s"
+
+msgid "Ce lieu n'a pas de plan"
+msgstr "Dieser Standort hat keinen Lageplan"
+
+msgid "L'image du plan est introuvable"
+msgstr "Das Bild des Lageplans wurde nicht gefunden"
+
+msgid "Un lieu qui le contient a un plan :"
+msgstr "Ein übergeordneter Standort hat einen Lageplan:"
+
+msgid "Le document a été supprimé de GLPI. Les positions du matériel sont gardées : déposez de nouveau le plan."
+msgstr "Das Dokument wurde aus GLPI gelöscht. Die Positionen der Geräte bleiben erhalten: Laden Sie den Lageplan erneut hoch."
+
+msgid "Déposez l'image de l'étage ou du bâtiment, puis placez-y le matériel de ce lieu et des lieux qu'il contient."
+msgstr "Laden Sie das Bild der Etage oder des Gebäudes hoch und platzieren Sie darauf die Geräte dieses Standorts und seiner Unterstandorte."
+
+msgid "Résultats : %d"
+msgstr "Ergebnisse: %d"
+
+msgid "Position enregistrée : %s"
+msgstr "Position gespeichert: %s"
+
+msgid "Retiré du plan : %s"
+msgstr "Vom Lageplan entfernt: %s"
+
+msgid "La position n'a pas été enregistrée. Rechargez la page."
+msgstr "Die Position wurde nicht gespeichert. Laden Sie die Seite neu."
+
+msgid "Chercher une personne ou un matériel"
+msgstr "Person oder Gerät suchen"
+
+msgid "Taille du plan"
+msgstr "Größe des Lageplans"
+
+msgid "Réduire"
+msgstr "Verkleinern"
+
+msgid "Agrandir"
+msgstr "Vergrößern"
+
+msgid "Modifier les positions"
+msgstr "Positionen bearbeiten"
+
+msgid "Ticket ouvert"
+msgstr "Offenes Ticket"
+
+msgid "Ce lieu contient trop de matériel : la liste est incomplète. Déposez un plan par étage ou par zone."
+msgstr "Dieser Standort enthält zu viele Geräte: Die Liste ist unvollständig. Laden Sie einen Lageplan pro Etage oder Bereich hoch."
+
+msgid "Glissez un matériel de la liste sur le plan, ou déplacez un repère. Au clavier : choisissez un matériel dans la liste et saisissez sa position, ou déplacez un repère avec les flèches."
+msgstr "Ziehen Sie ein Gerät aus der Liste auf den Lageplan oder verschieben Sie eine Markierung. Mit der Tastatur: Wählen Sie ein Gerät in der Liste und geben Sie seine Position ein, oder verschieben Sie eine Markierung mit den Pfeiltasten."
+
+msgid "Sur le plan"
+msgstr "Auf dem Lageplan"
+
+msgid "À placer"
+msgstr "Zu platzieren"
+
+msgid "Aucun matériel que vous pouvez ouvrir dans ce lieu. Le matériel apparaît ici quand son champ « Lieu » désigne ce lieu ou un lieu qu'il contient."
+msgstr "An diesem Standort gibt es kein Gerät, das Sie öffnen können. Geräte erscheinen hier, wenn ihr Feld „Standort“ diesen Standort oder einen Unterstandort angibt."
+
+msgid "Position sur le plan, en %"
+msgstr "Position auf dem Lageplan, in %"
+
+msgid "Depuis la gauche"
+msgstr "Von links"
+
+msgid "Depuis le haut"
+msgstr "Von oben"
+
+msgid "Placer ici"
+msgstr "Hier platzieren"
+
+msgid "Retirer du plan"
+msgstr "Vom Lageplan entfernen"
+
+msgid "Remplacer ou supprimer le plan"
+msgstr "Lageplan ersetzen oder löschen"
+
+msgid "Supprimer le plan et toutes les positions ?"
+msgstr "Lageplan und alle Positionen löschen?"
+
+msgid "Supprimer le plan"
+msgstr "Lageplan löschen"
+
+msgid "Les positions du matériel sont gardées. Si le nouveau plan est cadré autrement, il faudra replacer le matériel."
+msgstr "Die Positionen der Geräte bleiben erhalten. Hat der neue Lageplan einen anderen Ausschnitt, müssen die Geräte neu platziert werden."
+
+msgid "Image du plan"
+msgstr "Bild des Lageplans"
+
+msgid "Remplacer le plan"
+msgstr "Lageplan ersetzen"
+
+msgid "Déposer le plan"
+msgstr "Lageplan hochladen"
+
+msgid "Formats : %1$s. Au plus %2$s et %3$d millions de pixels. Un plan SVG ou PDF doit d'abord être exporté en PNG."
+msgstr "Formate: %1$s. Höchstens %2$s und %3$d Millionen Pixel. Ein SVG- oder PDF-Plan muss zuerst als PNG exportiert werden."
+
+msgid "Placer le matériel sur le plan des locaux"
+msgstr "Geräte auf dem Lageplan der Räumlichkeiten platzieren"
+
+msgid "Ajoute un onglet « Plan » aux lieux de cette entité, et un lien « Situer sur le plan » sur la fiche du matériel. Chacun n'y voit que le matériel et les tickets qu'il peut déjà ouvrir."
+msgstr "Fügt den Standorten dieser Entität einen Tab „Lageplan“ und dem Gerät einen Link „Auf dem Lageplan zeigen“ hinzu. Jede Person sieht nur die Geräte und Tickets, die sie bereits öffnen kann."
+
+msgid "Matériel affiché sur les plans"
+msgstr "Auf Lageplänen angezeigte Geräte"
+
+msgid "%d ticket ouvert"
+msgid_plural "%d tickets ouverts"
+msgstr[0] "%d offenes Ticket"
+msgstr[1] "%d offene Tickets"
+
+msgid "%d ticket"
+msgid_plural "%d tickets"
+msgstr[0] "%d Ticket"
+msgstr[1] "%d Tickets"

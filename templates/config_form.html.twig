@@ -442,6 +442,32 @@
             <div class="form-text">{{ __('Un bandeau prévient l\'utilisateur connecté qu\'un document attend sa signature, avec un lien vers la page « Mes documents à signer » : indispensable pour les utilisateurs sans adresse e-mail, qui ne reçoivent jamais le lien de signature.', 'assetsign') }}</div>
           </div>
 
+          {# Issue #631 : valeur d'achat montrée à la personne, désactivée par défaut. #}
+          <div class="mb-3 form-check">
+            <input type="hidden" name="show_purchase_value" value="0">
+            <input type="checkbox" name="show_purchase_value" value="1" class="form-check-input" id="show_purchase_value" {{ config.show_purchase_value|default(0) ? 'checked' : '' }}>
+            <label class="form-check-label" for="show_purchase_value"><i class="ti ti-coins me-1"></i>{{ __('Montrer à chaque personne la valeur d\'achat de son matériel', 'assetsign') }}</label>
+            <div class="form-text">{{ __('La valeur vient de l\'onglet Gestion du matériel. Elle s\'affiche dans « Mon matériel » et à la signature d\'une campagne d\'attestation de détention, puis figure dans le PDF signé. Un matériel sans valeur n\'affiche rien. La devise est celle de l\'entité du matériel (« Symbole monétaire », plus haut sur cette page). Réglage de l\'entité de la personne ou de la campagne.', 'assetsign') }}</div>
+          </div>
+
+          {# Issue #270 : plans des locaux, désactivés par défaut. #}
+          <div class="mb-3 form-check">
+            <input type="hidden" name="enable_floor_plans" value="0">
+            <input type="checkbox" name="enable_floor_plans" value="1" class="form-check-input" id="enable_floor_plans" {{ config.enable_floor_plans|default(0) ? 'checked' : '' }}>
+            <label class="form-check-label" for="enable_floor_plans"><i class="ti ti-map-2 me-1"></i>{{ __('Placer le matériel sur le plan des locaux', 'assetsign') }}</label>
+            <div class="form-text">{{ __('Ajoute un onglet « Plan » aux lieux de cette entité, et un lien « Situer sur le plan » sur la fiche du matériel. Chacun n\'y voit que le matériel et les tickets qu\'il peut déjà ouvrir.', 'assetsign') }}</div>
+            <fieldset class="mt-2">
+              <legend class="form-label small mb-1">{{ __('Matériel affiché sur les plans', 'assetsign') }}</legend>
+              <input type="hidden" name="floor_plan_itemtypes[]" value="">
+              {% for itemtype, label in floor_plan_labels %}
+                <div class="form-check form-check-inline">
+                  <input type="checkbox" name="floor_plan_itemtypes[]" value="{{ itemtype }}" class="form-check-input" id="assetsign-plan-type-{{ loop.index }}" {{ itemtype in floor_plan_chosen ? 'checked' : '' }}>
+                  <label class="form-check-label" for="assetsign-plan-type-{{ loop.index }}">{{ label }}</label>
+                </div>
+              {% endfor %}
+            </fieldset>
+          </div>
+
           {# Issue #569 : espace « Mon équipe » du responsable, désactivé par défaut (données de personnes). #}
           <div class="mb-3 form-check">
             <input type="hidden" name="enable_team_space" value="0">

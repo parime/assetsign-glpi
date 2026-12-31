@@ -39,6 +39,12 @@
           <h5>{{ __('Synchroniser la liste', 'assetsign') }}</h5>
           <p class="text-muted">{{ __('Compare la liste au périmètre choisi au lancement : arrivées, départs, changements de groupe ou de profil. Vous voyez les changements avant de les appliquer.', 'assetsign') }}</p>
           <a href="{{ page_url }}&sync=1#assetsign-campaign-sync" class="btn btn-outline-secondary btn-sm"><i class="ti ti-refresh me-1"></i>{{ __('Voir les changements', 'assetsign') }}</a>
+          {# Issue #628 #}
+          {% if people.has_equipment|default(false) %}
+            <h5 class="mt-4">{{ __('Synchroniser le matériel', 'assetsign') }}</h5>
+            <p class="text-muted">{{ __('L\'inventaire a changé depuis le lancement ? Met à jour la liste des personnes en attente. Une réponse déjà donnée ne change jamais. Vous voyez les changements avant de les appliquer.', 'assetsign') }}</p>
+            <a href="{{ page_url }}&sync_items=1#assetsign-campaign-sync" class="btn btn-outline-secondary btn-sm"><i class="ti ti-device-laptop me-1"></i>{{ __('Synchroniser le matériel des personnes en attente', 'assetsign') }}</a>
+          {% endif %}
         </div>
       </div>
     </div>
@@ -46,6 +52,8 @@
 
   {% if people.error %}
     <div class="alert alert-warning d-block" id="assetsign-campaign-sync" style="scroll-margin-top: 8rem;"><i class="ti ti-alert-triangle me-1"></i>{{ people.error }}</div>
+  {% elseif people.equipment|default(null) %}
+    {{ include('@assetsign/_campaign_equipment_sync.html.twig', {preview: people.equipment, can_notify: people.can_notify, page_url: page_url, campaign_id: campaign_id, id_field: id_field, action: action, csrf_token: csrf_token}, with_context = false) }}
   {% elseif people.preview %}
     {% set preview = people.preview %}
     <div class="card border-primary mb-3" id="assetsign-campaign-sync" style="scroll-margin-top: 8rem;">

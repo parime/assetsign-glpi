@@ -128,6 +128,7 @@ class Campaign extends Compat\Base\CampaignBase
     */
    public function cleanDBonPurge(): void {
        $impact = $this->getDeletionImpact();
+       CampaignQueue::clear($this->getID());
       foreach ($this->getAttestations() as $row) {
           $document = new \Document();
          if ((int) $row['documents_id'] > 0 && $document->getFromDB((int) $row['documents_id'])) {
@@ -356,8 +357,10 @@ class Campaign extends Compat\Base\CampaignBase
 
    public function canBeClosedByManager(): bool {
        $stats = $this->getStats();
+       // Issue #633 : une personne pas encore invitée n'a pas répondu.
+       $pending = $stats['pending'] + CampaignQueue::remaining($this->getID(), CampaignQueue::KIND_INVITE);
        return !$this->isOnDemand()
-           && CampaignLogic::managerCanClose($this->isOpen(), $this->fields['date_deadline'], $stats['total'], $stats['pending'], time());
+           && CampaignLogic::managerCanClose($this->isOpen(), $this->fields['date_deadline'], $stats['total'], $pending, time());
    }
 
    /**
@@ -393,6 +396,8 @@ class Campaign extends Compat\Base\CampaignBase
     *   hors du périmètre (issue #573)
     */
    public static function launch(array $input): ?self {
+       global $DB;
+
        $type = in_array((int) ($input['type'] ?? CampaignLogic::TYPE_HOLDING), CampaignLogic::TEXT_TYPES, true)
            ? CampaignLogic::TYPE_CHARTER
            : CampaignLogic::TYPE_HOLDING;
@@ -452,7 +457,7 @@ class Campaign extends Compat\Base\CampaignBase
            : sprintf(__('Attestation de détention %s', 'assetsign'), date('Y'));
 
        $campaign = new self();
-       $id = $campaign->add([
+       $campaignInput = [
            'name'            => trim($input['name']) !== '' ? trim($input['name']) : $defaultName,
            'type'            => $isTerms ? CampaignLogic::TYPE_TERMS : $type,
            'charter_content' => $charter,
@@ -474,20 +479,58 @@ class Campaign extends Compat\Base\CampaignBase
                $restrictTo !== null => CampaignLogic::SCOPE_RESIGN,
                default              => CampaignLogic::SCOPE_EVERYONE,
            },
-       ]);
-      if (!$id) {
-          return null;
-      }
-       $campaign->getFromDB($id);
+       ];
 
-      foreach ($selected ?? $campaign->findUsersInScope() as $usersId) {
-         if ($restrictTo !== null && !isset($restrictTo[$usersId])) {
-             continue;
-         }
-          $campaign->invite($usersId);
-      }
+       // Issue #633 : la campagne et la liste des personnes à inviter sont écrites ensemble ; les
+       // invitations partent ensuite par lots, le premier tout de suite.
+       $DB->beginTransaction();
+       try {
+          $id = (int) $campaign->add($campaignInput);
+          if ($id > 0 && $campaign->getFromDB($id)) {
+             CampaignQueue::add($id, CampaignQueue::KIND_INVITE, $campaign->peopleToInvite($selected, $restrictTo));
+          }
+          $DB->commit();
+       } catch (\Throwable $e) {
+          $DB->rollBack();
+          throw $e;
+       }
+       if ($id <= 0) {
+          return null;
+       }
+       CampaignQueue::run(CampaignQueue::SECONDS_REQUEST, $id);
 
        return $campaign;
+   }
+
+   /**
+    * @param list<int>|null $selected personnes choisies une par une, sinon le périmètre
+    * @param array<int, int>|null $restrictTo personnes autorisées, en clés
+    * @return list<int> pour une attestation de détention, seulement celles qui ont du matériel
+    */
+   private function peopleToInvite(?array $selected, ?array $restrictTo): array {
+       $users = $selected ?? $this->findUsersInScope();
+      if ($restrictTo !== null) {
+          $users = array_values(array_filter($users, static fn (int $usersId): bool => isset($restrictTo[$usersId])));
+      }
+       return $this->isCharter() ? $users : AssignedItems::holders($users, (int) $this->fields['entities_id']);
+   }
+
+   /** Issue #633 : phrase affichée après un lancement, selon que tout est parti ou non. */
+   public function launchMessage(): string {
+       $invited = $this->getStats()['total'];
+       $remaining = CampaignQueue::remaining($this->getID(), CampaignQueue::KIND_INVITE);
+      if ($remaining > 0) {
+          return sprintf(
+              __('Campagne lancée : %1$d personne(s) déjà invitée(s) sur %2$d. Les autres invitations partent automatiquement.', 'assetsign'),
+              $invited,
+              $invited + $remaining
+          );
+      }
+       return sprintf(match (true) {
+           $this->isTerms()   => __('Campagne lancée : %d personne(s) invitée(s) à signer les nouvelles conditions particulières.', 'assetsign'),
+           $this->isCharter() => __('Campagne lancée : %d personne(s) invitée(s) à signer la charte informatique.', 'assetsign'),
+           default            => __('Campagne lancée : %d personne(s) invitée(s) à attester leur matériel.', 'assetsign'),
+       }, $invited);
    }
 
    /**
@@ -495,6 +538,7 @@ class Campaign extends Compat\Base\CampaignBase
     * l'invitation. Rien si une attestation de détention n'aurait aucun matériel à lister.
     *
     * @param array<string, mixed> $extra colonnes de suivi (issue #587 : personne ajoutée après le lancement)
+    * @throws \RuntimeException l'invitation n'a pas pu être enregistrée
     */
    public function invite(int $usersId, array $extra = []): ?Attestation {
        $items = $this->isCharter() ? [] : AssignedItems::find($usersId, (int) $this->fields['entities_id']);
@@ -510,7 +554,7 @@ class Campaign extends Compat\Base\CampaignBase
            'items'                         => json_encode(array_map([AssignedItems::class, 'snapshot'], $items)),
        ]);
       if (!$attestationId || !$attestation->getFromDB((int) $attestationId)) {
-          return null;
+          throw new \RuntimeException(__('L\'invitation n\'a pas pu être enregistrée.', 'assetsign'));
       }
        NotificationEvent::raiseEvent($this->getEventPrefix() . '_invitation', $attestation);
        return $attestation;
@@ -717,25 +761,69 @@ class Campaign extends Compat\Base\CampaignBase
    }
 
    /**
-    * Relance toutes les attestations encore en attente (bouton « Relancer les non-répondants »).
+    * Relance toutes les attestations encore en attente (bouton « Relancer les non-répondants »), par
+    * lots (issue #633) : le premier tout de suite, la suite par la tâche automatique.
+    *
+    * @param list<int>|null $usersIds seulement ces personnes (issue #628)
+    * @return int nombre de personnes à relancer ; 0 si une relance est déjà en cours
     */
-   public function remindPending(): int {
-       $count = 0;
+   public function remindPending(?array $usersIds = null): int {
+      if (!$this->isOpen()) {
+          return 0;
+      }
+       $pending = [];
       foreach ($this->getAttestations() as $row) {
-         if ((int) $row['status'] !== CampaignLogic::ATTESTATION_PENDING) {
-             continue;
-         }
-          $attestation = new Attestation();
-         if ($attestation->getFromDB((int) $row['id'])) {
-             $attestation->sendReminder();
-             $count++;
+         if ((int) $row['status'] === CampaignLogic::ATTESTATION_PENDING && ($usersIds === null || in_array((int) $row['users_id'], $usersIds, true))) {
+             $pending[] = (int) $row['users_id'];
          }
       }
+       $count = CampaignQueue::add($this->getID(), CampaignQueue::KIND_REMIND, $pending);
+       CampaignQueue::run(CampaignQueue::SECONDS_REQUEST, $this->getID());
        return $count;
+   }
+
+   /** Issue #633 : phrase affichée après une relance groupée. */
+   public function remindMessage(int $count): string {
+       $remaining = CampaignQueue::remaining($this->getID(), CampaignQueue::KIND_REMIND);
+      if ($count === 0 && $remaining > 0) {
+          return __('Une relance est déjà en cours : elle continue automatiquement.', 'assetsign');
+      }
+       return $remaining > 0
+           ? sprintf(__('%1$d relance(s) envoyée(s) sur %2$d. Les autres partent automatiquement.', 'assetsign'), $count - $remaining, $count)
+           : sprintf(__('%d relance(s) envoyée(s).', 'assetsign'), $count);
+   }
+
+   /** Longueur du nom d'une campagne (colonne varchar(255)). */
+   public const NAME_MAX = 255;
+
+   /**
+    * Issue #626 : renomme la campagne, ouverte ou clôturée. Les PDF déjà signés gardent l'ancien nom.
+    *
+    * @throws \RuntimeException nom vide ou trop long
+    */
+   public function rename(string $name): void {
+       $name = trim((string) preg_replace('/[\s\p{Cc}]+/u', ' ', $name));
+      if ($name === '') {
+          throw new \RuntimeException(__('Indiquez un nom pour la campagne.', 'assetsign'));
+      }
+      if (mb_strlen($name) > self::NAME_MAX) {
+          throw new \RuntimeException(sprintf(__('Le nom est limité à %d caractères.', 'assetsign'), self::NAME_MAX));
+      }
+       $previous = (string) $this->fields['name'];
+      if ($name === $previous) {
+          return;
+      }
+      if (!$this->update(['id' => $this->getID(), 'name' => $name])) {
+          throw new \RuntimeException(__('La campagne n\'a pas pu être renommée.', 'assetsign'));
+      }
+       // Une ligne d'historique GLPI contient 255 caractères au plus.
+       $message = sprintf(__('Campagne renommée : « %1$s » devient « %2$s »', 'assetsign'), mb_strimwidth($previous, 0, 90, '…'), mb_strimwidth($name, 0, 90, '…'));
+       \Log::history($this->getID(), self::class, ['0', '', $message], '', \Log::HISTORY_LOG_SIMPLE_MESSAGE);
    }
 
    public function close(): void {
        $this->update(['id' => $this->getID(), 'status' => CampaignLogic::CAMPAIGN_CLOSED]);
+       CampaignQueue::clear($this->getID());
        $this->logAction('clôturée');
    }
 
@@ -767,9 +855,18 @@ class Campaign extends Compat\Base\CampaignBase
     * @return array{description: string}|array{}
     */
    public static function cronInfo(string $name): array {
-       return $name === 'assetsignCampaigns'
-           ? ['description' => __('Campagnes d\'attestation et de charte : relances jusqu\'à la date limite, ticket des chartes non signées, renouvellement annuel de la charte', 'assetsign')]
-           : [];
+       return match ($name) {
+           'assetsignCampaigns'     => ['description' => __('Campagnes d\'attestation et de charte : relances jusqu\'à la date limite, ticket des chartes non signées, renouvellement annuel de la charte', 'assetsign')],
+           'assetsignCampaignQueue' => ['description' => __('Campagnes d\'attestation et de charte : envoi par lots des invitations et des relances groupées', 'assetsign')],
+           default                  => [],
+       };
+   }
+
+   /** Issue #633 : suite des invitations et des relances groupées. */
+   public static function cronAssetsignCampaignQueue(CronTask $task): int {
+       $count = CampaignQueue::run(isCommandLine() ? 50.0 : 20.0);
+       $task->addVolume($count);
+       return $count > 0 ? 1 : 0;
    }
 
    public static function cronAssetsignCampaigns(CronTask $task): int {

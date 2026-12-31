@@ -1,0 +1,20 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #270 : fiche d'un matériel ou d'une personne, lien vers son repère sur le plan du lieu.
+   Affiché dans le formulaire de GLPI (hook POST_ITEM_FORM) : un simple lien, aucun champ. #}
+<div class="col-12 px-3 pb-3" data-assetsign-plan-link>
+  <a class="btn btn-outline-secondary" href="{{ url }}"><i class="ti ti-map-pin me-1"></i>{{ label }}</a>
+  <span class="text-secondary ms-2">{{ place }}</span>
+</div>

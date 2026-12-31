@@ -96,6 +96,32 @@ class Attestation extends Compat\Base\AttestationBase
        ));
    }
 
+   /**
+    * Issue #631 : liste montrée à la personne, avec la valeur d'achat si l'entité l'a choisi. Une fois
+    * signée, la liste garde les valeurs du jour de la signature.
+    *
+    * @return list<array<string, mixed>>
+    */
+   public function getItemsToSign(): array {
+       $items = $this->getItems();
+       return (int) $this->fields['status'] === CampaignLogic::ATTESTATION_PENDING && PurchaseValue::isShownFor((int) $this->fields['entities_id'])
+           ? PurchaseValue::add($items)
+           : $items;
+   }
+
+   /**
+    * Issue #628 : la liste a pu être synchronisée depuis l'ouverture de la page.
+    *
+    * @param list<array<string, mixed>> $items
+    * @param string|null $seen empreinte de la liste affichée ; null : pas d'écran (tests, appels internes)
+    * @throws \RuntimeException la personne n'a pas la dernière liste sous les yeux
+    */
+   private function assertListSeen(array $items, ?string $seen): void {
+      if ($seen !== null && !$this->isCharter() && !hash_equals(CampaignLogic::itemsFingerprint($items), $seen)) {
+          throw new \RuntimeException(__('La liste a été mise à jour depuis l\'ouverture de la page : relisez-la, puis répondez de nouveau.', 'assetsign'));
+      }
+   }
+
    public function getCampaign(): ?Campaign {
        $campaign = new Campaign();
        return $campaign->getFromDB((int) $this->fields['plugin_assetsign_campaigns_id']) ? $campaign : null;
@@ -117,11 +143,14 @@ class Attestation extends Compat\Base\AttestationBase
 
    /**
     * @param array{ip?: string, user_agent?: string} $meta
+    * @param string|null $seen empreinte de la liste affichée (CampaignLogic::itemsFingerprint())
     */
-   public function confirm(string $signaturePngDataUrl, array $meta): void {
+   public function confirm(string $signaturePngDataUrl, array $meta, ?string $seen = null): void {
       if (!$this->isAnswerable()) {
           throw new \RuntimeException(__('Cette attestation n\'attend plus de réponse.', 'assetsign'));
       }
+       $items = $this->getItemsToSign();
+       $this->assertListSeen($items, $seen);
        SignatureImageValidator::assertValid($signaturePngDataUrl);
 
        $signedAt = date('Y-m-d H:i:s');
@@ -147,7 +176,7 @@ class Attestation extends Compat\Base\AttestationBase
            'campaign_name'   => $campaign !== null ? (string) $campaign->fields['name'] : '',
            'user_name'       => trim(\formatUserName(0, $user->fields['name'] ?? '', $user->fields['realname'] ?? '', $user->fields['firstname'] ?? '')),
            // Libelle de type traduit a la lecture (getItems(), issue #471).
-           'items'           => $this->getItems(),
+           'items'           => array_map(static fn (array $item): array => ['type_label' => Assetsign::getItemtypeLabel((string) ($item['itemtype'] ?? ''))] + $item, $items),
            'signature_image' => $signaturePngDataUrl,
            'signed_at'       => Html::convDateTime($signedAt),
            'ip_address'      => $meta['ip'] ?? '',
@@ -174,16 +203,19 @@ class Attestation extends Compat\Base\AttestationBase
            'documents_id'   => $documentsId,
            'signature_hash' => hash('sha256', $binary),
            'ip_address'     => $meta['ip'] ?? '',
+           // La liste du PDF, même si une synchronisation est passée pendant sa création.
+           'items'          => json_encode($items),
        ]);
    }
 
    /**
     * @param list<string> $gaps types d'écart (CampaignLogic::GAP_*)
     */
-   public function reportDiscrepancy(array $gaps, string $comment): void {
+   public function reportDiscrepancy(array $gaps, string $comment, ?string $seen = null): void {
       if (!$this->isAnswerable()) {
           throw new \RuntimeException(__('Cette attestation n\'attend plus de réponse.', 'assetsign'));
       }
+       $this->assertListSeen($this->getItemsToSign(), $seen);
       if ($this->isCharter()) {
           // Une charte se signe ou reste sans réponse (ticket des non-signataires à l'échéance).
           throw new \RuntimeException(__('Une charte informatique ne permet pas de signaler un écart.', 'assetsign'));
@@ -303,6 +335,7 @@ class Attestation extends Compat\Base\AttestationBase
                 `users_id_ignored` int unsigned NOT NULL DEFAULT 0,
                 `date_ignored` timestamp NULL DEFAULT NULL,
                 `items` longtext,
+                `date_items` timestamp NULL DEFAULT NULL,
                 `gaps` text,
                 `comment` text,
                 `tickets_id` int unsigned NOT NULL DEFAULT 0,
@@ -329,6 +362,11 @@ class Attestation extends Compat\Base\AttestationBase
           $migration->addField($table, 'ignored_reason', "varchar(255) NOT NULL DEFAULT ''", ['after' => 'is_ignored_by_sync']);
           $migration->addField($table, 'users_id_ignored', 'fkey', ['after' => 'ignored_reason']);
           $migration->addField($table, 'date_ignored', 'timestamp', ['after' => 'users_id_ignored']);
+          $migration->migrationOneTable($table);
+      }
+       // Issue #628 : dernière synchronisation du matériel listé.
+      if (!$DB->fieldExists($table, 'date_items')) {
+          $migration->addField($table, 'date_items', 'timestamp', ['after' => 'items']);
           $migration->migrationOneTable($table);
       }
    }

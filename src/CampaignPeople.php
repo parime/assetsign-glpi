@@ -25,6 +25,7 @@ use Session;
  * Issue #587 : personnes d'une campagne déjà lancée. Ajouter une personne, l'ignorer (réversible) ou
  * synchroniser la liste avec le périmètre d'origine, tant que la campagne est ouverte. Une réponse
  * déjà donnée n'est jamais touchée. Chaque action est inscrite dans l'historique de la campagne.
+ * Issue #628 : le matériel des personnes en attente se synchronise aussi ici (CampaignEquipment).
  */
 final class CampaignPeople
 {
@@ -82,9 +83,29 @@ final class CampaignPeople
                  $done['restore'],
                  $done['ignore']
              );
+         case 'sync_items':
+             return $this->synchronizeEquipment(is_string($post['fingerprint'] ?? null) ? $post['fingerprint'] : '', !empty($post['notify']) && $this->canNotify());
          default:
              throw new \RuntimeException(__('Action inconnue.', 'assetsign'));
       }
+   }
+
+   /** Relancer reste réservé au droit de modification sur la campagne : le responsable n'y a pas accès. */
+   private function canNotify(): bool {
+       return (bool) $this->campaign->can($this->campaign->getID(), UPDATE);
+   }
+
+   /** @throws \RuntimeException la situation a changé depuis l'aperçu */
+   private function synchronizeEquipment(string $fingerprint, bool $notify): string {
+       $done = (new CampaignEquipment($this->campaign))->apply($fingerprint);
+       $message = sprintf(
+           __('Matériel synchronisé : %1$d liste(s) mise(s) à jour, %2$d personne(s) sans matériel passée(s) dans les personnes ignorées.', 'assetsign'),
+           count($done['updated']),
+           $done['ignored']
+       );
+       return $notify && $done['updated'] !== []
+           ? $message . ' ' . $this->campaign->remindMessage($this->campaign->remindPending($done['updated']))
+           : $message;
    }
 
    /** @throws \RuntimeException personne non habilitée, déjà présente ou sans matériel, justificatif absent */
@@ -141,6 +162,9 @@ final class CampaignPeople
     */
    public function plan(): array {
        $this->assertModifiable();
+      if (CampaignQueue::remaining($this->campaign->getID(), CampaignQueue::KIND_INVITE) > 0) {
+          throw new \RuntimeException(__('Les invitations du lancement sont encore en cours d\'envoi : synchronisez la liste quand elles seront toutes parties.', 'assetsign'));
+      }
        [$inScope, $candidates] = $this->originScope();
        return CampaignLogic::syncPlan($this->people(), $inScope, $candidates);
    }
@@ -196,14 +220,20 @@ final class CampaignPeople
    /**
     * Variables communes aux deux pages (gestionnaire, responsable en libre-service).
     *
-    * @param bool $withPreview aperçu de la synchronisation demandé
-    * @return array{can_manage: bool, preview: array<string, mixed>|null, error: string, reason_max: int, person_dropdown_safe_html: string}
+    * @param bool $withPreview aperçu de la synchronisation de la liste demandé
+    * @param bool $withEquipment aperçu de la synchronisation du matériel demandé
+    * @return array{can_manage: bool, preview: array<string, mixed>|null, equipment: array<string, mixed>|null, has_equipment: bool, can_notify: bool, error: string, reason_max: int, person_dropdown_safe_html: string}
     */
-   public function viewData(bool $withPreview): array {
-       $data = ['can_manage' => $this->canManage(), 'preview' => null, 'error' => '', 'reason_max' => self::REASON_MAX, 'person_dropdown_safe_html' => ''];
-      if (!$data['can_manage']) {
+   public function viewData(bool $withPreview, bool $withEquipment = false): array {
+       $equipment = new CampaignEquipment($this->campaign);
+       $data = [
+           'can_manage' => $this->canManage(), 'preview' => null, 'equipment' => null, 'has_equipment' => $equipment->isAvailable(),
+           'can_notify' => $this->canNotify(),
+           'error' => '', 'reason_max' => self::REASON_MAX, 'person_dropdown_safe_html' => '',
+       ];
+       if (!$data['can_manage']) {
           return $data;
-      }
+       }
        $data['person_dropdown_safe_html'] = (string) \User::dropdown([
            'name'        => 'users_id_person',
            'right'       => 'all',
@@ -211,9 +241,14 @@ final class CampaignPeople
            'entity_sons' => !empty($this->campaign->fields['is_recursive']),
            'display'     => false,
        ]);
-      if ($withPreview) {
+      if ($withPreview || $withEquipment) {
          try {
-             $data['preview'] = $this->preview();
+            if ($withEquipment) {
+                // Le responsable en libre-service voit des nombres, comme dans le reste de sa page.
+                $data['equipment'] = $equipment->preview((bool) $this->campaign->can($this->campaign->getID(), READ));
+            } else {
+                $data['preview'] = $this->preview();
+            }
          } catch (\RuntimeException $e) {
              $data['error'] = $e->getMessage();
          }
