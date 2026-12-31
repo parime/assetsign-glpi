@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [2.56.0] - 2026-12-31
 
+- Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).
+
 ### Added
 
 - **Dérogations aux profils de dotation** (#652). Depuis la page « Dotations » ou l'onglet « Dotation » d'un
