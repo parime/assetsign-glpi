@@ -19,6 +19,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   réglée (7 jours par défaut), à la déconnexion, au changement de compte ou d'un clic. HTTPS nécessaire. La
   signature reste à faire avec le réseau.
 
+## [2.57.0] - 2026-12-31
+
+- Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).
+
 ### Changed
 
 - **Accessibilité : examen initial et corrections** (#346). Pages de signature : langue de la page juste,
