@@ -17,6 +17,7 @@
 
 namespace GlpiPlugin\Assetsign\Tests\Unit;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -41,10 +42,8 @@ final class AccessibilityTemplatesTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider signaturePages
-     * @param list<string> $messages
-     */
+    /** @param list<string> $messages */
+    #[DataProvider('signaturePages')]
     public function testSignaturePageKeepsItsLandmarksAndAnnouncements(string $template, array $messages): void
     {
         $source = self::read($template);
@@ -64,7 +63,7 @@ final class AccessibilityTemplatesTest extends TestCase
         $unnamed = [];
         foreach ((array) glob(self::ROOT . '/templates/*.twig') as $file) {
             preg_match_all(
-                '#<(?:a|button)\b(?:\{%.*?%\}|\{\{.*?\}\}|[^>])*>\s*<i [^>]*></i>\s*</(?:a|button)>#s',
+                '#<(?:a|button)\b(?:\{%[^%]*%\}|\{\{[^}]*\}\}|[^>])*>\s*<i [^>]*></i>\s*</(?:a|button)>#s',
                 (string) file_get_contents((string) $file),
                 $matches
             );
