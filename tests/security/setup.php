@@ -118,7 +118,9 @@ if (($argv[1] ?? '') === 'xss') {
         'comment' => $canary,
     ]);
     // Issue #657 : nom d'un lieu dessine sur un plan.
-    $DB->update('glpi_locations', ['name' => $canary, 'completename' => $canary], ['id' => [$ids['plan_office_A'], $ids['plan_todo_A']]]);
+    $DB->update('glpi_locations', ['name' => $canary, 'completename' => $canary], ['id' => $ids['plan_office_A']]);
+    // Deux lieux du meme parent ne peuvent pas porter le meme nom.
+    $DB->update('glpi_locations', ['name' => $canary . ' 2', 'completename' => $canary . ' 2'], ['id' => $ids['plan_todo_A']]);
     // Issue #373 : matériel réservé et matériel prêté.
     $DB->update('glpi_computers', ['name' => $canary, 'serial' => $canary, 'otherserial' => $canary], ['id' => [$ids['loan_computer_A'], $ids['lent_computer_A']]]);
     // Issue #569 : personne de l'équipe du responsable (identité et matériel).

@@ -363,15 +363,20 @@ final class FloorPlanOutlinesTest extends AssetsignTestCase
       $DB->update(Config::getTable(), ['enable_floor_plans' => 0], ['entities_id' => $other]);
       $this->activate([$this->entityId, $other]);
       self::assertNotContains('Bureau B', array_column(FloorPlanOutlines::toDraw($plan, [])['places'], 'name'));
+   }
 
-      for ($i = 0; $i < FloorPlanOutlines::MAX_TO_DRAW; $i++) {
-         $DB->insert('glpi_locations', ['name' => "S$i", 'completename' => "S$i", 'entities_id' => $this->entityId, 'locations_id' => $this->floor->getID(), 'level' => 3]);
+   public function testListOfPlacesToDrawIsLimited(): void {
+      global $DB;
+      // Lieux créés avant toute lecture de l'arborescence de cet étage, que GLPI garde en cache.
+      $large = $this->location('Grand etage', $this->building);
+      for ($i = 0; $i <= FloorPlanOutlines::MAX_TO_DRAW; $i++) {
+         $DB->insert('glpi_locations', ['name' => "S$i", 'completename' => "S$i", 'entities_id' => $this->entityId, 'locations_id' => $large->getID(), 'level' => 3]);
       }
-      $this->location('Dernier', $this->floor); // Vide le cache de l'arborescence.
-      $toDraw = FloorPlanOutlines::toDraw($plan, []);
+      $toDraw = FloorPlanOutlines::toDraw($this->plan($large), []);
       self::assertTrue($toDraw['truncated']);
-      self::assertLessThanOrEqual(FloorPlanOutlines::MAX_TO_DRAW, count($toDraw['places']));
-      self::assertStringContainsString((string) FloorPlanOutlines::MAX_TO_DRAW, self::html($this->floor));
+      self::assertCount(FloorPlanOutlines::MAX_TO_DRAW, $toDraw['places']);
+      self::assertSame(FloorPlanOutlines::MAX_TO_DRAW, FloorPlan::tabData($large)['draw_limit']);
+      self::assertSame(FloorPlanOutlines::MAX_TO_DRAW, substr_count(self::html($large), 'data-pick="'));
    }
 
    public function testNamesAreEscaped(): void {

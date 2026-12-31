@@ -20,7 +20,7 @@
   {% set waiting = editable|filter(o => not o.points)|length %}
   <details class="card mb-3" data-outline-picker{{ outlines|filter(o => o.points) ? '' : ' open' }}>
     <summary class="card-body p-2"><strong>{{ __('Lieux à dessiner', 'assetsign') }}</strong> (<span data-pick-count>{{ waiting }}</span>)</summary>
-    <div class="card-body p-2 pt-0">
+    <div class="card-body p-2">
       <p class="small mb-2">{{ __('Choisissez un lieu, tracez-le sur le plan, puis passez au suivant.', 'assetsign') }}</p>
       <label class="form-label mb-1" for="assetsign-plan-place">{{ __('Chercher un lieu', 'assetsign') }}</label>
       <input type="search" class="form-control form-control-sm mb-2" id="assetsign-plan-place" autocomplete="off" data-pick-search>
