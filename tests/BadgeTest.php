@@ -67,7 +67,9 @@ final class BadgeTest extends AssetsignTestCase
    protected function setUp(): void {
       global $CFG_GLPI;
       // GLPI inscrit un type personnalisé dans une vingtaine de listes de $CFG_GLPI.
-      $this->savedConfig = $CFG_GLPI;
+      foreach ($CFG_GLPI as $key => $value) {
+         $this->savedConfig[$key] = $value;
+      }
       parent::setUp();
       $this->savedSession = $_SESSION;
       $this->savedDefinitions = $this->definitions()->getValue(AssetDefinitionManager::getInstance());
@@ -88,7 +90,9 @@ final class BadgeTest extends AssetsignTestCase
       $this->definitions()->setValue(AssetDefinitionManager::getInstance(), $this->savedDefinitions);
       $_SESSION = $this->savedSession;
       parent::tearDown();
-      $CFG_GLPI = $this->savedConfig;
+      foreach ($this->savedConfig as $key => $value) {
+         $CFG_GLPI[$key] = $value;
+      }
    }
 
    private function definitions(): \ReflectionProperty {

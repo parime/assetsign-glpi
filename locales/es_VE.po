@@ -16130,3 +16130,279 @@ msgstr "Ver las ubicaciones"
 #: templates/template_form.html.twig
 msgid "La charte historique des campagnes reprend le texte propre à ce gabarit, même case décochée : cochez la case pour le modifier."
 msgstr "La carta histórica de las campañas recoge el texto propio de esta plantilla, aunque la casilla esté desmarcada: marque la casilla para modificarlo."
+
+msgid "Accès retirés dans le système de contrôle d'accès"
+msgstr "Accesos retirados en el sistema de control de acceso"
+
+msgid "Accès du badge"
+msgstr "Accesos de la tarjeta"
+
+msgid "Badge"
+msgstr "Tarjeta"
+
+msgid "Profil d'accès"
+msgid_plural "Profils d'accès"
+msgstr[0] "Perfil de acceso"
+msgstr[1] "Perfiles de acceso"
+
+msgid "Aucun profil d'accès noté"
+msgstr "Ningún perfil de acceso indicado"
+
+msgid "Badges rendus et accès à retirer"
+msgstr "Tarjetas devueltas y accesos por retirar"
+
+msgid "Badges à rendre et accès à retirer"
+msgstr "Tarjetas por devolver y accesos por retirar"
+
+msgid "Badges à rendre"
+msgstr "Tarjetas por devolver"
+
+msgid "Retirez ces accès dans le système de contrôle d'accès au plus tard le jour du départ, même si le badge n'est pas encore rendu, puis confirmez-le ici."
+msgstr "Retire estos accesos en el sistema de control de acceso a más tardar el día de la salida, aunque la tarjeta aún no se haya devuelto, y confírmelo aquí."
+
+msgid "Retrait des accès"
+msgstr "Retirada de los accesos"
+
+msgid "Accès retirés"
+msgstr "Accesos retirados"
+
+#, php-format
+msgid "confirmé par %1$s le %2$s"
+msgstr "confirmado por %1$s el %2$s"
+
+msgid "Retrait à confirmer"
+msgstr "Retirada por confirmar"
+
+#, php-format
+msgid "%d badge : accès à retirer"
+msgid_plural "%d badges : accès à retirer"
+msgstr[0] "%d tarjeta: accesos por retirar"
+msgstr[1] "%d tarjetas: accesos por retirar"
+
+msgid "Choisir la vue"
+msgstr "Elegir la vista"
+
+msgid "Badges à désactiver"
+msgstr "Tarjetas por desactivar"
+
+msgid "Badge à désactiver"
+msgstr "Tarjeta por desactivar"
+
+msgid "Confirmer le retrait des accès"
+msgstr "Confirmar la retirada de los accesos"
+
+msgid "Gérer les accès"
+msgstr "Gestionar los accesos"
+
+#, php-format
+msgid "jusqu'au %s"
+msgstr "hasta el %s"
+
+msgid "Ce que ce badge ouvre. Ces profils figurent sur la feuille de remise et sur le PDF signé. AssetSign n'envoie rien au système de contrôle d'accès : faites-y le changement, puis notez-le ici."
+msgstr "Lo que abre esta tarjeta. Estos perfiles figuran en la hoja de entrega y en el PDF firmado. AssetSign no envía nada al sistema de control de acceso: haga allí el cambio y anótelo después aquí."
+
+msgid "Badge à désactiver : retirez ses accès dans le système de contrôle d'accès."
+msgstr "Tarjeta por desactivar: retire sus accesos en el sistema de control de acceso."
+
+#, php-format
+msgid "Date de fin de l'accès %s"
+msgstr "Fecha de fin del acceso %s"
+
+#, php-format
+msgid "Enlever l'accès %s"
+msgstr "Quitar el acceso %s"
+
+msgid "Enlever cet accès du badge ? Retirez-le aussi dans le système de contrôle d'accès."
+msgstr "¿Quitar este acceso de la tarjeta? Retírelo también en el sistema de control de acceso."
+
+msgid "Enlever"
+msgstr "Quitar"
+
+msgid "Profil d'accès à ajouter"
+msgstr "Perfil de acceso que añadir"
+
+msgid "Date de fin (facultative)"
+msgstr "Fecha de fin (opcional)"
+
+msgid "Créer un profil d'accès"
+msgstr "Crear un perfil de acceso"
+
+msgid "Aucun profil d'accès n'existe pour cette entité : demandez à un administrateur d'en créer dans les intitulés."
+msgstr "No existe ningún perfil de acceso para esta entidad: pida a un administrador que los cree en los desplegables."
+
+msgid "Badge retrouvé"
+msgstr "Tarjeta encontrada"
+
+msgid "Déclarer ce badge perdu ?"
+msgstr "¿Declarar perdida esta tarjeta?"
+
+msgid "Déclarer perdu"
+msgstr "Declarar perdida"
+
+msgid "Déclarer ce badge volé ?"
+msgstr "¿Declarar robada esta tarjeta?"
+
+msgid "Déclarer volé"
+msgstr "Declarar robada"
+
+#, php-format
+msgid "Accès retirés, confirmé par %1$s le %2$s (%3$s)."
+msgstr "Accesos retirados, confirmado por %1$s el %2$s (%3$s)."
+
+msgid "Annuler cette confirmation"
+msgstr "Anular esta confirmación"
+
+msgid "Exporter en CSV"
+msgstr "Exportar en CSV"
+
+msgid "Badges perdus ou volés, rendus sans confirmation, d'une personne partie, ou dont un accès a dépassé sa date de fin. Donnez cette liste à l'équipe du contrôle d'accès, puis cochez chaque badge traité. AssetSign n'envoie rien à ce système."
+msgstr "Tarjetas perdidas o robadas, devueltas sin confirmación, de una persona que se ha ido, o con un acceso cuya fecha de fin ha pasado. Entregue esta lista al equipo de control de acceso y marque después cada tarjeta tratada. AssetSign no envía nada a ese sistema."
+
+msgid "Aucun badge à désactiver"
+msgstr "Ninguna tarjeta por desactivar"
+
+msgid "Accès à retirer"
+msgstr "Accesos por retirar"
+
+msgid "À la corbeille"
+msgstr "En la papelera"
+
+msgid "Suivre les badges d'accès"
+msgstr "Seguir las tarjetas de acceso"
+
+msgid "Un badge est un actif personnalisé de GLPI : il se remet et se rend contre signature comme un matériel. Ce réglage ajoute les profils d'accès de chaque badge, le rappel de les retirer (départ, retour, perte, vol, date de fin) et la liste des badges à désactiver, dans Matériel à récupérer. Rien n'est envoyé au système de contrôle d'accès."
+msgstr "Una tarjeta es un activo personalizado de GLPI: se entrega y se devuelve con firma como un equipo. Este ajuste añade los perfiles de acceso de cada tarjeta, el recordatorio de retirarlos (salida, devolución, pérdida, robo, fecha de fin) y la lista de tarjetas por desactivar, en la página del material por recuperar. No se envía nada al sistema de control de acceso."
+
+msgid "Type d'actif des badges"
+msgstr "Tipo de activo de las tarjetas"
+
+msgid "Créer dans GLPI le type d'actif « Badge d'accès » et activer le suivi des badges ? Seul votre profil aura des droits sur ces badges ; vous donnerez ensuite les droits aux autres. Les changements non enregistrés de cette page seront perdus."
+msgstr "¿Crear en GLPI el tipo de activo «Tarjeta de acceso» y activar el seguimiento de las tarjetas? Solo su perfil tendrá permisos sobre estas tarjetas; después dará permisos a los demás. Los cambios no guardados de esta página se perderán."
+
+msgid "Créer le type « Badge d'accès »"
+msgstr "Crear el tipo «Tarjeta de acceso»"
+
+msgid "Droits et champs de ce type"
+msgstr "Permisos y campos de este tipo"
+
+msgid "Profils d'accès"
+msgstr "Perfiles de acceso"
+
+msgid "Choisissez l'actif personnalisé qui représente vos badges, ou créez-le. Il est ajouté aux types de matériel gérés. Mettez le numéro du badge dans « Numéro de série », pas dans le nom : le numéro n'est montré qu'aux personnes qui peuvent lire le badge."
+msgstr "Elija el activo personalizado que representa sus tarjetas, o créelo. Se añade a los tipos de equipo gestionados. Ponga el número de la tarjeta en «Número de serie», no en el nombre: el número solo se muestra a quienes pueden leer la tarjeta."
+
+#, php-format
+msgid "Type d'actif « %s » créé et suivi des badges activé. Donnez maintenant les droits aux autres profils, dans la fiche de ce type."
+msgstr "Tipo de activo «%s» creado y seguimiento de las tarjetas activado. Dé ahora permisos a los demás perfiles, en la ficha de este tipo."
+
+msgid "Accès ajouté."
+msgstr "Acceso añadido."
+
+msgid "Date de fin enregistrée."
+msgstr "Fecha de fin guardada."
+
+msgid "Accès enlevé du badge."
+msgstr "Acceso quitado de la tarjeta."
+
+msgid "Déclaration enregistrée : faites retirer les accès du badge, puis confirmez-le ici."
+msgstr "Declaración guardada: haga retirar los accesos de la tarjeta y confírmelo después aquí."
+
+msgid "Déclaration annulée."
+msgstr "Declaración anulada."
+
+msgid "Confirmation annulée."
+msgstr "Confirmación anulada."
+
+msgid "Cochez la case pour confirmer que les accès sont retirés."
+msgstr "Marque la casilla para confirmar que los accesos están retirados."
+
+msgid "Retrait des accès confirmé."
+msgstr "Retirada de los accesos confirmada."
+
+msgid "Vous n'avez pas le droit de créer un type d'actif."
+msgstr "No tiene permiso para crear un tipo de activo."
+
+msgid "Le type d'actif n'a pas pu être créé."
+msgstr "No se pudo crear el tipo de activo."
+
+msgid "La date de fin n'est pas valide."
+msgstr "La fecha de fin no es válida."
+
+msgid "Choisissez un profil d'accès que ce badge n'a pas encore."
+msgstr "Elija un perfil de acceso que esta tarjeta aún no tenga."
+
+#, php-format
+msgid "Accès « %s » ajouté au badge"
+msgstr "Acceso «%s» añadido a la tarjeta"
+
+#, php-format
+msgid "Accès « %1$s » ajouté au badge, jusqu'au %2$s"
+msgstr "Acceso «%1$s» añadido a la tarjeta, hasta el %2$s"
+
+#, php-format
+msgid "Accès « %s » : date de fin retirée"
+msgstr "Acceso «%s»: fecha de fin eliminada"
+
+#, php-format
+msgid "Accès « %1$s » : date de fin au %2$s"
+msgstr "Acceso «%1$s»: fecha de fin el %2$s"
+
+#, php-format
+msgid "Accès « %s » enlevé du badge"
+msgstr "Acceso «%s» quitado de la tarjeta"
+
+msgid "Cet accès n'est plus sur le badge."
+msgstr "Este acceso ya no está en la tarjeta."
+
+msgid "Volé"
+msgstr "Robada"
+
+msgid "Perdu"
+msgstr "Perdida"
+
+msgid "Manquant au retour"
+msgstr "Falta en la devolución"
+
+msgid "Personne partie"
+msgstr "Persona que se ha ido"
+
+msgid "Rendu, retrait non confirmé"
+msgstr "Devuelta, retirada sin confirmar"
+
+msgid "Date de fin passée"
+msgstr "Fecha de fin pasada"
+
+msgid "Motif inconnu."
+msgstr "Motivo desconocido."
+
+msgid "Badge déclaré volé : accès à retirer"
+msgstr "Tarjeta declarada robada: accesos por retirar"
+
+msgid "Badge déclaré perdu : accès à retirer"
+msgstr "Tarjeta declarada perdida: accesos por retirar"
+
+msgid "Ce badge n'est plus déclaré perdu ou volé."
+msgstr "Esta tarjeta ya no está declarada perdida o robada."
+
+msgid "Badge retrouvé : déclaration annulée"
+msgstr "Tarjeta encontrada: declaración anulada"
+
+msgid "Ce badge n'a pas d'accès à retirer."
+msgstr "Esta tarjeta no tiene accesos por retirar."
+
+#, php-format
+msgid "Accès retirés dans le système de contrôle d'accès, confirmé (motif : %s)"
+msgstr "Accesos retirados en el sistema de control de acceso, confirmado (motivo: %s)"
+
+msgid "Cette confirmation ne peut plus être annulée."
+msgstr "Esta confirmación ya no se puede anular."
+
+msgid "Confirmation du retrait des accès annulée"
+msgstr "Confirmación de la retirada de los accesos anulada"
+
+msgid "aucun profil d'accès noté"
+msgstr "ningún perfil de acceso indicado"
+
+#, php-format
+msgid "Badge « %1$s », accès à retirer dans le système de contrôle d'accès : %2$s"
+msgstr "Tarjeta «%1$s», accesos por retirar en el sistema de control de acceso: %2$s"

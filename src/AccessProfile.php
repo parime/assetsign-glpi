@@ -17,8 +17,6 @@
 
 namespace GlpiPlugin\Assetsign;
 
-namespace GlpiPlugin\Assetsign;
-
 use CommonDropdown;
 use Migration;
 

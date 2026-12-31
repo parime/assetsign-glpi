@@ -16089,3 +16089,279 @@ msgstr "Ver as localizações"
 #: templates/template_form.html.twig
 msgid "La charte historique des campagnes reprend le texte propre à ce gabarit, même case décochée : cochez la case pour le modifier."
 msgstr "A carta histórica das campanhas usa o texto próprio deste modelo, mesmo com a caixa desmarcada: marque a caixa para alterá-lo."
+
+msgid "Accès retirés dans le système de contrôle d'accès"
+msgstr "Acessos removidos no sistema de controle de acesso"
+
+msgid "Accès du badge"
+msgstr "Acessos do crachá"
+
+msgid "Badge"
+msgstr "Crachá"
+
+msgid "Profil d'accès"
+msgid_plural "Profils d'accès"
+msgstr[0] "Perfil de acesso"
+msgstr[1] "Perfis de acesso"
+
+msgid "Aucun profil d'accès noté"
+msgstr "Nenhum perfil de acesso informado"
+
+msgid "Badges rendus et accès à retirer"
+msgstr "Crachás devolvidos e acessos a remover"
+
+msgid "Badges à rendre et accès à retirer"
+msgstr "Crachás a devolver e acessos a remover"
+
+msgid "Badges à rendre"
+msgstr "Crachás a devolver"
+
+msgid "Retirez ces accès dans le système de contrôle d'accès au plus tard le jour du départ, même si le badge n'est pas encore rendu, puis confirmez-le ici."
+msgstr "Remova esses acessos no sistema de controle de acesso até o dia da saída, mesmo que o crachá ainda não tenha sido devolvido, e confirme aqui."
+
+msgid "Retrait des accès"
+msgstr "Remoção dos acessos"
+
+msgid "Accès retirés"
+msgstr "Acessos removidos"
+
+#, php-format
+msgid "confirmé par %1$s le %2$s"
+msgstr "confirmado por %1$s em %2$s"
+
+msgid "Retrait à confirmer"
+msgstr "Remoção a confirmar"
+
+#, php-format
+msgid "%d badge : accès à retirer"
+msgid_plural "%d badges : accès à retirer"
+msgstr[0] "%d crachá: acessos a remover"
+msgstr[1] "%d crachás: acessos a remover"
+
+msgid "Choisir la vue"
+msgstr "Escolher a visualização"
+
+msgid "Badges à désactiver"
+msgstr "Crachás a desativar"
+
+msgid "Badge à désactiver"
+msgstr "Crachá a desativar"
+
+msgid "Confirmer le retrait des accès"
+msgstr "Confirmar a remoção dos acessos"
+
+msgid "Gérer les accès"
+msgstr "Gerenciar os acessos"
+
+#, php-format
+msgid "jusqu'au %s"
+msgstr "até %s"
+
+msgid "Ce que ce badge ouvre. Ces profils figurent sur la feuille de remise et sur le PDF signé. AssetSign n'envoie rien au système de contrôle d'accès : faites-y le changement, puis notez-le ici."
+msgstr "O que este crachá abre. Esses perfis constam na folha de entrega e no PDF assinado. O AssetSign não envia nada ao sistema de controle de acesso: faça a alteração lá e depois registre aqui."
+
+msgid "Badge à désactiver : retirez ses accès dans le système de contrôle d'accès."
+msgstr "Crachá a desativar: remova seus acessos no sistema de controle de acesso."
+
+#, php-format
+msgid "Date de fin de l'accès %s"
+msgstr "Data de término do acesso %s"
+
+#, php-format
+msgid "Enlever l'accès %s"
+msgstr "Retirar o acesso %s"
+
+msgid "Enlever cet accès du badge ? Retirez-le aussi dans le système de contrôle d'accès."
+msgstr "Retirar este acesso do crachá? Remova-o também no sistema de controle de acesso."
+
+msgid "Enlever"
+msgstr "Retirar"
+
+msgid "Profil d'accès à ajouter"
+msgstr "Perfil de acesso a adicionar"
+
+msgid "Date de fin (facultative)"
+msgstr "Data de término (opcional)"
+
+msgid "Créer un profil d'accès"
+msgstr "Criar um perfil de acesso"
+
+msgid "Aucun profil d'accès n'existe pour cette entité : demandez à un administrateur d'en créer dans les intitulés."
+msgstr "Nenhum perfil de acesso existe para esta entidade: peça a um administrador que os crie nas listas suspensas."
+
+msgid "Badge retrouvé"
+msgstr "Crachá encontrado"
+
+msgid "Déclarer ce badge perdu ?"
+msgstr "Declarar este crachá como perdido?"
+
+msgid "Déclarer perdu"
+msgstr "Declarar perdido"
+
+msgid "Déclarer ce badge volé ?"
+msgstr "Declarar este crachá como roubado?"
+
+msgid "Déclarer volé"
+msgstr "Declarar roubado"
+
+#, php-format
+msgid "Accès retirés, confirmé par %1$s le %2$s (%3$s)."
+msgstr "Acessos removidos, confirmado por %1$s em %2$s (%3$s)."
+
+msgid "Annuler cette confirmation"
+msgstr "Cancelar esta confirmação"
+
+msgid "Exporter en CSV"
+msgstr "Exportar em CSV"
+
+msgid "Badges perdus ou volés, rendus sans confirmation, d'une personne partie, ou dont un accès a dépassé sa date de fin. Donnez cette liste à l'équipe du contrôle d'accès, puis cochez chaque badge traité. AssetSign n'envoie rien à ce système."
+msgstr "Crachás perdidos ou roubados, devolvidos sem confirmação, de uma pessoa que saiu, ou com um acesso cuja data de término passou. Entregue esta lista à equipe do controle de acesso e depois marque cada crachá tratado. O AssetSign não envia nada a esse sistema."
+
+msgid "Aucun badge à désactiver"
+msgstr "Nenhum crachá a desativar"
+
+msgid "Accès à retirer"
+msgstr "Acessos a remover"
+
+msgid "À la corbeille"
+msgstr "Na lixeira"
+
+msgid "Suivre les badges d'accès"
+msgstr "Acompanhar os crachás de acesso"
+
+msgid "Un badge est un actif personnalisé de GLPI : il se remet et se rend contre signature comme un matériel. Ce réglage ajoute les profils d'accès de chaque badge, le rappel de les retirer (départ, retour, perte, vol, date de fin) et la liste des badges à désactiver, dans Matériel à récupérer. Rien n'est envoyé au système de contrôle d'accès."
+msgstr "Um crachá é um ativo personalizado do GLPI: é entregue e devolvido com assinatura como um equipamento. Esta configuração adiciona os perfis de acesso de cada crachá, o lembrete de removê-los (saída, devolução, perda, roubo, data de término) e a lista de crachás a desativar, na página do material a recuperar. Nada é enviado ao sistema de controle de acesso."
+
+msgid "Type d'actif des badges"
+msgstr "Tipo de ativo dos crachás"
+
+msgid "Créer dans GLPI le type d'actif « Badge d'accès » et activer le suivi des badges ? Seul votre profil aura des droits sur ces badges ; vous donnerez ensuite les droits aux autres. Les changements non enregistrés de cette page seront perdus."
+msgstr "Criar no GLPI o tipo de ativo \"Crachá de acesso\" e ativar o acompanhamento dos crachás? Somente seu perfil terá permissões sobre esses crachás; depois você dará permissões aos demais. As alterações não salvas desta página serão perdidas."
+
+msgid "Créer le type « Badge d'accès »"
+msgstr "Criar o tipo \"Crachá de acesso\""
+
+msgid "Droits et champs de ce type"
+msgstr "Permissões e campos deste tipo"
+
+msgid "Profils d'accès"
+msgstr "Perfis de acesso"
+
+msgid "Choisissez l'actif personnalisé qui représente vos badges, ou créez-le. Il est ajouté aux types de matériel gérés. Mettez le numéro du badge dans « Numéro de série », pas dans le nom : le numéro n'est montré qu'aux personnes qui peuvent lire le badge."
+msgstr "Escolha o ativo personalizado que representa seus crachás, ou crie-o. Ele é adicionado aos tipos de equipamento gerenciados. Coloque o número do crachá em \"Número de série\", não no nome: o número só é mostrado a quem pode ler o crachá."
+
+#, php-format
+msgid "Type d'actif « %s » créé et suivi des badges activé. Donnez maintenant les droits aux autres profils, dans la fiche de ce type."
+msgstr "Tipo de ativo \"%s\" criado e acompanhamento dos crachás ativado. Agora dê permissões aos outros perfis, na ficha deste tipo."
+
+msgid "Accès ajouté."
+msgstr "Acesso adicionado."
+
+msgid "Date de fin enregistrée."
+msgstr "Data de término salva."
+
+msgid "Accès enlevé du badge."
+msgstr "Acesso retirado do crachá."
+
+msgid "Déclaration enregistrée : faites retirer les accès du badge, puis confirmez-le ici."
+msgstr "Declaração salva: providencie a remoção dos acessos do crachá e depois confirme aqui."
+
+msgid "Déclaration annulée."
+msgstr "Declaração cancelada."
+
+msgid "Confirmation annulée."
+msgstr "Confirmação cancelada."
+
+msgid "Cochez la case pour confirmer que les accès sont retirés."
+msgstr "Marque a caixa para confirmar que os acessos foram removidos."
+
+msgid "Retrait des accès confirmé."
+msgstr "Remoção dos acessos confirmada."
+
+msgid "Vous n'avez pas le droit de créer un type d'actif."
+msgstr "Você não tem permissão para criar um tipo de ativo."
+
+msgid "Le type d'actif n'a pas pu être créé."
+msgstr "Não foi possível criar o tipo de ativo."
+
+msgid "La date de fin n'est pas valide."
+msgstr "A data de término não é válida."
+
+msgid "Choisissez un profil d'accès que ce badge n'a pas encore."
+msgstr "Escolha um perfil de acesso que este crachá ainda não tenha."
+
+#, php-format
+msgid "Accès « %s » ajouté au badge"
+msgstr "Acesso \"%s\" adicionado ao crachá"
+
+#, php-format
+msgid "Accès « %1$s » ajouté au badge, jusqu'au %2$s"
+msgstr "Acesso \"%1$s\" adicionado ao crachá, até %2$s"
+
+#, php-format
+msgid "Accès « %s » : date de fin retirée"
+msgstr "Acesso \"%s\": data de término retirada"
+
+#, php-format
+msgid "Accès « %1$s » : date de fin au %2$s"
+msgstr "Acesso \"%1$s\": data de término em %2$s"
+
+#, php-format
+msgid "Accès « %s » enlevé du badge"
+msgstr "Acesso \"%s\" retirado do crachá"
+
+msgid "Cet accès n'est plus sur le badge."
+msgstr "Este acesso não está mais no crachá."
+
+msgid "Volé"
+msgstr "Roubado"
+
+msgid "Perdu"
+msgstr "Perdido"
+
+msgid "Manquant au retour"
+msgstr "Ausente na devolução"
+
+msgid "Personne partie"
+msgstr "Pessoa que saiu"
+
+msgid "Rendu, retrait non confirmé"
+msgstr "Devolvido, remoção não confirmada"
+
+msgid "Date de fin passée"
+msgstr "Data de término vencida"
+
+msgid "Motif inconnu."
+msgstr "Motivo desconhecido."
+
+msgid "Badge déclaré volé : accès à retirer"
+msgstr "Crachá declarado roubado: acessos a remover"
+
+msgid "Badge déclaré perdu : accès à retirer"
+msgstr "Crachá declarado perdido: acessos a remover"
+
+msgid "Ce badge n'est plus déclaré perdu ou volé."
+msgstr "Este crachá não está mais declarado como perdido ou roubado."
+
+msgid "Badge retrouvé : déclaration annulée"
+msgstr "Crachá encontrado: declaração cancelada"
+
+msgid "Ce badge n'a pas d'accès à retirer."
+msgstr "Este crachá não tem acessos a remover."
+
+#, php-format
+msgid "Accès retirés dans le système de contrôle d'accès, confirmé (motif : %s)"
+msgstr "Acessos removidos no sistema de controle de acesso, confirmado (motivo: %s)"
+
+msgid "Cette confirmation ne peut plus être annulée."
+msgstr "Esta confirmação não pode mais ser cancelada."
+
+msgid "Confirmation du retrait des accès annulée"
+msgstr "Confirmação da remoção dos acessos cancelada"
+
+msgid "aucun profil d'accès noté"
+msgstr "nenhum perfil de acesso informado"
+
+#, php-format
+msgid "Badge « %1$s », accès à retirer dans le système de contrôle d'accès : %2$s"
+msgstr "Crachá \"%1$s\", acessos a remover no sistema de controle de acesso: %2$s"

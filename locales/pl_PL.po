@@ -16121,3 +16121,281 @@ msgstr "Pokaż lokalizacje"
 #: templates/template_form.html.twig
 msgid "La charte historique des campagnes reprend le texte propre à ce gabarit, même case décochée : cochez la case pour le modifier."
 msgstr "Historyczny regulamin kampanii korzysta z własnego tekstu tego szablonu, nawet gdy pole nie jest zaznaczone: zaznacz pole, aby go zmienić."
+
+msgid "Accès retirés dans le système de contrôle d'accès"
+msgstr "Dostęp odebrany w systemie kontroli dostępu"
+
+msgid "Accès du badge"
+msgstr "Dostęp identyfikatora"
+
+msgid "Badge"
+msgstr "Identyfikator"
+
+msgid "Profil d'accès"
+msgid_plural "Profils d'accès"
+msgstr[0] "Profil dostępu"
+msgstr[1] "Profile dostępu"
+msgstr[2] "Profili dostępu"
+
+msgid "Aucun profil d'accès noté"
+msgstr "Nie podano profilu dostępu"
+
+msgid "Badges rendus et accès à retirer"
+msgstr "Zwrócone identyfikatory i dostęp do odebrania"
+
+msgid "Badges à rendre et accès à retirer"
+msgstr "Identyfikatory do zwrotu i dostęp do odebrania"
+
+msgid "Badges à rendre"
+msgstr "Identyfikatory do zwrotu"
+
+msgid "Retirez ces accès dans le système de contrôle d'accès au plus tard le jour du départ, même si le badge n'est pas encore rendu, puis confirmez-le ici."
+msgstr "Odbierz ten dostęp w systemie kontroli dostępu najpóźniej w dniu odejścia, nawet jeśli identyfikator nie został jeszcze zwrócony, a potem potwierdź to tutaj."
+
+msgid "Retrait des accès"
+msgstr "Odebranie dostępu"
+
+msgid "Accès retirés"
+msgstr "Dostęp odebrany"
+
+#, php-format
+msgid "confirmé par %1$s le %2$s"
+msgstr "potwierdzone przez: %1$s, %2$s"
+
+msgid "Retrait à confirmer"
+msgstr "Odebranie do potwierdzenia"
+
+#, php-format
+msgid "%d badge : accès à retirer"
+msgid_plural "%d badges : accès à retirer"
+msgstr[0] "%d identyfikator: dostęp do odebrania"
+msgstr[1] "%d identyfikatory: dostęp do odebrania"
+msgstr[2] "%d identyfikatorów: dostęp do odebrania"
+
+msgid "Choisir la vue"
+msgstr "Wybierz widok"
+
+msgid "Badges à désactiver"
+msgstr "Identyfikatory do wyłączenia"
+
+msgid "Badge à désactiver"
+msgstr "Identyfikator do wyłączenia"
+
+msgid "Confirmer le retrait des accès"
+msgstr "Potwierdź odebranie dostępu"
+
+msgid "Gérer les accès"
+msgstr "Zarządzaj dostępem"
+
+#, php-format
+msgid "jusqu'au %s"
+msgstr "do %s"
+
+msgid "Ce que ce badge ouvre. Ces profils figurent sur la feuille de remise et sur le PDF signé. AssetSign n'envoie rien au système de contrôle d'accès : faites-y le changement, puis notez-le ici."
+msgstr "Co otwiera ten identyfikator. Te profile widnieją na karcie wydania i w podpisanym pliku PDF. AssetSign niczego nie wysyła do systemu kontroli dostępu: wprowadź tam zmianę, a potem zanotuj ją tutaj."
+
+msgid "Badge à désactiver : retirez ses accès dans le système de contrôle d'accès."
+msgstr "Identyfikator do wyłączenia: odbierz jego dostęp w systemie kontroli dostępu."
+
+#, php-format
+msgid "Date de fin de l'accès %s"
+msgstr "Data końcowa dostępu %s"
+
+#, php-format
+msgid "Enlever l'accès %s"
+msgstr "Usuń dostęp %s"
+
+msgid "Enlever cet accès du badge ? Retirez-le aussi dans le système de contrôle d'accès."
+msgstr "Usunąć ten dostęp z identyfikatora? Odbierz go także w systemie kontroli dostępu."
+
+msgid "Enlever"
+msgstr "Usuń"
+
+msgid "Profil d'accès à ajouter"
+msgstr "Profil dostępu do dodania"
+
+msgid "Date de fin (facultative)"
+msgstr "Data końcowa (opcjonalnie)"
+
+msgid "Créer un profil d'accès"
+msgstr "Utwórz profil dostępu"
+
+msgid "Aucun profil d'accès n'existe pour cette entité : demandez à un administrateur d'en créer dans les intitulés."
+msgstr "Dla tej jednostki nie ma profilu dostępu: poproś administratora o utworzenie ich w listach rozwijanych."
+
+msgid "Badge retrouvé"
+msgstr "Identyfikator odnaleziony"
+
+msgid "Déclarer ce badge perdu ?"
+msgstr "Zgłosić ten identyfikator jako zgubiony?"
+
+msgid "Déclarer perdu"
+msgstr "Zgłoś zgubienie"
+
+msgid "Déclarer ce badge volé ?"
+msgstr "Zgłosić ten identyfikator jako skradziony?"
+
+msgid "Déclarer volé"
+msgstr "Zgłoś kradzież"
+
+#, php-format
+msgid "Accès retirés, confirmé par %1$s le %2$s (%3$s)."
+msgstr "Dostęp odebrany, potwierdzone przez: %1$s, %2$s (%3$s)."
+
+msgid "Annuler cette confirmation"
+msgstr "Cofnij to potwierdzenie"
+
+msgid "Exporter en CSV"
+msgstr "Eksportuj do CSV"
+
+msgid "Badges perdus ou volés, rendus sans confirmation, d'une personne partie, ou dont un accès a dépassé sa date de fin. Donnez cette liste à l'équipe du contrôle d'accès, puis cochez chaque badge traité. AssetSign n'envoie rien à ce système."
+msgstr "Identyfikatory zgubione lub skradzione, zwrócone bez potwierdzenia, należące do osoby, która odeszła, albo z dostępem po dacie końcowej. Przekaż tę listę zespołowi kontroli dostępu, a potem zaznacz każdy załatwiony identyfikator. AssetSign niczego nie wysyła do tego systemu."
+
+msgid "Aucun badge à désactiver"
+msgstr "Brak identyfikatorów do wyłączenia"
+
+msgid "Accès à retirer"
+msgstr "Dostęp do odebrania"
+
+msgid "À la corbeille"
+msgstr "W koszu"
+
+msgid "Suivre les badges d'accès"
+msgstr "Śledź identyfikatory dostępu"
+
+msgid "Un badge est un actif personnalisé de GLPI : il se remet et se rend contre signature comme un matériel. Ce réglage ajoute les profils d'accès de chaque badge, le rappel de les retirer (départ, retour, perte, vol, date de fin) et la liste des badges à désactiver, dans Matériel à récupérer. Rien n'est envoyé au système de contrôle d'accès."
+msgstr "Identyfikator to niestandardowy zasób GLPI: wydaje się go i zwraca za podpisem jak sprzęt. To ustawienie dodaje profile dostępu każdego identyfikatora, przypomnienie o ich odebraniu (odejście, zwrot, zgubienie, kradzież, data końcowa) oraz listę identyfikatorów do wyłączenia na stronie sprzętu do odzyskania. Nic nie jest wysyłane do systemu kontroli dostępu."
+
+msgid "Type d'actif des badges"
+msgstr "Typ zasobu identyfikatorów"
+
+msgid "Créer dans GLPI le type d'actif « Badge d'accès » et activer le suivi des badges ? Seul votre profil aura des droits sur ces badges ; vous donnerez ensuite les droits aux autres. Les changements non enregistrés de cette page seront perdus."
+msgstr "Utworzyć w GLPI typ zasobu „Identyfikator dostępu” i włączyć śledzenie identyfikatorów? Tylko Twój profil będzie miał uprawnienia do tych identyfikatorów; pozostałym nadasz je później. Niezapisane zmiany na tej stronie zostaną utracone."
+
+msgid "Créer le type « Badge d'accès »"
+msgstr "Utwórz typ „Identyfikator dostępu”"
+
+msgid "Droits et champs de ce type"
+msgstr "Uprawnienia i pola tego typu"
+
+msgid "Profils d'accès"
+msgstr "Profile dostępu"
+
+msgid "Choisissez l'actif personnalisé qui représente vos badges, ou créez-le. Il est ajouté aux types de matériel gérés. Mettez le numéro du badge dans « Numéro de série », pas dans le nom : le numéro n'est montré qu'aux personnes qui peuvent lire le badge."
+msgstr "Wybierz niestandardowy zasób, który odpowiada identyfikatorom, albo go utwórz. Zostanie dodany do obsługiwanych typów sprzętu. Wpisz numer identyfikatora w polu „Numer seryjny”, a nie w nazwie: numer widzą tylko osoby, które mogą odczytać identyfikator."
+
+#, php-format
+msgid "Type d'actif « %s » créé et suivi des badges activé. Donnez maintenant les droits aux autres profils, dans la fiche de ce type."
+msgstr "Utworzono typ zasobu „%s” i włączono śledzenie identyfikatorów. Nadaj teraz uprawnienia pozostałym profilom w formularzu tego typu."
+
+msgid "Accès ajouté."
+msgstr "Dodano dostęp."
+
+msgid "Date de fin enregistrée."
+msgstr "Zapisano datę końcową."
+
+msgid "Accès enlevé du badge."
+msgstr "Usunięto dostęp z identyfikatora."
+
+msgid "Déclaration enregistrée : faites retirer les accès du badge, puis confirmez-le ici."
+msgstr "Zgłoszenie zapisane: zleć odebranie dostępu identyfikatora, a potem potwierdź to tutaj."
+
+msgid "Déclaration annulée."
+msgstr "Zgłoszenie cofnięte."
+
+msgid "Confirmation annulée."
+msgstr "Potwierdzenie cofnięte."
+
+msgid "Cochez la case pour confirmer que les accès sont retirés."
+msgstr "Zaznacz pole, aby potwierdzić, że dostęp został odebrany."
+
+msgid "Retrait des accès confirmé."
+msgstr "Potwierdzono odebranie dostępu."
+
+msgid "Vous n'avez pas le droit de créer un type d'actif."
+msgstr "Nie masz uprawnień do utworzenia typu zasobu."
+
+msgid "Le type d'actif n'a pas pu être créé."
+msgstr "Nie udało się utworzyć typu zasobu."
+
+msgid "La date de fin n'est pas valide."
+msgstr "Data końcowa jest nieprawidłowa."
+
+msgid "Choisissez un profil d'accès que ce badge n'a pas encore."
+msgstr "Wybierz profil dostępu, którego ten identyfikator jeszcze nie ma."
+
+#, php-format
+msgid "Accès « %s » ajouté au badge"
+msgstr "Dodano dostęp „%s” do identyfikatora"
+
+#, php-format
+msgid "Accès « %1$s » ajouté au badge, jusqu'au %2$s"
+msgstr "Dodano dostęp „%1$s” do identyfikatora, do %2$s"
+
+#, php-format
+msgid "Accès « %s » : date de fin retirée"
+msgstr "Dostęp „%s”: usunięto datę końcową"
+
+#, php-format
+msgid "Accès « %1$s » : date de fin au %2$s"
+msgstr "Dostęp „%1$s”: data końcowa %2$s"
+
+#, php-format
+msgid "Accès « %s » enlevé du badge"
+msgstr "Usunięto dostęp „%s” z identyfikatora"
+
+msgid "Cet accès n'est plus sur le badge."
+msgstr "Tego dostępu nie ma już na identyfikatorze."
+
+msgid "Volé"
+msgstr "Skradziony"
+
+msgid "Perdu"
+msgstr "Zgubiony"
+
+msgid "Manquant au retour"
+msgstr "Brak przy zwrocie"
+
+msgid "Personne partie"
+msgstr "Osoba odeszła"
+
+msgid "Rendu, retrait non confirmé"
+msgstr "Zwrócony, odebranie niepotwierdzone"
+
+msgid "Date de fin passée"
+msgstr "Minęła data końcowa"
+
+msgid "Motif inconnu."
+msgstr "Nieznany powód."
+
+msgid "Badge déclaré volé : accès à retirer"
+msgstr "Identyfikator zgłoszony jako skradziony: dostęp do odebrania"
+
+msgid "Badge déclaré perdu : accès à retirer"
+msgstr "Identyfikator zgłoszony jako zgubiony: dostęp do odebrania"
+
+msgid "Ce badge n'est plus déclaré perdu ou volé."
+msgstr "Ten identyfikator nie jest już zgłoszony jako zgubiony lub skradziony."
+
+msgid "Badge retrouvé : déclaration annulée"
+msgstr "Identyfikator odnaleziony: zgłoszenie cofnięte"
+
+msgid "Ce badge n'a pas d'accès à retirer."
+msgstr "Ten identyfikator nie ma dostępu do odebrania."
+
+#, php-format
+msgid "Accès retirés dans le système de contrôle d'accès, confirmé (motif : %s)"
+msgstr "Dostęp odebrany w systemie kontroli dostępu, potwierdzone (powód: %s)"
+
+msgid "Cette confirmation ne peut plus être annulée."
+msgstr "Tego potwierdzenia nie można już cofnąć."
+
+msgid "Confirmation du retrait des accès annulée"
+msgstr "Cofnięto potwierdzenie odebrania dostępu"
+
+msgid "aucun profil d'accès noté"
+msgstr "nie podano profilu dostępu"
+
+#, php-format
+msgid "Badge « %1$s », accès à retirer dans le système de contrôle d'accès : %2$s"
+msgstr "Identyfikator „%1$s”, dostęp do odebrania w systemie kontroli dostępu: %2$s"

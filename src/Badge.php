@@ -17,8 +17,6 @@
 
 namespace GlpiPlugin\Assetsign;
 
-namespace GlpiPlugin\Assetsign;
-
 use CommonDBTM;
 use Glpi\Asset\AssetDefinition;
 use Glpi\Asset\Capacity\HasDocumentsCapacity;

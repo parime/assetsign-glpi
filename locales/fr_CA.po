@@ -16169,3 +16169,279 @@ msgstr "Voir les lieux"
 #: templates/template_form.html.twig
 msgid "La charte historique des campagnes reprend le texte propre à ce gabarit, même case décochée : cochez la case pour le modifier."
 msgstr "La charte historique des campagnes reprend le texte propre à ce gabarit, même case décochée : cochez la case pour le modifier."
+
+msgid "Accès retirés dans le système de contrôle d'accès"
+msgstr "Accès retirés dans le système de contrôle d'accès"
+
+msgid "Accès du badge"
+msgstr "Accès du badge"
+
+msgid "Badge"
+msgstr "Badge"
+
+msgid "Profil d'accès"
+msgid_plural "Profils d'accès"
+msgstr[0] "Profil d'accès"
+msgstr[1] "Profils d'accès"
+
+msgid "Aucun profil d'accès noté"
+msgstr "Aucun profil d'accès noté"
+
+msgid "Badges rendus et accès à retirer"
+msgstr "Badges rendus et accès à retirer"
+
+msgid "Badges à rendre et accès à retirer"
+msgstr "Badges à rendre et accès à retirer"
+
+msgid "Badges à rendre"
+msgstr "Badges à rendre"
+
+msgid "Retirez ces accès dans le système de contrôle d'accès au plus tard le jour du départ, même si le badge n'est pas encore rendu, puis confirmez-le ici."
+msgstr "Retirez ces accès dans le système de contrôle d'accès au plus tard le jour du départ, même si le badge n'est pas encore rendu, puis confirmez-le ici."
+
+msgid "Retrait des accès"
+msgstr "Retrait des accès"
+
+msgid "Accès retirés"
+msgstr "Accès retirés"
+
+#, php-format
+msgid "confirmé par %1$s le %2$s"
+msgstr "confirmé par %1$s le %2$s"
+
+msgid "Retrait à confirmer"
+msgstr "Retrait à confirmer"
+
+#, php-format
+msgid "%d badge : accès à retirer"
+msgid_plural "%d badges : accès à retirer"
+msgstr[0] "%d badge : accès à retirer"
+msgstr[1] "%d badges : accès à retirer"
+
+msgid "Choisir la vue"
+msgstr "Choisir la vue"
+
+msgid "Badges à désactiver"
+msgstr "Badges à désactiver"
+
+msgid "Badge à désactiver"
+msgstr "Badge à désactiver"
+
+msgid "Confirmer le retrait des accès"
+msgstr "Confirmer le retrait des accès"
+
+msgid "Gérer les accès"
+msgstr "Gérer les accès"
+
+#, php-format
+msgid "jusqu'au %s"
+msgstr "jusqu'au %s"
+
+msgid "Ce que ce badge ouvre. Ces profils figurent sur la feuille de remise et sur le PDF signé. AssetSign n'envoie rien au système de contrôle d'accès : faites-y le changement, puis notez-le ici."
+msgstr "Ce que ce badge ouvre. Ces profils figurent sur la feuille de remise et sur le PDF signé. AssetSign n'envoie rien au système de contrôle d'accès : faites-y le changement, puis notez-le ici."
+
+msgid "Badge à désactiver : retirez ses accès dans le système de contrôle d'accès."
+msgstr "Badge à désactiver : retirez ses accès dans le système de contrôle d'accès."
+
+#, php-format
+msgid "Date de fin de l'accès %s"
+msgstr "Date de fin de l'accès %s"
+
+#, php-format
+msgid "Enlever l'accès %s"
+msgstr "Enlever l'accès %s"
+
+msgid "Enlever cet accès du badge ? Retirez-le aussi dans le système de contrôle d'accès."
+msgstr "Enlever cet accès du badge ? Retirez-le aussi dans le système de contrôle d'accès."
+
+msgid "Enlever"
+msgstr "Enlever"
+
+msgid "Profil d'accès à ajouter"
+msgstr "Profil d'accès à ajouter"
+
+msgid "Date de fin (facultative)"
+msgstr "Date de fin (facultative)"
+
+msgid "Créer un profil d'accès"
+msgstr "Créer un profil d'accès"
+
+msgid "Aucun profil d'accès n'existe pour cette entité : demandez à un administrateur d'en créer dans les intitulés."
+msgstr "Aucun profil d'accès n'existe pour cette entité : demandez à un administrateur d'en créer dans les intitulés."
+
+msgid "Badge retrouvé"
+msgstr "Badge retrouvé"
+
+msgid "Déclarer ce badge perdu ?"
+msgstr "Déclarer ce badge perdu ?"
+
+msgid "Déclarer perdu"
+msgstr "Déclarer perdu"
+
+msgid "Déclarer ce badge volé ?"
+msgstr "Déclarer ce badge volé ?"
+
+msgid "Déclarer volé"
+msgstr "Déclarer volé"
+
+#, php-format
+msgid "Accès retirés, confirmé par %1$s le %2$s (%3$s)."
+msgstr "Accès retirés, confirmé par %1$s le %2$s (%3$s)."
+
+msgid "Annuler cette confirmation"
+msgstr "Annuler cette confirmation"
+
+msgid "Exporter en CSV"
+msgstr "Exporter en CSV"
+
+msgid "Badges perdus ou volés, rendus sans confirmation, d'une personne partie, ou dont un accès a dépassé sa date de fin. Donnez cette liste à l'équipe du contrôle d'accès, puis cochez chaque badge traité. AssetSign n'envoie rien à ce système."
+msgstr "Badges perdus ou volés, rendus sans confirmation, d'une personne partie, ou dont un accès a dépassé sa date de fin. Donnez cette liste à l'équipe du contrôle d'accès, puis cochez chaque badge traité. AssetSign n'envoie rien à ce système."
+
+msgid "Aucun badge à désactiver"
+msgstr "Aucun badge à désactiver"
+
+msgid "Accès à retirer"
+msgstr "Accès à retirer"
+
+msgid "À la corbeille"
+msgstr "À la corbeille"
+
+msgid "Suivre les badges d'accès"
+msgstr "Suivre les badges d'accès"
+
+msgid "Un badge est un actif personnalisé de GLPI : il se remet et se rend contre signature comme un matériel. Ce réglage ajoute les profils d'accès de chaque badge, le rappel de les retirer (départ, retour, perte, vol, date de fin) et la liste des badges à désactiver, dans Matériel à récupérer. Rien n'est envoyé au système de contrôle d'accès."
+msgstr "Un badge est un actif personnalisé de GLPI : il se remet et se rend contre signature comme un matériel. Ce réglage ajoute les profils d'accès de chaque badge, le rappel de les retirer (départ, retour, perte, vol, date de fin) et la liste des badges à désactiver, dans Matériel à récupérer. Rien n'est envoyé au système de contrôle d'accès."
+
+msgid "Type d'actif des badges"
+msgstr "Type d'actif des badges"
+
+msgid "Créer dans GLPI le type d'actif « Badge d'accès » et activer le suivi des badges ? Seul votre profil aura des droits sur ces badges ; vous donnerez ensuite les droits aux autres. Les changements non enregistrés de cette page seront perdus."
+msgstr "Créer dans GLPI le type d'actif « Badge d'accès » et activer le suivi des badges ? Seul votre profil aura des droits sur ces badges ; vous donnerez ensuite les droits aux autres. Les changements non enregistrés de cette page seront perdus."
+
+msgid "Créer le type « Badge d'accès »"
+msgstr "Créer le type « Badge d'accès »"
+
+msgid "Droits et champs de ce type"
+msgstr "Droits et champs de ce type"
+
+msgid "Profils d'accès"
+msgstr "Profils d'accès"
+
+msgid "Choisissez l'actif personnalisé qui représente vos badges, ou créez-le. Il est ajouté aux types de matériel gérés. Mettez le numéro du badge dans « Numéro de série », pas dans le nom : le numéro n'est montré qu'aux personnes qui peuvent lire le badge."
+msgstr "Choisissez l'actif personnalisé qui représente vos badges, ou créez-le. Il est ajouté aux types de matériel gérés. Mettez le numéro du badge dans « Numéro de série », pas dans le nom : le numéro n'est montré qu'aux personnes qui peuvent lire le badge."
+
+#, php-format
+msgid "Type d'actif « %s » créé et suivi des badges activé. Donnez maintenant les droits aux autres profils, dans la fiche de ce type."
+msgstr "Type d'actif « %s » créé et suivi des badges activé. Donnez maintenant les droits aux autres profils, dans la fiche de ce type."
+
+msgid "Accès ajouté."
+msgstr "Accès ajouté."
+
+msgid "Date de fin enregistrée."
+msgstr "Date de fin enregistrée."
+
+msgid "Accès enlevé du badge."
+msgstr "Accès enlevé du badge."
+
+msgid "Déclaration enregistrée : faites retirer les accès du badge, puis confirmez-le ici."
+msgstr "Déclaration enregistrée : faites retirer les accès du badge, puis confirmez-le ici."
+
+msgid "Déclaration annulée."
+msgstr "Déclaration annulée."
+
+msgid "Confirmation annulée."
+msgstr "Confirmation annulée."
+
+msgid "Cochez la case pour confirmer que les accès sont retirés."
+msgstr "Cochez la case pour confirmer que les accès sont retirés."
+
+msgid "Retrait des accès confirmé."
+msgstr "Retrait des accès confirmé."
+
+msgid "Vous n'avez pas le droit de créer un type d'actif."
+msgstr "Vous n'avez pas le droit de créer un type d'actif."
+
+msgid "Le type d'actif n'a pas pu être créé."
+msgstr "Le type d'actif n'a pas pu être créé."
+
+msgid "La date de fin n'est pas valide."
+msgstr "La date de fin n'est pas valide."
+
+msgid "Choisissez un profil d'accès que ce badge n'a pas encore."
+msgstr "Choisissez un profil d'accès que ce badge n'a pas encore."
+
+#, php-format
+msgid "Accès « %s » ajouté au badge"
+msgstr "Accès « %s » ajouté au badge"
+
+#, php-format
+msgid "Accès « %1$s » ajouté au badge, jusqu'au %2$s"
+msgstr "Accès « %1$s » ajouté au badge, jusqu'au %2$s"
+
+#, php-format
+msgid "Accès « %s » : date de fin retirée"
+msgstr "Accès « %s » : date de fin retirée"
+
+#, php-format
+msgid "Accès « %1$s » : date de fin au %2$s"
+msgstr "Accès « %1$s » : date de fin au %2$s"
+
+#, php-format
+msgid "Accès « %s » enlevé du badge"
+msgstr "Accès « %s » enlevé du badge"
+
+msgid "Cet accès n'est plus sur le badge."
+msgstr "Cet accès n'est plus sur le badge."
+
+msgid "Volé"
+msgstr "Volé"
+
+msgid "Perdu"
+msgstr "Perdu"
+
+msgid "Manquant au retour"
+msgstr "Manquant au retour"
+
+msgid "Personne partie"
+msgstr "Personne partie"
+
+msgid "Rendu, retrait non confirmé"
+msgstr "Rendu, retrait non confirmé"
+
+msgid "Date de fin passée"
+msgstr "Date de fin passée"
+
+msgid "Motif inconnu."
+msgstr "Motif inconnu."
+
+msgid "Badge déclaré volé : accès à retirer"
+msgstr "Badge déclaré volé : accès à retirer"
+
+msgid "Badge déclaré perdu : accès à retirer"
+msgstr "Badge déclaré perdu : accès à retirer"
+
+msgid "Ce badge n'est plus déclaré perdu ou volé."
+msgstr "Ce badge n'est plus déclaré perdu ou volé."
+
+msgid "Badge retrouvé : déclaration annulée"
+msgstr "Badge retrouvé : déclaration annulée"
+
+msgid "Ce badge n'a pas d'accès à retirer."
+msgstr "Ce badge n'a pas d'accès à retirer."
+
+#, php-format
+msgid "Accès retirés dans le système de contrôle d'accès, confirmé (motif : %s)"
+msgstr "Accès retirés dans le système de contrôle d'accès, confirmé (motif : %s)"
+
+msgid "Cette confirmation ne peut plus être annulée."
+msgstr "Cette confirmation ne peut plus être annulée."
+
+msgid "Confirmation du retrait des accès annulée"
+msgstr "Confirmation du retrait des accès annulée"
+
+msgid "aucun profil d'accès noté"
+msgstr "aucun profil d'accès noté"
+
+#, php-format
+msgid "Badge « %1$s », accès à retirer dans le système de contrôle d'accès : %2$s"
+msgstr "Badge « %1$s », accès à retirer dans le système de contrôle d'accès : %2$s"

@@ -16361,3 +16361,279 @@ msgstr "Standorte anzeigen"
 #: templates/template_form.html.twig
 msgid "La charte historique des campagnes reprend le texte propre à ce gabarit, même case décochée : cochez la case pour le modifier."
 msgstr "Die historische Richtlinie der Kampagnen übernimmt den eigenen Text dieser Vorlage, auch wenn das Kästchen nicht angekreuzt ist: Kreuzen Sie es an, um den Text zu ändern."
+
+msgid "Accès retirés dans le système de contrôle d'accès"
+msgstr "Zutritt im Zutrittskontrollsystem entzogen"
+
+msgid "Accès du badge"
+msgstr "Zutritt des Ausweises"
+
+msgid "Badge"
+msgstr "Ausweis"
+
+msgid "Profil d'accès"
+msgid_plural "Profils d'accès"
+msgstr[0] "Zutrittsprofil"
+msgstr[1] "Zutrittsprofile"
+
+msgid "Aucun profil d'accès noté"
+msgstr "Kein Zutrittsprofil eingetragen"
+
+msgid "Badges rendus et accès à retirer"
+msgstr "Zurückgegebene Ausweise und zu entziehender Zutritt"
+
+msgid "Badges à rendre et accès à retirer"
+msgstr "Zurückzugebende Ausweise und zu entziehender Zutritt"
+
+msgid "Badges à rendre"
+msgstr "Zurückzugebende Ausweise"
+
+msgid "Retirez ces accès dans le système de contrôle d'accès au plus tard le jour du départ, même si le badge n'est pas encore rendu, puis confirmez-le ici."
+msgstr "Entziehen Sie diesen Zutritt im Zutrittskontrollsystem spätestens am Tag des Austritts, auch wenn der Ausweis noch nicht zurückgegeben wurde, und bestätigen Sie es dann hier."
+
+msgid "Retrait des accès"
+msgstr "Entzug des Zutritts"
+
+msgid "Accès retirés"
+msgstr "Zutritt entzogen"
+
+#, php-format
+msgid "confirmé par %1$s le %2$s"
+msgstr "bestätigt von %1$s am %2$s"
+
+msgid "Retrait à confirmer"
+msgstr "Entzug zu bestätigen"
+
+#, php-format
+msgid "%d badge : accès à retirer"
+msgid_plural "%d badges : accès à retirer"
+msgstr[0] "%d Ausweis: Zutritt zu entziehen"
+msgstr[1] "%d Ausweise: Zutritt zu entziehen"
+
+msgid "Choisir la vue"
+msgstr "Ansicht wählen"
+
+msgid "Badges à désactiver"
+msgstr "Zu sperrende Ausweise"
+
+msgid "Badge à désactiver"
+msgstr "Zu sperrender Ausweis"
+
+msgid "Confirmer le retrait des accès"
+msgstr "Entzug des Zutritts bestätigen"
+
+msgid "Gérer les accès"
+msgstr "Zutritt verwalten"
+
+#, php-format
+msgid "jusqu'au %s"
+msgstr "bis %s"
+
+msgid "Ce que ce badge ouvre. Ces profils figurent sur la feuille de remise et sur le PDF signé. AssetSign n'envoie rien au système de contrôle d'accès : faites-y le changement, puis notez-le ici."
+msgstr "Was dieser Ausweis öffnet. Diese Profile stehen auf dem Übergabeblatt und im unterschriebenen PDF. AssetSign sendet nichts an das Zutrittskontrollsystem: Nehmen Sie die Änderung dort vor und vermerken Sie sie dann hier."
+
+msgid "Badge à désactiver : retirez ses accès dans le système de contrôle d'accès."
+msgstr "Zu sperrender Ausweis: Entziehen Sie seinen Zutritt im Zutrittskontrollsystem."
+
+#, php-format
+msgid "Date de fin de l'accès %s"
+msgstr "Enddatum des Zutritts %s"
+
+#, php-format
+msgid "Enlever l'accès %s"
+msgstr "Zutritt %s entfernen"
+
+msgid "Enlever cet accès du badge ? Retirez-le aussi dans le système de contrôle d'accès."
+msgstr "Diesen Zutritt vom Ausweis entfernen? Entziehen Sie ihn auch im Zutrittskontrollsystem."
+
+msgid "Enlever"
+msgstr "Entfernen"
+
+msgid "Profil d'accès à ajouter"
+msgstr "Hinzuzufügendes Zutrittsprofil"
+
+msgid "Date de fin (facultative)"
+msgstr "Enddatum (optional)"
+
+msgid "Créer un profil d'accès"
+msgstr "Zutrittsprofil anlegen"
+
+msgid "Aucun profil d'accès n'existe pour cette entité : demandez à un administrateur d'en créer dans les intitulés."
+msgstr "Für diese Entität gibt es kein Zutrittsprofil: Bitten Sie einen Administrator, in den Dropdowns welche anzulegen."
+
+msgid "Badge retrouvé"
+msgstr "Ausweis wiedergefunden"
+
+msgid "Déclarer ce badge perdu ?"
+msgstr "Diesen Ausweis als verloren melden?"
+
+msgid "Déclarer perdu"
+msgstr "Als verloren melden"
+
+msgid "Déclarer ce badge volé ?"
+msgstr "Diesen Ausweis als gestohlen melden?"
+
+msgid "Déclarer volé"
+msgstr "Als gestohlen melden"
+
+#, php-format
+msgid "Accès retirés, confirmé par %1$s le %2$s (%3$s)."
+msgstr "Zutritt entzogen, bestätigt von %1$s am %2$s (%3$s)."
+
+msgid "Annuler cette confirmation"
+msgstr "Diese Bestätigung zurücknehmen"
+
+msgid "Exporter en CSV"
+msgstr "Als CSV exportieren"
+
+msgid "Badges perdus ou volés, rendus sans confirmation, d'une personne partie, ou dont un accès a dépassé sa date de fin. Donnez cette liste à l'équipe du contrôle d'accès, puis cochez chaque badge traité. AssetSign n'envoie rien à ce système."
+msgstr "Ausweise, die verloren oder gestohlen sind, ohne Bestätigung zurückgegeben wurden, einer ausgetretenen Person gehören oder deren Zutritt abgelaufen ist. Geben Sie diese Liste an das Team der Zutrittskontrolle und haken Sie dann jeden erledigten Ausweis ab. AssetSign sendet nichts an dieses System."
+
+msgid "Aucun badge à désactiver"
+msgstr "Kein Ausweis zu sperren"
+
+msgid "Accès à retirer"
+msgstr "Zu entziehender Zutritt"
+
+msgid "À la corbeille"
+msgstr "Im Papierkorb"
+
+msgid "Suivre les badges d'accès"
+msgstr "Zugangsausweise verfolgen"
+
+msgid "Un badge est un actif personnalisé de GLPI : il se remet et se rend contre signature comme un matériel. Ce réglage ajoute les profils d'accès de chaque badge, le rappel de les retirer (départ, retour, perte, vol, date de fin) et la liste des badges à désactiver, dans Matériel à récupérer. Rien n'est envoyé au système de contrôle d'accès."
+msgstr "Ein Ausweis ist ein benutzerdefiniertes Asset von GLPI: Er wird wie ein Gerät gegen Unterschrift übergeben und zurückgegeben. Diese Einstellung ergänzt die Zutrittsprofile jedes Ausweises, die Erinnerung, sie zu entziehen (Austritt, Rückgabe, Verlust, Diebstahl, Enddatum), und die Liste der zu sperrenden Ausweise unter „Zurückzuholende Ausstattung“. An das Zutrittskontrollsystem wird nichts gesendet."
+
+msgid "Type d'actif des badges"
+msgstr "Asset-Typ der Ausweise"
+
+msgid "Créer dans GLPI le type d'actif « Badge d'accès » et activer le suivi des badges ? Seul votre profil aura des droits sur ces badges ; vous donnerez ensuite les droits aux autres. Les changements non enregistrés de cette page seront perdus."
+msgstr "Den Asset-Typ „Zugangsausweis“ in GLPI anlegen und die Verfolgung der Ausweise aktivieren? Nur Ihr Profil erhält Rechte an diesen Ausweisen; die anderen berechtigen Sie danach. Nicht gespeicherte Änderungen auf dieser Seite gehen verloren."
+
+msgid "Créer le type « Badge d'accès »"
+msgstr "Typ „Zugangsausweis“ anlegen"
+
+msgid "Droits et champs de ce type"
+msgstr "Rechte und Felder dieses Typs"
+
+msgid "Profils d'accès"
+msgstr "Zutrittsprofile"
+
+msgid "Choisissez l'actif personnalisé qui représente vos badges, ou créez-le. Il est ajouté aux types de matériel gérés. Mettez le numéro du badge dans « Numéro de série », pas dans le nom : le numéro n'est montré qu'aux personnes qui peuvent lire le badge."
+msgstr "Wählen Sie das benutzerdefinierte Asset, das Ihre Ausweise darstellt, oder legen Sie es an. Es wird zu den verwalteten Gerätetypen hinzugefügt. Tragen Sie die Ausweisnummer unter „Seriennummer“ ein, nicht im Namen: Die Nummer sehen nur Personen, die den Ausweis lesen dürfen."
+
+#, php-format
+msgid "Type d'actif « %s » créé et suivi des badges activé. Donnez maintenant les droits aux autres profils, dans la fiche de ce type."
+msgstr "Asset-Typ „%s“ angelegt und Verfolgung der Ausweise aktiviert. Geben Sie nun den anderen Profilen Rechte, im Formular dieses Typs."
+
+msgid "Accès ajouté."
+msgstr "Zutritt hinzugefügt."
+
+msgid "Date de fin enregistrée."
+msgstr "Enddatum gespeichert."
+
+msgid "Accès enlevé du badge."
+msgstr "Zutritt vom Ausweis entfernt."
+
+msgid "Déclaration enregistrée : faites retirer les accès du badge, puis confirmez-le ici."
+msgstr "Meldung gespeichert: Lassen Sie den Zutritt des Ausweises entziehen und bestätigen Sie es dann hier."
+
+msgid "Déclaration annulée."
+msgstr "Meldung zurückgenommen."
+
+msgid "Confirmation annulée."
+msgstr "Bestätigung zurückgenommen."
+
+msgid "Cochez la case pour confirmer que les accès sont retirés."
+msgstr "Setzen Sie das Häkchen, um zu bestätigen, dass der Zutritt entzogen ist."
+
+msgid "Retrait des accès confirmé."
+msgstr "Entzug des Zutritts bestätigt."
+
+msgid "Vous n'avez pas le droit de créer un type d'actif."
+msgstr "Sie dürfen keinen Asset-Typ anlegen."
+
+msgid "Le type d'actif n'a pas pu être créé."
+msgstr "Der Asset-Typ konnte nicht angelegt werden."
+
+msgid "La date de fin n'est pas valide."
+msgstr "Das Enddatum ist ungültig."
+
+msgid "Choisissez un profil d'accès que ce badge n'a pas encore."
+msgstr "Wählen Sie ein Zutrittsprofil, das dieser Ausweis noch nicht hat."
+
+#, php-format
+msgid "Accès « %s » ajouté au badge"
+msgstr "Zutritt „%s“ zum Ausweis hinzugefügt"
+
+#, php-format
+msgid "Accès « %1$s » ajouté au badge, jusqu'au %2$s"
+msgstr "Zutritt „%1$s“ zum Ausweis hinzugefügt, bis %2$s"
+
+#, php-format
+msgid "Accès « %s » : date de fin retirée"
+msgstr "Zutritt „%s“: Enddatum entfernt"
+
+#, php-format
+msgid "Accès « %1$s » : date de fin au %2$s"
+msgstr "Zutritt „%1$s“: Enddatum %2$s"
+
+#, php-format
+msgid "Accès « %s » enlevé du badge"
+msgstr "Zutritt „%s“ vom Ausweis entfernt"
+
+msgid "Cet accès n'est plus sur le badge."
+msgstr "Dieser Zutritt ist nicht mehr auf dem Ausweis."
+
+msgid "Volé"
+msgstr "Gestohlen"
+
+msgid "Perdu"
+msgstr "Verloren"
+
+msgid "Manquant au retour"
+msgstr "Fehlt bei der Rückgabe"
+
+msgid "Personne partie"
+msgstr "Person ausgetreten"
+
+msgid "Rendu, retrait non confirmé"
+msgstr "Zurückgegeben, Entzug nicht bestätigt"
+
+msgid "Date de fin passée"
+msgstr "Enddatum überschritten"
+
+msgid "Motif inconnu."
+msgstr "Unbekannter Grund."
+
+msgid "Badge déclaré volé : accès à retirer"
+msgstr "Ausweis als gestohlen gemeldet: Zutritt zu entziehen"
+
+msgid "Badge déclaré perdu : accès à retirer"
+msgstr "Ausweis als verloren gemeldet: Zutritt zu entziehen"
+
+msgid "Ce badge n'est plus déclaré perdu ou volé."
+msgstr "Dieser Ausweis ist nicht mehr als verloren oder gestohlen gemeldet."
+
+msgid "Badge retrouvé : déclaration annulée"
+msgstr "Ausweis wiedergefunden: Meldung zurückgenommen"
+
+msgid "Ce badge n'a pas d'accès à retirer."
+msgstr "Bei diesem Ausweis ist kein Zutritt zu entziehen."
+
+#, php-format
+msgid "Accès retirés dans le système de contrôle d'accès, confirmé (motif : %s)"
+msgstr "Zutritt im Zutrittskontrollsystem entzogen, bestätigt (Grund: %s)"
+
+msgid "Cette confirmation ne peut plus être annulée."
+msgstr "Diese Bestätigung kann nicht mehr zurückgenommen werden."
+
+msgid "Confirmation du retrait des accès annulée"
+msgstr "Bestätigung des Entzugs zurückgenommen"
+
+msgid "aucun profil d'accès noté"
+msgstr "kein Zutrittsprofil eingetragen"
+
+#, php-format
+msgid "Badge « %1$s », accès à retirer dans le système de contrôle d'accès : %2$s"
+msgstr "Ausweis „%1$s“, im Zutrittskontrollsystem zu entziehender Zutritt: %2$s"
