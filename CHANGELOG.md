@@ -7,8 +7,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [2.52.0] - 2026-12-31
-
 ### Added
 
 - **Plan des locaux dans la fiche d'un lieu** (#270). Option par entité, désactivée par défaut (Configuration >
@@ -28,6 +26,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   montant vu en signant figure dans le PDF signé, pour information.
 - **Renommer une campagne** (#626) depuis sa page, même clôturée. Le changement est noté dans l'historique ;
   les PDF déjà signés gardent l'ancien nom.
+
+### Changed
+
+- **Campagnes : invitations et relances groupées envoyées par lots** (#633). Le lancement rend la main en
+  quelques secondes ; la suite part en tâche de fond (action automatique « assetsignCampaignQueue », ajoutée
+  par la mise à jour) et la page de la campagne montre l'avancement. Après une coupure, l'envoi reprend sans
+  doublon. Destinataires et contenu des messages inchangés.
+
+## [2.52.0] - 2026-12-31
+
+### Added
+
 - **Budget du service sur le matériel, à la signature** (#509). Option par entité, désactivée par défaut
   (Configuration > AssetSign > Général > Régler les budgets) : chaque service est relié à un budget de GLPI,
   et un budget de stock reçoit le matériel rendu. Le service se lit dans le groupe GLPI de la personne ou
@@ -61,10 +71,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **Campagnes : invitations et relances groupées envoyées par lots** (#633). Le lancement rend la main en
-  quelques secondes ; la suite part en tâche de fond (action automatique « assetsignCampaignQueue », ajoutée
-  par la mise à jour) et la page de la campagne montre l'avancement. Après une coupure, l'envoi reprend sans
-  doublon. Destinataires et contenu des messages inchangés.
 - L'onglet « Fiches de maintenance » de Parc > AssetSign s'appelle « Maintenance », pour que toutes les
   rubriques tiennent sur une ligne (#611). Les liens « Mon équipe » et « Configuration » sont juste dessous.
 
