@@ -74,3 +74,4 @@
     </div>
   {% endif %}
 </div>
+{% if exemption %}{{ include('@assetsign/_equipment_exemption.html.twig', exemption, with_context = false) }}{% endif %}

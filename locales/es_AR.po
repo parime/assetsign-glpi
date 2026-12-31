@@ -16101,35 +16101,13 @@ msgstr "Ver los usuarios"
 msgid "Voir les lieux"
 msgstr "Ver las ubicaciones"
 
-#~ msgid "Configuration assetsign & signature"
-#~ msgstr "Configuración de entrega y firma"
-
-#~ msgid "+ Nouveau gabarit"
-#~ msgstr "+ Nueva plantilla"
-
-#~ msgid "Accessoires d'attribution"
-#~ msgstr "Accesorios de atribución"
-
-#~ msgid ""
-#~ "Ce matériel n'a pas d'utilisateur assigné : créez manuellement une fiche "
-#~ "de %s depuis l'onglet \"Assetsigns\" ci-dessous (bénéficiaire interne ou "
-#~ "externe)."
-#~ msgstr ""
-#~ "Este equipo no tiene usuario asignado: cree manualmente una ficha de %s "
-#~ "desde la pestaña \"Entregas\" de abajo (beneficiario interno o externo)."
-
-#~ msgid "Fiches de maintenance"
-#~ msgstr "Fichas de mantenimiento"
-
-#~ msgid "Gabarits d'attribution"
-#~ msgstr "Plantillas de atribución"
-
-#~ msgid "Points de contrôle de maintenance"
-#~ msgstr "Puntos de control de mantenimiento"
-
 #: templates/template_form.html.twig
-msgid "La charte historique des campagnes reprend le texte propre à ce gabarit, même case décochée : cochez la case pour le modifier."
-msgstr "La carta histórica de las campañas recoge el texto propio de esta plantilla, aunque la casilla esté desmarcada: marque la casilla para modificarlo."
+msgid ""
+"La charte historique des campagnes reprend le texte propre à ce gabarit, "
+"même case décochée : cochez la case pour le modifier."
+msgstr ""
+"La carta histórica de las campañas recoge el texto propio de esta plantilla, "
+"aunque la casilla esté desmarcada: marque la casilla para modificarlo."
 
 msgid "Ouvrir le document (PDF)"
 msgstr "Abrir el documento (PDF)"
@@ -16140,8 +16118,12 @@ msgstr "Sin ratón ni pantalla táctil, elija «Escribir mi nombre»."
 msgid "Zone de signature à dessiner"
 msgstr "Zona para dibujar la firma"
 
-msgid "Le bouton de validation s'active quand la case est cochée et la signature faite."
-msgstr "El botón de validación se activa cuando la casilla está marcada y la firma hecha."
+msgid ""
+"Le bouton de validation s'active quand la case est cochée et la signature "
+"faite."
+msgstr ""
+"El botón de validación se activa cuando la casilla está marcada y la firma "
+"hecha."
 
 msgid "Votre signature"
 msgstr "Su firma"
@@ -16170,5 +16152,191 @@ msgstr "Marca guardada."
 msgid "Repère supprimé."
 msgstr "Marca eliminada."
 
-msgid "Au clavier : bouton « Ajouter un repère », puis flèches pour le déplacer et Entrée pour le décrire. Rond : dommage mineur ; carré : dommage majeur."
-msgstr "Con el teclado: botón «Añadir una marca», luego flechas para desplazarla e Intro para describirla. Redonda: daño leve; cuadrada: daño grave."
+msgid ""
+"Au clavier : bouton « Ajouter un repère », puis flèches pour le déplacer et "
+"Entrée pour le décrire. Rond : dommage mineur ; carré : dommage majeur."
+msgstr ""
+"Con el teclado: botón «Añadir una marca», luego flechas para desplazarla e "
+"Intro para describirla. Redonda: daño leve; cuadrada: daño grave."
+
+msgid "Conforme (avec exception)"
+msgstr "Conforme (con excepción)"
+
+msgid "Date limite de la dérogation"
+msgstr "Fecha límite de la excepción"
+
+msgid "Accordée par"
+msgstr "Concedida por"
+
+msgid "Accordée le"
+msgstr "Concedida el"
+
+msgid "Profil supprimé"
+msgstr "Perfil eliminado"
+
+msgid "Compte supprimé"
+msgstr "Cuenta eliminada"
+
+msgid "Compte que vous ne pouvez pas voir"
+msgstr "Cuenta que no puede ver"
+
+msgid "Dérogation retirée."
+msgstr "Excepción retirada."
+
+msgid "Dérogation accordée."
+msgstr "Excepción concedida."
+
+msgid "Le profil de dotation a changé : vérifiez-le, puis recommencez."
+msgstr "El perfil de dotación ha cambiado: compruébelo y vuelva a intentarlo."
+
+msgid "Ce profil de dotation interdit les dérogations."
+msgstr "Este perfil de dotación no permite excepciones."
+
+msgid ""
+"Une dérogation est déjà en cours : retirez-la avant d'en accorder une autre."
+msgstr "Ya hay una excepción en curso: retírela antes de conceder otra."
+
+msgid "Déjà conforme : aucune dérogation n'est nécessaire."
+msgstr "Ya es conforme: no hace falta ninguna excepción."
+
+msgid "Indiquez une durée de 1 à %d jours."
+msgstr "Indique una duración de 1 a %d días."
+
+msgid "Écrivez un justificatif, de %d caractères au plus."
+msgstr "Escriba una justificación de %d caracteres como máximo."
+
+msgid "Écrivez la raison du retrait, en %d caractères au plus."
+msgstr "Escriba el motivo de la retirada en %d caracteres como máximo."
+
+msgid ""
+"Dérogation au profil de dotation %1$s accordée, durée en jours : %2$d, date "
+"limite : %3$s"
+msgstr ""
+"Excepción al perfil de dotación %1$s concedida, duración en días: %2$d, "
+"fecha límite: %3$s"
+
+msgid "Dérogation au profil de dotation %s retirée avant sa date limite"
+msgstr "Excepción al perfil de dotación %s retirada antes de su fecha límite"
+
+msgid "Cette dérogation concerne un profil que vous ne voyez pas."
+msgstr "Esta excepción se refiere a un perfil que no puede ver."
+
+msgid "Cette dérogation est déjà terminée."
+msgstr "Esta excepción ya ha terminado."
+
+msgid "Durée maximale d'une dérogation (jours)"
+msgstr "Duración máxima de una excepción (días)"
+
+msgid ""
+"Durée maximale d'une dérogation : indiquez un nombre de jours de 0 à %d."
+msgstr "Duración máxima de una excepción: indique un número de días de 0 a %d."
+
+msgid ""
+"Ouvrez un profil pour voir les personnes ou les lieux non conformes, puis "
+"attribuez ce qui manque, reprenez ce qui est en trop ou accordez une "
+"dérogation limitée dans le temps."
+msgstr ""
+"Abra un perfil para ver las personas o ubicaciones no conformes y luego "
+"asigne lo que falta, recupere lo que sobra o conceda una excepción limitada "
+"en el tiempo."
+
+msgid "Dotation - Dérogation"
+msgstr "Dotación - Excepción"
+
+msgid "Dérogation"
+msgstr "Excepción"
+
+msgid "Le résultat réel revient ensuite, sans action."
+msgstr "Después vuelve el resultado real, sin ninguna acción."
+
+msgid "Retirer cette dérogation avant sa date limite"
+msgstr "Retirar esta excepción antes de su fecha límite"
+
+msgid "Raison du retrait"
+msgstr "Motivo de la retirada"
+
+msgid "Retirer la dérogation"
+msgstr "Retirar la excepción"
+
+msgid ""
+"Accorde le résultat « Conforme (avec exception) » jusqu'à une date limite, "
+"malgré ce qui manque ou ce qui est en trop."
+msgstr ""
+"Da el resultado «Conforme (con excepción)» hasta una fecha límite, pese a lo "
+"que falta o sobra."
+
+msgid "Durée en jours"
+msgstr "Duración en días"
+
+msgid "%d au plus pour ce profil de dotation."
+msgstr "%d como máximo para este perfil de dotación."
+
+msgid "Accorder la dérogation"
+msgstr "Conceder la excepción"
+
+msgid "Historique des dérogations"
+msgstr "Historial de excepciones"
+
+msgid "Sans effet : profil désactivé"
+msgstr "Sin efecto: perfil desactivado"
+
+msgid "Date limite atteinte"
+msgstr "Fecha límite alcanzada"
+
+msgid "Profil changé ou supprimé"
+msgstr "Perfil cambiado o eliminado"
+
+msgid "Retirée"
+msgstr "Retirada"
+
+msgid ""
+"Une dérogation rend conforme, pour un temps, une personne ou un lieu qui ne "
+"l'est pas. 0 : dérogations interdites pour ce profil. Celles déjà accordées "
+"ne changent pas."
+msgstr ""
+"Una excepción hace conforme, por un tiempo, a una persona o ubicación que no "
+"lo es. 0: excepciones prohibidas para este perfil. Las ya concedidas no "
+"cambian."
+
+msgid "Jusqu'au %s"
+msgstr "Hasta el %s"
+
+msgid ""
+"Pendant une dérogation, le résultat est « Conforme (avec exception) » "
+"jusqu'à sa date limite ; ce qui manque et ce qui est en trop restent "
+"affichés."
+msgstr ""
+"Durante una excepción, el resultado es «Conforme (con excepción)» hasta su "
+"fecha límite; lo que falta y lo que sobra siguen mostrándose."
+
+msgid "Conformes, exceptions comprises"
+msgstr "Conformes, excepciones incluidas"
+
+msgid "Taux de conformité"
+msgstr "Tasa de conformidad"
+
+#~ msgid "Configuration assetsign & signature"
+#~ msgstr "Configuración de entrega y firma"
+
+#~ msgid "+ Nouveau gabarit"
+#~ msgstr "+ Nueva plantilla"
+
+#~ msgid "Accessoires d'attribution"
+#~ msgstr "Accesorios de atribución"
+
+#~ msgid ""
+#~ "Ce matériel n'a pas d'utilisateur assigné : créez manuellement une fiche "
+#~ "de %s depuis l'onglet \"Assetsigns\" ci-dessous (bénéficiaire interne ou "
+#~ "externe)."
+#~ msgstr ""
+#~ "Este equipo no tiene usuario asignado: cree manualmente una ficha de %s "
+#~ "desde la pestaña \"Entregas\" de abajo (beneficiario interno o externo)."
+
+#~ msgid "Fiches de maintenance"
+#~ msgstr "Fichas de mantenimiento"
+
+#~ msgid "Gabarits d'attribution"
+#~ msgstr "Plantillas de atribución"
+
+#~ msgid "Points de contrôle de maintenance"
+#~ msgstr "Puntos de control de mantenimiento"

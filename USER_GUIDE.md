@@ -518,7 +518,22 @@ Un **profil de dotation** dit quel matériel une personne ou un lieu doit avoir 
 3. **Suivre** : Parc > AssetSign > **Dotations**. Pour chaque profil, combien sont conformes, à combien il manque du matériel, combien en ont trop. Cliquez sur un nombre pour voir la liste, filtrez par nom, profil, résultat ou groupe, puis exportez en CSV.
 4. **Corriger** : **Attribuer** ouvre « Nouvelle attribution » pour cette personne, avec le matériel en stock parmi ce qui manque. Rien n'est attribué automatiquement.
 
-Chaque personne qui a un profil le voit dans « Mon matériel », à côté du nombre de matériels, avec une icône : conforme ou non conforme.
+Chaque personne qui a un profil le voit dans « Mon matériel », à côté du nombre de matériels, avec une icône : conforme, conforme avec exception ou non conforme.
+
+#### Accorder une dérogation
+
+Une exception est admise pour un temps, par exemple en attendant une livraison ? Une **dérogation** rend la personne ou le lieu « Conforme (avec exception) », en vert, jusqu'à une date limite.
+
+1. **Accorder** : page **Dotations**, bouton **Dérogation** de la ligne, ou onglet **Dotation** de la fiche. Écrivez le justificatif et la durée en jours. Le bouton n'apparaît que pour une personne ou un lieu non conforme.
+2. **Suivre** : la date limite et le justificatif sont visibles dans la liste, dans la fiche et dans l'export CSV. Ce qui manque et ce qui est en trop restent affichés. Le filtre « Conforme (avec exception) » donne toutes les dérogations en cours. Dans « Mon matériel », la personne voit le résultat et la date limite, pas le justificatif.
+3. **Fin** : à la date limite, le résultat réel revient sans action. Pour arrêter avant, ouvrez la dérogation puis **Retirer cette dérogation avant sa date limite**, avec une raison. L'historique garde qui a accordé ou retiré, quand et pourquoi.
+
+![Dérogation accordée à une personne](docs/screenshots/derogation.png)
+
+- **Durée maximale** : dans le profil de dotation, **Durée maximale d'une dérogation (jours)**. 90 par défaut, 0 pour interdire les dérogations, 1825 au plus. Un changement ne touche pas les dérogations déjà accordées.
+- **Droit** : « Dotation - Dérogation », case « Créer » (Administration > Profils > onglet AssetSign). Il permet d'accorder et de retirer ; il faut aussi pouvoir lire les attributions et la personne ou le lieu. À l'installation, seuls les profils administrateurs l'ont ; à la mise à jour, aussi ceux qui modifient la configuration du plugin.
+- **Changement de profil** : une dérogation vaut pour un seul profil de dotation. Changer ou supprimer ce profil la termine ; elle ne revient pas si vous remettez l'ancien.
+- **Taux de conformité** : il compte les exceptions en cours ; leur nombre a sa propre colonne.
 
 Ce qui compte :
 
@@ -1305,7 +1320,22 @@ An **equipment profile** says what equipment a person or a location should have:
 3. **Follow up**: Assets > AssetSign > **Expected equipment**. For each profile, how many are compliant, how many are missing equipment, how many have too much. Click a number to see the list, filter by name, profile, result or group, then export to CSV.
 4. **Correct**: **Assign** opens "New handover" for this person, with the assets in stock among what is missing. Nothing is assigned automatically.
 
-Everyone who has a profile sees it in "My equipment", next to the number of assets, with an icon: compliant or not compliant.
+Everyone who has a profile sees it in "My equipment", next to the number of assets, with an icon: compliant, compliant with exception or not compliant.
+
+#### Granting an exemption
+
+An exception is accepted for a while, for instance until a delivery? An **exemption** makes the person or the location "Compliant (with exception)", in green, until a deadline.
+
+1. **Grant it**: **Expected equipment** page, **Exemption** button of the row, or **Expected equipment** tab of the record. Write the reason and the duration in days. The button only appears for a person or a location that is not compliant.
+2. **Follow it**: the deadline and the reason are shown in the list, on the record and in the CSV export. What is missing and what is extra stay displayed. The "Compliant (with exception)" filter lists all running exemptions. In "My equipment", the person sees the result and the deadline, not the reason.
+3. **End**: at the deadline, the real result comes back by itself. To stop earlier, open the exemption, then **Withdraw this exemption before its deadline**, with a reason. The history keeps who granted or withdrew it, when and why.
+
+![Exemption granted to a person](docs/screenshots/derogation.png)
+
+- **Longest duration**: in the equipment profile, **Longest duration of an exemption (days)**. 90 by default, 0 to forbid exemptions, 1825 at most. A change does not affect exemptions already granted.
+- **Right**: "Expected equipment - Exemption", "Create" box (Administration > Profiles > AssetSign tab). It allows granting and withdrawing; reading assignments and the person or the location is also required. On installation, only administrator profiles have it; on upgrade, so do those that can edit the plugin's setup.
+- **Change of profile**: an exemption applies to a single equipment profile. Changing or deleting that profile ends it; it does not come back if you choose the old one again.
+- **Compliance rate**: it includes running exceptions; their number has its own column.
 
 What counts:
 

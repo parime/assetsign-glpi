@@ -15894,35 +15894,13 @@ msgstr "View users"
 msgid "Voir les lieux"
 msgstr "View locations"
 
-#~ msgid "Configuration assetsign & signature"
-#~ msgstr "Handover & signature configuration"
-
-#~ msgid "+ Nouveau gabarit"
-#~ msgstr "+ New template"
-
-#~ msgid "Accessoires d'attribution"
-#~ msgstr "Attribution accessories"
-
-#~ msgid ""
-#~ "Ce matériel n'a pas d'utilisateur assigné : créez manuellement une fiche "
-#~ "de %s depuis l'onglet \"Assetsigns\" ci-dessous (bénéficiaire interne ou "
-#~ "externe)."
-#~ msgstr ""
-#~ "This asset has no user assigned: manually create a %s record from the "
-#~ "\"Handovers\" tab below (internal or external beneficiary)."
-
-#~ msgid "Fiches de maintenance"
-#~ msgstr "Maintenance records"
-
-#~ msgid "Gabarits d'attribution"
-#~ msgstr "Attribution templates"
-
-#~ msgid "Points de contrôle de maintenance"
-#~ msgstr "Maintenance checklist items"
-
 #: templates/template_form.html.twig
-msgid "La charte historique des campagnes reprend le texte propre à ce gabarit, même case décochée : cochez la case pour le modifier."
-msgstr "The historic charter of campaigns uses the text specific to this template, even when the box is unticked: tick the box to edit it."
+msgid ""
+"La charte historique des campagnes reprend le texte propre à ce gabarit, "
+"même case décochée : cochez la case pour le modifier."
+msgstr ""
+"The historic charter of campaigns uses the text specific to this template, "
+"even when the box is unticked: tick the box to edit it."
 
 msgid "Ouvrir le document (PDF)"
 msgstr "Open the document (PDF)"
@@ -15933,8 +15911,12 @@ msgstr "Without a mouse or a touch screen, choose “Type my name”."
 msgid "Zone de signature à dessiner"
 msgstr "Area to draw your signature"
 
-msgid "Le bouton de validation s'active quand la case est cochée et la signature faite."
-msgstr "The confirmation button becomes active once the box is ticked and the signature is done."
+msgid ""
+"Le bouton de validation s'active quand la case est cochée et la signature "
+"faite."
+msgstr ""
+"The confirmation button becomes active once the box is ticked and the "
+"signature is done."
 
 msgid "Votre signature"
 msgstr "Your signature"
@@ -15963,5 +15945,192 @@ msgstr "Marker saved."
 msgid "Repère supprimé."
 msgstr "Marker deleted."
 
-msgid "Au clavier : bouton « Ajouter un repère », puis flèches pour le déplacer et Entrée pour le décrire. Rond : dommage mineur ; carré : dommage majeur."
-msgstr "With the keyboard: “Add a marker” button, then arrow keys to move it and Enter to describe it. Round: minor damage; square: major damage."
+msgid ""
+"Au clavier : bouton « Ajouter un repère », puis flèches pour le déplacer et "
+"Entrée pour le décrire. Rond : dommage mineur ; carré : dommage majeur."
+msgstr ""
+"With the keyboard: “Add a marker” button, then arrow keys to move it and "
+"Enter to describe it. Round: minor damage; square: major damage."
+
+msgid "Conforme (avec exception)"
+msgstr "Compliant (with exception)"
+
+msgid "Date limite de la dérogation"
+msgstr "Exemption deadline"
+
+msgid "Accordée par"
+msgstr "Granted by"
+
+msgid "Accordée le"
+msgstr "Granted on"
+
+msgid "Profil supprimé"
+msgstr "Deleted profile"
+
+msgid "Compte supprimé"
+msgstr "Deleted account"
+
+msgid "Compte que vous ne pouvez pas voir"
+msgstr "Account you cannot see"
+
+msgid "Dérogation retirée."
+msgstr "Exemption withdrawn."
+
+msgid "Dérogation accordée."
+msgstr "Exemption granted."
+
+msgid "Le profil de dotation a changé : vérifiez-le, puis recommencez."
+msgstr "The equipment profile has changed: check it, then try again."
+
+msgid "Ce profil de dotation interdit les dérogations."
+msgstr "This equipment profile does not allow exemptions."
+
+msgid ""
+"Une dérogation est déjà en cours : retirez-la avant d'en accorder une autre."
+msgstr ""
+"An exemption is already running: withdraw it before granting another one."
+
+msgid "Déjà conforme : aucune dérogation n'est nécessaire."
+msgstr "Already compliant: no exemption is needed."
+
+msgid "Indiquez une durée de 1 à %d jours."
+msgstr "Enter a duration from 1 to %d days."
+
+msgid "Écrivez un justificatif, de %d caractères au plus."
+msgstr "Write a reason of %d characters at most."
+
+msgid "Écrivez la raison du retrait, en %d caractères au plus."
+msgstr "Write the reason for the withdrawal in %d characters at most."
+
+msgid ""
+"Dérogation au profil de dotation %1$s accordée, durée en jours : %2$d, date "
+"limite : %3$s"
+msgstr ""
+"Exemption from equipment profile %1$s granted, duration in days: %2$d, "
+"deadline: %3$s"
+
+msgid "Dérogation au profil de dotation %s retirée avant sa date limite"
+msgstr "Exemption from equipment profile %s withdrawn before its deadline"
+
+msgid "Cette dérogation concerne un profil que vous ne voyez pas."
+msgstr "This exemption concerns a profile you cannot see."
+
+msgid "Cette dérogation est déjà terminée."
+msgstr "This exemption has already ended."
+
+msgid "Durée maximale d'une dérogation (jours)"
+msgstr "Longest duration of an exemption (days)"
+
+msgid ""
+"Durée maximale d'une dérogation : indiquez un nombre de jours de 0 à %d."
+msgstr "Longest duration of an exemption: enter a number of days from 0 to %d."
+
+msgid ""
+"Ouvrez un profil pour voir les personnes ou les lieux non conformes, puis "
+"attribuez ce qui manque, reprenez ce qui est en trop ou accordez une "
+"dérogation limitée dans le temps."
+msgstr ""
+"Open a profile to see the people or locations that are not compliant, then "
+"assign what is missing, take back what is extra or grant a time-limited "
+"exemption."
+
+msgid "Dotation - Dérogation"
+msgstr "Expected equipment - Exemption"
+
+msgid "Dérogation"
+msgstr "Exemption"
+
+msgid "Le résultat réel revient ensuite, sans action."
+msgstr "The real result then comes back by itself."
+
+msgid "Retirer cette dérogation avant sa date limite"
+msgstr "Withdraw this exemption before its deadline"
+
+msgid "Raison du retrait"
+msgstr "Reason for the withdrawal"
+
+msgid "Retirer la dérogation"
+msgstr "Withdraw the exemption"
+
+msgid ""
+"Accorde le résultat « Conforme (avec exception) » jusqu'à une date limite, "
+"malgré ce qui manque ou ce qui est en trop."
+msgstr ""
+"Gives the result \"Compliant (with exception)\" until a deadline, despite "
+"what is missing or extra."
+
+msgid "Durée en jours"
+msgstr "Duration in days"
+
+msgid "%d au plus pour ce profil de dotation."
+msgstr "%d at most for this equipment profile."
+
+msgid "Accorder la dérogation"
+msgstr "Grant the exemption"
+
+msgid "Historique des dérogations"
+msgstr "Exemption history"
+
+msgid "Sans effet : profil désactivé"
+msgstr "No effect: profile disabled"
+
+msgid "Date limite atteinte"
+msgstr "Deadline reached"
+
+msgid "Profil changé ou supprimé"
+msgstr "Profile changed or deleted"
+
+msgid "Retirée"
+msgstr "Withdrawn"
+
+msgid ""
+"Une dérogation rend conforme, pour un temps, une personne ou un lieu qui ne "
+"l'est pas. 0 : dérogations interdites pour ce profil. Celles déjà accordées "
+"ne changent pas."
+msgstr ""
+"An exemption makes a person or a location compliant for a while, although "
+"they are not. 0: exemptions are forbidden for this profile. Those already "
+"granted do not change."
+
+msgid "Jusqu'au %s"
+msgstr "Until %s"
+
+msgid ""
+"Pendant une dérogation, le résultat est « Conforme (avec exception) » "
+"jusqu'à sa date limite ; ce qui manque et ce qui est en trop restent "
+"affichés."
+msgstr ""
+"During an exemption, the result is \"Compliant (with exception)\" until its "
+"deadline; what is missing and what is extra stay displayed."
+
+msgid "Conformes, exceptions comprises"
+msgstr "Compliant, exceptions included"
+
+msgid "Taux de conformité"
+msgstr "Compliance rate"
+
+#~ msgid "Configuration assetsign & signature"
+#~ msgstr "Handover & signature configuration"
+
+#~ msgid "+ Nouveau gabarit"
+#~ msgstr "+ New template"
+
+#~ msgid "Accessoires d'attribution"
+#~ msgstr "Attribution accessories"
+
+#~ msgid ""
+#~ "Ce matériel n'a pas d'utilisateur assigné : créez manuellement une fiche "
+#~ "de %s depuis l'onglet \"Assetsigns\" ci-dessous (bénéficiaire interne ou "
+#~ "externe)."
+#~ msgstr ""
+#~ "This asset has no user assigned: manually create a %s record from the "
+#~ "\"Handovers\" tab below (internal or external beneficiary)."
+
+#~ msgid "Fiches de maintenance"
+#~ msgstr "Maintenance records"
+
+#~ msgid "Gabarits d'attribution"
+#~ msgstr "Attribution templates"
+
+#~ msgid "Points de contrôle de maintenance"
+#~ msgstr "Maintenance checklist items"
