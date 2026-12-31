@@ -18,7 +18,7 @@
 {% set can_change_people = people.can_manage|default(false) %}
 <div class="card" id="assetsign-office">
   <div class="table-responsive">
-    <table class="table table-vcenter card-table">
+    <table class="table table-vcenter card-table assetsign-stack">
       <thead>
         <tr>
           <th>{{ __('Personne', 'assetsign') }}</th>
@@ -36,15 +36,15 @@
           {% set state_class = {pending: 'bg-secondary-subtle text-secondary-emphasis', confirmed: 'bg-success-subtle text-success-emphasis', to_fix: 'bg-warning-subtle text-warning-emphasis', corrected: 'bg-success-subtle text-success-emphasis'}[office.state] %}
           <tr>
             <td><a href="{{ attestation_url ~ line.id }}">{{ line.user }}</a>{{ include('@assetsign/_campaign_person_note.html.twig', {line: line}, with_context = false) }}</td>
-            <td>
+            <td data-label="{{ __('Bureau de la fiche', 'assetsign') }}">
               {% if office.current_id > 0 %}
                 {% if can_see_location %}<a href="{{ location_url ~ office.current_id }}">{{ office.current }}</a>{% else %}{{ office.current }}{% endif %}
               {% endif %}
               {% if not office.is_located %}<div><span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-map-off me-1" aria-hidden="true"></i>{{ office.plan_label }}</span></div>{% endif %}
             </td>
-            <td><span class="badge {{ state_class }}">{{ office.state_label }}</span></td>
-            <td>{{ line.date_answered ? line.date_answered|formatted_datetime : '-' }}</td>
-            <td>
+            <td data-label="{{ __('Statut') }}"><span class="badge {{ state_class }}">{{ office.state_label }}</span></td>
+            <td data-label="{{ __('Date de réponse', 'assetsign') }}">{{ line.date_answered ? line.date_answered|formatted_datetime : '-' }}</td>
+            <td data-label="{{ __('Correction demandée', 'assetsign') }}"{% if not (office.is_changed or office.proposed or line.comment or office.date_applied or office.can_apply or line.id in applicable) %} class="assetsign-stack-empty"{% endif %}>
               {% if office.is_changed %}<div class="small"><i class="ti ti-refresh-alert me-1" aria-hidden="true"></i>{{ __('Lieu changé depuis la réponse, donnée pour : %s', 'assetsign')|format(office.answered ?: __('aucun lieu', 'assetsign')) }}</div>{% endif %}
               {% if office.proposed %}<div>{{ __('Bureau proposé : %s', 'assetsign')|format(office.proposed) }}</div>{% endif %}
               {% if line.comment %}<div class="small text-muted">« {{ line.comment }} »</div>{% endif %}
@@ -61,7 +61,7 @@
                 <div class="small text-muted">{{ __('À corriger à la main dans la fiche de la personne.', 'assetsign') }}</div>
               {% endif %}
             </td>
-            <td>{{ line.reminders }}</td>
+            <td data-label="{{ __('Relances', 'assetsign') }}">{{ line.reminders }}</td>
             {% if can_change_people %}<td>{% if line.status == 0 %}{{ include('@assetsign/_campaign_ignore.html.twig', {line: line, people: people, campaign_id: campaign_id, id_field: 'id', action: action, csrf_token: csrf_token}, with_context = false) }}{% endif %}</td>{% endif %}
           </tr>
         {% else %}

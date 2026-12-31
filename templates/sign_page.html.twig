@@ -148,7 +148,7 @@
       <textarea id="beneficiary-comment" class="assetsign-comment" rows="3" aria-labelledby="comment-title" aria-describedby="comment-hint" {{ can_edit_comment ? '' : 'readonly' }}>{{ beneficiary_comment }}</textarea>
       {% if can_edit_comment %}
         <div class="actions">
-          <button type="button" id="btn-save-comment">{{ __('Enregistrer', 'assetsign') }}</button>
+          <button type="button" id="btn-save-comment">{{ __('Enregistrer la remarque', 'assetsign') }}</button>
         </div>
         <p id="comment-status-msg" role="status" style="font-size:.85rem;color:var(--ink-soft);"></p>
       {% endif %}
@@ -272,8 +272,9 @@
     errorPrefix: {{ __('Erreur', 'assetsign')|json_encode|raw }},
     signedOk: {{ __('Merci, votre signature a bien été enregistrée.', 'assetsign')|json_encode|raw }},
     networkError: {{ __('Erreur réseau, merci de réessayer.', 'assetsign')|json_encode|raw }},
-    backToHome: {{ __('Retour à l\'accueil GLPI', 'assetsign')|json_encode|raw }}
+    backToHome: {{ __('Retour à « Mon matériel et mes documents »', 'assetsign')|json_encode|raw }}
   };
+  window.ASSETSIGN_BACK_URL = {{ (config('root_doc') ~ '/plugins/assetsign/front/mysignatures.php')|json_encode|raw }};
   {% if in_person_witness|default(null) %}
   // Mode guichet (issue #230) : apres la signature, l'ecran se verrouille au lieu de proposer
   // l'accueil GLPI, qui serait celui de la session du technicien.

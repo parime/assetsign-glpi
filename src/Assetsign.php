@@ -1076,8 +1076,13 @@ class Assetsign extends Compat\Base\AssetsignBase
           $prefillType = null;
       }
 
+       $config = Config::getForEntity((int) ($item->fields['entities_id'] ?? 0));
        $twig = \Glpi\Application\View\TemplateRenderer::getInstance();
        $twig->display('@assetsign/assetsign_tab.html.twig', [
+           'is_automatic'  => !empty($config->fields['sign_on_assignment']) || !empty($config->fields['sign_on_return']),
+           'new_url'       => Session::haveRight(self::$rightname, UPDATE) && self::resolveReadableItem($item->getType(), $item->getID()) !== null
+               ? self::getFormURL() . '?' . http_build_query(['itemtype' => $item->getType(), 'items_id' => $item->getID()])
+               : '',
            'item'          => $item,
            'assetsigns'       => iterator_to_array($rows),
            'statuses'      => self::getStatuses(),
@@ -1517,10 +1522,13 @@ class Assetsign extends Compat\Base\AssetsignBase
        }
 
        if ($item !== null) {
-          $params +=self::actionCards($item) + [
+          $cards = self::actionCards($item)['cards'];
+          $params += [
+              'cards'        => $cards,
               'item'         => $item,
               'summary'      => self::itemSummary($item),
               'manual_types' => self::manualTypesFor($item),
+              'settings_url' => self::sheetSettingsUrl($item, $cards),
               'type_icons'   => self::getTypeIcons(),
               'type_vente'       => self::TYPE_VENTE,
               'type_don'         => self::TYPE_DON,
@@ -1666,6 +1674,45 @@ class Assetsign extends Compat\Base\AssetsignBase
            'LIMIT'  => 1,
        ])->current();
        return (int) ($row['id'] ?? 0);
+   }
+
+    /**
+     * Message après une remise ou une restitution : ce qui vient d'être fait et, si une fiche a été créée
+     * depuis $before (cf. latestIdFor()), si elle est déjà partie à la signature ou encore en brouillon.
+     */
+   public static function assignmentMessage(string $itemtype, int $itemsId, int $usersId, int $before): string {
+       $message = $usersId > 0 ? __('Matériel assigné.', 'assetsign') : __('Matériel repris à son utilisateur.', 'assetsign');
+       $after = self::latestIdFor($itemtype, $itemsId);
+       $sheet = new self();
+      if ($after <= $before || !$sheet->getFromDB($after)) {
+          return $message;
+      }
+
+       return $message . ' ' . match ((int) $sheet->fields['status']) {
+          self::STATUS_DRAFT => __('La fiche est en brouillon : complétez-la, puis cliquez sur « Envoyer pour signature ».', 'assetsign'),
+          self::STATUS_PENDING, self::STATUS_SENT => __('La fiche est partie à la signature : la personne peut la signer dès maintenant.', 'assetsign'),
+          default => __('La fiche est créée.', 'assetsign'),
+       };
+   }
+
+    /**
+     * Où activer une action « Désactivé dans la configuration de l'entité » (cf. actionCards()), pour qui
+     * peut modifier ces réglages ('' sinon, ou si aucune action n'est désactivée).
+     *
+     * @param list<array<string, mixed>> $cards
+     */
+   public static function sheetSettingsUrl(CommonDBTM $item, array $cards): string {
+       global $CFG_GLPI;
+
+       $reason = __('Désactivé dans la configuration de l\'entité.', 'assetsign');
+       $actions = array_column(array_filter($cards, static fn (array $card): bool => $card['reason'] === $reason), 'action');
+      if ($actions === [] || !Session::haveRight(Config::$rightname, UPDATE)) {
+          return '';
+      }
+
+       // Don, vente et destruction se règlent dans « Sortie du parc », le reste dans « Fiches signées ».
+       return $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/config.php?entities_id=' . (int) $item->fields['entities_id']
+           . (array_diff($actions, ['manual']) === [] ? '#tab-don' : '#tab-handover');
    }
 
     /**

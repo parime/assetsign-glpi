@@ -98,7 +98,7 @@
     {# Issue #170 : brouillon pas encore envoye (attribution confirmee plus tard) #}
     {% if item.fields.status == 0 and can_edit_accessories %}
       {% if not newcomer|default(null) %}
-      <div class="alert alert-warning d-flex align-items-center gap-2">
+      <div class="alert alert-warning d-flex flex-wrap align-items-center gap-2">
         <i class="ti ti-mail-pause"></i>
         <div class="flex-fill">{{ __('Brouillon : cette feuille n\'a pas encore été envoyée au bénéficiaire. Complétez-la si besoin, puis envoyez-la.', 'assetsign') }}</div>
         <form method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/assetsign.form.php" class="d-inline">

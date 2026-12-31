@@ -378,6 +378,23 @@ class Config extends Compat\Base\ConfigBase
        return $dropdowns;
    }
 
+    /**
+     * Où continuer une fois une fonction facultative active : liens affichés sous sa case, seulement pour
+     * les pages que le lecteur peut ouvrir ('' sinon).
+     *
+     * @return array{locations: string, mobile: string}
+     */
+   public static function optionLinks(self $config): array {
+       global $CFG_GLPI;
+
+       return [
+           'locations' => !empty($config->fields['enable_floor_plans']) && \Location::canView() ? \Location::getSearchURL() : '',
+           'mobile'    => !empty($config->fields['enable_offline_app']) && OfflineApp::getMenuContent() !== false
+               ? $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/mobile.php'
+               : '',
+       ];
+   }
+
    public static function showConfigForm(int $entities_id): void {
        $config = self::getForEntity($entities_id);
 
@@ -495,6 +512,7 @@ class Config extends Compat\Base\ConfigBase
            'badges'            => Badge::settings($config),
            // Issue #673 : liens vers les regroupements, une fois l'option active.
            'grouping_links'    => Grouping::configLinks($config),
+           'option_links'      => self::optionLinks($config),
            'all_states'      => self::getAllStates(),
            'state_lists'     => $config->stateListsForm($entities_id),
            'can_edit'        => (bool) \Session::haveRight(self::$rightname, UPDATE),

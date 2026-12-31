@@ -316,7 +316,7 @@ function plugin_init_assetsign(): void {
     // (Central::showGlobalDashboard()) et par celui de l'interface simplifiee
     // (templates/pages/helpdesk/index.html.twig), en GLPI 11 comme en 12.
     $PLUGIN_HOOKS[Hooks::DISPLAY_CENTRAL]['assetsign'] = 'plugin_assetsign_display_central';
-    // Issue #523 : entree « Mes équipements et documents » au premier niveau du bandeau de
+    // Issue #523 : entree « Mon matériel et mes documents » au premier niveau du bandeau de
     // l'interface simplifiee (a cote de Tickets, Reservations, FAQ), et non plus dans le sous-menu
     // Plugins : HELPDESK_MENU_ENTRY ne sait faire que le sous-menu, REDEFINE_MENUS ajoute l'entree
     // (GlpiPlugin\Assetsign\HelpdeskMenu). L'interface standard n'est pas touchee.

@@ -34,17 +34,17 @@
         <span class="text-muted ms-1">{{ __('Quand un document (remise, restitution, don...) attendra votre signature, il apparaîtra ici.', 'assetsign') }}</span>
       </div>
     {% else %}
-      <div class="card-body pb-0">
-        <p class="text-muted">{{ __('Ces documents attendent votre signature. Cliquez sur « Signer » pour lire le document puis le signer.', 'assetsign') }}</p>
+      <div class="card-body pb-2">
+        <p class="text-muted">{{ __('Ces demandes attendent votre signature ou votre réponse. Cliquez sur le bouton de la ligne pour lire le document avant de signer ou de répondre.', 'assetsign') }}</p>
       </div>
       <div class="table-responsive">
-        <table class="table table-vcenter card-table assetsign-sign-list">
+        <table class="table table-vcenter card-table assetsign-stack">
           <thead>
             <tr>
               <th>{{ __('Document', 'assetsign') }}</th>
-              <th>{{ __('Matériel', 'assetsign') }}</th>
+              <th>{{ __('Concerne', 'assetsign') }}</th>
               <th>{{ __('Envoyé le', 'assetsign') }}</th>
-              <th>{{ __('Technicien', 'assetsign') }}</th>
+              <th>{{ __('Demandé par', 'assetsign') }}</th>
               <th class="w-1 position-relative"><span class="visually-hidden">{{ _n('Action', 'Actions', 2) }}</span></th>
             </tr>
           </thead>
@@ -65,7 +65,7 @@
                     <div class="text-muted small">{{ __('Pour le compte de %s', 'assetsign')|format(row.beneficiary) }}</div>
                   {% endif %}
                 </td>
-                <td data-label="{{ __('Matériel', 'assetsign') }}">
+                <td data-label="{{ __('Concerne', 'assetsign') }}">
                   {{ row.item }}
                   {% if row.departure_url is defined %}
                     <div class="text-muted small">{{ row.serial }}</div>
@@ -74,7 +74,7 @@
                   {% endif %}
                 </td>
                 <td data-label="{{ __('Envoyé le', 'assetsign') }}">{{ row.date_sent ? row.date_sent|formatted_datetime : '' }}</td>
-                <td data-label="{{ __('Technicien', 'assetsign') }}">{{ row.technician }}</td>
+                <td data-label="{{ __('Demandé par', 'assetsign') }}">{{ row.technician }}</td>
                 <td>
                   {% if row.departure_url is defined %}
                     <a href="{{ row.departure_url }}" class="btn btn-primary"><i class="ti {{ row.is_answer|default(false) ? 'ti-message-check' : 'ti-writing-sign' }} me-1"></i>{{ row.is_answer|default(false) ? __('Répondre', 'assetsign') : __('Signer', 'assetsign') }}</a>

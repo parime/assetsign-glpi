@@ -26,9 +26,12 @@
     {% if assetsigns|length == 0 %}
       <div class="empty py-4">
         <div class="empty-icon"><i class="ti ti-file-text fs-1 text-secondary"></i></div>
-        <p class="empty-title">{{ __('Aucune attribution enregistrée pour ce matériel.', 'assetsign') }}</p>
+        <p class="empty-title">{{ summary is defined ? __('Aucune attribution enregistrée pour ce matériel.', 'assetsign') : __('Aucune attribution enregistrée pour cette personne.', 'assetsign') }}</p>
         {% if summary is defined %}
-          <p class="empty-subtitle text-secondary">{{ __('Les fiches de remise et de restitution sont créées automatiquement quand un utilisateur est affecté à ce matériel ou en est retiré.', 'assetsign') }}</p>
+          <p class="empty-subtitle text-secondary">{{ is_automatic ?? true
+            ? __('Les fiches de remise et de restitution sont créées automatiquement quand un utilisateur est affecté à ce matériel ou en est retiré.', 'assetsign')
+            : __('La création automatique des fiches de remise et de restitution n\'est pas activée pour cette entité.', 'assetsign') }}</p>
+          {% if new_url|default('') %}<div class="empty-action"><a class="btn btn-primary" href="{{ new_url }}" data-assetsign-new><i class="ti ti-file-plus me-1" aria-hidden="true"></i>{{ __('Nouvelle attribution', 'assetsign') }}</a></div>{% endif %}
         {% endif %}
       </div>
     {% else %}

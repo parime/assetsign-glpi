@@ -15,13 +15,13 @@
 {# Issue #158 : campagnes d'attestation de détention. #}
 <div class="container-lg my-3">
   <div class="card">
-    <div class="card-header d-flex align-items-center">
-      <h3 class="card-title mb-0"><i class="ti ti-clipboard-check me-2"></i>{{ __('Campagnes d\'attestation de détention', 'assetsign') }}</h3>
+    <div class="card-header d-flex flex-wrap align-items-center gap-2">
+      <h3 class="card-title mb-0"><i class="ti ti-clipboard-check me-2"></i>{{ _n('Campagne d\'attestation', 'Campagnes d\'attestation', 2, 'assetsign') }}</h3>
       {% if can_create %}
         <a href="{{ form_url }}" class="btn btn-primary ms-auto"><i class="ti ti-plus me-1"></i>{{ __('Nouvelle campagne', 'assetsign') }}</a>
       {% endif %}
     </div>
-    <div class="card-body pb-0">
+    <div class="card-body pb-2">
       {% for outdated in outdated_charters|default([]) %}
         {# Issue #224 : nouvelle version de la charte, pas encore diffusee (une alerte par charte, #517). #}
         <div class="alert alert-warning d-flex flex-wrap align-items-center gap-2">
@@ -83,10 +83,10 @@
       </div>
     {% endif %}
     {% if rows is empty %}
-      <div class="card-body"><div class="empty"><p class="empty-title">{{ is_filtered ? __('Aucune campagne ne correspond à ces filtres', 'assetsign') : __('Aucune campagne pour l\'instant', 'assetsign') }}</p></div></div>
+      <div class="card-body"><div class="empty"><p class="empty-title">{{ is_filtered ? __('Aucune campagne ne correspond à ces filtres', 'assetsign') : __('Aucune campagne pour l\'instant', 'assetsign') }}</p>{% if not is_filtered and can_create %}<div class="empty-action"><a href="{{ form_url }}" class="btn btn-outline-primary"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Nouvelle campagne', 'assetsign') }}</a></div>{% endif %}</div></div>
     {% else %}
       <div class="table-responsive">
-        <table class="table table-vcenter card-table">
+        <table class="table table-vcenter card-table assetsign-stack">
           <thead>
             <tr>
               <th>{{ __('Campagne', 'assetsign') }}</th>
@@ -101,16 +101,16 @@
             {% for row in rows %}
               <tr>
                 <td><a href="{{ form_url }}?id={{ row.id }}">{{ row.name }}</a>{% if row.is_charter %} <span class="badge bg-primary-subtle text-primary-emphasis">{{ row.is_terms ? __('Conditions particulières', 'assetsign') : __('Charte informatique', 'assetsign') }}</span>{% endif %}{% if row.is_office|default(false) %} <span class="badge bg-info-subtle text-info-emphasis"><i class="ti ti-map-pin me-1"></i>{{ __('Confirmation du bureau', 'assetsign') }}</span>{% endif %}{% if row.is_on_demand %} <span class="badge bg-info-subtle text-info-emphasis">{{ __('Signature à la demande', 'assetsign') }}</span>{% endif %}<div class="text-muted small">{{ row.date_creation|formatted_datetime }}</div></td>
-                <td>{{ row.manager ?: '-' }}</td>
-                <td>{{ row.date_deadline ? row.date_deadline|formatted_date : '-' }}</td>
-                <td>
+                <td data-label="{{ __('Responsable de la campagne', 'assetsign') }}">{{ row.manager ?: '-' }}</td>
+                <td data-label="{{ __('Date limite', 'assetsign') }}">{{ row.date_deadline ? row.date_deadline|formatted_date : '-' }}</td>
+                <td data-label="{{ __('Taux de réponse', 'assetsign') }}">
                   <div class="d-flex align-items-center gap-2">
                     <div class="progress" style="width: 80px; height: 6px;"><div class="progress-bar bg-green" style="width: {{ row.stats.response_rate }}%"></div></div>
                     <span>{{ row.stats.response_rate }} % ({{ row.stats.responded }} / {{ row.stats.total }})</span>
                   </div>
                 </td>
-                <td>{% if row.stats.discrepancy > 0 %}<span class="badge bg-warning-subtle text-warning-emphasis">{{ row.stats.discrepancy }}</span>{% else %}0{% endif %}</td>
-                <td><span class="badge {{ row.is_open ? 'bg-primary-subtle text-primary-emphasis' : 'bg-secondary-subtle text-secondary-emphasis' }}">{{ row.is_open ? __('Ouverte', 'assetsign') : __('Clôturée', 'assetsign') }}</span></td>
+                <td data-label="{{ __('Écarts', 'assetsign') }}">{% if row.stats.discrepancy > 0 %}<span class="badge bg-warning-subtle text-warning-emphasis">{{ row.stats.discrepancy }}</span>{% else %}0{% endif %}</td>
+                <td data-label="{{ __('Statut') }}"><span class="badge {{ row.is_open ? 'bg-primary-subtle text-primary-emphasis' : 'bg-secondary-subtle text-secondary-emphasis' }}">{{ row.is_open ? __('Ouverte', 'assetsign') : __('Clôturée', 'assetsign') }}</span></td>
               </tr>
             {% endfor %}
           </tbody>

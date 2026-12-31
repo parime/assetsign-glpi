@@ -265,7 +265,7 @@ class FloorPlan extends CommonDBTM
       if ($plan === null) {
          $plan = new self();
          $plan->add(['locations_id' => $location->getID()] + $fields);
-         $message = __('Plan enregistré. Placez maintenant le matériel.', 'assetsign');
+         $message = __('Plan enregistré. Activez « Modifier les positions », au-dessus du plan, pour y placer le matériel.', 'assetsign');
          $log = __('Plan du lieu ajouté', 'assetsign');
       } else {
          $before = $plan->fields;

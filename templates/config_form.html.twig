@@ -21,10 +21,10 @@
     <span class="text-muted small">{{ __('Les réglages s\'appliquent à l\'entité choisie (et à ses sous-entités qui n\'ont pas leurs propres réglages).', 'assetsign') }}</span>
   </div>
 </form>
-{# Charte commune (au plus 7 onglets par barre, une seule ligne) : 19 écrans de réglages rangés en
+{# Charte commune (au plus 7 onglets par barre, une seule ligne) : 24 écrans de réglages rangés en
    7 rubriques. La barre des pages de la rubrique ouverte est remplie depuis son <template> : les
    pages des autres rubriques ne sont pas dans le document, donc jamais atteintes au clavier. #}
-<ul class="nav nav-tabs mb-2" role="tablist" aria-label="{{ __('Rubriques de la configuration', 'assetsign') }}" id="assetsign-config-groups">
+<ul class="nav nav-tabs assetsign-tabs mb-2" role="tablist" aria-label="{{ __('Rubriques de la configuration', 'assetsign') }}" id="assetsign-config-groups">
   <li class="nav-item" role="presentation"><button class="nav-link text-body active" type="button" role="tab" aria-selected="true" data-assetsign-config-group="general" data-assetsign-first-tab="#tab-general">{{ __('Général', 'assetsign') }}</button></li>
   <li class="nav-item" role="presentation"><button class="nav-link text-body" type="button" role="tab" aria-selected="false" data-assetsign-config-group="documents" data-assetsign-first-tab="#tab-handover">{{ __('Fiches signées', 'assetsign') }}</button></li>
   <li class="nav-item" role="presentation"><button class="nav-link text-body" type="button" role="tab" aria-selected="false" data-assetsign-config-group="exit" data-assetsign-first-tab="#tab-don">{{ __('Sortie du parc', 'assetsign') }}</button></li>
@@ -34,7 +34,8 @@
   {# Issue #517 : chartes informatiques (une seule page, sans barre). #}
   <li class="nav-item" role="presentation"><button class="nav-link text-body" type="button" role="tab" aria-selected="false" data-assetsign-config-group="charters" data-assetsign-first-tab="#tab-charters">{{ __('Chartes informatiques', 'assetsign') }}</button></li>
 </ul>
-<ul class="nav nav-tabs mb-3" role="tablist" id="assetsign-config-pages"></ul>
+<ul class="nav nav-tabs assetsign-tabs mb-3" role="tablist" id="assetsign-config-pages">{{ include('@assetsign/_config_general_pages.html.twig', {active: true}, with_context = false) }}</ul>
+<template data-assetsign-config-pages="general">{{ include('@assetsign/_config_general_pages.html.twig', {active: false}, with_context = false) }}</template>
 <template data-assetsign-config-pages="documents">
   <li class="nav-item" role="presentation"><button class="nav-link text-body" data-bs-toggle="tab" data-bs-target="#tab-handover" type="button" role="tab" data-assetsign-preview-type="0">{{ __('Attribution', 'assetsign') }}</button></li>
   <li class="nav-item" role="presentation"><button class="nav-link text-body" data-bs-toggle="tab" data-bs-target="#tab-return" type="button" role="tab" data-assetsign-preview-type="1">{{ __('Restitution', 'assetsign') }}</button></li>
@@ -66,8 +67,8 @@
   <li class="nav-item" role="presentation"><button class="nav-link text-body" data-bs-toggle="tab" data-bs-target="#tab-health" type="button" role="tab" data-assetsign-preview-type="0">{{ __('Score de santé', 'assetsign') }}</button></li>
   <li class="nav-item" role="presentation"><button class="nav-link text-body" data-bs-toggle="tab" data-bs-target="#tab-decision-aid" type="button" role="tab" data-assetsign-preview-type="0">{{ __('Aide à la décision', 'assetsign') }}</button></li>
 </template>
-<div class="row flex-nowrap align-items-start" style="gap: 1rem;">
-<div class="col" style="min-width: 320px;">
+<div class="row flex-lg-nowrap align-items-start" style="gap: 1rem;">
+<div class="col-12 col-lg" style="min-width: 0;">
 <div class="card">
   <div class="card-body">
     {# Formulaire independant du principal (jamais imbrique) : seuls le jeton
@@ -127,70 +128,13 @@
               </a>
             </div>
           {% endif %}
-          {# Réglage global (toutes les entités), comme les adresses internes : administrateurs de GLPI. #}
-          <div class="mb-3">
-            {% if http_can_edit_private %}
-              <div class="form-check form-switch">
-                <input type="hidden" name="version_check" value="0">
-                <input type="checkbox" name="version_check" value="1" class="form-check-input" id="assetsign_version_check" {{ version_check_enabled ? 'checked' : '' }}>
-                <label class="form-check-label" for="assetsign_version_check">{{ __('Vérifier les nouvelles versions sur GitHub', 'assetsign') }}</label>
-              </div>
-              <div class="form-text">{{ __('Lit la dernière version publiée sur GitHub au plus toutes les 12 heures, sans envoyer aucune information sur ce GLPI. À désactiver sur un serveur sans accès à Internet. Ce réglage vaut pour toutes les entités.', 'assetsign') }}</div>
-            {% elseif not version_check_enabled %}
-              <div class="form-text"><i class="ti ti-lock me-1"></i>{{ __('Seul un administrateur de GLPI (droit de modifier la configuration générale) peut changer ce réglage.', 'assetsign') }}</div>
-            {% endif %}
-          </div>
-          {# Issue #523 : intitulé de l'entrée du bandeau de l'interface simplifiée. Réglage global
-             (toutes les entités), comme la vérification des versions : administrateurs de GLPI. #}
-          <div class="mb-3" style="max-width: 900px;">
-            <label class="form-label" for="assetsign-helpdesk-menu-label"><i class="ti ti-devices me-1"></i>{{ __('Intitulé de l\'entrée dans l\'interface simplifiée', 'assetsign') }}</label>
-            {% if http_can_edit_private %}
-              <input type="text" name="helpdesk_menu_label" id="assetsign-helpdesk-menu-label" class="form-control" style="max-width: 30rem;"
-                     maxlength="{{ helpdesk_menu.max_length }}" value="{{ helpdesk_menu.custom }}" placeholder="{{ helpdesk_menu.default }}">
-              <div class="form-text">{{ __('Entrée du bandeau principal de l\'interface simplifiée (à côté de Tickets, Réservations et FAQ) qui mène à « Mon matériel et mes documents ». Laissez vide pour l\'intitulé par défaut, « %1$s », traduit dans la langue de chaque personne. Un intitulé saisi s\'affiche tel quel pour tout le monde, dans toutes les entités (%2$d caractères au plus).', 'assetsign')|format(helpdesk_menu.default, helpdesk_menu.max_length) }}</div>
-            {% else %}
-              <div class="form-control-plaintext py-0">{{ helpdesk_menu.label }}</div>
-              <div class="form-text"><i class="ti ti-lock me-1"></i>{{ __('Seul un administrateur de GLPI (droit de modifier la configuration générale) peut changer ce réglage.', 'assetsign') }}</div>
-            {% endif %}
-          </div>
-          {# Issue #279 : export et import de cette configuration (page dediee, droits verifies la-bas). #}
-          <div class="mb-3">
-            <a href="{{ config('root_doc') }}/plugins/assetsign/front/configtransfer.php?entities_id={{ entity_id }}" class="btn btn-outline-secondary btn-sm">
-              <i class="ti ti-file-export me-1"></i>{{ __('Exporter ou importer la configuration', 'assetsign') }}
-            </a>
-          </div>
-          {% include '@assetsign/_seal_summary.html.twig' with {seal: seal, entity_id: entity_id} only %}
-          {% include '@assetsign/_budget_summary.html.twig' with {budget: service_budget, entity_id: entity_id} only %}
-          {# Issue #474 : accessoires et kit d'exemple encore sous leur nom livre (en francais). #}
-          {% if sample_rename %}
-            <div class="alert alert-info py-2 px-3 mb-3" style="max-width: 900px;">
-              <div class="fw-bold"><i class="ti ti-language me-1"></i>{{ __('Exemples livrés dans une autre langue', 'assetsign') }}</div>
-              <div>{{ __('%1$d accessoire(s) ou kit d\'exemple portent encore le nom créé à l\'installation. Vous pouvez les renommer dans la langue par défaut de GLPI (%2$s). Les noms que vous avez modifiés ne sont pas touchés.', 'assetsign')|format(sample_rename.count, sample_rename.language) }}</div>
-              <div class="small text-muted mb-2">{{ sample_rename.examples|join(', ') }}</div>
-              <button type="submit" form="assetsign-sample-names-form" name="rename_samples" value="1" class="btn btn-outline-primary btn-sm" onclick="return confirm({{ __('Renommer ces accessoires et ce kit dans la langue par défaut de GLPI ?', 'assetsign')|json_encode }});">
-                <i class="ti ti-language me-1"></i>{{ __('Renommer dans la langue par défaut', 'assetsign') }}
-              </button>
-            </div>
-          {% endif %}
-          <div class="mb-3">
-            <label class="form-label" for="assetsign-config-form-sender-name">{{ __('Nom de l\'expéditeur', 'assetsign') }}</label>
-            <input id="assetsign-config-form-sender-name" type="text" name="sender_name" class="form-control" value="{{ config.sender_name|default('') }}">
-          </div>
-          <div class="mb-3">
-            <label class="form-label" for="assetsign-config-form-sender-email">{{ __('E-mail de l\'expéditeur', 'assetsign') }}</label>
-            <input id="assetsign-config-form-sender-email" type="email" name="sender_email" class="form-control" value="{{ config.sender_email|default('') }}">
-          </div>
 
-          <div class="mb-3">
-            {# Bouton associe au formulaire independant "assetsign-test-email-form"
-               (attribut HTML5 form="...", pas d'imbrication de <form>) : action
-               separee de "update", envoyee a l'adresse du compte GLPI courant
-               plutot qu'a un vrai beneficiaire, pour verifier isolement que le
-               serveur SMTP configure dans GLPI accepte l'envoi avec l'expediteur
-               ci-dessus, sans attendre une vraie assetsign. #}
-            <button type="submit" form="assetsign-test-email-form" name="send_test_email" class="btn btn-outline-primary btn-sm">{{ __('Envoyer un e-mail de test', 'assetsign') }}</button>
-            <div class="form-text">{{ __('Envoie un e-mail à votre propre adresse GLPI, pour vérifier que l\'envoi fonctionne.', 'assetsign') }}</div>
-          </div>
+          <h4>{{ __('Types de matériel gérés par le plugin', 'assetsign') }}</h4>
+          {{ include('@assetsign/components/itemtypes_choice.html.twig', {
+            name: 'managed_itemtypes', label: __('Types gérés', 'assetsign'),
+            choices: itemtype_labels, values: managed, can_edit: can_edit,
+            help: __('Le plugin n\'agit jamais sur un type absent de cette liste. Liste vide : ordinateurs, écrans, périphériques et téléphones.', 'assetsign'),
+          }, with_context = false) }}
 
           <div class="mb-3">
             <label class="form-label" for="assetsign-logo-file">{{ __('Logo à afficher sur les fiches PDF', 'assetsign') }}</label>
@@ -227,13 +171,60 @@
             <div class="form-text">{{ __('Optionnel : affiché à côté du logo sur les fiches PDF, en complément (pas en remplacement) du logo.', 'assetsign') }}</div>
           </div>
 
+          {# Issue #474 : accessoires et kit d'exemple encore sous leur nom livre (en francais). #}
+          {% if sample_rename %}
+            <div class="alert alert-info py-2 px-3 mb-3" style="max-width: 900px;">
+              <div class="fw-bold"><i class="ti ti-language me-1"></i>{{ __('Exemples livrés dans une autre langue', 'assetsign') }}</div>
+              <div>{{ __('%1$d accessoire(s) ou kit d\'exemple portent encore le nom créé à l\'installation. Vous pouvez les renommer dans la langue par défaut de GLPI (%2$s). Les noms que vous avez modifiés ne sont pas touchés.', 'assetsign')|format(sample_rename.count, sample_rename.language) }}</div>
+              <div class="small text-muted mb-2">{{ sample_rename.examples|join(', ') }}</div>
+              <button type="submit" form="assetsign-sample-names-form" name="rename_samples" value="1" class="btn btn-outline-primary btn-sm" onclick="return confirm({{ __('Renommer ces accessoires et ce kit dans la langue par défaut de GLPI ?', 'assetsign')|json_encode }});">
+                <i class="ti ti-language me-1"></i>{{ __('Renommer dans la langue par défaut', 'assetsign') }}
+              </button>
+            </div>
+          {% endif %}
+
+          {# Réglage global (toutes les entités), comme les adresses internes : administrateurs de GLPI. #}
           <div class="mb-3">
-            <label class="form-label" for="assetsign-config-form-default-provider">{{ __('Fournisseur de signature', 'assetsign') }}</label>
-            <select id="assetsign-config-form-default-provider" name="default_provider" class="form-select">
-              {% for key, label in providers %}
-                <option value="{{ key }}" {{ config.default_provider|default('canvas') == key ? 'selected' : '' }}>{{ label }}</option>
-              {% endfor %}
-            </select>
+            {% if http_can_edit_private %}
+              <div class="form-check form-switch">
+                <input type="hidden" name="version_check" value="0">
+                <input type="checkbox" name="version_check" value="1" class="form-check-input" id="assetsign_version_check" {{ version_check_enabled ? 'checked' : '' }}>
+                <label class="form-check-label" for="assetsign_version_check">{{ __('Vérifier les nouvelles versions sur GitHub', 'assetsign') }}</label>
+              </div>
+              <div class="form-text">{{ __('Lit la dernière version publiée sur GitHub au plus toutes les 12 heures, sans envoyer aucune information sur ce GLPI. À désactiver sur un serveur sans accès à Internet. Ce réglage vaut pour toutes les entités.', 'assetsign') }}</div>
+            {% elseif not version_check_enabled %}
+              <div class="form-text"><i class="ti ti-lock me-1"></i>{{ __('Seul un administrateur de GLPI (droit de modifier la configuration générale) peut changer ce réglage.', 'assetsign') }}</div>
+            {% endif %}
+          </div>
+
+          {# Issue #279 : export et import de cette configuration (page dediee, droits verifies la-bas). #}
+          <div class="mb-3">
+            <a href="{{ config('root_doc') }}/plugins/assetsign/front/configtransfer.php?entities_id={{ entity_id }}" class="btn btn-outline-secondary btn-sm">
+              <i class="ti ti-file-export me-1"></i>{{ __('Exporter ou importer la configuration', 'assetsign') }}
+            </a>
+          </div>
+        </div>
+
+        <div class="tab-pane fade" id="tab-sending" role="tabpanel">
+          <p class="text-muted">{{ __('Qui envoie les demandes de signature, quand relancer, et où prévenir en plus des e-mails.', 'assetsign') }}</p>
+          <div class="mb-3">
+            <label class="form-label" for="assetsign-config-form-sender-name">{{ __('Nom de l\'expéditeur', 'assetsign') }}</label>
+            <input id="assetsign-config-form-sender-name" type="text" name="sender_name" class="form-control" value="{{ config.sender_name|default('') }}">
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="assetsign-config-form-sender-email">{{ __('E-mail de l\'expéditeur', 'assetsign') }}</label>
+            <input id="assetsign-config-form-sender-email" type="email" name="sender_email" class="form-control" value="{{ config.sender_email|default('') }}">
+          </div>
+
+          <div class="mb-3">
+            {# Bouton associe au formulaire independant "assetsign-test-email-form"
+               (attribut HTML5 form="...", pas d'imbrication de <form>) : action
+               separee de "update", envoyee a l'adresse du compte GLPI courant
+               plutot qu'a un vrai beneficiaire, pour verifier isolement que le
+               serveur SMTP configure dans GLPI accepte l'envoi avec l'expediteur
+               ci-dessus, sans attendre une vraie assetsign. #}
+            <button type="submit" form="assetsign-test-email-form" name="send_test_email" class="btn btn-outline-primary btn-sm">{{ __('Envoyer un e-mail de test', 'assetsign') }}</button>
+            <div class="form-text">{{ __('Envoie un e-mail à votre propre adresse GLPI, pour vérifier que l\'envoi fonctionne.', 'assetsign') }}</div>
           </div>
 
           <div class="mb-3">
@@ -263,7 +254,7 @@
           {# Issue #231 : avis dans Teams, Slack ou Mattermost, en plus des e-mails. L'adresse du
              webhook n'est jamais reaffichee (elle vaut mot de passe) : seule sa presence est connue. #}
           <h4 class="mt-4"><i class="ti ti-message-chatbot me-1"></i>{{ __('Avis dans un outil de messagerie', 'assetsign') }}</h4>
-          <div class="form-text mb-2">{{ __('Un message est publié dans un canal Teams, Slack ou Mattermost (webhook entrant) quand une fiche est envoyée et à chaque relance. Il ne contient jamais le lien de signature personnel : seulement un lien vers « Mes signatures », qui demande la connexion du bénéficiaire.', 'assetsign') }}</div>
+          <div class="form-text mb-2">{{ __('Un message est publié dans un canal Teams, Slack ou Mattermost (webhook entrant) quand une fiche est envoyée et à chaque relance. Il ne contient jamais le lien de signature personnel : seulement un lien vers « Mon matériel et mes documents », qui demande la connexion du bénéficiaire.', 'assetsign') }}</div>
           <div class="form-text mb-2">{{ __('Les e-mails se règlent dans Configuration > Notifications de GLPI : évènements, modèles et notifications y commencent par « AssetSign - ».', 'assetsign') }}</div>
           <div class="mb-3">
             <label class="form-label" for="chat_webhook_format">{{ __('Outil', 'assetsign') }}</label>
@@ -331,6 +322,152 @@
               {% endif %}
             </div>
           </div>
+        </div>
+
+        <div class="tab-pane fade" id="tab-signature" role="tabpanel">
+          <p class="text-muted">{{ __('Comment les personnes signent, et ce que contient le PDF signé.', 'assetsign') }}</p>
+          <div class="mb-3">
+            <label class="form-label" for="assetsign-config-form-default-provider">{{ __('Fournisseur de signature', 'assetsign') }}</label>
+            <select id="assetsign-config-form-default-provider" name="default_provider" class="form-select">
+              {% for key, label in providers %}
+                <option value="{{ key }}" {{ config.default_provider|default('canvas') == key ? 'selected' : '' }}>{{ label }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="mb-3 form-check">
+            <input type="hidden" name="signature_required" value="0">
+            <input type="checkbox" name="signature_required" value="1" class="form-check-input" id="signature_required" {{ config.signature_required|default(1) ? 'checked' : '' }}>
+            <label class="form-check-label" for="signature_required">{{ __('Signature obligatoire', 'assetsign') }}</label>
+          </div>
+
+          <div class="mb-3 form-check">
+            <input type="hidden" name="allow_typed_signature" value="0">
+            <input type="checkbox" name="allow_typed_signature" value="1" class="form-check-input" id="allow_typed_signature" {{ config.allow_typed_signature|default(1) ? 'checked' : '' }}>
+            <label class="form-check-label" for="allow_typed_signature">{{ __('Autoriser la signature en tapant son nom', 'assetsign') }}</label>
+            <div class="form-text">{{ __('En plus du tracé à la souris, au doigt ou au stylet, le signataire peut taper son nom : utile sans écran tactile et pour l\'accessibilité. La preuve et le PDF indiquent la méthode utilisée.', 'assetsign') }}</div>
+          </div>
+
+          <div class="mb-3 form-check">
+            <input type="hidden" name="enable_in_person_signature" value="0">
+            <input type="checkbox" name="enable_in_person_signature" value="1" class="form-check-input" id="enable_in_person_signature" {{ config.enable_in_person_signature|default(0) ? 'checked' : '' }}>
+            <label class="form-check-label" for="enable_in_person_signature">{{ __('Autoriser la signature sur place (en présence d\'un technicien)', 'assetsign') }}</label>
+            <div class="form-text">{{ __('Ajoute un bouton « Faire signer sur place » sur la fiche : le bénéficiaire signe sur l\'écran du technicien, sans avoir à se connecter à GLPI : pour les personnes qui n\'ont pas d\'accès à GLPI. Le PDF signé indique que la signature a été recueillie en présence de ce technicien, qui atteste ainsi de l\'identité du signataire.', 'assetsign') }}</div>
+          </div>
+
+          {# Issue #280 : technicien de la fiche. #}
+          <div class="mb-3 form-check">
+            <input type="hidden" name="technician_from_item" value="0">
+            <input type="checkbox" name="technician_from_item" value="1" class="form-check-input" id="technician_from_item" {{ config.technician_from_item|default(0) ? 'checked' : '' }}>
+            <label class="form-check-label" for="technician_from_item">{{ __('Technicien de la fiche : le technicien responsable du matériel, s\'il est renseigné', 'assetsign') }}</label>
+            <div class="form-text">{{ __('Le champ « Technicien » du matériel désigne alors le technicien de la fiche (variable {technicien}, notifications, brouillons à envoyer). Sans technicien responsable, ou si la case est décochée, c\'est la personne qui génère la fiche, comme avant.', 'assetsign') }}</div>
+          </div>
+
+          <div class="mb-3 form-check">
+            <input type="hidden" name="protect_pdf" value="0">
+            <input type="checkbox" name="protect_pdf" value="1" class="form-check-input" id="protect_pdf" {{ config.protect_pdf|default(0) ? 'checked' : '' }}>
+            <label class="form-check-label" for="protect_pdf">{{ __('Protéger le PDF (restreindre la copie et l\'édition)', 'assetsign') }}</label>
+            <div class="form-text">{{ __('Chiffre le PDF généré pour empêcher sa copie/modification dans un lecteur qui respecte cette restriction : n\'affecte jamais la possibilité de le consulter ou de l\'imprimer.', 'assetsign') }}</div>
+          </div>
+
+          {% include '@assetsign/_seal_summary.html.twig' with {seal: seal, entity_id: entity_id} only %}
+
+          {# Issue #274 : en-tête de maîtrise documentaire (cartouche ISO) sur chaque page des PDF. #}
+          <fieldset class="border rounded p-3 mb-3">
+            <legend class="float-none w-auto px-2 fs-5"><i class="ti ti-file-certificate me-1"></i>{{ __('En-tête de maîtrise documentaire (ISO)', 'assetsign') }}</legend>
+            <div class="mb-3 form-check">
+              <input type="hidden" name="doc_header_enabled" value="0">
+              <input type="checkbox" name="doc_header_enabled" value="1" class="form-check-input" id="doc_header_enabled" {{ config.doc_header_enabled|default(0) ? 'checked' : '' }}>
+              <label class="form-check-label" for="doc_header_enabled">{{ __('Afficher un en-tête de maîtrise documentaire sur chaque page des PDF', 'assetsign') }}</label>
+              <div class="form-text">{{ __('Cartouche attendu par les organisations certifiées : entreprise, type et titre du document, code du formulaire, révision, date de création du modèle et « Page X sur Y ». Le code et la révision se règlent dans chaque gabarit (onglets Attribution, Restitution...), pas à chaque fiche. Les documents déjà générés ne changent pas.', 'assetsign') }}</div>
+            </div>
+            <div class="mb-1">
+              <label class="form-label" for="doc_header_doc_type">{{ __('Type de document', 'assetsign') }}</label>
+              <input type="text" name="doc_header_doc_type" id="doc_header_doc_type" class="form-control" maxlength="100" placeholder="{{ __('Exemple : Enregistrement', 'assetsign') }}" value="{{ config.doc_header_doc_type|default('') }}">
+              <div class="form-text">{{ __('Optionnel : affiché au-dessus du titre du document dans l\'en-tête. L\'aperçu se met à jour avant l\'enregistrement.', 'assetsign') }}</div>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="tab-pane fade" id="tab-users" role="tabpanel">
+          <p class="text-muted">{{ __('Ce que chaque personne voit et peut faire dans « Mon matériel et mes documents ».', 'assetsign') }}</p>
+          {# Issue #523 : intitulé de l'entrée du bandeau de l'interface simplifiée. Réglage global
+             (toutes les entités), comme la vérification des versions : administrateurs de GLPI. #}
+          <div class="mb-3" style="max-width: 900px;">
+            <label class="form-label" for="assetsign-helpdesk-menu-label"><i class="ti ti-devices me-1"></i>{{ __('Intitulé de l\'entrée dans l\'interface simplifiée', 'assetsign') }}</label>
+            {% if http_can_edit_private %}
+              <input type="text" name="helpdesk_menu_label" id="assetsign-helpdesk-menu-label" class="form-control" style="max-width: 30rem;"
+                     maxlength="{{ helpdesk_menu.max_length }}" value="{{ helpdesk_menu.custom }}" placeholder="{{ helpdesk_menu.default }}">
+              <div class="form-text">{{ __('Entrée du bandeau principal de l\'interface simplifiée (à côté de Tickets, Réservations et FAQ) qui mène à « Mon matériel et mes documents ». Laissez vide pour l\'intitulé par défaut, « %1$s », traduit dans la langue de chaque personne. Un intitulé saisi s\'affiche tel quel pour tout le monde, dans toutes les entités (%2$d caractères au plus).', 'assetsign')|format(helpdesk_menu.default, helpdesk_menu.max_length) }}</div>
+            {% else %}
+              <div class="form-control-plaintext py-0">{{ helpdesk_menu.label }}</div>
+              <div class="form-text"><i class="ti ti-lock me-1"></i>{{ __('Seul un administrateur de GLPI (droit de modifier la configuration générale) peut changer ce réglage.', 'assetsign') }}</div>
+            {% endif %}
+          </div>
+
+          <div class="mb-3 form-check">
+            <input type="hidden" name="enable_pending_signatures_banner" value="0">
+            <input type="checkbox" name="enable_pending_signatures_banner" value="1" class="form-check-input" id="enable_pending_signatures_banner" {{ config.enable_pending_signatures_banner|default(1) ? 'checked' : '' }}>
+            <label class="form-check-label" for="enable_pending_signatures_banner">{{ __('Signaler les documents à signer sur la page d\'accueil de GLPI', 'assetsign') }}</label>
+            <div class="form-text">{{ __('Un bandeau prévient l\'utilisateur connecté qu\'un document attend sa signature, avec un lien vers la page « Mes documents à signer » : indispensable pour les utilisateurs sans adresse e-mail, qui ne reçoivent jamais le lien de signature.', 'assetsign') }}</div>
+          </div>
+
+          {# Issue #631 : valeur d'achat montrée à la personne, désactivée par défaut. #}
+          <div class="mb-3 form-check">
+            <input type="hidden" name="show_purchase_value" value="0">
+            <input type="checkbox" name="show_purchase_value" value="1" class="form-check-input" id="show_purchase_value" {{ config.show_purchase_value|default(0) ? 'checked' : '' }}>
+            <label class="form-check-label" for="show_purchase_value"><i class="ti ti-coins me-1"></i>{{ __('Montrer à chaque personne la valeur d\'achat de son matériel', 'assetsign') }}</label>
+            <div class="form-text">{{ __('La valeur vient de l\'onglet Gestion du matériel. Elle s\'affiche dans « Mon matériel » et à la signature d\'une campagne d\'attestation de détention, puis figure dans le PDF signé. Un matériel sans valeur n\'affiche rien. La devise est celle de l\'entité du matériel (« Symbole monétaire », page « Renouvellement et prêts »). Réglage de l\'entité de la personne ou de la campagne.', 'assetsign') }}</div>
+          </div>
+
+          {# Issue #479 : comportement de « Signaler un problème » dans « Mon matériel ». #}
+          <div class="mb-3">
+            <label class="form-label" for="assetsign-report-mode"><i class="ti ti-alert-triangle me-1"></i>{{ __('« Signaler un problème » dans « Mon matériel »', 'assetsign') }}</label>
+            <select name="report_mode" id="assetsign-report-mode" class="form-select" style="max-width: 40rem;">
+              {% for value, label in report_modes %}
+                <option value="{{ value }}" {{ (config.report_mode|default(0)) == value ? 'selected' : '' }}>{{ label }}</option>
+              {% endfor %}
+            </select>
+            <div class="form-text">{{ __('Quand le Catalogue de services de GLPI est le point d\'entrée des demandes, renvoyez-y les signalements : ses formulaires appliquent vos règles de qualification et d\'attribution. « Désactiver » masque les boutons et refuse tout signalement, la liste du matériel et les documents restent visibles. Réglage de cette entité, repris par ses sous-entités sans réglage propre.', 'assetsign') }}</div>
+          </div>
+          {# Issue #609 : masqué par le script de la page si un autre mode est choisi ; les listes restent
+             dans le formulaire, leur valeur est donc gardée. Sans JavaScript, tout reste visible. #}
+          <div class="mb-3" id="assetsign-report-forms" data-assetsign-form-mode="{{ report_form_mode }}">
+            <div class="form-label"><i class="ti ti-forms me-1"></i>{{ __('Formulaire du catalogue pour chaque problème', 'assetsign') }}</div>
+            <div class="row g-2" style="max-width: 48rem;">
+              {% for problem, entry in report_form_dropdowns %}
+                <div class="col-md-6">
+                  <label class="form-label small mb-1" for="dropdown_{{ entry.field }}{{ entry.rand }}">{{ entry.label }}</label>
+                  {% set form_dropdown = entry.form_dropdown %}
+                  {{ form_dropdown|raw }}
+                </div>
+              {% endfor %}
+            </div>
+            <div class="form-text">{{ __('Utilisé avec le dernier mode. Le matériel concerné est prérempli dans les questions de type « Élément » du formulaire qui portent sur le même type de matériel (ordinateur, écran...). Les autres questions ne peuvent pas être préremplies par GLPI. Sans formulaire choisi pour un problème, ou si le formulaire est désactivé, l\'utilisateur arrive sur l\'accueil du catalogue.', 'assetsign') }}</div>
+          </div>
+
+          {# Issue #456 : entite de tous les tickets ouverts par le plugin (TicketEntity). #}
+          <div class="mb-3">
+            <label class="form-label" for="dropdown_report_ticket_entity456"><i class="ti ti-building me-1"></i>{{ __('Entité des tickets du plugin', 'assetsign') }}</label>
+            <div style="max-width: 32rem;">{{ report_ticket_entity_dropdown|raw }}</div>
+            <div class="form-text">{{ __('Tous les tickets ouverts par AssetSign : signalement depuis « Mon matériel » (panne, casse, perte, vol), arrivée, départ, matériel non rendu, prêt en retard, écart d\'attestation, charte non signée. « Entité d\'origine » : comme avant, l\'entité sélectionnée par le déclarant pour « Mon matériel », l\'entité du dossier pour les autres. Une entité précise : tous ces tickets y sont créés, par exemple l\'entité du service informatique. Le matériel et les dossiers ne changent pas d\'entité. Une personne sans profil sur cette entité n\'est pas ajoutée au ticket et ne le voit pas (règle de GLPI) : le ticket indique alors son nom. Pour remettre du matériel depuis un ticket d\'arrivée, la personne arrivante doit avoir un profil sur cette entité.', 'assetsign') }}</div>
+          </div>
+        </div>
+
+        <div class="tab-pane fade" id="tab-lifecycle" role="tabpanel">
+          <p class="text-muted">{{ __('Prêts, renouvellement du parc, budget et monnaie des montants.', 'assetsign') }}</p>
+          {# Issue #193 : pret temporaire #}
+          <div class="mb-3">
+            <label class="form-label" for="assetsign-config-form-loan-reminder-days"><i class="ti ti-clock-share me-1"></i>{{ __('Prêt temporaire : rappeler le retour prévu (jours avant, 0 = désactivé)', 'assetsign') }}</label>
+            <input id="assetsign-config-form-loan-reminder-days" type="number" name="loan_reminder_days" class="form-control" value="{{ config.loan_reminder_days|default(3) }}" min="0" max="60">
+            <div class="form-text">{{ __('Une attribution avec une date de retour prévue est un prêt. Le bénéficiaire et le technicien reçoivent un e-mail ce nombre de jours avant l\'échéance.', 'assetsign') }}</div>
+          </div>
+          <div class="mb-3 form-check">
+            <input type="hidden" name="loan_overdue_ticket" value="0">
+            <input type="checkbox" name="loan_overdue_ticket" value="1" class="form-check-input" id="loan_overdue_ticket" {{ config.loan_overdue_ticket|default(1) ? 'checked' : '' }}>
+            <label class="form-check-label" for="loan_overdue_ticket"><i class="ti ti-ticket me-1"></i>{{ __('Ouvrir un ticket « Retour de prêt en retard » une fois l\'échéance passée', 'assetsign') }}</label>
+            <div class="form-text">{{ __('Un ticket par prêt, lié au matériel, assigné au technicien. Le matériel n\'est jamais désaffecté ni changé de statut automatiquement : le retour passe par la restitution habituelle.', 'assetsign') }}</div>
+          </div>
 
           {# Issue #222 : renouvellement du parc. #}
           <h4 class="mt-4"><i class="ti ti-recycle me-1"></i>{{ __('Renouvellement du parc', 'assetsign') }}</h4>
@@ -364,6 +501,7 @@
               <div class="form-text mt-0">{{ __('Déjà exclus avec leur État parent : %s', 'assetsign')|format(retired_by_parent|join(', ')) }}</div>
             {% endif %}
           </div>
+
           {# Issue #498 : devise des montants (renouvellement du parc, fiche de vente). #}
           <div class="row g-3 mb-3" style="max-width: 600px;">
             <div class="col-sm-4">
@@ -379,71 +517,20 @@
             </div>
             <div class="col-12 form-text mt-1">{{ __('Utilisés pour les montants du renouvellement du parc et le prix des fiches de vente (ex. : €, $, CHF). Les nombres suivent le format choisi dans vos préférences GLPI.', 'assetsign') }}</div>
           </div>
-          {# Issue #193 : pret temporaire #}
-          <div class="mb-3">
-            <label class="form-label" for="assetsign-config-form-loan-reminder-days"><i class="ti ti-clock-share me-1"></i>{{ __('Prêt temporaire : rappeler le retour prévu (jours avant, 0 = désactivé)', 'assetsign') }}</label>
-            <input id="assetsign-config-form-loan-reminder-days" type="number" name="loan_reminder_days" class="form-control" value="{{ config.loan_reminder_days|default(3) }}" min="0" max="60">
-            <div class="form-text">{{ __('Une attribution avec une date de retour prévue est un prêt. Le bénéficiaire et le technicien reçoivent un e-mail ce nombre de jours avant l\'échéance.', 'assetsign') }}</div>
-          </div>
-          <div class="mb-3 form-check">
-            <input type="hidden" name="loan_overdue_ticket" value="0">
-            <input type="checkbox" name="loan_overdue_ticket" value="1" class="form-check-input" id="loan_overdue_ticket" {{ config.loan_overdue_ticket|default(1) ? 'checked' : '' }}>
-            <label class="form-check-label" for="loan_overdue_ticket"><i class="ti ti-ticket me-1"></i>{{ __('Ouvrir un ticket « Retour de prêt en retard » une fois l\'échéance passée', 'assetsign') }}</label>
-            <div class="form-text">{{ __('Un ticket par prêt, lié au matériel, assigné au technicien. Le matériel n\'est jamais désaffecté ni changé de statut automatiquement : le retour passe par la restitution habituelle.', 'assetsign') }}</div>
-          </div>
-          {# Issue #456 : entite de tous les tickets ouverts par le plugin (TicketEntity). #}
-          <div class="mb-3">
-            <label class="form-label" for="dropdown_report_ticket_entity456"><i class="ti ti-building me-1"></i>{{ __('Entité des tickets du plugin', 'assetsign') }}</label>
-            <div style="max-width: 32rem;">{{ report_ticket_entity_dropdown|raw }}</div>
-            <div class="form-text">{{ __('Tous les tickets ouverts par AssetSign : signalement depuis « Mon matériel » (panne, casse, perte, vol), arrivée, départ, matériel non rendu, prêt en retard, écart d\'attestation, charte non signée. « Entité d\'origine » : comme avant, l\'entité sélectionnée par le déclarant pour « Mon matériel », l\'entité du dossier pour les autres. Une entité précise : tous ces tickets y sont créés, par exemple l\'entité du service informatique. Le matériel et les dossiers ne changent pas d\'entité. Une personne sans profil sur cette entité n\'est pas ajoutée au ticket et ne le voit pas (règle de GLPI) : le ticket indique alors son nom. Pour remettre du matériel depuis un ticket d\'arrivée, la personne arrivante doit avoir un profil sur cette entité.', 'assetsign') }}</div>
-          </div>
-          {# Issue #479 : comportement de « Signaler un problème » dans « Mon matériel ». #}
-          <div class="mb-3">
-            <label class="form-label" for="assetsign-report-mode"><i class="ti ti-alert-triangle me-1"></i>{{ __('« Signaler un problème » dans « Mon matériel »', 'assetsign') }}</label>
-            <select name="report_mode" id="assetsign-report-mode" class="form-select" style="max-width: 40rem;">
-              {% for value, label in report_modes %}
-                <option value="{{ value }}" {{ (config.report_mode|default(0)) == value ? 'selected' : '' }}>{{ label }}</option>
-              {% endfor %}
-            </select>
-            <div class="form-text">{{ __('Quand le Catalogue de services de GLPI est le point d\'entrée des demandes, renvoyez-y les signalements : ses formulaires appliquent vos règles de qualification et d\'attribution. « Désactiver » masque les boutons et refuse tout signalement, la liste du matériel et les documents restent visibles. Réglage de cette entité, repris par ses sous-entités sans réglage propre.', 'assetsign') }}</div>
-          </div>
-          {# Issue #609 : masqué par le script de la page si un autre mode est choisi ; les listes restent
-             dans le formulaire, leur valeur est donc gardée. Sans JavaScript, tout reste visible. #}
-          <div class="mb-3" id="assetsign-report-forms" data-assetsign-form-mode="{{ report_form_mode }}">
-            <div class="form-label"><i class="ti ti-forms me-1"></i>{{ __('Formulaire du catalogue pour chaque problème', 'assetsign') }}</div>
-            <div class="row g-2" style="max-width: 48rem;">
-              {% for problem, entry in report_form_dropdowns %}
-                <div class="col-md-6">
-                  <label class="form-label small mb-1" for="dropdown_{{ entry.field }}{{ entry.rand }}">{{ entry.label }}</label>
-                  {% set form_dropdown = entry.form_dropdown %}
-                  {{ form_dropdown|raw }}
-                </div>
-              {% endfor %}
-            </div>
-            <div class="form-text">{{ __('Utilisé avec le dernier mode. Le matériel concerné est prérempli dans les questions de type « Élément » du formulaire qui portent sur le même type de matériel (ordinateur, écran...). Les autres questions ne peuvent pas être préremplies par GLPI. Sans formulaire choisi pour un problème, ou si le formulaire est désactivé, l\'utilisateur arrive sur l\'accueil du catalogue.', 'assetsign') }}</div>
-          </div>
 
-          <div class="mb-3 form-check">
-            <input type="hidden" name="enable_pending_signatures_banner" value="0">
-            <input type="checkbox" name="enable_pending_signatures_banner" value="1" class="form-check-input" id="enable_pending_signatures_banner" {{ config.enable_pending_signatures_banner|default(1) ? 'checked' : '' }}>
-            <label class="form-check-label" for="enable_pending_signatures_banner">{{ __('Signaler les documents à signer sur la page d\'accueil de GLPI', 'assetsign') }}</label>
-            <div class="form-text">{{ __('Un bandeau prévient l\'utilisateur connecté qu\'un document attend sa signature, avec un lien vers la page « Mes documents à signer » : indispensable pour les utilisateurs sans adresse e-mail, qui ne reçoivent jamais le lien de signature.', 'assetsign') }}</div>
-          </div>
+          {% include '@assetsign/_budget_summary.html.twig' with {budget: service_budget, entity_id: entity_id} only %}
+        </div>
 
-          {# Issue #631 : valeur d'achat montrée à la personne, désactivée par défaut. #}
-          <div class="mb-3 form-check">
-            <input type="hidden" name="show_purchase_value" value="0">
-            <input type="checkbox" name="show_purchase_value" value="1" class="form-check-input" id="show_purchase_value" {{ config.show_purchase_value|default(0) ? 'checked' : '' }}>
-            <label class="form-check-label" for="show_purchase_value"><i class="ti ti-coins me-1"></i>{{ __('Montrer à chaque personne la valeur d\'achat de son matériel', 'assetsign') }}</label>
-            <div class="form-text">{{ __('La valeur vient de l\'onglet Gestion du matériel. Elle s\'affiche dans « Mon matériel » et à la signature d\'une campagne d\'attestation de détention, puis figure dans le PDF signé. Un matériel sans valeur n\'affiche rien. La devise est celle de l\'entité du matériel (« Symbole monétaire », plus haut sur cette page). Réglage de l\'entité de la personne ou de la campagne.', 'assetsign') }}</div>
-          </div>
-
+        <div class="tab-pane fade" id="tab-options" role="tabpanel">
+          <p class="text-muted">{{ __('Fonctions facultatives, désactivées par défaut. Cochez celle qu\'il vous faut, enregistrez, puis suivez le lien affiché sous son texte.', 'assetsign') }}</p>
           {# Issue #270 : plans des locaux, désactivés par défaut. #}
           <div class="mb-3 form-check">
             <input type="hidden" name="enable_floor_plans" value="0">
             <input type="checkbox" name="enable_floor_plans" value="1" class="form-check-input" id="enable_floor_plans" {{ config.enable_floor_plans|default(0) ? 'checked' : '' }}>
             <label class="form-check-label" for="enable_floor_plans"><i class="ti ti-map-2 me-1"></i>{{ __('Placer le matériel sur le plan des locaux', 'assetsign') }}</label>
             <div class="form-text">{{ __('Ajoute un onglet « Plan » aux lieux de cette entité, et un lien « Situer sur le plan » sur la fiche du matériel. Chacun n\'y voit que le matériel et les tickets qu\'il peut déjà ouvrir.', 'assetsign') }}</div>
+            <div class="form-text"><i class="ti ti-lock-open me-1" aria-hidden="true"></i>{{ __('Pour ouvrir un plan, le profil doit avoir le droit GLPI « Lieux » en lecture ; pour déposer l\'image et tracer les bureaux, en modification.', 'assetsign') }}</div>
+            {% if option_links.locations|default('') %}<div class="mt-1"><a class="text-decoration-underline" href="{{ option_links.locations }}">{{ __('Ouvrir les lieux pour déposer un plan', 'assetsign') }}</a></div>{% endif %}
             {{ include('@assetsign/components/itemtypes_choice.html.twig', {
               name: 'floor_plan_itemtypes', label: __('Matériel affiché sur les plans', 'assetsign'),
               choices: floor_plan_labels, values: floor_plan_chosen, can_edit: can_edit,
@@ -456,6 +543,7 @@
             <input type="checkbox" name="enable_offline_app" value="1" class="form-check-input" id="enable_offline_app" {{ config.enable_offline_app|default(0) ? 'checked' : '' }}>
             <label class="form-check-label" for="enable_offline_app"><i class="ti ti-device-mobile-down me-1"></i>{{ __('Proposer l\'application mobile, utilisable sans réseau', 'assetsign') }}</label>
             <div class="form-text">{{ __('Ajoute la page Parc > AssetSign > Mobile. Le technicien installe AssetSign sur son téléphone, emporte les inventaires et les fiches qu\'il choisit, saisit sans réseau, puis envoie ses saisies à GLPI, qui vérifie alors ses droits. L\'adresse de GLPI doit commencer par https://. Rien n\'est envoyé à un service extérieur.', 'assetsign') }}</div>
+            {% if option_links.mobile|default('') %}<div class="mt-1"><a class="text-decoration-underline" href="{{ option_links.mobile }}">{{ __('Ouvrir la page Mobile', 'assetsign') }}</a></div>{% endif %}
             <div class="mt-2">
               <label class="form-label" for="offline_retention_days">{{ __('Durée de conservation sur l\'appareil (jours)', 'assetsign') }}</label>
               <input type="number" name="offline_retention_days" id="offline_retention_days" class="form-control" style="max-width: 8rem;" min="1" max="{{ offline_max_days }}" value="{{ config.offline_retention_days|default(7) }}">
@@ -489,41 +577,6 @@
             <div class="form-text"><i class="ti ti-map-pin me-1" aria-hidden="true"></i>{{ __('Si les plans des locaux sont aussi activés, le responsable voit sur le plan le bureau de chaque personne de son équipe : l\'image du plan et ce contour seulement, sans le matériel ni les autres bureaux.', 'assetsign') }}</div>
           </div>
 
-          <div class="mb-3 form-check">
-            <input type="hidden" name="enable_in_person_signature" value="0">
-            <input type="checkbox" name="enable_in_person_signature" value="1" class="form-check-input" id="enable_in_person_signature" {{ config.enable_in_person_signature|default(0) ? 'checked' : '' }}>
-            <label class="form-check-label" for="enable_in_person_signature">{{ __('Autoriser la signature sur place (en présence d\'un technicien)', 'assetsign') }}</label>
-            <div class="form-text">{{ __('Ajoute un bouton « Faire signer sur place » sur la fiche : le bénéficiaire signe sur l\'écran du technicien, sans avoir à se connecter à GLPI : pour les personnes qui n\'ont pas d\'accès à GLPI. Le PDF signé indique que la signature a été recueillie en présence de ce technicien, qui atteste ainsi de l\'identité du signataire.', 'assetsign') }}</div>
-          </div>
-
-          <div class="mb-3 form-check">
-            <input type="hidden" name="allow_typed_signature" value="0">
-            <input type="checkbox" name="allow_typed_signature" value="1" class="form-check-input" id="allow_typed_signature" {{ config.allow_typed_signature|default(1) ? 'checked' : '' }}>
-            <label class="form-check-label" for="allow_typed_signature">{{ __('Autoriser la signature en tapant son nom', 'assetsign') }}</label>
-            <div class="form-text">{{ __('En plus du tracé à la souris, au doigt ou au stylet, le signataire peut taper son nom : utile sans écran tactile et pour l\'accessibilité. La preuve et le PDF indiquent la méthode utilisée.', 'assetsign') }}</div>
-          </div>
-
-          <div class="mb-3 form-check">
-            <input type="hidden" name="signature_required" value="0">
-            <input type="checkbox" name="signature_required" value="1" class="form-check-input" id="signature_required" {{ config.signature_required|default(1) ? 'checked' : '' }}>
-            <label class="form-check-label" for="signature_required">{{ __('Signature obligatoire', 'assetsign') }}</label>
-          </div>
-
-          <div class="mb-3 form-check">
-            <input type="hidden" name="protect_pdf" value="0">
-            <input type="checkbox" name="protect_pdf" value="1" class="form-check-input" id="protect_pdf" {{ config.protect_pdf|default(0) ? 'checked' : '' }}>
-            <label class="form-check-label" for="protect_pdf">{{ __('Protéger le PDF (restreindre la copie et l\'édition)', 'assetsign') }}</label>
-            <div class="form-text">{{ __('Chiffre le PDF généré pour empêcher sa copie/modification dans un lecteur qui respecte cette restriction : n\'affecte jamais la possibilité de le consulter ou de l\'imprimer.', 'assetsign') }}</div>
-          </div>
-
-          {# Issue #280 : technicien de la fiche. #}
-          <div class="mb-3 form-check">
-            <input type="hidden" name="technician_from_item" value="0">
-            <input type="checkbox" name="technician_from_item" value="1" class="form-check-input" id="technician_from_item" {{ config.technician_from_item|default(0) ? 'checked' : '' }}>
-            <label class="form-check-label" for="technician_from_item">{{ __('Technicien de la fiche : le technicien responsable du matériel, s\'il est renseigné', 'assetsign') }}</label>
-            <div class="form-text">{{ __('Le champ « Technicien » du matériel désigne alors le technicien de la fiche (variable {technicien}, notifications, brouillons à envoyer). Sans technicien responsable, ou si la case est décochée, c\'est la personne qui génère la fiche, comme avant.', 'assetsign') }}</div>
-          </div>
-
           {# Issue #513 : fiche d'un arrivant dont le compte n'existe pas encore. #}
           <div class="mb-3 form-check">
             <input type="hidden" name="enable_newcomer_sheets" value="0">
@@ -531,30 +584,6 @@
             <label class="form-check-label" for="enable_newcomer_sheets">{{ __('Préparer la fiche d\'un arrivant avant la création de son compte GLPI', 'assetsign') }}</label>
             <div class="form-text">{{ __('Ajoute l\'action « Arrivant sans compte » à « Nouvelle attribution » : la fiche est préparée au nom saisi. Rien n\'est envoyé ni signé avant qu\'un technicien l\'ait rattachée au compte de la personne. Si l\'arrivée est annulée, le nom saisi est effacé.', 'assetsign') }}</div>
           </div>
-
-          {# Issue #274 : en-tête de maîtrise documentaire (cartouche ISO) sur chaque page des PDF. #}
-          <fieldset class="border rounded p-3 mb-3">
-            <legend class="float-none w-auto px-2 fs-5"><i class="ti ti-file-certificate me-1"></i>{{ __('En-tête de maîtrise documentaire (ISO)', 'assetsign') }}</legend>
-            <div class="mb-3 form-check">
-              <input type="hidden" name="doc_header_enabled" value="0">
-              <input type="checkbox" name="doc_header_enabled" value="1" class="form-check-input" id="doc_header_enabled" {{ config.doc_header_enabled|default(0) ? 'checked' : '' }}>
-              <label class="form-check-label" for="doc_header_enabled">{{ __('Afficher un en-tête de maîtrise documentaire sur chaque page des PDF', 'assetsign') }}</label>
-              <div class="form-text">{{ __('Cartouche attendu par les organisations certifiées : entreprise, type et titre du document, code du formulaire, révision, date de création du modèle et « Page X sur Y ». Le code et la révision se règlent dans chaque gabarit (onglets Attribution, Restitution...), pas à chaque fiche. Les documents déjà générés ne changent pas.', 'assetsign') }}</div>
-            </div>
-            <div class="mb-1">
-              <label class="form-label" for="doc_header_doc_type">{{ __('Type de document', 'assetsign') }}</label>
-              <input type="text" name="doc_header_doc_type" id="doc_header_doc_type" class="form-control" maxlength="100" placeholder="{{ __('Exemple : Enregistrement', 'assetsign') }}" value="{{ config.doc_header_doc_type|default('') }}">
-              <div class="form-text">{{ __('Optionnel : affiché au-dessus du titre du document dans l\'en-tête. L\'aperçu se met à jour avant l\'enregistrement.', 'assetsign') }}</div>
-            </div>
-          </fieldset>
-
-          <hr>
-          <h4>{{ __('Types de matériel gérés par le plugin', 'assetsign') }}</h4>
-          {{ include('@assetsign/components/itemtypes_choice.html.twig', {
-            name: 'managed_itemtypes', label: __('Types gérés', 'assetsign'),
-            choices: itemtype_labels, values: managed, can_edit: can_edit,
-            help: __('Le plugin n\'agit jamais sur un type absent de cette liste. Liste vide : ordinateurs, écrans, périphériques et téléphones.', 'assetsign'),
-          }, with_context = false) }}
         </div>
 
         {# Issue #641 : présentation commune des États déclencheurs, une liste par type de fiche. #}
@@ -756,7 +785,7 @@
           </div>
 
           {# Issue #498 : devise réglée une seule fois, onglet Général. #}
-          <p class="text-muted small"><i class="ti ti-currency me-1"></i>{{ __('Devise du prix : onglet Général, section Renouvellement du parc.', 'assetsign') }}</p>
+          <p class="text-muted small"><i class="ti ti-currency me-1"></i>{{ __('Devise du prix : elle se règle dans Général > Renouvellement et prêts.', 'assetsign') }}</p>
 
           <h4 class="mt-4">{{ __('Déclenchement par État du matériel (optionnel)', 'assetsign') }}</h4>
           <p class="text-muted small">{{ __('Le prix et la date ne sont pas connus automatiquement : à compléter ensuite sur la fiche créée.', 'assetsign') }}</p>
@@ -1295,7 +1324,7 @@
 </div>
 </div>
 
-<div class="col" style="max-width: 420px; position: sticky; top: 1rem;">
+<div class="col-12 col-lg assetsign-config-preview">
   <div class="card">
     <div class="card-header">{{ __('Aperçu de la fiche générée', 'assetsign') }}</div>
     <div class="card-body p-2">
@@ -1401,11 +1430,22 @@
   document.addEventListener('shown.bs.tab', function (event) {
     if (event.target && event.target.dataset && 'assetsignPreviewType' in event.target.dataset) {
       setPreviewType(event.target.dataset.assetsignPreviewType);
+      rememberPage(event.target.dataset.bsTarget);
     }
   });
 
+  // Après « Enregistrer », un envoi de test ou un changement d'entité, la page se rouvre où l'on était :
+  // le navigateur garde l'ancre de l'adresse du formulaire à travers la redirection.
+  var configForms = document.querySelectorAll('form[action$="/plugins/assetsign/front/config.php"]');
+  function rememberPage(tab) {
+    configForms.forEach(function (form) {
+      form.setAttribute('action', form.getAttribute('action').split('#')[0] + tab);
+    });
+    window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search + tab);
+  }
+
   // Rubriques de la configuration : la barre des pages est remplie depuis le <template> de la
-  // rubrique ouverte, puis sa premiere page est affichee (Général n'a qu'une page, sans barre).
+  // rubrique ouverte, puis sa premiere page est affichee (« Chartes informatiques » n'a qu'une page, sans barre).
   var pagesBar = document.getElementById('assetsign-config-pages');
   document.querySelectorAll('[data-assetsign-config-group]').forEach(function (groupButton) {
     groupButton.addEventListener('click', function () {
@@ -1425,6 +1465,7 @@
         var pane = document.querySelector(groupButton.dataset.assetsignFirstTab);
         pane.classList.add('active', 'show');
         setPreviewType('0');
+        rememberPage(groupButton.dataset.assetsignFirstTab);
       }
     });
   });

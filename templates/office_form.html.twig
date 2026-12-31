@@ -15,6 +15,7 @@
 {# Issue #670 : une personne confirme son bureau d'appartenance, ou le dit faux. Le plan ne montre que le contour
    de son bureau : ni matériel, ni nom, ni autre lieu. Un gestionnaire lit la réponse, sans le plan. #}
 <div class="container-lg my-3" id="assetsign-office-form">
+  {% if is_holder %}{{ include('@assetsign/_back_to_mine.html.twig', with_context = false) }}{% endif %}
   <div class="card mb-3">
     <div class="card-header d-flex flex-wrap align-items-center gap-2">
       <h3 class="card-title mb-0"><i class="ti ti-map-pin me-2" aria-hidden="true"></i>{{ is_holder ? __('Votre bureau', 'assetsign') : __('Bureau de %s', 'assetsign')|format(user_name) }}</h3>

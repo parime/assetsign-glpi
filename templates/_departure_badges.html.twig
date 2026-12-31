@@ -17,10 +17,10 @@
 <div class="card mb-3" id="assetsign-departure-badges">
   <div class="card-header"><h3 class="card-title"><i class="ti ti-id-badge-2 me-1"></i>{{ show_removal ? __('Badges à rendre et accès à retirer', 'assetsign') : __('Badges à rendre', 'assetsign') }}</h3></div>
   {% if show_removal %}
-    <div class="card-body pb-0"><p class="text-muted mb-2">{{ __('Retirez ces accès dans le système de contrôle d\'accès au plus tard le jour du départ, même si le badge n\'est pas encore rendu, puis confirmez-le ici.', 'assetsign') }}</p></div>
+    <div class="card-body pb-2"><p class="text-muted mb-2">{{ __('Retirez ces accès dans le système de contrôle d\'accès au plus tard le jour du départ, même si le badge n\'est pas encore rendu, puis confirmez-le ici.', 'assetsign') }}</p></div>
   {% endif %}
   <div class="table-responsive">
-    <table class="table table-vcenter card-table">
+    <table class="table table-vcenter card-table assetsign-stack">
       <thead>
         <tr>
           <th>{{ __('Badge', 'assetsign') }}</th>
@@ -32,9 +32,9 @@
         {% for badge in badges %}
           <tr>
             <td>{% if badge.url %}<a href="{{ badge.url }}">{{ badge.name }}</a>{% else %}{{ badge.name }}{% endif %}</td>
-            <td>{% if badge.accesses is empty and badge.confirmed %}-{% else %}{{ include('@assetsign/_badge_access_list.html.twig', {accesses: badge.accesses}, with_context = false) }}{% endif %}</td>
+            <td data-label="{{ __('Accès du badge', 'assetsign') }}">{% if badge.accesses is empty and badge.confirmed %}-{% else %}{{ include('@assetsign/_badge_access_list.html.twig', {accesses: badge.accesses}, with_context = false) }}{% endif %}</td>
             {% if show_removal %}
-              <td>
+              <td data-label="{{ __('Retrait des accès', 'assetsign') }}">
                 {% if badge.confirmed %}
                   <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-lock-check me-1"></i>{{ __('Accès retirés', 'assetsign') }}</span>
                   <span class="text-muted small">{{ __('confirmé par %1$s le %2$s', 'assetsign')|format(badge.confirmed.user, badge.confirmed.date|formatted_datetime) }}</span>
