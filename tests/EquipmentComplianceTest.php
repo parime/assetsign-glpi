@@ -23,12 +23,14 @@ use ComputerType;
 use Glpi\Application\View\TemplateRenderer;
 use Glpi\Asset\AssetDefinition;
 use Glpi\Asset\AssetDefinitionManager;
+use Glpi\Search\SearchOption;
 use GlpiPlugin\Assetsign\Assetsign;
 use GlpiPlugin\Assetsign\Config;
 use GlpiPlugin\Assetsign\EquipmentAllocation;
 use GlpiPlugin\Assetsign\EquipmentCompliance;
 use GlpiPlugin\Assetsign\EquipmentProfile;
 use GlpiPlugin\Assetsign\MenuSection;
+use GlpiPlugin\Assetsign\MyEquipment;
 use GlpiPlugin\Assetsign\Profile;
 use Location;
 use MassiveAction;
@@ -55,14 +57,18 @@ final class EquipmentComplianceTest extends AssetsignTestCase
       $this->savedSession = $_SESSION;
       $_SESSION['glpiID'] = 2;
       $_SESSION['glpiname'] = 'phpunit';
+      $_SESSION['MESSAGE_AFTER_REDIRECT'] = [];
       $this->entityId = $this->createTestEntity(0, 'PHPUnit Dotation ' . random_int(1, mt_getrandmax()));
       $this->activate([$this->entityId]);
+      // La liste des critères dépend des droits et des profils, GLPI la garde en mémoire d'un test à l'autre.
+      SearchOption::clearSearchOptionCache();
       $this->laptop = $this->insert(ComputerType::getTable(), ['name' => 'PHPUnit Portable']);
       $this->desktop = $this->insert(ComputerType::getTable(), ['name' => 'PHPUnit Fixe']);
    }
 
    protected function tearDown(): void {
       $_SESSION = $this->savedSession;
+      SearchOption::clearSearchOptionCache();
       parent::tearDown();
    }
 
@@ -408,17 +414,15 @@ final class EquipmentComplianceTest extends AssetsignTestCase
 
       $this->assertFalse(EquipmentAllocation::getMenuContent());
       $this->assertSame('', (new EquipmentAllocation())->getTabNameForItem($person));
-      $this->assertSame([], EquipmentAllocation::massiveActionsFor(User::class));
       $this->assertSame([], EquipmentAllocation::searchOptionsFor(User::class));
 
       $this->director();
       $this->assertIsArray(EquipmentAllocation::getMenuContent());
       $this->assertArrayHasKey(EquipmentAllocation::class, MenuSection::visiblePages());
       $this->assertNotSame('', (new EquipmentAllocation())->getTabNameForItem($person));
-      $this->assertCount(1, EquipmentAllocation::massiveActionsFor(User::class));
       $this->assertCount(1, EquipmentAllocation::searchOptionsFor(User::class));
-      $this->assertSame([], EquipmentAllocation::massiveActionsFor(Location::class), 'Aucun profil de lieu.');
-      $this->assertSame([], EquipmentAllocation::massiveActionsFor('Computer'));
+      $this->assertSame([], EquipmentAllocation::searchOptionsFor(Location::class), 'Aucun profil de lieu.');
+      $this->assertSame([], EquipmentAllocation::searchOptionsFor('Computer'));
    }
 
    public function testTheChoiceIsLimitedToTheEntityOfThePerson(): void {
@@ -447,7 +451,6 @@ final class EquipmentComplianceTest extends AssetsignTestCase
       $_SESSION['glpiactiveprofile'][Profile::RIGHT_ASSETSIGN] = READ;
       $this->assertFalse(EquipmentAllocation::canAssign($person));
       $this->assertStringNotContainsString('name="equipment_profile"', $this->tab($person));
-      $this->assertSame([], EquipmentAllocation::massiveActionsFor(User::class));
 
       $_SESSION['glpiactiveprofile'][Profile::RIGHT_ASSETSIGN] = READ | UPDATE;
       $_SESSION['glpiactiveprofile']['user'] = READ;
@@ -458,49 +461,208 @@ final class EquipmentComplianceTest extends AssetsignTestCase
       $this->assertFalse(EquipmentAllocation::canViewTarget('Computer'));
    }
 
-   public function testMassiveAction(): void {
-      $first = $this->person('Masse1');
-      $second = $this->person('Masse2');
-      $profile = $this->director();
-      $run = static function (mixed $value) use ($first, $second): array {
-         $ids = [$first->getID(), $second->getID(), 999999999];
+   // ------------------------------------------------------------------- Actions > Modifier (issue #650)
 
-         return (new MassiveAction([
-            'items'             => [User::class => array_combine($ids, $ids)],
-            'action'            => EquipmentAllocation::ACTION,
-            'processor'         => EquipmentAllocation::class,
-            'action_name'       => EquipmentAllocation::ACTION,
-            'equipment_profile' => $value,
-         ], [], 'process'))->process();
-      };
-
-      $results = $run((string) $profile->getID());
-      $this->assertSame([2, 1], [$results['ok'], $results['noright']]);
-      $this->assertSame(2, EquipmentAllocation::countUses($profile->getID()));
-      $this->assertSame(3, $run('')['ko'], 'Sans choix, rien ne change.');
-      $this->assertSame(2, $run('999999999')['ko']);
-      $this->assertSame(2, $run('0')['ok']);
-      $this->assertSame(0, EquipmentAllocation::countUses($profile->getID()));
+   /**
+    * Action « Modifier » de GLPI, comme l'envoie son formulaire.
+    *
+    * @param list<int> $ids
+    * @return array<string, mixed>
+    */
+   private function massiveUpdate(string $itemtype, array $ids, mixed $value): array {
+      return (new MassiveAction([
+         'items'                            => [$itemtype => array_combine($ids, $ids)],
+         'action'                           => 'update',
+         'processor'                        => MassiveAction::class,
+         'action_name'                      => 'update',
+         'search_options'                   => [$itemtype => EquipmentAllocation::SEARCH_OPTION],
+         'field'                            => EquipmentAllocation::PROFILE_FIELD,
+         EquipmentAllocation::PROFILE_FIELD => $value,
+      ], [], 'process'))->process();
    }
 
-   public function testTheMassiveActionMessageIsEscaped(): void {
+   /** @return list<string> messages affichés, puis oubliés */
+   private function errors(): array {
+      $messages = $_SESSION['MESSAGE_AFTER_REDIRECT'][ERROR] ?? [];
+      $_SESSION['MESSAGE_AFTER_REDIRECT'] = [];
+
+      return array_values($messages);
+   }
+
+   public function testTheNativeUpdateActionSetsAndRemovesTheProfileOfPeople(): void {
+      $first = $this->person('Masse1');
+      $second = $this->person('Masse2');
+      $other = $this->person('Masse3');
+      $profile = $this->director();
+
+      $this->assertSame(2, $this->massiveUpdate(User::class, [$first->getID(), $second->getID()], (string) $profile->getID())['ok']);
+      $this->assertSame($profile->getID(), EquipmentAllocation::profileOf($first));
+      $this->assertSame($profile->getID(), EquipmentAllocation::profileOf($second));
+      $this->assertSame(0, EquipmentAllocation::profileOf($other), 'Une personne non cochée ne change pas.');
+
+      foreach (['', '-1', 'abc', '999999999', ['1']] as $invalid) {
+         $this->assertSame(1, $this->massiveUpdate(User::class, [$first->getID()], $invalid)['ko']);
+         $this->assertCount(1, $this->errors());
+         $this->assertSame($profile->getID(), EquipmentAllocation::profileOf($first), 'Un choix invalide ne change rien.');
+      }
+
+      $this->assertSame(1, $this->massiveUpdate(User::class, [$first->getID()], '0')['ok']);
+      $this->assertSame(0, EquipmentAllocation::profileOf($first));
+      $this->assertSame($profile->getID(), EquipmentAllocation::profileOf($second));
+   }
+
+   public function testTheNativeUpdateActionWorksForLocations(): void {
+      $room = $this->location('PHPUnit Salle masse');
+      $forRooms = $this->profile([], ['target_itemtype' => Location::class]);
+      $forPeople = $this->director();
+
+      $this->assertSame(1, $this->massiveUpdate(Location::class, [$room->getID()], (string) $forRooms->getID())['ok']);
+      $this->assertSame($forRooms->getID(), EquipmentAllocation::profileOf($room));
+      $this->assertSame(1, $this->massiveUpdate(Location::class, [$room->getID()], (string) $forPeople->getID())['ko'], 'Profil de personne.');
+      $this->assertSame($forRooms->getID(), EquipmentAllocation::profileOf($room));
+      $this->assertSame(1, $this->massiveUpdate(Location::class, [$room->getID()], '0')['ok']);
+      $this->assertSame(0, EquipmentAllocation::profileOf($room));
+   }
+
+   public function testTheNativeUpdateActionChecksEachElementAndTheProfile(): void {
       global $DB;
-      $person = $this->person('Balise');
-      $DB->update('glpi_users', ['realname' => '<b>Balise</b>'], ['id' => $person->getID()]);
+      $person = $this->person('Controle');
+      $DB->update('glpi_users', ['realname' => '<b>Controle</b>'], ['id' => $person->getID()]);
+      $profile = $this->director();
       $elsewhere = $this->createTestEntity(0, 'PHPUnit Ailleurs ' . random_int(1, mt_getrandmax()));
-      $profile = $this->profile([], ['entities_id' => $elsewhere, 'is_recursive' => 0]);
+      $foreign = $this->profile([], ['entities_id' => $elsewhere, 'is_recursive' => 0]);
+      $inactive = $this->profile([], ['is_active' => 0]);
 
-      $results = (new MassiveAction([
-         'items'             => [User::class => [$person->getID() => $person->getID()]],
-         'action'            => EquipmentAllocation::ACTION,
-         'processor'         => EquipmentAllocation::class,
-         'action_name'       => EquipmentAllocation::ACTION,
-         'equipment_profile' => (string) $profile->getID(),
-      ], [], 'process'))->process();
+      foreach ([$foreign, $inactive] as $refused) {
+         $this->assertSame(1, $this->massiveUpdate(User::class, [$person->getID()], (string) $refused->getID())['ko']);
+         $errors = $this->errors();
+         $this->assertStringContainsString('&lt;b&gt;Controle', $errors[0]);
+         $this->assertStringNotContainsString('<b>', $errors[0]);
+      }
 
-      $this->assertSame(1, $results['ko']);
-      $this->assertStringContainsString('&lt;b&gt;Balise', $results['messages'][0]);
-      $this->assertStringNotContainsString('<b>', $results['messages'][0]);
+      // Lecture seule des attributions : le champ n'est pas proposé, un envoi forgé ne change rien.
+      $_SESSION['glpiactiveprofile'][Profile::RIGHT_ASSETSIGN] = READ;
+      $this->assertFalse(EquipmentAllocation::searchOptionsFor(User::class)[0]['massiveaction']);
+      $this->assertSame(1, $this->massiveUpdate(User::class, [$person->getID()], (string) $profile->getID())['ko']);
+
+      // Lecture seule des utilisateurs, puis personne d'une autre entité.
+      $_SESSION['glpiactiveprofile'][Profile::RIGHT_ASSETSIGN] = READ | UPDATE;
+      $this->assertTrue(EquipmentAllocation::searchOptionsFor(User::class)[0]['massiveaction']);
+      $_SESSION['glpiactiveprofile']['user'] = READ;
+      $this->assertSame(1, $this->massiveUpdate(User::class, [$person->getID()], (string) $profile->getID())['noright']);
+      $_SESSION['glpiactiveprofile'] = $this->savedSession['glpiactiveprofile'];
+      $room = $this->location('PHPUnit Salle ailleurs');
+      $DB->update('glpi_locations', ['entities_id' => $elsewhere], ['id' => $room->getID()]);
+      $this->activate([$this->entityId]);
+      $forRooms = $this->profile([], ['target_itemtype' => Location::class]);
+      $this->assertSame(1, $this->massiveUpdate(Location::class, [$room->getID()], (string) $forRooms->getID())['noright']);
+
+      $this->assertSame(0, EquipmentAllocation::profileOf($person));
+      $this->assertSame(0, EquipmentAllocation::profileOf($room));
+   }
+
+   public function testTheUpdateFieldListsOnlyTheRightProfiles(): void {
+      $good = $this->director();
+      $inactive = $this->profile([], ['is_active' => 0]);
+      $forRooms = $this->profile([], ['target_itemtype' => Location::class]);
+
+      ob_start();
+      $done = plugin_assetsign_MassiveActionsFieldsDisplay(['itemtype' => User::class, 'options' => EquipmentAllocation::searchOptionsFor(User::class)[0]]);
+      $html = (string) ob_get_clean();
+
+      $this->assertTrue($done);
+      $this->assertStringContainsString('name="' . EquipmentAllocation::PROFILE_FIELD . '"', $html);
+      $this->assertStringContainsString('<option value="0">', $html);
+      $this->assertStringContainsString('<option value="' . $good->getID() . '">', $html);
+      $this->assertStringNotContainsString('<option value="' . $inactive->getID() . '">', $html);
+      $this->assertStringNotContainsString('<option value="' . $forRooms->getID() . '">', $html);
+      $this->assertFalse(plugin_assetsign_MassiveActionsFieldsDisplay(['itemtype' => User::class, 'options' => ['table' => 'glpi_locations']]));
+   }
+
+   // ------------------------------------------------------------------- Liste des profils (issue #647)
+
+   /** @return list<int> éléments de la liste GLPI ouverte par ce lien */
+   private function listed(string $itemtype, string $url): array {
+      parse_str((string) parse_url($url, PHP_URL_QUERY), $params);
+      $data = \Search::getDatas($itemtype, $params);
+
+      return array_map(static fn (array $row): int => (int) $row['id'], $data['data']['rows']);
+   }
+
+   public function testTheProfileListLinksToWhoHasIt(): void {
+      // Comme après une connexion : la recherche de GLPI lit aussi les entités parentes.
+      $_SESSION['glpiparententities'] = [0];
+      $_SESSION['glpiparententities_string'] = "'0'";
+      $with = $this->person('Filtre');
+      $this->person('SansProfil');
+      $elsewhere = $this->person('AutreProfil');
+      $room = $this->location('PHPUnit Salle filtre');
+      $this->location('PHPUnit Salle sans profil');
+      $used = $this->director();
+      $empty = $this->director();
+      $forRooms = $this->profile([], ['target_itemtype' => Location::class]);
+      EquipmentAllocation::assign($with, $used->getID());
+      EquipmentAllocation::assign($elsewhere, $this->director()->getID());
+      EquipmentAllocation::assign($room, $forRooms->getID());
+
+      $this->assertSame([$with->getID()], $this->listed(User::class, EquipmentAllocation::targetsUrl(User::class, $used->getID(), true)));
+      $this->assertSame([], $this->listed(User::class, EquipmentAllocation::targetsUrl(User::class, $empty->getID(), true)));
+      $this->assertSame([$room->getID()], $this->listed(Location::class, EquipmentAllocation::targetsUrl(Location::class, $forRooms->getID(), true)));
+
+      $data = \Search::getDatas(EquipmentProfile::class, ['reset' => 'reset', 'criteria' => []], [611, 612, 613]);
+      $cells = [];
+      foreach ($data['data']['rows'] as $row) {
+         $cells[(int) $row['id']] = $row[EquipmentProfile::class . '_613']['displayname'];
+      }
+      $this->assertStringContainsString('ti-users', $cells[$used->getID()]);
+      $this->assertStringContainsString('value%5D=' . $used->getID() . '"', $cells[$used->getID()]);
+      $this->assertStringContainsString('ti-map-pin', $cells[$forRooms->getID()]);
+   }
+
+   public function testNoLinkWhenTheListCannotBeFiltered(): void {
+      global $DB;
+      $profile = $this->profile([], ['is_active' => 0]);
+      $DB->update(EquipmentProfile::getTable(), ['is_active' => 0], ['id' => ['>', 0]]);
+      $this->assertSame('', EquipmentAllocation::targetsUrl(User::class, $profile->getID(), false), 'Le critère n\'existe pas sans profil actif.');
+      $this->director();
+      $this->assertNotSame('', EquipmentAllocation::targetsUrl(User::class, $profile->getID(), false));
+      $this->assertSame('', EquipmentAllocation::targetsUrl('Computer', $profile->getID(), true));
+
+      $_SESSION['glpiactiveprofile']['user'] = 0;
+      $this->assertSame('', EquipmentAllocation::targetsUrl(User::class, $profile->getID(), true));
+      $html = EquipmentProfile::getSpecificValueToDisplay('id', ['id' => $profile->getID(), 'target_itemtype' => User::class, 'is_active' => 1]);
+      $this->assertStringNotContainsString('href', $html);
+      $this->assertStringNotContainsString((string) $profile->getID(), $html);
+   }
+
+   // ------------------------------------------------------------------------ Libre-service (issue #649)
+
+   private function selfService(User $person): string {
+      return TemplateRenderer::getInstance()->render('@assetsign/_my_equipment.html.twig', [
+         'equipment' => [], 'action' => '#', 'equipment_profile' => MyEquipment::equipmentProfile($person->getID()),
+      ]);
+   }
+
+   public function testMyEquipmentShowsTheProfileAndItsResult(): void {
+      $person = $this->person('LibreService');
+      $profile = $this->profile(['Computer:' . $this->laptop => 1], ['name' => 'PHPUnit <i>poste</i>']);
+      $this->assertNull(MyEquipment::equipmentProfile($person->getID()));
+      $this->assertNull(MyEquipment::equipmentProfile(0));
+      $this->assertStringNotContainsString('data-equipment-profile', $this->selfService($person), 'Rien sans profil.');
+
+      EquipmentAllocation::assign($person, $profile->getID());
+      $html = $this->selfService($person);
+      $this->assertStringContainsString('data-equipment-profile="ko"', $html);
+      $this->assertStringContainsString('PHPUnit &lt;i&gt;poste&lt;/i&gt;', $html);
+      $this->assertStringContainsString('<span class="visually-hidden">' . EquipmentCompliance::statusLabels()[EquipmentCompliance::NOT_OK], $html);
+
+      $this->computer('PHPUnit PC libre-service', ['users_id' => $person->getID()]);
+      $html = $this->selfService($person);
+      $this->assertStringContainsString('data-equipment-profile="ok"', $html);
+      $this->assertStringContainsString('<span class="visually-hidden">' . EquipmentCompliance::statusLabels()[EquipmentCompliance::OK], $html);
+
+      $profile->update(['id' => $profile->getID(), 'is_active' => 0]);
+      $this->assertNull(MyEquipment::equipmentProfile($person->getID()), 'Un profil désactivé ne s\'affiche pas.');
    }
 
    public function testTheChoiceDisappearsWithThePersonTheLocationOrTheProfile(): void {

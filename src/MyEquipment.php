@@ -105,6 +105,21 @@ final class MyEquipment
    }
 
    /**
+    * Issue #649 : profil de dotation de la personne connectée, et résultat. Même calcul que l'onglet
+    * « Dotation » ; le nombre de requêtes ne dépend pas de son matériel.
+    *
+    * @return array{profile: string, compliant: bool}|null null sans profil actif
+    */
+   public static function equipmentProfile(int $usersId): ?array {
+      $user = new User();
+      $row = $usersId > 0 && $user->getFromDB($usersId) ? EquipmentCompliance::forTarget($user) : null;
+
+      return $row !== null && $row['profile_id'] > 0
+         ? ['profile' => $row['profile'], 'compliant' => $row['status'] === EquipmentCompliance::OK]
+         : null;
+   }
+
+   /**
     * Feuilles signées par l'utilisateur pour ce matériel : feuille du matériel lui-même, ou feuille
     * d'un autre matériel avec lequel il a été remis (écran remis avec l'ordinateur, #166).
     *

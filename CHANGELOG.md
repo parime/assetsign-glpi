@@ -25,6 +25,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Un onglet masqué emporte ses formulaires ; les pages du menu AssetSign et celles de chaque personne ne
   changent pas. À la mise à jour, chaque profil garde les onglets qu'il avait.
 
+- **Liste des profils de dotation plus complète** (#647) : ce que le profil décrit (utilisateur ou lieu), s'il
+  est actif, et un bouton qui ouvre la liste des utilisateurs ou des lieux qui ont ce profil. Les colonnes
+  s'ajoutent une fois aux vues déjà réglées ; elles se retirent comme les autres colonnes de GLPI.
+- **Libre-service : profil de dotation dans « Mon matériel »** (#649). Après le nombre de matériels, le nom du
+  profil de la personne et une icône, conforme ou non conforme. Rien ne s'affiche sans profil actif.
+- **Profil de dotation dans l'action « Modifier » de GLPI** (#650), sur les listes d'utilisateurs et de lieux,
+  pour choisir ou retirer le profil de plusieurs éléments à la fois. Elle remplace l'action « Choisir le profil
+  de dotation ».
+
 ### Changed
 
 - **Réglages plus courts : des listes à choix multiple à la place des séries de cases** (#641). Les États du
