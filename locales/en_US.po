@@ -15521,3 +15521,109 @@ msgid "%d ticket"
 msgid_plural "%d tickets"
 msgstr[0] "%d ticket"
 msgstr[1] "%d tickets"
+
+msgid "Une personne passée dans un groupe ou un profil exclu est retirée si elle n'a pas répondu. Si elle a répondu, ou si vous l'avez ajoutée à la main, elle reste."
+msgstr "A person who has moved to an excluded group or profile is removed if they have not answered. If they have answered, or if you added them by hand, they stay."
+
+msgid "Qui reçoit la demande ?"
+msgstr "Who receives the request?"
+
+msgid "Inclure"
+msgstr "Include"
+
+msgid "Listes vides : toutes les personnes de l'entité. Être dans un seul des groupes suffit. Avec des groupes et des profils, il faut un des groupes et un des profils."
+msgstr "Empty lists: everyone in the entity. Being in one of the groups is enough. With both groups and profiles, a person needs one of the groups and one of the profiles."
+
+msgid "Groupes à inclure"
+msgstr "Groups to include"
+
+msgid "Profils à inclure"
+msgstr "Profiles to include"
+
+msgid "Exclure"
+msgstr "Exclude"
+
+msgid "Un seul groupe ou profil exclu suffit pour ne pas recevoir la demande, même si la personne est aussi dans une sélection à inclure."
+msgstr "One excluded group or profile is enough not to receive the request, even if the person is also in an included selection."
+
+msgid "Groupes à exclure"
+msgstr "Groups to exclude"
+
+msgid "Profils à exclure"
+msgstr "Profiles to exclude"
+
+msgid "Une liste manque ? Votre profil GLPI n'a pas le droit de lire les groupes ou les profils : demandez-le à votre administrateur."
+msgstr "Is a list missing? Your GLPI profile does not have the right to read groups or profiles: ask your administrator for it."
+
+msgid "Une personne présente dans plusieurs groupes ne reçoit qu'une demande."
+msgstr "A person who is in several groups receives only one request."
+
+msgid "Les sous-groupes ne sont pas compris : ajoutez-les à la liste."
+msgstr "Sub-groups are not covered: add them to the list."
+
+msgid "Un profil compte s'il est donné à la personne dans l'entité de la campagne. Pour l'exclusion, un profil hérité d'une entité parente compte aussi."
+msgstr "A profile counts if the person holds it in the campaign entity. For exclusion, a profile inherited from a parent entity counts too."
+
+msgid "Les personnes que vous ajoutez ou ignorez ensuite à la main ne suivent pas ces choix."
+msgstr "People you later add or ignore by hand do not follow these choices."
+
+msgid "Un groupe ou un profil choisi n'existe pas, n'est pas utilisable dans l'entité de la campagne ou n'est pas visible avec vos droits."
+msgstr "A chosen group or profile does not exist, cannot be used in the campaign entity or is not visible with your rights."
+
+msgid "La sélection des groupes et des profils est illisible."
+msgstr "The selection of groups and profiles cannot be read."
+
+#, php-format
+msgid "supprimé de GLPI (n° %d)"
+msgstr "deleted from GLPI (no. %d)"
+
+msgid "Groupes inclus"
+msgstr "Included groups"
+
+msgid "Profils inclus"
+msgstr "Included profiles"
+
+msgid "Groupes exclus"
+msgstr "Excluded groups"
+
+msgid "Profils exclus"
+msgstr "Excluded profiles"
+
+msgid "%s (désactivé)"
+msgstr "%s (disabled)"
+
+msgid "n° %d, non visible avec vos droits"
+msgstr "no. %d, not visible with your rights"
+
+msgid "Choix supprimé de GLPI, désactivé ou non visible : il reste enregistré tant que vous ne le décochez pas."
+msgstr "Choice deleted from GLPI, disabled or not visible: it stays saved until you untick it."
+
+msgid "États du matériel concernés"
+msgstr "Asset statuses concerned"
+
+msgid "Liste vide : l'État du matériel ne déclenche rien."
+msgstr "Empty list: the asset status triggers nothing."
+
+msgid "Choisissez les États qui signifient que le matériel n'est plus dans le parc : perdu, volé, recyclé... Un État parent exclut aussi tous ses sous-États."
+msgstr "Choose the statuses meaning that the asset is no longer in the inventory: lost, stolen, recycled... A parent status also excludes all its child statuses."
+
+msgid "Déjà exclus par les réglages de l'onglet Sortie du parc : %s"
+msgstr "Already excluded by the settings of the “Leaving the inventory” tab: %s"
+
+msgid "Déjà exclus avec leur État parent : %s"
+msgstr "Already excluded with their parent status: %s"
+
+msgid "Types gérés"
+msgstr "Managed types"
+
+msgid "Le plugin n'agit jamais sur un type absent de cette liste. Liste vide : ordinateurs, écrans, périphériques et téléphones."
+msgstr "The plugin never acts on a type missing from this list. Empty list: computers, monitors, devices and phones."
+
+msgid "Consultation seule : votre profil ne permet pas de modifier ces réglages."
+msgstr "View only: your profile does not allow you to change these settings."
+
+msgid "Un État qui n'existe pas ou n'est pas visible dans cette entité n'a pas été enregistré."
+msgstr "A status that does not exist or is not visible in this entity was not saved."
+
+msgid "Un accessoire qui n'existe pas, est désactivé ou n'est pas visible n'a pas été ajouté au kit."
+msgstr "An accessory that does not exist, is disabled or is not visible was not added to the kit."

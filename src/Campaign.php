@@ -31,7 +31,7 @@ use Ticket;
 /**
  * Issue #158 : campagne d'attestation annuelle de détention du matériel (inventaire
  * contradictoire, ISO 27001 A.5.9). Un administrateur fixe un périmètre (entité et ses
- * sous-entités, éventuellement un groupe et/ou un profil) et une date limite ; chaque personne
+ * sous-entités, éventuellement des groupes et des profils, CampaignScope) et une date limite ; chaque personne
  * du périmètre qui détient au moins un matériel géré reçoit une Attestation (liste figée de son
  * matériel au lancement) à confirmer en signant, ou sur laquelle signaler un écart.
  *
@@ -67,6 +67,7 @@ class Campaign extends Compat\Base\CampaignBase
            'campaign'      => $this->fields,
            'stats'         => $this->getStats(),
            'lines'         => $this->getReportLines(),
+           'audience'      => $this->audienceSummary(),
            'status_labels' => Attestation::getStatusLabels(),
            'gap_labels'    => Attestation::getGapLabels(),
            'generated_at'  => Html::convDateTime(date('Y-m-d H:i:s')),
@@ -85,6 +86,37 @@ class Campaign extends Compat\Base\CampaignBase
 
    public static function getIcon(): string {
        return 'ti ti-clipboard-check';
+   }
+
+   /**
+    * Issue #636 : groupes et profils contrôlés sur tous les chemins de création (page, API). launch() les
+    * a déjà contrôlés.
+    *
+    * @param array<string, mixed> $input
+    * @return array<string, mixed>|false
+    */
+   public function prepareInputForAdd($input) {
+       $scope = $input[CampaignScope::COLUMN] ?? null;
+      try {
+         if (!$scope instanceof CampaignScope) {
+             $scope = CampaignScope::fromInput(CampaignScope::decode($scope) + $input, (int) ($input['entities_id'] ?? 0));
+         }
+      } catch (\RuntimeException $e) {
+          Session::addMessageAfterRedirect(htmlescape($e->getMessage()), false, ERROR);
+          return false;
+      }
+       return [CampaignScope::COLUMN => $scope->toJson()] + $input;
+   }
+
+   /**
+    * Issue #636 : la sélection est fixée au lancement.
+    *
+    * @param array<string, mixed> $input
+    * @return array<string, mixed>
+    */
+   public function prepareInputForUpdate($input): array {
+       unset($input[CampaignScope::COLUMN]);
+       return $input;
    }
 
    /**
@@ -228,15 +260,7 @@ class Campaign extends Compat\Base\CampaignBase
     */
    public function getConfigurationSummary(): array {
        $fields = $this->fields;
-       $groupsId = (int) $fields['groups_id'];
-       $profilesId = (int) $fields['profiles_id'];
        $launchedBy = (int) $fields['users_id'];
-       $people = (int) $fields['resign_scope'] === CampaignLogic::SCOPE_SELECTION
-           ? [['label' => __('Personnes', 'assetsign'), 'value' => __('Choisies dans la conformité de la charte', 'assetsign')]]
-           : [
-               ['label' => __('Groupe', 'assetsign'), 'value' => $groupsId > 0 ? (string) \Dropdown::getDropdownName('glpi_groups', $groupsId) : __('Tous les groupes', 'assetsign')],
-               ['label' => __('Profil', 'assetsign'), 'value' => $profilesId > 0 ? (string) \Dropdown::getDropdownName('glpi_profiles', $profilesId) : __('Tous les profils', 'assetsign')],
-           ];
        return [
            ['label' => __('Type de campagne', 'assetsign'), 'value' => match (true) {
                $this->isTerms()   => __('Signature de conditions particulières', 'assetsign'),
@@ -245,11 +269,27 @@ class Campaign extends Compat\Base\CampaignBase
            }],
            ['label' => __('Entité', 'assetsign'), 'value' => (string) \Dropdown::getDropdownName('glpi_entities', (int) $fields['entities_id'])],
            ['label' => __('Sous-entités', 'assetsign'), 'value' => !empty($fields['is_recursive']) ? __('Incluses', 'assetsign') : __('Non incluses', 'assetsign')],
-           ...$people,
+           ...$this->audienceSummary(),
            ['label' => __('Date limite', 'assetsign'), 'value' => (string) ($fields['date_deadline'] ? Html::convDate($fields['date_deadline']) : __('Aucune', 'assetsign'))],
            ['label' => __('Lancée le', 'assetsign'), 'value' => (string) Html::convDateTime($fields['date_creation'])],
            ['label' => __('Lancée par', 'assetsign'), 'value' => $launchedBy > 0 ? getUserName($launchedBy) : __('Tâche automatique', 'assetsign')],
        ];
+   }
+
+   /**
+    * À qui la campagne s'adresse, pour sa page et son rapport PDF.
+    *
+    * @return list<array{label: string, value: string}>
+    */
+   private function audienceSummary(): array {
+      if ((int) $this->fields['resign_scope'] === CampaignLogic::SCOPE_SELECTION) {
+          return [['label' => __('Personnes', 'assetsign'), 'value' => __('Choisies dans la conformité de la charte', 'assetsign')]];
+      }
+      try {
+          return CampaignScope::fromCampaign($this->fields)->summary();
+      } catch (\RuntimeException $e) {
+          return [['label' => __('Personnes', 'assetsign'), 'value' => $e->getMessage()]];
+      }
    }
 
    /**
@@ -269,11 +309,6 @@ class Campaign extends Compat\Base\CampaignBase
     * @return array<string, mixed> critères de $DB->request()
     */
    public static function memberCriteria(array $entities): array {
-       $or = [['glpi_profiles_users.entities_id' => $entities]];
-       $ancestors = array_values(array_map('intval', getAncestorsOf('glpi_entities', array_combine($entities, $entities))));
-      if ($ancestors !== []) {
-          $or[] = ['glpi_profiles_users.entities_id' => $ancestors, 'glpi_profiles_users.is_recursive' => 1];
-      }
        return [
            'SELECT'     => ['glpi_users.id'],
            'DISTINCT'   => true,
@@ -284,9 +319,24 @@ class Campaign extends Compat\Base\CampaignBase
            'WHERE'      => [
                'glpi_users.is_active'  => 1,
                'glpi_users.is_deleted' => 0,
-               ['OR' => $or],
+               self::authorizationCriteria($entities),
            ],
        ];
+   }
+
+   /**
+    * Habilitation valable dans une de ces entités : donnée là, ou récursive dans une entité parente.
+    *
+    * @param list<int> $entities
+    * @return array<string, mixed> critères sur glpi_profiles_users
+    */
+   public static function authorizationCriteria(array $entities): array {
+       $or = [['glpi_profiles_users.entities_id' => $entities]];
+       $ancestors = array_values(array_map('intval', getAncestorsOf('glpi_entities', array_combine($entities, $entities))));
+      if ($ancestors !== []) {
+          $or[] = ['glpi_profiles_users.entities_id' => $ancestors, 'glpi_profiles_users.is_recursive' => 1];
+      }
+       return ['OR' => $or];
    }
 
    /** @return list<int> personnes de memberCriteria() pour une entité, ou une seule d'entre elles */
@@ -391,9 +441,12 @@ class Campaign extends Compat\Base\CampaignBase
     * partir pendant une autre campagne de la même charte : à l'appelant d'écarter les personnes qui ont
     * déjà une demande en cours (CharterCompliance::selectableIds()).
     *
-    * @param array{name: string, entities_id: int, is_recursive: bool, groups_id: int, profiles_id: int, date_deadline: string, type?: int, only_outdated?: bool, charters_id?: int, users_id_manager?: int, users_ids?: list<int>} $input
+    * Issue #636 : `groups`, `profiles`, `excluded_groups` et `excluded_profiles` choisissent les personnes
+    * (CampaignScope) ; sans eux, toutes celles de l'entité.
+    *
+    * @param array{name: string, entities_id: int, is_recursive: bool, groups?: mixed, profiles?: mixed, excluded_groups?: mixed, excluded_profiles?: mixed, date_deadline: string, type?: int, only_outdated?: bool, charters_id?: int, users_id_manager?: int, users_ids?: list<int>} $input
     * @throws \RuntimeException campagne de charte sans charte configurée pour l'entité, ou responsable
-    *   hors du périmètre (issue #573)
+    *   hors du périmètre (issue #573), ou groupe ou profil refusé (issue #636)
     */
    public static function launch(array $input): ?self {
        global $DB;
@@ -403,6 +456,7 @@ class Campaign extends Compat\Base\CampaignBase
            : CampaignLogic::TYPE_HOLDING;
        $managerId = max(0, (int) ($input['users_id_manager'] ?? 0));
        self::assertEligibleManager($managerId, (int) $input['entities_id'], (bool) $input['is_recursive']);
+       $scope = CampaignScope::fromInput($input, (int) $input['entities_id']);
        $selected = null;
       if ($type === CampaignLogic::TYPE_CHARTER && isset($input['users_ids'])) {
           $selected = array_values(array_intersect(
@@ -467,8 +521,7 @@ class Campaign extends Compat\Base\CampaignBase
            'charter_revision_date' => $charterItem?->fields['revision_date'] ?? null,
            'entities_id'     => $input['entities_id'],
            'is_recursive'    => $input['is_recursive'] ? 1 : 0,
-           'groups_id'       => $input['groups_id'],
-           'profiles_id'     => $input['profiles_id'],
+           CampaignScope::COLUMN => $scope,
            'date_deadline'   => $input['date_deadline'] !== '' ? $input['date_deadline'] : null,
            'status'          => CampaignLogic::CAMPAIGN_OPEN,
            'users_id'        => Session::getLoginUserID() ?: 0,
@@ -702,15 +755,21 @@ class Campaign extends Compat\Base\CampaignBase
 
    /**
     * Personnes actives ayant une habilitation dans le périmètre (entité, sous-entités si
-    * récursif), filtrées par groupe et/ou profil si renseignés.
+    * récursif), filtrées par les groupes et profils choisis (issue #636). Une personne présente dans
+    * plusieurs groupes n'apparaît qu'une fois.
     *
     * @return list<int>
+    * @throws \RuntimeException groupe ou profil choisi supprimé de GLPI : jamais une liste élargie
     */
    public function findUsersInScope(): array {
        global $DB;
 
+       $scope = CampaignScope::fromCampaign($this->fields);
+      if (!$scope->isIntact()) {
+          throw new \RuntimeException(CampaignPeople::lostScopeMessage());
+      }
        $entitiesId = (int) $this->fields['entities_id'];
-       $entityIds = !empty($this->fields['is_recursive']) ? array_values(getSonsOf('glpi_entities', $entitiesId)) : [$entitiesId];
+       $entityIds = !empty($this->fields['is_recursive']) ? array_values(array_map('intval', getSonsOf('glpi_entities', $entitiesId))) : [$entitiesId];
        $criteria = [
            'SELECT'     => ['glpi_users.id'],
            'DISTINCT'   => true,
@@ -725,13 +784,7 @@ class Campaign extends Compat\Base\CampaignBase
            ],
            'ORDER'      => 'glpi_users.id',
        ];
-       if ((int) $this->fields['profiles_id'] > 0) {
-          $criteria['WHERE']['glpi_profiles_users.profiles_id'] = (int) $this->fields['profiles_id'];
-       }
-       if ((int) $this->fields['groups_id'] > 0) {
-          $criteria['INNER JOIN']['glpi_groups_users'] = ['FKEY' => ['glpi_groups_users' => 'users_id', 'glpi_users' => 'id']];
-          $criteria['WHERE']['glpi_groups_users.groups_id'] = (int) $this->fields['groups_id'];
-       }
+       $criteria = $scope->restrict($criteria, $entityIds);
 
        return array_map('intval', array_column(iterator_to_array($DB->request($criteria), false), 'id'));
    }
@@ -994,8 +1047,6 @@ class Campaign extends Compat\Base\CampaignBase
               'only_outdated' => $onlyOutdated,
               'entities_id'   => $plan['entities_id'],
               'is_recursive'  => $plan['is_recursive'],
-              'groups_id'     => 0,
-              'profiles_id'   => 0,
               'date_deadline' => date('Y-m-d', strtotime('+' . $plan['deadline_days'] . ' days')),
           ]);
       } catch (\RuntimeException $e) {
@@ -1206,8 +1257,6 @@ class Campaign extends Compat\Base\CampaignBase
            'is_on_demand'                 => 1,
            'entities_id'                  => $entitiesId,
            'is_recursive'                 => 1,
-           'groups_id'                    => 0,
-           'profiles_id'                  => 0,
            'date_deadline'                => null,
            'status'                       => CampaignLogic::CAMPAIGN_OPEN,
            'users_id'                     => 0,
@@ -1369,8 +1418,7 @@ class Campaign extends Compat\Base\CampaignBase
                 `resign_scope` tinyint NOT NULL DEFAULT 0,
                 `entities_id` int unsigned NOT NULL DEFAULT 0,
                 `is_recursive` tinyint NOT NULL DEFAULT 1,
-                `groups_id` int unsigned NOT NULL DEFAULT 0,
-                `profiles_id` int unsigned NOT NULL DEFAULT 0,
+                `people_scope` text,
                 `date_deadline` date DEFAULT NULL,
                 `status` tinyint NOT NULL DEFAULT 0,
                 `users_id` int unsigned NOT NULL DEFAULT 0,
@@ -1424,5 +1472,7 @@ class Campaign extends Compat\Base\CampaignBase
           $migration->migrationOneTable($table);
           $DB->update($table, ['resign_scope' => CampaignLogic::SCOPE_UNKNOWN], ['type' => CampaignLogic::TYPE_CHARTER, 'is_on_demand' => 0]);
       }
+       // Issue #636 : plusieurs groupes et profils, à inclure et à exclure.
+       CampaignScope::migrate($migration, $table);
    }
 }

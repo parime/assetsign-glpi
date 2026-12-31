@@ -38,6 +38,8 @@
         <div class="col-lg-5">
           <h5>{{ __('Synchroniser la liste', 'assetsign') }}</h5>
           <p class="text-muted">{{ __('Compare la liste au périmètre choisi au lancement : arrivées, départs, changements de groupe ou de profil. Vous voyez les changements avant de les appliquer.', 'assetsign') }}</p>
+          {# Issue #636 #}
+          <p class="text-muted">{{ __('Une personne passée dans un groupe ou un profil exclu est retirée si elle n\'a pas répondu. Si elle a répondu, ou si vous l\'avez ajoutée à la main, elle reste.', 'assetsign') }}</p>
           <a href="{{ page_url }}&sync=1#assetsign-campaign-sync" class="btn btn-outline-secondary btn-sm"><i class="ti ti-refresh me-1"></i>{{ __('Voir les changements', 'assetsign') }}</a>
           {# Issue #628 #}
           {% if people.has_equipment|default(false) %}

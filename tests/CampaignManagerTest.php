@@ -266,7 +266,7 @@ final class CampaignManagerTest extends AssetsignTestCase
        $this->attestation($campaign, $manager, CampaignLogic::ATTESTATION_CONFIRMED, ['comment' => 'Commentaire confidentiel', 'date_answered' => date('Y-m-d H:i:s')]);
 
        $summary = $campaign->getConfigurationSummary();
-       $this->assertCount(8, $summary);
+       $this->assertCount(10, $summary);
        $values = array_column($summary, 'value');
        $this->assertStringContainsString('groupe', $values[3]);
        $this->assertNotContains('', $values);

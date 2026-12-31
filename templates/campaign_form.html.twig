@@ -63,14 +63,6 @@
                 <span class="form-check-label">{{ __('Inclure les sous-entités', 'assetsign') }}</span>
               </label>
             </div>
-            <div class="col-md-3">
-              <label class="form-label">{{ __('Groupe (facultatif)', 'assetsign') }}</label>
-              {{ group_dropdown|raw }}
-            </div>
-            <div class="col-md-3">
-              <label class="form-label">{{ __('Profil (facultatif)', 'assetsign') }}</label>
-              {{ profile_dropdown|raw }}
-            </div>
             {# Issue #573 : liste générée par GLPI (User::dropdown()). #}
             <div class="col-md-6">
               <label class="form-label">{{ __('Responsable de la campagne (facultatif)', 'assetsign') }}</label>
@@ -78,6 +70,7 @@
               <div class="form-text">{{ __('Cette personne suit l\'avancement de la campagne depuis « Mon matériel et mes documents », même sans droit sur AssetSign.', 'assetsign') }}</div>
             </div>
           </div>
+          {{ include('@assetsign/_campaign_scope.html.twig', {scope: scope}, with_context = false) }}
           <button type="submit" name="launch" value="1" class="btn btn-primary mt-3"><i class="ti ti-send me-1"></i>{{ __('Lancer la campagne', 'assetsign') }}</button>
           <a href="{{ list_url }}" class="btn btn-link mt-3">{{ __('Retour aux campagnes', 'assetsign') }}</a>
         </form>

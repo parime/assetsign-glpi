@@ -7,6 +7,35 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Campagnes : plusieurs groupes et profils, à inclure et à exclure** (#636). Les listes à choix multiple de
+  GLPI remplacent les deux listes simples du formulaire de lancement. Une personne présente dans plusieurs
+  groupes ne reçoit qu'une demande, et un seul groupe ou profil exclu suffit pour ne pas être invité. La
+  synchronisation suit ces choix ; une réponse déjà donnée, une personne ajoutée ou ignorée à la main ne
+  changent jamais. La sélection figure sur la page de la campagne et dans son rapport PDF. Les campagnes
+  existantes gardent leur groupe et leur profil, avec le même résultat. Si un groupe ou un profil choisi est
+  supprimé de GLPI, la synchronisation le signale et ne change rien. Une liste n'est proposée qu'avec le
+  droit de lecture GLPI correspondant (« Groupes », « Profils »). Par l'API de GLPI, `people_scope` remplace
+  `groups_id` et `profiles_id`, encore acceptés à la création.
+
+### Changed
+
+- **Réglages plus courts : des listes à choix multiple à la place des séries de cases** (#641). Les États du
+  matériel (attribution, restitution, don, vente, destruction, réforme, « en réparation », « en stock »,
+  matériel retiré), les types de matériel gérés ou affichés sur les plans et les accessoires d'un kit se
+  choisissent dans la liste de GLPI, avec recherche. Les choix enregistrés sont repris tels quels. Un choix
+  supprimé de GLPI, désactivé ou non visible s'affiche sous la liste et reste enregistré tant qu'on ne le décoche pas. Sans
+  droit de modification, les listes sont grisées et le bouton « Enregistrer » n'est plus proposé.
+- **Contrôles d'accès vérifiés aussi sur GLPI 12** par l'intégration continue, avec les mêmes exigences que sur
+  GLPI 11. Aucun changement à l'écran.
+
+### Fixed
+
+- **Textes illisibles dans les palettes sombres de GLPI** (#643). Aide des formulaires, textes et boutons de
+  couleur, étiquettes et fonds clairs des écrans du plugin suivent maintenant le thème, en palette sombre
+  comme en palette claire. Les écrans de GLPI ne sont pas modifiés.
+
 ## [2.53.0] - 2026-12-31
 
 - Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).

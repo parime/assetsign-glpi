@@ -1,0 +1,47 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #641 : liste à choix multiple de GLPI. Un choix enregistré que la liste ne propose plus
+   s'affiche dessous, coché : dans la liste, GLPI le mettrait en tête de toute recherche.
+   Paramètres : choice (MultipleChoice::formData()), name, label, can_edit, help (facultatif) ; no_label si l'écran affiche déjà
+   le libellé. GLPI envoie une valeur vide quand la liste est vidée. #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{# Le champ de recherche de la liste n'a pas de nom propre : le groupe le donne aux lecteurs d'écran. #}
+<div class="row" role="group" aria-label="{{ label }}">
+  {{ fields.dropdownField(choice.itemtype, name, choice.values, label, {
+    multiple: true,
+    is_horizontal: false,
+    full_width: true,
+    addicon: false,
+    no_label: no_label|default(false),
+    aria_label: label,
+    entity: choice.entity,
+    entity_sons: choice.entity_sons,
+    condition: choice.condition,
+    used: choice.hidden,
+    specific_tags: can_edit ? {} : {disabled: 'disabled'},
+  }) }}
+</div>
+{% if help|default('') is not empty %}<div class="form-text mt-0 mb-2">{{ help }}</div>{% endif %}
+{% if choice.unusual is not empty %}
+  <div class="mb-2">
+    {% for id, unusual_label in choice.unusual %}
+      <label class="form-check form-check-inline mb-1">
+        <input type="checkbox" class="form-check-input" name="{{ name }}[]" value="{{ id }}" checked {{ can_edit ? '' : 'disabled' }}>
+        <span class="form-check-label">{{ unusual_label }}</span>
+      </label>
+    {% endfor %}
+    <div class="form-text mt-0"><i class="ti ti-info-circle me-1"></i>{{ __('Choix supprimé de GLPI, désactivé ou non visible : il reste enregistré tant que vous ne le décochez pas.', 'assetsign') }}</div>
+  </div>
+{% endif %}

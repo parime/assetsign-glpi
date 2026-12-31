@@ -15753,3 +15753,109 @@ msgid "%d ticket"
 msgid_plural "%d tickets"
 msgstr[0] "%d chamado"
 msgstr[1] "%d chamados"
+
+msgid "Une personne passée dans un groupe ou un profil exclu est retirée si elle n'a pas répondu. Si elle a répondu, ou si vous l'avez ajoutée à la main, elle reste."
+msgstr "Uma pessoa que passou para um grupo ou perfil excluído é retirada se não respondeu. Se respondeu, ou se você a adicionou manualmente, ela permanece."
+
+msgid "Qui reçoit la demande ?"
+msgstr "Quem recebe a solicitação?"
+
+msgid "Inclure"
+msgstr "Incluir"
+
+msgid "Listes vides : toutes les personnes de l'entité. Être dans un seul des groupes suffit. Avec des groupes et des profils, il faut un des groupes et un des profils."
+msgstr "Listas vazias: todas as pessoas da entidade. Basta estar em um dos grupos. Com grupos e perfis, é preciso ter um dos grupos e um dos perfis."
+
+msgid "Groupes à inclure"
+msgstr "Grupos a incluir"
+
+msgid "Profils à inclure"
+msgstr "Perfis a incluir"
+
+msgid "Exclure"
+msgstr "Excluir"
+
+msgid "Un seul groupe ou profil exclu suffit pour ne pas recevoir la demande, même si la personne est aussi dans une sélection à inclure."
+msgstr "Basta um único grupo ou perfil excluído para não receber a solicitação, mesmo que a pessoa também esteja em uma seleção a incluir."
+
+msgid "Groupes à exclure"
+msgstr "Grupos a excluir"
+
+msgid "Profils à exclure"
+msgstr "Perfis a excluir"
+
+msgid "Une liste manque ? Votre profil GLPI n'a pas le droit de lire les groupes ou les profils : demandez-le à votre administrateur."
+msgstr "Falta uma lista? Seu perfil do GLPI não tem direito de ler os grupos ou os perfis: peça ao seu administrador."
+
+msgid "Une personne présente dans plusieurs groupes ne reçoit qu'une demande."
+msgstr "Uma pessoa presente em vários grupos recebe apenas uma solicitação."
+
+msgid "Les sous-groupes ne sont pas compris : ajoutez-les à la liste."
+msgstr "Os subgrupos não estão incluídos: adicione-os à lista."
+
+msgid "Un profil compte s'il est donné à la personne dans l'entité de la campagne. Pour l'exclusion, un profil hérité d'une entité parente compte aussi."
+msgstr "Um perfil conta se a pessoa o tem na entidade da campanha. Para a exclusão, um perfil herdado de uma entidade superior também conta."
+
+msgid "Les personnes que vous ajoutez ou ignorez ensuite à la main ne suivent pas ces choix."
+msgstr "As pessoas que você adicionar ou ignorar depois manualmente não seguem essas escolhas."
+
+msgid "Un groupe ou un profil choisi n'existe pas, n'est pas utilisable dans l'entité de la campagne ou n'est pas visible avec vos droits."
+msgstr "Um grupo ou perfil escolhido não existe, não pode ser usado na entidade da campanha ou não é visível com os seus direitos."
+
+msgid "La sélection des groupes et des profils est illisible."
+msgstr "A seleção de grupos e perfis não pode ser lida."
+
+#, php-format
+msgid "supprimé de GLPI (n° %d)"
+msgstr "excluído do GLPI (nº %d)"
+
+msgid "Groupes inclus"
+msgstr "Grupos incluídos"
+
+msgid "Profils inclus"
+msgstr "Perfis incluídos"
+
+msgid "Groupes exclus"
+msgstr "Grupos excluídos"
+
+msgid "Profils exclus"
+msgstr "Perfis excluídos"
+
+msgid "%s (désactivé)"
+msgstr "%s (desativado)"
+
+msgid "n° %d, non visible avec vos droits"
+msgstr "nº %d, não visível com suas permissões"
+
+msgid "Choix supprimé de GLPI, désactivé ou non visible : il reste enregistré tant que vous ne le décochez pas."
+msgstr "Opção excluída do GLPI, desativada ou não visível: continua salva até que você a desmarque."
+
+msgid "États du matériel concernés"
+msgstr "Status do ativo envolvidos"
+
+msgid "Liste vide : l'État du matériel ne déclenche rien."
+msgstr "Lista vazia: o status do ativo não aciona nada."
+
+msgid "Choisissez les États qui signifient que le matériel n'est plus dans le parc : perdu, volé, recyclé... Un État parent exclut aussi tous ses sous-États."
+msgstr "Escolha os status que significam que o ativo não está mais no parque: perdido, roubado, reciclado... Um status pai também exclui todos os seus substatus."
+
+msgid "Déjà exclus par les réglages de l'onglet Sortie du parc : %s"
+msgstr "Já excluídos pelas configurações da aba “Saída do parque”: %s"
+
+msgid "Déjà exclus avec leur État parent : %s"
+msgstr "Já excluídos com seu status pai: %s"
+
+msgid "Types gérés"
+msgstr "Tipos gerenciados"
+
+msgid "Le plugin n'agit jamais sur un type absent de cette liste. Liste vide : ordinateurs, écrans, périphériques et téléphones."
+msgstr "O plugin nunca age sobre um tipo ausente desta lista. Lista vazia: computadores, monitores, periféricos e telefones."
+
+msgid "Consultation seule : votre profil ne permet pas de modifier ces réglages."
+msgstr "Somente consulta: seu perfil não permite alterar estas configurações."
+
+msgid "Un État qui n'existe pas ou n'est pas visible dans cette entité n'a pas été enregistré."
+msgstr "Um status que não existe ou não é visível nesta entidade não foi salvo."
+
+msgid "Un accessoire qui n'existe pas, est désactivé ou n'est pas visible n'a pas été ajouté au kit."
+msgstr "Um acessório que não existe, está desativado ou não é visível não foi adicionado ao kit."

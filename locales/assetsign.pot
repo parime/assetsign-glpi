@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 01:33+0000\n"
+"POT-Creation-Date: 2026-12-31 05:35+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -111,7 +111,7 @@ msgid "Charte informatique"
 msgstr ""
 
 #: front/attestation.form.php:123 front/chartercompliance.php:94
-#: src/Campaign.php:451 templates/campaign_form.html.twig
+#: src/Campaign.php:505 templates/campaign_form.html.twig
 #: templates/pdf/attestation.html.twig
 #, php-format
 msgid "%1$s, révision %2$s"
@@ -143,40 +143,40 @@ msgstr ""
 msgid "Passation groupée"
 msgstr ""
 
-#: front/campaign.form.php:66 front/campaign.form.php:98
+#: front/campaign.form.php:65 front/campaign.form.php:96
 #: front/chartercompliance.php:71
 msgid "La campagne n'a pas pu être créée."
 msgstr ""
 
-#: front/campaign.form.php:124 front/mysignatures.php:152
+#: front/campaign.form.php:122 front/mysignatures.php:152
 msgid "Campagne clôturée : les attestations ne peuvent plus être modifiées."
 msgstr ""
 
-#: front/campaign.form.php:153
+#: front/campaign.form.php:151
 msgid "Campagne renommée."
 msgstr ""
 
-#: front/campaign.form.php:168
+#: front/campaign.form.php:166
 msgid "Responsable de la campagne enregistré."
 msgstr ""
 
-#: front/campaign.form.php:196
+#: front/campaign.form.php:194
 msgid "Campagne supprimée."
 msgstr ""
 
-#: front/campaign.form.php:212 templates/campaign_form.html.twig
+#: front/campaign.form.php:210 templates/campaign_form.html.twig
 #: templates/my_campaign.html.twig
 msgid "Date de réponse"
 msgstr ""
 
-#: front/campaign.form.php:212 src/UsageReport.php:317
+#: front/campaign.form.php:210 src/UsageReport.php:317
 #: templates/campaign_form.html.twig templates/my_campaign.html.twig
 #: templates/pdf/campaign_report.html.twig templates/renewal_change.html.twig
 #: templates/usage_report.html.twig
 msgid "Matériels"
 msgstr ""
 
-#: front/campaign.form.php:212 templates/_campaign_equipment_sync.html.twig
+#: front/campaign.form.php:210 templates/_campaign_equipment_sync.html.twig
 #: templates/_campaign_ignored.html.twig templates/_campaign_people.html.twig
 #: templates/campaign_form.html.twig templates/charter_compliance.html.twig
 #: templates/deadline_calendar.html.twig
@@ -186,7 +186,7 @@ msgstr ""
 msgid "Personne"
 msgstr ""
 
-#: front/campaign.form.php:213 src/Movement.php:198
+#: front/campaign.form.php:211 src/Movement.php:198
 #: src/NotificationTargetAttestation.php:128 templates/assetsign_form.html.twig
 #: templates/custodycase_form.html.twig templates/custodycase_tab.html.twig
 #: templates/maintenance_create.html.twig templates/maintenance_form.html.twig
@@ -200,13 +200,13 @@ msgstr ""
 msgid "Commentaire"
 msgstr ""
 
-#: front/campaign.form.php:213 templates/_campaign_progress.html.twig
+#: front/campaign.form.php:211 templates/_campaign_progress.html.twig
 #: templates/campaign_form.html.twig templates/departure_list.html.twig
 #: templates/my_campaign.html.twig
 msgid "Relances"
 msgstr ""
 
-#: front/campaign.form.php:213 front/mysignatures.php:234
+#: front/campaign.form.php:211 front/mysignatures.php:234
 #: src/NotificationTargetAttestation.php:129 src/PassportEvent.php:1097
 #: templates/_intervention_summary.html.twig
 #: templates/maintenance_tab.html.twig templates/pdf/_intervention.html.twig
@@ -214,25 +214,25 @@ msgstr ""
 msgid "Ticket"
 msgstr ""
 
-#: front/campaign.form.php:213 templates/campaign_form.html.twig
+#: front/campaign.form.php:211 templates/campaign_form.html.twig
 #: templates/pdf/campaign_report.html.twig
 msgid "Écart"
 msgstr ""
 
-#: front/campaign.form.php:215 templates/_campaign_ignored.html.twig
+#: front/campaign.form.php:213 templates/_campaign_ignored.html.twig
 #: templates/pdf/campaign_report.html.twig
 msgid "Justificatif"
 msgstr ""
 
-#: front/campaign.form.php:215
+#: front/campaign.form.php:213
 msgid "Modification de la liste"
 msgstr ""
 
-#: front/campaign.form.php:215
+#: front/campaign.form.php:213
 msgid "Modifié le"
 msgstr ""
 
-#: front/campaign.form.php:215
+#: front/campaign.form.php:213
 msgid "Modifié par"
 msgstr ""
 
@@ -603,7 +603,7 @@ msgstr ""
 msgid "Retours en attente"
 msgstr ""
 
-#: front/setup.php:42 src/CampaignPeople.php:89
+#: front/setup.php:42 src/CampaignPeople.php:88
 msgid "Action inconnue."
 msgstr ""
 
@@ -659,7 +659,7 @@ msgstr ""
 msgid "Attestation annulée : elle ne compte plus pour la sortie du matériel."
 msgstr ""
 
-#: hook.php:264 src/Config.php:314
+#: hook.php:264 src/Config.php:320
 msgid "Assetsign & signature"
 msgstr ""
 
@@ -1890,7 +1890,7 @@ msgstr ""
 msgid "Écart signalé"
 msgstr ""
 
-#: src/Attestation.php:65 src/CampaignPeople.php:299
+#: src/Attestation.php:65 src/CampaignPeople.php:298
 #: src/CharterCompliance.php:73
 msgid "Ignorée"
 msgstr ""
@@ -2105,77 +2105,53 @@ msgstr ""
 msgid "Cochez au moins un matériel à transférer."
 msgstr ""
 
-#: src/Campaign.php:83
+#: src/Campaign.php:84
 msgid "Campagne d'attestation"
 msgid_plural "Campagnes d'attestation"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Campaign.php:118
+#: src/Campaign.php:150
 msgid ""
 "Cette campagne contient des réponses : cochez la case de confirmation pour "
 "la supprimer."
 msgstr ""
 
-#: src/Campaign.php:136
+#: src/Campaign.php:168
 #, php-format
 msgid ""
 "Campagne « %1$s » supprimée le %2$s. Empreinte SHA-256 du PDF signé : %3$s"
 msgstr ""
 
-#: src/Campaign.php:167
+#: src/Campaign.php:199
 msgid "Ouvertes"
 msgstr ""
 
-#: src/Campaign.php:168
+#: src/Campaign.php:200
 msgid "Ouvertes, date limite dépassée"
 msgstr ""
 
-#: src/Campaign.php:169
+#: src/Campaign.php:201
 msgid "Clôturées"
 msgstr ""
 
-#: src/Campaign.php:235
-msgid "Choisies dans la conformité de la charte"
-msgstr ""
-
-#: src/Campaign.php:235 templates/equipment_compliance.html.twig
-msgid "Personnes"
-msgstr ""
-
-#: src/Campaign.php:237 src/Replacement.php:76
-msgid "Groupe"
-msgstr ""
-
-#: src/Campaign.php:237
-msgid "Tous les groupes"
-msgstr ""
-
-#: src/Campaign.php:238
-msgid "Profil"
-msgstr ""
-
-#: src/Campaign.php:238
-msgid "Tous les profils"
-msgstr ""
-
-#: src/Campaign.php:241
+#: src/Campaign.php:265
 msgid "Type de campagne"
 msgstr ""
 
-#: src/Campaign.php:242
+#: src/Campaign.php:266
 msgid "Signature de conditions particulières"
 msgstr ""
 
-#: src/Campaign.php:243 templates/campaign_form.html.twig
+#: src/Campaign.php:267 templates/campaign_form.html.twig
 msgid "Signature de la charte informatique"
 msgstr ""
 
-#: src/Campaign.php:244 templates/campaign_form.html.twig
+#: src/Campaign.php:268 templates/campaign_form.html.twig
 msgid "Attestation de détention du matériel"
 msgstr ""
 
-#: src/Campaign.php:246 src/ProofExport.php:619 src/UsageReport.php:300
+#: src/Campaign.php:270 src/ProofExport.php:619 src/UsageReport.php:300
 #: templates/campaign_form.html.twig
 #: templates/charter_compliance_campaign.html.twig
 #: templates/charter_form.html.twig templates/config_entity_tab.html.twig
@@ -2186,23 +2162,23 @@ msgstr ""
 msgid "Entité"
 msgstr ""
 
-#: src/Campaign.php:247
+#: src/Campaign.php:271
 msgid "Incluses"
 msgstr ""
 
-#: src/Campaign.php:247
+#: src/Campaign.php:271
 msgid "Non incluses"
 msgstr ""
 
-#: src/Campaign.php:247
+#: src/Campaign.php:271
 msgid "Sous-entités"
 msgstr ""
 
-#: src/Campaign.php:249 templates/charter_list.html.twig
+#: src/Campaign.php:273 templates/charter_list.html.twig
 msgid "Aucune"
 msgstr ""
 
-#: src/Campaign.php:249 src/NotificationTargetAttestation.php:125
+#: src/Campaign.php:273 src/NotificationTargetAttestation.php:125
 #: templates/_my_campaigns.html.twig templates/campaign_form.html.twig
 #: templates/campaign_list.html.twig
 #: templates/charter_compliance_campaign.html.twig
@@ -2210,200 +2186,209 @@ msgstr ""
 msgid "Date limite"
 msgstr ""
 
-#: src/Campaign.php:250 templates/pdf/campaign_report.html.twig
+#: src/Campaign.php:274 templates/pdf/campaign_report.html.twig
 msgid "Lancée le"
 msgstr ""
 
-#: src/Campaign.php:251
+#: src/Campaign.php:275
 msgid "Lancée par"
 msgstr ""
 
-#: src/Campaign.php:251
+#: src/Campaign.php:275
 msgid "Tâche automatique"
 msgstr ""
 
-#: src/Campaign.php:306
+#: src/Campaign.php:286
+msgid "Choisies dans la conformité de la charte"
+msgstr ""
+
+#: src/Campaign.php:286 src/Campaign.php:291
+#: templates/equipment_compliance.html.twig
+msgid "Personnes"
+msgstr ""
+
+#: src/Campaign.php:356
 msgid ""
 "Cette personne ne peut pas être responsable : son compte doit être actif et "
 "habilité dans l'entité de la campagne."
 msgstr ""
 
-#: src/Campaign.php:317
+#: src/Campaign.php:367
 msgid "Le responsable de cette campagne ne peut plus être modifié."
 msgstr ""
 
-#: src/Campaign.php:373 templates/my_campaign.html.twig
+#: src/Campaign.php:423 templates/my_campaign.html.twig
 msgid ""
 "Vous pourrez clôturer cette campagne quand tout le monde aura répondu ou "
 "quand la date limite sera passée."
 msgstr ""
 
-#: src/Campaign.php:413
+#: src/Campaign.php:467
 msgid ""
 "Aucune personne à inviter : celles que vous avez choisies sont en règle, ont "
 "déjà une demande en cours ou ne sont plus dans le périmètre."
 msgstr ""
 
-#: src/Campaign.php:425
+#: src/Campaign.php:479
 #, php-format
 msgid ""
 "La charte « %s » n'a pas de contenu : complétez-la dans la Configuration, "
 "onglet Chartes informatiques."
 msgstr ""
 
-#: src/Campaign.php:426 templates/campaign_form.html.twig
+#: src/Campaign.php:480 templates/campaign_form.html.twig
 msgid ""
 "Aucune charte informatique n'est configurée pour cette entité : renseignez "
 "la charte du gabarit d'attribution par défaut ou le lien vers la charte dans "
 "la Configuration."
 msgstr ""
 
-#: src/Campaign.php:433
+#: src/Campaign.php:487
 #, php-format
 msgid ""
 "La campagne de charte « %s » est encore en cours pour cette entité : "
 "attendez sa date limite ou clôturez-la avant d'en lancer une nouvelle."
 msgstr ""
 
-#: src/Campaign.php:446
+#: src/Campaign.php:500
 msgid ""
 "Aucun détenteur actuel n'a signé une ancienne version de ces conditions : "
 "aucune nouvelle signature à demander."
 msgstr ""
 
-#: src/Campaign.php:447
+#: src/Campaign.php:501
 msgid ""
 "Personne n'a signé une ancienne version de la charte : aucune re-signature à "
 "lancer."
 msgstr ""
 
-#: src/Campaign.php:455
+#: src/Campaign.php:509
 #, php-format
 msgid "Charte informatique, nouvelle version du %s"
 msgstr ""
 
-#: src/Campaign.php:456
+#: src/Campaign.php:510
 #, php-format
 msgid "Charte informatique %s"
 msgstr ""
 
-#: src/Campaign.php:457 templates/campaign_form.html.twig
+#: src/Campaign.php:511 templates/campaign_form.html.twig
 #, php-format
 msgid "Attestation de détention %s"
 msgstr ""
 
-#: src/Campaign.php:524
+#: src/Campaign.php:577
 #, php-format
 msgid ""
 "Campagne lancée : %1$d personne(s) déjà invitée(s) sur %2$d. Les autres "
 "invitations partent automatiquement."
 msgstr ""
 
-#: src/Campaign.php:530
+#: src/Campaign.php:583
 #, php-format
 msgid ""
 "Campagne lancée : %d personne(s) invitée(s) à signer les nouvelles "
 "conditions particulières."
 msgstr ""
 
-#: src/Campaign.php:531
+#: src/Campaign.php:584
 #, php-format
 msgid ""
 "Campagne lancée : %d personne(s) invitée(s) à signer la charte informatique."
 msgstr ""
 
-#: src/Campaign.php:532
+#: src/Campaign.php:585
 #, php-format
 msgid "Campagne lancée : %d personne(s) invitée(s) à attester leur matériel."
 msgstr ""
 
-#: src/Campaign.php:557
+#: src/Campaign.php:610
 msgid "L'invitation n'a pas pu être enregistrée."
 msgstr ""
 
-#: src/Campaign.php:637
+#: src/Campaign.php:690
 msgid "Cette charte n'est pas active ou ne concerne pas cette entité."
 msgstr ""
 
-#: src/Campaign.php:789
+#: src/Campaign.php:842
 msgid "Une relance est déjà en cours : elle continue automatiquement."
 msgstr ""
 
-#: src/Campaign.php:792
+#: src/Campaign.php:845
 #, php-format
 msgid ""
 "%1$d relance(s) envoyée(s) sur %2$d. Les autres partent automatiquement."
 msgstr ""
 
-#: src/Campaign.php:793
+#: src/Campaign.php:846
 #, php-format
 msgid "%d relance(s) envoyée(s)."
 msgstr ""
 
-#: src/Campaign.php:807
+#: src/Campaign.php:860
 msgid "Indiquez un nom pour la campagne."
 msgstr ""
 
-#: src/Campaign.php:810
+#: src/Campaign.php:863
 #, php-format
 msgid "Le nom est limité à %d caractères."
 msgstr ""
 
-#: src/Campaign.php:817
+#: src/Campaign.php:870
 msgid "La campagne n'a pas pu être renommée."
 msgstr ""
 
-#: src/Campaign.php:820
+#: src/Campaign.php:873
 #, php-format
 msgid "Campagne renommée : « %1$s » devient « %2$s »"
 msgstr ""
 
-#: src/Campaign.php:859
+#: src/Campaign.php:912
 msgid ""
 "Campagnes d'attestation et de charte : relances jusqu'à la date limite, "
 "ticket des chartes non signées, renouvellement annuel de la charte"
 msgstr ""
 
-#: src/Campaign.php:860
+#: src/Campaign.php:913
 msgid ""
 "Campagnes d'attestation et de charte : envoi par lots des invitations et des "
 "relances groupées"
 msgstr ""
 
-#: src/Campaign.php:912
+#: src/Campaign.php:965
 #, php-format
 msgid ""
 "Les conditions particulières de la campagne « %1$s » n'ont pas été signées "
 "avant le %2$s par :"
 msgstr ""
 
-#: src/Campaign.php:913
+#: src/Campaign.php:966
 #, php-format
 msgid ""
 "La charte informatique de la campagne « %1$s » n'a pas été signée avant le "
 "%2$s par :"
 msgstr ""
 
-#: src/Campaign.php:926
+#: src/Campaign.php:979
 #, php-format
 msgid "Conditions particulières non signées : %1$d personne(s) (%2$s)"
 msgstr ""
 
-#: src/Campaign.php:927
+#: src/Campaign.php:980
 #, php-format
 msgid "Charte informatique non signée : %1$d personne(s) (%2$s)"
 msgstr ""
 
-#: src/Campaign.php:1199
+#: src/Campaign.php:1250
 #, php-format
 msgid "%1$s, révision %2$s (signature à la demande)"
 msgstr ""
 
-#: src/Campaign.php:1216 src/Charter.php:615 src/Charter.php:641
+#: src/Campaign.php:1265 src/Charter.php:615 src/Charter.php:641
 msgid "Cette charte n'est pas disponible à la signature."
 msgstr ""
 
-#: src/Campaign.php:1268
+#: src/Campaign.php:1317
 msgid "Fiches de remise"
 msgstr ""
 
@@ -2413,7 +2398,7 @@ msgid ""
 "détention."
 msgstr ""
 
-#: src/CampaignEquipment.php:144 src/CampaignPeople.php:186
+#: src/CampaignEquipment.php:144 src/CampaignPeople.php:185
 msgid ""
 "La liste a changé depuis l'aperçu : vérifiez le nouvel aperçu avant "
 "d'appliquer."
@@ -2429,120 +2414,165 @@ msgid ""
 "Matériel synchronisé : %1$s (%2$d ajouté(s), %3$d retiré(s), %4$d corrigé(s))"
 msgstr ""
 
-#: src/CampaignPeople.php:71
+#: src/CampaignPeople.php:70
 msgid "Personne ajoutée : elle reçoit la même demande que les autres."
 msgstr ""
 
-#: src/CampaignPeople.php:74
+#: src/CampaignPeople.php:73
 msgid "Personne ignorée : elle n'est plus relancée et ne peut plus signer."
 msgstr ""
 
-#: src/CampaignPeople.php:77
+#: src/CampaignPeople.php:76
 msgid "Personne réintégrée : elle peut de nouveau répondre."
 msgstr ""
 
-#: src/CampaignPeople.php:81
+#: src/CampaignPeople.php:80
 #, php-format
 msgid ""
 "Liste synchronisée : %1$d ajout(s), %2$d réintégration(s), %3$d retrait(s)."
 msgstr ""
 
-#: src/CampaignPeople.php:102
+#: src/CampaignPeople.php:101
 #, php-format
 msgid ""
 "Matériel synchronisé : %1$d liste(s) mise(s) à jour, %2$d personne(s) sans "
 "matériel passée(s) dans les personnes ignorées."
 msgstr ""
 
-#: src/CampaignPeople.php:116
+#: src/CampaignPeople.php:115
 msgid ""
 "Choisissez une personne dont le compte est actif et habilité dans l'entité "
 "de la campagne."
 msgstr ""
 
-#: src/CampaignPeople.php:121
+#: src/CampaignPeople.php:120
 msgid ""
 "Cette personne a été ignorée : utilisez « Réintégrer » dans la liste des "
 "personnes ignorées."
 msgstr ""
 
-#: src/CampaignPeople.php:122
+#: src/CampaignPeople.php:121
 msgid "Cette personne fait déjà partie de la campagne."
 msgstr ""
 
-#: src/CampaignPeople.php:126
+#: src/CampaignPeople.php:125
 msgid ""
 "Cette personne ne détient aucun matériel géré : elle n'a rien à attester."
 msgstr ""
 
-#: src/CampaignPeople.php:137
+#: src/CampaignPeople.php:136
 msgid ""
 "Cette personne a déjà répondu ou est déjà ignorée : sa réponse est conservée."
 msgstr ""
 
-#: src/CampaignPeople.php:147
+#: src/CampaignPeople.php:146
 msgid "Cette personne n'est pas ignorée."
 msgstr ""
 
-#: src/CampaignPeople.php:166
+#: src/CampaignPeople.php:165
 msgid ""
 "Les invitations du lancement sont encore en cours d'envoi : synchronisez la "
 "liste quand elles seront toutes parties."
 msgstr ""
 
-#: src/CampaignPeople.php:301
+#: src/CampaignPeople.php:300
 msgid "Réintégrée"
 msgstr ""
 
-#: src/CampaignPeople.php:302
+#: src/CampaignPeople.php:301
 msgid "Ajoutée"
 msgstr ""
 
-#: src/CampaignPeople.php:304 src/CampaignPeople.php:395
+#: src/CampaignPeople.php:303 src/CampaignPeople.php:394
 msgid "Synchronisation"
 msgstr ""
 
-#: src/CampaignPeople.php:317
+#: src/CampaignPeople.php:316
 msgid "La liste des personnes ne se modifie que sur une campagne ouverte."
 msgstr ""
 
-#: src/CampaignPeople.php:325
+#: src/CampaignPeople.php:324
 msgid "Indiquez un justificatif."
 msgstr ""
 
-#: src/CampaignPeople.php:328
+#: src/CampaignPeople.php:327
 #, php-format
 msgid "Le justificatif est limité à %d caractères."
 msgstr ""
 
-#: src/CampaignPeople.php:353
+#: src/CampaignPeople.php:352
 msgid "Cette personne ne fait pas partie de la campagne."
 msgstr ""
 
-#: src/CampaignPeople.php:365
+#: src/CampaignPeople.php:364
 #, php-format
 msgid "Personne ajoutée : %1$s. Justificatif : %2$s"
 msgstr ""
 
-#: src/CampaignPeople.php:379
+#: src/CampaignPeople.php:378
 #, php-format
 msgid "Personne ignorée : %1$s. Justificatif : %2$s"
 msgstr ""
 
-#: src/CampaignPeople.php:387
+#: src/CampaignPeople.php:386
 #, php-format
 msgid "Personne réintégrée : %1$s. Justificatif : %2$s"
 msgstr ""
 
-#: src/CampaignPeople.php:389
+#: src/CampaignPeople.php:388
 #, php-format
 msgid "Personne réintégrée : %s"
 msgstr ""
 
-#: src/CampaignPeople.php:418
+#: src/CampaignPeople.php:400
 msgid ""
 "Le périmètre d'origine n'existe plus (groupe, profil ou texte supprimé) : "
 "ajoutez ou ignorez les personnes une par une."
+msgstr ""
+
+#: src/CampaignScope.php:76
+msgid ""
+"Un groupe ou un profil choisi n'existe pas, n'est pas utilisable dans "
+"l'entité de la campagne ou n'est pas visible avec vos droits."
+msgstr ""
+
+#: src/CampaignScope.php:138
+msgid "La sélection des groupes et des profils est illisible."
+msgstr ""
+
+#: src/CampaignScope.php:202 src/MultipleChoice.php:111
+#, php-format
+msgid "supprimé de GLPI (n° %d)"
+msgstr ""
+
+#: src/CampaignScope.php:211
+msgid "Groupes inclus"
+msgstr ""
+
+#: src/CampaignScope.php:211
+msgid "Tous les groupes"
+msgstr ""
+
+#: src/CampaignScope.php:212
+msgid "Profils inclus"
+msgstr ""
+
+#: src/CampaignScope.php:212
+msgid "Tous les profils"
+msgstr ""
+
+#: src/CampaignScope.php:213 src/CampaignScope.php:214
+#: src/EquipmentAllocation.php:153 templates/_replacement_card.html.twig
+#: templates/campaign_form.html.twig templates/charter_list.html.twig
+msgid "Aucun"
+msgstr ""
+
+#: src/CampaignScope.php:213
+msgid "Groupes exclus"
+msgstr ""
+
+#: src/CampaignScope.php:214
+msgid "Profils exclus"
 msgstr ""
 
 #: src/Charter.php:72 src/ProofExport.php:111 src/SetupWizard.php:148
@@ -2819,111 +2849,117 @@ msgstr ""
 msgid "Photo introuvable."
 msgstr ""
 
-#: src/Config.php:309
+#: src/Config.php:315
 msgid "AssetSign : Signature électronique"
 msgstr ""
 
-#: src/Config.php:428
+#: src/Config.php:434
 msgid "Entité d'origine (déclarant ou dossier)"
 msgstr ""
 
-#: src/Config.php:471
+#: src/Config.php:477
 msgid "Signature intégrée (canvas)"
 msgstr ""
 
-#: src/Config.php:582 src/Config.php:615
+#: src/Config.php:606 src/Config.php:639
 msgid "Échec de l'envoi du logo."
 msgstr ""
 
-#: src/Config.php:588
+#: src/Config.php:612
 msgid "Le logo doit être une image (PNG, JPG, GIF ou WEBP)."
 msgstr ""
 
-#: src/Config.php:593
+#: src/Config.php:617
 #, php-format
 msgid "Le logo dépasse %1$d × %2$d pixels : choisissez une image plus petite."
 msgstr ""
 
-#: src/Config.php:651
+#: src/Config.php:675
 msgid "Votre compte GLPI n'a pas d'adresse e-mail enregistrée."
 msgstr ""
 
-#: src/Config.php:665
+#: src/Config.php:689
 msgid "E-mail de test: Assetsign & signature"
 msgstr ""
 
-#: src/Config.php:667
+#: src/Config.php:691
 msgid ""
 "Cet e-mail confirme que la configuration d'envoi du plugin Assetsign & "
 "signature fonctionne."
 msgstr ""
 
-#: src/Config.php:671
+#: src/Config.php:695
 msgid "Le serveur de messagerie a refusé l'envoi."
 msgstr ""
 
-#: src/Config.php:931
+#: src/Config.php:956
 msgid ""
 "Adresse du webhook refusée : elle doit commencer par https:// et ne pas "
 "viser le serveur lui-même."
 msgstr ""
 
-#: src/Config.php:950
+#: src/Config.php:975
 msgid "Les réglages de référence précédents sont conservés."
 msgstr ""
 
-#: src/Config.php:998
+#: src/Config.php:1023
 msgid ""
 "Entité des tickets du plugin refusée : choisissez une entité existante à "
 "laquelle vous avez accès. Le réglage précédent est conservé."
 msgstr ""
 
-#: src/Config.php:1024
+#: src/Config.php:1051
+msgid ""
+"Un État qui n'existe pas ou n'est pas visible dans cette entité n'a pas été "
+"enregistré."
+msgstr ""
+
+#: src/Config.php:1078
 msgid ""
 "Suppression des PDF non retenue : cochez la confirmation qui l'accompagne. "
 "Les PDF signés restent conservés."
 msgstr ""
 
-#: src/Config.php:1044
+#: src/Config.php:1098
 msgid ""
 "Modèle d'adresse de suivi refusé : il doit commencer par https:// et "
 "contenir {tracking} après le nom du site. Le réglage précédent est conservé."
 msgstr ""
 
-#: src/Config.php:1053
+#: src/Config.php:1107
 msgid ""
 "Responsable du parc refusé : choisissez une personne active qui a accès à "
 "cette entité. Le réglage précédent est conservé."
 msgstr ""
 
-#: src/Config.php:1367
+#: src/Config.php:1420
 #, php-format
 msgid ""
 "Préfixe refusé : %d caractères au plus, lettres sans accent, chiffres, tiret "
 "ou souligné, en commençant par une lettre ou un chiffre."
 msgstr ""
 
-#: src/Config.php:1371
+#: src/Config.php:1424
 #, php-format
 msgid "Format de référence refusé : %d caractères au plus."
 msgstr ""
 
-#: src/Config.php:1375
+#: src/Config.php:1428
 #, php-format
 msgid "Format de référence refusé : marqueur inconnu. Marqueurs admis : %s."
 msgstr ""
 
-#: src/Config.php:1378
+#: src/Config.php:1431
 msgid "Format de référence refusé : il doit contenir {seq} ou {aleatoire}."
 msgstr ""
 
-#: src/Config.php:1379
+#: src/Config.php:1432
 msgid ""
 "Format de référence refusé : pour recommencer à 1 chaque année, le format "
 "doit contenir {annee}."
 msgstr ""
 
-#: src/Config.php:1380
+#: src/Config.php:1433
 msgid ""
 "Format de référence refusé : en dehors des marqueurs, seuls les lettres sans "
 "accent, les chiffres, le tiret et le souligné sont admis."
@@ -3736,11 +3772,6 @@ msgstr ""
 msgid "Dotations"
 msgstr ""
 
-#: src/EquipmentAllocation.php:153 templates/_replacement_card.html.twig
-#: templates/campaign_form.html.twig templates/charter_list.html.twig
-msgid "Aucun"
-msgstr ""
-
 #: src/EquipmentAllocation.php:154
 #, php-format
 msgid "Profil de dotation : %1$s, avant : %2$s"
@@ -4277,6 +4308,12 @@ msgstr ""
 msgid "Éléments du parc attendus dans ce kit"
 msgstr ""
 
+#: src/Kit.php:247
+msgid ""
+"Un accessoire qui n'existe pas, est désactivé ou n'est pas visible n'a pas "
+"été ajouté au kit."
+msgstr ""
+
 #: src/Loan.php:162
 msgid ""
 "Rappelle les prêts arrivant à échéance et ouvre un ticket pour les retours "
@@ -4766,6 +4803,16 @@ msgstr ""
 #: src/Movement.php:542
 #, php-format
 msgid "Signature du mouvement #%d"
+msgstr ""
+
+#: src/MultipleChoice.php:112
+#, php-format
+msgid "%s (désactivé)"
+msgstr ""
+
+#: src/MultipleChoice.php:113
+#, php-format
+msgid "n° %d, non visible avec vos droits"
 msgstr ""
 
 #: src/MyEquipment.php:51 src/Replacement.php:66
@@ -5874,6 +5921,10 @@ msgstr ""
 
 #: src/Replacement.php:69 src/StockOverview.php:83
 msgid "Autre"
+msgstr ""
+
+#: src/Replacement.php:76
+msgid "Groupe"
 msgstr ""
 
 #: src/Replacement.php:77 templates/equipment_compliance.html.twig
@@ -7382,6 +7433,13 @@ msgid "Toujours ignorées : décision prise à la main"
 msgstr ""
 
 #: templates/_campaign_people.html.twig
+msgid ""
+"Une personne passée dans un groupe ou un profil exclu est retirée si elle "
+"n'a pas répondu. Si elle a répondu, ou si vous l'avez ajoutée à la main, "
+"elle reste."
+msgstr ""
+
+#: templates/_campaign_people.html.twig
 msgid "Voir les changements"
 msgstr ""
 
@@ -7427,6 +7485,73 @@ msgstr ""
 
 #: templates/_campaign_progress.html.twig
 msgid "Réessayer les envois en échec"
+msgstr ""
+
+#: templates/_campaign_scope.html.twig
+msgid "Exclure"
+msgstr ""
+
+#: templates/_campaign_scope.html.twig
+msgid "Groupes à exclure"
+msgstr ""
+
+#: templates/_campaign_scope.html.twig
+msgid "Groupes à inclure"
+msgstr ""
+
+#: templates/_campaign_scope.html.twig
+msgid "Inclure"
+msgstr ""
+
+#: templates/_campaign_scope.html.twig
+msgid ""
+"Les personnes que vous ajoutez ou ignorez ensuite à la main ne suivent pas "
+"ces choix."
+msgstr ""
+
+#: templates/_campaign_scope.html.twig
+msgid "Les sous-groupes ne sont pas compris : ajoutez-les à la liste."
+msgstr ""
+
+#: templates/_campaign_scope.html.twig
+msgid ""
+"Listes vides : toutes les personnes de l'entité. Être dans un seul des "
+"groupes suffit. Avec des groupes et des profils, il faut un des groupes et "
+"un des profils."
+msgstr ""
+
+#: templates/_campaign_scope.html.twig
+msgid "Profils à exclure"
+msgstr ""
+
+#: templates/_campaign_scope.html.twig
+msgid "Profils à inclure"
+msgstr ""
+
+#: templates/_campaign_scope.html.twig
+msgid "Qui reçoit la demande ?"
+msgstr ""
+
+#: templates/_campaign_scope.html.twig
+msgid ""
+"Un profil compte s'il est donné à la personne dans l'entité de la campagne. "
+"Pour l'exclusion, un profil hérité d'une entité parente compte aussi."
+msgstr ""
+
+#: templates/_campaign_scope.html.twig
+msgid ""
+"Un seul groupe ou profil exclu suffit pour ne pas recevoir la demande, même "
+"si la personne est aussi dans une sélection à inclure."
+msgstr ""
+
+#: templates/_campaign_scope.html.twig
+msgid ""
+"Une liste manque ? Votre profil GLPI n'a pas le droit de lire les groupes ou "
+"les profils : demandez-le à votre administrateur."
+msgstr ""
+
+#: templates/_campaign_scope.html.twig
+msgid "Une personne présente dans plusieurs groupes ne reçoit qu'une demande."
 msgstr ""
 
 #: templates/_campaign_stats.html.twig
@@ -10603,10 +10728,6 @@ msgid "Export PDF"
 msgstr ""
 
 #: templates/campaign_form.html.twig
-msgid "Groupe (facultatif)"
-msgstr ""
-
-#: templates/campaign_form.html.twig
 msgid "Historique de la campagne"
 msgstr ""
 
@@ -10666,10 +10787,6 @@ msgstr ""
 msgid ""
 "Personne n'a encore répondu : la campagne et ses invitations sont supprimées "
 "définitivement, aucune preuve n'est perdue."
-msgstr ""
-
-#: templates/campaign_form.html.twig
-msgid "Profil (facultatif)"
 msgstr ""
 
 #: templates/campaign_form.html.twig
@@ -11228,6 +11345,12 @@ msgstr ""
 msgid "Choisissez d'abord un type de matériel ci-dessus."
 msgstr ""
 
+#: templates/components/multiple_choice.html.twig
+msgid ""
+"Choix supprimé de GLPI, désactivé ou non visible : il reste enregistré tant "
+"que vous ne le décochez pas."
+msgstr ""
+
 #: templates/components/sheet_row_actions.html.twig
 msgid "Cette fiche se relance et s'annule depuis le dossier de départ."
 msgstr ""
@@ -11482,12 +11605,6 @@ msgstr ""
 
 #: templates/config_form.html.twig
 msgid ""
-"Aucun État n'existe encore dans GLPI (Configuration > Listes déroulantes > "
-"États)."
-msgstr ""
-
-#: templates/config_form.html.twig
-msgid ""
 "Aucune fiche Attribution n'est créée ici : ce réglage ne fait qu'écrire "
 "automatiquement la date de réforme (champ natif GLPI « Réforme » de l'onglet "
 "Infocom) quand le matériel passe dans l'un des États ci-dessous, au lieu de "
@@ -11636,9 +11753,9 @@ msgstr ""
 
 #: templates/config_form.html.twig
 msgid ""
-"Cochez les États qui signifient que le matériel n'est plus dans le parc : "
-"perdu, volé, recyclé, donné... Les États qui déclenchent un don, une vente, "
-"une destruction ou la réforme (autres onglets) sont aussi exclus."
+"Choisissez les États qui signifient que le matériel n'est plus dans le "
+"parc : perdu, volé, recyclé... Un État parent exclut aussi tous ses sous-"
+"États."
 msgstr ""
 
 #: templates/config_form.html.twig
@@ -11658,6 +11775,11 @@ msgid ""
 "Consommation d'énergie : moyenne journalière sur 12 mois calculée par le "
 "plugin Carbon (entièrement dégradé à partir de 1 kWh par jour). Ignorée si "
 "le plugin Carbon n'est pas actif ou n'a rien calculé pour le matériel."
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
+"Consultation seule : votre profil ne permet pas de modifier ces réglages."
 msgstr ""
 
 #: templates/config_form.html.twig
@@ -11748,14 +11870,13 @@ msgid ""
 msgstr ""
 
 #: templates/config_form.html.twig
-msgid ""
-"Décochez un type pour que le plugin n'agisse jamais dessus, quelle que soit "
-"l'affectation ou l'État."
+#, php-format
+msgid "Déjà exclus avec leur État parent : %s"
 msgstr ""
 
 #: templates/config_form.html.twig
-msgid ""
-"Déjà exclu par l'onglet Sortie du parc (don, vente, destruction ou réforme)"
+#, php-format
+msgid "Déjà exclus par les réglages de l'onglet Sortie du parc : %s"
 msgstr ""
 
 #: templates/config_form.html.twig
@@ -11860,12 +11981,6 @@ msgid ""
 "Calcul linéaire à partir du prix d'achat Infocom, sur une durée de vie utile "
 "réglable ci-dessous. Une saisie manuelle, disponible sur l'onglet Passeport "
 "matériel de chaque matériel, l'emporte toujours sur ce calcul."
-msgstr ""
-
-#: templates/config_form.html.twig
-msgid ""
-"Exclu avec son État parent : pour choisir ce sous-État séparément, n'excluez "
-"plus le parent"
 msgstr ""
 
 #: templates/config_form.html.twig
@@ -12077,6 +12192,12 @@ msgstr ""
 
 #: templates/config_form.html.twig
 msgid ""
+"Le plugin n'agit jamais sur un type absent de cette liste. Liste vide : "
+"ordinateurs, écrans, périphériques et téléphones."
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid ""
 "Le prestataire et le certificat ne sont pas connus automatiquement : à "
 "compléter ensuite sur la fiche créée."
 msgstr ""
@@ -12176,6 +12297,10 @@ msgstr ""
 msgid ""
 "Limité aux Attributions (pas aux restitutions, dons, ventes, destructions, "
 "maintenances ou mouvements)."
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid "Liste vide : l'État du matériel ne déclenche rien."
 msgstr ""
 
 #: templates/config_form.html.twig
@@ -12720,6 +12845,10 @@ msgid "Types de matériel gérés par le plugin"
 msgstr ""
 
 #: templates/config_form.html.twig
+msgid "Types gérés"
+msgstr ""
+
+#: templates/config_form.html.twig
 msgid "Tâches du ticket d'arrivée (une par ligne)"
 msgstr ""
 
@@ -12770,10 +12899,6 @@ msgid ""
 "matériel » du ticket. L'action « Préparer l'arrivée » est toujours "
 "disponible dans l'onglet « Attributions » de la fiche utilisateur ; les "
 "déclencheurs automatiques ci-dessous sont facultatifs."
-msgstr ""
-
-#: templates/config_form.html.twig
-msgid "Un État parent exclut aussi tous ses sous-États."
 msgstr ""
 
 #: templates/config_form.html.twig
@@ -12900,14 +13025,6 @@ msgid ""
 msgstr ""
 
 #: templates/config_form.html.twig
-msgid "déjà exclu"
-msgstr ""
-
-#: templates/config_form.html.twig
-msgid "inclus par le parent"
-msgstr ""
-
-#: templates/config_form.html.twig
 msgid ""
 "« Prévoir un remplacement » se déclenche en dessous du seuil « Vigilance » "
 "déjà réglé dans l'onglet Score de santé : pas de second réglage redondant "
@@ -12965,6 +13082,10 @@ msgstr ""
 
 #: templates/config_form.html.twig
 msgid "États d'un matériel retiré (exclu du renouvellement)"
+msgstr ""
+
+#: templates/config_form.html.twig
+msgid "États du matériel concernés"
 msgstr ""
 
 #: templates/config_transfer.html.twig

@@ -223,11 +223,11 @@ final class BudgetSettings
    }
 
    /**
-    * Droit et entité de lecture d'un groupe, d'une catégorie ou d'un titre. Pas can() : depuis GLPI 12,
+    * Droit et entité de lecture d'un groupe, d'un profil, d'une catégorie ou d'un titre. Pas can() : depuis GLPI 12,
     * il répond non sur un groupe tant que la personne n'a pas ressaisi son mot de passe, demandé pour
-    * gérer les groupes. Ici, seul le nom est lu, comme dans la liste déroulante de GLPI.
+    * gérer les groupes et les profils. Ici, seul le nom est lu, comme dans la liste déroulante de GLPI.
     */
-   private static function canPickService(string $itemtype, int $id): bool {
+   public static function canPickService(string $itemtype, int $id): bool {
       $item = getItemForItemtype($itemtype);
 
       return $item instanceof CommonDBTM && $id > 0 && $item::canView() && $item->getFromDB($id) && $item->canViewItem();

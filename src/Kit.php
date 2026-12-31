@@ -152,7 +152,7 @@ class Kit extends CommonDropdown
        };
    }
 
-    // Champ 'accessories_id' (case a cocher par Accessory actif) place
+    // Champ 'accessories_id' (liste des Accessory actifs) place
     // volontairement en dehors des types reconnus nativement par
     // templates/dropdown_form.html.twig : tombe sur l'unique point d'extension
     // prevu par le coeur GLPI pour un champ personnalise, displaySpecificTypeField()
@@ -195,25 +195,12 @@ class Kit extends CommonDropdown
           return;
       }
 
-       global $DB;
-       // Nouveau kit : rien de pre-coche par defaut, meme convention que
-       // ChecklistItem::movement_types (l'administrateur choisit explicitement).
-       $selected = $this->isNewItem() ? [] : $this->getExpectedAccessoryIds();
-       $accessories = [];
-      foreach ($DB->request([
-          'FROM'  => Accessory::getTable(),
-          'WHERE' => ['is_active' => 1] + getEntitiesRestrictCriteria(Accessory::getTable(), '', '', true),
-          'ORDER' => 'name',
-      ]) as $row) {
-          $accessories[] = [
-              'id'      => (int) $row['id'],
-              'name'    => $row['name'],
-              'checked' => in_array((int) $row['id'], $selected, true),
-          ];
-      }
+       // Nouveau kit : rien de choisi par defaut, meme convention que ChecklistItem::movement_types.
        \Glpi\Application\View\TemplateRenderer::getInstance()->display('@assetsign/_kit_fields.html.twig', [
            'field'       => 'accessories',
-           'accessories' => $accessories,
+           'label'       => $field['label'] ?? '',
+           'accessories' => self::accessoryChoice()->formData($this->isNewItem() ? [] : $this->getExpectedAccessoryIds()),
+           'can_edit'    => $this->isNewItem() ? (bool) self::canCreate() : $this->can($this->getID(), UPDATE),
        ]);
    }
 
@@ -232,6 +219,11 @@ class Kit extends CommonDropdown
        return $this->encodeAccessoryIds($input);
    }
 
+   /** Issue #641 : accessoires actifs des entités de la personne. */
+   private static function accessoryChoice(): MultipleChoice {
+       return new MultipleChoice(Accessory::class, null, ['is_active' => 1]);
+   }
+
    private function encodeAccessoryIds(array|false $input): array|false {
       if ($input !== false && array_key_exists('item_lines', $input) && is_array($input['item_lines'])) {
           $lines = [];
@@ -245,7 +237,19 @@ class Kit extends CommonDropdown
       if ($input === false || !array_key_exists('accessories_id', $input)) {
           return $input;
       }
-       $input['accessories_id'] = json_encode(array_values(array_unique(array_map('intval', (array) $input['accessories_id']))));
+       // Issue #641 : un accessoire deja dans le kit y reste, meme desactive ou non visible ; un autre doit etre propose.
+       $checked = self::accessoryChoice()->check(
+           StockThreshold::decodeIds($input['accessories_id']),
+           $this->isNewItem() ? [] : $this->getExpectedAccessoryIds()
+       );
+      if ($checked['refused'] !== []) {
+          \Session::addMessageAfterRedirect(
+              htmlescape(__('Un accessoire qui n\'existe pas, est désactivé ou n\'est pas visible n\'a pas été ajouté au kit.', 'assetsign')),
+              false,
+              WARNING
+          );
+      }
+       $input['accessories_id'] = json_encode($checked['kept']);
        return $input;
    }
 

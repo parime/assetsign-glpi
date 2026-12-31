@@ -77,9 +77,9 @@ Une entité qui n'a jamais été configurée hérite automatiquement des réglag
 Depuis ce formulaire, réglez notamment :
 
 - l'adresse d'expédition, les délais de relance, la durée de validité du lien de signature,
-- **les types de matériel gérés** : décochez ce que vous ne voulez pas voir passer par le plugin (par défaut : ordinateurs, écrans, périphériques, téléphones). Vos actifs personnalisés apparaissent aussi automatiquement dans cette liste dès qu'ils sont actifs.
+- **les types de matériel gérés** : retirez de la liste ce que vous ne voulez pas voir passer par le plugin (par défaut : ordinateurs, écrans, périphériques, téléphones). Vos actifs personnalisés apparaissent aussi automatiquement dans cette liste dès qu'ils sont actifs.
 - **les déclencheurs par affectation** (première affectation, réaffectation, restitution) : basés sur le champ "Utilisateur" du matériel, ce qui convient à la plupart des GLPI. Un transfert direct entre deux personnes est traité comme une remise normale au nouveau détenteur.
-- **les déclencheurs par État** (optionnel) : si votre organisation pilote plutôt le cycle de vie du matériel via son État (ex. "En prêt" / "Disponible") que via l'affectation directe, choisissez ici, parmi vos propres États existants, ceux qui doivent déclencher une remise, une restitution, un don ou une vente.
+- **les déclencheurs par État** (optionnel) : si votre organisation pilote plutôt le cycle de vie du matériel via son État (ex. "En prêt" / "Disponible") que via l'affectation directe, choisissez ici, parmi vos propres États existants, ceux qui doivent déclencher une remise, une restitution, un don ou une vente. Cliquez dans la liste, tapez quelques lettres, choisissez ; la croix retire un État.
 
 Si les deux mécanismes sont configurés et se déclenchent en même temps, une seule assetsign est créée : le déclenchement par affectation est prioritaire.
 

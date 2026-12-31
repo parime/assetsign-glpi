@@ -42,8 +42,21 @@ shows() { # libelle, texte, attendu (oui|non), contenu
   local got=non; grep -qF "$2" <<< "$4" && got=oui
   expect "$1" "$3" "$got"
 }
-post() { # page, donnees (le jeton CSRF est ajoute)
-  code -d "$2&_glpi_csrf_token=$(csrf)" "$P/$1"
+# GLPI 11 protège ses formulaires par un jeton ; GLPI 12 par l'origine de la requête, que le navigateur
+# annonce dans Sec-Fetch-Site ou, pour les plus anciens, dans Origin.
+MAJOR=$(id glpi_major)
+case $MAJOR in 11|12) ;; *) echo "::error::version de GLPI inconnue : $MAJOR"; exit 1 ;; esac
+post() { # page, donnees : envoi depuis un formulaire de GLPI
+  if [ "$MAJOR" = 11 ]; then code -d "$2&_glpi_csrf_token=$(csrf)" "$P/$1"
+  else code -H 'Sec-Fetch-Site: same-origin' -d "$2" "$P/$1"; fi
+}
+forged() { # page, donnees : le même envoi, forgé (sans jeton, ou venu d'un autre site) ; 403 si tous sont refusés
+  if [ "$MAJOR" = 11 ]; then code -d "$2" "$P/$1"; return; fi
+  local other='Origin: https://autre-site.example' got
+  got=$(code -H 'Sec-Fetch-Site: cross-site' -H "$other" -d "$2" "$P/$1"); [ "$got" = 403 ] || { echo "$got (autre site)"; return; }
+  got=$(code -H 'Sec-Fetch-Site: same-site' -d "$2" "$P/$1"); [ "$got" = 403 ] || { echo "$got (sous-domaine)"; return; }
+  got=$(code -H "$other" -d "$2" "$P/$1"); [ "$got" = 403 ] || { echo "$got (Origin seul)"; return; }
+  echo 403
 }
 
 for try in 1 2 3 4 5; do
@@ -151,11 +164,32 @@ for list in front/assetsign.php front/maintenance.php front/movement.php front/w
   esac
 done
 shows "front/mysignatures.php : encadré d'aide" "assetsign-help-my-equipment" oui "$(page "$P/mysignatures.php")"
-# Onglet « Passeport utilisateur » (requete restreinte par entite) : sur la fiche du technicien
-# lui-meme, visible des deux profils. Un profil hors racine faisait planter la requete SQL.
-user_tab_url="$BASE/ajax/common.tabs.php?_target=%2Ffront%2Fuser.form.php&_itemtype=User&_glpi_tab=GlpiPlugin%5CAssetsign%5CPassportEvent%241&id=$(id technician)"
-expect "onglet passeport d'un utilisateur : code HTTP" 200 "$(code -H 'X-Requested-With: XMLHttpRequest' "$user_tab_url")"
-expect "onglet passeport d'un utilisateur : contenu affiche" oui "$([ -n "$(page "$user_tab_url")" ] && echo oui || echo non)"
+# Onglets de la fiche utilisateur : « Passeport utilisateur » (requete restreinte par entite, visible des
+# deux profils sur la fiche du technicien ; un profil hors racine faisait planter la requete SQL) et
+# « Dotation ». GLPI 12 n'ouvre cette fiche qu'apres une nouvelle saisie du mot de passe. Session a part :
+# partout ailleurs, la matrice reste sans cette saisie, comme une personne qui vient de se connecter.
+MAIN_JAR=$JAR; JAR=$(mktemp)
+token=$(curl -s -c "$JAR" -b "$JAR" "$BASE/" | grep -o 'name="_glpi_csrf_token" value="[^"]*"' | sed 's/.*value="//;s/"//')
+curl -s -o /dev/null -c "$JAR" -b "$JAR" --data-urlencode "login_name=$LOGIN" --data-urlencode "login_password=$PASSWORD" \
+  --data-urlencode "_glpi_csrf_token=$token" -d noAUTO=1 "$BASE/front/login.php"
+user_tab() { # onglet, id de l'utilisateur
+  echo "$BASE/ajax/common.tabs.php?_target=%2Ffront%2Fuser.form.php&_itemtype=User&_glpi_tab=GlpiPlugin%5CAssetsign%5C$1%241&id=$2"
+}
+user_page() { curl -s -o /dev/null -w '%{http_code} %{redirect_url}' -c "$JAR" -b "$JAR" "$BASE/front/user.form.php?id=$(id technician)"; }
+if [ "$MAJOR" = 12 ]; then
+  shows  "onglet passeport : avant la nouvelle saisie du mot de passe" passport_backfill.php non "$(page "$(user_tab PassportEvent "$(id technician)")")"
+  expect "fiche utilisateur : GLPI demande le mot de passe"     "302 $BASE/ReAuth/Prompt" "$(user_page)"
+  code -H 'Sec-Fetch-Site: same-origin' --data-urlencode "user_input=$PASSWORD" "$BASE/ReAuth/Verify" > /dev/null
+fi
+expect "fiche utilisateur : ouverte"                            "200 " "$(user_page)"
+# Personne de B : contenu vide (GLPI 11) ou refus (GLPI 12), jamais l'onglet.
+for tab in PassportEvent EquipmentAllocation; do
+  if [ $tab = PassportEvent ]; then who=technician marker=passport_backfill.php; else who=equipier_A marker=data-assetsign-equipment; fi
+  expect "onglet $tab d'une personne de A : code HTTP"          200   "$(code -H 'X-Requested-With: XMLHttpRequest' "$(user_tab $tab "$(id $who)")")"
+  shows  "onglet $tab d'une personne de A : contenu affiche"    "$marker" oui "$(page "$(user_tab $tab "$(id $who)")")"
+  shows  "onglet $tab d'une personne de B"                      "$marker" "$SEE_B" "$(page "$(user_tab $tab "$(id equipier_B)")")"
+done
+rm -f "$JAR"; JAR=$MAIN_JAR
 
 # --- Ecritures sur des objets de B (etat en base verifie par la CI) ---
 expect "front/assetsign.form.php : annuler la feuille de B"  $NF_POST "$(post assetsign.form.php "cancel_request=1&id=$(id assetsign_B)")"
@@ -270,8 +304,8 @@ expect "front/bulktransfer.php : la page s'affiche"            200   "$(code "$P
 bulk_url="$P/bulktransfer.php?from=$(id partant_B)&to=$(id partant_A)"
 expect "front/bulktransfer.php : apercu du materiel d'une personne de B" 200 "$(code "$bulk_url")"
 shows  "front/bulktransfer.php : PC de B jamais propose" "value=\"Computer:$(id computer_B)\"" non "$(page "$bulk_url")"
-# Envoi sans jeton CSRF : refuse par GLPI avant le plugin, pour tous les profils.
-expect "front/bulktransfer.php : envoi sans jeton CSRF"         403   "$(code -d "create_bulk_transfer=1&from=$(id partant_B)&to=$(id partant_A)&items[]=Computer:$(id computer_B)" "$P/bulktransfer.php")"
+# Envoi forgé : refuse par GLPI avant le plugin, pour tous les profils.
+expect "front/bulktransfer.php : envoi forgé"         403   "$(forged bulktransfer.php "create_bulk_transfer=1&from=$(id partant_B)&to=$(id partant_A)&items[]=Computer:$(id computer_B)")"
 # PC de B (autre entite, autre detenteur) : refuse, retour a l'apercu ; aucune fiche creee pour le
 # PC de B (verifie en base par la CI, instantane setup.php snapshot).
 expect "front/bulktransfer.php : passation groupee d'un PC de B" 302 "$(post bulktransfer.php "create_bulk_transfer=1&from=$(id partant_B)&to=$(id partant_A)&items[]=Computer:$(id computer_B)")"
@@ -294,40 +328,42 @@ shows  "front/recovery.php : PC de B à récupérer"              "PC a recupere
 shows  "front/recovery.php : encadré d'aide"                   "assetsign-page-help" oui "$recovery"
 shows  "front/recovery.php : bouton Préparer le départ (A)"     "name=\"users_id\" value=\"$(id inactif_A)\"" oui "$recovery"
 shows  "front/recovery.php : bouton Préparer le départ (B)"     "name=\"users_id\" value=\"$(id inactif_B)\"" "$SEE_B" "$recovery"
+shows  "front/recovery.php : lien vers la personne (A)"         "user.form.php?id=$(id inactif_A)\"" oui "$recovery"
+shows  "front/recovery.php : lien vers la personne (B)"         "user.form.php?id=$(id inactif_B)\"" "$SEE_B" "$recovery"
 expect "front/recovery.php : paramètres forgés"                200   "$(code "$P/recovery.php?days=-1%27&start=-5")"
-# Le bouton envoie au déclencheur manuel : sans jeton CSRF, refusé par GLPI pour tous les profils ;
+# Le bouton envoie au déclencheur manuel : forgé, il est refusé par GLPI pour tous les profils ;
 # personne de B : refusé au technicien de A (aucun dossier créé, vérifié en base par la CI).
-expect "front/departure.form.php : préparer le départ sans jeton CSRF" 403 "$(code -d "prepare=1&users_id=$(id inactif_A)" "$P/departure.form.php")"
+expect "front/departure.form.php : préparer le départ, envoi forgé" 403 "$(forged departure.form.php "prepare=1&users_id=$(id inactif_A)")"
 expect "front/departure.form.php : départ d'une personne de B à récupérer" $DENY_POST "$(post departure.form.php "prepare=1&users_id=$(id inactif_B)")"
 
 # Issue #507 : délai d'alerte du Matériel à récupérer (réglage par entité). Celui de B, modifié par le
-# technicien de A : refusé (instantané config_B vérifié par la CI) ; sans jeton CSRF : 403 pour tous.
+# technicien de A : refusé (instantané config_B vérifié par la CI) ; envoi forgé : 403 pour tous.
 expect "front/config.php : délai d'alerte de B"                $DENY_W "$(post config.php "update=1&entities_id=$(id b)&recovery_end_date_days=5")"
-expect "front/config.php : délai d'alerte sans jeton CSRF"     403   "$(code -d "update=1&entities_id=$(id a)&recovery_end_date_days=5" "$P/config.php")"
+expect "front/config.php : délai d'alerte, envoi forgé"     403   "$(forged config.php "update=1&entities_id=$(id a)&recovery_end_date_days=5")"
 
-# Issue #506 : signature du technicien de la fiche. Sans jeton CSRF : refusée par GLPI pour tous les
+# Issue #506 : signature du technicien de la fiche. Envoi forgé : refusée par GLPI pour tous les
 # profils. Fiche de B (dont le technicien est pourtant le technicien de A) : introuvable pour le
 # technicien de A ; refusée au super-admin, qui n'est pas le technicien de la fiche (aucune
 # signature enregistrée, vérifié en base par la CI).
-expect "front/assetsign.form.php : signature du technicien sans jeton CSRF" 403 "$(code -d "technician_sign=1&id=$(id techsign_A)&technician_signature=x" "$P/assetsign.form.php")"
+expect "front/assetsign.form.php : signature du technicien, envoi forgé" 403 "$(forged assetsign.form.php "technician_sign=1&id=$(id techsign_A)&technician_signature=x")"
 expect "front/assetsign.form.php : signature du technicien sur la feuille de B" $NF_POST "$(post assetsign.form.php "technician_sign=1&id=$(id techsign_B)&technician_signature=x")"
 techsign_page=$(page "$P/assetsign.form.php?id=$(id techsign_A)")
 if [ "$ROLE" = limited ]; then TECH_PAD=oui; else TECH_PAD=non; fi
 shows  "front/assetsign.form.php : pavé de signature réservé au technicien de la fiche" 'id="technician-signature-pad"' "$TECH_PAD" "$techsign_page"
 
-# Technicien indisponible (#506) : réattribuer ou annuler une fiche qui attend le technicien. Sans
-# jeton CSRF : 403 pour tous. Fiche de B : introuvable pour le technicien de A (technicien et statut
+# Technicien indisponible (#506) : réattribuer ou annuler une fiche qui attend le technicien. Envoi
+# forgé : 403 pour tous. Fiche de B : introuvable pour le technicien de A (technicien et statut
 # inchangés, vérifiés en base par la CI) ; le super-admin peut, lui, la débloquer.
-expect "front/assetsign.form.php : réattribution du technicien sans jeton CSRF" 403 "$(code -d "technician_reassign=1&id=$(id techsign_A)&users_id_tech=$(id techsign_A)" "$P/assetsign.form.php")"
-expect "front/assetsign.form.php : annulation (technicien indisponible) sans jeton CSRF" 403 "$(code -d "technician_cancel=1&id=$(id techsign_A)" "$P/assetsign.form.php")"
+expect "front/assetsign.form.php : réattribution du technicien, envoi forgé" 403 "$(forged assetsign.form.php "technician_reassign=1&id=$(id techsign_A)&users_id_tech=$(id techsign_A)")"
+expect "front/assetsign.form.php : annulation (technicien indisponible), envoi forgé" 403 "$(forged assetsign.form.php "technician_cancel=1&id=$(id techsign_A)")"
 expect "front/assetsign.form.php : réattribution du technicien de la fiche de B" $NF_POST "$(post assetsign.form.php "technician_reassign=1&id=$(id techsign_B)&users_id_tech=0")"
 expect "front/assetsign.form.php : annulation de la fiche de B (technicien indisponible)" $NF_POST "$(post assetsign.form.php "technician_cancel=1&id=$(id techsign_B)")"
 
 # Issue #536 : compte rendu d'intervention sur un ticket de B : introuvable pour le technicien de A
 # (rien n'est créé, instantané vérifié par la CI) ; le super-admin est renvoyé au ticket (signataire
-# hors demandeurs). Sans jeton CSRF : 403 pour tous.
+# hors demandeurs). Envoi forgé : 403 pour tous.
 expect "front/intervention.form.php : compte rendu d'un ticket de B" $NF_POST "$(post intervention.form.php "create=1&tickets_id=$(id ticket_B)&users_id=$(id partant_B)")"
-expect "front/intervention.form.php : sans jeton CSRF"        403   "$(code -d "create=1&tickets_id=$(id ticket_A)&users_id=$(id partant_A)" "$P/intervention.form.php")"
+expect "front/intervention.form.php : envoi forgé"        403   "$(forged intervention.form.php "create=1&tickets_id=$(id ticket_A)&users_id=$(id partant_A)")"
 
 # Issue #538 : remplacement d'un matériel par un autre (page réservée au droit de modification
 # AssetSign). Ajouté à la fin pour ne pas décaler les lignes citées dans .glpi-security-exceptions.
@@ -337,7 +373,7 @@ shows  "front/replacement.php : encadré d'aide"                "assetsign-page-
 shows  "front/replacement.php : PC de B jamais proposé"        "new_items_id=$(id computer_B)" non "$replacement_a"
 expect "front/replacement.php : PC de B"                       $NF   "$(code "$P/replacement.php?itemtype=Computer&items_id=$(id computer_B)")"
 expect "front/replacement.php : type forgé"                    404   "$(code "$P/replacement.php?itemtype=User&items_id=$(id computer_A)")"
-expect "front/replacement.php : envoi sans jeton CSRF"         403   "$(code -d "create_replacement=1&itemtype=Computer&items_id=$(id computer_B)&new_itemtype=Computer&new_items_id=$(id computer_A)" "$P/replacement.php")"
+expect "front/replacement.php : envoi forgé"         403   "$(forged replacement.php "create_replacement=1&itemtype=Computer&items_id=$(id computer_B)&new_itemtype=Computer&new_items_id=$(id computer_A)")"
 # Remplacement du PC de B : introuvable pour le technicien limité, aucune fiche créée (vérifié en
 # base par la CI, instantané setup.php snapshot). Pour le super-admin, refus avec message (le PC de
 # B a déjà une fiche en attente de signature), retour à la page.
@@ -364,13 +400,14 @@ if [ "$ROLE" = limited ]; then FORCED_A=oui; else FORCED_A=non; fi
 shows  "front/deadline.php : filtre forcé sur B, prêt de B"     "PC pret echeance securite B" "$SEE_B" "$forced"
 shows  "front/deadline.php : filtre forcé sur B, prêt de A"     "PC pret echeance securite A" "$FORCED_A" "$forced"
 expect "front/deadline.php : paramètres forgés"                 200   "$(code "$P/deadline.php?month=2026-13%27&entities_id=abc&users_id_tech=-1&kinds%5B%5D=x%27&kinds=y")"
-# Page en lecture seule : un envoi POST sans jeton CSRF est refusé par GLPI pour tous les profils.
-expect "front/deadline.php : envoi sans jeton CSRF"             403   "$(code -d "month=2026-01" "$P/deadline.php")"
+# Page en lecture seule : un envoi POST forgé est refusé par GLPI pour tous les profils.
+expect "front/deadline.php : même envoi depuis GLPI"             200   "$(post deadline.php "month=2026-01")"
+expect "front/deadline.php : envoi forgé"             403   "$(forged deadline.php "month=2026-01")"
 
 # Issue #512 : assistant de configuration. Mêmes droits que la page de configuration : l'entité de B
-# est refusée au technicien de A ; « Terminer » sans jeton CSRF est refusé par GLPI pour tous.
+# est refusée au technicien de A ; « Terminer » forgé est refusé par GLPI pour tous.
 expect "front/setup.php : assistant sur l'entité de B"         $DENY "$(code "$P/setup.php?entities_id=$(id b)")"
-expect "front/setup.php : « Terminer » sans jeton CSRF"        403   "$(code -d "action=finish&entities_id=$(id a)" "$P/setup.php")"
+expect "front/setup.php : « Terminer », envoi forgé"        403   "$(forged setup.php "action=finish&entities_id=$(id a)")"
 
 # Issue #554 : quantités par type de matériel (page, liste d'un nombre, CSV, stock bas) : le technicien
 # de A ne voit ni type, ni matériel, ni seuil de B, même en forçant l'entité ou le type dans l'adresse.
@@ -391,7 +428,7 @@ expect "front/stock.php : colonne forgée"                       404   "$(code "
 # (tickets de B : instantané vérifié par la CI).
 expect "front/stockrestock.form.php : stock bas de A"           302   "$(post stockrestock.form.php "stockthresholds_id=$(id stockthreshold_A)")"
 expect "front/stockrestock.form.php : stock bas de B"           $NF_POST "$(post stockrestock.form.php "stockthresholds_id=$(id stockthreshold_B)")"
-expect "front/stockrestock.form.php : sans jeton CSRF"          403   "$(code -d "stockthresholds_id=$(id stockthreshold_A)" "$P/stockrestock.form.php")"
+expect "front/stockrestock.form.php : envoi forgé"          403   "$(forged stockrestock.form.php "stockthresholds_id=$(id stockthreshold_A)")"
 expect "front/config.php : seuils de stock bas de B"            $DENY_W "$(post config.php "update=1&entities_id=$(id b)&recovery_end_date_days=30&stock_thresholds_sent=1")"
 
 # Issue #573 : campagnes d'attestation : responsable et suppression (droit dedie, refuse au technicien
@@ -417,7 +454,7 @@ expect "front/campaign.form.php : ignorer une personne de B"      $DENY_POST "$(
 expect "front/campaign.form.php : ajouter une personne en B"      $DENY_POST "$(post campaign.form.php "people_action=add&reason=&id=$(id campaign_B)&users_id_person=$(id technician)")"
 expect "front/campaign.form.php : synchroniser une campagne de B" $DENY_POST "$(post campaign.form.php "people_action=sync&fingerprint=x&id=$(id campaign_B)")"
 expect "front/campaign.form.php : personne de B par la campagne de A" 302 "$(post campaign.form.php "people_action=ignore&reason=test&id=$(id campaign_A)&attestations_id=$(id attestation_B)")"
-expect "front/campaign.form.php : ignorer sans jeton CSRF"        403 "$(code -d "people_action=ignore&reason=test&id=$(id campaign_A)&attestations_id=$(id attestation_A)" "$P/campaign.form.php")"
+expect "front/campaign.form.php : ignorer, envoi forgé"        403 "$(forged campaign.form.php "people_action=ignore&reason=test&id=$(id campaign_A)&attestations_id=$(id attestation_A)")"
 expect "front/mysignatures.php : ignorer une personne de B"       404 "$(post mysignatures.php "people_action=ignore&reason=test&campaign=$(id campaign_B)&attestations_id=$(id attestation_B)")"
 shows  "front/campaign.form.php : modifier la liste de A"         "assetsign-campaign-people" oui "$(page "$P/campaign.form.php?id=$(id campaign_A)")"
 if [ "$ROLE" = limited ]; then
@@ -427,7 +464,7 @@ fi
 # Issues #626, #628, #633 : nom, matériel et envois d'une campagne. Rien ne change en B (instantané vérifié par
 # la CI) : le technicien de A est refusé ; pour le super-admin, nom vide ou aperçu périmé.
 expect "front/campaign.form.php : renommer une campagne de B"     $DENY_POST "$(post campaign.form.php "rename=1&name=&id=$(id campaign_B)")"
-expect "front/campaign.form.php : renommer sans jeton CSRF"       403 "$(code -d "rename=1&name=test&id=$(id campaign_A)" "$P/campaign.form.php")"
+expect "front/campaign.form.php : renommer, envoi forgé"       403 "$(forged campaign.form.php "rename=1&name=test&id=$(id campaign_A)")"
 expect "front/campaign.form.php : matériel d'une campagne de B"   $DENY_POST "$(post campaign.form.php "people_action=sync_items&fingerprint=x&id=$(id campaign_B)")"
 expect "front/campaign.form.php : aperçu du matériel en B"        $DENY "$(code "$P/campaign.form.php?id=$(id campaign_B)&sync_items=1")"
 shows  "front/campaign.form.php : aperçu du matériel en A"        "assetsign-campaign-sync" oui "$(page "$P/campaign.form.php?id=$(id campaign_A)&sync_items=1")"
@@ -437,6 +474,12 @@ expect "front/mysignatures.php : aperçu du matériel en B"         404 "$(code 
 if [ "$ROLE" = limited ]; then
   expect "front/campaign.form.php : avancer les envois de B"      403 "$(post campaign.form.php "queue_step=1&id=$(id campaign_B)")"
 fi
+
+# Issue #636 : groupe d'une autre entité choisi pour une campagne de A : rien n'est lancé.
+for list in groups excluded_groups; do
+  expect "front/campaign.form.php : $list de B dans A"            302 "$(post campaign.form.php "launch=1&name=Campagne+forgee&entities_id=$(id a)&date_deadline=2099-01-01&$list%5B%5D=$(id group_B)")"
+done
+shows  "front/campaign.php : aucune campagne avec un groupe de B" "Campagne forgee" non "$(page "$P/campaign.php")"
 
 # Issue #569 : « Mon équipe ». Ni le technicien ni le super-admin ne sont responsables de l'équipier de A :
 # leurs droits sur le plugin n'ouvrent rien ici. Puis un responsable en libre-service : son équipe de A,
@@ -472,7 +515,7 @@ if [ "$ROLE" = limited ]; then
   for other in autre_A equipier_B; do
     expect "front/myteam.php : document de $other"              404   "$(code "$P/myteam.php?user=$(id $other)&doc=sheet&id=$(id feuille_$other)")"
   done
-  expect "front/myteam.php : départ sans jeton CSRF"            403   "$(code -d "declare_departure=1&user=$(id equipier_A)&date_departure=$(date +%F)" "$P/myteam.php")"
+  expect "front/myteam.php : départ, envoi forgé"            403   "$(forged myteam.php "declare_departure=1&user=$(id equipier_A)&date_departure=$(date +%F)")"
   shows  "front/myteam.php : aucun départ après ces refus"      "name=\"declare_departure\"" oui "$(page "$P/myteam.php?user=$(id equipier_A)")"
   expect "front/myteam.php : départ de son équipier"            302   "$(post myteam.php "declare_departure=1&user=$(id equipier_A)&date_departure=$(date +%F)")"
   shows  "front/myteam.php : départ en cours, plus de bouton"   "name=\"declare_departure\"" non "$(page "$P/myteam.php?user=$(id equipier_A)")"
@@ -513,12 +556,12 @@ fi
 
 # Issue #508 : réglages des dates de l'onglet Gestion (mise en service, dernier inventaire physique).
 expect "front/config.php : dates de l'onglet Gestion de B"      $DENY_W "$(post config.php "update=1&entities_id=$(id b)&recovery_end_date_days=30&fill_use_date=1&fill_inventory_date=1")"
-expect "front/config.php : dates sans jeton CSRF"               403   "$(code -d "update=1&entities_id=$(id a)&fill_use_date=1" "$P/config.php")"
+expect "front/config.php : dates, envoi forgé"               403   "$(forged config.php "update=1&entities_id=$(id a)&fill_use_date=1")"
 
 # Issue #557 : licences et consommables d'une fiche ; élément inexistant, rien n'est écrit.
 for action in "add_supply=1&supply=SoftwareLicense:0" "remove_supply=1&supply_id=0" "assign_supplies=1" "save_supply_return=1"; do
   expect "front/assetsign.form.php : ${action%%=*} sur la feuille de B" $NF_POST "$(post assetsign.form.php "$action&id=$(id assetsign_B)")"
-  expect "front/assetsign.form.php : ${action%%=*} sans jeton CSRF" 403 "$(code -d "$action&id=$(id assetsign_A)" "$P/assetsign.form.php")"
+  expect "front/assetsign.form.php : ${action%%=*}, envoi forgé" 403 "$(forged assetsign.form.php "$action&id=$(id assetsign_A)")"
 done
 expect "front/config.php : licences et consommables de B"       $DENY_W "$(post config.php "update=1&entities_id=$(id b)&recovery_end_date_days=30&enable_license_lines=1&enable_consumable_lines=1")"
 
@@ -529,7 +572,7 @@ expect "front/returnshipment.form.php : retour de la feuille de B" $NF_POST "$(p
 for action in ship receive complete stop; do
   expect "front/returnshipment.form.php : $action sur un suivi inexistant" 404 "$(post returnshipment.form.php "$action=1&id=0&tracking_number=FICTIF")"
 done
-expect "front/returnshipment.form.php : sans jeton CSRF"        403   "$(code -d "request=1&parent_type=sheet&parent_id=$(id assetsign_A)&return_mode=1" "$P/returnshipment.form.php")"
+expect "front/returnshipment.form.php : envoi forgé"        403   "$(forged returnshipment.form.php "request=1&parent_type=sheet&parent_id=$(id assetsign_A)&return_mode=1")"
 expect "front/config.php : retour à distance de B"              $DENY_W "$(post config.php "update=1&entities_id=$(id b)&recovery_end_date_days=30&enable_return_tracking=1&return_tracking_url=https%3A%2F%2Fsuivi.example%2F%7Btracking%7D")"
 
 # Issue #373 : prêts de matériel réservé (liste, retrait, reprise de la date). Les contrôles précédents
@@ -551,7 +594,7 @@ expect "front/loan.form.php : réservation de B"               $NF   "$(code "$P
 expect "front/loan.form.php : réservation inexistante"        404   "$(code "$P/loan.form.php?reservations_id=999999999")"
 expect "front/loan.form.php : préparer la fiche de B"         $NF_POST "$(post loan.form.php "prepare=1&reservations_id=$(id reservation_B)")"
 expect "front/loan.form.php : reprendre la date, fiche de B"  $NF_POST "$(post loan.form.php "align=1&id=$(id loan_sheet_B)")"
-expect "front/loan.form.php : préparer sans jeton CSRF"       403   "$(code -d "prepare=1&reservations_id=$(id reservation_A)" "$P/loan.form.php")"
+expect "front/loan.form.php : préparer, envoi forgé"       403   "$(forged loan.form.php "prepare=1&reservations_id=$(id reservation_A)")"
 
 # Issue #372 : sortie du parc à faire approuver. Matériel de B et demande inexistante : rien n'est écrit.
 expect "front/disposalrequest.php : la liste s'affiche"         200   "$(code "$P/disposalrequest.php")"
@@ -561,7 +604,7 @@ expect "front/disposalrequest.form.php : type d'élément forgé"  404   "$(post
 for action in cancel reform; do
   expect "front/disposalrequest.form.php : $action sur une demande inexistante" 404 "$(post disposalrequest.form.php "$action=1&id=0")"
 done
-expect "front/disposalrequest.form.php : sans jeton CSRF"       403   "$(code -d "propose=1&itemtype=Computer&items_id=$(id computer_A)&exit_type=5&reason=FICTIF" "$P/disposalrequest.form.php")"
+expect "front/disposalrequest.form.php : envoi forgé"       403   "$(forged disposalrequest.form.php "propose=1&itemtype=Computer&items_id=$(id computer_A)&exit_type=5&reason=FICTIF")"
 expect "front/config.php : approbation des sorties de B"        $DENY_W "$(post config.php "update=1&entities_id=$(id b)&recovery_end_date_days=30&disposal_approval_types%5B%5D=5&disposal_approver_id=$(id technician)")"
 
 # Issue #513 : fiche d'un arrivant sans compte GLPI, puis rattachement a son compte.
@@ -578,14 +621,14 @@ fi
 # Sans la case de confirmation, rien n'est rattache : la fiche reste en attente.
 expect "front/assetsign.form.php : rattacher sans confirmer"    302   "$(post assetsign.form.php "attach_newcomer=1&id=$(id newcomer_A)&newcomer_choice=$(id partant_A)")"
 shows  "front/assetsign.form.php : fiche toujours en attente"   'name="attach_newcomer"' oui "$(page "$P/assetsign.form.php?id=$(id newcomer_A)")"
-expect "front/assetsign.form.php : rattacher sans jeton CSRF"   403   "$(code -d "attach_newcomer=1&id=$(id newcomer_A)&newcomer_choice=$(id partant_A)&confirm_attach=1" "$P/assetsign.form.php")"
+expect "front/assetsign.form.php : rattacher, envoi forgé"   403   "$(forged assetsign.form.php "attach_newcomer=1&id=$(id newcomer_A)&newcomer_choice=$(id partant_A)&confirm_attach=1")"
 expect "front/config.php : arrivants sans compte de B"          $DENY_W "$(post config.php "update=1&entities_id=$(id b)&recovery_end_date_days=30&enable_newcomer_sheets=1")"
 
 # Issue #553 : signature sans compte GLPI. Seule page ouverte sans connexion : introuvable tant que
 # l'option est désactivée, puis identique pour tous, sans session, et muette sur le lien et la fiche.
 for action in external_send external_code external_revoke; do
   expect "front/assetsign.form.php : $action sur la feuille de B" $NF_POST "$(post assetsign.form.php "$action=1&id=$(id assetsign_B)")"
-  expect "front/assetsign.form.php : $action sans jeton CSRF"  403   "$(code -d "$action=1&id=$(id assetsign_A)" "$P/assetsign.form.php")"
+  expect "front/assetsign.form.php : $action, envoi forgé"  403   "$(forged assetsign.form.php "$action=1&id=$(id assetsign_A)")"
 done
 expect "front/config.php : signature sans compte de B"         $DENY_W "$(post config.php "update=1&entities_id=$(id b)&recovery_end_date_days=30&enable_passport=1&enable_reserved_loans=1&external_sign_validity_days=2")"
 expect "front/config.php : signature sans compte, option coupée" 302 "$(post config.php "update=1&entities_id=$(id a)&recovery_end_date_days=30&enable_passport=1&enable_reserved_loans=1")"
@@ -653,6 +696,7 @@ shows  "front/equipmentprofile.php : profil de B"               "securite B" "$S
 expect "fiche du profil de dotation de A"                       200   "$(code "$P/equipmentprofile.form.php?id=$(id equipment_user_A)")"
 expect "fiche du profil de dotation de B"                       $DENY "$(code "$P/equipmentprofile.form.php?id=$(id equipment_user_B)")"
 expect "fiche du profil de dotation de B : modification"        $DENY_POST "$(post equipmentprofile.form.php "update=1&id=$(id equipment_user_B)&comment=securite")"
+expect "front/assetsign.form.php : attribution pour une personne de A" 200 "$(code "$P/assetsign.form.php?for_user=$(id equipier_A)")"
 expect "front/assetsign.form.php : attribution pour une personne de B" $NF "$(code "$P/assetsign.form.php?for_user=$(id equipier_B)")"
 expect "front/equipmentallocation.form.php : personne de B"     $DENY_POST "$(post equipmentallocation.form.php "itemtype=User&items_id=$(id equipier_B)&equipment_profile=$(id equipment_user_B)")"
 expect "front/equipmentallocation.form.php : lieu de B"         $DENY_POST "$(post equipmentallocation.form.php "itemtype=Location&items_id=$(id equipment_place_B)&equipment_profile=$(id equipment_location_B)")"
