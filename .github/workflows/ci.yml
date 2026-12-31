@@ -423,8 +423,8 @@ jobs:
 
   # Meme plugin, meme suite PHPUnit, sur GLPI 12 (cf. src/Compat/) : sans ce
   # job, la compatibilite 12 pourrait regresser silencieusement (la CI principale ci-dessus ne
-  # tourne que sur GLPI 11). Volontairement limite a l'installation, aux tests et a la matrice
-  # d'acces : les analyses
+  # tourne que sur GLPI 11). Volontairement limite a l'installation, aux tests et aux controles de
+  # securite de bout en bout (matrice d'acces, XSS, televersements) : les analyses
   # (audits, PHPStan, phpcs) ne dependent pas de la version de GLPI et tournent deja
   # ci-dessus. Job separe plutot qu'une matrice sur `test` : une matrice renommerait le check
   # requis par la protection de branche.
@@ -575,6 +575,20 @@ jobs:
           fi
           echo "OK  aucun objet de l'entite B modifie ($after)"
           bash tests/security/access-matrix.sh http://localhost:8080 admin glpi glpi "$ids"
+
+      # Mêmes contrôles XSS et téléversements que sur GLPI 11, sur la même installation.
+      - name: Test XSS sur GLPI 12 (charge piégée dans chaque champ texte libre)
+        run: |
+          setup() { docker exec -u www-data glpi php /var/www/glpi/plugins/assetsign/tests/security/setup.php "$@" | tail -1; }
+          ids=$(setup)
+          setup xss "$ids"
+          bash tests/security/xss-check.sh http://localhost:8080 "$ids"
+
+      - name: Test des téléversements sur GLPI 12 (logo, pièces jointes)
+        run: |
+          ids=$(docker exec -u www-data glpi php /var/www/glpi/plugins/assetsign/tests/security/setup.php | tail -1)
+          bash tests/security/upload-check.sh http://localhost:8080 "$ids" \
+            "docker exec -u www-data glpi php /var/www/glpi/plugins/assetsign/tests/security/setup.php uploads"
 
       - name: Logs GLPI (en cas d'échec)
         if: failure()
