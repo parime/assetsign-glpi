@@ -9,6 +9,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Campagne « Confirmation du bureau d'appartenance »** (#670). Chaque personne voit le lieu de sa fiche GLPI,
+  entouré sur le plan de l'étage quand son contour est dessiné, puis répond « C'est bien mon bureau » ou « Ce n'est
+  pas mon bureau » en proposant le bon. Aucune signature. La fiche GLPI ne change pas toute seule : un gestionnaire
+  applique la correction depuis le suivi de la campagne. Le suivi et l'export CSV distinguent les bureaux
+  confirmés, à corriger, corrigés, sans réponse et sans contour, et signalent un lieu changé depuis la réponse.
+  Envois, relances, choix et synchronisation des personnes sont ceux des autres campagnes. Proposée quand l'option
+  « Placer le matériel sur le plan des locaux » est active (désactivée par défaut).
+- **Localiser un matériel ou le bureau d'une personne sur le plan** (#668). Boutons « Localiser le matériel » et
+  « Localiser le bureau de la personne » dans l'onglet AssetSign du matériel et sur la fiche de l'utilisateur, et
+  « Localiser » dans « Mon équipe ». Le plan s'ouvre sur le lieu cherché : contour épais, épingle avec son nom, et
+  mention « Lieu recherché » dans la liste. Un bouton n'apparaît que si le lieu a un contour sur un plan que l'on
+  peut voir. En libre-service, le responsable ne voit que l'image du plan et le bureau de la personne, sans le
+  matériel ni les autres lieux. Suit les options des plans et de « Mon équipe », désactivées par défaut.
 - **Application mobile : préparer des fiches et contrôler les retours sans réseau** (#377). Avant de partir, le
   technicien ajoute le matériel et les personnes dont il aura besoin ; sur place, il prépare la remise ou la
   restitution. À l'envoi, GLPI crée la fiche en brouillon avec ses contrôles habituels : rien ne part à la personne.
@@ -24,26 +37,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   chaque nombre ouvre sa liste, et le tableau s'exporte en CSV. Un matériel compte une seule fois : dans le
   regroupement de son utilisateur, à défaut dans celui de son lieu. Un matériel sans prix est signalé à part, jamais
   compté à zéro. Option par entité, désactivée par défaut (Configuration > Général).
-- **Campagne « Confirmation du bureau d'appartenance »** (#670). Chaque personne voit le lieu de sa fiche GLPI,
-  entouré sur le plan de l'étage quand son contour est dessiné, puis répond « C'est bien mon bureau » ou « Ce n'est
-  pas mon bureau » en proposant le bon. Aucune signature. La fiche GLPI ne change pas toute seule : un gestionnaire
-  applique la correction depuis le suivi de la campagne. Le suivi et l'export CSV distinguent les bureaux
-  confirmés, à corriger, corrigés, sans réponse et sans contour, et signalent un lieu changé depuis la réponse.
-  Envois, relances, choix et synchronisation des personnes sont ceux des autres campagnes. Proposée quand l'option
-  « Placer le matériel sur le plan des locaux » est active (désactivée par défaut).
-- **Localiser un matériel ou le bureau d'une personne sur le plan** (#668). Boutons « Localiser le matériel » et
-  « Localiser le bureau de la personne » dans l'onglet AssetSign du matériel et sur la fiche de l'utilisateur, et
-  « Localiser » dans « Mon équipe ». Le plan s'ouvre sur le lieu cherché : contour épais, épingle avec son nom, et
-  mention « Lieu recherché » dans la liste. Un bouton n'apparaît que si le lieu a un contour sur un plan que l'on
-  peut voir. En libre-service, le responsable ne voit que l'image du plan et le bureau de la personne, sans le
-  matériel ni les autres lieux. Suit les options des plans et de « Mon équipe », désactivées par défaut.
-- **Badges d'accès** (#268), désactivé par défaut (Configuration > Général). Un badge est un actif personnalisé de
-  GLPI, à choisir ou à créer d'un clic : il se remet et se rend contre signature comme tout matériel. S'y ajoutent
-  ses profils d'accès (nouvel intitulé, date de fin facultative), repris sur la feuille de remise et le PDF signé ;
-  au départ d'une personne, la liste de ses badges et des accès à retirer, avec une case confirmée par une
-  personne (qui, quand) ; le même rappel en cas de perte ou de vol ; et la liste des badges à désactiver, dans
-  « Matériel à récupérer », avec export CSV pour l'équipe du contrôle d'accès. Rien n'est envoyé à ce système.
-  Le numéro du badge n'apparaît en clair que pour les personnes qui peuvent lire le badge ou qui le détiennent.
 
 ### Fixed
 
@@ -55,10 +48,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   des gabarits refaite.
 - **Tests** : `TemplateCharterTest` et `MenuSectionTest` ne dépendent plus des autres tests ni des options laissées
   actives sur l'instance.
+
+## [2.60.0] - 2026-12-31
+
+- Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).
+
+### Added
+
+- **Badges d'accès** (#268), désactivé par défaut (Configuration > Général). Un badge est un actif personnalisé de
+  GLPI, à choisir ou à créer d'un clic : il se remet et se rend contre signature comme tout matériel. S'y ajoutent
+  ses profils d'accès (nouvel intitulé, date de fin facultative), repris sur la feuille de remise et le PDF signé ;
+  au départ d'une personne, la liste de ses badges et des accès à retirer, avec une case confirmée par une
+  personne (qui, quand) ; le même rappel en cas de perte ou de vol ; et la liste des badges à désactiver, dans
+  « Matériel à récupérer », avec export CSV pour l'équipe du contrôle d'accès. Rien n'est envoyé à ce système.
+  Le numéro du badge n'apparaît en clair que pour les personnes qui peuvent lire le badge ou qui le détiennent.
+
+### Fixed
+
 - Import de configuration : sur une installation où les types d'événements du Passeport n'avaient jamais été réglés,
   l'import ne masque plus tout l'historique.
 
 ## [2.59.0] - 2026-12-31
+
+- Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).
 
 ### Added
 
