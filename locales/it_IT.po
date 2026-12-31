@@ -16422,3 +16422,335 @@ msgstr "Tasso di conformità"
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Punti di controllo di manutenzione"
+
+msgid "Application mobile"
+msgstr "App mobile"
+
+msgid "AssetSign hors ligne"
+msgstr "AssetSign offline"
+
+msgid "Réseau disponible"
+msgstr "Rete disponibile"
+
+msgid "Pas de réseau"
+msgstr "Nessuna rete"
+
+msgid "Saisies à envoyer : %d"
+msgstr "Dati da inviare: %d"
+
+msgid "Aller à l'envoi vers GLPI"
+msgstr "Vai all'invio a GLPI"
+
+msgid "Vos saisies restent sur cet appareil. Envoyez-les quand le réseau est revenu."
+msgstr "I tuoi dati restano su questo dispositivo. Inviali quando la rete è tornata."
+
+msgid "Inventaires emportés"
+msgstr "Inventari portati con te"
+
+msgid "Fiches emportées"
+msgstr "Schede portate con te"
+
+msgid "Rien n'est prêt sur cet appareil. Avec le réseau, ouvrez Parc > AssetSign > Mobile et choisissez ce que vous emportez."
+msgstr "Su questo dispositivo non c'è nulla di pronto. Con la rete, apri Asset > AssetSign > Mobile e scegli cosa portare con te."
+
+msgid "Effacé de cet appareil le %s"
+msgstr "Cancellato da questo dispositivo il %s"
+
+msgid "« %s » : gardé sur cet appareil. GLPI le comparera au parc à l'envoi."
+msgstr "\"%s\": conservato su questo dispositivo. GLPI lo confronterà con il parco all'invio."
+
+msgid "« %s » : déjà scanné sur cet appareil."
+msgstr "\"%s\": già scansionato su questo dispositivo."
+
+msgid "Scans gardés sur cet appareil"
+msgstr "Scansioni conservate su questo dispositivo"
+
+msgid "déjà coché dans GLPI"
+msgstr "già spuntato in GLPI"
+
+msgid "Touchez l'image à l'endroit du défaut. Les repères déjà dans GLPI ne sont pas affichés ici."
+msgstr "Tocca l'immagine nel punto del difetto. I segni già presenti in GLPI non sono mostrati qui."
+
+msgid "Description du défaut"
+msgstr "Descrizione del difetto"
+
+msgid "Défaut majeur"
+msgstr "Difetto grave"
+
+msgid "Repère n° %d"
+msgstr "Segno n. %d"
+
+msgid "Photos encore possibles pour cette fiche : %d"
+msgstr "Foto ancora possibili per questa scheda: %d"
+
+msgid "Cette photo ne peut pas être lue. Essayez-en une autre."
+msgstr "Questa foto non può essere letta. Provane un'altra."
+
+msgid "Tout est gardé sur cet appareil au fur et à mesure."
+msgstr "Tutto viene conservato su questo dispositivo man mano."
+
+msgid "Gardé sur cet appareil à %s"
+msgstr "Conservato su questo dispositivo alle %s"
+
+msgid "Enregistrement impossible sur cet appareil : espace insuffisant ou données effacées. Notez votre saisie, puis rouvrez la page."
+msgstr "Impossibile salvare su questo dispositivo: spazio insufficiente o dati cancellati. Annota i dati, poi riapri la pagina."
+
+msgid "Un envoi de cette saisie a été coupé. Envoyez-la de nouveau avant de la modifier : GLPI ne l'enregistrera qu'une fois."
+msgstr "L'invio di questi dati è stato interrotto. Inviali di nuovo prima di modificarli: GLPI li salverà una sola volta."
+
+msgid "Supprimer ma saisie"
+msgstr "Elimina i miei dati"
+
+msgid "Supprimer cette saisie de l'appareil ? Elle n'a pas été envoyée à GLPI."
+msgstr "Eliminare questi dati dal dispositivo? Non sono stati inviati a GLPI."
+
+msgid "La signature se fait avec le réseau, pour que la personne voie le document exact qu'elle signe."
+msgstr "La firma si fa con la rete, perché la persona veda il documento esatto che firma."
+
+msgid "Des saisies de cet appareil n'ont pas été envoyées à GLPI. La déconnexion les efface. Se déconnecter quand même ?"
+msgstr "Alcuni dati di questo dispositivo non sono stati inviati a GLPI. La disconnessione li cancella. Disconnettersi comunque?"
+
+msgid "Saisie illisible : elle n'a pas été enregistrée."
+msgstr "Dati illeggibili: non sono stati salvati."
+
+msgid "Ces saisies ont été faites avec un autre compte GLPI : elles sont effacées de cet appareil."
+msgstr "Questi dati sono stati inseriti con un altro account GLPI: vengono cancellati da questo dispositivo."
+
+msgid "Cette saisie n'a pas pu être enregistrée. Elle reste sur cet appareil : réessayez."
+msgstr "Non è stato possibile salvare questi dati. Restano su questo dispositivo: riprova."
+
+msgid "L'application mobile n'est pas activée pour l'entité de cet élément."
+msgstr "L'app mobile non è attivata per l'entità di questo elemento."
+
+msgid "Inventaire introuvable, ou hors de portée avec votre profil et votre entité actuels."
+msgstr "Inventario non trovato, o fuori portata con il profilo e l'entità attuali."
+
+msgid "Fiche introuvable, ou hors de portée avec votre profil et votre entité actuels."
+msgstr "Scheda non trovata, o fuori portata con il profilo e l'entità attuali."
+
+msgid "Cette fiche a été signée, a expiré ou a été annulée entre-temps : elle ne change plus."
+msgstr "Nel frattempo questa scheda è stata firmata, è scaduta o è stata annullata: non cambia più."
+
+msgid "Cette fiche a été modifiée dans GLPI depuis que vous l'avez emportée. Rien n'a été remplacé : choisissez la version à garder."
+msgstr "Questa scheda è stata modificata in GLPI da quando l'hai portata con te. Nulla è stato sostituito: scegli la versione da tenere."
+
+msgid "État des lieux saisi sans réseau."
+msgstr "Verbale di stato compilato offline."
+
+msgid "Fiche %s : état des lieux enregistré."
+msgstr "Scheda %s: verbale di stato salvato."
+
+msgid "Photo prise sans réseau."
+msgstr "Foto scattata offline."
+
+msgid "Fiche %s : photo ajoutée."
+msgstr "Scheda %s: foto aggiunta."
+
+msgid "Heure de l'appareil : %s (non certifiée)."
+msgstr "Ora del dispositivo: %s (non certificata)."
+
+msgid "Heure de l'appareil inconnue."
+msgstr "Ora del dispositivo sconosciuta."
+
+msgid "Mobile"
+msgstr "Mobile"
+
+msgid "Installer AssetSign sur votre téléphone ou votre tablette, et continuer à travailler là où il n'y a pas de réseau : sous-sol, atelier, site isolé."
+msgstr "Installare AssetSign sul telefono o sul tablet e continuare a lavorare dove non c'è rete: seminterrato, officina, sede isolata."
+
+msgid "Avec le réseau, choisissez les inventaires et les fiches à emporter. Sans réseau, ouvrez l'application et saisissez. De retour, ouvrez cette page et envoyez vos saisies à GLPI."
+msgstr "Con la rete, scegli gli inventari e le schede da portare con te. Senza rete, apri l'app e inserisci i dati. Al ritorno, apri questa pagina e invia i dati a GLPI."
+
+msgid "Heure de l'appareil (hors ligne, non certifiée)"
+msgstr "Ora del dispositivo (offline, non certificata)"
+
+msgid "L'application mobile n'est pas activée pour votre entité actuelle. Votre administrateur peut l'activer dans Configuration > Plugins > AssetSign, onglet Général."
+msgstr "L'app mobile non è attivata per la tua entità attuale. L'amministratore può attivarla in Configurazione > Plugin > AssetSign, scheda Generale."
+
+msgid "Choisissez %d inventaires et %d fiches au plus."
+msgstr "Scegli al massimo %d inventari e %d schede."
+
+msgid "Cochez au moins un inventaire ou une fiche."
+msgstr "Spunta almeno un inventario o una scheda."
+
+msgid "C'est prêt : vous pouvez partir. Ouvrez AssetSign sans réseau pour saisir."
+msgstr "Tutto pronto: puoi partire. Apri AssetSign senza rete per inserire i dati."
+
+msgid "Certains éléments n'ont pas été emportés : ils ont changé ou sont hors de portée."
+msgstr "Alcuni elementi non sono stati presi: sono cambiati o fuori portata."
+
+msgid "Une saisie attend déjà pour une fiche choisie : envoyez-la avant d'emporter de nouveau cette fiche."
+msgstr "Per una scheda scelta ci sono già dati in attesa: inviali prima di riprendere questa scheda."
+
+msgid "GLPI n'a pas accepté la demande : votre session est peut-être terminée. Vos saisies sont intactes. Rechargez la page, connectez-vous, puis recommencez."
+msgstr "GLPI non ha accettato la richiesta: la sessione potrebbe essere terminata. I tuoi dati sono intatti. Ricarica la pagina, accedi e riprova."
+
+msgid "Pas de réponse de GLPI : vérifiez le réseau, puis recommencez. Vos saisies sont intactes et ne seront pas enregistrées deux fois."
+msgstr "Nessuna risposta da GLPI: controlla la rete e riprova. I tuoi dati sono intatti e non saranno salvati due volte."
+
+msgid "Ce navigateur refuse d'enregistrer des données sur l'appareil (navigation privée, ou espace insuffisant)."
+msgstr "Questo browser rifiuta di salvare dati sul dispositivo (navigazione privata o spazio insufficiente)."
+
+msgid "Saisies enregistrées dans GLPI : %d"
+msgstr "Dati salvati in GLPI: %d"
+
+msgid "Saisies qui attendent votre décision : %d"
+msgstr "Dati in attesa di una tua decisione: %d"
+
+msgid "Effacer toutes les données d'AssetSign de cet appareil ? Les saisies non envoyées seront perdues."
+msgstr "Cancellare tutti i dati di AssetSign da questo dispositivo? I dati non inviati andranno persi."
+
+msgid "Les données de cet appareil sont effacées."
+msgstr "I dati di questo dispositivo sono stati cancellati."
+
+msgid "État des lieux"
+msgstr "Verbale di stato"
+
+msgid "Photo"
+msgstr "Foto"
+
+msgid "À envoyer"
+msgstr "Da inviare"
+
+msgid "À vous de choisir"
+msgstr "Scegli tu"
+
+msgid "Refusée par GLPI"
+msgstr "Rifiutato da GLPI"
+
+msgid "Repères de défaut : %d"
+msgstr "Segni di difetto: %d"
+
+msgid "(vide)"
+msgstr "(vuoto)"
+
+msgid "coché"
+msgstr "spuntato"
+
+msgid "non coché"
+msgstr "non spuntato"
+
+msgid "L'application ne peut pas fonctionner à cette adresse"
+msgstr "L'app non può funzionare a questo indirizzo"
+
+msgid "Les navigateurs n'autorisent le travail sans réseau que sur une adresse sécurisée, qui commence par https://. Demandez à votre administrateur d'activer HTTPS pour GLPI, ou mettez votre navigateur à jour. Le reste d'AssetSign fonctionne normalement."
+msgstr "I browser consentono il lavoro senza rete solo a un indirizzo sicuro, che inizia con https://. Chiedi all'amministratore di attivare HTTPS per GLPI, o aggiorna il browser. Il resto di AssetSign funziona normalmente."
+
+msgid "Saisies à envoyer"
+msgstr "Dati da inviare"
+
+msgid "Envoyer à GLPI"
+msgstr "Invia a GLPI"
+
+msgid "Aucune saisie n'attend sur cet appareil."
+msgstr "Nessun dato in attesa su questo dispositivo."
+
+msgid "GLPI enregistre l'heure de réception comme date officielle. L'heure de votre appareil est notée à côté, comme simple indication : elle n'est pas certifiée."
+msgstr "GLPI registra l'ora di ricezione come data ufficiale. L'ora del tuo dispositivo è annotata accanto, solo a titolo indicativo: non è certificata."
+
+msgid "Choisir ce que vous emportez"
+msgstr "Scegli cosa portare con te"
+
+msgid "Filtrer la liste"
+msgstr "Filtra l'elenco"
+
+msgid "Nom, numéro de fiche ou de série"
+msgstr "Nome, numero di scheda o di serie"
+
+msgid "Inventaires ouverts"
+msgstr "Inventari aperti"
+
+msgid "Aucun inventaire ouvert que vous puissiez modifier."
+msgstr "Nessun inventario aperto che tu possa modificare."
+
+msgid "Fiches pas encore signées"
+msgstr "Schede non ancora firmate"
+
+msgid "Ma fiche"
+msgstr "La mia scheda"
+
+msgid "Aucune fiche de remise ou de restitution modifiable."
+msgstr "Nessuna scheda di consegna o di restituzione modificabile."
+
+msgid "Garder sur cet appareil"
+msgstr "Conserva su questo dispositivo"
+
+msgid "Ouvrir la saisie hors ligne"
+msgstr "Apri l'inserimento offline"
+
+msgid "Déjà sur cet appareil"
+msgstr "Già su questo dispositivo"
+
+msgid "Installer l'application"
+msgstr "Installa l'app"
+
+msgid "Application ouverte depuis son icône"
+msgstr "App aperta dalla sua icona"
+
+msgid "Installer sur cet appareil"
+msgstr "Installa su questo dispositivo"
+
+msgid "Android (Chrome, Edge) : menu du navigateur, puis « Installer l'application » ou « Ajouter à l'écran d'accueil »."
+msgstr "Android (Chrome, Edge): menu del browser, poi \"Installa app\" o \"Aggiungi a schermata Home\"."
+
+msgid "iPhone et iPad (Safari) : bouton Partager, puis « Sur l'écran d'accueil »."
+msgstr "iPhone e iPad (Safari): pulsante Condividi, poi \"Aggiungi alla schermata Home\"."
+
+msgid "Ordinateur (Chrome, Edge) : icône d'installation dans la barre d'adresse."
+msgstr "Computer (Chrome, Edge): icona di installazione nella barra degli indirizzi."
+
+msgid "L'installation est facultative : sans elle, la même adresse fonctionne dans le navigateur."
+msgstr "L'installazione è facoltativa: senza, lo stesso indirizzo funziona nel browser."
+
+msgid "Ce que cet appareil garde"
+msgstr "Che cosa conserva questo dispositivo"
+
+msgid "Inventaires emportés : leur nom et la liste de leurs lieux."
+msgstr "Inventari portati con te: nome ed elenco dei luoghi."
+
+msgid "Fiches emportées : numéro, nom et numéro de série du matériel, observations et points de contrôle. Pas le nom de la personne qui reçoit le matériel."
+msgstr "Schede portate con te: numero, nome e numero di serie del dispositivo, osservazioni e punti di controllo. Non il nome della persona che riceve il dispositivo."
+
+msgid "Vos saisies et vos photos, jusqu'à leur envoi."
+msgstr "I tuoi dati e le tue foto, fino all'invio."
+
+msgid "Votre numéro de compte GLPI et les textes de l'écran. Ni mot de passe, ni page de GLPI."
+msgstr "Il numero del tuo account GLPI e i testi della schermata. Nessuna password, nessuna pagina di GLPI."
+
+msgid "Tout est effacé après %d jour, à la déconnexion, ou si un autre compte se connecte à GLPI sur cet appareil."
+msgid_plural "Tout est effacé après %d jours, à la déconnexion, ou si un autre compte se connecte à GLPI sur cet appareil."
+msgstr[0] "Tutto viene cancellato dopo %d giorno, alla disconnessione o se un altro account accede a GLPI su questo dispositivo."
+msgstr[1] "Tutto viene cancellato dopo %d giorni, alla disconnessione o se un altro account accede a GLPI su questo dispositivo."
+
+msgid "Verrouillez votre appareil avec un code : sans réseau, GLPI ne peut pas vérifier qui le tient."
+msgstr "Blocca il dispositivo con un codice: senza rete, GLPI non può verificare chi lo tiene in mano."
+
+msgid "Effacer les données de cet appareil"
+msgstr "Cancella i dati di questo dispositivo"
+
+msgid "Ma saisie"
+msgstr "I miei dati"
+
+msgid "Remplacer par ma saisie"
+msgstr "Sostituisci con i miei dati"
+
+msgid "Garder la version de GLPI"
+msgstr "Mantieni la versione di GLPI"
+
+msgid "Proposer l'application mobile, utilisable sans réseau"
+msgstr "Proponi l'app mobile, utilizzabile senza rete"
+
+msgid "Ajoute la page Parc > AssetSign > Mobile. Le technicien installe AssetSign sur son téléphone, emporte les inventaires et les fiches qu'il choisit, saisit sans réseau, puis envoie ses saisies à GLPI, qui vérifie alors ses droits. L'adresse de GLPI doit commencer par https://. Rien n'est envoyé à un service extérieur."
+msgstr "Aggiunge la pagina Asset > AssetSign > Mobile. Il tecnico installa AssetSign sul telefono, porta con sé gli inventari e le schede che sceglie, lavora senza rete, poi invia i dati a GLPI, che ne verifica allora i diritti. L'indirizzo di GLPI deve iniziare con https://. Nulla viene inviato a un servizio esterno."
+
+msgid "Durée de conservation sur l'appareil (jours)"
+msgstr "Durata di conservazione sul dispositivo (giorni)"
+
+msgid "Passé ce délai, les données sont effacées de l'appareil, y compris les saisies jamais envoyées. De 1 à %d jours."
+msgstr "Trascorso questo periodo, i dati vengono cancellati dal dispositivo, compresi quelli mai inviati. Da 1 a %d giorni."
+
+msgid "Scan fait sans réseau : la date au-dessus est celle de la réception par GLPI."
+msgstr "Scansione fatta offline: la data sopra è quella di ricezione da parte di GLPI."
+
+msgid "Hors ligne, heure de l'appareil : %s (non certifiée)"
+msgstr "Offline, ora del dispositivo: %s (non certificata)"

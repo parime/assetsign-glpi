@@ -656,6 +656,8 @@ function plugin_assetsign_install(): bool {
     \GlpiPlugin\Assetsign\EquipmentExemption::install($migration);
     // Issue #270 : plans des lieux et position du matériel.
     FloorPlan::install($migration);
+    // Issue #377 : saisies hors ligne déjà reçues (un renvoi après une coupure n'est pas appliqué deux fois).
+    \GlpiPlugin\Assetsign\OfflineSync::install($migration);
     Profile::install($migration);
 
     $migration->executeMigration();

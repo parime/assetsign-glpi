@@ -17710,3 +17710,336 @@ msgstr "Соответствуют, включая исключения"
 
 msgid "Taux de conformité"
 msgstr "Доля соответствия"
+
+msgid "Application mobile"
+msgstr "Мобильное приложение"
+
+msgid "AssetSign hors ligne"
+msgstr "AssetSign без сети"
+
+msgid "Réseau disponible"
+msgstr "Сеть доступна"
+
+msgid "Pas de réseau"
+msgstr "Нет сети"
+
+msgid "Saisies à envoyer : %d"
+msgstr "Записей к отправке: %d"
+
+msgid "Aller à l'envoi vers GLPI"
+msgstr "Перейти к отправке в GLPI"
+
+msgid "Vos saisies restent sur cet appareil. Envoyez-les quand le réseau est revenu."
+msgstr "Ваши записи остаются на этом устройстве. Отправьте их, когда сеть появится."
+
+msgid "Inventaires emportés"
+msgstr "Взятые с собой инвентаризации"
+
+msgid "Fiches emportées"
+msgstr "Взятые с собой акты"
+
+msgid "Rien n'est prêt sur cet appareil. Avec le réseau, ouvrez Parc > AssetSign > Mobile et choisissez ce que vous emportez."
+msgstr "На этом устройстве ничего не подготовлено. При наличии сети откройте Активы > AssetSign > Мобильное и выберите, что взять с собой."
+
+msgid "Effacé de cet appareil le %s"
+msgstr "Удаляется с устройства %s"
+
+msgid "« %s » : gardé sur cet appareil. GLPI le comparera au parc à l'envoi."
+msgstr "«%s»: сохранено на этом устройстве. GLPI сверит с парком при отправке."
+
+msgid "« %s » : déjà scanné sur cet appareil."
+msgstr "«%s»: уже отсканировано на этом устройстве."
+
+msgid "Scans gardés sur cet appareil"
+msgstr "Сканы, сохранённые на устройстве"
+
+msgid "déjà coché dans GLPI"
+msgstr "уже отмечено в GLPI"
+
+msgid "Touchez l'image à l'endroit du défaut. Les repères déjà dans GLPI ne sont pas affichés ici."
+msgstr "Коснитесь изображения в месте дефекта. Отметки, уже внесённые в GLPI, здесь не показаны."
+
+msgid "Description du défaut"
+msgstr "Описание дефекта"
+
+msgid "Défaut majeur"
+msgstr "Серьёзный дефект"
+
+msgid "Repère n° %d"
+msgstr "Отметка № %d"
+
+msgid "Photos encore possibles pour cette fiche : %d"
+msgstr "Сколько ещё фото можно добавить к акту: %d"
+
+msgid "Cette photo ne peut pas être lue. Essayez-en une autre."
+msgstr "Не удалось прочитать фото. Попробуйте другое."
+
+msgid "Tout est gardé sur cet appareil au fur et à mesure."
+msgstr "Всё сохраняется на устройстве по мере ввода."
+
+msgid "Gardé sur cet appareil à %s"
+msgstr "Сохранено на устройстве в %s"
+
+msgid "Enregistrement impossible sur cet appareil : espace insuffisant ou données effacées. Notez votre saisie, puis rouvrez la page."
+msgstr "Не удалось сохранить на устройстве: мало места или данные удалены. Запишите введённое и откройте страницу снова."
+
+msgid "Un envoi de cette saisie a été coupé. Envoyez-la de nouveau avant de la modifier : GLPI ne l'enregistrera qu'une fois."
+msgstr "Отправка этой записи прервалась. Отправьте её снова, прежде чем менять: GLPI сохранит её только один раз."
+
+msgid "Supprimer ma saisie"
+msgstr "Удалить мою запись"
+
+msgid "Supprimer cette saisie de l'appareil ? Elle n'a pas été envoyée à GLPI."
+msgstr "Удалить эту запись с устройства? Она не отправлена в GLPI."
+
+msgid "La signature se fait avec le réseau, pour que la personne voie le document exact qu'elle signe."
+msgstr "Подпись ставится при наличии сети, чтобы человек видел именно тот документ, который подписывает."
+
+msgid "Des saisies de cet appareil n'ont pas été envoyées à GLPI. La déconnexion les efface. Se déconnecter quand même ?"
+msgstr "Некоторые записи с этого устройства не отправлены в GLPI. При выходе они удалятся. Всё равно выйти?"
+
+msgid "Saisie illisible : elle n'a pas été enregistrée."
+msgstr "Запись не читается: она не сохранена."
+
+msgid "Ces saisies ont été faites avec un autre compte GLPI : elles sont effacées de cet appareil."
+msgstr "Эти записи сделаны под другой учётной записью GLPI: они удаляются с устройства."
+
+msgid "Cette saisie n'a pas pu être enregistrée. Elle reste sur cet appareil : réessayez."
+msgstr "Не удалось сохранить запись. Она остаётся на устройстве: попробуйте ещё раз."
+
+msgid "L'application mobile n'est pas activée pour l'entité de cet élément."
+msgstr "Мобильное приложение не включено для организации этого элемента."
+
+msgid "Inventaire introuvable, ou hors de portée avec votre profil et votre entité actuels."
+msgstr "Инвентаризация не найдена или недоступна для текущего профиля и организации."
+
+msgid "Fiche introuvable, ou hors de portée avec votre profil et votre entité actuels."
+msgstr "Акт не найден или недоступен для текущего профиля и организации."
+
+msgid "Cette fiche a été signée, a expiré ou a été annulée entre-temps : elle ne change plus."
+msgstr "За это время акт был подписан, истёк или отменён: он больше не меняется."
+
+msgid "Cette fiche a été modifiée dans GLPI depuis que vous l'avez emportée. Rien n'a été remplacé : choisissez la version à garder."
+msgstr "Акт изменён в GLPI после того, как вы взяли его с собой. Ничего не заменено: выберите, какую версию оставить."
+
+msgid "État des lieux saisi sans réseau."
+msgstr "Осмотр состояния заполнен без сети."
+
+msgid "Fiche %s : état des lieux enregistré."
+msgstr "Акт %s: осмотр состояния сохранён."
+
+msgid "Photo prise sans réseau."
+msgstr "Фото сделано без сети."
+
+msgid "Fiche %s : photo ajoutée."
+msgstr "Акт %s: фото добавлено."
+
+msgid "Heure de l'appareil : %s (non certifiée)."
+msgstr "Время устройства: %s (не заверено)."
+
+msgid "Heure de l'appareil inconnue."
+msgstr "Время устройства неизвестно."
+
+msgid "Mobile"
+msgstr "Мобильное"
+
+msgid "Installer AssetSign sur votre téléphone ou votre tablette, et continuer à travailler là où il n'y a pas de réseau : sous-sol, atelier, site isolé."
+msgstr "Установите AssetSign на телефон или планшет и работайте там, где нет сети: подвал, мастерская, удалённая площадка."
+
+msgid "Avec le réseau, choisissez les inventaires et les fiches à emporter. Sans réseau, ouvrez l'application et saisissez. De retour, ouvrez cette page et envoyez vos saisies à GLPI."
+msgstr "При наличии сети выберите инвентаризации и акты, которые возьмёте с собой. Без сети откройте приложение и вводите данные. Вернувшись, откройте эту страницу и отправьте записи в GLPI."
+
+msgid "Heure de l'appareil (hors ligne, non certifiée)"
+msgstr "Время устройства (без сети, не заверено)"
+
+msgid "L'application mobile n'est pas activée pour votre entité actuelle. Votre administrateur peut l'activer dans Configuration > Plugins > AssetSign, onglet Général."
+msgstr "Мобильное приложение не включено для вашей текущей организации. Администратор может включить его в разделе Настройки > Плагины > AssetSign, вкладка «Общие»."
+
+msgid "Choisissez %d inventaires et %d fiches au plus."
+msgstr "Выберите не более %d инвентаризаций и %d актов."
+
+msgid "Cochez au moins un inventaire ou une fiche."
+msgstr "Отметьте хотя бы одну инвентаризацию или акт."
+
+msgid "C'est prêt : vous pouvez partir. Ouvrez AssetSign sans réseau pour saisir."
+msgstr "Готово: можно идти. Откройте AssetSign без сети, чтобы вводить данные."
+
+msgid "Certains éléments n'ont pas été emportés : ils ont changé ou sont hors de portée."
+msgstr "Некоторые элементы не взяты: они изменились или недоступны."
+
+msgid "Une saisie attend déjà pour une fiche choisie : envoyez-la avant d'emporter de nouveau cette fiche."
+msgstr "Для выбранного акта уже есть неотправленная запись: отправьте её, прежде чем снова брать акт."
+
+msgid "GLPI n'a pas accepté la demande : votre session est peut-être terminée. Vos saisies sont intactes. Rechargez la page, connectez-vous, puis recommencez."
+msgstr "GLPI не принял запрос: возможно, сеанс завершён. Ваши записи целы. Обновите страницу, войдите и повторите."
+
+msgid "Pas de réponse de GLPI : vérifiez le réseau, puis recommencez. Vos saisies sont intactes et ne seront pas enregistrées deux fois."
+msgstr "GLPI не отвечает: проверьте сеть и повторите. Ваши записи целы и не сохранятся дважды."
+
+msgid "Ce navigateur refuse d'enregistrer des données sur l'appareil (navigation privée, ou espace insuffisant)."
+msgstr "Браузер не разрешает сохранять данные на устройстве (приватный режим или мало места)."
+
+msgid "Saisies enregistrées dans GLPI : %d"
+msgstr "Записей сохранено в GLPI: %d"
+
+msgid "Saisies qui attendent votre décision : %d"
+msgstr "Записей ждёт вашего решения: %d"
+
+msgid "Effacer toutes les données d'AssetSign de cet appareil ? Les saisies non envoyées seront perdues."
+msgstr "Удалить с устройства все данные AssetSign? Неотправленные записи будут потеряны."
+
+msgid "Les données de cet appareil sont effacées."
+msgstr "Данные на этом устройстве удалены."
+
+msgid "État des lieux"
+msgstr "Осмотр состояния"
+
+msgid "Photo"
+msgstr "Фото"
+
+msgid "À envoyer"
+msgstr "К отправке"
+
+msgid "À vous de choisir"
+msgstr "Нужен ваш выбор"
+
+msgid "Refusée par GLPI"
+msgstr "Отклонено GLPI"
+
+msgid "Repères de défaut : %d"
+msgstr "Отметок дефектов: %d"
+
+msgid "(vide)"
+msgstr "(пусто)"
+
+msgid "coché"
+msgstr "отмечено"
+
+msgid "non coché"
+msgstr "не отмечено"
+
+msgid "L'application ne peut pas fonctionner à cette adresse"
+msgstr "Приложение не может работать по этому адресу"
+
+msgid "Les navigateurs n'autorisent le travail sans réseau que sur une adresse sécurisée, qui commence par https://. Demandez à votre administrateur d'activer HTTPS pour GLPI, ou mettez votre navigateur à jour. Le reste d'AssetSign fonctionne normalement."
+msgstr "Браузеры разрешают работу без сети только по защищённому адресу, который начинается с https://. Попросите администратора включить HTTPS для GLPI или обновите браузер. Остальные функции AssetSign работают как обычно."
+
+msgid "Saisies à envoyer"
+msgstr "Записи к отправке"
+
+msgid "Envoyer à GLPI"
+msgstr "Отправить в GLPI"
+
+msgid "Aucune saisie n'attend sur cet appareil."
+msgstr "На этом устройстве нет записей, ожидающих отправки."
+
+msgid "GLPI enregistre l'heure de réception comme date officielle. L'heure de votre appareil est notée à côté, comme simple indication : elle n'est pas certifiée."
+msgstr "Официальной датой GLPI считает время получения. Время вашего устройства указывается рядом только для сведения: оно не заверено."
+
+msgid "Choisir ce que vous emportez"
+msgstr "Выберите, что взять с собой"
+
+msgid "Filtrer la liste"
+msgstr "Фильтр списка"
+
+msgid "Nom, numéro de fiche ou de série"
+msgstr "Название, номер акта или серийный номер"
+
+msgid "Inventaires ouverts"
+msgstr "Открытые инвентаризации"
+
+msgid "Aucun inventaire ouvert que vous puissiez modifier."
+msgstr "Нет открытых инвентаризаций, которые вы можете изменять."
+
+msgid "Fiches pas encore signées"
+msgstr "Ещё не подписанные акты"
+
+msgid "Ma fiche"
+msgstr "Мой акт"
+
+msgid "Aucune fiche de remise ou de restitution modifiable."
+msgstr "Нет актов выдачи или возврата, доступных для изменения."
+
+msgid "Garder sur cet appareil"
+msgstr "Сохранить на устройстве"
+
+msgid "Ouvrir la saisie hors ligne"
+msgstr "Открыть экран без сети"
+
+msgid "Déjà sur cet appareil"
+msgstr "Уже на этом устройстве"
+
+msgid "Installer l'application"
+msgstr "Установить приложение"
+
+msgid "Application ouverte depuis son icône"
+msgstr "Приложение открыто со значка"
+
+msgid "Installer sur cet appareil"
+msgstr "Установить на это устройство"
+
+msgid "Android (Chrome, Edge) : menu du navigateur, puis « Installer l'application » ou « Ajouter à l'écran d'accueil »."
+msgstr "Android (Chrome, Edge): меню браузера, затем «Установить приложение» или «Добавить на главный экран»."
+
+msgid "iPhone et iPad (Safari) : bouton Partager, puis « Sur l'écran d'accueil »."
+msgstr "iPhone и iPad (Safari): кнопка «Поделиться», затем «На экран Домой»."
+
+msgid "Ordinateur (Chrome, Edge) : icône d'installation dans la barre d'adresse."
+msgstr "Компьютер (Chrome, Edge): значок установки в адресной строке."
+
+msgid "L'installation est facultative : sans elle, la même adresse fonctionne dans le navigateur."
+msgstr "Установка необязательна: без неё тот же адрес работает в браузере."
+
+msgid "Ce que cet appareil garde"
+msgstr "Что хранит это устройство"
+
+msgid "Inventaires emportés : leur nom et la liste de leurs lieux."
+msgstr "Взятые инвентаризации: название и список местоположений."
+
+msgid "Fiches emportées : numéro, nom et numéro de série du matériel, observations et points de contrôle. Pas le nom de la personne qui reçoit le matériel."
+msgstr "Взятые акты: номер, название и серийный номер оборудования, замечания и пункты проверки. Имя получателя оборудования не хранится."
+
+msgid "Vos saisies et vos photos, jusqu'à leur envoi."
+msgstr "Ваши записи и фото до отправки."
+
+msgid "Votre numéro de compte GLPI et les textes de l'écran. Ni mot de passe, ni page de GLPI."
+msgstr "Номер вашей учётной записи GLPI и тексты экрана. Ни пароля, ни страниц GLPI."
+
+msgid "Tout est effacé après %d jour, à la déconnexion, ou si un autre compte se connecte à GLPI sur cet appareil."
+msgid_plural "Tout est effacé après %d jours, à la déconnexion, ou si un autre compte se connecte à GLPI sur cet appareil."
+msgstr[0] "Всё удаляется через %d день, при выходе или если на этом устройстве в GLPI войдёт другая учётная запись."
+msgstr[1] "Всё удаляется через %d дня, при выходе или если на этом устройстве в GLPI войдёт другая учётная запись."
+msgstr[2] "Всё удаляется через %d дней, при выходе или если на этом устройстве в GLPI войдёт другая учётная запись."
+
+msgid "Verrouillez votre appareil avec un code : sans réseau, GLPI ne peut pas vérifier qui le tient."
+msgstr "Заблокируйте устройство кодом: без сети GLPI не может проверить, у кого оно в руках."
+
+msgid "Effacer les données de cet appareil"
+msgstr "Удалить данные с устройства"
+
+msgid "Ma saisie"
+msgstr "Моя запись"
+
+msgid "Remplacer par ma saisie"
+msgstr "Заменить моей записью"
+
+msgid "Garder la version de GLPI"
+msgstr "Оставить версию GLPI"
+
+msgid "Proposer l'application mobile, utilisable sans réseau"
+msgstr "Предлагать мобильное приложение, работающее без сети"
+
+msgid "Ajoute la page Parc > AssetSign > Mobile. Le technicien installe AssetSign sur son téléphone, emporte les inventaires et les fiches qu'il choisit, saisit sans réseau, puis envoie ses saisies à GLPI, qui vérifie alors ses droits. L'adresse de GLPI doit commencer par https://. Rien n'est envoyé à un service extérieur."
+msgstr "Добавляет страницу Активы > AssetSign > Мобильное. Техник устанавливает AssetSign на телефон, берёт выбранные инвентаризации и акты, работает без сети, затем отправляет записи в GLPI, который в этот момент проверяет его права. Адрес GLPI должен начинаться с https://. Во внешние сервисы ничего не отправляется."
+
+msgid "Durée de conservation sur l'appareil (jours)"
+msgstr "Срок хранения на устройстве (дней)"
+
+msgid "Passé ce délai, les données sont effacées de l'appareil, y compris les saisies jamais envoyées. De 1 à %d jours."
+msgstr "По истечении срока данные удаляются с устройства, включая неотправленные записи. От 1 до %d дней."
+
+msgid "Scan fait sans réseau : la date au-dessus est celle de la réception par GLPI."
+msgstr "Отсканировано без сети: дата выше означает время получения в GLPI."
+
+msgid "Hors ligne, heure de l'appareil : %s (non certifiée)"
+msgstr "Без сети, время устройства: %s (не заверено)"
