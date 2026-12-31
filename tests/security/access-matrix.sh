@@ -788,8 +788,11 @@ expect "front/floorplan.form.php : contour, envoi forge"        403   "$(forged 
 body=$(page "$BASE/ajax/common.tabs.php?_target=%2Ffront%2Flocation.form.php&_glpi_tab=GlpiPlugin%5CAssetsign%5CFloorPlan%241&_itemtype=Location&id=$(id plan_place_A)")
 shows "onglet Plan : bureau de A" "Bureau du plan A" oui "$body"
 shows "onglet Plan : bureau de B" "Bureau du plan B" "$SEE_B" "$body"
+shows "onglet Plan : bureau de A a dessiner" "data-pick=\"$(id plan_todo_A)\"" oui "$body"
+shows "onglet Plan : bureau de B a dessiner" "data-pick=\"$(id plan_todo_B)\"" "$SEE_B" "$body"
 if [ "$ROLE" = limited ]; then
   expect "front/floorplan.form.php : dessiner un bureau de B"   404   "$(post floorplan.form.php "outline=1&id=$(id plan_A)&locations_id=$(id plan_office_B)&$OUTLINE")"
+  expect "front/floorplan.form.php : contour d'un bureau de B sans contour" 404 "$(post floorplan.form.php "outline=1&id=$(id plan_A)&locations_id=$(id plan_todo_B)&$OUTLINE")"
   expect "front/floorplan.form.php : effacer un bureau de B"    404   "$(post floorplan.form.php "erase_outline=1&id=$(id plan_A)&locations_id=$(id plan_office_B)")"
 fi
 

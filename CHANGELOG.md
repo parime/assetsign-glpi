@@ -14,6 +14,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   retirer fait revenir le plan hérité. Depuis un bureau ou un secteur, son contour se dessine sur le plan à la
   souris, au doigt ou au clavier. Les contours sont semi-transparents et ouvrent la fiche du lieu ; leur nom
   s'affiche en option, et une liste texte les reprend. Chacun ne voit que les lieux auxquels il a accès dans GLPI.
+  Depuis la fiche de l'étage, la liste « Lieux à dessiner », avec recherche, montre d'abord les lieux sans contour ;
+  « Enregistrer et dessiner le suivant » passe au lieu suivant sans recharger la page.
   Suit l'option « Placer le matériel sur le plan des locaux », désactivée par défaut.
 - **Application mobile, utilisable sans réseau** (#377). Nouvelle page Parc > AssetSign > Mobile, désactivée par
   défaut (Configuration > Plugins > AssetSign > Général) : le technicien installe AssetSign sur son appareil,

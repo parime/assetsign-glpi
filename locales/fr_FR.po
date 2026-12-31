@@ -17357,6 +17357,31 @@ msgstr ""
 msgid "Hors ligne, heure de l'appareil : %s (non certifiée)"
 msgstr "Hors ligne, heure de l'appareil : %s (non certifiée)"
 
+msgid "Chercher un lieu"
+msgstr "Chercher un lieu"
+
+msgid "Contour enregistré : %1$s. Lieu suivant : %2$s"
+msgstr "Contour enregistré : %1$s. Lieu suivant : %2$s"
+
+msgid "Dessiné"
+msgstr "Dessiné"
+
+msgid ""
+"Seuls les %d premiers lieux sans contour sont proposés. Les suivants "
+"apparaîtront au fur et à mesure, après rechargement de la page."
+msgstr ""
+"Seuls les %d premiers lieux sans contour sont proposés. Les suivants "
+"apparaîtront au fur et à mesure, après rechargement de la page."
+
+msgid "Choisissez un lieu, tracez-le sur le plan, puis passez au suivant."
+msgstr "Choisissez un lieu, tracez-le sur le plan, puis passez au suivant."
+
+msgid "Lieux à dessiner"
+msgstr "Lieux à dessiner"
+
+msgid "Enregistrer et dessiner le suivant"
+msgstr "Enregistrer et dessiner le suivant"
+
 #~ msgid "Configuration assetsign & signature"
 #~ msgstr "Configuration assetsign & signature"
 

@@ -18695,3 +18695,28 @@ msgstr "Отсканировано без сети: дата выше означ
 
 msgid "Hors ligne, heure de l'appareil : %s (non certifiée)"
 msgstr "Без сети, время устройства: %s (не заверено)"
+
+msgid "Chercher un lieu"
+msgstr "Найти место"
+
+msgid "Contour enregistré : %1$s. Lieu suivant : %2$s"
+msgstr "Контур сохранён: %1$s. Следующее место: %2$s"
+
+msgid "Dessiné"
+msgstr "Нарисовано"
+
+msgid ""
+"Seuls les %d premiers lieux sans contour sont proposés. Les suivants "
+"apparaîtront au fur et à mesure, après rechargement de la page."
+msgstr ""
+"Показаны только первые места без контура (%d). Следующие появятся по мере "
+"работы, после обновления страницы."
+
+msgid "Choisissez un lieu, tracez-le sur le plan, puis passez au suivant."
+msgstr "Выберите место, обведите его на плане и переходите к следующему."
+
+msgid "Lieux à dessiner"
+msgstr "Места для рисования"
+
+msgid "Enregistrer et dessiner le suivant"
+msgstr "Сохранить и рисовать следующее"
