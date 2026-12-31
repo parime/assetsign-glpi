@@ -161,6 +161,7 @@ final class BackupRestore
 
        $restored = [];
        $config = [];
+       $rights = [];
       foreach (BackupFile::records($this->backup->path($name)) as $record) {
           $table = (string) ($record['table'] ?? '');
          switch ($record['type']) {
@@ -179,6 +180,7 @@ final class BackupRestore
                 $this->restoreDocumentLink($record);
                  break;
             default:
+                $rights[(string) ($record['name'] ?? '')] = true;
                 $this->restoreRight($record);
          }
       }
@@ -190,6 +192,8 @@ final class BackupRestore
        $this->restoreConfig($config);
 
       if ($plan['state'] === Backup::STATE_UPDATE) {
+          // Même règle pour les droits ajoutés depuis : la migration les recrée d'après ceux restaurés.
+          ProfileRight::deleteProfileRights(array_values(array_diff($this->backup->rights, array_keys($rights))));
           $plugin->update(['id' => $plugin->getID(), 'state' => Plugin::NOTUPDATED]);
       }
 

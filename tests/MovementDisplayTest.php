@@ -151,14 +151,22 @@ class MovementDisplayTest extends AssetsignTestCase
         $this->assertStringContainsString('name="locations_id_to"', $html, 'Avec le droit de création, le formulaire de saisie est proposé.');
     }
 
-    public function testGetAllLocationsIsKeyedById(): void
+    public function testOnlyTheLocationsOfTheSessionAreOffered(): void
     {
-        $locationId = $this->createTestLocation('PHPUnit Lieu Liste');
+        global $DB;
 
-        $locations = Movement::getAllLocations();
+        $entityId = $this->createTestEntity(0, 'PHPUnit Movement Lieux');
+        Config::upsertForEntity($entityId, ['enable_movements' => 1]);
+        $computer = $this->createTestComputer($entityId, 'PHPUnit PC Lieux');
+        $this->createTestLocation('PHPUnit Lieu Liste');
+        $DB->insert('glpi_locations', ['name' => 'PHPUnit Lieu Ailleurs', 'completename' => 'PHPUnit Lieu Ailleurs', 'entities_id' => 999999998, 'is_recursive' => 0]);
 
-        $this->assertArrayHasKey($locationId, $locations);
-        $this->assertSame('PHPUnit Lieu Liste', $locations[$locationId]);
+        ob_start();
+        Movement::showForItem($computer);
+        $html = (string) ob_get_clean();
+
+        $this->assertStringContainsString('PHPUnit Lieu Liste', $html);
+        $this->assertStringNotContainsString('PHPUnit Lieu Ailleurs', $html);
     }
 
     public function testCreateFormIsEmptyWithoutCreateRight(): void

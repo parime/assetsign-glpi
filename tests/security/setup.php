@@ -333,7 +333,13 @@ if (!$profile->getFromDBByCrit(['name' => 'Securite - technicien entite A'])) {
     $profile->add(['name' => 'Securite - technicien entite A', 'interface' => 'central']);
 }
 $profileId = (int) $profile->getID();
-ProfileRight::updateProfileRights($profileId, [
+// Issue #645 : onglets des tickets et des équipements.
+$tabRights = [
+    'plugin_assetsign_tab_ticket_handover', 'plugin_assetsign_tab_ticket_preparation', 'plugin_assetsign_tab_ticket_custody',
+    'plugin_assetsign_tab_asset_assetsign', 'plugin_assetsign_tab_asset_maintenance', 'plugin_assetsign_tab_asset_passport',
+    'plugin_assetsign_tab_asset_movement', 'plugin_assetsign_tab_asset_wipe', 'plugin_assetsign_tab_asset_custody',
+];
+ProfileRight::updateProfileRights($profileId, array_fill_keys($tabRights, READ) + [
     'plugin_assetsign_assetsign'   => ALLSTANDARDRIGHT,
     'plugin_assetsign_maintenance' => ALLSTANDARDRIGHT,
     'plugin_assetsign_custody'     => ALLSTANDARDRIGHT,
@@ -343,7 +349,7 @@ ProfileRight::updateProfileRights($profileId, [
     'plugin_assetsign_charter'     => ALLSTANDARDRIGHT,
     'dropdown'                     => ALLSTANDARDRIGHT,
     'computer'                     => ALLSTANDARDRIGHT,
-    'ticket'                       => ALLSTANDARDRIGHT,
+    'ticket'                       => ALLSTANDARDRIGHT | Ticket::READALL,
     'user'                         => READ,
     // Issue #611 : dotation d'un lieu.
     'location'                     => ALLSTANDARDRIGHT,
@@ -381,11 +387,32 @@ $DB->insert('glpi_profiles_users', [
 ]);
 $DB->update('glpi_users', ['profiles_id' => (int) $noCharter->getID(), 'entities_id' => $a], ['id' => $withoutCharter]);
 
+// Issue #645 : compte qui a toutes les fonctions du plugin mais aucun onglet sur les tickets et les équipements.
+$noTabs = new Profile();
+if (!$noTabs->getFromDBByCrit(['name' => 'Securite - sans onglets'])) {
+    $noTabs->add(['name' => 'Securite - sans onglets', 'interface' => 'central']);
+}
+ProfileRight::updateProfileRights((int) $noTabs->getID(), array_fill_keys($tabRights, 0) + [
+    'plugin_assetsign_assetsign'    => ALLSTANDARDRIGHT,
+    'plugin_assetsign_maintenance'  => ALLSTANDARDRIGHT,
+    'plugin_assetsign_custody'      => ALLSTANDARDRIGHT,
+    'plugin_assetsign_intervention' => CREATE | UPDATE,
+    'computer'                      => ALLSTANDARDRIGHT,
+    'ticket'                        => ALLSTANDARDRIGHT | Ticket::READALL,
+]);
+$withoutTabs = $userId('securite-sans-onglets', $a);
+$DB->delete('glpi_profiles_users', ['users_id' => $withoutTabs]);
+$DB->insert('glpi_profiles_users', [
+    'users_id' => $withoutTabs, 'profiles_id' => (int) $noTabs->getID(), 'entities_id' => $a,
+    'is_recursive' => 0, 'is_dynamic' => 0, 'is_default_profile' => 1,
+]);
+$DB->update('glpi_users', ['profiles_id' => (int) $noTabs->getID(), 'entities_id' => $a], ['id' => $withoutTabs]);
+
 $ids = ['a' => $a, 'b' => $b, 'technician' => $technician];
 foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
     // Etat de configuration connu a chaque execution (le test d'ecriture du super-admin sur
     // front/config.php le modifie) : l'etiquette QR doit etre disponible dans les deux entites.
-    \GlpiPlugin\Assetsign\Config::upsertForEntity($entity, ['enable_qr_label' => 1, 'enable_passport' => 1, 'enable_team_space' => 1, 'enable_reserved_loans' => 1]);
+    \GlpiPlugin\Assetsign\Config::upsertForEntity($entity, ['enable_qr_label' => 1, 'enable_passport' => 1, 'enable_movements' => 1, 'enable_team_space' => 1, 'enable_reserved_loans' => 1]);
     $leaving = $userId('securite-partant-' . strtolower($suffix), $entity);
     $ids['partant_' . $suffix] = $leaving;
 

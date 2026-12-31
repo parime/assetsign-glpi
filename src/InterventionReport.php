@@ -59,7 +59,7 @@ class InterventionReport extends Compat\Base\InterventionReportBase
    }
 
    public function getTabNameForItem(CommonGLPI $item, $withtemplate = 0): string {
-      if (!($item instanceof \Ticket) || $item->isNewItem() || !Session::haveRight(self::$rightname, READ)) {
+      if (!($item instanceof \Ticket) || $item->isNewItem() || !TabRight::canView(self::class, $item)) {
           return '';
       }
        $count = countElementsInTable(self::getTable(), ['tickets_id' => $item->getID()]);
@@ -68,7 +68,7 @@ class InterventionReport extends Compat\Base\InterventionReportBase
 
    public static function displayTabContentForItem(CommonGLPI $item, $tabnum = 1, $withtemplate = 0): bool {
        // ajax/common.tabs.php sert le contenu sans passer par getTabNameForItem().
-      if (!($item instanceof \Ticket) || !Session::haveRight(self::$rightname, READ) || !$item->can($item->getID(), READ)) {
+      if (!($item instanceof \Ticket) || !TabRight::canView(self::class, $item) || !$item->can($item->getID(), READ)) {
           return false;
       }
        self::showForTicket($item);
@@ -111,6 +111,7 @@ class InterventionReport extends Compat\Base\InterventionReportBase
      */
    public static function canCreateFor(\Ticket $ticket): bool {
        return Session::haveRight(self::$rightname, CREATE)
+           && TabRight::canView(self::class, $ticket)
            && !$ticket->isNewItem()
            && $ticket->can($ticket->getID(), READ)
            && ($ticket->can($ticket->getID(), UPDATE) || $ticket->canAddFollowups());
@@ -258,7 +259,7 @@ class InterventionReport extends Compat\Base\InterventionReportBase
      */
    public static function startInPersonSignature(int $reportsId): string {
        $report = new self();
-      if (!Session::haveRight(self::$rightname, UPDATE) || !$report->getFromDB($reportsId)) {
+      if (!Session::haveRight(self::$rightname, UPDATE) || !TabRight::isGranted(self::class, TabRight::TICKET) || !$report->getFromDB($reportsId)) {
           throw new \RuntimeException(__('Vous n\'avez pas le droit de faire signer cette fiche.', 'assetsign'));
       }
        $ticket = new \Ticket();

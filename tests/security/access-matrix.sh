@@ -59,6 +59,22 @@ forged() { # page, donnees : le même envoi, forgé (sans jeton, ou venu d'un au
   echo 403
 }
 
+# Issue #645 : onglet du plugin sur un ticket ou un équipement (contenu servi, ou réponse vide).
+item_tab() { # type GLPI, id, onglet
+  local url="$BASE/ajax/common.tabs.php?_target=%2Ffront%2Fcentral.php&_itemtype=$1&_glpi_tab=GlpiPlugin%5CAssetsign%5C$3%241&id=$2"
+  # Un élément refusé par GLPI (autre entité) répond 403 ou une réponse vide selon la version.
+  if [ "$(code -H 'X-Requested-With: XMLHttpRequest' "$url")" = 200 ] && grep -q '<div' <<< "$(page "$url")"; then echo oui; else echo non; fi
+}
+item_tabs() { # suffixe de l'entité, attendu
+  local tab
+  for tab in Assetsign Maintenance CustodyCase InterventionReport; do
+    expect "onglet $tab du ticket de $1" "$2" "$(item_tab Ticket "$(id "ticket_$1")" "$tab")"
+  done
+  for tab in Assetsign Maintenance PassportEvent Movement WipeAttestation CustodyCase; do
+    expect "onglet $tab du PC de $1" "$2" "$(item_tab Computer "$(id "computer_$1")" "$tab")"
+  done
+}
+
 for try in 1 2 3 4 5; do
   rm -f "$JAR"
   token=$(curl -s -c "$JAR" -b "$JAR" "$BASE/" | grep -o 'name="_glpi_csrf_token" value="[^"]*"' | sed 's/.*value="//;s/"//')
@@ -190,6 +206,11 @@ for tab in PassportEvent EquipmentAllocation; do
   shows  "onglet $tab d'une personne de B"                      "$marker" "$SEE_B" "$(page "$(user_tab $tab "$(id equipier_B)")")"
 done
 rm -f "$JAR"; JAR=$MAIN_JAR
+
+# Issue #645 : onglets du plugin, avec le droit de lecture de chacun ; ceux d'un élément de B selon l'entité.
+post config.php "update=1&entities_id=$(id a)&enable_qr_label=1&enable_passport=1&enable_movements=1&enable_team_space=1&enable_reserved_loans=1" >/dev/null
+item_tabs A oui
+item_tabs B "$SEE_B"
 
 # --- Ecritures sur des objets de B (etat en base verifie par la CI) ---
 expect "front/assetsign.form.php : annuler la feuille de B"  $NF_POST "$(post assetsign.form.php "cancel_request=1&id=$(id assetsign_B)")"
@@ -693,6 +714,8 @@ expect "front/equipmentcompliance.php : autre type d'élément"   404   "$(code 
 expect "front/equipmentcompliance.php : paramètres forgés"      200   "$(code "$P/equipmentcompliance.php?name%5B%5D=x&profile=abc&status=%27&groups_id%5B%5D=1&start=-5&export=..%2Fx")"
 expect "front/equipmentprofile.php : la liste s'affiche"        200   "$(code "$P/equipmentprofile.php?all=1")"
 shows  "front/equipmentprofile.php : profil de B"               "securite B" "$SEE_B" "$(page "$P/equipmentprofile.php?all=1")"
+# Issue #647 : le lien de la liste ouvre celle des lieux, filtree sur ce profil.
+shows  "front/equipmentprofile.php : lien vers les lieux du profil de A" "value%5D=$(id equipment_location_A)\"" oui "$(page "$P/equipmentprofile.php?all=1")"
 expect "fiche du profil de dotation de A"                       200   "$(code "$P/equipmentprofile.form.php?id=$(id equipment_user_A)")"
 expect "fiche du profil de dotation de B"                       $DENY "$(code "$P/equipmentprofile.form.php?id=$(id equipment_user_B)")"
 expect "fiche du profil de dotation de B : modification"        $DENY_POST "$(post equipmentprofile.form.php "update=1&id=$(id equipment_user_B)&comment=securite")"
@@ -729,6 +752,29 @@ if [ "$ROLE" = limited ]; then
   expect "front/usagereport.php : sans le droit sur les attributions" 403 "$(code "$P/usagereport.php")"
   expect "front/usagereport.php : export sans ce droit"         403   "$(code "$P/usagereport.php?$usage&export=detail")"
   expect "front/equipmentcompliance.php : sans le droit sur les attributions" 403 "$(code "$P/equipmentcompliance.php")"
+
+  # Issue #645 : toutes les fonctions du plugin, aucun onglet. Contenus et formulaires des onglets refusés ;
+  # les pages du menu et celles de la personne restent ouvertes.
+  rm -f "$JAR"
+  token=$(curl -s -c "$JAR" -b "$JAR" "$BASE/" | grep -o 'name="_glpi_csrf_token" value="[^"]*"' | sed 's/.*value="//;s/"//')
+  curl -s -o /dev/null -c "$JAR" -b "$JAR" --data-urlencode "login_name=securite-sans-onglets" --data-urlencode "login_password=$PASSWORD" \
+    --data-urlencode "_glpi_csrf_token=$token" -d noAUTO=1 "$BASE/front/login.php"
+  # Le ticket et le PC eux-mêmes restent lisibles : seuls les onglets du plugin sont refusés.
+  expect "fiche du ticket de A, sans les onglets"                200   "$(code "$BASE/front/ticket.form.php?id=$(id ticket_A)")"
+  expect "fiche du PC de A, sans les onglets"                    200   "$(code "$BASE/front/computer.form.php?id=$(id computer_A)")"
+  item_tabs A non
+  pc_A="itemtype=Computer&items_id=$(id computer_A)"
+  for form in "ticket_handover.php|handover=1&tickets_id=$(id ticket_A)&available_item=Computer:$(id computer_A)&users_id=$(id partant_A)" \
+    "intervention.form.php|create=1&tickets_id=$(id ticket_A)&users_id=$(id partant_A)" "intervention.form.php|sign_in_person=1&id=1" \
+    "maintenance.form.php|create=1&kind=1&$pc_A" "maintenance.form.php|create=1&tickets_id=$(id ticket_A)&$pc_A" \
+    "wipeattestation.form.php|create=1&$pc_A&method=overwrite" "disposalrequest.form.php|propose=1&$pc_A&exit_type=3&reason=test" \
+    "custodycase.form.php|open=1&item=Computer:$(id computer_A)" "custodycase.form.php|open=1&item=Computer:$(id computer_A)&tickets_id=$(id ticket_A)" \
+    "passport_backfill.php|$pc_A" "residualvalue.form.php|$pc_A&manual_value=1" "environmentaldata.form.php|$pc_A&carbon_footprint_manufacturing=1"; do
+    expect "front/${form%%|*} : sans l'onglet (${form#*|})"     403   "$(post "${form%%|*}" "${form#*|}")"
+  done
+  for own in assetsign.php maintenance.php movement.php wipeattestation.php custodycase.php mysignatures.php "assetsign.form.php?id=$(id assetsign_A)"; do
+    expect "front/$own : toujours ouverte sans les onglets"     200   "$(code "$P/$own")"
+  done
 fi
 
 rm -f "$JAR"

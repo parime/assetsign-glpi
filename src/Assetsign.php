@@ -1003,6 +1003,10 @@ class Assetsign extends Compat\Base\AssetsignBase
       if (!Session::haveRight(self::$rightname, READ)) {
           return '';
       }
+      // Issue #645 : sur un ticket ou un équipement, l'onglet a aussi son propre droit de lecture.
+      if ($item->getType() !== 'User' && !TabRight::canView(self::class, $item)) {
+          return '';
+      }
       if ($item->getType() === 'User') {
           $count = countElementsInTable(self::getTable(), ['users_id' => $item->getID(), 'is_deleted' => 0]);
           return self::createTabEntry(__('Attributions', 'assetsign'), $count);
@@ -1010,16 +1014,13 @@ class Assetsign extends Compat\Base\AssetsignBase
       if ($item->getType() === 'Ticket') {
           // Issue #536 : les comptes rendus d'intervention ont leur propre onglet (InterventionReport).
           $count = countElementsInTable(self::getTable(), ['tickets_id' => $item->getID(), 'is_deleted' => 0, 'NOT' => ['type' => self::TYPE_INTERVENTION]]);
-          return self::createTabEntry(__('Remise de matériel', 'assetsign'), $count);
-      }
-      if (!in_array($item->getType(), Config::getAllManageableItemtypes(), true)) {
-          return '';
+          return self::createTabEntry(TabRight::getLabel(self::class, TabRight::TICKET), $count);
       }
        $count = countElementsInTable(
            self::getTable(),
            ['itemtype' => $item->getType(), 'items_id' => $item->getID(), 'is_deleted' => 0]
        );
-       return self::createTabEntry(__('Attributions', 'assetsign'), $count);
+       return self::createTabEntry(TabRight::getLabel(self::class, TabRight::ASSET), $count);
    }
 
    public static function displayTabContentForItem(CommonGLPI $item, $tabnum = 1, $withtemplate = 0): bool {
@@ -1032,6 +1033,9 @@ class Assetsign extends Compat\Base\AssetsignBase
       if ($item->getType() === 'User') {
           self::showForUser((int) $item->getID());
           return true;
+      }
+      if (!TabRight::canView(self::class, $item)) {
+          return false;
       }
       if ($item instanceof \Ticket) {
           self::showForTicket($item);
@@ -1115,7 +1119,9 @@ class Assetsign extends Compat\Base\AssetsignBase
            'message'  => $mode === WipeRequirement::MODE_BLOCK
                ? __('Aucune attestation d\'effacement des données valable pour ce matériel : l\'entité l\'exige avant un don, une vente ou une destruction.', 'assetsign')
                : __('Aucune attestation d\'effacement des données valable pour ce matériel : pensez à l\'enregistrer avant un don, une vente ou une destruction.', 'assetsign'),
-           'url'      => $item::getFormURLWithID($item->getID()) . '&forcetab=' . rawurlencode(WipeAttestation::class . '$1'),
+           'url'      => TabRight::canView(WipeAttestation::class, $item)
+               ? $item::getFormURLWithID($item->getID()) . '&forcetab=' . rawurlencode(WipeAttestation::class . '$1')
+               : '',
        ];
    }
 
@@ -2023,9 +2029,12 @@ class Assetsign extends Compat\Base\AssetsignBase
               return;
          }
            $targetLabel = $isDon ? __('don', 'assetsign') : ($isVente ? __('vente', 'assetsign') : __('destruction', 'assetsign'));
-           $link = $item::getFormURLWithID($item->getID())
-               . '&forcetab=' . urlencode(self::class . '$1')
-               . '&tab_params[assetsign_prefill_type]=' . $targetType;
+           // Issue #645 : onglet masqué pour ce profil, la page « Nouvelle attribution » propose la même fiche.
+           $link = TabRight::canView(self::class, $item)
+               ? $item::getFormURLWithID($item->getID())
+                   . '&forcetab=' . urlencode(self::class . '$1')
+                   . '&tab_params[assetsign_prefill_type]=' . $targetType
+               : self::getFormURL() . '?itemtype=' . urlencode($item->getType()) . '&items_id=' . $item->getID();
           \Session::addMessageAfterRedirect(
               TwigBlocks::fragment('components/unassigned_item_message.html.twig', [
                   'url'        => $link,

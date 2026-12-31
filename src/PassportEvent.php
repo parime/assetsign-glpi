@@ -352,7 +352,7 @@ class PassportEvent extends Compat\Base\PassportEventBase
    }
 
    public function getTabNameForItem(CommonGLPI $item, $withtemplate = 0): string {
-      if (!\Session::haveRight(self::$rightname, READ)) {
+      if (!self::canViewTab($item)) {
           return '';
       }
       if (!($item instanceof CommonDBTM) || !self::isEnabledForItem($item)) {
@@ -363,11 +363,18 @@ class PassportEvent extends Compat\Base\PassportEventBase
           return self::createTabEntry(__('Passeport utilisateur', 'assetsign'), $count);
       }
        $count = countElementsInTable(self::getTable(), ['itemtype' => $item->getType(), 'items_id' => $item->getID()]);
-       return self::createTabEntry(__('Passeport matériel', 'assetsign'), $count);
+       return self::createTabEntry(TabRight::getLabel(self::class, TabRight::ASSET), $count);
+   }
+
+    /** Issue #645 : droit de lecture de l'onglet sur un équipement ; celui de la fonction seul sur un utilisateur. */
+   private static function canViewTab(CommonGLPI $item): bool {
+       return $item->getType() === 'User'
+           ? (bool) \Session::haveRight(self::$rightname, READ)
+           : TabRight::canView(self::class, $item);
    }
 
    public static function displayTabContentForItem(CommonGLPI $item, $tabnum = 1, $withtemplate = 0): bool {
-      if (!\Session::haveRight(self::$rightname, READ)) {
+      if (!self::canViewTab($item)) {
           return false;
       }
       if (!($item instanceof CommonDBTM) || !self::isEnabledForItem($item)) {

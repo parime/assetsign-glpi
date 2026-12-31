@@ -22,10 +22,12 @@
 
 use GlpiPlugin\Assetsign\Api\WipeAttestationFormController;
 use GlpiPlugin\Assetsign\Assetsign;
+use GlpiPlugin\Assetsign\TabRight;
 use GlpiPlugin\Assetsign\WipeAttestation;
 
 if (isset($_POST['create'])) {
     Session::checkRight(WipeAttestation::$rightname, CREATE);
+    TabRight::check(WipeAttestation::class, TabRight::ASSET); // issue #645
    try {
        $attestation = (new WipeAttestationFormController())->create($_POST, $_FILES);
        Session::addMessageAfterRedirect(__('Attestation d\'effacement enregistrée et signée.', 'assetsign'));

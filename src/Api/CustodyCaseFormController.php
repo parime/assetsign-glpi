@@ -18,7 +18,9 @@
 namespace GlpiPlugin\Assetsign\Api;
 
 use GlpiPlugin\Assetsign\CustodyCase;
+use GlpiPlugin\Assetsign\PhysicalInventory;
 use GlpiPlugin\Assetsign\Security\AssetTypes;
+use GlpiPlugin\Assetsign\TabRight;
 
 /**
  * Issue #326 : actions de front/custodycase.form.php, testables sans passer par le front (même
@@ -41,6 +43,8 @@ final class CustodyCaseFormController
       if (!$item->getFromDB((int) $itemsId) || !$item->can((int) $itemsId, READ)) {
           throw new \InvalidArgumentException('Target item not found or not readable.');
       }
+       self::checkTab($post);
+       self::checkLocation($post);
 
        return CustodyCase::open(
            $item,
@@ -53,9 +57,37 @@ final class CustodyCaseFormController
    }
 
     /**
+     * Issue #645 : une saisie s'ouvre depuis l'onglet du matériel, du ticket ou de l'incident de sécurité ;
+     * il faut pouvoir ouvrir l'un de ceux qui sont en cause. Le ticket et l'incident cités sont vérifiés par
+     * CustodyCase::open().
+     *
+     * @param array<string, mixed> $post
+     */
+   private static function checkTab(array $post): void {
+       $fromTicket = (int) ($post['tickets_id'] ?? 0) > 0 && TabRight::isGranted(CustodyCase::class, TabRight::TICKET);
+       $fromIncident = (int) ($post['incident_id'] ?? 0) > 0 && CustodyCase::isGrcAvailable();
+      if (!$fromTicket && !$fromIncident) {
+          TabRight::check(CustodyCase::class, TabRight::ASSET);
+      }
+   }
+
+    /**
+     * Lieu de stockage choisi parmi ceux des entités de la session, ou celui déjà enregistré.
+     *
+     * @param array<string, mixed> $post
+     */
+   private static function checkLocation(array $post, int $current = 0): void {
+       $locationId = (int) ($post['locations_id'] ?? 0);
+      if ($locationId !== 0 && $locationId !== $current && !isset(PhysicalInventory::getVisibleLocations()[$locationId])) {
+          throw new \RuntimeException(__('Élément introuvable ou non visible avec vos droits.', 'assetsign'));
+      }
+   }
+
+    /**
      * @param array<string, mixed> $post
      */
    public function transfer(CustodyCase $case, array $post): void {
+       self::checkLocation($post, (int) $case->fields['locations_id']);
        $case->transfer(
            self::fields($post, ['event_date', 'users_id_to', 'name_to', 'locations_id', 'storage', 'comment']),
            (string) ($post['signature_from'] ?? ''),
@@ -68,6 +100,7 @@ final class CustodyCaseFormController
      * @param array<string, mixed> $post
      */
    public function close(CustodyCase $case, array $post): void {
+       self::checkLocation($post, (int) $case->fields['locations_id']);
        $case->close(
            self::fields($post, ['closure', 'event_date', 'users_id_to', 'name_to', 'locations_id', 'storage', 'comment']),
            (string) ($post['signature_from'] ?? ''),

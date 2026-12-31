@@ -7,6 +7,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Onglets des tickets et des équipements choisis profil par profil** (#645). Administration > Profils, onglet
+  AssetSign : une ligne « Lecture » par onglet, sous son nom exact, pour les tickets (remise de matériel,
+  préparation de poste, chaîne de possession, compte rendu d'intervention) et pour les équipements
+  (attributions, maintenance, passeport matériel, mouvements, effacement des données, chaîne de possession).
+  Un onglet masqué emporte ses formulaires ; les pages du menu AssetSign et celles de chaque personne ne
+  changent pas. À la mise à jour, chaque profil garde les onglets qu'il avait.
+- **Liste des profils de dotation plus complète** (#647) : ce que le profil décrit (utilisateur ou lieu), s'il
+  est actif, et un bouton qui ouvre la liste des utilisateurs ou des lieux qui ont ce profil. Les colonnes
+  s'ajoutent une fois aux vues déjà réglées ; elles se retirent comme les autres colonnes de GLPI.
+- **Libre-service : profil de dotation dans « Mon matériel »** (#649). Après le nombre de matériels, le nom du
+  profil de la personne et une icône, conforme ou non conforme. Rien ne s'affiche sans profil actif.
+- **Profil de dotation dans l'action « Modifier » de GLPI** (#650), sur les listes d'utilisateurs et de lieux,
+  pour choisir ou retirer le profil de plusieurs éléments à la fois. Elle remplace l'action « Choisir le profil
+  de dotation ».
+
+### Changed
+
+- **Gabarit d'attribution : les champs d'une case décochée sont cachés** (#654). Sans « Inclure les conditions
+  générales dans le PDF », le texte des conditions générales ne s'affiche plus ; sans « Inclure la charte
+  informatique dans le PDF », ni la liste des chartes ni le texte propre au gabarit. Rien n'est effacé : la
+  saisie revient en recochant la case. Sur le gabarit d'attribution par défaut, une phrase rappelle que la
+  charte historique des campagnes reprend son texte, case cochée ou non.
+- **Contrôles d'accès, affichage des saisies libres (XSS) et téléversements vérifiés aussi sur GLPI 12** par
+  l'intégration continue, avec les mêmes exigences que sur GLPI 11. Aucun changement à l'écran.
+
 ## [2.54.0] - 2026-12-31
 
 - Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).

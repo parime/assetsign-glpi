@@ -32,6 +32,8 @@ if (isset($_POST['open'])) {
        Html::redirect(CustodyCase::getFormURLWithID($case->getID()));
    } catch (\InvalidArgumentException $e) {
        throw new \Glpi\Exception\Http\NotFoundHttpException();
+   } catch (\Glpi\Exception\Http\AccessDeniedHttpException $e) {
+       throw $e;
    } catch (\RuntimeException $e) {
        Session::addMessageAfterRedirect(htmlescape($e->getMessage()), false, ERROR);
    }

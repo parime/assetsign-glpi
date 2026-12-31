@@ -28,6 +28,8 @@ if (isset($_POST['create'])) {
            : __('Fiche de maintenance créée.', 'assetsign'));
    } catch (\InvalidArgumentException $e) {
        throw new \Glpi\Exception\Http\NotFoundHttpException();
+   } catch (\Glpi\Exception\Http\AccessDeniedHttpException $e) {
+       throw $e;
    } catch (\Throwable $e) {
        Session::addMessageAfterRedirect($e->getMessage(), false, ERROR);
    }

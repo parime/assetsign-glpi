@@ -16,6 +16,7 @@
  */
 
 use GlpiPlugin\Assetsign\InterventionReport;
+use GlpiPlugin\Assetsign\TabRight;
 
 // Issue #536 : compte rendu d'intervention, depuis l'onglet du ticket. Rediger et envoyer pour
 // signature (droit de creation du compte rendu et droit de modifier le ticket), ou faire signer sur
@@ -24,6 +25,7 @@ global $CFG_GLPI;
 
 if (isset($_POST['create'])) {
     Session::checkRight(InterventionReport::$rightname, CREATE);
+    TabRight::check(InterventionReport::class, TabRight::TICKET); // issue #645
     $ticket = new Ticket();
    if (!$ticket->getFromDB((int) ($_POST['tickets_id'] ?? 0)) || !$ticket->can($ticket->getID(), READ)) {
        throw new \Glpi\Exception\Http\NotFoundHttpException();
@@ -47,6 +49,7 @@ if (isset($_POST['create'])) {
 
 if (isset($_POST['sign_in_person'])) {
     Session::checkRight(InterventionReport::$rightname, UPDATE);
+    TabRight::check(InterventionReport::class, TabRight::TICKET); // issue #645
     $inPersonToken = null;
    try {
        $inPersonToken = InterventionReport::startInPersonSignature((int) ($_POST['id'] ?? 0));

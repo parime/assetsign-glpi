@@ -218,18 +218,18 @@ class Movement extends Compat\Base\MovementBase
    }
 
    public function getTabNameForItem(CommonGLPI $item, $withtemplate = 0): string {
-      if (!Session::haveRight(self::$rightname, READ)) {
+      if (!TabRight::canView(self::class, $item)) {
           return '';
       }
       if (!($item instanceof CommonDBTM) || !self::isEnabledForItem($item)) {
           return '';
       }
        $count = countElementsInTable(self::getTable(), ['itemtype' => $item->getType(), 'items_id' => $item->getID()]);
-       return self::createTabEntry(__('Mouvements', 'assetsign'), $count);
+       return self::createTabEntry(TabRight::getLabel(self::class, TabRight::ASSET), $count);
    }
 
    public static function displayTabContentForItem(CommonGLPI $item, $tabnum = 1, $withtemplate = 0): bool {
-      if (!Session::haveRight(self::$rightname, READ)) {
+      if (!TabRight::canView(self::class, $item)) {
           return false;
       }
       if (!($item instanceof CommonDBTM) || !self::isEnabledForItem($item)) {
@@ -277,7 +277,7 @@ class Movement extends Compat\Base\MovementBase
            'item'                => $item,
            'movements'           => $rows,
            'can_create'          => Session::haveRight(self::$rightname, CREATE),
-           'locations'           => self::getAllLocations(),
+           'locations'           => PhysicalInventory::getVisibleLocations(),
            'signature_required'  => (bool) Config::getForEntity($entities_id)->fields['enable_movement_signature'],
            'csrf_token'          => Session::getNewCSRFToken(),
        ]);
@@ -330,21 +330,10 @@ class Movement extends Compat\Base\MovementBase
        TemplateRenderer::getInstance()->display('@assetsign/movement_create.html.twig', [
            'itemtype_dropdown_html' => $itemtypeDropdownHtml,
            'item_dropdown_html'     => $itemDropdownHtml,
-           'locations'              => self::getAllLocations(),
+           'locations'              => PhysicalInventory::getVisibleLocations(),
            'signature_required'     => (bool) Config::getForEntity(Session::getActiveEntity())->fields['enable_movement_signature'],
            'csrf_token'             => Session::getNewCSRFToken(),
        ]);
-   }
-
-    /** @return array<int, string> Tous les lieux GLPI (glpi_locations), toutes entités confondues (dropdown global). */
-   public static function getAllLocations(): array {
-       global $DB;
-
-       $locations = [];
-      foreach ($DB->request(['FROM' => 'glpi_locations', 'ORDER' => 'completename']) as $row) {
-          $locations[(int) $row['id']] = $row['completename'];
-      }
-       return $locations;
    }
 
     /**

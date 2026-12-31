@@ -34,6 +34,29 @@ En tête de chaque page, un encadré **« À quoi sert cette page ? »** rappell
 
 **Assistant de configuration** : à la première visite de la page du plugin par un administrateur, tant qu'un réglage indispensable manque, un assistant s'ouvre à la place de la page. Il liste les étapes (types de matériel, déclencheurs, modèles de fiche, nom et logo, signatures supplémentaires, charte informatique, notifications et envoi d'e-mails de GLPI, droits des profils) avec leur état, calculé à chaque affichage : **Fait** (vert), **À faire** (orange), **Facultatif** (gris). Chaque étape explique le réglage, donne le chemin du menu et un bouton **Ouvrir le réglage** ; la page de configuration affiche alors **Retour à l'assistant de configuration**. L'assistant ne modifie aucun réglage lui-même. **Passer** écarte une étape, **Passer l'assistant** et **Terminer** l'empêchent de se rouvrir seul ; l'encadré sous « Version du plugin » y ramène à tout moment.
 
+### Choisir les onglets affichés, profil par profil
+
+AssetSign ajoute des onglets aux tickets et aux équipements. **Administration > Profils**, le profil voulu, onglet **AssetSign** : chaque onglet y a sa ligne, sous son nom exact. Cochez **Lecture** pour le montrer à ce profil, décochez pour le masquer, puis enregistrez.
+
+| Où | Onglet | Demande aussi la lecture de |
+|---|---|---|
+| Tickets | Remise de matériel | Attributions |
+| Tickets | Préparation de poste | Fiches de maintenance |
+| Tickets | Chaîne de possession | Chaînes de possession |
+| Tickets | Compte rendu d'intervention | (rien d'autre) |
+| Équipements | Attributions, Passeport matériel, Mouvements, Effacement des données | Attributions |
+| Équipements | Maintenance | Fiches de maintenance |
+| Équipements | Chaîne de possession | Chaînes de possession |
+
+![Onglets des tickets et des équipements sur la fiche d'un profil](docs/screenshots/profil-onglets.png)
+
+- **Cocher un onglet ne donne pas la fonction** : si le profil ne peut pas lire « Attributions », l'onglet « Remise de matériel » reste masqué, même coché. La dernière colonne du tableau dit ce qu'il faut accorder en plus, sur le même écran.
+- **Masquer un onglet** retire aussi ses formulaires. Aucune donnée n'est supprimée, et les pages de **Parc > AssetSign** restent ouvertes à qui a la fonction. Les documents joints au ticket ou au matériel suivent toujours les droits de GLPI.
+- **Compte rendu d'intervention** : sa ligne porte aussi « Créer » (le rédiger et l'envoyer) et « Mettre à jour » (le faire signer sur place).
+- **Préparer un poste depuis un ticket** : la fiche se remplit dans l'onglet « Maintenance » du matériel ; laissez les deux onglets au même profil.
+- **Pas concernés** : les onglets des utilisateurs et des lieux, et les pages de la personne elle-même (« Mon matériel et mes documents », signature).
+- **Après la mise à jour**, chaque profil garde les onglets qu'il avait. Un onglet masqué le reste aux mises à jour suivantes. Seule exception, sur un profil administrateur : « Compte rendu d'intervention », rendu à chaque mise à jour comme les autres fonctions du plugin.
+
 ### Aperçu
 
 **Le paramétrage, organisé par onglet, avec aperçu du PDF en direct** (avant même d'enregistrer) : voir [INSTALLATION.md](INSTALLATION.md#3-configurer) pour le détail des réglages :
@@ -61,6 +84,7 @@ Quatre listes déroulantes configurables par l'administrateur apparaissent comme
 - **Entité et sous-entités** : à la création, choisissez l'entité du gabarit. Une fiche utilise le gabarit par défaut de son entité, sinon celui de l'entité parente la plus proche qui a coché « Sous-entités », sinon celui de l'entité racine, qui sert toujours à toutes les entités. Les colonnes « Entité » et « Sous-entités » de la liste le montrent.
 - **Gabarit par défaut** : un seul par type et par entité. Cocher « Gabarit par défaut pour ce type » sur un gabarit le retire au précédent.
 - **Dernier gabarit par défaut** : à l'entité racine, le seul gabarit par défaut d'un type ne peut être ni supprimé, ni désactivé, ni déplacé, y compris par action massive ou par l'API. Un message l'explique ; choisissez d'abord un autre gabarit par défaut.
+- **Champs montrés selon les cases** : les conditions générales, la charte et le texte propre au gabarit ne s'affichent que si leur case « Inclure ... dans le PDF » est cochée. La saisie est gardée quand la case est décochée. Attention : la charte historique des campagnes reprend le texte du gabarit d'attribution par défaut, case cochée ou non.
 - **Dupliquer** : ouvre un nouveau gabarit prérempli, à adapter pour une autre entité par exemple. Rien n'est enregistré avant « Créer ».
 
 
@@ -490,9 +514,11 @@ Un **profil de dotation** dit quel matériel une personne ou un lieu doit avoir 
 ![Page Dotations : personnes comparées à leur profil](docs/screenshots/dotations.png)
 
 1. **Créer le profil** : Configuration > Intitulés > AssetSign > **Profils de dotation**. Choisissez l'entité, « Utilisateur » ou « Lieu », puis ajoutez une ligne par matériel attendu : le type (« tous les types » d'ordinateur, ou « Portable » seulement) et la quantité. Les actifs personnalisés de GLPI sont proposés aussi. Un profil sans ligne signifie : aucun matériel attendu.
-2. **Le choisir** : onglet **Dotation** de la fiche d'un utilisateur ou d'un lieu. Pour plusieurs à la fois, cochez-les dans la liste des utilisateurs ou des lieux, puis Actions > **Choisir le profil de dotation**.
+2. **Le choisir** : onglet **Dotation** de la fiche d'un utilisateur ou d'un lieu. Pour plusieurs à la fois, cochez-les dans la liste des utilisateurs ou des lieux, puis Actions > **Modifier** > **Profil de dotation** ; « Aucun » retire le profil. La liste des profils indique ce que chacun décrit, s'il est actif, et ouvre d'un clic les utilisateurs ou les lieux qui l'ont.
 3. **Suivre** : Parc > AssetSign > **Dotations**. Pour chaque profil, combien sont conformes, à combien il manque du matériel, combien en ont trop. Cliquez sur un nombre pour voir la liste, filtrez par nom, profil, résultat ou groupe, puis exportez en CSV.
 4. **Corriger** : **Attribuer** ouvre « Nouvelle attribution » pour cette personne, avec le matériel en stock parmi ce qui manque. Rien n'est attribué automatiquement.
+
+Chaque personne qui a un profil le voit dans « Mon matériel », à côté du nombre de matériels, avec une icône : conforme ou non conforme.
 
 Ce qui compte :
 
@@ -828,6 +854,27 @@ At the top of each page, a **"What is this page for?"** box recalls its purpose 
 
 **Setup assistant**: the first time an administrator opens the plugin's page, while an essential setting is missing, an assistant opens instead of the page. It lists the steps (item types, triggers, form templates, name and logo, additional signatures, IT charter, GLPI notifications and email sending, profile rights) with their status, computed at each display: **Done** (green), **To do** (orange), **Optional** (grey). Each step explains the setting, gives the menu path and an **Open the setting** button; the settings page then shows **Back to the setup assistant**. The assistant never changes a setting itself. **Skip** sets a step aside, **Skip the assistant** and **Finish** stop it from opening on its own; the box under "Plugin version" brings it back at any time.
 
+### Choosing which tabs each profile sees
+
+AssetSign adds tabs to tickets and to assets. **Administration > Profiles**, the profile, **AssetSign** tab: each tab has its own row there, under its exact name. Tick **Read** to show it to this profile, untick to hide it, then save.
+
+| Where | Tab | Also needs read access to |
+|---|---|---|
+| Tickets | Equipment handover | Handovers |
+| Tickets | Workstation preparation | Maintenance forms |
+| Tickets | Chain of custody | Chains of custody |
+| Tickets | Intervention report | (nothing else) |
+| Assets | Handovers, Equipment Passport, Movements, Data wiping | Handovers |
+| Assets | Maintenance | Maintenance forms |
+| Assets | Chain of custody | Chains of custody |
+
+- **Ticking a tab does not grant the feature**: if the profile cannot read "Handovers", the "Equipment handover" tab stays hidden even when ticked. The last column says what else to grant, on the same screen.
+- **Hiding a tab** also removes its forms. No data is deleted, and the **Assets > AssetSign** pages stay open to those who have the feature. Documents attached to the ticket or the asset always follow GLPI rights.
+- **Intervention report**: its row also has "Create" (write and send it) and "Update" (have it signed on site).
+- **Preparing a workstation from a ticket**: the record is filled in from the "Maintenance" tab of the asset; give both tabs to the same profile.
+- **Not concerned**: the tabs of users and locations, and the person's own pages ("My equipment and documents", signature).
+- **After the update**, each profile keeps the tabs it had. A hidden tab stays hidden in later updates. The only exception, on an administrator profile, is "Intervention report", granted again at each update like the other features of the plugin.
+
 ### Screenshots
 
 **Settings, organized by tab, with a live PDF preview** (even before saving): see [INSTALLATION.md](INSTALLATION.md#3-configurer) for the setting details:
@@ -855,6 +902,7 @@ Four dropdown lists configurable by the administrator appear like any other nati
 - **Entity and child entities**: when creating a template, choose its entity. A record uses the default template of its entity, otherwise the one of the nearest parent entity that ticked "Child entities", otherwise the one of the root entity, which always serves every entity. The "Entity" and "Child entities" columns of the list show it.
 - **Default template**: only one per type and per entity. Ticking "Default template for this type" on a template removes it from the previous one.
 - **Last default template**: in the root entity, the only default template of a type cannot be deleted, deactivated or moved, including by massive action or through the API. A message explains why; first choose another default template.
+- **Fields shown according to the checkboxes**: the general terms, the charter and the text specific to the template are only shown when their "Include ... in the PDF" box is ticked. What you typed is kept when the box is unticked. Note: the historic charter of campaigns uses the text of the default handover template, whether the box is ticked or not.
 - **Duplicate**: opens a new pre-filled template, to adapt it for another entity for example. Nothing is saved before "Create".
 
 
@@ -1253,9 +1301,11 @@ An **equipment profile** says what equipment a person or a location should have:
 ![Expected equipment page: people compared with their profile](docs/screenshots/dotations.png)
 
 1. **Create the profile**: Setup > Dropdowns > AssetSign > **Equipment profiles**. Choose the entity, "User" or "Location", then add one line per expected item: the type ("all types" of computer, or "Laptop" only) and the quantity. GLPI custom assets are offered too. A profile without any line means: no equipment expected.
-2. **Choose it**: **Expected equipment** tab of a user or a location. For several at once, tick them in the list of users or locations, then Actions > **Choose the equipment profile**.
+2. **Choose it**: **Expected equipment** tab of a user or a location. For several at once, tick them in the list of users or locations, then Actions > **Update** > **Equipment profile**; "None" removes the profile. The list of profiles shows what each one describes, whether it is active, and opens the users or locations that have it in one click.
 3. **Follow up**: Assets > AssetSign > **Expected equipment**. For each profile, how many are compliant, how many are missing equipment, how many have too much. Click a number to see the list, filter by name, profile, result or group, then export to CSV.
 4. **Correct**: **Assign** opens "New handover" for this person, with the assets in stock among what is missing. Nothing is assigned automatically.
+
+Everyone who has a profile sees it in "My equipment", next to the number of assets, with an icon: compliant or not compliant.
 
 What counts:
 

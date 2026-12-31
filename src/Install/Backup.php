@@ -140,6 +140,15 @@ final class Backup
         'plugin_assetsign_intervention',
         'plugin_assetsign_campaign',
         'plugin_assetsign_charter',
+        'plugin_assetsign_tab_ticket_handover',
+        'plugin_assetsign_tab_ticket_preparation',
+        'plugin_assetsign_tab_ticket_custody',
+        'plugin_assetsign_tab_asset_assetsign',
+        'plugin_assetsign_tab_asset_maintenance',
+        'plugin_assetsign_tab_asset_passport',
+        'plugin_assetsign_tab_asset_movement',
+        'plugin_assetsign_tab_asset_wipe',
+        'plugin_assetsign_tab_asset_custody',
     ];
 
     /**

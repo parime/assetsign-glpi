@@ -1,0 +1,20 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #647 : liste des profils de dotation, lien vers les utilisateurs ou les lieux qui ont ce profil. #}
+{% if url %}
+  <a class="btn btn-sm btn-outline-secondary" href="{{ url }}"><i class="ti {{ is_user ? 'ti-users' : 'ti-map-pin' }} me-1" aria-hidden="true"></i>{{ is_user ? __('Voir les utilisateurs', 'assetsign') : __('Voir les lieux', 'assetsign') }}</a>
+{% else %}
+  <span class="text-secondary">-</span>
+{% endif %}

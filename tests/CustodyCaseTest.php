@@ -305,6 +305,26 @@ class CustodyCaseTest extends AssetsignTestCase
         $this->assertStringContainsString('value="Computer:' . $computer->getID() . '"', $html);
     }
 
+    public function testTheStorageLocationMustBeVisible(): void
+    {
+        global $DB;
+
+        [$computer, , $user, $tech] = $this->seizedComputer('PC-SAISIE-LIEU');
+        $case = $this->openCase($computer, $user, $tech);
+        $DB->insert('glpi_locations', ['name' => 'PHPUnit autre entité', 'completename' => 'PHPUnit autre entité', 'entities_id' => 999999998, 'is_recursive' => 0]);
+        $locationId = (int) $DB->insertId();
+
+        foreach (['transfer', 'close'] as $action) {
+            try {
+                (new CustodyCaseFormController())->$action($case, ['locations_id' => (string) $locationId]);
+                $this->fail('Lieu accepté : ' . $action);
+            } catch (\RuntimeException) {
+                $case->getFromDB($case->getID());
+                $this->assertSame(0, (int) $case->fields['locations_id']);
+            }
+        }
+    }
+
     public function testWorksWithoutTheGrcPlugin(): void
     {
         if (CustodyCase::isGrcAvailable()) {

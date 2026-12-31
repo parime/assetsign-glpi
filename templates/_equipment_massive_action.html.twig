@@ -12,13 +12,12 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
-{# Issue #611 : action de masse « Choisir le profil de dotation » (utilisateurs ou lieux). #}
-<div class="mb-2">
+{# Issue #650 : champ « Profil de dotation » de l'action groupée « Modifier » (utilisateurs ou lieux). GLPI ajoute le bouton. #}
+<div class="my-2">
   <label class="form-label" for="assetsign-equipment-profile">{{ __('Profil de dotation', 'assetsign') }}</label>
-  <select class="form-select" name="equipment_profile" id="assetsign-equipment-profile" required>
+  <select class="form-select" name="{{ field }}" id="assetsign-equipment-profile" required>
     <option value="">{{ __('Choisir un profil', 'assetsign') }}</option>
     {% for id, name in choices %}<option value="{{ id }}">{{ name }}</option>{% endfor %}
     <option value="0">{{ __('Aucun (retirer le profil)', 'assetsign') }}</option>
   </select>
 </div>
-<button type="submit" name="massiveaction" class="btn btn-primary">{{ __('Enregistrer', 'assetsign') }}</button>

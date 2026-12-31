@@ -53,7 +53,31 @@ class Profile extends \CommonGLPI
     // n'a pas besoin de la configuration du plugin.
    public const RIGHT_CHARTER = 'plugin_assetsign_charter';
 
+    // Issue #645 : lecture de chaque onglet du plugin sur les tickets et sur les équipements (TabRight).
+   public const RIGHT_TAB_TICKET_HANDOVER = 'plugin_assetsign_tab_ticket_handover';
+   public const RIGHT_TAB_TICKET_PREPARATION = 'plugin_assetsign_tab_ticket_preparation';
+   public const RIGHT_TAB_TICKET_CUSTODY = 'plugin_assetsign_tab_ticket_custody';
+   public const RIGHT_TAB_ASSET_ASSETSIGN = 'plugin_assetsign_tab_asset_assetsign';
+   public const RIGHT_TAB_ASSET_MAINTENANCE = 'plugin_assetsign_tab_asset_maintenance';
+   public const RIGHT_TAB_ASSET_PASSPORT = 'plugin_assetsign_tab_asset_passport';
+   public const RIGHT_TAB_ASSET_MOVEMENT = 'plugin_assetsign_tab_asset_movement';
+   public const RIGHT_TAB_ASSET_WIPE = 'plugin_assetsign_tab_asset_wipe';
+   public const RIGHT_TAB_ASSET_CUSTODY = 'plugin_assetsign_tab_asset_custody';
+
    private const ALL_RIGHTS = [self::RIGHT_ASSETSIGN, self::RIGHT_CONFIG, self::RIGHT_TEMPLATE, self::RIGHT_MAINTENANCE, self::RIGHT_CUSTODY, self::RIGHT_INTERVENTION, self::RIGHT_CAMPAIGN, self::RIGHT_CHARTER];
+
+    /** Droits d'onglet : créés par TabRight::install(), jamais réécrits ensuite. */
+   private const TAB_RIGHTS = [
+       self::RIGHT_TAB_TICKET_HANDOVER,
+       self::RIGHT_TAB_TICKET_PREPARATION,
+       self::RIGHT_TAB_TICKET_CUSTODY,
+       self::RIGHT_TAB_ASSET_ASSETSIGN,
+       self::RIGHT_TAB_ASSET_MAINTENANCE,
+       self::RIGHT_TAB_ASSET_PASSPORT,
+       self::RIGHT_TAB_ASSET_MOVEMENT,
+       self::RIGHT_TAB_ASSET_WIPE,
+       self::RIGHT_TAB_ASSET_CUSTODY,
+   ];
 
     /**
      * Droits operationnels (utilisation quotidienne : consulter/creer/modifier
@@ -88,7 +112,7 @@ class Profile extends \CommonGLPI
        // profil/droit manquants : ce qui couvre aussi le cas d'un nouveau
        // profil cree apres la premiere installation.
        $existing = [];
-      foreach ($DB->request(['FROM' => \ProfileRight::getTable(), 'WHERE' => ['name' => self::ALL_RIGHTS]]) as $row) {
+      foreach ($DB->request(['FROM' => \ProfileRight::getTable(), 'WHERE' => ['name' => [...self::ALL_RIGHTS, ...self::TAB_RIGHTS]]]) as $row) {
           $existing[$row['profiles_id'] . '|' . $row['name']] = (int) $row['rights'];
       }
        // Issue #590 : a la mise a niveau, les profils qui reglaient deja les chartes (configuration du
@@ -137,6 +161,8 @@ class Profile extends \CommonGLPI
       foreach (self::getAdministratorProfileIds() as $profileId) {
           \ProfileRight::updateProfileRights($profileId, array_fill_keys(self::ALL_RIGHTS, ALLSTANDARDRIGHT));
       }
+
+       TabRight::install($existing);
    }
 
     /**
@@ -197,17 +223,33 @@ class Profile extends \CommonGLPI
       if (!self::canManage($item)) {
           return false;
       }
+       $rights = self::getRightsMatrix();
+       $moduleLabels = array_column($rights, 'label', 'field');
        TemplateRenderer::getInstance()->display('@assetsign/profile_rights.html.twig', [
            'item'   => $item,
            'title'  => Config::getTypeName(),
-           'rights' => self::getRightsMatrix(),
+           'rights' => $rights,
+           'tabs'   => [
+               [
+                   'title'        => __('Onglets des tickets', 'assetsign'),
+                   'rights'       => TabRight::getRightsMatrix(TabRight::TICKET),
+                   'requirements' => TabRight::getRequirements(TabRight::TICKET, $moduleLabels),
+               ],
+               [
+                   'title'        => __('Onglets des équipements', 'assetsign'),
+                   'rights'       => TabRight::getRightsMatrix(TabRight::ASSET),
+                   'requirements' => TabRight::getRequirements(TabRight::ASSET, $moduleLabels),
+               ],
+           ],
        ]);
 
        return true;
    }
 
     /**
-     * Une ligne par droit du plugin (controle commun « profile-right » : chacun doit y figurer).
+     * Une ligne par fonction du plugin. Les droits des onglets (issue #645) et celui du compte rendu
+     * d'intervention, propre à un onglet du ticket, sont dans TabRight::getRightsMatrix() ; tous figurent
+     * dans l'onglet (controle commun « profile-right »).
      *
      * @return list<array<string, mixed>>
      */
@@ -215,8 +257,6 @@ class Profile extends \CommonGLPI
        return [
            ['itemtype' => Assetsign::class, 'label' => Assetsign::shortTypeName(\Session::getPluralNumber()), 'field' => self::RIGHT_ASSETSIGN],
            ['itemtype' => Maintenance::class, 'label' => Maintenance::getTypeName(\Session::getPluralNumber()), 'field' => self::RIGHT_MAINTENANCE],
-           // Issue #536 : lire (onglet du ticket), créer (rédiger et envoyer), modifier (faire signer sur place).
-           ['rights' => [READ => __('Read'), CREATE => __('Create'), UPDATE => __('Update')], 'label' => InterventionReport::getTypeName(\Session::getPluralNumber()), 'field' => self::RIGHT_INTERVENTION],
            ['itemtype' => Template::class, 'label' => Template::getTypeName(\Session::getPluralNumber()), 'field' => self::RIGHT_TEMPLATE],
            ['itemtype' => CustodyCase::class, 'label' => CustodyCase::getTypeName(\Session::getPluralNumber()), 'field' => self::RIGHT_CUSTODY],
            // Issue #573 : seule la suppression définitive est contrôlée par ce droit.
@@ -249,6 +289,6 @@ class Profile extends \CommonGLPI
    }
 
    public static function uninstall(): void {
-       \ProfileRight::deleteProfileRights(self::ALL_RIGHTS);
+       \ProfileRight::deleteProfileRights([...self::ALL_RIGHTS, ...self::TAB_RIGHTS]);
    }
 }

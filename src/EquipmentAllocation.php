@@ -22,7 +22,6 @@ use CommonGLPI;
 use Glpi\Application\View\TemplateRenderer;
 use Glpi\Event;
 use Log;
-use MassiveAction;
 use Migration;
 use Profile_User;
 use Session;
@@ -30,7 +29,7 @@ use User;
 
 /**
  * Issue #611 : profil de dotation choisi pour une personne ou un lieu, onglet « Dotation » de leur fiche,
- * action de masse, et page Parc > AssetSign > Dotations.
+ * champ de l'action groupée « Modifier », et page Parc > AssetSign > Dotations.
  *
  * Une ligne par personne ou lieu : `itemtype` et `items_id` désignent ce qui reçoit le profil. Un titre
  * (`UserTitle`) ou un groupe (`Group`) pourra s'y ajouter sans changer la table ; le choix fait dans la
@@ -45,7 +44,8 @@ class EquipmentAllocation extends CommonGLPI
    public const TABLE = 'glpi_plugin_assetsign_equipmentallocations';
    public const PROFILE_FIELD = 'plugin_assetsign_equipmentprofiles_id';
    public const PAGE = '/plugins/assetsign/front/equipmentcompliance.php';
-   public const ACTION = 'set_equipment_profile';
+   /** Numéro de la colonne et du critère « Profil de dotation » des utilisateurs et des lieux. */
+   public const SEARCH_OPTION = 5611;
 
    public static function getTypeName($nb = 0): string {
       return __('Dotations', 'assetsign');
@@ -261,55 +261,54 @@ class EquipmentAllocation extends CommonGLPI
       return $rows;
    }
 
-   // -------------------------------------------------------------------------- Action de masse
+   // ------------------------------------------------------------------- Actions > Modifier (issue #650)
 
-   /** @return array<string, string> */
-   public static function massiveActionsFor(string $itemtype): array {
-      if (!self::canViewTarget($itemtype)
-         || !Session::haveRight(Profile::RIGHT_ASSETSIGN, UPDATE)
-         || !(bool) $itemtype::canUpdate()
-         || !EquipmentProfile::isAvailableFor($itemtype)
-      ) {
-         return [];
-      }
-
-      return [self::class . MassiveAction::CLASS_ACTION_SEPARATOR . self::ACTION => __('Choisir le profil de dotation', 'assetsign')];
-   }
-
-   public static function showMassiveActionsSubForm(MassiveAction $ma): bool {
-      if ($ma->getAction() !== self::ACTION) {
+   /**
+    * Liste des profils affichée par l'action « Modifier » des listes d'utilisateurs et de lieux, à la place
+    * de celle de GLPI, qui proposerait aussi les profils désactivés.
+    *
+    * @param array<string, mixed> $searchOption
+    * @return bool false si ce champ n'est pas le profil de dotation : GLPI l'affiche lui-même
+    */
+   public static function showMassiveUpdateField(string $itemtype, array $searchOption): bool {
+      if (($searchOption['table'] ?? '') !== EquipmentProfile::getTable()) {
          return false;
       }
       TemplateRenderer::getInstance()->display('@assetsign/_equipment_massive_action.html.twig', [
-         'choices' => EquipmentProfile::choicesFor((string) $ma->getItemtype(false)),
+         'field'   => self::PROFILE_FIELD,
+         'choices' => EquipmentProfile::choicesFor($itemtype),
       ]);
 
       return true;
    }
 
-   /** @param array<int|string> $ids */
-   public static function processMassiveActionsForOneItemtype(MassiveAction $ma, CommonDBTM $item, array $ids): void {
-      if ($ma->getAction() !== self::ACTION) {
+   /**
+    * Hook de modification d'un utilisateur ou d'un lieu : enregistre le profil envoyé par « Modifier ». Le
+    * profil n'est pas une colonne de GLPI ; un refus annule la modification, avec son explication.
+    */
+   public static function onTargetUpdate(CommonDBTM $target): void {
+      if (!is_array($target->input) || !array_key_exists(self::PROFILE_FIELD, $target->input)) {
          return;
       }
-      $value = $ma->getInput()['equipment_profile'] ?? '';
-      foreach ($ids as $id) {
-         if (!is_string($value) || !ctype_digit($value)) {
-            $ma->itemDone($item->getType(), $id, MassiveAction::ACTION_KO);
-         } else if (!$item->getFromDB((int) $id) || !self::canAssign($item)) {
-            $ma->itemDone($item->getType(), $id, MassiveAction::ACTION_NORIGHT);
-         } else if (self::assign($item, (int) $value)) {
-            $ma->itemDone($item->getType(), $id, MassiveAction::ACTION_OK);
-         } else {
-            $ma->itemDone($item->getType(), $id, MassiveAction::ACTION_KO);
-            // Le cœur affiche ce message tel quel.
-            $ma->addMessage(htmlescape(sprintf(__('Ce profil ne vaut pas pour l\'entité de %s.', 'assetsign'), $item->getName())));
-         }
+      $value = $target->input[self::PROFILE_FIELD];
+      $error = match (true) {
+         !is_int($value) && !(is_string($value) && ctype_digit($value))
+            => __('Choisissez un profil, ou « Aucun » pour le retirer.', 'assetsign'),
+         !self::canAssign($target)
+            => sprintf(__('Vous ne pouvez pas changer le profil de dotation de %s.', 'assetsign'), $target->getName()),
+         !self::assign($target, (int) $value)
+            => sprintf(__('Ce profil ne vaut pas pour l\'entité de %s.', 'assetsign'), $target->getName()),
+         default => '',
+      };
+      if ($error !== '') {
+         Session::addMessageAfterRedirect(htmlescape($error), true, ERROR);
+         $target->input = false;
       }
    }
 
    /**
-    * Colonne et critère « Profil de dotation » des listes d'utilisateurs et de lieux.
+    * Colonne et critère « Profil de dotation » des listes d'utilisateurs et de lieux, et champ de leur action
+    * « Modifier » pour qui peut choisir un profil.
     *
     * @return list<array<string, mixed>>
     */
@@ -319,17 +318,33 @@ class EquipmentAllocation extends CommonGLPI
       }
 
       return [[
-         'id'            => 5611,
+         'id'            => self::SEARCH_OPTION,
          'table'         => EquipmentProfile::getTable(),
          'field'         => 'name',
          'name'          => EquipmentProfile::getTypeName(1),
          'datatype'      => 'dropdown',
          'condition'     => ['target_itemtype' => $itemtype],
-         'massiveaction' => false,
+         'massiveaction' => (bool) Session::haveRight(Profile::RIGHT_ASSETSIGN, UPDATE),
          'joinparams'    => [
             'beforejoin' => ['table' => self::TABLE, 'joinparams' => ['jointype' => 'itemtype_item']],
          ],
       ]];
+   }
+
+   /**
+    * Issue #647 : liste GLPI des utilisateurs ou des lieux qui ont ce profil. Vide si la personne connectée
+    * ne peut pas filtrer cette liste par profil : elle s'ouvrirait en entier.
+    */
+   public static function targetsUrl(string $target, int $profileId, bool $isActive): string {
+      // Un profil actif de la liste suffit : pas de requête par ligne.
+      if ($profileId <= 0 || !self::canViewTarget($target) || (!$isActive && !EquipmentProfile::isAvailableFor($target))) {
+         return '';
+      }
+
+      return $target::getSearchURL() . '?' . \Toolbox::append_params([
+         'reset'    => 'reset',
+         'criteria' => [['link' => 'AND', 'field' => self::SEARCH_OPTION, 'searchtype' => 'equals', 'value' => $profileId]],
+      ]);
    }
 
    /** Export consigné dans le journal de GLPI (Administration > Journaux). */

@@ -40,6 +40,8 @@
       <h3 class="mt-3">{{ __('Préparer un poste', 'assetsign') }}</h3>
       {% if items is empty %}
         <p class="text-muted">{{ __('Liez d\'abord le matériel à préparer à ce ticket (onglet « Éléments »).', 'assetsign') }}</p>
+      {% elseif not can_open_item_tab %}
+        <p class="text-muted">{{ __('La préparation se remplit dans l\'onglet « Maintenance » du matériel, masqué pour votre profil.', 'assetsign') }}</p>
       {% else %}
         <div class="d-flex flex-wrap gap-2">
           {% for i in items %}

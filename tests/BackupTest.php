@@ -182,6 +182,15 @@ final class BackupTest extends TestCase
                 Profile::RIGHT_INTERVENTION,
                 Profile::RIGHT_CAMPAIGN,
                 Profile::RIGHT_CHARTER,
+                Profile::RIGHT_TAB_TICKET_HANDOVER,
+                Profile::RIGHT_TAB_TICKET_PREPARATION,
+                Profile::RIGHT_TAB_TICKET_CUSTODY,
+                Profile::RIGHT_TAB_ASSET_ASSETSIGN,
+                Profile::RIGHT_TAB_ASSET_MAINTENANCE,
+                Profile::RIGHT_TAB_ASSET_PASSPORT,
+                Profile::RIGHT_TAB_ASSET_MOVEMENT,
+                Profile::RIGHT_TAB_ASSET_WIPE,
+                Profile::RIGHT_TAB_ASSET_CUSTODY,
             ],
             Backup::RIGHTS,
         );
@@ -318,6 +327,35 @@ final class BackupTest extends TestCase
             $this->assertSame(Backup::STATE_UPDATE, $result['plan']['state']);
             $this->assertSame(Plugin::NOTUPDATED, (int) $plugin->fields['state']);
         } finally {
+            $plugin->update(['id' => $plugin->getID(), 'state' => $state]);
+        }
+    }
+
+    /**
+     * Issue #645 : un droit ajouté depuis la sauvegarde est retiré ; la migration le recrée d'après les
+     * droits restaurés, comme une table ajoutée.
+     */
+    public function testRestoreOfOlderDataLetsTheMigrationCreateNewerRights(): void
+    {
+        global $DB;
+
+        $this->seed();
+        $added = 'plugin_assetsign_phpunit_added';
+        $name = $this->backup('0.0.1')->create(Backup::REASON_MANUAL);
+        $kept = countElementsInTable('glpi_profilerights', ['name' => Backup::RIGHTS]);
+        $DB->insert('glpi_profilerights', ['profiles_id' => 1, 'name' => $added, 'rights' => READ]);
+        $plugin = new Plugin();
+        $plugin->getFromDBbyDir('assetsign');
+        $state = (int) $plugin->fields['state'];
+
+        try {
+            $newer = new Backup('assetsign', PLUGIN_ASSETSIGN_VERSION, [self::TABLE], [self::CONTEXT], [...Backup::RIGHTS, $added], $this->dir, self::KEY, [self::TABLE . '.secrets']);
+            (new BackupRestore($newer))->restore($name);
+
+            $this->assertSame(0, countElementsInTable('glpi_profilerights', ['name' => $added]));
+            $this->assertSame($kept, countElementsInTable('glpi_profilerights', ['name' => Backup::RIGHTS]));
+        } finally {
+            \ProfileRight::deleteProfileRights([$added]);
             $plugin->update(['id' => $plugin->getID(), 'state' => $state]);
         }
     }

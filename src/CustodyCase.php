@@ -215,15 +215,20 @@ class CustodyCase extends Compat\Base\CustodyCaseBase
       if (!(bool) Session::haveRight(self::$rightname, READ) || !($item instanceof CommonDBTM) || $item->isNewItem()) {
           return '';
       }
-      if (!self::isContext($item) && !in_array($item->getType(), Config::getAllManageableItemtypes(), true)) {
+      if (!self::canViewTab($item)) {
           return '';
       }
        $count = countElementsInTable(self::getTable(), self::criteriaFor($item) + getEntitiesRestrictCriteria(self::getTable(), '', '', true));
-       return self::createTabEntry(__('Chaîne de possession', 'assetsign'), $count, null, self::getIcon());
+       return self::createTabEntry(TabRight::getLabel(self::class, TabRight::ASSET), $count, null, self::getIcon());
+   }
+
+    /** Issue #645 : droit de lecture de l'onglet, sauf sur un incident de sécurité (droit de la fonction seul). */
+   private static function canViewTab(CommonDBTM $item): bool {
+       return TabRight::canView(self::class, $item) || (self::isContext($item) && !$item instanceof Ticket);
    }
 
    public static function displayTabContentForItem(CommonGLPI $item, $tabnum = 1, $withtemplate = 0): bool {
-      if (!(bool) Session::haveRight(self::$rightname, READ) || !($item instanceof CommonDBTM)) {
+      if (!(bool) Session::haveRight(self::$rightname, READ) || !($item instanceof CommonDBTM) || !self::canViewTab($item)) {
           return false;
       }
        self::showForItem($item);

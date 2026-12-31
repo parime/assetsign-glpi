@@ -164,13 +164,21 @@ function plugin_assetsign_item_assignment(CommonDBTM $item): void {
 }
 
 /**
- * Actions de masse : « Imprimer les étiquettes QR » sur les listes de matériel gérées (issue #278),
- * « Choisir le profil de dotation » sur les listes d'utilisateurs et de lieux (issue #611).
+ * Actions de masse : « Imprimer les étiquettes QR » sur les listes de matériel gérées (issue #278).
  *
  * @return array<string, string>
  */
 function plugin_assetsign_MassiveActions(string $itemtype): array {
-   return \GlpiPlugin\Assetsign\QrLabelBatch::massiveActionsFor($itemtype) + EquipmentAllocation::massiveActionsFor($itemtype);
+   return \GlpiPlugin\Assetsign\QrLabelBatch::massiveActionsFor($itemtype);
+}
+
+/**
+ * Issue #650 : champ « Profil de dotation » de l'action « Modifier » des listes d'utilisateurs et de lieux.
+ *
+ * @param array{itemtype: string, options: array<string, mixed>} $params
+ */
+function plugin_assetsign_MassiveActionsFieldsDisplay(array $params): bool {
+   return EquipmentAllocation::showMassiveUpdateField($params['itemtype'], $params['options']);
 }
 
 /**
@@ -910,6 +918,7 @@ function plugin_assetsign_uninstall(): bool {
     \Config::deleteConfigurationValues(\GlpiPlugin\Assetsign\Compat\Http::CONFIG_CONTEXT, [
         \GlpiPlugin\Assetsign\Assetsign::ACTIONS_COLUMN_KEY,
         Template::ENTITY_COLUMNS_KEY,
+        EquipmentProfile::COLUMNS_KEY,
         \GlpiPlugin\Assetsign\Compat\Http::CONFIG_ALLOW_PRIVATE,
         // Issue #396 : reglage du composant « Version du plugin », et son etat dans le cache de GLPI.
         \GlpiPlugin\Assetsign\Config::VERSION_CHECK_KEY,
