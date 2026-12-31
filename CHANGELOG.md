@@ -7,24 +7,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Added
-
-- **Application mobile : préparer des fiches et contrôler les retours sans réseau** (#377). Avant de partir, le
-  technicien ajoute le matériel et les personnes dont il aura besoin ; sur place, il prépare la remise ou la
-  restitution. À l'envoi, GLPI crée la fiche en brouillon avec ses contrôles habituels : rien ne part à la personne.
-  Si le matériel a changé d'utilisateur ou de fiche entre-temps, rien n'est créé sans son accord. Sur une
-  restitution emportée, il note le matériel et les accessoires rendus, manquants ou abîmés. Les repères de défaut
-  déjà enregistrés s'affichent (carrés, à lire seulement), à côté de ceux posés sur place (ronds). Quand le réseau
-  revient, un message propose l'envoi ; l'envoi sans clic se choisit appareil par appareil, et reste désactivé par défaut.
-- **Regroupements de lieux et de personnes, avec leurs statistiques** (#673). Un intitulé « Regroupements », à
-  plusieurs niveaux et avec un responsable, représente une direction, un service ou un projet. Chaque lieu et chaque
-  personne en a un seul, choisi dans sa fiche ou pour plusieurs à la fois avec « Actions > Modifier ». Un lieu sans
-  regroupement prend celui du lieu qui le contient, et sa fiche dit d'où il vient. La page « Regroupements » donne,
-  pour chacun, les lieux, les personnes, le nombre et la valeur des matériels par type, seul et avec ses enfants ;
-  chaque nombre ouvre sa liste, et le tableau s'exporte en CSV. Un matériel compte une seule fois : dans le
-  regroupement de son utilisateur, à défaut dans celui de son lieu. Un matériel sans prix est signalé à part, jamais
-  compté à zéro. Option par entité, désactivée par défaut (Configuration > Général).
-
 ### Changed
 
 - **Réglages généraux plus faciles à trouver.** L'onglet Général de la configuration, devenu très long, est rangé en
@@ -66,6 +48,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   campagne, le matériel à récupérer, la page Mobile et la fiche ne débordent plus.
 - **Onglets sur une seule ligne à 1280 px** dans toutes les langues du plugin (allemand, espagnol, italien, polonais,
   portugais et russe passaient à la ligne).
+
+## [2.62.0] - 2026-12-31
+
+- Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).
+
+### Added
+
+- **Application mobile : préparer des fiches et contrôler les retours sans réseau** (#377). Avant de partir, le
+  technicien ajoute le matériel et les personnes dont il aura besoin ; sur place, il prépare la remise ou la
+  restitution. À l'envoi, GLPI crée la fiche en brouillon avec ses contrôles habituels : rien ne part à la personne.
+  Si le matériel a changé d'utilisateur ou de fiche entre-temps, rien n'est créé sans son accord. Sur une
+  restitution emportée, il note le matériel et les accessoires rendus, manquants ou abîmés. Les repères de défaut
+  déjà enregistrés s'affichent (carrés, à lire seulement), à côté de ceux posés sur place (ronds). Quand le réseau
+  revient, un message propose l'envoi ; l'envoi sans clic se choisit appareil par appareil, et reste désactivé par défaut.
+- **Regroupements de lieux et de personnes, avec leurs statistiques** (#673). Un intitulé « Regroupements », à
+  plusieurs niveaux et avec un responsable, représente une direction, un service ou un projet. Chaque lieu et chaque
+  personne en a un seul, choisi dans sa fiche ou pour plusieurs à la fois avec « Actions > Modifier ». Un lieu sans
+  regroupement prend celui du lieu qui le contient, et sa fiche dit d'où il vient. La page « Regroupements » donne,
+  pour chacun, les lieux, les personnes, le nombre et la valeur des matériels par type, seul et avec ses enfants ;
+  chaque nombre ouvre sa liste, et le tableau s'exporte en CSV. Un matériel compte une seule fois : dans le
+  regroupement de son utilisateur, à défaut dans celui de son lieu. Un matériel sans prix est signalé à part, jamais
+  compté à zéro. Option par entité, désactivée par défaut (Configuration > Général).
 
 ## [2.61.0] - 2026-12-31
 
