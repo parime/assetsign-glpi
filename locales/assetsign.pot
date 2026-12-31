@@ -17345,3 +17345,7 @@ msgid ""
 "La préparation se remplit dans l'onglet « Maintenance » du matériel, masqué "
 "pour votre profil."
 msgstr ""
+
+#: templates/template_form.html.twig
+msgid "La charte historique des campagnes reprend le texte propre à ce gabarit, même case décochée : cochez la case pour le modifier."
+msgstr ""

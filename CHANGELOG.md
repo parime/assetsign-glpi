@@ -36,6 +36,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Gabarit d'attribution : les champs d'une case décochée sont cachés** (#654). Sans « Inclure les conditions
+  générales dans le PDF », le texte des conditions générales ne s'affiche plus ; sans « Inclure la charte
+  informatique dans le PDF », ni la liste des chartes ni le texte propre au gabarit. Rien n'est effacé : la
+  saisie revient en recochant la case. Sur le gabarit d'attribution par défaut, une phrase rappelle que la
+  charte historique des campagnes reprend son texte, case cochée ou non.
 - **Réglages plus courts : des listes à choix multiple à la place des séries de cases** (#641). Les États du
   matériel (attribution, restitution, don, vente, destruction, réforme, « en réparation », « en stock »,
   matériel retiré), les types de matériel gérés ou affichés sur les plans et les accessoires d'un kit se

@@ -15919,3 +15919,7 @@ msgstr "View locations"
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Maintenance checklist items"
+
+#: templates/template_form.html.twig
+msgid "La charte historique des campagnes reprend le texte propre à ce gabarit, même case décochée : cochez la case pour le modifier."
+msgstr "The historic charter of campaigns uses the text specific to this template, even when the box is unticked: tick the box to edit it."

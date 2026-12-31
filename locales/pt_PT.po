@@ -16085,3 +16085,7 @@ msgstr "Ver os usuários"
 
 msgid "Voir les lieux"
 msgstr "Ver as localizações"
+
+#: templates/template_form.html.twig
+msgid "La charte historique des campagnes reprend le texte propre à ce gabarit, même case décochée : cochez la case pour le modifier."
+msgstr "A carta histórica das campanhas usa o texto próprio deste modelo, mesmo com a caixa desmarcada: marque a caixa para alterá-lo."

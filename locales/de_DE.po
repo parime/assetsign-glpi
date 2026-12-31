@@ -16357,3 +16357,7 @@ msgstr "Standorte anzeigen"
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Wartungsprüfpunkte"
+
+#: templates/template_form.html.twig
+msgid "La charte historique des campagnes reprend le texte propre à ce gabarit, même case décochée : cochez la case pour le modifier."
+msgstr "Die historische Richtlinie der Kampagnen übernimmt den eigenen Text dieser Vorlage, auch wenn das Kästchen nicht angekreuzt ist: Kreuzen Sie es an, um den Text zu ändern."

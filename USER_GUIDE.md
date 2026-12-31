@@ -84,6 +84,7 @@ Quatre listes déroulantes configurables par l'administrateur apparaissent comme
 - **Entité et sous-entités** : à la création, choisissez l'entité du gabarit. Une fiche utilise le gabarit par défaut de son entité, sinon celui de l'entité parente la plus proche qui a coché « Sous-entités », sinon celui de l'entité racine, qui sert toujours à toutes les entités. Les colonnes « Entité » et « Sous-entités » de la liste le montrent.
 - **Gabarit par défaut** : un seul par type et par entité. Cocher « Gabarit par défaut pour ce type » sur un gabarit le retire au précédent.
 - **Dernier gabarit par défaut** : à l'entité racine, le seul gabarit par défaut d'un type ne peut être ni supprimé, ni désactivé, ni déplacé, y compris par action massive ou par l'API. Un message l'explique ; choisissez d'abord un autre gabarit par défaut.
+- **Champs montrés selon les cases** : les conditions générales, la charte et le texte propre au gabarit ne s'affichent que si leur case « Inclure ... dans le PDF » est cochée. La saisie est gardée quand la case est décochée. Attention : la charte historique des campagnes reprend le texte du gabarit d'attribution par défaut, case cochée ou non.
 - **Dupliquer** : ouvre un nouveau gabarit prérempli, à adapter pour une autre entité par exemple. Rien n'est enregistré avant « Créer ».
 
 
@@ -901,6 +902,7 @@ Four dropdown lists configurable by the administrator appear like any other nati
 - **Entity and child entities**: when creating a template, choose its entity. A record uses the default template of its entity, otherwise the one of the nearest parent entity that ticked "Child entities", otherwise the one of the root entity, which always serves every entity. The "Entity" and "Child entities" columns of the list show it.
 - **Default template**: only one per type and per entity. Ticking "Default template for this type" on a template removes it from the previous one.
 - **Last default template**: in the root entity, the only default template of a type cannot be deleted, deactivated or moved, including by massive action or through the API. A message explains why; first choose another default template.
+- **Fields shown according to the checkboxes**: the general terms, the charter and the text specific to the template are only shown when their "Include ... in the PDF" box is ticked. What you typed is kept when the box is unticked. Note: the historic charter of campaigns uses the text of the default handover template, whether the box is ticked or not.
 - **Duplicate**: opens a new pre-filled template, to adapt it for another entity for example. Nothing is saved before "Create".
 
 
