@@ -1,0 +1,28 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #270 : dépôt ou remplacement du plan d'un lieu. Paramètre : replace. #}
+<form method="post" action="{{ form_url }}" enctype="multipart/form-data" class="row g-2 align-items-end">
+  <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="locations_id" value="{{ location_id }}">
+  {% if replace %}
+    <div class="col-12"><div class="alert alert-warning mb-1"><i class="ti ti-alert-triangle me-1"></i>{{ __('Les positions du matériel sont gardées. Si le nouveau plan est cadré autrement, il faudra replacer le matériel.', 'assetsign') }}</div></div>
+  {% endif %}
+  <div class="col-12 col-md-7">
+    <label class="form-label" for="assetsign-plan-file">{{ __('Image du plan', 'assetsign') }}</label>
+    <input type="file" class="form-control" name="plan" id="assetsign-plan-file" accept="image/png,image/jpeg,image/webp" aria-describedby="assetsign-plan-file-help" required>
+  </div>
+  <div class="col-auto"><button type="submit" name="upload" value="1" class="btn btn-primary"><i class="ti ti-upload me-1"></i>{{ replace ? __('Remplacer le plan', 'assetsign') : __('Déposer le plan', 'assetsign') }}</button></div>
+  <div class="col-12 form-text" id="assetsign-plan-file-help">{{ __('PNG, JPEG ou WebP, %1$s et %2$d millions de pixels au plus. Un plan SVG ou PDF doit d\'abord être exporté en PNG.', 'assetsign')|format(max_size, max_pixels) }}</div>
+</form>

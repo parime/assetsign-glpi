@@ -245,3 +245,163 @@
     top: 3.5rem;
     z-index: 5;
 }
+
+/* Issue #270 : plan d'un lieu. Un ticket ouvert se voit à la couleur, à la forme, à l'icône et au texte ;
+   le halo animé n'est qu'un plus, absent si la personne a demandé moins d'animations. */
+.assetsign-plan-view {
+    overflow: auto;
+    max-height: 75vh;
+    border: 1px solid var(--tblr-border-color);
+    border-radius: 6px;
+    background: #fff;
+}
+
+.assetsign-plan-stage {
+    position: relative;
+    width: 100%;
+}
+
+.assetsign-plan-stage img {
+    display: block;
+    width: 100%;
+    height: auto;
+    user-select: none;
+}
+
+.assetsign-plan-marker,
+.assetsign-plan-legend {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: #1c5a9e;
+    color: #fff;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45);
+}
+
+.assetsign-plan-marker {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    transform: translate(-50%, -50%);
+    font-size: 16px;
+}
+
+.assetsign-plan-marker[hidden] {
+    display: none;
+}
+
+.assetsign-plan-legend {
+    width: 18px;
+    height: 18px;
+    margin-right: 4px;
+    font-size: 11px;
+    vertical-align: middle;
+}
+
+.assetsign-plan-marker.has-ticket,
+.assetsign-plan-legend.has-ticket {
+    border-radius: 6px;
+    background: #b54708;
+}
+
+.assetsign-plan-flag,
+.assetsign-plan-name {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0 5px;
+    border-radius: 4px;
+    color: #fff;
+    font-size: 11px;
+    line-height: 16px;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.assetsign-plan-flag {
+    bottom: 100%;
+    margin-bottom: 3px;
+    background: #b54708;
+}
+
+.assetsign-plan-name {
+    top: 100%;
+    display: none;
+    margin-top: 3px;
+    background: #1f2937;
+}
+
+.assetsign-plan-marker:hover,
+.assetsign-plan-marker:focus-visible,
+.assetsign-plan-marker.is-found,
+.assetsign-plan-marker.is-selected {
+    z-index: 2;
+}
+
+.assetsign-plan-marker:hover .assetsign-plan-name,
+.assetsign-plan-marker:focus-visible .assetsign-plan-name,
+.assetsign-plan-marker.is-found .assetsign-plan-name,
+.assetsign-plan-marker.is-selected .assetsign-plan-name {
+    display: block;
+}
+
+.assetsign-plan-marker.is-found,
+.assetsign-plan-marker.is-selected,
+.assetsign-plan-marker:focus-visible {
+    outline: 3px solid #1f2937;
+    outline-offset: 2px;
+}
+
+.assetsign-plan-marker.is-dimmed {
+    opacity: 0.25;
+}
+
+.is-editing .assetsign-plan-marker {
+    cursor: move;
+    touch-action: none;
+}
+
+.is-editing [data-plan-row][draggable="true"] {
+    cursor: grab;
+}
+
+.assetsign-plan-lists {
+    max-height: 75vh;
+    overflow-y: auto;
+}
+
+.assetsign-plan-row {
+    border: 0;
+    background: none;
+    color: inherit;
+}
+
+/* Poignée hors du bouton : Firefox ne fait pas glisser un élément saisi par un bouton. */
+.assetsign-plan-grip {
+    position: absolute;
+    top: 0.6rem;
+    right: 0.5rem;
+    display: none;
+}
+
+.is-editing [data-plan-row][draggable="true"] .assetsign-plan-grip {
+    display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .assetsign-plan-marker.has-ticket::before {
+        content: "";
+        position: absolute;
+        inset: -2px;
+        border-radius: 6px;
+        animation: assetsign-plan-pulse 1.8s ease-out infinite;
+    }
+
+    @keyframes assetsign-plan-pulse {
+        from { box-shadow: 0 0 0 0 rgba(181, 71, 8, 0.7); }
+        to { box-shadow: 0 0 0 14px rgba(181, 71, 8, 0); }
+    }
+}

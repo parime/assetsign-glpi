@@ -494,7 +494,6 @@ class FloorPlan extends CommonDBTM
          'form_url'      => self::getUrl(),
          'can_manage'    => self::canManage($location),
          'max_size'      => Toolbox::getSize(self::maxUploadBytes()),
-         'max_bytes'     => self::maxUploadBytes(),
          'max_pixels'    => self::MAX_PIXELS / 1_000_000,
          'parent'        => $parent !== null ? [
             'name' => (string) $parent->getLocation()->fields['completename'],

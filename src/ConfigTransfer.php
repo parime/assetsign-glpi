@@ -988,6 +988,8 @@ final class ConfigTransfer
       foreach (self::SCHEMA as $key => $spec) {
          if (in_array($spec[0], ['states', 'passport_types', 'wipe_types', 'fields_containers'], true)) {
             $input[$key] = array_map('intval', self::decodeList($current[$key] ?? '[]'));
+         } else if ($spec[0] === 'plan_itemtypes') {
+            $input[$key] = self::decodeList($current[$key] ?? '[]');
          }
       }
       foreach ($overrides as $key => $value) {
