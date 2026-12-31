@@ -410,7 +410,7 @@ class Deadline extends CommonGLPI
              continue;
          }
           $user = new User();
-          $url = $user->getFromDB((int) $person['users_id']) && $user->can((int) $person['users_id'], READ)
+          $url = $user->getFromDB((int) $person['users_id']) && \GlpiPlugin\Assetsign\Compat\ReAuthentication::canReadUser($user, (int) $person['users_id'])
               ? User::getFormURLWithID((int) $person['users_id'])
               : $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/recovery.php';
           $events[] = [

@@ -238,3 +238,10 @@
     max-width: 12rem;
     height: 6rem;
 }
+
+/* Issue #615 : choix des matériels à renouveler, visible sous l'en-tête de GLPI pendant le défilement. */
+.assetsign-renewal-bar {
+    position: sticky;
+    top: 3.5rem;
+    z-index: 5;
+}

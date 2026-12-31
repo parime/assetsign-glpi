@@ -152,6 +152,8 @@
               <i class="ti ti-file-export me-1"></i>{{ __('Exporter ou importer la configuration', 'assetsign') }}
             </a>
           </div>
+          {% include '@assetsign/_seal_summary.html.twig' with {seal: seal, entity_id: entity_id} only %}
+          {% include '@assetsign/_budget_summary.html.twig' with {budget: service_budget, entity_id: entity_id} only %}
           {# Issue #474 : accessoires et kit d'exemple encore sous leur nom livre (en francais). #}
           {% if sample_rename %}
             <div class="alert alert-info py-2 px-3 mb-3" style="max-width: 900px;">
@@ -334,6 +336,12 @@
             <input type="hidden" name="renewal_monthly_change" value="0">
             <input type="checkbox" name="renewal_monthly_change" value="1" class="form-check-input" id="renewal_monthly_change" {{ config.renewal_monthly_change|default(0) ? 'checked' : '' }}>
             <label class="form-check-label" for="renewal_monthly_change">{{ __('Créer chaque mois un ticket de changement listant les matériels à renouveler dans les 12 mois', 'assetsign') }}</label>
+          </div>
+          {# Issue #615 #}
+          <div class="mb-3">
+            <label class="form-label" for="renewal_change_max">{{ __('Nombre maximal de matériels par ticket de changement', 'assetsign') }}</label>
+            <input type="number" name="renewal_change_max" id="renewal_change_max" class="form-control" min="1" max="{{ constant('GlpiPlugin\\Assetsign\\Renewal::CHANGE_MAX_LIMIT') }}" value="{{ config.renewal_change_max|default(10) }}" aria-describedby="renewal_change_max_help">
+            <div class="form-text" id="renewal_change_max_help">{{ __('Vaut pour les matériels cochés dans la page Renouvellement du parc et pour le changement mensuel, qui prend les fins d\'amortissement les plus anciennes. GLPI rattache les matériels un par un : plus le nombre est grand, plus la création est longue.', 'assetsign') }}</div>
           </div>
           {# Issue #498 : États d'un matériel retiré, exclu du renouvellement du parc. #}
           <div class="mb-3">
@@ -799,6 +807,8 @@
             <div class="col-md-6">
               <label class="form-label" for="reference_format">{{ __('Format de la référence', 'assetsign') }}</label>
               <input type="text" name="reference_format" id="reference_format" class="form-control" maxlength="64" value="{{ config.reference_format|default('') }}" placeholder="{prefixe}-{annee}-{seq}" autocomplete="off" spellcheck="false">
+              {# Issue #622 #}
+              {% include '@assetsign/_variables.html.twig' with {for: 'reference_format', variables: reference_variables} only %}
             </div>
             <div class="col-md-3">
               <label class="form-label" for="reference_prefix">{{ __('Préfixe', 'assetsign') }}</label>
@@ -829,7 +839,6 @@
             <strong class="reference-example-text">{{ reference_preview.example is empty ? __('Format vide : la référence est l\'identifiant interne de la fiche (comportement actuel).', 'assetsign') : __('Exemple : %s', 'assetsign')|format(reference_preview.example) }}</strong>
           </div>
           <div class="form-text mb-3" style="max-width: 900px;">
-            {{ __('Marqueurs :', 'assetsign') }} <code>{prefixe}</code>, <code>{annee}</code>, <code>{mois}</code>, <code>{jour}</code>, <code>{seq}</code> {{ __('(numéro séquentiel)', 'assetsign') }}, <code>{type}</code> ({% for code in reference_type_codes %}{{ code }}{{ not loop.last ? ', ' : '' }}{% endfor %}), <code>{aleatoire}</code> {{ __('(6 caractères au hasard)', 'assetsign') }}.
             {{ __('La référence est attribuée à la création de la fiche et ne change plus : elle figure sur le PDF, dans le commentaire du document GLPI, dans l\'historique du matériel et dans la liste des attributions. Les fiches existantes gardent leur référence actuelle. Un numéro déjà attribué n\'est jamais réattribué, même si le prochain numéro est abaissé : il est sauté.', 'assetsign') }}
           </div>
           <div class="mb-3 form-check">
@@ -853,12 +862,12 @@
                   <label class="form-check-label" for="fields_container_{{ c.id }}">{{ c.label }} <span class="text-muted small">({{ c.itemtype_labels|join(', ') }})</span></label>
                   {% if c.fields is not empty %}
                     <div class="small text-muted">
-                      {% for f in c.fields %}{{ f.label }} : <code>{{ f.placeholder }}</code>{{ not loop.last ? ' · ' : '' }}{% endfor %}
+                      {{ c.fields|column('label')|join(' · ') }}
                     </div>
                   {% endif %}
                 </div>
               {% endfor %}
-              <div class="form-text">{{ __('Les champs renseignés des blocs cochés s\'ajoutent au tableau du matériel sur la fiche. Dans le texte du gabarit, un champ s\'insère avec {champ:nom_du_champ} (nom système du champ dans Fields).', 'assetsign') }}</div>
+              <div class="form-text">{{ __('Les champs renseignés des blocs cochés s\'ajoutent au tableau du matériel sur la fiche. Une fois ces blocs enregistrés, le bouton « Insérer une variable » des gabarits propose leurs champs.', 'assetsign') }}</div>
             {% endif %}
           </div>
           {# Issues #170 et #163 : envoi des feuilles declenchees automatiquement #}
@@ -1086,7 +1095,7 @@
             <div class="form-text">{{ __('Si activé, un pavé de signature (identique à celui d\'une vente) apparaît sur le formulaire de création : la fiche ne peut pas être créée sans signature. Le technicien est déjà connecté, aucun e-mail ni page séparée n\'est utilisé.', 'assetsign') }}</div>
           </div>
           <a href="{{ config('root_doc') }}/front/dropdown.php?itemtype=GlpiPlugin%5CAssetsign%5CMaintenanceChecklistItem" class="btn btn-outline-secondary">{{ __('Gérer les points de contrôle', 'assetsign') }}</a>
-          <p class="form-text mt-2"><i class="ti ti-info-circle me-1"></i>{{ __('Au quotidien, cette liste se trouve dans %s.', 'assetsign')|format(__('Assets') ~ ' > AssetSign > ' ~ call('GlpiPlugin\\Assetsign\\Maintenance::getTypeName', [2])) }}</p>
+          <p class="form-text mt-2"><i class="ti ti-info-circle me-1"></i>{{ __('Au quotidien, cette liste se trouve dans %s.', 'assetsign')|format(__('Assets') ~ ' > AssetSign > ' ~ __('Maintenance', 'assetsign')) }}</p>
         </div>
 
         {# ---------------------------------------------------------------- Mouvements #}
@@ -1531,4 +1540,5 @@
   window.ASSETSIGN_PREVIEW_CSRF_TOKEN = {{ preview_csrf_token|json_encode|raw }};
 </script>
 <script src="{{ config('root_doc') }}/plugins/assetsign/js/sign/csrf-queue.js?v={{ constant('PLUGIN_ASSETSIGN_VERSION') }}"></script>
+<script src="{{ config('root_doc') }}/plugins/assetsign/js/variables.js?v={{ constant('PLUGIN_ASSETSIGN_VERSION') }}"></script>
 <script src="{{ config('root_doc') }}/plugins/assetsign/js/sign/live-preview.js?v={{ constant('PLUGIN_ASSETSIGN_VERSION') }}"></script>

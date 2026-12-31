@@ -117,6 +117,13 @@ function plugin_init_assetsign(): void {
     $PLUGIN_HOOKS[Hooks::PRE_ITEM_UPDATE]['assetsign'][TicketValidation::class] = [\GlpiPlugin\Assetsign\DisposalRequest::class, 'onValidationPreUpdate'];
     $PLUGIN_HOOKS[Hooks::ITEM_UPDATE]['assetsign'][TicketValidation::class] = [\GlpiPlugin\Assetsign\DisposalRequest::class, 'onValidationUpdate'];
     $PLUGIN_HOOKS[Hooks::ITEM_PURGE]['assetsign'][TicketValidation::class] = [\GlpiPlugin\Assetsign\DisposalRequest::class, 'onValidationPurge'];
+    // Issue #611 : le profil de dotation suit la vie du compte, du lieu et des types de matériel.
+   foreach (\GlpiPlugin\Assetsign\EquipmentProfile::TARGETS as $equipmentTarget) {
+       $PLUGIN_HOOKS[Hooks::ITEM_PURGE]['assetsign'][$equipmentTarget] = [\GlpiPlugin\Assetsign\EquipmentAllocation::class, 'onTargetPurge'];
+   }
+   foreach ($manageableItemtypes as $manageableItemtype) {
+       $PLUGIN_HOOKS[Hooks::ITEM_PURGE]['assetsign'][$manageableItemtype . 'Type'] = [\GlpiPlugin\Assetsign\EquipmentProfile::class, 'onTypePurge'];
+   }
 
     $purgeHooks = array_fill_keys($manageableItemtypes, 'plugin_assetsign_item_pre_purge');
     $PLUGIN_HOOKS[Hooks::PRE_ITEM_PURGE]['assetsign'] = $purgeHooks;
@@ -125,10 +132,13 @@ function plugin_init_assetsign(): void {
 
     $PLUGIN_HOOKS[Hooks::USE_MASSIVE_ACTION]['assetsign'] = true;
 
-    // Adresse du webhook (Teams, Slack, Mattermost), chiffree par GLPIKey : declaree pour que la
-    // commande de changement de cle de GLPI (security:change_key) la rechiffre.
-    $PLUGIN_HOOKS[Hooks::SECURED_FIELDS]['assetsign'] =
-        \GlpiPlugin\Assetsign\Notification\ChatWebhook::securedFields();
+    // Adresse du webhook (Teams, Slack, Mattermost) et cle privee du scellement (issue #375),
+    // chiffrees par GLPIKey : declarees pour que la commande de changement de cle de GLPI
+    // (security:change_key) les rechiffre.
+    $PLUGIN_HOOKS[Hooks::SECURED_FIELDS]['assetsign'] = array_merge(
+        \GlpiPlugin\Assetsign\Notification\ChatWebhook::securedFields(),
+        \GlpiPlugin\Assetsign\SealSettings::securedFields(),
+    );
 
     // --- Accès direct à la configuration depuis Configuration > Plugins --------------
     // Rend le nom du plugin cliquable dans la liste des plugins (comme les plugins
@@ -210,6 +220,11 @@ function plugin_init_assetsign(): void {
     // restitution, don, vente) - cf. ROADMAP.md V1, issue #74. Distinct de
     // MaintenanceChecklistItem (sous-systeme Maintenance, deliberement separe).
     Plugin::registerClass(\GlpiPlugin\Assetsign\ChecklistItem::class);
+    // Issue #611 : profils de dotation, onglet « Dotation » des utilisateurs et des lieux.
+    Plugin::registerClass(\GlpiPlugin\Assetsign\EquipmentProfile::class);
+    Plugin::registerClass(\GlpiPlugin\Assetsign\EquipmentAllocation::class, [
+        'addtabon' => \GlpiPlugin\Assetsign\EquipmentProfile::TARGETS,
+    ]);
     // Maintenance : sous-systeme volontairement separe du moteur Assetsign (cf.
     // Maintenance.php) : possede neanmoins son propre onglet sur les memes
     // materiels geres, comme Assetsign, pour rester decouvrable depuis la fiche

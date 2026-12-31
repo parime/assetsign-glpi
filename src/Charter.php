@@ -227,6 +227,9 @@ class Charter extends Compat\Base\CharterBase
        ) {
           return false;
       }
+      if (array_key_exists('is_active', $input) && empty($input['is_active']) && !empty($this->fields['is_active']) && $this->isKeptByTemplates()) {
+          return false;
+      }
       if (CharterReview::mustRearm($input, $this->fields)) {
           $input['review_alert'] = 0;
       }
@@ -300,6 +303,22 @@ class Charter extends Compat\Base\CharterBase
           Session::addMessageAfterRedirect(__('Cette charte a déjà été diffusée : désactivez-la plutôt que de la supprimer, ses signatures restent des preuves.', 'assetsign'), false, ERROR);
           return false;
       }
+       return !$this->isKeptByTemplates();
+   }
+
+   /**
+    * Issue #622 : une charte choisie dans un gabarit reste active, sinon ses fiches partiraient sans elle.
+    * Le message nomme les gabarits à modifier d'abord.
+    */
+   private function isKeptByTemplates(): bool {
+       $names = Template::namesUsingCharter($this->getID());
+      if ($names === []) {
+          return false;
+      }
+       Session::addMessageAfterRedirect(htmlescape(sprintf(
+           __('Cette charte est choisie dans des gabarits d\'attribution : %s. Choisissez-y d\'abord une autre charte.', 'assetsign'),
+           implode(', ', $names)
+       )), false, ERROR);
        return true;
    }
 
@@ -321,6 +340,40 @@ class Charter extends Compat\Base\CharterBase
 
    public function getContentHash(int $contextEntityId): string {
        return CampaignLogic::charterHash($this->getContentHtml($contextEntityId));
+   }
+
+   /**
+    * Issue #622 : empreinte vérifiable de la version en vigueur, imprimée sur les fiches : celle du
+    * fichier pour un document GLPI, celle du contenu sinon. Vide si le contenu est introuvable.
+    *
+    * @return array{algorithm: string, hash: string}
+    */
+   public function getFingerprint(int $contextEntityId): array {
+       return $this->getSource() === self::SOURCE_DOCUMENT
+           ? ['algorithm' => 'SHA-1', 'hash' => (string) ($this->getDocument()?->fields['sha1sum'] ?? '')]
+           : ['algorithm' => 'SHA-256', 'hash' => $this->getContentHash($contextEntityId)];
+   }
+
+   /** Issue #622 : nom du fichier du document GLPI, chaîne vide pour une autre source. */
+   public function getFilename(): string {
+       return $this->getSource() === self::SOURCE_DOCUMENT ? (string) ($this->getDocument()?->fields['filename'] ?? '') : '';
+   }
+
+   /**
+    * Issue #622 : adresse complète de l'article ou du document dans GLPI, pour un PDF lu hors de GLPI.
+    * Chaîne vide pour un texte. Les droits de GLPI s'appliquent à l'ouverture.
+    */
+   public function getAbsoluteUrl(): string {
+       global $CFG_GLPI;
+
+       $base = rtrim((string) ($CFG_GLPI['url_base'] ?? ''), '/');
+       return match (true) {
+           $this->getSource() === self::SOURCE_KNOWBASE && $this->getKnowbaseItem() !== null =>
+               $base . '/front/knowbaseitem.form.php?id=' . (int) $this->fields['knowbaseitems_id'],
+           $this->getSource() === self::SOURCE_DOCUMENT && $this->getDocument() !== null =>
+               $base . '/front/document.send.php?docid=' . (int) $this->fields['documents_id'],
+           default => '',
+       };
    }
 
    /** Clé de la version en vigueur : révision et empreinte du contenu. */

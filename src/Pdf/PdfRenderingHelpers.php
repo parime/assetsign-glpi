@@ -33,6 +33,19 @@ use GlpiPlugin\Assetsign\DamageMarker;
  */
 trait PdfRenderingHelpers
 {
+    /** Chiffrement des textes du dernier PDF protégé rendu, null si ce PDF n'est pas chiffré. */
+   private ?\Closure $stringCipher = null;
+
+    /**
+     * Issue #375 : ce que le scellement ajoute à un PDF protégé doit être chiffré comme le reste
+     * (ETSI EN 319 142-1, article 5.5), avec la clé que seul le moteur de rendu connaît.
+     *
+     * @return (\Closure(int, string): string)|null
+     */
+   public function stringCipher(): ?\Closure {
+       return $this->stringCipher;
+   }
+
     /**
      * @param bool $protect Si vrai, chiffre le PDF pour en restreindre la copie
      *        et l'edition (cf. Config::protect_pdf) : sans mot de passe
@@ -54,6 +67,7 @@ trait PdfRenderingHelpers
       }
 
        $dompdf = $this->renderDompdf($html);
+       $this->stringCipher = null;
 
       foreach (['Creator' => PdfMetadata::creator()] + $metadata as $key => $value) {
          if (in_array($key, ['Title', 'Author', 'Subject', 'Creator', 'Keywords'], true) && trim((string) $value) !== '') {
@@ -74,6 +88,11 @@ trait PdfRenderingHelpers
                  'modify' => false,
                  'add'    => false,
              ]);
+             $cpdf = $canvas->get_cpdf();
+             $this->stringCipher = static function (int $objectId, string $text) use ($cpdf): string {
+                 $cpdf->encryptInit($objectId);
+                 return $cpdf->ARC4($text);
+             };
          }
       }
 

@@ -121,6 +121,11 @@ class Template extends Compat\Base\TemplateBase
        $defaultContent = $isNew && $source === null
            ? self::getDefaultContentFor($newTemplateType)
            : ['content' => $this->fields['content'] ?? '', 'charter_content' => $this->fields['charter_content'] ?? ''];
+      if ($isNew && $source === null) {
+          // Issue #622 : un nouveau gabarit prend une charte de la liste, sans texte propre.
+          $defaultContent['charter_content'] = '';
+      }
+       $charter = $this->getCharter();
 
        // Apercu initial (avant toute interaction JS, cf. live-preview.js) : reprend
        // exactement ce que le formulaire affiche par defaut, pour un nouveau
@@ -129,6 +134,7 @@ class Template extends Compat\Base\TemplateBase
        $previewHtml = (new Pdf\HandoverPdfBuilder())->renderPreview((int) ($this->fields['entities_id'] ?? 0), $previewType, [
            'content'         => $defaultContent['content'],
            'charter_content' => $defaultContent['charter_content'],
+           'charter'         => $charter,
            'include_content' => $isNew && $source === null ? true : (bool) $this->fields['include_content'],
            'include_charter' => $isNew && $source === null ? true : (bool) $this->fields['include_charter'],
        ]);
@@ -145,6 +151,11 @@ class Template extends Compat\Base\TemplateBase
            // independant.
            'preview_csrf_token' => \Session::getNewCSRFToken(true),
            'default_content' => $defaultContent,
+           'charters'        => $this->charterChoices($charter),
+           'charter_missing' => (int) ($this->fields['plugin_assetsign_charters_id'] ?? 0) > 0
+               && ($charter === null || !$charter->isConfigured((int) $this->fields['entities_id'])),
+           'charters_url'    => Charter::canView() ? Charter::getSearchURL() : '',
+           'variables'       => self::getVariables((int) ($this->fields['entities_id'] ?? 0)),
            'preview_html'    => $previewHtml,
            'is_new'          => $isNew,
            'is_copy'         => $source !== null,
@@ -179,7 +190,7 @@ class Template extends Compat\Base\TemplateBase
           return null;
       }
        $copied = [
-           'type', 'content', 'charter_content', 'include_content', 'include_charter',
+           'type', 'content', 'charter_content', 'plugin_assetsign_charters_id', 'include_content', 'include_charter',
            'doc_code', 'doc_revision', 'doc_revision_date', 'is_recursive',
        ];
        foreach ($copied as $field) {
@@ -197,6 +208,9 @@ class Template extends Compat\Base\TemplateBase
           // Issue #607 : un gabarit de l'entité racine sert à toutes les entités (getDefaultFor()).
           $input['is_recursive'] = 1;
       }
+      if (!$this->checkCharterChoice($input, (int) ($input['entities_id'] ?? 0))) {
+          return false;
+      }
        return self::normalizeDocControlInput($input);
    }
 
@@ -204,6 +218,9 @@ class Template extends Compat\Base\TemplateBase
        $next = $input + $this->fields;
       if ($this->isLastRootDefault() && !self::isRootDefault($next, (int) $this->fields['type'])) {
           $this->explainLastDefault();
+          return false;
+      }
+      if (!$this->checkCharterChoice($input, (int) $next['entities_id'])) {
           return false;
       }
       if ((int) $next['entities_id'] === 0 && array_key_exists('is_recursive', $input)) {
@@ -307,6 +324,115 @@ class Template extends Compat\Base\TemplateBase
       }
    }
 
+    /** Issue #622 : charte choisie dans la liste, null si le gabarit garde son texte propre. */
+   public function getCharter(): ?Charter {
+       $charter = new Charter();
+       $id = (int) ($this->fields['plugin_assetsign_charters_id'] ?? 0);
+       return $id > 0 && $charter->getFromDB($id) ? $charter : null;
+   }
+
+    /**
+     * Issue #622 : chartes actives, avec un contenu, qui concernent l'entité et que l'utilisateur peut lire.
+     *
+     * @return array<int, Charter>
+     */
+   public static function selectableCharters(int $entitiesId): array {
+       $charters = [];
+      foreach (Charter::forEntity($entitiesId) as $charter) {
+         if ($charter->can($charter->getID(), READ) && $charter->isConfigured($entitiesId)) {
+             $charters[$charter->getID()] = $charter;
+         }
+      }
+       return $charters;
+   }
+
+    /**
+     * Choix du formulaire ; la charte déjà enregistrée y figure toujours.
+     *
+     * @return array<int, array{name: string, revision: string, source: string}>
+     */
+   private function charterChoices(?Charter $current): array {
+       $charters = self::selectableCharters((int) ($this->fields['entities_id'] ?? 0));
+      if ($current !== null) {
+          $charters += [$current->getID() => $current];
+      }
+       return array_map(static fn (Charter $charter): array => [
+           'name'     => (string) $charter->fields['name'],
+           'revision' => (string) $charter->fields['revision'],
+           'source'   => Charter::getSources()[$charter->getSource()],
+       ], $charters);
+   }
+
+    /**
+     * Issue #622 : une charte nouvellement choisie doit faire partie des choix de l'entité du gabarit.
+     *
+     * @param array<string, mixed> $input
+     */
+   private function checkCharterChoice(array &$input, int $entitiesId): bool {
+      if (!array_key_exists('plugin_assetsign_charters_id', $input)) {
+          return true;
+      }
+       $id = max(0, (int) $input['plugin_assetsign_charters_id']);
+       $input['plugin_assetsign_charters_id'] = $id;
+      if ($id === 0 || $id === (int) ($this->fields['plugin_assetsign_charters_id'] ?? 0) || isset(self::selectableCharters($entitiesId)[$id])) {
+          return true;
+      }
+       \Session::addMessageAfterRedirect(__('Cette charte ne peut pas être choisie : elle doit être active, avoir un contenu et concerner l\'entité du gabarit.', 'assetsign'), false, ERROR);
+       return false;
+   }
+
+    /**
+     * Issue #622 : gabarits qui désignent une charte, par leur nom (leur nombre pour ceux que
+     * l'utilisateur ne peut pas lire).
+     *
+     * @return list<string>
+     */
+   public static function namesUsingCharter(int $chartersId): array {
+       global $DB;
+
+       $names = [];
+       $hidden = 0;
+      foreach ($DB->request(['SELECT' => ['id', 'name'], 'FROM' => self::getTable(), 'WHERE' => ['plugin_assetsign_charters_id' => $chartersId], 'ORDER' => 'name']) as $row) {
+         if ((new self())->can((int) $row['id'], READ)) {
+             $names[] = (string) $row['name'];
+         } else {
+             $hidden++;
+         }
+      }
+      if ($hidden > 0) {
+          $names[] = sprintf(__('%d gabarit(s) d\'une autre entité', 'assetsign'), $hidden);
+      }
+       return $names;
+   }
+
+    /**
+     * Issue #622 : variables proposées par le bouton de l'éditeur, avec les champs du plugin Fields retenus
+     * dans la configuration de l'entité.
+     *
+     * @return list<array{value: string, label: string}>
+     */
+   public static function getVariables(int $entitiesId): array {
+       $variables = [
+           ['value' => '{beneficiaire}', 'label' => __('Bénéficiaire', 'assetsign')],
+           ['value' => '{technicien}', 'label' => __('Technicien', 'assetsign')],
+           ['value' => '{materiel}', 'label' => __('Matériel', 'assetsign')],
+           ['value' => '{date}', 'label' => __('Date de la fiche', 'assetsign')],
+           ['value' => '{entite}', 'label' => \Entity::getTypeName(1)],
+           ['value' => '{lieu}', 'label' => __('Lieu du matériel', 'assetsign')],
+           ['value' => '{lieu_beneficiaire}', 'label' => __('Lieu du bénéficiaire', 'assetsign')],
+       ];
+       $kept = FieldsPluginLogic::decodeContainerIds(Config::getForEntity($entitiesId)->fields['fields_containers'] ?? '[]');
+       foreach (FieldsPluginValues::getContainers() as $container) {
+          if (!in_array($container['id'], $kept, true)) {
+             continue;
+          }
+          foreach ($container['fields'] as $field) {
+             $variables[] = ['value' => $field['placeholder'], 'label' => $container['label'] . ' > ' . $field['label']];
+          }
+       }
+       return $variables;
+   }
+
     /** Liste des gabarits (Configuration > Intitulés), filtrée sur une catégorie. */
    public static function listUrlForType(int $type): string {
        return self::getSearchURL() . '?' . http_build_query([
@@ -400,6 +526,7 @@ class Template extends Compat\Base\TemplateBase
                 `type` tinyint NOT NULL DEFAULT 0,
                 `content` text,
                 `charter_content` text,
+                `plugin_assetsign_charters_id` int unsigned NOT NULL DEFAULT 0,
                 `include_content` tinyint NOT NULL DEFAULT 1,
                 `include_charter` tinyint NOT NULL DEFAULT 1,
                 `doc_code` varchar(255) NOT NULL DEFAULT '',
@@ -414,6 +541,7 @@ class Template extends Compat\Base\TemplateBase
                 KEY `entities_id` (`entities_id`),
                 KEY `is_recursive` (`is_recursive`),
                 KEY `type` (`type`),
+                KEY `plugin_assetsign_charters_id` (`plugin_assetsign_charters_id`),
                 KEY `is_default` (`is_default`),
                 KEY `is_active` (`is_active`)
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;");
@@ -437,6 +565,13 @@ class Template extends Compat\Base\TemplateBase
              // (cf. le commentaire equivalent sur getDefaultContentFor()).
              $migration->addField($table, 'include_content', 'bool', ['value' => 1, 'after' => 'charter_content']);
              $migration->addField($table, 'include_charter', 'bool', ['value' => 1, 'after' => 'include_content']);
+             $migration->migrationOneTable($table);
+         }
+
+          // Issue #622 : charte de la liste. 0 : le gabarit garde le texte déjà saisi, rien ne change.
+         if (!$DB->fieldExists($table, 'plugin_assetsign_charters_id')) {
+             $migration->addField($table, 'plugin_assetsign_charters_id', 'int unsigned NOT NULL DEFAULT 0', ['after' => 'charter_content']);
+             $migration->addKey($table, 'plugin_assetsign_charters_id');
              $migration->migrationOneTable($table);
          }
 

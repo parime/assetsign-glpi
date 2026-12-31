@@ -4891,15 +4891,6 @@ msgstr ""
 "The sheet is given to the recipient: do not tick a block that holds internal "
 "information (purchase price, cost code…)."
 
-msgid ""
-"Les champs renseignés des blocs cochés s'ajoutent au tableau du matériel sur "
-"la fiche. Dans le texte du gabarit, un champ s'insère avec {champ:"
-"nom_du_champ} (nom système du champ dans Fields)."
-msgstr ""
-"Filled-in fields of the ticked blocks are added to the equipment table on "
-"the sheet. In the template text, insert a field with {champ:field_name} (the "
-"field's system name in Fields)."
-
 msgid "(champ du plugin Fields, si son bloc est retenu dans la configuration)"
 msgstr "(Fields plugin field, if its block is selected in the configuration)"
 
@@ -13410,6 +13401,350 @@ msgstr "Groups: %s (including subgroups)"
 msgid "Groupes : %s (sans les sous-groupes)"
 msgstr "Groups: %s (excluding subgroups)"
 
+msgid "Scellement désactivé"
+msgstr "Sealing disabled"
+
+msgid "Scellement actif"
+msgstr "Sealing enabled"
+
+#, php-format
+msgid "Certificat périmé dans %d jour"
+msgid_plural "Certificat périmé dans %d jours"
+msgstr[0] "Certificate expires in %d day"
+msgstr[1] "Certificate expires in %d days"
+
+msgid "Certificat périmé : les PDF ne sont plus scellés"
+msgstr "Certificate expired: PDFs are no longer sealed"
+
+msgid "Certificat absent ou illisible"
+msgstr "Certificate missing or unreadable"
+
+msgid "Essai de scellement"
+msgstr "Sealing test"
+
+msgid ""
+"Ce document sert seulement à vérifier le scellement avec un lecteur PDF. Il "
+"n'a aucune valeur."
+msgstr ""
+"This document is only used to check sealing with a PDF reader. It has no "
+"value."
+
+msgid ""
+"Les réglages du scellement des PDF signés (certificat, clé privée, "
+"horodatage) ne sont pas dans le fichier non plus."
+msgstr ""
+"The settings for sealing signed PDFs (certificate, private key, timestamp) "
+"are not in the file either."
+
+msgid "Scellement des PDF signés"
+msgstr "Sealing of signed PDFs"
+
+#, php-format
+msgid "certificat périmé depuis le %s, les PDF ne sont plus scellés."
+msgstr "certificate expired since %s, PDFs are no longer sealed."
+
+#, php-format
+msgid "certificat valable jusqu'au %s, à renouveler."
+msgstr "certificate valid until %s, to be renewed."
+
+#, php-format
+msgid "%1$d PDF signé n'a pas pu être scellé ces %2$d derniers jours."
+msgid_plural ""
+"%1$d PDF signés n'ont pas pu être scellés ces %2$d derniers jours."
+msgstr[0] "%1$d signed PDF could not be sealed in the last %2$d days."
+msgstr[1] "%1$d signed PDFs could not be sealed in the last %2$d days."
+
+msgid "Voir le contrôle d'intégrité"
+msgstr "View the integrity check"
+
+msgid "Scellement du PDF"
+msgstr "PDF seal"
+
+msgid ""
+"La signature de la personne est bien enregistrée et le PDF signé est "
+"conservé, sans scellement. Prévenez l'administrateur du plugin."
+msgstr ""
+"The person's signature is recorded and the signed PDF is kept, without a "
+"seal. Tell the plugin administrator."
+
+#, php-format
+msgid "Certificat : %s"
+msgstr "Certificate: %s"
+
+#, php-format
+msgid "Horodaté le %1$s par %2$s"
+msgstr "Timestamped on %1$s by %2$s"
+
+msgid "PAdES, niveau B-T"
+msgstr "PAdES, level B-T"
+
+msgid "PAdES, niveau B-B"
+msgstr "PAdES, level B-B"
+
+msgid ""
+"Chaque PDF signé d'une fiche peut être scellé avec le certificat de votre "
+"organisation : un lecteur PDF montre alors si le fichier a été modifié "
+"depuis. Tout se fait sur ce serveur, sans prestataire."
+msgstr ""
+"Each signed PDF of a sheet can be sealed with your organisation's "
+"certificate: a PDF reader then shows whether the file has been changed "
+"since. Everything happens on this server, with no provider."
+
+msgid ""
+"Format : PAdES de base, niveau B-B (norme ETSI EN 319 142-1), ou B-T avec un "
+"horodatage."
+msgstr ""
+"Format: PAdES baseline, level B-B (ETSI EN 319 142-1 standard), or B-T with "
+"a timestamp."
+
+msgid ""
+"Le scellement engage l'organisation. Il ne remplace pas la signature de la "
+"personne et ne la rend pas « qualifiée »."
+msgstr ""
+"The seal commits the organisation. It does not replace the person's "
+"signature and does not make it \"qualified\"."
+
+msgid ""
+"Avec un certificat interne, un lecteur PDF peut afficher « identité "
+"inconnue » tant que votre autorité n'y est pas déclarée. La détection des "
+"modifications fonctionne quand même."
+msgstr ""
+"With an internal certificate, a PDF reader may show \"unknown identity\" "
+"until your authority is declared in it. Changes are detected all the same."
+
+msgid ""
+"Sont scellés : les PDF signés à l'écran des fiches (attribution, "
+"restitution, don, vente, destruction, compte rendu d'intervention). Les "
+"papiers numérisés et les autres documents ne le sont pas."
+msgstr ""
+"What is sealed: PDFs of sheets signed on screen (assignment, return, "
+"donation, sale, destruction, intervention report). Scanned papers and other "
+"documents are not."
+
+#, php-format
+msgid "Entité : %s"
+msgstr "Entity: %s"
+
+#, php-format
+msgid ""
+"Cette entité n'a pas de réglages propres : ceux de « %s » s'appliquent. "
+"Enregistrez ce formulaire pour lui en donner."
+msgstr ""
+"This entity has no settings of its own: those of \"%s\" apply. Save this "
+"form to give it its own."
+
+msgid "Certificat au nom de"
+msgstr "Certificate issued to"
+
+msgid "Délivré par"
+msgstr "Issued by"
+
+msgid "autosigné"
+msgstr "self-signed"
+
+msgid "Valable jusqu'au"
+msgstr "Valid until"
+
+msgid "Aucun certificat enregistré."
+msgstr "No certificate stored."
+
+msgid "Télécharger un PDF d'essai scellé"
+msgstr "Download a sealed test PDF"
+
+msgid "L'essai appelle aussi le service d'horodatage."
+msgstr "The test also calls the timestamp service."
+
+msgid "Sceller chaque PDF signé"
+msgstr "Seal every signed PDF"
+
+msgid "Certificat de l'organisation"
+msgstr "Organisation certificate"
+
+msgid "Remplacer le certificat (.p12 ou .pfx)"
+msgstr "Replace the certificate (.p12 or .pfx)"
+
+msgid "Fichier du certificat et de sa clé (.p12 ou .pfx)"
+msgstr "File with the certificate and its key (.p12 or .pfx)"
+
+msgid ""
+"Clé RSA de 2048 bits au moins, ou à courbe elliptique. La clé privée est "
+"chiffrée avec la clé de GLPI : elle n'est jamais réaffichée ni exportée."
+msgstr ""
+"RSA key of at least 2048 bits, or elliptic curve. The private key is "
+"encrypted with the GLPI key: it is never shown again or exported."
+
+msgid "Mot de passe du fichier"
+msgstr "File password"
+
+msgid ""
+"Il sert seulement à ouvrir le fichier maintenant : il n'est pas enregistré."
+msgstr "It is only used to open the file now: it is not stored."
+
+msgid "Supprimer le certificat enregistré (décochez aussi le scellement)"
+msgstr "Delete the stored certificate (also untick sealing)"
+
+msgid "Prévenir avant l'expiration du certificat (jours)"
+msgstr "Warn before the certificate expires (days)"
+
+msgid ""
+"L'avertissement s'affiche sur la page d'accueil des personnes qui peuvent "
+"modifier ces réglages."
+msgstr ""
+"The warning appears on the home page of people who can change these settings."
+
+msgid "Horodatage (facultatif)"
+msgstr "Timestamp (optional)"
+
+msgid "Adresse du service d'horodatage (RFC 3161)"
+msgstr "Address of the timestamp service (RFC 3161)"
+
+msgid ""
+"Laissez vide pour ne rien appeler. Sinon, à chaque signature, GLPI envoie à "
+"ce service une empreinte (SHA-256), jamais le document ni un nom. Le service "
+"atteste la date, sans dépendre de l'horloge du serveur. S'il ne répond pas, "
+"le PDF est scellé sans horodatage et la fiche le dit."
+msgstr ""
+"Leave empty to call nothing. Otherwise, at each signature, GLPI sends this "
+"service a digest (SHA-256), never the document or a name. The service "
+"attests the date, without relying on the server clock. If it does not "
+"answer, the PDF is sealed without a timestamp and the sheet says so."
+
+msgid "Revenir aux réglages de l'entité parente"
+msgstr "Go back to the parent entity's settings"
+
+msgid "PDF non scellé"
+msgstr "PDF not sealed"
+
+msgid "PDF scellé, sans horodatage"
+msgstr "PDF sealed, no timestamp"
+
+msgid "PDF scellé et horodaté"
+msgstr "PDF sealed and timestamped"
+
+msgid "PDF scellé"
+msgstr "PDF sealed"
+
+msgid "Régler le scellement"
+msgstr "Set up sealing"
+
+msgid "Rien n'a été enregistré."
+msgstr "Nothing was saved."
+
+msgid "PDF signé non scellé : le scellement a échoué"
+msgstr "Signed PDF not sealed: sealing failed"
+
+msgid "Scellement du PDF invalide"
+msgstr "Invalid PDF seal"
+
+msgid "Ce fichier n'est pas un certificat au format PKCS#12 (.p12 ou .pfx)."
+msgstr "This file is not a certificate in PKCS#12 format (.p12 or .pfx)."
+
+msgid "Mot de passe du certificat incorrect."
+msgstr "Wrong certificate password."
+
+msgid ""
+"Ce fichier utilise un chiffrement ancien, refusé par OpenSSL : exportez de "
+"nouveau le certificat en choisissant le chiffrement AES-256."
+msgstr ""
+"This file uses an old encryption that OpenSSL refuses: export the "
+"certificate again and choose AES-256 encryption."
+
+msgid "Le fichier ne contient pas à la fois le certificat et sa clé privée."
+msgstr "The file does not contain both the certificate and its private key."
+
+msgid "La clé privée ne correspond pas au certificat."
+msgstr "The private key does not match the certificate."
+
+msgid ""
+"Type de clé non pris en charge : utilisez une clé RSA ou à courbe elliptique "
+"(EC)."
+msgstr "Key type not supported: use an RSA or elliptic curve (EC) key."
+
+msgid ""
+"Clé trop courte : au moins 2048 bits en RSA, 256 bits à courbe elliptique."
+msgstr ""
+"Key too short: at least 2048 bits for RSA, 256 bits for elliptic curve."
+
+msgid "Certificat illisible."
+msgstr "Unreadable certificate."
+
+msgid "Le certificat a expiré."
+msgstr "The certificate has expired."
+
+msgid "Le certificat n'est pas encore valable."
+msgstr "The certificate is not valid yet."
+
+msgid "Ce certificat n'est pas prévu pour signer (usage de la clé)."
+msgstr "This certificate is not intended for signing (key usage)."
+
+msgid ""
+"La clé privée enregistrée est illisible : importez de nouveau le certificat."
+msgstr "The stored private key is unreadable: import the certificate again."
+
+msgid "La structure du PDF ne permet pas de le sceller."
+msgstr "The structure of the PDF does not allow it to be sealed."
+
+msgid "Le PDF ne contient pas de scellement."
+msgstr "The PDF does not contain a seal."
+
+msgid "Le PDF a été modifié après son scellement."
+msgstr "The PDF was changed after it was sealed."
+
+msgid "La signature du scellement est fausse."
+msgstr "The signature of the seal is wrong."
+
+msgid "Le scellement n'a pas été fait avec le certificat attendu."
+msgstr "The seal was not made with the expected certificate."
+
+msgid "Le service d'horodatage a refusé la demande."
+msgstr "The timestamp service refused the request."
+
+msgid ""
+"Le service d'horodatage n'a pas répondu correctement (détail dans le journal "
+"assetsign)."
+msgstr ""
+"The timestamp service did not answer correctly (details in the assetsign "
+"log)."
+
+msgid ""
+"Le service d'horodatage était trop lent ou en panne pour les fiches "
+"précédentes : il n'a pas été rappelé."
+msgstr ""
+"The timestamp service was too slow or down for the previous sheets: it was "
+"not called again."
+
+msgid "La réponse du service d'horodatage est trop volumineuse."
+msgstr "The reply of the timestamp service is too large."
+
+msgid "La réponse du service d'horodatage ne correspond pas à la demande."
+msgstr "The reply of the timestamp service does not match the request."
+
+msgid ""
+"Le certificat du service d'horodatage n'est pas prévu pour horodater, ou "
+"n'est plus valable."
+msgstr ""
+"The certificate of the timestamp service is not intended for timestamping, "
+"or is no longer valid."
+
+msgid "La réponse du service d'horodatage est illisible."
+msgstr "The reply of the timestamp service is unreadable."
+
+msgid "Algorithme de signature non pris en charge."
+msgstr "Signature algorithm not supported."
+
+msgid ""
+"L'adresse du service d'horodatage ne doit contenir ni identifiant ni mot de "
+"passe."
+msgstr ""
+"The address of the timestamp service must not contain a login or password."
+
+msgid "Adresse trop longue (255 caractères au plus)."
+msgstr "Address too long (255 characters at most)."
+
+msgid ""
+"Erreur technique pendant le scellement (détail dans le journal assetsign)."
+msgstr "Technical error while sealing (details in the assetsign log)."
+
 msgid ""
 "La fiche est préparée au nom saisi. Quand le compte GLPI existe, vous "
 "confirmez son rattachement : la personne peut alors signer. Le matériel "
@@ -14097,6 +14432,534 @@ msgstr "Code given by the technician (condition)"
 msgid "Lien externe avec code"
 msgstr "External link with a code"
 
+#, php-format
+msgid ""
+"Cette charte est choisie dans des gabarits d'attribution : %s. Choisissez-y "
+"d'abord une autre charte."
+msgstr ""
+"This charter is chosen in handover templates: %s. Choose another charter "
+"there first."
+
+#, php-format
+msgid ""
+"Gabarit « %1$s » : aucune charte active « %2$s » dans cette entité, "
+"choisissez-la dans le gabarit."
+msgstr ""
+"Template \"%1$s\": no active charter \"%2$s\" in this entity, choose it in "
+"the template."
+
+msgid "Année"
+msgstr "Year"
+
+msgid "Mois"
+msgstr "Month"
+
+msgid "Jour"
+msgstr "Day"
+
+msgid "Numéro séquentiel"
+msgstr "Sequential number"
+
+#, php-format
+msgid "Type de fiche (%s)"
+msgstr "Form type (%s)"
+
+#, php-format
+msgid "%d caractères au hasard"
+msgstr "%d random characters"
+
+msgid ""
+"Choisissez la période, puis cochez les matériels à remplacer pour en faire "
+"un ticket de changement, ou exportez toute la liste en CSV."
+msgstr ""
+"Choose the period, then tick the devices to replace to turn them into a "
+"change, or export the whole list as CSV."
+
+msgid "Cochez au moins un matériel à mettre dans le changement."
+msgstr "Tick at least one device to include in the change."
+
+#, php-format
+msgid ""
+"%1$d matériels cochés pour un maximum de %2$d par changement : aucun "
+"changement n'a été créé. Décochez-en, ou augmentez le maximum dans la "
+"Configuration."
+msgstr ""
+"%1$d devices ticked for a maximum of %2$d per change: no change was created. "
+"Untick some, or raise the maximum in the Configuration."
+
+#, php-format
+msgid ""
+"%d matériel(s) coché(s) ne sont plus dans cette liste, ou ne vous sont pas "
+"accessibles : aucun changement n'a été créé."
+msgstr ""
+"%d ticked device(s) are no longer in this list, or are not accessible to "
+"you: no change was created."
+
+msgid ""
+"GLPI a refusé la création du changement : vérifiez les champs obligatoires "
+"du gabarit de changement et vos droits dans cette entité."
+msgstr ""
+"GLPI refused to create the change: check the mandatory fields of the change "
+"template and your rights in this entity."
+
+msgid ""
+"Cette charte ne peut pas être choisie : elle doit être active, avoir un "
+"contenu et concerner l'entité du gabarit."
+msgstr ""
+"This charter cannot be chosen: it must be active, have content and apply to "
+"the template's entity."
+
+#, php-format
+msgid "%d gabarit(s) d'une autre entité"
+msgstr "%d template(s) of another entity"
+
+msgid "Date de la fiche"
+msgstr "Date of the form"
+
+msgid ""
+"Une ligne de ce texte = une ligne sur l'étiquette. Une ligne dont toutes les "
+"variables sont vides n'est pas imprimée."
+msgstr ""
+"One line of this text = one line on the label. A line whose variables are "
+"all empty is not printed."
+
+msgid "Insérer une variable"
+msgstr "Insert a variable"
+
+msgid ""
+"Les champs renseignés des blocs cochés s'ajoutent au tableau du matériel sur "
+"la fiche. Une fois ces blocs enregistrés, le bouton « Insérer une variable » "
+"des gabarits propose leurs champs."
+msgstr ""
+"The filled-in fields of the ticked blocks are added to the equipment table "
+"on the form. Once these blocks are saved, the \"Insert a variable\" button "
+"of the templates offers their fields."
+
+msgid "Nombre maximal de matériels par ticket de changement"
+msgstr "Maximum number of devices per change"
+
+msgid ""
+"Vaut pour les matériels cochés dans la page Renouvellement du parc et pour "
+"le changement mensuel, qui prend les fins d'amortissement les plus "
+"anciennes. GLPI rattache les matériels un par un : plus le nombre est grand, "
+"plus la création est longue."
+msgstr ""
+"Applies to the devices ticked on the Fleet renewal page and to the monthly "
+"change, which takes the oldest depreciation end dates. GLPI attaches devices "
+"one by one: the higher the number, the longer the creation takes."
+
+#, php-format
+msgid "Charte informatique : %s"
+msgstr "IT charter: %s"
+
+#, php-format
+msgid ""
+"Charte modifiée entre l'envoi et la signature. Version à la signature : "
+"révision %1$s, empreinte %2$s %3$s"
+msgstr ""
+"Charter changed between sending and signing. Version at signing: revision "
+"%1$s, fingerprint %2$s %3$s"
+
+msgid "Charte à lire dans GLPI :"
+msgstr "Charter to read in GLPI:"
+
+msgid "Contenu de la charte introuvable dans GLPI."
+msgstr "Content of the charter not found in GLPI."
+
+#, php-format
+msgid "Document : %s"
+msgstr "Document: %s"
+
+#, php-format
+msgid "Empreinte %1$s de la charte : %2$s"
+msgstr "%1$s fingerprint of the charter: %2$s"
+
+msgid "La charte n'était plus disponible dans GLPI au moment de la signature."
+msgstr "The charter was no longer available in GLPI at the time of signing."
+
+#, php-format
+msgid "%1$d matériel(s) coché(s) sur %2$d au maximum"
+msgstr "%1$d device(s) ticked out of a maximum of %2$d"
+
+#, php-format
+msgid "%1$d à %2$d sur %3$d matériel(s)"
+msgstr "%1$d to %2$d of %3$d device(s)"
+
+#, php-format
+msgid "%d sans filtre"
+msgstr "%d without filter"
+
+msgid "Aucun matériel ne correspond à ces filtres."
+msgstr "No device matches these filters."
+
+msgid "Cocher les matériels de cette page, dans la limite du maximum"
+msgstr "Tick the devices on this page, up to the maximum"
+
+#, php-format
+msgid "Cochez les matériels à mettre dans le changement (%d au maximum)."
+msgstr "Tick the devices to include in the change (%d at most)."
+
+msgid "Créer le changement avec les matériels cochés"
+msgstr "Create the change with the ticked devices"
+
+msgid ""
+"Durée par défaut, matériels retirés, devise, maximum par changement et "
+"changement mensuel : Configuration"
+msgstr ""
+"Default duration, retired devices, currency, maximum per change and monthly "
+"change: Configuration"
+
+#, php-format
+msgid "Déjà dans le changement n°%d"
+msgstr "Already in change #%d"
+
+msgid "Déjà dans un changement en cours"
+msgstr "Already in an ongoing change"
+
+msgid "Masquer les matériels déjà dans un changement en cours"
+msgstr "Hide devices already in an ongoing change"
+
+msgid "Matériels cochés"
+msgstr "Ticked devices"
+
+msgid "Maximum atteint : décochez un matériel pour en choisir un autre."
+msgstr "Maximum reached: untick a device to choose another one."
+
+msgid "Nom, numéro de série ou utilisateur"
+msgstr "Name, serial number or user"
+
+msgid "Pages de la liste"
+msgstr "List pages"
+
+#, php-format
+msgid "Retirer %s"
+msgstr "Remove %s"
+
+msgid "Tout afficher"
+msgstr "Show all"
+
+msgid "Tout décocher"
+msgstr "Untick all"
+
+msgid "Toutes les années"
+msgstr "All years"
+
+#, php-format
+msgid ""
+"%1$d autre(s) matériel(s) à renouveler ne figurent pas dans ce changement, "
+"limité à %2$d matériels (réglage de la Configuration). La liste complète est "
+"dans Parc > AssetSign > Renouvellement du parc."
+msgstr ""
+"%1$d other device(s) to renew are not in this change, limited to %2$d "
+"devices (Configuration setting). The full list is in Assets > AssetSign > "
+"Fleet renewal."
+
+msgid "Ouvrez et lisez la charte avant de signer :"
+msgstr "Open and read the charter before signing:"
+
+#, php-format
+msgid "%1$s, révision %2$s (%3$s)"
+msgstr "%1$s, revision %2$s (%3$s)"
+
+msgid "Aucune charte de la liste"
+msgstr "No charter from the list"
+
+msgid ""
+"Le contenu de cette charte est introuvable : choisissez une autre charte."
+msgstr "The content of this charter cannot be found: choose another charter."
+
+msgid "Texte propre à ce gabarit"
+msgstr "Text specific to this template"
+
+msgid ""
+"Texte saisi avant la liste des chartes. Il reste enregistré si vous "
+"choisissez une charte, et revient si vous reprenez ce choix."
+msgstr ""
+"Text entered before the list of charters. It stays saved if you choose a "
+"charter, and comes back if you select this option again."
+
+msgid ""
+"Un article de la base de connaissances ou un document GLPI apparaît par son "
+"lien : vérifiez que les bénéficiaires peuvent l'ouvrir. Un texte est recopié "
+"en entier. Le PDF porte toujours le nom, la révision et l'empreinte de la "
+"charte."
+msgstr ""
+"A knowledge base article or a GLPI document appears as a link: check that "
+"beneficiaries can open it. A text is copied in full. The PDF always shows "
+"the name, revision and fingerprint of the charter."
+
+msgid "Ce profil ne peut pas être choisi ici."
+msgstr "This profile cannot be chosen here."
+
+msgid "Profil de dotation enregistré."
+msgstr "Equipment profile saved."
+
+msgid "Dotations"
+msgstr "Expected equipment"
+
+#, php-format
+msgid "Profil de dotation : %1$s, avant : %2$s"
+msgstr "Equipment profile: %1$s, before: %2$s"
+
+msgid "Dotation"
+msgstr "Expected equipment"
+
+msgid "Choisir le profil de dotation"
+msgstr "Choose the equipment profile"
+
+#, php-format
+msgid "Ce profil ne vaut pas pour l'entité de %s."
+msgstr "This profile does not apply to the entity of %s."
+
+#, php-format
+msgid "AssetSign, dotations : %1$s exporte %2$d ligne(s)"
+msgstr "AssetSign, expected equipment: %1$s exports %2$d line(s)"
+
+msgid "Non conforme"
+msgstr "Not compliant"
+
+msgid "Il manque du matériel"
+msgstr "Equipment is missing"
+
+msgid "Il y a du matériel en trop"
+msgstr "There is extra equipment"
+
+msgid "Il manque du matériel, et il y en a en trop"
+msgstr "Equipment is missing, and some is extra"
+
+msgid "Sans profil"
+msgstr "No profile"
+
+msgid "Profil d'une entité que vous ne voyez pas"
+msgstr "Profile of an entity you cannot see"
+
+#, php-format
+msgid "Profil désactivé : %s"
+msgstr "Disabled profile: %s"
+
+msgid "Il manque"
+msgstr "Missing"
+
+msgid "Matériels comptés que vous ne pouvez pas voir"
+msgstr "Counted assets you cannot see"
+
+#, php-format
+msgid "%d matériel que vous ne pouvez pas voir"
+msgid_plural "%d matériels que vous ne pouvez pas voir"
+msgstr[0] "%d asset you cannot see"
+msgstr[1] "%d assets you cannot see"
+
+msgid "Profil de dotation"
+msgid_plural "Profils de dotation"
+msgstr[0] "Equipment profile"
+msgstr[1] "Equipment profiles"
+
+msgid "Type de matériel désactivé ou supprimé"
+msgstr "Disabled or deleted asset type"
+
+#, php-format
+msgid "type supprimé (n° %d)"
+msgstr "deleted type (no. %d)"
+
+msgid "Ce profil décrit"
+msgstr "This profile describes"
+
+msgid "Matériel attendu"
+msgstr "Expected equipment"
+
+msgid ""
+"Ce profil est déjà attribué : créez un autre profil pour changer ce qu'il "
+"décrit."
+msgstr ""
+"This profile is already assigned: create another profile to change what it "
+"describes."
+
+msgid ""
+"Compare le matériel de chaque personne ou de chaque lieu à ce que son profil "
+"de dotation prévoit : ce qui manque et ce qui est en trop."
+msgstr ""
+"Compares the equipment of each person or location with what their equipment "
+"profile plans: what is missing and what is extra."
+
+msgid ""
+"Ouvrez un profil pour voir les personnes ou les lieux non conformes, puis "
+"attribuez ce qui manque ou reprenez ce qui est en trop. Rien n'est modifié "
+"depuis cette page."
+msgstr ""
+"Open a profile to see the people or locations that are not compliant, then "
+"assign what is missing or take back what is extra. Nothing is changed from "
+"this page."
+
+msgid "Aucun (retirer le profil)"
+msgstr "None (remove the profile)"
+
+msgid "Choisir un profil"
+msgstr "Choose a profile"
+
+msgid "Ajouter une ligne"
+msgstr "Add a line"
+
+#, php-format
+msgid "Ce profil est déjà attribué (%d fois) : ce choix ne change plus."
+msgstr ""
+"This profile is already assigned (%d times): this choice no longer changes."
+
+msgid ""
+"Choisissez « tous les types », ou un type précis (Portable, Écran 24 "
+"pouces...). Chaque matériel ne répond qu'à une ligne, celle de son type "
+"précis d'abord. Sans aucune ligne, le profil signifie : aucun matériel "
+"attendu."
+msgstr ""
+"Choose \"all types\", or a specific type (Laptop, 24-inch screen...). Each "
+"asset meets only one line, the one of its specific type first. Without any "
+"line, the profile means: no equipment expected."
+
+msgid "Compter aussi le matériel du lieu qui a un utilisateur"
+msgstr "Also count the equipment of the location that has a user"
+
+msgid "Retirer cette ligne"
+msgstr "Remove this line"
+
+#, php-format
+msgid "Résultat calculé avec %s."
+msgstr "Result computed with %s."
+
+msgid "parmi"
+msgstr "among"
+
+msgid ""
+"Le reste est en trop, pour les types attendus par le profil et ceux "
+"qu'AssetSign gère dans l'entité du matériel."
+msgstr ""
+"The rest is extra, for the types expected by the profile and those AssetSign "
+"manages in the entity of the asset."
+
+msgid ""
+"Matériel de la personne : celui dont elle est l'utilisateur dans GLPI (champ "
+"« Utilisateur »), prêts compris."
+msgstr ""
+"Equipment of the person: the assets whose user in GLPI is this person "
+"(\"User\" field), loans included."
+
+msgid ""
+"Matériel du lieu : celui qui est placé exactement dans ce lieu (pas dans un "
+"sous-lieu) et qui n'a pas d'utilisateur, sauf si le profil demande de le "
+"compter aussi."
+msgstr ""
+"Equipment of the location: the assets placed exactly in this location (not "
+"in a sub-location) and without a user, unless the profile asks to count them "
+"too."
+
+msgid ""
+"Matériel du lieu : celui qui est placé exactement dans ce lieu (pas dans un "
+"sous-lieu) et qui n'a pas d'utilisateur."
+msgstr ""
+"Equipment of the location: the assets placed exactly in this location (not "
+"in a sub-location) and without a user."
+
+msgid ""
+"Matériel du lieu : celui qui est placé exactement dans ce lieu (pas dans un "
+"sous-lieu), avec ou sans utilisateur, comme le demande ce profil."
+msgstr ""
+"Equipment of the location: the assets placed exactly in this location (not "
+"in a sub-location), with or without a user, as this profile asks."
+
+msgid ""
+"Ne comptent pas : la corbeille, les gabarits et les statuts réglés comme "
+"sortis du parc. Un matériel en réparation compte."
+msgstr ""
+"Not counted: the trash bin, templates and the statuses set as out of the "
+"fleet. An asset under repair counts."
+
+msgid ""
+"Un matériel n'est compté qu'une fois : il répond d'abord à la ligne de son "
+"type précis, puis à celle de tous les types."
+msgstr ""
+"An asset is counted only once: it first meets the line of its specific type, "
+"then the line of all types."
+
+#, php-format
+msgid "Attribution pour %s"
+msgstr "Handover for %s"
+
+msgid "Aucun matériel de ces types en stock : recherchez-le ci-dessus."
+msgstr "No asset of these types in stock: search for it above."
+
+msgid "En stock, parmi ce qui manque"
+msgstr "In stock, among what is missing"
+
+msgid "Il manque, d'après son profil de dotation :"
+msgstr "Missing, according to their equipment profile:"
+
+msgid "Attribuer"
+msgstr "Assign"
+
+msgid "Aucun profil n'est encore attribué"
+msgstr "No profile is assigned yet"
+
+msgid "Aucun résultat"
+msgstr "No result"
+
+msgid "Comment le résultat est calculé"
+msgstr "How the result is computed"
+
+msgid "Comptés à part, jamais « non conforme »."
+msgstr "Counted separately, never \"not compliant\"."
+
+msgid ""
+"Créez un profil dans Configuration > Intitulés > Profils de dotation, puis "
+"choisissez-le dans l'onglet Dotation de chaque fiche, ou pour plusieurs à la "
+"fois avec les actions de la liste."
+msgstr ""
+"Create a profile in Setup > Dropdowns > Equipment profiles, then choose it "
+"in the Expected equipment tab of each record, or for several at once with "
+"the actions of the list."
+
+msgid "Exporter la liste filtrée en CSV"
+msgstr "Export the filtered list to CSV"
+
+msgid "Lieux"
+msgstr "Locations"
+
+msgid "Liste des lieux"
+msgstr "List of locations"
+
+msgid "Liste des utilisateurs"
+msgstr "List of users"
+
+msgid "Profils de dotation"
+msgstr "Equipment profiles"
+
+msgid "Préparer une attribution avec ce qui manque"
+msgstr "Prepare a handover with what is missing"
+
+msgid "Résultat par profil"
+msgstr "Result by profile"
+
+msgid "Voir qui est conforme"
+msgstr "See who is compliant"
+
+msgid "Attendu"
+msgstr "Expected"
+
+msgid "Aucun profil"
+msgstr "No profile"
+
+msgid "Ce profil n'attend aucun matériel."
+msgstr "This profile expects no equipment."
+
+msgid "Matériel attendu dans ce lieu"
+msgstr "Equipment expected in this location"
+
+msgid "Matériel attendu pour cette personne"
+msgstr "Equipment expected for this person"
+
+msgid "Matériel compté"
+msgstr "Counted equipment"
+
+msgid "Toutes les dotations"
+msgstr "All expected equipment"
+
 #~ msgid "Configuration assetsign & signature"
 #~ msgstr "Handover & signature configuration"
 
@@ -14122,3 +14985,189 @@ msgstr "External link with a code"
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Maintenance checklist items"
+
+msgid "Le budget de l'onglet Gestion d'un matériel suit le service de la personne qui l'utilise."
+msgstr "The budget in an asset's Management tab follows the department of the person who uses it."
+
+msgid "Attribution signée : le matériel, et celui remis avec, passent sur le budget du service."
+msgstr "Signed handover: the asset, and the items handed over with it, move to the department's budget."
+
+msgid "Restitution signée : ils reviennent au budget de stock, sauf un élément déclaré manquant."
+msgstr "Signed return: they go back to the stock budget, except an item reported missing."
+
+msgid "Service inconnu ou sans budget : rien n'est modifié ni bloqué, et la fiche le dit."
+msgstr "Unknown department, or department without a budget: nothing is changed or blocked, and the sheet says so."
+
+msgid "La personne qui envoie la fiche doit avoir le droit de modifier le matériel et sa gestion financière. Ce droit est vérifié à l'envoi ; la personne qui signe n'en a pas besoin."
+msgstr "The person who sends the sheet must be allowed to edit the asset and its financial information. This right is checked on sending; the person who signs does not need it."
+
+msgid "Imputation active"
+msgstr "Allocation enabled"
+
+msgid "Imputation désactivée"
+msgstr "Allocation disabled"
+
+msgid "Votre profil ne permet pas de lire les budgets de GLPI : vous ne pouvez pas en choisir."
+msgstr "Your profile does not allow you to read GLPI budgets: you cannot choose one."
+
+msgid "Mettre à jour le budget du matériel à la signature"
+msgstr "Update the asset's budget on signature"
+
+msgid "Où lire le service de la personne"
+msgstr "Where to read the person's department"
+
+msgid "Groupe : le groupe par défaut de la personne ou, à défaut, son groupe quand il est unique. Un champ du compte est en général rempli par l'annuaire ; ne choisissez pas un champ qui contient un numéro propre à chaque personne."
+msgstr "Group: the person's default group or, failing that, their group when they have only one. An account field is usually filled in by the directory; do not choose a field that holds a number specific to each person."
+
+msgid "Budget de stock (matériel rendu)"
+msgstr "Stock budget (returned assets)"
+
+msgid "Vide : le budget du matériel rendu n'est pas modifié."
+msgstr "Empty: the budget of returned assets is not changed."
+
+msgid "Supprimer les réglages et les correspondances de cette entité ?"
+msgstr "Delete the settings and matches of this entity?"
+
+msgid "Budget de chaque service"
+msgstr "Budget of each department"
+
+msgid "Aucune correspondance pour le moment : aucun budget de service ne sera posé."
+msgstr "No match yet: no department budget will be set."
+
+msgid "Budget"
+msgstr "Budget"
+
+msgid "Budget supprimé"
+msgstr "Deleted budget"
+
+msgid "Retirer cette correspondance"
+msgstr "Remove this match"
+
+#, php-format
+msgid "%d correspondance d'une autre source est conservée : elle resservira si vous rechoisissez cette source."
+msgid_plural "%d correspondances d'autres sources sont conservées : elles resserviront si vous rechoisissez ces sources."
+msgstr[0] "%d match from another source is kept: it will be used again if you choose that source again."
+msgstr[1] "%d matches from other sources are kept: they will be used again if you choose those sources again."
+
+msgid "Code du service"
+msgstr "Department code"
+
+msgid "Plusieurs services peuvent mener au même budget. Un service déjà dans la liste change de budget."
+msgstr "Several departments can lead to the same budget. A department already in the list changes budget."
+
+msgid "Enregistrez d'abord les réglages de cette entité pour ajouter des services."
+msgstr "Save the settings of this entity first to add departments."
+
+msgid "Budget du service"
+msgstr "Department budget"
+
+msgid "Retour au budget de stock"
+msgstr "Back to the stock budget"
+
+#, php-format
+msgid "Service : %s"
+msgstr "Department: %s"
+
+msgid "Service inconnu"
+msgstr "Unknown department"
+
+msgid "Ce qui a été fait à la signature dans l'onglet Gestion de chaque matériel. Un budget non modifié peut être corrigé à la main sur le matériel."
+msgstr "What was done on signature in the Management tab of each asset. A budget that was not changed can be corrected by hand on the asset."
+
+msgid "Rien ne change avant la signature. Un budget non trouvé n'empêche ni l'envoi ni la signature."
+msgstr "Nothing changes before the signature. A budget that is not found prevents neither sending nor signing."
+
+msgid "Si l'entité lit le service dans un champ du compte (réglage « Budget du service du bénéficiaire »), le service est celui noté sur la fiche à sa signature, pour toute la durée d'usage."
+msgstr "If the entity reads the department from an account field (\"Budget of the beneficiary's department\" setting), the department is the one recorded on the sheet when it was signed, for the whole period of use."
+
+msgid "Budget du service du bénéficiaire"
+msgstr "Budget of the beneficiary's department"
+
+msgid "Régler les budgets"
+msgstr "Set up budgets"
+
+msgid "Groupe GLPI de la personne"
+msgstr "Person's GLPI group"
+
+#, php-format
+msgid "Champ du compte : %s"
+msgstr "Account field: %s"
+
+msgid "aucun budget"
+msgstr "no budget"
+
+#, php-format
+msgid "Budget « %1$s » remplacé par « %2$s » à la signature de la fiche n° %3$s, d'après les droits de %4$s, qui l'a envoyée"
+msgstr "Budget \"%1$s\" replaced by \"%2$s\" when sheet no. %3$s was signed, based on the rights of %4$s, who sent it"
+
+msgid "Budget posé"
+msgstr "Budget set"
+
+msgid "Déjà sur ce budget"
+msgstr "Already on this budget"
+
+msgid "À la signature"
+msgstr "On signature"
+
+msgid "Après le contrôle du retour"
+msgstr "After the return check"
+
+msgid "Après les deux signatures de la passation"
+msgstr "After both signatures of the transfer"
+
+msgid "Non modifié : élément déclaré manquant"
+msgstr "Not changed: item reported missing"
+
+msgid "Non modifié : service de la personne inconnu"
+msgstr "Not changed: the person's department is unknown"
+
+msgid "Non modifié : aucun budget pour ce service"
+msgstr "Not changed: no budget for this department"
+
+msgid "Non modifié : aucun budget de stock choisi"
+msgstr "Not changed: no stock budget selected"
+
+msgid "Non modifié : la personne qui a envoyé la fiche n'a pas le droit de modifier ce matériel ou sa gestion financière"
+msgstr "Not changed: the person who sent the sheet may not edit this asset or its financial information"
+
+msgid "Non modifié : aucun droit vérifié à l'envoi (envoi automatique, ou option activée depuis)"
+msgstr "Not changed: no right checked on sending (automatic sending, or option enabled since)"
+
+msgid "Non modifié : le matériel a changé d'entité depuis l'envoi"
+msgstr "Not changed: the asset moved to another entity after sending"
+
+msgid "Non modifié : le matériel est attribué à une autre personne"
+msgstr "Not changed: the asset is assigned to someone else"
+
+msgid "Non modifié : budget supprimé ou indisponible dans l'entité du matériel"
+msgstr "Not changed: budget deleted or not available in the asset's entity"
+
+msgid "Non modifié : matériel absent ou sans gestion financière"
+msgstr "Not changed: asset missing or without financial information"
+
+msgid "Non modifié : erreur, voir le journal du plugin"
+msgstr "Not changed: error, see the plugin log"
+
+msgid "Choisissez où lire le service de la personne."
+msgstr "Choose where to read the person's department."
+
+msgid "Enregistrez d'abord les réglages de cette entité."
+msgstr "Save the settings of this entity first."
+
+msgid "Choisissez un service."
+msgstr "Choose a department."
+
+msgid "Choisissez un budget de cette entité que vous avez le droit de lire."
+msgstr "Choose a budget of this entity that you are allowed to read."
+
+#, php-format
+msgid "Budget supprimé (n° %d)"
+msgstr "Deleted budget (no. %d)"
+
+#, php-format
+msgid "Budget n° %d, non visible avec vos droits"
+msgstr "Budget no. %d, not visible with your rights"
+
+#, php-format
+msgid "Service n° %d, non visible avec vos droits"
+msgstr "Department no. %d, not visible with your rights"

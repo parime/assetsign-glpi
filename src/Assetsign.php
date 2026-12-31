@@ -472,6 +472,8 @@ class Assetsign extends Compat\Base\AssetsignBase
          }
           // Issue #508 : mise en service et dernier inventaire physique (onglet Gestion).
           AssetDates::onSigned($this);
+          // Issue #509 : budget du service, ou budget de stock au retour (selon les droits verifies a l'envoi).
+          BudgetAllocation::onSigned($this);
           // Issue #557 : licences dont le retour a ete confirme.
          try {
              SheetSupply::onSigned($this);
@@ -559,6 +561,7 @@ class Assetsign extends Compat\Base\AssetsignBase
       if ($target !== [] && DisposalRequest::checkSheetInput($target + $this->fields) === false) {
           $input = array_diff_key($input, $target);
       }
+       unset($input['service_source'], $input['service_id'], $input['service_label']); // figes par BeneficiaryService
        unset($input['reference'], $input['users_id_prepared'], $input['users_id_previous'], $input['previous_groups'], $input['parties_recorded']);
        unset($input[GeneralTerms::COLUMN], $input[SpecificTerms::MAP_COLUMN]);
        return parent::prepareInputForUpdate($input);
@@ -799,6 +802,8 @@ class Assetsign extends Compat\Base\AssetsignBase
            'signature_proofs' => (!$this->isNewID($ID) && in_array((int) $this->fields['status'], [...self::STATUSES_SIGNED, self::STATUS_AWAITING_COSIGNATURE, self::STATUS_AWAITING_TECHNICIAN], true))
                ? Signature::getAllForAssetsign((int) $ID)
                : [],
+           // Issue #375 : scellement de chaque PDF signé, par empreinte de document.
+           'document_seals'   => $this->isNewID($ID) ? [] : DocumentSeal::getForSheet((int) $ID),
            'cosigner'         => $this->isNewID($ID) ? null : $this->getCosigner(),
            'cosigner_pending' => !$this->isNewID($ID) && (int) $this->fields['status'] === self::STATUS_AWAITING_COSIGNATURE,
            // Issue #506 : signature du technicien de la fiche (attente, pave de signature, signee).
@@ -845,6 +850,8 @@ class Assetsign extends Compat\Base\AssetsignBase
                : null,
            // Issue #572 : préparateur, affectation précédente, remise en main propre.
            'parties'      => $this->isNewID($ID) ? null : HandoverParties::getDisplayData($this),
+           // Issue #509 : budget du service, prevu puis pose.
+           'budget'       => $this->isNewID($ID) ? null : BudgetAllocation::getDisplayData($this),
            // Issue #513 : arrivant sans compte, panneau de rattachement.
            'newcomer'     => $this->isNewID($ID) ? null : NewcomerSheet::getDisplayData($this),
            // Issue #553 : signature à distance sans compte GLPI.
@@ -1471,8 +1478,10 @@ class Assetsign extends Compat\Base\AssetsignBase
      * materiel, puis bandeau recapitulatif et choix de l'action en cartes (remise, restitution,
      * don, vente, destruction). L'appelant a verifie le droit de modification des attributions ;
      * $item, deja choisi, vient de resolveReadableItem() (lisible par l'utilisateur).
+     * Issue #611 : $forUser, lisible lui aussi, est le destinataire propose ; sans recherche, la page
+     * liste le materiel en stock des types qui manquent a son profil de dotation.
      */
-   public static function showNewAttribution(string $search, ?CommonDBTM $item = null): void {
+   public static function showNewAttribution(string $search, ?CommonDBTM $item = null, ?\User $forUser = null): void {
        $search = trim($search);
        $params = [
            'form_url'   => self::getFormURL(),
@@ -1481,7 +1490,16 @@ class Assetsign extends Compat\Base\AssetsignBase
            'results'    => $search !== '' ? self::searchItems($search) : [],
            'csrf_token' => Session::getNewCSRFToken(),
            'bulk_transfer_url' => Session::haveRight(self::$rightname, UPDATE) ? BulkTransfer::getFormURL() : '',
+           'for_user'   => $forUser?->getID() ?? 0,
+           'for_user_name' => (string) $forUser?->getFriendlyName(),
+           'missing'    => [],
        ];
+       if ($forUser !== null && $item === null) {
+          $params['missing'] = EquipmentCompliance::forTarget($forUser)['missing'] ?? [];
+          if ($search === '') {
+             $params['results'] = EquipmentCompliance::availableFor($params['missing']);
+          }
+       }
 
        if ($item !== null) {
           $params +=self::actionCards($item) + [
@@ -3213,6 +3231,8 @@ class Assetsign extends Compat\Base\AssetsignBase
        $this->assignHandedItemsInGlpi($config);
        // Issue #557 : de meme pour les licences et les consommables, selon les droits et le stock.
        SheetSupply::assign($this);
+       // Issue #509 : droits de la personne qui envoie, verifies sur chaque materiel.
+       BudgetAllocation::authorize($this);
        // Issue #182 : et il apparait dans son propre passeport (« remis avec ... »).
        PassportEvent::recordHandedItems($this);
 
@@ -3739,9 +3759,17 @@ class Assetsign extends Compat\Base\AssetsignBase
       if ($error !== null) {
           return self::getInventoriedItemErrorMessage($error);
       }
+       $this->authorizeAddedItems();
        $this->assignHandedItemsInGlpi();
        $this->regenerateUnsignedPdf();
        return null;
+   }
+
+    /** Issue #509 : materiel ajoute a une fiche deja envoyee : droits de la personne qui l'ajoute. */
+   private function authorizeAddedItems(): void {
+      if ((int) $this->fields['status'] !== self::STATUS_DRAFT) {
+          BudgetAllocation::authorize($this);
+      }
    }
 
    public static function getInventoriedItemErrorMessage(string $error): string {
@@ -4277,6 +4305,7 @@ class Assetsign extends Compat\Base\AssetsignBase
          }
       }
       if ($added > 0 && $regenerate) {
+          $this->authorizeAddedItems();
           $this->assignHandedItemsInGlpi();
           $this->regenerateUnsignedPdf();
       }
@@ -5569,6 +5598,7 @@ class Assetsign extends Compat\Base\AssetsignBase
          }
       }
        HandoverParties::migrate($migration, $table);
+       BeneficiaryService::migrate($migration, $table);
 
        // Resultats de checklist qualite (cf. ROADMAP.md V1, issue #74, ChecklistItem) :
        // meme motif dual-table que glpi_plugin_assetsign_maintenancechecklistvalues

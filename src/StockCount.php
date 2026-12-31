@@ -74,7 +74,7 @@ final class StockCount
     * @param list<int> $entities
     * @return list<array{config: Config, entities: list<int>}>
     */
-   private static function groupByConfig(array $entities): array {
+   public static function groupByConfig(array $entities): array {
       global $DB;
 
       if ($entities === []) {

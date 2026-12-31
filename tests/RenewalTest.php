@@ -68,6 +68,8 @@ final class RenewalTest extends AssetsignTestCase
 
        $task = new \CronTask();
        $countFor = static fn (): int => countElementsInTable('glpi_changes', ['entities_id' => $entityId]);
+       // Issue #615 : un matériel d'un changement en cours n'est pas repris par le changement mensuel.
+       (new \Change())->update(['id' => $changeId, 'status' => \CommonITILObject::CLOSED]);
        $before = $countFor();
        Renewal::cronAssetsignRenewal($task);
        $this->assertSame($before + 1, $countFor());
@@ -190,5 +192,119 @@ final class RenewalTest extends AssetsignTestCase
        $this->assertTrue($change->getFromDB($changeId));
        $this->assertStringContainsString('$ ', (string) $change->fields['name']);
        $this->assertStringNotContainsString('€', (string) $change->fields['content']);
+   }
+
+   /** @return array{0: int, 1: list<string>} entité et clés de ses matériels à renouveler */
+   private function entityWithDueComputers(int $count, int $max): array {
+       $entityId = $this->createTestEntity(0, 'PHPUnit Renouvellement choix ' . random_int(1, mt_getrandmax()));
+       Config::upsertForEntity($entityId, ['renewal_default_years' => 4, 'renewal_change_max' => $max, 'renewal_monthly_change' => 1]);
+       $keys = [];
+      for ($i = 1; $i <= $count; $i++) {
+          $keys[] = 'Computer:' . $this->computerWithInfocom($entityId, 'PC-CHOIX-' . $i, date('Y-m-d', strtotime("-9 years +$i days")), 4, 100);
+      }
+       $_SESSION['glpiactiveentities'] = [$entityId];
+       return [$entityId, $keys];
+   }
+
+   /** Exécute avec les entités de la session d'origine rétablies ensuite. */
+   private function keepingSession(callable $test): void {
+       $before = $_SESSION['glpiactiveentities'] ?? [0];
+      try {
+          $test();
+      } finally {
+          $_SESSION['glpiactiveentities'] = $before;
+      }
+   }
+
+   private function linkedKeys(int $changeId): array {
+       global $DB;
+       $keys = [];
+      foreach ($DB->request(['FROM' => 'glpi_changes_items', 'WHERE' => ['changes_id' => $changeId], 'ORDER' => 'id']) as $row) {
+          $keys[] = $row['itemtype'] . ':' . $row['items_id'];
+      }
+       return $keys;
+   }
+
+   /** Issue #615 : seuls les matériels cochés, jamais plus que le maximum, contrôlés par le serveur. */
+   public function testChangeFromSelectionIsCheckedByTheServer(): void {
+       $this->keepingSession(function (): void {
+          [$entityId, $keys] = $this->entityWithDueComputers(4, 2);
+          $refused = function (array $selection) use ($entityId): string {
+             $before = countElementsInTable('glpi_changes', ['entities_id' => $entityId]);
+            try {
+                Renewal::createFromSelection($selection, 12, $entityId);
+            } catch (\RuntimeException $e) {
+                $this->assertSame($before, countElementsInTable('glpi_changes', ['entities_id' => $entityId]), 'Rien n\'est créé.');
+                return $e->getMessage();
+            }
+             $this->fail('Le choix aurait dû être refusé.');
+          };
+          $this->assertNotSame('', $refused([]));
+          $this->assertNotSame('', $refused([['Computer:1']]), 'Valeur imbriquée ignorée.');
+          $this->assertStringContainsString('3', $refused(array_slice($keys, 0, 3)));
+          $other = $this->createTestComputer($entityId, 'PC-NEUF');
+          $this->assertStringContainsString('1', $refused([$keys[0], 'Computer:' . $other->getID()]), 'Hors de la liste.');
+          $this->assertNotSame('', $refused([$keys[0], 'Session:1']));
+
+          $changeId = Renewal::createFromSelection([$keys[2], $keys[0], $keys[0]], 12, $entityId);
+          $this->assertSame([$keys[0], $keys[2]], $this->linkedKeys($changeId));
+
+          // Les matériels déjà pris sont signalés dans la liste.
+          $rows = Renewal::pageRows(Renewal::collect(12), Renewal::openChanges(), $entityId);
+          $this->assertSame([$changeId, 0, $changeId, 0], array_column($rows, 'change_id'));
+          $this->assertStringContainsString((string) $changeId, $rows[0]['change_url']);
+          $this->assertSame('', $rows[1]['change_url']);
+
+          // Un changement clos libère ses matériels.
+          (new \Change())->update(['id' => $changeId, 'status' => \CommonITILObject::CLOSED]);
+          $this->assertArrayNotHasKey($keys[0], Renewal::openChanges());
+       });
+   }
+
+   /** Issue #615 : le changement mensuel s'arrête au maximum et dit combien de matériels restent. */
+   public function testMonthlyChangeStopsAtTheMaximumAndSaysSo(): void {
+       global $DB;
+
+       $this->keepingSession(function () use ($DB): void {
+          [$entityId, $keys] = $this->entityWithDueComputers(5, 2);
+          $run = static function () use ($DB, $entityId): array {
+             $DB->update(Config::getTable(), ['renewal_last_change' => null], ['entities_id' => $entityId]);
+             Renewal::cronAssetsignRenewal(new \CronTask());
+             return iterator_to_array($DB->request(['FROM' => 'glpi_changes', 'WHERE' => ['entities_id' => $entityId], 'ORDER' => 'id DESC']), false);
+          };
+          $first = $run();
+          $this->assertCount(1, $first);
+          $this->assertSame([$keys[0], $keys[1]], $this->linkedKeys((int) $first[0]['id']));
+          $this->assertMatchesRegularExpression('/<strong>3 /', $first[0]['content'], 'Trois matériels restent.');
+          $second = $run();
+          $this->assertSame([$keys[2], $keys[3]], $this->linkedKeys((int) $second[0]['id']), 'Les suivants, pas les mêmes.');
+          $third = $run();
+          $this->assertSame([$keys[4]], $this->linkedKeys((int) $third[0]['id']));
+          $this->assertStringNotContainsString('AssetSign &gt;', $third[0]['content']);
+          $this->assertCount(3, $run(), 'Tout est déjà dans un changement en cours.');
+       });
+   }
+
+   /** Issue #615 : page de la liste avec les cases, le maximum et le choix rendu après un refus. */
+   public function testListOffersCheckboxesAndPages(): void {
+       $this->keepingSession(function (): void {
+          [$entityId, $keys] = $this->entityWithDueComputers(3, 2);
+          $rows = Renewal::collect(12);
+          $html = \Glpi\Application\View\TemplateRenderer::getInstance()->render('@assetsign/renewal.html.twig', [
+             'rows' => Renewal::pageRows(array_slice($rows, 0, 2), ['Computer:0' => 1] + [$keys[0] => 999999999], $entityId),
+             'total' => 3, 'filtered' => 3, 'paging' => ['page' => 1, 'pages' => 9, 'offset' => 0], 'per_page' => 2,
+             'filters' => ['q' => '"><b>', 'itemtype' => '', 'year' => '', 'free' => false], 'query' => ['q' => '"><b>'],
+             'itemtypes' => ['Computer' => 'PC'], 'change_max' => 2, 'storage_key' => 'k', 'restored' => [$keys[2] => '<i>nom</i>'],
+             'budget' => Renewal::budgetWithLabels(\GlpiPlugin\Assetsign\RenewalLogic::budgetByYear($rows), $entityId, 0),
+             'horizon' => 12, 'horizons' => [12], 'self_url' => '/r.php', 'today' => date('Y-m-d'),
+             'can_change' => true, 'can_replace' => false, 'config_url' => '/c.php',
+          ]);
+          $this->assertSame(2, substr_count($html, 'name="items[]"'));
+          $this->assertStringContainsString('data-max="2"', $html);
+          $this->assertStringContainsString('page=9', $html);
+          $this->assertStringNotContainsString('"><b>', $html);
+          $this->assertStringNotContainsString('<i>nom</i>', $html);
+          $this->assertStringNotContainsString('999999999', $html, 'Changement illisible : son numéro n\'est pas montré.');
+       });
    }
 }

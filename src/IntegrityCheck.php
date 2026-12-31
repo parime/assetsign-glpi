@@ -28,7 +28,7 @@ use Session;
  * Issue #371 : controle d'integrite periodique des preuves signees. Pour chaque fiche signee (ou
  * en attente de contre-signature), verifie que le PDF signe (ou le scan papier) existe toujours,
  * que son empreinte SHA-256 correspond a celle de la preuve de signature, et qu'il reste rattache
- * au materiel. Rien n'est corrige automatiquement : le rapport liste les anomalies.
+ * au materiel ; depuis l'issue #375, contrôle aussi le scellement du PDF. Rien n'est corrige automatiquement : le rapport liste les anomalies.
  *
  * Chaque execution (tache planifiee hebdomadaire ou bouton de la page) est conservee
  * (RUNS_TABLE), avec le nombre de fiches controlees par entite et les anomalies : la page n'en
@@ -47,6 +47,9 @@ class IntegrityCheck extends CommonGLPI
    public const ANOMALY_FILE_MISSING    = 'file_missing';
    public const ANOMALY_HASH_MISMATCH   = 'hash_mismatch';
    public const ANOMALY_NOT_ATTACHED    = 'not_attached';
+    /** Issue #375 : scellement impossible le jour de la signature, ou faux au contrôle. */
+   public const ANOMALY_SEAL_FAILED     = 'seal_failed';
+   public const ANOMALY_SEAL_INVALID    = 'seal_invalid';
 
    public static function getTypeName($nb = 0): string {
        return __('Contrôle d\'intégrité des preuves', 'assetsign');
@@ -83,6 +86,8 @@ class IntegrityCheck extends CommonGLPI
            self::ANOMALY_FILE_MISSING  => __('Fichier absent du disque', 'assetsign'),
            self::ANOMALY_HASH_MISMATCH => __('Empreinte SHA-256 modifiée', 'assetsign'),
            self::ANOMALY_NOT_ATTACHED  => __('Document détaché du matériel', 'assetsign'),
+           self::ANOMALY_SEAL_FAILED   => __('PDF signé non scellé : le scellement a échoué', 'assetsign'),
+           self::ANOMALY_SEAL_INVALID  => __('Scellement du PDF invalide', 'assetsign'),
        ];
    }
 
@@ -155,6 +160,7 @@ class IntegrityCheck extends CommonGLPI
           return $anomalies;
       }
 
+       $seals = DocumentSeal::getForSheet((int) $row['id']);
       foreach ($documents as $documentsId) {
           $document = new Document();
          if (!$document->getFromDB($documentsId) || (int) ($document->fields['is_deleted'] ?? 0) === 1) {
@@ -167,6 +173,8 @@ class IntegrityCheck extends CommonGLPI
              $anomalies[] = [$documentsId, self::ANOMALY_FILE_MISSING];
          } else if ($hashes !== [] && !in_array($hash, $hashes, true)) {
              $anomalies[] = [$documentsId, self::ANOMALY_HASH_MISMATCH];
+         } else if (($sealAnomaly = DocumentSeal::checkFile($path, $seals[$hash] ?? null)) !== null) {
+             $anomalies[] = [$documentsId, $sealAnomaly];
          }
           $attached = countElementsInTable('glpi_documents_items', [
               'documents_id' => $documentsId,

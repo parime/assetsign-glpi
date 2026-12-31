@@ -3672,16 +3672,6 @@ msgstr ""
 "информацию (цена закупки, код затрат…)."
 
 #: templates/config_form.html.twig
-msgid ""
-"Les champs renseignés des blocs cochés s'ajoutent au tableau du matériel sur "
-"la fiche. Dans le texte du gabarit, un champ s'insère avec {champ:"
-"nom_du_champ} (nom système du champ dans Fields)."
-msgstr ""
-"Заполненные поля отмеченных блоков добавляются в таблицу оборудования в "
-"акте. В тексте шаблона вставьте поле как {champ:nom_du_champ} (системное имя "
-"поля в Fields)."
-
-#: templates/config_form.html.twig
 msgid "Envoi des feuilles déclenchées automatiquement"
 msgstr "Отправка автоматически созданных актов"
 
@@ -15677,3 +15667,1145 @@ msgstr "Код сообщает техник (условие)"
 
 msgid "Lien externe avec code"
 msgstr "Внешняя ссылка с кодом"
+
+#, php-format
+msgid ""
+"Cette charte est choisie dans des gabarits d'attribution : %s. Choisissez-y "
+"d'abord une autre charte."
+msgstr ""
+"Этот регламент выбран в шаблонах выдачи: %s. Сначала выберите в них другой "
+"регламент."
+
+#, php-format
+msgid ""
+"Gabarit « %1$s » : aucune charte active « %2$s » dans cette entité, "
+"choisissez-la dans le gabarit."
+msgstr ""
+"Шаблон «%1$s»: в этой организации нет активного регламента «%2$s», выберите "
+"его в шаблоне."
+
+msgid "Année"
+msgstr "Год"
+
+msgid "Mois"
+msgstr "Месяц"
+
+msgid "Jour"
+msgstr "День"
+
+msgid "Numéro séquentiel"
+msgstr "Порядковый номер"
+
+#, php-format
+msgid "Type de fiche (%s)"
+msgstr "Тип формы (%s)"
+
+#, php-format
+msgid "%d caractères au hasard"
+msgstr "Случайных символов: %d"
+
+msgid ""
+"Choisissez la période, puis cochez les matériels à remplacer pour en faire "
+"un ticket de changement, ou exportez toute la liste en CSV."
+msgstr ""
+"Выберите период, затем отметьте оборудование для замены, чтобы создать "
+"изменение, или экспортируйте весь список в CSV."
+
+msgid "Cochez au moins un matériel à mettre dans le changement."
+msgstr "Отметьте хотя бы одну единицу оборудования для изменения."
+
+#, php-format
+msgid ""
+"%1$d matériels cochés pour un maximum de %2$d par changement : aucun "
+"changement n'a été créé. Décochez-en, ou augmentez le maximum dans la "
+"Configuration."
+msgstr ""
+"Отмечено единиц оборудования: %1$d, максимум на одно изменение: %2$d. "
+"Изменение не создано. Снимите часть отметок или увеличьте максимум в "
+"настройках."
+
+#, php-format
+msgid ""
+"%d matériel(s) coché(s) ne sont plus dans cette liste, ou ne vous sont pas "
+"accessibles : aucun changement n'a été créé."
+msgstr ""
+"Отмеченное оборудование, которого больше нет в списке или которое вам "
+"недоступно: %d. Изменение не создано."
+
+msgid ""
+"GLPI a refusé la création du changement : vérifiez les champs obligatoires "
+"du gabarit de changement et vos droits dans cette entité."
+msgstr ""
+"GLPI отказал в создании изменения: проверьте обязательные поля шаблона "
+"изменения и свои права в этой организации."
+
+msgid ""
+"Cette charte ne peut pas être choisie : elle doit être active, avoir un "
+"contenu et concerner l'entité du gabarit."
+msgstr ""
+"Этот регламент нельзя выбрать: он должен быть активным, иметь содержание и "
+"относиться к организации шаблона."
+
+#, php-format
+msgid "%d gabarit(s) d'une autre entité"
+msgstr "Шаблоны другой организации: %d"
+
+msgid "Date de la fiche"
+msgstr "Дата формы"
+
+msgid ""
+"Une ligne de ce texte = une ligne sur l'étiquette. Une ligne dont toutes les "
+"variables sont vides n'est pas imprimée."
+msgstr ""
+"Одна строка этого текста = одна строка на этикетке. Строка, в которой все "
+"переменные пусты, не печатается."
+
+msgid "Insérer une variable"
+msgstr "Вставить переменную"
+
+msgid ""
+"Les champs renseignés des blocs cochés s'ajoutent au tableau du matériel sur "
+"la fiche. Une fois ces blocs enregistrés, le bouton « Insérer une variable » "
+"des gabarits propose leurs champs."
+msgstr ""
+"Заполненные поля отмеченных блоков добавляются в таблицу оборудования в "
+"форме. После сохранения этих блоков кнопка «Вставить переменную» в шаблонах "
+"предлагает их поля."
+
+msgid "Nombre maximal de matériels par ticket de changement"
+msgstr "Максимальное число единиц оборудования на изменение"
+
+msgid ""
+"Vaut pour les matériels cochés dans la page Renouvellement du parc et pour "
+"le changement mensuel, qui prend les fins d'amortissement les plus "
+"anciennes. GLPI rattache les matériels un par un : plus le nombre est grand, "
+"plus la création est longue."
+msgstr ""
+"Применяется к оборудованию, отмеченному на странице обновления парка, и к "
+"ежемесячному изменению, которое берёт самые старые даты окончания "
+"амортизации. GLPI привязывает оборудование по одной единице: чем больше "
+"число, тем дольше создание."
+
+#, php-format
+msgid "Charte informatique : %s"
+msgstr "ИТ-регламент: %s"
+
+#, php-format
+msgid ""
+"Charte modifiée entre l'envoi et la signature. Version à la signature : "
+"révision %1$s, empreinte %2$s %3$s"
+msgstr ""
+"Регламент изменён между отправкой и подписанием. Версия на момент "
+"подписания: редакция %1$s, хеш %2$s %3$s"
+
+msgid "Charte à lire dans GLPI :"
+msgstr "Прочитать регламент в GLPI:"
+
+msgid "Contenu de la charte introuvable dans GLPI."
+msgstr "Содержание регламента не найдено в GLPI."
+
+#, php-format
+msgid "Document : %s"
+msgstr "Документ: %s"
+
+#, php-format
+msgid "Empreinte %1$s de la charte : %2$s"
+msgstr "Хеш %1$s регламента: %2$s"
+
+msgid "La charte n'était plus disponible dans GLPI au moment de la signature."
+msgstr "На момент подписания регламент уже не был доступен в GLPI."
+
+#, php-format
+msgid "%1$d matériel(s) coché(s) sur %2$d au maximum"
+msgstr "Отмечено единиц оборудования: %1$d, максимум: %2$d"
+
+#, php-format
+msgid "%1$d à %2$d sur %3$d matériel(s)"
+msgstr "%1$d - %2$d из %3$d единиц оборудования"
+
+#, php-format
+msgid "%d sans filtre"
+msgstr "Без фильтра: %d"
+
+msgid "Aucun matériel ne correspond à ces filtres."
+msgstr "Нет оборудования, подходящего под эти фильтры."
+
+msgid "Cocher les matériels de cette page, dans la limite du maximum"
+msgstr "Отметить оборудование на этой странице в пределах максимума"
+
+#, php-format
+msgid "Cochez les matériels à mettre dans le changement (%d au maximum)."
+msgstr "Отметьте оборудование для изменения (не более %d)."
+
+msgid "Créer le changement avec les matériels cochés"
+msgstr "Создать изменение с отмеченным оборудованием"
+
+msgid ""
+"Durée par défaut, matériels retirés, devise, maximum par changement et "
+"changement mensuel : Configuration"
+msgstr ""
+"Срок по умолчанию, списанное оборудование, валюта, максимум на изменение и "
+"ежемесячное изменение: настройки"
+
+#, php-format
+msgid "Déjà dans le changement n°%d"
+msgstr "Уже в изменении № %d"
+
+msgid "Déjà dans un changement en cours"
+msgstr "Уже в текущем изменении"
+
+msgid "Masquer les matériels déjà dans un changement en cours"
+msgstr "Скрыть оборудование, уже включённое в текущее изменение"
+
+msgid "Matériels cochés"
+msgstr "Отмеченное оборудование"
+
+msgid "Maximum atteint : décochez un matériel pour en choisir un autre."
+msgstr ""
+"Достигнут максимум: снимите отметку с одной единицы, чтобы выбрать другую."
+
+msgid "Nom, numéro de série ou utilisateur"
+msgstr "Имя, серийный номер или пользователь"
+
+msgid "Pages de la liste"
+msgstr "Страницы списка"
+
+#, php-format
+msgid "Retirer %s"
+msgstr "Убрать %s"
+
+msgid "Tout afficher"
+msgstr "Показать всё"
+
+msgid "Tout décocher"
+msgstr "Снять все отметки"
+
+msgid "Toutes les années"
+msgstr "Все годы"
+
+#, php-format
+msgid ""
+"%1$d autre(s) matériel(s) à renouveler ne figurent pas dans ce changement, "
+"limité à %2$d matériels (réglage de la Configuration). La liste complète est "
+"dans Parc > AssetSign > Renouvellement du parc."
+msgstr ""
+"Другое оборудование для обновления, не вошедшее в это изменение: %1$d. "
+"Изменение ограничено %2$d единицами (параметр настроек). Полный список: "
+"Активы > AssetSign > Обновление парка."
+
+msgid "Ouvrez et lisez la charte avant de signer :"
+msgstr "Откройте и прочитайте регламент перед подписанием:"
+
+#, php-format
+msgid "%1$s, révision %2$s (%3$s)"
+msgstr "%1$s, редакция %2$s (%3$s)"
+
+msgid "Aucune charte de la liste"
+msgstr "Без регламента из списка"
+
+msgid ""
+"Le contenu de cette charte est introuvable : choisissez une autre charte."
+msgstr "Содержание этого регламента не найдено: выберите другой регламент."
+
+msgid "Texte propre à ce gabarit"
+msgstr "Собственный текст этого шаблона"
+
+msgid ""
+"Texte saisi avant la liste des chartes. Il reste enregistré si vous "
+"choisissez une charte, et revient si vous reprenez ce choix."
+msgstr ""
+"Текст, введённый до появления списка регламентов. Он сохраняется, если вы "
+"выберете регламент, и возвращается, если снова выбрать этот вариант."
+
+msgid ""
+"Un article de la base de connaissances ou un document GLPI apparaît par son "
+"lien : vérifiez que les bénéficiaires peuvent l'ouvrir. Un texte est recopié "
+"en entier. Le PDF porte toujours le nom, la révision et l'empreinte de la "
+"charte."
+msgstr ""
+"Статья базы знаний или документ GLPI отображается ссылкой: убедитесь, что "
+"получатели могут её открыть. Текст копируется полностью. PDF всегда содержит "
+"название, редакцию и хеш регламента."
+
+msgid "Ce profil ne peut pas être choisi ici."
+msgstr "Этот профиль нельзя выбрать здесь."
+
+msgid "Profil de dotation enregistré."
+msgstr "Профиль оснащения сохранён."
+
+msgid "Dotations"
+msgstr "Оснащение"
+
+#, php-format
+msgid "Profil de dotation : %1$s, avant : %2$s"
+msgstr "Профиль оснащения: %1$s, ранее: %2$s"
+
+msgid "Dotation"
+msgstr "Оснащение"
+
+msgid "Choisir le profil de dotation"
+msgstr "Выбрать профиль оснащения"
+
+#, php-format
+msgid "Ce profil ne vaut pas pour l'entité de %s."
+msgstr "Этот профиль не действует для организации: %s."
+
+#, php-format
+msgid "AssetSign, dotations : %1$s exporte %2$d ligne(s)"
+msgstr "AssetSign, оснащение: %1$s экспортирует строк: %2$d"
+
+msgid "Non conforme"
+msgstr "Не соответствует"
+
+msgid "Il manque du matériel"
+msgstr "Не хватает оборудования"
+
+msgid "Il y a du matériel en trop"
+msgstr "Есть лишнее оборудование"
+
+msgid "Il manque du matériel, et il y en a en trop"
+msgstr "Оборудования не хватает, и есть лишнее"
+
+msgid "Sans profil"
+msgstr "Без профиля"
+
+msgid "Profil d'une entité que vous ne voyez pas"
+msgstr "Профиль организации, которую вы не видите"
+
+#, php-format
+msgid "Profil désactivé : %s"
+msgstr "Отключённый профиль: %s"
+
+msgid "Il manque"
+msgstr "Не хватает"
+
+msgid "Matériels comptés que vous ne pouvez pas voir"
+msgstr "Учтённое оборудование, которое вы не видите"
+
+#, php-format
+msgid "%d matériel que vous ne pouvez pas voir"
+msgid_plural "%d matériels que vous ne pouvez pas voir"
+msgstr[0] "%d единица оборудования, которую вы не видите"
+msgstr[1] "%d единицы оборудования, которые вы не видите"
+msgstr[2] "%d единиц оборудования, которые вы не видите"
+
+msgid "Profil de dotation"
+msgid_plural "Profils de dotation"
+msgstr[0] "Профиль оснащения"
+msgstr[1] "Профиля оснащения"
+msgstr[2] "Профилей оснащения"
+
+msgid "Type de matériel désactivé ou supprimé"
+msgstr "Тип оборудования отключён или удалён"
+
+#, php-format
+msgid "type supprimé (n° %d)"
+msgstr "удалённый тип (№ %d)"
+
+msgid "Ce profil décrit"
+msgstr "Этот профиль описывает"
+
+msgid "Matériel attendu"
+msgstr "Ожидаемое оборудование"
+
+msgid ""
+"Ce profil est déjà attribué : créez un autre profil pour changer ce qu'il "
+"décrit."
+msgstr ""
+"Этот профиль уже назначен: создайте другой, чтобы изменить то, что он "
+"описывает."
+
+msgid ""
+"Compare le matériel de chaque personne ou de chaque lieu à ce que son profil "
+"de dotation prévoit : ce qui manque et ce qui est en trop."
+msgstr ""
+"Сравнивает оборудование каждого сотрудника или местоположения с профилем "
+"оснащения: чего не хватает и что лишнее."
+
+msgid ""
+"Ouvrez un profil pour voir les personnes ou les lieux non conformes, puis "
+"attribuez ce qui manque ou reprenez ce qui est en trop. Rien n'est modifié "
+"depuis cette page."
+msgstr ""
+"Откройте профиль, чтобы увидеть несоответствующих сотрудников или "
+"местоположения, затем выдайте недостающее или заберите лишнее. На этой "
+"странице ничего не изменяется."
+
+msgid "Aucun (retirer le profil)"
+msgstr "Нет (убрать профиль)"
+
+msgid "Choisir un profil"
+msgstr "Выберите профиль"
+
+msgid "Ajouter une ligne"
+msgstr "Добавить строку"
+
+#, php-format
+msgid "Ce profil est déjà attribué (%d fois) : ce choix ne change plus."
+msgstr "Этот профиль уже назначен (раз: %d): этот выбор больше не меняется."
+
+msgid ""
+"Choisissez « tous les types », ou un type précis (Portable, Écran 24 "
+"pouces...). Chaque matériel ne répond qu'à une ligne, celle de son type "
+"précis d'abord. Sans aucune ligne, le profil signifie : aucun matériel "
+"attendu."
+msgstr ""
+"Выберите «все типы» или конкретный тип (Ноутбук, Экран 24 дюйма...). Каждая "
+"единица соответствует только одной строке, сначала строке своего точного "
+"типа. Без строк профиль означает: оборудование не ожидается."
+
+msgid "Compter aussi le matériel du lieu qui a un utilisateur"
+msgstr ""
+"Учитывать также оборудование местоположения, у которого есть пользователь"
+
+msgid "Retirer cette ligne"
+msgstr "Убрать эту строку"
+
+#, php-format
+msgid "Résultat calculé avec %s."
+msgstr "При расчёте учтено: %s."
+
+msgid "parmi"
+msgstr "среди"
+
+msgid ""
+"Le reste est en trop, pour les types attendus par le profil et ceux "
+"qu'AssetSign gère dans l'entité du matériel."
+msgstr ""
+"Остальное считается лишним: для типов, ожидаемых профилем, и типов, которыми "
+"AssetSign управляет в организации оборудования."
+
+msgid ""
+"Matériel de la personne : celui dont elle est l'utilisateur dans GLPI (champ "
+"« Utilisateur »), prêts compris."
+msgstr ""
+"Оборудование сотрудника: то, у которого он указан пользователем в GLPI (поле "
+"«Пользователь»), включая выданное во временное пользование."
+
+msgid ""
+"Matériel du lieu : celui qui est placé exactement dans ce lieu (pas dans un "
+"sous-lieu) et qui n'a pas d'utilisateur, sauf si le profil demande de le "
+"compter aussi."
+msgstr ""
+"Оборудование местоположения: то, которое находится именно здесь (не во "
+"вложенном местоположении) и не имеет пользователя, если только профиль не "
+"требует учитывать и его."
+
+msgid ""
+"Matériel du lieu : celui qui est placé exactement dans ce lieu (pas dans un "
+"sous-lieu) et qui n'a pas d'utilisateur."
+msgstr ""
+"Оборудование местоположения: то, которое находится именно здесь (не во "
+"вложенном местоположении) и не имеет пользователя."
+
+msgid ""
+"Matériel du lieu : celui qui est placé exactement dans ce lieu (pas dans un "
+"sous-lieu), avec ou sans utilisateur, comme le demande ce profil."
+msgstr ""
+"Оборудование местоположения: то, которое находится именно здесь (не во "
+"вложенном местоположении), с пользователем или без, как требует этот профиль."
+
+msgid ""
+"Ne comptent pas : la corbeille, les gabarits et les statuts réglés comme "
+"sortis du parc. Un matériel en réparation compte."
+msgstr ""
+"Не учитываются: корзина, шаблоны и статусы, заданные как выбывшие из парка. "
+"Оборудование в ремонте учитывается."
+
+msgid ""
+"Un matériel n'est compté qu'une fois : il répond d'abord à la ligne de son "
+"type précis, puis à celle de tous les types."
+msgstr ""
+"Каждая единица учитывается один раз: сначала в строке своего точного типа, "
+"затем в строке всех типов."
+
+#, php-format
+msgid "Attribution pour %s"
+msgstr "Выдача для: %s"
+
+msgid "Aucun matériel de ces types en stock : recherchez-le ci-dessus."
+msgstr "На складе нет оборудования этих типов: найдите его выше."
+
+msgid "En stock, parmi ce qui manque"
+msgstr "На складе, из недостающего"
+
+msgid "Il manque, d'après son profil de dotation :"
+msgstr "Не хватает по профилю оснащения:"
+
+msgid "Attribuer"
+msgstr "Выдать"
+
+msgid "Aucun profil n'est encore attribué"
+msgstr "Пока не назначен ни один профиль"
+
+msgid "Aucun résultat"
+msgstr "Нет результатов"
+
+msgid "Comment le résultat est calculé"
+msgstr "Как рассчитывается результат"
+
+msgid "Comptés à part, jamais « non conforme »."
+msgstr "Учитываются отдельно, никогда не «не соответствует»."
+
+msgid ""
+"Créez un profil dans Configuration > Intitulés > Profils de dotation, puis "
+"choisissez-le dans l'onglet Dotation de chaque fiche, ou pour plusieurs à la "
+"fois avec les actions de la liste."
+msgstr ""
+"Создайте профиль в разделе Настройки > Выпадающие списки > Профили "
+"оснащения, затем выберите его на вкладке «Оснащение» каждой карточки или "
+"сразу для нескольких через действия списка."
+
+msgid "Exporter la liste filtrée en CSV"
+msgstr "Экспортировать отфильтрованный список в CSV"
+
+msgid "Lieux"
+msgstr "Местоположения"
+
+msgid "Liste des lieux"
+msgstr "Список местоположений"
+
+msgid "Liste des utilisateurs"
+msgstr "Список пользователей"
+
+msgid "Profils de dotation"
+msgstr "Профили оснащения"
+
+msgid "Préparer une attribution avec ce qui manque"
+msgstr "Подготовить выдачу недостающего"
+
+msgid "Résultat par profil"
+msgstr "Результат по профилям"
+
+msgid "Voir qui est conforme"
+msgstr "Посмотреть, кто соответствует"
+
+msgid "Attendu"
+msgstr "Ожидается"
+
+msgid "Aucun profil"
+msgstr "Нет профиля"
+
+msgid "Ce profil n'attend aucun matériel."
+msgstr "Этот профиль не предусматривает оборудования."
+
+msgid "Matériel attendu dans ce lieu"
+msgstr "Оборудование, ожидаемое в этом местоположении"
+
+msgid "Matériel attendu pour cette personne"
+msgstr "Оборудование, ожидаемое для этого сотрудника"
+
+msgid "Matériel compté"
+msgstr "Учтённое оборудование"
+
+msgid "Toutes les dotations"
+msgstr "Всё оснащение"
+
+msgid "Scellement désactivé"
+msgstr "Опечатывание отключено"
+
+msgid "Scellement actif"
+msgstr "Опечатывание включено"
+
+#, php-format
+msgid "Certificat périmé dans %d jour"
+msgid_plural "Certificat périmé dans %d jours"
+msgstr[0] "Сертификат истекает через %d день"
+msgstr[1] "Сертификат истекает через %d дня"
+msgstr[2] "Сертификат истекает через %d дней"
+
+msgid "Certificat périmé : les PDF ne sont plus scellés"
+msgstr "Срок сертификата истёк: PDF больше не опечатываются"
+
+msgid "Certificat absent ou illisible"
+msgstr "Сертификат отсутствует или не читается"
+
+msgid "Essai de scellement"
+msgstr "Проверка опечатывания"
+
+msgid ""
+"Ce document sert seulement à vérifier le scellement avec un lecteur PDF. Il "
+"n'a aucune valeur."
+msgstr ""
+"Этот документ нужен только для проверки опечатывания в программе чтения PDF. "
+"Он не имеет силы."
+
+msgid ""
+"Les réglages du scellement des PDF signés (certificat, clé privée, "
+"horodatage) ne sont pas dans le fichier non plus."
+msgstr ""
+"Настройки опечатывания подписанных PDF (сертификат, закрытый ключ, метка "
+"времени) тоже не входят в файл."
+
+msgid "Scellement des PDF signés"
+msgstr "Опечатывание подписанных PDF"
+
+#, php-format
+msgid "certificat périmé depuis le %s, les PDF ne sont plus scellés."
+msgstr "срок сертификата истёк %s, PDF больше не опечатываются."
+
+#, php-format
+msgid "certificat valable jusqu'au %s, à renouveler."
+msgstr "сертификат действует до %s, его нужно обновить."
+
+#, php-format
+msgid "%1$d PDF signé n'a pas pu être scellé ces %2$d derniers jours."
+msgid_plural ""
+"%1$d PDF signés n'ont pas pu être scellés ces %2$d derniers jours."
+msgstr[0] "%1$d подписанный PDF не удалось опечатать за последние %2$d дн."
+msgstr[1] "%1$d подписанных PDF не удалось опечатать за последние %2$d дн."
+msgstr[2] "%1$d подписанных PDF не удалось опечатать за последние %2$d дн."
+
+msgid "Voir le contrôle d'intégrité"
+msgstr "Открыть проверку целостности"
+
+msgid "Scellement du PDF"
+msgstr "Печать PDF"
+
+msgid ""
+"La signature de la personne est bien enregistrée et le PDF signé est "
+"conservé, sans scellement. Prévenez l'administrateur du plugin."
+msgstr ""
+"Подпись человека сохранена, подписанный PDF тоже, но без печати. Сообщите "
+"администратору плагина."
+
+#, php-format
+msgid "Certificat : %s"
+msgstr "Сертификат: %s"
+
+#, php-format
+msgid "Horodaté le %1$s par %2$s"
+msgstr "Метка времени: %1$s, служба %2$s"
+
+msgid "PAdES, niveau B-T"
+msgstr "PAdES, уровень B-T"
+
+msgid "PAdES, niveau B-B"
+msgstr "PAdES, уровень B-B"
+
+msgid ""
+"Chaque PDF signé d'une fiche peut être scellé avec le certificat de votre "
+"organisation : un lecteur PDF montre alors si le fichier a été modifié "
+"depuis. Tout se fait sur ce serveur, sans prestataire."
+msgstr ""
+"Каждый подписанный PDF листа можно опечатать сертификатом вашей организации: "
+"программа чтения PDF покажет, изменялся ли файл после этого. Всё происходит "
+"на этом сервере, без сторонних служб."
+
+msgid ""
+"Format : PAdES de base, niveau B-B (norme ETSI EN 319 142-1), ou B-T avec un "
+"horodatage."
+msgstr ""
+"Формат: базовый PAdES, уровень B-B (стандарт ETSI EN 319 142-1) или B-T с "
+"меткой времени."
+
+msgid ""
+"Le scellement engage l'organisation. Il ne remplace pas la signature de la "
+"personne et ne la rend pas « qualifiée »."
+msgstr ""
+"Печать ставится от имени организации. Она не заменяет подпись человека и не "
+"делает её «квалифицированной»."
+
+msgid ""
+"Avec un certificat interne, un lecteur PDF peut afficher « identité "
+"inconnue » tant que votre autorité n'y est pas déclarée. La détection des "
+"modifications fonctionne quand même."
+msgstr ""
+"С внутренним сертификатом программа чтения PDF может показывать «неизвестная "
+"личность», пока ваш центр сертификации в ней не добавлен. Изменения всё "
+"равно обнаруживаются."
+
+msgid ""
+"Sont scellés : les PDF signés à l'écran des fiches (attribution, "
+"restitution, don, vente, destruction, compte rendu d'intervention). Les "
+"papiers numérisés et les autres documents ne le sont pas."
+msgstr ""
+"Опечатываются PDF листов, подписанные на экране (выдача, возврат, дарение, "
+"продажа, уничтожение, отчёт о работах). Сканы бумаг и другие документы не "
+"опечатываются."
+
+#, php-format
+msgid "Entité : %s"
+msgstr "Организация: %s"
+
+#, php-format
+msgid ""
+"Cette entité n'a pas de réglages propres : ceux de « %s » s'appliquent. "
+"Enregistrez ce formulaire pour lui en donner."
+msgstr ""
+"У этой организации нет своих настроек: действуют настройки «%s». Сохраните "
+"форму, чтобы задать свои."
+
+msgid "Certificat au nom de"
+msgstr "Сертификат выдан на имя"
+
+msgid "Délivré par"
+msgstr "Кем выдан"
+
+msgid "autosigné"
+msgstr "самоподписанный"
+
+msgid "Valable jusqu'au"
+msgstr "Действует до"
+
+msgid "Aucun certificat enregistré."
+msgstr "Сертификат не сохранён."
+
+msgid "Télécharger un PDF d'essai scellé"
+msgstr "Скачать пробный опечатанный PDF"
+
+msgid "L'essai appelle aussi le service d'horodatage."
+msgstr "Проверка также обращается к службе меток времени."
+
+msgid "Sceller chaque PDF signé"
+msgstr "Опечатывать каждый подписанный PDF"
+
+msgid "Certificat de l'organisation"
+msgstr "Сертификат организации"
+
+msgid "Remplacer le certificat (.p12 ou .pfx)"
+msgstr "Заменить сертификат (.p12 или .pfx)"
+
+msgid "Fichier du certificat et de sa clé (.p12 ou .pfx)"
+msgstr "Файл сертификата с ключом (.p12 или .pfx)"
+
+msgid ""
+"Clé RSA de 2048 bits au moins, ou à courbe elliptique. La clé privée est "
+"chiffrée avec la clé de GLPI : elle n'est jamais réaffichée ni exportée."
+msgstr ""
+"Ключ RSA не короче 2048 бит или ключ на эллиптической кривой. Закрытый ключ "
+"шифруется ключом GLPI: он больше не показывается и не экспортируется."
+
+msgid "Mot de passe du fichier"
+msgstr "Пароль файла"
+
+msgid ""
+"Il sert seulement à ouvrir le fichier maintenant : il n'est pas enregistré."
+msgstr "Нужен только для открытия файла сейчас: он не сохраняется."
+
+msgid "Supprimer le certificat enregistré (décochez aussi le scellement)"
+msgstr "Удалить сохранённый сертификат (снимите также флажок опечатывания)"
+
+msgid "Prévenir avant l'expiration du certificat (jours)"
+msgstr "Предупреждать до окончания срока сертификата (дней)"
+
+msgid ""
+"L'avertissement s'affiche sur la page d'accueil des personnes qui peuvent "
+"modifier ces réglages."
+msgstr ""
+"Предупреждение видно на главной странице тем, кто может менять эти настройки."
+
+msgid "Horodatage (facultatif)"
+msgstr "Метка времени (необязательно)"
+
+msgid "Adresse du service d'horodatage (RFC 3161)"
+msgstr "Адрес службы меток времени (RFC 3161)"
+
+msgid ""
+"Laissez vide pour ne rien appeler. Sinon, à chaque signature, GLPI envoie à "
+"ce service une empreinte (SHA-256), jamais le document ni un nom. Le service "
+"atteste la date, sans dépendre de l'horloge du serveur. S'il ne répond pas, "
+"le PDF est scellé sans horodatage et la fiche le dit."
+msgstr ""
+"Оставьте пустым, чтобы ничего не вызывать. Иначе при каждой подписи GLPI "
+"отправляет этой службе хеш (SHA-256), но никогда не документ и не имя. "
+"Служба удостоверяет дату независимо от часов сервера. Если она не отвечает, "
+"PDF опечатывается без метки времени, и лист это показывает."
+
+msgid "Revenir aux réglages de l'entité parente"
+msgstr "Вернуться к настройкам вышестоящей организации"
+
+msgid "PDF non scellé"
+msgstr "PDF не опечатан"
+
+msgid "PDF scellé, sans horodatage"
+msgstr "PDF опечатан, без метки времени"
+
+msgid "PDF scellé et horodaté"
+msgstr "PDF опечатан, с меткой времени"
+
+msgid "PDF scellé"
+msgstr "PDF опечатан"
+
+msgid "Régler le scellement"
+msgstr "Настроить опечатывание"
+
+msgid "Rien n'a été enregistré."
+msgstr "Ничего не сохранено."
+
+msgid "PDF signé non scellé : le scellement a échoué"
+msgstr "Подписанный PDF не опечатан: ошибка опечатывания"
+
+msgid "Scellement du PDF invalide"
+msgstr "Недействительная печать PDF"
+
+msgid "Ce fichier n'est pas un certificat au format PKCS#12 (.p12 ou .pfx)."
+msgstr "Этот файл не является сертификатом в формате PKCS#12 (.p12 или .pfx)."
+
+msgid "Mot de passe du certificat incorrect."
+msgstr "Неверный пароль сертификата."
+
+msgid ""
+"Ce fichier utilise un chiffrement ancien, refusé par OpenSSL : exportez de "
+"nouveau le certificat en choisissant le chiffrement AES-256."
+msgstr ""
+"В файле используется старое шифрование, которое OpenSSL не принимает: "
+"экспортируйте сертификат заново с шифрованием AES-256."
+
+msgid "Le fichier ne contient pas à la fois le certificat et sa clé privée."
+msgstr "В файле нет одновременно сертификата и его закрытого ключа."
+
+msgid "La clé privée ne correspond pas au certificat."
+msgstr "Закрытый ключ не соответствует сертификату."
+
+msgid ""
+"Type de clé non pris en charge : utilisez une clé RSA ou à courbe elliptique "
+"(EC)."
+msgstr ""
+"Тип ключа не поддерживается: используйте ключ RSA или на эллиптической "
+"кривой (EC)."
+
+msgid ""
+"Clé trop courte : au moins 2048 bits en RSA, 256 bits à courbe elliptique."
+msgstr ""
+"Ключ слишком короткий: не менее 2048 бит для RSA, 256 бит для эллиптической "
+"кривой."
+
+msgid "Certificat illisible."
+msgstr "Сертификат не читается."
+
+msgid "Le certificat a expiré."
+msgstr "Срок действия сертификата истёк."
+
+msgid "Le certificat n'est pas encore valable."
+msgstr "Сертификат ещё не действует."
+
+msgid "Ce certificat n'est pas prévu pour signer (usage de la clé)."
+msgstr "Этот сертификат не предназначен для подписи (назначение ключа)."
+
+msgid ""
+"La clé privée enregistrée est illisible : importez de nouveau le certificat."
+msgstr "Сохранённый закрытый ключ не читается: импортируйте сертификат заново."
+
+msgid "La structure du PDF ne permet pas de le sceller."
+msgstr "Структура PDF не позволяет его опечатать."
+
+msgid "Le PDF ne contient pas de scellement."
+msgstr "В PDF нет печати."
+
+msgid "Le PDF a été modifié après son scellement."
+msgstr "PDF был изменён после опечатывания."
+
+msgid "La signature du scellement est fausse."
+msgstr "Подпись печати неверна."
+
+msgid "Le scellement n'a pas été fait avec le certificat attendu."
+msgstr "Печать поставлена не тем сертификатом."
+
+msgid "Le service d'horodatage a refusé la demande."
+msgstr "Служба меток времени отклонила запрос."
+
+msgid ""
+"Le service d'horodatage n'a pas répondu correctement (détail dans le journal "
+"assetsign)."
+msgstr ""
+"Служба меток времени не ответила должным образом (подробности в журнале "
+"assetsign)."
+
+msgid ""
+"Le service d'horodatage était trop lent ou en panne pour les fiches "
+"précédentes : il n'a pas été rappelé."
+msgstr ""
+"Служба меток времени работала слишком медленно или была недоступна для "
+"предыдущих листов: повторно она не вызывалась."
+
+msgid "La réponse du service d'horodatage est trop volumineuse."
+msgstr "Ответ службы меток времени слишком велик."
+
+msgid "La réponse du service d'horodatage ne correspond pas à la demande."
+msgstr "Ответ службы меток времени не соответствует запросу."
+
+msgid ""
+"Le certificat du service d'horodatage n'est pas prévu pour horodater, ou "
+"n'est plus valable."
+msgstr ""
+"Сертификат службы меток времени не предназначен для этого или уже "
+"недействителен."
+
+msgid "La réponse du service d'horodatage est illisible."
+msgstr "Ответ службы меток времени не читается."
+
+msgid "Algorithme de signature non pris en charge."
+msgstr "Алгоритм подписи не поддерживается."
+
+msgid ""
+"L'adresse du service d'horodatage ne doit contenir ni identifiant ni mot de "
+"passe."
+msgstr "Адрес службы меток времени не должен содержать логин или пароль."
+
+msgid "Adresse trop longue (255 caractères au plus)."
+msgstr "Слишком длинный адрес (не более 255 символов)."
+
+msgid ""
+"Erreur technique pendant le scellement (détail dans le journal assetsign)."
+msgstr "Техническая ошибка при опечатывании (подробности в журнале assetsign)."
+
+msgid ""
+"Le budget de l'onglet Gestion d'un matériel suit le service de la personne "
+"qui l'utilise."
+msgstr ""
+"Бюджет на вкладке «Управление» оборудования соответствует отделу сотрудника, "
+"который им пользуется."
+
+msgid ""
+"Attribution signée : le matériel, et celui remis avec, passent sur le budget "
+"du service."
+msgstr ""
+"Подписанная выдача: оборудование и переданное с ним переходят в бюджет "
+"отдела."
+
+msgid ""
+"Restitution signée : ils reviennent au budget de stock, sauf un élément "
+"déclaré manquant."
+msgstr ""
+"Подписанный возврат: всё возвращается в складской бюджет, кроме предмета, "
+"отмеченного как отсутствующий."
+
+msgid ""
+"Service inconnu ou sans budget : rien n'est modifié ni bloqué, et la fiche "
+"le dit."
+msgstr ""
+"Отдел неизвестен или не имеет бюджета: ничего не меняется и не блокируется, "
+"и лист сообщает об этом."
+
+msgid ""
+"La personne qui envoie la fiche doit avoir le droit de modifier le matériel "
+"et sa gestion financière. Ce droit est vérifié à l'envoi ; la personne qui "
+"signe n'en a pas besoin."
+msgstr ""
+"Отправитель листа должен иметь право изменять оборудование и его финансовые "
+"данные. Это право проверяется при отправке; подписывающему оно не нужно."
+
+msgid "Imputation active"
+msgstr "Отнесение включено"
+
+msgid "Imputation désactivée"
+msgstr "Отнесение отключено"
+
+msgid ""
+"Votre profil ne permet pas de lire les budgets de GLPI : vous ne pouvez pas "
+"en choisir."
+msgstr ""
+"Ваш профиль не позволяет просматривать бюджеты GLPI: выбрать бюджет нельзя."
+
+msgid "Mettre à jour le budget du matériel à la signature"
+msgstr "Обновлять бюджет оборудования при подписании"
+
+msgid "Où lire le service de la personne"
+msgstr "Откуда брать отдел сотрудника"
+
+msgid ""
+"Groupe : le groupe par défaut de la personne ou, à défaut, son groupe quand "
+"il est unique. Un champ du compte est en général rempli par l'annuaire ; ne "
+"choisissez pas un champ qui contient un numéro propre à chaque personne."
+msgstr ""
+"Группа: группа сотрудника по умолчанию или, если её нет, его единственная "
+"группа. Поле учётной записи обычно заполняется каталогом; не выбирайте поле "
+"с личным номером сотрудника."
+
+msgid "Budget de stock (matériel rendu)"
+msgstr "Складской бюджет (возвращённое оборудование)"
+
+msgid "Vide : le budget du matériel rendu n'est pas modifié."
+msgstr "Пусто: бюджет возвращённого оборудования не меняется."
+
+msgid "Supprimer les réglages et les correspondances de cette entité ?"
+msgstr "Удалить настройки и соответствия этой организации?"
+
+msgid "Budget de chaque service"
+msgstr "Бюджет каждого отдела"
+
+msgid ""
+"Aucune correspondance pour le moment : aucun budget de service ne sera posé."
+msgstr "Соответствий пока нет: бюджет отдела устанавливаться не будет."
+
+msgid "Budget"
+msgstr "Бюджет"
+
+msgid "Budget supprimé"
+msgstr "Бюджет удалён"
+
+msgid "Retirer cette correspondance"
+msgstr "Удалить это соответствие"
+
+#, php-format
+msgid ""
+"%d correspondance d'une autre source est conservée : elle resservira si vous "
+"rechoisissez cette source."
+msgid_plural ""
+"%d correspondances d'autres sources sont conservées : elles resserviront si "
+"vous rechoisissez ces sources."
+msgstr[0] ""
+"Сохранено %d соответствие из другого источника: оно снова будет "
+"использоваться, если выбрать этот источник."
+msgstr[1] ""
+"Сохранено %d соответствия из других источников: они снова будут "
+"использоваться, если выбрать эти источники."
+msgstr[2] ""
+"Сохранено %d соответствий из других источников: они снова будут "
+"использоваться, если выбрать эти источники."
+
+msgid "Code du service"
+msgstr "Код отдела"
+
+msgid ""
+"Plusieurs services peuvent mener au même budget. Un service déjà dans la "
+"liste change de budget."
+msgstr ""
+"Несколько отделов могут вести к одному бюджету. Для отдела, уже находящегося "
+"в списке, бюджет заменяется."
+
+msgid ""
+"Enregistrez d'abord les réglages de cette entité pour ajouter des services."
+msgstr "Чтобы добавить отделы, сначала сохраните настройки этой организации."
+
+msgid "Budget du service"
+msgstr "Бюджет отдела"
+
+msgid "Retour au budget de stock"
+msgstr "Возврат в складской бюджет"
+
+#, php-format
+msgid "Service : %s"
+msgstr "Отдел: %s"
+
+msgid "Service inconnu"
+msgstr "Отдел неизвестен"
+
+msgid ""
+"Ce qui a été fait à la signature dans l'onglet Gestion de chaque matériel. "
+"Un budget non modifié peut être corrigé à la main sur le matériel."
+msgstr ""
+"Что было сделано при подписании на вкладке «Управление» каждого "
+"оборудования. Неизменённый бюджет можно исправить вручную в карточке "
+"оборудования."
+
+msgid ""
+"Rien ne change avant la signature. Un budget non trouvé n'empêche ni l'envoi "
+"ni la signature."
+msgstr ""
+"До подписания ничего не меняется. Отсутствие бюджета не мешает ни отправке, "
+"ни подписанию."
+
+msgid ""
+"Si l'entité lit le service dans un champ du compte (réglage « Budget du "
+"service du bénéficiaire »), le service est celui noté sur la fiche à sa "
+"signature, pour toute la durée d'usage."
+msgstr ""
+"Если организация берёт отдел из поля учётной записи (настройка «Бюджет "
+"отдела получателя»), на весь срок использования действует отдел, записанный "
+"в листе при подписании."
+
+msgid "Budget du service du bénéficiaire"
+msgstr "Бюджет отдела получателя"
+
+msgid "Régler les budgets"
+msgstr "Настроить бюджеты"
+
+msgid "Groupe GLPI de la personne"
+msgstr "Группа сотрудника в GLPI"
+
+#, php-format
+msgid "Champ du compte : %s"
+msgstr "Поле учётной записи: %s"
+
+msgid "aucun budget"
+msgstr "нет бюджета"
+
+#, php-format
+msgid ""
+"Budget « %1$s » remplacé par « %2$s » à la signature de la fiche n° %3$s, "
+"d'après les droits de %4$s, qui l'a envoyée"
+msgstr ""
+"Бюджет «%1$s» заменён на «%2$s» при подписании листа № %3$s на основании "
+"прав пользователя %4$s, отправившего лист"
+
+msgid "Budget posé"
+msgstr "Бюджет установлен"
+
+msgid "Déjà sur ce budget"
+msgstr "Уже в этом бюджете"
+
+msgid "À la signature"
+msgstr "При подписании"
+
+msgid "Après le contrôle du retour"
+msgstr "После проверки возврата"
+
+msgid "Après les deux signatures de la passation"
+msgstr "После обеих подписей при передаче"
+
+msgid "Non modifié : élément déclaré manquant"
+msgstr "Не изменено: предмет отмечен как отсутствующий"
+
+msgid "Non modifié : service de la personne inconnu"
+msgstr "Не изменено: отдел сотрудника неизвестен"
+
+msgid "Non modifié : aucun budget pour ce service"
+msgstr "Не изменено: для этого отдела нет бюджета"
+
+msgid "Non modifié : aucun budget de stock choisi"
+msgstr "Не изменено: складской бюджет не выбран"
+
+msgid ""
+"Non modifié : la personne qui a envoyé la fiche n'a pas le droit de modifier "
+"ce matériel ou sa gestion financière"
+msgstr ""
+"Не изменено: у отправителя листа нет права изменять это оборудование или его "
+"финансовые данные"
+
+msgid ""
+"Non modifié : aucun droit vérifié à l'envoi (envoi automatique, ou option "
+"activée depuis)"
+msgstr ""
+"Не изменено: при отправке права не проверялись (автоматическая отправка или "
+"параметр включён позже)"
+
+msgid "Non modifié : le matériel a changé d'entité depuis l'envoi"
+msgstr "Не изменено: после отправки оборудование перешло в другую организацию"
+
+msgid "Non modifié : le matériel est attribué à une autre personne"
+msgstr "Не изменено: оборудование закреплено за другим сотрудником"
+
+msgid "Non modifié : budget supprimé ou indisponible dans l'entité du matériel"
+msgstr "Не изменено: бюджет удалён или недоступен в организации оборудования"
+
+msgid "Non modifié : matériel absent ou sans gestion financière"
+msgstr "Не изменено: оборудование отсутствует или не имеет финансовых данных"
+
+msgid "Non modifié : erreur, voir le journal du plugin"
+msgstr "Не изменено: ошибка, смотрите журнал плагина"
+
+msgid "Choisissez où lire le service de la personne."
+msgstr "Выберите, откуда брать отдел сотрудника."
+
+msgid "Enregistrez d'abord les réglages de cette entité."
+msgstr "Сначала сохраните настройки этой организации."
+
+msgid "Choisissez un service."
+msgstr "Выберите отдел."
+
+msgid "Choisissez un budget de cette entité que vous avez le droit de lire."
+msgstr "Выберите бюджет этой организации, который вы вправе просматривать."
+
+#, php-format
+msgid "Budget supprimé (n° %d)"
+msgstr "Удалённый бюджет (№ %d)"
+
+#, php-format
+msgid "Budget n° %d, non visible avec vos droits"
+msgstr "Бюджет № %d, недоступен с вашими правами"
+
+#, php-format
+msgid "Service n° %d, non visible avec vos droits"
+msgstr "Отдел № %d, недоступен с вашими правами"

@@ -21,8 +21,8 @@ use GlpiPlugin\Assetsign\Config;
 
 /**
  * Point de passage unique de TOUS les appels HTTP sortants du plugin (issues #335 et #347) :
- * webhooks de messagerie et verification de la derniere version publiee (get(), composant commun
- * PluginVersion, issue #396).
+ * webhooks de messagerie, verification de la derniere version publiee (get(), composant commun
+ * PluginVersion, issue #396) et horodatage des PDF scelles (issue #375).
  *
  * - Client HTTP du cœur GLPI, donc son proxy : Glpi\Toolbox\HttpClient en GLPI 12,
  *   Toolbox::getGuzzleClient() en GLPI 11 (le premier n'existe pas en GLPI 11).
@@ -170,7 +170,7 @@ final class Http
      * Requete HTTP sortante. Renvoie le code et le corps de la reponse (code 2xx seulement), ou
      * null en cas d'echec, $error recevant alors « code : detail » (code = constante ERROR_*).
      *
-     * @param array{headers?: array<string, string>, json?: array<mixed>, timeout?: int} $options
+     * @param array{headers?: array<string, string>, json?: array<mixed>, body?: string, timeout?: int} $options
      * @return array{status: int, body: string}|null
      */
    public static function request(string $method, string $url, array $options = [], ?string &$error = null): ?array {
@@ -214,7 +214,7 @@ final class Http
      * Controle de l'adresse puis envoi, sans filtrage sur le code HTTP. Null en cas de refus ou
      * d'echec reseau, $error recevant alors « code : detail ».
      *
-     * @param array{headers?: array<string, string>, json?: array<mixed>, timeout?: int} $options
+     * @param array{headers?: array<string, string>, json?: array<mixed>, body?: string, timeout?: int} $options
      * @return array{status: int, body: string, headers: array<string, string>}|null
      */
    private static function perform(string $method, string $url, array $options, ?string &$error): ?array {
@@ -349,6 +349,9 @@ final class Http
       if (isset($options['json'])) {
           $request['json'] = $options['json'];
       }
+      if (isset($options['body'])) {
+          $request['body'] = (string) $options['body'];
+      }
       if ($pin !== null) {
           $request['resolve'] = [$host => $pin];
       }
@@ -388,6 +391,9 @@ final class Http
        ];
        if (isset($options['json'])) {
           $request['json'] = $options['json'];
+       }
+       if (isset($options['body'])) {
+          $request['body'] = (string) $options['body'];
        }
        if (defined('CURLOPT_PROTOCOLS')) {
           $request['curl'] = [CURLOPT_PROTOCOLS => CURLPROTO_HTTP | CURLPROTO_HTTPS];

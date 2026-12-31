@@ -21,8 +21,9 @@ AssetSign n'ajoute **qu'une entrée** aux menus de GLPI : **Parc > AssetSign**. 
 | Rubrique | Pages |
 |---|---|
 | **Attributions** | Attributions (liste et nouvelle attribution), Mouvements, Départs, Retours en attente (si le suivi des retours est activé), Matériel à récupérer, Campagnes d'attestation |
+| **Dotations** | Matériel attendu et trouvé, par personne ou par lieu (affichée dès qu'un profil de dotation existe) |
 | **Sortie et saisie** | Attestations d'effacement des données (et matériels sortis sans attestation), Demandes de sortie (si l'approbation est activée), Chaînes de possession des matériels saisis |
-| **Fiches de maintenance** | Fiches de maintenance et de préparation de poste |
+| **Maintenance** | Fiches de maintenance et de préparation de poste |
 | **Pilotage du parc** | Tableau de bord RSE, Renouvellement du parc, Contrôle d'intégrité des preuves, Export des documents signés, Inventaires physiques, Échéances |
 
 Chaque onglet n'apparaît que si votre profil a le droit correspondant (par exemple, un profil qui n'a que le droit Maintenance ne voit que les fiches de maintenance). Les anciennes adresses (favoris) continuent de fonctionner.
@@ -49,7 +50,7 @@ En tête de chaque page, un encadré **« À quoi sert cette page ? »** rappell
 
 #### Les intitulés (Configuration > Intitulés)
 
-Trois listes déroulantes configurables par l'administrateur apparaissent comme n'importe quel autre intitulé natif de GLPI (Configuration > Intitulés), sans écran séparé à connaître :
+Quatre listes déroulantes configurables par l'administrateur apparaissent comme n'importe quel autre intitulé natif de GLPI (Configuration > Intitulés), sans écran séparé à connaître :
 
 **Accessoires de remise** - le catalogue proposé lors de l'ajout d'un accessoire sur une fiche (chargeur, sacoche, souris...) :
 
@@ -64,18 +65,21 @@ Trois listes déroulantes configurables par l'administrateur apparaissent comme 
 
 
 ![Liste des gabarits de remise dans Intitulés](docs/screenshots/intitules-gabarits.png)
+![Choix de la charte et insertion d'une variable dans un gabarit](docs/screenshots/gabarit-charte-variables.png)
 
 **Points de contrôle de maintenance** - chaque point définit son propre type de saisie (case à cocher, texte libre, ou menu déroulant avec ses propres options), configuré directement depuis cette liste :
 
 ![Liste des points de contrôle de maintenance dans Intitulés](docs/screenshots/intitules-checklist-maintenance.png)
 
-#### Les listes transverses (Parc > AssetSign > Attributions / Fiches de maintenance)
+**Profils de dotation** - le matériel attendu pour une personne ou un lieu, voir « Comparer le matériel à une dotation prévue ».
+
+#### Les listes transverses (Parc > AssetSign > Attributions / Maintenance)
 
 **Parc > AssetSign > Attributions ("Gestion des fiches")** : toutes les remises/restitutions/dons/ventes de tout le parc, quel que soit le matériel ou le bénéficiaire, avec téléchargement direct des PDF (non signé et signé) et annulation en action groupée. Cette liste sert de tableau de bord central pour le technicien qui n'a pas besoin de rouvrir chaque fiche matériel une par une :
 
 ![Liste transverse de toutes les remises](docs/screenshots/liste-assetsigns.png)
 
-**Parc > AssetSign > Fiches de maintenance** : la même logique, mais pour les fiches de maintenance internes (sans bénéficiaire, avec un PDF téléchargeable systématique et une signature du technicien optionnelle, cf. plus bas) : un second point d'entrée vers la même liste que l'onglet Maintenance d'un matériel donné :
+**Parc > AssetSign > Maintenance** : la même logique, mais pour les fiches de maintenance internes (sans bénéficiaire, avec un PDF téléchargeable systématique et une signature du technicien optionnelle, cf. plus bas) : un second point d'entrée vers la même liste que l'onglet Maintenance d'un matériel donné :
 
 ![Liste transverse de toutes les fiches de maintenance](docs/screenshots/liste-maintenance.png)
 
@@ -154,7 +158,7 @@ Vue symétrique du Passeport matériel : une frise chronologique de tout ce qu'u
 - **Nouvelle attribution depuis la liste** (Parc > AssetSign > Attributions) : « Nouvelle attribution » ouvre une recherche du matériel (nom, n° de série ou n° d'inventaire, parmi le matériel que vous pouvez voir), puis un bandeau récapitulatif (statut, utilisateur, marque et modèle, numéros, lien vers la fiche du matériel) et le choix de l'action en cartes : remise, restitution, don, vente ou destruction. Une carte indisponible indique pourquoi (droit sur le matériel, réglage de l'entité, aucun utilisateur à qui reprendre le matériel). La fiche créée s'ouvre directement. La page s'ouvre sur les attributions en attente de signature de vos entités ; sur chaque ligne, colonne « Actions » : Copier un nouveau lien, Relancer et Annuler (droit de modification des attributions).
 - **Ce que montre la liste des attributions** : les compteurs du haut sont des filtres (brouillons, en attente, signées, expirées) et celui du filtre affiché est mis en évidence. « Toutes les attributions » enlève tout filtre. Sans aucune fiche en attente, la liste complète s'affiche avec un message. Un lien contenant un filtre, votre dernière recherche de la session et votre recherche enregistrée par défaut gardent la priorité. La fiche d'un dossier de départ propose un lien vers ce dossier, d'où elle se relance et s'annule. La colonne « Actions » se retire ou se remet avec le sélecteur de colonnes de GLPI ; elle reste vide dans les exports.
 - **Qui a préparé, à qui le matériel était affecté, qui l'a remis** : la section « Préparation et remise » de chaque fiche distingue la personne qui a préparé le document, l'utilisateur et les groupes auxquels le matériel était affecté avant la remise (relevés à la création, même si le matériel change ensuite de mains) et la personne qui le remet en main propre. Cette dernière est par défaut celle qui prépare ; changez-la dans la fenêtre d'envoi ou sur la fiche, jusqu'à la signature. Dans la liste, ajoutez les colonnes « Préparé par », « Utilisateur précédent », « Groupe précédent » et « Remis en main propre par » avec le sélecteur de colonnes de GLPI. Le PDF présente la partie qui remet à gauche et le bénéficiaire à droite. Configuration du plugin, onglet Compléments : quatre cases masquent chacune de ces informations ou les adresses e-mail sur les prochains PDF. Une fiche plus ancienne indique « Non enregistré » : rien n'est deviné. Pour une signature électronique des deux parties, activez la signature du technicien : c'est le technicien de la fiche qui signe.
-- Génération PDF (fiche de remise ou de restitution) avec gabarits personnalisables (conditions générales, charte informatique) : un nouveau gabarit part d'un texte par défaut modifiable plutôt que d'un champ vide. Variables disponibles dans ce texte libre (`{beneficiaire}`, `{technicien}`, `{materiel}`, `{date}`, `{entite}`, `{lieu}` pour le lieu du matériel, `{lieu_beneficiaire}` pour celui du bénéficiaire ; vides sans lieu), remplacées automatiquement sur le PDF : un seul gabarit rédigé une fois plutôt qu'une variante par cas.
+- Génération PDF (fiche de remise ou de restitution) avec gabarits personnalisables (conditions générales, charte informatique) : un nouveau gabarit part d'un texte par défaut modifiable plutôt que d'un champ vide. Dans l'éditeur, le bouton **Insérer une variable** liste les variables et place celle choisie à l'endroit du curseur (au clavier : `Alt` + `F10` pour atteindre la barre d'outils, puis les flèches et `Entrée`). Le même bouton existe pour le format de référence des fiches et les étiquettes QR. Variables disponibles (`{beneficiaire}`, `{technicien}`, `{materiel}`, `{date}`, `{entite}`, `{lieu}` pour le lieu du matériel, `{lieu_beneficiaire}` pour celui du bénéficiaire ; vides sans lieu), remplacées automatiquement sur le PDF : un seul gabarit rédigé une fois plutôt qu'une variante par cas.
 - **Le texte est figé à l'envoi de la fiche** (ou à l'impression de la version papier d'un brouillon) : conditions générales, charte informatique, cases qui les affichent, adresse de la charte, code et révision du formulaire. La page de signature, le PDF signé et la version papier reprennent ce texte, même si le gabarit est modifié ou supprimé ensuite. Un brouillon suit le gabarit en vigueur. Une fiche envoyée avant la mise à jour du plugin n'a pas de copie : elle continue de lire le gabarit jusqu'à sa signature. Les variables du texte restent remplacées à chaque production du document.
 - Signature à l'écran intégrée (aucun service externe requis, aucun coût de licence) : souris, doigt ou stylet, avec prévisualisation du PDF avant de signer.
 - Relances automatiques en cas d'inaction, avec limite de nombre configurable, puis expiration automatique du lien passé un certain délai.
@@ -178,7 +182,13 @@ Vue symétrique du Passeport matériel : une frise chronologique de tout ce qu'u
 - **Modifier une feuille avant l'envoi** : sur une feuille en brouillon (bouton « Modifier la feuille » de la fenêtre, ou « Voir » dans l'onglet), le bloc « Préparer la feuille avant l'envoi » permet de changer le bénéficiaire et le modèle de document, et d'ouvrir l'**aperçu du document** tel qu'il partira ; le matériel remis avec, les accessoires, les observations, le kit et l'état des lieux se complètent sur la même page.
 - Logo de l'entreprise personnalisable par simple envoi de fichier depuis le poste de l'administrateur : aperçu en direct du rendu final avant même d'enregistrer. Utile pour un GLPI partagé entre plusieurs sociétés/marques : chaque entité peut avoir son propre logo, et une entité (ex. la racine, ou une filiale) peut cocher « Imposer ce logo à toutes les entités enfants » pour forcer le même logo sur toute sa descendance, y compris les sous-entités de ses entités enfants : même si celles-ci ont déjà envoyé leur propre logo.
 - **Export et import de la configuration** (onglet Général > « Exporter ou importer la configuration ») : télécharge dans un fichier JSON les réglages d'une entité, ses gabarits par défaut et son logo, pour reproduire la configuration sur une autre instance (recette vers production) ou la sauvegarder avant une modification. L'import se fait en deux temps : choix du fichier et de l'entité cible, puis **simulation** (tableau des réglages qui changent, gabarits créés ou modifiés, logo remplacé, compte rendu de ce qui est ignoré) à confirmer avant toute écriture. Les statuts et blocs du plugin Fields sont désignés par leur nom et recherchés dans l'entité cible ; un nom introuvable est ignoré et signalé. Les secrets (adresse du webhook de messagerie, configuration du fournisseur de signature) ne sont jamais exportés : à ressaisir. Le logo est contrôlé comme à l'envoi (PNG, JPG, GIF ou WEBP réels, SVG refusé, 1 Mo et 3000 × 3000 pixels au plus). Export : droit de lecture de la configuration ; import : droit de modification (et droit sur les gabarits pour importer ceux-ci). Chaque import appliqué est consigné dans le journal des événements de GLPI et dans `files/_log/assetsign.log`.
-- Lien vers la charte informatique complète configurable par entité (utile si plusieurs sociétés/sites hébergent leur charte à des endroits différents), en plus d'un texte de charte propre à chaque gabarit.
+- **Charte d'un gabarit** (Configuration > Intitulés > gabarits d'attribution, champ « Charte informatique ») : choisissez une charte active de la liste Parc > AssetSign > Chartes informatiques.
+  - **Dans le PDF** : un lien direct si la charte est un article de la base de connaissances ou un document GLPI, son texte sinon. Le nom de la charte, sa révision et son empreinte sont toujours écrits, pour prouver la version signée. La page de signature propose aussi le lien.
+  - **Si l'article ou le document change entre l'envoi et la signature**, le PDF signé indique les deux empreintes.
+  - **Personne externe sans compte GLPI** : elle ne peut pas ouvrir le lien. Le texte de l'article est recopié ; un document est désigné par son nom et son empreinte, remettez-le vous-même.
+  - **Gabarits d'avant la mise à jour** : rien ne change. Leur texte de charte est conservé, reste modifiable et continue de sortir dans le PDF, avec l'adresse de la charte réglée pour l'entité, tant qu'aucune charte de la liste n'est choisie.
+  - Une charte choisie dans un gabarit ne peut être ni désactivée ni supprimée : choisissez d'abord une autre charte dans ce gabarit.
+  - L'export de la configuration désigne la charte par son nom ; à l'import, elle est retrouvée si elle existe dans l'entité de destination.
 - **Plusieurs chartes informatiques** (Parc > AssetSign > Chartes informatiques) : responsabilité du matériel, usage de l'IA, confidentialité... Chaque charte a un nom, une révision (indicatif et date) et un contenu : son propre texte, un article de la base de connaissances ou un document GLPI (rien n'est recopié, et les droits de GLPI s'appliquent : une personne qui ne peut pas lire l'article ou ouvrir le document ne peut pas signer, la page le lui explique ; en interface simplifiée, seuls les articles de la FAQ sont visibles). Quand la charte change, indiquez une nouvelle révision : chacun devra la signer de nouveau, les signatures précédentes restent dans l'historique. Chacun retrouve ses chartes dans « Mon matériel et mes documents », bloc « Mes chartes informatiques » : lien vers la charte, révision en vigueur, révision signée et date (PDF), ou bouton « Signer ». La charte unique d'avant devient automatiquement la première charte, avec ses signatures.
   - **Où** : la page **Parc > AssetSign > Chartes informatiques** liste les chartes, leur responsable et leur prochaine révision. La rubrique « Chartes informatiques » de la configuration ne garde que le réglage général de l'entité et mène à cette page.
   - **Responsable et prochaine révision** (facultatifs) : choisissez une personne active qui a accès à l'entité de la charte, et une date. Le responsable reçoit un e-mail 30 jours avant cette date, puis un autre si elle est dépassée, une seule fois à chaque étape. Les badges « À jour », « À réviser bientôt » et « Révision en retard » l'indiquent aussi dans la liste. Le texte n'est jamais modifié automatiquement : relisez la charte, puis indiquez une nouvelle date.
@@ -228,7 +238,7 @@ Vue symétrique du Passeport matériel : une frise chronologique de tout ce qu'u
   - **Supprimer une campagne** (un test, par exemple) : en bas de sa page, avec le droit « Suppression des campagnes d'attestation » (Administration > Profils > onglet AssetSign), accordé par défaut aux seuls profils administrateurs. Si des personnes ont répondu, un avertissement indique le nombre de réponses signées et une case est à cocher. Les PDF signés ne sont pas détruits : ils restent dans l'onglet Documents de la fiche de chaque personne, avec leur empreinte SHA-256 en commentaire, mais n'apparaissent plus dans AssetSign. La suppression est inscrite dans les journaux de GLPI.
 - **Entité des tickets du plugin** (Configuration, onglet Général) : par défaut (« Entité d'origine (déclarant ou dossier) »), chaque ticket ouvert par AssetSign reste dans son entité d'origine : l'entité sélectionnée par l'utilisateur pour un signalement depuis « Mon matériel » (panne, casse, perte, vol), l'entité du dossier pour les autres (arrivée, départ, matériel non rendu au contrôle du retour, prêt en retard, écart signalé sur une attestation, charte non signée à l'échéance). Choisissez une entité, par exemple celle du service informatique, pour y centraliser **tous** ces tickets. Seule une personne qui peut modifier la configuration du plugin règle ce choix, parmi ses propres entités ; le déclarant ne choisit rien, et le matériel comme les dossiers gardent leur entité. GLPI n'ajoute une personne à un ticket (demandeur, observateur, technicien) que si elle a un profil sur l'entité du ticket : sans profil sur l'entité choisie, elle ne voit pas le ticket et n'en reçoit pas les notifications ; son nom figure alors dans la description pour que l'équipe la recontacte. Pour remettre du matériel depuis un ticket d'arrivée (onglet « Remise de matériel »), la personne arrivante doit avoir un profil sur cette entité.
 - **Tableau de bord RSE** (Parc > AssetSign > Pilotage du parc, et trois cartes pour le tableau de bord natif de GLPI) : empreinte de fabrication du parc (avec le taux de matériels renseignés), impact évité par le réemploi (matériels utilisés au-delà de leur durée d'amortissement, même calcul que le passeport matériel), âge moyen du parc et durée de vie réelle des matériels réformés, filières de fin de vie des 12 derniers mois (dons, ventes, destructions) et taux de seconde vie. Uniquement des données réellement saisies : aucune moyenne ni estimation ajoutée.
-- **Fiches de maintenance/préparation** : formulaire interne (sans bénéficiaire, sans jeton, sans e-mail) avec une checklist de points de contrôle entièrement configurable par l'administrateur (Configuration > Intitulés) et un commentaire libre : accessible depuis l'onglet Maintenance de chaque matériel *et* directement depuis la liste des fiches (Parc > AssetSign > Fiches de maintenance > Nouvelle fiche, avec sélection du matériel). Chaque point de contrôle définit son propre **type de saisie** (case à cocher, texte libre, ou menu déroulant avec des options définies par l'administrateur) : pas seulement des cases à cocher. **État des lieux visuel disponible aussi sur ces fiches** (même réglage que ci-dessous) : les repères sont déposés au moment de la création (une fiche de maintenance est un constat figé, jamais modifiée après coup : contrairement à une remise, aucune fenêtre d'édition ultérieure n'est proposée), puis simplement affichés en lecture seule sur la fiche une fois créée.
+- **Fiches de maintenance/préparation** : formulaire interne (sans bénéficiaire, sans jeton, sans e-mail) avec une checklist de points de contrôle entièrement configurable par l'administrateur (Configuration > Intitulés) et un commentaire libre : accessible depuis l'onglet Maintenance de chaque matériel *et* directement depuis la liste des fiches (Parc > AssetSign > Maintenance > Nouvelle fiche, avec sélection du matériel). Chaque point de contrôle définit son propre **type de saisie** (case à cocher, texte libre, ou menu déroulant avec des options définies par l'administrateur) : pas seulement des cases à cocher. **État des lieux visuel disponible aussi sur ces fiches** (même réglage que ci-dessous) : les repères sont déposés au moment de la création (une fiche de maintenance est un constat figé, jamais modifiée après coup : contrairement à une remise, aucune fenêtre d'édition ultérieure n'est proposée), puis simplement affichés en lecture seule sur la fiche une fois créée.
 - **PDF de la fiche de maintenance, toujours généré** (Configuration > AssetSign > Maintenance) : même mise en page que les fiches remise/don/vente (logo de l'entité, style identique), téléchargeable depuis la fiche, l'onglet Maintenance, ou la liste transverse. **Signature du technicien optionnelle** (case à cocher, désactivée par défaut) : si activée, un pavé de signature identique à celui d'une vente apparaît sur le formulaire de création et devient obligatoire : mais contrairement au bénéficiaire d'une remise, le technicien signe **directement sur ce même formulaire, en une seule requête** (aucun jeton, aucun e-mail, aucune page séparée, puisqu'il est déjà connecté). La preuve de signature (signataire, adresse IP, empreinte SHA-256 du PDF, horodatage) est enregistrée et consultable sur la fiche, comme pour une remise signée.
 - **Aperçu du PDF en temps réel** sur les pages de configuration et de gabarit : cocher/décocher une case ou modifier un texte met à jour l'aperçu affiché, avant même d'enregistrer : rendu strictement identique au vrai PDF (mêmes gabarits Twig, mêmes données).
 - **Paramétrage organisé par onglet** (Configuration > AssetSign > Configuration) : un onglet par type de fiche (Général, Remise, Restitution, Don, Vente, Destruction, Réforme, Compléments, Maintenance), chacun avec ses propres réglages, son aperçu et un lien vers le gabarit utilisé (Configuration > Intitulés) : un seul formulaire, un seul enregistrement malgré la navigation par onglets.
@@ -287,11 +297,54 @@ Parc > AssetSign > Pilotage du parc > **Contrôle d'intégrité des preuves**. C
 tâche planifiée `assetsignIntegrity` vérifie toutes les fiches signées (ou en attente de
 contre-signature) : le PDF signé ou le scan papier existe toujours dans GLPI et sur le disque, son
 empreinte SHA-256 est celle enregistrée dans la preuve de signature, et le document reste rattaché
-au matériel. Une fiche marquée signée sans PDF ni preuve est aussi signalée. Le bouton **Lancer le
+au matériel. Une fiche marquée signée sans PDF ni preuve est aussi signalée, comme un PDF dont le
+scellement a échoué ou n'est plus valide. Le bouton **Lancer le
 contrôle** le relance aussitôt (droit de modification AssetSign) ; l'export CSV de la liste des
 anomalies sert de preuve de contrôle lors d'un audit. Rien n'est corrigé automatiquement : ouvrez la
 fiche en cause pour comprendre ce qui a changé. Les 60 derniers contrôles sont conservés, chaque
 utilisateur n'en voit que la part de ses entités.
+
+### Scellement des PDF signés
+
+Désactivé par défaut. Configuration > Plugins > AssetSign > onglet **Général** > **Régler le
+scellement** (droit de modification de la configuration). Les réglages valent pour l'entité choisie et
+ses sous-entités qui n'ont pas les leurs.
+
+Chaque PDF signé à l'écran d'une fiche (attribution, restitution, don, vente, destruction, compte rendu
+d'intervention) est scellé avec le certificat de votre organisation, en toute dernière étape. Un lecteur
+PDF montre alors si le fichier a été modifié depuis. Tout se fait sur le serveur GLPI, sans prestataire.
+
+1. Préparez un fichier **.p12** ou **.pfx** qui contient le certificat et sa clé privée : clé RSA de
+   2048 bits au moins, ou à courbe elliptique. Il peut venir de votre autorité interne ou être acheté.
+   Si GLPI signale un chiffrement ancien, exportez-le de nouveau en choisissant AES-256.
+2. Importez-le avec son mot de passe. GLPI vérifie le fichier, la clé, les dates et l'usage du
+   certificat, puis affiche son nom, son émetteur et sa date de fin. La clé privée est chiffrée avec la
+   clé de GLPI : elle n'est jamais réaffichée, ni exportée avec la configuration. Le mot de passe n'est
+   pas enregistré. Les sauvegardes du plugin gardent la clé sous sa forme chiffrée.
+3. Cliquez sur **Télécharger un PDF d'essai scellé** et ouvrez-le dans votre lecteur PDF.
+4. Cochez **Sceller chaque PDF signé**.
+
+**Ce que vaut ce scellement.** Il suit le profil PAdES de base, niveau **B-B** (norme ETSI EN 319 142-1),
+ou **B-T** avec un horodatage. Il engage l'organisation : il ne remplace pas la signature de la personne
+et n'est pas un cachet « qualifié » au sens du règlement eIDAS. Avec un certificat interne, un lecteur
+PDF peut afficher « identité inconnue » tant que votre autorité n'y est pas déclarée ; les modifications
+sont détectées quand même. Les niveaux de conservation longue (B-LT, B-LTA) ne sont pas faits.
+
+**Horodatage (facultatif).** Indiquez l'adresse d'un service RFC 3161 : le vôtre ou celui d'un
+fournisseur. Aucune adresse n'est proposée, et rien n'est appelé si le champ est vide. À chaque
+signature, GLPI lui envoie une empreinte SHA-256, jamais le document ni un nom. GLPI contrôle la réponse
+(empreinte, certificat, signature), mais pas que l'autorité est reconnue : c'est à vous de la choisir.
+L'adresse suit les mêmes règles que les autres appels du plugin (adresses internes refusées sauf
+autorisation). Les services qui demandent un identifiant ne sont pas pris en charge.
+
+**En cas de problème.** La signature de la personne n'est jamais perdue. Si le scellement échoue, le PDF
+signé est gardé sans scellement, et la fiche l'affiche en rouge avec la cause ; si seul l'horodatage
+échoue, le PDF est scellé et la fiche dit « sans horodatage ». Ces PDF ne sont pas scellés après coup.
+La page d'accueil des administrateurs du plugin signale les échecs récents et l'expiration prochaine du
+certificat (30 jours avant, réglable). Un certificat périmé ne scelle plus.
+
+Ne sont pas scellés : les papiers numérisés, les fiches de maintenance, les mouvements, les attestations
+et les autres documents.
 
 ### Export en lot des documents signés
 
@@ -399,10 +452,51 @@ Comment les jours sont comptés :
 
 - **Remise et retour** : le jour de remise compte, le jour de retour ne compte pas. Remis le 5 et rendu le 8 : 3 jours.
 - **Attribution en cours** : elle compte jusqu'à la fin de la période, ou jusqu'à aujourd'hui compris si la période n'est pas terminée.
-- **Service** : le groupe par défaut de la personne, sinon son groupe quand il est unique. Sinon, les jours vont dans **Sans service**, sans être répartis.
+- **Service** : le groupe par défaut de la personne, sinon son groupe quand il est unique. Sinon, les jours vont dans **Sans service**, sans être répartis. Si l'entité lit le service dans un champ du compte (voir « Imputer le matériel au budget du service »), c'est le service noté sur la fiche à la signature qui compte.
 - **Changement de service** : les jours sont partagés d'après l'historique de la fiche utilisateur ; le jour du changement compte pour le nouveau service. Si cet historique a été purgé, tout est compté au service actuel.
 
 Le nom des bénéficiaires n'apparaît que si vous cochez **Ajouter le nom du bénéficiaire**. Chaque export est noté dans les journaux de GLPI (Administration > Journaux).
+
+### Comparer le matériel à une dotation prévue
+
+Un **profil de dotation** dit quel matériel une personne ou un lieu doit avoir : un portable et un téléphone pour un directeur, un écran et un point d'accès pour une salle de réunion. AssetSign compare ensuite avec le matériel de GLPI. Tant qu'aucun profil n'existe, rien ne s'affiche.
+
+![Page Dotations : personnes comparées à leur profil](docs/screenshots/dotations.png)
+
+1. **Créer le profil** : Configuration > Intitulés > AssetSign > **Profils de dotation**. Choisissez l'entité, « Utilisateur » ou « Lieu », puis ajoutez une ligne par matériel attendu : le type (« tous les types » d'ordinateur, ou « Portable » seulement) et la quantité. Les actifs personnalisés de GLPI sont proposés aussi. Un profil sans ligne signifie : aucun matériel attendu.
+2. **Le choisir** : onglet **Dotation** de la fiche d'un utilisateur ou d'un lieu. Pour plusieurs à la fois, cochez-les dans la liste des utilisateurs ou des lieux, puis Actions > **Choisir le profil de dotation**.
+3. **Suivre** : Parc > AssetSign > **Dotations**. Pour chaque profil, combien sont conformes, à combien il manque du matériel, combien en ont trop. Cliquez sur un nombre pour voir la liste, filtrez par nom, profil, résultat ou groupe, puis exportez en CSV.
+4. **Corriger** : **Attribuer** ouvre « Nouvelle attribution » pour cette personne, avec le matériel en stock parmi ce qui manque. Rien n'est attribué automatiquement.
+
+Ce qui compte :
+
+- **Pour une personne** : le matériel dont elle est l'utilisateur dans GLPI (champ « Utilisateur »), prêts compris.
+- **Pour un lieu** : le matériel placé exactement dans ce lieu et sans utilisateur. Une case du profil permet de compter aussi celui qui a un utilisateur.
+- **Ne comptent pas** : la corbeille, les gabarits et les statuts réglés comme sortis du parc. Un matériel en réparation compte.
+- **Jamais deux fois** : un matériel répond d'abord à la ligne de son type précis, puis à celle de « tous les types ». Le reste est « en trop », pour les types attendus par le profil et ceux qu'AssetSign gère dans l'entité du matériel.
+- **Sans profil** : compté à part, jamais « non conforme ».
+
+Droits : la page demande la lecture des attributions et des utilisateurs (ou des lieux) ; choisir un profil demande leur modification. Un matériel que vous ne pouvez pas voir dans GLPI est compté sans être nommé, et la ligne le signale. Le choix du profil est noté dans l'historique de la fiche ; il disparaît avec le compte ou le lieu et ne contient aucun nom.
+
+### Imputer le matériel au budget du service
+
+À l'attribution signée, le budget de l'onglet **Gestion** du matériel devient celui du service de la personne. À la restitution signée, il revient au budget de stock. Option par entité, désactivée par défaut : Configuration > Plugins > AssetSign > Général > **Régler les budgets**.
+
+1. Cochez **Mettre à jour le budget du matériel à la signature** et choisissez **où lire le service** : le groupe GLPI de la personne, ou un champ de son compte (catégorie, titre, matricule). Ce champ est en général rempli par l'annuaire. Évitez un champ qui contient un numéro propre à chaque personne.
+2. Choisissez le **budget de stock**. Sans budget de stock, le budget du matériel rendu ne change pas.
+3. Ajoutez une ligne par service avec son budget. Plusieurs services peuvent mener au même budget.
+
+Vous ne voyez que les budgets et les services que votre profil permet de lire. Une entité sans réglages propres reprend ceux de son entité parente. Ces réglages ne font pas partie de l'export de configuration.
+
+- **Ce que montre la fiche** : le bloc **Budget du service** donne le service, puis, pour chaque matériel, le budget et le résultat. Le service est gardé sur la fiche à la signature : un changement de service ensuite n'y touche pas.
+- **Qui doit avoir le droit** : la personne qui envoie la fiche doit pouvoir modifier le matériel et sa gestion financière. Le droit est vérifié à l'envoi, matériel par matériel. La personne qui signe n'en a pas besoin. Pour une fiche signée sur papier sans envoi, c'est la personne qui joint le document signé.
+- **Fiche envoyée automatiquement** (tâche planifiée, inventaire) : personne n'a envoyé la fiche, donc aucun budget n'est modifié. La fiche le dit.
+- **Service inconnu ou sans budget** : rien n'est modifié ni bloqué, la fiche se signe normalement.
+- **Élément déclaré manquant** : son budget ne change pas.
+- **Retour par colis ou dépôt** : le budget change après le contrôle du retour.
+- **Passation** : le matériel passe au budget du nouveau détenteur après les deux signatures, sans passer par le stock.
+- **Fiche annulée ou refusée** : aucun budget ne change.
+- **Historique** : l'historique du matériel indique l'ancien et le nouveau budget, le numéro de la fiche et la personne qui l'a envoyée.
 
 ### Faire approuver une sortie du parc
 
@@ -433,6 +527,29 @@ sous-entités. La tâche planifiée `assetsignStockAlerts` vérifie chaque jour 
 par baisse (les notifications de GLPI doivent être activées). Les types au seuil bas s'affichent en
 haut de la page, avec **Préparer un ticket** : le ticket de réapprovisionnement est prérempli, il
 n'est créé que si vous l'enregistrez.
+
+### Renouvellement du parc
+
+**Parc > AssetSign > Pilotage du parc > Renouvellement du parc** liste les matériels dont l'amortissement se
+termine dans la période choisie, avec le budget par année et un export CSV de toute la liste.
+
+![Choix des matériels du renouvellement](docs/screenshots/renouvellement-parc.png)
+
+Pour ouvrir un ticket de changement :
+
+1. Filtrez la liste (nom, numéro de série, utilisateur, type, année). « Masquer les matériels déjà dans un
+   changement en cours » évite de prendre deux fois le même.
+2. Cochez les matériels. Le choix suit d'une page et d'un filtre à l'autre ; les noms cochés restent affichés en
+   haut de la liste et se retirent d'un clic.
+3. Cliquez sur « Créer le changement avec les matériels cochés ». Chaque matériel est rattaché au changement.
+
+**Maximum par changement** : 10 par défaut, de 1 à 100 (Configuration > Plugins > AssetSign > onglet Général,
+« Nombre maximal de matériels par ticket de changement »), par entité. Au-delà, la création est refusée avec une
+explication et le choix est rendu. GLPI rattache les matériels un par un : un nombre élevé rallonge la création.
+
+**Changement mensuel** (facultatif, même onglet) : il prend les fins d'amortissement les plus anciennes, dans la
+limite du même maximum, sans les matériels d'un changement en cours. Le texte du changement dit combien d'autres
+matériels restent à renouveler.
 
 ### Inventaire physique par scan des étiquettes QR
 
@@ -648,8 +765,9 @@ AssetSign adds **a single entry** to GLPI's menus: **Assets > AssetSign**. At th
 | Section | Pages |
 |---|---|
 | **Assignments** | Assignments (list and new assignment), Movements, Departures, Pending returns (if return tracking is enabled), Attestation campaigns |
+| **Expected equipment** | Expected and found equipment, by person or by location (shown as soon as an equipment profile exists) |
 | **Exit and seizure** | Data wiping attestations (and equipment that left without one), Disposal requests (if approval is enabled), Chains of custody of seized items |
-| **Maintenance records** | Maintenance and workstation preparation records |
+| **Maintenance** | Maintenance and workstation preparation records |
 | **Fleet management** | CSR dashboard, Fleet renewal, Integrity check of signed proofs, Export of signed documents, Physical inventories |
 
 Each tab only appears if your profile has the matching right (for instance, a profile with only the Maintenance right only sees maintenance records). Old addresses (bookmarks) keep working.
@@ -676,7 +794,7 @@ At the top of each page, a **"What is this page for?"** box recalls its purpose 
 
 #### Dropdowns (Configuration > Dropdowns)
 
-Three dropdown lists configurable by the administrator appear like any other native GLPI dropdown (Configuration > Dropdowns), with no separate screen to learn:
+Four dropdown lists configurable by the administrator appear like any other native GLPI dropdown (Configuration > Dropdowns), with no separate screen to learn:
 
 **Handover accessories** - the catalog offered when adding an accessory to a record (charger, bag, mouse...):
 
@@ -691,18 +809,21 @@ Three dropdown lists configurable by the administrator appear like any other nat
 
 
 ![Liste des gabarits de remise dans Intitulés](docs/screenshots/intitules-gabarits.png)
+![Choosing the charter and inserting a variable in a template](docs/screenshots/gabarit-charte-variables.png)
 
 **Maintenance checklist items** - each item defines its own input type (checkbox, free text, or dropdown with its own options), configured directly from this list:
 
 ![Liste des points de contrôle de maintenance dans Intitulés](docs/screenshots/intitules-checklist-maintenance.png)
 
-#### Cross-asset lists (Assets > AssetSign > Assignments / Maintenance records)
+**Equipment profiles** - the equipment expected for a person or a location, see "Comparing equipment with what is expected".
+
+#### Cross-asset lists (Assets > AssetSign > Assignments / Maintenance)
 
 **Assets > AssetSign > Assignments ("Record management")**: every handover/return/donation/sale across the whole fleet, regardless of the equipment or recipient, with direct download of the PDFs (unsigned and signed) and bulk cancellation. This list acts as a central dashboard for the technician, who doesn't need to reopen each equipment record one by one:
 
 ![Liste transverse de toutes les remises](docs/screenshots/liste-assetsigns.png)
 
-**Assets > AssetSign > Maintenance records**: the same logic, but for internal maintenance records (no recipient, with a PDF always downloadable and an optional technician signature, see below): a second entry point to the same list as the Maintenance tab of a given piece of equipment:
+**Assets > AssetSign > Maintenance**: the same logic, but for internal maintenance records (no recipient, with a PDF always downloadable and an optional technician signature, see below): a second entry point to the same list as the Maintenance tab of a given piece of equipment:
 
 ![Liste transverse de toutes les fiches de maintenance](docs/screenshots/liste-maintenance.png)
 
@@ -772,7 +893,7 @@ A view symmetrical to the Asset Passport: a timeline of everything a person has 
 - **New assignment from the list** (Assets > AssetSign > Assignments): "New assignment" opens a search for the equipment (name, serial number or inventory number, among the equipment you can see), then a summary banner (status, user, make and model, numbers, link to the equipment record) and the choice of the action as cards: handover, return, donation, sale or destruction. An unavailable card says why (right on the equipment, entity setting, no user to take the equipment back from). The created record opens directly. The page opens on the assignments awaiting signature in your entities; on each row, in the "Actions" column: Copy a new link, Send reminder and Cancel (right to modify assignments).
 - **What the assignment list shows**: the counters at the top are filters (drafts, pending, signed, expired) and the one currently applied is highlighted. "All handovers" removes any filter. When nothing is awaiting signature, the whole list is shown with a message. A link that carries a filter, your last search of the session and your default saved search take precedence. A record that belongs to a departure file offers a link to that file, from which it is reminded and cancelled. The "Actions" column can be removed or added back with GLPI's column selector; it stays empty in exports.
 - **Who prepared it, who the equipment was assigned to, who handed it over**: the "Preparation and handover" section of each record tells apart the person who prepared the document, the user and groups the equipment was assigned to before the handover (recorded at creation, even if the equipment changes hands later) and the person who hands it over in person. The latter defaults to the person who prepares the record; change it in the sending window or on the record, until it is signed. In the list, add the "Prepared by", "Previous user", "Previous group" and "Handed over in person by" columns with GLPI's column selector. The PDF shows the handing-over party on the left and the recipient on the right. Plugin configuration, Extras tab: four checkboxes hide each of these details, or email addresses, on future PDFs. An older record says "Not recorded": nothing is guessed. For an electronic signature by both parties, enable the technician signature: the technician of the record is the one who signs.
-- PDF generation (handover or return record) with customizable templates (terms and conditions, IT charter): a new template starts from an editable default text rather than a blank field. Variables available in that free text (`{beneficiaire}`, `{technicien}`, `{materiel}`, `{date}`, `{entite}`, `{lieu}` for the equipment location, `{lieu_beneficiaire}` for the beneficiary's; empty without a location), automatically replaced on the PDF: one template written once rather than a variant per case.
+- PDF generation (handover or return record) with customizable templates (terms and conditions, IT charter): a new template starts from an editable default text rather than a blank field. In the editor, the **Insert a variable** button lists the variables and puts the chosen one at the cursor (with the keyboard: `Alt` + `F10` to reach the toolbar, then the arrow keys and `Enter`). The same button exists for the reference format of the forms and for QR labels. Available variables (`{beneficiaire}`, `{technicien}`, `{materiel}`, `{date}`, `{entite}`, `{lieu}` for the equipment location, `{lieu_beneficiaire}` for the beneficiary's; empty without a location), automatically replaced on the PDF: one template written once rather than a variant per case.
 - Built-in on-screen signature (no external service required, no license cost): mouse, finger or stylus, with a PDF preview before signing.
 - Automatic reminders in case of inaction, with a configurable maximum count, then automatic link expiration after a certain delay.
 - Manual reminder at any time from a handover's record, or as a bulk action on several selected handovers from the list (Assets > AssetSign > Assignments).
@@ -797,7 +918,13 @@ A view symmetrical to the Asset Passport: a timeline of everything a person has 
 - Equipment brand and model automatically shown on the PDF when the information exists in GLPI.
 - Company logo customizable by simply uploading a file from the administrator's machine: live preview of the final rendering even before saving. Useful for a GLPI instance shared between several companies/brands: each entity can have its own logo, and an entity (e.g. the root, or a subsidiary) can check "Force this logo on all child entities" to force the same logo across its whole descendance, including the sub-entities of its child entities: even if those have already uploaded their own logo.
 - **Configuration export and import** (General tab > "Export or import the configuration"): downloads an entity's settings, default templates and logo as a JSON file, to reproduce the configuration on another instance (staging to production) or back it up before a change. Importing takes two steps: choose the file and the target entity, then review a **simulation** (settings that change, templates created or modified, logo replaced, report of what is skipped) and confirm before anything is written. Statuses and Fields plugin blocks are referenced by name and looked up in the target entity; a name that cannot be found is skipped and reported. Secrets (chat webhook address, signature provider configuration) are never exported: enter them again. The logo is checked as on upload (real PNG, JPG, GIF or WEBP, SVG rejected, at most 1 MB and 3000 × 3000 pixels). Export requires the configuration read right; import requires the update right (and the template rights to import templates). Each applied import is recorded in the GLPI event log and in `files/_log/assetsign.log`.
-- Link to the full IT charter, configurable per entity (useful if several companies/sites host their charter in different places), in addition to a charter text specific to each template.
+- **Charter of a template** (Setup > Dropdowns > handover templates, "IT charter" field): choose an active charter from the Assets > AssetSign > IT charters list.
+  - **In the PDF**: a direct link if the charter is a knowledge base article or a GLPI document, its text otherwise. The charter's name, revision and fingerprint are always printed, to prove which version was signed. The signature page also offers the link.
+  - **If the article or document changes between sending and signing**, the signed PDF shows both fingerprints.
+  - **External person without a GLPI account**: they cannot open the link. The text of the article is copied; a document is identified by its name and fingerprint, so hand it over yourself.
+  - **Templates from before the upgrade**: nothing changes. Their charter text is kept, can still be edited and is still printed in the PDF, with the charter address set for the entity, as long as no charter from the list is chosen.
+  - A charter chosen in a template can be neither disabled nor deleted: choose another charter in that template first.
+  - The configuration export identifies the charter by its name; on import, it is found again if it exists in the target entity.
 - **Several IT charters** (Assets > AssetSign > IT charters): equipment responsibility, AI use, confidentiality... Each charter has a name, a revision (label and date) and content: its own text, a knowledge base article or a GLPI document (nothing is copied, and GLPI rights apply: someone who cannot read the article or open the document cannot sign, and the page tells them so; in the simplified interface, only FAQ articles are visible). When the charter changes, enter a new revision: everyone will have to sign it again, previous signatures stay in the history. Everyone finds their charters in "My equipment and documents", "My IT charters" block: link to the charter, current revision, signed revision and date (PDF), or a "Sign" button. The former single charter automatically becomes the first charter, with its signatures.
   - **Where**: the **Assets > AssetSign > IT charters** page lists the charters, their owner and their next review. The "IT charters" section of the setup only keeps the general setting of the entity and links to this page.
   - **Owner and next review** (optional): choose an active person who has access to the charter's entity, and a date. The owner receives an e-mail 30 days before this date, then another one if it has passed, only once at each step. The "Due for review soon" and "Review overdue" badges also show it in the list. The text is never changed automatically: review the charter, then enter a new date.
@@ -829,7 +956,7 @@ A view symmetrical to the Asset Passport: a timeline of everything a person has 
 - **Internal or external beneficiary** (Donation/Sale only): manual creation offers a choice: an existing GLPI account (the usual signed workflow, e-mail + on-screen signature), or a person/organization **outside the company** (free-text name and contact, no electronic signature required since a third party with no GLPI account can't log in to sign: the generated PDF then serves directly as proof). If a status change automatically triggers a donation/sale on equipment **with no assigned user** (no known internal recipient), the plugin can't create anything on its own but shows a message inviting you to create the record manually with the right recipient.
 - **Visual condition report** (can be disabled per entity): 3 reference views (back, front, underside) always shown on the record as soon as the setting is active: a technician (from the admin record) **or the recipient themselves (from their signature page, before signing)** can click on them to drop a marker, with an optional description and severity, carried over to the PDF.
 - **Free recipient remark**: an optional text field on the signature page, filled in by the recipient themselves before signing (e.g. reporting an issue noticed on receipt): carried over to the PDF under "Recipient remark", and visible read-only on the admin record.
-- **Maintenance/preparation records**: an internal form (no recipient, no token, no e-mail) with a checklist of items fully configurable by the administrator (Configuration > Dropdowns) and a free comment: accessible from every equipment's Maintenance tab **and** directly from the record list (Assets > AssetSign > Maintenance records > New record, with equipment selection). Each checklist item defines its own **input type** (checkbox, free text, or dropdown with options defined by the administrator): not just checkboxes. **Visual condition report also available on these records** (same setting as above): markers are dropped at creation time (a maintenance record is a frozen snapshot, never edited afterwards: unlike a handover, no later editing window is offered), then simply shown read-only on the record once created.
+- **Maintenance/preparation records**: an internal form (no recipient, no token, no e-mail) with a checklist of items fully configurable by the administrator (Configuration > Dropdowns) and a free comment: accessible from every equipment's Maintenance tab **and** directly from the record list (Assets > AssetSign > Maintenance > New record, with equipment selection). Each checklist item defines its own **input type** (checkbox, free text, or dropdown with options defined by the administrator): not just checkboxes. **Visual condition report also available on these records** (same setting as above): markers are dropped at creation time (a maintenance record is a frozen snapshot, never edited afterwards: unlike a handover, no later editing window is offered), then simply shown read-only on the record once created.
 - **Maintenance record PDF, always generated** (Configuration > AssetSign > Maintenance): same layout as handover/donation/sale records (entity logo, identical style), downloadable from the record, the Maintenance tab, or the cross-asset list. **Optional technician signature** (checkbox, disabled by default): if enabled, a signature pad identical to a sale's appears on the creation form and becomes mandatory: but unlike a handover's recipient, the technician signs **directly on that same form, in a single request** (no token, no e-mail, no separate page, since they're already logged in). The signature proof (signer, IP address, PDF SHA-256 fingerprint, timestamp) is recorded and viewable on the record, just like a signed handover.
 - **Real-time PDF preview** on the configuration and template pages: checking/unchecking a box or editing a text updates the displayed preview, even before saving: rendering strictly identical to the real PDF (same Twig templates, same data).
 - **Settings organized by tab** (Configuration > AssetSign > Configuration): one tab per record type (General, Handover, Return, Donation, Sale, Extras, Maintenance), each with its own settings, its preview and a link to the template in use (Setup > Dropdowns): a single form, a single save despite the tabbed navigation.
@@ -886,10 +1013,52 @@ Assets > AssetSign > Fleet management > **Integrity check of signed proofs**. Ev
 `assetsignIntegrity` automatic action checks every signed sheet (or sheet awaiting
 countersignature): the signed PDF or paper scan still exists in GLPI and on disk, its SHA-256 hash
 matches the one recorded in the signature proof, and the document is still attached to the asset. A
-sheet marked as signed without any PDF or proof is reported too. The **Run the check** button runs
+sheet marked as signed without any PDF or proof is reported too, as is a PDF whose seal failed or is no
+longer valid. The **Run the check** button runs
 it immediately (AssetSign update right); the CSV export of the anomalies is evidence of the check
 for an audit. Nothing is fixed automatically: open the sheet concerned to see what changed. The last
 60 checks are kept, and each user only sees the part covering their entities.
+
+### Sealing signed PDFs
+
+Disabled by default. Configuration > Plugins > AssetSign > **General** tab > **Set up sealing**
+(configuration update right). The settings apply to the chosen entity and to its sub-entities without
+their own.
+
+Each PDF signed on screen from a sheet (assignment, return, donation, sale, destruction, intervention
+report) is sealed with your organisation's certificate, as the very last step. A PDF reader then shows
+whether the file has been changed since. Everything happens on the GLPI server, with no provider.
+
+1. Prepare a **.p12** or **.pfx** file holding the certificate and its private key: RSA key of at least
+   2048 bits, or elliptic curve. It can come from your internal authority or be purchased. If GLPI
+   reports an old encryption, export it again and choose AES-256.
+2. Import it with its password. GLPI checks the file, the key, the dates and the certificate usage, then
+   shows its name, issuer and end date. The private key is encrypted with the GLPI key: it is never shown
+   again, nor exported with the configuration. The password is not stored. Plugin backups keep the key
+   in its encrypted form.
+3. Click **Download a sealed test PDF** and open it in your PDF reader.
+4. Tick **Seal every signed PDF**.
+
+**What this seal is worth.** It follows the PAdES baseline profile, level **B-B** (ETSI EN 319 142-1), or
+**B-T** with a timestamp. It commits the organisation: it does not replace the person's signature and is
+not a "qualified" seal under the eIDAS regulation. With an internal certificate, a PDF reader may show
+"unknown identity" until your authority is declared in it; changes are detected all the same. The
+long-term levels (B-LT, B-LTA) are not produced.
+
+**Timestamp (optional).** Enter the address of an RFC 3161 service: your own or a provider's. No address
+is suggested, and nothing is called when the field is empty. At each signature, GLPI sends it a SHA-256
+digest, never the document or a name. GLPI checks the reply (digest, certificate, signature) but not that
+the authority is a recognised one: choosing it is up to you. The address follows the same rules as the
+plugin's other calls (internal addresses refused unless allowed). Services that require credentials are
+not supported.
+
+**If something goes wrong.** The person's signature is never lost. If sealing fails, the signed PDF is
+kept unsealed and the sheet shows it in red with the cause; if only the timestamp fails, the PDF is sealed
+and the sheet says "no timestamp". These PDFs are not sealed afterwards. The home page of the plugin
+administrators reports recent failures and the upcoming expiry of the certificate (30 days before,
+adjustable). An expired certificate no longer seals.
+
+Not sealed: scanned papers, maintenance records, movements, attestations and other documents.
 
 ### Bulk export of signed documents
 
@@ -996,10 +1165,51 @@ How days are counted:
 
 - **Handover and return**: the handover day counts, the return day does not. Handed over on the 5th and returned on the 8th: 3 days.
 - **Current handover**: it counts until the end of the period, or up to and including today if the period is not over.
-- **Department**: the person's default group, or their only group if they have a single one. Otherwise the days go to **No department** and are not shared out.
+- **Department**: the person's default group, or their only group if they have a single one. Otherwise the days go to **No department** and are not shared out. If the entity reads the department from an account field (see "Charging equipment to the department's budget"), the department recorded on the form when it was signed is used.
 - **Change of department**: days are split using the history of the user record; the day of the change counts for the new department. If that history has been purged, everything is counted for the current department.
 
 Beneficiary names only appear if you tick **Add the beneficiary's name**. Each export is recorded in the GLPI logs (Administration > Logs).
+
+### Comparing equipment with what is expected
+
+An **equipment profile** says what equipment a person or a location should have: a laptop and a phone for a director, a screen and an access point for a meeting room. AssetSign then compares it with the assets in GLPI. As long as no profile exists, nothing is displayed.
+
+![Expected equipment page: people compared with their profile](docs/screenshots/dotations.png)
+
+1. **Create the profile**: Setup > Dropdowns > AssetSign > **Equipment profiles**. Choose the entity, "User" or "Location", then add one line per expected item: the type ("all types" of computer, or "Laptop" only) and the quantity. GLPI custom assets are offered too. A profile without any line means: no equipment expected.
+2. **Choose it**: **Expected equipment** tab of a user or a location. For several at once, tick them in the list of users or locations, then Actions > **Choose the equipment profile**.
+3. **Follow up**: Assets > AssetSign > **Expected equipment**. For each profile, how many are compliant, how many are missing equipment, how many have too much. Click a number to see the list, filter by name, profile, result or group, then export to CSV.
+4. **Correct**: **Assign** opens "New handover" for this person, with the assets in stock among what is missing. Nothing is assigned automatically.
+
+What counts:
+
+- **For a person**: the assets whose user in GLPI is this person ("User" field), loans included.
+- **For a location**: the assets placed exactly in this location and without a user. A box in the profile also counts those that have a user.
+- **Not counted**: the trash bin, templates and the statuses set as out of the fleet. An asset under repair counts.
+- **Never twice**: an asset first meets the line of its specific type, then the "all types" line. The rest is "extra", for the types expected by the profile and those AssetSign manages in the entity of the asset.
+- **No profile**: counted separately, never "not compliant".
+
+Rights: the page requires reading assignments and users (or locations); choosing a profile requires updating them. An asset you cannot see in GLPI is counted without being named, and the line says so. The choice of the profile is recorded in the history of the user or location; it disappears with the account or the location and contains no name.
+
+### Charging equipment to the department's budget
+
+When a handover is signed, the budget in the item's **Management** tab becomes that of the person's department. When a return is signed, it goes back to the stock budget. Per-entity option, disabled by default: Setup > Plugins > AssetSign > General > **Set up budgets**.
+
+1. Tick **Update the asset's budget on signature** and choose **where to read the department**: the person's GLPI group, or a field of their account (category, title, administrative number). That field is usually filled in by the directory. Avoid a field holding a number specific to each person.
+2. Choose the **stock budget**. Without one, the budget of returned items does not change.
+3. Add one line per department with its budget. Several departments can lead to the same budget.
+
+You only see the budgets and departments your profile allows you to read. An entity without its own settings uses those of its parent entity. These settings are not part of the configuration export.
+
+- **What the form shows**: the **Department budget** block gives the department, then the budget and the result for each item. The department is kept on the form when it is signed: a later change of department does not alter it.
+- **Who needs the right**: the person who sends the form must be able to edit the item and its financial information. The right is checked on sending, item by item. The person who signs does not need it. For a form signed on paper without being sent, it is the person who attaches the signed document.
+- **Form sent automatically** (scheduled task, inventory): nobody sent the form, so no budget is changed. The form says so.
+- **Unknown department, or department without a budget**: nothing is changed or blocked, the form is signed as usual.
+- **Item declared missing**: its budget does not change.
+- **Return by parcel or drop-off**: the budget changes once the return has been checked.
+- **Direct transfer between two people**: the item moves to the new holder's budget after both signatures, without going through stock.
+- **Form cancelled or refused**: no budget changes.
+- **History**: the item's history gives the old and the new budget, the form number and the person who sent it.
 
 ### Having a disposal approved
 
@@ -1029,6 +1239,28 @@ stock counted is that of the entity and all its sub-entities. The `assetsignStoc
 action checks every day and sends a single e-mail per drop (GLPI notifications must be enabled).
 Types at their low threshold are shown at the top of the page, with **Prepare a ticket**: the
 restocking ticket is pre-filled and only created if you save it.
+
+### Fleet renewal
+
+**Assets > AssetSign > Fleet management > Fleet renewal** lists the devices whose depreciation ends within the
+chosen period, with the budget per year and a CSV export of the whole list.
+
+![Choosing the devices to renew](docs/screenshots/renouvellement-parc.png)
+
+To open a change ticket:
+
+1. Filter the list (name, serial number, user, type, year). "Hide devices already in an open change" avoids taking
+   the same one twice.
+2. Tick the devices. Your choice is kept from one page and one filter to the next; the ticked names stay above the
+   list and can be removed with one click.
+3. Click "Create the change with the ticked devices". Each device is linked to the change.
+
+**Maximum per change**: 10 by default, from 1 to 100 (Setup > Plugins > AssetSign > General tab, "Maximum number of
+devices per change ticket"), per entity. Beyond it, the creation is refused with an explanation and your choice is
+given back. GLPI links devices one at a time: a high number makes the creation longer.
+
+**Monthly change** (optional, same tab): it takes the oldest depreciation ends, up to the same maximum, leaving out
+devices of an open change. The text of the change says how many other devices remain to be renewed.
 
 ### Physical inventory by scanning QR labels
 

@@ -42,6 +42,8 @@ use GlpiPlugin\Assetsign\DestructionDetails;
 use GlpiPlugin\Assetsign\DocumentReference;
 use GlpiPlugin\Assetsign\DonDetails;
 use GlpiPlugin\Assetsign\EnvironmentalData;
+use GlpiPlugin\Assetsign\EquipmentAllocation;
+use GlpiPlugin\Assetsign\EquipmentProfile;
 use GlpiPlugin\Assetsign\Install\Backup;
 use GlpiPlugin\Assetsign\Kit;
 use GlpiPlugin\Assetsign\Loan;
@@ -161,12 +163,22 @@ function plugin_assetsign_item_assignment(CommonDBTM $item): void {
 }
 
 /**
- * Issue #278 : action de masse « Imprimer les étiquettes QR » sur les listes de matériel gérées.
+ * Actions de masse : « Imprimer les étiquettes QR » sur les listes de matériel gérées (issue #278),
+ * « Choisir le profil de dotation » sur les listes d'utilisateurs et de lieux (issue #611).
  *
  * @return array<string, string>
  */
 function plugin_assetsign_MassiveActions(string $itemtype): array {
-   return \GlpiPlugin\Assetsign\QrLabelBatch::massiveActionsFor($itemtype);
+   return \GlpiPlugin\Assetsign\QrLabelBatch::massiveActionsFor($itemtype) + EquipmentAllocation::massiveActionsFor($itemtype);
+}
+
+/**
+ * Issue #611 : colonne « Profil de dotation » des listes d'utilisateurs et de lieux.
+ *
+ * @return list<array<string, mixed>>
+ */
+function plugin_assetsign_getAddSearchOptionsNew(string $itemtype): array {
+   return EquipmentAllocation::searchOptionsFor($itemtype);
 }
 
 /**
@@ -390,6 +402,26 @@ function plugin_assetsign_display_central(): void {
        \Toolbox::logInFile('assetsign', sprintf("Feuilles a envoyer : %s\n", $e->getMessage()), true);
    }
 
+    // Issue #375 : certificat de scellement bientôt périmé, scellements en échec (administrateurs du plugin).
+   try {
+      if (Session::haveRight(Config::$rightname, UPDATE)) {
+          $entities = array_map('intval', array_values($_SESSION['glpiactiveentities'] ?? []));
+          $expiring = \GlpiPlugin\Assetsign\SealSettings::expiring($entities);
+          $failures = \GlpiPlugin\Assetsign\DocumentSeal::countRecentFailures($entities);
+         if ($expiring !== [] || $failures > 0) {
+             plugin_assetsign_central_row('@assetsign/seal_alerts.html.twig', [
+                 'expiring'      => $expiring,
+                 'failures'      => $failures,
+                 'days'          => \GlpiPlugin\Assetsign\DocumentSeal::FAILURE_ALERT_DAYS,
+                 'settings_url'  => $CFG_GLPI['root_doc'] . \GlpiPlugin\Assetsign\SealSettings::PAGE,
+                 'integrity_url' => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/integrity.php',
+             ]);
+         }
+      }
+   } catch (\Throwable $e) {
+       \Toolbox::logInFile('assetsign', sprintf("Alertes de scellement : %s\n", $e->getMessage()), true);
+   }
+
     // Issue #193 : prets en cours, echeance la plus proche en premier.
    try {
        $loans = Loan::getActiveLoans(200);
@@ -438,6 +470,8 @@ function plugin_assetsign_getDropdown(): array {
         Template::class                 => Template::getTypeName(2),
         Accessory::class                => Accessory::getTypeName(2),
         Kit::class                      => Kit::getTypeName(2),
+        // Issue #611 : matériel attendu d'une personne ou d'un lieu.
+        EquipmentProfile::class         => EquipmentProfile::getTypeName(2),
         MaintenanceChecklistItem::class => MaintenanceChecklistItem::getTypeName(2),
         ChecklistItem::class            => ChecklistItem::getTypeName(2),
     ];
@@ -565,6 +599,12 @@ function plugin_assetsign_install(): bool {
     // et ChecklistItem/Assetsign plus haut.
     Movement::install($migration);
     Signature::install($migration);
+    // Issue #375 : scellement des PDF signés (cle etrangere vers glpi_plugin_assetsign_assetsigns).
+    \GlpiPlugin\Assetsign\SealSettings::install($migration);
+    \GlpiPlugin\Assetsign\DocumentSeal::install($migration);
+    // Issue #509 : budget du service du beneficiaire (cle etrangere vers glpi_plugin_assetsign_assetsigns).
+    \GlpiPlugin\Assetsign\BudgetSettings::install($migration);
+    \GlpiPlugin\Assetsign\BudgetAllocation::install($migration);
     \GlpiPlugin\Assetsign\IntegrityCheck::install($migration);
     // Issue #510 : registre des fiches anonymisees (cle etrangere vers glpi_plugin_assetsign_assetsigns).
     \GlpiPlugin\Assetsign\Retention::install($migration);
@@ -581,6 +621,9 @@ function plugin_assetsign_install(): bool {
     \GlpiPlugin\Assetsign\ProofExport::install($migration);
     // Issue #554 : seuils de stock bas par type de materiel.
     StockThreshold::install($migration);
+    // Issue #611 : profils de dotation et personnes ou lieux qui en ont un.
+    EquipmentProfile::install($migration);
+    EquipmentAllocation::install($migration);
     Profile::install($migration);
 
     $migration->executeMigration();

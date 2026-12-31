@@ -204,7 +204,8 @@ final class BackupTest extends TestCase
 
         // Aucune colonne ne disparaît sans le vouloir : un nom qui évoque un secret est chiffré par
         // la clé GLPI ou déclaré sans secret.
-        $secured = array_merge((new GLPIKey())->getFields(), Backup::NOT_SECRET_COLUMNS);
+        // Déclaration réelle de setup.php (issue #375), remplacée par setUp() pour la table de test.
+        $secured = array_merge($this->hooks[Hooks::SECURED_FIELDS]['assetsign'], (new GLPIKey())->getFields(), Backup::NOT_SECRET_COLUMNS);
         foreach (Backup::TABLES as $table) {
             foreach (array_keys($DB->listFields($table, false)) as $column) {
                 if (Backup::isSecretName((string) $column)) {

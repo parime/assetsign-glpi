@@ -1,0 +1,19 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #611 : en tête de la liste des profils de dotation, création et accès au suivi. #}
+<div class="d-flex justify-content-center gap-2 mb-3">
+  {% if add_url %}<a class="btn btn-primary" href="{{ add_url }}"><i class="ti ti-plus me-1"></i>{{ __('Add') }}</a>{% endif %}
+  {% if list_url %}<a class="btn btn-outline-secondary" href="{{ list_url }}"><i class="ti ti-list-check me-1"></i>{{ __('Voir qui est conforme', 'assetsign') }}</a>{% endif %}
+</div>

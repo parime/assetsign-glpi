@@ -69,6 +69,9 @@ final class Backup
         'glpi_plugin_assetsign_integrityruns',
         'glpi_plugin_assetsign_creationfailures',
         'glpi_plugin_assetsign_configs',
+        'glpi_plugin_assetsign_sealsettings',
+        'glpi_plugin_assetsign_budgetsettings',
+        'glpi_plugin_assetsign_budgetmappings',
         'glpi_plugin_assetsign_templates',
         'glpi_plugin_assetsign_environmentaldatas',
         'glpi_plugin_assetsign_residualvalues',
@@ -108,10 +111,14 @@ final class Backup
         'glpi_plugin_assetsign_wipeattestations',
         'glpi_plugin_assetsign_movements',
         'glpi_plugin_assetsign_signatures',
+        'glpi_plugin_assetsign_documentseals',
+        'glpi_plugin_assetsign_budgetlines',
         'glpi_plugin_assetsign_reminders',
         'glpi_plugin_assetsign_events',
         'glpi_plugin_assetsign_proofexports',
         'glpi_plugin_assetsign_stockthresholds',
+        'glpi_plugin_assetsign_equipmentprofiles',
+        'glpi_plugin_assetsign_equipmentallocations',
     ];
 
     /** Contextes de configuration du cœur propres au plugin (Compat\Http::CONFIG_CONTEXT). */

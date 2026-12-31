@@ -74,6 +74,7 @@
         <li>{{ __('Le jour de remise compte, le jour de retour ne compte pas. Un matériel rendu puis remis le même jour n\'est donc compté qu\'une fois.', 'assetsign') }}</li>
         <li>{{ __('Une attribution en cours compte jusqu\'à la fin de la période. Si la période n\'est pas terminée, elle compte jusqu\'à aujourd\'hui compris.', 'assetsign') }}</li>
         <li>{{ __('Le service est le groupe par défaut de la personne dans GLPI ou, si elle n\'en a pas, son groupe quand il est unique.', 'assetsign') }}</li>
+        <li>{{ __('Si l\'entité lit le service dans un champ du compte (réglage « Budget du service du bénéficiaire »), le service est celui noté sur la fiche à sa signature, pour toute la durée d\'usage.', 'assetsign') }}</li>
         <li>{{ __('Changement de service pendant la période : les jours sont partagés d\'après l\'historique de la fiche utilisateur, le jour du changement comptant pour le nouveau service. Si cet historique a été purgé, tout est compté au service actuel.', 'assetsign') }}</li>
         <li>{{ __('Sans service connu (personne sans groupe, avec plusieurs groupes sans groupe par défaut, ou fiche anonymisée), les jours sont totalisés dans « Sans service », jamais répartis.', 'assetsign') }}</li>
         <li>{{ __('Un matériel repris sans restitution signée continue de compter : il est signalé « À vérifier » s\'il n\'est plus affecté à cette personne dans GLPI. Les fiches à la corbeille et celles d\'un matériel supprimé définitivement ne comptent pas.', 'assetsign') }}</li>

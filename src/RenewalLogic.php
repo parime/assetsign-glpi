@@ -99,6 +99,65 @@ final class RenewalLogic
        return $result;
    }
 
+   /** Issue #615 : nombre maximal de matériels par changement, dans les bornes acceptées. */
+   public static function normalizeChangeMax(int $max): int {
+       return max(1, min(Renewal::CHANGE_MAX_LIMIT, $max));
+   }
+
+   /**
+    * Issue #615 : filtres de la liste, nettoyés.
+    *
+    * @param array<string, mixed> $input
+    * @return array{q: string, itemtype: string, year: string, free: bool}
+    */
+   public static function normalizeFilters(array $input): array {
+       $text = static fn (string $key): string => is_string($input[$key] ?? null) ? trim($input[$key]) : '';
+       return [
+           'q'        => mb_substr($text('q'), 0, 100),
+           'itemtype' => $text('itemtype'),
+           'year'     => preg_match('/^\d{4}$/', $text('year')) === 1 ? $text('year') : '',
+           'free'     => $text('free') === '1',
+       ];
+   }
+
+   /**
+    * Matériels retenus par les filtres : texte (nom, numéro de série, utilisateur), type, année de fin
+    * d'amortissement, et seulement ceux qui ne sont dans aucun changement en cours.
+    *
+    * @param list<array<string, mixed>> $rows
+    * @param array{q: string, itemtype: string, year: string, free: bool} $filters
+    * @param array<string, int> $openChanges clé du matériel => changement en cours
+    * @return list<array<string, mixed>>
+    */
+   public static function filter(array $rows, array $filters, array $openChanges = []): array {
+       return array_values(array_filter($rows, static fn (array $row): bool =>
+           ($filters['itemtype'] === '' || $row['itemtype'] === $filters['itemtype'])
+           && ($filters['year'] === '' || str_starts_with((string) $row['end_of_life'], $filters['year']))
+           && (!$filters['free'] || !isset($openChanges[self::key($row)]))
+           && ($filters['q'] === ''
+               || mb_stripos($row['name'] . "\n" . ($row['serial'] ?? '') . "\n" . $row['user'], $filters['q']) !== false)));
+   }
+
+   /**
+    * Clé d'un matériel dans le formulaire (« Computer:12 »).
+    *
+    * @param array<string, mixed> $row
+    */
+   public static function key(array $row): string {
+       return $row['itemtype'] . ':' . $row['items_id'];
+   }
+
+   /**
+    * Page demandée, ramenée dans les bornes.
+    *
+    * @return array{page: int, pages: int, offset: int}
+    */
+   public static function paginate(int $total, int $perPage, int $page): array {
+       $pages = max(1, (int) ceil($total / max(1, $perPage)));
+       $page = max(1, min($pages, $page));
+       return ['page' => $page, 'pages' => $pages, 'offset' => ($page - 1) * max(1, $perPage)];
+   }
+
    public static function normalizeHorizon(int $months): int {
        return in_array($months, self::HORIZONS, true) ? $months : 12;
    }

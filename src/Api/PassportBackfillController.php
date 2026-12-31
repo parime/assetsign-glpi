@@ -46,7 +46,7 @@ final class PassportBackfillController
        $users_id = (int) ($post['users_id'] ?? 0);
 
        $user = new \User();
-      if (!$user->getFromDB($users_id) || !$user->can($users_id, READ)) {
+      if (!$user->getFromDB($users_id) || !\GlpiPlugin\Assetsign\Compat\ReAuthentication::canReadUser($user, $users_id)) {
           throw new \InvalidArgumentException(__('Utilisateur introuvable.', 'assetsign'));
       }
 

@@ -67,7 +67,7 @@ for url in \
   "custodycase.form.php?id=$(id custody_A)" custodycase.php \
   "template.form.php?id=$(id templates_A)" "kit.form.php?id=$(id kits_A)" "accessory.form.php?id=$(id accessories_A)" \
   "checklistitem.form.php?id=$(id checklistitems_A)" "maintenancechecklistitem.form.php?id=$(id maintenancechecklistitems_A)" \
-  "setup.php?entities_id=$(id a)" "config.php?entities_id=$(id a)" "charter.form.php?id=$(id charter_A)" "charterversions.php?charters_id=$(id charter_A)" "chartercompliance.php?id=$(id charter_A)" "chartercompliance.php?id=$(id charter_A)&name=%3Csvg%2Fonload%3Dalert(1)%3E" "charter.form.php?id=$(id terms_A)" "charterversions.php?charters_id=$(id terms_A)" "charter.form.php?specific_terms=1&entities_id=$(id a)&example=phone" "charter.form.php?specific_terms=1&entities_id=$(id a)&example=%3Csvg%2Fonload%3Dalert(1)%3E" "qrlabel.php?itemtype=Computer&items_id=$(id computer_A)" \
+  "setup.php?entities_id=$(id a)" "config.php?entities_id=$(id a)" "sealsettings.php?entities_id=$(id a)" "budgetsettings.php?entities_id=$(id a)" "charter.form.php?id=$(id charter_A)" "charterversions.php?charters_id=$(id charter_A)" "chartercompliance.php?id=$(id charter_A)" "chartercompliance.php?id=$(id charter_A)&name=%3Csvg%2Fonload%3Dalert(1)%3E" "charter.form.php?id=$(id terms_A)" "charterversions.php?charters_id=$(id terms_A)" "charter.form.php?specific_terms=1&entities_id=$(id a)&example=phone" "charter.form.php?specific_terms=1&entities_id=$(id a)&example=%3Csvg%2Fonload%3Dalert(1)%3E" "qrlabel.php?itemtype=Computer&items_id=$(id computer_A)" \
   assetsign.php maintenance.php movement.php departure.php campaign.php charter.php template.php kit.php accessory.php \
   checklistitem.php maintenancechecklistitem.php csr.php integrity.php physicalinventory.php recovery.php returnshipment.php disposalrequest.php deadline.php proofexport.php stock.php "stock.php?models=1&by=entity" "stock.php?list=stock&itemtype=Computer&types_id=$(id stock_type_A)" \
   "physicalinventory.form.php?id=$(id physicalinventory_A)" \
@@ -75,7 +75,9 @@ for url in \
   "bulktransfer.php?from=$(id partant_A)&to=$(id technician)" \
   loan.php "loan.form.php?reservations_id=$(id reservation_A)" "assetsign.form.php?id=$(id loan_sheet_A)" \
   "assetsign.form.php?id=$(id newcomer_A)" "usagereport.php?from=$(date +%F)&to=$(date +%F)&with_person=1" \
-  "replacement.php?itemtype=Computer&items_id=$(id computer_A)"; do
+  "replacement.php?itemtype=Computer&items_id=$(id computer_A)" \
+  equipmentprofile.php "equipmentprofile.form.php?id=$(id equipment_user_A)" equipmentcompliance.php "equipmentcompliance.php?target=Location" \
+  "assetsign.form.php?for_user=$(id equipier_A)"; do
   check "front/$url" "$P/$url"
 done
 # Issue #605 : la page de préparation n'existe qu'une fois des personnes choisies.
@@ -88,6 +90,10 @@ done
 for t in 'GlpiPlugin\Assetsign\Assetsign' 'GlpiPlugin\Assetsign\PassportEvent'; do
   check "onglet $t (utilisateur)" "$(tab User "$t" "$(id partant_A)")"
 done
+
+# Issue #611 : onglet « Dotation » d'une personne et d'un lieu.
+check "onglet Dotation (utilisateur)" "$(tab User 'GlpiPlugin\Assetsign\EquipmentAllocation' "$(id equipier_A)")"
+check "onglet Dotation (lieu)" "$(tab Location 'GlpiPlugin\Assetsign\EquipmentAllocation' "$(id equipment_place_A)")"
 
 # Cote beneficiaire : page de signature et « Mon materiel ».
 login securite-partant-a 'Secrev#2026'

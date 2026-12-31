@@ -4972,15 +4972,6 @@ msgstr ""
 "La scheda viene consegnata al beneficiario: non selezionare un blocco con "
 "informazioni interne (prezzo d'acquisto, codice analitico…)."
 
-msgid ""
-"Les champs renseignés des blocs cochés s'ajoutent au tableau du matériel sur "
-"la fiche. Dans le texte du gabarit, un champ s'insère avec {champ:"
-"nom_du_champ} (nom système du champ dans Fields)."
-msgstr ""
-"I campi compilati dei blocchi selezionati si aggiungono alla tabella "
-"dell'attrezzatura sulla scheda. Nel testo del modello, un campo si inserisce "
-"con {champ:nome_campo} (nome di sistema del campo in Fields)."
-
 msgid "(champ du plugin Fields, si son bloc est retenu dans la configuration)"
 msgstr ""
 "(campo del plugin Fields, se il suo blocco è selezionato nella "
@@ -13656,6 +13647,357 @@ msgstr "Gruppi: %s (sottogruppi inclusi)"
 msgid "Groupes : %s (sans les sous-groupes)"
 msgstr "Gruppi: %s (sottogruppi esclusi)"
 
+msgid "Scellement désactivé"
+msgstr "Sigillo disattivato"
+
+msgid "Scellement actif"
+msgstr "Sigillo attivo"
+
+#, php-format
+msgid "Certificat périmé dans %d jour"
+msgid_plural "Certificat périmé dans %d jours"
+msgstr[0] "Il certificato scade tra %d giorno"
+msgstr[1] "Il certificato scade tra %d giorni"
+
+msgid "Certificat périmé : les PDF ne sont plus scellés"
+msgstr "Certificato scaduto: i PDF non vengono più sigillati"
+
+msgid "Certificat absent ou illisible"
+msgstr "Certificato assente o illeggibile"
+
+msgid "Essai de scellement"
+msgstr "Prova di sigillo"
+
+msgid ""
+"Ce document sert seulement à vérifier le scellement avec un lecteur PDF. Il "
+"n'a aucune valeur."
+msgstr ""
+"Questo documento serve solo a verificare il sigillo con un lettore PDF. Non "
+"ha alcun valore."
+
+msgid ""
+"Les réglages du scellement des PDF signés (certificat, clé privée, "
+"horodatage) ne sont pas dans le fichier non plus."
+msgstr ""
+"Nemmeno le impostazioni del sigillo dei PDF firmati (certificato, chiave "
+"privata, marca temporale) sono nel file."
+
+msgid "Scellement des PDF signés"
+msgstr "Sigillo dei PDF firmati"
+
+#, php-format
+msgid "certificat périmé depuis le %s, les PDF ne sont plus scellés."
+msgstr "certificato scaduto dal %s, i PDF non vengono più sigillati."
+
+#, php-format
+msgid "certificat valable jusqu'au %s, à renouveler."
+msgstr "certificato valido fino al %s, da rinnovare."
+
+#, php-format
+msgid "%1$d PDF signé n'a pas pu être scellé ces %2$d derniers jours."
+msgid_plural ""
+"%1$d PDF signés n'ont pas pu être scellés ces %2$d derniers jours."
+msgstr[0] "%1$d PDF firmato non è stato sigillato negli ultimi %2$d giorni."
+msgstr[1] "%1$d PDF firmati non sono stati sigillati negli ultimi %2$d giorni."
+
+msgid "Voir le contrôle d'intégrité"
+msgstr "Vedi il controllo di integrità"
+
+msgid "Scellement du PDF"
+msgstr "Sigillo del PDF"
+
+msgid ""
+"La signature de la personne est bien enregistrée et le PDF signé est "
+"conservé, sans scellement. Prévenez l'administrateur du plugin."
+msgstr ""
+"La firma della persona è registrata e il PDF firmato è conservato, senza "
+"sigillo. Avvisate l'amministratore del plugin."
+
+#, php-format
+msgid "Certificat : %s"
+msgstr "Certificato: %s"
+
+#, php-format
+msgid "Horodaté le %1$s par %2$s"
+msgstr "Marca temporale del %1$s da %2$s"
+
+msgid "PAdES, niveau B-T"
+msgstr "PAdES, livello B-T"
+
+msgid "PAdES, niveau B-B"
+msgstr "PAdES, livello B-B"
+
+msgid ""
+"Chaque PDF signé d'une fiche peut être scellé avec le certificat de votre "
+"organisation : un lecteur PDF montre alors si le fichier a été modifié "
+"depuis. Tout se fait sur ce serveur, sans prestataire."
+msgstr ""
+"Ogni PDF firmato di una scheda può essere sigillato con il certificato della "
+"vostra organizzazione: un lettore PDF mostra allora se il file è stato "
+"modificato in seguito. Tutto avviene su questo server, senza fornitori."
+
+msgid ""
+"Format : PAdES de base, niveau B-B (norme ETSI EN 319 142-1), ou B-T avec un "
+"horodatage."
+msgstr ""
+"Formato: PAdES di base, livello B-B (norma ETSI EN 319 142-1), o B-T con "
+"marca temporale."
+
+msgid ""
+"Le scellement engage l'organisation. Il ne remplace pas la signature de la "
+"personne et ne la rend pas « qualifiée »."
+msgstr ""
+"Il sigillo impegna l'organizzazione. Non sostituisce la firma della persona "
+"e non la rende «qualificata»."
+
+msgid ""
+"Avec un certificat interne, un lecteur PDF peut afficher « identité "
+"inconnue » tant que votre autorité n'y est pas déclarée. La détection des "
+"modifications fonctionne quand même."
+msgstr ""
+"Con un certificato interno, un lettore PDF può mostrare «identità "
+"sconosciuta» finché la vostra autorità non vi è dichiarata. Le modifiche "
+"vengono comunque rilevate."
+
+msgid ""
+"Sont scellés : les PDF signés à l'écran des fiches (attribution, "
+"restitution, don, vente, destruction, compte rendu d'intervention). Les "
+"papiers numérisés et les autres documents ne le sont pas."
+msgstr ""
+"Vengono sigillati i PDF delle schede firmati a schermo (assegnazione, "
+"restituzione, donazione, vendita, distruzione, rapporto di intervento). I "
+"documenti cartacei scansionati e gli altri documenti no."
+
+#, php-format
+msgid "Entité : %s"
+msgstr "Entità: %s"
+
+#, php-format
+msgid ""
+"Cette entité n'a pas de réglages propres : ceux de « %s » s'appliquent. "
+"Enregistrez ce formulaire pour lui en donner."
+msgstr ""
+"Questa entità non ha impostazioni proprie: si applicano quelle di «%s». "
+"Salvate questo modulo per assegnarle le sue."
+
+msgid "Certificat au nom de"
+msgstr "Certificato intestato a"
+
+msgid "Délivré par"
+msgstr "Rilasciato da"
+
+msgid "autosigné"
+msgstr "autofirmato"
+
+msgid "Valable jusqu'au"
+msgstr "Valido fino al"
+
+msgid "Aucun certificat enregistré."
+msgstr "Nessun certificato registrato."
+
+msgid "Télécharger un PDF d'essai scellé"
+msgstr "Scarica un PDF di prova sigillato"
+
+msgid "L'essai appelle aussi le service d'horodatage."
+msgstr "La prova chiama anche il servizio di marca temporale."
+
+msgid "Sceller chaque PDF signé"
+msgstr "Sigilla ogni PDF firmato"
+
+msgid "Certificat de l'organisation"
+msgstr "Certificato dell'organizzazione"
+
+msgid "Remplacer le certificat (.p12 ou .pfx)"
+msgstr "Sostituisci il certificato (.p12 o .pfx)"
+
+msgid "Fichier du certificat et de sa clé (.p12 ou .pfx)"
+msgstr "File del certificato e della sua chiave (.p12 o .pfx)"
+
+msgid ""
+"Clé RSA de 2048 bits au moins, ou à courbe elliptique. La clé privée est "
+"chiffrée avec la clé de GLPI : elle n'est jamais réaffichée ni exportée."
+msgstr ""
+"Chiave RSA di almeno 2048 bit, o a curva ellittica. La chiave privata è "
+"cifrata con la chiave di GLPI: non viene mai più mostrata né esportata."
+
+msgid "Mot de passe du fichier"
+msgstr "Password del file"
+
+msgid ""
+"Il sert seulement à ouvrir le fichier maintenant : il n'est pas enregistré."
+msgstr "Serve solo ad aprire il file adesso: non viene salvata."
+
+msgid "Supprimer le certificat enregistré (décochez aussi le scellement)"
+msgstr "Elimina il certificato registrato (deselezionate anche il sigillo)"
+
+msgid "Prévenir avant l'expiration du certificat (jours)"
+msgstr "Avvisa prima della scadenza del certificato (giorni)"
+
+msgid ""
+"L'avertissement s'affiche sur la page d'accueil des personnes qui peuvent "
+"modifier ces réglages."
+msgstr ""
+"L'avviso appare nella pagina iniziale delle persone che possono modificare "
+"queste impostazioni."
+
+msgid "Horodatage (facultatif)"
+msgstr "Marca temporale (facoltativa)"
+
+msgid "Adresse du service d'horodatage (RFC 3161)"
+msgstr "Indirizzo del servizio di marca temporale (RFC 3161)"
+
+msgid ""
+"Laissez vide pour ne rien appeler. Sinon, à chaque signature, GLPI envoie à "
+"ce service une empreinte (SHA-256), jamais le document ni un nom. Le service "
+"atteste la date, sans dépendre de l'horloge du serveur. S'il ne répond pas, "
+"le PDF est scellé sans horodatage et la fiche le dit."
+msgstr ""
+"Lasciate vuoto per non chiamare nulla. Altrimenti, a ogni firma, GLPI invia "
+"a questo servizio un'impronta (SHA-256), mai il documento né un nome. Il "
+"servizio attesta la data senza dipendere dall'orologio del server. Se non "
+"risponde, il PDF è sigillato senza marca temporale e la scheda lo indica."
+
+msgid "Revenir aux réglages de l'entité parente"
+msgstr "Torna alle impostazioni dell'entità padre"
+
+msgid "PDF non scellé"
+msgstr "PDF non sigillato"
+
+msgid "PDF scellé, sans horodatage"
+msgstr "PDF sigillato, senza marca temporale"
+
+msgid "PDF scellé et horodaté"
+msgstr "PDF sigillato con marca temporale"
+
+msgid "PDF scellé"
+msgstr "PDF sigillato"
+
+msgid "Régler le scellement"
+msgstr "Configura il sigillo"
+
+msgid "Rien n'a été enregistré."
+msgstr "Non è stato salvato nulla."
+
+msgid "PDF signé non scellé : le scellement a échoué"
+msgstr "PDF firmato non sigillato: il sigillo non è riuscito"
+
+msgid "Scellement du PDF invalide"
+msgstr "Sigillo del PDF non valido"
+
+msgid "Ce fichier n'est pas un certificat au format PKCS#12 (.p12 ou .pfx)."
+msgstr "Questo file non è un certificato in formato PKCS#12 (.p12 o .pfx)."
+
+msgid "Mot de passe du certificat incorrect."
+msgstr "Password del certificato errata."
+
+msgid ""
+"Ce fichier utilise un chiffrement ancien, refusé par OpenSSL : exportez de "
+"nouveau le certificat en choisissant le chiffrement AES-256."
+msgstr ""
+"Questo file usa una cifratura vecchia, rifiutata da OpenSSL: esportate di "
+"nuovo il certificato scegliendo la cifratura AES-256."
+
+msgid "Le fichier ne contient pas à la fois le certificat et sa clé privée."
+msgstr "Il file non contiene sia il certificato sia la sua chiave privata."
+
+msgid "La clé privée ne correspond pas au certificat."
+msgstr "La chiave privata non corrisponde al certificato."
+
+msgid ""
+"Type de clé non pris en charge : utilisez une clé RSA ou à courbe elliptique "
+"(EC)."
+msgstr ""
+"Tipo di chiave non supportato: usate una chiave RSA o a curva ellittica (EC)."
+
+msgid ""
+"Clé trop courte : au moins 2048 bits en RSA, 256 bits à courbe elliptique."
+msgstr ""
+"Chiave troppo corta: almeno 2048 bit per RSA, 256 bit per curva ellittica."
+
+msgid "Certificat illisible."
+msgstr "Certificato illeggibile."
+
+msgid "Le certificat a expiré."
+msgstr "Il certificato è scaduto."
+
+msgid "Le certificat n'est pas encore valable."
+msgstr "Il certificato non è ancora valido."
+
+msgid "Ce certificat n'est pas prévu pour signer (usage de la clé)."
+msgstr "Questo certificato non è previsto per firmare (uso della chiave)."
+
+msgid ""
+"La clé privée enregistrée est illisible : importez de nouveau le certificat."
+msgstr ""
+"La chiave privata registrata è illeggibile: importate di nuovo il "
+"certificato."
+
+msgid "La structure du PDF ne permet pas de le sceller."
+msgstr "La struttura del PDF non consente di sigillarlo."
+
+msgid "Le PDF ne contient pas de scellement."
+msgstr "Il PDF non contiene alcun sigillo."
+
+msgid "Le PDF a été modifié après son scellement."
+msgstr "Il PDF è stato modificato dopo il sigillo."
+
+msgid "La signature du scellement est fausse."
+msgstr "La firma del sigillo è falsa."
+
+msgid "Le scellement n'a pas été fait avec le certificat attendu."
+msgstr "Il sigillo non è stato fatto con il certificato previsto."
+
+msgid "Le service d'horodatage a refusé la demande."
+msgstr "Il servizio di marca temporale ha rifiutato la richiesta."
+
+msgid ""
+"Le service d'horodatage n'a pas répondu correctement (détail dans le journal "
+"assetsign)."
+msgstr ""
+"Il servizio di marca temporale non ha risposto correttamente (dettagli nel "
+"registro assetsign)."
+
+msgid ""
+"Le service d'horodatage était trop lent ou en panne pour les fiches "
+"précédentes : il n'a pas été rappelé."
+msgstr ""
+"Il servizio di marca temporale era troppo lento o fuori servizio per le "
+"schede precedenti: non è stato richiamato."
+
+msgid "La réponse du service d'horodatage est trop volumineuse."
+msgstr "La risposta del servizio di marca temporale è troppo grande."
+
+msgid "La réponse du service d'horodatage ne correspond pas à la demande."
+msgstr ""
+"La risposta del servizio di marca temporale non corrisponde alla richiesta."
+
+msgid ""
+"Le certificat du service d'horodatage n'est pas prévu pour horodater, ou "
+"n'est plus valable."
+msgstr ""
+"Il certificato del servizio di marca temporale non è previsto per questo uso "
+"o non è più valido."
+
+msgid "La réponse du service d'horodatage est illisible."
+msgstr "La risposta del servizio di marca temporale è illeggibile."
+
+msgid "Algorithme de signature non pris en charge."
+msgstr "Algoritmo di firma non supportato."
+
+msgid ""
+"L'adresse du service d'horodatage ne doit contenir ni identifiant ni mot de "
+"passe."
+msgstr ""
+"L'indirizzo del servizio di marca temporale non deve contenere né utente né "
+"password."
+
+msgid "Adresse trop longue (255 caractères au plus)."
+msgstr "Indirizzo troppo lungo (255 caratteri al massimo)."
+
+msgid ""
+"Erreur technique pendant le scellement (détail dans le journal assetsign)."
+msgstr "Errore tecnico durante il sigillo (dettagli nel registro assetsign)."
+
 msgid ""
 "La fiche est préparée au nom saisi. Quand le compte GLPI existe, vous "
 "confirmez son rattachement : la personne peut alors signer. Le matériel "
@@ -14356,6 +14698,541 @@ msgstr "Codice comunicato dal tecnico (condizione)"
 msgid "Lien externe avec code"
 msgstr "Link esterno con codice"
 
+#, php-format
+msgid ""
+"Cette charte est choisie dans des gabarits d'attribution : %s. Choisissez-y "
+"d'abord une autre charte."
+msgstr ""
+"Questo regolamento è scelto in alcuni modelli di consegna: %s. Scegliere "
+"prima un altro regolamento in quei modelli."
+
+#, php-format
+msgid ""
+"Gabarit « %1$s » : aucune charte active « %2$s » dans cette entité, "
+"choisissez-la dans le gabarit."
+msgstr ""
+"Modello «%1$s»: nessun regolamento attivo «%2$s» in questa entità, "
+"sceglierlo nel modello."
+
+msgid "Année"
+msgstr "Anno"
+
+msgid "Mois"
+msgstr "Mese"
+
+msgid "Jour"
+msgstr "Giorno"
+
+msgid "Numéro séquentiel"
+msgstr "Numero progressivo"
+
+#, php-format
+msgid "Type de fiche (%s)"
+msgstr "Tipo di scheda (%s)"
+
+#, php-format
+msgid "%d caractères au hasard"
+msgstr "%d caratteri casuali"
+
+msgid ""
+"Choisissez la période, puis cochez les matériels à remplacer pour en faire "
+"un ticket de changement, ou exportez toute la liste en CSV."
+msgstr ""
+"Scegliere il periodo, poi spuntare i dispositivi da sostituire per creare un "
+"cambiamento, oppure esportare l'intero elenco in CSV."
+
+msgid "Cochez au moins un matériel à mettre dans le changement."
+msgstr "Spuntare almeno un dispositivo da inserire nel cambiamento."
+
+#, php-format
+msgid ""
+"%1$d matériels cochés pour un maximum de %2$d par changement : aucun "
+"changement n'a été créé. Décochez-en, ou augmentez le maximum dans la "
+"Configuration."
+msgstr ""
+"%1$d dispositivi spuntati per un massimo di %2$d per cambiamento: nessun "
+"cambiamento è stato creato. Deselezionarne alcuni o aumentare il massimo "
+"nella Configurazione."
+
+#, php-format
+msgid ""
+"%d matériel(s) coché(s) ne sont plus dans cette liste, ou ne vous sont pas "
+"accessibles : aucun changement n'a été créé."
+msgstr ""
+"%d dispositivo/i spuntato/i non sono più in questo elenco o non sono "
+"accessibili: nessun cambiamento è stato creato."
+
+msgid ""
+"GLPI a refusé la création du changement : vérifiez les champs obligatoires "
+"du gabarit de changement et vos droits dans cette entité."
+msgstr ""
+"GLPI ha rifiutato la creazione del cambiamento: verificare i campi "
+"obbligatori del modello di cambiamento e i propri diritti in questa entità."
+
+msgid ""
+"Cette charte ne peut pas être choisie : elle doit être active, avoir un "
+"contenu et concerner l'entité du gabarit."
+msgstr ""
+"Questo regolamento non può essere scelto: deve essere attivo, avere un "
+"contenuto e riguardare l'entità del modello."
+
+#, php-format
+msgid "%d gabarit(s) d'une autre entité"
+msgstr "%d modello/i di un'altra entità"
+
+msgid "Date de la fiche"
+msgstr "Data della scheda"
+
+msgid ""
+"Une ligne de ce texte = une ligne sur l'étiquette. Une ligne dont toutes les "
+"variables sont vides n'est pas imprimée."
+msgstr ""
+"Una riga di questo testo = una riga sull'etichetta. Una riga con tutte le "
+"variabili vuote non viene stampata."
+
+msgid "Insérer une variable"
+msgstr "Inserisci una variabile"
+
+msgid ""
+"Les champs renseignés des blocs cochés s'ajoutent au tableau du matériel sur "
+"la fiche. Une fois ces blocs enregistrés, le bouton « Insérer une variable » "
+"des gabarits propose leurs champs."
+msgstr ""
+"I campi compilati dei blocchi spuntati si aggiungono alla tabella del "
+"dispositivo sulla scheda. Una volta salvati questi blocchi, il pulsante "
+"«Inserisci una variabile» dei modelli propone i loro campi."
+
+msgid "Nombre maximal de matériels par ticket de changement"
+msgstr "Numero massimo di dispositivi per cambiamento"
+
+msgid ""
+"Vaut pour les matériels cochés dans la page Renouvellement du parc et pour "
+"le changement mensuel, qui prend les fins d'amortissement les plus "
+"anciennes. GLPI rattache les matériels un par un : plus le nombre est grand, "
+"plus la création est longue."
+msgstr ""
+"Vale per i dispositivi spuntati nella pagina Rinnovo del parco e per il "
+"cambiamento mensile, che prende le fini di ammortamento più vecchie. GLPI "
+"collega i dispositivi uno alla volta: più il numero è alto, più la creazione "
+"è lunga."
+
+#, php-format
+msgid "Charte informatique : %s"
+msgstr "Regolamento informatico: %s"
+
+#, php-format
+msgid ""
+"Charte modifiée entre l'envoi et la signature. Version à la signature : "
+"révision %1$s, empreinte %2$s %3$s"
+msgstr ""
+"Regolamento modificato tra l'invio e la firma. Versione alla firma: "
+"revisione %1$s, impronta %2$s %3$s"
+
+msgid "Charte à lire dans GLPI :"
+msgstr "Regolamento da leggere in GLPI:"
+
+msgid "Contenu de la charte introuvable dans GLPI."
+msgstr "Contenuto del regolamento non trovato in GLPI."
+
+#, php-format
+msgid "Document : %s"
+msgstr "Documento: %s"
+
+#, php-format
+msgid "Empreinte %1$s de la charte : %2$s"
+msgstr "Impronta %1$s del regolamento: %2$s"
+
+msgid "La charte n'était plus disponible dans GLPI au moment de la signature."
+msgstr "Il regolamento non era più disponibile in GLPI al momento della firma."
+
+#, php-format
+msgid "%1$d matériel(s) coché(s) sur %2$d au maximum"
+msgstr "%1$d dispositivo/i spuntato/i su un massimo di %2$d"
+
+#, php-format
+msgid "%1$d à %2$d sur %3$d matériel(s)"
+msgstr "Da %1$d a %2$d di %3$d dispositivo/i"
+
+#, php-format
+msgid "%d sans filtre"
+msgstr "%d senza filtro"
+
+msgid "Aucun matériel ne correspond à ces filtres."
+msgstr "Nessun dispositivo corrisponde a questi filtri."
+
+msgid "Cocher les matériels de cette page, dans la limite du maximum"
+msgstr "Spuntare i dispositivi di questa pagina, fino al massimo"
+
+#, php-format
+msgid "Cochez les matériels à mettre dans le changement (%d au maximum)."
+msgstr "Spuntare i dispositivi da inserire nel cambiamento (%d al massimo)."
+
+msgid "Créer le changement avec les matériels cochés"
+msgstr "Crea il cambiamento con i dispositivi spuntati"
+
+msgid ""
+"Durée par défaut, matériels retirés, devise, maximum par changement et "
+"changement mensuel : Configuration"
+msgstr ""
+"Durata predefinita, dispositivi ritirati, valuta, massimo per cambiamento e "
+"cambiamento mensile: Configurazione"
+
+#, php-format
+msgid "Déjà dans le changement n°%d"
+msgstr "Già nel cambiamento n. %d"
+
+msgid "Déjà dans un changement en cours"
+msgstr "Già in un cambiamento in corso"
+
+msgid "Masquer les matériels déjà dans un changement en cours"
+msgstr "Nascondi i dispositivi già in un cambiamento in corso"
+
+msgid "Matériels cochés"
+msgstr "Dispositivi spuntati"
+
+msgid "Maximum atteint : décochez un matériel pour en choisir un autre."
+msgstr ""
+"Massimo raggiunto: deselezionare un dispositivo per sceglierne un altro."
+
+msgid "Nom, numéro de série ou utilisateur"
+msgstr "Nome, numero di serie o utente"
+
+msgid "Pages de la liste"
+msgstr "Pagine dell'elenco"
+
+#, php-format
+msgid "Retirer %s"
+msgstr "Rimuovi %s"
+
+msgid "Tout afficher"
+msgstr "Mostra tutto"
+
+msgid "Tout décocher"
+msgstr "Deseleziona tutto"
+
+msgid "Toutes les années"
+msgstr "Tutti gli anni"
+
+#, php-format
+msgid ""
+"%1$d autre(s) matériel(s) à renouveler ne figurent pas dans ce changement, "
+"limité à %2$d matériels (réglage de la Configuration). La liste complète est "
+"dans Parc > AssetSign > Renouvellement du parc."
+msgstr ""
+"%1$d altro/i dispositivo/i da rinnovare non figurano in questo cambiamento, "
+"limitato a %2$d dispositivi (impostazione della Configurazione). L'elenco "
+"completo è in Asset > AssetSign > Rinnovo del parco."
+
+msgid "Ouvrez et lisez la charte avant de signer :"
+msgstr "Aprire e leggere il regolamento prima di firmare:"
+
+#, php-format
+msgid "%1$s, révision %2$s (%3$s)"
+msgstr "%1$s, revisione %2$s (%3$s)"
+
+msgid "Aucune charte de la liste"
+msgstr "Nessun regolamento dell'elenco"
+
+msgid ""
+"Le contenu de cette charte est introuvable : choisissez une autre charte."
+msgstr ""
+"Il contenuto di questo regolamento non è stato trovato: scegliere un altro "
+"regolamento."
+
+msgid "Texte propre à ce gabarit"
+msgstr "Testo proprio di questo modello"
+
+msgid ""
+"Texte saisi avant la liste des chartes. Il reste enregistré si vous "
+"choisissez une charte, et revient si vous reprenez ce choix."
+msgstr ""
+"Testo inserito prima dell'elenco dei regolamenti. Resta salvato se si "
+"sceglie un regolamento e ritorna se si riprende questa opzione."
+
+msgid ""
+"Un article de la base de connaissances ou un document GLPI apparaît par son "
+"lien : vérifiez que les bénéficiaires peuvent l'ouvrir. Un texte est recopié "
+"en entier. Le PDF porte toujours le nom, la révision et l'empreinte de la "
+"charte."
+msgstr ""
+"Un articolo della base di conoscenza o un documento GLPI appare come "
+"collegamento: verificare che i beneficiari possano aprirlo. Un testo viene "
+"copiato per intero. Il PDF riporta sempre nome, revisione e impronta del "
+"regolamento."
+
+msgid "Ce profil ne peut pas être choisi ici."
+msgstr "Questo profilo non può essere scelto qui."
+
+msgid "Profil de dotation enregistré."
+msgstr "Profilo di dotazione salvato."
+
+msgid "Dotations"
+msgstr "Dotazioni"
+
+#, php-format
+msgid "Profil de dotation : %1$s, avant : %2$s"
+msgstr "Profilo di dotazione: %1$s, prima: %2$s"
+
+msgid "Dotation"
+msgstr "Dotazione"
+
+msgid "Choisir le profil de dotation"
+msgstr "Scegliere il profilo di dotazione"
+
+#, php-format
+msgid "Ce profil ne vaut pas pour l'entité de %s."
+msgstr "Questo profilo non vale per l'entità di %s."
+
+#, php-format
+msgid "AssetSign, dotations : %1$s exporte %2$d ligne(s)"
+msgstr "AssetSign, dotazioni: %1$s esporta %2$d riga/righe"
+
+msgid "Non conforme"
+msgstr "Non conforme"
+
+msgid "Il manque du matériel"
+msgstr "Mancano dispositivi"
+
+msgid "Il y a du matériel en trop"
+msgstr "Ci sono dispositivi in eccesso"
+
+msgid "Il manque du matériel, et il y en a en trop"
+msgstr "Mancano dispositivi e altri sono in eccesso"
+
+msgid "Sans profil"
+msgstr "Senza profilo"
+
+msgid "Profil d'une entité que vous ne voyez pas"
+msgstr "Profilo di un'entità che non può vedere"
+
+#, php-format
+msgid "Profil désactivé : %s"
+msgstr "Profilo disattivato: %s"
+
+msgid "Il manque"
+msgstr "Manca"
+
+msgid "Matériels comptés que vous ne pouvez pas voir"
+msgstr "Dispositivi conteggiati che non può vedere"
+
+#, php-format
+msgid "%d matériel que vous ne pouvez pas voir"
+msgid_plural "%d matériels que vous ne pouvez pas voir"
+msgstr[0] "%d dispositivo che non può vedere"
+msgstr[1] "%d dispositivi che non può vedere"
+
+msgid "Profil de dotation"
+msgid_plural "Profils de dotation"
+msgstr[0] "Profilo di dotazione"
+msgstr[1] "Profili di dotazione"
+
+msgid "Type de matériel désactivé ou supprimé"
+msgstr "Tipo di dispositivo disattivato o eliminato"
+
+#, php-format
+msgid "type supprimé (n° %d)"
+msgstr "tipo eliminato (n. %d)"
+
+msgid "Ce profil décrit"
+msgstr "Questo profilo descrive"
+
+msgid "Matériel attendu"
+msgstr "Dispositivi previsti"
+
+msgid ""
+"Ce profil est déjà attribué : créez un autre profil pour changer ce qu'il "
+"décrit."
+msgstr ""
+"Questo profilo è già assegnato: crei un altro profilo per cambiare ciò che "
+"descrive."
+
+msgid ""
+"Compare le matériel de chaque personne ou de chaque lieu à ce que son profil "
+"de dotation prévoit : ce qui manque et ce qui est en trop."
+msgstr ""
+"Confronta i dispositivi di ogni persona o ubicazione con quanto prevede il "
+"profilo di dotazione: ciò che manca e ciò che è in eccesso."
+
+msgid ""
+"Ouvrez un profil pour voir les personnes ou les lieux non conformes, puis "
+"attribuez ce qui manque ou reprenez ce qui est en trop. Rien n'est modifié "
+"depuis cette page."
+msgstr ""
+"Apra un profilo per vedere le persone o le ubicazioni non conformi, poi "
+"assegni ciò che manca o ritiri ciò che è in eccesso. Nulla viene modificato "
+"da questa pagina."
+
+msgid "Aucun (retirer le profil)"
+msgstr "Nessuno (rimuovere il profilo)"
+
+msgid "Choisir un profil"
+msgstr "Scegliere un profilo"
+
+msgid "Ajouter une ligne"
+msgstr "Aggiungere una riga"
+
+#, php-format
+msgid "Ce profil est déjà attribué (%d fois) : ce choix ne change plus."
+msgstr ""
+"Questo profilo è già assegnato (%d volte): questa scelta non cambia più."
+
+msgid ""
+"Choisissez « tous les types », ou un type précis (Portable, Écran 24 "
+"pouces...). Chaque matériel ne répond qu'à une ligne, celle de son type "
+"précis d'abord. Sans aucune ligne, le profil signifie : aucun matériel "
+"attendu."
+msgstr ""
+"Scelga «tutti i tipi» o un tipo preciso (Portatile, Schermo 24 pollici...). "
+"Ogni dispositivo risponde a una sola riga, prima a quella del suo tipo "
+"preciso. Senza righe, il profilo significa: nessun dispositivo previsto."
+
+msgid "Compter aussi le matériel du lieu qui a un utilisateur"
+msgstr "Contare anche i dispositivi dell'ubicazione che hanno un utente"
+
+msgid "Retirer cette ligne"
+msgstr "Rimuovere questa riga"
+
+#, php-format
+msgid "Résultat calculé avec %s."
+msgstr "Risultato calcolato con %s."
+
+msgid "parmi"
+msgstr "tra"
+
+msgid ""
+"Le reste est en trop, pour les types attendus par le profil et ceux "
+"qu'AssetSign gère dans l'entité du matériel."
+msgstr ""
+"Il resto è in eccesso, per i tipi previsti dal profilo e quelli che "
+"AssetSign gestisce nell'entità del dispositivo."
+
+msgid ""
+"Matériel de la personne : celui dont elle est l'utilisateur dans GLPI (champ "
+"« Utilisateur »), prêts compris."
+msgstr ""
+"Dispositivi della persona: quelli di cui è l'utente in GLPI (campo "
+"«Utente»), prestiti compresi."
+
+msgid ""
+"Matériel du lieu : celui qui est placé exactement dans ce lieu (pas dans un "
+"sous-lieu) et qui n'a pas d'utilisateur, sauf si le profil demande de le "
+"compter aussi."
+msgstr ""
+"Dispositivi dell'ubicazione: quelli posti esattamente in questa ubicazione "
+"(non in una sotto-ubicazione) e senza utente, salvo se il profilo chiede di "
+"contare anche quelli."
+
+msgid ""
+"Matériel du lieu : celui qui est placé exactement dans ce lieu (pas dans un "
+"sous-lieu) et qui n'a pas d'utilisateur."
+msgstr ""
+"Dispositivi dell'ubicazione: quelli posti esattamente in questa ubicazione "
+"(non in una sotto-ubicazione) e senza utente."
+
+msgid ""
+"Matériel du lieu : celui qui est placé exactement dans ce lieu (pas dans un "
+"sous-lieu), avec ou sans utilisateur, comme le demande ce profil."
+msgstr ""
+"Dispositivi dell'ubicazione: quelli posti esattamente in questa ubicazione "
+"(non in una sotto-ubicazione), con o senza utente, come chiede questo "
+"profilo."
+
+msgid ""
+"Ne comptent pas : la corbeille, les gabarits et les statuts réglés comme "
+"sortis du parc. Un matériel en réparation compte."
+msgstr ""
+"Non contano: il cestino, i modelli e gli stati impostati come usciti dal "
+"parco. Un dispositivo in riparazione conta."
+
+msgid ""
+"Un matériel n'est compté qu'une fois : il répond d'abord à la ligne de son "
+"type précis, puis à celle de tous les types."
+msgstr ""
+"Un dispositivo è contato una sola volta: risponde prima alla riga del suo "
+"tipo preciso, poi a quella di tutti i tipi."
+
+#, php-format
+msgid "Attribution pour %s"
+msgstr "Consegna per %s"
+
+msgid "Aucun matériel de ces types en stock : recherchez-le ci-dessus."
+msgstr "Nessun dispositivo di questi tipi in magazzino: lo cerchi qui sopra."
+
+msgid "En stock, parmi ce qui manque"
+msgstr "In magazzino, tra ciò che manca"
+
+msgid "Il manque, d'après son profil de dotation :"
+msgstr "Manca, secondo il suo profilo di dotazione:"
+
+msgid "Attribuer"
+msgstr "Assegnare"
+
+msgid "Aucun profil n'est encore attribué"
+msgstr "Nessun profilo è ancora assegnato"
+
+msgid "Aucun résultat"
+msgstr "Nessun risultato"
+
+msgid "Comment le résultat est calculé"
+msgstr "Come viene calcolato il risultato"
+
+msgid "Comptés à part, jamais « non conforme »."
+msgstr "Contati a parte, mai «non conforme»."
+
+msgid ""
+"Créez un profil dans Configuration > Intitulés > Profils de dotation, puis "
+"choisissez-le dans l'onglet Dotation de chaque fiche, ou pour plusieurs à la "
+"fois avec les actions de la liste."
+msgstr ""
+"Crei un profilo in Configurazione > Menu a tendina > Profili di dotazione, "
+"poi lo scelga nella scheda Dotazione di ogni elemento, o per più elementi "
+"insieme con le azioni dell'elenco."
+
+msgid "Exporter la liste filtrée en CSV"
+msgstr "Esportare l'elenco filtrato in CSV"
+
+msgid "Lieux"
+msgstr "Ubicazioni"
+
+msgid "Liste des lieux"
+msgstr "Elenco delle ubicazioni"
+
+msgid "Liste des utilisateurs"
+msgstr "Elenco degli utenti"
+
+msgid "Profils de dotation"
+msgstr "Profili di dotazione"
+
+msgid "Préparer une attribution avec ce qui manque"
+msgstr "Preparare una consegna con ciò che manca"
+
+msgid "Résultat par profil"
+msgstr "Risultato per profilo"
+
+msgid "Voir qui est conforme"
+msgstr "Vedere chi è conforme"
+
+msgid "Attendu"
+msgstr "Previsto"
+
+msgid "Aucun profil"
+msgstr "Nessun profilo"
+
+msgid "Ce profil n'attend aucun matériel."
+msgstr "Questo profilo non prevede dispositivi."
+
+msgid "Matériel attendu dans ce lieu"
+msgstr "Dispositivi previsti in questa ubicazione"
+
+msgid "Matériel attendu pour cette personne"
+msgstr "Dispositivi previsti per questa persona"
+
+msgid "Matériel compté"
+msgstr "Dispositivi contati"
+
+msgid "Toutes les dotations"
+msgstr "Tutte le dotazioni"
+
 #~ msgid "Configuration assetsign & signature"
 #~ msgstr "Configurazione consegna e firma"
 
@@ -14382,3 +15259,189 @@ msgstr "Link esterno con codice"
 
 #~ msgid "Points de contrôle de maintenance"
 #~ msgstr "Punti di controllo di manutenzione"
+
+msgid "Le budget de l'onglet Gestion d'un matériel suit le service de la personne qui l'utilise."
+msgstr "Il budget della scheda Gestione di un materiale segue il reparto della persona che lo usa."
+
+msgid "Attribution signée : le matériel, et celui remis avec, passent sur le budget du service."
+msgstr "Assegnazione firmata: il materiale, e quello consegnato insieme, passano sul budget del reparto."
+
+msgid "Restitution signée : ils reviennent au budget de stock, sauf un élément déclaré manquant."
+msgstr "Restituzione firmata: tornano al budget di magazzino, tranne un elemento dichiarato mancante."
+
+msgid "Service inconnu ou sans budget : rien n'est modifié ni bloqué, et la fiche le dit."
+msgstr "Reparto sconosciuto o senza budget: nulla è modificato né bloccato, e la scheda lo indica."
+
+msgid "La personne qui envoie la fiche doit avoir le droit de modifier le matériel et sa gestion financière. Ce droit est vérifié à l'envoi ; la personne qui signe n'en a pas besoin."
+msgstr "Chi invia la scheda deve avere il diritto di modificare il materiale e la sua gestione finanziaria. Questo diritto è verificato all'invio; chi firma non ne ha bisogno."
+
+msgid "Imputation active"
+msgstr "Imputazione attiva"
+
+msgid "Imputation désactivée"
+msgstr "Imputazione disattivata"
+
+msgid "Votre profil ne permet pas de lire les budgets de GLPI : vous ne pouvez pas en choisir."
+msgstr "Il proprio profilo non consente di leggere i budget di GLPI: non è possibile sceglierne uno."
+
+msgid "Mettre à jour le budget du matériel à la signature"
+msgstr "Aggiornare il budget del materiale alla firma"
+
+msgid "Où lire le service de la personne"
+msgstr "Dove leggere il reparto della persona"
+
+msgid "Groupe : le groupe par défaut de la personne ou, à défaut, son groupe quand il est unique. Un champ du compte est en général rempli par l'annuaire ; ne choisissez pas un champ qui contient un numéro propre à chaque personne."
+msgstr "Gruppo: il gruppo predefinito della persona o, in mancanza, il suo gruppo quando è unico. Un campo dell'account è di solito compilato dalla directory; non scegliere un campo che contiene un numero proprio di ogni persona."
+
+msgid "Budget de stock (matériel rendu)"
+msgstr "Budget di magazzino (materiale restituito)"
+
+msgid "Vide : le budget du matériel rendu n'est pas modifié."
+msgstr "Vuoto: il budget del materiale restituito non è modificato."
+
+msgid "Supprimer les réglages et les correspondances de cette entité ?"
+msgstr "Eliminare le impostazioni e le corrispondenze di questa entità?"
+
+msgid "Budget de chaque service"
+msgstr "Budget di ogni reparto"
+
+msgid "Aucune correspondance pour le moment : aucun budget de service ne sera posé."
+msgstr "Nessuna corrispondenza per il momento: nessun budget di reparto sarà impostato."
+
+msgid "Budget"
+msgstr "Budget"
+
+msgid "Budget supprimé"
+msgstr "Budget eliminato"
+
+msgid "Retirer cette correspondance"
+msgstr "Rimuovi questa corrispondenza"
+
+#, php-format
+msgid "%d correspondance d'une autre source est conservée : elle resservira si vous rechoisissez cette source."
+msgid_plural "%d correspondances d'autres sources sont conservées : elles resserviront si vous rechoisissez ces sources."
+msgstr[0] "%d corrispondenza di un'altra fonte è conservata: servirà di nuovo se si sceglie ancora quella fonte."
+msgstr[1] "%d corrispondenze di altre fonti sono conservate: serviranno di nuovo se si scelgono ancora quelle fonti."
+
+msgid "Code du service"
+msgstr "Codice del reparto"
+
+msgid "Plusieurs services peuvent mener au même budget. Un service déjà dans la liste change de budget."
+msgstr "Più reparti possono portare allo stesso budget. Un reparto già in elenco cambia budget."
+
+msgid "Enregistrez d'abord les réglages de cette entité pour ajouter des services."
+msgstr "Salvare prima le impostazioni di questa entità per aggiungere reparti."
+
+msgid "Budget du service"
+msgstr "Budget del reparto"
+
+msgid "Retour au budget de stock"
+msgstr "Ritorno al budget di magazzino"
+
+#, php-format
+msgid "Service : %s"
+msgstr "Reparto: %s"
+
+msgid "Service inconnu"
+msgstr "Reparto sconosciuto"
+
+msgid "Ce qui a été fait à la signature dans l'onglet Gestion de chaque matériel. Un budget non modifié peut être corrigé à la main sur le matériel."
+msgstr "Ciò che è stato fatto alla firma nella scheda Gestione di ogni materiale. Un budget non modificato può essere corretto a mano sul materiale."
+
+msgid "Rien ne change avant la signature. Un budget non trouvé n'empêche ni l'envoi ni la signature."
+msgstr "Nulla cambia prima della firma. Un budget non trovato non impedisce né l'invio né la firma."
+
+msgid "Si l'entité lit le service dans un champ du compte (réglage « Budget du service du bénéficiaire »), le service est celui noté sur la fiche à sa signature, pour toute la durée d'usage."
+msgstr "Se l'entità legge il reparto in un campo dell'account (impostazione «Budget del reparto del beneficiario»), il reparto è quello annotato sulla scheda alla firma, per tutta la durata d'uso."
+
+msgid "Budget du service du bénéficiaire"
+msgstr "Budget del reparto del beneficiario"
+
+msgid "Régler les budgets"
+msgstr "Configura i budget"
+
+msgid "Groupe GLPI de la personne"
+msgstr "Gruppo GLPI della persona"
+
+#, php-format
+msgid "Champ du compte : %s"
+msgstr "Campo dell'account: %s"
+
+msgid "aucun budget"
+msgstr "nessun budget"
+
+#, php-format
+msgid "Budget « %1$s » remplacé par « %2$s » à la signature de la fiche n° %3$s, d'après les droits de %4$s, qui l'a envoyée"
+msgstr "Budget «%1$s» sostituito da «%2$s» alla firma della scheda n. %3$s, in base ai diritti di %4$s, che l'ha inviata"
+
+msgid "Budget posé"
+msgstr "Budget impostato"
+
+msgid "Déjà sur ce budget"
+msgstr "Già su questo budget"
+
+msgid "À la signature"
+msgstr "Alla firma"
+
+msgid "Après le contrôle du retour"
+msgstr "Dopo il controllo del reso"
+
+msgid "Après les deux signatures de la passation"
+msgstr "Dopo le due firme del passaggio"
+
+msgid "Non modifié : élément déclaré manquant"
+msgstr "Non modificato: elemento dichiarato mancante"
+
+msgid "Non modifié : service de la personne inconnu"
+msgstr "Non modificato: reparto della persona sconosciuto"
+
+msgid "Non modifié : aucun budget pour ce service"
+msgstr "Non modificato: nessun budget per questo reparto"
+
+msgid "Non modifié : aucun budget de stock choisi"
+msgstr "Non modificato: nessun budget di magazzino scelto"
+
+msgid "Non modifié : la personne qui a envoyé la fiche n'a pas le droit de modifier ce matériel ou sa gestion financière"
+msgstr "Non modificato: chi ha inviato la scheda non può modificare questo materiale o la sua gestione finanziaria"
+
+msgid "Non modifié : aucun droit vérifié à l'envoi (envoi automatique, ou option activée depuis)"
+msgstr "Non modificato: nessun diritto verificato all'invio (invio automatico o opzione attivata dopo)"
+
+msgid "Non modifié : le matériel a changé d'entité depuis l'envoi"
+msgstr "Non modificato: il materiale ha cambiato entità dopo l'invio"
+
+msgid "Non modifié : le matériel est attribué à une autre personne"
+msgstr "Non modificato: il materiale è assegnato a un'altra persona"
+
+msgid "Non modifié : budget supprimé ou indisponible dans l'entité du matériel"
+msgstr "Non modificato: budget eliminato o non disponibile nell'entità del materiale"
+
+msgid "Non modifié : matériel absent ou sans gestion financière"
+msgstr "Non modificato: materiale assente o senza gestione finanziaria"
+
+msgid "Non modifié : erreur, voir le journal du plugin"
+msgstr "Non modificato: errore, vedere il registro del plugin"
+
+msgid "Choisissez où lire le service de la personne."
+msgstr "Scegliere dove leggere il reparto della persona."
+
+msgid "Enregistrez d'abord les réglages de cette entité."
+msgstr "Salvare prima le impostazioni di questa entità."
+
+msgid "Choisissez un service."
+msgstr "Scegliere un reparto."
+
+msgid "Choisissez un budget de cette entité que vous avez le droit de lire."
+msgstr "Scegliere un budget di questa entità che si ha il diritto di leggere."
+
+#, php-format
+msgid "Budget supprimé (n° %d)"
+msgstr "Budget eliminato (n. %d)"
+
+#, php-format
+msgid "Budget n° %d, non visible avec vos droits"
+msgstr "Budget n. %d, non visibile con i propri diritti"
+
+#, php-format
+msgid "Service n° %d, non visible avec vos droits"
+msgstr "Reparto n. %d, non visibile con i propri diritti"
