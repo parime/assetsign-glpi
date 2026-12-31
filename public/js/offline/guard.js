@@ -105,7 +105,8 @@
             return owner !== null || read('worker') !== null || read('wiping') !== null ? removeApp() : null;
         }
         // Page hors ligne : pas de balise, seule la durée de conservation est contrôlée.
-        var otherAccount = meta && owner !== null && owner !== meta.content;
+        // « 0 » : page affichée sans session ouverte (session terminée), ce n'est pas un autre compte.
+        var otherAccount = meta && meta.content !== '0' && owner !== null && owner !== meta.content;
         return otherAccount || read('wiping') !== null || (owner !== null && isExpired()) ? wipe() : null;
     }
 
