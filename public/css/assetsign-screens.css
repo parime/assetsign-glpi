@@ -1,0 +1,268 @@
+/*!
+ * -------------------------------------------------------------------------
+ * AssetSign for GLPI
+ * Copyright (C) 2026 Vincent GUILLOTTE
+ * https://github.com/parime/assetsign-glpi
+ * -------------------------------------------------------------------------
+ * LICENSE
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version. See LICENSE for the full text.
+ * -------------------------------------------------------------------------
+ */
+
+/*
+ * Contraste des écrans du plugin dans toutes les palettes de GLPI (WCAG 1.4.3 : 4,5:1). Les règles ne
+ * visent que les pages du plugin (repérées par assetsign-page.css, voir setup.php) et ses onglets sur les
+ * fiches de GLPI : ni GLPI ni les autres plugins ne sont touchés. Aucune couleur fixe : les variables du
+ * thème, dont seule la clarté est ajustée. Vérifiée par tests/Unit/ScreenContrastTest.php.
+ */
+
+/* Palettes sombres : textes secondaires repris de la couleur du texte, teintes éclaircies. */
+[data-glpi-theme-dark="1"] :is([id^="tab-GlpiPlugin_Assetsign_"],
+    html:has(link[href*="/assetsign-page.css"]) .page-body) {
+    --assetsign-dim: color-mix(in srgb, var(--tblr-body-color) 90%, var(--tblr-body-bg));
+    --tblr-secondary-color: var(--assetsign-dim);
+    --assetsign-light-min: 0.76;
+    --assetsign-light-max: 1;
+}
+
+/* Fond clair : teintes assombries. */
+:root:not([data-glpi-theme-dark="1"]) :is([id^="tab-GlpiPlugin_Assetsign_"],
+    html:has(link[href*="/assetsign-page.css"]) .page-body) {
+    --assetsign-light-min: 0;
+    --assetsign-light-max: 0.5;
+}
+
+[data-glpi-theme-dark="1"] :is([id^="tab-GlpiPlugin_Assetsign_"],
+    html:has(link[href*="/assetsign-page.css"]) .page-body) :is(.text-muted, .text-secondary, .form-hint,
+    .btn-outline-secondary:not(:hover, :active, .active, .show)) {
+    color: var(--assetsign-dim) !important;
+}
+
+[data-glpi-theme-dark="1"] :is([id^="tab-GlpiPlugin_Assetsign_"],
+    html:has(link[href*="/assetsign-page.css"]) .page-body) .badge.bg-secondary-lt {
+    color: var(--tblr-body-color) !important;
+}
+
+:root:not([data-glpi-theme-dark="1"]) :is([id^="tab-GlpiPlugin_Assetsign_"],
+    html:has(link[href*="/assetsign-page.css"]) .page-body) .badge.bg-secondary-lt {
+    color: oklch(from var(--tblr-secondary) clamp(var(--assetsign-light-min), l, var(--assetsign-light-max)) c h) !important;
+}
+
+:is([id^="tab-GlpiPlugin_Assetsign_"],
+    html:has(link[href*="/assetsign-page.css"]) .page-body) .text-blue {
+    color: oklch(from var(--tblr-blue) clamp(var(--assetsign-light-min), l, var(--assetsign-light-max)) c h) !important;
+}
+
+:is([id^="tab-GlpiPlugin_Assetsign_"],
+    html:has(link[href*="/assetsign-page.css"]) .page-body) .text-danger {
+    color: oklch(from var(--tblr-danger) clamp(var(--assetsign-light-min), l, var(--assetsign-light-max)) c h) !important;
+}
+
+:is([id^="tab-GlpiPlugin_Assetsign_"],
+    html:has(link[href*="/assetsign-page.css"]) .page-body) .text-green {
+    color: oklch(from var(--tblr-green) clamp(var(--assetsign-light-min), l, var(--assetsign-light-max)) c h) !important;
+}
+
+:is([id^="tab-GlpiPlugin_Assetsign_"],
+    html:has(link[href*="/assetsign-page.css"]) .page-body) .text-info {
+    color: oklch(from var(--tblr-info) clamp(var(--assetsign-light-min), l, var(--assetsign-light-max)) c h) !important;
+}
+
+:is([id^="tab-GlpiPlugin_Assetsign_"],
+    html:has(link[href*="/assetsign-page.css"]) .page-body) .text-orange {
+    color: oklch(from var(--tblr-orange) clamp(var(--assetsign-light-min), l, var(--assetsign-light-max)) c h) !important;
+}
+
+:is([id^="tab-GlpiPlugin_Assetsign_"],
+    html:has(link[href*="/assetsign-page.css"]) .page-body) .text-primary {
+    color: oklch(from var(--tblr-primary) clamp(var(--assetsign-light-min), l, var(--assetsign-light-max)) c h) !important;
+}
+
+:is([id^="tab-GlpiPlugin_Assetsign_"],
+    html:has(link[href*="/assetsign-page.css"]) .page-body) .text-red {
+    color: oklch(from var(--tblr-red) clamp(var(--assetsign-light-min), l, var(--assetsign-light-max)) c h) !important;
+}
+
+:is([id^="tab-GlpiPlugin_Assetsign_"],
+    html:has(link[href*="/assetsign-page.css"]) .page-body) .text-success {
+    color: oklch(from var(--tblr-success) clamp(var(--assetsign-light-min), l, var(--assetsign-light-max)) c h) !important;
+}
+
+:is([id^="tab-GlpiPlugin_Assetsign_"],
+    html:has(link[href*="/assetsign-page.css"]) .page-body) .text-warning {
+    color: oklch(from var(--tblr-warning) clamp(var(--assetsign-light-min), l, var(--assetsign-light-max)) c h) !important;
+}
+
+:is([id^="tab-GlpiPlugin_Assetsign_"],
+    html:has(link[href*="/assetsign-page.css"]) .page-body) .btn-outline-danger:not(:hover, :active, .active, .show) {
+    color: oklch(from var(--tblr-danger) clamp(var(--assetsign-light-min), l, var(--assetsign-light-max)) c h);
+}
+
+:is([id^="tab-GlpiPlugin_Assetsign_"],
+    html:has(link[href*="/assetsign-page.css"]) .page-body) .btn-outline-info:not(:hover, :active, .active, .show) {
+    color: oklch(from var(--tblr-info) clamp(var(--assetsign-light-min), l, var(--assetsign-light-max)) c h);
+}
+
+:is([id^="tab-GlpiPlugin_Assetsign_"],
+    html:has(link[href*="/assetsign-page.css"]) .page-body) .btn-outline-primary:not(:hover, :active, .active, .show) {
+    color: oklch(from var(--tblr-primary) clamp(var(--assetsign-light-min), l, var(--assetsign-light-max)) c h);
+}
+
+:is([id^="tab-GlpiPlugin_Assetsign_"],
+    html:has(link[href*="/assetsign-page.css"]) .page-body) .btn-outline-success:not(:hover, :active, .active, .show) {
+    color: oklch(from var(--tblr-success) clamp(var(--assetsign-light-min), l, var(--assetsign-light-max)) c h);
+}
+
+:is([id^="tab-GlpiPlugin_Assetsign_"],
+    html:has(link[href*="/assetsign-page.css"]) .page-body) .btn-outline-teal:not(:hover, :active, .active, .show) {
+    color: oklch(from var(--tblr-teal) clamp(var(--assetsign-light-min), l, var(--assetsign-light-max)) c h);
+}
+
+:is([id^="tab-GlpiPlugin_Assetsign_"],
+    html:has(link[href*="/assetsign-page.css"]) .page-body) .btn-outline-warning:not(:hover, :active, .active, .show) {
+    color: oklch(from var(--tblr-warning) clamp(var(--assetsign-light-min), l, var(--assetsign-light-max)) c h);
+}
+
+:is([id^="tab-GlpiPlugin_Assetsign_"],
+    html:has(link[href*="/assetsign-page.css"]) .page-body) .badge.bg-azure-lt {
+    color: oklch(from var(--tblr-azure) clamp(var(--assetsign-light-min), l, var(--assetsign-light-max)) c h) !important;
+}
+
+:is([id^="tab-GlpiPlugin_Assetsign_"],
+    html:has(link[href*="/assetsign-page.css"]) .page-body) .badge.bg-blue-lt {
+    color: oklch(from var(--tblr-blue) clamp(var(--assetsign-light-min), l, var(--assetsign-light-max)) c h) !important;
+}
+
+:is([id^="tab-GlpiPlugin_Assetsign_"],
+    html:has(link[href*="/assetsign-page.css"]) .page-body) .badge.bg-cyan-lt {
+    color: oklch(from var(--tblr-cyan) clamp(var(--assetsign-light-min), l, var(--assetsign-light-max)) c h) !important;
+}
+
+:is([id^="tab-GlpiPlugin_Assetsign_"],
+    html:has(link[href*="/assetsign-page.css"]) .page-body) .badge.bg-danger-lt {
+    color: oklch(from var(--tblr-danger) clamp(var(--assetsign-light-min), l, var(--assetsign-light-max)) c h) !important;
+}
+
+:is([id^="tab-GlpiPlugin_Assetsign_"],
+    html:has(link[href*="/assetsign-page.css"]) .page-body) .badge.bg-green-lt {
+    color: oklch(from var(--tblr-green) clamp(var(--assetsign-light-min), l, var(--assetsign-light-max)) c h) !important;
+}
+
+:is([id^="tab-GlpiPlugin_Assetsign_"],
+    html:has(link[href*="/assetsign-page.css"]) .page-body) .badge.bg-indigo-lt {
+    color: oklch(from var(--tblr-indigo) clamp(var(--assetsign-light-min), l, var(--assetsign-light-max)) c h) !important;
+}
+
+:is([id^="tab-GlpiPlugin_Assetsign_"],
+    html:has(link[href*="/assetsign-page.css"]) .page-body) .badge.bg-info-lt {
+    color: oklch(from var(--tblr-info) clamp(var(--assetsign-light-min), l, var(--assetsign-light-max)) c h) !important;
+}
+
+:is([id^="tab-GlpiPlugin_Assetsign_"],
+    html:has(link[href*="/assetsign-page.css"]) .page-body) .badge.bg-lime-lt {
+    color: oklch(from var(--tblr-lime) clamp(var(--assetsign-light-min), l, var(--assetsign-light-max)) c h) !important;
+}
+
+:is([id^="tab-GlpiPlugin_Assetsign_"],
+    html:has(link[href*="/assetsign-page.css"]) .page-body) .badge.bg-orange-lt {
+    color: oklch(from var(--tblr-orange) clamp(var(--assetsign-light-min), l, var(--assetsign-light-max)) c h) !important;
+}
+
+:is([id^="tab-GlpiPlugin_Assetsign_"],
+    html:has(link[href*="/assetsign-page.css"]) .page-body) .badge.bg-pink-lt {
+    color: oklch(from var(--tblr-pink) clamp(var(--assetsign-light-min), l, var(--assetsign-light-max)) c h) !important;
+}
+
+:is([id^="tab-GlpiPlugin_Assetsign_"],
+    html:has(link[href*="/assetsign-page.css"]) .page-body) .badge.bg-primary-lt {
+    color: oklch(from var(--tblr-primary) clamp(var(--assetsign-light-min), l, var(--assetsign-light-max)) c h) !important;
+}
+
+:is([id^="tab-GlpiPlugin_Assetsign_"],
+    html:has(link[href*="/assetsign-page.css"]) .page-body) .badge.bg-purple-lt {
+    color: oklch(from var(--tblr-purple) clamp(var(--assetsign-light-min), l, var(--assetsign-light-max)) c h) !important;
+}
+
+:is([id^="tab-GlpiPlugin_Assetsign_"],
+    html:has(link[href*="/assetsign-page.css"]) .page-body) .badge.bg-red-lt {
+    color: oklch(from var(--tblr-red) clamp(var(--assetsign-light-min), l, var(--assetsign-light-max)) c h) !important;
+}
+
+:is([id^="tab-GlpiPlugin_Assetsign_"],
+    html:has(link[href*="/assetsign-page.css"]) .page-body) .badge.bg-success-lt {
+    color: oklch(from var(--tblr-success) clamp(var(--assetsign-light-min), l, var(--assetsign-light-max)) c h) !important;
+}
+
+:is([id^="tab-GlpiPlugin_Assetsign_"],
+    html:has(link[href*="/assetsign-page.css"]) .page-body) .badge.bg-teal-lt {
+    color: oklch(from var(--tblr-teal) clamp(var(--assetsign-light-min), l, var(--assetsign-light-max)) c h) !important;
+}
+
+:is([id^="tab-GlpiPlugin_Assetsign_"],
+    html:has(link[href*="/assetsign-page.css"]) .page-body) .badge.bg-warning-lt {
+    color: oklch(from var(--tblr-warning) clamp(var(--assetsign-light-min), l, var(--assetsign-light-max)) c h) !important;
+}
+
+:is([id^="tab-GlpiPlugin_Assetsign_"],
+    html:has(link[href*="/assetsign-page.css"]) .page-body) .badge.bg-yellow-lt {
+    color: oklch(from var(--tblr-yellow) clamp(var(--assetsign-light-min), l, var(--assetsign-light-max)) c h) !important;
+}
+
+/* Pastille pleine : fond assombri sous le texte blanc. */
+:is([id^="tab-GlpiPlugin_Assetsign_"],
+    html:has(link[href*="/assetsign-page.css"]) .page-body) .badge.bg-danger.text-white {
+    background-color: oklch(from var(--tblr-danger) min(l, 0.52) c h) !important;
+}
+
+:is([id^="tab-GlpiPlugin_Assetsign_"],
+    html:has(link[href*="/assetsign-page.css"]) .page-body) .badge.bg-info.text-white {
+    background-color: oklch(from var(--tblr-info) min(l, 0.52) c h) !important;
+}
+
+:is([id^="tab-GlpiPlugin_Assetsign_"],
+    html:has(link[href*="/assetsign-page.css"]) .page-body) .badge.bg-primary.text-white {
+    background-color: oklch(from var(--tblr-primary) min(l, 0.52) c h) !important;
+}
+
+:is([id^="tab-GlpiPlugin_Assetsign_"],
+    html:has(link[href*="/assetsign-page.css"]) .page-body) .badge.bg-secondary.text-white {
+    background-color: oklch(from var(--tblr-secondary) min(l, 0.52) c h) !important;
+}
+
+:is([id^="tab-GlpiPlugin_Assetsign_"],
+    html:has(link[href*="/assetsign-page.css"]) .page-body) .badge.bg-success.text-white {
+    background-color: oklch(from var(--tblr-success) min(l, 0.52) c h) !important;
+}
+
+:is([id^="tab-GlpiPlugin_Assetsign_"],
+    html:has(link[href*="/assetsign-page.css"]) .page-body) .badge.bg-warning.text-white {
+    background-color: oklch(from var(--tblr-warning) min(l, 0.52) c h) !important;
+}
+
+/* Bouton vert : fond assombri sous le texte clair. */
+:is([id^="tab-GlpiPlugin_Assetsign_"],
+    html:has(link[href*="/assetsign-page.css"]) .page-body) .btn-success:not(:hover, :active, .active, .show) {
+    background-color: oklch(from var(--tblr-success) min(l, 0.48) c h);
+}
+
+/* Palettes sombres : les fonds clairs suivent le thème. */
+[data-glpi-theme-dark="1"] :is([id^="tab-GlpiPlugin_Assetsign_"],
+    html:has(link[href*="/assetsign-page.css"]) .page-body) :is(.bg-light, .bg-white, .table-light, .table-light > tr > th) {
+    background-color: var(--tblr-bg-surface) !important;
+    --tblr-table-bg: var(--tblr-bg-surface);
+    color: var(--tblr-body-color);
+}
+
+[data-glpi-theme-dark="1"] :is([id^="tab-GlpiPlugin_Assetsign_"],
+    html:has(link[href*="/assetsign-page.css"]) .page-body) .text-dark:not(.badge) {
+    color: var(--tblr-body-color) !important;
+}
+
+[data-glpi-theme-dark="1"] :is([id^="tab-GlpiPlugin_Assetsign_"],
+    html:has(link[href*="/assetsign-page.css"]) .page-body) :is(.card.bg-danger-subtle, .card.bg-info-subtle, .card.bg-primary-subtle, .card.bg-secondary-subtle, .card.bg-success-subtle, .card.bg-warning-subtle) {
+    background-color: color-mix(in srgb, var(--tblr-primary) 18%, var(--tblr-body-bg)) !important;
+}

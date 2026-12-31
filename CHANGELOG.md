@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **Textes illisibles dans les palettes sombres de GLPI** (#643). Aide des formulaires, textes et boutons de
+  couleur, étiquettes et fonds clairs des écrans du plugin suivent maintenant le thème, en palette sombre
+  comme en palette claire. Les écrans de GLPI ne sont pas modifiés.
+
 ### Added
 
 - **Plan des locaux dans la fiche d'un lieu** (#270). Option par entité, désactivée par défaut (Configuration >
