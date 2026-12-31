@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Regroupements de lieux et de personnes, avec leurs statistiques** (#673). Un intitulé « Regroupements », à
+  plusieurs niveaux et avec un responsable, représente une direction, un service ou un projet. Chaque lieu et chaque
+  personne en a un seul, choisi dans sa fiche ou pour plusieurs à la fois avec « Actions > Modifier ». Un lieu sans
+  regroupement prend celui du lieu qui le contient, et sa fiche dit d'où il vient. La page « Regroupements » donne,
+  pour chacun, les lieux, les personnes, le nombre et la valeur des matériels par type, seul et avec ses enfants ;
+  chaque nombre ouvre sa liste, et le tableau s'exporte en CSV. Un matériel compte une seule fois : dans le
+  regroupement de son utilisateur, à défaut dans celui de son lieu. Un matériel sans prix est signalé à part, jamais
+  compté à zéro. Option par entité, désactivée par défaut (Configuration > Général).
 - **Campagne « Confirmation du bureau d'appartenance »** (#670). Chaque personne voit le lieu de sa fiche GLPI,
   entouré sur le plan de l'étage quand son contour est dessiné, puis répond « C'est bien mon bureau » ou « Ce n'est
   pas mon bureau » en proposant le bon. Aucune signature. La fiche GLPI ne change pas toute seule : un gestionnaire

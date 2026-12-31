@@ -21,7 +21,7 @@ AssetSign n'ajoute **qu'une entrée** aux menus de GLPI : **Parc > AssetSign**. 
 | Rubrique | Pages |
 |---|---|
 | **Attributions** | Attributions (liste et nouvelle attribution), Mouvements, Départs, Retours en attente (si le suivi des retours est activé), Matériel à récupérer, Campagnes d'attestation |
-| **Dotations** | Matériel attendu et trouvé, par personne ou par lieu (affichée dès qu'un profil de dotation existe) |
+| **Dotations** | Matériel attendu et trouvé, par personne ou par lieu (affichée dès qu'un profil de dotation existe), Regroupements (si l'option est activée). Avec une seule des deux pages, la rubrique porte son nom ; avec les deux, « Dotations et regroupements » |
 | **Sortie et saisie** | Attestations d'effacement des données (et matériels sortis sans attestation), Demandes de sortie (si l'approbation est activée), Chaînes de possession des matériels saisis |
 | **Maintenance** | Fiches de maintenance et de préparation de poste |
 | **Pilotage du parc** | Tableau de bord RSE, Renouvellement du parc, Contrôle d'intégrité des preuves, Export des documents signés, Inventaires physiques, Échéances |
@@ -545,6 +545,35 @@ Ce qui compte :
 
 Droits : la page demande la lecture des attributions et des utilisateurs (ou des lieux) ; choisir un profil demande leur modification. Un matériel que vous ne pouvez pas voir dans GLPI est compté sans être nommé, et la ligne le signale. Le choix du profil est noté dans l'historique de la fiche ; il disparaît avec le compte ou le lieu et ne contient aucun nom.
 
+### Regrouper les lieux et les personnes par direction ou par service
+
+Un **regroupement** réunit des lieux et des personnes sous une direction, un service ou un projet, à plusieurs niveaux : « Informatique », puis « Projets » et « Opérations » à l'intérieur. AssetSign compte ensuite ce que chacun a : lieux, personnes, matériels et valeur. Option par entité, désactivée par défaut : Configuration > Plugins > AssetSign > Général > **Regrouper les lieux et les personnes par direction ou par service**.
+
+![Page Regroupements : lieux, personnes, matériels et valeur](docs/screenshots/regroupements.png)
+
+1. **Créer les regroupements** : Configuration > Intitulés > AssetSign > **Regroupements**. Donnez un nom, un regroupement parent si besoin, et un **responsable** (facultatif). Cochez « Sous-entités » pour qu'il serve aussi dans les entités filles.
+2. **Les choisir** : champ **Regroupement** de la fiche d'un lieu ou d'un utilisateur, puis **Sauvegarder**. Pour plusieurs à la fois, cochez-les dans la liste, puis Actions > **Modifier** > **Regroupement** ; « Aucun » le retire. Un lieu ou une personne n'a qu'un seul regroupement.
+3. **Suivre** : Parc > AssetSign > **Regroupements**. Cliquez sur un nombre pour voir la liste, sur un nom pour le détail par type de matériel. Filtrez par entité ou par type, puis exportez en CSV.
+
+**Un lieu sans choix prend le regroupement du lieu qui le contient.** Il suffit donc de régler un bâtiment ou un étage, sans passer par chaque bureau. La fiche du lieu dit d'où vient son regroupement ; un choix fait sur un bureau passe devant celui du bâtiment. Une personne n'hérite de rien : ni de son lieu, ni de son responsable.
+
+Ce qui compte :
+
+- **Un matériel compte une seule fois** : dans le regroupement de son utilisateur, à défaut dans celui de son lieu. La liste indique laquelle des deux raisons s'applique.
+- **Deux nombres** : celui du regroupement seul et, s'il en contient d'autres, celui « avec les enfants ».
+- **Sans regroupement** : une ligne à part, pour voir ce qui reste à classer.
+- **Personnes** : les comptes actifs. Le matériel d'un compte désactivé reste compté dans son regroupement.
+- **Matériels** : les mêmes que dans « Quantités et stock », donc sans la corbeille, les gabarits ni le matériel sorti du parc.
+- **Valeur** : le prix d'achat de l'onglet **Gestion** du matériel, additionné par devise. Un matériel sans prix est signalé à part, jamais compté à zéro. La valeur résiduelle s'ajoute si une entité l'utilise.
+
+Quand quelque chose change :
+
+- **Supprimer un regroupement** : ses regroupements enfants remontent d'un niveau, et ses lieux et ses personnes n'en ont plus. Pour **fusionner**, GLPI propose à la suppression de le remplacer par un autre : tout y est alors déplacé.
+- **Supprimer définitivement un lieu ou une personne** retire son choix. Si la personne était responsable d'un regroupement, celui-ci reste, sans responsable.
+- **Transférer un matériel** dans une autre entité : il suit toujours son utilisateur, à défaut son lieu. GLPI recrée le lieu dans l'autre entité : choisissez-y son regroupement.
+
+Droits : la page demande la lecture des attributions. Les lieux, les personnes, les matériels et les valeurs ne sont comptés que si vous pouvez les lire dans GLPI (onglet Gestion pour les valeurs) : deux personnes peuvent donc voir des nombres différents. Choisir un regroupement demande la modification du lieu ou de l'utilisateur, et le choix est noté dans son historique.
+
 ### Suivre les badges d'accès
 
 Un badge se remet et se rend contre signature, comme un ordinateur. AssetSign note en plus ce que le badge ouvre, et rappelle de retirer ces accès quand il le faut. Option par entité, désactivée par défaut : Configuration > Plugins > AssetSign > Général > **Suivre les badges d'accès**.
@@ -981,7 +1010,7 @@ AssetSign adds **a single entry** to GLPI's menus: **Assets > AssetSign**. At th
 | Section | Pages |
 |---|---|
 | **Assignments** | Assignments (list and new assignment), Movements, Departures, Pending returns (if return tracking is enabled), Attestation campaigns |
-| **Expected equipment** | Expected and found equipment, by person or by location (shown as soon as an equipment profile exists) |
+| **Expected equipment** | Expected and found equipment, by person or by location (shown as soon as an equipment profile exists), Groupings (if the option is enabled). With only one of the two pages, the section bears its name; with both, "Equipment and groupings" |
 | **Exit and seizure** | Data wiping attestations (and equipment that left without one), Disposal requests (if approval is enabled), Chains of custody of seized items |
 | **Maintenance** | Maintenance and workstation preparation records |
 | **Fleet management** | CSR dashboard, Fleet renewal, Integrity check of signed proofs, Export of signed documents, Physical inventories |
@@ -1471,6 +1500,35 @@ What counts:
 - **No profile**: counted separately, never "not compliant".
 
 Rights: the page requires reading assignments and users (or locations); choosing a profile requires updating them. An asset you cannot see in GLPI is counted without being named, and the line says so. The choice of the profile is recorded in the history of the user or location; it disappears with the account or the location and contains no name.
+
+### Grouping locations and people by division or department
+
+A **grouping** gathers locations and people under a division, a department or a project, on several levels: "IT", then "Projects" and "Operations" inside it. AssetSign then counts what each one has: locations, people, assets and value. Per-entity option, disabled by default: Setup > Plugins > AssetSign > General > **Group locations and people by division or department**.
+
+![Groupings page: locations, people, assets and value](docs/screenshots/regroupements.png)
+
+1. **Create the groupings**: Setup > Dropdowns > AssetSign > **Groupings**. Give a name, a parent grouping if needed, and a **manager** (optional). Tick "Child entities" to use it in the child entities too.
+2. **Choose them**: **Grouping** field of a location or a user, then **Save**. For several at once, tick them in the list, then Actions > **Update** > **Grouping**; "None" removes it. A location or a person has only one grouping.
+3. **Follow up**: Assets > AssetSign > **Groupings**. Click a number to see the list, or a name for the detail by asset type. Filter by entity or type, then export to CSV.
+
+**A location without a choice takes the grouping of the location that contains it.** So you only set a building or a floor, not every office. The location says where its grouping comes from; a choice made on an office comes before that of the building. A person inherits nothing, neither from their location nor from their manager.
+
+What counts:
+
+- **An asset counts only once**: in its user's grouping, otherwise in its location's. The list shows which of the two reasons applies.
+- **Two numbers**: the one of the grouping alone and, if it contains others, the one "with children".
+- **Without grouping**: a separate row, to see what is left to sort.
+- **People**: active accounts. The assets of a disabled account still count in its grouping.
+- **Assets**: the same as in "Quantities and stock", so without the trash bin, templates and assets out of the fleet.
+- **Value**: the purchase price in the **Management** tab of the asset, added up by currency. An asset without a price is reported separately, never counted as zero. The residual value is added if an entity uses it.
+
+When something changes:
+
+- **Deleting a grouping**: its child groupings move up one level, and its locations and people no longer have one. To **merge**, GLPI offers on deletion to replace it with another: everything is then moved there.
+- **Permanently deleting a location or a person** removes its choice. If the person managed a grouping, it stays, without a manager.
+- **Transferring an asset** to another entity: it still follows its user, otherwise its location. GLPI recreates the location in the other entity: choose its grouping there.
+
+Rights: the page requires reading assignments. Locations, people, assets and values are only counted if you can read them in GLPI (Management tab for values), so two people may see different numbers. Choosing a grouping requires updating the location or the user, and the choice is recorded in its history.
 
 ### Tracking access badges
 
