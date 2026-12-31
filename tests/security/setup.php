@@ -765,8 +765,8 @@ foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
     $ids['plan_pc_' . $suffix] = $planPc->getID();
 }
 
-// Issue #377 : application mobile activee dans les deux entites.
-foreach ([$a, $b] as $entity) {
+// Issue #377 : application mobile activee dans les deux entites, et a la racine ou se connecte le super-admin.
+foreach ([0, $a, $b] as $entity) {
     $DB->updateOrInsert('glpi_plugin_assetsign_configs', ['entities_id' => $entity, 'enable_offline_app' => 1], ['entities_id' => $entity]);
 }
 
