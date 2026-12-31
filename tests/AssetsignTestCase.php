@@ -172,6 +172,7 @@ abstract class AssetsignTestCase extends TestCase
             'name'            => $name,
             'completename'    => $parent ? $parent['completename'] . ' > ' . $name : $name,
             'entities_id'     => 0,
+            'is_recursive'    => 1, // proposé dans les entités de test (#641)
             'states_id'       => $parent ? $parentId : 0,
             'level'           => $parent ? (int) $parent['level'] + 1 : 1,
             'ancestors_cache' => '[]',

@@ -14,10 +14,10 @@
  #}
 {# Issue #641 : liste à choix multiple de GLPI. Un choix enregistré que la liste ne propose plus reste affiché.
    Paramètres : choice (MultipleChoice::formData()), name, label, can_edit, help (facultatif) ; no_label si l'écran affiche déjà
-   le libellé. Le champ caché dit que la liste était affichée, même vidée. #}
+   le libellé. GLPI envoie une valeur vide quand la liste est vidée. #}
 {% import 'components/form/fields_macros.html.twig' as fields %}
-<input type="hidden" name="{{ name }}" value="">
-<div class="row">
+{# Le champ de recherche de la liste n'a pas de nom propre : le groupe le donne aux lecteurs d'écran. #}
+<div class="row" role="group" aria-label="{{ label }}">
   {{ fields.dropdownField(choice.itemtype, name, choice.values, label, {
     multiple: true,
     is_horizontal: false,

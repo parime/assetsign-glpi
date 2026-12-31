@@ -15,7 +15,8 @@
 {# Issue #641 : types de matériel en liste à choix multiple (les actifs personnalisés s'y ajoutent).
    Paramètres : name, label, choices (type => libellé), values, can_edit, help (facultatif). #}
 {% import 'components/form/fields_macros.html.twig' as fields %}
-<div class="row">
+{# Le champ de recherche de la liste n'a pas de nom propre : le groupe le donne aux lecteurs d'écran. #}
+<div class="row" role="group" aria-label="{{ label }}">
   {{ fields.dropdownArrayField(name, null, choices, label, {
     multiple: true,
     is_horizontal: false,
