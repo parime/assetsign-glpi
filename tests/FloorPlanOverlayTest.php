@@ -228,17 +228,17 @@ final class FloorPlanOverlayTest extends AssetsignTestCase
       $expected = $this->profile(['Phone:0' => 1]);
       $this->office('Salle juste', $this->profile());
       $this->office('Ecart', $expected);
-      $this->office('Sans profil');
+      $this->office('Salle libre');
       $off = $this->office('Profil coupe', $this->profile([], ['is_active' => 0]));
       $exempt = $this->office('Derogation', $expected);
       self::assertSame('', EquipmentExemption::grant($exempt, $expected, 10, 'Essai'));
 
       $seen = fn (): array => array_map(static fn (array $place): string => $place['compliance'], $this->places());
       $this->show(FloorPlanOverlay::GAPS);
-      self::assertEquals(['Salle juste' => '', 'Ecart' => 'ko', 'Sans profil' => '', 'Profil coupe' => '', 'Derogation' => ''], $seen());
+      self::assertEquals(['Salle juste' => '', 'Ecart' => 'ko', 'Salle libre' => '', 'Profil coupe' => '', 'Derogation' => ''], $seen());
       self::assertSame(['ko' => 1], $this->legend());
       $this->show(FloorPlanOverlay::WITHOUT);
-      self::assertEquals(['Salle juste' => '', 'Ecart' => '', 'Sans profil' => 'none', 'Profil coupe' => 'none', 'Derogation' => ''], $seen());
+      self::assertEquals(['Salle juste' => '', 'Ecart' => '', 'Salle libre' => 'none', 'Profil coupe' => 'none', 'Derogation' => ''], $seen());
       self::assertSame(['none' => 2], $this->legend());
       $this->show(FloorPlanOverlay::GAPS, FloorPlanOverlay::WITHOUT);
       self::assertSame(['ko' => 1, 'none' => 2], $this->legend());
@@ -246,7 +246,7 @@ final class FloorPlanOverlayTest extends AssetsignTestCase
       $places = $this->places();
       self::assertSame(EquipmentCompliance::statusLabels()[EquipmentCompliance::MISSING], $places['Ecart']['compliance_text']);
       self::assertStringContainsString('PHPUnit salle', $places['Profil coupe']['compliance_text']);
-      self::assertSame('', $places['Sans profil']['compliance_text']);
+      self::assertSame('', $places['Salle libre']['compliance_text']);
       self::assertStringContainsString('EquipmentAllocation', $places['Profil coupe']['allocation_url']);
       self::assertStringContainsString('id=' . $off->getID(), $places['Profil coupe']['allocation_url']);
    }
@@ -254,7 +254,7 @@ final class FloorPlanOverlayTest extends AssetsignTestCase
    public function testThePlanSaysTheSameAsTheAllocationsPage(): void {
       $this->office('Ecart', $this->profile(['Phone:0' => 1]));
       $this->office('Salle juste', $this->profile());
-      $this->office('Sans profil');
+      $this->office('Salle libre');
       $all = (new EquipmentCompliance(Location::class))->rows();
       $ids = array_slice(array_keys($all), 0, 3);
       $some = (new EquipmentCompliance(Location::class, $ids))->rows();
@@ -344,7 +344,7 @@ final class FloorPlanOverlayTest extends AssetsignTestCase
    public function testBothOptionsTogetherAreWrittenNotOnlyDrawn(): void {
       $grouping = $this->grouping('Direction <b>"x"</b>', '#ffee00');
       $ko = $this->office('Ecart', $this->profile(['Phone:0' => 1]), $grouping);
-      $none = $this->office('Sans profil', 0, $grouping);
+      $none = $this->office('Salle libre', 0, $grouping);
       $this->show(...FloorPlanOverlay::OPTIONS);
 
       $html = self::html($this->floor);
