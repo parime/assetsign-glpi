@@ -20735,3 +20735,34 @@ msgid_plural "%d personnes que vous ne pouvez pas voir"
 msgstr[0] "%d сотрудник, которого вы не видите"
 msgstr[1] "%d сотрудника, которых вы не видите"
 msgstr[2] "%d сотрудников, которых вы не видите"
+
+msgid "Cette campagne est clôturée ou contient des scans : cochez la case de confirmation pour la supprimer."
+msgstr "Эта кампания закрыта или содержит сканирования: установите флажок подтверждения, чтобы удалить её."
+
+msgid "Aucun matériel n'a été scanné : la campagne est supprimée définitivement, aucune preuve n'est perdue."
+msgstr "Оборудование не сканировалось: кампания удаляется безвозвратно, доказательства не теряются."
+
+msgid "Cette campagne contient déjà des scans."
+msgstr "В этой кампании уже есть сканирования."
+
+msgid "Cette campagne est clôturée : son rapport est une preuve d'inventaire."
+msgstr "Эта кампания закрыта: её отчёт является доказательством инвентаризации."
+
+msgid "Son rapport disparaît définitivement."
+msgstr "Её отчёт удаляется безвозвратно."
+
+msgid "Exporter le rapport en CSV"
+msgstr "Экспортировать отчёт в CSV"
+
+msgid "J'ai compris : supprimer la campagne, ses scans et son rapport."
+msgstr "Мне понятно: удалить кампанию, её сканирования и отчёт."
+
+msgid "Le matériel n'est pas modifié : une date de dernier inventaire déjà posée sur une fiche reste en place."
+msgstr "Оборудование не изменяется: дата последней инвентаризации, уже записанная в карточке, сохраняется."
+
+#, php-format
+msgid "%d scan disparaît définitivement, avec le rapport et la liste des lignes supprimées."
+msgid_plural "%d scans disparaissent définitivement, avec le rapport et la liste des lignes supprimées."
+msgstr[0] "%d сканирование удаляется безвозвратно вместе с отчётом и списком удалённых строк."
+msgstr[1] "%d сканирования удаляются безвозвратно вместе с отчётом и списком удалённых строк."
+msgstr[2] "%d сканирований удаляются безвозвратно вместе с отчётом и списком удалённых строк."

@@ -18425,3 +18425,33 @@ msgid "%d personne que vous ne pouvez pas voir"
 msgid_plural "%d personnes que vous ne pouvez pas voir"
 msgstr[0] "%d persona que usted no puede ver"
 msgstr[1] "%d personas que usted no puede ver"
+
+msgid "Cette campagne est clôturée ou contient des scans : cochez la case de confirmation pour la supprimer."
+msgstr "Esta campaña está cerrada o contiene escaneos: marque la casilla de confirmación para eliminarla."
+
+msgid "Aucun matériel n'a été scanné : la campagne est supprimée définitivement, aucune preuve n'est perdue."
+msgstr "No se ha escaneado ningún equipo: la campaña se elimina definitivamente, no se pierde ninguna prueba."
+
+msgid "Cette campagne contient déjà des scans."
+msgstr "Esta campaña ya contiene escaneos."
+
+msgid "Cette campagne est clôturée : son rapport est une preuve d'inventaire."
+msgstr "Esta campaña está cerrada: su informe es una prueba de inventario."
+
+msgid "Son rapport disparaît définitivement."
+msgstr "Su informe se elimina definitivamente."
+
+msgid "Exporter le rapport en CSV"
+msgstr "Exportar el informe en CSV"
+
+msgid "J'ai compris : supprimer la campagne, ses scans et son rapport."
+msgstr "He comprendido: eliminar la campaña, sus escaneos y su informe."
+
+msgid "Le matériel n'est pas modifié : une date de dernier inventaire déjà posée sur une fiche reste en place."
+msgstr "El equipo no se modifica: la fecha del último inventario ya registrada en una ficha se conserva."
+
+#, php-format
+msgid "%d scan disparaît définitivement, avec le rapport et la liste des lignes supprimées."
+msgid_plural "%d scans disparaissent définitivement, avec le rapport et la liste des lignes supprimées."
+msgstr[0] "%d escaneo se elimina definitivamente, con el informe y la lista de líneas eliminadas."
+msgstr[1] "%d escaneos se eliminan definitivamente, con el informe y la lista de líneas eliminadas."

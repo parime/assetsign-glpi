@@ -57,6 +57,10 @@ class Profile extends \CommonGLPI
     // rend conforme une personne ou un lieu qui ne l'est pas.
    public const RIGHT_EXEMPTION = 'plugin_assetsign_exemption';
 
+    // Issue #709 : campagnes d'inventaire physique : consulter (READ), créer, renommer, scanner et clôturer
+    // (UPDATE), supprimer (PURGE). Droit dedie : il suivait celui des fiches, sans suppression possible.
+   public const RIGHT_INVENTORY = 'plugin_assetsign_inventory';
+
     // Issue #645 : lecture de chaque onglet du plugin sur les tickets et sur les équipements (TabRight).
    public const RIGHT_TAB_TICKET_HANDOVER = 'plugin_assetsign_tab_ticket_handover';
    public const RIGHT_TAB_TICKET_PREPARATION = 'plugin_assetsign_tab_ticket_preparation';
@@ -68,7 +72,7 @@ class Profile extends \CommonGLPI
    public const RIGHT_TAB_ASSET_WIPE = 'plugin_assetsign_tab_asset_wipe';
    public const RIGHT_TAB_ASSET_CUSTODY = 'plugin_assetsign_tab_asset_custody';
 
-   private const ALL_RIGHTS = [self::RIGHT_ASSETSIGN, self::RIGHT_CONFIG, self::RIGHT_TEMPLATE, self::RIGHT_MAINTENANCE, self::RIGHT_CUSTODY, self::RIGHT_INTERVENTION, self::RIGHT_CAMPAIGN, self::RIGHT_CHARTER, self::RIGHT_EXEMPTION];
+   private const ALL_RIGHTS = [self::RIGHT_ASSETSIGN, self::RIGHT_CONFIG, self::RIGHT_TEMPLATE, self::RIGHT_MAINTENANCE, self::RIGHT_CUSTODY, self::RIGHT_INTERVENTION, self::RIGHT_CAMPAIGN, self::RIGHT_CHARTER, self::RIGHT_EXEMPTION, self::RIGHT_INVENTORY];
 
     /**
      * Droits recus a la mise a niveau par les profils qui modifient deja la configuration du plugin, et par
@@ -125,7 +129,7 @@ class Profile extends \CommonGLPI
       foreach ($DB->request(['FROM' => \ProfileRight::getTable(), 'WHERE' => ['name' => [...self::ALL_RIGHTS, ...self::TAB_RIGHTS]]]) as $row) {
           $existing[$row['profiles_id'] . '|' . $row['name']] = (int) $row['rights'];
       }
-       // Issues #590 et #652 : profil => droits a donner a la mise a niveau (RIGHTS_FROM_CONFIG).
+       // Issues #590, #652 et #709 : profil => droits a donner a la creation de la ligne.
        $fromConfig = [];
 
        $operationalProfileNames = [];
@@ -148,8 +152,16 @@ class Profile extends \CommonGLPI
                   'name'        => $right,
                   'rights'      => $isOperational ? (READ | CREATE | UPDATE) : 0,
                ]);
-               if (isset(self::RIGHTS_FROM_CONFIG[$right]) && (($existing[$profile['id'] . '|' . self::RIGHT_CONFIG] ?? 0) & UPDATE) !== 0) {
+               $configures = (($existing[$profile['id'] . '|' . self::RIGHT_CONFIG] ?? 0) & UPDATE) !== 0;
+               if (isset(self::RIGHTS_FROM_CONFIG[$right]) && $configures) {
                   $fromConfig[(int) $profile['id']][$right] = self::RIGHTS_FROM_CONFIG[$right];
+               }
+               if ($right === self::RIGHT_INVENTORY) {
+                  $fromConfig[(int) $profile['id']][$right] = self::initialInventoryRights(
+                      $existing[$profile['id'] . '|' . self::RIGHT_ASSETSIGN] ?? null,
+                      isset($operationalProfileNames[(int) $profile['id']]),
+                      $configures
+                  );
                }
             }
          }
@@ -172,6 +184,19 @@ class Profile extends \CommonGLPI
       }
 
        TabRight::install($existing);
+   }
+
+    /**
+     * Issue #709 : droits d'inventaire à la création de la ligne. Lecture et modification reprennent celles
+     * des fiches, qui les donnaient jusque-là ; la suppression n'est donnée qu'aux profils qui modifient la
+     * configuration du plugin. Aux autres, un administrateur la donne.
+     *
+     * @param int|null $assetsignRights droits actuels sur les fiches, null à la première installation
+     */
+   private static function initialInventoryRights(?int $assetsignRights, bool $isOperational, bool $configures): int {
+       $rights = $assetsignRights ?? ($isOperational ? READ | UPDATE : 0);
+
+       return ($rights & (READ | UPDATE)) | ($configures ? PURGE : 0);
    }
 
     /**
@@ -274,6 +299,8 @@ class Profile extends \CommonGLPI
            ['itemtype' => Charter::class, 'label' => __('Chartes informatiques et conditions particulières', 'assetsign'), 'field' => self::RIGHT_CHARTER],
            // Issue #652 : accorder et retirer une dérogation ; la voir suit la lecture des attributions.
            ['rights' => [CREATE => __('Create')], 'label' => __('Dotation - Dérogation', 'assetsign'), 'field' => self::RIGHT_EXEMPTION],
+           // Issue #709 : la modification couvre la création, le nom, les scans et la clôture.
+           ['rights' => [READ => __('Read'), UPDATE => __('Update'), PURGE => _x('button', 'Delete permanently')], 'label' => PhysicalInventory::getTypeName(\Session::getPluralNumber()), 'field' => self::RIGHT_INVENTORY],
            // Seule la modification du parametrage est controlee (Config::RIGHTNAME, UPDATE).
            ['rights' => [READ => __('Read'), UPDATE => __('Update')], 'label' => __('Setup'), 'field' => self::RIGHT_CONFIG],
        ];

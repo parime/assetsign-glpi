@@ -32,7 +32,7 @@ use Session;
  */
 class PhysicalInventory extends Compat\Base\PhysicalInventoryBase
 {
-   public const RIGHTNAME = Profile::RIGHT_ASSETSIGN;
+   public const RIGHTNAME = Profile::RIGHT_INVENTORY;
 
    public const SCANS_TABLE = 'glpi_plugin_assetsign_physicalinventoryscans';
 
@@ -137,6 +137,64 @@ class PhysicalInventory extends Compat\Base\PhysicalInventoryBase
            'is_closed'   => 1,
            'date_closed' => $_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s'),
        ]);
+   }
+
+    /**
+     * Issue #709 : renomme la campagne, ouverte ou clôturée ; les scans et le rapport ne changent pas.
+     *
+     * @throws \RuntimeException nom vide ou trop long
+     */
+   public function rename(string $name): void {
+       $name = Campaign::cleanName($name);
+       $previous = (string) $this->fields['name'];
+      if ($name === $previous) {
+          return;
+      }
+      if (!$this->update(['id' => $this->getID(), 'name' => $name])) {
+          throw new \RuntimeException(__('La campagne n\'a pas pu être renommée.', 'assetsign'));
+      }
+       $this->logAction(sprintf('renommé (ancien nom : « %s »)', $previous));
+   }
+
+   public static function canPurge(): bool {
+       return (bool) Session::haveRight(self::RIGHTNAME, PURGE);
+   }
+
+   public static function canDelete(): bool {
+       return self::canPurge();
+   }
+
+    /**
+     * Issue #709 : ce qu'une suppression emporterait, lignes retirées du rapport comprises.
+     *
+     * @return array{scans: int, is_closed: bool, needs_confirmation: bool}
+     */
+   public function getDeletionImpact(): array {
+       $scans = countElementsInTable(self::SCANS_TABLE, ['physicalinventories_id' => $this->getID()]);
+       return ['scans' => $scans, 'is_closed' => !$this->isOpen(), 'needs_confirmation' => $scans > 0 || !$this->isOpen()];
+   }
+
+    /**
+     * Issue #709 : une campagne clôturée ou qui contient des scans n'est supprimée qu'avec une confirmation
+     * explicite (`_confirm_scans`), quel que soit le chemin (écran, API, action de masse).
+     */
+   public function pre_deleteItem(): bool {
+      if ($this->getDeletionImpact()['needs_confirmation'] && empty($this->input['_confirm_scans'])) {
+          Session::addMessageAfterRedirect(htmlescape(__('Cette campagne est clôturée ou contient des scans : cochez la case de confirmation pour la supprimer.', 'assetsign')), false, ERROR);
+          return false;
+      }
+       return true;
+   }
+
+    /** Trace dans les journaux de GLPI : qui a renommé ou supprimé quelle campagne. */
+   private function logAction(string $action): void {
+       \Glpi\Event::log((int) $this->fields['entities_id'], 'entity', 4, 'inventory', sprintf(
+           'AssetSign, inventaire physique n° %d « %s » %s par %s',
+           $this->getID(),
+           (string) $this->fields['name'],
+           $action,
+           (string) ($_SESSION['glpiname'] ?? '')
+       ));
    }
 
     /** @return array<int, string> lieux des entites actives de la session (id => nom complet) */
@@ -684,7 +742,9 @@ class PhysicalInventory extends Compat\Base\PhysicalInventoryBase
    public function cleanDBonPurge() {
        global $DB;
 
+       $impact = $this->getDeletionImpact();
        $DB->delete(self::SCANS_TABLE, ['physicalinventories_id' => $this->getID()]);
+       $this->logAction(sprintf('supprimé (%d scan(s), %s)', $impact['scans'], $impact['is_closed'] ? 'clôturé' : 'ouvert'));
    }
 
    public static function install(Migration $migration): void {

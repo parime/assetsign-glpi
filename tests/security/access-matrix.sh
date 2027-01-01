@@ -305,6 +305,9 @@ expect "front/campaign.form.php : re-signature de la charte de B" $DENY_POST "$(
 # Issue #368 : scan (saisie manuelle) et cloture d'un inventaire de B.
 expect "front/physicalinventory.form.php : scan dans l'inventaire de B" $DENY_POST "$(post physicalinventory.form.php "scan=1&id=$(id physicalinventory_B)&code=securite")"
 expect "front/physicalinventory.form.php : cloturer l'inventaire de B" $DENY_POST "$(post physicalinventory.form.php "close=1&id=$(id physicalinventory_B)")"
+# Issue #709 : renommer et supprimer l'inventaire de B.
+expect "front/physicalinventory.form.php : renommer l'inventaire de B" $DENY_POST "$(post physicalinventory.form.php "rename=1&id=$(id physicalinventory_B)&name=securite")"
+expect "front/physicalinventory.form.php : supprimer l'inventaire de B" $DENY_POST "$(post physicalinventory.form.php "purge=1&confirm_scans=1&id=$(id physicalinventory_B)")"
 # Issue #570 : supprimer une ligne du rapport de B, directement puis en passant par la campagne de A ;
 # declarer un scan de A dans un lieu de B (etat en base verifie par la CI : rien ne change).
 expect "front/physicalinventory.form.php : supprimer une ligne de l'inventaire de B" $DENY_POST "$(post physicalinventory.form.php "delete_scan=$(id physicalinventoryscan_B)&id=$(id physicalinventory_B)")"

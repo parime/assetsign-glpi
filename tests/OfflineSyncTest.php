@@ -264,9 +264,9 @@ final class OfflineSyncTest extends AssetsignTestCase
        $this->assertSame(0, $foreign->countScans());
 
        $entry = $this->entry(OfflineSync::KIND_SCAN, $campaign->getID(), $payload);
-       $_SESSION['glpiactiveprofile'][Profile::RIGHT_ASSETSIGN] = READ;
+       $_SESSION['glpiactiveprofile'][Profile::RIGHT_INVENTORY] = READ;
        $this->assertSame(OfflineSync::RESULT_REFUSED, $this->push($entry)['result']);
-       $_SESSION['glpiactiveprofile'][Profile::RIGHT_ASSETSIGN] = ALLSTANDARDRIGHT;
+       $_SESSION['glpiactiveprofile'][Profile::RIGHT_INVENTORY] = ALLSTANDARDRIGHT;
        $this->enable($this->entity, false);
        $this->assertSame(OfflineSync::RESULT_REFUSED, $this->push($entry)['result']);
        $this->enable($this->entity);

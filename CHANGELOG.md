@@ -15,6 +15,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Qui partage quel bureau** (#695). Un profil de dotation de lieu peut indiquer le nombre de personnes prévu ; vide,
   rien n'est contrôlé. Pour chaque lieu, la page Dotations, l'onglet Dotation et l'export CSV donnent les personnes
   dont c'est le lieu dans GLPI, et l'écart : personnes de trop ou places libres. Le résultat du matériel ne change pas.
+- **Inventaires physiques : renommer et supprimer une campagne** (#709). La suppression a son propre droit. Si la
+  campagne est clôturée ou contient des scans, la page dit ce qui disparaît, propose l'export CSV et demande une
+  confirmation ; la suppression est inscrite dans les journaux de GLPI.
+- **Inventaires physiques : droits par profil** (#709) : lecture, modification et suppression, sur leur propre ligne de
+  l'onglet AssetSign des profils. À la mise à jour, chaque profil garde sa lecture et sa modification ; seuls les
+  profils administrateurs et ceux qui modifient la configuration du plugin reçoivent la suppression.
 - **Saisie conservée après un refus.** Quand GLPI refuse un formulaire du plugin (campagne, charte, conditions
   particulières, gabarit, maintenance, mouvement, effacement, saisie de matériel, remplacement, budgets, retours...),
   les champs déjà remplis reviennent, avec la raison du refus au-dessus du formulaire. Les fichiers et les signatures

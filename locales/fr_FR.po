@@ -18478,3 +18478,33 @@ msgid "%d personne que vous ne pouvez pas voir"
 msgid_plural "%d personnes que vous ne pouvez pas voir"
 msgstr[0] "%d personne que vous ne pouvez pas voir"
 msgstr[1] "%d personnes que vous ne pouvez pas voir"
+
+msgid "Cette campagne est clôturée ou contient des scans : cochez la case de confirmation pour la supprimer."
+msgstr "Cette campagne est clôturée ou contient des scans : cochez la case de confirmation pour la supprimer."
+
+msgid "Aucun matériel n'a été scanné : la campagne est supprimée définitivement, aucune preuve n'est perdue."
+msgstr "Aucun matériel n'a été scanné : la campagne est supprimée définitivement, aucune preuve n'est perdue."
+
+msgid "Cette campagne contient déjà des scans."
+msgstr "Cette campagne contient déjà des scans."
+
+msgid "Cette campagne est clôturée : son rapport est une preuve d'inventaire."
+msgstr "Cette campagne est clôturée : son rapport est une preuve d'inventaire."
+
+msgid "Son rapport disparaît définitivement."
+msgstr "Son rapport disparaît définitivement."
+
+msgid "Exporter le rapport en CSV"
+msgstr "Exporter le rapport en CSV"
+
+msgid "J'ai compris : supprimer la campagne, ses scans et son rapport."
+msgstr "J'ai compris : supprimer la campagne, ses scans et son rapport."
+
+msgid "Le matériel n'est pas modifié : une date de dernier inventaire déjà posée sur une fiche reste en place."
+msgstr "Le matériel n'est pas modifié : une date de dernier inventaire déjà posée sur une fiche reste en place."
+
+#, php-format
+msgid "%d scan disparaît définitivement, avec le rapport et la liste des lignes supprimées."
+msgid_plural "%d scans disparaissent définitivement, avec le rapport et la liste des lignes supprimées."
+msgstr[0] "%d scan disparaît définitivement, avec le rapport et la liste des lignes supprimées."
+msgstr[1] "%d scans disparaissent définitivement, avec le rapport et la liste des lignes supprimées."

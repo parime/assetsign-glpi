@@ -36,6 +36,32 @@ if (!$campaign->can($id, READ)) {
    throw new \Glpi\Exception\Http\AccessDeniedHttpException();
 }
 
+// Issue #709 : supprimer la campagne et ses scans, droit distinct de la modification.
+if (isset($_POST['purge'])) {
+   if (!$campaign->can($id, PURGE)) {
+      throw new \Glpi\Exception\Http\AccessDeniedHttpException();
+   }
+   if ($campaign->delete(['id' => $id, '_confirm_scans' => !empty($_POST['confirm_scans']), '_no_message' => true], true)) {
+      Session::addMessageAfterRedirect(htmlescape(__('Campagne supprimée.', 'assetsign')));
+      Html::redirect($CFG_GLPI['root_doc'] . '/plugins/assetsign/front/physicalinventory.php');
+   }
+   Html::redirect($selfUrl);
+}
+
+// Issue #709 : nom de la campagne, ouverte ou clôturée.
+if (isset($_POST['rename'])) {
+   if (!$campaign->can($id, UPDATE)) {
+      throw new \Glpi\Exception\Http\AccessDeniedHttpException();
+   }
+   try {
+      $campaign->rename(is_string($_POST['name'] ?? null) ? $_POST['name'] : '');
+      Session::addMessageAfterRedirect(htmlescape(__('Campagne renommée.', 'assetsign')));
+   } catch (\RuntimeException $e) {
+      Session::addMessageAfterRedirect(htmlescape($e->getMessage()), false, ERROR);
+   }
+   Html::redirect($selfUrl);
+}
+
 if (isset($_POST['scan']) || isset($_POST['close']) || isset($_POST['delete_scan'])) {
    if (!$campaign->can($id, UPDATE)) {
       throw new \Glpi\Exception\Http\AccessDeniedHttpException();
@@ -99,6 +125,10 @@ TemplateRenderer::getInstance()->display('@assetsign/physicalinventory_form.html
    'labels'      => PhysicalInventory::getStatusLabels(),
    'colors'      => PhysicalInventory::getStatusColors(),
    'can_scan'    => $canScan,
+   'can_update'  => (bool) $campaign->can($id, UPDATE),
+   'can_purge'   => (bool) $campaign->can($id, PURGE),
+   'deletion_impact' => $campaign->getDeletionImpact(),
+   'name_max'    => \GlpiPlugin\Assetsign\Campaign::NAME_MAX,
    'scan_locations' => $canScan ? $campaign->getScanLocations() : [],
    'scan_location'  => PhysicalInventory::getRememberedScanLocation($id),
    'self_url'    => $selfUrl,

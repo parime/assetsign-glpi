@@ -280,6 +280,8 @@ if (($argv[1] ?? '') === 'snapshot') {
     $snapshot['physicalinventoryscans_B'] = countElementsInTable('glpi_plugin_assetsign_physicalinventoryscans', [
         'physicalinventories_id' => array_merge([0], array_column(iterator_to_array($DB->request(['SELECT' => ['id'], 'FROM' => 'glpi_plugin_assetsign_physicalinventories', 'WHERE' => ['entities_id' => $b]])), 'id')),
     ]);
+    // Issue #709 : campagnes d'inventaire de B, ni renommees ni supprimees.
+    $snapshot['physicalinventories_B'] = array_column(iterator_to_array($DB->request(['SELECT' => ['name'], 'FROM' => 'glpi_plugin_assetsign_physicalinventories', 'WHERE' => ['entities_id' => $b], 'ORDER' => 'id']), false), 'name');
     // Issue #570 : aucune ligne de B marquee supprimee, aucun scan rattache au lieu de B par le technicien de A.
     $snapshot['physicalinventoryscans_B.deleted'] = countElementsInTable('glpi_plugin_assetsign_physicalinventoryscans', ['is_deleted' => 1]);
     $snapshot['physicalinventoryscans.hors_campagne'] = countElementsInTable('glpi_plugin_assetsign_physicalinventoryscans', ['code' => 'securite-lieu-b']);
@@ -377,6 +379,7 @@ ProfileRight::updateProfileRights($profileId, array_fill_keys($tabRights, READ) 
     'plugin_assetsign_config'      => ALLSTANDARDRIGHT,
     'plugin_assetsign_charter'     => ALLSTANDARDRIGHT,
     'plugin_assetsign_exemption'   => CREATE,
+    'plugin_assetsign_inventory'   => ALLSTANDARDRIGHT,
     'dropdown'                     => ALLSTANDARDRIGHT,
     'computer'                     => ALLSTANDARDRIGHT,
     'ticket'                       => ALLSTANDARDRIGHT | Ticket::READALL,

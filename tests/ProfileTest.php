@@ -32,7 +32,7 @@ final class ProfileTest extends AssetsignTestCase
    private const MIGRATION_VERSION = '1.0.0';
 
    private function allRights(): array {
-       return [Profile::RIGHT_ASSETSIGN, Profile::RIGHT_CONFIG, Profile::RIGHT_TEMPLATE, Profile::RIGHT_MAINTENANCE, Profile::RIGHT_CUSTODY, Profile::RIGHT_INTERVENTION, Profile::RIGHT_CAMPAIGN, Profile::RIGHT_CHARTER, Profile::RIGHT_EXEMPTION];
+       return [Profile::RIGHT_ASSETSIGN, Profile::RIGHT_CONFIG, Profile::RIGHT_TEMPLATE, Profile::RIGHT_MAINTENANCE, Profile::RIGHT_CUSTODY, Profile::RIGHT_INTERVENTION, Profile::RIGHT_CAMPAIGN, Profile::RIGHT_CHARTER, Profile::RIGHT_EXEMPTION, Profile::RIGHT_INVENTORY];
    }
 
    private function rightsRow(int $profilesId, string $right): ?array {
@@ -127,6 +127,49 @@ final class ProfileTest extends AssetsignTestCase
           $profileCount = $DB->request(['FROM' => \Profile::getTable()])->count();
           $this->assertSame($profileCount, $count, "Exactly one '$right' row per real profile: no duplicate from running install() twice.");
       }
+   }
+
+    /**
+     * Issue #709, mise à niveau : lecture et modification des inventaires reprennent celles des fiches ; la
+     * suppression ne va qu'aux profils qui règlent déjà le plugin. Un choix fait ensuite est gardé.
+     */
+   public function testUpgradeKeepsInventoryAccessAndGivesDeletionToPluginManagersOnly(): void {
+       global $DB;
+
+       $profiles = [];
+      foreach ([
+         'Lecture fiches'    => [READ, 0, READ],
+         'Fiches completes'  => [ALLSTANDARDRIGHT, READ, READ | UPDATE],
+         'Reglages seuls'    => [0, READ | UPDATE, PURGE],
+         'Fiches et reglages' => [READ | UPDATE, ALLSTANDARDRIGHT, READ | UPDATE | PURGE],
+         'Aucun droit'       => [0, 0, 0],
+      ] as $name => [$sheets, $config, $expected]) {
+          $id = $this->createProfile($name, 0);
+          $DB->insert(ProfileRight::getTable(), ['profiles_id' => $id, 'name' => Profile::RIGHT_ASSETSIGN, 'rights' => $sheets]);
+          $DB->insert(ProfileRight::getTable(), ['profiles_id' => $id, 'name' => Profile::RIGHT_CONFIG, 'rights' => $config]);
+          $profiles[$id] = [$name, $expected];
+      }
+       $DB->delete(ProfileRight::getTable(), ['name' => Profile::RIGHT_INVENTORY]);
+
+       Profile::install(new Migration(self::MIGRATION_VERSION));
+      foreach ($profiles as $id => [$name, $expected]) {
+          $this->assertSame($expected, (int) ($this->rightsRow($id, Profile::RIGHT_INVENTORY)['rights'] ?? -1), $name);
+      }
+
+       $manager = (int) array_key_last(array_filter($profiles, static fn (array $profile): bool => ($profile[1] & PURGE) !== 0));
+       $DB->update(ProfileRight::getTable(), ['rights' => READ], ['profiles_id' => $manager, 'name' => Profile::RIGHT_INVENTORY]);
+       Profile::install(new Migration(self::MIGRATION_VERSION));
+       $this->assertSame(READ, (int) ($this->rightsRow($manager, Profile::RIGHT_INVENTORY)['rights'] ?? -1));
+   }
+
+    /** Issue #709, première installation : Admin et Technician font les inventaires sans pouvoir les supprimer. */
+   public function testFirstInstallGivesInventoriesWithoutDeletionToOperationalProfiles(): void {
+       Profile::uninstall();
+       Profile::install(new Migration(self::MIGRATION_VERSION));
+
+       $this->assertSame(READ | UPDATE, (int) ($this->rightsRow($this->profileId('Technician'), Profile::RIGHT_INVENTORY)['rights'] ?? -1));
+       $this->assertSame(READ | UPDATE, (int) ($this->rightsRow($this->profileId('Admin'), Profile::RIGHT_INVENTORY)['rights'] ?? -1));
+       $this->assertSame(0, (int) ($this->rightsRow($this->profileId('Observer'), Profile::RIGHT_INVENTORY)['rights'] ?? -1));
    }
 
     /**

@@ -20015,3 +20015,52 @@ msgstr ""
 #: templates/equipment_tab.html.twig
 msgid "Personnes affectées à ce lieu"
 msgstr ""
+
+#: src/PhysicalInventory.php:183
+msgid ""
+"Cette campagne est clôturée ou contient des scans : cochez la case de "
+"confirmation pour la supprimer."
+msgstr ""
+
+#: templates/physicalinventory_form.html.twig
+#, php-format
+msgid ""
+"%d scan disparaît définitivement, avec le rapport et la liste des lignes "
+"supprimées."
+msgid_plural ""
+"%d scans disparaissent définitivement, avec le rapport et la liste des "
+"lignes supprimées."
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/physicalinventory_form.html.twig
+msgid ""
+"Aucun matériel n'a été scanné : la campagne est supprimée définitivement, "
+"aucune preuve n'est perdue."
+msgstr ""
+
+#: templates/physicalinventory_form.html.twig
+msgid "Cette campagne contient déjà des scans."
+msgstr ""
+
+#: templates/physicalinventory_form.html.twig
+msgid "Cette campagne est clôturée : son rapport est une preuve d'inventaire."
+msgstr ""
+
+#: templates/physicalinventory_form.html.twig
+msgid "Exporter le rapport en CSV"
+msgstr ""
+
+#: templates/physicalinventory_form.html.twig
+msgid "J'ai compris : supprimer la campagne, ses scans et son rapport."
+msgstr ""
+
+#: templates/physicalinventory_form.html.twig
+msgid ""
+"Le matériel n'est pas modifié : une date de dernier inventaire déjà posée "
+"sur une fiche reste en place."
+msgstr ""
+
+#: templates/physicalinventory_form.html.twig
+msgid "Son rapport disparaît définitivement."
+msgstr ""

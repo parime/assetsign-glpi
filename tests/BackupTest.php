@@ -183,6 +183,7 @@ final class BackupTest extends TestCase
                 Profile::RIGHT_CAMPAIGN,
                 Profile::RIGHT_CHARTER,
                 Profile::RIGHT_EXEMPTION,
+                Profile::RIGHT_INVENTORY,
                 Profile::RIGHT_TAB_TICKET_HANDOVER,
                 Profile::RIGHT_TAB_TICKET_PREPARATION,
                 Profile::RIGHT_TAB_TICKET_CUSTODY,

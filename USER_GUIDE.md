@@ -812,8 +812,7 @@ GLPI), *À un autre emplacement* (scanné ici, mais GLPI le place ailleurs), *Ab
 ce lieu, pas scanné), *En trop* (code qui ne correspond à aucun matériel de vos entités). L'export
 CSV sert de preuve d'inventaire ; **Clôturer la campagne** fige le rapport. Le plugin ne corrige
 jamais le parc : corrigez les écarts depuis la fiche du matériel. Seule la date du dernier inventaire
-physique du matériel scanné peut être posée, si l'entité l'a choisi (désactivé par défaut). Il faut le droit de lecture
-AssetSign pour consulter, et le droit de modification pour créer une campagne et scanner ; seul le
+physique du matériel scanné peut être posée, si l'entité l'a choisi (désactivé par défaut). Seul le
 matériel de vos entités est pris en compte.
 
 - **Filtrer le rapport** : un filtre par colonne (résultat, matériel, numéro de série, emplacement
@@ -824,6 +823,16 @@ matériel de vos entités est pris en compte.
   *Absent* et peut être scanné de nouveau. La ligne reste visible sous le rapport, dans « Lignes
   supprimées du rapport », avec le nom de la personne et la date. Un matériel *Absent* n'a pas de
   corbeille : il n'a pas été scanné.
+- **Renommer une campagne** : bouton « Renommer » à côté de son nom, campagne ouverte ou clôturée. Les scans et
+  le rapport ne changent pas.
+- **Supprimer une campagne** (un essai, par exemple) : « Supprimer cette campagne », en bas de sa page. Si elle est
+  clôturée ou contient des scans, la page dit ce qui disparaît, propose l'export CSV et demande de cocher une case.
+  La suppression est définitive et inscrite dans les journaux de GLPI ; les fiches du matériel ne changent pas.
+- **Droits** : ligne « Inventaires physiques » (Administration > Profils > onglet AssetSign). « Lecture » pour
+  consulter et exporter ; « Modifier » pour créer, renommer, scanner et clôturer ; « Supprimer définitivement » pour
+  supprimer une campagne. À la mise à jour, chaque profil garde la lecture et la modification qu'il avait par les
+  droits des attributions ; seuls les profils administrateurs et ceux qui modifient la configuration du plugin
+  reçoivent la suppression. Les autres l'obtiennent si un administrateur la coche.
 
 ### Calendrier des échéances
 
@@ -1803,8 +1812,8 @@ The **reconciliation report** classifies each item: *Found* (scanned, stored in 
 GLPI), *At another location* (scanned here, but GLPI places it elsewhere), *Missing* (expected in
 this location, not scanned), *Extra* (a code matching no item of your entities). The CSV export is
 the inventory evidence; **Close the campaign** freezes the report. The plugin never changes the
-fleet: fix the gaps from the item's form. Viewing requires the AssetSign read right; creating a
-campaign and scanning require the update right; only items of your entities are taken into account.
+fleet: fix the gaps from the item's form. Only items of your entities are taken into
+account.
 
 - **Filter the report**: one filter per column (result, item, serial number, location in GLPI, scan
   location, scan), ignoring accents and case. Filters stay in place while you scan. The CSV export
@@ -1813,6 +1822,15 @@ campaign and scanning require the update right; only items of your entities are 
   campaign is open and with the update right. An expected item becomes *Missing* again and can be
   scanned again. The row stays visible below the report, under "Rows deleted from the report", with
   the person's name and the date. A *Missing* item has no bin: it was not scanned.
+- **Rename a campaign**: "Rename" button next to its name, whether the campaign is open or closed. Scans and report
+  do not change.
+- **Delete a campaign** (a trial, for example): "Delete this campaign", at the bottom of its page. If it is closed or
+  contains scans, the page says what disappears, offers the CSV export and asks you to tick a box. The deletion is
+  permanent and recorded in the GLPI logs; the items' records do not change.
+- **Rights**: "Physical inventories" row (Administration > Profiles > AssetSign tab). "Read" to view and export;
+  "Update" to create, rename, scan and close; "Delete permanently" to delete a campaign. On upgrade, each profile
+  keeps the read and update access it had through the assignment rights; only administrator profiles and those that
+  can change the plugin setup receive the deletion. Others get it when an administrator ticks it.
 
 ### Working offline with the mobile app
 

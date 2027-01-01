@@ -19346,3 +19346,34 @@ msgid_plural "%d personnes que vous ne pouvez pas voir"
 msgstr[0] "%d osoba, której nie widzisz"
 msgstr[1] "%d osoby, których nie widzisz"
 msgstr[2] "%d osób, których nie widzisz"
+
+msgid "Cette campagne est clôturée ou contient des scans : cochez la case de confirmation pour la supprimer."
+msgstr "Ta kampania jest zamknięta lub zawiera skany: zaznacz pole potwierdzenia, aby ją usunąć."
+
+msgid "Aucun matériel n'a été scanné : la campagne est supprimée définitivement, aucune preuve n'est perdue."
+msgstr "Nie zeskanowano żadnego sprzętu: kampania zostanie trwale usunięta, żaden dowód nie zostanie utracony."
+
+msgid "Cette campagne contient déjà des scans."
+msgstr "Ta kampania zawiera już skany."
+
+msgid "Cette campagne est clôturée : son rapport est une preuve d'inventaire."
+msgstr "Ta kampania jest zamknięta: jej raport jest dowodem inwentaryzacji."
+
+msgid "Son rapport disparaît définitivement."
+msgstr "Jej raport zostanie trwale usunięty."
+
+msgid "Exporter le rapport en CSV"
+msgstr "Eksportuj raport do CSV"
+
+msgid "J'ai compris : supprimer la campagne, ses scans et son rapport."
+msgstr "Rozumiem: usuń kampanię, jej skany i raport."
+
+msgid "Le matériel n'est pas modifié : une date de dernier inventaire déjà posée sur une fiche reste en place."
+msgstr "Sprzęt nie jest zmieniany: data ostatniej inwentaryzacji zapisana już w karcie pozostaje bez zmian."
+
+#, php-format
+msgid "%d scan disparaît définitivement, avec le rapport et la liste des lignes supprimées."
+msgid_plural "%d scans disparaissent définitivement, avec le rapport et la liste des lignes supprimées."
+msgstr[0] "%d skan zostanie trwale usunięty wraz z raportem i listą usuniętych wierszy."
+msgstr[1] "%d skany zostaną trwale usunięte wraz z raportem i listą usuniętych wierszy."
+msgstr[2] "%d skanów zostanie trwale usuniętych wraz z raportem i listą usuniętych wierszy."

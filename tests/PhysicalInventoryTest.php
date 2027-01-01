@@ -18,6 +18,7 @@
 namespace GlpiPlugin\Assetsign\Tests;
 
 use GlpiPlugin\Assetsign\PhysicalInventory;
+use GlpiPlugin\Assetsign\Profile;
 
 /**
  * Issue #368 : inventaire physique par scan des etiquettes QR.
@@ -361,5 +362,103 @@ final class PhysicalInventoryTest extends AssetsignTestCase
            'self_url' => '/plugins/assetsign/front/physicalinventory.form.php?id=' . $campaign->getID(),
            'can_scan' => $canScan,
        ]);
+   }
+
+    /** @return list<string> messages des journaux de GLPI pour une campagne */
+   private function logs(int $id): array {
+       global $DB;
+
+       return array_column(iterator_to_array($DB->request([
+           'SELECT' => ['message'],
+           'FROM'   => 'glpi_events',
+           'WHERE'  => ['message' => ['LIKE', '%n° ' . $id . ' %'], 'service' => 'inventory'],
+           'ORDER'  => 'id',
+       ]), false), 'message');
+   }
+
+    /** Issue #709 : une campagne se renomme, ouverte ou clôturée, sans toucher à ses scans. */
+   public function testRenamesAnOpenOrClosedCampaign(): void {
+       $entityId = $this->createTestEntity(0, 'PHPUnit Inventaire renommer');
+       $campaign = $this->campaign($entityId, $this->createTestLocation('PHPUnit salle renommer'));
+       $campaign->recordScan('SN-RENOMMER', 2, [$entityId]);
+
+       $campaign->rename("  Rez-de-chaussée\n 2027 ");
+       $this->assertSame('Rez-de-chaussée 2027', $campaign->fields['name']);
+       $campaign->close();
+       $campaign->rename('Archives <b>');
+       $reloaded = new PhysicalInventory();
+       $this->assertTrue($reloaded->getFromDB($campaign->getID()));
+       $this->assertSame('Archives <b>', $reloaded->fields['name']);
+       $this->assertFalse($reloaded->isOpen());
+       $this->assertSame(1, $reloaded->countScans());
+       $this->assertCount(2, $this->logs($campaign->getID()));
+
+       // Même nom : rien à enregistrer. Vide ou trop long : refusé.
+       $campaign->rename('Archives <b>');
+       $this->assertCount(2, $this->logs($campaign->getID()));
+      foreach ([" \t ", str_repeat('é', 256)] as $name) {
+         try {
+             $campaign->rename($name);
+             $this->fail('Nom accepté.');
+         } catch (\RuntimeException $e) {
+             $this->assertNotSame('', $e->getMessage());
+         }
+      }
+       $this->assertSame('Archives <b>', $campaign->fields['name']);
+   }
+
+    /** Issue #709 : la suppression a son droit, distinct de la modification. */
+   public function testDeletionHasItsOwnRight(): void {
+       $entityId = $this->createTestEntity(0, 'PHPUnit Inventaire droits');
+       $campaign = $this->campaign($entityId, $this->createTestLocation('PHPUnit salle droits'));
+       $id = $campaign->getID();
+       $saved = $_SESSION['glpiactiveprofile'][Profile::RIGHT_INVENTORY] ?? 0;
+      try {
+         foreach ([
+            [0, false, false, false],
+            [READ, true, false, false],
+            [READ | UPDATE, true, true, false],
+            [READ | PURGE, true, false, true],
+         ] as [$rights, $read, $update, $purge]) {
+             $_SESSION['glpiactiveprofile'][Profile::RIGHT_INVENTORY] = $rights;
+             $this->assertSame([$read, $update, $purge], [(bool) $campaign->can($id, READ), (bool) $campaign->can($id, UPDATE), (bool) $campaign->can($id, PURGE)], "droits $rights");
+         }
+      } finally {
+          $_SESSION['glpiactiveprofile'][Profile::RIGHT_INVENTORY] = $saved;
+      }
+   }
+
+    /** Issue #709 : sans confirmation, rien n'est supprimé dès qu'il y a des scans ou une clôture. */
+   public function testDeletionNeedsAConfirmationWhenThereIsAProof(): void {
+       global $DB;
+
+       $entityId = $this->createTestEntity(0, 'PHPUnit Inventaire suppression');
+       $room = $this->createTestLocation('PHPUnit salle suppression');
+       $computer = $this->computer($entityId, 'PHPUNIT-INV-GARDE', $room, 'SN-GARDE');
+
+       $empty = $this->campaign($entityId, $room);
+       $this->assertFalse($empty->getDeletionImpact()['needs_confirmation']);
+       $this->assertTrue($empty->delete(['id' => $empty->getID()], true));
+
+       $closed = $this->campaign($entityId, $room);
+       $closed->close();
+       $this->assertFalse($closed->delete(['id' => $closed->getID()], true));
+       $this->assertSame(1, countElementsInTable(PhysicalInventory::getTable(), ['id' => $closed->getID()]));
+
+       $campaign = $this->campaign($entityId, $room);
+       $id = $campaign->getID();
+       $campaign->recordScan('SN-GARDE', 2, [$entityId]);
+       $campaign->recordScan('SN-INCONNU', 2, [$entityId]);
+       $scan = $DB->request(['FROM' => PhysicalInventory::SCANS_TABLE, 'WHERE' => ['physicalinventories_id' => $id, 'code' => 'SN-INCONNU']])->current();
+       $this->assertNotNull($campaign->deleteScan((int) $scan['id'], 2, [$entityId]));
+       $this->assertSame(['scans' => 2, 'is_closed' => false, 'needs_confirmation' => true], $campaign->getDeletionImpact());
+       $this->assertFalse($campaign->delete(['id' => $id], true));
+       $this->assertSame(2, countElementsInTable(PhysicalInventory::SCANS_TABLE, ['physicalinventories_id' => $id]));
+
+       $this->assertTrue($campaign->delete(['id' => $id, '_confirm_scans' => true], true));
+       $this->assertSame(0, countElementsInTable(PhysicalInventory::getTable(), ['id' => $id]));
+       $this->assertSame(0, countElementsInTable(PhysicalInventory::SCANS_TABLE, ['physicalinventories_id' => $id]));
+       $this->assertCount(1, $this->logs($id));
+       $this->assertTrue((new \Computer())->getFromDB($computer->getID()));
    }
 }
