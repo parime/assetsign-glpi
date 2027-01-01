@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [2.64.0] - 2027-01-01
 
+- Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).
+
 ### Added
 
 - **Saisie conservée après un refus.** Quand GLPI refuse un formulaire du plugin (campagne, charte, conditions
