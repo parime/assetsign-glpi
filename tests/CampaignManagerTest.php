@@ -139,8 +139,8 @@ final class CampaignManagerTest extends AssetsignTestCase
        $this->assertFalse(Campaign::isEligibleManager(0, $child, true));
 
        $campaign = $this->campaign($child);
-       $campaign->setManager($inChild);
-       $this->assertSame($inChild, (int) $campaign->fields['users_id_manager']);
+       $campaign->setManagers([$inChild]);
+       $this->assertSame([$inChild], $campaign->managerIds());
        $this->assertTrue($campaign->canBeFollowedBy($inChild));
        $this->assertFalse($campaign->canBeFollowedBy($fromAbove));
        $this->assertFalse($campaign->canBeFollowedBy(0));
@@ -148,10 +148,10 @@ final class CampaignManagerTest extends AssetsignTestCase
        $this->assertSame([], Campaign::managedBy(0));
 
       try {
-          $campaign->setManager($inParent);
+          $campaign->setManagers([$inParent]);
           $this->fail('Une personne hors du périmètre ne peut pas être responsable.');
       } catch (\RuntimeException $e) {
-          $this->assertSame($inChild, (int) $campaign->fields['users_id_manager']);
+          $this->assertSame([$inChild], $campaign->managerIds());
       }
 
        // Habilitation retirée après la nomination : la campagne n'est plus accessible.
@@ -159,11 +159,11 @@ final class CampaignManagerTest extends AssetsignTestCase
        $this->assertFalse($campaign->canBeFollowedBy($inChild));
        $this->assertSame([], Campaign::managedBy($inChild));
 
-       $campaign->setManager(0);
-       $this->assertSame(0, (int) $campaign->fields['users_id_manager']);
+       $campaign->setManagers([]);
+       $this->assertSame([], $campaign->managerIds());
        $campaign->close();
        $this->expectException(\RuntimeException::class);
-       $campaign->setManager($fromAbove);
+       $campaign->setManagers([$fromAbove]);
    }
 
    public function testLaunchRefusesAManagerOutOfScope(): void {
@@ -173,7 +173,7 @@ final class CampaignManagerTest extends AssetsignTestCase
        $input = ['name' => 'PHPUnit lancement', 'entities_id' => $entityId, 'is_recursive' => false, 'groups_id' => 0, 'profiles_id' => 0, 'date_deadline' => ''];
 
        $campaign = Campaign::launch($input + ['users_id_manager' => $manager]);
-       $this->assertSame($manager, (int) $campaign->fields['users_id_manager']);
+       $this->assertSame([$manager], $campaign->managerIds());
 
        $this->expectException(\RuntimeException::class);
        Campaign::launch($input + ['users_id_manager' => $outsider]);
@@ -286,7 +286,7 @@ final class CampaignManagerTest extends AssetsignTestCase
        $this->assertStringNotContainsString('name="close_campaign"', $renderer->render('@assetsign/my_campaign.html.twig', $common + ['can_close' => false, 'back_url' => '/x']));
 
        $form = $common + [
-           'configuration' => $summary, 'manager_name' => 'Olga', 'manager_dropdown' => '', 'gap_labels' => Attestation::getGapLabels(),
+           'configuration' => $summary, 'managers' => ['Olga'], 'manager_dropdown' => '', 'gap_labels' => Attestation::getGapLabels(),
            'charter' => null, 'can_manage' => true, 'list_url' => '/x', 'attestation_url' => '/x', 'ticket_url' => '/x',
            'deletion_impact' => $campaign->getDeletionImpact(),
        ];

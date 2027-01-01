@@ -101,12 +101,13 @@ final class EquipmentExemption
    /**
     * Dérogations en cours ; une seule requête, quel que soit le nombre de personnes ou de lieux.
     *
+    * @param list<int> $onlyIds toutes les fiches si vide
     * @return array<int, array<int, array<string, mixed>>> personne ou lieu => profil => dérogation
     */
-   public static function running(string $target, int $onlyId = 0): array {
+   public static function running(string $target, array $onlyIds = []): array {
       global $DB;
 
-      $where = ['itemtype' => $target] + ($onlyId > 0 ? ['items_id' => $onlyId] : []) + self::runningCriteria();
+      $where = ['itemtype' => $target] + ($onlyIds !== [] ? ['items_id' => $onlyIds] : []) + self::runningCriteria();
       $running = [];
       foreach ($DB->request(['FROM' => self::TABLE, 'WHERE' => $where, 'ORDER' => ['date_end', 'id']]) as $row) {
          $running[(int) $row['items_id']][(int) $row[self::PROFILE_FIELD]] = [

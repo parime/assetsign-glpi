@@ -22,38 +22,46 @@
         <form data-assetsign-keep="campaign" method="post" action="{{ action }}" id="assetsign-campaign-new">
           <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
           <input type="hidden" name="entities_id" value="{{ entity_id }}">
-          <div class="mb-3">
-            <label class="form-check">
-              <input type="radio" class="form-check-input" name="type" value="0" checked>
-              <span class="form-check-label"><strong>{{ __('Attestation de détention du matériel', 'assetsign') }}</strong>
-                <span class="d-block text-muted">{{ __('Chaque personne du périmètre qui détient au moins un matériel géré reçoit sa liste (figée à la date du lancement) à confirmer en signant, ou sur laquelle signaler un écart. Les personnes sans e-mail la retrouvent dans « Mes documents à signer ».', 'assetsign') }}</span></span>
-            </label>
-            <label class="form-check">
-              <input type="radio" class="form-check-input" name="type" value="1"{{ charter_ready ? '' : ' disabled' }}>
-              <span class="form-check-label"><strong>{{ __('Signature de la charte informatique', 'assetsign') }}</strong>
-                <span class="d-block text-muted">{{ __('Chaque personne du périmètre signe la charte choisie, dans sa révision en vigueur (texte figé au lancement). À la date limite, un ticket liste les personnes qui ne l\'ont pas signée.', 'assetsign') }}</span>
-                {# Issue #517 : charte à faire signer, parmi celles de l'entité. #}
-                {% if charters|length > 0 %}
-                  <span class="d-block mt-1">
-                    <span class="form-label mb-1 d-block">{{ __('Charte informatique', 'assetsign') }}</span>
-                    <select class="form-select" name="charters_id" id="campaign-charter" aria-label="{{ __('Charte informatique', 'assetsign') }}">
-                      {% for c in charters %}
-                        <option value="{{ c.id }}">{{ __('%1$s, révision %2$s', 'assetsign')|format(c.name, c.revision) }}</option>
-                      {% endfor %}
-                    </select>
-                  </span>
-                {% endif %}
-                {% if not charter_ready %}<span class="d-block text-warning">{{ __('Aucune charte informatique n\'est configurée pour cette entité : renseignez la charte du gabarit de remise par défaut ou le lien vers la charte dans la Configuration.', 'assetsign') }}</span>{% endif %}</span>
-            </label>
+          {# Issue #696 : une aide par choix ; la charte à choisir n'est montrée qu'avec son type de campagne. #}
+          <fieldset class="mb-3">
+            <legend class="form-label">{{ __('Type de campagne', 'assetsign') }}</legend>
+            <div class="d-flex flex-wrap align-items-center gap-1 mb-2">
+              <div class="form-check mb-0">
+                <input type="radio" class="form-check-input" name="type" value="0" id="campaign-type-holding" checked>
+                <label class="form-check-label fw-bold" for="campaign-type-holding">{{ __('Attestation de détention du matériel', 'assetsign') }}</label>
+              </div>
+              {% embed '@assetsign/components/help.html.twig' with {id: 'assetsign-tip-campaign-type-holding', subject: __('Attestation de détention du matériel', 'assetsign')} only %}{% block help %}{{ __('Chaque personne du périmètre qui détient au moins un matériel géré reçoit sa liste (figée à la date du lancement) à confirmer en signant, ou sur laquelle signaler un écart. Les personnes sans e-mail la retrouvent dans « Mes documents à signer ».', 'assetsign') }}{% endblock %}{% endembed %}
+            </div>
+            <div class="d-flex flex-wrap align-items-center gap-1 mb-2">
+              <div class="form-check mb-0">
+                <input type="radio" class="form-check-input" name="type" value="1" id="campaign-type-charter"{{ charter_ready ? '' : ' disabled' }}>
+                <label class="form-check-label fw-bold" for="campaign-type-charter">{{ __('Signature de la charte informatique', 'assetsign') }}</label>
+              </div>
+              {% embed '@assetsign/components/help.html.twig' with {id: 'assetsign-tip-campaign-type-charter', subject: __('Signature de la charte informatique', 'assetsign')} only %}{% block help %}{{ __('Chaque personne du périmètre signe la charte choisie, dans sa révision en vigueur (texte figé au lancement). À la date limite, un ticket liste les personnes qui ne l\'ont pas signée.', 'assetsign') }}{% endblock %}{% endembed %}
+            </div>
+            {# Issue #517 : charte à faire signer, parmi celles de l'entité. #}
+            {% if charters|length > 0 %}
+              <div class="ps-4 mb-2" data-assetsign-shown-by="campaign-type-charter">
+                <label class="form-label" for="campaign-charter">{{ __('Charte informatique', 'assetsign') }}</label>
+                <select class="form-select" name="charters_id" id="campaign-charter">
+                  {% for c in charters %}
+                    <option value="{{ c.id }}">{{ __('%1$s, révision %2$s', 'assetsign')|format(c.name, c.revision) }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+            {% endif %}
+            {% if not charter_ready %}<p class="ps-4 mb-2 text-warning">{{ __('Aucune charte informatique n\'est configurée pour cette entité : renseignez la charte du gabarit de remise par défaut ou le lien vers la charte dans la Configuration.', 'assetsign') }}</p>{% endif %}
             {# Issue #670 #}
             {% if office_ready|default(false) %}
-              <label class="form-check">
-                <input type="radio" class="form-check-input" name="type" value="3">
-                <span class="form-check-label"><strong>{{ __('Confirmation du bureau d\'appartenance', 'assetsign') }}</strong>
-                  <span class="d-block text-muted">{{ __('Chaque personne du périmètre voit le lieu de sa fiche GLPI, avec son contour sur le plan s\'il est dessiné. Elle confirme en un clic, sans signature, ou propose le bon bureau. Sa fiche ne change que si vous appliquez la correction depuis le suivi.', 'assetsign') }}</span></span>
-              </label>
+            <div class="d-flex flex-wrap align-items-center gap-1 mb-2">
+              <div class="form-check mb-0">
+                <input type="radio" class="form-check-input" name="type" value="3" id="campaign-type-office">
+                <label class="form-check-label fw-bold" for="campaign-type-office">{{ __('Confirmation du bureau d\'appartenance', 'assetsign') }}</label>
+              </div>
+              {% embed '@assetsign/components/help.html.twig' with {id: 'assetsign-tip-campaign-type-office', subject: __('Confirmation du bureau d\'appartenance', 'assetsign')} only %}{% block help %}{{ __('Chaque personne du périmètre voit le lieu de sa fiche GLPI, avec son contour sur le plan s\'il est dessiné. Elle confirme en un clic, sans signature, ou propose le bon bureau. Sa fiche ne change que si vous appliquez la correction depuis le suivi.', 'assetsign') }}{% endblock %}{% endembed %}
+            </div>
             {% endif %}
-          </div>
+          </fieldset>
           <div class="row g-3">
             <div class="col-md-6">
               <label class="form-label" for="campaign-name">{{ __('Nom de la campagne', 'assetsign') }}</label>
@@ -73,9 +81,11 @@
             </div>
             {# Issue #573 : liste générée par GLPI (User::dropdown()). #}
             <div class="col-md-6">
-              <label class="form-label">{{ __('Responsable de la campagne (facultatif)', 'assetsign') }}</label>
+              <div class="d-flex flex-wrap align-items-center gap-1 mb-2">
+                <label class="form-label mb-0" for="dropdown_users_id_manager__696">{{ __('Responsables de la campagne (facultatif)', 'assetsign') }}</label>
+                {% embed '@assetsign/components/help.html.twig' with {id: 'assetsign-tip-managers', subject: __('Responsables de la campagne', 'assetsign')} only %}{% block help %}{{ __('Chaque responsable suit l\'avancement de la campagne depuis « Mon matériel et mes documents », même sans droit sur AssetSign. Il peut ajouter ou ignorer des personnes, et clôturer la campagne quand tout le monde a répondu ou que la date limite est passée.', 'assetsign') }}{% endblock %}{% endembed %}
+              </div>
               <div>{{ manager_dropdown|raw }}</div>
-              <div class="form-text">{{ __('Cette personne suit l\'avancement de la campagne depuis « Mon matériel et mes documents », même sans droit sur AssetSign.', 'assetsign') }}</div>
             </div>
           </div>
           {{ include('@assetsign/_campaign_scope.html.twig', {scope: scope}, with_context = false) }}
@@ -85,6 +95,7 @@
           <a href="{{ list_url }}" class="btn btn-link mt-3">{{ __('Retour aux campagnes', 'assetsign') }}</a>
         </form>
         <script src="{{ config('root_doc') }}/plugins/assetsign/js/campaign/audience.js?v={{ constant('PLUGIN_ASSETSIGN_VERSION') }}"></script>
+        <script src="{{ config('root_doc') }}/plugins/assetsign/js/shown-by.js?v={{ constant('PLUGIN_ASSETSIGN_VERSION') }}"></script>
       </div>
     </div>
   {% else %}
@@ -121,6 +132,10 @@
           <div class="small mt-1"><i class="ti ti-file-certificate me-1 text-muted"></i>{{ (campaign.type == 2 ? __('Conditions : %1$s, révision %2$s', 'assetsign') : __('Charte : %1$s, révision %2$s', 'assetsign'))|format(charter.name, campaign.charter_revision) }}{% if campaign.charter_revision_date %} ({{ campaign.charter_revision_date|formatted_date }}){% endif %}
           {% if campaign.is_on_demand %} <span class="badge bg-info-subtle text-info-emphasis">{{ __('Signature à la demande', 'assetsign') }}</span>{% endif %}</div>
         {% endif %}
+        {# Issue #698 : versions de la charte de cette campagne, et d'elle seule. #}
+        {% if versions_url|default('') %}
+          <div class="small mt-1"><a href="{{ versions_url }}"><i class="ti ti-history me-1"></i>{{ campaign.type == 2 ? __('Historique des conditions particulières', 'assetsign') : __('Historique des versions de la charte', 'assetsign') }}</a></div>
+        {% endif %}
         {% if is_charter and campaign.tickets_id > 0 %}
           <div class="small mt-1"><a href="{{ ticket_url ~ campaign.tickets_id }}"><i class="ti ti-ticket me-1"></i>{{ __('Ticket des non-signataires n°%d', 'assetsign')|format(campaign.tickets_id) }}</a></div>
         {% endif %}
@@ -141,7 +156,7 @@
 
     {{ include('@assetsign/_campaign_progress.html.twig', {progress: progress|default([]), campaign_id: campaign.id, action: action, csrf_token: csrf_token, can_update: can_update|default(false), is_task_running: is_task_running|default(false)}, with_context = false) }}
 
-    {# Issue #573 : configuration de la campagne, en lecture seule ; seul le responsable se change. #}
+    {# Issue #573 : configuration de la campagne, en lecture seule ; seuls les responsables se changent. #}
     <div class="card mb-3" id="assetsign-campaign-configuration">
       <div class="card-header"><h4 class="card-title mb-0"><i class="ti ti-adjustments me-2"></i>{{ __('Configuration de la campagne', 'assetsign') }}</h4></div>
       <div class="card-body">
@@ -154,8 +169,8 @@
           {% endfor %}
           {% if not manager_dropdown %}
             <div class="col-sm-6 col-lg-3 mb-2">
-              <dt class="text-muted small fw-normal">{{ __('Responsable de la campagne', 'assetsign') }}</dt>
-              <dd class="mb-0">{{ manager_name ?: __('Aucun', 'assetsign') }}</dd>
+              <dt class="text-muted small fw-normal">{{ __('Responsables de la campagne', 'assetsign') }}</dt>
+              <dd class="mb-0">{{ managers|default([])|join(', ') ?: __('Aucun', 'assetsign') }}</dd>
             </div>
           {% endif %}
         </dl>
@@ -163,13 +178,18 @@
           <form method="post" action="{{ action }}" class="border-top pt-3 mt-2">
             <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
             <input type="hidden" name="id" value="{{ campaign.id }}">
-            <label class="form-label">{{ __('Responsable de la campagne', 'assetsign') }}</label>
-            <div class="d-flex flex-wrap align-items-center gap-2">
-              <div>{{ manager_dropdown|raw }}</div>
-              <button type="submit" name="set_manager" value="1" class="btn btn-outline-secondary btn-sm"><i class="ti ti-device-floppy me-1"></i>{{ __('Enregistrer le responsable', 'assetsign') }}</button>
+            <div class="d-flex flex-wrap align-items-center gap-1 mb-2">
+              <label class="form-label mb-0" for="dropdown_users_id_manager__696">{{ __('Responsables de la campagne', 'assetsign') }}</label>
+              {% embed '@assetsign/components/help.html.twig' with {id: 'assetsign-tip-managers', subject: __('Responsables de la campagne', 'assetsign')} only %}{% block help %}{{ __('Chaque responsable suit l\'avancement de la campagne depuis « Mon matériel et mes documents », même sans droit sur AssetSign. Il peut ajouter ou ignorer des personnes, et clôturer la campagne quand tout le monde a répondu ou que la date limite est passée.', 'assetsign') }}{% endblock %}{% endembed %}
             </div>
-            <div class="form-text">{{ __('Cette personne suit l\'avancement de la campagne depuis « Mon matériel et mes documents », même sans droit sur AssetSign.', 'assetsign') }}</div>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <div class="flex-fill" style="max-width: 40rem;">{{ manager_dropdown|raw }}</div>
+              <button type="submit" name="set_manager" value="1" class="btn btn-outline-secondary btn-sm"><i class="ti ti-device-floppy me-1"></i>{{ __('Enregistrer les responsables', 'assetsign') }}</button>
+            </div>
           </form>
+        {% endif %}
+        {% if managers_without_access|default([]) is not empty %}
+          <div class="alert alert-warning d-block mt-3 mb-0"><i class="ti ti-user-off me-1"></i>{{ __('N\'ont plus accès à cette campagne (compte désactivé, supprimé ou sans habilitation dans son entité) : %s', 'assetsign')|format(managers_without_access|join(', ')) }}</div>
         {% endif %}
       </div>
     </div>

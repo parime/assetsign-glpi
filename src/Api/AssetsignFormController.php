@@ -52,7 +52,7 @@ final class AssetsignFormController
                // '?:' et non '??' : cf. commentaire equivalent dans l'ancien
                // front/assetsign.form.php (champ <input type="date"> present mais
                // vide, pas absent).
-               'sale_date'        => $post['sale_date'] ?: date('Y-m-d'),
+               'sale_date'        => ($post['sale_date'] ?? '') ?: date('Y-m-d'),
                'beneficiary_type' => (int) ($post['beneficiary_type'] ?? 0),
                'external_name'    => (string) ($post['external_name'] ?? ''),
                'external_contact' => (string) ($post['external_contact'] ?? ''),
@@ -469,7 +469,7 @@ final class AssetsignFormController
 
    public function updateVenteDetails(Assetsign $assetsign, array $post): void {
        // '?:' et non '??' : meme raison que createManual() ci-dessus.
-       $saleDate = (string) ($post['sale_date'] ?: date('Y-m-d'));
+       $saleDate = (string) (($post['sale_date'] ?? '') ?: date('Y-m-d'));
        $assetsign->updateVenteDetails((float) ($post['price'] ?? 0), $saleDate);
    }
 

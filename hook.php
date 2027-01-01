@@ -259,6 +259,7 @@ function plugin_assetsign_target_purge(CommonDBTM $target): void {
    GroupingAllocation::onTargetPurge($target);
    if ($target instanceof User) {
        Grouping::onManagerPurge($target);
+       \GlpiPlugin\Assetsign\CampaignManagers::onUserPurge($target);
    }
 }
 

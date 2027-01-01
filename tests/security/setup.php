@@ -129,7 +129,7 @@ if (($argv[1] ?? '') === 'xss') {
     // Issue #636 : nom d'un groupe choisi pour la campagne.
     $DB->update('glpi_groups', ['name' => $canary, 'completename' => $canary], ['id' => $ids['group_A']]);
     $set('campaigns', [
-        'name' => $canary, 'users_id_manager' => $ids['partant_A'],
+        'name' => $canary,
         'people_scope' => (string) json_encode(['groups' => [$ids['group_A']], 'excluded_groups' => [$ids['group_A']]]),
     ], ['id' => $ids['campaign_A']]);
     // Issue #517 : nom, revision et texte d'une charte.
@@ -161,7 +161,11 @@ if (($argv[1] ?? '') === 'xss') {
     ]);
     $set('attestations', ['origin' => 1, 'added_reason' => $canary, 'comment' => $canary, 'items' => json_encode([['name' => $canary]])], ['id' => $ids['attestation_A']]);
     // Issue #670 : réponse à une confirmation de bureau.
-    $set('campaigns', ['name' => $canary, 'users_id_manager' => $ids['partant_A']], ['id' => $ids['campaign_office_A']]);
+    $set('campaigns', ['name' => $canary], ['id' => $ids['campaign_office_A']]);
+    // Issue #696 : responsables des deux campagnes de A, dont un au nom piégé.
+    foreach (['campaign_A', 'campaign_office_A'] as $managed) {
+        \GlpiPlugin\Assetsign\CampaignManagers::replace($ids[$managed], [$ids['partant_A'], $ids['equipier_A']], false);
+    }
     $set('attestations', ['comment' => $canary, 'location_name' => $canary], ['id' => $ids['attestation_office_A']]);
     $set('maintenances', ['comment' => $canary], ['id' => $ids['maintenance_A']]);
     $set('movements', ['comment' => $canary], ['id' => $ids['movement_A']]);
@@ -300,7 +304,8 @@ if (($argv[1] ?? '') === 'snapshot') {
     $snapshot['config_B'] = hash('sha256', (string) json_encode(iterator_to_array($DB->request(['FROM' => 'glpi_plugin_assetsign_configs', 'WHERE' => ['entities_id' => $b]]))));
     // Issue #573 : campagnes de B intactes (ni supprimees, ni cloturees, ni changees de responsable) ;
     // celle de A reste ouverte : son responsable ne peut pas la cloturer avant l'echeance.
-    $snapshot['campaigns_B'] = array_values(iterator_to_array($DB->request(['SELECT' => ['id', 'name', 'status', 'users_id_manager'], 'FROM' => 'glpi_plugin_assetsign_campaigns', 'WHERE' => ['entities_id' => $b], 'ORDER' => 'id'])));
+    $snapshot['campaigns_B'] = array_values(iterator_to_array($DB->request(['SELECT' => ['id', 'name', 'status'], 'FROM' => 'glpi_plugin_assetsign_campaigns', 'WHERE' => ['entities_id' => $b], 'ORDER' => 'id'])));
+    $snapshot['campaignmanagers_B'] = \GlpiPlugin\Assetsign\CampaignManagers::ofAll(array_map('intval', array_column($snapshot['campaigns_B'], 'id')));
     $snapshot['campaigns_A.status'] = array_column(iterator_to_array($DB->request(['SELECT' => ['status'], 'FROM' => 'glpi_plugin_assetsign_campaigns', 'WHERE' => ['entities_id' => $a], 'ORDER' => 'id']), false), 'status');
     // Issue #554 : seuils de stock bas de l'entite B.
     $snapshot['stockthresholds_B'] = hash('sha256', (string) json_encode(iterator_to_array($DB->request(['FROM' => 'glpi_plugin_assetsign_stockthresholds', 'WHERE' => ['entities_id' => $b]]))));
@@ -310,7 +315,7 @@ if (($argv[1] ?? '') === 'snapshot') {
     // Issue #652 : dérogations aux profils de B.
     $snapshot['equipmentexemptions_B'] = array_values(iterator_to_array($DB->request(['SELECT' => ['itemtype', 'items_id', 'justification', 'date_revoked'], 'FROM' => 'glpi_plugin_assetsign_equipmentexemptions', 'WHERE' => ['plugin_assetsign_equipmentprofiles_id' => array_merge([0], array_column($snapshot['equipmentprofiles_B'], 'id'))], 'ORDER' => 'id'])));
     // Issue #270 : plan et positions de B.
-    $snapshot['floorplans_B'] = array_values(iterator_to_array($DB->request(['SELECT' => ['id', 'documents_id', 'sha256'], 'FROM' => 'glpi_plugin_assetsign_floorplans', 'WHERE' => ['locations_id' => array_merge([0], array_column(iterator_to_array($DB->request(['SELECT' => ['id'], 'FROM' => 'glpi_locations', 'WHERE' => ['entities_id' => $b]]), false), 'id'))], 'ORDER' => 'id'])));
+    $snapshot['floorplans_B'] = array_values(iterator_to_array($DB->request(['SELECT' => ['id', 'documents_id', 'sha256', 'show_noncompliant', 'show_without_allocation', 'show_groupings'], 'FROM' => 'glpi_plugin_assetsign_floorplans', 'WHERE' => ['locations_id' => array_merge([0], array_column(iterator_to_array($DB->request(['SELECT' => ['id'], 'FROM' => 'glpi_locations', 'WHERE' => ['entities_id' => $b]]), false), 'id'))], 'ORDER' => 'id'])));
     $snapshot['floorplanitems_B'] = array_values(iterator_to_array($DB->request(['SELECT' => ['itemtype', 'items_id', 'pos_x', 'pos_y'], 'FROM' => 'glpi_plugin_assetsign_floorplanitems', 'WHERE' => ['plugin_assetsign_floorplans_id' => array_merge([0], array_column($snapshot['floorplans_B'], 'id'))], 'ORDER' => 'id'])));
     // Issue #657 : contours des lieux de B.
     $snapshot['floorplanoutlines_B'] = array_values(iterator_to_array($DB->request(['SELECT' => ['locations_id', 'points'], 'FROM' => 'glpi_plugin_assetsign_floorplanoutlines', 'WHERE' => ['locations_id' => array_merge([0], array_column(iterator_to_array($DB->request(['SELECT' => ['id'], 'FROM' => 'glpi_locations', 'WHERE' => ['entities_id' => $b]]), false), 'id'))], 'ORDER' => 'id'])));
@@ -529,9 +534,9 @@ foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
     ]);
     $ids['campaign_' . $suffix] = $insert('glpi_plugin_assetsign_campaigns', [
         'entities_id' => $entity, 'name' => 'Campagne securite ' . $suffix,
-        // Issue #573 : le technicien (habilite sur A seulement) est nomme responsable des deux.
-        'users_id_manager' => $technician,
     ]);
+    // Issue #573 : le technicien (habilite sur A seulement) est nomme responsable des deux.
+    \GlpiPlugin\Assetsign\CampaignManagers::replace($ids['campaign_' . $suffix], [$technician], false);
     // Issue #517 : charte informatique propre a l'entite (sans les sous-entites).
     $ids['charter_' . $suffix] = $insert('glpi_plugin_assetsign_charters', [
         'entities_id' => $entity, 'is_recursive' => 0, 'is_active' => 1, 'name' => 'Charte securite ' . $suffix,
@@ -841,6 +846,11 @@ foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
     $ids['plan_todo_' . $suffix] = $toDraw->getID();
     $planA = \GlpiPlugin\Assetsign\FloorPlan::forLocation($ids['plan_place_A']);
     \GlpiPlugin\Assetsign\FloorPlanOutlines::save($planA, $planOffice, [[10.0, 10.0], [40.0, 10.0], [40.0, 40.0]]);
+    // Issues #701 et #703 : les trois options d'affichage du plan de A, et un regroupement de chaque entite.
+    $planA->update(['id' => $planA->getID()] + array_fill_keys(\GlpiPlugin\Assetsign\FloorPlanOverlay::OPTIONS, 1));
+    $DB->updateOrInsert('glpi_plugin_assetsign_groupingallocations', [
+        'itemtype' => 'Location', 'items_id' => $planOffice->getID(), 'plugin_assetsign_groupings_id' => $ids['grouping_' . $suffix],
+    ], ['itemtype' => 'Location', 'items_id' => $planOffice->getID()]);
     // Issue #668 : ce bureau est celui de l'equipier du responsable, dans la meme entite.
     $DB->update('glpi_users', ['locations_id' => $planOffice->getID()], ['id' => $ids['equipier_' . $suffix]]);
     // Issue #670 : confirmation du bureau. La personne partante signale un autre bureau, à appliquer par un

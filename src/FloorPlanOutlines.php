@@ -165,7 +165,9 @@ final class FloorPlanOutlines
          // Mêmes conditions que FloorPlan::canManage(), que drawable() contrôle à l'enregistrement.
          'can_edit' => $enabled && FloorPlan::canCreate() && (bool) $location->can($location->getID(), UPDATE),
          'area'     => self::area($points),
+         'entity'   => (int) $location->fields['entities_id'],
          'parents'  => '',
+         'inside'   => [],
       ] + self::shape($points);
    }
 
@@ -218,6 +220,7 @@ final class FloorPlanOutlines
             array_unshift($parents, $names[$id]);
             $id = $parentOf[$id];
          }
+         $outlines[$index]['inside'] = array_keys($seen);
          $outlines[$index]['parents'] = implode(' > ', array_filter($parents, static fn (string $name): bool => $name !== ''));
       }
 

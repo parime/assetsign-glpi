@@ -357,6 +357,8 @@ function plugin_init_assetsign(): void {
        }
         // Saisie rendue quand GLPI refuse un formulaire du plugin, sur ses pages et ses onglets.
         $PLUGIN_HOOKS[Hooks::ADD_JAVASCRIPT]['assetsign'][] = 'js/form-draft.js';
+        // Aide derrière un bouton « ? » (templates/components/help.html.twig), sur ses pages et ses onglets.
+        $PLUGIN_HOOKS[Hooks::ADD_JAVASCRIPT]['assetsign'][] = 'js/help.js';
         // Issue #377 : effacement des données hors ligne de l'appareil (autre compte, déconnexion, option retirée).
         \GlpiPlugin\Assetsign\OfflineApp::registerHooks((string) ($_SERVER['REQUEST_URI'] ?? ''));
     }

@@ -7,6 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Plan : dotation des lieux** (#701). Deux options par plan, désactivées par défaut : une icône dans le contour des
+  lieux non conformes à leur dotation, à côté de leur nom, et la mise en évidence des lieux sans dotation définie. Le
+  résultat est celui de la page Dotations. La légende donne le nombre de lieux, et la liste des lieux dit la même chose
+  en toutes lettres, avec un lien vers la dotation.
+- **Plan : couleur des regroupements** (#703). Une couleur se choisit dans la fiche du regroupement ; une option par
+  plan, désactivée par défaut, colore les contours en transparence, avec une légende. Un bureau prend le regroupement
+  de son étage ou de son bâtiment.
+- **Plusieurs responsables par campagne** (#696), choisis dans une liste à choix multiple de GLPI, au lancement ou
+  ensuite. Chacun suit la campagne, change la liste des personnes et la clôture, comme l'unique responsable d'avant, qui
+  est repris à la mise à jour. Les changements figurent dans l'historique de la campagne. Un responsable dont le compte
+  n'est plus actif ou habilité est signalé sur la page. API : `users_id_manager` accepte une personne ou une liste ; la
+  lecture donne `managers`.
+
+### Changed
+
+- **Explications derrière un « ? »** (#696, #698, #700) : types de campagne, responsables, choix des personnes, règles de
+  calcul de la page Dotations. Le bouton s'ouvre au clic, au toucher ou au clavier. Les avertissements restent visibles.
+- **Nouvelle campagne** (#696) : la liste des chartes n'apparaît que pour une campagne de charte.
+- **Liste des campagnes** (#698) : les filtres sont dans l'en-tête du tableau. L'historique des versions de la charte
+  s'ouvre depuis la campagne concernée et ne montre que sa charte ; celui de toutes les chartes reste dans « Chartes
+  informatiques ».
+
 ## [2.65.0] - 2027-01-01
 
 - Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).

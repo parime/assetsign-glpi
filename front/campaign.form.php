@@ -24,6 +24,7 @@ use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Assetsign\Attestation;
 use GlpiPlugin\Assetsign\Campaign;
 use GlpiPlugin\Assetsign\CampaignLogic;
+use GlpiPlugin\Assetsign\CampaignManagers;
 use GlpiPlugin\Assetsign\CampaignPeople;
 use GlpiPlugin\Assetsign\CampaignQueue;
 use GlpiPlugin\Assetsign\CampaignScope;
@@ -76,7 +77,7 @@ if (isset($_POST['launch']) || isset($_POST['count_people'])) {
       'charters_id'   => (int) ($_POST['charters_id'] ?? 0),
       'entities_id'   => $launchEntityId,
       'is_recursive'  => !empty($_POST['is_recursive']),
-      'users_id_manager' => (int) ($_POST['users_id_manager'] ?? 0),
+      'users_id_manager' => CampaignManagers::fromInput($_POST['users_id_manager'] ?? 0),
       'date_deadline' => (string) ($_POST['date_deadline'] ?? ''),
    ];
    if (isset($_POST['count_people'])) {
@@ -159,14 +160,14 @@ if ($id > 0 && (isset($_POST['rename']) || isset($_POST['queue_retry']))) {
    Html::redirect($selfUrl . '?id=' . $id);
 }
 
-// Issue #573 : responsable de la campagne, nommé ou changé après le lancement.
+// Issues #573 et #696 : responsables de la campagne, nommés ou changés après le lancement.
 if ($id > 0 && isset($_POST['set_manager'])) {
    if (!$campaign->can($id, UPDATE)) {
       throw new \Glpi\Exception\Http\AccessDeniedHttpException();
    }
    try {
-      $campaign->setManager((int) ($_POST['users_id_manager'] ?? 0));
-      Session::addMessageAfterRedirect(htmlescape(__('Responsable de la campagne enregistré.', 'assetsign')));
+      $campaign->setManagers(CampaignManagers::fromInput($_POST['users_id_manager'] ?? 0));
+      Session::addMessageAfterRedirect(htmlescape(__('Responsables de la campagne enregistrés.', 'assetsign')));
    } catch (\RuntimeException $e) {
       Session::addMessageAfterRedirect(htmlescape($e->getMessage()), false, ERROR);
    }
@@ -274,16 +275,14 @@ if ($id > 0 && ($_GET['export'] ?? '') === 'pdf') {
 
 Html::header(Campaign::getTypeName(1), $_SERVER['PHP_SELF'], 'assets', \GlpiPlugin\Assetsign\Menu::class, \GlpiPlugin\Assetsign\Campaign::class);
 
-// Issue #573 : responsable, choisi au lancement puis modifiable tant que la campagne est ouverte.
+// Issue #573 : responsables, choisis au lancement puis modifiables tant que la campagne est ouverte.
 $canSetManager = $id === 0 || ($campaign->isOpen() && !$campaign->isOnDemand() && (bool) $campaign->can($id, UPDATE));
-$managerDropdown = $canSetManager ? (string) User::dropdown([
-   'name'        => 'users_id_manager',
-   'value'       => $id > 0 ? (int) $campaign->fields['users_id_manager'] : 0,
-   'right'       => 'all',
-   'entity'      => $id > 0 ? (int) $campaign->fields['entities_id'] : Session::getActiveEntity(),
-   'entity_sons' => $id === 0 || !empty($campaign->fields['is_recursive']),
-   'display'     => false,
-]) : '';
+$managerDropdown = $canSetManager ? Campaign::managersDropdown(
+   $id > 0 ? $campaign->managerIds() : [],
+   $id > 0 ? (int) $campaign->fields['entities_id'] : (int) Session::getActiveEntity(),
+   $id === 0 || !empty($campaign->fields['is_recursive']),
+   696
+) : '';
 
 $launchCharters = [];
 if ($id === 0) {
@@ -317,7 +316,9 @@ TemplateRenderer::getInstance()->display('@assetsign/campaign_form.html.twig', [
    'gap_labels'       => $gapLabels,
    'can_manage'       => Session::haveRight(Profile::RIGHT_ASSETSIGN, UPDATE),
    'configuration'    => $id > 0 ? $campaign->getConfigurationSummary() : [],
-   'manager_name'     => $id > 0 && (int) $campaign->fields['users_id_manager'] > 0 ? getUserName((int) $campaign->fields['users_id_manager']) : '',
+   'managers'         => $id > 0 ? CampaignManagers::names($campaign->managerIds()) : [],
+   'managers_without_access' => $id > 0 && $campaign->isOpen() ? CampaignManagers::names(CampaignManagers::withoutAccess($campaign)) : [],
+   'versions_url'     => $id > 0 ? $campaign->versionsUrl() : '',
    'manager_dropdown' => $managerDropdown,
    'people'           => $id > 0 ? $people->viewData(isset($_GET['sync']), isset($_GET['sync_items'])) : null,
    'progress'         => $id > 0 ? CampaignQueue::progress($id) : [],

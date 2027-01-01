@@ -22,6 +22,7 @@
  */
 
 use Glpi\Application\View\TemplateRenderer;
+use GlpiPlugin\Assetsign\Campaign;
 use GlpiPlugin\Assetsign\Charter;
 use GlpiPlugin\Assetsign\CharterCompliance;
 use GlpiPlugin\Assetsign\CharterSchedule;
@@ -95,15 +96,7 @@ if (isset($_GET['prepare'])) {
       'default_deadline' => date('Y-m-d', strtotime('+' . CharterSchedule::deadlineDays($charter, $entitiesId) . ' days')),
       'entity_name'      => Dropdown::getDropdownName('glpi_entities', $entitiesId),
       'grc_note'         => Plugin::isPluginActive(GrcmanagerCharter::PLUGIN_KEY),
-      'manager_dropdown_safe_html' => (string) User::dropdown([
-         'name'        => 'users_id_manager',
-         'right'       => 'all',
-         'entity'      => $entitiesId,
-         'entity_sons' => !empty($charter->fields['is_recursive']),
-         'width'       => '100%',
-         'rand'        => 605,
-         'display'     => false,
-      ]),
+      'manager_dropdown_safe_html' => Campaign::managersDropdown([], $entitiesId, !empty($charter->fields['is_recursive']), 605),
       'page_url'         => $pageUrl,
       'self_url'         => $selfUrl,
    ]);

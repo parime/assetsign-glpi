@@ -1,0 +1,32 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issues #701 et #703 : ce que le plan montre en plus du matériel. Paramètres : plan, plan_options, form_url. #}
+<details class="card mb-2" data-plan-options>
+  <summary class="card-body py-2"><i class="ti ti-adjustments me-1" aria-hidden="true"></i>{{ __('Affichage de ce plan', 'assetsign') }}</summary>
+  <form method="post" action="{{ form_url }}" class="card-body pt-0">
+    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="id" value="{{ plan.id }}">
+    <p class="small text-secondary mb-2">{{ __('Ces choix valent pour toutes les personnes qui ouvrent ce plan.', 'assetsign') }}</p>
+    {% for option in plan_options %}
+      <div class="form-check form-switch mb-2">
+        <input class="form-check-input" type="checkbox" role="switch" name="{{ option.name }}" value="1" id="assetsign-{{ option.name }}"
+               {{ option.checked ? 'checked' : '' }} {{ option.available ? '' : 'disabled' }}{% if option.help %} aria-describedby="assetsign-{{ option.name }}-help"{% endif %}>
+        <label class="form-check-label" for="assetsign-{{ option.name }}">{{ option.label }}</label>
+        {% if option.help %}<div class="form-text mt-0" id="assetsign-{{ option.name }}-help">{{ option.help }}</div>{% endif %}
+      </div>
+    {% endfor %}
+    <button type="submit" name="plan_options" value="1" class="btn btn-sm btn-primary"><i class="ti ti-device-floppy me-1" aria-hidden="true"></i>{{ __('Enregistrer l\'affichage', 'assetsign') }}</button>
+  </form>
+</details>

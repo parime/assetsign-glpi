@@ -1,0 +1,21 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issues #696, #698 et #700 : aide derrière un bouton « ? », seul composant d'aide repliée du plugin.
+   À employer avec « embed », le texte dans le bloc « help », dans un conteneur « d-flex flex-wrap » : le texte
+   ouvert prend toute la largeur sous la ligne. Seules les explications se replient ; un avertissement (ce qui
+   est supprimé, bloqué ou envoyé) reste toujours visible.
+   Variables : id (unique dans la page, « assetsign-tip-… » : « assetsign-help-… » est pris par _page_help.html.twig), subject (ce que l'aide explique). Comportement : public/js/help.js. #}
+<button type="button" class="assetsign-help" data-assetsign-help aria-expanded="false" aria-controls="{{ id }}" aria-label="{{ __('Aide : %s', 'assetsign')|format(subject) }}" title="{{ __('Aide : %s', 'assetsign')|format(subject) }}"><i class="ti ti-help-circle" aria-hidden="true"></i></button>
+<div class="assetsign-help-text" id="{{ id }}" hidden>{% block help %}{% endblock %}</div>

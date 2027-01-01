@@ -17,9 +17,6 @@ msgstr ""
 msgid "Responsable de la campagne"
 msgstr "Ответственный за кампанию"
 
-msgid "Responsable de la campagne enregistré."
-msgstr "Ответственный за кампанию сохранён."
-
 msgid "Campagne supprimée."
 msgstr "Кампания удалена."
 
@@ -75,16 +72,6 @@ msgid "Tâche automatique"
 msgstr "Автоматическое действие"
 
 msgid ""
-"Cette personne ne peut pas être responsable : son compte doit être actif et "
-"habilité dans l'entité de la campagne."
-msgstr ""
-"Этот человек не может быть ответственным: его учётная запись должна быть "
-"активна и иметь права в организации кампании."
-
-msgid "Le responsable de cette campagne ne peut plus être modifié."
-msgstr "Ответственного за эту кампанию больше нельзя изменить."
-
-msgid ""
 "Vous pourrez clôturer cette campagne quand tout le monde aura répondu ou "
 "quand la date limite sera passée."
 msgstr ""
@@ -114,18 +101,8 @@ msgstr ""
 "Эта кампания содержит доказательства: подписанных ответов: %1$d, сообщённых "
 "расхождений: %2$d."
 
-msgid ""
-"Cette personne suit l'avancement de la campagne depuis « Mon matériel et mes "
-"documents », même sans droit sur AssetSign."
-msgstr ""
-"Этот человек следит за ходом кампании на странице «Моё оборудование и "
-"документы», даже без прав в AssetSign."
-
 msgid "Configuration de la campagne"
 msgstr "Параметры кампании"
-
-msgid "Enregistrer le responsable"
-msgstr "Сохранить ответственного"
 
 msgid "J'ai compris : supprimer la campagne et ses réponses."
 msgstr "Мне понятно: удалить кампанию и её ответы."
@@ -162,9 +139,6 @@ msgid ""
 msgstr ""
 "Пока никто не ответил: кампания и её приглашения удаляются безвозвратно, "
 "доказательства не теряются."
-
-msgid "Responsable de la campagne (facultatif)"
-msgstr "Ответственный за кампанию (необязательно)"
 
 msgid "Supprimer cette campagne"
 msgstr "Удалить эту кампанию"
@@ -17204,15 +17178,6 @@ msgstr "Кто получит запрос?"
 msgid "Inclure"
 msgstr "Включить"
 
-msgid ""
-"Listes vides : toutes les personnes de l'entité. Être dans un seul des "
-"groupes suffit. Avec des groupes et des profils, il faut un des groupes et "
-"un des profils."
-msgstr ""
-"Пустые списки: все сотрудники организации. Достаточно состоять в одной из "
-"групп. Если выбраны и группы, и профили, нужны одна из групп и один из "
-"профилей."
-
 msgid "Groupes à inclure"
 msgstr "Какие группы включить"
 
@@ -20659,8 +20624,11 @@ msgstr "Удалить это соответствие?"
 msgid "Supprimer cette archive ?"
 msgstr "Удалить этот архив?"
 
-msgid "Supprimer les réglages de cette entité et revenir à ceux de l'entité parente ?"
-msgstr "Удалить настройки этой организации и вернуться к настройкам родительской?"
+msgid ""
+"Supprimer les réglages de cette entité et revenir à ceux de l'entité "
+"parente ?"
+msgstr ""
+"Удалить настройки этой организации и вернуться к настройкам родительской?"
 
 msgid "Révoquer ce lien ? La personne ne pourra plus l'utiliser."
 msgstr "Отозвать эту ссылку? Человек больше не сможет ею воспользоваться."
@@ -20683,15 +20651,29 @@ msgstr "Группировка (включая вложенные)"
 msgid "Nombre de personnes prévu dans ce lieu"
 msgstr "Предусмотренное число сотрудников в этом местоположении"
 
-msgid "Comparé aux personnes dont ce lieu est choisi dans leur fiche GLPI. Vide : pas de contrôle."
-msgstr "Сравнивается с сотрудниками, у которых это местоположение указано в карточке GLPI. Пусто: без проверки."
+msgid ""
+"Comparé aux personnes dont ce lieu est choisi dans leur fiche GLPI. Vide : "
+"pas de contrôle."
+msgstr ""
+"Сравнивается с сотрудниками, у которых это местоположение указано в карточке "
+"GLPI. Пусто: без проверки."
 
 #, php-format
-msgid "Nombre de personnes prévu : indiquez un nombre de 0 à %d, ou rien pour ne pas le contrôler."
-msgstr "Предусмотренное число сотрудников: укажите число от 0 до %d или оставьте пустым, чтобы не проверять."
+msgid ""
+"Nombre de personnes prévu : indiquez un nombre de 0 à %d, ou rien pour ne "
+"pas le contrôler."
+msgstr ""
+"Предусмотренное число сотрудников: укажите число от 0 до %d или оставьте "
+"пустым, чтобы не проверять."
 
-msgid "Personnes du lieu : les comptes actifs dont le lieu, dans leur fiche GLPI, est exactement celui-ci. Leur nombre est comparé à celui que prévoit le profil, sans changer le résultat du matériel."
-msgstr "Сотрудники местоположения: активные учётные записи, в карточке GLPI которых указано именно это местоположение. Их число сравнивается с предусмотренным профилем и не меняет результат по оборудованию."
+msgid ""
+"Personnes du lieu : les comptes actifs dont le lieu, dans leur fiche GLPI, "
+"est exactement celui-ci. Leur nombre est comparé à celui que prévoit le "
+"profil, sans changer le résultat du matériel."
+msgstr ""
+"Сотрудники местоположения: активные учётные записи, в карточке GLPI которых "
+"указано именно это местоположение. Их число сравнивается с предусмотренным "
+"профилем и не меняет результат по оборудованию."
 
 msgid "Personnes affectées à ce lieu"
 msgstr "Сотрудники этого местоположения"
@@ -20736,17 +20718,26 @@ msgstr[0] "%d сотрудник, которого вы не видите"
 msgstr[1] "%d сотрудника, которых вы не видите"
 msgstr[2] "%d сотрудников, которых вы не видите"
 
-msgid "Cette campagne est clôturée ou contient des scans : cochez la case de confirmation pour la supprimer."
-msgstr "Эта кампания закрыта или содержит сканирования: установите флажок подтверждения, чтобы удалить её."
+msgid ""
+"Cette campagne est clôturée ou contient des scans : cochez la case de "
+"confirmation pour la supprimer."
+msgstr ""
+"Эта кампания закрыта или содержит сканирования: установите флажок "
+"подтверждения, чтобы удалить её."
 
-msgid "Aucun matériel n'a été scanné : la campagne est supprimée définitivement, aucune preuve n'est perdue."
-msgstr "Оборудование не сканировалось: кампания удаляется безвозвратно, доказательства не теряются."
+msgid ""
+"Aucun matériel n'a été scanné : la campagne est supprimée définitivement, "
+"aucune preuve n'est perdue."
+msgstr ""
+"Оборудование не сканировалось: кампания удаляется безвозвратно, "
+"доказательства не теряются."
 
 msgid "Cette campagne contient déjà des scans."
 msgstr "В этой кампании уже есть сканирования."
 
 msgid "Cette campagne est clôturée : son rapport est une preuve d'inventaire."
-msgstr "Эта кампания закрыта: её отчёт является доказательством инвентаризации."
+msgstr ""
+"Эта кампания закрыта: её отчёт является доказательством инвентаризации."
 
 msgid "Son rapport disparaît définitivement."
 msgstr "Её отчёт удаляется безвозвратно."
@@ -20757,27 +20748,61 @@ msgstr "Экспортировать отчёт в CSV"
 msgid "J'ai compris : supprimer la campagne, ses scans et son rapport."
 msgstr "Мне понятно: удалить кампанию, её сканирования и отчёт."
 
-msgid "Le matériel n'est pas modifié : une date de dernier inventaire déjà posée sur une fiche reste en place."
-msgstr "Оборудование не изменяется: дата последней инвентаризации, уже записанная в карточке, сохраняется."
+msgid ""
+"Le matériel n'est pas modifié : une date de dernier inventaire déjà posée "
+"sur une fiche reste en place."
+msgstr ""
+"Оборудование не изменяется: дата последней инвентаризации, уже записанная в "
+"карточке, сохраняется."
 
 #, php-format
-msgid "%d scan disparaît définitivement, avec le rapport et la liste des lignes supprimées."
-msgid_plural "%d scans disparaissent définitivement, avec le rapport et la liste des lignes supprimées."
-msgstr[0] "%d сканирование удаляется безвозвратно вместе с отчётом и списком удалённых строк."
-msgstr[1] "%d сканирования удаляются безвозвратно вместе с отчётом и списком удалённых строк."
-msgstr[2] "%d сканирований удаляются безвозвратно вместе с отчётом и списком удалённых строк."
+msgid ""
+"%d scan disparaît définitivement, avec le rapport et la liste des lignes "
+"supprimées."
+msgid_plural ""
+"%d scans disparaissent définitivement, avec le rapport et la liste des "
+"lignes supprimées."
+msgstr[0] ""
+"%d сканирование удаляется безвозвратно вместе с отчётом и списком удалённых "
+"строк."
+msgstr[1] ""
+"%d сканирования удаляются безвозвратно вместе с отчётом и списком удалённых "
+"строк."
+msgstr[2] ""
+"%d сканирований удаляются безвозвратно вместе с отчётом и списком удалённых "
+"строк."
 
-msgid "Un badge est un actif personnalisé de GLPI : il se remet et se rend contre signature comme un matériel. Ce réglage ajoute les profils d'accès de chaque badge, le rappel de les retirer (départ, retour, perte, vol, date de fin) et la liste des badges à désactiver, dans Gestion des départs. Rien n'est envoyé au système de contrôle d'accès."
-msgstr "Пропуск является пользовательским активом GLPI: его выдают и возвращают под подпись, как любое оборудование. Эта настройка добавляет профили доступа каждого пропуска, напоминание об их отзыве (уход, возврат, утеря, кража, дата окончания) и список пропусков к отключению на странице управления увольнениями. В систему контроля доступа ничего не отправляется."
+msgid ""
+"Un badge est un actif personnalisé de GLPI : il se remet et se rend contre "
+"signature comme un matériel. Ce réglage ajoute les profils d'accès de chaque "
+"badge, le rappel de les retirer (départ, retour, perte, vol, date de fin) et "
+"la liste des badges à désactiver, dans Gestion des départs. Rien n'est "
+"envoyé au système de contrôle d'accès."
+msgstr ""
+"Пропуск является пользовательским активом GLPI: его выдают и возвращают под "
+"подпись, как любое оборудование. Эта настройка добавляет профили доступа "
+"каждого пропуска, напоминание об их отзыве (уход, возврат, утеря, кража, "
+"дата окончания) и список пропусков к отключению на странице управления "
+"увольнениями. В систему контроля доступа ничего не отправляется."
 
 msgid "Gestion des départs"
 msgstr "Управление увольнениями"
 
-msgid "En haut de la page, « Matériel à récupérer » donne le matériel encore attribué à un compte désactivé, supprimé, ou dont la date de fin est passée ou proche."
-msgstr "Вверху страницы раздел «Оборудование к возврату» показывает оборудование, всё ещё закреплённое за отключённой или удалённой учётной записью либо за записью, дата окончания которой прошла или близка."
+msgid ""
+"En haut de la page, « Matériel à récupérer » donne le matériel encore "
+"attribué à un compte désactivé, supprimé, ou dont la date de fin est passée "
+"ou proche."
+msgstr ""
+"Вверху страницы раздел «Оборудование к возврату» показывает оборудование, "
+"всё ещё закреплённое за отключённой или удалённой учётной записью либо за "
+"записью, дата окончания которой прошла или близка."
 
-msgid "Dépliez aussi « Matériel à récupérer » et préparez le départ de chaque personne : une restitution groupée lui est envoyée à signer."
-msgstr "Раскройте также раздел «Оборудование к возврату» и подготовьте уход каждого сотрудника: ему будет отправлен сводный возврат на подпись."
+msgid ""
+"Dépliez aussi « Matériel à récupérer » et préparez le départ de chaque "
+"personne : une restitution groupée lui est envoyée à signer."
+msgstr ""
+"Раскройте также раздел «Оборудование к возврату» и подготовьте уход каждого "
+"сотрудника: ему будет отправлен сводный возврат на подпись."
 
 #, php-format
 msgid "%d personne"
@@ -20785,3 +20810,199 @@ msgid_plural "%d personnes"
 msgstr[0] "%d сотрудник"
 msgstr[1] "%d сотрудника"
 msgstr[2] "%d сотрудников"
+
+#: templates/campaign_form.html.twig
+#, php-format
+msgid ""
+"N'ont plus accès à cette campagne (compte désactivé, supprimé ou sans "
+"habilitation dans son entité) : %s"
+msgstr ""
+"Больше не имеют доступа к этой кампании (учётная запись отключена, удалена "
+"или без прав в её организации): %s"
+
+#: src/CampaignManagers.php:134
+#, php-format
+msgid "Responsable retiré : %s"
+msgstr "Ответственный удалён: %s"
+
+#: src/CampaignManagers.php:131
+#, php-format
+msgid "Responsable ajouté : %s"
+msgstr "Ответственный добавлен: %s"
+
+#: templates/campaign_list.html.twig
+msgid "Responsables"
+msgstr "Ответственные"
+
+#: src/Campaign.php:343 templates/campaign_form.html.twig
+#: templates/charter_compliance_campaign.html.twig
+msgid "Responsables de la campagne"
+msgstr "Ответственные за кампанию"
+
+#: templates/campaign_form.html.twig
+#: templates/charter_compliance_campaign.html.twig
+msgid "Responsables de la campagne (facultatif)"
+msgstr "Ответственные за кампанию (необязательно)"
+
+#: front/campaign.form.php:170
+msgid "Responsables de la campagne enregistrés."
+msgstr "Ответственные за кампанию сохранены."
+
+#: templates/campaign_form.html.twig
+msgid "Enregistrer les responsables"
+msgstr "Сохранить ответственных"
+
+#: src/Campaign.php:421
+msgid "Les responsables de cette campagne ne peuvent plus être modifiés."
+msgstr "Ответственных за эту кампанию больше нельзя изменить."
+
+#: templates/components/help.html.twig
+#, php-format
+msgid "Aide : %s"
+msgstr "Справка: %s"
+
+#: templates/campaign_list.html.twig
+msgid "Types de campagne"
+msgstr "Типы кампаний"
+
+#: templates/_campaign_scope.html.twig
+msgid "Listes vides : toutes les personnes de l'entité."
+msgstr "Пустые списки: все сотрудники организации."
+
+#: templates/_campaign_scope.html.twig
+msgid "Listes vides : personne n'est exclu."
+msgstr "Пустые списки: никто не исключён."
+
+#: templates/_campaign_scope.html.twig
+msgid ""
+"Être dans un seul des groupes suffit. Avec des groupes et des profils, il "
+"faut un des groupes et un des profils."
+msgstr ""
+"Достаточно входить в одну из групп. Если выбраны группы и профили, нужны "
+"одна из групп и один из профилей."
+
+#: src/CampaignManagers.php:97
+#, php-format
+msgid ""
+"Ne peut pas être responsable : %s. Le compte doit être actif et habilité "
+"dans l'entité de la campagne."
+msgstr ""
+"Не может быть ответственным: %s. Учётная запись должна быть активна и иметь "
+"права в организации кампании."
+
+#: templates/campaign_form.html.twig
+#: templates/charter_compliance_campaign.html.twig
+msgid ""
+"Chaque responsable suit l'avancement de la campagne depuis « Mon matériel et "
+"mes documents », même sans droit sur AssetSign. Il peut ajouter ou ignorer "
+"des personnes, et clôturer la campagne quand tout le monde a répondu ou que "
+"la date limite est passée."
+msgstr ""
+"Каждый ответственный следит за ходом кампании в разделе «Моё оборудование и "
+"документы», даже без прав в AssetSign. Он может добавлять или пропускать "
+"людей и закрыть кампанию, когда все ответили или срок истёк."
+
+msgid "Responsable de la campagne enregistré."
+msgstr "Ответственный за кампанию сохранён."
+
+msgid ""
+"Cette personne ne peut pas être responsable : son compte doit être actif et "
+"habilité dans l'entité de la campagne."
+msgstr ""
+"Этот человек не может быть ответственным: его учётная запись должна быть "
+"активна и иметь права в организации кампании."
+
+msgid "Le responsable de cette campagne ne peut plus être modifié."
+msgstr "Ответственного за эту кампанию больше нельзя изменить."
+
+msgid ""
+"Cette personne suit l'avancement de la campagne depuis « Mon matériel et mes "
+"documents », même sans droit sur AssetSign."
+msgstr ""
+"Этот человек следит за ходом кампании на странице «Моё оборудование и "
+"документы», даже без прав в AssetSign."
+
+msgid "Enregistrer le responsable"
+msgstr "Сохранить ответственного"
+
+msgid "Responsable de la campagne (facultatif)"
+msgstr "Ответственный за кампанию (необязательно)"
+
+msgid ""
+"Listes vides : toutes les personnes de l'entité. Être dans un seul des "
+"groupes suffit. Avec des groupes et des profils, il faut un des groupes et "
+"un des profils."
+msgstr ""
+"Пустые списки: все сотрудники организации. Достаточно состоять в одной из "
+"групп. Если выбраны и группы, и профили, нужны одна из групп и один из "
+"профилей."
+
+msgid "Affichage du plan enregistré."
+msgstr "Отображение плана сохранено."
+
+msgid ""
+"Créez d'abord un profil de dotation qui décrit un lieu : Configuration > "
+"Intitulés > AssetSign."
+msgstr ""
+"Сначала создайте профиль оснащения, описывающий место: Настройки > "
+"Выпадающие списки > AssetSign."
+
+msgid "Signaler les lieux dont la dotation n'est pas conforme"
+msgstr "Отмечать места, оснащение которых не соответствует профилю"
+
+msgid "Mettre en évidence les lieux sans dotation définie"
+msgstr "Выделять места, для которых оснащение не задано"
+
+msgid "Colorer les lieux selon leur regroupement"
+msgstr "Окрашивать места по группировкам"
+
+msgid "Activez d'abord les regroupements dans la configuration d'AssetSign."
+msgstr "Сначала включите группировки в настройках AssetSign."
+
+msgid "Affichage du plan du lieu modifié"
+msgstr "Отображение плана места изменено"
+
+msgid "Dotation non conforme"
+msgstr "Оснащение не соответствует"
+
+msgid "Sans dotation définie"
+msgstr "Оснащение не задано"
+
+msgid "Regroupement que vous ne voyez pas"
+msgstr "Группировка, которую вы не видите"
+
+msgid "Couleur sur les plans"
+msgstr "Цвет на планах"
+
+msgid "Légende du plan"
+msgstr "Легенда плана"
+
+msgid "couleur à choisir"
+msgstr "выбрать цвет"
+
+msgid "Affichage de ce plan"
+msgstr "Отображение этого плана"
+
+msgid "Ces choix valent pour toutes les personnes qui ouvrent ce plan."
+msgstr "Эти настройки действуют для всех, кто открывает этот план."
+
+msgid "Enregistrer l'affichage"
+msgstr "Сохранить отображение"
+
+msgid "Voir la dotation"
+msgstr "Показать оснащение"
+
+#, php-format
+msgid "Voir la dotation de %s"
+msgstr "Показать оснащение: %s"
+
+msgid "Donner une couleur à ce regroupement"
+msgstr "Назначить цвет этой группировке"
+
+msgid ""
+"Les lieux de ce regroupement prennent cette couleur sur les plans où "
+"« Colorer les lieux selon leur regroupement » est activé. Choisissez des "
+"couleurs bien différentes."
+msgstr ""
+"Места этой группировки получают этот цвет на планах, где включено "
+"«Окрашивать места по группировкам». Выбирайте хорошо различимые цвета."

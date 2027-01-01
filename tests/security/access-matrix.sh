@@ -129,6 +129,9 @@ expect "front/config.php : configuration de B"                $DENY "$(code "$P/
 expect "front/charter.form.php : charte de A"                 200   "$(code "$P/charter.form.php?id=$(id charter_A)")"
 expect "front/charter.form.php : charte de B"                 $DENY "$(code "$P/charter.form.php?id=$(id charter_B)")"
 expect "front/charterversions.php : historique de la charte de B" $NF "$(code "$P/charterversions.php?charters_id=$(id charter_B)")"
+# Issue #698 : historique ouvert depuis une campagne (celle de A fait attester du materiel : pas de charte).
+expect "front/charterversions.php : depuis une campagne de B" 404 "$(code "$P/charterversions.php?campaigns_id=$(id campaign_B)")"
+expect "front/charterversions.php : depuis une campagne sans charte" 404 "$(code "$P/charterversions.php?campaigns_id=$(id campaign_A)")"
 # Issue #605 : conformité globale d'une charte (comptes nommés et leurs signatures).
 expect "front/chartercompliance.php : charte de A"            200   "$(code "$P/chartercompliance.php?id=$(id charter_A)")"
 expect "front/chartercompliance.php : charte de B"            $DENY "$(code "$P/chartercompliance.php?id=$(id charter_B)")"
@@ -883,6 +886,7 @@ expect "front/floorplan.form.php : position invalide"           400   "$(post fl
 expect "front/floorplan.form.php : sans plan"                   404   "$(code "$P/floorplan.form.php?id%5B%5D=1")"
 if [ "$ROLE" = limited ]; then
   expect "front/floorplan.form.php : retirer le PC de B"        404   "$(post floorplan.form.php "unplace=1&id=$(id plan_B)&itemtype=Computer&items_id=$(id plan_pc_B)")"
+  expect "front/floorplan.form.php : affichage du plan de B"    404   "$(post floorplan.form.php "plan_options=1&id=$(id plan_B)")"
   expect "front/floorplan.form.php : supprimer le plan de B"    404   "$(post floorplan.form.php "delete_plan=1&id=$(id plan_B)")"
   expect "front/floorplan.form.php : deposer un plan sur B"     404   "$(post floorplan.form.php "upload=1&locations_id=$(id plan_place_B)")"
 fi
@@ -897,6 +901,11 @@ expect "front/floorplan.form.php : contour, envoi forge"        403   "$(forged 
 body=$(page "$BASE/ajax/common.tabs.php?_target=%2Ffront%2Flocation.form.php&_glpi_tab=GlpiPlugin%5CAssetsign%5CFloorPlan%241&_itemtype=Location&id=$(id plan_place_A)")
 shows "onglet Plan : bureau de A" "Bureau du plan A" oui "$body"
 shows "onglet Plan : bureau de B" "Bureau du plan B" "$SEE_B" "$body"
+# Issues #701 et #703 : dotation et regroupement des lieux du plan.
+shows "onglet Plan : regroupement de A" "Direction controle A" oui "$body"
+shows "onglet Plan : regroupement de B" "Direction controle B" "$SEE_B" "$body"
+shows "onglet Plan : lieux sans dotation" 'data-plan-badge=' oui "$body"
+expect "front/floorplan.form.php : affichage, envoi forge"      403   "$(forged floorplan.form.php "plan_options=1&id=$(id plan_A)")"
 shows "onglet Plan : bureau de A a dessiner" "data-pick=\"$(id plan_todo_A)\"" oui "$body"
 shows "onglet Plan : bureau de B a dessiner" "data-pick=\"$(id plan_todo_B)\"" "$SEE_B" "$body"
 if [ "$ROLE" = limited ]; then

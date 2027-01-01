@@ -1,0 +1,29 @@
+{#
+ # -------------------------------------------------------------------------
+ # AssetSign for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/assetsign-glpi
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issues #701 et #703 : légende des lieux du plan, avec le nombre de lieux dessinés de chaque sorte. Une ligne
+   de regroupement sans lieu dessiné est masquée, floorplan-overlay.js la montre si besoin. Paramètre : legend. #}
+<ul class="list-unstyled d-flex flex-wrap gap-2 small mb-2" aria-label="{{ __('Légende du plan', 'assetsign') }}" data-plan-legend>
+  {% for line in legend %}
+    {% set is_grouping = line.key starts with 'g' %}
+    <li class="me-2{{ is_grouping and line.count == 0 ? ' d-none' : '' }}" data-legend-key="{{ line.key }}"{% if is_grouping %} data-legend-optional{% endif %}>
+      {% if is_grouping %}
+        <span class="assetsign-plan-swatch{{ line.color ? ' is-grouped' : '' }}"{% if line.color %} style="--assetsign-grouping: {{ line.color }};"{% endif %} aria-hidden="true"></span>
+      {% else %}
+        <span class="assetsign-plan-badge is-{{ line.key }} is-legend" aria-hidden="true"><i class="ti {{ line.key == 'ko' ? 'ti-clipboard-x' : 'ti-question-mark' }}"></i></span>
+      {% endif %}
+      {{ line.label }} (<span data-legend-count>{{ line.count }}</span>){% if line.url %}, <a class="text-decoration-underline" href="{{ line.url }}">{{ __('couleur à choisir', 'assetsign') }}</a>{% endif %}
+    </li>
+  {% endfor %}
+</ul>
