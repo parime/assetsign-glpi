@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [2.63.1] - 2027-01-01
 
+- Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).
+
 ### Changed
 
 - **Envoi vers une messagerie** : en cas d'échec, le journal du plugin indique le serveur et la cause.
