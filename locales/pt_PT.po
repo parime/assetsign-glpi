@@ -19197,8 +19197,11 @@ msgstr "Remover esta correspondência?"
 msgid "Supprimer cette archive ?"
 msgstr "Excluir este arquivo compactado?"
 
-msgid "Supprimer les réglages de cette entité et revenir à ceux de l'entité parente ?"
-msgstr "Excluir as configurações desta entidade e voltar às da entidade superior?"
+msgid ""
+"Supprimer les réglages de cette entité et revenir à ceux de l'entité "
+"parente ?"
+msgstr ""
+"Excluir as configurações desta entidade e voltar às da entidade superior?"
 
 msgid "Révoquer ce lien ? La personne ne pourra plus l'utiliser."
 msgstr "Revogar este link? A pessoa não poderá mais usá-lo."
@@ -19221,15 +19224,29 @@ msgstr "Agrupamento (incluindo os filhos)"
 msgid "Nombre de personnes prévu dans ce lieu"
 msgstr "Número de pessoas previsto neste local"
 
-msgid "Comparé aux personnes dont ce lieu est choisi dans leur fiche GLPI. Vide : pas de contrôle."
-msgstr "Comparado com as pessoas que têm este local em sua ficha do GLPI. Vazio: sem controle."
+msgid ""
+"Comparé aux personnes dont ce lieu est choisi dans leur fiche GLPI. Vide : "
+"pas de contrôle."
+msgstr ""
+"Comparado com as pessoas que têm este local em sua ficha do GLPI. Vazio: sem "
+"controle."
 
 #, php-format
-msgid "Nombre de personnes prévu : indiquez un nombre de 0 à %d, ou rien pour ne pas le contrôler."
-msgstr "Número de pessoas previsto: informe um número de 0 a %d, ou nada para não controlar."
+msgid ""
+"Nombre de personnes prévu : indiquez un nombre de 0 à %d, ou rien pour ne "
+"pas le contrôler."
+msgstr ""
+"Número de pessoas previsto: informe um número de 0 a %d, ou nada para não "
+"controlar."
 
-msgid "Personnes du lieu : les comptes actifs dont le lieu, dans leur fiche GLPI, est exactement celui-ci. Leur nombre est comparé à celui que prévoit le profil, sans changer le résultat du matériel."
-msgstr "Pessoas do local: as contas ativas cuja ficha do GLPI indica exatamente este local. O número é comparado com o previsto no perfil, sem mudar o resultado do equipamento."
+msgid ""
+"Personnes du lieu : les comptes actifs dont le lieu, dans leur fiche GLPI, "
+"est exactement celui-ci. Leur nombre est comparé à celui que prévoit le "
+"profil, sans changer le résultat du matériel."
+msgstr ""
+"Pessoas do local: as contas ativas cuja ficha do GLPI indica exatamente este "
+"local. O número é comparado com o previsto no perfil, sem mudar o resultado "
+"do equipamento."
 
 msgid "Personnes affectées à ce lieu"
 msgstr "Pessoas atribuídas a este local"
@@ -19271,11 +19288,19 @@ msgid_plural "%d personnes que vous ne pouvez pas voir"
 msgstr[0] "%d pessoa que você não pode ver"
 msgstr[1] "%d pessoas que você não pode ver"
 
-msgid "Cette campagne est clôturée ou contient des scans : cochez la case de confirmation pour la supprimer."
-msgstr "Esta campanha está encerrada ou contém leituras: marque a caixa de confirmação para excluí-la."
+msgid ""
+"Cette campagne est clôturée ou contient des scans : cochez la case de "
+"confirmation pour la supprimer."
+msgstr ""
+"Esta campanha está encerrada ou contém leituras: marque a caixa de "
+"confirmação para excluí-la."
 
-msgid "Aucun matériel n'a été scanné : la campagne est supprimée définitivement, aucune preuve n'est perdue."
-msgstr "Nenhum equipamento foi lido: a campanha é excluída definitivamente, nenhuma prova é perdida."
+msgid ""
+"Aucun matériel n'a été scanné : la campagne est supprimée définitivement, "
+"aucune preuve n'est perdue."
+msgstr ""
+"Nenhum equipamento foi lido: a campanha é excluída definitivamente, nenhuma "
+"prova é perdida."
 
 msgid "Cette campagne contient déjà des scans."
 msgstr "Esta campanha já contém leituras."
@@ -19292,26 +19317,58 @@ msgstr "Exportar o relatório em CSV"
 msgid "J'ai compris : supprimer la campagne, ses scans et son rapport."
 msgstr "Entendi: excluir a campanha, suas leituras e seu relatório."
 
-msgid "Le matériel n'est pas modifié : une date de dernier inventaire déjà posée sur une fiche reste en place."
-msgstr "O equipamento não é alterado: a data do último inventário já registrada em uma ficha é mantida."
+msgid ""
+"Le matériel n'est pas modifié : une date de dernier inventaire déjà posée "
+"sur une fiche reste en place."
+msgstr ""
+"O equipamento não é alterado: a data do último inventário já registrada em "
+"uma ficha é mantida."
 
 #, php-format
-msgid "%d scan disparaît définitivement, avec le rapport et la liste des lignes supprimées."
-msgid_plural "%d scans disparaissent définitivement, avec le rapport et la liste des lignes supprimées."
-msgstr[0] "%d leitura é excluída definitivamente, com o relatório e a lista de linhas excluídas."
-msgstr[1] "%d leituras são excluídas definitivamente, com o relatório e a lista de linhas excluídas."
+msgid ""
+"%d scan disparaît définitivement, avec le rapport et la liste des lignes "
+"supprimées."
+msgid_plural ""
+"%d scans disparaissent définitivement, avec le rapport et la liste des "
+"lignes supprimées."
+msgstr[0] ""
+"%d leitura é excluída definitivamente, com o relatório e a lista de linhas "
+"excluídas."
+msgstr[1] ""
+"%d leituras são excluídas definitivamente, com o relatório e a lista de "
+"linhas excluídas."
 
-msgid "Un badge est un actif personnalisé de GLPI : il se remet et se rend contre signature comme un matériel. Ce réglage ajoute les profils d'accès de chaque badge, le rappel de les retirer (départ, retour, perte, vol, date de fin) et la liste des badges à désactiver, dans Gestion des départs. Rien n'est envoyé au système de contrôle d'accès."
-msgstr "Um crachá é um ativo personalizado do GLPI: é entregue e devolvido com assinatura como um equipamento. Esta configuração adiciona os perfis de acesso de cada crachá, o lembrete de removê-los (saída, devolução, perda, roubo, data de término) e a lista de crachás a desativar, na página de gestão de desligamentos. Nada é enviado ao sistema de controle de acesso."
+msgid ""
+"Un badge est un actif personnalisé de GLPI : il se remet et se rend contre "
+"signature comme un matériel. Ce réglage ajoute les profils d'accès de chaque "
+"badge, le rappel de les retirer (départ, retour, perte, vol, date de fin) et "
+"la liste des badges à désactiver, dans Gestion des départs. Rien n'est "
+"envoyé au système de contrôle d'accès."
+msgstr ""
+"Um crachá é um ativo personalizado do GLPI: é entregue e devolvido com "
+"assinatura como um equipamento. Esta configuração adiciona os perfis de "
+"acesso de cada crachá, o lembrete de removê-los (saída, devolução, perda, "
+"roubo, data de término) e a lista de crachás a desativar, na página de "
+"gestão de desligamentos. Nada é enviado ao sistema de controle de acesso."
 
 msgid "Gestion des départs"
 msgstr "Gestão de desligamentos"
 
-msgid "En haut de la page, « Matériel à récupérer » donne le matériel encore attribué à un compte désactivé, supprimé, ou dont la date de fin est passée ou proche."
-msgstr "No topo da página, \"Material a recuperar\" mostra os equipamentos ainda atribuídos a uma conta desativada, excluída, ou cuja data de término já passou ou está próxima."
+msgid ""
+"En haut de la page, « Matériel à récupérer » donne le matériel encore "
+"attribué à un compte désactivé, supprimé, ou dont la date de fin est passée "
+"ou proche."
+msgstr ""
+"No topo da página, \"Material a recuperar\" mostra os equipamentos ainda "
+"atribuídos a uma conta desativada, excluída, ou cuja data de término já "
+"passou ou está próxima."
 
-msgid "Dépliez aussi « Matériel à récupérer » et préparez le départ de chaque personne : une restitution groupée lui est envoyée à signer."
-msgstr "Abra também \"Material a recuperar\" e prepare a saída de cada pessoa: uma devolução agrupada é enviada para ela assinar."
+msgid ""
+"Dépliez aussi « Matériel à récupérer » et préparez le départ de chaque "
+"personne : une restitution groupée lui est envoyée à signer."
+msgstr ""
+"Abra também \"Material a recuperar\" e prepare a saída de cada pessoa: uma "
+"devolução agrupada é enviada para ela assinar."
 
 #, php-format
 msgid "%d personne"
@@ -19321,8 +19378,12 @@ msgstr[1] "%d pessoas"
 
 #: templates/campaign_form.html.twig
 #, php-format
-msgid "N'ont plus accès à cette campagne (compte désactivé, supprimé ou sans habilitation dans son entité) : %s"
-msgstr "Não têm mais acesso a esta campanha (conta desativada, excluída ou sem autorização na entidade dela): %s"
+msgid ""
+"N'ont plus accès à cette campagne (compte désactivé, supprimé ou sans "
+"habilitation dans son entité) : %s"
+msgstr ""
+"Não têm mais acesso a esta campanha (conta desativada, excluída ou sem "
+"autorização na entidade dela): %s"
 
 #: src/CampaignManagers.php:134
 #, php-format
@@ -19338,11 +19399,13 @@ msgstr "Responsável adicionado: %s"
 msgid "Responsables"
 msgstr "Responsáveis"
 
-#: src/Campaign.php:343 templates/campaign_form.html.twig templates/charter_compliance_campaign.html.twig
+#: src/Campaign.php:343 templates/campaign_form.html.twig
+#: templates/charter_compliance_campaign.html.twig
 msgid "Responsables de la campagne"
 msgstr "Responsáveis pela campanha"
 
-#: templates/campaign_form.html.twig templates/charter_compliance_campaign.html.twig
+#: templates/campaign_form.html.twig
+#: templates/charter_compliance_campaign.html.twig
 msgid "Responsables de la campagne (facultatif)"
 msgstr "Responsáveis pela campanha (opcional)"
 
@@ -19376,14 +19439,135 @@ msgid "Listes vides : personne n'est exclu."
 msgstr "Listas vazias: ninguém é excluído."
 
 #: templates/_campaign_scope.html.twig
-msgid "Être dans un seul des groupes suffit. Avec des groupes et des profils, il faut un des groupes et un des profils."
-msgstr "Basta estar em um dos grupos. Com grupos e perfis, é preciso um dos grupos e um dos perfis."
+msgid ""
+"Être dans un seul des groupes suffit. Avec des groupes et des profils, il "
+"faut un des groupes et un des profils."
+msgstr ""
+"Basta estar em um dos grupos. Com grupos e perfis, é preciso um dos grupos e "
+"um dos perfis."
 
 #: src/CampaignManagers.php:97
 #, php-format
-msgid "Ne peut pas être responsable : %s. Le compte doit être actif et habilité dans l'entité de la campagne."
-msgstr "Não pode ser responsável: %s. A conta deve estar ativa e autorizada na entidade da campanha."
+msgid ""
+"Ne peut pas être responsable : %s. Le compte doit être actif et habilité "
+"dans l'entité de la campagne."
+msgstr ""
+"Não pode ser responsável: %s. A conta deve estar ativa e autorizada na "
+"entidade da campanha."
 
-#: templates/campaign_form.html.twig templates/charter_compliance_campaign.html.twig
-msgid "Chaque responsable suit l'avancement de la campagne depuis « Mon matériel et mes documents », même sans droit sur AssetSign. Il peut ajouter ou ignorer des personnes, et clôturer la campagne quand tout le monde a répondu ou que la date limite est passée."
-msgstr "Cada responsável acompanha o andamento da campanha em “Meus equipamentos e documentos”, mesmo sem direito no AssetSign. Pode adicionar ou ignorar pessoas e encerrar a campanha quando todos tiverem respondido ou a data limite tiver passado."
+#: templates/campaign_form.html.twig
+#: templates/charter_compliance_campaign.html.twig
+msgid ""
+"Chaque responsable suit l'avancement de la campagne depuis « Mon matériel et "
+"mes documents », même sans droit sur AssetSign. Il peut ajouter ou ignorer "
+"des personnes, et clôturer la campagne quand tout le monde a répondu ou que "
+"la date limite est passée."
+msgstr ""
+"Cada responsável acompanha o andamento da campanha em “Meus equipamentos e "
+"documentos”, mesmo sem direito no AssetSign. Pode adicionar ou ignorar "
+"pessoas e encerrar a campanha quando todos tiverem respondido ou a data "
+"limite tiver passado."
+
+msgid "Responsable de la campagne enregistré."
+msgstr "Responsável pela campanha salvo."
+
+msgid ""
+"Cette personne ne peut pas être responsable : son compte doit être actif et "
+"habilité dans l'entité de la campagne."
+msgstr ""
+"Esta pessoa não pode ser responsável: sua conta deve estar ativa e "
+"autorizada na entidade da campanha."
+
+msgid "Le responsable de cette campagne ne peut plus être modifié."
+msgstr "O responsável por esta campanha não pode mais ser alterado."
+
+msgid ""
+"Cette personne suit l'avancement de la campagne depuis « Mon matériel et mes "
+"documents », même sans droit sur AssetSign."
+msgstr ""
+"Esta pessoa acompanha o andamento da campanha em “Meus equipamentos e "
+"documentos”, mesmo sem direitos no AssetSign."
+
+msgid "Enregistrer le responsable"
+msgstr "Salvar o responsável"
+
+msgid "Responsable de la campagne (facultatif)"
+msgstr "Responsável pela campanha (opcional)"
+
+msgid ""
+"Listes vides : toutes les personnes de l'entité. Être dans un seul des "
+"groupes suffit. Avec des groupes et des profils, il faut un des groupes et "
+"un des profils."
+msgstr ""
+"Listas vazias: todas as pessoas da entidade. Basta estar em um dos grupos. "
+"Com grupos e perfis, é preciso ter um dos grupos e um dos perfis."
+
+msgid "Affichage du plan enregistré."
+msgstr "Exibição da planta salva."
+
+msgid ""
+"Créez d'abord un profil de dotation qui décrit un lieu : Configuration > "
+"Intitulés > AssetSign."
+msgstr ""
+"Crie primeiro um perfil de dotação que descreva um local: Configurar > "
+"Listas suspensas > AssetSign."
+
+msgid "Signaler les lieux dont la dotation n'est pas conforme"
+msgstr "Sinalizar os locais cuja dotação não está conforme"
+
+msgid "Mettre en évidence les lieux sans dotation définie"
+msgstr "Destacar os locais sem dotação definida"
+
+msgid "Colorer les lieux selon leur regroupement"
+msgstr "Colorir os locais conforme o agrupamento"
+
+msgid "Activez d'abord les regroupements dans la configuration d'AssetSign."
+msgstr "Ative primeiro os agrupamentos na configuração do AssetSign."
+
+msgid "Affichage du plan du lieu modifié"
+msgstr "Exibição da planta do local alterada"
+
+msgid "Dotation non conforme"
+msgstr "Dotação não conforme"
+
+msgid "Sans dotation définie"
+msgstr "Sem dotação definida"
+
+msgid "Regroupement que vous ne voyez pas"
+msgstr "Agrupamento que você não vê"
+
+msgid "Couleur sur les plans"
+msgstr "Cor nas plantas"
+
+msgid "Légende du plan"
+msgstr "Legenda da planta"
+
+msgid "couleur à choisir"
+msgstr "escolher uma cor"
+
+msgid "Affichage de ce plan"
+msgstr "Exibição desta planta"
+
+msgid "Ces choix valent pour toutes les personnes qui ouvrent ce plan."
+msgstr "Estas escolhas valem para todas as pessoas que abrem esta planta."
+
+msgid "Enregistrer l'affichage"
+msgstr "Salvar a exibição"
+
+msgid "Voir la dotation"
+msgstr "Ver a dotação"
+
+#, php-format
+msgid "Voir la dotation de %s"
+msgstr "Ver a dotação de %s"
+
+msgid "Donner une couleur à ce regroupement"
+msgstr "Dar uma cor a este agrupamento"
+
+msgid ""
+"Les lieux de ce regroupement prennent cette couleur sur les plans où "
+"« Colorer les lieux selon leur regroupement » est activé. Choisissez des "
+"couleurs bien différentes."
+msgstr ""
+"Os locais deste agrupamento recebem esta cor nas plantas em que \"Colorir os "
+"locais conforme o agrupamento\" está ativado. Escolha cores bem diferentes."

@@ -19235,8 +19235,11 @@ msgstr "Usunąć to przypisanie?"
 msgid "Supprimer cette archive ?"
 msgstr "Usunąć to archiwum?"
 
-msgid "Supprimer les réglages de cette entité et revenir à ceux de l'entité parente ?"
-msgstr "Usunąć ustawienia tej jednostki i wrócić do ustawień jednostki nadrzędnej?"
+msgid ""
+"Supprimer les réglages de cette entité et revenir à ceux de l'entité "
+"parente ?"
+msgstr ""
+"Usunąć ustawienia tej jednostki i wrócić do ustawień jednostki nadrzędnej?"
 
 msgid "Révoquer ce lien ? La personne ne pourra plus l'utiliser."
 msgstr "Unieważnić ten link? Osoba nie będzie mogła już z niego korzystać."
@@ -19259,15 +19262,29 @@ msgstr "Grupowanie (wraz z podrzędnymi)"
 msgid "Nombre de personnes prévu dans ce lieu"
 msgstr "Przewidziana liczba osób w tej lokalizacji"
 
-msgid "Comparé aux personnes dont ce lieu est choisi dans leur fiche GLPI. Vide : pas de contrôle."
-msgstr "Porównywana z osobami, które mają tę lokalizację w swojej karcie GLPI. Puste: bez kontroli."
+msgid ""
+"Comparé aux personnes dont ce lieu est choisi dans leur fiche GLPI. Vide : "
+"pas de contrôle."
+msgstr ""
+"Porównywana z osobami, które mają tę lokalizację w swojej karcie GLPI. "
+"Puste: bez kontroli."
 
 #, php-format
-msgid "Nombre de personnes prévu : indiquez un nombre de 0 à %d, ou rien pour ne pas le contrôler."
-msgstr "Przewidziana liczba osób: podaj liczbę od 0 do %d albo zostaw puste, aby jej nie kontrolować."
+msgid ""
+"Nombre de personnes prévu : indiquez un nombre de 0 à %d, ou rien pour ne "
+"pas le contrôler."
+msgstr ""
+"Przewidziana liczba osób: podaj liczbę od 0 do %d albo zostaw puste, aby jej "
+"nie kontrolować."
 
-msgid "Personnes du lieu : les comptes actifs dont le lieu, dans leur fiche GLPI, est exactement celui-ci. Leur nombre est comparé à celui que prévoit le profil, sans changer le résultat du matériel."
-msgstr "Osoby w lokalizacji: aktywne konta, których karta GLPI wskazuje dokładnie tę lokalizację. Ich liczba jest porównywana z przewidzianą w profilu i nie zmienia wyniku dotyczącego sprzętu."
+msgid ""
+"Personnes du lieu : les comptes actifs dont le lieu, dans leur fiche GLPI, "
+"est exactement celui-ci. Leur nombre est comparé à celui que prévoit le "
+"profil, sans changer le résultat du matériel."
+msgstr ""
+"Osoby w lokalizacji: aktywne konta, których karta GLPI wskazuje dokładnie tę "
+"lokalizację. Ich liczba jest porównywana z przewidzianą w profilu i nie "
+"zmienia wyniku dotyczącego sprzętu."
 
 msgid "Personnes affectées à ce lieu"
 msgstr "Osoby przypisane do tej lokalizacji"
@@ -19312,11 +19329,19 @@ msgstr[0] "%d osoba, której nie widzisz"
 msgstr[1] "%d osoby, których nie widzisz"
 msgstr[2] "%d osób, których nie widzisz"
 
-msgid "Cette campagne est clôturée ou contient des scans : cochez la case de confirmation pour la supprimer."
-msgstr "Ta kampania jest zamknięta lub zawiera skany: zaznacz pole potwierdzenia, aby ją usunąć."
+msgid ""
+"Cette campagne est clôturée ou contient des scans : cochez la case de "
+"confirmation pour la supprimer."
+msgstr ""
+"Ta kampania jest zamknięta lub zawiera skany: zaznacz pole potwierdzenia, "
+"aby ją usunąć."
 
-msgid "Aucun matériel n'a été scanné : la campagne est supprimée définitivement, aucune preuve n'est perdue."
-msgstr "Nie zeskanowano żadnego sprzętu: kampania zostanie trwale usunięta, żaden dowód nie zostanie utracony."
+msgid ""
+"Aucun matériel n'a été scanné : la campagne est supprimée définitivement, "
+"aucune preuve n'est perdue."
+msgstr ""
+"Nie zeskanowano żadnego sprzętu: kampania zostanie trwale usunięta, żaden "
+"dowód nie zostanie utracony."
 
 msgid "Cette campagne contient déjà des scans."
 msgstr "Ta kampania zawiera już skany."
@@ -19333,27 +19358,59 @@ msgstr "Eksportuj raport do CSV"
 msgid "J'ai compris : supprimer la campagne, ses scans et son rapport."
 msgstr "Rozumiem: usuń kampanię, jej skany i raport."
 
-msgid "Le matériel n'est pas modifié : une date de dernier inventaire déjà posée sur une fiche reste en place."
-msgstr "Sprzęt nie jest zmieniany: data ostatniej inwentaryzacji zapisana już w karcie pozostaje bez zmian."
+msgid ""
+"Le matériel n'est pas modifié : une date de dernier inventaire déjà posée "
+"sur une fiche reste en place."
+msgstr ""
+"Sprzęt nie jest zmieniany: data ostatniej inwentaryzacji zapisana już w "
+"karcie pozostaje bez zmian."
 
 #, php-format
-msgid "%d scan disparaît définitivement, avec le rapport et la liste des lignes supprimées."
-msgid_plural "%d scans disparaissent définitivement, avec le rapport et la liste des lignes supprimées."
-msgstr[0] "%d skan zostanie trwale usunięty wraz z raportem i listą usuniętych wierszy."
-msgstr[1] "%d skany zostaną trwale usunięte wraz z raportem i listą usuniętych wierszy."
-msgstr[2] "%d skanów zostanie trwale usuniętych wraz z raportem i listą usuniętych wierszy."
+msgid ""
+"%d scan disparaît définitivement, avec le rapport et la liste des lignes "
+"supprimées."
+msgid_plural ""
+"%d scans disparaissent définitivement, avec le rapport et la liste des "
+"lignes supprimées."
+msgstr[0] ""
+"%d skan zostanie trwale usunięty wraz z raportem i listą usuniętych wierszy."
+msgstr[1] ""
+"%d skany zostaną trwale usunięte wraz z raportem i listą usuniętych wierszy."
+msgstr[2] ""
+"%d skanów zostanie trwale usuniętych wraz z raportem i listą usuniętych "
+"wierszy."
 
-msgid "Un badge est un actif personnalisé de GLPI : il se remet et se rend contre signature comme un matériel. Ce réglage ajoute les profils d'accès de chaque badge, le rappel de les retirer (départ, retour, perte, vol, date de fin) et la liste des badges à désactiver, dans Gestion des départs. Rien n'est envoyé au système de contrôle d'accès."
-msgstr "Identyfikator to niestandardowy zasób GLPI: wydaje się go i zwraca za podpisem jak sprzęt. To ustawienie dodaje profile dostępu każdego identyfikatora, przypomnienie o ich odebraniu (odejście, zwrot, zgubienie, kradzież, data końcowa) oraz listę identyfikatorów do wyłączenia na stronie zarządzania odejściami. Nic nie jest wysyłane do systemu kontroli dostępu."
+msgid ""
+"Un badge est un actif personnalisé de GLPI : il se remet et se rend contre "
+"signature comme un matériel. Ce réglage ajoute les profils d'accès de chaque "
+"badge, le rappel de les retirer (départ, retour, perte, vol, date de fin) et "
+"la liste des badges à désactiver, dans Gestion des départs. Rien n'est "
+"envoyé au système de contrôle d'accès."
+msgstr ""
+"Identyfikator to niestandardowy zasób GLPI: wydaje się go i zwraca za "
+"podpisem jak sprzęt. To ustawienie dodaje profile dostępu każdego "
+"identyfikatora, przypomnienie o ich odebraniu (odejście, zwrot, zgubienie, "
+"kradzież, data końcowa) oraz listę identyfikatorów do wyłączenia na stronie "
+"zarządzania odejściami. Nic nie jest wysyłane do systemu kontroli dostępu."
 
 msgid "Gestion des départs"
 msgstr "Zarządzanie odejściami"
 
-msgid "En haut de la page, « Matériel à récupérer » donne le matériel encore attribué à un compte désactivé, supprimé, ou dont la date de fin est passée ou proche."
-msgstr "U góry strony „Sprzęt do odzyskania” pokazuje sprzęt nadal przypisany do konta wyłączonego, usuniętego lub którego data zakończenia minęła albo się zbliża."
+msgid ""
+"En haut de la page, « Matériel à récupérer » donne le matériel encore "
+"attribué à un compte désactivé, supprimé, ou dont la date de fin est passée "
+"ou proche."
+msgstr ""
+"U góry strony „Sprzęt do odzyskania” pokazuje sprzęt nadal przypisany do "
+"konta wyłączonego, usuniętego lub którego data zakończenia minęła albo się "
+"zbliża."
 
-msgid "Dépliez aussi « Matériel à récupérer » et préparez le départ de chaque personne : une restitution groupée lui est envoyée à signer."
-msgstr "Rozwiń też „Sprzęt do odzyskania” i przygotuj odejście każdej osoby: zostanie jej wysłany zbiorczy zwrot do podpisu."
+msgid ""
+"Dépliez aussi « Matériel à récupérer » et préparez le départ de chaque "
+"personne : une restitution groupée lui est envoyée à signer."
+msgstr ""
+"Rozwiń też „Sprzęt do odzyskania” i przygotuj odejście każdej osoby: "
+"zostanie jej wysłany zbiorczy zwrot do podpisu."
 
 #, php-format
 msgid "%d personne"
@@ -19364,8 +19421,12 @@ msgstr[2] "%d osób"
 
 #: templates/campaign_form.html.twig
 #, php-format
-msgid "N'ont plus accès à cette campagne (compte désactivé, supprimé ou sans habilitation dans son entité) : %s"
-msgstr "Nie mają już dostępu do tej kampanii (konto wyłączone, usunięte lub bez uprawnień w jej jednostce): %s"
+msgid ""
+"N'ont plus accès à cette campagne (compte désactivé, supprimé ou sans "
+"habilitation dans son entité) : %s"
+msgstr ""
+"Nie mają już dostępu do tej kampanii (konto wyłączone, usunięte lub bez "
+"uprawnień w jej jednostce): %s"
 
 #: src/CampaignManagers.php:134
 #, php-format
@@ -19381,11 +19442,13 @@ msgstr "Dodano osobę odpowiedzialną: %s"
 msgid "Responsables"
 msgstr "Osoby odpowiedzialne"
 
-#: src/Campaign.php:343 templates/campaign_form.html.twig templates/charter_compliance_campaign.html.twig
+#: src/Campaign.php:343 templates/campaign_form.html.twig
+#: templates/charter_compliance_campaign.html.twig
 msgid "Responsables de la campagne"
 msgstr "Osoby odpowiedzialne za kampanię"
 
-#: templates/campaign_form.html.twig templates/charter_compliance_campaign.html.twig
+#: templates/campaign_form.html.twig
+#: templates/charter_compliance_campaign.html.twig
 msgid "Responsables de la campagne (facultatif)"
 msgstr "Osoby odpowiedzialne za kampanię (opcjonalnie)"
 
@@ -19419,14 +19482,136 @@ msgid "Listes vides : personne n'est exclu."
 msgstr "Puste listy: nikt nie jest wykluczony."
 
 #: templates/_campaign_scope.html.twig
-msgid "Être dans un seul des groupes suffit. Avec des groupes et des profils, il faut un des groupes et un des profils."
-msgstr "Wystarczy należeć do jednej z grup. Przy grupach i profilach wymagana jest jedna z grup i jeden z profili."
+msgid ""
+"Être dans un seul des groupes suffit. Avec des groupes et des profils, il "
+"faut un des groupes et un des profils."
+msgstr ""
+"Wystarczy należeć do jednej z grup. Przy grupach i profilach wymagana jest "
+"jedna z grup i jeden z profili."
 
 #: src/CampaignManagers.php:97
 #, php-format
-msgid "Ne peut pas être responsable : %s. Le compte doit être actif et habilité dans l'entité de la campagne."
-msgstr "Nie może być osobą odpowiedzialną: %s. Konto musi być aktywne i uprawnione w jednostce kampanii."
+msgid ""
+"Ne peut pas être responsable : %s. Le compte doit être actif et habilité "
+"dans l'entité de la campagne."
+msgstr ""
+"Nie może być osobą odpowiedzialną: %s. Konto musi być aktywne i uprawnione w "
+"jednostce kampanii."
 
-#: templates/campaign_form.html.twig templates/charter_compliance_campaign.html.twig
-msgid "Chaque responsable suit l'avancement de la campagne depuis « Mon matériel et mes documents », même sans droit sur AssetSign. Il peut ajouter ou ignorer des personnes, et clôturer la campagne quand tout le monde a répondu ou que la date limite est passée."
-msgstr "Każda osoba odpowiedzialna śledzi postęp kampanii w „Mój sprzęt i dokumenty”, nawet bez uprawnień do AssetSign. Może dodawać lub pomijać osoby oraz zamknąć kampanię, gdy wszyscy odpowiedzą lub minie termin."
+#: templates/campaign_form.html.twig
+#: templates/charter_compliance_campaign.html.twig
+msgid ""
+"Chaque responsable suit l'avancement de la campagne depuis « Mon matériel et "
+"mes documents », même sans droit sur AssetSign. Il peut ajouter ou ignorer "
+"des personnes, et clôturer la campagne quand tout le monde a répondu ou que "
+"la date limite est passée."
+msgstr ""
+"Każda osoba odpowiedzialna śledzi postęp kampanii w „Mój sprzęt i "
+"dokumenty”, nawet bez uprawnień do AssetSign. Może dodawać lub pomijać osoby "
+"oraz zamknąć kampanię, gdy wszyscy odpowiedzą lub minie termin."
+
+msgid "Responsable de la campagne enregistré."
+msgstr "Zapisano osobę odpowiedzialną za kampanię."
+
+msgid ""
+"Cette personne ne peut pas être responsable : son compte doit être actif et "
+"habilité dans l'entité de la campagne."
+msgstr ""
+"Ta osoba nie może być odpowiedzialna: jej konto musi być aktywne i "
+"uprawnione w jednostce kampanii."
+
+msgid "Le responsable de cette campagne ne peut plus être modifié."
+msgstr "Nie można już zmienić osoby odpowiedzialnej za tę kampanię."
+
+msgid ""
+"Cette personne suit l'avancement de la campagne depuis « Mon matériel et mes "
+"documents », même sans droit sur AssetSign."
+msgstr ""
+"Ta osoba śledzi postęp kampanii na stronie „Mój sprzęt i dokumenty”, nawet "
+"bez uprawnień do AssetSign."
+
+msgid "Enregistrer le responsable"
+msgstr "Zapisz osobę odpowiedzialną"
+
+msgid "Responsable de la campagne (facultatif)"
+msgstr "Osoba odpowiedzialna za kampanię (opcjonalnie)"
+
+msgid ""
+"Listes vides : toutes les personnes de l'entité. Être dans un seul des "
+"groupes suffit. Avec des groupes et des profils, il faut un des groupes et "
+"un des profils."
+msgstr ""
+"Puste listy: wszystkie osoby z jednostki. Wystarczy należeć do jednej z "
+"grup. Jeśli wybrano grupy i profile, potrzebna jest jedna z grup i jeden z "
+"profili."
+
+msgid "Affichage du plan enregistré."
+msgstr "Zapisano sposób wyświetlania planu."
+
+msgid ""
+"Créez d'abord un profil de dotation qui décrit un lieu : Configuration > "
+"Intitulés > AssetSign."
+msgstr ""
+"Najpierw utwórz profil wyposażenia opisujący lokalizację: Konfiguracja > "
+"Listy rozwijalne > AssetSign."
+
+msgid "Signaler les lieux dont la dotation n'est pas conforme"
+msgstr "Oznaczaj lokalizacje z niezgodnym wyposażeniem"
+
+msgid "Mettre en évidence les lieux sans dotation définie"
+msgstr "Wyróżniaj lokalizacje bez określonego wyposażenia"
+
+msgid "Colorer les lieux selon leur regroupement"
+msgstr "Koloruj lokalizacje według zgrupowania"
+
+msgid "Activez d'abord les regroupements dans la configuration d'AssetSign."
+msgstr "Najpierw włącz zgrupowania w konfiguracji AssetSign."
+
+msgid "Affichage du plan du lieu modifié"
+msgstr "Zmieniono sposób wyświetlania planu lokalizacji"
+
+msgid "Dotation non conforme"
+msgstr "Wyposażenie niezgodne"
+
+msgid "Sans dotation définie"
+msgstr "Brak określonego wyposażenia"
+
+msgid "Regroupement que vous ne voyez pas"
+msgstr "Zgrupowanie, którego nie widzisz"
+
+msgid "Couleur sur les plans"
+msgstr "Kolor na planach"
+
+msgid "Légende du plan"
+msgstr "Legenda planu"
+
+msgid "couleur à choisir"
+msgstr "wybierz kolor"
+
+msgid "Affichage de ce plan"
+msgstr "Wyświetlanie tego planu"
+
+msgid "Ces choix valent pour toutes les personnes qui ouvrent ce plan."
+msgstr "Te ustawienia dotyczą wszystkich osób otwierających ten plan."
+
+msgid "Enregistrer l'affichage"
+msgstr "Zapisz wyświetlanie"
+
+msgid "Voir la dotation"
+msgstr "Zobacz wyposażenie"
+
+#, php-format
+msgid "Voir la dotation de %s"
+msgstr "Zobacz wyposażenie: %s"
+
+msgid "Donner une couleur à ce regroupement"
+msgstr "Nadaj kolor temu zgrupowaniu"
+
+msgid ""
+"Les lieux de ce regroupement prennent cette couleur sur les plans où "
+"« Colorer les lieux selon leur regroupement » est activé. Choisissez des "
+"couleurs bien différentes."
+msgstr ""
+"Lokalizacje tego zgrupowania przyjmują ten kolor na planach, na których "
+"włączono „Koloruj lokalizacje według zgrupowania”. Wybierz wyraźnie różne "
+"kolory."

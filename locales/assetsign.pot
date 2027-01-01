@@ -19832,8 +19832,8 @@ msgstr ""
 #, php-format
 msgid ""
 "GLPI refuse les adresses internes pour ce plugin : ajoutez %s à la constante "
-"GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/"
-"local_define.php)."
+"GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/local_define."
+"php)."
 msgstr ""
 
 #: templates/_condition_photos.html.twig
@@ -20021,9 +20021,9 @@ msgstr ""
 #: templates/_badge_settings.html.twig
 msgid ""
 "Un badge est un actif personnalisé de GLPI : il se remet et se rend contre "
-"signature comme un matériel. Ce réglage ajoute les profils d'accès de chaque"
-" badge, le rappel de les retirer (départ, retour, perte, vol, date de fin) "
-"et la liste des badges à désactiver, dans Gestion des départs. Rien n'est "
+"signature comme un matériel. Ce réglage ajoute les profils d'accès de chaque "
+"badge, le rappel de les retirer (départ, retour, perte, vol, date de fin) et "
+"la liste des badges à désactiver, dans Gestion des départs. Rien n'est "
 "envoyé au système de contrôle d'accès."
 msgstr ""
 
@@ -20034,9 +20034,97 @@ msgid_plural "%d personnes"
 msgstr[0] ""
 msgstr[1] ""
 
+#: front/floorplan.form.php:101
+msgid "Affichage du plan enregistré."
+msgstr ""
+
+#: src/FloorPlanOverlay.php:62
+msgid ""
+"Créez d'abord un profil de dotation qui décrit un lieu : Configuration > "
+"Intitulés > AssetSign."
+msgstr ""
+
+#: src/FloorPlanOverlay.php:64
+msgid "Signaler les lieux dont la dotation n'est pas conforme"
+msgstr ""
+
+#: src/FloorPlanOverlay.php:65
+msgid "Mettre en évidence les lieux sans dotation définie"
+msgstr ""
+
+#: src/FloorPlanOverlay.php:67
+msgid "Colorer les lieux selon leur regroupement"
+msgstr ""
+
+#: src/FloorPlanOverlay.php:68
+msgid "Activez d'abord les regroupements dans la configuration d'AssetSign."
+msgstr ""
+
+#: src/FloorPlanOverlay.php:107
+msgid "Affichage du plan du lieu modifié"
+msgstr ""
+
+#: src/FloorPlanOverlay.php:151 templates/_floorplan_places.html.twig
+msgid "Dotation non conforme"
+msgstr ""
+
+#: src/FloorPlanOverlay.php:155 templates/_floorplan_places.html.twig
+msgid "Sans dotation définie"
+msgstr ""
+
+#: src/FloorPlanOverlay.php:232
+msgid "Regroupement que vous ne voyez pas"
+msgstr ""
+
+#: src/Grouping.php:68 src/Grouping.php:86 templates/_grouping_color.html.twig
+msgid "Couleur sur les plans"
+msgstr ""
+
+#: templates/_floorplan_legend.html.twig
+msgid "Légende du plan"
+msgstr ""
+
+#: templates/_floorplan_legend.html.twig
+msgid "couleur à choisir"
+msgstr ""
+
+#: templates/_floorplan_options.html.twig
+msgid "Affichage de ce plan"
+msgstr ""
+
+#: templates/_floorplan_options.html.twig
+msgid "Ces choix valent pour toutes les personnes qui ouvrent ce plan."
+msgstr ""
+
+#: templates/_floorplan_options.html.twig
+msgid "Enregistrer l'affichage"
+msgstr ""
+
+#: templates/_floorplan_places.html.twig
+msgid "Voir la dotation"
+msgstr ""
+
+#: templates/_floorplan_places.html.twig
+#, php-format
+msgid "Voir la dotation de %s"
+msgstr ""
+
+#: templates/_grouping_color.html.twig
+msgid "Donner une couleur à ce regroupement"
+msgstr ""
+
+#: templates/_grouping_color.html.twig
+msgid ""
+"Les lieux de ce regroupement prennent cette couleur sur les plans où "
+"« Colorer les lieux selon leur regroupement » est activé. Choisissez des "
+"couleurs bien différentes."
+msgstr ""
+
 #: templates/campaign_form.html.twig
 #, php-format
-msgid "N'ont plus accès à cette campagne (compte désactivé, supprimé ou sans habilitation dans son entité) : %s"
+msgid ""
+"N'ont plus accès à cette campagne (compte désactivé, supprimé ou sans "
+"habilitation dans son entité) : %s"
 msgstr ""
 
 #: src/CampaignManagers.php:134
@@ -20053,11 +20141,13 @@ msgstr ""
 msgid "Responsables"
 msgstr ""
 
-#: src/Campaign.php:343 templates/campaign_form.html.twig templates/charter_compliance_campaign.html.twig
+#: src/Campaign.php:343 templates/campaign_form.html.twig
+#: templates/charter_compliance_campaign.html.twig
 msgid "Responsables de la campagne"
 msgstr ""
 
-#: templates/campaign_form.html.twig templates/charter_compliance_campaign.html.twig
+#: templates/campaign_form.html.twig
+#: templates/charter_compliance_campaign.html.twig
 msgid "Responsables de la campagne (facultatif)"
 msgstr ""
 
@@ -20091,14 +20181,23 @@ msgid "Listes vides : personne n'est exclu."
 msgstr ""
 
 #: templates/_campaign_scope.html.twig
-msgid "Être dans un seul des groupes suffit. Avec des groupes et des profils, il faut un des groupes et un des profils."
+msgid ""
+"Être dans un seul des groupes suffit. Avec des groupes et des profils, il "
+"faut un des groupes et un des profils."
 msgstr ""
 
 #: src/CampaignManagers.php:97
 #, php-format
-msgid "Ne peut pas être responsable : %s. Le compte doit être actif et habilité dans l'entité de la campagne."
+msgid ""
+"Ne peut pas être responsable : %s. Le compte doit être actif et habilité "
+"dans l'entité de la campagne."
 msgstr ""
 
-#: templates/campaign_form.html.twig templates/charter_compliance_campaign.html.twig
-msgid "Chaque responsable suit l'avancement de la campagne depuis « Mon matériel et mes documents », même sans droit sur AssetSign. Il peut ajouter ou ignorer des personnes, et clôturer la campagne quand tout le monde a répondu ou que la date limite est passée."
+#: templates/campaign_form.html.twig
+#: templates/charter_compliance_campaign.html.twig
+msgid ""
+"Chaque responsable suit l'avancement de la campagne depuis « Mon matériel et "
+"mes documents », même sans droit sur AssetSign. Il peut ajouter ou ignorer "
+"des personnes, et clôturer la campagne quand tout le monde a répondu ou que "
+"la date limite est passée."
 msgstr ""

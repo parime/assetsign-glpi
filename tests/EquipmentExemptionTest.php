@@ -250,7 +250,7 @@ final class EquipmentExemptionTest extends AssetsignTestCase
       $this->assertStringNotContainsString('<b>gras', $html);
       $this->assertStringContainsString('name="withdraw"', $html);
       // Même numéro, autre type d'élément.
-      $this->assertSame([], EquipmentExemption::running(User::class, $room->getID()));
+      $this->assertSame([], EquipmentExemption::running(User::class, [$room->getID()]));
    }
 
    public function testAWithdrawalKeepsWhoWhenAndWhy(): void {

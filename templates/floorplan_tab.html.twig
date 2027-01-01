@@ -96,6 +96,8 @@
       <span class="small mb-2"><span class="assetsign-plan-legend"></span>{{ __('Matériel', 'assetsign') }}
         <span class="assetsign-plan-legend has-ticket ms-2"><i class="ti ti-alert-triangle" aria-hidden="true"></i></span>{{ __('Ticket ouvert', 'assetsign') }}</span>
     </div>
+    {% if legend %}{{ include('@assetsign/_floorplan_legend.html.twig') }}{% endif %}
+    {% if plan_options %}{{ include('@assetsign/_floorplan_options.html.twig') }}{% endif %}
     <div class="small text-secondary mb-2 assetsign-plan-status" role="status" data-plan-status></div>
     {% if truncated %}<div class="alert alert-info">{{ __('Ce lieu contient trop de matériel : la liste est incomplète. Déposez un plan par étage ou par zone.', 'assetsign') }}</div>{% endif %}
     {% if can_place %}
@@ -176,5 +178,6 @@
   {% endif %}
   <script src="{{ config('root_doc') }}/plugins/assetsign/js/floorplan.js?v={{ constant('PLUGIN_ASSETSIGN_VERSION') }}"></script>
   <script src="{{ config('root_doc') }}/plugins/assetsign/js/floorplan-outlines.js?v={{ constant('PLUGIN_ASSETSIGN_VERSION') }}"></script>
+  {% if legend %}<script src="{{ config('root_doc') }}/plugins/assetsign/js/floorplan-overlay.js?v={{ constant('PLUGIN_ASSETSIGN_VERSION') }}"></script>{% endif %}
   {% if focus.outline %}<script src="{{ config('root_doc') }}/plugins/assetsign/js/floorplan-target.js?v={{ constant('PLUGIN_ASSETSIGN_VERSION') }}"></script>{% endif %}
 {% endif %}
