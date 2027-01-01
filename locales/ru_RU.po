@@ -20676,3 +20676,6 @@ msgstr "Выберите файлы заново: браузер их не со�
 
 msgid "Les signatures dessinées sont à refaire."
 msgstr "Нарисованные подписи нужно поставить заново."
+
+msgid "Regroupement (enfants compris)"
+msgstr "Группировка (включая вложенные)"

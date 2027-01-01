@@ -18642,3 +18642,6 @@ msgstr "Wählen Sie die Dateien erneut aus: Der Browser behält sie nicht."
 
 msgid "Les signatures dessinées sont à refaire."
 msgstr "Die gezeichneten Unterschriften müssen erneut geleistet werden."
+
+msgid "Regroupement (enfants compris)"
+msgstr "Gruppierung (einschließlich Untergruppierungen)"

@@ -18457,3 +18457,6 @@ msgstr "Scegli di nuovo i file: il browser non li conserva."
 
 msgid "Les signatures dessinées sont à refaire."
 msgstr "Le firme disegnate vanno rifatte."
+
+msgid "Regroupement (enfants compris)"
+msgstr "Raggruppamento (figli inclusi)"

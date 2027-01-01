@@ -101,6 +101,30 @@ final class GroupingAllocation
       return $resolved;
    }
 
+   /** @return array<int, array{grouping: int, origin: int}> regroupement de chaque lieu de GLPI, héritage compris */
+   public static function allLocations(): array {
+      global $DB;
+
+      $parents = [];
+      foreach ($DB->request(['SELECT' => ['id', 'locations_id'], 'FROM' => Location::getTable()]) as $row) {
+         $parents[(int) $row['id']] = (int) $row['locations_id'];
+      }
+
+      return self::resolveLocations($parents, self::chosen(Location::class));
+   }
+
+   /**
+    * Issue #711 : regroupement de chaque personne, ou de chaque lieu (héritage compris). Sans regroupement,
+    * la fiche n'y est pas.
+    *
+    * @return array<int, int> fiche => regroupement
+    */
+   public static function groupingsOf(string $itemtype): array {
+      return $itemtype === Location::class
+         ? array_filter(array_map(static fn (array $place): int => $place['grouping'], self::allLocations()))
+         : self::chosen($itemtype);
+   }
+
    /** @return array{grouping: int, origin: int} choix du plus proche lieu qui contient celui-ci */
    private static function inheritedBy(Location $location): array {
       global $DB;

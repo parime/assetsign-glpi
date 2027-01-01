@@ -60,6 +60,9 @@ final class EquipmentCompliance
    /** Filtre « non conforme », quelle qu'en soit la raison. */
    public const NOT_OK = 'ko';
 
+   /** Filtre « Sans regroupement » (issue #711). */
+   public const WITHOUT_GROUPING = -1;
+
    /** @var array<int, Row>|null */
    private ?array $rows = null;
 
@@ -392,14 +395,16 @@ final class EquipmentCompliance
     * Filtres reçus de la page ; une valeur inconnue est ignorée.
     *
     * @param array<string, mixed> $input
-    * @return array{profile: int, status: string, name: string, groups_id: int}
+    * @return array{profile: int, grouping: int, status: string, name: string, groups_id: int}
     */
    public static function readFilters(array $input): array {
       $status = is_string($input['status'] ?? null) ? $input['status'] : '';
+      $grouping = is_scalar($input['grouping'] ?? null) ? (int) $input['grouping'] : 0;
       $number = static fn (string $key): int => is_scalar($input[$key] ?? null) ? max(0, (int) $input[$key]) : 0;
 
       return [
          'profile'   => $number('profile'),
+         'grouping'  => isset(self::groupingChoices()[$grouping]) ? $grouping : 0,
          'status'    => isset(self::statusLabels()[$status]) && $status !== self::BOTH ? $status : '',
          'name'      => is_string($input['name'] ?? null) ? mb_substr(trim($input['name']), 0, 255) : '',
          'groups_id' => $number('groups_id'),
@@ -407,10 +412,37 @@ final class EquipmentCompliance
    }
 
    /**
+    * Issue #711 : choix du filtre « Regroupement » ; vide, et le filtre absent, si aucune entité affichée
+    * n'utilise les regroupements. Un regroupement que l'on ne voit pas n'y est pas.
+    *
+    * @return array<int, string>
+    */
+   public static function groupingChoices(): array {
+      $choices = Grouping::activeEntities() === [] ? [] : Grouping::choices();
+
+      return $choices === [] ? [] : [self::WITHOUT_GROUPING => __('Sans regroupement', 'assetsign')] + $choices;
+   }
+
+   /**
+    * @param array<int, Row> $rows
+    * @return array<int, Row> personnes ou lieux de ce regroupement et de ceux qu'il contient, ou d'aucun
+    */
+   private function inGrouping(array $rows, int $grouping): array {
+      $groupings = GroupingAllocation::groupingsOf($this->target);
+      if ($grouping === self::WITHOUT_GROUPING) {
+         return array_diff_key($rows, $groupings);
+      }
+      // Les seuls regroupements visibles, comme sur la page Regroupements.
+      $scope = array_intersect(array_map('intval', getSonsOf(Grouping::getTable(), $grouping)), array_keys(Grouping::choices()));
+
+      return array_intersect_key($rows, array_intersect($groupings, $scope));
+   }
+
+   /**
     * Sans résultat choisi, les personnes ou lieux sans profil ne sont pas dans la liste : ils ont leur
     * propre filtre.
     *
-    * @param array{profile: int, status: string, name: string, groups_id: int} $filters
+    * @param array{profile: int, grouping: int, status: string, name: string, groups_id: int} $filters
     * @return list<Row>
     */
    public function filter(array $filters): array {
@@ -427,6 +459,9 @@ final class EquipmentCompliance
             $members[(int) $row['users_id']] = true;
          }
          $rows = array_intersect_key($rows, $members);
+      }
+      if ($filters['grouping'] !== 0) {
+         $rows = $this->inGrouping($rows, $filters['grouping']);
       }
       $accepted = match ($filters['status']) {
          self::OK      => [self::OK],

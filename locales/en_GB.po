@@ -18136,3 +18136,6 @@ msgstr "Choose the files again: the browser does not keep them."
 
 msgid "Les signatures dessinées sont à refaire."
 msgstr "The drawn signatures must be done again."
+
+msgid "Regroupement (enfants compris)"
+msgstr "Grouping (including children)"

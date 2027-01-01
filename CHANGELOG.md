@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Dotations : filtre par regroupement** (#711). La liste des utilisateurs et celle des lieux se filtrent par
+  regroupement, ceux qu'il contient compris, ou « Sans regroupement ». Un bureau suit le regroupement de son bâtiment.
+  Le filtre vaut pour toutes les pages de la liste et pour l'export CSV.
 - **Saisie conservée après un refus.** Quand GLPI refuse un formulaire du plugin (campagne, charte, conditions
   particulières, gabarit, maintenance, mouvement, effacement, saisie de matériel, remplacement, budgets, retours...),
   les champs déjà remplis reviennent, avec la raison du refus au-dessus du formulaire. Les fichiers et les signatures

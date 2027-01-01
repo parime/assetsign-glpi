@@ -18422,3 +18422,6 @@ msgstr "Choisissez de nouveau les fichiers : le navigateur ne les garde pas."
 
 msgid "Les signatures dessinées sont à refaire."
 msgstr "Les signatures dessinées sont à refaire."
+
+msgid "Regroupement (enfants compris)"
+msgstr "Regroupement (enfants compris)"

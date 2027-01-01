@@ -18369,3 +18369,6 @@ msgstr "Vuelva a elegir los archivos: el navegador no los conserva."
 
 msgid "Les signatures dessinées sont à refaire."
 msgstr "Hay que volver a dibujar las firmas."
+
+msgid "Regroupement (enfants compris)"
+msgstr "Agrupación (incluidas las secundarias)"

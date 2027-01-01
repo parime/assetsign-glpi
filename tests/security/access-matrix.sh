@@ -845,6 +845,13 @@ shows  "front/grouping.php : regroupement de B"                 "Direction contr
 expect "fiche du regroupement de A"                             200   "$(code "$P/grouping.form.php?id=$(id grouping_A)")"
 expect "fiche du regroupement de B"                             $DENY "$(code "$P/grouping.form.php?id=$(id grouping_B)")"
 expect "fiche du regroupement de B : modification"              $DENY_POST "$(post grouping.form.php "update=1&id=$(id grouping_B)&comment=regroupement-controle")"
+# Issue #711 : filtre par regroupement de la page Dotations ; celui de B n'est ni proposé, ni appliqué.
+for target in User Location; do
+  body=$(page "$P/equipmentcompliance.php?target=$target&grouping=$(id grouping_B)")
+  expect "front/equipmentcompliance.php : $target, regroupement" 200  "$(code "$P/equipmentcompliance.php?target=$target&grouping=$(id grouping_A)")"
+  shows  "front/equipmentcompliance.php : $target, regroupement de A" "Direction controle A" oui "$body"
+  shows  "front/equipmentcompliance.php : $target, regroupement de B" "Direction controle B" "$SEE_B" "$body"
+done
 # Un regroupement de B ne vaut pas pour un lieu de A : refusé pour tous (vérifié en base).
 post ../../../front/location.form.php "update=1&id=$(id grouping_place_A)&plugin_assetsign_groupings_id=$(id grouping_B)" >/dev/null
 shows  "lieu de A, regroupement de B : choix inchangé"          "Lieu regroupement A" oui "$(page "$G?list=locations&grouping=$(id grouping_A)")"

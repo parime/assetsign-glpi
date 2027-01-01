@@ -84,6 +84,16 @@
             {% for profile in stats.profiles %}<option value="{{ profile.id }}" {{ profile.id == filters.profile ? 'selected' : '' }}>{{ profile.name }}</option>{% endfor %}
           </select>
         </div>
+        {% if groupings|default([]) is not empty %}
+          {# Issue #711 #}
+          <div class="col-md-3">
+            <label class="form-label" for="assetsign-equipment-grouping">{{ __('Regroupement (enfants compris)', 'assetsign') }}</label>
+            <select class="form-select" id="assetsign-equipment-grouping" name="grouping">
+              <option value="0">{{ __('All') }}</option>
+              {% for id, name in groupings %}<option value="{{ id }}" {{ id == filters.grouping ? 'selected' : '' }}>{{ name }}</option>{% endfor %}
+            </select>
+          </div>
+        {% endif %}
         <div class="col-md-3">
           <label class="form-label" for="assetsign-equipment-status">{{ __('Résultat', 'assetsign') }}</label>
           <select class="form-select" id="assetsign-equipment-status" name="status">
@@ -97,7 +107,7 @@
             {{ group_dropdown_safe_html|raw }}
           </div>
         {% endif %}
-        <div class="col-md-2 d-flex gap-2">
+        <div class="col-md-auto d-flex gap-2">
           <button type="submit" class="btn btn-outline-secondary"><i class="ti ti-filter me-1"></i>{{ __('Filtrer', 'assetsign') }}</button>
           <button type="submit" name="export" value="csv" class="btn btn-outline-secondary" title="{{ __('Exporter la liste filtrée en CSV', 'assetsign') }}"><i class="ti ti-download me-1"></i>CSV</button>
         </div>

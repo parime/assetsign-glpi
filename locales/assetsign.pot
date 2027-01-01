@@ -19937,3 +19937,7 @@ msgid ""
 "Supprimer les réglages de cette entité et revenir à ceux de l'entité "
 "parente ?"
 msgstr ""
+
+#: templates/equipment_compliance.html.twig
+msgid "Regroupement (enfants compris)"
+msgstr ""
