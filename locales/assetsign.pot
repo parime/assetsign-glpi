@@ -20070,3 +20070,89 @@ msgid "%d personne"
 msgid_plural "%d personnes"
 msgstr[0] ""
 msgstr[1] ""
+
+#: front/floorplan.form.php:101
+msgid "Affichage du plan enregistré."
+msgstr ""
+
+#: src/FloorPlanOverlay.php:62
+msgid ""
+"Créez d'abord un profil de dotation qui décrit un lieu : Configuration > "
+"Intitulés > AssetSign."
+msgstr ""
+
+#: src/FloorPlanOverlay.php:64
+msgid "Signaler les lieux dont la dotation n'est pas conforme"
+msgstr ""
+
+#: src/FloorPlanOverlay.php:65
+msgid "Mettre en évidence les lieux sans dotation définie"
+msgstr ""
+
+#: src/FloorPlanOverlay.php:67
+msgid "Colorer les lieux selon leur regroupement"
+msgstr ""
+
+#: src/FloorPlanOverlay.php:68
+msgid "Activez d'abord les regroupements dans la configuration d'AssetSign."
+msgstr ""
+
+#: src/FloorPlanOverlay.php:107
+msgid "Affichage du plan du lieu modifié"
+msgstr ""
+
+#: src/FloorPlanOverlay.php:151 templates/_floorplan_places.html.twig
+msgid "Dotation non conforme"
+msgstr ""
+
+#: src/FloorPlanOverlay.php:155 templates/_floorplan_places.html.twig
+msgid "Sans dotation définie"
+msgstr ""
+
+#: src/FloorPlanOverlay.php:232
+msgid "Regroupement que vous ne voyez pas"
+msgstr ""
+
+#: src/Grouping.php:68 src/Grouping.php:86 templates/_grouping_color.html.twig
+msgid "Couleur sur les plans"
+msgstr ""
+
+#: templates/_floorplan_legend.html.twig
+msgid "Légende du plan"
+msgstr ""
+
+#: templates/_floorplan_legend.html.twig
+msgid "couleur à choisir"
+msgstr ""
+
+#: templates/_floorplan_options.html.twig
+msgid "Affichage de ce plan"
+msgstr ""
+
+#: templates/_floorplan_options.html.twig
+msgid "Ces choix valent pour toutes les personnes qui ouvrent ce plan."
+msgstr ""
+
+#: templates/_floorplan_options.html.twig
+msgid "Enregistrer l'affichage"
+msgstr ""
+
+#: templates/_floorplan_places.html.twig
+msgid "Voir la dotation"
+msgstr ""
+
+#: templates/_floorplan_places.html.twig
+#, php-format
+msgid "Voir la dotation de %s"
+msgstr ""
+
+#: templates/_grouping_color.html.twig
+msgid "Donner une couleur à ce regroupement"
+msgstr ""
+
+#: templates/_grouping_color.html.twig
+msgid ""
+"Les lieux de ce regroupement prennent cette couleur sur les plans où « "
+"Colorer les lieux selon leur regroupement » est activé. Choisissez des "
+"couleurs bien différentes."
+msgstr ""

@@ -36,7 +36,8 @@ use User;
  * GLPI n'a de plan que pour les salles serveurs (DCRoom::blueprint, baies seulement) : rien n'est dupliqué.
  *
  * Le plan d'un étage vaut aussi pour les lieux qu'il contient (bureaux) : leur onglet le montre tant qu'ils
- * n'ont pas le leur, avec leur contour (FloorPlanOutlines, issue #657). L'image est un Document GLPI de
+ * n'ont pas le leur, avec leur contour (FloorPlanOutlines, issue #657) et, au choix de chaque plan, leur
+ * dotation et leur regroupement (FloorPlanOverlay, issues #701 et #703). L'image est un Document GLPI de
  * l'entité du lieu ; la page la lit par front/floorplan.form.php, qui contrôle le droit sur le lieu.
  *
  * Droits : lecture des attributions et du lieu pour voir ; modification des attributions et du lieu pour
@@ -515,6 +516,10 @@ class FloorPlan extends CommonDBTM
       $toDraw = $hasFile && $source === null
          ? FloorPlanOutlines::toDraw($plan, $outlines)
          : ['places' => [], 'truncated' => false];
+      $overlay = $hasFile
+         ? FloorPlanOverlay::apply($plan, [...$outlines, ...$toDraw['places']])
+         : ['outlines' => [], 'legend' => []];
+      $canManage = self::canManage($location);
 
       return [
          'location_id'   => $location->getID(),
@@ -523,7 +528,7 @@ class FloorPlan extends CommonDBTM
          'has_file'      => $hasFile,
          'image_url'     => $plan !== null ? self::getUrl() . '?id=' . $plan->getID() . '&image=' . substr((string) $plan->fields['sha256'], 0, 12) : '',
          'form_url'      => self::getUrl(),
-         'can_manage'    => self::canManage($location),
+         'can_manage'    => $canManage,
          'accept'        => implode(',', SafeImage::readableTypes()),
          'formats'       => SafeImage::readsWebp() ? 'PNG, JPEG, WebP' : 'PNG, JPEG',
          'max_size'      => Toolbox::getSize(self::maxUploadBytes()),
@@ -532,7 +537,10 @@ class FloorPlan extends CommonDBTM
             'name' => (string) $source->fields['completename'],
             'url'  => self::tabUrl($source->getID()),
          ] : null,
-         'outlines'      => [...$outlines, ...$toDraw['places']],
+         'outlines'      => $overlay['outlines'],
+         'legend'        => $overlay['legend'],
+         // Réglages du plan : sur la fiche du lieu qui le porte seulement.
+         'plan_options'  => $hasFile && $source === null && $canManage ? FloorPlanOverlay::formOptions($plan) : [],
          'draw_limit'    => $toDraw['truncated'] ? FloorPlanOutlines::MAX_TO_DRAW : 0,
          'min_points'    => FloorPlanOutlines::MIN_POINTS,
          'max_points'    => FloorPlanOutlines::MAX_POINTS,
@@ -555,6 +563,9 @@ class FloorPlan extends CommonDBTM
                 `sha256` char(64) NOT NULL DEFAULT '',
                 `width` int unsigned NOT NULL DEFAULT 0,
                 `height` int unsigned NOT NULL DEFAULT 0,
+                `show_noncompliant` tinyint NOT NULL DEFAULT 0,
+                `show_without_allocation` tinyint NOT NULL DEFAULT 0,
+                `show_groupings` tinyint NOT NULL DEFAULT 0,
                 `users_id` int unsigned NOT NULL DEFAULT 0,
                 `date_creation` timestamp NULL DEFAULT NULL,
                 `date_mod` timestamp NULL DEFAULT NULL,
@@ -562,6 +573,15 @@ class FloorPlan extends CommonDBTM
                 UNIQUE KEY `locations_id` (`locations_id`),
                 KEY `documents_id` (`documents_id`)
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;");
+      }
+      // Issues #701 et #703 : mêmes colonnes, à la même place, que dans une installation neuve.
+      $after = 'height';
+      foreach (FloorPlanOverlay::OPTIONS as $option) {
+         if (!$DB->fieldExists($table, $option)) {
+            $migration->addField($table, $option, 'tinyint NOT NULL DEFAULT 0', ['after' => $after]);
+            $migration->migrationOneTable($table);
+         }
+         $after = $option;
       }
       FloorPlanAssets::install($migration);
       FloorPlanOutlines::install($migration);

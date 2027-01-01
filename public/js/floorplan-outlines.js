@@ -372,6 +372,8 @@
         root.querySelector('[data-outline-none]').classList.toggle('d-none', count > 0);
         stack();
         updatePick(id, drawn);
+        // Icône et légende de ce lieu : floorplan-overlay.js.
+        root.dispatchEvent(new CustomEvent('assetsign:outline', { detail: { id: id, drawn: drawn } }));
     }
 
     function save(goOn) {

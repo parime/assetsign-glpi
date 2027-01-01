@@ -20,6 +20,7 @@ namespace GlpiPlugin\Assetsign;
 use CommonDBTM;
 use CommonDropdown;
 use CommonTreeDropdown;
+use Glpi\Application\View\TemplateRenderer;
 use Location;
 use Migration;
 use Profile_User;
@@ -40,6 +41,8 @@ class Grouping extends CommonTreeDropdown
    public const TARGETS = [User::class, Location::class];
 
    private const MANAGER_OPTION = 673;
+
+   private const COLOR_OPTION = 703;
 
    public static function getTypeName($nb = 0): string {
       return _n('Regroupement', 'Regroupements', $nb, 'assetsign');
@@ -62,6 +65,7 @@ class Grouping extends CommonTreeDropdown
       return [
          ...parent::getAdditionalFields(),
          ['name' => 'users_id', 'label' => __('Responsable du regroupement', 'assetsign'), 'type' => 'UserDropdown', 'right' => 'all', 'list' => true],
+         ['name' => 'color', 'label' => __('Couleur sur les plans', 'assetsign'), 'type' => 'assetsign_color'],
       ];
    }
 
@@ -75,7 +79,78 @@ class Grouping extends CommonTreeDropdown
          'name'      => __('Responsable du regroupement', 'assetsign'),
          'datatype'  => 'dropdown',
          'right'     => 'all',
+      ], [
+         'id'            => (string) self::COLOR_OPTION,
+         'table'         => self::getTable(),
+         'field'         => 'color',
+         'name'          => __('Couleur sur les plans', 'assetsign'),
+         'datatype'      => 'color',
+         'massiveaction' => false,
       ]]);
+   }
+
+   // --------------------------------------------------------------------------------- Couleur
+
+   /** Issue #703 : « #rrggbb », ou vide si ce n'est pas une couleur. */
+   public static function color(mixed $value): string {
+      return is_string($value) && preg_match('/\A#[0-9a-f]{6}\z/i', $value) === 1 ? strtolower($value) : '';
+   }
+
+   public function displaySpecificTypeField($ID, $field = [], array $options = []) {
+      if (($field['type'] ?? '') === 'assetsign_color') {
+         TemplateRenderer::getInstance()->display('@assetsign/_grouping_color.html.twig', [
+            'color' => self::color($this->fields['color'] ?? ''),
+         ]);
+      }
+   }
+
+   public function prepareInputForAdd($input) {
+      return self::cleanColor(parent::prepareInputForAdd($input));
+   }
+
+   public function prepareInputForUpdate($input) {
+      return self::cleanColor(parent::prepareInputForUpdate($input));
+   }
+
+   /**
+    * Le champ couleur du navigateur n'est jamais vide : c'est la case de la fiche qui dit si elle compte.
+    *
+    * @param array<string, mixed>|false $input
+    * @return array<string, mixed>|false
+    */
+   private static function cleanColor(array|false $input): array|false {
+      if ($input !== false && array_key_exists('color', $input)) {
+         $input['color'] = ($input['_has_color'] ?? true) ? self::color($input['color']) : '';
+      }
+
+      return $input;
+   }
+
+   /**
+    * Nom complet et couleur des regroupements que la personne connectée peut voir, par nom.
+    *
+    * @param list<int> $ids
+    * @return array<int, array{id: int, name: string, color: string}>
+    */
+   public static function described(array $ids): array {
+      global $DB;
+
+      if ($ids === []) {
+         return [];
+      }
+      $table = self::getTable();
+      $found = [];
+      foreach ($DB->request([
+         'SELECT' => ['id', 'completename', 'color'],
+         'FROM'   => $table,
+         'WHERE'  => [['id' => $ids], getEntitiesRestrictCriteria($table, '', '', true)],
+         'ORDER'  => ['completename', 'id'],
+      ]) as $row) {
+         $id = (int) $row['id'];
+         $found[$id] = ['id' => $id, 'name' => (string) $row['completename'], 'color' => self::color($row['color'])];
+      }
+
+      return $found;
    }
 
    // ---------------------------------------------------------------------------------- Option
@@ -190,6 +265,12 @@ class Grouping extends CommonTreeDropdown
 
       $table = self::getTable();
       if ($DB->tableExists($table)) {
+         if (!$DB->fieldExists($table, 'color')) {
+            // Issue #703 : même colonne, à la même place, que dans une installation neuve.
+            $migration->addField($table, 'color', "varchar(7) NOT NULL DEFAULT ''", ['after' => 'users_id']);
+            $migration->migrationOneTable($table);
+         }
+
          return;
       }
       $migration->displayMessage('Création de la table ' . $table);
@@ -205,6 +286,7 @@ class Grouping extends CommonTreeDropdown
                 `ancestors_cache` longtext,
                 `sons_cache` longtext,
                 `users_id` int unsigned NOT NULL DEFAULT 0,
+                `color` varchar(7) NOT NULL DEFAULT '',
                 `date_creation` timestamp NULL DEFAULT NULL,
                 `date_mod` timestamp NULL DEFAULT NULL,
                 PRIMARY KEY (`id`),

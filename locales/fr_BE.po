@@ -18526,3 +18526,64 @@ msgid "%d personne"
 msgid_plural "%d personnes"
 msgstr[0] "%d personne"
 msgstr[1] "%d personnes"
+
+msgid "Affichage du plan enregistré."
+msgstr "Affichage du plan enregistré."
+
+msgid "Créez d'abord un profil de dotation qui décrit un lieu : Configuration > Intitulés > AssetSign."
+msgstr "Créez d'abord un profil de dotation qui décrit un lieu : Configuration > Intitulés > AssetSign."
+
+msgid "Signaler les lieux dont la dotation n'est pas conforme"
+msgstr "Signaler les lieux dont la dotation n'est pas conforme"
+
+msgid "Mettre en évidence les lieux sans dotation définie"
+msgstr "Mettre en évidence les lieux sans dotation définie"
+
+msgid "Colorer les lieux selon leur regroupement"
+msgstr "Colorer les lieux selon leur regroupement"
+
+msgid "Activez d'abord les regroupements dans la configuration d'AssetSign."
+msgstr "Activez d'abord les regroupements dans la configuration d'AssetSign."
+
+msgid "Affichage du plan du lieu modifié"
+msgstr "Affichage du plan du lieu modifié"
+
+msgid "Dotation non conforme"
+msgstr "Dotation non conforme"
+
+msgid "Sans dotation définie"
+msgstr "Sans dotation définie"
+
+msgid "Regroupement que vous ne voyez pas"
+msgstr "Regroupement que vous ne voyez pas"
+
+msgid "Couleur sur les plans"
+msgstr "Couleur sur les plans"
+
+msgid "Légende du plan"
+msgstr "Légende du plan"
+
+msgid "couleur à choisir"
+msgstr "couleur à choisir"
+
+msgid "Affichage de ce plan"
+msgstr "Affichage de ce plan"
+
+msgid "Ces choix valent pour toutes les personnes qui ouvrent ce plan."
+msgstr "Ces choix valent pour toutes les personnes qui ouvrent ce plan."
+
+msgid "Enregistrer l'affichage"
+msgstr "Enregistrer l'affichage"
+
+msgid "Voir la dotation"
+msgstr "Voir la dotation"
+
+#, php-format
+msgid "Voir la dotation de %s"
+msgstr "Voir la dotation de %s"
+
+msgid "Donner une couleur à ce regroupement"
+msgstr "Donner une couleur à ce regroupement"
+
+msgid "Les lieux de ce regroupement prennent cette couleur sur les plans où « Colorer les lieux selon leur regroupement » est activé. Choisissez des couleurs bien différentes."
+msgstr "Les lieux de ce regroupement prennent cette couleur sur les plans où « Colorer les lieux selon leur regroupement » est activé. Choisissez des couleurs bien différentes."

@@ -65,6 +65,9 @@ final class EquipmentCompliance
    /** Filtre « non conforme », quelle qu'en soit la raison. */
    public const NOT_OK = 'ko';
 
+   /** Résultats « non conforme ». */
+   public const GAPS = [self::MISSING, self::SURPLUS, self::BOTH];
+
    /** Filtre « Sans regroupement » (issue #711). */
    public const WITHOUT_GROUPING = -1;
 
@@ -74,8 +77,11 @@ final class EquipmentCompliance
    /** @var array<string, string> */
    private array $labels = [];
 
-   /** @param class-string<CommonDBTM> $target User ou Location */
-   public function __construct(private readonly string $target, private readonly int $onlyId = 0) {
+   /**
+    * @param class-string<CommonDBTM> $target User ou Location
+    * @param list<int> $onlyIds fiches déjà vérifiées lisibles par l'appelant ; vide : toutes celles des entités actives
+    */
+   public function __construct(private readonly string $target, private readonly array $onlyIds = []) {
    }
 
    /** @return array<string, string> */
@@ -124,7 +130,7 @@ final class EquipmentCompliance
          }
       }
       $items = $chosen === [] ? [] : $this->items($chosen);
-      $exemptions = $chosen === [] ? [] : EquipmentExemption::running($this->target, $this->onlyId);
+      $exemptions = $chosen === [] ? [] : EquipmentExemption::running($this->target, $this->onlyIds);
       foreach ($chosen as $id => $profile) {
          $rows[$id] = $this->compare($profile['lines'], $items[$id] ?? []) + $rows[$id];
          $exemption = $exemptions[$id][$rows[$id]['profile_id']] ?? null;
@@ -139,7 +145,7 @@ final class EquipmentCompliance
 
    /** @return Row|null résultat d'une seule personne ou d'un seul lieu, déjà vérifié lisible par l'appelant */
    public static function forTarget(CommonDBTM $target): ?array {
-      return (new self($target::class, $target->getID()))->rows()[$target->getID()] ?? null;
+      return (new self($target::class, [$target->getID()]))->rows()[$target->getID()] ?? null;
    }
 
    /**
@@ -207,8 +213,8 @@ final class EquipmentCompliance
 
       $entities = array_map('intval', array_values((array) ($_SESSION['glpiactiveentities'] ?? [])));
       if ($this->target === User::class) {
-         $criteria = ['FROM' => 'glpi_users', 'WHERE' => ['glpi_users.id' => $this->onlyId]];
-         if ($this->onlyId === 0) {
+         $criteria = ['FROM' => 'glpi_users', 'WHERE' => ['glpi_users.id' => $this->onlyIds]];
+         if ($this->onlyIds === []) {
             if ($entities === []) {
                return [];
             }
@@ -219,7 +225,7 @@ final class EquipmentCompliance
          $criteria = [
             'SELECT' => ['id', 'completename AS name'],
             'FROM'   => Location::getTable(),
-            'WHERE'  => $this->onlyId > 0 ? ['id' => $this->onlyId] : getEntitiesRestrictCriteria(Location::getTable(), '', '', true),
+            'WHERE'  => $this->onlyIds !== [] ? ['id' => $this->onlyIds] : getEntitiesRestrictCriteria(Location::getTable(), '', '', true),
          ];
       }
       $rows = [];
@@ -255,7 +261,7 @@ final class EquipmentCompliance
          return $rows;
       }
       $active = ['glpi_users.is_active' => 1, 'glpi_users.is_deleted' => 0];
-      $active['glpi_users.locations_id'] = $this->onlyId > 0 ? $this->onlyId : ['>', 0];
+      $active['glpi_users.locations_id'] = $this->onlyIds !== [] ? $this->onlyIds : ['>', 0];
       $readable = self::readablePeople($active);
       foreach ($DB->request([
          'SELECT' => ['id', 'name', 'realname', 'firstname', 'locations_id'],
@@ -339,7 +345,7 @@ final class EquipmentCompliance
    private function allocations(): array {
       global $DB;
 
-      $where = ['itemtype' => $this->target] + ($this->onlyId > 0 ? ['items_id' => $this->onlyId] : []);
+      $where = ['itemtype' => $this->target] + ($this->onlyIds !== [] ? ['items_id' => $this->onlyIds] : []);
       $allocations = [];
       foreach ($DB->request(['FROM' => EquipmentAllocation::TABLE, 'WHERE' => $where]) as $row) {
          $allocations[(int) $row['items_id']] = (int) $row[EquipmentAllocation::PROFILE_FIELD];
@@ -366,7 +372,7 @@ final class EquipmentCompliance
          $item = new $itemtype();
          $table = $itemtype::getTable();
          $where = [
-            ["$table.$owner" => $this->onlyId > 0 ? $this->onlyId : new QuerySubQuery([
+            ["$table.$owner" => $this->onlyIds !== [] ? $this->onlyIds : new QuerySubQuery([
                'SELECT' => ['items_id'],
                'FROM'   => EquipmentAllocation::TABLE,
                'WHERE'  => ['itemtype' => $this->target],
@@ -545,11 +551,11 @@ final class EquipmentCompliance
       $accepted = match ($filters['status']) {
          self::OK      => [self::OK],
          self::EXEMPT  => [self::EXEMPT],
-         self::NOT_OK  => [self::MISSING, self::SURPLUS, self::BOTH],
+         self::NOT_OK  => self::GAPS,
          self::MISSING => [self::MISSING, self::BOTH],
          self::SURPLUS => [self::SURPLUS, self::BOTH],
          self::NONE    => [self::NONE],
-         default       => [self::OK, self::EXEMPT, self::MISSING, self::SURPLUS, self::BOTH],
+         default       => [self::OK, self::EXEMPT, ...self::GAPS],
       };
       $words = array_filter(explode(' ', self::searchKey($filters['name'])));
 

@@ -19396,3 +19396,64 @@ msgid_plural "%d personnes"
 msgstr[0] "%d osoba"
 msgstr[1] "%d osoby"
 msgstr[2] "%d osób"
+
+msgid "Affichage du plan enregistré."
+msgstr "Zapisano sposób wyświetlania planu."
+
+msgid "Créez d'abord un profil de dotation qui décrit un lieu : Configuration > Intitulés > AssetSign."
+msgstr "Najpierw utwórz profil wyposażenia opisujący lokalizację: Konfiguracja > Listy rozwijalne > AssetSign."
+
+msgid "Signaler les lieux dont la dotation n'est pas conforme"
+msgstr "Oznaczaj lokalizacje z niezgodnym wyposażeniem"
+
+msgid "Mettre en évidence les lieux sans dotation définie"
+msgstr "Wyróżniaj lokalizacje bez określonego wyposażenia"
+
+msgid "Colorer les lieux selon leur regroupement"
+msgstr "Koloruj lokalizacje według zgrupowania"
+
+msgid "Activez d'abord les regroupements dans la configuration d'AssetSign."
+msgstr "Najpierw włącz zgrupowania w konfiguracji AssetSign."
+
+msgid "Affichage du plan du lieu modifié"
+msgstr "Zmieniono sposób wyświetlania planu lokalizacji"
+
+msgid "Dotation non conforme"
+msgstr "Wyposażenie niezgodne"
+
+msgid "Sans dotation définie"
+msgstr "Brak określonego wyposażenia"
+
+msgid "Regroupement que vous ne voyez pas"
+msgstr "Zgrupowanie, którego nie widzisz"
+
+msgid "Couleur sur les plans"
+msgstr "Kolor na planach"
+
+msgid "Légende du plan"
+msgstr "Legenda planu"
+
+msgid "couleur à choisir"
+msgstr "wybierz kolor"
+
+msgid "Affichage de ce plan"
+msgstr "Wyświetlanie tego planu"
+
+msgid "Ces choix valent pour toutes les personnes qui ouvrent ce plan."
+msgstr "Te ustawienia dotyczą wszystkich osób otwierających ten plan."
+
+msgid "Enregistrer l'affichage"
+msgstr "Zapisz wyświetlanie"
+
+msgid "Voir la dotation"
+msgstr "Zobacz wyposażenie"
+
+#, php-format
+msgid "Voir la dotation de %s"
+msgstr "Zobacz wyposażenie: %s"
+
+msgid "Donner une couleur à ce regroupement"
+msgstr "Nadaj kolor temu zgrupowaniu"
+
+msgid "Les lieux de ce regroupement prennent cette couleur sur les plans où « Colorer les lieux selon leur regroupement » est activé. Choisissez des couleurs bien différentes."
+msgstr "Lokalizacje tego zgrupowania przyjmują ten kolor na planach, na których włączono „Koloruj lokalizacje według zgrupowania”. Wybierz wyraźnie różne kolory."

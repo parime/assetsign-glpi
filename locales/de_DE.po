@@ -18746,3 +18746,64 @@ msgid "%d personne"
 msgid_plural "%d personnes"
 msgstr[0] "%d Person"
 msgstr[1] "%d Personen"
+
+msgid "Affichage du plan enregistré."
+msgstr "Anzeige des Lageplans gespeichert."
+
+msgid "Créez d'abord un profil de dotation qui décrit un lieu : Configuration > Intitulés > AssetSign."
+msgstr "Erstellen Sie zuerst ein Ausstattungsprofil, das einen Standort beschreibt: Konfiguration > Rubriken > AssetSign."
+
+msgid "Signaler les lieux dont la dotation n'est pas conforme"
+msgstr "Standorte mit nicht konformer Ausstattung kennzeichnen"
+
+msgid "Mettre en évidence les lieux sans dotation définie"
+msgstr "Standorte ohne festgelegte Ausstattung hervorheben"
+
+msgid "Colorer les lieux selon leur regroupement"
+msgstr "Standorte nach Gruppierung einfärben"
+
+msgid "Activez d'abord les regroupements dans la configuration d'AssetSign."
+msgstr "Aktivieren Sie zuerst die Gruppierungen in der Konfiguration von AssetSign."
+
+msgid "Affichage du plan du lieu modifié"
+msgstr "Anzeige des Lageplans des Standorts geändert"
+
+msgid "Dotation non conforme"
+msgstr "Ausstattung nicht konform"
+
+msgid "Sans dotation définie"
+msgstr "Keine Ausstattung festgelegt"
+
+msgid "Regroupement que vous ne voyez pas"
+msgstr "Gruppierung, die Sie nicht sehen können"
+
+msgid "Couleur sur les plans"
+msgstr "Farbe auf den Lageplänen"
+
+msgid "Légende du plan"
+msgstr "Legende des Lageplans"
+
+msgid "couleur à choisir"
+msgstr "Farbe auswählen"
+
+msgid "Affichage de ce plan"
+msgstr "Anzeige dieses Lageplans"
+
+msgid "Ces choix valent pour toutes les personnes qui ouvrent ce plan."
+msgstr "Diese Auswahl gilt für alle Personen, die diesen Lageplan öffnen."
+
+msgid "Enregistrer l'affichage"
+msgstr "Anzeige speichern"
+
+msgid "Voir la dotation"
+msgstr "Ausstattung anzeigen"
+
+#, php-format
+msgid "Voir la dotation de %s"
+msgstr "Ausstattung von %s anzeigen"
+
+msgid "Donner une couleur à ce regroupement"
+msgstr "Dieser Gruppierung eine Farbe geben"
+
+msgid "Les lieux de ce regroupement prennent cette couleur sur les plans où « Colorer les lieux selon leur regroupement » est activé. Choisissez des couleurs bien différentes."
+msgstr "Die Standorte dieser Gruppierung erhalten diese Farbe auf den Lageplänen, auf denen „Standorte nach Gruppierung einfärben“ aktiviert ist. Wählen Sie deutlich unterschiedliche Farben."

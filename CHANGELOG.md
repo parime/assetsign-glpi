@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Plan : dotation des lieux** (#701). Deux options par plan, désactivées par défaut : une icône dans le contour des
+  lieux non conformes à leur dotation, à côté de leur nom, et la mise en évidence des lieux sans dotation définie. Le
+  résultat est celui de la page Dotations. La légende donne le nombre de lieux, et la liste des lieux dit la même chose
+  en toutes lettres, avec un lien vers la dotation.
+- **Plan : couleur des regroupements** (#703). Une couleur se choisit dans la fiche du regroupement ; une option par
+  plan, désactivée par défaut, colore les contours en transparence, avec une légende. Un bureau prend le regroupement
+  de son étage ou de son bâtiment.
 - **Dotations : filtre par regroupement** (#711). La liste des utilisateurs et celle des lieux se filtrent par
   regroupement, ceux qu'il contient compris, ou « Sans regroupement ». Un bureau suit le regroupement de son bâtiment.
   Le filtre vaut pour toutes les pages de la liste et pour l'export CSV.

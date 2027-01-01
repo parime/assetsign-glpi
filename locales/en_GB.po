@@ -18240,3 +18240,64 @@ msgid "%d personne"
 msgid_plural "%d personnes"
 msgstr[0] "%d person"
 msgstr[1] "%d people"
+
+msgid "Affichage du plan enregistré."
+msgstr "Floor plan display saved."
+
+msgid "Créez d'abord un profil de dotation qui décrit un lieu : Configuration > Intitulés > AssetSign."
+msgstr "First create an equipment profile that describes a location: Setup > Dropdowns > AssetSign."
+
+msgid "Signaler les lieux dont la dotation n'est pas conforme"
+msgstr "Flag locations whose equipment is not compliant"
+
+msgid "Mettre en évidence les lieux sans dotation définie"
+msgstr "Highlight locations with no expected equipment defined"
+
+msgid "Colorer les lieux selon leur regroupement"
+msgstr "Color locations by grouping"
+
+msgid "Activez d'abord les regroupements dans la configuration d'AssetSign."
+msgstr "First enable groupings in the AssetSign configuration."
+
+msgid "Affichage du plan du lieu modifié"
+msgstr "Display of the location's floor plan changed"
+
+msgid "Dotation non conforme"
+msgstr "Equipment not compliant"
+
+msgid "Sans dotation définie"
+msgstr "No expected equipment defined"
+
+msgid "Regroupement que vous ne voyez pas"
+msgstr "Grouping you cannot see"
+
+msgid "Couleur sur les plans"
+msgstr "Color on floor plans"
+
+msgid "Légende du plan"
+msgstr "Floor plan legend"
+
+msgid "couleur à choisir"
+msgstr "choose a color"
+
+msgid "Affichage de ce plan"
+msgstr "Display of this floor plan"
+
+msgid "Ces choix valent pour toutes les personnes qui ouvrent ce plan."
+msgstr "These choices apply to everyone who opens this floor plan."
+
+msgid "Enregistrer l'affichage"
+msgstr "Save display"
+
+msgid "Voir la dotation"
+msgstr "View expected equipment"
+
+#, php-format
+msgid "Voir la dotation de %s"
+msgstr "View expected equipment of %s"
+
+msgid "Donner une couleur à ce regroupement"
+msgstr "Give this grouping a color"
+
+msgid "Les lieux de ce regroupement prennent cette couleur sur les plans où « Colorer les lieux selon leur regroupement » est activé. Choisissez des couleurs bien différentes."
+msgstr "Locations in this grouping take this color on floor plans where \"Color locations by grouping\" is enabled. Choose clearly different colors."

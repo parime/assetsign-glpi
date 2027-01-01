@@ -19352,3 +19352,64 @@ msgid "%d personne"
 msgid_plural "%d personnes"
 msgstr[0] "%d pessoa"
 msgstr[1] "%d pessoas"
+
+msgid "Affichage du plan enregistré."
+msgstr "Exibição da planta salva."
+
+msgid "Créez d'abord un profil de dotation qui décrit un lieu : Configuration > Intitulés > AssetSign."
+msgstr "Crie primeiro um perfil de dotação que descreva um local: Configurar > Listas suspensas > AssetSign."
+
+msgid "Signaler les lieux dont la dotation n'est pas conforme"
+msgstr "Sinalizar os locais cuja dotação não está conforme"
+
+msgid "Mettre en évidence les lieux sans dotation définie"
+msgstr "Destacar os locais sem dotação definida"
+
+msgid "Colorer les lieux selon leur regroupement"
+msgstr "Colorir os locais conforme o agrupamento"
+
+msgid "Activez d'abord les regroupements dans la configuration d'AssetSign."
+msgstr "Ative primeiro os agrupamentos na configuração do AssetSign."
+
+msgid "Affichage du plan du lieu modifié"
+msgstr "Exibição da planta do local alterada"
+
+msgid "Dotation non conforme"
+msgstr "Dotação não conforme"
+
+msgid "Sans dotation définie"
+msgstr "Sem dotação definida"
+
+msgid "Regroupement que vous ne voyez pas"
+msgstr "Agrupamento que você não vê"
+
+msgid "Couleur sur les plans"
+msgstr "Cor nas plantas"
+
+msgid "Légende du plan"
+msgstr "Legenda da planta"
+
+msgid "couleur à choisir"
+msgstr "escolher uma cor"
+
+msgid "Affichage de ce plan"
+msgstr "Exibição desta planta"
+
+msgid "Ces choix valent pour toutes les personnes qui ouvrent ce plan."
+msgstr "Estas escolhas valem para todas as pessoas que abrem esta planta."
+
+msgid "Enregistrer l'affichage"
+msgstr "Salvar a exibição"
+
+msgid "Voir la dotation"
+msgstr "Ver a dotação"
+
+#, php-format
+msgid "Voir la dotation de %s"
+msgstr "Ver a dotação de %s"
+
+msgid "Donner une couleur à ce regroupement"
+msgstr "Dar uma cor a este agrupamento"
+
+msgid "Les lieux de ce regroupement prennent cette couleur sur les plans où « Colorer les lieux selon leur regroupement » est activé. Choisissez des couleurs bien différentes."
+msgstr "Os locais deste agrupamento recebem esta cor nas plantas em que \"Colorir os locais conforme o agrupamento\" está ativado. Escolha cores bem diferentes."

@@ -584,7 +584,7 @@ Un **regroupement** réunit des lieux et des personnes sous une direction, un se
 
 ![Page Regroupements : lieux, personnes, matériels et valeur](docs/screenshots/regroupements.png)
 
-1. **Créer les regroupements** : Configuration > Intitulés > AssetSign > **Regroupements**. Donnez un nom, un regroupement parent si besoin, et un **responsable** (facultatif). Cochez « Sous-entités » pour qu'il serve aussi dans les entités filles.
+1. **Créer les regroupements** : Configuration > Intitulés > AssetSign > **Regroupements**. Donnez un nom, un regroupement parent si besoin, un **responsable** et une **couleur** pour les plans (facultatifs). Cochez « Sous-entités » pour qu'il serve aussi dans les entités filles.
 2. **Les choisir** : champ **Regroupement** de la fiche d'un lieu ou d'un utilisateur, puis **Sauvegarder**. Pour plusieurs à la fois, cochez-les dans la liste, puis Actions > **Modifier** > **Regroupement** ; « Aucun » le retire. Un lieu ou une personne n'a qu'un seul regroupement.
 3. **Suivre** : Parc > AssetSign > **Regroupements**. Cliquez sur un nombre pour voir la liste, sur un nom pour le détail par type de matériel. Filtrez par entité ou par type, puis exportez en CSV.
 
@@ -683,6 +683,25 @@ Au clavier : **Ajouter un point**, flèches pour le déplacer (Maj : plus vite),
 - **Plan remplacé** : les contours sont gardés, vérifiez-les. **Bureau déplacé** hors de l'étage : son contour disparaît du plan, et revient avec lui.
 
 Droits : dessiner un contour demande les mêmes droits que déposer un plan sur ce lieu. Chacun ne voit que les lieux auxquels il a accès dans GLPI.
+
+#### Voir les dotations et les regroupements sur le plan
+
+![Plan d'un étage : lieux non conformes, sans dotation, et couleurs des regroupements](docs/screenshots/plan-dotation-regroupements.png)
+
+Sur la fiche du lieu qui porte le plan, onglet **Plan**, ouvrez **Affichage de ce plan**. Trois options, désactivées par défaut, se règlent plan par plan et valent pour tous ceux qui l'ouvrent :
+
+- **Signaler les lieux dont la dotation n'est pas conforme** : une icône rouge dans le contour du lieu, placée à côté de son nom. Le résultat est celui de la page **Dotations** ; un lieu couvert par une dérogation n'est pas signalé.
+- **Mettre en évidence les lieux sans dotation définie** : surbrillance, trait en tirets et icône « ? ». Un profil désactivé compte comme une absence de dotation, la liste le précise.
+- **Colorer les lieux selon leur regroupement** : chaque contour prend la couleur de son regroupement, en transparence. La couleur se choisit dans la fiche du regroupement (Configuration > Intitulés > AssetSign > **Regroupements**, champ **Couleur sur les plans**). Un bureau suit le regroupement de son étage ou de son bâtiment.
+
+Une option grisée indique ce qu'il faut faire avant : créer un profil de dotation de lieu, ou activer les regroupements.
+
+- **Légende** : au-dessus du plan, avec le nombre de lieux dessinés de chaque sorte. Un regroupement sans couleur garde le bleu des autres contours ; un lien permet de lui en choisir une.
+- **Sans souris, ou sans distinguer les couleurs** : la liste « Lieux du plan » écrit la même chose pour chaque lieu, avec un lien vers sa dotation. Un lecteur d'écran l'annonce aussi sur le contour.
+- **Secteur qui contient des bureaux dessinés** : sa couleur reste pâle, pour ne pas se mélanger à celles des bureaux.
+- **Impression** : les couleurs, les icônes et la légende sont gardées.
+
+Droits : choisir l'affichage demande les mêmes droits que déposer le plan. Chacun ne voit que les lieux, les profils et les regroupements auxquels il a accès.
 
 #### Localiser un matériel ou le bureau d'une personne
 
@@ -1588,7 +1607,7 @@ A **grouping** gathers locations and people under a division, a department or a 
 
 ![Groupings page: locations, people, assets and value](docs/screenshots/regroupements.png)
 
-1. **Create the groupings**: Setup > Dropdowns > AssetSign > **Groupings**. Give a name, a parent grouping if needed, and a **manager** (optional). Tick "Child entities" to use it in the child entities too.
+1. **Create the groupings**: Setup > Dropdowns > AssetSign > **Groupings**. Give a name, a parent grouping if needed, a **manager** and a **color** for floor plans (optional). Tick "Child entities" to use it in the child entities too.
 2. **Choose them**: **Grouping** field of a location or a user, then **Save**. For several at once, tick them in the list, then Actions > **Update** > **Grouping**; "None" removes it. A location or a person has only one grouping.
 3. **Follow up**: Assets > AssetSign > **Groupings**. Click a number to see the list, or a name for the detail by asset type. Filter by entity or type, then export to CSV.
 
@@ -1687,6 +1706,25 @@ With the keyboard: **Add a point**, arrow keys to move it (Shift: faster), Delet
 - **Plan replaced**: outlines are kept, check them. **Office moved** out of the floor: its outline disappears from the plan, and comes back with it.
 
 Rights: drawing an outline requires the same rights as uploading a plan to that location. Everyone only sees the locations they can access in GLPI.
+
+#### Showing expected equipment and groupings on the floor plan
+
+![Floor plan: locations that are not compliant, without expected equipment, and grouping colors](docs/screenshots/plan-dotation-regroupements.png)
+
+On the record of the location that has the plan, **Floor plan** tab, open **Display of this floor plan**. Three options, disabled by default, are set for each plan and apply to everyone who opens it:
+
+- **Flag locations whose equipment is not compliant**: a red icon inside the outline of the location, next to its name. The result is that of the **Expected equipment** page; a location covered by an exemption is not flagged.
+- **Highlight locations with no expected equipment defined**: highlighting, dashed line and "?" icon. A disabled profile counts as no expected equipment, and the list says so.
+- **Color locations by grouping**: each outline takes the color of its grouping, semi-transparent. The color is chosen in the grouping (Setup > Dropdowns > AssetSign > **Groupings**, **Color on floor plans** field). An office follows the grouping of its floor or building.
+
+A greyed-out option says what to do first: create an equipment profile for locations, or enable groupings.
+
+- **Legend**: above the plan, with the number of drawn locations of each kind. A grouping without a color keeps the blue of the other outlines; a link lets you choose one.
+- **Without a mouse, or without telling colors apart**: the "Locations on the floor plan" list says the same for each location, with a link to its expected equipment. A screen reader also announces it on the outline.
+- **Area that contains drawn offices**: its color stays pale, so that it does not mix with those of the offices.
+- **Printing**: colors, icons and the legend are kept.
+
+Rights: choosing the display requires the same rights as uploading the plan. Everyone only sees the locations, profiles and groupings they can access.
 
 #### Locating equipment or a person's office
 

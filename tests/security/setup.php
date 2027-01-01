@@ -310,7 +310,7 @@ if (($argv[1] ?? '') === 'snapshot') {
     // Issue #652 : dérogations aux profils de B.
     $snapshot['equipmentexemptions_B'] = array_values(iterator_to_array($DB->request(['SELECT' => ['itemtype', 'items_id', 'justification', 'date_revoked'], 'FROM' => 'glpi_plugin_assetsign_equipmentexemptions', 'WHERE' => ['plugin_assetsign_equipmentprofiles_id' => array_merge([0], array_column($snapshot['equipmentprofiles_B'], 'id'))], 'ORDER' => 'id'])));
     // Issue #270 : plan et positions de B.
-    $snapshot['floorplans_B'] = array_values(iterator_to_array($DB->request(['SELECT' => ['id', 'documents_id', 'sha256'], 'FROM' => 'glpi_plugin_assetsign_floorplans', 'WHERE' => ['locations_id' => array_merge([0], array_column(iterator_to_array($DB->request(['SELECT' => ['id'], 'FROM' => 'glpi_locations', 'WHERE' => ['entities_id' => $b]]), false), 'id'))], 'ORDER' => 'id'])));
+    $snapshot['floorplans_B'] = array_values(iterator_to_array($DB->request(['SELECT' => ['id', 'documents_id', 'sha256', 'show_noncompliant', 'show_without_allocation', 'show_groupings'], 'FROM' => 'glpi_plugin_assetsign_floorplans', 'WHERE' => ['locations_id' => array_merge([0], array_column(iterator_to_array($DB->request(['SELECT' => ['id'], 'FROM' => 'glpi_locations', 'WHERE' => ['entities_id' => $b]]), false), 'id'))], 'ORDER' => 'id'])));
     $snapshot['floorplanitems_B'] = array_values(iterator_to_array($DB->request(['SELECT' => ['itemtype', 'items_id', 'pos_x', 'pos_y'], 'FROM' => 'glpi_plugin_assetsign_floorplanitems', 'WHERE' => ['plugin_assetsign_floorplans_id' => array_merge([0], array_column($snapshot['floorplans_B'], 'id'))], 'ORDER' => 'id'])));
     // Issue #657 : contours des lieux de B.
     $snapshot['floorplanoutlines_B'] = array_values(iterator_to_array($DB->request(['SELECT' => ['locations_id', 'points'], 'FROM' => 'glpi_plugin_assetsign_floorplanoutlines', 'WHERE' => ['locations_id' => array_merge([0], array_column(iterator_to_array($DB->request(['SELECT' => ['id'], 'FROM' => 'glpi_locations', 'WHERE' => ['entities_id' => $b]]), false), 'id'))], 'ORDER' => 'id'])));
@@ -841,6 +841,11 @@ foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
     $ids['plan_todo_' . $suffix] = $toDraw->getID();
     $planA = \GlpiPlugin\Assetsign\FloorPlan::forLocation($ids['plan_place_A']);
     \GlpiPlugin\Assetsign\FloorPlanOutlines::save($planA, $planOffice, [[10.0, 10.0], [40.0, 10.0], [40.0, 40.0]]);
+    // Issues #701 et #703 : les trois options d'affichage du plan de A, et un regroupement de chaque entite.
+    $planA->update(['id' => $planA->getID()] + array_fill_keys(\GlpiPlugin\Assetsign\FloorPlanOverlay::OPTIONS, 1));
+    $DB->updateOrInsert('glpi_plugin_assetsign_groupingallocations', [
+        'itemtype' => 'Location', 'items_id' => $planOffice->getID(), 'plugin_assetsign_groupings_id' => $ids['grouping_' . $suffix],
+    ], ['itemtype' => 'Location', 'items_id' => $planOffice->getID()]);
     // Issue #668 : ce bureau est celui de l'equipier du responsable, dans la meme entite.
     $DB->update('glpi_users', ['locations_id' => $planOffice->getID()], ['id' => $ids['equipier_' . $suffix]]);
     // Issue #670 : confirmation du bureau. La personne partante signale un autre bureau, à appliquer par un

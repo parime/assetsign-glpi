@@ -496,6 +496,119 @@
     overflow-y: auto;
 }
 
+/* Issues #701 et #703 : dotation et regroupement des lieux. Le fond du plan est blanc dans tous les thèmes. La
+   couleur choisie remplit le contour ; le trait en est une version foncée, lisible même pour un jaune pâle. */
+.assetsign-plan-outline.is-grouped polygon {
+    fill: var(--assetsign-grouping);
+    fill-opacity: 0.4;
+    stroke: #374151;
+    stroke: oklch(from var(--assetsign-grouping) min(l, 0.48) c h);
+}
+
+.assetsign-plan-outline.is-grouped.is-container polygon {
+    fill-opacity: 0.1;
+}
+
+.assetsign-plan-outline.is-grouped:is(:hover, :focus-visible) polygon {
+    fill-opacity: 0.6;
+}
+
+/* Sans dotation définie : surbrillance jaune et trait épais en tirets, gardé par-dessus un regroupement. */
+.assetsign-plan-outline.is-without polygon {
+    stroke: #7a4f00;
+    stroke-width: 4px;
+    stroke-dasharray: 9 5;
+}
+
+.assetsign-plan-outline.is-without:not(.is-grouped) polygon {
+    fill: #facc15;
+    fill-opacity: 0.4;
+}
+
+/* Le lieu affiché garde son trait violet, plus épais que les autres. */
+.assetsign-plan-outline.is-current:is(.is-grouped, .is-without) polygon {
+    stroke: #7a2e8e;
+    stroke-width: 6px;
+}
+
+.assetsign-plan-outline:is(.is-grouped, .is-without):focus-visible polygon {
+    stroke: #111827;
+    stroke-width: 6px;
+}
+
+.assetsign-plan-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border: 2px solid #fff;
+    border-radius: 5px;
+    background: #b42318;
+    color: #fff;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45);
+    font-size: 14px;
+}
+
+.assetsign-plan-badge.is-none {
+    border: 2px dashed #7a4f00;
+    background: #fff;
+    color: #5c3b00;
+    box-shadow: none;
+}
+
+.assetsign-plan-badge.is-legend {
+    width: 18px;
+    height: 18px;
+    margin-right: 4px;
+    font-size: 11px;
+    vertical-align: middle;
+}
+
+.assetsign-plan-badge:not(.is-legend) {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.is-drawing .assetsign-plan-badge:not(.is-legend) {
+    opacity: 0.35;
+}
+
+/* Même rendu que sur le plan : couleur transparente sur du blanc, dans tous les thèmes. */
+.assetsign-plan-swatch {
+    display: inline-block;
+    width: 22px;
+    height: 14px;
+    margin-right: 4px;
+    border: 2px solid #1c5a9e;
+    border-radius: 3px;
+    background: linear-gradient(rgba(28, 90, 158, 0.18) 0 0) #fff;
+    box-shadow: 0 0 0 1px #fff;
+    vertical-align: middle;
+}
+
+.assetsign-plan-swatch.is-grouped {
+    border-color: #374151;
+    border-color: oklch(from var(--assetsign-grouping) min(l, 0.48) c h);
+    background: color-mix(in srgb, var(--assetsign-grouping) 40%, #fff);
+}
+
+@media print {
+    .assetsign-plan-view,
+    .assetsign-plan-lists {
+        overflow: visible;
+        max-height: none;
+    }
+
+    .assetsign-plan-stage,
+    .assetsign-plan-legend,
+    [data-plan-legend],
+    [data-outline-list] {
+        print-color-adjust: exact;
+    }
+}
+
 /* Lieu cherché par « Localiser » (issue #668) : trait épais, épingle et nom, pas seulement une couleur. */
 .assetsign-plan-outline.is-target polygon {
     fill: #b42318;

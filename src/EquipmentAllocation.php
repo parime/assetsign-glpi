@@ -287,7 +287,7 @@ class EquipmentAllocation extends CommonGLPI
          }
          unset($item);
          $canStart = $canGrant && $row['exemption_max'] > 0
-            && in_array($row['status'], [EquipmentCompliance::MISSING, EquipmentCompliance::SURPLUS, EquipmentCompliance::BOTH], true);
+            && in_array($row['status'], EquipmentCompliance::GAPS, true);
          $row['exemption_url'] = $row['exemption'] !== null || $canStart
             ? $CFG_GLPI['root_doc'] . EquipmentExemption::PAGE . '?itemtype=' . $target . '&items_id=' . $row['id']
             : '';

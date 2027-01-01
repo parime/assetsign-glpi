@@ -24,6 +24,7 @@ use GlpiPlugin\Assetsign\FloorPlan;
 use GlpiPlugin\Assetsign\FloorPlanAssets;
 use GlpiPlugin\Assetsign\FloorPlanLocator;
 use GlpiPlugin\Assetsign\FloorPlanOutlines;
+use GlpiPlugin\Assetsign\FloorPlanOverlay;
 use GlpiPlugin\Assetsign\Profile;
 
 Session::checkRight(Profile::RIGHT_ASSETSIGN, $_POST === [] ? READ : UPDATE);
@@ -89,6 +90,15 @@ if (isset($_POST['delete_plan'])) {
    }
    $plan->remove();
    Session::addMessageAfterRedirect(htmlescape(__('Plan supprimé.', 'assetsign')));
+}
+
+// Issues #701 et #703 : ce que le plan montre en plus du matériel.
+if (isset($_POST['plan_options'])) {
+   if (!FloorPlan::canManage($plan->getLocation())) {
+      throw new \Glpi\Exception\Http\AccessDeniedHttpException();
+   }
+   FloorPlanOverlay::save($plan, $_POST);
+   Session::addMessageAfterRedirect(htmlescape(__('Affichage du plan enregistré.', 'assetsign')));
 }
 
 if (isset($_POST['place']) || isset($_POST['unplace'])) {

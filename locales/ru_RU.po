@@ -20785,3 +20785,64 @@ msgid_plural "%d personnes"
 msgstr[0] "%d сотрудник"
 msgstr[1] "%d сотрудника"
 msgstr[2] "%d сотрудников"
+
+msgid "Affichage du plan enregistré."
+msgstr "Отображение плана сохранено."
+
+msgid "Créez d'abord un profil de dotation qui décrit un lieu : Configuration > Intitulés > AssetSign."
+msgstr "Сначала создайте профиль оснащения, описывающий место: Настройки > Выпадающие списки > AssetSign."
+
+msgid "Signaler les lieux dont la dotation n'est pas conforme"
+msgstr "Отмечать места, оснащение которых не соответствует профилю"
+
+msgid "Mettre en évidence les lieux sans dotation définie"
+msgstr "Выделять места, для которых оснащение не задано"
+
+msgid "Colorer les lieux selon leur regroupement"
+msgstr "Окрашивать места по группировкам"
+
+msgid "Activez d'abord les regroupements dans la configuration d'AssetSign."
+msgstr "Сначала включите группировки в настройках AssetSign."
+
+msgid "Affichage du plan du lieu modifié"
+msgstr "Отображение плана места изменено"
+
+msgid "Dotation non conforme"
+msgstr "Оснащение не соответствует"
+
+msgid "Sans dotation définie"
+msgstr "Оснащение не задано"
+
+msgid "Regroupement que vous ne voyez pas"
+msgstr "Группировка, которую вы не видите"
+
+msgid "Couleur sur les plans"
+msgstr "Цвет на планах"
+
+msgid "Légende du plan"
+msgstr "Легенда плана"
+
+msgid "couleur à choisir"
+msgstr "выбрать цвет"
+
+msgid "Affichage de ce plan"
+msgstr "Отображение этого плана"
+
+msgid "Ces choix valent pour toutes les personnes qui ouvrent ce plan."
+msgstr "Эти настройки действуют для всех, кто открывает этот план."
+
+msgid "Enregistrer l'affichage"
+msgstr "Сохранить отображение"
+
+msgid "Voir la dotation"
+msgstr "Показать оснащение"
+
+#, php-format
+msgid "Voir la dotation de %s"
+msgstr "Показать оснащение: %s"
+
+msgid "Donner une couleur à ce regroupement"
+msgstr "Назначить цвет этой группировке"
+
+msgid "Les lieux de ce regroupement prennent cette couleur sur les plans où « Colorer les lieux selon leur regroupement » est activé. Choisissez des couleurs bien différentes."
+msgstr "Места этой группировки получают этот цвет на планах, где включено «Окрашивать места по группировкам». Выбирайте хорошо различимые цвета."
