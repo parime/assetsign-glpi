@@ -22,6 +22,7 @@
  */
 
 use Glpi\Application\View\TemplateRenderer;
+use GlpiPlugin\Assetsign\Campaign;
 use GlpiPlugin\Assetsign\Charter;
 use GlpiPlugin\Assetsign\CharterCompliance;
 use GlpiPlugin\Assetsign\CharterSchedule;

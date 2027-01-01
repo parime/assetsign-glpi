@@ -18,6 +18,7 @@
 namespace GlpiPlugin\Assetsign\Tests;
 
 use Glpi\Application\View\TemplateRenderer;
+use GlpiPlugin\Assetsign\Attestation;
 use GlpiPlugin\Assetsign\Campaign;
 use GlpiPlugin\Assetsign\CampaignLogic;
 use GlpiPlugin\Assetsign\CampaignManagers;
@@ -108,7 +109,10 @@ final class CampaignManagersTest extends AssetsignTestCase
 
        // Le second peut clôturer, comme le premier.
        $late = $this->campaign(['users_id_manager' => [$first, $second], 'date_deadline' => date('Y-m-d', strtotime('-1 day'))]);
-       (new CampaignPeople($late))->add($other, 'PHPUnit');
+       (new Attestation())->add([
+           'plugin_assetsign_campaigns_id' => $late->getID(), 'users_id' => $other, 'entities_id' => $this->entityId,
+           'status' => CampaignLogic::ATTESTATION_PENDING, 'items' => '[]',
+       ]);
        $late->closeAsManager($second);
        $this->assertFalse($late->isOpen());
    }
