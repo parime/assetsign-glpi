@@ -21,7 +21,7 @@
         {% if locations is empty %}
           <div class="alert alert-info mb-0"><i class="ti ti-info-circle me-1"></i>{{ __('Aucun lieu dans vos entités : créez d\'abord les lieux (salles, étages) dans Configuration > Intitulés > Lieux.', 'assetsign') }}</div>
         {% else %}
-          <form method="post" action="{{ self_url }}" class="row g-3 align-items-end">
+          <form data-assetsign-keep="physical-inventory" method="post" action="{{ self_url }}" class="row g-3 align-items-end">
             <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
             <div class="col-md-4">
               <label class="form-label required" for="pi-name">{{ __('Nom de la campagne', 'assetsign') }}</label>

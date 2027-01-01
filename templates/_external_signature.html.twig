@@ -60,7 +60,7 @@
       </button>
     {% endif %}
     {% if external.is_open %}
-      <button type="submit" name="external_revoke" value="1" class="btn btn-outline-danger">
+      <button type="submit" name="external_revoke" value="1" onclick="return confirm({{ __('Révoquer ce lien ? La personne ne pourra plus l\'utiliser.', 'assetsign')|json_encode }});" class="btn btn-outline-danger">
         <i class="ti ti-link-off me-1"></i>{{ __('Révoquer le lien', 'assetsign') }}
       </button>
     {% endif %}

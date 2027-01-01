@@ -19212,3 +19212,39 @@ msgstr ""
 "O que este crachá abre. Esses perfis constam na folha de entrega e no PDF "
 "assinado. O AssetSign não envia nada ao sistema de controle de acesso: faça "
 "a alteração lá e depois registre aqui."
+
+msgid "Supprimer cette photo ?"
+msgstr "Excluir esta foto?"
+
+msgid "Retirer cette ligne de la fiche ?"
+msgstr "Remover esta linha da ficha?"
+
+msgid "Retirer ce matériel de la fiche ?"
+msgstr "Remover este equipamento da ficha?"
+
+msgid "Retirer cet accessoire de la fiche ?"
+msgstr "Remover este acessório da ficha?"
+
+msgid "Retirer cette correspondance ?"
+msgstr "Remover esta correspondência?"
+
+msgid "Supprimer cette archive ?"
+msgstr "Excluir este arquivo compactado?"
+
+msgid "Supprimer les réglages de cette entité et revenir à ceux de l'entité parente ?"
+msgstr "Excluir as configurações desta entidade e voltar às da entidade superior?"
+
+msgid "Révoquer ce lien ? La personne ne pourra plus l'utiliser."
+msgstr "Revogar este link? A pessoa não poderá mais usá-lo."
+
+msgid "Mettre la fiche à la corbeille et effacer le nom saisi ?"
+msgstr "Mover a ficha para a lixeira e apagar o nome informado?"
+
+msgid "Votre saisie est conservée : corrigez-la, puis envoyez de nouveau."
+msgstr "Os dados informados foram mantidos: corrija-os e envie de novo."
+
+msgid "Choisissez de nouveau les fichiers : le navigateur ne les garde pas."
+msgstr "Escolha os arquivos novamente: o navegador não os mantém."
+
+msgid "Les signatures dessinées sont à refaire."
+msgstr "As assinaturas desenhadas precisam ser refeitas."

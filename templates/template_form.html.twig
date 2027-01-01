@@ -17,7 +17,7 @@
 <div class="col" style="min-width: 320px;">
 <div class="card">
   <div class="card-body">
-    <form method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/template.form.php" id="assetsign-template-form" data-assetsign-preview-frame="assetsign-template-preview-frame">
+    <form data-assetsign-keep="template" method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/template.form.php" id="assetsign-template-form" data-assetsign-preview-frame="assetsign-template-preview-frame">
       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
       <input type="hidden" name="id" value="{{ item.fields.id|default(0) }}">
       {% if not (is_new and multi_entities) %}

@@ -553,7 +553,7 @@
                     <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
                     <input type="hidden" name="id" value="{{ item.fields.id }}">
                     <input type="hidden" name="assetsignitems_id" value="{{ i.id }}">
-                    <button type="submit" name="remove_inventoried_item" class="btn btn-sm btn-outline-danger">{{ __('Retirer', 'assetsign') }}</button>
+                    <button type="submit" name="remove_inventoried_item" onclick="return confirm({{ __('Retirer ce matériel de la fiche ?', 'assetsign')|json_encode }});" class="btn btn-sm btn-outline-danger">{{ __('Retirer', 'assetsign') }}</button>
                   </form>
                 </td>
               {% endif %}
@@ -710,7 +710,7 @@
                     <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
                     <input type="hidden" name="id" value="{{ item.fields.id }}">
                     <input type="hidden" name="plugin_assetsign_accessories_id" value="{{ a.accessories_id }}">
-                    <button type="submit" name="remove_accessory" class="btn btn-sm btn-outline-danger">{{ __('Retirer', 'assetsign') }}</button>
+                    <button type="submit" name="remove_accessory" onclick="return confirm({{ __('Retirer cet accessoire de la fiche ?', 'assetsign')|json_encode }});" class="btn btn-sm btn-outline-danger">{{ __('Retirer', 'assetsign') }}</button>
                   </form>
                 </td>
               {% endif %}

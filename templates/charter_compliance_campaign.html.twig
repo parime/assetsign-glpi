@@ -20,7 +20,7 @@
     <div class="card-body">
       <div class="alert alert-info"><i class="ti ti-info-circle me-1"></i>{{ __('Rien n\'est encore envoyé. En lançant la campagne, chaque personne ci-dessous reçoit une demande de signature.', 'assetsign') }}</div>
       {% if grc_note %}<div class="alert alert-warning"><i class="ti ti-chart-pie me-1"></i>{{ __('GRC Manager affiche le taux de la dernière campagne de l\'entité : après le lancement, ce sera celui de cette campagne, et non la conformité globale.', 'assetsign') }}</div>{% endif %}
-      <form method="post" action="{{ page_url }}">
+      <form data-assetsign-keep="compliance-campaign" method="post" action="{{ page_url }}">
         <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
         <input type="hidden" name="id" value="{{ charter.id }}">
         <input type="hidden" name="people" value="{{ people|map(p => p.id)|join(',') }}">

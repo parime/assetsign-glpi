@@ -19251,3 +19251,39 @@ msgstr ""
 "Co otwiera ten identyfikator. Te profile widnieją na karcie wydania i w "
 "podpisanym pliku PDF. AssetSign niczego nie wysyła do systemu kontroli "
 "dostępu: wprowadź tam zmianę, a potem zanotuj ją tutaj."
+
+msgid "Supprimer cette photo ?"
+msgstr "Usunąć to zdjęcie?"
+
+msgid "Retirer cette ligne de la fiche ?"
+msgstr "Usunąć ten wiersz z karty?"
+
+msgid "Retirer ce matériel de la fiche ?"
+msgstr "Usunąć ten sprzęt z karty?"
+
+msgid "Retirer cet accessoire de la fiche ?"
+msgstr "Usunąć to akcesorium z karty?"
+
+msgid "Retirer cette correspondance ?"
+msgstr "Usunąć to przypisanie?"
+
+msgid "Supprimer cette archive ?"
+msgstr "Usunąć to archiwum?"
+
+msgid "Supprimer les réglages de cette entité et revenir à ceux de l'entité parente ?"
+msgstr "Usunąć ustawienia tej jednostki i wrócić do ustawień jednostki nadrzędnej?"
+
+msgid "Révoquer ce lien ? La personne ne pourra plus l'utiliser."
+msgstr "Unieważnić ten link? Osoba nie będzie mogła już z niego korzystać."
+
+msgid "Mettre la fiche à la corbeille et effacer le nom saisi ?"
+msgstr "Przenieść kartę do kosza i usunąć wpisane imię i nazwisko?"
+
+msgid "Votre saisie est conservée : corrigez-la, puis envoyez de nouveau."
+msgstr "Wprowadzone dane zostały zachowane: popraw je i wyślij ponownie."
+
+msgid "Choisissez de nouveau les fichiers : le navigateur ne les garde pas."
+msgstr "Wybierz pliki ponownie: przeglądarka ich nie zachowuje."
+
+msgid "Les signatures dessinées sont à refaire."
+msgstr "Narysowane podpisy trzeba złożyć ponownie."

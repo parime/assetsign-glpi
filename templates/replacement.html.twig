@@ -106,7 +106,7 @@
       <div>{{ new_problem }}</div>
     </div>
   {% else %}
-    <form method="post" action="{{ form_url }}" class="card mb-3" id="assetsign-replacement-form">
+    <form data-assetsign-keep="replacement" method="post" action="{{ form_url }}" class="card mb-3" id="assetsign-replacement-form">
       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
       <input type="hidden" name="itemtype" value="{{ old.getType() }}">
       <input type="hidden" name="items_id" value="{{ old.getID() }}">

@@ -19211,14 +19211,6 @@ msgstr ""
 msgid "Fiche n° %d en attente de signature"
 msgstr ""
 
-#: src/Compat/Http.php:293
-#, php-format
-msgid ""
-"GLPI refuse les adresses internes pour ce plugin : ajoutez %s à la constante "
-"GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/local_define."
-"php)."
-msgstr ""
-
 #: src/Charter.php:101
 msgid "Charte du gabarit de remise par défaut (historique)"
 msgstr ""
@@ -19886,4 +19878,62 @@ msgstr ""
 
 #: templates/components/equipment_profile_next.html.twig
 msgid "Profil de dotation créé : il reste à le donner."
+msgstr ""
+
+#: public/js/form-draft.js:194
+msgid "Votre saisie est conservée : corrigez-la, puis envoyez de nouveau."
+msgstr ""
+
+#: public/js/form-draft.js:196
+msgid "Choisissez de nouveau les fichiers : le navigateur ne les garde pas."
+msgstr ""
+
+#: public/js/form-draft.js:199
+msgid "Les signatures dessinées sont à refaire."
+msgstr ""
+
+#: src/Compat/Http.php:293
+#, php-format
+msgid ""
+"GLPI refuse les adresses internes pour ce plugin : ajoutez %s à la constante "
+"GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (config/"
+"local_define.php)."
+msgstr ""
+
+#: templates/_condition_photos.html.twig
+msgid "Supprimer cette photo ?"
+msgstr ""
+
+#: templates/_external_signature.html.twig
+msgid "Révoquer ce lien ? La personne ne pourra plus l'utiliser."
+msgstr ""
+
+#: templates/_newcomer.html.twig
+msgid "Mettre la fiche à la corbeille et effacer le nom saisi ?"
+msgstr ""
+
+#: templates/_sheet_supplies.html.twig
+msgid "Retirer cette ligne de la fiche ?"
+msgstr ""
+
+#: templates/assetsign_form.html.twig
+msgid "Retirer ce matériel de la fiche ?"
+msgstr ""
+
+#: templates/assetsign_form.html.twig
+msgid "Retirer cet accessoire de la fiche ?"
+msgstr ""
+
+#: templates/budget_settings.html.twig
+msgid "Retirer cette correspondance ?"
+msgstr ""
+
+#: templates/proofexport.html.twig
+msgid "Supprimer cette archive ?"
+msgstr ""
+
+#: templates/seal_settings.html.twig
+msgid ""
+"Supprimer les réglages de cette entité et revenir à ceux de l'entité "
+"parente ?"
 msgstr ""

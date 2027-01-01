@@ -83,7 +83,7 @@
     {% if can_create %}
       <hr>
       <h3><i class="ti ti-eraser me-2"></i>{{ __('Nouvelle attestation d\'effacement', 'assetsign') }}</h3>
-      <form method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/wipeattestation.form.php" enctype="multipart/form-data" id="assetsign-wipe-new">
+      <form data-assetsign-keep="wipe" method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/wipeattestation.form.php" enctype="multipart/form-data" id="assetsign-wipe-new">
         <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
         <input type="hidden" name="itemtype" value="{{ item.getType() }}">
         <input type="hidden" name="items_id" value="{{ item.getID() }}">

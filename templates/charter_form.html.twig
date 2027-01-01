@@ -21,7 +21,7 @@
     'purpose': __('Une charte informatique que les personnes de l\'entité signent : son nom, sa révision et son contenu.', 'assetsign'),
     'expected': __('Choisissez d\'où vient le texte. Quand la charte change, indiquez une nouvelle révision : chacun devra la signer de nouveau, les signatures précédentes restent dans l\'historique.', 'assetsign'),
   }, with_context = false) }}
-  <form method="post" action="{{ action }}" class="card">
+  <form data-assetsign-keep="charter" method="post" action="{{ action }}" class="card">
     <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
     <input type="hidden" name="entities_id" value="{{ item.entities_id }}">
     {% if not is_new %}<input type="hidden" name="id" value="{{ item.id }}">{% endif %}

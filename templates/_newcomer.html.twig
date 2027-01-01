@@ -57,7 +57,7 @@
         <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
         <input type="hidden" name="id" value="{{ item.fields.id }}">
         <span class="text-secondary flex-fill">{{ __('La personne n\'arrive plus ? La fiche part à la corbeille et le nom saisi est effacé.', 'assetsign') }}</span>
-        <button type="submit" name="discard_draft" value="1" class="btn btn-outline-danger"><i class="ti ti-user-x me-1"></i>{{ __('Arrivée annulée', 'assetsign') }}</button>
+        <button type="submit" name="discard_draft" value="1" onclick="return confirm({{ __('Mettre la fiche à la corbeille et effacer le nom saisi ?', 'assetsign')|json_encode }});" class="btn btn-outline-danger"><i class="ti ti-user-x me-1"></i>{{ __('Arrivée annulée', 'assetsign') }}</button>
       </form>
     {% endif %}
   </div>

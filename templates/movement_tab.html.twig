@@ -45,7 +45,7 @@
     {% if can_create %}
       <hr>
       <h3>{{ __('Nouveau mouvement', 'assetsign') }}</h3>
-      <form method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/movement.form.php" class="row g-3">
+      <form data-assetsign-keep="movement" method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/movement.form.php" class="row g-3">
         <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
         <input type="hidden" name="itemtype" value="{{ item.getType() }}">
         <input type="hidden" name="items_id" value="{{ item.getID() }}">

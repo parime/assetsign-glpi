@@ -18606,3 +18606,39 @@ msgstr "Zurück zu AssetSign in GLPI"
 
 msgid "Fiche envoyée pour signature."
 msgstr "Formular zur Unterschrift gesendet."
+
+msgid "Supprimer cette photo ?"
+msgstr "Dieses Foto löschen?"
+
+msgid "Retirer cette ligne de la fiche ?"
+msgstr "Diese Zeile vom Formular entfernen?"
+
+msgid "Retirer ce matériel de la fiche ?"
+msgstr "Dieses Gerät vom Formular entfernen?"
+
+msgid "Retirer cet accessoire de la fiche ?"
+msgstr "Dieses Zubehör vom Formular entfernen?"
+
+msgid "Retirer cette correspondance ?"
+msgstr "Diese Zuordnung entfernen?"
+
+msgid "Supprimer cette archive ?"
+msgstr "Dieses Archiv löschen?"
+
+msgid "Supprimer les réglages de cette entité et revenir à ceux de l'entité parente ?"
+msgstr "Die Einstellungen dieser Entität löschen und zu denen der übergeordneten Entität zurückkehren?"
+
+msgid "Révoquer ce lien ? La personne ne pourra plus l'utiliser."
+msgstr "Diesen Link widerrufen? Die Person kann ihn dann nicht mehr verwenden."
+
+msgid "Mettre la fiche à la corbeille et effacer le nom saisi ?"
+msgstr "Das Formular in den Papierkorb verschieben und den eingegebenen Namen löschen?"
+
+msgid "Votre saisie est conservée : corrigez-la, puis envoyez de nouveau."
+msgstr "Ihre Eingaben bleiben erhalten: Korrigieren Sie sie und senden Sie erneut."
+
+msgid "Choisissez de nouveau les fichiers : le navigateur ne les garde pas."
+msgstr "Wählen Sie die Dateien erneut aus: Der Browser behält sie nicht."
+
+msgid "Les signatures dessinées sont à refaire."
+msgstr "Die gezeichneten Unterschriften müssen erneut geleistet werden."

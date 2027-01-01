@@ -75,7 +75,7 @@
           <div>{{ __('Ajoutez d\'abord le matériel concerné à %s (onglet des éléments liés), puis revenez ici pour ouvrir sa chaîne de possession.', 'assetsign')|format(context_label) }}</div>
         </div>
       {% else %}
-        <form method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/custodycase.form.php" enctype="multipart/form-data"
+        <form data-assetsign-keep="custody" method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/custodycase.form.php" enctype="multipart/form-data"
               data-assetsign-pads data-assetsign-pads-required="{{ __('Les deux personnes doivent signer avant l\'enregistrement.', 'assetsign') }}">
           <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
           {% if is_context %}

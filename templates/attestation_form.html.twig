@@ -123,7 +123,7 @@
         <div class="card border-warning h-100">
           <div class="card-header"><h3 class="card-title"><i class="ti ti-alert-triangle me-2"></i>{{ __('La liste n\'est pas exacte : je signale un écart', 'assetsign') }}</h3></div>
           <div class="card-body">
-            <form method="post" action="{{ action }}">
+            <form data-assetsign-keep="attestation-gap" method="post" action="{{ action }}">
               <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
               <input type="hidden" name="id" value="{{ attestation.id }}">
               <input type="hidden" name="items_seen" value="{{ items_seen|default('') }}">

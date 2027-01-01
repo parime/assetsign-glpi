@@ -19,7 +19,7 @@
     <div class="card">
       <div class="card-header"><h3 class="card-title"><i class="ti ti-clipboard-check me-2"></i>{{ __('Nouvelle campagne', 'assetsign') }}</h3></div>
       <div class="card-body">
-        <form method="post" action="{{ action }}" id="assetsign-campaign-new">
+        <form data-assetsign-keep="campaign" method="post" action="{{ action }}" id="assetsign-campaign-new">
           <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
           <input type="hidden" name="entities_id" value="{{ entity_id }}">
           <div class="mb-3">

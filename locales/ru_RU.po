@@ -20640,3 +20640,39 @@ msgstr ""
 "Что открывает этот пропуск. Эти профили указаны в листе выдачи и в "
 "подписанном PDF. AssetSign ничего не отправляет в систему контроля доступа: "
 "внесите изменение там, затем отметьте его здесь."
+
+msgid "Supprimer cette photo ?"
+msgstr "Удалить это фото?"
+
+msgid "Retirer cette ligne de la fiche ?"
+msgstr "Убрать эту строку из листа?"
+
+msgid "Retirer ce matériel de la fiche ?"
+msgstr "Убрать это оборудование из листа?"
+
+msgid "Retirer cet accessoire de la fiche ?"
+msgstr "Убрать этот аксессуар из листа?"
+
+msgid "Retirer cette correspondance ?"
+msgstr "Удалить это соответствие?"
+
+msgid "Supprimer cette archive ?"
+msgstr "Удалить этот архив?"
+
+msgid "Supprimer les réglages de cette entité et revenir à ceux de l'entité parente ?"
+msgstr "Удалить настройки этой организации и вернуться к настройкам родительской?"
+
+msgid "Révoquer ce lien ? La personne ne pourra plus l'utiliser."
+msgstr "Отозвать эту ссылку? Человек больше не сможет ею воспользоваться."
+
+msgid "Mettre la fiche à la corbeille et effacer le nom saisi ?"
+msgstr "Переместить лист в корзину и стереть введённое имя?"
+
+msgid "Votre saisie est conservée : corrigez-la, puis envoyez de nouveau."
+msgstr "Введённые данные сохранены: исправьте их и отправьте снова."
+
+msgid "Choisissez de nouveau les fichiers : le navigateur ne les garde pas."
+msgstr "Выберите файлы заново: браузер их не сохраняет."
+
+msgid "Les signatures dessinées sont à refaire."
+msgstr "Нарисованные подписи нужно поставить заново."

@@ -56,7 +56,7 @@
 {% if residual_value_enabled and can_backfill %}
   <div class="mb-4" data-assetsign-block="residual-value-form">
     <div class="d-flex align-items-end gap-2 flex-wrap">
-      <form method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/residualvalue.form.php" class="d-flex align-items-end gap-2">
+      <form data-assetsign-keep="residual-value" method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/residualvalue.form.php" class="d-flex align-items-end gap-2">
         <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
         <input type="hidden" name="itemtype" value="{{ itemtype }}">
         <input type="hidden" name="items_id" value="{{ items_id }}">
@@ -129,7 +129,7 @@
     {% endif %}
 
     {% if can_backfill %}
-      <form method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/environmentaldata.form.php" class="row g-2 align-items-end">
+      <form data-assetsign-keep="environmental-data" method="post" action="{{ config('root_doc') }}/plugins/assetsign/front/environmentaldata.form.php" class="row g-2 align-items-end">
         <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
         <input type="hidden" name="itemtype" value="{{ itemtype }}">
         <input type="hidden" name="items_id" value="{{ items_id }}">

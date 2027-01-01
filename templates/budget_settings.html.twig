@@ -42,7 +42,7 @@
   {% endif %}
 
   {% if can_edit %}
-    <form method="post" action="{{ action }}" class="card mb-3">
+    <form data-assetsign-keep="budget" method="post" action="{{ action }}" class="card mb-3">
       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
       <input type="hidden" name="entities_id" value="{{ entity_id }}">
       <div class="card-header"><h3 class="card-title"><i class="ti ti-settings me-2"></i>{{ __('Réglages de l\'entité', 'assetsign') }}</h3></div>
@@ -100,7 +100,7 @@
                       <form method="post" action="{{ action }}">
                         <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
                         <input type="hidden" name="entities_id" value="{{ entity_id }}">
-                        <button type="submit" name="delete_mapping" value="{{ row.id }}" class="btn btn-sm btn-outline-danger" title="{{ __('Retirer cette correspondance', 'assetsign') }}" aria-label="{{ __('Retirer cette correspondance', 'assetsign') }}"><i class="ti ti-trash"></i></button>
+                        <button type="submit" name="delete_mapping" value="{{ row.id }}" onclick="return confirm({{ __('Retirer cette correspondance ?', 'assetsign')|json_encode }});" class="btn btn-sm btn-outline-danger" title="{{ __('Retirer cette correspondance', 'assetsign') }}" aria-label="{{ __('Retirer cette correspondance', 'assetsign') }}"><i class="ti ti-trash"></i></button>
                       </form>
                     {% endif %}
                   </td>
@@ -114,7 +114,7 @@
         <p class="text-muted small">{{ _n('%d correspondance d\'une autre source est conservée : elle resservira si vous rechoisissez cette source.', '%d correspondances d\'autres sources sont conservées : elles resserviront si vous rechoisissez ces sources.', budget.others, 'assetsign')|format(budget.others) }}</p>
       {% endif %}
       {% if can_edit and budget.own and budget.can_budgets %}
-        <form method="post" action="{{ action }}" class="row g-2 align-items-end border-top pt-3">
+        <form data-assetsign-keep="budget-mapping" method="post" action="{{ action }}" class="row g-2 align-items-end border-top pt-3">
           <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
           <input type="hidden" name="entities_id" value="{{ entity_id }}">
           <div class="col-md-5">
