@@ -18728,3 +18728,21 @@ msgid "%d scan disparaît définitivement, avec le rapport et la liste des ligne
 msgid_plural "%d scans disparaissent définitivement, avec le rapport et la liste des lignes supprimées."
 msgstr[0] "%d Scan wird endgültig gelöscht, zusammen mit dem Bericht und der Liste der gelöschten Zeilen."
 msgstr[1] "%d Scans werden endgültig gelöscht, zusammen mit dem Bericht und der Liste der gelöschten Zeilen."
+
+msgid "Un badge est un actif personnalisé de GLPI : il se remet et se rend contre signature comme un matériel. Ce réglage ajoute les profils d'accès de chaque badge, le rappel de les retirer (départ, retour, perte, vol, date de fin) et la liste des badges à désactiver, dans Gestion des départs. Rien n'est envoyé au système de contrôle d'accès."
+msgstr "Ein Ausweis ist ein benutzerdefiniertes Asset von GLPI: Er wird wie ein Gerät gegen Unterschrift übergeben und zurückgegeben. Diese Einstellung ergänzt die Zutrittsprofile jedes Ausweises, die Erinnerung, sie zu entziehen (Austritt, Rückgabe, Verlust, Diebstahl, Enddatum), und die Liste der zu sperrenden Ausweise unter „Verwaltung der Austritte“. An das Zutrittskontrollsystem wird nichts gesendet."
+
+msgid "Gestion des départs"
+msgstr "Verwaltung der Austritte"
+
+msgid "En haut de la page, « Matériel à récupérer » donne le matériel encore attribué à un compte désactivé, supprimé, ou dont la date de fin est passée ou proche."
+msgstr "Oben auf der Seite zeigt „Zurückzuholende Ausstattung“ die Geräte, die noch einem deaktivierten oder gelöschten Konto zugewiesen sind oder einem Konto, dessen Enddatum überschritten oder nahe ist."
+
+msgid "Dépliez aussi « Matériel à récupérer » et préparez le départ de chaque personne : une restitution groupée lui est envoyée à signer."
+msgstr "Klappen Sie auch „Zurückzuholende Ausstattung“ auf und bereiten Sie den Austritt jeder Person vor: Ihr wird eine gesammelte Rückgabe zur Unterschrift gesendet."
+
+#, php-format
+msgid "%d personne"
+msgid_plural "%d personnes"
+msgstr[0] "%d Person"
+msgstr[1] "%d Personen"

@@ -20766,3 +20766,22 @@ msgid_plural "%d scans disparaissent définitivement, avec le rapport et la list
 msgstr[0] "%d сканирование удаляется безвозвратно вместе с отчётом и списком удалённых строк."
 msgstr[1] "%d сканирования удаляются безвозвратно вместе с отчётом и списком удалённых строк."
 msgstr[2] "%d сканирований удаляются безвозвратно вместе с отчётом и списком удалённых строк."
+
+msgid "Un badge est un actif personnalisé de GLPI : il se remet et se rend contre signature comme un matériel. Ce réglage ajoute les profils d'accès de chaque badge, le rappel de les retirer (départ, retour, perte, vol, date de fin) et la liste des badges à désactiver, dans Gestion des départs. Rien n'est envoyé au système de contrôle d'accès."
+msgstr "Пропуск является пользовательским активом GLPI: его выдают и возвращают под подпись, как любое оборудование. Эта настройка добавляет профили доступа каждого пропуска, напоминание об их отзыве (уход, возврат, утеря, кража, дата окончания) и список пропусков к отключению на странице управления увольнениями. В систему контроля доступа ничего не отправляется."
+
+msgid "Gestion des départs"
+msgstr "Управление увольнениями"
+
+msgid "En haut de la page, « Matériel à récupérer » donne le matériel encore attribué à un compte désactivé, supprimé, ou dont la date de fin est passée ou proche."
+msgstr "Вверху страницы раздел «Оборудование к возврату» показывает оборудование, всё ещё закреплённое за отключённой или удалённой учётной записью либо за записью, дата окончания которой прошла или близка."
+
+msgid "Dépliez aussi « Matériel à récupérer » et préparez le départ de chaque personne : une restitution groupée lui est envoyée à signer."
+msgstr "Раскройте также раздел «Оборудование к возврату» и подготовьте уход каждого сотрудника: ему будет отправлен сводный возврат на подпись."
+
+#, php-format
+msgid "%d personne"
+msgid_plural "%d personnes"
+msgstr[0] "%d сотрудник"
+msgstr[1] "%d сотрудника"
+msgstr[2] "%d сотрудников"

@@ -88,7 +88,7 @@ final class NotificationNamesTest extends AssetsignTestCase
 
    public function testPluginMenusKeepTheShortName(): void {
        $this->assertSame(Assetsign::shortTypeName(2), Assetsign::getMenuContent()['title'] ?? '');
-       $this->assertSame(Departure::shortTypeName(2), Departure::getMenuContent()['title'] ?? '');
+       $this->assertSame(Departure::getMenuName(), Departure::getMenuContent()['title'] ?? '');
    }
 
    public function testShortLabelOnlyRemovesTheLeadingPrefix(): void {

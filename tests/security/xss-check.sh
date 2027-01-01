@@ -77,7 +77,7 @@ for url in \
   "checklistitem.form.php?id=$(id checklistitems_A)" "maintenancechecklistitem.form.php?id=$(id maintenancechecklistitems_A)" \
   "setup.php?entities_id=$(id a)" "config.php?entities_id=$(id a)" "sealsettings.php?entities_id=$(id a)" "budgetsettings.php?entities_id=$(id a)" "charter.form.php?id=$(id charter_A)" "charterversions.php?charters_id=$(id charter_A)" "chartercompliance.php?id=$(id charter_A)" "chartercompliance.php?id=$(id charter_A)&name=%3Csvg%2Fonload%3Dalert(1)%3E" "charter.form.php?id=$(id terms_A)" "charterversions.php?charters_id=$(id terms_A)" "charter.form.php?specific_terms=1&entities_id=$(id a)&example=phone" "charter.form.php?specific_terms=1&entities_id=$(id a)&example=%3Csvg%2Fonload%3Dalert(1)%3E" "qrlabel.php?itemtype=Computer&items_id=$(id computer_A)" \
   assetsign.php maintenance.php movement.php departure.php campaign.php charter.php template.php kit.php accessory.php \
-  checklistitem.php maintenancechecklistitem.php csr.php integrity.php physicalinventory.php recovery.php returnshipment.php disposalrequest.php deadline.php proofexport.php mobile.php stock.php "stock.php?models=1&by=entity" "stock.php?list=stock&itemtype=Computer&types_id=$(id stock_type_A)" \
+  checklistitem.php maintenancechecklistitem.php csr.php integrity.php physicalinventory.php "departure.php?recovery=1" returnshipment.php disposalrequest.php deadline.php proofexport.php mobile.php stock.php "stock.php?models=1&by=entity" "stock.php?list=stock&itemtype=Computer&types_id=$(id stock_type_A)" \
   "physicalinventory.form.php?id=$(id physicalinventory_A)" \
   "assetsign.form.php?itemtype=Computer&items_id=$(id computer_A)" "assetsign.form.php?q=onload" \
   "bulktransfer.php?from=$(id partant_A)&to=$(id technician)" \
@@ -86,7 +86,7 @@ for url in \
   "replacement.php?itemtype=Computer&items_id=$(id computer_A)" \
   equipmentprofile.php "equipmentprofile.form.php?id=$(id equipment_user_A)" equipmentcompliance.php "equipmentcompliance.php?target=Location" "equipmentexemption.form.php?itemtype=Location&items_id=$(id equipment_place_A)" \
   grouping.php "grouping.form.php?id=$(id grouping_A)" groupingstats.php "groupingstats.php?grouping=$(id grouping_A)" "groupingstats.php?list=locations&grouping=$(id grouping_A)" "groupingstats.php?list=people&grouping=$(id grouping_A)" "groupingstats.php?list=assets&grouping=$(id grouping_A)" \
-  accessprofile.php "accessprofile.form.php?id=$(id access_profile_A)" "recovery.php?view=badges" \
+  accessprofile.php "accessprofile.form.php?id=$(id access_profile_A)" "departure.php?view=badges" \
   "assetsign.form.php?for_user=$(id equipier_A)"; do
   check "front/$url" "$P/$url"
 done
@@ -148,8 +148,8 @@ check "front/mysignatures.php (responsable de campagne)" "$P/mysignatures.php?ca
 # Issue #670 : confirmation du bureau, vue par la personne et par le responsable de la campagne.
 check "front/attestation.form.php (bureau)" "$P/attestation.form.php?id=$(id attestation_office_A)"
 check "front/mysignatures.php (responsable, bureaux)" "$P/mysignatures.php?campaign=$(id campaign_office_A)"
-# Issue #507 : « Matériel à récupérer » exige la lecture des attributions et des utilisateurs : refusée
-# au bénéficiaire (profil Self-Service, sans ces droits).
+# Issues #507 et #702 : la gestion des départs et l'ancienne adresse « Matériel à récupérer » exigent la lecture
+# des attributions : refusées au bénéficiaire (profil Self-Service, sans ce droit).
 recovery_code=$(curl -s -o /dev/null -w '%{http_code}' -c "$JAR" -b "$JAR" "$P/recovery.php")
 if [ "$recovery_code" = 403 ]; then
   echo "OK  front/recovery.php refusée au bénéficiaire (403)"

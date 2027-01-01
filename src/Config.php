@@ -225,7 +225,7 @@ class Config extends Compat\Base\ConfigBase
         'departure_on_end_date'               => 0,
         'departure_end_date_days'             => 7,
         // Issue #507 : Materiel a recuperer, delai d'alerte avant la date de fin du compte (jours,
-        // 1 a 365) : valeur par defaut de la page front/recovery.php et des cartes du tableau de bord.
+        // 1 a 365) : valeur par defaut du materiel a recuperer (front/departure.php) et des cartes du tableau de bord.
         'recovery_end_date_days'              => 30,
         // Issue #195 : ticket « Recuperation du materiel » pour l'equipe a la preparation d'un
         // depart. Aucun statut ni affectation n'est change automatiquement.

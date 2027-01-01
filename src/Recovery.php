@@ -40,10 +40,6 @@ class Recovery extends CommonGLPI
        return __('Matériel à récupérer', 'assetsign');
    }
 
-   public static function getMenuName(): string {
-       return self::getTypeName();
-   }
-
    public static function getIcon(): string {
        return 'ti ti-package-import';
    }
@@ -53,17 +49,75 @@ class Recovery extends CommonGLPI
        return Session::haveRight(Profile::RIGHT_ASSETSIGN, READ) && Session::haveRight(User::$rightname, READ);
    }
 
-   /**
-    * @return array{title: string, page: string, icon: string}|false
-    */
-   public static function getMenuContent() {
-      if (!self::isVisible()) {
-          return false;
+    /**
+     * Issue #702 : adresse du bloc, ouvert, dans la gestion des départs.
+     */
+   public static function getUrl(): string {
+       global $CFG_GLPI;
+
+       return $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/departure.php?recovery=1';
+   }
+
+    /**
+     * Issue #702 : paramètres de l'ancienne page (front/recovery.php) repris par la gestion des départs.
+     *
+     * @param array<mixed> $query
+     */
+   public static function redirectUrl(array $query): string {
+       global $CFG_GLPI;
+
+       $isBadges = ($query['view'] ?? '') === 'badges';
+       $kept = $isBadges ? ['view' => 'badges'] : ['recovery' => 1];
+      if ($isBadges && ($query['export'] ?? '') === 'csv') {
+          $kept['export'] = 'csv';
       }
+      foreach (['days', 'start'] as $name) {
+         if (is_numeric($query[$name] ?? null)) {
+             $kept[$name] = (int) $query[$name];
+         }
+      }
+
+       return $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/departure.php?' . http_build_query($kept);
+   }
+
+    /**
+     * Issue #702 : ce que le bloc « Matériel à récupérer » de la gestion des départs affiche, ou null sans
+     * les droits de la vue. Il est ouvert quand on vient d'un de ses liens, replié sinon.
+     *
+     * @param array<mixed> $query paramètres de la page
+     * @return array<string, mixed>|null
+     */
+   public static function block(array $query, string $selfUrl, int $limit): ?array {
+       global $CFG_GLPI;
+
+      if (!self::isVisible()) {
+          return null;
+      }
+       // Délai du réglage de l'entité par défaut ; un autre choix de la page sert à la consultation,
+       // rien n'est enregistré.
+       $settingDays = self::defaultDays();
+       $days = RecoveryLogic::normalizeDays(is_numeric($query['days'] ?? null) ? (int) $query['days'] : null, $settingDays);
+       $persons = self::collect($days);
+       $start = is_numeric($query['start'] ?? null) ? max(0, (int) $query['start']) : 0;
+      if ($start >= count($persons)) {
+          $start = 0;
+      }
+
        return [
-           'title' => self::getMenuName(),
-           'page'  => '/plugins/assetsign/front/recovery.php',
-           'icon'  => self::getIcon(),
+           'persons'      => self::forDisplay(array_slice($persons, $start, $limit)),
+           'count'        => count($persons),
+           'item_count'   => array_sum(array_map(static fn (array $p): int => count($p['items']), $persons)),
+           'start'        => $start,
+           'limit'        => $limit,
+           'days'         => $days,
+           'day_choices'  => RecoveryLogic::dayChoices($settingDays),
+           'setting_days' => $settingDays,
+           'config_url'   => Config::canUpdate() ? $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/config.php' : null,
+           'self_url'     => $selfUrl,
+           // Choix « Voir tous les départs » gardé d'un délai ou d'une page à l'autre.
+           'extra_query'  => empty($query['all']) ? '' : 'all=1',
+           'prepare_url'  => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/departure.form.php',
+           'is_open'      => isset($query['recovery']) || isset($query['days']) || isset($query['start']),
        ];
    }
 

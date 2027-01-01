@@ -18455,3 +18455,21 @@ msgid "%d scan disparaît définitivement, avec le rapport et la liste des ligne
 msgid_plural "%d scans disparaissent définitivement, avec le rapport et la liste des lignes supprimées."
 msgstr[0] "%d escaneo se elimina definitivamente, con el informe y la lista de líneas eliminadas."
 msgstr[1] "%d escaneos se eliminan definitivamente, con el informe y la lista de líneas eliminadas."
+
+msgid "Un badge est un actif personnalisé de GLPI : il se remet et se rend contre signature comme un matériel. Ce réglage ajoute les profils d'accès de chaque badge, le rappel de les retirer (départ, retour, perte, vol, date de fin) et la liste des badges à désactiver, dans Gestion des départs. Rien n'est envoyé au système de contrôle d'accès."
+msgstr "Una tarjeta es un activo personalizado de GLPI: se entrega y se devuelve con firma como un equipo. Este ajuste añade los perfiles de acceso de cada tarjeta, el recordatorio de retirarlos (salida, devolución, pérdida, robo, fecha de fin) y la lista de tarjetas por desactivar, en la página de gestión de salidas. No se envía nada al sistema de control de acceso."
+
+msgid "Gestion des départs"
+msgstr "Gestión de salidas"
+
+msgid "En haut de la page, « Matériel à récupérer » donne le matériel encore attribué à un compte désactivé, supprimé, ou dont la date de fin est passée ou proche."
+msgstr "En la parte superior de la página, «Material por recuperar» muestra los equipos todavía asignados a una cuenta desactivada, eliminada, o cuya fecha de fin ha pasado o está próxima."
+
+msgid "Dépliez aussi « Matériel à récupérer » et préparez le départ de chaque personne : une restitution groupée lui est envoyée à signer."
+msgstr "Abra también «Material por recuperar» y prepare la salida de cada persona: se le envía una devolución agrupada para firmar."
+
+#, php-format
+msgid "%d personne"
+msgid_plural "%d personnes"
+msgstr[0] "%d persona"
+msgstr[1] "%d personas"

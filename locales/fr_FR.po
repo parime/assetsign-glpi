@@ -18508,3 +18508,21 @@ msgid "%d scan disparaît définitivement, avec le rapport et la liste des ligne
 msgid_plural "%d scans disparaissent définitivement, avec le rapport et la liste des lignes supprimées."
 msgstr[0] "%d scan disparaît définitivement, avec le rapport et la liste des lignes supprimées."
 msgstr[1] "%d scans disparaissent définitivement, avec le rapport et la liste des lignes supprimées."
+
+msgid "Un badge est un actif personnalisé de GLPI : il se remet et se rend contre signature comme un matériel. Ce réglage ajoute les profils d'accès de chaque badge, le rappel de les retirer (départ, retour, perte, vol, date de fin) et la liste des badges à désactiver, dans Gestion des départs. Rien n'est envoyé au système de contrôle d'accès."
+msgstr "Un badge est un actif personnalisé de GLPI : il se remet et se rend contre signature comme un matériel. Ce réglage ajoute les profils d'accès de chaque badge, le rappel de les retirer (départ, retour, perte, vol, date de fin) et la liste des badges à désactiver, dans Gestion des départs. Rien n'est envoyé au système de contrôle d'accès."
+
+msgid "Gestion des départs"
+msgstr "Gestion des départs"
+
+msgid "En haut de la page, « Matériel à récupérer » donne le matériel encore attribué à un compte désactivé, supprimé, ou dont la date de fin est passée ou proche."
+msgstr "En haut de la page, « Matériel à récupérer » donne le matériel encore attribué à un compte désactivé, supprimé, ou dont la date de fin est passée ou proche."
+
+msgid "Dépliez aussi « Matériel à récupérer » et préparez le départ de chaque personne : une restitution groupée lui est envoyée à signer."
+msgstr "Dépliez aussi « Matériel à récupérer » et préparez le départ de chaque personne : une restitution groupée lui est envoyée à signer."
+
+#, php-format
+msgid "%d personne"
+msgid_plural "%d personnes"
+msgstr[0] "%d personne"
+msgstr[1] "%d personnes"

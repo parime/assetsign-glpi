@@ -167,7 +167,7 @@ for list in front/assetsign.php front/maintenance.php front/movement.php front/w
   # Ces listes nomment les objets : le super-admin y voit B, le technicien jamais. Les autres ne
   # nomment pas les objets : elles doivent seulement s'afficher sans erreur et sans B.
   case "$list" in
-    front/assetsign.php|front/maintenance.php|front/wipeattestation.php|front/custodycase.php|front/campaign.php|front/charterversions.php|front/template.php|front/kit.php|front/accessory.php|front/checklistitem.php|front/maintenancechecklistitem.php|front/integrity.php|front/physicalinventory.php)
+    front/assetsign.php|front/maintenance.php|front/wipeattestation.php|front/custodycase.php|front/departure.php|front/campaign.php|front/charterversions.php|front/template.php|front/kit.php|front/accessory.php|front/checklistitem.php|front/maintenancechecklistitem.php|front/integrity.php|front/physicalinventory.php)
       shows "$list : objets de B" "securite B" "$SEE_B" "$body" ;;
     *)
       shows "$list : aucun objet de B" "securite B" non "$body" ;;
@@ -373,16 +373,16 @@ expect "front/departure.form.php : depart d'une personne de A (entite par defaut
 
 # Issue #507 : matériel à récupérer (personne au compte désactivé qui détient encore un PC). Ajouté à
 # la fin pour ne pas décaler les lignes citées dans .glpi-security-exceptions.
-recovery=$(page "$P/recovery.php")
-expect "front/recovery.php : la liste s'affiche"               200   "$(code "$P/recovery.php")"
-shows  "front/recovery.php : PC de A à récupérer"              "PC a recuperer securite A" oui "$recovery"
-shows  "front/recovery.php : PC de B à récupérer"              "PC a recuperer securite B" "$SEE_B" "$recovery"
-shows  "front/recovery.php : encadré d'aide"                   "assetsign-page-help" oui "$recovery"
-shows  "front/recovery.php : bouton Préparer le départ (A)"     "name=\"users_id\" value=\"$(id inactif_A)\"" oui "$recovery"
-shows  "front/recovery.php : bouton Préparer le départ (B)"     "name=\"users_id\" value=\"$(id inactif_B)\"" "$SEE_B" "$recovery"
-shows  "front/recovery.php : lien vers la personne (A)"         "user.form.php?id=$(id inactif_A)\"" oui "$recovery"
-shows  "front/recovery.php : lien vers la personne (B)"         "user.form.php?id=$(id inactif_B)\"" "$SEE_B" "$recovery"
-expect "front/recovery.php : paramètres forgés"                200   "$(code "$P/recovery.php?days=-1%27&start=-5")"
+recovery=$(page "$P/departure.php")
+expect "front/recovery.php : ancienne adresse, redirection"               302   "$(code "$P/recovery.php")"
+shows  "front/departure.php : PC de A à récupérer"              "PC a recuperer securite A" oui "$recovery"
+shows  "front/departure.php : PC de B à récupérer"              "PC a recuperer securite B" "$SEE_B" "$recovery"
+shows  "front/departure.php : encadré d'aide"                   "assetsign-page-help" oui "$recovery"
+shows  "front/departure.php : bouton Préparer le départ (A)"     "name=\"users_id\" value=\"$(id inactif_A)\"" oui "$recovery"
+shows  "front/departure.php : bouton Préparer le départ (B)"     "name=\"users_id\" value=\"$(id inactif_B)\"" "$SEE_B" "$recovery"
+shows  "front/departure.php : lien vers la personne (A)"         "user.form.php?id=$(id inactif_A)\"" oui "$recovery"
+shows  "front/departure.php : lien vers la personne (B)"         "user.form.php?id=$(id inactif_B)\"" "$SEE_B" "$recovery"
+expect "front/departure.php : paramètres forgés"               200   "$(code "$P/departure.php?days=-1%27&start=-5&view%5B%5D=badges")"
 # Le bouton envoie au déclencheur manuel : forgé, il est refusé par GLPI pour tous les profils ;
 # personne de B : refusé au technicien de A (aucun dossier créé, vérifié en base par la CI).
 expect "front/departure.form.php : préparer le départ, envoi forgé" 403 "$(forged departure.form.php "prepare=1&users_id=$(id inactif_A)")"
@@ -915,12 +915,12 @@ expect "front/badge.form.php : autre type d'element"            404   "$(post ba
 expect "front/badge.form.php : action inconnue"                 400   "$(post badge.form.php "$BT&items_id=$(id badge_A)")"
 expect "front/badge.form.php : acces de B sur le badge de A (refuse, message)" 302 "$(post badge.form.php "remove_access=1&$BT&items_id=$(id badge_A)&access_id=$(id badge_access_B)")"
 expect "front/accessprofile.php : liste"                        200   "$(code "$P/accessprofile.php")"
-list=$(page "$P/recovery.php?view=badges&start=0"); csv=$(page "$P/recovery.php?view=badges&export=csv")
-shows "front/recovery.php : badge de A dans les badges a desactiver" "Badge controle A" oui "$csv"
-shows "front/recovery.php : badge de B dans les badges a desactiver" "Badge controle B" $SEE_B "$csv"
-shows "front/recovery.php : badge de A a l'ecran" "Badge controle A" oui "$list"
+list=$(page "$P/departure.php?view=badges&start=0"); csv=$(page "$P/departure.php?view=badges&export=csv")
+shows "front/departure.php : badge de A dans les badges a desactiver" "Badge controle A" oui "$csv"
+shows "front/departure.php : badge de B dans les badges a desactiver" "Badge controle B" $SEE_B "$csv"
+shows "front/departure.php : badge de A a l'ecran" "Badge controle A" oui "$list"
 if [ "$ROLE" = limited ]; then
-  shows "front/recovery.php : badge de B a l'ecran" "Badge controle B" non "$list"
+  shows "front/departure.php : badge de B a l'ecran" "Badge controle B" non "$list"
   for action in "found=1" "declare=1" "confirm=1&removed=1" "undo=1" "add_access=1&accessprofiles_id=$(id access_profile_B)" "remove_access=1&access_id=$(id badge_access_B)" "set_end=1&access_id=$(id badge_access_B)&date_end=2099-01-01"; do
     expect "front/badge.form.php : badge de B, ${action%%&*}"   404   "$(post badge.form.php "$action&$BT&items_id=$(id badge_B)")"
   done

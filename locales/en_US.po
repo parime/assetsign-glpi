@@ -18222,3 +18222,21 @@ msgid "%d scan disparaît définitivement, avec le rapport et la liste des ligne
 msgid_plural "%d scans disparaissent définitivement, avec le rapport et la liste des lignes supprimées."
 msgstr[0] "%d scan is permanently deleted, with the report and the list of deleted rows."
 msgstr[1] "%d scans are permanently deleted, with the report and the list of deleted rows."
+
+msgid "Un badge est un actif personnalisé de GLPI : il se remet et se rend contre signature comme un matériel. Ce réglage ajoute les profils d'accès de chaque badge, le rappel de les retirer (départ, retour, perte, vol, date de fin) et la liste des badges à désactiver, dans Gestion des départs. Rien n'est envoyé au système de contrôle d'accès."
+msgstr "A badge is a GLPI custom asset: it is handed over and returned with a signature like any equipment. This setting adds the access profiles of each badge, the reminder to remove them (departure, return, loss, theft, end date) and the list of badges to deactivate, under Departure management. Nothing is sent to the access control system."
+
+msgid "Gestion des départs"
+msgstr "Departure management"
+
+msgid "En haut de la page, « Matériel à récupérer » donne le matériel encore attribué à un compte désactivé, supprimé, ou dont la date de fin est passée ou proche."
+msgstr "At the top of the page, \"Equipment to recover\" lists the equipment still assigned to an account that is disabled, deleted, or whose end date has passed or is near."
+
+msgid "Dépliez aussi « Matériel à récupérer » et préparez le départ de chaque personne : une restitution groupée lui est envoyée à signer."
+msgstr "Also open \"Equipment to recover\" and prepare each person's departure: a grouped return is sent to them to sign."
+
+#, php-format
+msgid "%d personne"
+msgid_plural "%d personnes"
+msgstr[0] "%d person"
+msgstr[1] "%d people"

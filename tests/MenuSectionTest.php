@@ -40,7 +40,6 @@ use GlpiPlugin\Assetsign\MenuSection;
 use GlpiPlugin\Assetsign\Movement;
 use GlpiPlugin\Assetsign\PhysicalInventory;
 use GlpiPlugin\Assetsign\Profile;
-use GlpiPlugin\Assetsign\Recovery;
 use GlpiPlugin\Assetsign\Renewal;
 use GlpiPlugin\Assetsign\ReturnShipment;
 use GlpiPlugin\Assetsign\StockOverview;
@@ -120,7 +119,7 @@ final class MenuSectionTest extends AssetsignTestCase
        $this->assertSame('/plugins/assetsign/front/assetsign.php', $menu['page']);
        $this->assertSame(
            [
-               Assetsign::class, Movement::class, Departure::class, Recovery::class, Campaign::class, UsageReport::class, Charter::class,
+               Assetsign::class, Movement::class, Departure::class, Campaign::class, UsageReport::class, Charter::class,
                WipeAttestation::class, CustodyCase::class, Maintenance::class, CsrDashboard::class, StockOverview::class, Renewal::class, IntegrityCheck::class, ProofExport::class, PhysicalInventory::class,
                Deadline::class,
            ],
@@ -179,11 +178,11 @@ final class MenuSectionTest extends AssetsignTestCase
        MenuSection::show(Campaign::class);
        $html = (string) ob_get_clean();
 
-       // Quatre rubriques, puis les six pages de la rubrique Attributions que ces droits ouvrent (issue #514 : refacturation).
+       // Quatre rubriques, puis les cinq pages de la rubrique Attributions que ces droits ouvrent (issue #514 : refacturation).
        $this->assertSame(4, substr_count($html, 'data-assetsign-section='));
        $this->assertSame(4, substr_count($html, 'class="nav-link'));
        $this->assertSame(1, preg_match('#assetsign-section-pages">(.*?)</div>#s', $html, $pages));
-       $this->assertSame(6, substr_count($pages[1], 'class="btn btn-sm'));
+       $this->assertSame(5, substr_count($pages[1], 'class="btn btn-sm'));
        $this->assertSame(1, substr_count($html, 'aria-current="page"'));
        $this->assertMatchesRegularExpression('#btn-primary"[^>]*href="[^"]*front/campaign\.php"#', $html);
        $this->assertStringContainsString(Movement::getTypeName(2), $html);

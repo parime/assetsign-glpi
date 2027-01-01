@@ -14,6 +14,9 @@
  #}
 {# Issue #157 : suivi des départs (restitution groupée). #}
 <div class="container-lg my-3">
+  {% if badge_count|default(null) is not null %}{{ include('@assetsign/_departure_views.html.twig', {self_url: self_url, view: 'departures', badge_count: badge_count}, with_context = false) }}{% endif %}
+  {# Issue #702 : matériel à récupérer, seulement avec ses propres droits. #}
+  {% if recovery|default(null) is not null %}{{ include('@assetsign/_recovery_block.html.twig', recovery, with_context = false) }}{% endif %}
   <div class="card">
     <div class="card-header d-flex align-items-center">
       <h3 class="card-title mb-0"><i class="ti ti-door-exit me-2"></i>{{ show_all ? __('Tous les départs', 'assetsign') : __('Départs en cours', 'assetsign') }}</h3>

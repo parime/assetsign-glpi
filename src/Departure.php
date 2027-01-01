@@ -59,6 +59,11 @@ class Departure extends Compat\Base\DepartureBase
       return _n('Départ', 'Départs', $nb, 'assetsign');
    }
 
+   /** Issue #702 : la page réunit les dossiers de départ et le matériel à récupérer. */
+   public static function getMenuName(): string {
+       return __('Gestion des départs', 'assetsign');
+   }
+
    public static function getIcon(): string {
       return 'ti ti-door-exit';
    }
@@ -603,6 +608,6 @@ class Departure extends Compat\Base\DepartureBase
 
     /** Pas de bouton « Ajouter » : cf. Assetsign::withoutAddLink(). */
    public static function getMenuContent(): array {
-       return Assetsign::withoutAddLink(parent::getMenuContent(), self::shortTypeName(Session::getPluralNumber()));
+       return Assetsign::withoutAddLink(parent::getMenuContent(), self::getMenuName());
    }
 }

@@ -21,15 +21,51 @@
  */
 
 use Glpi\Application\View\TemplateRenderer;
+use GlpiPlugin\Assetsign\Badge;
+use GlpiPlugin\Assetsign\BadgeWatch;
 use GlpiPlugin\Assetsign\Departure;
 use GlpiPlugin\Assetsign\DepartureLogic;
 use GlpiPlugin\Assetsign\Profile;
+use GlpiPlugin\Assetsign\Recovery;
 
 global $CFG_GLPI, $DB;
 
 Session::checkRight(Profile::RIGHT_ASSETSIGN, READ);
 
-Html::header(Departure::shortTypeName(2), $_SERVER['PHP_SELF'], 'assets', \GlpiPlugin\Assetsign\Menu::class, \GlpiPlugin\Assetsign\Departure::class);
+$selfUrl = $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/departure.php';
+$limit = max(1, (int) ($_SESSION['glpilist_limit'] ?? 15));
+// Issue #268 : seconde vue, quand une entité suit ses badges d'accès.
+$badges = Badge::isUsedAnywhere() ? BadgeWatch::collect() : null;
+
+if (($_GET['view'] ?? '') === 'badges') {
+   if ($badges === null) {
+      throw new \Glpi\Exception\Http\NotFoundHttpException();
+   }
+   if (($_GET['export'] ?? '') === 'csv') {
+      header('Content-Type: text/csv; charset=utf-8');
+      header('Content-Disposition: attachment; filename="badges-' . date('Y-m-d') . '.csv"');
+      echo BadgeWatch::toCsv($badges);
+      return;
+   }
+   $start = is_numeric($_GET['start'] ?? null) ? max(0, (int) $_GET['start']) : 0;
+   if ($start >= count($badges)) {
+      $start = 0;
+   }
+   Html::header(Departure::getMenuName(), $_SERVER['PHP_SELF'], 'assets', \GlpiPlugin\Assetsign\Menu::class, Departure::class);
+   \GlpiPlugin\Assetsign\MenuSection::show(Departure::class);
+   TemplateRenderer::getInstance()->display('@assetsign/badge_list.html.twig', [
+      'badges'   => array_slice($badges, $start, $limit),
+      'count'    => count($badges),
+      'start'    => $start,
+      'limit'    => $limit,
+      'self_url' => $selfUrl,
+      'action'   => Badge::getUrl(),
+   ]);
+   Html::footer();
+   return;
+}
+
+Html::header(Departure::getMenuName(), $_SERVER['PHP_SELF'], 'assets', \GlpiPlugin\Assetsign\Menu::class, \GlpiPlugin\Assetsign\Departure::class);
 \GlpiPlugin\Assetsign\MenuSection::show(\GlpiPlugin\Assetsign\Departure::class);
 
 $showAll = !empty($_GET['all']);
@@ -67,7 +103,10 @@ foreach ($DB->request(['FROM' => Departure::getTable(), 'WHERE' => $where, 'ORDE
 TemplateRenderer::getInstance()->display('@assetsign/departure_list.html.twig', [
    'rows'     => $rows,
    'show_all' => $showAll,
-   'self_url' => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/departure.php',
+   'self_url' => $selfUrl,
+   'badge_count' => $badges === null ? null : count($badges),
+   // Issue #702 : bloc du matériel à récupérer, null sans ses droits.
+   'recovery' => Recovery::block($_GET, $selfUrl, $limit),
    'form_url' => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/departure.form.php?id=',
 ]);
 
