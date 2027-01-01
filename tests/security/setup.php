@@ -280,6 +280,8 @@ if (($argv[1] ?? '') === 'snapshot') {
     $snapshot['physicalinventoryscans_B'] = countElementsInTable('glpi_plugin_assetsign_physicalinventoryscans', [
         'physicalinventories_id' => array_merge([0], array_column(iterator_to_array($DB->request(['SELECT' => ['id'], 'FROM' => 'glpi_plugin_assetsign_physicalinventories', 'WHERE' => ['entities_id' => $b]])), 'id')),
     ]);
+    // Issue #709 : campagnes d'inventaire de B, ni renommees ni supprimees.
+    $snapshot['physicalinventories_B'] = array_column(iterator_to_array($DB->request(['SELECT' => ['name'], 'FROM' => 'glpi_plugin_assetsign_physicalinventories', 'WHERE' => ['entities_id' => $b], 'ORDER' => 'id']), false), 'name');
     // Issue #570 : aucune ligne de B marquee supprimee, aucun scan rattache au lieu de B par le technicien de A.
     $snapshot['physicalinventoryscans_B.deleted'] = countElementsInTable('glpi_plugin_assetsign_physicalinventoryscans', ['is_deleted' => 1]);
     $snapshot['physicalinventoryscans.hors_campagne'] = countElementsInTable('glpi_plugin_assetsign_physicalinventoryscans', ['code' => 'securite-lieu-b']);
@@ -377,6 +379,7 @@ ProfileRight::updateProfileRights($profileId, array_fill_keys($tabRights, READ) 
     'plugin_assetsign_config'      => ALLSTANDARDRIGHT,
     'plugin_assetsign_charter'     => ALLSTANDARDRIGHT,
     'plugin_assetsign_exemption'   => CREATE,
+    'plugin_assetsign_inventory'   => ALLSTANDARDRIGHT,
     'dropdown'                     => ALLSTANDARDRIGHT,
     'computer'                     => ALLSTANDARDRIGHT,
     'ticket'                       => ALLSTANDARDRIGHT | Ticket::READALL,
@@ -682,7 +685,9 @@ foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
 $ids['responsable'] = $userId('securite-responsable', $a);
 foreach (['responsable' => ['securite-responsable', $a, 0], 'equipier_A' => ['securite-equipier-a', $a, $ids['responsable']],
     'equipier_admin' => ['securite-equipier-admin', $a, (int) Session::getLoginUserID()],
-    'autre_A' => ['securite-autre-a', $a, $ids['technician']], 'equipier_B' => ['securite-equipier-b', $b, $ids['responsable']]] as $key => [$login, $entity, $supervisor]) {
+    'autre_A' => ['securite-autre-a', $a, $ids['technician']], 'equipier_B' => ['securite-equipier-b', $b, $ids['responsable']],
+    // Issue #695 : personnes affectees au lieu de A.
+    'occupant_A' => ['securite-occupant-a', $a, 0], 'occupant_B' => ['securite-occupant-b', $b, 0]] as $key => [$login, $entity, $supervisor]) {
     $person = $userId($login, $entity);
     $ids[$key] = $person;
     $DB->update('glpi_users', ['entities_id' => $entity, 'is_active' => 1, 'users_id_supervisor' => $supervisor], ['id' => $person]);
@@ -691,7 +696,8 @@ foreach (['responsable' => ['securite-responsable', $a, 0], 'equipier_A' => ['se
         'users_id' => $person, 'profiles_id' => $selfServiceProfile->getID(), 'entities_id' => $entity,
         'is_recursive' => 0, 'is_dynamic' => 0, 'is_default_profile' => 1,
     ]);
-    if ($key === 'responsable') {
+    // Les occupants n'ont pas de matériel : la recherche de la nouvelle attribution n'affiche que les premiers.
+    if (in_array($key, ['responsable', 'occupant_A', 'occupant_B'], true)) {
         continue;
     }
     // Le script est lancé plusieurs fois : départ de l'essai précédent retiré, matériel repris.
@@ -755,6 +761,9 @@ foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
             'itemtype' => $targetType, 'items_id' => $targetId, 'plugin_assetsign_equipmentprofiles_id' => $equipmentProfile,
         ], ['itemtype' => $targetType, 'items_id' => $targetId]);
     }
+    // Issue #695 : deux personnes dans le lieu de A, dont une que le technicien de A ne peut pas voir.
+    $DB->update('glpi_users', ['locations_id' => $ids['equipment_place_A']], ['id' => $ids['occupant_' . $suffix]]);
+    $DB->update('glpi_plugin_assetsign_equipmentprofiles', ['expected_people' => 1], ['id' => $ids['equipment_location_' . $suffix]]);
     // Issue #652 : dérogation en cours pour le lieu.
     $DB->updateOrInsert('glpi_plugin_assetsign_equipmentexemptions', [
         'itemtype' => 'Location', 'items_id' => $ids['equipment_place_' . $suffix], 'plugin_assetsign_equipmentprofiles_id' => $ids['equipment_location_' . $suffix],

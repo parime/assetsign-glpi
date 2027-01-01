@@ -20,7 +20,7 @@ AssetSign n'ajoute **qu'une entrée** aux menus de GLPI : **Parc > AssetSign**. 
 
 | Rubrique | Pages |
 |---|---|
-| **Attributions** | Attributions (liste et nouvelle remise), Mouvements, Départs, Retours en attente (si le suivi des retours est activé), Matériel à récupérer, Campagnes d'attestation |
+| **Attributions** | Attributions (liste et nouvelle remise), Mouvements, Gestion des départs (matériel à récupérer et dossiers de départ), Retours en attente (si le suivi des retours est activé), Campagnes d'attestation |
 | **Dotations** | Matériel attendu et trouvé, par personne ou par lieu (affichée dès qu'un profil de dotation existe), Regroupements (si l'option est activée). Avec une seule des deux pages, la rubrique porte son nom ; avec les deux, « Organisation » |
 | **Sortie et saisie** | Attestations d'effacement des données (et matériels sortis sans attestation), Demandes de sortie (si l'approbation est activée), Chaînes de possession des matériels saisis |
 | **Maintenance** | Fiches de maintenance et de préparation de poste |
@@ -269,8 +269,11 @@ Vue symétrique du Passeport matériel : une frise chronologique de tout ce qu'u
 - **Délégation de la signature** (bénéficiaire interne uniquement, désactivable par entité) : quand le bénéficiaire désigné est indisponible durablement (congés, arrêt maladie, départ...), la signature peut être confiée à un autre compte GLPI. Deux modes activables indépendamment (Configuration > AssetSign > Délégation de signature) : un technicien/administrateur délègue depuis la fiche Assetsign (bouton « Déléguer la signature »), ou le bénéficiaire se délègue lui-même depuis sa page de signature (motif obligatoire dans ce cas) ; le second mode nécessite le premier. Le bénéficiaire d'origine reste tracé comme signataire prévu (jamais modifié) ; le lien de signature qui lui a été envoyé devient invalide dès la délégation, seul le nouveau lien envoyé au délégué fonctionne : un administrateur peut à tout moment révoquer la délégation pour rendre la main au bénéficiaire d'origine. Le PDF signé, la preuve de signature et l'historique de la fiche portent tous une mention explicite de la délégation (qui a réellement signé, par qui, quand, pour quel motif).
 - **Signatures multiples : contre-signature du responsable hiérarchique** (Remise uniquement, désactivable par entité, onglet Configuration > AssetSign > Signatures supplémentaires) : exige, en plus de la signature du bénéficiaire, celle de son responsable hiérarchique : le compte renseigné dans le champ « Superviseur » de la fiche utilisateur du bénéficiaire (Administration > Utilisateurs), jamais choisi manuellement par le technicien. Le bénéficiaire signe d'abord, normalement ; le document, déjà signé une fois, est ensuite transmis automatiquement par e-mail au responsable pour contre-signature (fiche affichée « Signé par le bénéficiaire, en attente du responsable » entre-temps), avant d'être considéré comme définitivement signé. Le PDF final porte les **deux** signatures (bénéficiaire puis responsable), chacune avec sa propre preuve (signataire, adresse IP, horodatage). Sans responsable renseigné pour le bénéficiaire, la fiche garde un seul signataire comme aujourd'hui : aucun blocage ni aucune fiche orpheline pour une donnée d'annuaire manquante. Non disponible sur les restitutions, dons, ventes, destructions, fiches de maintenance ou mouvements.
 - **Signature du technicien sur les fiches de remise et de restitution** (désactivée par défaut, deux réglages par entité, onglet Configuration > AssetSign > Signatures supplémentaires : « Faire signer le technicien sur les fiches de remise » et « Faire signer le technicien sur les fiches de restitution ») : le technicien de la fiche (la personne qui l'a générée, ou le technicien responsable du matériel si l'entité l'a choisi) signe en dernier, une fois que le bénéficiaire et, le cas échéant, le responsable qui contresigne ont signé. Entre-temps, la fiche est affichée « Signé par le bénéficiaire, en attente du technicien » : elle n'est ni relancée ni expirée, et rien de ce qui suit une signature (e-mail « signée », ticket lié, retrait de l'utilisateur d'une restitution, passation) n'a encore lieu. Le technicien ouvre la fiche, vérifie le PDF signé par le bénéficiaire, signe dans le pavé « Signature du technicien » (le même que sur les fiches de maintenance, sans lien ni e-mail) et clique sur **Signer la fiche** ; seul le technicien de la fiche voit ce pavé, et le serveur refuse toute signature d'un autre compte. La fiche passe alors à « Signé » ; le PDF final (lien « Télécharger (signé, technicien compris) ») porte toutes les signatures, le titre GLPI du technicien sous la sienne, et un tableau des preuves : signataire, adresse IP, horodatage et empreinte SHA-256 du document signé à chaque étape (celle du PDF final est enregistrée dans GLPI, section « Preuve de signature », et vérifiée par le contrôle d'intégrité). L'exigence est figée à l'envoi de la fiche : activer ou désactiver le réglage ne change pas les fiches déjà envoyées. Ne s'applique pas aux fiches d'un dossier de départ (signées en une fois depuis le dossier), ni aux dons, ventes, destructions, maintenances ou mouvements. Les fiches qui attendent un technicien apparaissent dans son bandeau « documents à signer » et sa page « Mes documents à signer », avec un lien direct vers le pavé. **Technicien indisponible** (départ, absence, compte désactivé) : la fiche ne reste jamais bloquée ; un compte qui peut déjà modifier la fiche voit, sous « Technicien indisponible », **Réattribuer** (vers un autre compte actif ayant accès à l'entité de la fiche, qui signe alors à sa place) et **Annuler la fiche** ; les deux actions sont tracées dans l'historique de la fiche et du matériel. Une fiche sans technicien renseigné reste à une seule signature.
-- **Départ d'un salarié : restitution groupée** : depuis l'onglet Assetsign d'un compte utilisateur, « Préparer le départ » crée une seule fiche groupée qui liste tout le matériel affecté à la personne (ordinateurs, écrans, téléphones…). Elle reçoit **une seule** invitation et signe **une seule fois** - elle-même depuis GLPI (lien e-mail ou page « Mes documents à signer »), ou sur place sur l'écran du technicien si la signature sur place est activée. Chaque matériel garde sa propre fiche de restitution signée (preuve, PDF, passeport), plus un PDF récapitulatif du départ ; le gestionnaire du parc est prévenu à la signature. Pas de doublon : un seul départ ouvert par personne, une restitution déjà en attente est rattachée plutôt que recréée, et le matériel déjà rendu n'est pas redemandé. Deux déclencheurs automatiques facultatifs (onglet Restitution de la configuration) : désactivation du compte GLPI, et date de fin du compte à J-X (action automatique « assetsignDepartures », qui relance aussi les départs non signés). Suivi dans Parc > AssetSign > Attributions > Départs.
-- **Matériel à récupérer** (Parc > AssetSign > Attributions > Matériel à récupérer) : le matériel encore attribué à un compte GLPI désactivé, supprimé, dont la date de fin est passée ou arrive dans le délai choisi, dans vos entités. Le délai par défaut est le réglage « Délai d'alerte avant la date de fin (jours) » de l'entité (Configuration, onglet Restitution, 30 jours par défaut, de 1 à 365) ; les choix 7, 15, 30, 60 et 90 jours de la page servent à consulter, sans rien enregistrer. Pour chaque personne : l'état du compte, sa date de fin, chaque matériel avec la date de sa dernière remise signée, et si un départ est déjà en cours. « Préparer le départ » lance la restitution groupée décrite ci-dessus ; rien n'est fait automatiquement. Il faut pouvoir lire les attributions et les utilisateurs (droit GLPI « Utilisateurs : Lire »). Deux cartes du tableau de bord de GLPI (Assetsign & signature) donnent le nombre de personnes et de matériels à récupérer.
+- **Départ d'un salarié : restitution groupée** : depuis l'onglet Assetsign d'un compte utilisateur, « Préparer le départ » crée une seule fiche groupée qui liste tout le matériel affecté à la personne (ordinateurs, écrans, téléphones…). Elle reçoit **une seule** invitation et signe **une seule fois** - elle-même depuis GLPI (lien e-mail ou page « Mes documents à signer »), ou sur place sur l'écran du technicien si la signature sur place est activée. Chaque matériel garde sa propre fiche de restitution signée (preuve, PDF, passeport), plus un PDF récapitulatif du départ ; le gestionnaire du parc est prévenu à la signature. Pas de doublon : un seul départ ouvert par personne, une restitution déjà en attente est rattachée plutôt que recréée, et le matériel déjà rendu n'est pas redemandé. Deux déclencheurs automatiques facultatifs (onglet Restitution de la configuration) : désactivation du compte GLPI, et date de fin du compte à J-X (action automatique « assetsignDepartures », qui relance aussi les départs non signés). Suivi dans Parc > AssetSign > Attributions > Gestion des départs.
+- **Matériel à récupérer** (en haut de Parc > AssetSign > Attributions > **Gestion des départs**) : une partie repliée, dont le titre donne le nombre de personnes et de matériels ; cliquez dessus pour l'ouvrir. Elle ne s'ouvre pas quand il n'y a rien à récupérer. On y trouve le matériel encore attribué à un compte GLPI désactivé, supprimé, dont la date de fin est passée ou arrive dans le délai choisi, dans vos entités. Le délai par défaut est le réglage « Délai d'alerte avant la date de fin (jours) » de l'entité (Configuration, onglet Restitution, 30 jours par défaut, de 1 à 365) ; les choix 7, 15, 30, 60 et 90 jours de la page servent à consulter, sans rien enregistrer. Pour chaque personne : l'état du compte, sa date de fin, chaque matériel avec la date de sa dernière remise signée, et si un départ est déjà en cours. « Préparer le départ » lance la restitution groupée décrite ci-dessus ; rien n'est fait automatiquement. Il faut pouvoir lire les attributions et les utilisateurs (droit GLPI « Utilisateurs : Lire ») ; sans ce second droit, la page montre seulement les dossiers de départ. L'ancienne adresse de la page mène ici. Deux cartes du tableau de bord de GLPI (Assetsign & signature) donnent le nombre de personnes et de matériels à récupérer.
+
+  ![Gestion des départs, matériel à récupérer déplié](docs/screenshots/gestion-departs.png)
+
 - **Passation directe d'un détenteur à un autre** (remplacement, changement de poste) : sur la page **Nouvelle remise** (Parc > AssetSign > Attributions), choisissez le matériel puis la carte **Passation** et le nouveau détenteur. Deux fiches liées partent pour signature : la restitution, signée par le détenteur actuel, et la remise, signée par le nouveau (lien e-mail, page « Mes documents à signer », signature sur place ou version papier, comme toute fiche). **Le matériel reste attribué au détenteur actuel dans GLPI jusqu'à ce que les deux fiches soient signées**, dans n'importe quel ordre ; il passe ensuite automatiquement au nouveau détenteur, avec le matériel remis avec (écran, station d'accueil…), sans créer de nouvelle fiche. Si l'une des deux fiches est annulée ou expire, l'autre est annulée aussi et rien ne change dans GLPI. Sur chaque fiche, l'encadré « Passation » montre les deux personnes, l'état de chaque fiche et un lien vers l'autre. La carte est indisponible (avec la raison affichée) si le matériel n'a pas d'utilisateur, si vous ne pouvez pas modifier le matériel, si la signature à la réaffectation est désactivée pour l'entité ou si le matériel est dans un dossier de départ en cours.
 - **Remplacement d'un matériel par un autre** (panne, garantie, renouvellement) : sur la page **Nouvelle remise**, choisissez le matériel à remplacer puis la carte **Remplacement** (ou cliquez sur **Remplacer** dans la liste du Renouvellement du parc). Choisissez le nouveau matériel parmi le matériel libre de vos entités, le motif, le statut à donner à l'ancien matériel (en stock, en réparation, à réformer…) et son état constaté. Cochez ensuite ce qui doit suivre sur le nouveau matériel (groupe, lieu, contact, contrats, documents) : l'aperçu montre la valeur de l'ancien et celle du nouveau, et rien n'est reporté sans être coché. La personne reçoit **une seule fiche** : la remise du nouveau matériel, avec une section « Matériel restitué » pour l'ancien. **Rien ne change dans GLPI avant la signature** ; à la signature, le nouveau matériel lui est attribué avec les reports cochés et l'ancien lui est retiré avec le statut choisi. Les contrats et documents sont ajoutés au nouveau matériel sans être retirés de l'ancien. Le passeport de chaque matériel garde le lien (« Remplace », « Remplacé par »).
 - **Attestation annuelle de détention (campagne)** : menu Parc > AssetSign > Attributions > Campagnes d'attestation, « Nouvelle campagne » : périmètre (entité, sous-entités, groupes et profils facultatifs) et date limite. Chaque personne du périmètre qui détient du matériel géré reçoit sa liste, établie au lancement, et peut **confirmer en signant** (PDF d'attestation signé) ou **signaler un écart** (matériel manquant, en trop ou inconnu, avec un commentaire) : un ticket est alors ouvert à son nom, rattaché au matériel listé, et l'auteur de la campagne est prévenu. Avant le lancement, la page affiche le **nombre de personnes concernées** par vos choix, calculé comme au lancement. Dans le suivi, les écarts viennent en premier. Relances automatiques jusqu'à la date limite (action automatique « assetsignCampaigns »), relance manuelle des non-répondants, clôture. Suivi : taux de réponse, écarts, personnes sans réponse ; export CSV et PDF comme preuve d'audit (ISO 27001 A.5.9). Les personnes sans e-mail retrouvent leur attestation dans « Mes documents à signer ».
@@ -341,7 +344,7 @@ Voir aussi [ROADMAP.md](ROADMAP.md) pour ce qui est envisagé.
 - **Où** : page « Mon matériel et mes documents » (libre-service ou interface standard), encadré « Mon équipe », et à droite des onglets d'AssetSign pour qui y a accès. Il n'apparaît que si quelqu'un est à afficher. Aucun droit AssetSign n'est nécessaire.
 - **Ce que voit le responsable** : nom, prénom, matricule et courriel des personnes actives dont il est le responsable **direct** ; pour chacune, le matériel actuel et les documents signés (PDF). Les comptes rendus d'intervention n'y figurent pas : ils racontent un ticket. Les PDF sont les documents d'origine, signatures comprises.
 - **Ce qu'il ne voit pas** : les équipes de ses subordonnés, les comptes désactivés ou hors de leurs dates de validité, les personnes, le matériel et les documents des entités auxquelles son profil n'a pas accès. Tout est vérifié à chaque page et à chaque téléchargement.
-- **Déclarer un départ** : le responsable indique la date. Le dossier de départ habituel est ouvert, marqué « Déclaré par le responsable » avec son nom, et le ticket « Récupération du matériel » si l'option est active. Il n'y a pas d'étape de validation : **la personne est aussitôt invitée à signer la restitution**. L'équipe peut annuler le dossier (Parc > AssetSign > Attributions > Départs). Le compte n'est pas désactivé et le matériel n'est pas désaffecté. Une personne sans matériel suivi n'a rien à restituer : le responsable est invité à prévenir directement le service informatique.
+- **Déclarer un départ** : le responsable indique la date. Le dossier de départ habituel est ouvert, marqué « Déclaré par le responsable » avec son nom, et le ticket « Récupération du matériel » si l'option est active. Il n'y a pas d'étape de validation : **la personne est aussitôt invitée à signer la restitution**. L'équipe peut annuler le dossier (Parc > AssetSign > Attributions > Gestion des départs). Le compte n'est pas désactivé et le matériel n'est pas désaffecté. Une personne sans matériel suivi n'a rien à restituer : le responsable est invité à prévenir directement le service informatique.
 
 ### Photos de l'état des lieux
 
@@ -537,10 +540,17 @@ Un **profil de dotation** dit quel matériel une personne ou un lieu doit avoir 
 
 1. **Créer le profil** : Configuration > Intitulés > AssetSign > **Profils de dotation**. Choisissez l'entité, « Utilisateur » ou « Lieu », puis ajoutez une ligne par matériel attendu : le type (« tous les types » d'ordinateur, ou « Portable » seulement) et la quantité. Les actifs personnalisés de GLPI sont proposés aussi. Un profil sans ligne signifie : aucun matériel attendu.
 2. **Le choisir** : onglet **Dotation** de la fiche d'un utilisateur ou d'un lieu. Pour plusieurs à la fois, cochez-les dans la liste des utilisateurs ou des lieux, puis Actions > **Modifier** > **Profil de dotation** ; « Aucun » retire le profil. La liste des profils indique ce que chacun décrit, s'il est actif, et ouvre d'un clic les utilisateurs ou les lieux qui l'ont.
-3. **Suivre** : Parc > AssetSign > **Dotations**. Pour chaque profil, combien sont conformes, à combien il manque du matériel, combien en ont trop. Cliquez sur un nombre pour voir la liste, filtrez par nom, profil, résultat ou groupe, puis exportez en CSV.
+3. **Suivre** : Parc > AssetSign > **Dotations**. Pour chaque profil, combien sont conformes, à combien il manque du matériel, combien en ont trop. Cliquez sur un nombre pour voir la liste, filtrez par nom, profil, regroupement (ceux qu'il contient compris, si l'option est activée), résultat ou groupe, puis exportez en CSV.
 4. **Corriger** : **Attribuer** ouvre « Nouvelle remise » pour cette personne, avec le matériel en stock parmi ce qui manque. Rien n'est attribué automatiquement.
 
 Chaque personne qui a un profil le voit dans « Mon matériel », à côté du nombre de matériels, avec une icône : conforme, conforme avec exception ou non conforme.
+
+#### Savoir qui partage un bureau
+
+1. Dans un profil de dotation qui décrit un **lieu**, remplissez **Nombre de personnes prévu dans ce lieu** : 1 pour un bureau individuel, 2 pour un bureau partagé, 0 pour une réserve. Vide : pas de contrôle.
+2. Ouvrez Parc > AssetSign > **Dotations** > **Lieux**. La colonne **Personnes** liste celles dont c'est le lieu dans GLPI et donne l'écart : « 1 personne de trop », « 2 places libres » ou « Nombre prévu ». L'onglet **Dotation** du lieu et l'export CSV disent la même chose.
+
+Cet écart ne rend pas un lieu « non conforme » : le résultat ne parle que du matériel. Une personne que vous ne pouvez pas voir dans GLPI est comptée sans être nommée.
 
 #### Accorder une dérogation
 
@@ -561,6 +571,7 @@ Ce qui compte :
 
 - **Pour une personne** : le matériel dont elle est l'utilisateur dans GLPI (champ « Utilisateur »), prêts compris.
 - **Pour un lieu** : le matériel placé exactement dans ce lieu et sans utilisateur. Une case du profil permet de compter aussi celui qui a un utilisateur.
+- **Personnes d'un lieu** : les comptes actifs dont ce lieu est choisi dans leur fiche GLPI (pas ceux d'un sous-lieu). Voir « Savoir qui partage un bureau ».
 - **Ne comptent pas** : la corbeille, les gabarits et les statuts réglés comme sortis du parc. Un matériel en réparation compte.
 - **Jamais deux fois** : un matériel répond d'abord à la ligne de son type précis, puis à celle de « tous les types ». Le reste est « en trop », pour les types attendus par le profil et ceux qu'AssetSign gère dans l'entité du matériel.
 - **Sans profil** : compté à part, jamais « non conforme ».
@@ -615,7 +626,7 @@ Quand retirer les accès :
 - **Perte ou vol** : **Déclarer perdu** ou **Déclarer volé** sur le badge. Une perte ou un vol signalé par la personne dans « Mon matériel » le déclare aussi.
 - **Date de fin passée** : seuls les accès dépassés sont à retirer.
 
-**Badges à désactiver** : Parc > AssetSign > Attributions > **Matériel à récupérer**, bouton **Badges à désactiver**. La liste réunit les badges perdus ou volés, manquants au retour, rendus sans confirmation, d'une personne partie ou avec un accès dépassé. **Exporter en CSV** donne le fichier à remettre à l'équipe du contrôle d'accès.
+**Badges à désactiver** : Parc > AssetSign > Attributions > **Gestion des départs**, bouton **Badges à désactiver**. La liste réunit les badges perdus ou volés, manquants au retour, rendus sans confirmation, d'une personne partie ou avec un accès dépassé. **Exporter en CSV** donne le fichier à remettre à l'équipe du contrôle d'accès.
 
 ![Badges à désactiver](docs/screenshots/badges-a-desactiver.png)
 
@@ -804,8 +815,7 @@ GLPI), *À un autre emplacement* (scanné ici, mais GLPI le place ailleurs), *Ab
 ce lieu, pas scanné), *En trop* (code qui ne correspond à aucun matériel de vos entités). L'export
 CSV sert de preuve d'inventaire ; **Clôturer la campagne** fige le rapport. Le plugin ne corrige
 jamais le parc : corrigez les écarts depuis la fiche du matériel. Seule la date du dernier inventaire
-physique du matériel scanné peut être posée, si l'entité l'a choisi (désactivé par défaut). Il faut le droit de lecture
-AssetSign pour consulter, et le droit de modification pour créer une campagne et scanner ; seul le
+physique du matériel scanné peut être posée, si l'entité l'a choisi (désactivé par défaut). Seul le
 matériel de vos entités est pris en compte.
 
 - **Filtrer le rapport** : un filtre par colonne (résultat, matériel, numéro de série, emplacement
@@ -816,6 +826,16 @@ matériel de vos entités est pris en compte.
   *Absent* et peut être scanné de nouveau. La ligne reste visible sous le rapport, dans « Lignes
   supprimées du rapport », avec le nom de la personne et la date. Un matériel *Absent* n'a pas de
   corbeille : il n'a pas été scanné.
+- **Renommer une campagne** : bouton « Renommer » à côté de son nom, campagne ouverte ou clôturée. Les scans et
+  le rapport ne changent pas.
+- **Supprimer une campagne** (un essai, par exemple) : « Supprimer cette campagne », en bas de sa page. Si elle est
+  clôturée ou contient des scans, la page dit ce qui disparaît, propose l'export CSV et demande de cocher une case.
+  La suppression est définitive et inscrite dans les journaux de GLPI ; les fiches du matériel ne changent pas.
+- **Droits** : ligne « Inventaires physiques » (Administration > Profils > onglet AssetSign). « Lecture » pour
+  consulter et exporter ; « Mettre à jour » pour créer, renommer, scanner et clôturer ; « Supprimer définitivement » pour
+  supprimer une campagne. À la mise à jour, chaque profil garde la lecture et la modification qu'il avait par les
+  droits des attributions ; seuls les profils administrateurs et ceux qui modifient la configuration du plugin
+  reçoivent la suppression. Les autres l'obtiennent si un administrateur la coche.
 
 ### Calendrier des échéances
 
@@ -828,7 +848,7 @@ sait déjà dater, pour vos entités :
   attendues ;
 - les **départs** ouverts, à leur date de départ ;
 - les **fins de compte** d'une personne qui détient encore du matériel géré sans départ préparé
-  (les mêmes personnes que la page Matériel à récupérer) ;
+  (les mêmes personnes que « Matériel à récupérer », dans la gestion des départs) ;
 - les **fins de garantie** renseignées dans la gestion financière du matériel géré (début de
   garantie plus sa durée), hors matériel retiré du parc.
 
@@ -1039,7 +1059,7 @@ AssetSign adds **a single entry** to GLPI's menus: **Assets > AssetSign**. At th
 
 | Section | Pages |
 |---|---|
-| **Assignments** | Assignments (list and new handover), Movements, Departures, Pending returns (if return tracking is enabled), Attestation campaigns |
+| **Assignments** | Assignments (list and new handover), Movements, Departure management (equipment to recover and departure files), Pending returns (if return tracking is enabled), Attestation campaigns |
 | **Expected equipment** | Expected and found equipment, by person or by location (shown as soon as an equipment profile exists), Groupings (if the option is enabled). With only one of the two pages, the section bears its name; with both, "Organisation" |
 | **Exit and seizure** | Data wiping attestations (and equipment that left without one), Disposal requests (if approval is enabled), Chains of custody of seized items |
 | **Maintenance** | Maintenance and workstation preparation records |
@@ -1219,7 +1239,8 @@ A view symmetrical to the Asset Passport: a timeline of everything a person has 
 - Alert to the technician a few days before the link actually expires (configurable per entity, can be disabled): to allow following up with the recipient another way (call, in-person visit) before it's too late, rather than finding out about the inaction once the link has already expired.
 - Automatic attachment of the signed PDF to the equipment **and** the user (GLPI's native Documents tab).
 - Signature proof viewable directly on the record of every signed handover (menu Assets > AssetSign > Assignments): signer, IP address, browser, document SHA-256 fingerprint: useful in case of a dispute, with no need to reopen the PDF to find this information.
-- **Employee departure: grouped return**: from a user account's Assetsign tab, "Prepare the departure" creates a single grouped form listing all the equipment assigned to the person (computers, monitors, phones…). They receive **one** invitation and sign **once** - themselves from GLPI (email link or the "My documents to sign" page), or in person on the technician's screen if in-person signing is enabled. Each item keeps its own signed return form (proof, PDF, passport), plus a summary PDF of the departure; the asset manager is notified once it is signed. No duplicates: one open departure per person, a return already pending is attached rather than recreated, and equipment already returned is not requested again. Two optional automatic triggers (Return tab of the configuration): GLPI account deactivation, and the account end date at D-X (automatic action "assetsignDepartures", which also sends reminders for unsigned departures). Tracking in Assets > AssetSign > Assignments > Departures.
+- **Employee departure: grouped return**: from a user account's Assetsign tab, "Prepare the departure" creates a single grouped form listing all the equipment assigned to the person (computers, monitors, phones…). They receive **one** invitation and sign **once** - themselves from GLPI (email link or the "My documents to sign" page), or in person on the technician's screen if in-person signing is enabled. Each item keeps its own signed return form (proof, PDF, passport), plus a summary PDF of the departure; the asset manager is notified once it is signed. No duplicates: one open departure per person, a return already pending is attached rather than recreated, and equipment already returned is not requested again. Two optional automatic triggers (Return tab of the configuration): GLPI account deactivation, and the account end date at D-X (automatic action "assetsignDepartures", which also sends reminders for unsigned departures). Tracking in Assets > AssetSign > Assignments > Departure management.
+- **Equipment to recover** (at the top of Assets > AssetSign > Assignments > **Departure management**): a folded part whose title gives the number of people and items; click it to open it. It does not open when there is nothing to recover. It lists the equipment of your entities still assigned to a GLPI account that is disabled, deleted, or whose end date has passed or falls within the chosen time frame. The default time frame is the entity setting "Alert time frame before the end date (days)" (30 days by default); the other choices are for viewing only. For each person: account status, end date, each item with the date of its last signed handover, and whether a departure is already open. "Prepare the departure" starts the grouped return described above; nothing happens automatically. You need read access to assignments and to users; without the second one, the page shows the departure files only. The former address of the page leads here.
 - **Direct handover from one holder to another** (replacement, change of position): on the **New handover** page (Assets > AssetSign > Assignments), choose the equipment, then the **Handover between holders** card and the new holder. Two linked forms are sent for signature: the return, signed by the current holder, and the handover, signed by the new one (email link, "My documents to sign" page, in-person signature or paper version, like any form). **The equipment stays assigned to the current holder in GLPI until both forms are signed**, in any order; it then automatically moves to the new holder, together with the equipment handed over with it (monitor, docking station…), without creating a new form. If either form is cancelled or expires, the other is cancelled too and nothing changes in GLPI. On each form, the "Handover between holders" box shows both people, the status of each form and a link to the other one. The card is unavailable (with the reason shown) if the equipment has no user, if you cannot edit the equipment, if signing on reassignment is disabled for the entity or if the equipment is part of an ongoing departure file.
 - **Annual holding attestation (campaign)**: Assets > AssetSign > Assignments > Attestation campaigns, "New campaign" - scope (entity, sub-entities, optional groups and profiles) and deadline. Each person in scope who holds managed equipment receives their list, drawn up at launch, and can **confirm by signing** (signed attestation PDF) or **report a discrepancy** (missing, extra or unknown item, with a comment): a ticket is then opened in their name, linked to the listed equipment, and the campaign author is notified. Before launch, the page shows the **number of people concerned** by your choices, calculated as at launch. In the follow-up, discrepancies come first. Automatic reminders until the deadline (automatic action "assetsignCampaigns"), manual reminder of non-respondents, closing. Tracking: response rate, discrepancies, people who have not answered; CSV and PDF export as audit evidence (ISO 27001 A.5.9). People without an email find their attestation in "My documents to sign".
   - **Find a campaign**: filter the list by status (open, open past the deadline, closed), name and manager. Open a campaign to see its settings, read-only: type, entity, sub-entities, included and excluded groups and profiles, deadline, launch date and author.
@@ -1332,7 +1353,7 @@ See also [ROADMAP.md](ROADMAP.md) for what's under consideration.
 - **Where**: "My equipment and documents" page (self-service or standard interface), "My team" box, and to the right of the AssetSign tabs for those who can open them. It only appears if there is somebody to show. No AssetSign right is needed.
 - **What the manager sees**: last name, first name, administrative number and email of the active people whose **direct** manager they are; for each one, the current equipment and the signed documents (PDF). Intervention reports are left out: they describe a ticket. The PDFs are the original documents, signatures included.
 - **What they do not see**: their reports' own teams, accounts that are disabled or outside their validity dates, and the people, equipment and documents of entities their profile cannot access. Everything is checked on every page and every download.
-- **Declare a departure**: the manager gives the date. The usual departure file is opened, marked "Declared by the manager" with their name, along with the "Equipment recovery" ticket if that option is on. There is no approval step: **the person is immediately invited to sign the return**. The team can cancel the file (Assets > AssetSign > Assignments > Departures). The account is not disabled and the equipment is not unassigned. A person without tracked equipment has nothing to return: the manager is told to contact IT directly.
+- **Declare a departure**: the manager gives the date. The usual departure file is opened, marked "Declared by the manager" with their name, along with the "Equipment recovery" ticket if that option is on. There is no approval step: **the person is immediately invited to sign the return**. The team can cancel the file (Assets > AssetSign > Assignments > Departure management). The account is not disabled and the equipment is not unassigned. A person without tracked equipment has nothing to return: the manager is told to contact IT directly.
 
 ### Condition report photos
 
@@ -1523,10 +1544,17 @@ An **equipment profile** says what equipment a person or a location should have:
 
 1. **Create the profile**: Setup > Dropdowns > AssetSign > **Equipment profiles**. Choose the entity, "User" or "Location", then add one line per expected item: the type ("all types" of computer, or "Laptop" only) and the quantity. GLPI custom assets are offered too. A profile without any line means: no equipment expected.
 2. **Choose it**: **Expected equipment** tab of a user or a location. For several at once, tick them in the list of users or locations, then Actions > **Update** > **Equipment profile**; "None" removes the profile. The list of profiles shows what each one describes, whether it is active, and opens the users or locations that have it in one click.
-3. **Follow up**: Assets > AssetSign > **Expected equipment**. For each profile, how many are compliant, how many are missing equipment, how many have too much. Click a number to see the list, filter by name, profile, result or group, then export to CSV.
+3. **Follow up**: Assets > AssetSign > **Expected equipment**. For each profile, how many are compliant, how many are missing equipment, how many have too much. Click a number to see the list, filter by name, profile, grouping (with the ones it contains, if the option is enabled), result or group, then export to CSV.
 4. **Correct**: **Assign** opens "New handover" for this person, with the assets in stock among what is missing. Nothing is assigned automatically.
 
 Everyone who has a profile sees it in "My equipment", next to the number of assets, with an icon: compliant, compliant with exception or not compliant.
+
+#### Knowing who shares an office
+
+1. In an equipment profile that describes a **location**, fill in **Expected number of people in this location**: 1 for an individual office, 2 for a shared one, 0 for a storeroom. Empty: no check.
+2. Open Assets > AssetSign > **Expected equipment** > **Locations**. The **People** column lists those who have this location in GLPI and gives the gap: "1 person too many", "2 free places" or "Expected number". The **Expected equipment** tab of the location and the CSV export say the same.
+
+This gap does not make a location "not compliant": the result is only about equipment. A person you cannot see in GLPI is counted without being named.
 
 #### Granting an exemption
 
@@ -1547,6 +1575,7 @@ What counts:
 
 - **For a person**: the assets whose user in GLPI is this person ("User" field), loans included.
 - **For a location**: the assets placed exactly in this location and without a user. A box in the profile also counts those that have a user.
+- **People of a location**: the active accounts that have this location in their GLPI record (not those of a sub-location). See "Knowing who shares an office".
 - **Not counted**: the trash bin, templates and the statuses set as out of the fleet. An asset under repair counts.
 - **Never twice**: an asset first meets the line of its specific type, then the "all types" line. The rest is "extra", for the types expected by the profile and those AssetSign manages in the entity of the asset.
 - **No profile**: counted separately, never "not compliant".
@@ -1601,7 +1630,7 @@ When to remove the access:
 - **Loss or theft**: **Report as lost** or **Report as stolen** on the badge. A loss or theft reported by the person in "My equipment" does it too.
 - **End date passed**: only the access past its date has to be removed.
 
-**Badges to deactivate**: Assets > AssetSign > Assignments > **Equipment to recover**, **Badges to deactivate** button. The list gathers badges that are lost or stolen, missing on return, returned without confirmation, held by someone who has left, or with an access past its end date. **Export as CSV** gives the file for the access control team.
+**Badges to deactivate**: Assets > AssetSign > Assignments > **Departure management**, **Badges to deactivate** button. The list gathers badges that are lost or stolen, missing on return, returned without confirmation, held by someone who has left, or with an access past its end date. **Export as CSV** gives the file for the access control team.
 
 ![Badges to deactivate](docs/screenshots/badges-a-desactiver.png)
 
@@ -1787,8 +1816,8 @@ The **reconciliation report** classifies each item: *Found* (scanned, stored in 
 GLPI), *At another location* (scanned here, but GLPI places it elsewhere), *Missing* (expected in
 this location, not scanned), *Extra* (a code matching no item of your entities). The CSV export is
 the inventory evidence; **Close the campaign** freezes the report. The plugin never changes the
-fleet: fix the gaps from the item's form. Viewing requires the AssetSign read right; creating a
-campaign and scanning require the update right; only items of your entities are taken into account.
+fleet: fix the gaps from the item's form. Only items of your entities are taken into
+account.
 
 - **Filter the report**: one filter per column (result, item, serial number, location in GLPI, scan
   location, scan), ignoring accents and case. Filters stay in place while you scan. The CSV export
@@ -1797,6 +1826,15 @@ campaign and scanning require the update right; only items of your entities are 
   campaign is open and with the update right. An expected item becomes *Missing* again and can be
   scanned again. The row stays visible below the report, under "Rows deleted from the report", with
   the person's name and the date. A *Missing* item has no bin: it was not scanned.
+- **Rename a campaign**: "Rename" button next to its name, whether the campaign is open or closed. Scans and report
+  do not change.
+- **Delete a campaign** (a trial, for example): "Delete this campaign", at the bottom of its page. If it is closed or
+  contains scans, the page says what disappears, offers the CSV export and asks you to tick a box. The deletion is
+  permanent and recorded in the GLPI logs; the items' records do not change.
+- **Rights**: "Physical inventories" row (Administration > Profiles > AssetSign tab). "Read" to view and export;
+  "Update" to create, rename, scan and close; "Delete permanently" to delete a campaign. On upgrade, each profile
+  keeps the read and update access it had through the assignment rights; only administrator profiles and those that
+  can change the plugin setup receive the deletion. Others get it when an administrator ticks it.
 
 ### Working offline with the mobile app
 

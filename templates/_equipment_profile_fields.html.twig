@@ -25,6 +25,10 @@
       <input type="checkbox" class="form-check-input" name="count_assigned" value="1" {{ count_assigned ? 'checked' : '' }}>
       <span class="form-check-label">{{ __('Compter aussi le matériel du lieu qui a un utilisateur', 'assetsign') }}</span>
     </label>
+    {# Issue #695 #}
+    <label class="form-label mt-3" for="assetsign-equipment-people">{{ __('Nombre de personnes prévu dans ce lieu', 'assetsign') }}</label>
+    <input type="number" class="form-control" style="width: 120px;" name="expected_people" id="assetsign-equipment-people" min="0" max="{{ max_people }}" value="{{ expected_people }}" aria-describedby="assetsign-equipment-people-help">
+    <div class="form-text" id="assetsign-equipment-people-help">{{ __('Comparé aux personnes dont ce lieu est choisi dans leur fiche GLPI. Vide : pas de contrôle.', 'assetsign') }}</div>
   </div>
   <script>
     document.getElementById('assetsign-equipment-target').addEventListener('change', function () {

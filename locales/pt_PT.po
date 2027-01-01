@@ -19248,3 +19248,107 @@ msgstr "Escolha os arquivos novamente: o navegador não os mantém."
 
 msgid "Les signatures dessinées sont à refaire."
 msgstr "As assinaturas desenhadas precisam ser refeitas."
+
+msgid "Regroupement (enfants compris)"
+msgstr "Agrupamento (incluindo os filhos)"
+
+msgid "Nombre de personnes prévu dans ce lieu"
+msgstr "Número de pessoas previsto neste local"
+
+msgid "Comparé aux personnes dont ce lieu est choisi dans leur fiche GLPI. Vide : pas de contrôle."
+msgstr "Comparado com as pessoas que têm este local em sua ficha do GLPI. Vazio: sem controle."
+
+#, php-format
+msgid "Nombre de personnes prévu : indiquez un nombre de 0 à %d, ou rien pour ne pas le contrôler."
+msgstr "Número de pessoas previsto: informe um número de 0 a %d, ou nada para não controlar."
+
+msgid "Personnes du lieu : les comptes actifs dont le lieu, dans leur fiche GLPI, est exactement celui-ci. Leur nombre est comparé à celui que prévoit le profil, sans changer le résultat du matériel."
+msgstr "Pessoas do local: as contas ativas cuja ficha do GLPI indica exatamente este local. O número é comparado com o previsto no perfil, sem mudar o resultado do equipamento."
+
+msgid "Personnes affectées à ce lieu"
+msgstr "Pessoas atribuídas a este local"
+
+msgid "Aucune personne."
+msgstr "Nenhuma pessoa."
+
+msgid "Nombre prévu"
+msgstr "Número previsto"
+
+#, php-format
+msgid "Affectées : %1$d, prévues : %2$d"
+msgstr "Atribuídas: %1$d, previstas: %2$d"
+
+msgid "Personnes affectées"
+msgstr "Pessoas atribuídas"
+
+msgid "Personnes prévues"
+msgstr "Pessoas previstas"
+
+msgid "Noms des personnes affectées"
+msgstr "Nomes das pessoas atribuídas"
+
+#, php-format
+msgid "%d personne de trop"
+msgid_plural "%d personnes de trop"
+msgstr[0] "%d pessoa a mais"
+msgstr[1] "%d pessoas a mais"
+
+#, php-format
+msgid "%d place libre"
+msgid_plural "%d places libres"
+msgstr[0] "%d lugar livre"
+msgstr[1] "%d lugares livres"
+
+#, php-format
+msgid "%d personne que vous ne pouvez pas voir"
+msgid_plural "%d personnes que vous ne pouvez pas voir"
+msgstr[0] "%d pessoa que você não pode ver"
+msgstr[1] "%d pessoas que você não pode ver"
+
+msgid "Cette campagne est clôturée ou contient des scans : cochez la case de confirmation pour la supprimer."
+msgstr "Esta campanha está encerrada ou contém leituras: marque a caixa de confirmação para excluí-la."
+
+msgid "Aucun matériel n'a été scanné : la campagne est supprimée définitivement, aucune preuve n'est perdue."
+msgstr "Nenhum equipamento foi lido: a campanha é excluída definitivamente, nenhuma prova é perdida."
+
+msgid "Cette campagne contient déjà des scans."
+msgstr "Esta campanha já contém leituras."
+
+msgid "Cette campagne est clôturée : son rapport est une preuve d'inventaire."
+msgstr "Esta campanha está encerrada: seu relatório é uma prova de inventário."
+
+msgid "Son rapport disparaît définitivement."
+msgstr "Seu relatório é excluído definitivamente."
+
+msgid "Exporter le rapport en CSV"
+msgstr "Exportar o relatório em CSV"
+
+msgid "J'ai compris : supprimer la campagne, ses scans et son rapport."
+msgstr "Entendi: excluir a campanha, suas leituras e seu relatório."
+
+msgid "Le matériel n'est pas modifié : une date de dernier inventaire déjà posée sur une fiche reste en place."
+msgstr "O equipamento não é alterado: a data do último inventário já registrada em uma ficha é mantida."
+
+#, php-format
+msgid "%d scan disparaît définitivement, avec le rapport et la liste des lignes supprimées."
+msgid_plural "%d scans disparaissent définitivement, avec le rapport et la liste des lignes supprimées."
+msgstr[0] "%d leitura é excluída definitivamente, com o relatório e a lista de linhas excluídas."
+msgstr[1] "%d leituras são excluídas definitivamente, com o relatório e a lista de linhas excluídas."
+
+msgid "Un badge est un actif personnalisé de GLPI : il se remet et se rend contre signature comme un matériel. Ce réglage ajoute les profils d'accès de chaque badge, le rappel de les retirer (départ, retour, perte, vol, date de fin) et la liste des badges à désactiver, dans Gestion des départs. Rien n'est envoyé au système de contrôle d'accès."
+msgstr "Um crachá é um ativo personalizado do GLPI: é entregue e devolvido com assinatura como um equipamento. Esta configuração adiciona os perfis de acesso de cada crachá, o lembrete de removê-los (saída, devolução, perda, roubo, data de término) e a lista de crachás a desativar, na página de gestão de desligamentos. Nada é enviado ao sistema de controle de acesso."
+
+msgid "Gestion des départs"
+msgstr "Gestão de desligamentos"
+
+msgid "En haut de la page, « Matériel à récupérer » donne le matériel encore attribué à un compte désactivé, supprimé, ou dont la date de fin est passée ou proche."
+msgstr "No topo da página, \"Material a recuperar\" mostra os equipamentos ainda atribuídos a uma conta desativada, excluída, ou cuja data de término já passou ou está próxima."
+
+msgid "Dépliez aussi « Matériel à récupérer » et préparez le départ de chaque personne : une restitution groupée lui est envoyée à signer."
+msgstr "Abra também \"Material a recuperar\" e prepare a saída de cada pessoa: uma devolução agrupada é enviada para ela assinar."
+
+#, php-format
+msgid "%d personne"
+msgid_plural "%d personnes"
+msgstr[0] "%d pessoa"
+msgstr[1] "%d pessoas"

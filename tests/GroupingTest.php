@@ -21,6 +21,8 @@ use CommonDBTM;
 use Computer;
 use Glpi\Search\SearchOption;
 use GlpiPlugin\Assetsign\Config;
+use GlpiPlugin\Assetsign\EquipmentAllocation;
+use GlpiPlugin\Assetsign\EquipmentCompliance;
 use GlpiPlugin\Assetsign\EquipmentProfile;
 use GlpiPlugin\Assetsign\Grouping;
 use GlpiPlugin\Assetsign\GroupingAllocation;
@@ -581,14 +583,14 @@ final class GroupingTest extends AssetsignTestCase
       $grouping = $this->grouping('Transfert', 0, ['is_recursive' => 1]);
       $person = $this->person('Transfert', $grouping);
       $place = $this->place('Transfert', $grouping);
-      $withUser = $this->asset('avec personne', ['users_id' => $person->getID()]);
+      $withUser = $this->asset('avec détenteur', ['users_id' => $person->getID()]);
       $withPlace = $this->asset('avec lieu', ['locations_id' => $place->getID()]);
       self::assertCount(2, $this->names(GroupingStats::ASSETS, $grouping));
 
       (new Transfer())->moveItems([Computer::class => [$withUser => $withUser, $withPlace => $withPlace]], $target, ['keep_location' => 1]);
 
       $stats = new GroupingStats([$target]);
-      self::assertSame(['avec personne'], array_column($stats->items(GroupingStats::ASSETS, $grouping, false, 0, 9)['rows'], 'name'));
+      self::assertSame(['avec détenteur'], array_column($stats->items(GroupingStats::ASSETS, $grouping, false, 0, 9)['rows'], 'name'));
       self::assertSame(['avec lieu'], array_column($stats->items(GroupingStats::ASSETS, GroupingStats::NONE, false, 0, 9)['rows'], 'name'));
       self::assertSame($grouping, GroupingAllocation::chosenFor($place), 'le lieu d\'origine ne change pas');
    }
@@ -632,5 +634,93 @@ final class GroupingTest extends AssetsignTestCase
       $before = countElementsInTable('glpi_events');
       GroupingReport::logExport(1);
       self::assertSame($before + 1, countElementsInTable('glpi_events'));
+   }
+
+   // --------------------------------------------------------- Filtre de la page Dotations (issue #711)
+
+   /** @var list<int> comptes de l'instance, hors du test */
+   private array $others = [];
+
+   /** @return list<int> personnes ou lieux du test listés par la page Dotations */
+   private function listed(string $target, mixed $grouping): array {
+      $compliance = new EquipmentCompliance($target);
+      $ids = array_column($compliance->filter(EquipmentCompliance::readFilters(['grouping' => $grouping, 'status' => EquipmentCompliance::NONE])), 'id');
+      sort($ids);
+
+      return array_values(array_diff($ids, $this->others));
+   }
+
+   public function testTheExpectedEquipmentPageFiltersPeopleAndPlacesByGrouping(): void {
+      $this->others = $this->listed(User::class, 0);
+      $direction = $this->grouping('Direction');
+      $service = $this->grouping('Service', $direction);
+      $other = $this->grouping('Autre');
+      $boss = $this->person('Chef', $direction)->getID();
+      $agent = $this->person('Agent', $service)->getID();
+      $stranger = $this->person('Ailleurs', $other)->getID();
+      $nobody = $this->person('Sans')->getID();
+      $building = $this->place('Batiment', $direction);
+      $office = $this->place('Bureau', 0, $building->getID())->getID();
+      $room = $this->place('Salle', $service)->getID();
+      $outside = $this->place('Dehors')->getID();
+
+      self::assertSame([$boss, $agent], $this->listed(User::class, $direction), 'Enfants compris, pas les autres.');
+      self::assertSame([$agent], $this->listed(User::class, (string) $service));
+      self::assertSame([$stranger], $this->listed(User::class, $other));
+      self::assertSame([$nobody], $this->listed(User::class, EquipmentCompliance::WITHOUT_GROUPING));
+      self::assertSame([$building->getID(), $office, $room], $this->listed(Location::class, $direction), 'Héritage du bâtiment compris.');
+      self::assertSame([$outside], $this->listed(Location::class, EquipmentCompliance::WITHOUT_GROUPING));
+      self::assertSame([$boss, $agent, $stranger, $nobody], $this->listed(User::class, 0));
+   }
+
+   public function testTheGroupingFilterIgnoresWhatCannotBeSeen(): void {
+      $this->others = $this->listed(User::class, 0);
+      $mine = $this->grouping('Visible');
+      $elsewhere = $this->entity('PHPUnit ailleurs');
+      $this->activate([$this->entityId, $elsewhere]);
+      $hidden = $this->grouping('Cache', 0, ['entities_id' => $elsewhere]);
+      $this->activate([$this->entityId]);
+      $person = $this->person('Rattachee', $mine)->getID();
+      $odd = $this->person('Cachee')->getID();
+      $this->insert(GroupingAllocation::TABLE, ['itemtype' => User::class, 'items_id' => $odd, GroupingAllocation::FIELD => $hidden]);
+
+      self::assertSame([EquipmentCompliance::WITHOUT_GROUPING, $mine], array_keys(EquipmentCompliance::groupingChoices()));
+      foreach ([$hidden, 999999999, 'x', ['a']] as $forged) {
+         self::assertSame(0, EquipmentCompliance::readFilters(['grouping' => $forged])['grouping']);
+      }
+      self::assertSame([$person, $odd], $this->listed(User::class, $hidden), 'Un filtre inconnu est ignoré.');
+      self::assertSame([], $this->listed(User::class, EquipmentCompliance::WITHOUT_GROUPING), 'Un regroupement masqué n\'est pas « aucun ».');
+
+      global $DB;
+      $DB->update(Config::getTable(), ['enable_groupings' => 0], ['enable_groupings' => 1]);
+      self::assertSame([], EquipmentCompliance::groupingChoices());
+      self::assertSame(0, EquipmentCompliance::readFilters(['grouping' => $mine])['grouping']);
+   }
+
+   public function testTheGroupingFilterStaysOnEveryPageAndInTheExport(): void {
+      $grouping = $this->grouping('<b>Direction</b>');
+      foreach (['Un', 'Deux'] as $name) {
+         $this->person($name, $grouping);
+      }
+      $this->person('Exclue');
+      $filters = EquipmentCompliance::readFilters(['grouping' => $grouping, 'status' => EquipmentCompliance::NONE]);
+      foreach ([User::class, Location::class] as $target) {
+         $compliance = new EquipmentCompliance($target);
+         $rows = $compliance->filter($filters);
+         $html = \Glpi\Application\View\TemplateRenderer::getInstance()->render('@assetsign/equipment_compliance.html.twig', [
+            'target' => $target, 'target_labels' => [], 'is_user' => $target === User::class, 'stats' => $compliance->stats(),
+            'status_labels' => EquipmentCompliance::statusLabels(), 'filters' => $filters, 'groupings' => EquipmentCompliance::groupingChoices(),
+            'rows' => EquipmentAllocation::forDisplay($target === User::class ? array_slice($rows, 0, 1) : $rows, $target),
+            'count' => count($rows), 'start' => 0, 'limit' => 1, 'self_url' => '/x', 'profiles_url' => '', 'search_url' => '/y',
+            'group_dropdown_safe_html' => '',
+         ]);
+         self::assertMatchesRegularExpression('/<option value="' . $grouping . '" selected>&lt;b&gt;Direction/', $html);
+         self::assertStringNotContainsString('<b>Direction', $html);
+         if ($target === User::class) {
+            self::assertCount(2, $rows);
+            self::assertStringContainsString('grouping=' . $grouping, $html, 'Le filtre est gardé par la pagination.');
+            self::assertStringNotContainsString('Exclue', $compliance->toCsv($rows));
+         }
+      }
    }
 }

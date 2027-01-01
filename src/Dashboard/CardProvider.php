@@ -94,11 +94,9 @@ final class CardProvider
    }
 
    private static function recovery(string $what, string $label): array {
-       global $CFG_GLPI;
-
        return [
            'number' => Recovery::counts()[$what],
-           'url'    => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/recovery.php',
+           'url'    => Recovery::getUrl(),
            'label'  => $label,
            'icon'   => Recovery::getIcon(),
        ];

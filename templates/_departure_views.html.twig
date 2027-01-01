@@ -12,8 +12,8 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
-{# Issue #268 : les deux vues de la page « Matériel à récupérer ». Paramètres : self_url, view, badge_count. #}
+{# Issue #268 : les deux vues de la gestion des départs, quand une entité suit ses badges. Paramètres : self_url, view, badge_count. #}
 <div class="btn-group flex-wrap mb-3" role="group" aria-label="{{ __('Choisir la vue', 'assetsign') }}">
-  <a class="btn {{ view == 'items' ? 'btn-primary' : 'btn-outline-secondary' }}" {% if view == 'items' %}aria-current="page"{% endif %} href="{{ self_url }}"><i class="ti ti-package-import me-1"></i>{{ __('Matériel à récupérer', 'assetsign') }}</a>
+  <a class="btn {{ view == 'departures' ? 'btn-primary' : 'btn-outline-secondary' }}" {% if view == 'departures' %}aria-current="page"{% endif %} href="{{ self_url }}"><i class="ti ti-door-exit me-1"></i>{{ _n('Départ', 'Départs', 2, 'assetsign') }}</a>
   <a class="btn {{ view == 'badges' ? 'btn-primary' : 'btn-outline-secondary' }}" {% if view == 'badges' %}aria-current="page"{% endif %} href="{{ self_url }}?view=badges"><i class="ti ti-id-badge-2 me-1"></i>{{ __('Badges à désactiver', 'assetsign') }}<span class="badge bg-secondary-subtle text-secondary-emphasis ms-2">{{ badge_count }}</span></a>
 </div>

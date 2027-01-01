@@ -41,6 +41,8 @@ class EquipmentProfile extends CommonDropdown
 
    public const MAX_LINES = 50;
    public const MAX_QUANTITY = 999;
+   /** Issue #695 : personnes prévues dans un lieu. */
+   public const MAX_PEOPLE = 9999;
 
    /** Colonnes de la liste (issue #647) : ce que le profil décrit, actif, et le lien vers qui l'a. */
    private const LIST_COLUMNS = [612, 611, 613];
@@ -65,6 +67,7 @@ class EquipmentProfile extends CommonDropdown
       $this->fields['is_recursive'] = 1;
       $this->fields['target_itemtype'] = User::class;
       $this->fields['count_assigned'] = 0;
+      $this->fields['expected_people'] = null;
       $this->fields['max_exemption_days'] = EquipmentExemption::DEFAULT_DAYS;
    }
 
@@ -172,6 +175,8 @@ class EquipmentProfile extends CommonDropdown
             'targets'        => self::targetLabels(),
             'target'         => (string) ($this->fields['target_itemtype'] ?? User::class),
             'count_assigned' => !empty($this->fields['count_assigned']),
+            'expected_people' => $this->fields['expected_people'] ?? '',
+            'max_people'     => self::MAX_PEOPLE,
             'uses'           => $this->isNewItem() ? 0 : EquipmentAllocation::countUses($this->getID()),
          ]);
       } else if ($type === 'assetsign_exemption') {
@@ -209,8 +214,17 @@ class EquipmentProfile extends CommonDropdown
 
    public function prepareInputForUpdate($input) {
       $input = parent::prepareInputForUpdate($input);
+      $input = is_array($input) ? $this->cleanInput($input) : false;
+      if (is_array($input) && array_key_exists('expected_people', $input)) {
+         if ($input['expected_people'] === null) {
+            $input['expected_people'] = 'NULL';
+         } else {
+            // GLPI compare avec « != » : vide et 0 lui paraissent identiques.
+            $this->fields['expected_people'] ??= '';
+         }
+      }
 
-      return is_array($input) ? $this->cleanInput($input) : false;
+      return $input;
    }
 
    /**
@@ -233,6 +247,18 @@ class EquipmentProfile extends CommonDropdown
       if (array_key_exists('count_assigned', $input)) {
          $input['count_assigned'] = empty($input['count_assigned']) ? 0 : 1;
       }
+      if (array_key_exists('expected_people', $input)) {
+         $people = self::parsePeople($input['expected_people']);
+         if ($people === false) {
+            Session::addMessageAfterRedirect(htmlescape(sprintf(
+               __('Nombre de personnes prévu : indiquez un nombre de 0 à %d, ou rien pour ne pas le contrôler.', 'assetsign'),
+               self::MAX_PEOPLE
+            )), false, ERROR);
+
+            return false;
+         }
+         $input['expected_people'] = $people;
+      }
       if (array_key_exists('max_exemption_days', $input)) {
          $days = $input['max_exemption_days'];
          if ((!is_int($days) && !(is_string($days) && ctype_digit($days))) || (int) $days < 0 || (int) $days > EquipmentExemption::MAX_DAYS) {
@@ -254,6 +280,15 @@ class EquipmentProfile extends CommonDropdown
       }
 
       return $input;
+   }
+
+   /** @return int|null|false null si vide (pas de contrôle), false si la valeur n'est pas acceptée */
+   private static function parsePeople(mixed $value): int|null|false {
+      if ($value === null || $value === '') {
+         return null;
+      }
+
+      return filter_var($value, FILTER_VALIDATE_INT, ['options' => ['min_range' => 0, 'max_range' => self::MAX_PEOPLE]]);
    }
 
    /** La page de suivi apparaît dans le menu avec le premier profil ; un message dit comment le donner. */
@@ -294,6 +329,11 @@ class EquipmentProfile extends CommonDropdown
             'id' => '614', 'table' => self::getTable(), 'field' => 'max_exemption_days',
             'name' => __('Durée maximale d\'une dérogation (jours)', 'assetsign'),
             'datatype' => 'number', 'min' => 0, 'max' => EquipmentExemption::MAX_DAYS,
+         ],
+         [
+            'id' => '615', 'table' => self::getTable(), 'field' => 'expected_people',
+            'name' => __('Nombre de personnes prévu dans ce lieu', 'assetsign'),
+            'datatype' => 'number', 'min' => 0, 'max' => self::MAX_PEOPLE, 'massiveaction' => false,
          ],
       ]);
    }
@@ -409,6 +449,7 @@ class EquipmentProfile extends CommonDropdown
                 `is_active` tinyint NOT NULL DEFAULT 1,
                 `target_itemtype` varchar(100) NOT NULL DEFAULT 'User',
                 `count_assigned` tinyint NOT NULL DEFAULT 0,
+                `expected_people` int unsigned DEFAULT NULL,
                 `max_exemption_days` int unsigned NOT NULL DEFAULT 90,
                 `item_lines` text,
                 `date_creation` timestamp NULL DEFAULT NULL,
@@ -422,6 +463,11 @@ class EquipmentProfile extends CommonDropdown
       } else if (!$DB->fieldExists($table, 'max_exemption_days')) {
          // Issue #652 : même colonne, à la même place, que dans une installation neuve.
          $migration->addField($table, 'max_exemption_days', 'int unsigned NOT NULL DEFAULT 90', ['after' => 'count_assigned']);
+         $migration->migrationOneTable($table);
+      }
+      if (!$DB->fieldExists($table, 'expected_people')) {
+         // Issue #695 : vide, pas de contrôle du nombre de personnes.
+         $migration->addField($table, 'expected_people', 'int unsigned DEFAULT NULL', ['after' => 'count_assigned']);
          $migration->migrationOneTable($table);
       }
       self::addListColumns();

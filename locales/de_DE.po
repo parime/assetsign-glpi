@@ -18642,3 +18642,107 @@ msgstr "Wählen Sie die Dateien erneut aus: Der Browser behält sie nicht."
 
 msgid "Les signatures dessinées sont à refaire."
 msgstr "Die gezeichneten Unterschriften müssen erneut geleistet werden."
+
+msgid "Regroupement (enfants compris)"
+msgstr "Gruppierung (einschließlich Untergruppierungen)"
+
+msgid "Nombre de personnes prévu dans ce lieu"
+msgstr "Vorgesehene Personenzahl an diesem Standort"
+
+msgid "Comparé aux personnes dont ce lieu est choisi dans leur fiche GLPI. Vide : pas de contrôle."
+msgstr "Wird mit den Personen verglichen, in deren GLPI-Datensatz dieser Standort gewählt ist. Leer: keine Prüfung."
+
+#, php-format
+msgid "Nombre de personnes prévu : indiquez un nombre de 0 à %d, ou rien pour ne pas le contrôler."
+msgstr "Vorgesehene Personenzahl: Geben Sie eine Zahl von 0 bis %d ein, oder nichts, um sie nicht zu prüfen."
+
+msgid "Personnes du lieu : les comptes actifs dont le lieu, dans leur fiche GLPI, est exactement celui-ci. Leur nombre est comparé à celui que prévoit le profil, sans changer le résultat du matériel."
+msgstr "Personen des Standorts: die aktiven Konten, in deren GLPI-Datensatz genau dieser Standort steht. Ihre Zahl wird mit der im Profil vorgesehenen verglichen, ohne das Ergebnis der Ausstattung zu ändern."
+
+msgid "Personnes affectées à ce lieu"
+msgstr "Diesem Standort zugeordnete Personen"
+
+msgid "Aucune personne."
+msgstr "Keine Person."
+
+msgid "Nombre prévu"
+msgstr "Vorgesehene Anzahl"
+
+#, php-format
+msgid "Affectées : %1$d, prévues : %2$d"
+msgstr "Zugeordnet: %1$d, vorgesehen: %2$d"
+
+msgid "Personnes affectées"
+msgstr "Zugeordnete Personen"
+
+msgid "Personnes prévues"
+msgstr "Vorgesehene Personen"
+
+msgid "Noms des personnes affectées"
+msgstr "Namen der zugeordneten Personen"
+
+#, php-format
+msgid "%d personne de trop"
+msgid_plural "%d personnes de trop"
+msgstr[0] "%d Person zu viel"
+msgstr[1] "%d Personen zu viel"
+
+#, php-format
+msgid "%d place libre"
+msgid_plural "%d places libres"
+msgstr[0] "%d freier Platz"
+msgstr[1] "%d freie Plätze"
+
+#, php-format
+msgid "%d personne que vous ne pouvez pas voir"
+msgid_plural "%d personnes que vous ne pouvez pas voir"
+msgstr[0] "%d Person, die Sie nicht sehen können"
+msgstr[1] "%d Personen, die Sie nicht sehen können"
+
+msgid "Cette campagne est clôturée ou contient des scans : cochez la case de confirmation pour la supprimer."
+msgstr "Diese Kampagne ist abgeschlossen oder enthält Scans: Aktivieren Sie das Bestätigungskästchen, um sie zu löschen."
+
+msgid "Aucun matériel n'a été scanné : la campagne est supprimée définitivement, aucune preuve n'est perdue."
+msgstr "Es wurde kein Gerät gescannt: Die Kampagne wird endgültig gelöscht, es geht kein Nachweis verloren."
+
+msgid "Cette campagne contient déjà des scans."
+msgstr "Diese Kampagne enthält bereits Scans."
+
+msgid "Cette campagne est clôturée : son rapport est une preuve d'inventaire."
+msgstr "Diese Kampagne ist abgeschlossen: Ihr Bericht ist ein Inventurnachweis."
+
+msgid "Son rapport disparaît définitivement."
+msgstr "Ihr Bericht wird endgültig gelöscht."
+
+msgid "Exporter le rapport en CSV"
+msgstr "Bericht als CSV exportieren"
+
+msgid "J'ai compris : supprimer la campagne, ses scans et son rapport."
+msgstr "Ich habe verstanden: Kampagne, Scans und Bericht löschen."
+
+msgid "Le matériel n'est pas modifié : une date de dernier inventaire déjà posée sur une fiche reste en place."
+msgstr "Die Geräte werden nicht geändert: Ein bereits gesetztes Datum der letzten Inventur bleibt bestehen."
+
+#, php-format
+msgid "%d scan disparaît définitivement, avec le rapport et la liste des lignes supprimées."
+msgid_plural "%d scans disparaissent définitivement, avec le rapport et la liste des lignes supprimées."
+msgstr[0] "%d Scan wird endgültig gelöscht, zusammen mit dem Bericht und der Liste der gelöschten Zeilen."
+msgstr[1] "%d Scans werden endgültig gelöscht, zusammen mit dem Bericht und der Liste der gelöschten Zeilen."
+
+msgid "Un badge est un actif personnalisé de GLPI : il se remet et se rend contre signature comme un matériel. Ce réglage ajoute les profils d'accès de chaque badge, le rappel de les retirer (départ, retour, perte, vol, date de fin) et la liste des badges à désactiver, dans Gestion des départs. Rien n'est envoyé au système de contrôle d'accès."
+msgstr "Ein Ausweis ist ein benutzerdefiniertes Asset von GLPI: Er wird wie ein Gerät gegen Unterschrift übergeben und zurückgegeben. Diese Einstellung ergänzt die Zutrittsprofile jedes Ausweises, die Erinnerung, sie zu entziehen (Austritt, Rückgabe, Verlust, Diebstahl, Enddatum), und die Liste der zu sperrenden Ausweise unter „Verwaltung der Austritte“. An das Zutrittskontrollsystem wird nichts gesendet."
+
+msgid "Gestion des départs"
+msgstr "Verwaltung der Austritte"
+
+msgid "En haut de la page, « Matériel à récupérer » donne le matériel encore attribué à un compte désactivé, supprimé, ou dont la date de fin est passée ou proche."
+msgstr "Oben auf der Seite zeigt „Zurückzuholende Ausstattung“ die Geräte, die noch einem deaktivierten oder gelöschten Konto zugewiesen sind oder einem Konto, dessen Enddatum überschritten oder nahe ist."
+
+msgid "Dépliez aussi « Matériel à récupérer » et préparez le départ de chaque personne : une restitution groupée lui est envoyée à signer."
+msgstr "Klappen Sie auch „Zurückzuholende Ausstattung“ auf und bereiten Sie den Austritt jeder Person vor: Ihr wird eine gesammelte Rückgabe zur Unterschrift gesendet."
+
+#, php-format
+msgid "%d personne"
+msgid_plural "%d personnes"
+msgstr[0] "%d Person"
+msgstr[1] "%d Personen"

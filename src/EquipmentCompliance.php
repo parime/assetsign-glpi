@@ -38,13 +38,18 @@ use User;
  * Issue #652 : une dérogation en cours donne « Conforme (avec exception) » ; ce qui manque et ce qui est en
  * trop restent dans la ligne. C'est le seul calcul : page, compteurs, export, onglet et libre-service.
  *
+ * Issue #695 : pour un lieu, les personnes qui y sont affectées dans GLPI et l'écart avec le nombre que prévoit
+ * le profil. Comme le matériel, une personne que l'on ne peut pas lire est comptée, jamais nommée. L'écart est
+ * à part : le résultat reste celui du matériel.
+ *
  * Le nombre de requêtes ne dépend pas du nombre de personnes, de lieux ni de matériels.
  *
  * @phpstan-type Item array{itemtype: string, types_id: int, id: int, name: string, visible: bool}
+ * @phpstan-type People array{visible: list<array{id: int, name: string}>, hidden: int, total: int, expected: int|null, gap: int}
  * @phpstan-type Row array{id: int, name: string, login: string, sort: string, profile_id: int, profile: string,
  *     note: string, status: string, lines: list<array<string, mixed>>, missing: list<array<string, mixed>>,
  *     surplus: list<array<string, mixed>>, items: list<Item>, hidden: int,
- *     exemption: array<string, mixed>|null, exemption_max: int}
+ *     exemption: array<string, mixed>|null, exemption_max: int, people: People}
  */
 final class EquipmentCompliance
 {
@@ -59,6 +64,9 @@ final class EquipmentCompliance
 
    /** Filtre « non conforme », quelle qu'en soit la raison. */
    public const NOT_OK = 'ko';
+
+   /** Filtre « Sans regroupement » (issue #711). */
+   public const WITHOUT_GROUPING = -1;
 
    /** @var array<int, Row>|null */
    private ?array $rows = null;
@@ -92,7 +100,7 @@ final class EquipmentCompliance
       if ($this->rows !== null) {
          return $this->rows;
       }
-      $rows = $this->targets();
+      $rows = $this->withPeople($this->targets());
       $profiles = $this->profiles();
       $chosen = [];
       foreach ($this->allocations() as $id => $profileId) {
@@ -108,6 +116,10 @@ final class EquipmentCompliance
             $rows[$id]['profile_id'] = $profileId;
             $rows[$id]['profile'] = $profile['name'];
             $rows[$id]['exemption_max'] = $profile['exemption_max'];
+            if ($profile['expected_people'] !== null) {
+               $rows[$id]['people']['expected'] = $profile['expected_people'];
+               $rows[$id]['people']['gap'] = $rows[$id]['people']['total'] - $profile['expected_people'];
+            }
             $chosen[$id] = $profile;
          }
       }
@@ -222,6 +234,7 @@ final class EquipmentCompliance
             'profile_id' => 0, 'profile' => '', 'note' => '', 'status' => self::NONE,
             'lines' => [], 'missing' => [], 'surplus' => [], 'items' => [], 'hidden' => 0,
             'exemption' => null, 'exemption_max' => 0,
+            'people' => ['visible' => [], 'hidden' => 0, 'total' => 0, 'expected' => null, 'gap' => 0],
          ];
       }
       uasort($rows, static fn (array $a, array $b): int => [$a['sort'], $a['id']] <=> [$b['sort'], $b['id']]);
@@ -229,12 +242,80 @@ final class EquipmentCompliance
       return $rows;
    }
 
+   /**
+    * Issue #695 : personnes affectées à chaque lieu (comptes actifs, lieu de leur fiche GLPI), par nom.
+    *
+    * @param array<int, Row> $rows
+    * @return array<int, Row>
+    */
+   private function withPeople(array $rows): array {
+      global $DB;
+
+      if ($this->target === User::class || $rows === []) {
+         return $rows;
+      }
+      $active = ['glpi_users.is_active' => 1, 'glpi_users.is_deleted' => 0];
+      $active['glpi_users.locations_id'] = $this->onlyId > 0 ? $this->onlyId : ['>', 0];
+      $readable = self::readablePeople($active);
+      foreach ($DB->request([
+         'SELECT' => ['id', 'name', 'realname', 'firstname', 'locations_id'],
+         'FROM'   => 'glpi_users',
+         'WHERE'  => $active,
+         'ORDER'  => ['realname', 'firstname', 'name', 'id'],
+      ]) as $user) {
+         $location = (int) $user['locations_id'];
+         if (!isset($rows[$location])) {
+            continue;
+         }
+         $people = &$rows[$location]['people'];
+         $people['total']++;
+         if (isset($readable[(int) $user['id']])) {
+            $people['visible'][] = [
+               'id'   => (int) $user['id'],
+               'name' => (string) formatUserName(0, $user['name'], $user['realname'], $user['firstname']),
+            ];
+         } else {
+            $people['hidden']++;
+         }
+         unset($people);
+      }
+
+      return $rows;
+   }
+
+   /**
+    * Personnes que la personne connectée peut lire, en une requête : mêmes règles que User::canViewItem().
+    *
+    * @param array<string, mixed> $where
+    * @return array<int, true>
+    */
+   private static function readablePeople(array $where): array {
+      global $DB;
+
+      $entities = array_map('intval', array_values((array) ($_SESSION['glpiactiveentities'] ?? [])));
+      if (!User::canView() || $entities === []) {
+         return [];
+      }
+      $criteria = ['SELECT' => ['glpi_users.id'], 'FROM' => 'glpi_users', 'WHERE' => $where];
+      if (count($entities) < countElementsInTable('glpi_entities')) {
+         $criteria['DISTINCT'] = true;
+         $criteria['INNER JOIN'] = ['glpi_profiles_users' => ['ON' => ['glpi_profiles_users' => 'users_id', 'glpi_users' => 'id']]];
+         $criteria['WHERE'][] = Campaign::authorizationCriteria($entities);
+      }
+      $ids = [];
+      foreach ($DB->request($criteria) as $row) {
+         $ids[(int) $row['id']] = true;
+      }
+
+      return $ids;
+   }
+
    /** Texte comparé sans accent ni majuscule. */
    private static function searchKey(string $text): string {
       return (string) transliterator_transliterate('Any-Latin; Latin-ASCII; Lower()', $text);
    }
 
-   /** @return array<int, array{name: string, visible: bool, active: bool, count_assigned: bool, exemption_max: int, lines: list<array{itemtype: string, types_id: int, quantity: int}>}> */
+   /** @return array<int, array{name: string, visible: bool, active: bool, count_assigned: bool, expected_people: int|null, exemption_max: int, lines: list<array{itemtype: string, types_id: int, quantity: int}>}> */
    private function profiles(): array {
       global $DB;
 
@@ -245,6 +326,7 @@ final class EquipmentCompliance
             'visible'        => (bool) Session::haveAccessToEntity((int) $row['entities_id'], (bool) $row['is_recursive']),
             'active'         => (bool) $row['is_active'],
             'count_assigned' => (bool) $row['count_assigned'],
+            'expected_people' => $row['expected_people'] === null ? null : (int) $row['expected_people'],
             'exemption_max'  => (int) $row['max_exemption_days'],
             'lines'          => EquipmentProfile::decodeLines((string) $row['item_lines']),
          ];
@@ -392,14 +474,16 @@ final class EquipmentCompliance
     * Filtres reçus de la page ; une valeur inconnue est ignorée.
     *
     * @param array<string, mixed> $input
-    * @return array{profile: int, status: string, name: string, groups_id: int}
+    * @return array{profile: int, grouping: int, status: string, name: string, groups_id: int}
     */
    public static function readFilters(array $input): array {
       $status = is_string($input['status'] ?? null) ? $input['status'] : '';
+      $grouping = is_scalar($input['grouping'] ?? null) ? (int) $input['grouping'] : 0;
       $number = static fn (string $key): int => is_scalar($input[$key] ?? null) ? max(0, (int) $input[$key]) : 0;
 
       return [
          'profile'   => $number('profile'),
+         'grouping'  => isset(self::groupingChoices()[$grouping]) ? $grouping : 0,
          'status'    => isset(self::statusLabels()[$status]) && $status !== self::BOTH ? $status : '',
          'name'      => is_string($input['name'] ?? null) ? mb_substr(trim($input['name']), 0, 255) : '',
          'groups_id' => $number('groups_id'),
@@ -407,10 +491,37 @@ final class EquipmentCompliance
    }
 
    /**
+    * Issue #711 : choix du filtre « Regroupement » ; vide, et le filtre absent, si aucune entité affichée
+    * n'utilise les regroupements. Un regroupement que l'on ne voit pas n'y est pas.
+    *
+    * @return array<int, string>
+    */
+   public static function groupingChoices(): array {
+      $choices = Grouping::activeEntities() === [] ? [] : Grouping::choices();
+
+      return $choices === [] ? [] : [self::WITHOUT_GROUPING => __('Sans regroupement', 'assetsign')] + $choices;
+   }
+
+   /**
+    * @param array<int, Row> $rows
+    * @return array<int, Row> personnes ou lieux de ce regroupement et de ceux qu'il contient, ou d'aucun
+    */
+   private function inGrouping(array $rows, int $grouping): array {
+      $groupings = GroupingAllocation::groupingsOf($this->target);
+      if ($grouping === self::WITHOUT_GROUPING) {
+         return array_diff_key($rows, $groupings);
+      }
+      // Les seuls regroupements visibles, comme sur la page Regroupements.
+      $scope = array_intersect(array_map('intval', getSonsOf(Grouping::getTable(), $grouping)), array_keys(Grouping::choices()));
+
+      return array_intersect_key($rows, array_intersect($groupings, $scope));
+   }
+
+   /**
     * Sans résultat choisi, les personnes ou lieux sans profil ne sont pas dans la liste : ils ont leur
     * propre filtre.
     *
-    * @param array{profile: int, status: string, name: string, groups_id: int} $filters
+    * @param array{profile: int, grouping: int, status: string, name: string, groups_id: int} $filters
     * @return list<Row>
     */
    public function filter(array $filters): array {
@@ -427,6 +538,9 @@ final class EquipmentCompliance
             $members[(int) $row['users_id']] = true;
          }
          $rows = array_intersect_key($rows, $members);
+      }
+      if ($filters['grouping'] !== 0) {
+         $rows = $this->inGrouping($rows, $filters['grouping']);
       }
       $accepted = match ($filters['status']) {
          self::OK      => [self::OK],
@@ -503,6 +617,12 @@ final class EquipmentCompliance
          __('Date limite de la dérogation', 'assetsign'),
          __('Justificatif', 'assetsign'),
          __('Accordée par', 'assetsign'),
+         ...($withLogin ? [] : [
+            __('Personnes affectées', 'assetsign'),
+            __('Personnes prévues', 'assetsign'),
+            __('Écart', 'assetsign'),
+            __('Noms des personnes affectées', 'assetsign'),
+         ]),
       ]];
       $authors = EquipmentExemption::userNames(array_column(array_filter(array_column($rows, 'exemption')), 'users_id'));
       foreach ($rows as $row) {
@@ -519,6 +639,7 @@ final class EquipmentCompliance
                $row['exemption']['justification'],
                $authors[$row['exemption']['users_id']],
             ]),
+            ...($withLogin ? [] : self::peopleCells($row['people'])),
          ];
       }
       $out = fopen('php://temp', 'r+');
@@ -538,6 +659,28 @@ final class EquipmentCompliance
       }
 
       return $group['quantity'] . ' × ' . ($group['label'] !== '' ? $group['label'] . ' ' : '') . '(' . implode(', ', $names) . ')';
+   }
+
+   /**
+    * @param People $people
+    * @return list<int|string>
+    */
+   private static function peopleCells(array $people): array {
+      $names = array_column($people['visible'], 'name');
+      if ($people['hidden'] > 0) {
+         $names[] = self::hiddenPeopleText($people['hidden']);
+      }
+
+      return [
+         $people['total'],
+         $people['expected'] ?? '',
+         $people['expected'] === null ? '' : $people['gap'],
+         implode(', ', $names),
+      ];
+   }
+
+   public static function hiddenPeopleText(int $count): string {
+      return sprintf(_n('%d personne que vous ne pouvez pas voir', '%d personnes que vous ne pouvez pas voir', $count, 'assetsign'), $count);
    }
 
    public static function hiddenText(int $count): string {

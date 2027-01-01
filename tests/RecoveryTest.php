@@ -191,18 +191,18 @@ final class RecoveryTest extends AssetsignTestCase
        $this->scenario();
 
        $this->assertTrue(Recovery::isVisible());
-       $this->assertIsArray(Recovery::getMenuContent());
+       $this->assertIsArray(Recovery::block([], '/d.php', 15));
        $this->assertSame(['people' => 4, 'items' => 5], Recovery::counts());
        $this->assertSame(4, CardProvider::recoveryPeople()['number']);
        $card = CardProvider::recoveryItems();
        $this->assertSame(5, $card['number']);
-       $this->assertStringEndsWith('/plugins/assetsign/front/recovery.php', $card['url']);
+       $this->assertStringEndsWith('/plugins/assetsign/front/departure.php?recovery=1', $card['url']);
 
        foreach ([Profile::RIGHT_ASSETSIGN, 'user'] as $right) {
            $saved = $_SESSION['glpiactiveprofile'][$right] ?? 0;
            $_SESSION['glpiactiveprofile'][$right] = 0;
            $this->assertFalse(Recovery::isVisible(), $right);
-           $this->assertFalse(Recovery::getMenuContent(), $right);
+           $this->assertNull(Recovery::block([], '/d.php', 15), $right);
            $this->assertSame(['people' => 0, 'items' => 0], Recovery::counts(), $right);
            $this->assertSame(0, CardProvider::recoveryPeople()['number'], $right);
            $this->assertSame(0, CardProvider::recoveryItems()['number'], $right);
@@ -259,25 +259,14 @@ final class RecoveryTest extends AssetsignTestCase
        $DB->update('glpi_users', ['realname' => $canary, 'firstname' => $canary], ['id' => $this->users['disabled']]);
        $DB->update('glpi_computers', ['name' => $canary], ['id' => $this->items['disabled_pc']]);
 
-       $persons = Recovery::collect(30);
-       $html = TemplateRenderer::getInstance()->render('@assetsign/recovery_list.html.twig', [
-           'persons'     => Recovery::forDisplay($persons),
-           'count'       => count($persons),
-           'item_count'  => 5,
-           'start'       => 0,
-           'limit'       => 2,
-           'days'        => 30,
-           'day_choices' => RecoveryLogic::DAY_CHOICES,
-           'setting_days' => 30,
-           'config_url'  => '/plugins/assetsign/front/config.php',
-           'self_url'    => '/plugins/assetsign/front/recovery.php',
-           'prepare_url' => '/plugins/assetsign/front/departure.form.php',
-       ]);
+       $block = Recovery::block(['all' => '1'], '/plugins/assetsign/front/departure.php', 2);
+       $this->assertIsArray($block);
+       $html = TemplateRenderer::getInstance()->render('@assetsign/_recovery_block.html.twig', ['config_url' => '/plugins/assetsign/front/config.php'] + $block);
 
        $this->assertStringNotContainsString($canary, $html);
        $this->assertStringContainsString('&lt;svg/onload=alert(', $html);
        $this->assertMatchesRegularExpression(
-           '#<form method="post" action="/plugins/assetsign/front/departure.form.php"[^>]*>\s*'
+           '#<form method="post" action="[^"]*/plugins/assetsign/front/departure.form.php"[^>]*>\s*'
            // Valeur vide sous GLPI 12 en CLI (pas de session HTTP) : le refus sans jeton est prouvé par
            // tests/security/access-matrix.sh (403 pour tous les profils).
            . '<input type="hidden" name="_glpi_csrf_token" value="[^"]*">\s*'
@@ -292,16 +281,56 @@ final class RecoveryTest extends AssetsignTestCase
        $this->assertStringContainsString('class="text-decoration-underline" href="/plugins/assetsign/front/config.php"', $html, 'lien vers le réglage, souligné (accessibilité)');
    }
 
-   public function testEmptyListRendersWithoutTable(): void {
-       $html = TemplateRenderer::getInstance()->render('@assetsign/recovery_list.html.twig', [
-           'persons' => [], 'count' => 0, 'item_count' => 0, 'start' => 0, 'limit' => 15, 'days' => 30,
+    /** Issue #702 : rien à récupérer, le bloc ne se déplie pas ; le délai reste modifiable. */
+   public function testEmptyBlockCannotBeExpanded(): void {
+       $html = TemplateRenderer::getInstance()->render('@assetsign/_recovery_block.html.twig', [
+           'persons' => [], 'count' => 0, 'item_count' => 0, 'start' => 0, 'limit' => 15, 'days' => 30, 'extra_query' => '', 'is_open' => true,
            'day_choices' => RecoveryLogic::DAY_CHOICES, 'setting_days' => 45, 'config_url' => null, 'self_url' => '/r.php', 'prepare_url' => '/d.php',
        ]);
        $this->assertStringNotContainsString('<table', $html);
+       $this->assertStringNotContainsString('<details', $html);
        $this->assertStringNotContainsString('name="prepare"', $html);
        $this->assertStringContainsString('data-recovery-setting="45"', $html);
+       $this->assertStringContainsString('href="/r.php?days=7"', $html);
        $this->assertStringNotContainsString('front/config.php', $html, 'pas de lien sans droit de configuration');
    }
+
+    /** Issue #702 : replié par défaut, ouvert depuis ses propres liens ; valeurs forgées ramenées à des valeurs sûres. */
+   public function testBlockIsFoldedUnlessOneComesFromItsLinks(): void {
+       $this->scenario();
+       $render = static fn (?array $block): string => TemplateRenderer::getInstance()->render('@assetsign/_recovery_block.html.twig', (array) $block);
+
+       $folded = Recovery::block(['all' => '1'], '/d.php', 2);
+       $this->assertIsArray($folded);
+       $this->assertSame([4, 5, 0], [$folded['count'], $folded['item_count'], $folded['start']]);
+       $this->assertCount(2, $folded['persons']);
+       $html = $render($folded);
+       $this->assertStringContainsString('<details', $html);
+       $this->assertDoesNotMatchRegularExpression('/<details[^>]* open/', $html);
+       $this->assertStringContainsString('href="/d.php?days=7&amp;all=1"', $html);
+      foreach ([['recovery' => '1'], ['days' => '30'], ['start' => '2']] as $query) {
+          $this->assertMatchesRegularExpression('/<details[^>]* open/', $render(Recovery::block($query, '/d.php', 2)));
+      }
+
+       $forged = Recovery::block(['days' => ['x'], 'start' => '-5'], '/d.php', 2);
+       $this->assertSame([Recovery::defaultDays(), 0], [$forged['days'] ?? null, $forged['start'] ?? null]);
+       $this->assertSame(0, Recovery::block(['start' => '900'], '/d.php', 2)['start'] ?? null);
+   }
+
+    /** Issue #702 : les anciennes adresses mènent à la même chose dans la gestion des départs. */
+   public function testOldAddressesAreRedirected(): void {
+      foreach ([
+         'recovery=1'                       => [],
+         'recovery=1&days=60&start=15'      => ['days' => '60', 'start' => '15', 'export' => 'csv', 'autre' => 'x'],
+         'view=badges'                      => ['view' => 'badges'],
+         'view=badges&export=csv&start=15'  => ['view' => 'badges', 'export' => 'csv', 'start' => '15'],
+         'recovery=1&start=0'               => ['view' => ['badges'], 'days' => "7'", 'start' => '0'],
+      ] as $expected => $query) {
+          $this->assertStringEndsWith('/plugins/assetsign/front/departure.php?' . $expected, Recovery::redirectUrl($query));
+      }
+       $this->assertStringEndsWith('/plugins/assetsign/front/departure.php?recovery=1', Recovery::getUrl());
+   }
+
    public function testEntitySettingIsInheritedBoundedAndValidatedOnTheServer(): void {
        $parent = $this->createTestEntity(0, 'PHPUnit Recuperation reglage parent');
        $child = $this->createTestEntity($parent, 'PHPUnit Recuperation reglage enfant');

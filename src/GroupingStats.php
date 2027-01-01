@@ -352,17 +352,7 @@ final class GroupingStats
 
    /** @return array<int, array{grouping: int, origin: int}> regroupement de chaque lieu de GLPI */
    private function places(): array {
-      global $DB;
-
-      if ($this->places === null) {
-         $parents = [];
-         foreach ($DB->request(['SELECT' => ['id', 'locations_id'], 'FROM' => Location::getTable()]) as $row) {
-            $parents[(int) $row['id']] = (int) $row['locations_id'];
-         }
-         $this->places = GroupingAllocation::resolveLocations($parents, GroupingAllocation::chosen(Location::class));
-      }
-
-      return $this->places;
+      return $this->places ??= GroupingAllocation::allLocations();
    }
 
    /**

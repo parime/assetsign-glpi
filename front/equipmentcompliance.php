@@ -76,6 +76,7 @@ TemplateRenderer::getInstance()->display('@assetsign/equipment_compliance.html.t
    'stats'          => $stats,
    'status_labels'  => EquipmentCompliance::statusLabels(),
    'filters'        => $filters,
+   'groupings'      => EquipmentCompliance::groupingChoices(),
    'rows'           => EquipmentAllocation::forDisplay(array_slice($rows, $start, $limit), $target),
    'count'          => count($rows),
    'start'          => $start,

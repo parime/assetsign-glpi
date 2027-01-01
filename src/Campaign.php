@@ -933,11 +933,11 @@ class Campaign extends Compat\Base\CampaignBase
    public const NAME_MAX = 255;
 
    /**
-    * Issue #626 : renomme la campagne, ouverte ou clôturée. Les PDF déjà signés gardent l'ancien nom.
+    * Nom saisi pour une campagne (attestation ou inventaire physique), sur une seule ligne.
     *
     * @throws \RuntimeException nom vide ou trop long
     */
-   public function rename(string $name): void {
+   public static function cleanName(string $name): string {
        $name = trim((string) preg_replace('/[\s\p{Cc}]+/u', ' ', $name));
       if ($name === '') {
           throw new \RuntimeException(__('Indiquez un nom pour la campagne.', 'assetsign'));
@@ -945,6 +945,16 @@ class Campaign extends Compat\Base\CampaignBase
       if (mb_strlen($name) > self::NAME_MAX) {
           throw new \RuntimeException(sprintf(__('Le nom est limité à %d caractères.', 'assetsign'), self::NAME_MAX));
       }
+       return $name;
+   }
+
+   /**
+    * Issue #626 : renomme la campagne, ouverte ou clôturée. Les PDF déjà signés gardent l'ancien nom.
+    *
+    * @throws \RuntimeException nom vide ou trop long
+    */
+   public function rename(string $name): void {
+       $name = self::cleanName($name);
        $previous = (string) $this->fields['name'];
       if ($name === $previous) {
           return;

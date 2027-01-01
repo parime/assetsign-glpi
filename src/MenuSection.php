@@ -41,12 +41,12 @@ final class MenuSection
            'attributions' => [
                'label' => Assetsign::shortTypeName(2),
                'icon'  => Assetsign::getIcon(),
-               // Issue #507 : matériel à récupérer, à côté des départs.
+               // Issues #507 et #702 : le matériel à récupérer est dans la page des départs.
                // Issue #514 : refacturation, calculée sur les attributions signées.
-               // Issue #323 : retours en attente, avant le matériel à récupérer (page masquée tant que
+               // Issue #323 : retours en attente, après les départs (page masquée tant que
                // le suivi des retours n'est pas activé). 7 pages au plus : l'export des documents signés
                // est à côté du contrôle d'intégrité.
-               'pages' => [Assetsign::class, Movement::class, Departure::class, ReturnShipment::class, Recovery::class, Campaign::class, UsageReport::class],
+               'pages' => [Assetsign::class, Movement::class, Departure::class, ReturnShipment::class, Campaign::class, UsageReport::class],
            ],
            // Issue #611 : matériel attendu et trouvé, par personne ou par lieu.
            // Issue #673 : regroupements de ces personnes et de ces lieux (Pilotage du parc a déjà ses 7 pages).
@@ -122,18 +122,15 @@ final class MenuSection
            ],
            Departure::class => [
                'page'     => 'departures',
-               'purpose'  => __('Les dossiers de départ des salariés : tout le matériel à restituer par une même personne, signé en une seule fois.', 'assetsign'),
-               'expected' => __('Suivez l\'avancement des signatures et relancez si besoin. Un départ se prépare depuis l\'onglet AssetSign du compte de la personne.', 'assetsign'),
+               'purpose'  => __('Les dossiers de départ des salariés : tout le matériel à restituer par une même personne, signé en une seule fois.', 'assetsign')
+                   . (Recovery::isVisible() ? ' ' . __('En haut de la page, « Matériel à récupérer » donne le matériel encore attribué à un compte désactivé, supprimé, ou dont la date de fin est passée ou proche.', 'assetsign') : ''),
+               'expected' => __('Suivez l\'avancement des signatures et relancez si besoin. Un départ se prépare depuis l\'onglet AssetSign du compte de la personne.', 'assetsign')
+                   . (Recovery::isVisible() ? ' ' . __('Dépliez aussi « Matériel à récupérer » et préparez le départ de chaque personne : une restitution groupée lui est envoyée à signer.', 'assetsign') : ''),
            ],
            ReturnShipment::class => [
                'page'     => 'returnshipments',
                'purpose'  => __('Le matériel dont le retour est demandé et pas encore contrôlé, du plus ancien au plus récent : en main propre, par colis ou déposé sur site.', 'assetsign'),
                'expected' => __('Ouvrez un retour pour enregistrer sa réception, contrôler chaque élément et terminer le contrôle. Un retour se demande depuis une fiche de restitution ou un dossier de départ.', 'assetsign'),
-           ],
-           Recovery::class => [
-               'page'     => 'recovery',
-               'purpose'  => __('Le matériel encore attribué à un compte désactivé, supprimé, ou dont la date de fin est passée ou proche : la question posée en audit sur la restitution des actifs.', 'assetsign'),
-               'expected' => __('Pour chaque personne, préparez le départ : une restitution groupée lui est envoyée à signer. Rien n\'est fait sans votre action.', 'assetsign'),
            ],
            Campaign::class => [
                'page'     => 'campaigns',

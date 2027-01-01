@@ -40,7 +40,6 @@ use GlpiPlugin\Assetsign\MenuSection;
 use GlpiPlugin\Assetsign\Movement;
 use GlpiPlugin\Assetsign\PhysicalInventory;
 use GlpiPlugin\Assetsign\Profile;
-use GlpiPlugin\Assetsign\Recovery;
 use GlpiPlugin\Assetsign\Renewal;
 use GlpiPlugin\Assetsign\ReturnShipment;
 use GlpiPlugin\Assetsign\StockOverview;
@@ -71,7 +70,7 @@ final class MenuSectionTest extends AssetsignTestCase
        );
        $DB->delete(DisposalRequest::getTable(), ['id' => ['>', 0]]);
        $DB->delete(ReturnShipment::getTable(), ['id' => ['>', 0]]);
-      foreach ([Profile::RIGHT_ASSETSIGN, Profile::RIGHT_MAINTENANCE, Profile::RIGHT_CUSTODY, Profile::RIGHT_CHARTER] as $right) {
+      foreach ([Profile::RIGHT_ASSETSIGN, Profile::RIGHT_MAINTENANCE, Profile::RIGHT_CUSTODY, Profile::RIGHT_CHARTER, Profile::RIGHT_INVENTORY] as $right) {
           $this->savedRights[$right] = $_SESSION['glpiactiveprofile'][$right] ?? 0;
       }
    }
@@ -83,13 +82,15 @@ final class MenuSectionTest extends AssetsignTestCase
        parent::tearDown();
    }
 
-   private function setRights(int $assetsign, int $maintenance, int $custody = 0, int $charter = 0): void {
+   private function setRights(int $assetsign, int $maintenance, int $custody = 0, int $charter = 0, ?int $inventory = null): void {
        $_SESSION['glpiactiveprofile'][Profile::RIGHT_ASSETSIGN]   = $assetsign;
        $_SESSION['glpiactiveprofile'][Profile::RIGHT_MAINTENANCE] = $maintenance;
        // Issue #326 : chaîne de possession, droit dédié.
        $_SESSION['glpiactiveprofile'][Profile::RIGHT_CUSTODY]     = $custody;
        // Issue #590 : chartes, droit dédié.
        $_SESSION['glpiactiveprofile'][Profile::RIGHT_CHARTER]     = $charter;
+       // Issue #709 : inventaires physiques, droit dédié.
+       $_SESSION['glpiactiveprofile'][Profile::RIGHT_INVENTORY]   = $inventory ?? $assetsign;
    }
 
    public function testTheAssetsMenuHasASingleEntry(): void {
@@ -118,7 +119,7 @@ final class MenuSectionTest extends AssetsignTestCase
        $this->assertSame('/plugins/assetsign/front/assetsign.php', $menu['page']);
        $this->assertSame(
            [
-               Assetsign::class, Movement::class, Departure::class, Recovery::class, Campaign::class, UsageReport::class, Charter::class,
+               Assetsign::class, Movement::class, Departure::class, Campaign::class, UsageReport::class, Charter::class,
                WipeAttestation::class, CustodyCase::class, Maintenance::class, CsrDashboard::class, StockOverview::class, Renewal::class, IntegrityCheck::class, ProofExport::class, PhysicalInventory::class,
                Deadline::class,
            ],
@@ -148,6 +149,19 @@ final class MenuSectionTest extends AssetsignTestCase
        $this->assertSame('/plugins/assetsign/front/charter.php', $menu['page']);
    }
 
+   /** Issue #709 : les inventaires physiques suivent leur propre droit, pas celui des fiches. */
+   public function testInventoryHasItsOwnRight(): void {
+       $this->setRights(0, 0, 0, 0, READ);
+       $menu = Menu::getMenuContent();
+       $this->assertIsArray($menu);
+       $this->assertSame([PhysicalInventory::class], array_keys($menu['options']));
+
+       $this->setRights(READ, 0, 0, 0, 0);
+       $menu = Menu::getMenuContent();
+       $this->assertIsArray($menu);
+       $this->assertArrayNotHasKey(PhysicalInventory::class, $menu['options']);
+   }
+
    public function testNoEntryWithoutAnyRight(): void {
        $this->setRights(0, 0);
 
@@ -164,11 +178,11 @@ final class MenuSectionTest extends AssetsignTestCase
        MenuSection::show(Campaign::class);
        $html = (string) ob_get_clean();
 
-       // Quatre rubriques, puis les six pages de la rubrique Attributions que ces droits ouvrent (issue #514 : refacturation).
+       // Quatre rubriques, puis les cinq pages de la rubrique Attributions que ces droits ouvrent (issue #514 : refacturation).
        $this->assertSame(4, substr_count($html, 'data-assetsign-section='));
        $this->assertSame(4, substr_count($html, 'class="nav-link'));
        $this->assertSame(1, preg_match('#assetsign-section-pages">(.*?)</div>#s', $html, $pages));
-       $this->assertSame(6, substr_count($pages[1], 'class="btn btn-sm'));
+       $this->assertSame(5, substr_count($pages[1], 'class="btn btn-sm'));
        $this->assertSame(1, substr_count($html, 'aria-current="page"'));
        $this->assertMatchesRegularExpression('#btn-primary"[^>]*href="[^"]*front/campaign\.php"#', $html);
        $this->assertStringContainsString(Movement::getTypeName(2), $html);

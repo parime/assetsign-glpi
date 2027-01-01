@@ -18136,3 +18136,107 @@ msgstr "Choose the files again: the browser does not keep them."
 
 msgid "Les signatures dessinées sont à refaire."
 msgstr "The drawn signatures must be done again."
+
+msgid "Regroupement (enfants compris)"
+msgstr "Grouping (including children)"
+
+msgid "Nombre de personnes prévu dans ce lieu"
+msgstr "Expected number of people in this location"
+
+msgid "Comparé aux personnes dont ce lieu est choisi dans leur fiche GLPI. Vide : pas de contrôle."
+msgstr "Compared with the people who have this location in their GLPI record. Empty: no check."
+
+#, php-format
+msgid "Nombre de personnes prévu : indiquez un nombre de 0 à %d, ou rien pour ne pas le contrôler."
+msgstr "Expected number of people: enter a number from 0 to %d, or nothing to skip the check."
+
+msgid "Personnes du lieu : les comptes actifs dont le lieu, dans leur fiche GLPI, est exactement celui-ci. Leur nombre est comparé à celui que prévoit le profil, sans changer le résultat du matériel."
+msgstr "People of the location: the active accounts whose GLPI record has exactly this location. Their number is compared with the one the profile expects, without changing the equipment result."
+
+msgid "Personnes affectées à ce lieu"
+msgstr "People assigned to this location"
+
+msgid "Aucune personne."
+msgstr "Nobody."
+
+msgid "Nombre prévu"
+msgstr "Expected number"
+
+#, php-format
+msgid "Affectées : %1$d, prévues : %2$d"
+msgstr "Assigned: %1$d, expected: %2$d"
+
+msgid "Personnes affectées"
+msgstr "People assigned"
+
+msgid "Personnes prévues"
+msgstr "People expected"
+
+msgid "Noms des personnes affectées"
+msgstr "Names of the people assigned"
+
+#, php-format
+msgid "%d personne de trop"
+msgid_plural "%d personnes de trop"
+msgstr[0] "%d person too many"
+msgstr[1] "%d people too many"
+
+#, php-format
+msgid "%d place libre"
+msgid_plural "%d places libres"
+msgstr[0] "%d free place"
+msgstr[1] "%d free places"
+
+#, php-format
+msgid "%d personne que vous ne pouvez pas voir"
+msgid_plural "%d personnes que vous ne pouvez pas voir"
+msgstr[0] "%d person you cannot see"
+msgstr[1] "%d people you cannot see"
+
+msgid "Cette campagne est clôturée ou contient des scans : cochez la case de confirmation pour la supprimer."
+msgstr "This campaign is closed or contains scans: tick the confirmation box to delete it."
+
+msgid "Aucun matériel n'a été scanné : la campagne est supprimée définitivement, aucune preuve n'est perdue."
+msgstr "No item has been scanned: the campaign is permanently deleted, no evidence is lost."
+
+msgid "Cette campagne contient déjà des scans."
+msgstr "This campaign already contains scans."
+
+msgid "Cette campagne est clôturée : son rapport est une preuve d'inventaire."
+msgstr "This campaign is closed: its report is inventory evidence."
+
+msgid "Son rapport disparaît définitivement."
+msgstr "Its report is permanently deleted."
+
+msgid "Exporter le rapport en CSV"
+msgstr "Export the report as CSV"
+
+msgid "J'ai compris : supprimer la campagne, ses scans et son rapport."
+msgstr "I understand: delete the campaign, its scans and its report."
+
+msgid "Le matériel n'est pas modifié : une date de dernier inventaire déjà posée sur une fiche reste en place."
+msgstr "The equipment is not changed: a last inventory date already set on an item stays in place."
+
+#, php-format
+msgid "%d scan disparaît définitivement, avec le rapport et la liste des lignes supprimées."
+msgid_plural "%d scans disparaissent définitivement, avec le rapport et la liste des lignes supprimées."
+msgstr[0] "%d scan is permanently deleted, with the report and the list of deleted rows."
+msgstr[1] "%d scans are permanently deleted, with the report and the list of deleted rows."
+
+msgid "Un badge est un actif personnalisé de GLPI : il se remet et se rend contre signature comme un matériel. Ce réglage ajoute les profils d'accès de chaque badge, le rappel de les retirer (départ, retour, perte, vol, date de fin) et la liste des badges à désactiver, dans Gestion des départs. Rien n'est envoyé au système de contrôle d'accès."
+msgstr "A badge is a GLPI custom asset: it is handed over and returned with a signature like any equipment. This setting adds the access profiles of each badge, the reminder to remove them (departure, return, loss, theft, end date) and the list of badges to deactivate, under Departure management. Nothing is sent to the access control system."
+
+msgid "Gestion des départs"
+msgstr "Departure management"
+
+msgid "En haut de la page, « Matériel à récupérer » donne le matériel encore attribué à un compte désactivé, supprimé, ou dont la date de fin est passée ou proche."
+msgstr "At the top of the page, \"Equipment to recover\" lists the equipment still assigned to an account that is disabled, deleted, or whose end date has passed or is near."
+
+msgid "Dépliez aussi « Matériel à récupérer » et préparez le départ de chaque personne : une restitution groupée lui est envoyée à signer."
+msgstr "Also open \"Equipment to recover\" and prepare each person's departure: a grouped return is sent to them to sign."
+
+#, php-format
+msgid "%d personne"
+msgid_plural "%d personnes"
+msgstr[0] "%d person"
+msgstr[1] "%d people"

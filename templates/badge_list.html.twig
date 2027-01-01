@@ -12,9 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
-{# Issue #268 : badges à désactiver dans le système de contrôle d'accès (Attributions > Matériel à récupérer). #}
+{# Issue #268 : badges à désactiver dans le système de contrôle d'accès (Attributions > Gestion des départs). #}
 <div class="container-lg my-3">
-  {% if show_items %}{{ include('@assetsign/_recovery_views.html.twig', {self_url: self_url, view: 'badges', badge_count: count}, with_context = false) }}{% endif %}
+  {{ include('@assetsign/_departure_views.html.twig', {self_url: self_url, view: 'badges', badge_count: count}, with_context = false) }}
   <div class="card">
     <div class="card-header d-flex flex-wrap align-items-center gap-2">
       <h3 class="card-title mb-0"><i class="ti ti-id-badge-2 me-2"></i>{{ __('Badges à désactiver', 'assetsign') }}</h3>

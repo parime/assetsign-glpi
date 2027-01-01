@@ -149,6 +149,7 @@ final class Backup
         'plugin_assetsign_campaign',
         'plugin_assetsign_charter',
         'plugin_assetsign_exemption',
+        'plugin_assetsign_inventory',
         'plugin_assetsign_tab_ticket_handover',
         'plugin_assetsign_tab_ticket_preparation',
         'plugin_assetsign_tab_ticket_custody',

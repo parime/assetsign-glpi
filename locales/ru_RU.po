@@ -20676,3 +20676,112 @@ msgstr "Выберите файлы заново: браузер их не со�
 
 msgid "Les signatures dessinées sont à refaire."
 msgstr "Нарисованные подписи нужно поставить заново."
+
+msgid "Regroupement (enfants compris)"
+msgstr "Группировка (включая вложенные)"
+
+msgid "Nombre de personnes prévu dans ce lieu"
+msgstr "Предусмотренное число сотрудников в этом местоположении"
+
+msgid "Comparé aux personnes dont ce lieu est choisi dans leur fiche GLPI. Vide : pas de contrôle."
+msgstr "Сравнивается с сотрудниками, у которых это местоположение указано в карточке GLPI. Пусто: без проверки."
+
+#, php-format
+msgid "Nombre de personnes prévu : indiquez un nombre de 0 à %d, ou rien pour ne pas le contrôler."
+msgstr "Предусмотренное число сотрудников: укажите число от 0 до %d или оставьте пустым, чтобы не проверять."
+
+msgid "Personnes du lieu : les comptes actifs dont le lieu, dans leur fiche GLPI, est exactement celui-ci. Leur nombre est comparé à celui que prévoit le profil, sans changer le résultat du matériel."
+msgstr "Сотрудники местоположения: активные учётные записи, в карточке GLPI которых указано именно это местоположение. Их число сравнивается с предусмотренным профилем и не меняет результат по оборудованию."
+
+msgid "Personnes affectées à ce lieu"
+msgstr "Сотрудники этого местоположения"
+
+msgid "Aucune personne."
+msgstr "Никого."
+
+msgid "Nombre prévu"
+msgstr "Предусмотренное число"
+
+#, php-format
+msgid "Affectées : %1$d, prévues : %2$d"
+msgstr "Назначено: %1$d, предусмотрено: %2$d"
+
+msgid "Personnes affectées"
+msgstr "Назначено сотрудников"
+
+msgid "Personnes prévues"
+msgstr "Предусмотрено сотрудников"
+
+msgid "Noms des personnes affectées"
+msgstr "Имена назначенных сотрудников"
+
+#, php-format
+msgid "%d personne de trop"
+msgid_plural "%d personnes de trop"
+msgstr[0] "%d лишний сотрудник"
+msgstr[1] "%d лишних сотрудника"
+msgstr[2] "%d лишних сотрудников"
+
+#, php-format
+msgid "%d place libre"
+msgid_plural "%d places libres"
+msgstr[0] "%d свободное место"
+msgstr[1] "%d свободных места"
+msgstr[2] "%d свободных мест"
+
+#, php-format
+msgid "%d personne que vous ne pouvez pas voir"
+msgid_plural "%d personnes que vous ne pouvez pas voir"
+msgstr[0] "%d сотрудник, которого вы не видите"
+msgstr[1] "%d сотрудника, которых вы не видите"
+msgstr[2] "%d сотрудников, которых вы не видите"
+
+msgid "Cette campagne est clôturée ou contient des scans : cochez la case de confirmation pour la supprimer."
+msgstr "Эта кампания закрыта или содержит сканирования: установите флажок подтверждения, чтобы удалить её."
+
+msgid "Aucun matériel n'a été scanné : la campagne est supprimée définitivement, aucune preuve n'est perdue."
+msgstr "Оборудование не сканировалось: кампания удаляется безвозвратно, доказательства не теряются."
+
+msgid "Cette campagne contient déjà des scans."
+msgstr "В этой кампании уже есть сканирования."
+
+msgid "Cette campagne est clôturée : son rapport est une preuve d'inventaire."
+msgstr "Эта кампания закрыта: её отчёт является доказательством инвентаризации."
+
+msgid "Son rapport disparaît définitivement."
+msgstr "Её отчёт удаляется безвозвратно."
+
+msgid "Exporter le rapport en CSV"
+msgstr "Экспортировать отчёт в CSV"
+
+msgid "J'ai compris : supprimer la campagne, ses scans et son rapport."
+msgstr "Мне понятно: удалить кампанию, её сканирования и отчёт."
+
+msgid "Le matériel n'est pas modifié : une date de dernier inventaire déjà posée sur une fiche reste en place."
+msgstr "Оборудование не изменяется: дата последней инвентаризации, уже записанная в карточке, сохраняется."
+
+#, php-format
+msgid "%d scan disparaît définitivement, avec le rapport et la liste des lignes supprimées."
+msgid_plural "%d scans disparaissent définitivement, avec le rapport et la liste des lignes supprimées."
+msgstr[0] "%d сканирование удаляется безвозвратно вместе с отчётом и списком удалённых строк."
+msgstr[1] "%d сканирования удаляются безвозвратно вместе с отчётом и списком удалённых строк."
+msgstr[2] "%d сканирований удаляются безвозвратно вместе с отчётом и списком удалённых строк."
+
+msgid "Un badge est un actif personnalisé de GLPI : il se remet et se rend contre signature comme un matériel. Ce réglage ajoute les profils d'accès de chaque badge, le rappel de les retirer (départ, retour, perte, vol, date de fin) et la liste des badges à désactiver, dans Gestion des départs. Rien n'est envoyé au système de contrôle d'accès."
+msgstr "Пропуск является пользовательским активом GLPI: его выдают и возвращают под подпись, как любое оборудование. Эта настройка добавляет профили доступа каждого пропуска, напоминание об их отзыве (уход, возврат, утеря, кража, дата окончания) и список пропусков к отключению на странице управления увольнениями. В систему контроля доступа ничего не отправляется."
+
+msgid "Gestion des départs"
+msgstr "Управление увольнениями"
+
+msgid "En haut de la page, « Matériel à récupérer » donne le matériel encore attribué à un compte désactivé, supprimé, ou dont la date de fin est passée ou proche."
+msgstr "Вверху страницы раздел «Оборудование к возврату» показывает оборудование, всё ещё закреплённое за отключённой или удалённой учётной записью либо за записью, дата окончания которой прошла или близка."
+
+msgid "Dépliez aussi « Matériel à récupérer » et préparez le départ de chaque personne : une restitution groupée lui est envoyée à signer."
+msgstr "Раскройте также раздел «Оборудование к возврату» и подготовьте уход каждого сотрудника: ему будет отправлен сводный возврат на подпись."
+
+#, php-format
+msgid "%d personne"
+msgid_plural "%d personnes"
+msgstr[0] "%d сотрудник"
+msgstr[1] "%d сотрудника"
+msgstr[2] "%d сотрудников"

@@ -2404,11 +2404,6 @@ msgid "Modifier dans la configuration"
 msgstr ""
 
 #: templates/recovery_list.html.twig
-#, php-format
-msgid "%1$d personne(s), %2$d matériel(s)"
-msgstr ""
-
-#: templates/recovery_list.html.twig
 msgid "Aucun matériel à récupérer"
 msgstr ""
 
@@ -13719,19 +13714,6 @@ msgid ""
 "ou un dossier de départ."
 msgstr ""
 
-#: src/MenuSection.php:123
-msgid ""
-"Le matériel encore attribué à un compte désactivé, supprimé, ou dont la date "
-"de fin est passée ou proche : la question posée en audit sur la restitution "
-"des actifs."
-msgstr ""
-
-#: src/MenuSection.php:124
-msgid ""
-"Pour chaque personne, préparez le départ : une restitution groupée lui est "
-"envoyée à signer. Rien n'est fait sans votre action."
-msgstr ""
-
 #: src/MenuSection.php:129
 msgid ""
 "Lancez une campagne avec « Nouvelle campagne », puis suivez le taux de "
@@ -18182,15 +18164,6 @@ msgid "Suivre les badges d'accès"
 msgstr ""
 
 #: templates/_badge_settings.html.twig
-msgid ""
-"Un badge est un actif personnalisé de GLPI : il se remet et se rend contre "
-"signature comme un matériel. Ce réglage ajoute les profils d'accès de chaque "
-"badge, le rappel de les retirer (départ, retour, perte, vol, date de fin) et "
-"la liste des badges à désactiver, dans Matériel à récupérer. Rien n'est "
-"envoyé au système de contrôle d'accès."
-msgstr ""
-
-#: templates/_badge_settings.html.twig
 msgid "Type d'actif des badges"
 msgstr ""
 
@@ -19937,3 +19910,163 @@ msgid ""
 "Supprimer les réglages de cette entité et revenir à ceux de l'entité "
 "parente ?"
 msgstr ""
+
+#: templates/equipment_compliance.html.twig
+msgid "Regroupement (enfants compris)"
+msgstr ""
+
+#: src/EquipmentCompliance.php:621
+msgid "Personnes affectées"
+msgstr ""
+
+#: src/EquipmentCompliance.php:622
+msgid "Personnes prévues"
+msgstr ""
+
+#: src/EquipmentCompliance.php:624
+msgid "Noms des personnes affectées"
+msgstr ""
+
+#: src/EquipmentCompliance.php:683
+#, php-format
+msgid "%d personne que vous ne pouvez pas voir"
+msgid_plural "%d personnes que vous ne pouvez pas voir"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/EquipmentProfile.php:245
+#, php-format
+msgid ""
+"Nombre de personnes prévu : indiquez un nombre de 0 à %d, ou rien pour ne "
+"pas le contrôler."
+msgstr ""
+
+#: src/EquipmentProfile.php:326 templates/_equipment_profile_fields.html.twig
+msgid "Nombre de personnes prévu dans ce lieu"
+msgstr ""
+
+#: templates/_equipment_people.html.twig
+#, php-format
+msgid "%d personne de trop"
+msgid_plural "%d personnes de trop"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/_equipment_people.html.twig
+#, php-format
+msgid "%d place libre"
+msgid_plural "%d places libres"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/_equipment_people.html.twig
+#, php-format
+msgid "Affectées : %1$d, prévues : %2$d"
+msgstr ""
+
+#: templates/_equipment_people.html.twig
+msgid "Nombre prévu"
+msgstr ""
+
+#: templates/_equipment_profile_fields.html.twig
+msgid ""
+"Comparé aux personnes dont ce lieu est choisi dans leur fiche GLPI. Vide : "
+"pas de contrôle."
+msgstr ""
+
+#: templates/_equipment_rules.html.twig
+msgid ""
+"Personnes du lieu : les comptes actifs dont le lieu, dans leur fiche GLPI, "
+"est exactement celui-ci. Leur nombre est comparé à celui que prévoit le "
+"profil, sans changer le résultat du matériel."
+msgstr ""
+
+#: templates/equipment_tab.html.twig
+msgid "Aucune personne."
+msgstr ""
+
+#: templates/equipment_tab.html.twig
+msgid "Personnes affectées à ce lieu"
+msgstr ""
+
+#: src/PhysicalInventory.php:183
+msgid ""
+"Cette campagne est clôturée ou contient des scans : cochez la case de "
+"confirmation pour la supprimer."
+msgstr ""
+
+#: templates/physicalinventory_form.html.twig
+#, php-format
+msgid ""
+"%d scan disparaît définitivement, avec le rapport et la liste des lignes "
+"supprimées."
+msgid_plural ""
+"%d scans disparaissent définitivement, avec le rapport et la liste des "
+"lignes supprimées."
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/physicalinventory_form.html.twig
+msgid ""
+"Aucun matériel n'a été scanné : la campagne est supprimée définitivement, "
+"aucune preuve n'est perdue."
+msgstr ""
+
+#: templates/physicalinventory_form.html.twig
+msgid "Cette campagne contient déjà des scans."
+msgstr ""
+
+#: templates/physicalinventory_form.html.twig
+msgid "Cette campagne est clôturée : son rapport est une preuve d'inventaire."
+msgstr ""
+
+#: templates/physicalinventory_form.html.twig
+msgid "Exporter le rapport en CSV"
+msgstr ""
+
+#: templates/physicalinventory_form.html.twig
+msgid "J'ai compris : supprimer la campagne, ses scans et son rapport."
+msgstr ""
+
+#: templates/physicalinventory_form.html.twig
+msgid ""
+"Le matériel n'est pas modifié : une date de dernier inventaire déjà posée "
+"sur une fiche reste en place."
+msgstr ""
+
+#: templates/physicalinventory_form.html.twig
+msgid "Son rapport disparaît définitivement."
+msgstr ""
+
+#: src/Departure.php:64
+msgid "Gestion des départs"
+msgstr ""
+
+#: src/MenuSection.php:126
+msgid ""
+"En haut de la page, « Matériel à récupérer » donne le matériel encore "
+"attribué à un compte désactivé, supprimé, ou dont la date de fin est passée "
+"ou proche."
+msgstr ""
+
+#: src/MenuSection.php:128
+msgid ""
+"Dépliez aussi « Matériel à récupérer » et préparez le départ de chaque "
+"personne : une restitution groupée lui est envoyée à signer."
+msgstr ""
+
+#: templates/_badge_settings.html.twig
+msgid ""
+"Un badge est un actif personnalisé de GLPI : il se remet et se rend contre "
+"signature comme un matériel. Ce réglage ajoute les profils d'accès de chaque"
+" badge, le rappel de les retirer (départ, retour, perte, vol, date de fin) "
+"et la liste des badges à désactiver, dans Gestion des départs. Rien n'est "
+"envoyé au système de contrôle d'accès."
+msgstr ""
+
+#: templates/_recovery_block.html.twig
+#, php-format
+msgid "%d personne"
+msgid_plural "%d personnes"
+msgstr[0] ""
+msgstr[1] ""

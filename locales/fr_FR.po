@@ -18422,3 +18422,107 @@ msgstr "Choisissez de nouveau les fichiers : le navigateur ne les garde pas."
 
 msgid "Les signatures dessinées sont à refaire."
 msgstr "Les signatures dessinées sont à refaire."
+
+msgid "Regroupement (enfants compris)"
+msgstr "Regroupement (enfants compris)"
+
+msgid "Nombre de personnes prévu dans ce lieu"
+msgstr "Nombre de personnes prévu dans ce lieu"
+
+msgid "Comparé aux personnes dont ce lieu est choisi dans leur fiche GLPI. Vide : pas de contrôle."
+msgstr "Comparé aux personnes dont ce lieu est choisi dans leur fiche GLPI. Vide : pas de contrôle."
+
+#, php-format
+msgid "Nombre de personnes prévu : indiquez un nombre de 0 à %d, ou rien pour ne pas le contrôler."
+msgstr "Nombre de personnes prévu : indiquez un nombre de 0 à %d, ou rien pour ne pas le contrôler."
+
+msgid "Personnes du lieu : les comptes actifs dont le lieu, dans leur fiche GLPI, est exactement celui-ci. Leur nombre est comparé à celui que prévoit le profil, sans changer le résultat du matériel."
+msgstr "Personnes du lieu : les comptes actifs dont le lieu, dans leur fiche GLPI, est exactement celui-ci. Leur nombre est comparé à celui que prévoit le profil, sans changer le résultat du matériel."
+
+msgid "Personnes affectées à ce lieu"
+msgstr "Personnes affectées à ce lieu"
+
+msgid "Aucune personne."
+msgstr "Aucune personne."
+
+msgid "Nombre prévu"
+msgstr "Nombre prévu"
+
+#, php-format
+msgid "Affectées : %1$d, prévues : %2$d"
+msgstr "Affectées : %1$d, prévues : %2$d"
+
+msgid "Personnes affectées"
+msgstr "Personnes affectées"
+
+msgid "Personnes prévues"
+msgstr "Personnes prévues"
+
+msgid "Noms des personnes affectées"
+msgstr "Noms des personnes affectées"
+
+#, php-format
+msgid "%d personne de trop"
+msgid_plural "%d personnes de trop"
+msgstr[0] "%d personne de trop"
+msgstr[1] "%d personnes de trop"
+
+#, php-format
+msgid "%d place libre"
+msgid_plural "%d places libres"
+msgstr[0] "%d place libre"
+msgstr[1] "%d places libres"
+
+#, php-format
+msgid "%d personne que vous ne pouvez pas voir"
+msgid_plural "%d personnes que vous ne pouvez pas voir"
+msgstr[0] "%d personne que vous ne pouvez pas voir"
+msgstr[1] "%d personnes que vous ne pouvez pas voir"
+
+msgid "Cette campagne est clôturée ou contient des scans : cochez la case de confirmation pour la supprimer."
+msgstr "Cette campagne est clôturée ou contient des scans : cochez la case de confirmation pour la supprimer."
+
+msgid "Aucun matériel n'a été scanné : la campagne est supprimée définitivement, aucune preuve n'est perdue."
+msgstr "Aucun matériel n'a été scanné : la campagne est supprimée définitivement, aucune preuve n'est perdue."
+
+msgid "Cette campagne contient déjà des scans."
+msgstr "Cette campagne contient déjà des scans."
+
+msgid "Cette campagne est clôturée : son rapport est une preuve d'inventaire."
+msgstr "Cette campagne est clôturée : son rapport est une preuve d'inventaire."
+
+msgid "Son rapport disparaît définitivement."
+msgstr "Son rapport disparaît définitivement."
+
+msgid "Exporter le rapport en CSV"
+msgstr "Exporter le rapport en CSV"
+
+msgid "J'ai compris : supprimer la campagne, ses scans et son rapport."
+msgstr "J'ai compris : supprimer la campagne, ses scans et son rapport."
+
+msgid "Le matériel n'est pas modifié : une date de dernier inventaire déjà posée sur une fiche reste en place."
+msgstr "Le matériel n'est pas modifié : une date de dernier inventaire déjà posée sur une fiche reste en place."
+
+#, php-format
+msgid "%d scan disparaît définitivement, avec le rapport et la liste des lignes supprimées."
+msgid_plural "%d scans disparaissent définitivement, avec le rapport et la liste des lignes supprimées."
+msgstr[0] "%d scan disparaît définitivement, avec le rapport et la liste des lignes supprimées."
+msgstr[1] "%d scans disparaissent définitivement, avec le rapport et la liste des lignes supprimées."
+
+msgid "Un badge est un actif personnalisé de GLPI : il se remet et se rend contre signature comme un matériel. Ce réglage ajoute les profils d'accès de chaque badge, le rappel de les retirer (départ, retour, perte, vol, date de fin) et la liste des badges à désactiver, dans Gestion des départs. Rien n'est envoyé au système de contrôle d'accès."
+msgstr "Un badge est un actif personnalisé de GLPI : il se remet et se rend contre signature comme un matériel. Ce réglage ajoute les profils d'accès de chaque badge, le rappel de les retirer (départ, retour, perte, vol, date de fin) et la liste des badges à désactiver, dans Gestion des départs. Rien n'est envoyé au système de contrôle d'accès."
+
+msgid "Gestion des départs"
+msgstr "Gestion des départs"
+
+msgid "En haut de la page, « Matériel à récupérer » donne le matériel encore attribué à un compte désactivé, supprimé, ou dont la date de fin est passée ou proche."
+msgstr "En haut de la page, « Matériel à récupérer » donne le matériel encore attribué à un compte désactivé, supprimé, ou dont la date de fin est passée ou proche."
+
+msgid "Dépliez aussi « Matériel à récupérer » et préparez le départ de chaque personne : une restitution groupée lui est envoyée à signer."
+msgstr "Dépliez aussi « Matériel à récupérer » et préparez le départ de chaque personne : une restitution groupée lui est envoyée à signer."
+
+#, php-format
+msgid "%d personne"
+msgid_plural "%d personnes"
+msgstr[0] "%d personne"
+msgstr[1] "%d personnes"

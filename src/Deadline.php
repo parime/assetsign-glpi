@@ -398,8 +398,6 @@ class Deadline extends CommonGLPI
     * @return list<array<string, mixed>>
     */
    private static function accountEnds(string $month, string $last, int $now): array {
-       global $CFG_GLPI;
-
       if (!Recovery::isVisible()) {
           return [];
       }
@@ -412,7 +410,7 @@ class Deadline extends CommonGLPI
           $user = new User();
           $url = $user->getFromDB((int) $person['users_id']) && \GlpiPlugin\Assetsign\Compat\ReAuthentication::canReadUser($user, (int) $person['users_id'])
               ? User::getFormURLWithID((int) $person['users_id'])
-              : $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/recovery.php';
+              : Recovery::getUrl();
           $events[] = [
               'kind'          => DeadlineLogic::KIND_ACCOUNT_END,
               'date'          => substr((string) $person['end_date'], 0, 10),
