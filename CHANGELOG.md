@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [2.66.0] - 2027-01-01
 
+- Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).
+
 ### Added
 
 - **Plan : dotation des lieux** (#701). Deux options par plan, désactivées par défaut : une icône dans le contour des
