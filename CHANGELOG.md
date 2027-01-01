@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.64.0] - 2027-01-01
+
 ### Added
 
 - **Dotations : filtre par regroupement** (#711). La liste des utilisateurs et celle des lieux se filtrent par
