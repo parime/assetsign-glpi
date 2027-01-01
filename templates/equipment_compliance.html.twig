@@ -25,7 +25,15 @@
       {% else %}
         <h3 class="card-title mb-0"><i class="ti ti-list-check me-2"></i>{{ __('Résultat par profil', 'assetsign') }}</h3>
       {% endif %}
-      {% if profiles_url %}<a class="btn btn-outline-secondary ms-auto" href="{{ profiles_url }}"><i class="ti ti-pencil me-1"></i>{{ __('Profils de dotation', 'assetsign') }}</a>{% endif %}
+      <span class="ms-auto"></span>
+      {% if profiles_url %}<a class="btn btn-outline-secondary" href="{{ profiles_url }}"><i class="ti ti-pencil me-1"></i>{{ __('Profils de dotation', 'assetsign') }}</a>{% endif %}
+      {# Issue #700 #}
+      {% embed '@assetsign/components/help.html.twig' with {id: 'assetsign-help-equipment', subject: __('Comment le résultat est calculé', 'assetsign'), is_user: is_user} only %}
+        {% block help %}
+          <p class="fw-bold mb-1">{{ subject }}</p>
+          {{ include('@assetsign/_equipment_rules.html.twig', {is_user: is_user}, with_context = false) }}
+        {% endblock %}
+      {% endembed %}
     </div>
     {% if stats.profiles is empty %}
       <div class="card-body"><div class="empty">
@@ -63,10 +71,6 @@
       <div class="card-body border-top"><i class="ti ti-circle-dashed me-1"></i><a class="text-decoration-underline" href="{{ base }}&status=none">{{ __('Sans profil', 'assetsign') }} ({{ stats.none }})</a>
         <span class="text-secondary">{{ __('Comptés à part, jamais « non conforme ».', 'assetsign') }}</span></div>
     {% endif %}
-    <details class="card-body border-top" {{ stats.profiles is empty ? '' : 'open' }}>
-      <summary class="mb-2"><i class="ti ti-ruler-2 me-1"></i>{{ __('Comment le résultat est calculé', 'assetsign') }}</summary>
-      {{ include('@assetsign/_equipment_rules.html.twig', {is_user: is_user}, with_context = false) }}
-    </details>
   </div>
 
   <div class="card">

@@ -83,6 +83,7 @@ final class Backup
         'glpi_plugin_assetsign_checklistitems',
         'glpi_plugin_assetsign_charters',
         'glpi_plugin_assetsign_campaigns',
+        'glpi_plugin_assetsign_campaignmanagers',
         'glpi_plugin_assetsign_attestations',
         'glpi_plugin_assetsign_campaignqueues',
         'glpi_plugin_assetsign_arrivals',

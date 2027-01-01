@@ -129,6 +129,9 @@ expect "front/config.php : configuration de B"                $DENY "$(code "$P/
 expect "front/charter.form.php : charte de A"                 200   "$(code "$P/charter.form.php?id=$(id charter_A)")"
 expect "front/charter.form.php : charte de B"                 $DENY "$(code "$P/charter.form.php?id=$(id charter_B)")"
 expect "front/charterversions.php : historique de la charte de B" $NF "$(code "$P/charterversions.php?charters_id=$(id charter_B)")"
+# Issue #698 : historique ouvert depuis une campagne (celle de A fait attester du materiel : pas de charte).
+expect "front/charterversions.php : depuis une campagne de B" 404 "$(code "$P/charterversions.php?campaigns_id=$(id campaign_B)")"
+expect "front/charterversions.php : depuis une campagne sans charte" 404 "$(code "$P/charterversions.php?campaigns_id=$(id campaign_A)")"
 # Issue #605 : conformité globale d'une charte (comptes nommés et leurs signatures).
 expect "front/chartercompliance.php : charte de A"            200   "$(code "$P/chartercompliance.php?id=$(id charter_A)")"
 expect "front/chartercompliance.php : charte de B"            $DENY "$(code "$P/chartercompliance.php?id=$(id charter_B)")"

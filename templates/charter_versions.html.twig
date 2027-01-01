@@ -15,9 +15,12 @@
 {# Issue #224 : versions successives de la charte informatique, la plus recente d'abord. #}
 <div class="container-lg my-3">
   <div class="card">
-    <div class="card-header d-flex align-items-center">
+    <div class="card-header d-flex flex-wrap align-items-center gap-2">
       <h3 class="card-title mb-0"><i class="ti ti-history me-2"></i>{{ is_terms|default(false) ? __('Historique des conditions particulières', 'assetsign') : __('Historique des versions de la charte', 'assetsign') }}{% if charter_name|default('') %} : {{ charter_name }}{% endif %}</h3>
-      <a href="{{ campaigns_url }}" class="btn btn-outline-secondary ms-auto"><i class="ti ti-arrow-left me-1"></i>{{ __('Campagnes', 'assetsign') }}</a>
+      <div class="ms-auto d-flex flex-wrap gap-2">
+        {% if terms_id|default(0) > 0 %}<a href="{{ self_url }}?charters_id={{ terms_id }}" class="btn btn-outline-secondary"><i class="ti ti-history me-1"></i>{{ __('Historique des conditions particulières', 'assetsign') }}</a>{% endif %}
+        <a href="{{ campaigns_url }}" class="btn btn-outline-secondary"><i class="ti ti-arrow-left me-1"></i>{{ campaign_name|default('') ?: __('Campagnes', 'assetsign') }}</a>
+      </div>
     </div>
     <div class="card-body">
       {# Issue #517 : une charte à la fois. #}

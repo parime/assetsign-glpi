@@ -19,6 +19,7 @@ namespace GlpiPlugin\Assetsign;
 
 use CronTask;
 use Glpi\Application\View\TemplateRenderer;
+use Glpi\DBAL\QuerySubQuery;
 use Glpi\RichText\RichText;
 use GlpiPlugin\Assetsign\Pdf\PdfLanguage;
 use GlpiPlugin\Assetsign\Pdf\PdfRenderingHelpers;
@@ -106,21 +107,46 @@ class Campaign extends Compat\Base\CampaignBase
          if (!$scope instanceof CampaignScope) {
              $scope = CampaignScope::fromInput(CampaignScope::decode($scope) + $input, (int) ($input['entities_id'] ?? 0));
          }
+          // Issue #696 : responsables contrôlés aussi pour une campagne créée par l'API.
+          $managers = CampaignManagers::fromInput($input[CampaignManagers::INPUT] ?? 0);
+          CampaignManagers::assertEligible($managers, (int) ($input['entities_id'] ?? 0), !empty($input['is_recursive'] ?? 1));
       } catch (\RuntimeException $e) {
           Session::addMessageAfterRedirect(htmlescape($e->getMessage()), false, ERROR);
           return false;
       }
-       return [CampaignScope::COLUMN => $scope->toJson()] + $input;
+       unset($input[CampaignManagers::INPUT], $input['managers']);
+       return [CampaignScope::COLUMN => $scope->toJson(), '_managers' => $managers] + $input;
+   }
+
+   /** Issue #696 : responsables lus avec la campagne, par l'API aussi. */
+   public function post_getFromDB(): void {
+       parent::post_getFromDB();
+       $this->fields['managers'] = $this->managerIds();
+   }
+
+   public function post_addItem(): void {
+       parent::post_addItem();
+       CampaignManagers::replace($this->getID(), $this->input['_managers'] ?? [], false);
    }
 
    /**
-    * Issue #636 : la sélection est fixée au lancement.
+    * Issue #636 : la sélection est fixée au lancement. Issue #696 : les responsables ont leur table ; une
+    * modification par l'API suit les mêmes règles que la page de la campagne.
     *
     * @param array<string, mixed> $input
-    * @return array<string, mixed>
+    * @return array<string, mixed>|false
     */
-   public function prepareInputForUpdate($input): array {
-       unset($input[CampaignScope::COLUMN]);
+   public function prepareInputForUpdate($input) {
+       unset($input[CampaignScope::COLUMN], $input['managers']);
+      if (array_key_exists(CampaignManagers::INPUT, $input)) {
+         try {
+             $this->setManagers(CampaignManagers::fromInput($input[CampaignManagers::INPUT]));
+         } catch (\RuntimeException $e) {
+             Session::addMessageAfterRedirect(htmlescape($e->getMessage()), false, ERROR);
+             return false;
+         }
+          unset($input[CampaignManagers::INPUT]);
+      }
        return $input;
    }
 
@@ -166,6 +192,7 @@ class Campaign extends Compat\Base\CampaignBase
    public function cleanDBonPurge(): void {
        $impact = $this->getDeletionImpact();
        CampaignQueue::clear($this->getID());
+       CampaignManagers::clear($this->getID());
       foreach ($this->getAttestations() as $row) {
           $document = new \Document();
          if ((int) $row['documents_id'] > 0 && $document->getFromDB((int) $row['documents_id'])) {
@@ -233,7 +260,11 @@ class Campaign extends Compat\Base\CampaignBase
           $where[] = ['name' => ['LIKE', '%' . addcslashes($name, '%_\\') . '%']];
       }
       if (($filters['users_id_manager'] ?? 0) > 0) {
-          $where['users_id_manager'] = $filters['users_id_manager'];
+          $where[] = ['id' => new QuerySubQuery([
+              'SELECT' => 'plugin_assetsign_campaigns_id',
+              'FROM'   => CampaignManagers::TABLE,
+              'WHERE'  => ['users_id' => (int) $filters['users_id_manager']],
+          ])];
       }
 
        $campaigns = [];
@@ -247,13 +278,9 @@ class Campaign extends Compat\Base\CampaignBase
 
    /** @return array<int, string> responsables des campagnes visibles, pour le filtre de la liste */
    public static function getVisibleManagers(): array {
-       $managers = [];
-      foreach (self::findVisible() as $campaign) {
-          $id = (int) $campaign->fields['users_id_manager'];
-         if ($id > 0) {
-             $managers[$id] ??= getUserName($id);
-         }
-      }
+       $visible = array_map(static fn (self $campaign): int => $campaign->getID(), self::findVisible());
+       $ids = array_values(array_unique(array_merge(...array_values(CampaignManagers::ofAll($visible)))));
+       $managers = array_combine($ids, CampaignManagers::names($ids));
        asort($managers);
        return $managers;
    }
@@ -296,6 +323,26 @@ class Campaign extends Compat\Base\CampaignBase
       } catch (\RuntimeException $e) {
           return [['label' => __('Personnes', 'assetsign'), 'value' => $e->getMessage()]];
       }
+   }
+
+   /**
+    * Issue #696 : liste à choix multiple de GLPI pour choisir les responsables.
+    *
+    * @param list<int> $usersIds responsables déjà nommés
+    */
+   public static function managersDropdown(array $usersIds, int $entitiesId, bool $isRecursive, int $rand): string {
+       return (string) \User::dropdown([
+           'name'        => CampaignManagers::INPUT . '[]',
+           'multiple'    => true,
+           'value'       => $usersIds,
+           'right'       => 'all',
+           'entity'      => $entitiesId,
+           'entity_sons' => $isRecursive,
+           'width'       => '100%',
+           'rand'        => $rand,
+           'aria_label'  => __('Responsables de la campagne', 'assetsign'),
+           'display'     => false,
+       ]);
    }
 
    /**
@@ -356,33 +403,36 @@ class Campaign extends Compat\Base\CampaignBase
        return array_map('intval', array_column(iterator_to_array($DB->request($criteria), false), 'id'));
    }
 
-   /** @throws \RuntimeException personne hors du périmètre de la campagne */
-   private static function assertEligibleManager(int $usersId, int $entitiesId, bool $isRecursive): void {
-      if ($usersId > 0 && !self::isEligibleManager($usersId, $entitiesId, $isRecursive)) {
-          throw new \RuntimeException(__('Cette personne ne peut pas être responsable : son compte doit être actif et habilité dans l\'entité de la campagne.', 'assetsign'));
-      }
+   /** @return list<int> responsables de la campagne (issue #696) */
+   public function managerIds(): array {
+       return CampaignManagers::of($this->getID());
    }
 
    /**
-    * Issue #573 : nomme, change ou retire (0) le responsable d'une campagne ouverte.
+    * Issues #573 et #696 : choisit les responsables d'une campagne ouverte ; une liste vide les retire tous.
+    * Un responsable déjà nommé qui a perdu son accès peut rester dans la liste : il n'y gagne rien, et les
+    * autres se changent sans avoir à le retirer.
     *
-    * @throws \RuntimeException campagne clôturée ou permanente, personne hors du périmètre
+    * @param list<int> $usersIds
+    * @throws \RuntimeException campagne clôturée ou permanente, personne ajoutée hors du périmètre
     */
-   public function setManager(int $usersId): void {
+   public function setManagers(array $usersIds): void {
       if (!$this->isOpen() || $this->isOnDemand()) {
-          throw new \RuntimeException(__('Le responsable de cette campagne ne peut plus être modifié.', 'assetsign'));
+          throw new \RuntimeException(__('Les responsables de cette campagne ne peuvent plus être modifiés.', 'assetsign'));
       }
-       self::assertEligibleManager($usersId, (int) $this->fields['entities_id'], !empty($this->fields['is_recursive']));
-       $this->update(['id' => $this->getID(), 'users_id_manager' => max(0, $usersId)]);
+       $added = array_values(array_diff($usersIds, $this->managerIds()));
+       CampaignManagers::assertEligible($added, (int) $this->fields['entities_id'], !empty($this->fields['is_recursive']));
+       CampaignManagers::replace($this->getID(), $usersIds);
+       $this->fields['managers'] = $this->managerIds();
    }
 
    /**
-    * Issue #573 : la personne suit cette campagne en libre-service : elle en est la responsable et
+    * Issue #573 : la personne suit cette campagne en libre-service : elle en est responsable et
     * reste habilitée dans son périmètre (vérifié à chaque accès, pas seulement à la nomination).
     */
    public function canBeFollowedBy(int $usersId): bool {
        return $usersId > 0
-           && (int) ($this->fields['users_id_manager'] ?? 0) === $usersId
+           && in_array($usersId, $this->managerIds(), true)
            && self::isEligibleManager($usersId, (int) $this->fields['entities_id'], !empty($this->fields['is_recursive']));
    }
 
@@ -398,7 +448,11 @@ class Campaign extends Compat\Base\CampaignBase
       }
       foreach ($DB->request([
               'FROM'  => self::getTable(),
-              'WHERE' => ['users_id_manager' => $usersId],
+              'WHERE' => ['id' => new QuerySubQuery([
+                  'SELECT' => 'plugin_assetsign_campaigns_id',
+                  'FROM'   => CampaignManagers::TABLE,
+                  'WHERE'  => ['users_id' => $usersId],
+              ])],
               'ORDER' => ['status ASC', 'date_creation DESC'],
           ]) as $row
       ) {
@@ -450,7 +504,7 @@ class Campaign extends Compat\Base\CampaignBase
     * Issue #636 : `groups`, `profiles`, `excluded_groups` et `excluded_profiles` choisissent les personnes
     * (CampaignScope) ; sans eux, toutes celles de l'entité.
     *
-    * @param array{name: string, entities_id: int, is_recursive: bool, groups?: mixed, profiles?: mixed, excluded_groups?: mixed, excluded_profiles?: mixed, date_deadline: string, type?: int, only_outdated?: bool, charters_id?: int, users_id_manager?: int, users_ids?: list<int>} $input
+    * @param array{name: string, entities_id: int, is_recursive: bool, groups?: mixed, profiles?: mixed, excluded_groups?: mixed, excluded_profiles?: mixed, date_deadline: string, type?: int, only_outdated?: bool, charters_id?: int, users_id_manager?: int|list<int>, users_ids?: list<int>} $input
     * @throws \RuntimeException campagne de charte sans charte configurée pour l'entité, ou responsable
     *   hors du périmètre (issue #573), ou groupe ou profil refusé (issue #636)
     */
@@ -541,8 +595,8 @@ class Campaign extends Compat\Base\CampaignBase
       if ($type === CampaignLogic::TYPE_OFFICE && !FloorPlan::isEnabled((int) $input['entities_id'])) {
           throw new \RuntimeException(__('Activez d\'abord « Placer le matériel sur le plan des locaux » dans la configuration de cette entité.', 'assetsign'));
       }
-       $managerId = max(0, (int) ($input['users_id_manager'] ?? 0));
-       self::assertEligibleManager($managerId, (int) $input['entities_id'], (bool) $input['is_recursive']);
+       $managers = CampaignManagers::fromInput($input[CampaignManagers::INPUT] ?? 0);
+       CampaignManagers::assertEligible($managers, (int) $input['entities_id'], (bool) $input['is_recursive']);
        $scope = CampaignScope::fromInput($input, (int) $input['entities_id']);
        $selected = null;
       if ($type === CampaignLogic::TYPE_CHARTER && isset($input['users_ids'])) {
@@ -614,7 +668,7 @@ class Campaign extends Compat\Base\CampaignBase
            'date_deadline'   => $input['date_deadline'] !== '' ? $input['date_deadline'] : null,
            'status'          => CampaignLogic::CAMPAIGN_OPEN,
            'users_id'        => Session::getLoginUserID() ?: 0,
-           'users_id_manager' => $managerId,
+           CampaignManagers::INPUT => $managers,
            // Issue #587 : périmètre d'origine, pour synchroniser la liste plus tard.
            'resign_scope'    => match (true) {
                $selected !== null   => CampaignLogic::SCOPE_SELECTION,
@@ -748,6 +802,28 @@ class Campaign extends Compat\Base\CampaignBase
        $id = (int) ($this->fields['plugin_assetsign_charters_id'] ?? 0);
        $charter = new Charter();
        return $this->isCharter() && $id > 0 && $charter->getFromDB($id) ? $charter : null;
+   }
+
+   /**
+    * Issue #698 : historique des versions de la charte de cette campagne, et d'elle seule. Chaîne vide si la
+    * campagne n'en fait pas signer, ou si la charte n'est pas visible de la session.
+    */
+   public function versionsUrl(): string {
+       global $CFG_GLPI;
+
+       return $this->hasVisibleCharter() ? $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/charterversions.php?campaigns_id=' . $this->getID() : '';
+   }
+
+   /** Charte de la campagne lisible par la session ; vrai pour la charte historique sans fiche (issue #517). */
+   public function hasVisibleCharter(): bool {
+      if (!$this->isCharter()) {
+          return false;
+      }
+       $charter = $this->getCharter();
+      if ($charter === null) {
+          return (int) ($this->fields['plugin_assetsign_charters_id'] ?? 0) === 0;
+      }
+       return (bool) Session::haveAccessToEntity((int) $charter->fields['entities_id'], !empty($charter->fields['is_recursive']));
    }
 
    /** Issue #517 : campagne permanente des signatures à la demande (« Mes chartes informatiques »). */
@@ -1519,7 +1595,6 @@ class Campaign extends Compat\Base\CampaignBase
                 `date_deadline` date DEFAULT NULL,
                 `status` tinyint NOT NULL DEFAULT 0,
                 `users_id` int unsigned NOT NULL DEFAULT 0,
-                `users_id_manager` int unsigned NOT NULL DEFAULT 0,
                 `tickets_id` int unsigned NOT NULL DEFAULT 0,
                 `date_creation` timestamp NULL DEFAULT NULL,
                 `date_mod` timestamp NULL DEFAULT NULL,
@@ -1527,8 +1602,7 @@ class Campaign extends Compat\Base\CampaignBase
                 KEY `entities_id` (`entities_id`),
                 KEY `status` (`status`),
                 KEY `type` (`type`),
-                KEY `plugin_assetsign_charters_id` (`plugin_assetsign_charters_id`),
-                KEY `users_id_manager` (`users_id_manager`)
+                KEY `plugin_assetsign_charters_id` (`plugin_assetsign_charters_id`)
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;");
       } else if (!$DB->fieldExists($table, 'type')) {
           // Issue #204 : campagnes de charte informatique.
@@ -1556,12 +1630,6 @@ class Campaign extends Compat\Base\CampaignBase
           $migration->addKey($table, 'plugin_assetsign_charters_id');
           $migration->migrationOneTable($table);
       }
-       // Issue #573 : responsable de la campagne.
-      if (!$DB->fieldExists($table, 'users_id_manager')) {
-          $migration->addField($table, 'users_id_manager', 'fkey', ['after' => 'users_id']);
-          $migration->addKey($table, 'users_id_manager');
-          $migration->migrationOneTable($table);
-      }
        // Issue #587 : périmètre d'origine. Une campagne de charte déjà lancée ne dit pas si elle visait
        // tout le monde ou les seuls signataires d'une ancienne version : signalé dans l'aperçu.
       if (!$DB->fieldExists($table, 'resign_scope')) {
@@ -1571,5 +1639,7 @@ class Campaign extends Compat\Base\CampaignBase
       }
        // Issue #636 : plusieurs groupes et profils, à inclure et à exclure.
        CampaignScope::migrate($migration, $table);
+       // Issue #696 : plusieurs responsables.
+       CampaignManagers::install($migration);
    }
 }

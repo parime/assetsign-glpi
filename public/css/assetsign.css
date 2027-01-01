@@ -652,6 +652,17 @@
         display: none;
     }
 
+    /* Issue #698 : les filtres de l'en-tête restent au-dessus des lignes empilées, avec leur libellé. */
+    .assetsign-stack thead.assetsign-filters,
+    .assetsign-stack .assetsign-filters th {
+        display: block;
+        width: 100%;
+    }
+
+    .assetsign-stack .assetsign-filters tr:not(.assetsign-filter-row) {
+        display: none;
+    }
+
     .assetsign-stack > tbody > tr {
         padding: 0.5rem 0;
         border-top: var(--tblr-border-width, 1px) solid var(--tblr-border-color, #e6e7e9);
@@ -712,4 +723,95 @@
 
 .assetsign-sheet-block[open] > summary .assetsign-sheet-block-arrow {
     transform: rotate(90deg);
+}
+
+/* Issue #698 : filtres d'une liste dans l'en-tête du tableau ; le titre de la colonne sert de libellé visible. */
+.table .assetsign-filter-row > th {
+    padding-top: 0.25rem;
+    padding-bottom: 0.5rem;
+    font-size: inherit;
+    letter-spacing: normal;
+    text-transform: none;
+}
+
+@media (min-width: 768px) {
+    .assetsign-filter-row label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    .assetsign-filter-row .form-control,
+    .assetsign-filter-row .form-select {
+        min-width: 9rem;
+    }
+}
+
+/* Aide derrière un bouton « ? » (templates/components/help.html.twig). */
+.assetsign-help {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    min-width: 24px;
+    height: 1.75rem;
+    min-height: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--tblr-body-color);
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.assetsign-help:hover,
+.assetsign-help[aria-expanded="true"] {
+    background: color-mix(in srgb, var(--tblr-body-color) 12%, transparent);
+}
+
+.assetsign-help:focus-visible {
+    outline: 2px solid var(--tblr-body-color);
+    outline-offset: 1px;
+}
+
+/* Le texte ouvert passe sous toute la ligne de son bouton. */
+.assetsign-help-text {
+    flex: 0 0 100%;
+    order: 1;
+    padding: 0.5rem 0.75rem;
+    border-left: 3px solid var(--tblr-info);
+    background: color-mix(in srgb, var(--tblr-body-color) 5%, transparent);
+    color: var(--tblr-body-color);
+    font-size: 0.875rem;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+}
+
+.assetsign-help-text[hidden] {
+    display: none;
+}
+
+.assetsign-help-text .text-secondary {
+    color: inherit !important;
+}
+
+.assetsign-help-text > :last-child {
+    margin-bottom: 0;
+}
+
+/* Sans JavaScript, le texte est affiché et le bouton, sans effet, ne l'est pas. */
+@media (scripting: none) {
+    .assetsign-help {
+        display: none;
+    }
+
+    .assetsign-help-text[hidden] {
+        display: block;
+    }
 }

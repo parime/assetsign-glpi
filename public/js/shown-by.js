@@ -14,8 +14,8 @@
  */
 
 /**
- * Issue #654 : un bloc [data-assetsign-shown-by="<id d'une case>"] n'est montré que si la case est
- * cochée. Il est seulement masqué : ses champs restent envoyés et gardent leur valeur, et sortent de
+ * Issue #654 : un bloc [data-assetsign-shown-by="<id d'une case ou d'un bouton radio>"] n'est montré que si
+ * elle est cochée. Il est seulement masqué : ses champs restent envoyés et gardent leur valeur, et sortent de
  * la tabulation. Sans JavaScript, tout reste visible.
  */
 (function () {
@@ -40,7 +40,11 @@
             });
         }
 
-        box.addEventListener('change', sync);
+        // Un bouton radio ne prévient pas quand un autre choix le décoche.
+        var group = box.type === 'radio' && box.form
+            ? Array.prototype.filter.call(box.form.elements, function (field) { return field.type === 'radio' && field.name === box.name; })
+            : [box];
+        group.forEach(function (field) { field.addEventListener('change', sync); });
         sync();
     });
 })();

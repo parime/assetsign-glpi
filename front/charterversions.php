@@ -34,7 +34,17 @@ $entitiesId = Session::getActiveEntity();
 // Issue #517 : historique d'une charte précise (sinon la charte par défaut de l'entité active).
 $charter = null;
 $chartersId = (int) ($_GET['charters_id'] ?? 0);
-if ($chartersId > 0) {
+// Issue #698 : depuis une campagne, l'historique de sa charte seulement.
+$campaign = null;
+if (isset($_GET['campaigns_id'])) {
+   $campaign = new Campaign();
+   $campaignsId = (int) $_GET['campaigns_id'];
+   if (!$campaign->getFromDB($campaignsId) || !$campaign->can($campaignsId, READ) || !$campaign->hasVisibleCharter()) {
+       throw new \Glpi\Exception\Http\NotFoundHttpException();
+   }
+   $charter = $campaign->getCharter();
+   $entitiesId = (int) $campaign->fields['entities_id'];
+} else if ($chartersId > 0) {
     $charter = new Charter();
    if (!$charter->getFromDB($chartersId)
         || !Session::haveAccessToEntity((int) $charter->fields['entities_id'], (bool) $charter->fields['is_recursive'])
@@ -46,7 +56,7 @@ if ($chartersId > 0) {
 }
 // La charte historique dépend de l'entité : celle d'une sous-entité se lit dans son entité.
 $versionsEntity = $entitiesId;
-if ($charter !== null && $charter->isHandoverTemplateSource()
+if ($campaign === null && $charter !== null && $charter->isHandoverTemplateSource()
     && in_array((int) $charter->fields['entities_id'], array_map('intval', getSonsOf('glpi_entities', $entitiesId)), true)
 ) {
     $versionsEntity = (int) $charter->fields['entities_id'];
@@ -67,7 +77,7 @@ TemplateRenderer::getInstance()->display('@assetsign/charter_versions.html.twig'
     ),
     'charter_name'     => $charter !== null ? (string) $charter->fields['name'] : '',
     'can_view_content' => $canViewContent,
-    'charters'      => array_map(
+    'charters'      => $campaign !== null ? [] : array_map(
         // Mêmes chartes que la rubrique Chartes informatiques de la configuration.
         static fn (array $c): array => ['id' => $c['id'], 'name' => $c['name']],
         Charter::listForConfig($entitiesId, $isTerms)
@@ -75,7 +85,10 @@ TemplateRenderer::getInstance()->display('@assetsign/charter_versions.html.twig'
     'current_id'    => $charter?->getID() ?? 0,
     'is_terms'      => $isTerms,
     'undistributed' => !$isTerms && Campaign::isCurrentCharterUndistributed($versionsEntity, $charter),
-    'campaigns_url' => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/campaign.php',
+    // Retour à la campagne d'où vient le lien. Sinon, accès aux conditions particulières, qui ont leur propre historique.
+    'campaigns_url' => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/campaign' . ($campaign !== null ? '.form.php?id=' . $campaign->getID() : '.php'),
+    'campaign_name' => $campaign !== null ? (string) $campaign->fields['name'] : '',
+    'terms_id'      => $campaign === null && !$isTerms ? (int) (Charter::listForConfig($entitiesId, true)[0]['id'] ?? 0) : 0,
     'self_url'      => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/charterversions.php',
 ]);
 

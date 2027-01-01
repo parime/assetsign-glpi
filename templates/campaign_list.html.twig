@@ -17,10 +17,20 @@
   <div class="card">
     <div class="card-header d-flex flex-wrap align-items-center gap-2">
       <h3 class="card-title mb-0"><i class="ti ti-clipboard-check me-2"></i>{{ _n('Campagne d\'attestation', 'Campagnes d\'attestation', 2, 'assetsign') }}</h3>
+      {# Issue #698 : ce que fait chaque type de campagne. #}
+      {% embed '@assetsign/components/help.html.twig' with {id: 'assetsign-help-campaigns', subject: __('Types de campagne', 'assetsign'), office_ready: office_ready|default(false)} only %}
+        {% block help %}
+          <p class="mb-2">{{ __('Inventaire contradictoire : chaque personne confirme en signant la liste du matériel qu\'elle détient, ou signale un écart. Preuve attendue en audit (ISO 27001 A.5.9, inventaire des actifs).', 'assetsign') }}</p>
+          <p class="mb-2">{{ __('Charte informatique : chaque personne signe la charte, renouvelable automatiquement chaque année (Configuration). Preuve de sensibilisation (ISO 27001 A.5.10 et A.6.3).', 'assetsign') }}</p>
+          {# Issue #670 #}
+          {% if office_ready %}<p class="mb-2">{{ __('Bureau d\'appartenance : chaque personne confirme le lieu de sa fiche GLPI, montré sur le plan s\'il y est dessiné, ou signale qu\'il est faux. Vous appliquez les corrections depuis le suivi.', 'assetsign') }}</p>{% endif %}
+        {% endblock %}
+      {% endembed %}
       {% if can_create %}
         <a href="{{ form_url }}" class="btn btn-primary ms-auto"><i class="ti ti-plus me-1"></i>{{ __('Nouvelle campagne', 'assetsign') }}</a>
       {% endif %}
     </div>
+    {% if outdated_charters|default([]) is not empty %}
     <div class="card-body pb-2">
       {% for outdated in outdated_charters|default([]) %}
         {# Issue #224 : nouvelle version de la charte, pas encore diffusee (une alerte par charte, #517). #}
@@ -40,69 +50,61 @@
           {% endif %}
         </div>
       {% endfor %}
-      <p class="mb-2"><a href="{{ versions_url }}"><i class="ti ti-history me-1"></i>{{ __('Historique des versions de la charte', 'assetsign') }}</a>
-        {% if terms_versions_id > 0 %}<a href="{{ versions_url }}?charters_id={{ terms_versions_id }}" class="ms-3"><i class="ti ti-history me-1"></i>{{ __('Historique des conditions particulières', 'assetsign') }}</a>{% endif %}</p>
-      <p class="text-muted">{{ __('Inventaire contradictoire : chaque personne confirme en signant la liste du matériel qu\'elle détient, ou signale un écart. Preuve attendue en audit (ISO 27001 A.5.9, inventaire des actifs).', 'assetsign') }}</p>
-      <p class="text-muted">{{ __('Charte informatique : chaque personne signe la charte, renouvelable automatiquement chaque année (Configuration). Preuve de sensibilisation (ISO 27001 A.5.10 et A.6.3).', 'assetsign') }}</p>
-      {# Issue #670 #}
-      {% if office_ready|default(false) %}<p class="text-muted">{{ __('Bureau d\'appartenance : chaque personne confirme le lieu de sa fiche GLPI, montré sur le plan s\'il y est dessiné, ou signale qu\'il est faux. Vous appliquez les corrections depuis le suivi.', 'assetsign') }}</p>{% endif %}
     </div>
-    {# Issue #573 : filtres de la liste. #}
-    {% set is_filtered = filters.status or filters.name or filters.users_id_manager %}
-    {% if rows is not empty or is_filtered %}
-      <div class="card-body py-2">
-        <form method="get" action="{{ list_url }}" class="row g-2 align-items-end">
-          <div class="col-md-3">
-            <label class="form-label" for="campaign-filter-status">{{ __('Statut') }}</label>
-            <select class="form-select" name="status" id="campaign-filter-status">
-              <option value="">{{ __('Toutes les campagnes', 'assetsign') }}</option>
-              {% for value, label in status_filters %}
-                <option value="{{ value }}"{{ filters.status == value ? ' selected' : '' }}>{{ label }}</option>
-              {% endfor %}
-            </select>
-          </div>
-          <div class="col-md-3">
-            <label class="form-label" for="campaign-filter-name">{{ __('Nom de la campagne', 'assetsign') }}</label>
-            <input type="search" class="form-control" name="name" id="campaign-filter-name" maxlength="255" value="{{ filters.name }}">
-          </div>
-          {% if managers is not empty %}
-            <div class="col-md-3">
-              <label class="form-label" for="campaign-filter-manager">{{ __('Responsable de la campagne', 'assetsign') }}</label>
-              <select class="form-select" name="users_id_manager" id="campaign-filter-manager">
-                <option value="0">{{ __('Tous les responsables', 'assetsign') }}</option>
-                {% for value, label in managers %}
-                  <option value="{{ value }}"{{ filters.users_id_manager == value ? ' selected' : '' }}>{{ label }}</option>
-                {% endfor %}
-              </select>
-            </div>
-          {% endif %}
-          <div class="col-md-auto">
-            <button type="submit" class="btn btn-outline-secondary"><i class="ti ti-filter me-1"></i>{{ __('Filtrer', 'assetsign') }}</button>
-            {% if is_filtered %}<a href="{{ list_url }}" class="btn btn-link">{{ __('Réinitialiser', 'assetsign') }}</a>{% endif %}
-          </div>
-        </form>
-      </div>
     {% endif %}
-    {% if rows is empty %}
-      <div class="card-body"><div class="empty"><p class="empty-title">{{ is_filtered ? __('Aucune campagne ne correspond à ces filtres', 'assetsign') : __('Aucune campagne pour l\'instant', 'assetsign') }}</p>{% if not is_filtered and can_create %}<div class="empty-action"><a href="{{ form_url }}" class="btn btn-outline-primary"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Nouvelle campagne', 'assetsign') }}</a></div>{% endif %}</div></div>
+    {# Issue #573 : filtres de la liste ; issue #698 : dans l'en-tête du tableau. #}
+    {% set is_filtered = filters.status or filters.name or filters.users_id_manager %}
+    {% if rows is empty and not is_filtered %}
+      <div class="card-body"><div class="empty"><p class="empty-title">{{ __('Aucune campagne pour l\'instant', 'assetsign') }}</p>{% if can_create %}<div class="empty-action"><a href="{{ form_url }}" class="btn btn-outline-primary"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Nouvelle campagne', 'assetsign') }}</a></div>{% endif %}</div></div>
     {% else %}
-      <div class="table-responsive">
+      <form method="get" action="{{ list_url }}" class="table-responsive">
         <table class="table table-vcenter card-table assetsign-stack">
-          <thead>
+          <thead class="assetsign-filters">
             <tr>
               <th>{{ __('Campagne', 'assetsign') }}</th>
-              <th>{{ __('Responsable de la campagne', 'assetsign') }}</th>
+              <th>{{ __('Responsables', 'assetsign') }}</th>
               <th>{{ __('Date limite', 'assetsign') }}</th>
               <th>{{ __('Taux de réponse', 'assetsign') }}</th>
               <th>{{ __('Écarts', 'assetsign') }}</th>
-              <th>{{ __('Statut') }}</th>
+              <th colspan="2">{{ __('Statut') }}</th>
+            </tr>
+            <tr class="assetsign-filter-row">
+              <th>
+                <label class="form-label" for="campaign-filter-name">{{ __('Nom de la campagne', 'assetsign') }}</label>
+                <input type="search" class="form-control form-control-sm" name="name" id="campaign-filter-name" maxlength="255" value="{{ filters.name }}">
+              </th>
+              <th>
+                {% if managers is not empty %}
+                  <label class="form-label" for="campaign-filter-manager">{{ __('Responsable de la campagne', 'assetsign') }}</label>
+                  <select class="form-select form-select-sm" name="users_id_manager" id="campaign-filter-manager">
+                    <option value="0">{{ __('Tous les responsables', 'assetsign') }}</option>
+                    {% for value, label in managers %}
+                      <option value="{{ value }}"{{ filters.users_id_manager == value ? ' selected' : '' }}>{{ label }}</option>
+                    {% endfor %}
+                  </select>
+                {% endif %}
+              </th>
+              <th class="d-none d-md-table-cell" colspan="3"></th>
+              <th>
+                <label class="form-label" for="campaign-filter-status">{{ __('Statut') }}</label>
+                <select class="form-select form-select-sm" name="status" id="campaign-filter-status">
+                  <option value="">{{ __('Toutes les campagnes', 'assetsign') }}</option>
+                  {% for value, label in status_filters %}
+                    <option value="{{ value }}"{{ filters.status == value ? ' selected' : '' }}>{{ label }}</option>
+                  {% endfor %}
+                </select>
+              </th>
+              <th class="w-1 text-nowrap">
+                <button type="submit" class="btn btn-sm btn-icon btn-outline-secondary" aria-label="{{ __('Filtrer', 'assetsign') }}" title="{{ __('Filtrer', 'assetsign') }}"><i class="ti ti-filter" aria-hidden="true"></i></button>
+                {% if is_filtered %}<a href="{{ list_url }}" class="btn btn-sm btn-icon btn-outline-secondary" aria-label="{{ __('Réinitialiser', 'assetsign') }}" title="{{ __('Réinitialiser', 'assetsign') }}"><i class="ti ti-filter-off" aria-hidden="true"></i></a>{% endif %}
+              </th>
             </tr>
           </thead>
           <tbody>
             {% for row in rows %}
               <tr>
                 <td><a href="{{ form_url }}?id={{ row.id }}">{{ row.name }}</a>{% if row.is_charter %} <span class="badge bg-primary-subtle text-primary-emphasis">{{ row.is_terms ? __('Conditions particulières', 'assetsign') : __('Charte informatique', 'assetsign') }}</span>{% endif %}{% if row.is_office|default(false) %} <span class="badge bg-info-subtle text-info-emphasis"><i class="ti ti-map-pin me-1"></i>{{ __('Confirmation du bureau', 'assetsign') }}</span>{% endif %}{% if row.is_on_demand %} <span class="badge bg-info-subtle text-info-emphasis">{{ __('Signature à la demande', 'assetsign') }}</span>{% endif %}<div class="text-muted small">{{ row.date_creation|formatted_datetime }}</div></td>
-                <td data-label="{{ __('Responsable de la campagne', 'assetsign') }}">{{ row.manager ?: '-' }}</td>
+                <td data-label="{{ __('Responsables', 'assetsign') }}">{{ row.managers|join(', ') ?: '-' }}</td>
                 <td data-label="{{ __('Date limite', 'assetsign') }}">{{ row.date_deadline ? row.date_deadline|formatted_date : '-' }}</td>
                 <td data-label="{{ __('Taux de réponse', 'assetsign') }}">
                   <div class="d-flex align-items-center gap-2">
@@ -111,12 +113,14 @@
                   </div>
                 </td>
                 <td data-label="{{ __('Écarts', 'assetsign') }}">{% if row.stats.discrepancy > 0 %}<span class="badge bg-warning-subtle text-warning-emphasis">{{ row.stats.discrepancy }}</span>{% else %}0{% endif %}</td>
-                <td data-label="{{ __('Statut') }}"><span class="badge {{ row.is_open ? 'bg-primary-subtle text-primary-emphasis' : 'bg-secondary-subtle text-secondary-emphasis' }}">{{ row.is_open ? __('Ouverte', 'assetsign') : __('Clôturée', 'assetsign') }}</span></td>
+                <td data-label="{{ __('Statut') }}" colspan="2"><span class="badge {{ row.is_open ? 'bg-primary-subtle text-primary-emphasis' : 'bg-secondary-subtle text-secondary-emphasis' }}">{{ row.is_open ? __('Ouverte', 'assetsign') : __('Clôturée', 'assetsign') }}</span></td>
               </tr>
+            {% else %}
+              <tr><td colspan="7" class="text-center text-muted">{{ __('Aucune campagne ne correspond à ces filtres', 'assetsign') }}</td></tr>
             {% endfor %}
           </tbody>
         </table>
-      </div>
+      </form>
     {% endif %}
   </div>
 </div>

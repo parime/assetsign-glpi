@@ -21,6 +21,7 @@
 
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Assetsign\Campaign;
+use GlpiPlugin\Assetsign\CampaignManagers;
 use GlpiPlugin\Assetsign\Charter;
 use GlpiPlugin\Assetsign\Profile;
 
@@ -38,7 +39,9 @@ $filters = [
     'users_id_manager' => (int) ($_GET['users_id_manager'] ?? 0),
 ];
 $rows = [];
-foreach (Campaign::findVisible($filters) as $campaign) {
+$campaigns = Campaign::findVisible($filters);
+$managers = CampaignManagers::ofAll(array_map(static fn (Campaign $campaign): int => $campaign->getID(), $campaigns));
+foreach ($campaigns as $campaign) {
     $row = $campaign->fields;
     $rows[] = [
         'id'            => (int) $row['id'],
@@ -51,7 +54,7 @@ foreach (Campaign::findVisible($filters) as $campaign) {
         'date_deadline' => $row['date_deadline'],
         'date_creation' => $row['date_creation'],
         'stats'         => $campaign->getStats(),
-        'manager'       => (int) $row['users_id_manager'] > 0 ? getUserName((int) $row['users_id_manager']) : '',
+        'managers'      => CampaignManagers::names($managers[(int) $row['id']] ?? []),
     ];
 }
 
@@ -93,8 +96,6 @@ TemplateRenderer::getInstance()->display('@assetsign/campaign_list.html.twig', [
     'managers'       => Campaign::getVisibleManagers(),
     'list_url'       => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/campaign.php',
     'outdated_charters' => $outdatedCharters,
-    'versions_url'     => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/charterversions.php',
-    'terms_versions_id' => Charter::listForConfig($activeEntity, true)[0]['id'] ?? 0,
     'active_entity'    => $activeEntity,
     'form_url'   => $CFG_GLPI['root_doc'] . '/plugins/assetsign/front/campaign.form.php',
     'can_create' => Session::haveRight(Profile::RIGHT_ASSETSIGN, UPDATE),

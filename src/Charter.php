@@ -766,8 +766,8 @@ class Charter extends Compat\Base\CharterBase
            'configured'        => $configured,
            'content_changed'   => $configured && Campaign::contentChangedSinceRevision($this, $entitiesId),
            'outdated_signers'  => $configured ? count(Campaign::outdatedSignerIds($entitiesId, $this)) : 0,
-           // L'historique se consulte depuis la page des campagnes (exploitation), pas depuis les réglages.
-           'campaigns_label'   => Campaign::getTypeName(2),
+           // L'historique se consulte depuis la page des chartes (exploitation), pas depuis les réglages.
+           'charters_label'    => self::shortTypeName(2),
            'back_url'          => self::getListUrl($isTerms, $entitiesId),
            'action'            => $formUrl,
        ]);
