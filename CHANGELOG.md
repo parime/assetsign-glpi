@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.66.0] - 2027-01-01
+
 ### Added
 
 - **Plan : dotation des lieux** (#701). Deux options par plan, désactivées par défaut : une icône dans le contour des
