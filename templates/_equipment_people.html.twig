@@ -14,7 +14,7 @@
  #}
 {# Issue #695 : personnes affectées à un lieu, et écart avec le nombre prévu par le profil. Variable : people. #}
 {% if people.expected is not null %}
-  <div class="mb-1">
+  <div class="mb-1" data-assetsign-gap="{{ people.gap }}">
     {% if people.gap > 0 %}
       <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-alert-triangle me-1"></i>{{ _n('%d personne de trop', '%d personnes de trop', people.gap, 'assetsign')|format(people.gap) }}</span>
     {% elseif people.gap < 0 %}

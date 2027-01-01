@@ -583,14 +583,14 @@ final class GroupingTest extends AssetsignTestCase
       $grouping = $this->grouping('Transfert', 0, ['is_recursive' => 1]);
       $person = $this->person('Transfert', $grouping);
       $place = $this->place('Transfert', $grouping);
-      $withUser = $this->asset('avec personne', ['users_id' => $person->getID()]);
+      $withUser = $this->asset('avec détenteur', ['users_id' => $person->getID()]);
       $withPlace = $this->asset('avec lieu', ['locations_id' => $place->getID()]);
       self::assertCount(2, $this->names(GroupingStats::ASSETS, $grouping));
 
       (new Transfer())->moveItems([Computer::class => [$withUser => $withUser, $withPlace => $withPlace]], $target, ['keep_location' => 1]);
 
       $stats = new GroupingStats([$target]);
-      self::assertSame(['avec personne'], array_column($stats->items(GroupingStats::ASSETS, $grouping, false, 0, 9)['rows'], 'name'));
+      self::assertSame(['avec détenteur'], array_column($stats->items(GroupingStats::ASSETS, $grouping, false, 0, 9)['rows'], 'name'));
       self::assertSame(['avec lieu'], array_column($stats->items(GroupingStats::ASSETS, GroupingStats::NONE, false, 0, 9)['rows'], 'name'));
       self::assertSame($grouping, GroupingAllocation::chosenFor($place), 'le lieu d\'origine ne change pas');
    }

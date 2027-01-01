@@ -685,7 +685,9 @@ foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
 $ids['responsable'] = $userId('securite-responsable', $a);
 foreach (['responsable' => ['securite-responsable', $a, 0], 'equipier_A' => ['securite-equipier-a', $a, $ids['responsable']],
     'equipier_admin' => ['securite-equipier-admin', $a, (int) Session::getLoginUserID()],
-    'autre_A' => ['securite-autre-a', $a, $ids['technician']], 'equipier_B' => ['securite-equipier-b', $b, $ids['responsable']]] as $key => [$login, $entity, $supervisor]) {
+    'autre_A' => ['securite-autre-a', $a, $ids['technician']], 'equipier_B' => ['securite-equipier-b', $b, $ids['responsable']],
+    // Issue #695 : personnes affectees au lieu de A.
+    'occupant_A' => ['securite-occupant-a', $a, 0], 'occupant_B' => ['securite-occupant-b', $b, 0]] as $key => [$login, $entity, $supervisor]) {
     $person = $userId($login, $entity);
     $ids[$key] = $person;
     $DB->update('glpi_users', ['entities_id' => $entity, 'is_active' => 1, 'users_id_supervisor' => $supervisor], ['id' => $person]);
@@ -759,7 +761,7 @@ foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
         ], ['itemtype' => $targetType, 'items_id' => $targetId]);
     }
     // Issue #695 : deux personnes dans le lieu de A, dont une que le technicien de A ne peut pas voir.
-    $DB->update('glpi_users', ['locations_id' => $ids['equipment_place_A']], ['id' => $ids['equipier_' . $suffix]]);
+    $DB->update('glpi_users', ['locations_id' => $ids['equipment_place_A']], ['id' => $ids['occupant_' . $suffix]]);
     $DB->update('glpi_plugin_assetsign_equipmentprofiles', ['expected_people' => 1], ['id' => $ids['equipment_location_' . $suffix]]);
     // Issue #652 : dérogation en cours pour le lieu.
     $DB->updateOrInsert('glpi_plugin_assetsign_equipmentexemptions', [

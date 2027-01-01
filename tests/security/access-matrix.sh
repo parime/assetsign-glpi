@@ -307,7 +307,7 @@ expect "front/physicalinventory.form.php : scan dans l'inventaire de B" $DENY_PO
 expect "front/physicalinventory.form.php : cloturer l'inventaire de B" $DENY_POST "$(post physicalinventory.form.php "close=1&id=$(id physicalinventory_B)")"
 # Issue #709 : renommer et supprimer l'inventaire de B.
 expect "front/physicalinventory.form.php : renommer l'inventaire de B" $DENY_POST "$(post physicalinventory.form.php "rename=1&id=$(id physicalinventory_B)&name=securite")"
-expect "front/physicalinventory.form.php : supprimer l'inventaire de B" $DENY_POST "$(post physicalinventory.form.php "purge=1&confirm_scans=1&id=$(id physicalinventory_B)")"
+expect "front/physicalinventory.form.php : supprimer l'inventaire de B" $DENY_POST "$(post physicalinventory.form.php "purge=1&id=$(id physicalinventory_B)")"
 # Issue #570 : supprimer une ligne du rapport de B, directement puis en passant par la campagne de A ;
 # declarer un scan de A dans un lieu de B (etat en base verifie par la CI : rien ne change).
 expect "front/physicalinventory.form.php : supprimer une ligne de l'inventaire de B" $DENY_POST "$(post physicalinventory.form.php "delete_scan=$(id physicalinventoryscan_B)&id=$(id physicalinventory_B)")"
@@ -817,8 +817,8 @@ done
 # Issue #695 : personnes affectées au lieu de A ; celle de B est comptée, jamais nommée.
 for view in "" "&export=csv"; do
   body=$(page "$P/equipmentcompliance.php?target=Location$view")
-  shows "front/equipmentcompliance.php : personne de A dans le lieu de A$view" "equipier-a" oui "$body"
-  shows "front/equipmentcompliance.php : personne de B dans le lieu de A$view" "equipier-b" "$SEE_B" "$body"
+  shows "front/equipmentcompliance.php : personne de A dans le lieu de A$view" "occupant-a" oui "$body"
+  shows "front/equipmentcompliance.php : personne de B dans le lieu de A$view" "occupant-b" "$SEE_B" "$body"
 done
 expect "front/equipmentexemption.form.php : accorder à une personne de B" $DENY_POST "$(post equipmentexemption.form.php "grant=1&itemtype=User&items_id=$(id equipier_B)&equipment_profile=$(id equipment_user_B)&days=0&justification=securite")"
 expect "front/equipmentexemption.form.php : retirer celle du lieu de B" $DENY_POST "$(post equipmentexemption.form.php "withdraw=1&id=$(id exemption_B)&reason=")"

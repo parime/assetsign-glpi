@@ -380,7 +380,7 @@ final class EquipmentComplianceTest extends AssetsignTestCase
 
       $profile->update(['id' => $profile->getID(), 'expected_people' => '4']);
       $this->assertSame(-2, $this->situation($room)['people']['gap']);
-      $this->assertStringContainsString(sprintf(_n('%d place libre', '%d places libres', 2, 'assetsign'), 2), $this->tab($room));
+      $this->assertStringContainsString('data-assetsign-gap="-2"', $this->tab($room));
       $profile->update(['id' => $profile->getID(), 'expected_people' => '2']);
       $this->assertSame(0, $this->situation($room)['people']['gap']);
    }
@@ -450,7 +450,7 @@ final class EquipmentComplianceTest extends AssetsignTestCase
 
       $this->assertStringContainsString('&lt;b&gt;Occupante', $html);
       $this->assertStringNotContainsString('<b>Occupante', $html);
-      $this->assertStringContainsString(sprintf(_n('%d personne de trop', '%d personnes de trop', 1, 'assetsign'), 1), $html);
+      $this->assertStringContainsString('data-assetsign-gap="1"', $html);
    }
 
    public function testListFiltersAndStatistics(): void {

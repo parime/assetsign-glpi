@@ -38,7 +38,7 @@
     </div>
   </div>
 {% else %}
-  <details class="card mb-3 assetsign-sheet-block" id="assetsign-recovery"{{ is_open ? ' open' : '' }}>
+  <details class="card mt-0 mb-3 assetsign-sheet-block" id="assetsign-recovery"{{ is_open ? ' open' : '' }}>
     <summary class="card-header flex-wrap gap-2">
       <h3 class="card-title mb-0"><i class="ti ti-chevron-right assetsign-sheet-block-arrow me-2" aria-hidden="true"></i>{{ title }}</h3>
       <span class="badge text-wrap text-start bg-warning-subtle text-warning-emphasis" data-recovery-count="{{ count }}" data-recovery-items="{{ item_count }}">{{ _n('%d personne', '%d personnes', count, 'assetsign')|format(count) }}, {{ _n('%d matériel', '%d matériels', item_count, 'assetsign')|format(item_count) }}</span>
