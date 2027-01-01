@@ -28,6 +28,7 @@ crawl orphan front/externalsign.php : page publique de signature sans compte GLP
 crawl orphan front/loan.php : option « fiches de prêt depuis une réservation » désactivée par défaut, encadré affiché dans Attributions une fois activée
 crawl orphan front/mobile.php : application mobile (issue #377) désactivée par défaut, rubrique Mobile affichée une fois activée
 crawl orphan front/disposalrequest.php : approbation des sorties (issue #372) désactivée par défaut, page affichée dans Sortie et saisie une fois activée
+crawl orphan front/recovery.php : ancienne adresse du matériel à récupérer (issue #702), redirige vers la gestion des départs (front/departure.php), qui est au menu ; gardée pour les favoris et les liens déjà envoyés
 # Éditeur de texte riche TinyMCE fourni par le cœur GLPI (texte de la charte d'un gabarit) : la
 # poignée de redimensionnement de sa barre d'état porte un attribut ARIA refusé par axe.
 crawl axe:aria-prohibited-attr front/template.form.php : poignée de redimensionnement de l'éditeur TinyMCE du cœur GLPI
