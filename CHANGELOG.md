@@ -12,6 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Dotations : filtre par regroupement** (#711). La liste des utilisateurs et celle des lieux se filtrent par
   regroupement, ceux qu'il contient compris, ou « Sans regroupement ». Un bureau suit le regroupement de son bâtiment.
   Le filtre vaut pour toutes les pages de la liste et pour l'export CSV.
+- **Qui partage quel bureau** (#695). Un profil de dotation de lieu peut indiquer le nombre de personnes prévu ; vide,
+  rien n'est contrôlé. Pour chaque lieu, la page Dotations, l'onglet Dotation et l'export CSV donnent les personnes
+  dont c'est le lieu dans GLPI, et l'écart : personnes de trop ou places libres. Le résultat du matériel ne change pas.
 - **Saisie conservée après un refus.** Quand GLPI refuse un formulaire du plugin (campagne, charte, conditions
   particulières, gabarit, maintenance, mouvement, effacement, saisie de matériel, remplacement, budgets, retours...),
   les champs déjà remplis reviennent, avec la raison du refus au-dessus du formulaire. Les fichiers et les signatures

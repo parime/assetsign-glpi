@@ -18372,3 +18372,56 @@ msgstr "Hay que volver a dibujar las firmas."
 
 msgid "Regroupement (enfants compris)"
 msgstr "Agrupación (incluidas las secundarias)"
+
+msgid "Nombre de personnes prévu dans ce lieu"
+msgstr "Número de personas previsto en esta ubicación"
+
+msgid "Comparé aux personnes dont ce lieu est choisi dans leur fiche GLPI. Vide : pas de contrôle."
+msgstr "Se compara con las personas que tienen esta ubicación en su ficha de GLPI. Vacío: sin control."
+
+#, php-format
+msgid "Nombre de personnes prévu : indiquez un nombre de 0 à %d, ou rien pour ne pas le contrôler."
+msgstr "Número de personas previsto: indique un número de 0 a %d, o nada para no controlarlo."
+
+msgid "Personnes du lieu : les comptes actifs dont le lieu, dans leur fiche GLPI, est exactement celui-ci. Leur nombre est comparé à celui que prévoit le profil, sans changer le résultat du matériel."
+msgstr "Personas de la ubicación: las cuentas activas cuya ficha de GLPI indica exactamente esta ubicación. Su número se compara con el previsto en el perfil, sin cambiar el resultado del equipo."
+
+msgid "Personnes affectées à ce lieu"
+msgstr "Personas asignadas a esta ubicación"
+
+msgid "Aucune personne."
+msgstr "Ninguna persona."
+
+msgid "Nombre prévu"
+msgstr "Número previsto"
+
+#, php-format
+msgid "Affectées : %1$d, prévues : %2$d"
+msgstr "Asignadas: %1$d, previstas: %2$d"
+
+msgid "Personnes affectées"
+msgstr "Personas asignadas"
+
+msgid "Personnes prévues"
+msgstr "Personas previstas"
+
+msgid "Noms des personnes affectées"
+msgstr "Nombres de las personas asignadas"
+
+#, php-format
+msgid "%d personne de trop"
+msgid_plural "%d personnes de trop"
+msgstr[0] "%d persona de más"
+msgstr[1] "%d personas de más"
+
+#, php-format
+msgid "%d place libre"
+msgid_plural "%d places libres"
+msgstr[0] "%d plaza libre"
+msgstr[1] "%d plazas libres"
+
+#, php-format
+msgid "%d personne que vous ne pouvez pas voir"
+msgid_plural "%d personnes que vous ne pouvez pas voir"
+msgstr[0] "%d persona que usted no puede ver"
+msgstr[1] "%d personas que usted no puede ver"

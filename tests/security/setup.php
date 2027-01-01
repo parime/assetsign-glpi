@@ -755,6 +755,9 @@ foreach (['A' => $a, 'B' => $b] as $suffix => $entity) {
             'itemtype' => $targetType, 'items_id' => $targetId, 'plugin_assetsign_equipmentprofiles_id' => $equipmentProfile,
         ], ['itemtype' => $targetType, 'items_id' => $targetId]);
     }
+    // Issue #695 : deux personnes dans le lieu de A, dont une que le technicien de A ne peut pas voir.
+    $DB->update('glpi_users', ['locations_id' => $ids['equipment_place_A']], ['id' => $ids['equipier_' . $suffix]]);
+    $DB->update('glpi_plugin_assetsign_equipmentprofiles', ['expected_people' => 1], ['id' => $ids['equipment_location_' . $suffix]]);
     // Issue #652 : dérogation en cours pour le lieu.
     $DB->updateOrInsert('glpi_plugin_assetsign_equipmentexemptions', [
         'itemtype' => 'Location', 'items_id' => $ids['equipment_place_' . $suffix], 'plugin_assetsign_equipmentprofiles_id' => $ids['equipment_location_' . $suffix],

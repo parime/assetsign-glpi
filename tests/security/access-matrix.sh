@@ -811,6 +811,12 @@ for view in "" "&export=csv"; do
   shows "front/equipmentcompliance.php : justificatif de A$view" "Derogation securite A" oui "$body"
   shows "front/equipmentcompliance.php : justificatif de B$view" "Derogation securite B" "$SEE_B" "$body"
 done
+# Issue #695 : personnes affectées au lieu de A ; celle de B est comptée, jamais nommée.
+for view in "" "&export=csv"; do
+  body=$(page "$P/equipmentcompliance.php?target=Location$view")
+  shows "front/equipmentcompliance.php : personne de A dans le lieu de A$view" "equipier-a" oui "$body"
+  shows "front/equipmentcompliance.php : personne de B dans le lieu de A$view" "equipier-b" "$SEE_B" "$body"
+done
 expect "front/equipmentexemption.form.php : accorder à une personne de B" $DENY_POST "$(post equipmentexemption.form.php "grant=1&itemtype=User&items_id=$(id equipier_B)&equipment_profile=$(id equipment_user_B)&days=0&justification=securite")"
 expect "front/equipmentexemption.form.php : retirer celle du lieu de B" $DENY_POST "$(post equipmentexemption.form.php "withdraw=1&id=$(id exemption_B)&reason=")"
 expect "front/equipmentexemption.form.php : retirer une dérogation inconnue" 404 "$(post equipmentexemption.form.php "withdraw=1&id=999999999&reason=x")"

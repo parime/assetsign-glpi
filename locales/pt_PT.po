@@ -19251,3 +19251,56 @@ msgstr "As assinaturas desenhadas precisam ser refeitas."
 
 msgid "Regroupement (enfants compris)"
 msgstr "Agrupamento (incluindo os filhos)"
+
+msgid "Nombre de personnes prévu dans ce lieu"
+msgstr "Número de pessoas previsto neste local"
+
+msgid "Comparé aux personnes dont ce lieu est choisi dans leur fiche GLPI. Vide : pas de contrôle."
+msgstr "Comparado com as pessoas que têm este local em sua ficha do GLPI. Vazio: sem controle."
+
+#, php-format
+msgid "Nombre de personnes prévu : indiquez un nombre de 0 à %d, ou rien pour ne pas le contrôler."
+msgstr "Número de pessoas previsto: informe um número de 0 a %d, ou nada para não controlar."
+
+msgid "Personnes du lieu : les comptes actifs dont le lieu, dans leur fiche GLPI, est exactement celui-ci. Leur nombre est comparé à celui que prévoit le profil, sans changer le résultat du matériel."
+msgstr "Pessoas do local: as contas ativas cuja ficha do GLPI indica exatamente este local. O número é comparado com o previsto no perfil, sem mudar o resultado do equipamento."
+
+msgid "Personnes affectées à ce lieu"
+msgstr "Pessoas atribuídas a este local"
+
+msgid "Aucune personne."
+msgstr "Nenhuma pessoa."
+
+msgid "Nombre prévu"
+msgstr "Número previsto"
+
+#, php-format
+msgid "Affectées : %1$d, prévues : %2$d"
+msgstr "Atribuídas: %1$d, previstas: %2$d"
+
+msgid "Personnes affectées"
+msgstr "Pessoas atribuídas"
+
+msgid "Personnes prévues"
+msgstr "Pessoas previstas"
+
+msgid "Noms des personnes affectées"
+msgstr "Nomes das pessoas atribuídas"
+
+#, php-format
+msgid "%d personne de trop"
+msgid_plural "%d personnes de trop"
+msgstr[0] "%d pessoa a mais"
+msgstr[1] "%d pessoas a mais"
+
+#, php-format
+msgid "%d place libre"
+msgid_plural "%d places libres"
+msgstr[0] "%d lugar livre"
+msgstr[1] "%d lugares livres"
+
+#, php-format
+msgid "%d personne que vous ne pouvez pas voir"
+msgid_plural "%d personnes que vous ne pouvez pas voir"
+msgstr[0] "%d pessoa que você não pode ver"
+msgstr[1] "%d pessoas que você não pode ver"

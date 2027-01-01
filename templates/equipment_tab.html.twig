@@ -42,6 +42,14 @@
     {% endif %}
     {% if comment %}<div class="text-secondary mt-2" style="white-space: pre-line;">{{ comment }}</div>{% endif %}
   </div>
+  {% if not is_user %}
+    {# Issue #695 #}
+    <div class="card-body border-top" data-assetsign-people="{{ row.people.total }}">
+      <h4>{{ __('Personnes affectées à ce lieu', 'assetsign') }} ({{ row.people.total }})</h4>
+      {% if row.people.total == 0 and row.people.expected is null %}<span class="text-secondary">{{ __('Aucune personne.', 'assetsign') }}</span>{% endif %}
+      {{ include('@assetsign/_equipment_people.html.twig', {people: row.people}, with_context = false) }}
+    </div>
+  {% endif %}
   {% if row.profile_id > 0 %}
     <div class="table-responsive">
       <table class="table table-vcenter card-table">

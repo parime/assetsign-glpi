@@ -18645,3 +18645,56 @@ msgstr "Die gezeichneten Unterschriften müssen erneut geleistet werden."
 
 msgid "Regroupement (enfants compris)"
 msgstr "Gruppierung (einschließlich Untergruppierungen)"
+
+msgid "Nombre de personnes prévu dans ce lieu"
+msgstr "Vorgesehene Personenzahl an diesem Standort"
+
+msgid "Comparé aux personnes dont ce lieu est choisi dans leur fiche GLPI. Vide : pas de contrôle."
+msgstr "Wird mit den Personen verglichen, in deren GLPI-Datensatz dieser Standort gewählt ist. Leer: keine Prüfung."
+
+#, php-format
+msgid "Nombre de personnes prévu : indiquez un nombre de 0 à %d, ou rien pour ne pas le contrôler."
+msgstr "Vorgesehene Personenzahl: Geben Sie eine Zahl von 0 bis %d ein, oder nichts, um sie nicht zu prüfen."
+
+msgid "Personnes du lieu : les comptes actifs dont le lieu, dans leur fiche GLPI, est exactement celui-ci. Leur nombre est comparé à celui que prévoit le profil, sans changer le résultat du matériel."
+msgstr "Personen des Standorts: die aktiven Konten, in deren GLPI-Datensatz genau dieser Standort steht. Ihre Zahl wird mit der im Profil vorgesehenen verglichen, ohne das Ergebnis der Ausstattung zu ändern."
+
+msgid "Personnes affectées à ce lieu"
+msgstr "Diesem Standort zugeordnete Personen"
+
+msgid "Aucune personne."
+msgstr "Keine Person."
+
+msgid "Nombre prévu"
+msgstr "Vorgesehene Anzahl"
+
+#, php-format
+msgid "Affectées : %1$d, prévues : %2$d"
+msgstr "Zugeordnet: %1$d, vorgesehen: %2$d"
+
+msgid "Personnes affectées"
+msgstr "Zugeordnete Personen"
+
+msgid "Personnes prévues"
+msgstr "Vorgesehene Personen"
+
+msgid "Noms des personnes affectées"
+msgstr "Namen der zugeordneten Personen"
+
+#, php-format
+msgid "%d personne de trop"
+msgid_plural "%d personnes de trop"
+msgstr[0] "%d Person zu viel"
+msgstr[1] "%d Personen zu viel"
+
+#, php-format
+msgid "%d place libre"
+msgid_plural "%d places libres"
+msgstr[0] "%d freier Platz"
+msgstr[1] "%d freie Plätze"
+
+#, php-format
+msgid "%d personne que vous ne pouvez pas voir"
+msgid_plural "%d personnes que vous ne pouvez pas voir"
+msgstr[0] "%d Person, die Sie nicht sehen können"
+msgstr[1] "%d Personen, die Sie nicht sehen können"

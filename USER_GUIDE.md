@@ -542,6 +542,13 @@ Un **profil de dotation** dit quel matériel une personne ou un lieu doit avoir 
 
 Chaque personne qui a un profil le voit dans « Mon matériel », à côté du nombre de matériels, avec une icône : conforme, conforme avec exception ou non conforme.
 
+#### Savoir qui partage un bureau
+
+1. Dans un profil de dotation qui décrit un **lieu**, remplissez **Nombre de personnes prévu dans ce lieu** : 1 pour un bureau individuel, 2 pour un bureau partagé, 0 pour une réserve. Vide : pas de contrôle.
+2. Ouvrez Parc > AssetSign > **Dotations** > **Lieux**. La colonne **Personnes** liste celles dont c'est le lieu dans GLPI et donne l'écart : « 1 personne de trop », « 2 places libres » ou « Nombre prévu ». L'onglet **Dotation** du lieu et l'export CSV disent la même chose.
+
+Cet écart ne rend pas un lieu « non conforme » : le résultat ne parle que du matériel. Une personne que vous ne pouvez pas voir dans GLPI est comptée sans être nommée.
+
 #### Accorder une dérogation
 
 Une exception est admise pour un temps, par exemple en attendant une livraison ? Une **dérogation** rend la personne ou le lieu « Conforme (avec exception) », en vert, jusqu'à une date limite.
@@ -561,6 +568,7 @@ Ce qui compte :
 
 - **Pour une personne** : le matériel dont elle est l'utilisateur dans GLPI (champ « Utilisateur »), prêts compris.
 - **Pour un lieu** : le matériel placé exactement dans ce lieu et sans utilisateur. Une case du profil permet de compter aussi celui qui a un utilisateur.
+- **Personnes d'un lieu** : les comptes actifs dont ce lieu est choisi dans leur fiche GLPI (pas ceux d'un sous-lieu). Voir « Savoir qui partage un bureau ».
 - **Ne comptent pas** : la corbeille, les gabarits et les statuts réglés comme sortis du parc. Un matériel en réparation compte.
 - **Jamais deux fois** : un matériel répond d'abord à la ligne de son type précis, puis à celle de « tous les types ». Le reste est « en trop », pour les types attendus par le profil et ceux qu'AssetSign gère dans l'entité du matériel.
 - **Sans profil** : compté à part, jamais « non conforme ».
@@ -1528,6 +1536,13 @@ An **equipment profile** says what equipment a person or a location should have:
 
 Everyone who has a profile sees it in "My equipment", next to the number of assets, with an icon: compliant, compliant with exception or not compliant.
 
+#### Knowing who shares an office
+
+1. In an equipment profile that describes a **location**, fill in **Expected number of people in this location**: 1 for an individual office, 2 for a shared one, 0 for a storeroom. Empty: no check.
+2. Open Assets > AssetSign > **Expected equipment** > **Locations**. The **People** column lists those who have this location in GLPI and gives the gap: "1 person too many", "2 free places" or "Expected number". The **Expected equipment** tab of the location and the CSV export say the same.
+
+This gap does not make a location "not compliant": the result is only about equipment. A person you cannot see in GLPI is counted without being named.
+
 #### Granting an exemption
 
 An exception is accepted for a while, for instance until a delivery? An **exemption** makes the person or the location "Compliant (with exception)", in green, until a deadline.
@@ -1547,6 +1562,7 @@ What counts:
 
 - **For a person**: the assets whose user in GLPI is this person ("User" field), loans included.
 - **For a location**: the assets placed exactly in this location and without a user. A box in the profile also counts those that have a user.
+- **People of a location**: the active accounts that have this location in their GLPI record (not those of a sub-location). See "Knowing who shares an office".
 - **Not counted**: the trash bin, templates and the statuses set as out of the fleet. An asset under repair counts.
 - **Never twice**: an asset first meets the line of its specific type, then the "all types" line. The rest is "extra", for the types expected by the profile and those AssetSign manages in the entity of the asset.
 - **No profile**: counted separately, never "not compliant".

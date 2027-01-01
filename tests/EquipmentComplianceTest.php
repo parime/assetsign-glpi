@@ -336,6 +336,123 @@ final class EquipmentComplianceTest extends AssetsignTestCase
       $this->assertStringContainsString('PHPUnit PC visiteur', (new EquipmentCompliance(Location::class))->toCsv([$row]));
    }
 
+   // ------------------------------------------------------ Personnes affectées à un lieu (issue #695)
+
+   /** @param array<string, mixed> $fields */
+   private function occupant(string $realname, Location $room, array $fields = []): User {
+      global $DB;
+      $user = $this->person($realname);
+      $DB->update('glpi_users', $fields + ['locations_id' => $room->getID()], ['id' => $user->getID()]);
+
+      return $user;
+   }
+
+   public function testALocationListsItsPeopleAndTheGapWithTheExpectedNumber(): void {
+      $room = $this->location('PHPUnit Bureau partage');
+      $elsewhere = $this->location('PHPUnit Autre bureau');
+      $profile = $this->profile([], ['target_itemtype' => Location::class, 'expected_people' => '1']);
+      EquipmentAllocation::assign($room, $profile->getID());
+      $first = $this->occupant('Premiere', $room);
+      $this->occupant('Deuxieme', $room);
+      $this->occupant('Parti', $room, ['is_active' => 0]);
+      $this->occupant('Corbeille', $room, ['is_deleted' => 1]);
+      $this->occupant('Voisine', $elsewhere);
+
+      $row = $this->situation($room);
+      $this->assertSame([2, 0, 1, 1], [$row['people']['total'], $row['people']['hidden'], $row['people']['expected'], $row['people']['gap']]);
+      $this->assertSame(EquipmentCompliance::OK, $row['status'], 'Le résultat reste celui du matériel.');
+      $html = $this->tab($room);
+      $csv = (new EquipmentCompliance(Location::class))->toCsv([$row]);
+      foreach (['Premiere', 'Deuxieme'] as $name) {
+         $this->assertStringContainsString($name, $html);
+         $this->assertStringContainsString($name, $csv);
+      }
+      foreach (['Parti', 'Corbeille', 'Voisine'] as $name) {
+         $this->assertStringNotContainsString($name, $html . $csv);
+      }
+      $this->assertStringContainsString(User::getFormURLWithID($first->getID()), $html);
+      $this->assertStringContainsString('data-assetsign-people="2"', $html);
+      $this->assertStringContainsString(';2;1;1;', $csv);
+      // La liste donne le même résultat que l'onglet.
+      $listed = array_column((new EquipmentCompliance(Location::class))->rows(), null, 'id');
+      $this->assertSame($row['people'], $listed[$room->getID()]['people']);
+      $this->assertSame([1, null], [$listed[$elsewhere->getID()]['people']['total'], $listed[$elsewhere->getID()]['people']['expected']]);
+
+      $profile->update(['id' => $profile->getID(), 'expected_people' => '4']);
+      $this->assertSame(-2, $this->situation($room)['people']['gap']);
+      $this->assertStringContainsString(sprintf(_n('%d place libre', '%d places libres', 2, 'assetsign'), 2), $this->tab($room));
+      $profile->update(['id' => $profile->getID(), 'expected_people' => '2']);
+      $this->assertSame(0, $this->situation($room)['people']['gap']);
+   }
+
+   public function testPeopleThatCannotBeReadAreCountedWithoutBeingNamed(): void {
+      global $DB;
+      $room = $this->location('PHPUnit Bureau mixte');
+      EquipmentAllocation::assign($room, $this->profile([], ['target_itemtype' => Location::class, 'expected_people' => 1])->getID());
+      $this->occupant('Visible', $room);
+      $stranger = $this->occupant('Secrete', $room);
+      $other = $this->createTestEntity(0, 'PHPUnit Dotation voisine ' . random_int(1, mt_getrandmax()));
+      $DB->update('glpi_profiles_users', ['entities_id' => $other], ['users_id' => $stranger->getID()]);
+      // GLPI ajoute l'entité créée à celles de la session.
+      $this->activate([$this->entityId]);
+
+      foreach ([READ => 1, 0 => 2] as $right => $hidden) {
+         $_SESSION['glpiactiveprofile']['user'] = $right;
+         $row = $this->situation($room);
+         $this->assertSame([2, $hidden, 1], [$row['people']['total'], $row['people']['hidden'], $row['people']['gap']]);
+         $html = $this->tab($room) . (new EquipmentCompliance(Location::class))->toCsv([$row]);
+         $this->assertStringNotContainsString('Secrete', $html);
+         $this->assertSame($right === READ, str_contains($html, 'Visible'));
+         $this->assertStringContainsString(EquipmentCompliance::hiddenPeopleText($hidden), $html);
+      }
+   }
+
+   public function testTheExpectedNumberOfPeopleIsOptionalAndChecked(): void {
+      $profile = $this->profile([], ['target_itemtype' => Location::class]);
+      $this->assertNull($profile->fields['expected_people'], 'Vide par défaut : pas de contrôle.');
+      $save = static function (mixed $value) use ($profile): bool {
+         $saved = $profile->update(['id' => $profile->getID(), 'expected_people' => $value]);
+         $profile->getFromDB($profile->getID());
+
+         return $saved;
+      };
+
+      $this->assertTrue($save('0'));
+      $this->assertSame('0', (string) $profile->fields['expected_people'], 'Zéro se distingue de vide.');
+      $this->assertTrue($save(''));
+      $this->assertNull($profile->fields['expected_people']);
+      $this->assertTrue($save('3'));
+      foreach (['-1', 'abc', '2.5', (string) (EquipmentProfile::MAX_PEOPLE + 1), ['1']] as $refused) {
+         $this->assertFalse($save($refused));
+         $this->assertSame('3', (string) $profile->fields['expected_people']);
+      }
+      $room = $this->location('PHPUnit Bureau sans nombre');
+      $save('');
+      EquipmentAllocation::assign($room, $profile->getID());
+      $this->assertNull($this->situation($room)['people']['expected']);
+      ob_start();
+      $profile->displaySpecificTypeField($profile->getID(), ['type' => 'assetsign_target']);
+      $this->assertMatchesRegularExpression('/name="expected_people"[^>]*value=""/', (string) ob_get_clean());
+   }
+
+   public function testThePlacesPageShowsPeople(): void {
+      $room = $this->location('PHPUnit Bureau page');
+      EquipmentAllocation::assign($room, $this->profile([], ['target_itemtype' => Location::class, 'expected_people' => 0])->getID());
+      $this->occupant('Occupante', $room, ['realname' => '<b>Occupante</b>']);
+      $compliance = new EquipmentCompliance(Location::class);
+      $filters = EquipmentCompliance::readFilters(['name' => 'Bureau page']);
+      $html = TemplateRenderer::getInstance()->render('@assetsign/equipment_compliance.html.twig', [
+         'target' => Location::class, 'target_labels' => [], 'is_user' => false, 'stats' => $compliance->stats(),
+         'status_labels' => EquipmentCompliance::statusLabels(), 'filters' => $filters, 'groupings' => [],
+         'rows' => EquipmentAllocation::forDisplay($compliance->filter($filters), Location::class),
+         'count' => 1, 'start' => 0, 'limit' => 15, 'self_url' => '/x', 'profiles_url' => '', 'search_url' => '/y', 'group_dropdown_safe_html' => '',
+      ]);
+
+      $this->assertStringContainsString('&lt;b&gt;Occupante', $html);
+      $this->assertStringNotContainsString('<b>Occupante', $html);
+      $this->assertStringContainsString(sprintf(_n('%d personne de trop', '%d personnes de trop', 1, 'assetsign'), 1), $html);
+   }
+
    public function testListFiltersAndStatistics(): void {
       global $DB;
       $profile = $this->director();

@@ -120,7 +120,7 @@
         <table class="table table-vcenter card-table">
           <thead><tr>
             <th>{{ is_user ? __('Personne', 'assetsign') : __('Lieu', 'assetsign') }}</th><th>{{ __('Profil de dotation', 'assetsign') }}</th>
-            <th>{{ __('Résultat', 'assetsign') }}</th><th>{{ __('Il manque', 'assetsign') }}</th><th>{{ __('En trop', 'assetsign') }}</th><th class="w-1 position-relative"><span class="visually-hidden">{{ _n('Action', 'Actions', 2) }}</span></th>
+            <th>{{ __('Résultat', 'assetsign') }}</th><th>{{ __('Il manque', 'assetsign') }}</th><th>{{ __('En trop', 'assetsign') }}</th>{% if not is_user %}<th>{{ __('Personnes', 'assetsign') }}</th>{% endif %}<th class="w-1 position-relative"><span class="visually-hidden">{{ _n('Action', 'Actions', 2) }}</span></th>
           </tr></thead>
           <tbody>
             {% for row in rows %}
@@ -130,6 +130,7 @@
                 <td>{{ include('@assetsign/_equipment_result.html.twig', {row: row, part: 'status'}, with_context = false) }}{{ include('@assetsign/_equipment_result.html.twig', {row: row, part: 'justification'}, with_context = false) }}</td>
                 <td>{{ include('@assetsign/_equipment_result.html.twig', {row: row, part: 'missing'}, with_context = false) }}</td>
                 <td>{{ include('@assetsign/_equipment_result.html.twig', {row: row, part: 'surplus'}, with_context = false) }}</td>
+                {% if not is_user %}<td>{{ include('@assetsign/_equipment_people.html.twig', {people: row.people}, with_context = false) }}</td>{% endif %}
                 <td>{% if row.exemption_url %}<a class="btn btn-sm btn-outline-secondary text-nowrap mb-1" href="{{ row.exemption_url }}"><i class="ti ti-shield-check me-1"></i>{{ __('Dérogation', 'assetsign') }}</a>{% endif %}
                   {% if row.prepare_url %}<a class="btn btn-sm btn-outline-secondary text-nowrap" href="{{ row.prepare_url }}" title="{{ __('Préparer une remise avec ce qui manque', 'assetsign') }}"><i class="ti ti-file-plus me-1"></i>{{ __('Attribuer', 'assetsign') }}</a>{% endif %}</td>
               </tr>

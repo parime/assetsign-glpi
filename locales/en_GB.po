@@ -18139,3 +18139,56 @@ msgstr "The drawn signatures must be done again."
 
 msgid "Regroupement (enfants compris)"
 msgstr "Grouping (including children)"
+
+msgid "Nombre de personnes prévu dans ce lieu"
+msgstr "Expected number of people in this location"
+
+msgid "Comparé aux personnes dont ce lieu est choisi dans leur fiche GLPI. Vide : pas de contrôle."
+msgstr "Compared with the people who have this location in their GLPI record. Empty: no check."
+
+#, php-format
+msgid "Nombre de personnes prévu : indiquez un nombre de 0 à %d, ou rien pour ne pas le contrôler."
+msgstr "Expected number of people: enter a number from 0 to %d, or nothing to skip the check."
+
+msgid "Personnes du lieu : les comptes actifs dont le lieu, dans leur fiche GLPI, est exactement celui-ci. Leur nombre est comparé à celui que prévoit le profil, sans changer le résultat du matériel."
+msgstr "People of the location: the active accounts whose GLPI record has exactly this location. Their number is compared with the one the profile expects, without changing the equipment result."
+
+msgid "Personnes affectées à ce lieu"
+msgstr "People assigned to this location"
+
+msgid "Aucune personne."
+msgstr "Nobody."
+
+msgid "Nombre prévu"
+msgstr "Expected number"
+
+#, php-format
+msgid "Affectées : %1$d, prévues : %2$d"
+msgstr "Assigned: %1$d, expected: %2$d"
+
+msgid "Personnes affectées"
+msgstr "People assigned"
+
+msgid "Personnes prévues"
+msgstr "People expected"
+
+msgid "Noms des personnes affectées"
+msgstr "Names of the people assigned"
+
+#, php-format
+msgid "%d personne de trop"
+msgid_plural "%d personnes de trop"
+msgstr[0] "%d person too many"
+msgstr[1] "%d people too many"
+
+#, php-format
+msgid "%d place libre"
+msgid_plural "%d places libres"
+msgstr[0] "%d free place"
+msgstr[1] "%d free places"
+
+#, php-format
+msgid "%d personne que vous ne pouvez pas voir"
+msgid_plural "%d personnes que vous ne pouvez pas voir"
+msgstr[0] "%d person you cannot see"
+msgstr[1] "%d people you cannot see"

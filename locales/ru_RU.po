@@ -20679,3 +20679,59 @@ msgstr "Нарисованные подписи нужно поставить з
 
 msgid "Regroupement (enfants compris)"
 msgstr "Группировка (включая вложенные)"
+
+msgid "Nombre de personnes prévu dans ce lieu"
+msgstr "Предусмотренное число сотрудников в этом местоположении"
+
+msgid "Comparé aux personnes dont ce lieu est choisi dans leur fiche GLPI. Vide : pas de contrôle."
+msgstr "Сравнивается с сотрудниками, у которых это местоположение указано в карточке GLPI. Пусто: без проверки."
+
+#, php-format
+msgid "Nombre de personnes prévu : indiquez un nombre de 0 à %d, ou rien pour ne pas le contrôler."
+msgstr "Предусмотренное число сотрудников: укажите число от 0 до %d или оставьте пустым, чтобы не проверять."
+
+msgid "Personnes du lieu : les comptes actifs dont le lieu, dans leur fiche GLPI, est exactement celui-ci. Leur nombre est comparé à celui que prévoit le profil, sans changer le résultat du matériel."
+msgstr "Сотрудники местоположения: активные учётные записи, в карточке GLPI которых указано именно это местоположение. Их число сравнивается с предусмотренным профилем и не меняет результат по оборудованию."
+
+msgid "Personnes affectées à ce lieu"
+msgstr "Сотрудники этого местоположения"
+
+msgid "Aucune personne."
+msgstr "Никого."
+
+msgid "Nombre prévu"
+msgstr "Предусмотренное число"
+
+#, php-format
+msgid "Affectées : %1$d, prévues : %2$d"
+msgstr "Назначено: %1$d, предусмотрено: %2$d"
+
+msgid "Personnes affectées"
+msgstr "Назначено сотрудников"
+
+msgid "Personnes prévues"
+msgstr "Предусмотрено сотрудников"
+
+msgid "Noms des personnes affectées"
+msgstr "Имена назначенных сотрудников"
+
+#, php-format
+msgid "%d personne de trop"
+msgid_plural "%d personnes de trop"
+msgstr[0] "%d лишний сотрудник"
+msgstr[1] "%d лишних сотрудника"
+msgstr[2] "%d лишних сотрудников"
+
+#, php-format
+msgid "%d place libre"
+msgid_plural "%d places libres"
+msgstr[0] "%d свободное место"
+msgstr[1] "%d свободных места"
+msgstr[2] "%d свободных мест"
+
+#, php-format
+msgid "%d personne que vous ne pouvez pas voir"
+msgid_plural "%d personnes que vous ne pouvez pas voir"
+msgstr[0] "%d сотрудник, которого вы не видите"
+msgstr[1] "%d сотрудника, которых вы не видите"
+msgstr[2] "%d сотрудников, которых вы не видите"

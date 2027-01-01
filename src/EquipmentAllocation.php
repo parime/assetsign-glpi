@@ -298,7 +298,24 @@ class EquipmentAllocation extends CommonGLPI
       }
       unset($row);
 
-      return $rows;
+      return $target === User::class ? $rows : array_map(self::peopleForDisplay(...), $rows);
+   }
+
+   /**
+    * Issue #695 : lien vers chaque personne affectée à un lieu ; les autres sont seulement comptées.
+    *
+    * @param array<string, mixed> $row
+    * @return array<string, mixed>
+    */
+   private static function peopleForDisplay(array $row): array {
+      foreach ($row['people']['visible'] as &$person) {
+         $person['url'] = User::getFormURLWithID($person['id']);
+      }
+      unset($person);
+      $hidden = $row['people']['hidden'];
+      $row['people']['hidden_text'] = $hidden > 0 ? EquipmentCompliance::hiddenPeopleText($hidden) : '';
+
+      return $row;
    }
 
    // ------------------------------------------------------------------- Actions > Modifier (issue #650)
