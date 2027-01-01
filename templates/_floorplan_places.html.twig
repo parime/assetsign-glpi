@@ -29,7 +29,7 @@
         {% if outline.parents %}<span class="d-block small text-secondary">{{ outline.parents }}</span>{% endif %}
         {% if outline.compliance %}
           <span class="d-block small mt-1" data-plan-compliance="{{ outline.compliance }}">
-            <span class="badge {{ outline.compliance == 'ko' ? 'bg-danger-subtle text-danger-emphasis' : 'bg-warning-subtle text-warning-emphasis' }}"><i class="ti {{ outline.compliance == 'ko' ? 'ti-clipboard-x' : 'ti-question-mark' }} me-1" aria-hidden="true"></i>{{ outline.compliance == 'ko' ? __('Dotation non conforme', 'assetsign') : __('Sans dotation définie', 'assetsign') }}</span>
+            <span class="badge text-wrap text-start {{ outline.compliance == 'ko' ? 'bg-danger-subtle text-danger-emphasis' : 'bg-warning-subtle text-warning-emphasis' }}"><i class="ti {{ outline.compliance == 'ko' ? 'ti-clipboard-x' : 'ti-question-mark' }} me-1" aria-hidden="true"></i>{{ outline.compliance == 'ko' ? __('Dotation non conforme', 'assetsign') : __('Sans dotation définie', 'assetsign') }}</span>
             {{ outline.compliance_text }}
             <a class="text-decoration-underline" href="{{ outline.allocation_url }}" aria-label="{{ __('Voir la dotation de %s', 'assetsign')|format(outline.name) }}">{{ __('Voir la dotation', 'assetsign') }}</a>
           </span>
