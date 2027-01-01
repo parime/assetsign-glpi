@@ -696,7 +696,8 @@ foreach (['responsable' => ['securite-responsable', $a, 0], 'equipier_A' => ['se
         'users_id' => $person, 'profiles_id' => $selfServiceProfile->getID(), 'entities_id' => $entity,
         'is_recursive' => 0, 'is_dynamic' => 0, 'is_default_profile' => 1,
     ]);
-    if ($key === 'responsable') {
+    // Les occupants n'ont pas de matériel : la recherche de la nouvelle attribution n'affiche que les premiers.
+    if (in_array($key, ['responsable', 'occupant_A', 'occupant_B'], true)) {
         continue;
     }
     // Le script est lancé plusieurs fois : départ de l'essai précédent retiré, matériel repris.
