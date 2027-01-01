@@ -21,9 +21,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Inventaires physiques : droits par profil** (#709) : lecture, modification et suppression, sur leur propre ligne de
   l'onglet AssetSign des profils. À la mise à jour, chaque profil garde sa lecture et sa modification ; seuls les
   profils administrateurs et ceux qui modifient la configuration du plugin reçoivent la suppression.
+- **Plusieurs responsables par campagne** (#696), choisis dans une liste à choix multiple de GLPI, au lancement ou
+  ensuite. Chacun suit la campagne, change la liste des personnes et la clôture, comme l'unique responsable d'avant, qui
+  est repris à la mise à jour. Les changements figurent dans l'historique de la campagne. Un responsable dont le compte
+  n'est plus actif ou habilité est signalé sur la page. API : `users_id_manager` accepte une personne ou une liste ; la
+  lecture donne `managers`.
 
 ### Changed
 
+- **Explications derrière un « ? »** (#696, #698, #700) : types de campagne, responsables, choix des personnes, règles de
+  calcul de la page Dotations. Le bouton s'ouvre au clic, au toucher ou au clavier. Les avertissements restent visibles.
+- **Nouvelle campagne** (#696) : la liste des chartes n'apparaît que pour une campagne de charte.
+- **Liste des campagnes** (#698) : les filtres sont dans l'en-tête du tableau. L'historique des versions de la charte
+  s'ouvre depuis la campagne concernée et ne montre que sa charte ; celui de toutes les chartes reste dans « Chartes
+  informatiques ».
 - **Un seul bouton « Gestion des départs »** (#702), à la place de « Départs » et « Matériel à récupérer ». Le matériel
   à récupérer est en haut de la page, replié ; son titre donne le nombre de personnes et de matériels, et il ne se
   déplie pas quand il n'y a rien. Chaque partie garde ses droits. Les anciennes adresses mènent à la nouvelle page.
