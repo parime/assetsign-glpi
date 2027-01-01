@@ -7,8 +7,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [2.64.0] - 2027-01-01
-
 ### Added
 
 - **Dotations : filtre par regroupement** (#711). La liste des utilisateurs et celle des lieux se filtrent par
@@ -23,6 +21,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Inventaires physiques : droits par profil** (#709) : lecture, modification et suppression, sur leur propre ligne de
   l'onglet AssetSign des profils. À la mise à jour, chaque profil garde sa lecture et sa modification ; seuls les
   profils administrateurs et ceux qui modifient la configuration du plugin reçoivent la suppression.
+
+### Changed
+
+- **Un seul bouton « Gestion des départs »** (#702), à la place de « Départs » et « Matériel à récupérer ». Le matériel
+  à récupérer est en haut de la page, replié ; son titre donne le nombre de personnes et de matériels, et il ne se
+  déplie pas quand il n'y a rien. Chaque partie garde ses droits. Les anciennes adresses mènent à la nouvelle page.
+
+## [2.64.0] - 2027-01-01
+
+### Added
+
 - **Saisie conservée après un refus.** Quand GLPI refuse un formulaire du plugin (campagne, charte, conditions
   particulières, gabarit, maintenance, mouvement, effacement, saisie de matériel, remplacement, budgets, retours...),
   les champs déjà remplis reviennent, avec la raison du refus au-dessus du formulaire. Les fichiers et les signatures
@@ -30,9 +39,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **Un seul bouton « Gestion des départs »** (#702), à la place de « Départs » et « Matériel à récupérer ». Le matériel
-  à récupérer est en haut de la page, replié ; son titre donne le nombre de personnes et de matériels, et il ne se
-  déplie pas quand il n'y a rien. Chaque partie garde ses droits. Les anciennes adresses mènent à la nouvelle page.
 - **Question avant chaque suppression.** Retirer un matériel, un accessoire ou une fourniture d'une fiche, supprimer
   une photo, une archive de preuves ou une correspondance de budget, revenir aux réglages de l'entité parente pour le
   cachet, révoquer un lien de signature ou annuler une arrivée demande maintenant confirmation.
