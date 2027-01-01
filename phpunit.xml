@@ -5,6 +5,10 @@
          colors="true"
          failOnWarning="true"
          failOnDeprecation="false">
+    <!-- Même limite que la CI du dépôt : la suite complète dépasse les 256 Mo de l'image de GLPI. -->
+    <php>
+        <ini name="memory_limit" value="512M"/>
+    </php>
     <testsuites>
         <testsuite name="assetsign">
             <directory>tests</directory>
