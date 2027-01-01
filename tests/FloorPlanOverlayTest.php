@@ -226,7 +226,7 @@ final class FloorPlanOverlayTest extends AssetsignTestCase
 
    public function testGapsAndMissingAllocationsAreTwoChoices(): void {
       $expected = $this->profile(['Phone:0' => 1]);
-      $this->office('Conforme', $this->profile());
+      $this->office('Salle juste', $this->profile());
       $this->office('Ecart', $expected);
       $this->office('Sans profil');
       $off = $this->office('Profil coupe', $this->profile([], ['is_active' => 0]));
@@ -235,10 +235,10 @@ final class FloorPlanOverlayTest extends AssetsignTestCase
 
       $seen = fn (): array => array_map(static fn (array $place): string => $place['compliance'], $this->places());
       $this->show(FloorPlanOverlay::GAPS);
-      self::assertEquals(['Conforme' => '', 'Ecart' => 'ko', 'Sans profil' => '', 'Profil coupe' => '', 'Derogation' => ''], $seen());
+      self::assertEquals(['Salle juste' => '', 'Ecart' => 'ko', 'Sans profil' => '', 'Profil coupe' => '', 'Derogation' => ''], $seen());
       self::assertSame(['ko' => 1], $this->legend());
       $this->show(FloorPlanOverlay::WITHOUT);
-      self::assertEquals(['Conforme' => '', 'Ecart' => '', 'Sans profil' => 'none', 'Profil coupe' => 'none', 'Derogation' => ''], $seen());
+      self::assertEquals(['Salle juste' => '', 'Ecart' => '', 'Sans profil' => 'none', 'Profil coupe' => 'none', 'Derogation' => ''], $seen());
       self::assertSame(['none' => 2], $this->legend());
       $this->show(FloorPlanOverlay::GAPS, FloorPlanOverlay::WITHOUT);
       self::assertSame(['ko' => 1, 'none' => 2], $this->legend());
@@ -253,7 +253,7 @@ final class FloorPlanOverlayTest extends AssetsignTestCase
 
    public function testThePlanSaysTheSameAsTheAllocationsPage(): void {
       $this->office('Ecart', $this->profile(['Phone:0' => 1]));
-      $this->office('Conforme', $this->profile());
+      $this->office('Salle juste', $this->profile());
       $this->office('Sans profil');
       $all = (new EquipmentCompliance(Location::class))->rows();
       $ids = array_slice(array_keys($all), 0, 3);
