@@ -16,18 +16,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Plan : couleur des regroupements** (#703). Une couleur se choisit dans la fiche du regroupement ; une option par
   plan, désactivée par défaut, colore les contours en transparence, avec une légende. Un bureau prend le regroupement
   de son étage ou de son bâtiment.
-- **Dotations : filtre par regroupement** (#711). La liste des utilisateurs et celle des lieux se filtrent par
-  regroupement, ceux qu'il contient compris, ou « Sans regroupement ». Un bureau suit le regroupement de son bâtiment.
-  Le filtre vaut pour toutes les pages de la liste et pour l'export CSV.
-- **Qui partage quel bureau** (#695). Un profil de dotation de lieu peut indiquer le nombre de personnes prévu ; vide,
-  rien n'est contrôlé. Pour chaque lieu, la page Dotations, l'onglet Dotation et l'export CSV donnent les personnes
-  dont c'est le lieu dans GLPI, et l'écart : personnes de trop ou places libres. Le résultat du matériel ne change pas.
-- **Inventaires physiques : renommer et supprimer une campagne** (#709). La suppression a son propre droit. Si la
-  campagne est clôturée ou contient des scans, la page dit ce qui disparaît, propose l'export CSV et demande une
-  confirmation ; la suppression est inscrite dans les journaux de GLPI.
-- **Inventaires physiques : droits par profil** (#709) : lecture, modification et suppression, sur leur propre ligne de
-  l'onglet AssetSign des profils. À la mise à jour, chaque profil garde sa lecture et sa modification ; seuls les
-  profils administrateurs et ceux qui modifient la configuration du plugin reçoivent la suppression.
 - **Plusieurs responsables par campagne** (#696), choisis dans une liste à choix multiple de GLPI, au lancement ou
   ensuite. Chacun suit la campagne, change la liste des personnes et la clôture, comme l'unique responsable d'avant, qui
   est repris à la mise à jour. Les changements figurent dans l'historique de la campagne. Un responsable dont le compte
@@ -42,6 +30,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Liste des campagnes** (#698) : les filtres sont dans l'en-tête du tableau. L'historique des versions de la charte
   s'ouvre depuis la campagne concernée et ne montre que sa charte ; celui de toutes les chartes reste dans « Chartes
   informatiques ».
+
+## [2.65.0] - 2027-01-01
+
+### Added
+
+- **Dotations : filtre par regroupement** (#711). La liste des utilisateurs et celle des lieux se filtrent par
+  regroupement, ceux qu'il contient compris, ou « Sans regroupement ». Un bureau suit le regroupement de son bâtiment.
+  Le filtre vaut pour toutes les pages de la liste et pour l'export CSV.
+- **Qui partage quel bureau** (#695). Un profil de dotation de lieu peut indiquer le nombre de personnes prévu ; vide,
+  rien n'est contrôlé. Pour chaque lieu, la page Dotations, l'onglet Dotation et l'export CSV donnent les personnes
+  dont c'est le lieu dans GLPI, et l'écart : personnes de trop ou places libres. Le résultat du matériel ne change pas.
+- **Inventaires physiques : renommer et supprimer une campagne** (#709). La suppression a son propre droit. Si la
+  campagne est clôturée ou contient des scans, la page dit ce qui disparaît, propose l'export CSV et demande une
+  confirmation ; la suppression est inscrite dans les journaux de GLPI.
+- **Inventaires physiques : droits par profil** (#709) : lecture, modification et suppression, sur leur propre ligne de
+  l'onglet AssetSign des profils. À la mise à jour, chaque profil garde sa lecture et sa modification ; seuls les
+  profils administrateurs et ceux qui modifient la configuration du plugin reçoivent la suppression.
+
+### Changed
+
 - **Un seul bouton « Gestion des départs »** (#702), à la place de « Départs » et « Matériel à récupérer ». Le matériel
   à récupérer est en haut de la page, replié ; son titre donne le nombre de personnes et de matériels, et il ne se
   déplie pas quand il n'y a rien. Chaque partie garde ses droits. Les anciennes adresses mènent à la nouvelle page.
