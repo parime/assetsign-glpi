@@ -18,7 +18,7 @@
     <div class="card-header d-flex flex-wrap align-items-center gap-2">
       <h3 class="card-title mb-0"><i class="ti ti-clipboard-check me-2"></i>{{ _n('Campagne d\'attestation', 'Campagnes d\'attestation', 2, 'assetsign') }}</h3>
       {# Issue #698 : ce que fait chaque type de campagne. #}
-      {% embed '@assetsign/components/help.html.twig' with {id: 'assetsign-help-campaigns', subject: __('Types de campagne', 'assetsign'), office_ready: office_ready|default(false)} only %}
+      {% embed '@assetsign/components/help.html.twig' with {id: 'assetsign-tip-campaigns', subject: __('Types de campagne', 'assetsign'), office_ready: office_ready|default(false)} only %}
         {% block help %}
           <p class="mb-2">{{ __('Inventaire contradictoire : chaque personne confirme en signant la liste du matériel qu\'elle détient, ou signale un écart. Preuve attendue en audit (ISO 27001 A.5.9, inventaire des actifs).', 'assetsign') }}</p>
           <p class="mb-2">{{ __('Charte informatique : chaque personne signe la charte, renouvelable automatiquement chaque année (Configuration). Preuve de sensibilisation (ISO 27001 A.5.10 et A.6.3).', 'assetsign') }}</p>
@@ -94,9 +94,9 @@
                   {% endfor %}
                 </select>
               </th>
-              <th class="w-1 text-nowrap">
-                <button type="submit" class="btn btn-sm btn-icon btn-outline-secondary" aria-label="{{ __('Filtrer', 'assetsign') }}" title="{{ __('Filtrer', 'assetsign') }}"><i class="ti ti-filter" aria-hidden="true"></i></button>
-                {% if is_filtered %}<a href="{{ list_url }}" class="btn btn-sm btn-icon btn-outline-secondary" aria-label="{{ __('Réinitialiser', 'assetsign') }}" title="{{ __('Réinitialiser', 'assetsign') }}"><i class="ti ti-filter-off" aria-hidden="true"></i></a>{% endif %}
+              <th class="assetsign-filter-actions">
+                <button type="submit" class="btn btn-icon btn-outline-secondary" aria-label="{{ __('Filtrer', 'assetsign') }}" title="{{ __('Filtrer', 'assetsign') }}"><i class="ti ti-filter" aria-hidden="true"></i></button>
+                {% if is_filtered %}<a href="{{ list_url }}" class="btn btn-icon btn-outline-secondary" aria-label="{{ __('Réinitialiser', 'assetsign') }}" title="{{ __('Réinitialiser', 'assetsign') }}"><i class="ti ti-filter-off" aria-hidden="true"></i></a>{% endif %}
               </th>
             </tr>
           </thead>
@@ -105,11 +105,11 @@
               <tr>
                 <td><a href="{{ form_url }}?id={{ row.id }}">{{ row.name }}</a>{% if row.is_charter %} <span class="badge bg-primary-subtle text-primary-emphasis">{{ row.is_terms ? __('Conditions particulières', 'assetsign') : __('Charte informatique', 'assetsign') }}</span>{% endif %}{% if row.is_office|default(false) %} <span class="badge bg-info-subtle text-info-emphasis"><i class="ti ti-map-pin me-1"></i>{{ __('Confirmation du bureau', 'assetsign') }}</span>{% endif %}{% if row.is_on_demand %} <span class="badge bg-info-subtle text-info-emphasis">{{ __('Signature à la demande', 'assetsign') }}</span>{% endif %}<div class="text-muted small">{{ row.date_creation|formatted_datetime }}</div></td>
                 <td data-label="{{ __('Responsables', 'assetsign') }}">{{ row.managers|join(', ') ?: '-' }}</td>
-                <td data-label="{{ __('Date limite', 'assetsign') }}">{{ row.date_deadline ? row.date_deadline|formatted_date : '-' }}</td>
+                <td data-label="{{ __('Date limite', 'assetsign') }}" class="text-nowrap">{{ row.date_deadline ? row.date_deadline|formatted_date : '-' }}</td>
                 <td data-label="{{ __('Taux de réponse', 'assetsign') }}">
                   <div class="d-flex align-items-center gap-2">
                     <div class="progress" style="width: 80px; height: 6px;"><div class="progress-bar bg-green" style="width: {{ row.stats.response_rate }}%"></div></div>
-                    <span>{{ row.stats.response_rate }} % ({{ row.stats.responded }} / {{ row.stats.total }})</span>
+                    <span class="text-nowrap">{{ row.stats.response_rate }} % ({{ row.stats.responded }} / {{ row.stats.total }})</span>
                   </div>
                 </td>
                 <td data-label="{{ __('Écarts', 'assetsign') }}">{% if row.stats.discrepancy > 0 %}<span class="badge bg-warning-subtle text-warning-emphasis">{{ row.stats.discrepancy }}</span>{% else %}0{% endif %}</td>

@@ -12,9 +12,6 @@ msgstr ""
 msgid "Responsable de la campagne"
 msgstr "Verantwortliche Person der Kampagne"
 
-msgid "Responsable de la campagne enregistré."
-msgstr "Verantwortliche Person der Kampagne gespeichert."
-
 msgid "Campagne supprimée."
 msgstr "Kampagne gelöscht."
 
@@ -72,17 +69,6 @@ msgid "Tâche automatique"
 msgstr "Automatische Aktion"
 
 msgid ""
-"Cette personne ne peut pas être responsable : son compte doit être actif et "
-"habilité dans l'entité de la campagne."
-msgstr ""
-"Diese Person kann nicht verantwortlich sein: Ihr Konto muss aktiv und in der "
-"Einheit der Kampagne berechtigt sein."
-
-msgid "Le responsable de cette campagne ne peut plus être modifié."
-msgstr ""
-"Die verantwortliche Person dieser Kampagne kann nicht mehr geändert werden."
-
-msgid ""
 "Vous pourrez clôturer cette campagne quand tout le monde aura répondu ou "
 "quand la date limite sera passée."
 msgstr ""
@@ -114,18 +100,8 @@ msgstr ""
 "Diese Kampagne enthält Nachweise: %1$d unterschriebene Antwort(en) und %2$d "
 "gemeldete Abweichung(en)."
 
-msgid ""
-"Cette personne suit l'avancement de la campagne depuis « Mon matériel et mes "
-"documents », même sans droit sur AssetSign."
-msgstr ""
-"Diese Person verfolgt den Fortschritt der Kampagne unter „Meine Geräte und "
-"Dokumente“, auch ohne AssetSign-Recht."
-
 msgid "Configuration de la campagne"
 msgstr "Einstellungen der Kampagne"
-
-msgid "Enregistrer le responsable"
-msgstr "Verantwortliche Person speichern"
 
 msgid "J'ai compris : supprimer la campagne et ses réponses."
 msgstr "Ich habe verstanden: Kampagne und Antworten löschen."
@@ -163,9 +139,6 @@ msgid ""
 msgstr ""
 "Es hat noch niemand geantwortet: Die Kampagne und ihre Einladungen werden "
 "endgültig gelöscht, es geht kein Nachweis verloren."
-
-msgid "Responsable de la campagne (facultatif)"
-msgstr "Verantwortliche Person der Kampagne (optional)"
 
 msgid "Supprimer cette campagne"
 msgstr "Diese Kampagne löschen"
@@ -16039,15 +16012,6 @@ msgstr "Wer erhält die Anfrage?"
 msgid "Inclure"
 msgstr "Einschließen"
 
-msgid ""
-"Listes vides : toutes les personnes de l'entité. Être dans un seul des "
-"groupes suffit. Avec des groupes et des profils, il faut un des groupes et "
-"un des profils."
-msgstr ""
-"Leere Listen: alle Personen der Einheit. Die Mitgliedschaft in einer der "
-"Gruppen genügt. Bei Gruppen und Profilen sind eine der Gruppen und eines der "
-"Profile erforderlich."
-
 msgid "Groupes à inclure"
 msgstr "Einzuschließende Gruppen"
 
@@ -18746,3 +18710,72 @@ msgid "%d personne"
 msgid_plural "%d personnes"
 msgstr[0] "%d Person"
 msgstr[1] "%d Personen"
+
+#: templates/campaign_form.html.twig
+#, php-format
+msgid "N'ont plus accès à cette campagne (compte désactivé, supprimé ou sans habilitation dans son entité) : %s"
+msgstr "Haben keinen Zugriff mehr auf diese Kampagne (Konto deaktiviert, gelöscht oder ohne Berechtigung in ihrer Entität): %s"
+
+#: src/CampaignManagers.php:134
+#, php-format
+msgid "Responsable retiré : %s"
+msgstr "Verantwortliche Person entfernt: %s"
+
+#: src/CampaignManagers.php:131
+#, php-format
+msgid "Responsable ajouté : %s"
+msgstr "Verantwortliche Person hinzugefügt: %s"
+
+#: templates/campaign_list.html.twig
+msgid "Responsables"
+msgstr "Verantwortliche"
+
+#: src/Campaign.php:343 templates/campaign_form.html.twig templates/charter_compliance_campaign.html.twig
+msgid "Responsables de la campagne"
+msgstr "Verantwortliche der Kampagne"
+
+#: templates/campaign_form.html.twig templates/charter_compliance_campaign.html.twig
+msgid "Responsables de la campagne (facultatif)"
+msgstr "Verantwortliche der Kampagne (optional)"
+
+#: front/campaign.form.php:170
+msgid "Responsables de la campagne enregistrés."
+msgstr "Verantwortliche der Kampagne gespeichert."
+
+#: templates/campaign_form.html.twig
+msgid "Enregistrer les responsables"
+msgstr "Verantwortliche speichern"
+
+#: src/Campaign.php:421
+msgid "Les responsables de cette campagne ne peuvent plus être modifiés."
+msgstr "Die Verantwortlichen dieser Kampagne können nicht mehr geändert werden."
+
+#: templates/components/help.html.twig
+#, php-format
+msgid "Aide : %s"
+msgstr "Hilfe: %s"
+
+#: templates/campaign_list.html.twig
+msgid "Types de campagne"
+msgstr "Kampagnentypen"
+
+#: templates/_campaign_scope.html.twig
+msgid "Listes vides : toutes les personnes de l'entité."
+msgstr "Leere Listen: alle Personen der Entität."
+
+#: templates/_campaign_scope.html.twig
+msgid "Listes vides : personne n'est exclu."
+msgstr "Leere Listen: niemand wird ausgeschlossen."
+
+#: templates/_campaign_scope.html.twig
+msgid "Être dans un seul des groupes suffit. Avec des groupes et des profils, il faut un des groupes et un des profils."
+msgstr "Die Zugehörigkeit zu einer der Gruppen genügt. Bei Gruppen und Profilen sind eine der Gruppen und eines der Profile erforderlich."
+
+#: src/CampaignManagers.php:97
+#, php-format
+msgid "Ne peut pas être responsable : %s. Le compte doit être actif et habilité dans l'entité de la campagne."
+msgstr "Kann nicht verantwortlich sein: %s. Das Konto muss aktiv und in der Entität der Kampagne berechtigt sein."
+
+#: templates/campaign_form.html.twig templates/charter_compliance_campaign.html.twig
+msgid "Chaque responsable suit l'avancement de la campagne depuis « Mon matériel et mes documents », même sans droit sur AssetSign. Il peut ajouter ou ignorer des personnes, et clôturer la campagne quand tout le monde a répondu ou que la date limite est passée."
+msgstr "Jede verantwortliche Person verfolgt den Fortschritt der Kampagne unter „Meine Geräte und Dokumente“, auch ohne Recht auf AssetSign. Sie kann Personen hinzufügen oder ignorieren und die Kampagne schließen, sobald alle geantwortet haben oder die Frist abgelaufen ist."

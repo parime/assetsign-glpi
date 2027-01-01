@@ -30,14 +30,14 @@
                 <input type="radio" class="form-check-input" name="type" value="0" id="campaign-type-holding" checked>
                 <label class="form-check-label fw-bold" for="campaign-type-holding">{{ __('Attestation de détention du matériel', 'assetsign') }}</label>
               </div>
-              {% embed '@assetsign/components/help.html.twig' with {id: 'assetsign-help-campaign-type-holding', subject: __('Attestation de détention du matériel', 'assetsign')} only %}{% block help %}{{ __('Chaque personne du périmètre qui détient au moins un matériel géré reçoit sa liste (figée à la date du lancement) à confirmer en signant, ou sur laquelle signaler un écart. Les personnes sans e-mail la retrouvent dans « Mes documents à signer ».', 'assetsign') }}{% endblock %}{% endembed %}
+              {% embed '@assetsign/components/help.html.twig' with {id: 'assetsign-tip-campaign-type-holding', subject: __('Attestation de détention du matériel', 'assetsign')} only %}{% block help %}{{ __('Chaque personne du périmètre qui détient au moins un matériel géré reçoit sa liste (figée à la date du lancement) à confirmer en signant, ou sur laquelle signaler un écart. Les personnes sans e-mail la retrouvent dans « Mes documents à signer ».', 'assetsign') }}{% endblock %}{% endembed %}
             </div>
             <div class="d-flex flex-wrap align-items-center gap-1 mb-2">
               <div class="form-check mb-0">
                 <input type="radio" class="form-check-input" name="type" value="1" id="campaign-type-charter"{{ charter_ready ? '' : ' disabled' }}>
                 <label class="form-check-label fw-bold" for="campaign-type-charter">{{ __('Signature de la charte informatique', 'assetsign') }}</label>
               </div>
-              {% embed '@assetsign/components/help.html.twig' with {id: 'assetsign-help-campaign-type-charter', subject: __('Signature de la charte informatique', 'assetsign')} only %}{% block help %}{{ __('Chaque personne du périmètre signe la charte choisie, dans sa révision en vigueur (texte figé au lancement). À la date limite, un ticket liste les personnes qui ne l\'ont pas signée.', 'assetsign') }}{% endblock %}{% endembed %}
+              {% embed '@assetsign/components/help.html.twig' with {id: 'assetsign-tip-campaign-type-charter', subject: __('Signature de la charte informatique', 'assetsign')} only %}{% block help %}{{ __('Chaque personne du périmètre signe la charte choisie, dans sa révision en vigueur (texte figé au lancement). À la date limite, un ticket liste les personnes qui ne l\'ont pas signée.', 'assetsign') }}{% endblock %}{% endembed %}
             </div>
             {# Issue #517 : charte à faire signer, parmi celles de l'entité. #}
             {% if charters|length > 0 %}
@@ -58,7 +58,7 @@
                 <input type="radio" class="form-check-input" name="type" value="3" id="campaign-type-office">
                 <label class="form-check-label fw-bold" for="campaign-type-office">{{ __('Confirmation du bureau d\'appartenance', 'assetsign') }}</label>
               </div>
-              {% embed '@assetsign/components/help.html.twig' with {id: 'assetsign-help-campaign-type-office', subject: __('Confirmation du bureau d\'appartenance', 'assetsign')} only %}{% block help %}{{ __('Chaque personne du périmètre voit le lieu de sa fiche GLPI, avec son contour sur le plan s\'il est dessiné. Elle confirme en un clic, sans signature, ou propose le bon bureau. Sa fiche ne change que si vous appliquez la correction depuis le suivi.', 'assetsign') }}{% endblock %}{% endembed %}
+              {% embed '@assetsign/components/help.html.twig' with {id: 'assetsign-tip-campaign-type-office', subject: __('Confirmation du bureau d\'appartenance', 'assetsign')} only %}{% block help %}{{ __('Chaque personne du périmètre voit le lieu de sa fiche GLPI, avec son contour sur le plan s\'il est dessiné. Elle confirme en un clic, sans signature, ou propose le bon bureau. Sa fiche ne change que si vous appliquez la correction depuis le suivi.', 'assetsign') }}{% endblock %}{% endembed %}
             </div>
             {% endif %}
           </fieldset>
@@ -83,7 +83,7 @@
             <div class="col-md-6">
               <div class="d-flex flex-wrap align-items-center gap-1 mb-2">
                 <label class="form-label mb-0" for="dropdown_users_id_manager__696">{{ __('Responsables de la campagne (facultatif)', 'assetsign') }}</label>
-                {% embed '@assetsign/components/help.html.twig' with {id: 'assetsign-help-managers', subject: __('Responsables de la campagne', 'assetsign')} only %}{% block help %}{{ __('Chaque responsable suit l\'avancement de la campagne depuis « Mon matériel et mes documents », même sans droit sur AssetSign. Il peut ajouter ou ignorer des personnes, et clôturer la campagne quand tout le monde a répondu ou que la date limite est passée.', 'assetsign') }}{% endblock %}{% endembed %}
+                {% embed '@assetsign/components/help.html.twig' with {id: 'assetsign-tip-managers', subject: __('Responsables de la campagne', 'assetsign')} only %}{% block help %}{{ __('Chaque responsable suit l\'avancement de la campagne depuis « Mon matériel et mes documents », même sans droit sur AssetSign. Il peut ajouter ou ignorer des personnes, et clôturer la campagne quand tout le monde a répondu ou que la date limite est passée.', 'assetsign') }}{% endblock %}{% endembed %}
               </div>
               <div>{{ manager_dropdown|raw }}</div>
             </div>
@@ -180,7 +180,7 @@
             <input type="hidden" name="id" value="{{ campaign.id }}">
             <div class="d-flex flex-wrap align-items-center gap-1 mb-2">
               <label class="form-label mb-0" for="dropdown_users_id_manager__696">{{ __('Responsables de la campagne', 'assetsign') }}</label>
-              {% embed '@assetsign/components/help.html.twig' with {id: 'assetsign-help-managers', subject: __('Responsables de la campagne', 'assetsign')} only %}{% block help %}{{ __('Chaque responsable suit l\'avancement de la campagne depuis « Mon matériel et mes documents », même sans droit sur AssetSign. Il peut ajouter ou ignorer des personnes, et clôturer la campagne quand tout le monde a répondu ou que la date limite est passée.', 'assetsign') }}{% endblock %}{% endembed %}
+              {% embed '@assetsign/components/help.html.twig' with {id: 'assetsign-tip-managers', subject: __('Responsables de la campagne', 'assetsign')} only %}{% block help %}{{ __('Chaque responsable suit l\'avancement de la campagne depuis « Mon matériel et mes documents », même sans droit sur AssetSign. Il peut ajouter ou ignorer des personnes, et clôturer la campagne quand tout le monde a répondu ou que la date limite est passée.', 'assetsign') }}{% endblock %}{% endembed %}
             </div>
             <div class="d-flex flex-wrap align-items-center gap-2">
               <div class="flex-fill" style="max-width: 40rem;">{{ manager_dropdown|raw }}</div>

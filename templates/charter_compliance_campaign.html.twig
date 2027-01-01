@@ -40,7 +40,7 @@
           <div class="col-md-8">
             <div class="d-flex flex-wrap align-items-center gap-1 mb-2">
               <label class="form-label mb-0" for="dropdown_users_id_manager__605">{{ __('Responsables de la campagne (facultatif)', 'assetsign') }}</label>
-              {% embed '@assetsign/components/help.html.twig' with {id: 'assetsign-help-managers', subject: __('Responsables de la campagne', 'assetsign')} only %}{% block help %}{{ __('Chaque responsable suit l\'avancement de la campagne depuis « Mon matériel et mes documents », même sans droit sur AssetSign. Il peut ajouter ou ignorer des personnes, et clôturer la campagne quand tout le monde a répondu ou que la date limite est passée.', 'assetsign') }}{% endblock %}{% endembed %}
+              {% embed '@assetsign/components/help.html.twig' with {id: 'assetsign-tip-managers', subject: __('Responsables de la campagne', 'assetsign')} only %}{% block help %}{{ __('Chaque responsable suit l\'avancement de la campagne depuis « Mon matériel et mes documents », même sans droit sur AssetSign. Il peut ajouter ou ignorer des personnes, et clôturer la campagne quand tout le monde a répondu ou que la date limite est passée.', 'assetsign') }}{% endblock %}{% endembed %}
             </div>
             {{ manager_dropdown_safe_html|raw }}
           </div>

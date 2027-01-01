@@ -21,7 +21,7 @@
   <legend class="float-none w-auto px-2 mb-0 fs-3">{{ __('Qui reçoit la demande ?', 'assetsign') }}</legend>
   <div class="d-flex flex-wrap align-items-center gap-1 mb-2">
     <span class="text-muted small">{{ __('Les sous-groupes ne sont pas compris : ajoutez-les à la liste.', 'assetsign') }}</span>
-    {% embed '@assetsign/components/help.html.twig' with {id: 'assetsign-help-scope', subject: __('Qui reçoit la demande ?', 'assetsign')} only %}
+    {% embed '@assetsign/components/help.html.twig' with {id: 'assetsign-tip-scope', subject: __('Qui reçoit la demande ?', 'assetsign')} only %}
       {% block help %}
       <ul class="mb-0 ps-3">
         <li>{{ __('Une personne présente dans plusieurs groupes ne reçoit qu\'une demande.', 'assetsign') }}</li>
@@ -35,7 +35,7 @@
     <div class="col-md-6">
       <div class="d-flex flex-wrap align-items-center gap-1 mb-1">
         <h4 class="mb-0"><i class="ti ti-user-check text-green me-1"></i>{{ __('Inclure', 'assetsign') }}</h4>
-        {% embed '@assetsign/components/help.html.twig' with {id: 'assetsign-help-include', subject: __('Inclure', 'assetsign')} only %}{% block help %}{{ __('Être dans un seul des groupes suffit. Avec des groupes et des profils, il faut un des groupes et un des profils.', 'assetsign') }}{% endblock %}{% endembed %}
+        {% embed '@assetsign/components/help.html.twig' with {id: 'assetsign-tip-include', subject: __('Inclure', 'assetsign')} only %}{% block help %}{{ __('Être dans un seul des groupes suffit. Avec des groupes et des profils, il faut un des groupes et un des profils.', 'assetsign') }}{% endblock %}{% endembed %}
       </div>
       <p class="text-muted small mb-2">{{ __('Listes vides : toutes les personnes de l\'entité.', 'assetsign') }}</p>
       {% if scope.can_groups %}{{ fields.dropdownField('Group', 'groups', [], __('Groupes à inclure', 'assetsign'), group_options) }}{% endif %}
@@ -44,7 +44,7 @@
     <div class="col-md-6">
       <div class="d-flex flex-wrap align-items-center gap-1 mb-1">
         <h4 class="mb-0"><i class="ti ti-user-off text-red me-1"></i>{{ __('Exclure', 'assetsign') }}</h4>
-        {% embed '@assetsign/components/help.html.twig' with {id: 'assetsign-help-exclude', subject: __('Exclure', 'assetsign')} only %}{% block help %}{{ __('Un seul groupe ou profil exclu suffit pour ne pas recevoir la demande, même si la personne est aussi dans une sélection à inclure.', 'assetsign') }}{% endblock %}{% endembed %}
+        {% embed '@assetsign/components/help.html.twig' with {id: 'assetsign-tip-exclude', subject: __('Exclure', 'assetsign')} only %}{% block help %}{{ __('Un seul groupe ou profil exclu suffit pour ne pas recevoir la demande, même si la personne est aussi dans une sélection à inclure.', 'assetsign') }}{% endblock %}{% endembed %}
       </div>
       <p class="text-muted small mb-2">{{ __('Listes vides : personne n\'est exclu.', 'assetsign') }}</p>
       {% if scope.can_groups %}{{ fields.dropdownField('Group', 'excluded_groups', [], __('Groupes à exclure', 'assetsign'), group_options) }}{% endif %}

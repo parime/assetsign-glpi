@@ -663,6 +663,11 @@
         display: none;
     }
 
+    .table.card-table.assetsign-stack .assetsign-filter-row > th {
+        padding: 0.25rem 1.25rem;
+        border: 0;
+    }
+
     .assetsign-stack > tbody > tr {
         padding: 0.5rem 0;
         border-top: var(--tblr-border-width, 1px) solid var(--tblr-border-color, #e6e7e9);
@@ -734,7 +739,20 @@
     text-transform: none;
 }
 
+.assetsign-filter-row .btn-icon {
+    width: 2rem;
+    min-width: 2rem;
+    height: 2rem;
+    min-height: 2rem;
+    padding: 0;
+}
+
 @media (min-width: 768px) {
+    .assetsign-filter-actions {
+        width: 1%;
+        white-space: nowrap;
+    }
+
     .assetsign-filter-row label {
         position: absolute;
         width: 1px;
@@ -812,6 +830,6 @@
     }
 
     .assetsign-help-text[hidden] {
-        display: block;
+        display: block !important; /* le thème de GLPI impose aussi « hidden » */
     }
 }

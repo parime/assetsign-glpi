@@ -12,9 +12,6 @@ msgstr ""
 msgid "Responsable de la campagne"
 msgstr "Campaign manager"
 
-msgid "Responsable de la campagne enregistré."
-msgstr "Campaign manager saved."
-
 msgid "Campagne supprimée."
 msgstr "Campaign deleted."
 
@@ -69,16 +66,6 @@ msgid "Tâche automatique"
 msgstr "Automatic action"
 
 msgid ""
-"Cette personne ne peut pas être responsable : son compte doit être actif et "
-"habilité dans l'entité de la campagne."
-msgstr ""
-"This person cannot be the manager: their account must be active and "
-"authorized in the campaign entity."
-
-msgid "Le responsable de cette campagne ne peut plus être modifié."
-msgstr "The manager of this campaign can no longer be changed."
-
-msgid ""
 "Vous pourrez clôturer cette campagne quand tout le monde aura répondu ou "
 "quand la date limite sera passée."
 msgstr ""
@@ -109,18 +96,8 @@ msgstr ""
 "This campaign contains evidence: %1$d signed answer(s) and %2$d reported "
 "discrepancy(ies)."
 
-msgid ""
-"Cette personne suit l'avancement de la campagne depuis « Mon matériel et mes "
-"documents », même sans droit sur AssetSign."
-msgstr ""
-"This person follows the campaign progress from “My equipment and documents”, "
-"even without any AssetSign right."
-
 msgid "Configuration de la campagne"
 msgstr "Campaign settings"
-
-msgid "Enregistrer le responsable"
-msgstr "Save the manager"
 
 msgid "J'ai compris : supprimer la campagne et ses réponses."
 msgstr "I understand: delete the campaign and its answers."
@@ -157,9 +134,6 @@ msgid ""
 msgstr ""
 "Nobody has answered yet: the campaign and its invitations are permanently "
 "deleted, no evidence is lost."
-
-msgid "Responsable de la campagne (facultatif)"
-msgstr "Campaign manager (optional)"
 
 msgid "Supprimer cette campagne"
 msgstr "Delete this campaign"
@@ -15615,15 +15589,6 @@ msgstr "Who receives the request?"
 msgid "Inclure"
 msgstr "Include"
 
-msgid ""
-"Listes vides : toutes les personnes de l'entité. Être dans un seul des "
-"groupes suffit. Avec des groupes et des profils, il faut un des groupes et "
-"un des profils."
-msgstr ""
-"Empty lists: everyone in the entity. Being in one of the groups is enough. "
-"With both groups and profiles, a person needs one of the groups and one of "
-"the profiles."
-
 msgid "Groupes à inclure"
 msgstr "Groups to include"
 
@@ -18240,3 +18205,72 @@ msgid "%d personne"
 msgid_plural "%d personnes"
 msgstr[0] "%d person"
 msgstr[1] "%d people"
+
+#: templates/campaign_form.html.twig
+#, php-format
+msgid "N'ont plus accès à cette campagne (compte désactivé, supprimé ou sans habilitation dans son entité) : %s"
+msgstr "No longer have access to this campaign (account disabled, deleted or without authorization in its entity): %s"
+
+#: src/CampaignManagers.php:134
+#, php-format
+msgid "Responsable retiré : %s"
+msgstr "Manager removed: %s"
+
+#: src/CampaignManagers.php:131
+#, php-format
+msgid "Responsable ajouté : %s"
+msgstr "Manager added: %s"
+
+#: templates/campaign_list.html.twig
+msgid "Responsables"
+msgstr "Managers"
+
+#: src/Campaign.php:343 templates/campaign_form.html.twig templates/charter_compliance_campaign.html.twig
+msgid "Responsables de la campagne"
+msgstr "Campaign managers"
+
+#: templates/campaign_form.html.twig templates/charter_compliance_campaign.html.twig
+msgid "Responsables de la campagne (facultatif)"
+msgstr "Campaign managers (optional)"
+
+#: front/campaign.form.php:170
+msgid "Responsables de la campagne enregistrés."
+msgstr "Campaign managers saved."
+
+#: templates/campaign_form.html.twig
+msgid "Enregistrer les responsables"
+msgstr "Save the managers"
+
+#: src/Campaign.php:421
+msgid "Les responsables de cette campagne ne peuvent plus être modifiés."
+msgstr "The managers of this campaign can no longer be changed."
+
+#: templates/components/help.html.twig
+#, php-format
+msgid "Aide : %s"
+msgstr "Help: %s"
+
+#: templates/campaign_list.html.twig
+msgid "Types de campagne"
+msgstr "Campaign types"
+
+#: templates/_campaign_scope.html.twig
+msgid "Listes vides : toutes les personnes de l'entité."
+msgstr "Empty lists: everyone in the entity."
+
+#: templates/_campaign_scope.html.twig
+msgid "Listes vides : personne n'est exclu."
+msgstr "Empty lists: nobody is excluded."
+
+#: templates/_campaign_scope.html.twig
+msgid "Être dans un seul des groupes suffit. Avec des groupes et des profils, il faut un des groupes et un des profils."
+msgstr "Being in just one of the groups is enough. With groups and profiles, one of the groups and one of the profiles are required."
+
+#: src/CampaignManagers.php:97
+#, php-format
+msgid "Ne peut pas être responsable : %s. Le compte doit être actif et habilité dans l'entité de la campagne."
+msgstr "Cannot be a manager: %s. The account must be active and authorized in the entity of the campaign."
+
+#: templates/campaign_form.html.twig templates/charter_compliance_campaign.html.twig
+msgid "Chaque responsable suit l'avancement de la campagne depuis « Mon matériel et mes documents », même sans droit sur AssetSign. Il peut ajouter ou ignorer des personnes, et clôturer la campagne quand tout le monde a répondu ou que la date limite est passée."
+msgstr "Each manager follows the progress of the campaign from “My equipment and documents”, even without any right on AssetSign. They can add or ignore people, and close the campaign once everyone has answered or the deadline has passed."

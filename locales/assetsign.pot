@@ -727,18 +727,6 @@ msgid "Personnes invitées : %d"
 msgstr ""
 
 #: templates/charter_compliance_campaign.html.twig
-#: templates/campaign_form.html.twig
-msgid "Responsable de la campagne (facultatif)"
-msgstr ""
-
-#: templates/charter_compliance_campaign.html.twig
-#: templates/campaign_form.html.twig
-msgid ""
-"Cette personne suit l'avancement de la campagne depuis « Mon matériel et mes "
-"documents », même sans droit sur AssetSign."
-msgstr ""
-
-#: templates/charter_compliance_campaign.html.twig
 #: templates/stock_overview.html.twig templates/specific_terms_form.html.twig
 #: templates/proofexport.html.twig templates/setup.html.twig
 #: templates/deadline_calendar.html.twig templates/stock_items.html.twig
@@ -9021,10 +9009,6 @@ msgstr ""
 msgid "Aucun"
 msgstr ""
 
-#: templates/campaign_form.html.twig
-msgid "Enregistrer le responsable"
-msgstr ""
-
 #: templates/campaign_form.html.twig templates/attestation_form.html.twig
 #, php-format
 msgid "Ticket n°%d"
@@ -9647,13 +9631,6 @@ msgstr ""
 
 #: templates/_campaign_scope.html.twig
 msgid "Inclure"
-msgstr ""
-
-#: templates/_campaign_scope.html.twig
-msgid ""
-"Listes vides : toutes les personnes de l'entité. Être dans un seul des "
-"groupes suffit. Avec des groupes et des profils, il faut un des groupes et "
-"un des profils."
 msgstr ""
 
 #: templates/_campaign_scope.html.twig
@@ -15800,16 +15777,6 @@ msgstr ""
 msgid "Choisies dans la conformité de la charte"
 msgstr ""
 
-#: src/Campaign.php:356
-msgid ""
-"Cette personne ne peut pas être responsable : son compte doit être actif et "
-"habilité dans l'entité de la campagne."
-msgstr ""
-
-#: src/Campaign.php:367
-msgid "Le responsable de cette campagne ne peut plus être modifié."
-msgstr ""
-
 #: src/Campaign.php:467
 msgid ""
 "Aucune personne à inviter : celles que vous avez choisies sont en règle, ont "
@@ -17234,10 +17201,6 @@ msgstr ""
 
 #: front/campaign.form.php:151
 msgid "Campagne renommée."
-msgstr ""
-
-#: front/campaign.form.php:166
-msgid "Responsable de la campagne enregistré."
 msgstr ""
 
 #: front/campaign.form.php:194
@@ -20070,3 +20033,72 @@ msgid "%d personne"
 msgid_plural "%d personnes"
 msgstr[0] ""
 msgstr[1] ""
+
+#: templates/campaign_form.html.twig
+#, php-format
+msgid "N'ont plus accès à cette campagne (compte désactivé, supprimé ou sans habilitation dans son entité) : %s"
+msgstr ""
+
+#: src/CampaignManagers.php:134
+#, php-format
+msgid "Responsable retiré : %s"
+msgstr ""
+
+#: src/CampaignManagers.php:131
+#, php-format
+msgid "Responsable ajouté : %s"
+msgstr ""
+
+#: templates/campaign_list.html.twig
+msgid "Responsables"
+msgstr ""
+
+#: src/Campaign.php:343 templates/campaign_form.html.twig templates/charter_compliance_campaign.html.twig
+msgid "Responsables de la campagne"
+msgstr ""
+
+#: templates/campaign_form.html.twig templates/charter_compliance_campaign.html.twig
+msgid "Responsables de la campagne (facultatif)"
+msgstr ""
+
+#: front/campaign.form.php:170
+msgid "Responsables de la campagne enregistrés."
+msgstr ""
+
+#: templates/campaign_form.html.twig
+msgid "Enregistrer les responsables"
+msgstr ""
+
+#: src/Campaign.php:421
+msgid "Les responsables de cette campagne ne peuvent plus être modifiés."
+msgstr ""
+
+#: templates/components/help.html.twig
+#, php-format
+msgid "Aide : %s"
+msgstr ""
+
+#: templates/campaign_list.html.twig
+msgid "Types de campagne"
+msgstr ""
+
+#: templates/_campaign_scope.html.twig
+msgid "Listes vides : toutes les personnes de l'entité."
+msgstr ""
+
+#: templates/_campaign_scope.html.twig
+msgid "Listes vides : personne n'est exclu."
+msgstr ""
+
+#: templates/_campaign_scope.html.twig
+msgid "Être dans un seul des groupes suffit. Avec des groupes et des profils, il faut un des groupes et un des profils."
+msgstr ""
+
+#: src/CampaignManagers.php:97
+#, php-format
+msgid "Ne peut pas être responsable : %s. Le compte doit être actif et habilité dans l'entité de la campagne."
+msgstr ""
+
+#: templates/campaign_form.html.twig templates/charter_compliance_campaign.html.twig
+msgid "Chaque responsable suit l'avancement de la campagne depuis « Mon matériel et mes documents », même sans droit sur AssetSign. Il peut ajouter ou ignorer des personnes, et clôturer la campagne quand tout le monde a répondu ou que la date limite est passée."
+msgstr ""

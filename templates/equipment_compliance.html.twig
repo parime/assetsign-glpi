@@ -28,7 +28,7 @@
       <span class="ms-auto"></span>
       {% if profiles_url %}<a class="btn btn-outline-secondary" href="{{ profiles_url }}"><i class="ti ti-pencil me-1"></i>{{ __('Profils de dotation', 'assetsign') }}</a>{% endif %}
       {# Issue #700 #}
-      {% embed '@assetsign/components/help.html.twig' with {id: 'assetsign-help-equipment', subject: __('Comment le résultat est calculé', 'assetsign'), is_user: is_user} only %}
+      {% embed '@assetsign/components/help.html.twig' with {id: 'assetsign-tip-equipment', subject: __('Comment le résultat est calculé', 'assetsign'), is_user: is_user} only %}
         {% block help %}
           <p class="fw-bold mb-1">{{ subject }}</p>
           {{ include('@assetsign/_equipment_rules.html.twig', {is_user: is_user}, with_context = false) }}

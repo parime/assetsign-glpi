@@ -17,9 +17,6 @@ msgstr ""
 msgid "Responsable de la campagne"
 msgstr "Ответственный за кампанию"
 
-msgid "Responsable de la campagne enregistré."
-msgstr "Ответственный за кампанию сохранён."
-
 msgid "Campagne supprimée."
 msgstr "Кампания удалена."
 
@@ -75,16 +72,6 @@ msgid "Tâche automatique"
 msgstr "Автоматическое действие"
 
 msgid ""
-"Cette personne ne peut pas être responsable : son compte doit être actif et "
-"habilité dans l'entité de la campagne."
-msgstr ""
-"Этот человек не может быть ответственным: его учётная запись должна быть "
-"активна и иметь права в организации кампании."
-
-msgid "Le responsable de cette campagne ne peut plus être modifié."
-msgstr "Ответственного за эту кампанию больше нельзя изменить."
-
-msgid ""
 "Vous pourrez clôturer cette campagne quand tout le monde aura répondu ou "
 "quand la date limite sera passée."
 msgstr ""
@@ -114,18 +101,8 @@ msgstr ""
 "Эта кампания содержит доказательства: подписанных ответов: %1$d, сообщённых "
 "расхождений: %2$d."
 
-msgid ""
-"Cette personne suit l'avancement de la campagne depuis « Mon matériel et mes "
-"documents », même sans droit sur AssetSign."
-msgstr ""
-"Этот человек следит за ходом кампании на странице «Моё оборудование и "
-"документы», даже без прав в AssetSign."
-
 msgid "Configuration de la campagne"
 msgstr "Параметры кампании"
-
-msgid "Enregistrer le responsable"
-msgstr "Сохранить ответственного"
 
 msgid "J'ai compris : supprimer la campagne et ses réponses."
 msgstr "Мне понятно: удалить кампанию и её ответы."
@@ -162,9 +139,6 @@ msgid ""
 msgstr ""
 "Пока никто не ответил: кампания и её приглашения удаляются безвозвратно, "
 "доказательства не теряются."
-
-msgid "Responsable de la campagne (facultatif)"
-msgstr "Ответственный за кампанию (необязательно)"
 
 msgid "Supprimer cette campagne"
 msgstr "Удалить эту кампанию"
@@ -17204,15 +17178,6 @@ msgstr "Кто получит запрос?"
 msgid "Inclure"
 msgstr "Включить"
 
-msgid ""
-"Listes vides : toutes les personnes de l'entité. Être dans un seul des "
-"groupes suffit. Avec des groupes et des profils, il faut un des groupes et "
-"un des profils."
-msgstr ""
-"Пустые списки: все сотрудники организации. Достаточно состоять в одной из "
-"групп. Если выбраны и группы, и профили, нужны одна из групп и один из "
-"профилей."
-
 msgid "Groupes à inclure"
 msgstr "Какие группы включить"
 
@@ -20785,3 +20750,72 @@ msgid_plural "%d personnes"
 msgstr[0] "%d сотрудник"
 msgstr[1] "%d сотрудника"
 msgstr[2] "%d сотрудников"
+
+#: templates/campaign_form.html.twig
+#, php-format
+msgid "N'ont plus accès à cette campagne (compte désactivé, supprimé ou sans habilitation dans son entité) : %s"
+msgstr "Больше не имеют доступа к этой кампании (учётная запись отключена, удалена или без прав в её организации): %s"
+
+#: src/CampaignManagers.php:134
+#, php-format
+msgid "Responsable retiré : %s"
+msgstr "Ответственный удалён: %s"
+
+#: src/CampaignManagers.php:131
+#, php-format
+msgid "Responsable ajouté : %s"
+msgstr "Ответственный добавлен: %s"
+
+#: templates/campaign_list.html.twig
+msgid "Responsables"
+msgstr "Ответственные"
+
+#: src/Campaign.php:343 templates/campaign_form.html.twig templates/charter_compliance_campaign.html.twig
+msgid "Responsables de la campagne"
+msgstr "Ответственные за кампанию"
+
+#: templates/campaign_form.html.twig templates/charter_compliance_campaign.html.twig
+msgid "Responsables de la campagne (facultatif)"
+msgstr "Ответственные за кампанию (необязательно)"
+
+#: front/campaign.form.php:170
+msgid "Responsables de la campagne enregistrés."
+msgstr "Ответственные за кампанию сохранены."
+
+#: templates/campaign_form.html.twig
+msgid "Enregistrer les responsables"
+msgstr "Сохранить ответственных"
+
+#: src/Campaign.php:421
+msgid "Les responsables de cette campagne ne peuvent plus être modifiés."
+msgstr "Ответственных за эту кампанию больше нельзя изменить."
+
+#: templates/components/help.html.twig
+#, php-format
+msgid "Aide : %s"
+msgstr "Справка: %s"
+
+#: templates/campaign_list.html.twig
+msgid "Types de campagne"
+msgstr "Типы кампаний"
+
+#: templates/_campaign_scope.html.twig
+msgid "Listes vides : toutes les personnes de l'entité."
+msgstr "Пустые списки: все сотрудники организации."
+
+#: templates/_campaign_scope.html.twig
+msgid "Listes vides : personne n'est exclu."
+msgstr "Пустые списки: никто не исключён."
+
+#: templates/_campaign_scope.html.twig
+msgid "Être dans un seul des groupes suffit. Avec des groupes et des profils, il faut un des groupes et un des profils."
+msgstr "Достаточно входить в одну из групп. Если выбраны группы и профили, нужны одна из групп и один из профилей."
+
+#: src/CampaignManagers.php:97
+#, php-format
+msgid "Ne peut pas être responsable : %s. Le compte doit être actif et habilité dans l'entité de la campagne."
+msgstr "Не может быть ответственным: %s. Учётная запись должна быть активна и иметь права в организации кампании."
+
+#: templates/campaign_form.html.twig templates/charter_compliance_campaign.html.twig
+msgid "Chaque responsable suit l'avancement de la campagne depuis « Mon matériel et mes documents », même sans droit sur AssetSign. Il peut ajouter ou ignorer des personnes, et clôturer la campagne quand tout le monde a répondu ou que la date limite est passée."
+msgstr "Каждый ответственный следит за ходом кампании в разделе «Моё оборудование и документы», даже без прав в AssetSign. Он может добавлять или пропускать людей и закрыть кампанию, когда все ответили или срок истёк."
