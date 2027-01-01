@@ -428,6 +428,10 @@ final class EquipmentComplianceTest extends AssetsignTestCase
       }
       $room = $this->location('PHPUnit Bureau sans nombre');
       $save('');
+      $history = ['itemtype' => EquipmentProfile::class, 'items_id' => $profile->getID()];
+      $entries = countElementsInTable('glpi_logs', $history);
+      $this->assertTrue($save(''));
+      $this->assertSame($entries, countElementsInTable('glpi_logs', $history), 'Vide reste vide : rien à noter.');
       EquipmentAllocation::assign($room, $profile->getID());
       $this->assertNull($this->situation($room)['people']['expected']);
       ob_start();

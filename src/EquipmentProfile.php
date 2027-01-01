@@ -215,10 +215,13 @@ class EquipmentProfile extends CommonDropdown
    public function prepareInputForUpdate($input) {
       $input = parent::prepareInputForUpdate($input);
       $input = is_array($input) ? $this->cleanInput($input) : false;
-      // GLPI compare avec « != » : vide et 0 lui paraissent identiques.
       if (is_array($input) && array_key_exists('expected_people', $input)) {
-         $input['expected_people'] ??= 'NULL';
-         $this->fields['expected_people'] ??= '';
+         if ($input['expected_people'] === null) {
+            $input['expected_people'] = 'NULL';
+         } else {
+            // GLPI compare avec « != » : vide et 0 lui paraissent identiques.
+            $this->fields['expected_people'] ??= '';
+         }
       }
 
       return $input;
