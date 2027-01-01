@@ -444,6 +444,10 @@ final class FloorPlanOverlayTest extends AssetsignTestCase
       // Le schéma ne change pas dans une transaction (validation implicite) : celle du test est annulée, puis
       // rouverte pour tearDown().
       $DB->rollBack();
+      $kept = [];
+      foreach ($tables as $table => $added) {
+         $kept[$table] = iterator_to_array($DB->request(['SELECT' => ['id', ...$added], 'FROM' => $table]), false);
+      }
       try {
          $migration = new Migration('test701');
          foreach ($tables as $table => $added) {
@@ -462,8 +466,13 @@ final class FloorPlanOverlayTest extends AssetsignTestCase
             self::assertSame($expected, $columns($table));
          }
       } finally {
-         // Les colonnes restent en place pour les autres tests, même si une assertion échoue.
+         // Les colonnes et leurs valeurs restent en place, même si une assertion échoue.
          $install();
+         foreach ($kept as $table => $rows) {
+            foreach ($rows as $row) {
+               $DB->update($table, $row, ['id' => $row['id']]);
+            }
+         }
          $DB->beginTransaction();
       }
    }

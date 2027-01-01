@@ -102,7 +102,9 @@
             },
             function (spot) { return free(spot) && fits(corners, spot[0], spot[1], half); },
             // Lieu trop petit : au moins le centre de l'icône dedans, le nom toujours lisible.
-            function (spot) { return free(spot) && contains(corners, spot[0], spot[1]); }
+            function (spot) { return free(spot) && contains(corners, spot[0], spot[1]); },
+            // Le nom couvre tout le lieu : l'icône est accolée au nom, sans en cacher un autre.
+            function (spot) { return !others.some(function (other) { return overlaps(spot[0], spot[1], half, other); }); }
         ];
         return tests.reduce(function (found, test) { return found || spots.find(test); }, undefined) || spots[0] || [label.x, label.y];
     }
