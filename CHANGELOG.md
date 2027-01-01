@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [2.65.0] - 2027-01-01
 
+- Publiée dans le catalogue de la marketplace GLPI (`assetsign.xml`).
+
 ### Added
 
 - **Dotations : filtre par regroupement** (#711). La liste des utilisateurs et celle des lieux se filtrent par
